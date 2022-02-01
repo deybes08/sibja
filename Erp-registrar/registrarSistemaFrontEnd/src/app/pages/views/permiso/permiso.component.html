@@ -1,0 +1,165 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4 text-left">Total {{total}}</div>
+            <div class="col-md-4">
+                <div class="input-group">
+                    <input type="text" class="form-control">
+                    <span class="input-group-append">
+                        <button class="btn btn-info" type="button"><i class="fa fa-search"></i></button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4 text-right">
+                <button class="btn btn-md btn-primary" [disabled]="estadoBoton == false" (click)="amPermiso(undefined,am)"><i class="fa fa-plus"></i></button>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <table class="table table-hover table-stripet">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Permiso</th>
+                            <th>Descripcion</th>
+                            <th>Observacion</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let permiso of dpermisos; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{permiso.nombre}}</td>
+                            <td>{{permiso.descripcion}}</td>
+                            <td>{{permiso.observacion}}</td>
+                            <td>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" (click)="amPermiso(permiso,am)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-inverse" title="asignacion de rols" (click)="amPermisoRol(permiso,permisorol)"><i class="fa fa-user"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" (click)="delete(permiso)"><i class="fa fa-trash"></i></a>
+                            </td>
+                        </tr>
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</panel>
+<!-- end panel -->
+<!-- begin modal -->
+<ng-template #am let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulo }}</h4>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+        <form #myForm="ngForm">
+            <div class="form-group col-md-12">
+                <b class="text-danger">*</b><label for="permiso">Permiso</label>
+                <input type="text" [(ngModel)]="dpermiso.nombre" name="nombre" class="form-control" placeholder="Ingrese Permiso" minlength="3" (ngModelChange)="dpermiso.nombre = $event.toUpperCase()" #nombre="ngModel"
+                [ngClass]="{'is-invalid': nombre?.errors && (nombre?.touched || nombre?.dirty), 'is-valid':nombre?.valid}"  required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
+                    <strong *ngIf="nombre?.errors?.minlength">
+                    Se requiere {{nombre?.errors?.minlength.requiredLength}} caracteres.
+                    </strong>
+                </div>
+            </div>
+
+            <div class="form-group col-md-12">
+                <b class="text-danger">*</b><label for="permiso">Descripción</label>
+                <input type="text" [(ngModel)]="dpermiso.descripcion" name="descripcion" class="form-control" placeholder="Ingrese La Descripcion" minlength="3" #descripcion="ngModel"
+                [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}"  required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+                    <strong *ngIf="descripcion?.errors?.minlength">
+                    Se requiere {{descripcion?.errors?.minlength.requiredLength}} caracteres.
+                    </strong>
+                </div>
+            </div>
+
+            <div class="form-group col-md-12">
+                <b class="text-danger">*</b><label for="permiso">Observación</label>
+                <input type="text" [(ngModel)]="dpermiso.observacion" name="observacion" class="form-control" placeholder="Observación">
+            </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-success" (click)="create()" [disabled]="myForm.invalid" [hidden]="!nuevo"><i class="fas fa-check"></i> Guardar</button>
+        <button class="btn btn-warning" (click)="update()" [disabled]="myForm.invalid" [hidden]="nuevo"><i class="fas fa-save"></i> Guardar Cambios</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+      </div>
+  </ng-template>
+  <!-- end modal -->
+  <!-- begin modal -->
+<ng-template #permisorol let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title  ">{{ titulo + ' '}} {{ subTitulo }}</h4>
+    </div>
+
+    <div class="modal-body">
+      <div class="row col-md-6 p-l-5 p-r-5">
+        <label>Sistemas Disponibles</label>
+        <select class="form-control small p-l-5 p-r-5" name="sistema" [(ngModel)]="dsistema" (ngModelChange)="(cargarRols())">
+          <option *ngFor="let sistema of dsistemas" [ngValue]="sistema">{{sistema.nombre}}</option>
+        </select>
+      </div>
+      <div class="form-group row">
+        <div class="col-md-6 table-responsive p-5">
+            <table  class="table  table-bordered table-hover table-condensed">
+                <thead>
+                    <tr class="success">
+                        <th class="text-center" colspan="2">
+                          <h4 class="m-0"><b class="p-0">Disponibles</b></h4>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr  *ngFor="let rol of drolNoAsignado">
+                        <td class="text-center p-5">
+                            <p class="m-0"><b>{{rol.rol}}</b></p>
+                        </td>
+                        <td class="text-center p-5">
+                          <a class="btn btn-success btn-icon btn-circle btn-sm" (click)="asignarPermisoRol(rol)">
+                            <i class="fa fa-check"></i>
+                          </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="col-md-6 table-responsive p-5">
+            <table  class="table  table-bordered table-hover table-condensed">
+                <thead>
+                    <tr class="info">
+                        <th class="text-center" colspan="2">
+                          <h4 class="m-0"><b class="p-0">Asignados</b></h4>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let rol of drolAsignado">
+                        <td class="text-center p-5 form-group-lg">
+                          <p class="m-0"><b>{{rol.rol}}</b></p>
+                        </td>
+                        <td class="text-center p-5">
+                          <a class="btn btn-danger btn-icon btn-circle btn-sm" (click)="eliminarPermisoRol(rol)">
+                            <i class="fa fa-trash"></i>
+                          </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+</ng-template>
+<!-- end modal -->

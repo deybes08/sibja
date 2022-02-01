@@ -1,0 +1,73 @@
+<!-- begin panel -->
+<div class="panel panel-info">
+    <div class="panel-heading">
+    <h4 class="panel-title">Registros faciales biometricos</h4>
+    </div>
+    <div class="panel-body">
+        <div class="row p-b-5">
+          <div class="col-md-12 text-center"><h2>REGISTROS FACIALES BIOMETRICOS<br></h2></div>
+          
+        </div>
+        <div class="col-md-12 text-right">
+            <a href="javascript:void(0)" class="btn btn-md btn-info" (click)="amFaciales(undefined,am)"><i class="fa fa-plus"></i></a>
+        </div>
+    </div> 
+            
+  </div>
+  <!-- end panel --> 
+
+<!-- begin panel -->
+<panel title="DETALLES">
+    <div class="panel-body">
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="faciales?.length == 0">
+                    <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Registro facial</th>
+                            <th>Facial index</th>
+                            <th>Estado de registro</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let facial of faciales; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{facial.facial}}</td>
+                            <td>{{facial.facialIndex}}</td>
+                            <td>
+                                <label class="label label-danger" *ngIf="!facial.estadoRegistro" >Inactivo</label>
+                                <label class="label label-success" *ngIf="facial.estadoRegistro" >Activo</label>
+                            </td> 
+                            <td>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" (click)="amFaciales(facial,am)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" (click)="delete(facial)"><i class="fa fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</panel>
+<!-- end panel -->
+<!-- begin modal -->
+<ng-template #am let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulo }}</h4>
+      </div>
+      <div class="modal-body">
+      <form class="form-horizontal form-bordered" name="facial" #facialForm="ngForm"> 
+
+      </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-success" (click)="create(facialForm)" [hidden]="!nuevo"><i class="fas fa-check"></i> Aceptar</button>
+        <button class="btn btn-warning" (click)="update(facialForm)" [hidden]="nuevo"><i class="fas fa-save"></i> Guardar</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+      </div>
+  </ng-template>
+  <!-- end modal -->

@@ -1,0 +1,177 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4">
+                Total: {{total}}
+            </div>
+            <div class="col-md-4"></div>            
+            <div class="col-md-4 text-right">
+                <button href="javascript:void(0)" [disabled]="estadoBoton == false" class="btn btn-md btn-primary"
+                    *ngIf="mostrarBotonNuevo" (click)="amUnidadOrganizacional(undefined,amunidadorganizacional)"><i
+                        class="fa fa-plus"></i></button>
+            </div>
+        </div>
+        <div class="row p-b-5">
+            <div class="col-md-3">
+                <label class="col-md-5 col-form-label p-l-5 p-r-5">ENTIDAD</label>
+                <!--<select class="form-control small p-l-5 p-r-5" name="entidad" [(ngModel)]="entidadpru" (ngModelChange)="(getAllDasByEntidad(entidadpru))">-->
+                <select class="form-control small p-l-5 p-r-5" name="entidad" [(ngModel)]="entidadpru"
+                    (ngModelChange)="(getAllDasByEntidad(entidadpru))">
+                    <option *ngFor="let entidad of entidades" [ngValue]="entidad">{{entidad.descripcion}}</option>
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label class="col-md-12 col-form-label p-l-5 p-r-5">DIRECCION ADMINISTRATIVA</label>
+                <!--<select class="form-control small p-l-5 p-r-5" name="direccionAdministrativa" [(ngModel)]="ddireccionesAdministrativas" (ngModelChange)="(getBuscarUniOrganizacional(ddireccionesAdministrativas, buscar))">-->
+                <select class="form-control col-md-12 p-l-5 p-r-5" name="direccionAdministrativa"
+                    [(ngModel)]="ddireccionesAdministrativas"
+                    (ngModelChange)="(getBuscarUnidadOrganizacional('objetoDireccionesAdministrativas', ddireccionesAdministrativas, '2ndcombo', 0, true))">
+                    <option *ngFor="let direccionAdministrativa of direccionesAdministrativas"
+                        [ngValue]="direccionAdministrativa">{{direccionAdministrativa.descripcion}}</option>
+                </select>
+            </div>
+            <div class="input-group col-md-4" [hidden]="!mostrarBusqueda">
+                <label class="col-md-12 col-form-label">BUSCAR:&nbsp;</label>                
+                <!-- Para filtros que SI disparan la busqueda la funcion es getBuscarEmpleado([nombre de clave], [valor], [nombre de disparador], [numero de pagina a buscar], [orden para ejecutar la busqueda booleano]) -->
+                <input type="text" class="form-control" name="buscar" (keyup.enter)="getBuscarUnidadOrganizacional('buscarVarios', buscar, 'busqueda', 0, true)" 
+                    [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
+                <span class="input-group-append">
+                <!-- Para filtros que SI disparan la busqueda la funcion es getBuscarEmpleado([nombre de clave], [valor], [nombre de disparador], [numero de pagina a buscar], [orden para ejecutar la busqueda booleano]) -->
+                <button class="btn btn-info" type="button" title="BUSCAR" (click)="getBuscarUnidadOrganizacional('buscarVarios', buscar, 'busqueda', 0, true)">
+                    <i class="fa fa-search"></i></button>
+                </span>                
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <table class="table table-hover table-stripet">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Descripcion</th>
+                            <th>Sigla</th>
+                            <th>Fecha Inicio</th>
+                            <th>Fecha Fin</th>
+                            <th>Estado</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let unidadOrganizacional of unidadesOrganizacionales; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{unidadOrganizacional.descripcion}}</td>
+                            <td>{{unidadOrganizacional.sigla}}</td>
+                            <td>{{unidadOrganizacional.fechaInicio}}</td>
+                            <td>{{unidadOrganizacional.fechaFin}}</td>
+                            <td>
+                                <label class="label label-danger"
+                                    *ngIf="!unidadOrganizacional.estadoRegistro">Inactivo</label>
+                                <label class="label label-success"
+                                    *ngIf="unidadOrganizacional.estadoRegistro">Activo</label>
+                            </td>
+                            <td>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning"
+                                    (click)="amUnidadOrganizacional(unidadOrganizacional,amunidadorganizacional)"><i
+                                        class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger"
+                                    (click)="delete(unidadOrganizacional)"><i class="fa fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!--Paginador-->
+                <div class="paginador" *ngFor="let pagina of paginas;">
+                    <!--Para filtros que SI disparan la busqueda la funcion es getBuscarEmpleado([nombre de clave], [valor], [nombre de disparador], [numero de pagina a buscar], [orden para ejecutar la busqueda booleano])-->
+                    <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
+                        (click)="getBuscarUnidadOrganizacional('', undefined, 'paginador', pagina-1, true)">
+                        {{pagina}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</panel>
+<!-- end panel -->
+<!-- begin modal -->
+<ng-template #amunidadorganizacional let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+        <form class="form-horizontal form-bordered" name="unidadesOrganizacionales" #unidadOrganizacionalForm="ngForm">
+            <div class="form-group row">
+                <label class="col-md-3 col-form-label p-l-5 p-r-5">Direccion Administrativa</label>
+                <div class="col-md-9  p-l-5 p-r-5">
+                    <input type="text" class="form-control" value="{{denominacion}}" name="codigo" readonly />
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-md-3 col-form-label p-l-5 p-r-5"><b
+                        class="text-danger text-right">*</b>&nbsp;Descripcion</label>
+                <div class="col-md-9  p-l-5 p-r-5">
+                    <input type="text" class="form-control" [(ngModel)]="unidadOrganizacional.descripcion"
+                        (ngModelChange)="unidadOrganizacional.descripcion = $event.toUpperCase()" name="descripcion"
+                        placeholder="Ingrese la descripcion " #descripcion="ngModel"
+                        [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" required/>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-md-3 col-form-label p-l-5 p-r-5"><b
+                        class="text-danger text-right">*</b>&nbsp;Sigla</label>
+                <div class="col-md-9  p-l-5 p-r-5">
+                    <input type="text" class="form-control" [(ngModel)]="unidadOrganizacional.sigla"
+                        (ngModelChange)="unidadOrganizacional.sigla = $event.toUpperCase()" name="sigla"
+                        placeholder="Ingrese la sigla " #sigla="ngModel"
+                        [ngClass]="{'is-invalid': sigla?.errors && (sigla?.touched || sigla?.dirty), 'is-valid':sigla?.valid}" required/>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="sigla?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-md-3 col-form-label p-l-5 p-r-5" for="fechaInicio"><b
+                        class="text-danger">*</b>&nbsp;Fecha Inicio</label>
+                <div class="col-md-9  p-l-5 p-r-5">
+                    <mat-form-field appearance="standard">
+                        <mat-label>Escoja la Fecha</mat-label>
+                        <input matInput [matDatepicker]="picker1" [(ngModel)]="unidadOrganizacional.fechaInicio"
+                            name="fechaInicio" [formControl]="startDate" readonly required>
+                        <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                        <mat-datepicker #picker1></mat-datepicker>
+                    </mat-form-field>
+                </div>
+            </div>
+            <div class="form-group row">
+                <label class="col-md-3 col-form-label p-l-5 p-r-5" for="fechaFin">Fecha Fin</label>
+                <div class="col-md-9  p-l-5 p-r-5">
+                    <mat-form-field appearance="standard">
+                        <mat-label>Escoja la Fecha</mat-label>
+                        <input matInput [matDatepicker]="picker" [(ngModel)]="unidadOrganizacional.fechaFin"
+                            [min]="startDate.value" [formControl]="endDate" readonly>
+                        <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
+                        <mat-datepicker #picker></mat-datepicker>
+                    </mat-form-field>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-success" (click)="create(ddireccionesAdministrativas)" [hidden]="!nuevo"
+            [disabled]="unidadOrganizacionalForm.invalid || unidadOrganizacional.fechaInicio == null"><i
+                class="fas fa-check"></i> Guardar</button>
+        <button class="btn btn-warning" (click)="update(unidadOrganizacionalForm)" [hidden]="nuevo"
+            [disabled]="unidadOrganizacionalForm.invalid || unidadOrganizacional.fechaInicio == null"><i
+                class="fas fa-save"></i> Guardar Cambios</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+    </div>
+</ng-template>
+<!-- end modal -->

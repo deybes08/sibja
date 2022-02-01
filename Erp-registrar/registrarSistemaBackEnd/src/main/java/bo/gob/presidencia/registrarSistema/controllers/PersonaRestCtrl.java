@@ -1,0 +1,188 @@
+package bo.gob.presidencia.registrarSistema.controllers;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Bean;
+import org.springframework.dao.DataAccessException;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import bo.gob.presidencia.registrarSistema.entities.Persona;
+import bo.gob.presidencia.registrarSistema.entities.Usuario;
+import bo.gob.presidencia.registrarSistema.services.IPersonaService;
+import bo.gob.presidencia.registrarSistema.services.IUsuarioService;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+
+@RestController
+@RequestMapping("/api")
+public class PersonaRestCtrl {
+    
+    @Autowired
+    private IPersonaService personaService;
+
+    @Autowired
+    private IUsuarioService usuarioService;
+
+    @Autowired
+    private BCryptPasswordEncoder passwordEncoder;
+    
+    @Bean
+    public BCryptPasswordEncoder passwordEncoder(){
+        return new BCryptPasswordEncoder();
+    }
+    
+    @GetMapping("/persona")
+    public List<Persona> index(){
+        return personaService.findAll();
+    }
+    
+    @GetMapping("/persona/page/{page}/{nombre}")
+    public Page<Persona> index(@PathVariable Integer page, @PathVariable String nombre){
+        if(nombre.isEmpty()){
+            nombre="";
+        }
+        return personaService.findPersona(nombre, PageRequest.of(page, 10));
+    }
+
+
+    @GetMapping("/persona/buscar/{buscar}")
+    public List<Persona> findByPersonas(@PathVariable String buscar){
+        return personaService.findByPersonas(buscar);
+    }
+
+    @PostMapping("/persona/usuario")
+    public ResponseEntity<?> createUsuario(@RequestBody Usuario usuario) {
+        Usuario usuairoNew = null;
+        Map<String, Object> response = new HashMap<>();
+
+        usuario.setPersona(personaService.findById(usuario.getPersona().getIdpersona()));
+        usuario.setClave(passwordEncoder.encode(usuario.getClave()));
+
+        try {
+            usuairoNew = usuarioService.save(usuario);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+        response.put("usuario", usuairoNew);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/persona/usuario/{id}")
+    public ResponseEntity<?> updateUsuario(@RequestBody Usuario usuario, @PathVariable Long id) {
+        
+        Usuario usuarioActual = usuarioService.findById(id);
+        Usuario usuarioUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (usuarioActual==null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        try {
+            usuarioActual.setUsuario(usuario.getUsuario());
+            usuarioActual.setClave(passwordEncoder.encode(usuario.getClave()));
+            usuarioActual.setActivo(usuario.getActivo());
+            usuarioUpdate = usuarioService.save(usuarioActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("usuario", usuarioUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/persona/usuariopermiso/{id}")
+    public ResponseEntity<?> updateUsuarioPermiso(@RequestBody Usuario usuario, @PathVariable Long id) {
+        
+        Usuario usuarioActual = usuarioService.findById(id);
+        Usuario usuarioUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (usuarioActual==null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        try {
+            usuarioActual.setPermisos(usuario.getPermisos());
+            usuarioUpdate = usuarioService.save(usuarioActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("usuario", usuarioUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    
+    @PutMapping("/persona/usuarioestado/{id}")
+    public ResponseEntity<?> updateUsuarioEstado(@RequestBody Usuario usuario, @PathVariable Long id) {
+        
+        Usuario usuarioActual = usuarioService.findById(id);
+        Usuario usuarioUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (usuarioActual==null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        try {
+            usuarioActual.setActivo(usuario.getActivo());
+            usuarioUpdate = usuarioService.save(usuarioActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("usuario", usuarioUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/persona/getusuario/{id}")
+    public ResponseEntity<?> show(@PathVariable Long id){
+        
+        Usuario usuario = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            usuario = usuarioService.findById(id);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        
+        if (usuario==null) {
+            response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<Usuario>(usuario, HttpStatus.OK);
+    }
+}
+

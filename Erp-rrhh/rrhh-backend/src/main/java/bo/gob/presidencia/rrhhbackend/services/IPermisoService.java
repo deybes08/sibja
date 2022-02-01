@@ -1,0 +1,38 @@
+package bo.gob.presidencia.rrhhbackend.services;
+
+import java.util.List;
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+import bo.gob.presidencia.rrhhbackend.entities.Permiso;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+public interface IPermisoService {
+    
+    public List<Permiso> findAll();
+
+    public Permiso findById(Long id);
+
+    public Permiso save(Permiso permiso);
+
+    public void delete(Long id);
+
+    public List<Permiso> findByUsuario(Long idusuario);
+
+    public List<Permiso> findByEstado(String valorListaEstado, Long idusuario);
+
+    public List<Permiso> findFilePersonal(Long idusuario2);
+
+    public Integer consultaVerificarPermiso(Long idusuario, LocalDate fechaInicioPeriodo, LocalDate fechaTerminoPeriodo);
+
+    String estadoEliminado = "Eliminado";
+
+    public Page<Permiso> findByFilePersonalEmpleadoIdpersonaAndEstadoJustificacionNotAndFechaInicioGreaterThanEqualAndFechaTerminoLessThanEqualAndHoraInicioGreaterThanEqualAndHoraTerminoLessThanEqual(
+        Long idusuario, String estadoEliminado, LocalDate fechaInicio, LocalDate fechaTermino, LocalTime horaInicio, LocalTime horaTermino, Pageable pageable);
+    
+    public Page<Permiso> findByFilePersonalEmpleadoIdpersonaAndEstadoJustificacionAndEstadoJustificacionNotAndFechaInicioGreaterThanEqualAndFechaTerminoLessThanEqualAndHoraInicioGreaterThanEqualAndHoraTerminoLessThanEqual(
+        Long idusuario, String estado, String estadoEliminado, LocalDate fechaInicio, LocalDate fechaTermino, LocalTime horaInicio, LocalTime horaTermino, Pageable pageable);
+
+}

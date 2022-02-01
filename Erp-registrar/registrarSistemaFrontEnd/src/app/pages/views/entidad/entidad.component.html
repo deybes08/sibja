@@ -1,0 +1,30 @@
+<!-- begin panel -->
+<panel title="ENTIDADES">
+    <div class="panel-body">
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="datos?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Codigo</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let entidad of datos; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{entidad.codigo}}</td>
+                            <td>{{entidad.descripcion}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</panel>
+<!-- end panel -->
+

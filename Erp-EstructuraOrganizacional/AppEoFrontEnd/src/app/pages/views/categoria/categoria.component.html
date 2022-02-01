@@ -1,0 +1,106 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-3 text-left">Total {{total}}</div>
+            <div class="col-md-6">
+                <div class="input-group">
+                    <label class="col-md-3 col-form-label text-right ">BUSCAR:</label>
+                    <input type="text" class="form-control" name="buscar"
+                        (keyup.enter)="getBuscarCategoria('descripcion', buscar, 'busqueda', 0, true)" [(ngModel)]="buscar"
+                        (ngModelChange)="buscar = $event.toUpperCase()">
+                    <span class="input-group-append">
+                        <button class="btn btn-info" type="button" title="BUSCAR"
+                            (click)="getBuscarCategoria('descripcion', buscar, 'busqueda', 0, true)"><i
+                                class="fa fa-search"></i></button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-3 text-right">
+                <button href="javascript:void(0)" [disabled]="estadoBoton == false" class="btn btn-md btn-primary"
+                    (click)="amCategoria(undefined,amcategoria)"><i class="fa fa-plus"></i></button>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="categorias?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet" *ngIf="categorias?.length>0">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>                            
+                            <th>Categoria</th>                            
+                            <th>Estado</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let categoria of categorias; let i = index">
+                            <td>{{i + 1}}</td>                            
+                            <td>{{categoria.descripcion}}</td>                            
+                            <td>
+                                <label class="label label-default" *ngIf="categoria.estado=='BORRADOR'">BORRADOR</label>
+                                <label class="label label-success" *ngIf="categoria.estado=='VIGENTE'">VIGENTE</label>
+                                <label class="label label-warning" *ngIf="categoria.estado=='APROBADO'">APROBADO</label>
+                                <label class="label label-danger" *ngIf="categoria.estado=='ANULADO'">ANULADO</label>                         
+                            </td>
+                            <td>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="categoria.estado=='APROBADO' || categoria.estado=='VIGENTE' || categoria.estado=='ANULADO'" (click)="amCategoria(categoria, amcategoria)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="categoria.estado=='ANULADO'" (click)="anularCategoria(categoria)"><i class="fa fa-trash"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-success" title="Aprobar" (click)="aprobarCategoria(categoria)" [hidden]="categoria.estado !=='BORRADOR'"><i class="fa fa-check-circle"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-primary" title="Poner en Vigencia" (click)="ponerVigenteCategoria(categoria)" [hidden]="categoria.estado !=='APROBADO'"><i class="fa fa-thumbs-up"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="paginador" *ngFor="let pagina of paginas;">
+                    <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
+                        (click)="getBuscarCargo('descripcion', undefined, 'paginador', pagina-1, true)">
+                        {{pagina}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</panel>
+<!-- end panel -->
+
+<!-- begin modal -->
+<ng-template #amcategoria let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+        <form class="form-horizontal form-bordered" name="cargo" #myForm="ngForm">
+            <div class="form-group row">
+                <label class="col-md-3 col-form-label p-l-5 p-r-5"><b
+                        class="text-danger text-right">*</b>&nbsp;Categoria :</label>
+                <div class="col-md-8  p-l-5 p-r-5">
+                    <input type="text" class="form-control" [(ngModel)]="categoria.descripcion"
+                        (ngModelChange)="categoria.descripcion = $event.toUpperCase()" name="descripcion"
+                        placeholder="Ingrese la Categoria " required #descripcion="ngModel"
+                        [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}"
+                        required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+            </div>
+            
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-success" (click)="create()" [hidden]="!nuevo"
+            [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
+        <button class="btn btn-warning" (click)="update()" [hidden]="nuevo"
+            [disabled]="myForm.invalid"><i class="fas fa-save"></i> Guardar
+            Cambios</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+    </div>
+</ng-template>
+<!-- end modal -->

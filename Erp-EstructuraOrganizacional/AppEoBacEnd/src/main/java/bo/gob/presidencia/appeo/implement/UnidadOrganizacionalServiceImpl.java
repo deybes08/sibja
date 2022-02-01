@@ -1,0 +1,56 @@
+package bo.gob.presidencia.appeo.implement;
+
+import bo.gob.presidencia.appeo.dao.IUnidadOrganizacionalDao;
+import bo.gob.presidencia.appeo.entities.DireccionAdministrativa;
+import bo.gob.presidencia.appeo.entities.UnidadOrganizacional;
+import bo.gob.presidencia.appeo.services.IUnidadOrganizacionalService;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class UnidadOrganizacionalServiceImpl implements IUnidadOrganizacionalService{
+    
+    @Autowired
+    private IUnidadOrganizacionalDao uoDao;
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<UnidadOrganizacional> findByAll() {
+        return (List<UnidadOrganizacional>) uoDao.findAll();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public UnidadOrganizacional findById(Long id) {
+        return uoDao.findById(id).orElse(null);
+    }
+
+    @Override
+    @Transactional
+    public UnidadOrganizacional save(UnidadOrganizacional uo) {
+        return uoDao.save(uo);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<UnidadOrganizacional> findByEstadoRegistro() {
+        return uoDao.findByEstadoRegistro(true);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<UnidadOrganizacional> findByDirecccionAdministrativa(Long idda) {
+        return uoDao.findByDirecccionAdministrativa(idda);
+    }
+
+    @Override
+    @Transactional
+    public Page<UnidadOrganizacional> findUnidadOrganizacional(Long idda, String descripcion, Pageable pageable) {
+        return uoDao.findUnidadOrganizacional(idda, descripcion, pageable);
+    }
+    
+}

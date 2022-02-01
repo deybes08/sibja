@@ -1,0 +1,187 @@
+<!-- begin panel -->
+<panel title="KARDEX PERMISOS">
+    <div class="panel-body">
+        <div class="input-group">
+            <div class="col-md-12 text-right">
+                <button href="javascript:void(0)" class="btn btn-md btn-primary"  [disabled]="estadoBoton == false" (click)="amKpermiso(undefined,am)"><i class="fa fa-plus"></i></button>
+            </div>
+        </div>
+        
+        <div class="col-md-4 text-left">Total {{total}}</div>
+        <div class="input-group">
+            <div class="col-md-2">
+                <div class="input-group">
+                    <select class="form-control" [(ngModel)]="valorListaEstado" (change)="getUsuarioPermisos('estado', valorListaEstado, 'select', 0, false)">
+                        <option [ngValue]="'Todos'">Todos</option>
+                        <option [ngValue]="'Solicitado'">Solicitado</option>
+                        <option [ngValue]="'Autorizado'">Autorizado</option>
+                        <option [ngValue]="'Aprobado'">Aprobado</option>
+                        <option [ngValue]="'No autorizado'">No autorizado</option>
+                        <option [ngValue]="'No aprobado'">No aprobado</option>
+                    </select>
+                </div> 
+            </div>
+
+            <div class="col-md-2">
+                <div class="input-group">
+                    Desde:<input type="date" class="form-control" [(ngModel)]="valorFechaInicio" (change)="getUsuarioPermisos('fechaInicio', valorFechaInicio, 'date1', 0, false)">
+                </div> 
+            </div>
+
+            <div class="col-md-2">
+                <div class="input-group">
+                    Hasta:<input type="date" class="form-control" [(ngModel)]="valorFechaTermino" (change)="getUsuarioPermisos('fechaTermino', valorFechaTermino, 'date2', 0, false)">
+                </div> 
+            </div>
+
+            <div class="col-md-2">
+                <div class="input-group">
+                    Desde:<input type="time" class="form-control" [(ngModel)]="valorHoraInicio" (change)="getUsuarioPermisos('horaInicio', valorHoraInicio, 'time1', 0, false)">
+                </div> 
+            </div>
+
+            <div class="col-md-2">
+                <div class="input-group">
+                    Hasta:<input type="time" class="form-control" [(ngModel)]="valorHoraTermino" (change)="getUsuarioPermisos('horaTermino', valorHoraTermino, 'time2', 0, false)">
+                </div> 
+            </div> 
+            
+            <span class="input-group-append">
+                <button class="btn btn-info" type="button" title="BUSCAR" (click)="getUsuarioPermisos('', undefined, 'busqueda', 0, true)"><i class="fa fa-search"></i></button>
+                <a href="javascript:void(0)" class="btn btn-md btn-info ml-3" (click)="vaciarCampos()" ><i class="fas fa-save"></i> Limpiar</a>
+            </span>
+        </div>  
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <table class="table table-hover table-stripet">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Concepto</th>
+                            <th>Fecha de inicio</th>
+                            <th>Fecha de termino</th>
+                            <th>Hora de inicio</th>
+                            <th>Hora de termino</th>
+                            <th>Motivo</th>
+                            <th>Estado<br>justificación</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let kpermiso of kpermisos; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{kpermiso.concepto}}</td>
+                            <td>{{kpermiso.fechaInicio}}</td>
+                            <td>{{kpermiso.fechaTermino}}</td>
+                            <td>{{kpermiso.horaInicio}}</td>
+                            <td>{{kpermiso.horaTermino}}</td>
+                            <td>{{kpermiso.motivo}}</td>
+                            <td>
+                                <label class="label label-warning" *ngIf="kpermiso.estadoJustificacion == 'Solicitado'" >{{kpermiso.estadoJustificacion}}</label>
+                                <label class="label label-success" *ngIf="kpermiso.estadoJustificacion == 'Autorizado' || kpermiso.estadoJustificacion == 'Aprobado'" >{{kpermiso.estadoJustificacion}}</label>
+                                <label class="label label-danger" *ngIf="kpermiso.estadoJustificacion == 'No autorizado' || kpermiso.estadoJustificacion == 'No aprobado'" >{{kpermiso.estadoJustificacion}}</label>
+                            </td>                          
+                            <td>
+                                <button *ngIf="kpermiso.estadoJustificacion == 'Solicitado'" href="javascript:void(0)" class="btn btn-sm btn-warning"  [disabled]="estadoBoton == false" (click)="amKpermiso(kpermiso,am)"><i class="fa fa-edit"></i></button>
+                                <a *ngIf="kpermiso.estadoJustificacion == 'Solicitado'" href="javascript:void(0)" class="btn btn-sm btn-danger" (click)="delete(kpermiso)"><i class="fa fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="paginador" *ngFor="let pagina of paginas;">
+                    <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'" (click)="getUsuarioPermisos('', undefined, 'paginador', pagina-1, true)">
+                      {{pagina}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div> 
+</panel>
+<!-- end panel -->   
+
+<!-- begin modal-->
+<ng-template #am let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">Solicitud de permiso</h4>
+    </div>
+    <div class="modal-body">
+        <form class="form-horizontal form-bordered" name="menu" #kpermisoForm="ngForm"> 
+            <div class="form-group row">
+                <label class="col-md-2 col-form-label p-l-5 p-r-5">Concepto</label>
+                <div class="col-md-3  p-l-5 p-r-5"> 
+                    <select class="form-control small p-l-5 p-r-5" name="concepto" [(ngModel)]="kpermiso.concepto" #concepto="ngModel"
+                    [ngClass]="{'is-invalid': concepto.invalid && concepto.touched || concepto.invalid && kpermisoForm.submitted,
+                    'is-valid': concepto.valid && concepto.touched || concepto.valid && kpermisoForm.submitted}" required (change)="seleccionarCampos()">
+                        <option [ngValue]="'Personal'">Personal</option>
+                        <option [ngValue]="'Sin goce de haberes'">Sin goce de haberes</option>
+                        <option [ngValue]="'Declaración en comisión'">Declaración en comisión</option>
+                    </select>
+                </div>
+                <div class="col-md-1  p-l-5 p-r-5">
+                    <i class="{{kpermiso.concepto}} fa-3x"></i>
+                </div>
+            </div>
+
+            <div class="form-group row" id="fechas">
+                <label class="col-md-2 col-form-label p-l-5 p-r-5">Fecha de inicio</label>
+                <div class="col-md-3  p-l-5 p-r-5"> 
+                    <input type="date" class="form-control" [(ngModel)]="valorFechaInicioModal" name="fechaInicio" placeholder="Ingrese fecha de inicio " 
+                    required #fechaInicio="ngModel" (change)="validarTiempoPermiso('fechaInicio')" 
+                    [ngClass]="{'is-invalid': fechaInicio.invalid && fechaInicio.touched || fechaInicio.invalid && kpermisoForm.submitted,
+                    'is-valid': fechaInicio.valid && fechaInicio.touched || fechaInicio.valid && kpermisoForm.submitted}"/>
+                </div> 
+
+                <label class="col-md-2 col-form-label p-l-5 p-r-5">Fecha de término</label>
+                <div class="col-md-3  p-l-5 p-r-5"> 
+                    <input type="date" class="form-control" [(ngModel)]="valorFechaTerminoModal" name="fechaTermino" placeholder="Ingrese fecha de término " 
+                    required #fechaTermino="ngModel" (change)="validarTiempoPermiso('fechaTermino')" 
+                    [ngClass]="{'is-invalid': fechaTermino.invalid && fechaTermino.touched || fechaTermino.invalid && kpermisoForm.submitted,
+                    'is-valid': fechaTermino.valid && fechaTermino.touched || fechaTermino.valid && kpermisoForm.submitted}"/>
+                </div> 
+            </div>
+
+            <div class="form-group row" id="horas">
+                <label class="col-md-2 col-form-label p-l-5 p-r-5">Hora de inicio</label>
+                <div class="col-md-3  p-l-5 p-r-5"> 
+                    <input type="time" class="form-control" [(ngModel)]="valorHoraInicioModal" name="horaInicio" placeholder="Ingrese fecha de inicio " 
+                    required #horaInicio="ngModel" (change)="validarTiempoPermiso('horaInicio')" 
+                    [ngClass]="{'is-invalid': horaInicio.invalid && horaInicio.touched || horaInicio.invalid && kpermisoForm.submitted,
+                    'is-valid': horaInicio.valid && horaInicio.touched || horaInicio.valid && kpermisoForm.submitted}"/>
+                </div> 
+
+                <label class="col-md-2 col-form-label p-l-5 p-r-5">Hora de término</label>
+                <div class="col-md-3  p-l-5 p-r-5"> 
+                    <input *ngIf="desplegarListaMinutos == false" type="time" class="form-control" [(ngModel)]="valorHoraTerminoModal" name="horaTermino" placeholder="Ingrese fecha de término " 
+                    required #horaTermino="ngModel" (change)="validarTiempoPermiso('horaTermino')" 
+                    [ngClass]="{'is-invalid': horaTermino.invalid && horaTermino.touched || horaTermino.invalid && kpermisoForm.submitted,
+                    'is-valid': horaTermino.valid && horaTermino.touched || horaTermino.valid && kpermisoForm.submitted}"/>
+
+                    <select *ngIf="desplegarListaMinutos == true" class="form-control" [(ngModel)]="valorHoraTerminoListaModal" name="horaTerminoLista" 
+                    required #horaTerminoLista="ngModel" (change)="validarTiempoPermiso('horaTerminoLista')" 
+                    [ngClass]="{'is-invalid': horaTerminoLista.invalid && horaTerminoLista.touched || horaTerminoLista.invalid && kpermisoForm.submitted,
+                    'is-valid': horaTerminoLista.valid && horaTerminoLista.touched || horaTerminoLista.valid && kpermisoForm.submitted}">
+                        <option *ngFor="let minutos of periodosPermiso" [ngValue]="minutos">{{minutos + " minutos"}}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-group row" id="motivo">
+                <label class="col-md-2 col-form-label p-l-5 p-r-5">Motivo</label>
+                <div class="col-md-8  p-l-5 p-r-5"> 
+                    <input type="text" class="form-control" [(ngModel)]="valorMotivoModal" name="motivo" placeholder="Ingrese Motivo " required #motivo="ngModel"
+                    (ngModelChange)="validarTiempoPermiso('motivo')" 
+                    [ngClass]="{'is-invalid': motivo.invalid && motivo.touched || motivo.invalid && kpermisoForm.submitted,
+                    'is-valid': motivo.valid && motivo.touched || motivo.valid && kpermisoForm.submitted}"/>
+                </div> 
+            </div>
+        </form>
+    </div>
+    
+    <div class="modal-footer">
+        <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="habilitarBotonGuardar == false"><i class="fas fa-save"></i> Guardar</button>
+        <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="habilitarBotonGuardar == false"><i class="fas fa-save"></i> Guardar cambios</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+    </div>
+  </ng-template>
+<!-- end modal-->

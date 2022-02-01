@@ -1,0 +1,99 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4 text-left">Total {{total}}</div>
+            <div class="col-md-4">
+                <div class="input-group">
+                    <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()"
+                    (keyup.enter)="getBuscarFuenteFinanciamiento('descripcion', buscar, 'busqueda', 0, true)">
+                    <span class="input-group-append">
+                        <button class="btn btn-info" type="button" title="BUSCAR" 
+                        (click)="getBuscarFuenteFinanciamiento('descripcion', buscar, 'busqueda', 0, true)"><i class="fa fa-search"></i></button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4 text-right">
+                <button [disabled]="estadoBoton == false" title="NUEVO REGISTRO" class="btn btn-md btn-primary" (click)="amFuenteFinanciamiento(undefined,am)"><i class="fa fa-plus"></i></button>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+          <div class="table-responsive">
+              <div class="alert alert-info" *ngIf="fuenteFinanciamientos?.length == 0">
+                  <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+              </div>
+              <table class="table table-hover table-stripet" *ngIf="fuenteFinanciamientos?.length>0">
+                  <thead>
+                      <tr>
+                          <th>Nro.</th>
+                          <th>Fuente Financiamiento</th>
+                          <th>Código</th>
+                          <th>Estado</th>
+                          <th>Opciones</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr *ngFor="let fuente of fuenteFinanciamientos; let i = index " >
+                          <td>{{i + 1}}</td>
+                          <td>
+                            <b class="text-info">{{fuente.fuenteFinanciamiento}}</b>
+                          </td>
+                          <td>{{fuente.codigo}}</td>
+                          <td>
+                            <label class="label label-default" *ngIf="fuente.estado=='BORRADOR'">BORRADOR</label>
+                            <label class="label label-success" *ngIf="fuente.estado=='VIGENTE'">VIGENTE</label>
+                            <label class="label label-warning" *ngIf="fuente.estado=='APROBADO'">APROBADO</label>
+                            <label class="label label-danger" *ngIf="fuente.estado=='ANULADO'">ANULADO</label>                               
+                        </td>
+                          <td>
+                            <a href="javascript:void(0)" class="btn btn-sm btn-warning" title="Modificar Registro" [hidden]="fuente.estado=='APROBADO' || fuente.estado=='VIGENTE' || fuente.estado=='ANULADO'" (click)="amFuenteFinanciamiento(fuente, am)"><i class="fa fa-edit"></i></a>
+                            <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="Anular Fuente Financiamiento" [hidden]="fuente.estado=='ANULADO'" (click)="anularFuenteFinanciamiento(fuente)"><i class="fa fa-trash"></i></a>
+                            <a href="javascript:void(0)" class="btn btn-sm btn-success" title="Aprobar" (click)="aprobarFuenteFinanciamiento(fuente)" [hidden]="fuente.estado !=='BORRADOR'"><i class="fa fa-check-circle"></i></a>
+                            <a href="javascript:void(0)" class="btn btn-sm btn-primary" title="Poner en Vigencia" (click)="ponerVigenteFuenteFinanciamiento(fuente)" [hidden]="fuente.estado !=='APROBADO'"><i class="fa fa-thumbs-up"></i></a>
+                          </td>
+                      </tr>
+                  </tbody>
+              </table>
+          </div>
+        </div>
+    </div>
+</panel>
+
+<ng-template #am let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+      <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <p class="text text-danger">(*) Campos Obligatorios</p>
+      </div>
+      <form #myForm="ngForm" class="form-horizontal form-bordered" name="fuenteFinanciamiento">        
+        <div class="form-group row">
+          <label for="fuenteFinanciamiento" class="col-md-4 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>&nbsp;Fuente Financiamiento</label>
+          <div class="col-md-8  p-l-5 p-r-5">
+            <input type="text" [(ngModel)]="fuenteFinanciamiento.fuenteFinanciamiento" name="fuenteFinanciamiento" class="form-control" placeholder="Fuente Financiamiento" #fuente="ngModel"
+            [ngClass]="{'is-invalid': fuente?.errors && (fuente?.touched || fuente?.dirty), 'is-valid':fuente?.valid}" 
+            (ngModelChange)="fuenteFinanciamiento.fuenteFinanciamiento = $event.toUpperCase()"  required>          
+            <div class="invalid-feedback">
+              <strong *ngIf="fuente?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+        </div> 
+        <div class="form-group row">
+          <label for="descripcion" class="col-md-4 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>&nbsp;Codigo</label>
+          <div class="col-md-8  p-l-5 p-r-5">
+            <input type="text" [(ngModel)]="fuenteFinanciamiento.codigo" name="codigo" class="form-control" placeholder="Codigo" #codigo="ngModel"
+            [ngClass]="{'is-invalid': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}" (ngModelChange)="fuenteFinanciamiento.codigo = $event.toUpperCase()"  required>          
+            <div class="invalid-feedback">
+              <strong *ngIf="codigo?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+        </div>        
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
+      <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
+      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+  </ng-template>

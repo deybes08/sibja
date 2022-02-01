@@ -1,0 +1,106 @@
+import { Component, OnInit } from '@angular/core';
+import { Usuario } from '../../../entities/usuario';
+import swal from 'sweetalert2';
+import {Router} from '@angular/router';
+import { LoginService } from './login.service';
+import {recurso} from '../../../config/constantes';
+import pageSettings from '../../../config/page-settings';
+import { Sistema } from '../../../entities/sistema';
+
+@Component({
+  selector: 'app-login',
+  templateUrl: './login.component.html',
+  styleUrls: ['./login.component.css']
+})
+export class LoginComponent implements OnInit {
+
+  usuario:Usuario
+
+  bg;
+  bgList;
+  app;
+  pageSettings = pageSettings;
+  recurso = recurso;
+  dsistema: Sistema;
+
+  constructor(private loginService: LoginService, private router: Router) { 
+    this.usuario=new Usuario();
+    this.pageSettings.pageEmpty = true;
+  }
+
+  ngOnDestroy() {
+    this.pageSettings.pageEmpty = false;
+  }
+
+  ngOnInit() {
+    this.bg = recurso+'img/login-bg/login-bg-17.jpg';
+    this.bgList = [
+      { 'bg': recurso+'img/login-bg/login-bg-17.jpg', active: true },
+      { 'bg': recurso+'img/login-bg/login-bg-16.jpg' },
+      { 'bg': recurso+'img/login-bg/login-bg-15.jpg' },
+      { 'bg': recurso+'img/login-bg/login-bg-14.jpg' },
+      { 'bg': recurso+'img/login-bg/login-bg-13.jpg' }
+    ];
+
+    if(this.loginService.isAuthenticated()){
+      swal.fire('Login', `Hola! ${this.loginService.usuario.usuario} ya estas autenticado!`, 'info');
+      this.router.navigate(['home']);
+    }
+    this.getSistema();
+
+    this.bucleChangeBg(this.bgList);
+  }
+
+  bucleChangeBg(listaBg){
+    let indiceFondos = 0;
+    var temporizador = setInterval(function(){
+      document.getElementById("fondo").style.backgroundImage = 'url(' + listaBg[indiceFondos].bg + ')';
+      indiceFondos = indiceFondos + 1;
+      if(indiceFondos == listaBg.length){
+        indiceFondos = 0;
+      }
+    }, 4000);
+  }
+
+  changeBg(list){
+    this.bg = list.bg;
+    list.active = true;
+
+    for (let bList of this.bgList) {
+			if (bList != list) {
+				bList.active = false;
+			}
+		}
+  }
+
+  getSistema() {
+    this.loginService.getSistema()
+      .subscribe((response) => {
+        this.dsistema = response.sistema;
+      })
+  }
+
+
+  login():void {
+    if(this.usuario.usuario == null || this.usuario.clave == null){
+      swal.fire('Error Login', 'Usuario y Contraseñas Vacias', 'error')
+      return;
+    }
+
+    this.loginService.login(this.usuario,this.dsistema)
+    .subscribe((response)=>{
+
+      this.loginService.guardarUsuario(response.access_token);
+      this.loginService.guardarToken(response.access_token);
+
+      let usuario = this.loginService.usuario;
+      window.location.href= "http://"+ this.dsistema.registeredRedirectUri+"/",true;
+
+      swal.fire('Ingreso!',`Hola! ${usuario.usuario}, has iniciado sesión con éxito! `, 'success');
+    },error =>{
+      if(error.status == 400){
+        swal.fire('Error Login', 'Usuario o Clave incorrectas!', 'error');
+      }
+    });
+  }
+}

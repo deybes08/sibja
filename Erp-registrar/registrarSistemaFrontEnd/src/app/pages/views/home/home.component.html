@@ -1,0 +1,29 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}">
+  <div class="panel-body">
+      <div class="row p-b-5">
+        <div class="col-md-12 text-center"><h2>Menu<br> "Ministerio de la Presidencia"</h2></div>
+      </div>
+
+      <div class="row p-b-5" >
+        <div class="col-xl-3 col-md-6" *ngFor="let sistema of dsistemas">
+            <!--<div class="widget widget-stats bg-gradient-primary">-->
+              <div class="widget widget-stats">
+                <!--<div class="stats-icon"><i class="fa {{sistema.icono}}"></i></div>-->
+                <div class="stats-info text-center">
+                    <h3>{{sistema.nombre}}</h3>
+                    <!-- <img class="iconos_fondo" src="../../../assets/img/logo/{{sistema.sigla}}.png"/> -->
+                    <i class="{{sistema.icono}} fa-6x"></i>
+                    <!--<p>{{sistema.descripcion}}</p>-->
+                </div>
+                <div class="stats-link">
+                   <a href="//{{sistema.registeredRedirectUri}}" target="_blank">Acceder <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+  </div> 
+          
+</panel>
+<!-- end panel --> 

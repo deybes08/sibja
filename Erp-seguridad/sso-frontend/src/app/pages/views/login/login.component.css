@@ -1,0 +1,13 @@
+.login-cover-bg{
+    background-color:rgba(0,0,0,0.3);
+}
+
+.logo_presidencia{
+    width:100%;
+    height:auto;
+}
+
+#btn-ingresar{
+    background-color:rgb(185, 16, 16);
+    border-color:transparent;
+}

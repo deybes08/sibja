@@ -1,0 +1,171 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4">
+                Total: {{dsistema.rols.length}}
+            </div>
+        </div>
+        
+        <div class="row p-b-5">
+            <div class="col-md-3">
+                <label for="sistema">Sistema</label>
+                <select  class="form-control small p-l-5 p-r-5" name="sistema" [(ngModel)]="dsistema" (ngModelChange)="(getAllMenuSistema(dsistema))">
+                    <option *ngFor="let sistema of dsistemas" [ngValue]="sistema">{{sistema.nombre}}</option>
+                </select>  
+            </div>
+            <div class="col-md-4 text-left"></div>
+            <div class="col-md-4 text-right">
+                <button class="btn btn-md btn-primary" [disabled]="dsistema.idsistema==null" (click)="amRol(undefined,am)"><i class="fa fa-plus"></i></button>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <table class="table table-hover table-stripet">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Rol</th>
+                            <th>Descripcion</th>
+                            <th>Estado</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let rol of dsistema.rols; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{rol.rol}}</td>
+                            <td>{{rol.descripcion}}</td>
+                            <td>
+                                <label class="label label-danger" *ngIf="!rol.estado" >INACTIVO</label>
+                                <label class="label label-success" *ngIf="rol.estado" >ACTIVO</label>
+                            </td>                        
+                            <td>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" title="Editar Registro" (click)="amRol(rol,am)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-inverse" title="Asignación de Sub-Menus" [hidden]="rol.estado==false" (click)="amRolSubmenu(rol,rolmenu, dsistema)"><i class="fa fa-user"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="Dar de Baja" [hidden]="rol.estado==false"  (click)="delete(rol)"><i class="fa fa-trash"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-success" title="Dar de Alta" [hidden]="rol.estado==true" (click)="habilitar(rol)"><i class="fa fa-check"></i></a>
+                            </td>
+                        </tr>    
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div> 
+</panel>
+<!-- end panel -->       
+<!-- begin modal -->
+<ng-template #am let-c="close" let-d="dismiss">
+      <div class="modal-header">
+        <h4 class="modal-title">{{ titulo }}</h4>
+      </div>
+      
+      <div class="modal-body">
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+        <form #myForm="ngForm">
+            <div class="form-group col-md-12">
+                <b class="text-danger">*</b><label for="user">Nombre Rol</label>
+                <input type="text" [(ngModel)]="nombreRol" name="nombreRol" class="form-control" placeholder="Rol" minlength="3" (ngModelChange)="contruirRol(nombreRol); nombreRol = $event.toUpperCase()" #nombreR="ngModel"
+                [ngClass]="{'is-invalid': nombreR?.errors && (nombreR?.touched || nombreR?.dirty), 'is-valid':nombreR?.valid}"  required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="nombreR?.errors?.required">Campo requerido</strong>
+                    <strong *ngIf="nombreR?.errors?.minlength">
+                    Se requiere {{nombreR?.errors?.minlength.requiredLength}} caracteres.
+                    </strong>
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <label for="rol">Rol</label>
+                <input type="text" [(ngModel)]="drol.rol" name="rol" class="form-control" minlength="3" readonly>
+            </div>
+            <div class="form-group col-md-12">
+                <b class="text-danger">*</b><label for="user">Descripción</label>
+                <input type="text" [(ngModel)]="drol.descripcion" name="descripcion" class="form-control" placeholder="Ingrese Descripción" minlength="3" #descripcion="ngModel"
+                [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}"  required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+                    <strong *ngIf="descripcion?.errors?.minlength">
+                    Se requiere {{descripcion?.errors?.minlength.requiredLength}} caracteres.
+                    </strong>
+                </div>
+            </div>
+        </form>  
+      </div> 
+      <div class="modal-footer">
+        <button class="btn btn-success" [disabled]="myForm.invalid" (click)="create()" [hidden]="!nuevo"><i class="fas fa-check"></i> Guardar</button>
+        <button class="btn btn-warning" [disabled]="myForm.invalid" (click)="update()" [hidden]="nuevo"><i class="fas fa-save"></i> Guardar Cambios</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+      </div>
+</ng-template>
+  <!-- end modal -->
+
+<!-- begin modal -->
+<ng-template #rolmenu let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+      <div class="row col-md-6 p-l-5 p-r-5">
+        <label>Menu</label>
+        <select class="form-control small p-l-5 p-r-5" name="menu" [(ngModel)]="dmenu" (ngModelChange)="(cargarSubMenus())">
+          <option *ngFor="let menu of dmenus" [ngValue]="menu">{{menu.title}}</option>
+        </select>
+      </div>
+      <div class="form-group row">
+        <div class="col-md-6 table-responsive p-5">
+            <table  class="table  table-bordered table-hover table-condensed">                        
+                <thead>
+                    <tr class="success">
+                        <th class="text-center" colspan="2">
+                          <h4 class="m-0"><b class="p-0">Disponibles</b></h4>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr  *ngFor="let submenu of dsubmenusNoAsignado">
+                        <td class="text-center p-5">
+                            <p class="m-0"><b>{{submenu.title}}</b></p>
+                        </td>
+                        <td class="text-center p-5">
+                          <a class="btn btn-success btn-icon btn-circle btn-sm" (click)="asignarRolSubMenu(submenu)">
+                            <i class="fa fa-check"></i>
+                          </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>   
+        </div>
+  
+        <div class="col-md-6 table-responsive p-5">
+            <table  class="table  table-bordered table-hover table-condensed">
+                <thead>
+                    <tr class="info">
+                        <th class="text-center" colspan="2">
+                          <h4 class="m-0"><b class="p-0">Asignados</b></h4>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let submenu of dsubmenusAsignado"> 
+                        <td class="text-center p-5 form-group-lg">
+                          <p class="m-0"><b>{{submenu.title}}</b></p>
+                        </td>
+                        <td class="text-center p-5">
+                          <a class="btn btn-danger btn-icon btn-circle btn-sm" (click)="eliminarRolSubMenu(submenu)">
+                            <i class="fa fa-trash"></i>
+                          </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>   
+        </div>
+      </div> 
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+</ng-template>
+<!-- end modal -->

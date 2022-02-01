@@ -1,0 +1,94 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4">
+                Total: {{total}}
+            </div>
+        </div>
+
+        <div class="row p-b-5">
+            <div class="col-md-4">
+                <label>Sistema</label>
+                <select class="form-control small p-l-5 p-r-5" name="sistema" [(ngModel)]="sistema" (ngModelChange)="(getAllMenuSistema(sistema))">
+                    <option *ngFor="let sistema of sistemas" [ngValue]="sistema">{{sistema.nombre}}</option>
+                </select>  
+            </div>
+            <div class="col-md-4">
+                <label>Menu</label>
+                <select class="form-control small p-l-5 p-r-5" name="menu" [(ngModel)]="dmenu">
+                    <option *ngFor="let menu of dmenus" [ngValue]="menu">{{menu.title}}</option>
+                </select>  
+            </div>
+            <div class="col-md-4 text-right">
+                <a href="javascript:void(0)" class="btn btn-md btn-primary mt-4" (click)="amSubmenu(undefined,am)"><i class="fa fa-plus"></i></a>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <table class="table table-hover table-stripet">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Submenu</th>
+                            <th>Url</th>
+                            <th>Estado</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let submenu of dmenu.submenu; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{submenu.title}}</td>
+                            <td>{{submenu.url}}</td>   
+                            <td>
+                                <label class="label label-danger" *ngIf="!submenu.estado" >INACTIVO</label>
+                                <label class="label label-success" *ngIf="submenu.estado" >ACTIVO</label>
+                            </td>                        
+                            <td>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="submenu.estado==false" (click)="amSubmenu(submenu,am)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="submenu.estado==false" (click)="deshabilitar(submenu)"><i class="fa fa-trash"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="submenu.estado==true" (click)="habilitar(submenu)"><i class="fa fa-check"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div> 
+</panel>
+<!-- end panel -->       
+<!-- begin modal -->
+<ng-template #am let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulo }}</h4>
+      </div>
+      <div class="modal-body">
+        <form #myForm="ngForm">
+            <div class="form-group col-md-12">
+                <b class="text-danger">*</b><label for="title">Sub-Menu</label>
+                <input type="text" [(ngModel)]="dsubmenu.title" name="title" class="form-control"  placeholder="Sub-Menu"  #title="ngModel"
+                [ngClass]="{'is-invalid': title?.errors && (title?.touched || title?.dirty), 'is-valid':title?.valid}" required>
+                <div class="invalid-feedback">
+                  <strong *ngIf="title?.errors?.required">Campo requerido</strong>
+                </div>
+            </div>
+            
+            <div class="form-group col-md-12">
+                <b class="text-danger">*</b><label for="url">Url</label>
+                <input type="text" [(ngModel)]="dsubmenu.url" name="url" class="form-control"  placeholder="Url"  #url="ngModel"
+                [ngClass]="{'is-invalid': url?.errors && (url?.touched || url?.dirty), 'is-valid':url?.valid}" required>
+                <div class="invalid-feedback">
+                  <strong *ngIf="url?.errors?.required">Campo requerido</strong>
+                </div>
+            </div> 
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid" ><i class="fas fa-check"></i> Aceptar</button>
+        <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i> Editar</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+      </div>
+  </ng-template>
+  <!-- end modal -->

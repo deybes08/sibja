@@ -1,0 +1,135 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4 text-left">Total {{total}}</div>
+            <div class="col-md-4">
+                <div class="input-group">
+                    <input type="text" class="form-control">
+                    <span class="input-group-append">
+                        <button class="btn btn-info" type="button"><i class="fa fa-search"></i></button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4 text-right">
+                <button class="btn btn-md btn-primary" [disabled]="estadoBoton == false" (click)="amSistema(undefined,am)"><i class="fa fa-plus"></i></button>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <table class="table table-hover table-stripet">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Sistema</th>
+                            <th>Descripcion</th>
+                            <th>Sigla</th>
+                            <th>Icono</th>
+                            <th>Url</th>
+                            <th>Estado</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let sistema of dsistemas; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{sistema.nombre}}</td>
+                            <td>{{sistema.descripcion}}</td>
+                            <td>{{sistema.sigla}}</td>
+                            <td><i class="{{sistema.icono}} fa-2x"></i></td>
+                            <td>{{sistema.registeredRedirectUri}}</td>
+                            <td>
+                                <label class="label label-danger" *ngIf="!sistema.activo" >INACTIVO</label>
+                                <label class="label label-success" *ngIf="sistema.activo" >ACTIVO</label>
+                            </td>
+                            <td>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning sm" (click)="amSistema(sistema,am)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger sm" [hidden]="sistema.activo==false" (click)="deshabilitar(sistema)"><i class="fa fa-trash"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="sistema.activo==true" (click)="habilitar(sistema)"><i class="fa fa-check"></i></a>
+                            </td>
+                        </tr>
+    
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div> 
+</panel>
+<!-- end panel -->       
+<!-- begin modal -->
+<ng-template #am let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulo }}</h4>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+        <form #myForm="ngForm"> 
+
+        <div class="form-group row">
+            <div class="form-group col-md-4">
+                <b class="text-danger">*</b><label for="permiso">Sistema</label>
+                <input type="text" [(ngModel)]="dsistema.nombre" name="nombre" class="form-control" placeholder="Ingrese Nombre" minlength="3" (blur)="sacarSigla(dsistema.nombre)" (ngModelChange)="dsistema.nombre = $event.toUpperCase()" #nombre="ngModel"
+                [ngClass]="{'is-invalid': nombre?.errors && (nombre?.touched || nombre?.dirty), 'is-valid':nombre?.valid}"  required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
+                    <strong *ngIf="nombre?.errors?.minlength">
+                    Se requiere {{nombre?.errors?.minlength.requiredLength}} caracteres.
+                    </strong>
+                </div>
+            </div>
+
+            <div class="form-group col-md-4">
+                <b class="text-danger">*</b><label for="permiso">Descripción</label>
+                <input type="text" [(ngModel)]="dsistema.descripcion" name="descripcion" class="form-control" placeholder="Ingrese Descripción" minlength="3" #descripcion="ngModel"
+                [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}"  required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+                    <strong *ngIf="descripcion?.errors?.minlength">
+                    Se requiere {{descripcion?.errors?.minlength.requiredLength}} caracteres.
+                    </strong>
+                </div>
+            </div> 
+
+            <div class="form-group col-md-4">
+                <label for="sigla">Sigla</label>
+                <input type="text" [(ngModel)]="dsistema.sigla" name="sigla" class="form-control" readonly>
+            </div>         
+        </div>  
+
+        <div class="form-group row">
+            <div class="form-group col-md-4">
+                <b class="text-danger">*</b><label for="permiso">Url Sistema</label>
+                <input type="text" [(ngModel)]="dsistema.registeredRedirectUri" name="registeredRedirectUri" class="form-control" placeholder="Ingrese Url" minlength="3" #url="ngModel"
+                [ngClass]="{'is-invalid': url?.errors && (url?.touched || url?.dirty), 'is-valid':url?.valid}"  required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="url?.errors?.required">Campo requerido</strong>
+                    <strong *ngIf="url?.errors?.minlength">
+                    Se requiere {{url?.errors?.minlength.requiredLength}} caracteres.
+                    </strong>
+                </div>
+            </div>
+
+            <div class="form-group col-md-4">
+                <label>Icono</label>
+                <select class="form-control small p-l-5 p-r-5" name="icon" [(ngModel)]="dsistema.icono" #icono="ngModel"
+                [ngClass]="{'is-invalid': icono?.errors && (icono?.touched || icono?.dirty), 'is-valid':icono?.valid}" required>
+                    <option *ngFor="let _itemp of iconomenu" [value]="_itemp.id">{{_itemp.label}}</option>
+                </select>
+            </div>
+
+            <div class="form-group col-md-4">
+                <i class="{{dsistema.icono}} fa-3x mt-4"></i>
+            </div>
+        </div>
+      </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-success" (click)="create()" [disabled]="myForm.invalid" [hidden]="!nuevo"><i class="fas fa-check"></i> Guardar</button>
+        <button class="btn btn-warning" (click)="update()" [disabled]="myForm.invalid" [hidden]="nuevo"><i class="fas fa-save"></i> Guardar Cambios</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+      </div>
+  </ng-template>
+  <!-- end modal -->

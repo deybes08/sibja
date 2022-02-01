@@ -1,0 +1,94 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4 text-left">
+                Total {{total}}
+            </div>
+
+            <div class="col-md-4">
+                <div class="input-group">
+                    <input type="text" class="form-control" [(ngModel)]="buscar" (keyup.enter)="getBuscarProceso('proceso', buscar, 'busqueda', 0, true)">
+                    <span class="input-group-append">
+                        <button class="btn btn-info" (click)="getBuscarProceso('proceso', buscar, 'busqueda', 0, true)" type="button"><i class="fa fa-search"></i></button>
+                    </span> 
+                </div>
+            </div>
+
+            <div class="col-md-4 text-right">
+                <a href="javascript:void(0)" class="btn btn-md btn-primary" (click)="amProceso(undefined,am)"><i class="fa fa-plus"></i></a>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="procesos?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet" *ngIf="procesos?.length>0">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Proceso</th>
+                            <th>Estado</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let proceso of procesos; let i = index " >
+                            <td>{{i + 1}}</td>
+                            <td>{{proceso.proceso}}</td>
+                            <td>
+                                <label class="label label-default" *ngIf="proceso.estado=='BORRADOR'" >BORRADOR</label>
+                                <label class="label label-success" *ngIf="proceso.estado=='VIGENTE'" >VIGENTE</label>
+                                <label class="label label-warning" *ngIf="proceso.estado=='APROBADO'" >APROBADO</label>
+                                <label class="label label-danger" *ngIf="proceso.estado=='ANULADO'" >ANULADO</label>
+                            </td>
+                            <td>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="proceso.estado!='BORRADOR'" title="EDITAR REGISTRO" (click)="amProceso(proceso,am)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-info" [hidden]="proceso.estado!='BORRADOR'" title="APROBAR" (click)="aprobarProceso(proceso)"><i class="fa fa-thumbs-up"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="proceso.estado!='APROBADO'" title="PONER EN VIGENCIA" (click)="ponerVigenteProceso(proceso)"><i class="fa fa-check"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-inverse" [hidden]="proceso.estado!='VIGENTE'" title="ANULAR PROCESO" (click)="anularProceso(proceso)"><i class="fa fa-thumbs-down"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="proceso.estado!='BORRADOR'" title="ELIMINAR" (click)="borrarProceso(proceso)"><i class="fa fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="paginador" *ngFor="let pagina of paginas;">
+                <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
+                  (click)="getBuscarProceso('', undefined, 'paginador', pagina-1, true)">
+                  {{pagina}}
+                </div>
+            </div>
+        </div>
+    </div>
+</panel>
+
+<ng-template #am let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+        <form #myForm="ngForm">
+            <div class="form-group row">
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b><label for="descripcion">Proceso</label>
+                    <input type="text" [(ngModel)]="proceso.proceso" name="descripcion"
+                        class="form-control" placeholder="Ingrese la descripcion del Proceso" #proces="ngModel"
+                        [ngClass]="{'is-invalid': proces?.errors && (proces?.touched || proces?.dirty), 'is-valid':proces?.valid}"
+                        (ngModelChange)="proceso.proceso = $event.toUpperCase()" required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="proces?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i
+                class="fas fa-check"></i> Guardar</button>
+        <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i
+                class="fas fa-save"></i> Guardar Cambios</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+    </div>
+</ng-template>

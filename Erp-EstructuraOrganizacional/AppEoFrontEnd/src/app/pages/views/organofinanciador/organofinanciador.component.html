@@ -1,0 +1,98 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-3 text-left">Total {{total}}</div>
+            <div class="col-md-6"></div>
+            <div class="col-md-3 text-right">
+                <button href="javascript:void(0)" [hidden]="!fuenteF" [disabled]="estadoBoton == false" class="btn btn-md btn-primary"
+                    (click)="amOrganoFinanciador(undefined,fuenteF,am)"><i class="fa fa-plus"></i></button>
+            </div>
+        </div>
+        <div class="row p-b-5">
+            <div class="col-md-4">
+                <label>Fuente Financiamiento</label>
+                <select class="form-control small p-l-5 p-r-5" name="fuenteFinanciamiento" [(ngModel)]="fuenteF" (ngModelChange)="(getBuscarOrganoFinanciador('idFuenteFinanciamiento', fuenteF.idFuenteFinanciamiento, 'busqueda', 0, true))">
+                    <option *ngFor="let fuenteFinanciamiento of fuenteFinanciamientos" [ngValue]="fuenteFinanciamiento">{{fuenteFinanciamiento.fuenteFinanciamiento}}</option>
+                </select>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="organoFinanciadores?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet" *ngIf="organoFinanciadores?.length>0">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Codigo</th>
+                            <th>Descripcion</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let organoFinanciador of organoFinanciadores; let i = index " >
+                            <td>{{i + 1}}</td>
+                            <td>{{organoFinanciador.codigo}}</td>
+                            <td>{{organoFinanciador.descripcion}}</td>
+                            <td>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" title="EDITAR ORGANO FINANCIADOR" (click)="amOrganoFinanciador(organoFinanciador,fuenteFinanciador, am)"><i class="fa fa-edit"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        <div class="paginador" *ngFor="let pagina of paginas;">
+            <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
+                (click)="getBuscarCargo('idFuenteFinanciamiento', fuenteFinanciamiento.idFuenteFinanciamiento, 'paginador', pagina-1, true)">
+                {{pagina}}
+            </div>
+        </div>
+    </div>
+</panel>
+
+<ng-template #am let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+        <form class="form-horizontal form-bordered" name="cargo" #myForm="ngForm">
+            <div class="form-group row">
+                <label class="col-md-3 col-form-label p-l-5 p-r-5"><b class="text-danger text-right">*</b>&nbsp;Codigo:</label>
+                <div class="col-md-8  p-l-5 p-r-5">
+                    <input type="text" maxlength="10" class="form-control" [(ngModel)]="organoFinanciador.codigo"
+                        name="codigo" placeholder="Ingrese el Codigo" #codigo="ngModel"
+                        [ngClass]="{'is-invalid': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}" required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="codigo?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group row">
+                <label class="col-md-3 col-form-label p-l-5 p-r-5"><b
+                        class="text-danger text-right">*</b>&nbsp;Descripcion :</label>
+                <div class="col-md-8  p-l-5 p-r-5">
+                    <input type="text" class="form-control" [(ngModel)]="organoFinanciador.descripcion"
+                        (ngModelChange)="organoFinanciador.descripcion = $event.toUpperCase()" name="descripcion"
+                        placeholder="Ingrese descripcion " required #descripcion="ngModel"
+                        [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}"
+                        required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
+        <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i> Guardar Cambios</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+    </div>
+</ng-template>

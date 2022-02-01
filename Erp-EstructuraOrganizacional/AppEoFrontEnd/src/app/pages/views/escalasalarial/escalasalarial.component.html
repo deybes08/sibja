@@ -1,0 +1,134 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4">
+                Total: {{total}}
+            </div>
+        </div>
+        <div class="row p-b-5">
+            <div class="col-md-4"></div>
+            <div class="col-md-4"></div>
+            <div class="col-md-4 text-right">
+                <button href="javascript:void(0)" [disabled]="!estadoBoton" [hidden]="!gestion" class="btn btn-md btn-primary"
+                    (click)="amEscalaSalarial(undefined,amescalaSalarial,gestion)"><i class="fa fa-plus"></i></button>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-2">
+                <label>GESTION:</label>
+                <select class="form-control" name="da" [(ngModel)]="gestion" (ngModelChange)="(getBuscarEscalaSalarial('idGestion', gestion.idGestion, 'buscar',0,true))">
+                    <option *ngFor="let gestion of gestiones" [ngValue]="gestion">{{gestion.gestion}}</option>
+                </select>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="escalasSalariales?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet" *ngIf="escalasSalariales?.length>0">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Denominacion</th>
+                            <th>Organo Financiador</th>
+                            <th>Fecha Inicio</th>
+                            <th>Fecha Fin</th>
+                            <th>Estado</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let escalaSalarial of escalasSalariales; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{escalaSalarial.denominacion}}</td>
+                            <td>{{escalaSalarial.organoFinanciador.descripcion}}</td>
+                            <td>{{escalaSalarial.fechaInicio}}</td>
+                            <td>{{escalaSalarial.fechaFin}}</td>
+                            <td>
+                                <label class="label label-default" *ngIf="escalaSalarial.estado=='BORRADOR'">BORRADOR</label>
+                                <label class="label label-warning" *ngIf="escalaSalarial.estado=='APROBADO'">APROBADO</label>
+                                <label class="label label-success" *ngIf="escalaSalarial.estado=='VIGENTE'">VIGENTE</label>
+                                <label class="label label-danger" *ngIf="escalaSalarial.estado=='ANULADO'">ANULADO</label>
+                            </td>
+                            <td>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="escalaSalarial.estado!='BORRADOR'" title="APROBAR" (click)="aprobarEscalaSalarial(escalaSalarial)"><i class="fa fa-handshake"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="escalaSalarial.estado!='APROBADO'" title="PONER EN VIGENCIA" (click)="ponerVigenteEscalaSalarial(escalaSalarial)"><i class="fa fa-check"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="escalaSalarial.estado!='BORRADOR' && escalaSalarial.estado!='VIGENTE' && escalaSalarial.estado!='APROBADO'" title="ANULAR" (click)="anularEscalaSalarial(escalaSalarial)"><i class="fa fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="paginador" *ngFor="let pagina of paginas;">
+                    <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
+                        (click)="getBuscarEscalaSalarial('', undefined, 'paginador', pagina-1, true)">
+                        {{pagina}}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</panel>
+<!-- end panel -->
+<!-- begin modal -->
+<ng-template #amescalaSalarial let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+        <form class="<form-bordered" name="escalaSalarial" #escalaSalarialForm="ngForm">
+            <div class="form-group">
+                <div>
+                    <b class="text-danger">*</b><label for="fechaInicio">Fecha Inicio</label>
+                </div>
+                <input [matDatepicker]="miDatepicker" class="form-control" [(ngModel)]="escalaSalarial.fechaInicio" name="fechaInicio" style="display: inline; width:auto" #fechaInicio="ngModel"
+                [ngClass]="{'is-invalid': fechaInicio?.errors && (fechaInicio?.touched || fechaInicio?.dirty), 'is-valid':fechaInicio?.valid}" readonly required>
+                <mat-datepicker-toggle [for]="miDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
+                <mat-datepicker #miDatepicker></mat-datepicker>
+                <div class="invalid-feedback">
+                    <strong *ngIf="fechaInicio?.errors?.required">Campo requerido</strong>
+                </div>
+            </div>
+            <div class="row">
+                <label class="col-form-label" for="denominacion"><b class="text-danger">*</b>Denominación:</label>
+                <input type="text" [(ngModel)]="escalaSalarial.denominacion" name="denominacion" class="form-control" placeholder="Denominacion" #denominacion="ngModel"
+                [ngClass]="{'is-invalid': denominacion?.errors && (denominacion?.touched || denominacion?.dirty), 'is-valid':denominacion?.valid}" (ngModelChange)="escalaSalarial.denominacion = $event.toUpperCase()"required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="denominacion?.errors?.required">Campo requerido</strong>
+                </div> 
+            </div>
+            <div class="row">
+                <label class="col-form-label" for="fuenteFinanciamiento"><b class="text-danger">*</b>Fuente Financiamiento:</label>
+                <select class="form-control" name="fuenteFinanciamiento" [(ngModel)]="fuenteFinanciamiento" #fuente="ngModel" (ngModelChange)="(getOrganoFinanciador(fuenteFinanciamiento))"
+                    [ngClass]="{'is-invalid': fuente?.errors && (fuente?.touched || fuente?.dirty), 'is-valid':fuente?.valid}" required>
+                    <option *ngFor="let fuenteFinanciamiento of fuenteFinanciamientos" [ngValue]="fuenteFinanciamiento">{{fuenteFinanciamiento.fuenteFinanciamiento}}</option>
+                </select>
+                <div class="invalid-feedback">
+                    <strong *ngIf="fuente?.errors?.required">Campo requerido</strong>
+                </div>
+            </div> 
+            <div class="row">
+                <label class="col-form-label" for="organoFinanciador"><b class="text-danger">*</b>Organo Financiador:</label>
+                <select class="form-control" name="organoFinanciador" [(ngModel)]="escalaSalarial.organoFinanciador" #organoF="ngModel"
+                    [ngClass]="{'is-invalid': organoF?.errors && (organoF?.touched || organoF?.dirty), 'is-valid':organoF?.valid}" required>
+                    <option *ngFor="let organoFinanciador of organoFinanciadores" [ngValue]="organoFinanciador">{{organoFinanciador.descripcion}}</option>
+                </select>
+                <div class="invalid-feedback">
+                    <strong *ngIf="fuente?.errors?.required">Campo requerido</strong>
+                </div>
+            </div>  
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-success" (click)="create(entidad)" [class.disabled]="isClickedOnce" [hidden]="!nuevo" [disabled]="escalaSalarialForm.invalid"><i class="fas fa-check"></i>Guardar</button>
+        <button class="btn btn-warning" (click)="update(daForm)" [hidden]="nuevo" [disabled]="escalaSalarialForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+</ng-template>
+<!-- end modal -->

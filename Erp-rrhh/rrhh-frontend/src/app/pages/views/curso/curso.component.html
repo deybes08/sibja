@@ -1,0 +1,200 @@
+<panel title="{{tituloPanel}}" >
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-4 text-left">
+                <b>
+                    <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                    <label>
+                        {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
+                    </label>
+                </b>
+            </div>
+            <div class="col-md-4 text-left">
+                <b>
+                    <label class="text-info mr-2">NRO. DOCUMENTO:</label>
+                    <label>
+                        {{empleado.nroDocumento}}
+                    </label>
+                </b>
+            </div>
+            <div class="col-md-4 text-left">
+                <b>
+                    <label class="text-info mr-2">FECHA NACIMEINTO:</label>
+                    <label>
+                        {{empleado.fechaNacimiento}}
+                    </label>
+                </b>
+            </div>
+        </div>
+        <div class="row mb-4">
+            <div class="col-md-4 text-left">
+                <b>
+                    <label class="text-info mr-2">TIPO SANGRE:</label>
+                    <label>
+                        {{empleado.tipoSangre}}
+                    </label>
+                </b>
+            </div>
+            <div class="col-md-4 text-left">
+                <b>
+                    <label class="text-info mr-2">CORREO:</label>
+                    <label>
+                        {{empleado.correoElectronico}}
+                    </label>
+                </b>
+            </div>
+            <div class="col-md-4 text-left">
+                <b>
+                    <label class="text-info mr-2">CELULAR:</label>
+                    <label>
+                        {{empleado.celular}}
+                    </label>
+                </b>
+            </div>
+        </div>
+        <div class="row p-b-5">
+            <div class="col-md-4 text-left">Total {{total}}</div>
+            <div class="col-md-4">
+                <div class="input-group">
+                    <input type="text" class="form-control" name="buscar" (keyup.enter)="getBuscarCurso('tematica',buscar,'busqueda', 0, true)" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
+                    <span class="input-group-append">
+                        <button class="btn btn-info" type="button" title="BUSCAR" (click)="getBuscarCurso('tematica',buscar,'busqueda', 0, true)"><i class="fa fa-search"></i></button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4 text-right">
+                <a class="btn btn-dark text-white mr-1" title="TITULO" [routerLink]="[rutaTitulo, empleado.idpersona]"><i class="fas fa-address-book"></i></a>
+                <a class="btn btn-dark text-white mr-1" title="CAS" [routerLink]="[rutaCas, empleado.idpersona]"><i class="fas fa-address-card"></i></a>
+                <a class="btn btn-dark text-white mr-1" title="DOCUMENTOS" [routerLink]="[rutaDocumento, empleado.idpersona]"><i class="fas fa-folder"></i></a>
+                <a title="VOLVER A FILE PERSONAL" class="btn btn-md btn-black" [routerLink]="[ruta]"><i class="fa fa-arrow-left"></i></a>
+                <a title="NUEVO REGISTRO TITULO" class="btn btn-md btn-primary" (click)="amCurso(undefined,am)"><i class="fa fa-plus"></i></a>
+            </div>
+        </div>
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="cursos?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet" *ngIf="cursos?.length>0">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Tematica</th>
+                            <th>Tipo Curso</th>
+                            <th>Tipo Participación</th>
+                            <th>Institución</th>
+                            <th>Estado</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let curso of cursos; let i = index " >
+                            <td>{{i + 1}}</td>
+                            <td>{{curso.tematica}}</td>
+                            <td>{{curso.tipoCurso}}</td>
+                            <td>{{curso.tipoParticipacion}}</td>
+                            <td>{{curso.institucion.institucion}}</td>
+                            <td>
+                                <label class="label label-default" *ngIf="curso.estado=='ENTREGADO'" >ENTREGADO</label>
+                                <label class="label label-success" *ngIf="curso.estado=='VERIFICADO'" >VERIFICADO</label>
+                                <label class="label label-danger" *ngIf="curso.estado=='ANULADO'" >ANULADO</label>
+                            </td>
+                            <td>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="curso.estado!='ENTREGADO'" title="EDITAR CURSO" (click)="amCurso(curso,am)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="curso.estado!='ENTREGADO'" title="VERIFICAR CURSO" (click)="verificarCurso(curso)"><i class="fa fa-check"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="curso.estado=='ANULADO' || curso.estado=='VERIFICADO'" title="ANULAR REGISTRO" (click)="anularCurso(curso)"><i class="fa fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="paginador" *ngFor="let pagina of paginas;">
+                <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
+                  (click)="getBuscarEmpleado('', undefined, 'paginador', pagina-1, true)">
+                  {{pagina}}
+                </div>
+            </div>
+        </div>
+    </div>
+</panel>
+
+<ng-template #am let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+      <h4 class="modal-title">{{ titulomodal }}</h4>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <p class="text text-danger">(*) Campo Obligatorio</p>
+      </div>
+      <form #myForm="ngForm">
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <div>
+                    <b class="text-danger">*</b><label for="fecharealizada">Fecha Realizada</label>
+                </div>
+                <input [matDatepicker]="miDatepicker" class="form-control" [(ngModel)]="curso.fecharealizada" name="fecharealizada" style="display: inline; width:auto" #fecharealizada="ngModel"
+                [ngClass]="{'is-invalid': fecharealizada?.errors && (fecharealizada?.touched || fecharealizada?.dirty), 'is-valid':fecharealizada?.valid}" readonly required>
+                <mat-datepicker-toggle [for]="miDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
+                <mat-datepicker #miDatepicker></mat-datepicker>
+                <div class="invalid-feedback">
+                    <strong *ngIf="fecharealiada?.errors?.required">Campo requerido</strong>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-md-6">
+              <b class="text-danger">*</b><label for="tematica">Tematica</label>
+              <input type="text" [(ngModel)]="curso.tematica" name="tematica" class="form-control" placeholder="Tematica" minlength="4" #tematica="ngModel"
+              [ngClass]="{'is-invalid': tematica?.errors && (tematica?.touched || tematica?.dirty), 'is-valid':tematica?.valid}" (ngModelChange)="curso.tematica = $event.toUpperCase()" required>
+              <div class="invalid-feedback">
+                <strong *ngIf="tematica?.errors?.required">Campo requerido</strong>
+                <strong *ngIf="tematica?.errors?.minlength">
+                  Se requiere {{tematica?.errors?.minlength.requiredLength}} caracteres.
+                </strong>
+              </div>
+            </div>
+            <div class="form-group col-md-6">
+                <b class="text-danger">*</b><label for="tipocurso">Tipo Curso</label>
+                <select name="tipocurso" class="form-control" [(ngModel)]="curso.tipoCurso" #tipocurso="ngModel"
+                [ngClass]="{'is-invalid': tipocurso?.errors && (tipocurso?.touched || tipocurso?.dirty), 'is-valid':tipocurso?.valid}" required>
+                    <option value="CAPACITACION">CAPACITACION</option>
+                    <option value="CURSO">CURSO</option>
+                    <option value="TALLERES">TALLERES</option>
+                </select>
+                <div class="invalid-feedback">
+                    <strong *ngIf="tipocurso?.errors?.required">Campo requerido</strong>
+                </div>
+            </div>
+        </div>
+        <div class="form-row">
+            <div class="form-group col-md-6">
+                <b class="text-danger">*</b><label for="tipoparticipacion">Tipo Participación</label>
+                <select name="tipoparticipacion" class="form-control" [(ngModel)]="curso.tipoParticipacion" #tipoparticipacion="ngModel"
+                [ngClass]="{'is-invalid': tipoparticipacion?.errors && (tipoparticipacion?.touched || tipoparticipacion?.dirty), 'is-valid':tipoparticipacion?.valid}" required>
+                    <option value="AUDIENCIA">AUDIENCIA</option>
+                    <option value="ORGANIZADOR">ORGANIZADOR</option>
+                    <option value="EXPOSITOR">EXPOSITOR</option>
+                </select>
+                <div class="invalid-feedback">
+                    <strong *ngIf="tipoparticipacion?.errors?.required">Campo requerido</strong>
+                </div>
+            </div>
+            <div class="form-group col-md-6">
+                <b class="text-danger">*</b><label for="institucion">Institución</label>
+                <select [compareWith]="compararInstitucion" name="institucion" class="form-control" [(ngModel)]="curso.institucion" #institucion="ngModel"
+                [ngClass]="{'is-invalid': institucion?.errors && (institucion?.touched || institucion?.dirty), 'is-valid':institucion?.valid}" required>
+                    <option *ngFor="let institucion of instituciones" [ngValue]="institucion">{{institucion.institucion}}</option>
+                </select>
+                <div class="invalid-feedback">
+                  <strong *ngIf="institucion?.errors?.required">Campo requerido</strong>
+                </div>
+            </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
+      <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
+      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+  </ng-template>

@@ -1,0 +1,68 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4 text-left">Total {{total}}</div>
+            <div class="col-md-4">
+                <div class="input-group">
+                    <input type="text" class="form-control" name="buscar" (keyup.enter)="getBuscarEmpleado('nombre', buscar, 'buscador', 0, true)" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
+                    <span class="input-group-append">
+                        <button class="btn btn-info" type="button" title="BUSCAR" (click)="getBuscarEmpleado('nombre', buscar, 'buscador', 0, true)"><i class="fa fa-search"></i></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="card card bg-purple-transparent-1 mb-2 mr-2" style="width: 25rem;" *ngFor="let empleado of empleados">
+                <div class="row">
+                    <div class="col-auto container justify-content-center mt-2">
+                        <h5 class="text-success"><b>{{" " + empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}</b></h5>
+                    </div>
+                </div>
+                <div class="row container justify-content-center mb-2">
+                    <div class="col-auto justify-content-center">
+                        <img *ngIf="empleado?.foto" src="{{rutaImagen+empleado.foto}}" alt="{{empleado.foto}}" class="img-thumbnail rounded mx-auto d-block" style="width: auto; height: auto;max-width: 120px;max-height: 115px">
+                        <img *ngIf="!empleado?.foto" src="{{rutaImagenDefault}}" class="img-thumbnail rounded mx-auto d-block" style="width: 110px;">
+                    </div>
+                    <div class="col-auto">
+                        <p class="card-text"><b>Nro. Documento:</b>{{" " + empleado.nroDocumento}}</p>
+                        <p class="card-text"><b>Fecha Nacimiento:</b>{{" " + empleado.fechaNacimiento}}</p>
+                        <p class="card-text"><b>Tipo Sangre:</b>{{" " + empleado.tipoSangre}}</p>
+                        <p class="card-text"><b>Celular:</b>{{" " + empleado.celular}}</p>
+                    </div>
+                </div>
+                <div class="row container justify-content-center mb-2">
+                    <div class="col-auto">
+                        <a class="btn btn-primary btn-sm" [routerLink]="[ruta, empleado.idpersona]">Condición Laboral</a>
+                        <a class="btn btn-info btn-sm" [routerLink]="[rutaMemorandum, empleado.idpersona]">Memorandum</a>
+                        <a class="btn btn-dark text-white btn-sm" (click)="amOpciones(am, empleado)">File Personal</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="paginador" *ngFor="let pagina of paginas?.reverse(); let i = index ">
+            <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'" (click)="getBuscarEmpleado('', undefined, 'paginador', pagina-1, true)">
+              {{pagina}}
+            </div>
+          </div>
+    </div>
+</panel>
+
+<ng-template #am let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+      <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="container text-center">
+            <a class="btn btn-dark text-white mr-2 mb-2" [routerLink]="[rutaTitulo, empleado.idpersona]" (click)="close()"><i class="fas fa-address-book fa-5x"></i><br>ESTUDIOS</a>
+            <a class="btn btn-dark text-white mr-2 mb-2" [routerLink]="[rutaCurso, empleado.idpersona]" (click)="close()"><i class="fas fa-list-alt fa-5x"></i><br>CURSOS</a>
+            <a class="btn btn-dark text-white mr-2 mb-2" [routerLink]="[rutaCas, empleado.idpersona]" (click)="close()"><i class="fas fa-address-card fa-5x"></i><br>CAS</a>
+            <a class="btn btn-dark text-white mr-2 mb-2" [routerLink]="[rutaDocumento, empleado.idpersona]" (click)="close()"><i class="fas fa-folder fa-5x"></i><br>DOCUMENTOS</a>
+            <a class="btn btn-dark text-white mr-2 mb-2" (click)="amOpciones(am)"><i class="fas fa-file-pdf fa-5x"></i><br>PERFIL EMPLEADO</a>
+        </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+  </ng-template>
+  <!--<paginator-nav *ngIf="paginador" [paginador] = "paginador" [ruta]="ruta" [buscar]="b"></paginator-nav>-->

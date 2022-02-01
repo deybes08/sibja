@@ -1,0 +1,38 @@
+package bo.gob.presidencia.appeo.dao;
+
+import bo.gob.presidencia.appeo.entities.DireccionAdministrativa;
+import bo.gob.presidencia.appeo.entities.UnidadOrganizacional;
+import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+
+public interface IUnidadOrganizacionalDao extends JpaRepository<UnidadOrganizacional, Long>{
+    
+    List<UnidadOrganizacional> findByEstadoRegistro(Boolean estadoRegistro);
+    
+    @Query(value = "select uo.* \n"
+    +"from estructura_organizacional.unidad_organizacional uo \n"
+    +"where uo.estado_registro  is true \n"
+    + "and uo.idda = :idda", nativeQuery = true)
+    List<UnidadOrganizacional> findByDirecccionAdministrativa(Long idda);
+    
+    @Query(value = "select * from estructura_organizacional.unidad_organizacional uo \n" +
+        "where uo.estado_registro  is true \n" +
+        "and uo.idda = ?1 \n" +
+        "and (replace(upper(uo.descripcion),' ','') like concat('%',replace(replace(upper(?2),' ',''), '*', '%'), '%')\n" +
+        "or replace(upper(uo.sigla),' ','') like concat('%', replace(replace(upper(?2),' ',''),'*', '%'), '%')\n" +
+        "or cast (uo.fecha_inicio as varchar)like concat('%',replace(replace(?2,' ',''), '*', '%'), '%') \n" +
+        "or cast(uo.fecha_fin as varchar) like concat('%',replace(replace(?2,'', ''), '*', '%'), '%') )   \n" +
+        "group by uo.iduo order by (uo.descripcion)",    
+    countQuery = "select count(*) from estructura_organizacional.unidad_organizacional uo \n" +
+        "where uo.estado_registro  is true \n" +
+        "and uo.idda = ?1 \n" +
+        "and (replace(uo.descripcion,' ','') like concat('%',replace(replace(upper(?2),' ',''), '*', '%'), '%')\n" +
+        "or cast (uo.fecha_inicio as varchar)like concat('%',replace(replace(?2,' ',''), '*', '%'), '%') \n" +
+        "or cast(uo.fecha_fin as varchar) like concat('%',replace(replace(?2,'', ''), '*', '%'), '%') )   \n" +
+        "group by uo.iduo order by (uo.descripcion)",nativeQuery = true)
+    Page<UnidadOrganizacional> findUnidadOrganizacional(Long idda, String descripcion, Pageable pageable);
+}

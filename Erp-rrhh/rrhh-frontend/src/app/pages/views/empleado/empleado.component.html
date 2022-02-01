@@ -1,0 +1,386 @@
+<panel title="{{tituloPanel}}">
+  <div class="panel-body">
+    <div class="row p-b-5">
+      <div class="col-md-4 text-left">Total {{total}}</div>
+      <div class="col-md-4">
+        <div class="input-group">
+          <!--Para filtros que SI disparan la busqueda la funcion es getBuscarEmpleado([nombre de clave], [valor], [nombre de disparador], [numero de pagina a buscar], [orden para ejecutar la busqueda booleano])-->
+          <input type="text" class="form-control" name="buscar" placeholder="Nombre..."
+            (keyup.enter)="getBuscarEmpleado('nombre', buscar, 'busqueda', 0, true)" [(ngModel)]="buscar"
+            (ngModelChange)="buscar = $event.toUpperCase()">
+          <span class="input-group-append">
+            <!--Para filtros que SI disparan la busqueda la funcion es getBuscarEmpleado([nombre de clave], [valor], [nombre de disparador], [numero de pagina a buscar], [orden para ejecutar la busqueda booleano])-->
+            <button class="btn btn-info" type="button" title="BUSCAR"
+              (click)="getBuscarEmpleado('nombre', buscar, 'busqueda', 0, true)"><i class="fa fa-search"></i></button>
+          </span>
+        </div>
+      </div>
+      <div class="col-md-4 text-right">
+        <button href="javascript:void(0)" title="NUEVO REGISTRO" class="btn btn-md btn-primary"
+          [disabled]="estadoBoton == false" (click)="amEmpleado(undefined,am)"><i class="fa fa-plus"></i></button>
+      </div>
+    </div>
+
+    <div data-scrollbar="true" data-height="280px">
+      <div class="table-responsive">
+        <div class="alert alert-info" *ngIf="empleados?.length == 0">
+          <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+        </div>
+        <table class="table" *ngIf="empleados?.length>0">
+          <thead>
+            <tr>
+              <th>Nro.</th>
+              <th>Foto</th>
+              <th>Nro. Documento</th>
+              <th>Nombre Completo</th>
+              <th>Fecha Nacimiento</th>
+              <th>Genero</th>
+              <th>Email</th>
+              <th>Teléfono</th>
+              <th>Celular</th>
+              <th>Infraestructura</th>
+              <th>Piso</th>
+              <th>Oficina</th>
+              <th>Opciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let empleado of empleados; let i = index ">
+              <td>{{i + 1}}</td>
+              <td class="text-center">
+                <img (click)="modalSubir(empleado,modal)" *ngIf="empleado?.foto" src="{{rutaImagen+empleado.foto}}"
+                  alt="{{empleado.foto}}" class="img-thumbnail rounded mx-auto" style="width: auto; height: auto;max-width: 60px;max-height: 56px; cursor: pointer;">
+                <img (click)="modalSubir(empleado,modal)" *ngIf="!empleado?.foto" src="{{rutaImagenDefault}}"
+                  class="img-thumbnail rounded" style="width: 56px; cursor: pointer;">
+              </td>
+              <td>
+                <b class="text-info">{{empleado.nroDocumento + " "}}</b>
+              </td>
+              <td>
+                <b class="text-info">{{empleado.primerApellido + " "}}</b>
+                <b class="text-info" *ngIf="empleado.segundoApellido">{{empleado.segundoApellido + " "}}</b>
+                <b class="text-info">{{empleado.nombres + " "}}</b>
+              </td>
+              <td>{{empleado.fechaNacimiento}}</td>
+              <td>{{empleado.genero.descripcion}}</td>
+              <td>{{empleado.correoElectronico}}</td>
+              <td>{{empleado.telefono}}</td>
+              <td>{{empleado.celular}}</td>
+              <td>{{empleado.oficina.piso.infraestructura.descripcion}}</td>
+              <td>{{empleado.oficina.piso.nombre}}</td>
+              <td>{{empleado.oficina.descripcion}}</td>
+              <td>
+                <button href="javascript:void(0)" class="btn btn-sm btn-warning" title="EDITAR REGISTRO"
+                  [disabled]="estadoBoton == false" (click)="amEmpleado(empleado,am)"><i
+                    class="fa fa-edit"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="paginador" *ngFor="let pagina of paginas;">
+        <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
+          (click)="getBuscarEmpleado('', undefined, 'paginador', pagina-1, true)">
+          {{pagina}}
+        </div>
+      </div>
+    </div>
+  </div>
+</panel>
+
+<ng-template #modal let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">{{titulo}}</h4>
+  </div>
+  <div class="modal-body">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm">
+          <ul class="list-group mb-3">
+            <li class="list-group-item"><b class="text-info-darker">C.I:</b>{{" " + empleado.nroDocumento}}</li>
+            <li class="list-group-item">
+              <b class="text-info-darker">Nombre:</b>
+              <b>{{" " + empleado.nombres + " "}}</b>
+              <b>{{empleado.primerApellido + " "}}</b>
+              <b *ngIf="empleado.segundoApellido">{{empleado.segundoApellido}}</b>
+            </li>
+            <li class="list-group-item"><b class="text-info-darker">F. Nacimiento:</b>{{" " + empleado.fechaNacimiento}}
+            </li>
+            <li class="list-group-item"><b class="text-info-darker">Genero:</b>{{" " + empleado.genero.descripcion}}
+            </li>
+          </ul>
+          <div class="input-group mb-3">
+            <div class="custom-file">
+              <input type="file" (change)="seleccionarFoto($event)" class="custom-file-input" id="inputGroupFile04"
+                aria-describedby="inputGroupFileAddon04">
+              <label class="custom-file-label" for="inputGroupFile04">Seleccione Foto</label>
+            </div>
+            <div class="input-group-append">
+              <button (click)="subirFoto()" [disabled]="!fotoSeleccionada" class="btn btn-outline-secondary"
+                type="button" id="inputGroupFileAddon04">Subir</button>
+            </div>
+          </div>
+          <div *ngIf="progreso > 0" class="progress" style="height: 40px;">
+            <div class="progress-bar progress-bar-striped" role="progressbar" [ngStyle]="{width: progreso + '%'}" attr.aria-valuenow="{{progreso}}" aria-valuemax="100">
+              {{progreso}}%
+            </div>
+          </div>
+        </div>
+        <div class="col-sm">
+          <img *ngIf="empleado?.foto" src="{{rutaImagen+empleado.foto}}" alt="{{empleado.foto}}" class="img-thumbnail rounded mx-auto d-block" width="300">
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+  </div>
+</ng-template>
+
+<ng-template #am let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">{{ titulo }}</h4>
+  </div>
+  <div class="modal-body">
+    <div class="modal-body">
+      <div class="row">
+        <p class="text text-danger">(*) Campos Obligatorios</p>
+      </div>
+      <form #myForm="ngForm">
+        <div class="form-row">
+          <div class="col-md-12 p-l-5 p-r-5">
+            <mat-form-field appearance="standard">
+              <mat-label>Fecha de Nacimiento</mat-label>
+              <input matInput [matDatepicker]="picker1" [(ngModel)]="empleado.fechaNacimiento" name="fechaNacimiento"
+                [max]="maxDate" (change)="habilitarBotonGuardar()" readonly required>
+              <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+              <mat-datepicker #picker1></mat-datepicker>
+            </mat-form-field>
+          </div>
+        </div>
+        
+        <div class="form-row">
+          <div class="form-group col-md-3">
+            <b class="text-danger">*</b><label for="tipoDocumento">Tipo Documento</label>
+            <select [compareWith]="compararTipoDocumento" class="form-control small p-l-5 p-r-5" name="tipoDocumento"
+              [(ngModel)]="empleado.tipoDocumento" (ngModelChange)="(validarCampos(empleado.tipoDocumento))"
+              (change)="habilitarBotonGuardar()" #tDocumento="ngModel"
+              [ngClass]="{'is-invalid': tDocumento?.errors && (tDocumento?.touched || tDocumento?.dirty), 'is-valid':tDocumento?.valid}"
+              required>
+              <option *ngFor="let tipoDocumento of tipoDocumentos" [ngValue]="tipoDocumento">
+                {{tipoDocumento.tipoDocumento}}
+              </option>
+            </select>
+            <div class="invalid-feedback">
+              <strong *ngIf="tDocumento?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+        
+          <div class="form-group col-md-3">
+            <b class="text-danger">*</b><label for="nroDocumento">Nro. Documento</label>
+            <input type="text" [(ngModel)]="empleado.nroDocumento" name="Nro. Documento" class="form-control"
+              placeholder="Nro. Documento" #nroDocumento="ngModel" (ngModelChange)="generarCodigoA()"
+              [ngClass]="{'is-invalid': nroDocumento?.errors && (nroDocumento?.touched || nroDocumento?.dirty), 'is-valid':nroDocumento?.valid}"
+              required>
+            <div class="invalid-feedback">
+              <strong *ngIf="nroDocumento?.errors?.required">Campo requerido</strong>
+            </div>
+            <div><strong class="text-danger" *ngIf="documentoYaExiste == true">Ya existe este número de documento</strong></div>
+          </div>
+
+          <div class="form-group col-md-3" *ngIf="mostrarCampos == true">
+            <label for="complemento">Complemento</label>
+            <input type="text" [(ngModel)]="empleado.complemento" name="complemento" class="form-control"
+              (ngModelChange)="generarCodigoB()" placeholder="Complemento"
+              (change)="habilitarBotonGuardar()">
+              <div><strong class="text-danger" *ngIf="complementoYaExiste == true">Ya existe el documento y el complemento</strong></div>
+          </div>
+
+          <div class="form-group col-md-3" *ngIf="mostrarCampos == true">
+            <b class="text-danger">*</b><label for="extension">Extensión</label>
+            <select name="extension" class="form-control" [(ngModel)]="empleado.extension" #extension="ngModel"
+              [ngClass]="{'is-invalid': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
+              required>
+              <option value="CH">CH</option>
+              <option value="LP">LP</option>
+              <option value="CB">CB</option>
+              <option value="PT">PT</option>
+              <option value="TJ">TJ</option>
+              <option value="SC">SC</option>
+              <option value="BE">BE</option>
+              <option value="PD">PD</option>
+              <option value="OR">OR</option>
+            </select>
+            <div class="invalid-feedback">
+              <strong *ngIf="extension?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group col-md-3">
+            <b class="text-danger">*</b><label for="primernombre">Nombres</label>
+            <input type="text" [(ngModel)]="empleado.nombres" name="nombres" class="form-control" placeholder="Nombres"
+              minlength="3" #nombres="ngModel" (change)="habilitarBotonGuardar()"
+              [ngClass]="{'is-invalid': nombres?.errors && (nombres?.touched || nombres?.dirty), 'is-valid':nombres?.valid}"
+              (ngModelChange)="empleado.nombres = $event.toUpperCase()" required>
+            <div class="invalid-feedback">
+              <strong *ngIf="nombres?.errors?.required">Campo requerido</strong>
+              <strong *ngIf="nombres?.errors?.minlength">
+                Se requiere {{nombres?.errors?.minlength.requiredLength}} caracteres.
+              </strong>
+            </div>
+          </div>
+          <div class="form-group col-md-3">
+            <b class="text-danger">*</b><label for="primerApellido">Primer Apellido</label>
+            <input type="text" [(ngModel)]="empleado.primerApellido" name="primerApellido" class="form-control"
+              placeholder="Primer Apellido" minlength="4" #primerApellido="ngModel" (change)="habilitarBotonGuardar()"
+              [ngClass]="{'is-invalid': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
+              (ngModelChange)="empleado.primerApellido = $event.toUpperCase()" required>
+            <div class="invalid-feedback">
+              <strong *ngIf="primerApellido?.errors?.required">Campo requerido</strong>
+              <strong *ngIf="primerApellido?.errors?.minlength">
+                Se requiere {{primerApellido?.errors?.minlength.requiredLength}} caracteres.
+              </strong>
+            </div>
+          </div>
+          <div class="form-group col-md-3">
+            <label for="segundoapellido">Segundo Apellido</label>
+            <input type="text" [(ngModel)]="empleado.segundoApellido" name="segundoApellido" class="form-control"
+              placeholder="Segundo Apellido" (ngModelChange)="empleado.segundoApellido = $event.toUpperCase()">
+          </div>
+          <div class="form-group col-md-3">
+            <b class="text-danger">*</b><label for="genero">Genero</label>
+            <select [compareWith]="compararGenero" class="form-control small p-l-5 p-r-5" name="genero"
+              [(ngModel)]="empleado.genero" #sexo="ngModel" (change)="habilitarBotonGuardar()"
+              [ngClass]="{'is-invalid': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
+              required>
+              <option *ngFor="let genero of generos" [ngValue]="genero">{{genero.descripcion}}</option>
+            </select>
+            <div class="invalid-feedback">
+              <strong *ngIf="sexo?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-3">
+            <b class="text-danger">*</b><label for="tipoS">Tipo Sangre</label>
+            <select class="form-control small p-l-5 p-r-5" name="tipoS" [(ngModel)]="empleado.tipoSangre"
+              #tipoS="ngModel" (change)="habilitarBotonGuardar()"
+              [ngClass]="{'is-invalid': tipoS?.errors && (tipoS?.touched || tipoS?.dirty), 'is-valid':tipoS?.valid}"
+              required>
+              <option [ngValue]="'ORH(+)'">ORH(+)</option>
+              <option [ngValue]="'O(-)'">O(-)</option>
+              <option [ngValue]="'A(+)'">A(+)</option>
+              <option [ngValue]="'A(-)'">A(-)</option>
+              <option [ngValue]="'ARH(+)'">ARH(+)</option>
+              <option [ngValue]="'B(+)'">B(+)</option>
+              <option [ngValue]="'B(-)'">B(-)</option>
+              <option [ngValue]="'BRH(+)'">BRH(+)</option>
+              <option [ngValue]="'AB(+)'">AB(+)</option>
+              <option [ngValue]="'AB(-)'">AB(-)</option>
+            </select>
+            <div class="invalid-feedback">
+              <strong *ngIf="tipoS?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+          <div class="form-group col-md-3">
+            <b class="text-danger">*</b><label for="correoElectronico">Correo</label>
+            <input type="email" [(ngModel)]="empleado.correoElectronico" name="correoElectronico" class="form-control"
+              placeholder="Ej. xx@presidencia.gob.bo" minlength="9" #correoElectronico="ngModel"
+              (change)="habilitarBotonGuardar()" (blur)="validarCorreo()"
+              [ngClass]="{'is-invalid': correoElectronico?.errors && (correoElectronico?.touched || correoElectronico?.dirty), 'is-valid':correoElectronico?.valid}"
+              required>
+            <div class="invalid-feedback">
+              <strong *ngIf="correoElectronico?.errors?.required">Campo requerido con formato de email</strong>
+              <strong *ngIf="correoElectronico?.errors?.minlength">
+                Se requiere {{correoElectronico?.errors?.minlength.requiredLength}} caracteres.
+              </strong>
+            </div>
+          </div>
+          <div class="form-group col-md-3">
+            <b class="text-danger">*</b><label for="segundoapellido">Dirección</label>
+            <input type="text" [(ngModel)]="empleado.direccion" name="direccion" class="form-control"
+              placeholder="Direccion" minlength="9" #direccion="ngModel" (change)="habilitarBotonGuardar()"
+              [ngClass]="{'is-invalid': direccion?.errors && (direccion?.touched || direccion?.dirty), 'is-valid':direccion?.valid}"
+              (ngModelChange)="empleado.direccion = $event.toUpperCase()" required>
+            <div class="invalid-feedback">
+              <strong *ngIf="direccion?.errors?.required">Campo requerido</strong>
+              <strong *ngIf="direccion?.errors?.minlength">
+                Se requiere {{direccion?.errors?.minlength.requiredLength}} caracteres.
+              </strong>
+            </div>
+          </div>
+          <div class="form-group col-md-3">
+            <label for="telefono">Telefono</label>
+            <input type="number" [(ngModel)]="empleado.telefono" name="telefono" class="form-control"
+              placeholder="Telefono">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-3">
+            <b class="text-danger">*</b><label for="celular">Celular</label>
+            <input type="number" [(ngModel)]="empleado.celular" name="celular" class="form-control"
+              placeholder="Celular" #celular="ngModel" (change)="habilitarBotonGuardar()"
+              [ngClass]="{'is-invalid': celular?.errors && (celular?.touched || celular?.dirty), 'is-valid':celular?.valid}"
+              required>
+            <div class="invalid-feedback">
+              <strong *ngIf="celular?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+          <div class="form-group col-md-3">
+            <b class="text-danger">*</b><label for="celular">Codigo</label>
+            <input type="number" [(ngModel)]="empleado.codigo" name="codigo" class="form-control"
+              placeholder="Codigo" #codigo="ngModel"
+              (change)="habilitarBotonGuardar()"
+              [ngClass]="{'is-invalid': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}"
+              required>
+
+            <div class="invalid-feedback">
+              <strong *ngIf="codigo?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group col-md-3">
+            <label for="infraestructura">Infraestructura</label>
+            <select class="form-control small p-l-5 p-r-5" [compareWith]="compararInfraestructura" name="infraestructura" [(ngModel)]="infraestructura" (ngModelChange)="(getAllPiso(infraestructura))"
+            #infra="ngModel" [ngClass]="{'is-invalid': infra?.errors && (infra?.touched || infra?.dirty), 'is-valid':infra?.valid}" required>
+                <option *ngFor="let infraestructura of infraestructuras" [ngValue]="infraestructura">{{infraestructura.descripcion}}</option>
+            </select>
+            <div class="invalid-feedback">
+              <strong *ngIf="infra?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+          <div class="form-group col-md-3">
+            <label for="piso">Piso</label>
+            <select class="form-control small p-l-5 p-r-5" [compareWith]="compararPiso" name="piso" [(ngModel)]="piso" (ngModelChange)="(getAllOficinas(piso))" 
+            #pisoelegido="ngModel" [ngClass]="{'is-invalid': pisoelegido?.errors && (pisoelegido?.touched || pisoelegido?.dirty), 'is-valid':pisoelegido?.valid}" required>
+                <option *ngFor="let piso of pisos" [ngValue]="piso">{{piso.nombre}}</option>
+            </select>
+            <div class="invalid-feedback">
+              <strong *ngIf="pisoelegido?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+          <div class="form-group col-md-3">
+            <label for="piso">Oficina</label>
+            <select class="form-control small p-l-5 p-r-5" [compareWith]="compararOficina" name="oficina" [(ngModel)]="empleado.oficina"
+            #oficina="ngModel" [ngClass]="{'is-invalid': oficina?.errors && (oficina?.touched || oficina?.dirty), 'is-valid':oficina?.valid}" required>
+                <option *ngFor="let oficina of oficinas" [ngValue]="oficina">{{oficina.descripcion}}</option>
+            </select>
+            <div class="invalid-feedback">
+              <strong *ngIf="oficina?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+    <div class="modal-footer">
+      <button class="btn btn-success" (click)="create()" [hidden]="!nuevo"
+        [disabled]="permitirActualizar == false || myForm.invalid"><i class="fas fa-save"></i> Guardar</button>
+      <button class="btn btn-warning" (click)="update()" [hidden]="nuevo"
+        [disabled]="permitirActualizar == false || myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
+      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+</ng-template>

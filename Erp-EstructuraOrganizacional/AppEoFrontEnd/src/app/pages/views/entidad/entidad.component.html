@@ -1,0 +1,112 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-3 text-left">Total {{total}}</div>
+            <div class="col-md-6">
+                <div class="input-group">
+                    <label class="col-md-3 col-form-label text-right ">BUSCAR :</label>
+                    <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
+                    <span class="input-group-append">
+                        <button class="btn btn-info" type="button"><i class="fa fa-search"></i></button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-3 text-right" >
+                <button href="javascript:void(0)" [disabled]="estadoBoton == false" class="btn btn-md btn-primary" (click)="amEntidad(undefined,amentidad)" ><i class="fa fa-plus"></i></button>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="entidades?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet" *ngIf="entidades?.length>0">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Codigo</th>
+                            <th>Descripcion</th>
+                            <th>Sigla</th>
+                            <th>Estado</th>                            
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let entidad of entidades; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{entidad.codigo}}</td>
+                            <td>{{entidad.descripcion}}</td>
+                            <td>{{entidad.sigla}}</td>                            
+                            <td>
+                                <label class="label label-success" *ngIf="entidad.estadoRegistro" >Activo</label>
+                            </td>                                                                                   
+                            <td>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" (click)="amEntidad(entidad, amentidad)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger"(click)="delete(entidad)"><i class="fa fa-trash"></i></a>
+                            </td>
+                        </tr>
+    
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div> 
+            
+</panel>
+<!-- end panel --> 
+
+<!-- begin modal -->
+<ng-template #amentidad let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulo }}</h4>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+      <form class="form-horizontal form-bordered" name="entidad" #entidadForm="ngForm"> 
+        <div class="form-group row">
+            <label class="col-md-3 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>&nbsp;Codigo :</label>
+            <div class="col-md-9  p-l-5 p-r-5"> 
+                <input type="number" class="form-control" [(ngModel)]="entidad.codigo" name="codigo" placeholder="Ingrese el Codigo " #codigo="ngModel"
+                [ngClass]="{'is-invalid': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}" required/>
+                <div class="invalid-feedback">
+                    <strong *ngIf="codigo?.errors?.required">Campo requerido</strong>
+                </div>
+            </div> 
+        </div>
+
+        <div class="form-group row">
+            <label class="col-md-3 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>&nbsp;Entidad :</label>
+            <div class="col-md-9  p-l-5 p-r-5"> 
+                <input type="text" class="form-control" [(ngModel)]="entidad.descripcion" (ngModelChange)="entidad.descripcion = $event.toUpperCase()"
+                name="descripcion" placeholder="Ingrese descripcion " required #descripcion="ngModel"
+                [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}"/>
+                <div class="invalid-feedback">
+                    <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+                </div>
+            </div>       
+        </div>
+        
+        <div class="form-group row">
+            <label class="col-md-3 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>&nbsp;Sigla :</label>
+            <div class="col-md-9  p-l-5 p-r-5"> 
+                <input type="text" class="form-control" [(ngModel)]="entidad.sigla" (ngModelChange)="entidad.sigla = $event.toUpperCase()"
+                name="sigla" placeholder="Ingrese la sigla" required #sigla="ngModel"
+                [ngClass]="{'is-invalid': sigla?.errors && (sigla?.touched || sigla?.dirty), 'is-valid':sigla?.valid}"/>
+                <div class="invalid-feedback">
+                    <strong *ngIf="sigla?.errors?.required">Campo requerido</strong>
+                </div>
+            </div>       
+        </div>
+      </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-success" (click)="create(entidadForm)" [hidden]="!nuevo" [disabled]="entidadForm.invalid"><i class="fas fa-check"></i> Guardar</button>
+        <button class="btn btn-warning" (click)="update(entidadForm)" [hidden]="nuevo" [disabled]="entidadForm.invalid"><i class="fas fa-save"></i> Guardar Cambios</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+      </div>
+  </ng-template>
+  <!-- end modal --> 

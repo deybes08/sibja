@@ -1,0 +1,85 @@
+<panel title="{{tituloPanel}}" >
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-2 text-left">
+                Total {{total}}
+            </div>
+            <div class="col-md-4">
+                <label for="infraestructura">Infraestructura</label>
+                <select class="form-control small p-l-5 p-r-5" name="infraestructura" [(ngModel)]="infraestructura" (ngModelChange)="(getAllPiso(infraestructura))">
+                    <option *ngFor="let infraestructura of infraestructuras" [ngValue]="infraestructura">{{infraestructura.descripcion}}</option>
+                </select>  
+            </div>
+            <div class="col-md-4">
+                <label for="piso">Piso</label>
+                <select class="form-control small p-l-5 p-r-5" name="piso" [(ngModel)]="piso" (ngModelChange)="(getBuscarOficina('idPiso',piso.idPiso,'busqueda', 0, true))">
+                    <option *ngFor="let piso of pisos" [ngValue]="piso">{{piso.nombre}}</option>
+                </select>  
+            </div>
+            <div class="col-md-2 text-right">
+                <button [disabled]="estadoBoton == false" [hidden]="!piso" href="javascript:void(0)" class="btn btn-md btn-primary mt-4" (click)="amOficina(undefined,am)"><i class="fa fa-plus"></i></button>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="oficinas?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet" *ngIf="oficinas?.length>0">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Oficina</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let oficina of oficinas; let i = index " >
+                            <td>{{i + 1}}</td>
+                            <td>{{oficina.descripcion}}</td>
+                            <td>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" title="EDITAR CURSO" (click)="amOficina(oficina,am)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="ANULAR REGISTRO" (click)="delete(oficina)"><i class="fa fa-trash"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="paginador" *ngFor="let pagina of paginas;">
+                <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
+                  (click)="getAllOficina('idPiso', piso.idPiso, 'paginador', pagina-1, true)">
+                  {{pagina}}
+                </div>
+            </div>
+        </div>
+    </div>
+</panel>
+
+<ng-template #am let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+      <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <p class="text text-danger">(*) Campos Obligatorios</p>
+      </div>
+      <form #myForm="ngForm">
+        <div class="form-row">
+          <div class="form-group col-md-12">
+            <b class="text-danger">*</b><label for="descripcion">Oficina</label>
+            <input type="text" [(ngModel)]="oficina.descripcion" name="descripcion" class="form-control" placeholder="Oficina" #descripcion="ngModel"
+            [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" (ngModelChange)="oficina.descripcion = $event.toUpperCase()"  required>
+            <div class="invalid-feedback">
+              <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i> Guardar</button>
+      <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
+      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+  </ng-template>

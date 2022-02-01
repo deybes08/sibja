@@ -1,0 +1,94 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4 text-left">Total {{total}}</div>
+            <div class="col-md-4">
+                <div class="input-group">
+                    <input type="text" class="form-control" name="buscar" (keyup.enter)="getAllGeneros()" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
+                    <span class="input-group-append">
+                        <button class="btn btn-info" type="button" title="BUSCAR" (click)="getAllGeneros()"><i class="fa fa-search"></i></button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4 text-right">
+                <a href="javascript:void(0)" title="NUEVO REGISTRO" class="btn btn-md btn-primary" (click)="amGenero(undefined,am)"><i class="fa fa-plus"></i></a>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+          <div class="table-responsive">
+              <div class="alert alert-info" *ngIf="generos?.length == 0">
+                  <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+              </div>
+              <table class="table table-hover table-stripet" *ngIf="generos?.length>0">
+                  <thead>
+                      <tr>
+                          <th>Nro.</th>
+                          <th>Genero</th>
+                          <th>Opciones</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr *ngFor="let genero of generos; let i = index " >
+                          <td>{{i + 1}}</td>
+                          <td>
+                            <b class="text-info">{{genero.descripcion}}</b>
+                          </td>
+                          <td>
+                              <a href="javascript:void(0)" class="btn btn-sm btn-warning" title="EDITAR REGISTRO" (click)="amGenero(genero,am)"><i class="fa fa-edit"></i></a>
+                              <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="ELIMINAR REGISTRO" (click)="delete(genero)"><i class="fa fa-trash"></i></a>
+                          </td>
+                      </tr>
+                  </tbody>
+              </table>
+          </div>
+        </div>
+    </div>
+</panel>
+
+<ng-template #am let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+      <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <p class="text text-danger">(*) Campos Obligatorios</p>
+      </div>
+      <form #myForm="ngForm">
+        <div class="form-row">
+          <div class="form-group col-md-12">
+            <b class="text-danger">*</b><label for="descripcion">Genero</label>
+            <input type="text" [(ngModel)]="genero.descripcion" name="genero" class="form-control" placeholder="Genero" #descripcion="ngModel"
+            [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" (ngModelChange)="genero.descripcion = $event.toUpperCase()"  required>
+            <div class="invalid-feedback">
+              <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+          <div class="form-group col-md-12">
+            <b class="text-danger">*</b><label for="descripcion">Abreviatura</label>{{genero.abreviatura}}
+            <input type="text" [(ngModel)]="genero.abreviatura" name="abreviatura" class="form-control" placeholder="Abreviatura" #abreviatura="ngModel"
+            [ngClass]="{'is-invalid': abreviatura?.errors && (abreviatura?.touched || abreviatura?.dirty), 'is-valid':abreviatura?.valid}" (ngModelChange)="genero.abreviatura = $event.toUpperCase()"  required>
+            <div class="invalid-feedback">
+              <strong *ngIf="abreviatura?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group col-md-12">
+              <div>
+                  <label>Estado</label>
+              </div>
+              <div class="switcher">{{genero.estado}}
+                  <input type="checkbox" name="activo" id="activo" [(ngModel)]="genero.estado">
+                  <label for="activo"></label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-warning" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i> Guardar</button>
+      <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
+      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+  </ng-template>

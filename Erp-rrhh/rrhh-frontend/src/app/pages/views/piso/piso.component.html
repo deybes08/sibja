@@ -1,0 +1,73 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4 text-left">
+                Total {{total}}
+            </div>
+
+            <div class="col-md-4">
+                <select class="form-control small p-l-5 p-r-5" name="infraestructura" [(ngModel)]="dinfraestructura" (ngModelChange)="(getAllPiso(dinfraestructura))">
+                    <option *ngFor="let infraestructura of dinfraestructuras" [ngValue]="infraestructura">{{infraestructura.descripcion}}</option>
+                </select>  
+            </div>
+            <div class="col-md-4 text-right">
+                <a *ngIf="dinfraestructura.descripcion" href="javascript:void(0)" class="btn btn-md btn-primary" (click)="amPiso(undefined,am)"><i class="fa fa-plus"></i></a>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <table class="table table-hover table-stripet">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Nombre</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let piso of dpisos; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{piso.nombre}}</td>
+                            <td>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" (click)="amPiso(piso,am)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" (click)="delete(piso)"><i class="fa fa-trash"></i></a>
+                            </td>
+                        </tr>
+    
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div> 
+</panel>
+<!-- end panel -->       
+<!-- begin modal -->
+<ng-template #am let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulo }}</h4>
+      </div>
+      <div class="modal-body">
+      <form class="form-horizontal form-bordered" name="piso" #pisoForm="ngForm"> 
+
+        <div class="form-group row">
+            
+            <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Nombre</label>
+            <div class="col-md-10  p-l-5 p-r-5"> 
+                <input type="text" maxlength="50" class="form-control" [(ngModel)]="dpiso.nombre" name="nombre" placeholder="Ingrese nombre " required #nombre="ngModel"
+                [ngClass]="{'is-invalid': nombre.invalid && nombre.touched || nombre.invalid && pisoForm.submitted,
+                'is-valid': nombre.valid && nombre.touched || nombre.valid && pisoForm.submitted}"/>
+            </div>     
+            
+                 
+        </div>  
+      </form>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-success" (click)="create(pisoForm)" [hidden]="!nuevo"><i class="fas fa-save"></i> Guardar</button>
+        <button class="btn btn-warning" (click)="update(pisoForm)" [hidden]="nuevo"><i class="fas fa-save"></i> Guardar Cambios</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+      </div>
+  </ng-template>
+  <!-- end modal -->
