@@ -33,13 +33,17 @@ export class LoginComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.bg = recurso+'img/login-bg/login-bg-17.jpg';
+    this.bg = recurso+'img/login-bg/login-bg-16.jpg';
     this.bgList = [
-      { 'bg': recurso+'img/login-bg/login-bg-17.jpg', active: true },
-      { 'bg': recurso+'img/login-bg/login-bg-16.jpg' },
-      { 'bg': recurso+'img/login-bg/login-bg-15.jpg' },
+      { 'bg': recurso+'img/login-bg/login-bg-23.jpg', active: true },
+      { 'bg': recurso+'img/login-bg/login-bg-13.jpg' },
       { 'bg': recurso+'img/login-bg/login-bg-14.jpg' },
-      { 'bg': recurso+'img/login-bg/login-bg-13.jpg' }
+      { 'bg': recurso+'img/login-bg/login-bg-15.jpg' },
+      { 'bg': recurso+'img/login-bg/login-bg-16.jpg' },
+      { 'bg': recurso+'img/login-bg/login-bg-19.jpg' },
+      { 'bg': recurso+'img/login-bg/login-bg-20.jpg' },
+      { 'bg': recurso+'img/login-bg/login-bg-21.jpg' },
+      { 'bg': recurso+'img/login-bg/login-bg-22.jpg' },
     ];
 
     if(this.loginService.isAuthenticated()){

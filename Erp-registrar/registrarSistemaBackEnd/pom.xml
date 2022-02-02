@@ -54,7 +54,7 @@
 				</exclusion>
 			</exclusions>
 		</dependency>
-                <!--dependencias para jaspert report 6.1.1-->
+        <!--dependencias para jaspert report 6.1.1-->
 		<dependency>
 			<groupId>net.sf.jasperreports</groupId>
 			<artifactId>jasperreports</artifactId>
@@ -102,6 +102,10 @@
 	</build>
 
 	<repositories>
+		<repository>
+			<id>jaspersoft-third-party</id>
+			<url>https://jaspersoft.jfrog.io/jaspersoft/third-party-ce-artifacts/</url>
+		</repository>
 		<repository>
 			<id>spring-milestones</id>
 			<name>Spring Milestones</name>
