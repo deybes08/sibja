@@ -13,3 +13,10 @@ h3, p{
     bottom:0;
     margin-left:55px;
 }
+
+.logo_presidencia{
+    position: unset;
+    width: 20%;
+    height:auto;
+    align-items: center;
+}
