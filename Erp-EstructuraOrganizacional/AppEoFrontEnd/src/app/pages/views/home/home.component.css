@@ -4,7 +4,7 @@
 }
 
 h3, p{
-    color:white;
+    color:rgb(10, 10, 10);
 }
 
 .iconos_fondo{
@@ -12,4 +12,11 @@ h3, p{
     height:auto;
     bottom:0;
     margin-left:55px;
+}
+
+.logo_presidencia{
+    position: unset;
+    width: 30%;
+    height:auto;
+    align-items: center;
 }
