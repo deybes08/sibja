@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.implement;
+package bo.gob.bja.rrhhbackend.implement;
 
 import java.util.List;
 
@@ -8,10 +8,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.rrhhbackend.dao.ICasDao;
-import bo.gob.presidencia.rrhhbackend.entities.Cas;
-import bo.gob.presidencia.rrhhbackend.entities.FilePersonal;
-import bo.gob.presidencia.rrhhbackend.services.ICasService;
+import bo.gob.bja.rrhhbackend.dao.ICasDao;
+import bo.gob.bja.rrhhbackend.entities.Cas;
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
+import bo.gob.bja.rrhhbackend.services.ICasService;
 
 @Service
 public class CasServiceImpl implements ICasService {

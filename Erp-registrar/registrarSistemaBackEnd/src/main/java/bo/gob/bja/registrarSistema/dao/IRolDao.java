@@ -1,8 +1,8 @@
-package bo.gob.presidencia.registrarSistema.dao;
+package bo.gob.bja.registrarSistema.dao;
 
 import java.util.List;
 
-import bo.gob.presidencia.registrarSistema.entities.Rol;
+import bo.gob.bja.registrarSistema.entities.Rol;
 
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.CrudRepository;

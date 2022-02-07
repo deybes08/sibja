@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.controllers;
+package bo.gob.bja.rrhhbackend.controllers;
 
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -26,9 +26,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import org.springframework.format.annotation.DateTimeFormat;
 
-import bo.gob.presidencia.rrhhbackend.entities.FilePersonal;
-import bo.gob.presidencia.rrhhbackend.services.IFilePersonalService;
-import bo.gob.presidencia.rrhhbackend.services.IUploadFileService;
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
+import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
+import bo.gob.bja.rrhhbackend.services.IUploadFileService;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;

@@ -1,6 +1,6 @@
-package bo.gob.presidencia.registrarSistema.entities;
+package bo.gob.bja.registrarSistema.entities;
 
-import bo.gob.presidencia.registrarSistema.configuration.JwtConfig;
+import bo.gob.bja.registrarSistema.configuration.JwtConfig;
 import java.io.Serializable;
 import java.util.List;
 import java.util.UUID;

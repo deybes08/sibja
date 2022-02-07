@@ -1,6 +1,6 @@
-package bo.gob.presidencia.registrarSistema.dto;
+package bo.gob.bja.registrarSistema.dto;
 
-import bo.gob.presidencia.registrarSistema.entities.*;
+import bo.gob.bja.registrarSistema.entities.*;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;

@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.implement;
+package bo.gob.bja.rrhhbackend.implement;
 
 import java.util.List;
 
@@ -6,9 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.rrhhbackend.dao.IRequisitoDao;
-import bo.gob.presidencia.rrhhbackend.entities.Requisito;
-import bo.gob.presidencia.rrhhbackend.services.IRequisitoService;
+import bo.gob.bja.rrhhbackend.dao.IRequisitoDao;
+import bo.gob.bja.rrhhbackend.entities.Requisito;
+import bo.gob.bja.rrhhbackend.services.IRequisitoService;
 
 @Service
 public class RequisitoServiceImpl implements IRequisitoService {

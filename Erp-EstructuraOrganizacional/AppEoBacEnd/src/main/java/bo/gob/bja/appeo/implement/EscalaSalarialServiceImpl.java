@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appeo.implement;
+package bo.gob.bja.appeo.implement;
 
 import java.util.List;
 
@@ -8,10 +8,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.appeo.dao.IEscalaSalarialDao;
-import bo.gob.presidencia.appeo.entities.EscalaSalarial;
-import bo.gob.presidencia.appeo.entities.OrganoFinanciador;
-import bo.gob.presidencia.appeo.services.IEscalaSalarialService;
+import bo.gob.bja.appeo.dao.IEscalaSalarialDao;
+import bo.gob.bja.appeo.entities.EscalaSalarial;
+import bo.gob.bja.appeo.entities.OrganoFinanciador;
+import bo.gob.bja.appeo.services.IEscalaSalarialService;
 
 @Service
 public class EscalaSalarialServiceImpl implements IEscalaSalarialService{

@@ -1,5 +1,5 @@
 
-package bo.gob.presidencia.rrhhbackend.entities;
+package bo.gob.bja.rrhhbackend.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;

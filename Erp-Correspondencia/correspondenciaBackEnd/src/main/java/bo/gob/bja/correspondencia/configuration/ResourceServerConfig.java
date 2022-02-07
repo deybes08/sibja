@@ -1,4 +1,4 @@
-package bo.gob.presidencia.correspondencia.configuration;
+package bo.gob.bja.correspondencia.configuration;
 
 import java.util.Arrays;
 

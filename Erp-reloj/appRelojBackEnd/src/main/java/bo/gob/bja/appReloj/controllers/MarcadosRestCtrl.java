@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appReloj.controllers;
+package bo.gob.bja.appReloj.controllers;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -18,8 +18,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.presidencia.appReloj.entities.Marcados;
-import bo.gob.presidencia.appReloj.services.IMarcadosService;
+import bo.gob.bja.appReloj.entities.Marcados;
+import bo.gob.bja.appReloj.services.IMarcadosService;
 
 @RestController
 @RequestMapping("/api")

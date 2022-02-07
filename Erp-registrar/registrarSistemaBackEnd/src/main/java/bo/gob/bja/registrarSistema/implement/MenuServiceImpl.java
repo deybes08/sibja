@@ -1,4 +1,4 @@
-package bo.gob.presidencia.registrarSistema.implement;
+package bo.gob.bja.registrarSistema.implement;
 
 import java.util.List;
 
@@ -6,10 +6,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.registrarSistema.dao.IMenuDao;
-import bo.gob.presidencia.registrarSistema.entities.Menu;
-import bo.gob.presidencia.registrarSistema.entities.Sistema;
-import bo.gob.presidencia.registrarSistema.services.IMenuService;
+import bo.gob.bja.registrarSistema.dao.IMenuDao;
+import bo.gob.bja.registrarSistema.entities.Menu;
+import bo.gob.bja.registrarSistema.entities.Sistema;
+import bo.gob.bja.registrarSistema.services.IMenuService;
 
 @Service
 public class MenuServiceImpl implements IMenuService{

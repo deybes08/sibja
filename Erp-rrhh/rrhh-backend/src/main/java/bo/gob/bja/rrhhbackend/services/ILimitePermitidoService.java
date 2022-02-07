@@ -1,8 +1,8 @@
-package bo.gob.presidencia.rrhhbackend.services;
+package bo.gob.bja.rrhhbackend.services;
 
 import java.util.List;
 
-import bo.gob.presidencia.rrhhbackend.entities.LimitePermitido;
+import bo.gob.bja.rrhhbackend.entities.LimitePermitido;
 
 public interface ILimitePermitidoService {
 

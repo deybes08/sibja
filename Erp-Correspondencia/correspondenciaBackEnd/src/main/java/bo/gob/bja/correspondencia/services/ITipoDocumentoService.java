@@ -1,11 +1,11 @@
-package bo.gob.presidencia.correspondencia.services;
+package bo.gob.bja.correspondencia.services;
 
 import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import bo.gob.presidencia.correspondencia.entities.TipoDocumento;
+import bo.gob.bja.correspondencia.entities.TipoDocumento;
 
 public interface ITipoDocumentoService {
     

@@ -1,4 +1,4 @@
-package bo.gob.presidencia.correspondencia;
+package bo.gob.bja.correspondencia;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

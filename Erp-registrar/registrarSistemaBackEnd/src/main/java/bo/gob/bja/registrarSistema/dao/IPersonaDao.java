@@ -1,8 +1,8 @@
-package bo.gob.presidencia.registrarSistema.dao;
+package bo.gob.bja.registrarSistema.dao;
 
 import java.util.List;
 
-import bo.gob.presidencia.registrarSistema.entities.Persona;
+import bo.gob.bja.registrarSistema.entities.Persona;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

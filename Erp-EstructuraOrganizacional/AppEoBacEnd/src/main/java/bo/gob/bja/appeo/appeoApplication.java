@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appeo;
+package bo.gob.bja.appeo;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

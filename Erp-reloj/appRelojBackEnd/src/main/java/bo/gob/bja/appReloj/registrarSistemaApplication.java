@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appReloj;
+package bo.gob.bja.appReloj;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

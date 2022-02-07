@@ -1,6 +1,6 @@
-package bo.gob.presidencia.appReloj.dao;
+package bo.gob.bja.appReloj.dao;
 
-import bo.gob.presidencia.appReloj.entities.RegistroFacialBiometrica;
+import bo.gob.bja.appReloj.entities.RegistroFacialBiometrica;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface IRegistroFacialBiometricaDao extends JpaRepository<RegistroFacialBiometrica, Long>{

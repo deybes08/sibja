@@ -1,7 +1,7 @@
-package bo.gob.presidencia.appReloj.services;
+package bo.gob.bja.appReloj.services;
 
-import bo.gob.presidencia.appReloj.entities.MarcadorBiometrico;
-import bo.gob.presidencia.appReloj.entities.Piso;
+import bo.gob.bja.appReloj.entities.MarcadorBiometrico;
+import bo.gob.bja.appReloj.entities.Piso;
 import java.util.List;
 
 import org.springframework.data.domain.Page;

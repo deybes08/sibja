@@ -1,4 +1,4 @@
-package bo.gob.presidencia.correspondencia.implement;
+package bo.gob.bja.correspondencia.implement;
 
 import java.util.List;
 
@@ -6,9 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.correspondencia.dao.ICarpetaDao;
-import bo.gob.presidencia.correspondencia.entities.Carpeta;
-import bo.gob.presidencia.correspondencia.services.ICarpetaService;
+import bo.gob.bja.correspondencia.dao.ICarpetaDao;
+import bo.gob.bja.correspondencia.entities.Carpeta;
+import bo.gob.bja.correspondencia.services.ICarpetaService;
 
 @Service
 public class CarpertaServiceImpl implements ICarpetaService{

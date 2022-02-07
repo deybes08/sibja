@@ -1,11 +1,11 @@
-package bo.gob.presidencia.rrhhbackend.services;
+package bo.gob.bja.rrhhbackend.services;
 
 import java.util.List;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-import bo.gob.presidencia.rrhhbackend.entities.Empleado;
-import bo.gob.presidencia.rrhhbackend.entities.FilePersonal;
+import bo.gob.bja.rrhhbackend.entities.Empleado;
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
 
 public interface IFilePersonalService {
     

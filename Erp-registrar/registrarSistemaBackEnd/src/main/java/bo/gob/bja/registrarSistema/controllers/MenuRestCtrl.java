@@ -1,4 +1,4 @@
-package bo.gob.presidencia.registrarSistema.controllers;
+package bo.gob.bja.registrarSistema.controllers;
 
 import java.util.HashMap;
 import java.util.List;
@@ -19,12 +19,12 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.presidencia.registrarSistema.entities.Menu;
-import bo.gob.presidencia.registrarSistema.entities.Sistema;
-import bo.gob.presidencia.registrarSistema.entities.SubMenu;
-import bo.gob.presidencia.registrarSistema.implement.UsuarioServiceImpl;
-import bo.gob.presidencia.registrarSistema.services.IMenuService;
-import bo.gob.presidencia.registrarSistema.services.ISubMenuService;
+import bo.gob.bja.registrarSistema.entities.Menu;
+import bo.gob.bja.registrarSistema.entities.Sistema;
+import bo.gob.bja.registrarSistema.entities.SubMenu;
+import bo.gob.bja.registrarSistema.implement.UsuarioServiceImpl;
+import bo.gob.bja.registrarSistema.services.IMenuService;
+import bo.gob.bja.registrarSistema.services.ISubMenuService;
 import java.util.ArrayList;
 
 @RestController

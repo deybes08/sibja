@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.dao;
+package bo.gob.bja.rrhhbackend.dao;
 
 import java.util.List;
 
@@ -6,8 +6,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import bo.gob.presidencia.rrhhbackend.entities.Oficina;
-import bo.gob.presidencia.rrhhbackend.entities.Piso;
+import bo.gob.bja.rrhhbackend.entities.Oficina;
+import bo.gob.bja.rrhhbackend.entities.Piso;
 
 public interface IOficinaDao extends JpaRepository<Oficina, Long>{
     

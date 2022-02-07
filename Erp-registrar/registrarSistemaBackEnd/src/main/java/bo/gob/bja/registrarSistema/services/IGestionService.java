@@ -1,8 +1,8 @@
-package bo.gob.presidencia.registrarSistema.services;
+package bo.gob.bja.registrarSistema.services;
 
 import java.util.List;
 
-import bo.gob.presidencia.registrarSistema.entities.Gestion;
+import bo.gob.bja.registrarSistema.entities.Gestion;
 
 public interface IGestionService {
     

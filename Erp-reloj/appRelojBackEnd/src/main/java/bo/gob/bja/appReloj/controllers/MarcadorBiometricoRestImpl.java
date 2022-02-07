@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appReloj.controllers;
+package bo.gob.bja.appReloj.controllers;
 
 import java.util.HashMap;
 import java.util.List;
@@ -19,8 +19,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.presidencia.appReloj.entities.MarcadorBiometrico;
-import bo.gob.presidencia.appReloj.services.IMarcadorBiometricoService;
+import bo.gob.bja.appReloj.entities.MarcadorBiometrico;
+import bo.gob.bja.appReloj.services.IMarcadorBiometricoService;
 
 @RestController
 @RequestMapping("/api")

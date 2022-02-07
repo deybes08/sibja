@@ -1,9 +1,9 @@
-package bo.gob.presidencia.appeo.implement;
+package bo.gob.bja.appeo.implement;
 
-import bo.gob.presidencia.appeo.dao.IUnidadOrganizacionalDao;
-import bo.gob.presidencia.appeo.entities.DireccionAdministrativa;
-import bo.gob.presidencia.appeo.entities.UnidadOrganizacional;
-import bo.gob.presidencia.appeo.services.IUnidadOrganizacionalService;
+import bo.gob.bja.appeo.dao.IUnidadOrganizacionalDao;
+import bo.gob.bja.appeo.entities.DireccionAdministrativa;
+import bo.gob.bja.appeo.entities.UnidadOrganizacional;
+import bo.gob.bja.appeo.services.IUnidadOrganizacionalService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;

@@ -1,4 +1,4 @@
-package bo.gob.presidencia.registrarSistema.controllers;
+package bo.gob.bja.registrarSistema.controllers;
 
 import java.util.HashMap;
 import java.util.List;
@@ -17,8 +17,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.presidencia.registrarSistema.entities.Gestion;
-import bo.gob.presidencia.registrarSistema.services.IGestionService;
+import bo.gob.bja.registrarSistema.entities.Gestion;
+import bo.gob.bja.registrarSistema.services.IGestionService;
 
 @RestController
 @RequestMapping("/api")
