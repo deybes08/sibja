@@ -1,4 +1,4 @@
-package bo.gob.presidencia.ssoserver.configuration;
+package bo.gob.bja.ssoserver.configuration;
 
 import java.util.Arrays;
 

@@ -1,8 +1,8 @@
-package bo.gob.presidencia.ssoserver.services;
+package bo.gob.bja.ssoserver.services;
 
 import java.util.List;
 
-import bo.gob.presidencia.ssoserver.entities.Sistema;
+import bo.gob.bja.ssoserver.entities.Sistema;
 
 public interface ISistemaService {
 

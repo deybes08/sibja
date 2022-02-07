@@ -1,6 +1,6 @@
-package bo.gob.presidencia.ssoserver.entities;
+package bo.gob.bja.ssoserver.entities;
 
-import bo.gob.presidencia.ssoserver.configuration.JwtConfig;
+import bo.gob.bja.ssoserver.configuration.JwtConfig;
 import java.io.Serializable;
 import java.util.List;
 

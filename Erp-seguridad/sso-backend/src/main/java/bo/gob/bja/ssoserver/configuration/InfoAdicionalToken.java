@@ -1,10 +1,10 @@
-package bo.gob.presidencia.ssoserver.configuration;
+package bo.gob.bja.ssoserver.configuration;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import bo.gob.presidencia.ssoserver.entities.Usuario;
-import bo.gob.presidencia.ssoserver.services.IUsuarioService;
+import bo.gob.bja.ssoserver.entities.Usuario;
+import bo.gob.bja.ssoserver.services.IUsuarioService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.oauth2.common.DefaultOAuth2AccessToken;

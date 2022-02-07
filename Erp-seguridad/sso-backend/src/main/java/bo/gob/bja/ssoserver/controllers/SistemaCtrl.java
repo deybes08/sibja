@@ -1,10 +1,10 @@
-package bo.gob.presidencia.ssoserver.controllers;
+package bo.gob.bja.ssoserver.controllers;
 
 import java.util.HashMap;
 import java.util.Map;
 
-import bo.gob.presidencia.ssoserver.entities.Sistema;
-import bo.gob.presidencia.ssoserver.services.ISistemaService;
+import bo.gob.bja.ssoserver.entities.Sistema;
+import bo.gob.bja.ssoserver.services.ISistemaService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;

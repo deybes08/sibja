@@ -1,4 +1,4 @@
-package bo.gob.presidencia.ssoserver.configuration;
+package bo.gob.bja.ssoserver.configuration;
 
 public class JwtConfig {
     public static final String RSA_PRIVADA = "-----BEGIN RSA PRIVATE KEY-----\n"

@@ -1,4 +1,4 @@
-package bo.gob.presidencia.ssoserver.entities;
+package bo.gob.bja.ssoserver.entities;
 
 import java.io.Serializable;
 import java.time.LocalDate;

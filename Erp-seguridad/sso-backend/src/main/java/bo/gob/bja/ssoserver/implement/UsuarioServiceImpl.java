@@ -1,13 +1,13 @@
-package bo.gob.presidencia.ssoserver.implement;
+package bo.gob.bja.ssoserver.implement;
 
 import java.util.ArrayList;
 import java.util.List;
 
-import bo.gob.presidencia.ssoserver.dao.IUsuarioDao;
-import bo.gob.presidencia.ssoserver.entities.Permiso;
-import bo.gob.presidencia.ssoserver.entities.Rol;
-import bo.gob.presidencia.ssoserver.entities.Usuario;
-import bo.gob.presidencia.ssoserver.services.IUsuarioService;
+import bo.gob.bja.ssoserver.dao.IUsuarioDao;
+import bo.gob.bja.ssoserver.entities.Permiso;
+import bo.gob.bja.ssoserver.entities.Rol;
+import bo.gob.bja.ssoserver.entities.Usuario;
+import bo.gob.bja.ssoserver.services.IUsuarioService;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

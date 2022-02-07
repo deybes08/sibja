@@ -1,6 +1,6 @@
-package bo.gob.presidencia.ssoserver.dao;
+package bo.gob.bja.ssoserver.dao;
 
-import bo.gob.presidencia.ssoserver.entities.Sistema;
+import bo.gob.bja.ssoserver.entities.Sistema;
 
 import org.springframework.data.repository.CrudRepository;
 

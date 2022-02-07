@@ -1,4 +1,4 @@
-package bo.gob.presidencia.ssoserver;
+package bo.gob.bja.ssoserver;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

@@ -1,4 +1,4 @@
-package bo.gob.presidencia.ssoserver.configuration;
+package bo.gob.bja.ssoserver.configuration;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;

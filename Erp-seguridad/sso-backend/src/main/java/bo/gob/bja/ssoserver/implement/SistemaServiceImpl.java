@@ -1,10 +1,10 @@
-package bo.gob.presidencia.ssoserver.implement;
+package bo.gob.bja.ssoserver.implement;
 
 import java.util.List;
 
-import bo.gob.presidencia.ssoserver.dao.ISistemaDao;
-import bo.gob.presidencia.ssoserver.entities.Sistema;
-import bo.gob.presidencia.ssoserver.services.ISistemaService;
+import bo.gob.bja.ssoserver.dao.ISistemaDao;
+import bo.gob.bja.ssoserver.entities.Sistema;
+import bo.gob.bja.ssoserver.services.ISistemaService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
