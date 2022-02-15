@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appeo.dao;
+package bo.gob.bja.appeo.dao;
 
 import java.util.List;
 
@@ -7,7 +7,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-import bo.gob.presidencia.appeo.entities.FuenteFinanciamiento;
+import bo.gob.bja.appeo.entities.FuenteFinanciamiento;
 
 public interface IFuenteFinanciamientoDao extends JpaRepository<FuenteFinanciamiento, Long> {
     

@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appeo.configuration;
+package bo.gob.bja.appeo.configuration;
 
 import java.util.Arrays;
 

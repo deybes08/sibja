@@ -1,12 +1,12 @@
-package bo.gob.presidencia.appeo.services;
+package bo.gob.bja.appeo.services;
 
 import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import bo.gob.presidencia.appeo.entities.DetalleEscalaSalarial;
-import bo.gob.presidencia.appeo.entities.EscalaSalarial;
+import bo.gob.bja.appeo.entities.DetalleEscalaSalarial;
+import bo.gob.bja.appeo.entities.EscalaSalarial;
 
 public interface IDetalleEscalaSalarialService {
     

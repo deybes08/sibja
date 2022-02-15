@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appeo.controllers;
+package bo.gob.bja.appeo.controllers;
 
 import java.util.HashMap;
 import java.util.List;
@@ -17,11 +17,11 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.presidencia.appeo.entities.DetalleEscalaSalarial;
-import bo.gob.presidencia.appeo.entities.EscalaSalarial;
-import bo.gob.presidencia.appeo.entities.OrganoFinanciador;
-import bo.gob.presidencia.appeo.services.IDetalleEscalaSalarialService;
-import bo.gob.presidencia.appeo.services.IEscalaSalarialService;
+import bo.gob.bja.appeo.entities.DetalleEscalaSalarial;
+import bo.gob.bja.appeo.entities.EscalaSalarial;
+import bo.gob.bja.appeo.entities.OrganoFinanciador;
+import bo.gob.bja.appeo.services.IDetalleEscalaSalarialService;
+import bo.gob.bja.appeo.services.IEscalaSalarialService;
 
 @RestController
 @RequestMapping("/api")

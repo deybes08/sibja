@@ -1,12 +1,12 @@
-package bo.gob.presidencia.appeo.services;
+package bo.gob.bja.appeo.services;
 
 import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import bo.gob.presidencia.appeo.entities.FuenteFinanciamiento;
-import bo.gob.presidencia.appeo.entities.OrganoFinanciador;
+import bo.gob.bja.appeo.entities.FuenteFinanciamiento;
+import bo.gob.bja.appeo.entities.OrganoFinanciador;
 
 public interface IOrganoFinanciadorService {
     
