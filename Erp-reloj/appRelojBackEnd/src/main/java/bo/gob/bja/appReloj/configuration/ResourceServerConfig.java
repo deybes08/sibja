@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appReloj.configuration;
+package bo.gob.bja.appReloj.configuration;
 
 import java.util.Arrays;
 

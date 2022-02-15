@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.services;
+package bo.gob.bja.rrhhbackend.services;
 
 import java.io.IOException;
 import java.net.MalformedURLException;

@@ -1,4 +1,4 @@
-package bo.gob.presidencia.registrarSistema;
+package bo.gob.bja.registrarSistema;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

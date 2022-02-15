@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appReloj.dao;
+package bo.gob.bja.appReloj.dao;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -7,7 +7,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import bo.gob.presidencia.appReloj.entities.Marcados;
+import bo.gob.bja.appReloj.entities.Marcados;
 
 public interface IMarcadosDao extends JpaRepository<Marcados, Long>{
     /************************** */

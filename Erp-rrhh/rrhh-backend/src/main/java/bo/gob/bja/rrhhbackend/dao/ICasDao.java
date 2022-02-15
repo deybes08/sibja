@@ -1,12 +1,12 @@
-package bo.gob.presidencia.rrhhbackend.dao;
+package bo.gob.bja.rrhhbackend.dao;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-import bo.gob.presidencia.rrhhbackend.entities.Cas;
-import bo.gob.presidencia.rrhhbackend.entities.FilePersonal;
+import bo.gob.bja.rrhhbackend.entities.Cas;
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
 
 public interface ICasDao extends JpaRepository<Cas, Long> {
   

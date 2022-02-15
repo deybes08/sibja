@@ -1,8 +1,8 @@
-package bo.gob.presidencia.rrhhbackend.services;
+package bo.gob.bja.rrhhbackend.services;
 
 import java.util.List;
 
-import bo.gob.presidencia.rrhhbackend.entities.TipoHorario;
+import bo.gob.bja.rrhhbackend.entities.TipoHorario;
 
 public interface ITipoHorarioService {
     

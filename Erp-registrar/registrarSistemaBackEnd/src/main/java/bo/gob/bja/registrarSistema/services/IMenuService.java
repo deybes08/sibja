@@ -1,9 +1,9 @@
-package bo.gob.presidencia.registrarSistema.services;
+package bo.gob.bja.registrarSistema.services;
 
 import java.util.List;
 
-import bo.gob.presidencia.registrarSistema.entities.Menu;
-import bo.gob.presidencia.registrarSistema.entities.Sistema;
+import bo.gob.bja.registrarSistema.entities.Menu;
+import bo.gob.bja.registrarSistema.entities.Sistema;
 
 public interface IMenuService {
     

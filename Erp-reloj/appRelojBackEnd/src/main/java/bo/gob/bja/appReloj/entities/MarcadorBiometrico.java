@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appReloj.entities;
+package bo.gob.bja.appReloj.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;

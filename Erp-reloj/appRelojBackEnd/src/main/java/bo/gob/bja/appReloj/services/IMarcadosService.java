@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appReloj.services;
+package bo.gob.bja.appReloj.services;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -7,7 +7,7 @@ import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import bo.gob.presidencia.appReloj.entities.Marcados;
+import bo.gob.bja.appReloj.entities.Marcados;
 
 public interface IMarcadosService {
     

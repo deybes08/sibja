@@ -1,4 +1,4 @@
-package bo.gob.presidencia.registrarSistema.configuration;
+package bo.gob.bja.registrarSistema.configuration;
 
 public class JwtConfig {
     public static final Integer access_token_validity = 3600;

@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.controllers;
+package bo.gob.bja.rrhhbackend.controllers;
 
 import java.time.LocalDate;
 import java.util.HashMap;
@@ -18,18 +18,18 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.presidencia.rrhhbackend.entities.CondicionLaboral;
-import bo.gob.presidencia.rrhhbackend.entities.Contrato;
-import bo.gob.presidencia.rrhhbackend.entities.Empleado;
-import bo.gob.presidencia.rrhhbackend.entities.FilePersonal;
-import bo.gob.presidencia.rrhhbackend.entities.Planta;
-import bo.gob.presidencia.rrhhbackend.entities.RecindirCondicionLaboral;
-import bo.gob.presidencia.rrhhbackend.entities.TipoContrato;
-import bo.gob.presidencia.rrhhbackend.services.ICondicionLaboralService;
-import bo.gob.presidencia.rrhhbackend.services.IContratoService;
-import bo.gob.presidencia.rrhhbackend.services.IFilePersonalService;
-import bo.gob.presidencia.rrhhbackend.services.IPlantaService;
-import bo.gob.presidencia.rrhhbackend.services.IRecindirCondicionLaboralService;
+import bo.gob.bja.rrhhbackend.entities.CondicionLaboral;
+import bo.gob.bja.rrhhbackend.entities.Contrato;
+import bo.gob.bja.rrhhbackend.entities.Empleado;
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
+import bo.gob.bja.rrhhbackend.entities.Planta;
+import bo.gob.bja.rrhhbackend.entities.RecindirCondicionLaboral;
+import bo.gob.bja.rrhhbackend.entities.TipoContrato;
+import bo.gob.bja.rrhhbackend.services.ICondicionLaboralService;
+import bo.gob.bja.rrhhbackend.services.IContratoService;
+import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
+import bo.gob.bja.rrhhbackend.services.IPlantaService;
+import bo.gob.bja.rrhhbackend.services.IRecindirCondicionLaboralService;
 
 @RestController
 @RequestMapping("/api")

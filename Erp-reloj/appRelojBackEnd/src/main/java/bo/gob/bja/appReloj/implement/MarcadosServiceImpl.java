@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appReloj.implement;
+package bo.gob.bja.appReloj.implement;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
@@ -10,9 +10,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.appReloj.dao.IMarcadosDao;
-import bo.gob.presidencia.appReloj.entities.Marcados;
-import bo.gob.presidencia.appReloj.services.IMarcadosService;
+import bo.gob.bja.appReloj.dao.IMarcadosDao;
+import bo.gob.bja.appReloj.entities.Marcados;
+import bo.gob.bja.appReloj.services.IMarcadosService;
 
 @Service
 public class MarcadosServiceImpl implements IMarcadosService{

@@ -1,4 +1,4 @@
-package bo.gob.presidencia.registrarSistema;
+package bo.gob.bja.registrarSistema;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

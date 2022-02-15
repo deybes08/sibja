@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend;
+package bo.gob.bja.rrhhbackend;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

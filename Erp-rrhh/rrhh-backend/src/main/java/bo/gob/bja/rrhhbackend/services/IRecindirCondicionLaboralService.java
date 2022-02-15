@@ -1,6 +1,6 @@
-package bo.gob.presidencia.rrhhbackend.services;
+package bo.gob.bja.rrhhbackend.services;
 
-import bo.gob.presidencia.rrhhbackend.entities.RecindirCondicionLaboral;
+import bo.gob.bja.rrhhbackend.entities.RecindirCondicionLaboral;
 
 public interface IRecindirCondicionLaboralService {
     

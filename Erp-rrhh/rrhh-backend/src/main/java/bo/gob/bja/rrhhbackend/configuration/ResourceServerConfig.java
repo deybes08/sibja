@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.configuration;
+package bo.gob.bja.rrhhbackend.configuration;
 
 import java.util.Arrays;
 

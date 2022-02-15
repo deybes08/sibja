@@ -1,8 +1,8 @@
-package bo.gob.presidencia.correspondencia.dao;
+package bo.gob.bja.correspondencia.dao;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import bo.gob.presidencia.correspondencia.entities.Archivado;
+import bo.gob.bja.correspondencia.entities.Archivado;
 
 public interface IArchivadoDao extends JpaRepository<Archivado, Long>{
     

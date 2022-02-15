@@ -1,8 +1,8 @@
-package bo.gob.presidencia.rrhhbackend.services;
+package bo.gob.bja.rrhhbackend.services;
 
 import java.util.List;
 
-import bo.gob.presidencia.rrhhbackend.entities.Dependiente;
+import bo.gob.bja.rrhhbackend.entities.Dependiente;
 
 public interface IDependienteService {
     

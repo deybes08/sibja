@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.implement;
+package bo.gob.bja.rrhhbackend.implement;
 
 import java.util.List;
 
@@ -8,11 +8,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.rrhhbackend.dao.IMemorandumDao;
-import bo.gob.presidencia.rrhhbackend.entities.FilePersonal;
-import bo.gob.presidencia.rrhhbackend.entities.Memorandum;
-import bo.gob.presidencia.rrhhbackend.entities.TipoMemorandum;
-import bo.gob.presidencia.rrhhbackend.services.IMemorandumService;
+import bo.gob.bja.rrhhbackend.dao.IMemorandumDao;
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
+import bo.gob.bja.rrhhbackend.entities.Memorandum;
+import bo.gob.bja.rrhhbackend.entities.TipoMemorandum;
+import bo.gob.bja.rrhhbackend.services.IMemorandumService;
 
 @Service
 public class MemorandumServiceImpl implements IMemorandumService{

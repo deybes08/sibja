@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.implement;
+package bo.gob.bja.rrhhbackend.implement;
 
 import java.util.List;
 
@@ -8,9 +8,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.rrhhbackend.dao.ITituloDao;
-import bo.gob.presidencia.rrhhbackend.entities.Titulo;
-import bo.gob.presidencia.rrhhbackend.services.ITituloService;
+import bo.gob.bja.rrhhbackend.dao.ITituloDao;
+import bo.gob.bja.rrhhbackend.entities.Titulo;
+import bo.gob.bja.rrhhbackend.services.ITituloService;
 
 @Service
 public class TituloServiceImpl implements ITituloService{

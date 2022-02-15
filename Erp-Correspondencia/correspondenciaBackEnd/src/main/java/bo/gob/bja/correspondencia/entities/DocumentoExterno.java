@@ -1,4 +1,4 @@
-package bo.gob.presidencia.correspondencia.entities;
+package bo.gob.bja.correspondencia.entities;
 
 import javax.persistence.Entity;
 import javax.persistence.Table;

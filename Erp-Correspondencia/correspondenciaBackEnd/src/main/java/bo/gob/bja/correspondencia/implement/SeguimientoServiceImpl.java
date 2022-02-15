@@ -1,4 +1,4 @@
-package bo.gob.presidencia.correspondencia.implement;
+package bo.gob.bja.correspondencia.implement;
 
 import java.util.List;
 
@@ -6,9 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.correspondencia.dao.ISeguimientoDao;
-import bo.gob.presidencia.correspondencia.entities.Seguimiento;
-import bo.gob.presidencia.correspondencia.services.ISeguimientoService;
+import bo.gob.bja.correspondencia.dao.ISeguimientoDao;
+import bo.gob.bja.correspondencia.entities.Seguimiento;
+import bo.gob.bja.correspondencia.services.ISeguimientoService;
 
 @Service
 public class SeguimientoServiceImpl implements ISeguimientoService{

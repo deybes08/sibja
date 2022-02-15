@@ -16,7 +16,7 @@ export class AuthInterceptor implements HttpInterceptor {
         return next.handle(req).pipe(
             
             catchError(e=>{
-                if(e.status == 401 || this.loginService.isAuthenticated()){
+                if(e.status == 401){
                     this.loginService.logout();
                     this.loginService.guardarcliente();
                     window.location.href = host_login;

@@ -1,8 +1,8 @@
-package bo.gob.presidencia.appReloj.implement;
+package bo.gob.bja.appReloj.implement;
 
-import bo.gob.presidencia.appReloj.dao.IRegistroFacialBiometricaDao;
-import bo.gob.presidencia.appReloj.entities.RegistroFacialBiometrica;
-import bo.gob.presidencia.appReloj.services.IRegistroFacialBiometricaService;
+import bo.gob.bja.appReloj.dao.IRegistroFacialBiometricaDao;
+import bo.gob.bja.appReloj.entities.RegistroFacialBiometrica;
+import bo.gob.bja.appReloj.services.IRegistroFacialBiometricaService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

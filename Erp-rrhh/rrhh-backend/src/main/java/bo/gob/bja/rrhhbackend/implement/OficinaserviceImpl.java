@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.implement;
+package bo.gob.bja.rrhhbackend.implement;
 
 import java.util.List;
 
@@ -8,10 +8,10 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.rrhhbackend.dao.IOficinaDao;
-import bo.gob.presidencia.rrhhbackend.entities.Oficina;
-import bo.gob.presidencia.rrhhbackend.entities.Piso;
-import bo.gob.presidencia.rrhhbackend.services.IOficinaService;
+import bo.gob.bja.rrhhbackend.dao.IOficinaDao;
+import bo.gob.bja.rrhhbackend.entities.Oficina;
+import bo.gob.bja.rrhhbackend.entities.Piso;
+import bo.gob.bja.rrhhbackend.services.IOficinaService;
 
 @Service
 public class OficinaserviceImpl implements IOficinaService{

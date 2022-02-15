@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend;
+package bo.gob.bja.rrhhbackend;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

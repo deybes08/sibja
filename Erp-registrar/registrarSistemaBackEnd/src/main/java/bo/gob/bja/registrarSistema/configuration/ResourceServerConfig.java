@@ -1,4 +1,4 @@
-package bo.gob.presidencia.registrarSistema.configuration;
+package bo.gob.bja.registrarSistema.configuration;
 
 import java.util.Arrays;
 

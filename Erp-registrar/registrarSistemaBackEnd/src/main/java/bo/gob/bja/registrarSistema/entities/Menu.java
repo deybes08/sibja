@@ -1,11 +1,11 @@
-package bo.gob.presidencia.registrarSistema.entities;
+package bo.gob.bja.registrarSistema.entities;
 
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 
-import bo.gob.presidencia.registrarSistema.dto.MenuDTO;
+import bo.gob.bja.registrarSistema.dto.MenuDTO;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Column;

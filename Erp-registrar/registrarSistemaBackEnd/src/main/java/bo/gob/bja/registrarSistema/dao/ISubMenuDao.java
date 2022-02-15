@@ -1,11 +1,11 @@
-package bo.gob.presidencia.registrarSistema.dao;
+package bo.gob.bja.registrarSistema.dao;
 
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-import bo.gob.presidencia.registrarSistema.entities.SubMenu;
+import bo.gob.bja.registrarSistema.entities.SubMenu;
 
 public interface ISubMenuDao extends JpaRepository<SubMenu, Long> {
 

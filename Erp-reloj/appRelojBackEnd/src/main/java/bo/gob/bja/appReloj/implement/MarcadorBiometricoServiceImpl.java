@@ -1,9 +1,9 @@
-package bo.gob.presidencia.appReloj.implement;
+package bo.gob.bja.appReloj.implement;
 
-import bo.gob.presidencia.appReloj.dao.IMarcadorBiometricoDao;
-import bo.gob.presidencia.appReloj.entities.MarcadorBiometrico;
-import bo.gob.presidencia.appReloj.entities.Piso;
-import bo.gob.presidencia.appReloj.services.IMarcadorBiometricoService;
+import bo.gob.bja.appReloj.dao.IMarcadorBiometricoDao;
+import bo.gob.bja.appReloj.entities.MarcadorBiometrico;
+import bo.gob.bja.appReloj.entities.Piso;
+import bo.gob.bja.appReloj.services.IMarcadorBiometricoService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

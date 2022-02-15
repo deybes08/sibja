@@ -1,4 +1,4 @@
-package bo.gob.presidencia.registrarSistema.implement;
+package bo.gob.bja.registrarSistema.implement;
 
 import java.util.List;
 
@@ -6,9 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.registrarSistema.dao.IGestionDao;
-import bo.gob.presidencia.registrarSistema.entities.Gestion;
-import bo.gob.presidencia.registrarSistema.services.IGestionService;
+import bo.gob.bja.registrarSistema.dao.IGestionDao;
+import bo.gob.bja.registrarSistema.entities.Gestion;
+import bo.gob.bja.registrarSistema.services.IGestionService;
 
 @Service
 public class GestionServiceImpl implements IGestionService{

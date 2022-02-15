@@ -1,6 +1,6 @@
-package bo.gob.presidencia.appReloj.services;
+package bo.gob.bja.appReloj.services;
 
-import bo.gob.presidencia.appReloj.entities.RegistroHuellaBiometrica;
+import bo.gob.bja.appReloj.entities.RegistroHuellaBiometrica;
 import java.util.List;
 
 

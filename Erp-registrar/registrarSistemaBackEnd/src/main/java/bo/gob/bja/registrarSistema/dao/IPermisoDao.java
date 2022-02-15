@@ -1,6 +1,6 @@
-package bo.gob.presidencia.registrarSistema.dao;
+package bo.gob.bja.registrarSistema.dao;
 
-import bo.gob.presidencia.registrarSistema.entities.Permiso;
+import bo.gob.bja.registrarSistema.entities.Permiso;
 import java.util.List;
 import org.springframework.data.jpa.repository.Query;
 

@@ -1,6 +1,6 @@
-package bo.gob.presidencia.appReloj.dao;
+package bo.gob.bja.appReloj.dao;
 
-import bo.gob.presidencia.appReloj.entities.BiometricaEmpleado;
+import bo.gob.bja.appReloj.entities.BiometricaEmpleado;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 

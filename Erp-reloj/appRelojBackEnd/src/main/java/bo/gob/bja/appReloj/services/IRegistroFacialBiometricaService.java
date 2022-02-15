@@ -1,6 +1,6 @@
-package bo.gob.presidencia.appReloj.services;
+package bo.gob.bja.appReloj.services;
 
-import bo.gob.presidencia.appReloj.entities.RegistroFacialBiometrica;
+import bo.gob.bja.appReloj.entities.RegistroFacialBiometrica;
 import java.util.List;
 
 public interface IRegistroFacialBiometricaService {

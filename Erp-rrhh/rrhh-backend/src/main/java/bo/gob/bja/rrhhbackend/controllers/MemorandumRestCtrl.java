@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.controllers;
+package bo.gob.bja.rrhhbackend.controllers;
 
 import java.util.HashMap;
 import java.util.List;
@@ -19,8 +19,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.presidencia.rrhhbackend.entities.Memorandum;
-import bo.gob.presidencia.rrhhbackend.services.IMemorandumService;
+import bo.gob.bja.rrhhbackend.entities.Memorandum;
+import bo.gob.bja.rrhhbackend.services.IMemorandumService;
 
 @RestController
 @RequestMapping("/api")

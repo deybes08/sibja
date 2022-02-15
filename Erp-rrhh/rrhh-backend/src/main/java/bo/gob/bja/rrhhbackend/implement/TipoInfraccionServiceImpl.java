@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.implement;
+package bo.gob.bja.rrhhbackend.implement;
 
 import java.util.List;
 
@@ -6,9 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.rrhhbackend.dao.ITipoInfraccionDao;
-import bo.gob.presidencia.rrhhbackend.entities.TipoInfraccion;
-import bo.gob.presidencia.rrhhbackend.services.ITipoInfraccionService;
+import bo.gob.bja.rrhhbackend.dao.ITipoInfraccionDao;
+import bo.gob.bja.rrhhbackend.entities.TipoInfraccion;
+import bo.gob.bja.rrhhbackend.services.ITipoInfraccionService;
 
 @Service
 public class TipoInfraccionServiceImpl implements ITipoInfraccionService{

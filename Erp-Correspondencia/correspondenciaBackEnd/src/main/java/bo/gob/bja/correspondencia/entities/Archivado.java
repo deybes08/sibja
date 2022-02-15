@@ -1,4 +1,4 @@
-package bo.gob.presidencia.correspondencia.entities;
+package bo.gob.bja.correspondencia.entities;
 
 import java.io.Serializable;
 import java.time.LocalDate;

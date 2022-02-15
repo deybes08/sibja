@@ -1,4 +1,4 @@
-package bo.gob.presidencia.correspondencia.implement;
+package bo.gob.bja.correspondencia.implement;
 
 import java.util.List;
 
@@ -6,9 +6,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.correspondencia.dao.IAgruparDao;
-import bo.gob.presidencia.correspondencia.entities.Agrupar;
-import bo.gob.presidencia.correspondencia.services.IAgruparService;
+import bo.gob.bja.correspondencia.dao.IAgruparDao;
+import bo.gob.bja.correspondencia.entities.Agrupar;
+import bo.gob.bja.correspondencia.services.IAgruparService;
 
 @Service
 public class AgruparServiceImpl implements IAgruparService{
