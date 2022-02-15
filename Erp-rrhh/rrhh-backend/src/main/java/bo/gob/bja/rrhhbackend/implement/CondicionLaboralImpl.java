@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.implement;
+package bo.gob.bja.rrhhbackend.implement;
 
 import java.util.List;
 
@@ -6,10 +6,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.rrhhbackend.dao.ICondicionLaboralDao;
-import bo.gob.presidencia.rrhhbackend.entities.CondicionLaboral;
-import bo.gob.presidencia.rrhhbackend.entities.FilePersonal;
-import bo.gob.presidencia.rrhhbackend.services.ICondicionLaboralService;
+import bo.gob.bja.rrhhbackend.dao.ICondicionLaboralDao;
+import bo.gob.bja.rrhhbackend.entities.CondicionLaboral;
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
+import bo.gob.bja.rrhhbackend.services.ICondicionLaboralService;
 
 @Service
 public class CondicionLaboralImpl implements ICondicionLaboralService{

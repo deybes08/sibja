@@ -1,5 +1,5 @@
 
-package bo.gob.presidencia.appeo.entities;
+package bo.gob.bja.appeo.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;

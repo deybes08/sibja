@@ -1,4 +1,4 @@
-package bo.gob.presidencia.correspondencia.implement;
+package bo.gob.bja.correspondencia.implement;
 
 import java.util.List;
 
@@ -8,9 +8,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.correspondencia.dao.ITipoDocumentoDao;
-import bo.gob.presidencia.correspondencia.entities.TipoDocumento;
-import bo.gob.presidencia.correspondencia.services.ITipoDocumentoService;
+import bo.gob.bja.correspondencia.dao.ITipoDocumentoDao;
+import bo.gob.bja.correspondencia.entities.TipoDocumento;
+import bo.gob.bja.correspondencia.services.ITipoDocumentoService;
 
 @Service
 public class ITipoDocumentoServiceImpl implements ITipoDocumentoService{

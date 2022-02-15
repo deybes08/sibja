@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.implement;
+package bo.gob.bja.rrhhbackend.implement;
 
 import java.util.List;
 
@@ -8,9 +8,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.rrhhbackend.dao.ICursoDao;
-import bo.gob.presidencia.rrhhbackend.entities.Curso;
-import bo.gob.presidencia.rrhhbackend.services.ICursoService;
+import bo.gob.bja.rrhhbackend.dao.ICursoDao;
+import bo.gob.bja.rrhhbackend.entities.Curso;
+import bo.gob.bja.rrhhbackend.services.ICursoService;
 
 @Service
 public class ICursoServiceImpl implements ICursoService{

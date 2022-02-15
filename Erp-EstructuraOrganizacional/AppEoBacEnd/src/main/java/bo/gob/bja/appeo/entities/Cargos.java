@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appeo.entities;
+package bo.gob.bja.appeo.entities;
 
 import java.io.Serializable;
 import java.time.LocalDate;

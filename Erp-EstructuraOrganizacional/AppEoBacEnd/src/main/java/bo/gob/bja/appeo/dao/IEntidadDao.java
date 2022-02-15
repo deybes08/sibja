@@ -1,6 +1,6 @@
-package bo.gob.presidencia.appeo.dao;
+package bo.gob.bja.appeo.dao;
 
-import bo.gob.presidencia.appeo.entities.Entidad;
+import bo.gob.bja.appeo.entities.Entidad;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 

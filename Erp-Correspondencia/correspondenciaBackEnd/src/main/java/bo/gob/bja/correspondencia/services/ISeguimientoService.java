@@ -1,8 +1,8 @@
-package bo.gob.presidencia.correspondencia.services;
+package bo.gob.bja.correspondencia.services;
 
 import java.util.List;
 
-import bo.gob.presidencia.correspondencia.entities.Seguimiento;
+import bo.gob.bja.correspondencia.entities.Seguimiento;
 
 public interface ISeguimientoService {
     

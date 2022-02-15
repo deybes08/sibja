@@ -1,10 +1,10 @@
-package bo.gob.presidencia.registrarSistema.implement;
+package bo.gob.bja.registrarSistema.implement;
 
 import java.util.List;
 
-import bo.gob.presidencia.registrarSistema.dao.ISistemaDao;
-import bo.gob.presidencia.registrarSistema.entities.Sistema;
-import bo.gob.presidencia.registrarSistema.services.ISistemaService;
+import bo.gob.bja.registrarSistema.dao.ISistemaDao;
+import bo.gob.bja.registrarSistema.entities.Sistema;
+import bo.gob.bja.registrarSistema.services.ISistemaService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

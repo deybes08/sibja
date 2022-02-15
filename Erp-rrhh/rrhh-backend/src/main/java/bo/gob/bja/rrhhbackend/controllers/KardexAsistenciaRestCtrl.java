@@ -1,7 +1,7 @@
-package bo.gob.presidencia.rrhhbackend.controllers;
+package bo.gob.bja.rrhhbackend.controllers;
 
-import bo.gob.presidencia.rrhhbackend.entities.KardexAsistencia;
-import bo.gob.presidencia.rrhhbackend.services.IKardexAsistenciaService;
+import bo.gob.bja.rrhhbackend.entities.KardexAsistencia;
+import bo.gob.bja.rrhhbackend.services.IKardexAsistenciaService;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import org.springframework.beans.factory.annotation.Autowired;

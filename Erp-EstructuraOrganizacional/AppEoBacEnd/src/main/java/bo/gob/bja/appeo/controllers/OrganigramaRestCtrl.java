@@ -1,8 +1,8 @@
-package bo.gob.presidencia.appeo.controllers;
+package bo.gob.bja.appeo.controllers;
 
-import bo.gob.presidencia.appeo.entities.Organigrama;
-import bo.gob.presidencia.appeo.services.IOrganigramaDetalleService;
-import bo.gob.presidencia.appeo.services.IOrganigramaService;
+import bo.gob.bja.appeo.entities.Organigrama;
+import bo.gob.bja.appeo.services.IOrganigramaDetalleService;
+import bo.gob.bja.appeo.services.IOrganigramaService;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

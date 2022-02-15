@@ -1,8 +1,8 @@
-package bo.gob.presidencia.appeo.implement;
+package bo.gob.bja.appeo.implement;
 
-import bo.gob.presidencia.appeo.dao.IOrganigramaDao;
-import bo.gob.presidencia.appeo.entities.Organigrama;
-import bo.gob.presidencia.appeo.services.IOrganigramaService;
+import bo.gob.bja.appeo.dao.IOrganigramaDao;
+import bo.gob.bja.appeo.entities.Organigrama;
+import bo.gob.bja.appeo.services.IOrganigramaService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;

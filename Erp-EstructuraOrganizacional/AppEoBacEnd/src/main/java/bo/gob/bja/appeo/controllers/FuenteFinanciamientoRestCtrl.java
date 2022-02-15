@@ -1,6 +1,6 @@
-package bo.gob.presidencia.appeo.controllers;
+package bo.gob.bja.appeo.controllers;
 
-import bo.gob.presidencia.appeo.services.IFuenteFinanciamientoService;
+import bo.gob.bja.appeo.services.IFuenteFinanciamientoService;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,7 +17,7 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import bo.gob.presidencia.appeo.entities.FuenteFinanciamiento;
+import bo.gob.bja.appeo.entities.FuenteFinanciamiento;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 

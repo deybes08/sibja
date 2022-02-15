@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appeo.dao;
+package bo.gob.bja.appeo.dao;
 
 import java.util.List;
 
@@ -9,8 +9,8 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.appeo.entities.EscalaSalarial;
-import bo.gob.presidencia.appeo.entities.OrganoFinanciador;
+import bo.gob.bja.appeo.entities.EscalaSalarial;
+import bo.gob.bja.appeo.entities.OrganoFinanciador;
 
 
 public interface IEscalaSalarialDao extends JpaRepository<EscalaSalarial, Long>{

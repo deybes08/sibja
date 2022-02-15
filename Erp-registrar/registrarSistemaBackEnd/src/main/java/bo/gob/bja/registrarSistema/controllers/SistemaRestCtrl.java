@@ -1,11 +1,11 @@
-package bo.gob.presidencia.registrarSistema.controllers;
+package bo.gob.bja.registrarSistema.controllers;
 
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import bo.gob.presidencia.registrarSistema.entities.Sistema;
-import bo.gob.presidencia.registrarSistema.services.ISistemaService;
+import bo.gob.bja.registrarSistema.entities.Sistema;
+import bo.gob.bja.registrarSistema.services.ISistemaService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;

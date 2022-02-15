@@ -1,8 +1,8 @@
-package bo.gob.presidencia.correspondencia.dao;
+package bo.gob.bja.correspondencia.dao;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import bo.gob.presidencia.correspondencia.entities.Estado;
+import bo.gob.bja.correspondencia.entities.Estado;
 
 public interface IEstadoDao extends JpaRepository<Estado, Long>{
     

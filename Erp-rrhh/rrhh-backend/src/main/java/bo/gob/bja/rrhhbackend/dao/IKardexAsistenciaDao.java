@@ -1,6 +1,6 @@
-package bo.gob.presidencia.rrhhbackend.dao;
+package bo.gob.bja.rrhhbackend.dao;
 
-import bo.gob.presidencia.rrhhbackend.entities.KardexAsistencia;
+import bo.gob.bja.rrhhbackend.entities.KardexAsistencia;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import org.springframework.data.domain.Page;

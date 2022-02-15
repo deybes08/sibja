@@ -1,4 +1,4 @@
-package bo.gob.presidencia.appeo.dao;
+package bo.gob.bja.appeo.dao;
 
 import java.util.List;
 
@@ -9,9 +9,9 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.appeo.entities.Organigrama;
-import bo.gob.presidencia.appeo.entities.OrganigramaDetalle;
-import bo.gob.presidencia.appeo.entities.UnidadOrganizacional;
+import bo.gob.bja.appeo.entities.Organigrama;
+import bo.gob.bja.appeo.entities.OrganigramaDetalle;
+import bo.gob.bja.appeo.entities.UnidadOrganizacional;
 
 public interface IOrganigramaDetalleDao extends JpaRepository<OrganigramaDetalle, Long>{
     

@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.dao;
+package bo.gob.bja.rrhhbackend.dao;
 
 import java.util.List;
 import java.time.LocalDate;
@@ -7,8 +7,8 @@ import java.time.LocalTime;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-import bo.gob.presidencia.rrhhbackend.entities.Empleado;
-import bo.gob.presidencia.rrhhbackend.entities.FilePersonal;
+import bo.gob.bja.rrhhbackend.entities.Empleado;
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
 
 public interface IFilePersonalDao extends JpaRepository<FilePersonal, Long> {
     

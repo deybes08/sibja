@@ -1,7 +1,7 @@
-package bo.gob.presidencia.appReloj.controllers;
+package bo.gob.bja.appReloj.controllers;
 
-import bo.gob.presidencia.appReloj.entities.RegistroFacialBiometrica;
-import bo.gob.presidencia.appReloj.services.IRegistroFacialBiometricaService;
+import bo.gob.bja.appReloj.entities.RegistroFacialBiometrica;
+import bo.gob.bja.appReloj.services.IRegistroFacialBiometricaService;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

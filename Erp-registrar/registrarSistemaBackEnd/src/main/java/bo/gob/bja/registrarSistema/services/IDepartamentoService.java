@@ -1,0 +1,16 @@
+package bo.gob.bja.registrarSistema.services;
+
+import java.util.List;
+
+import bo.gob.bja.registrarSistema.entities.Departamento;
+
+public interface IDepartamentoService {
+    
+    public List<Departamento> findAll();
+
+    public Departamento findById(Long id);
+
+    public Departamento save(Departamento departamento);
+
+    public void delete(Long id);
+}

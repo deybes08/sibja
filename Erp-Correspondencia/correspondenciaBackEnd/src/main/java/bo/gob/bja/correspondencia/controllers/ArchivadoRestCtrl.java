@@ -1,4 +1,4 @@
-package bo.gob.presidencia.correspondencia.controllers;
+package bo.gob.bja.correspondencia.controllers;
 
 import java.util.HashMap;
 import java.util.List;
@@ -17,8 +17,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.presidencia.correspondencia.entities.Archivado;
-import bo.gob.presidencia.correspondencia.services.IArchivadoService;
+import bo.gob.bja.correspondencia.entities.Archivado;
+import bo.gob.bja.correspondencia.services.IArchivadoService;
 
 @RestController
 @RequestMapping("/api")

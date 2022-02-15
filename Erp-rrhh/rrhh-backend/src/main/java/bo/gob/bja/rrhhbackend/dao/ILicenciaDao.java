@@ -1,8 +1,8 @@
-package bo.gob.presidencia.rrhhbackend.dao;
+package bo.gob.bja.rrhhbackend.dao;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import bo.gob.presidencia.rrhhbackend.entities.Licencia;
+import bo.gob.bja.rrhhbackend.entities.Licencia;
 
 import java.time.LocalDate;
 import java.time.LocalTime;

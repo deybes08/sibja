@@ -1,8 +1,8 @@
-package bo.gob.presidencia.appeo.implement;
+package bo.gob.bja.appeo.implement;
 
-import bo.gob.presidencia.appeo.dao.IPuestosDao;
-import bo.gob.presidencia.appeo.entities.Puestos;
-import bo.gob.presidencia.appeo.services.IPuestosService;
+import bo.gob.bja.appeo.dao.IPuestosDao;
+import bo.gob.bja.appeo.entities.Puestos;
+import bo.gob.bja.appeo.services.IPuestosService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;

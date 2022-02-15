@@ -1,0 +1,42 @@
+package bo.gob.bja.registrarSistema.implement;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import bo.gob.bja.registrarSistema.dao.IRedSaludDao;
+import bo.gob.bja.registrarSistema.entities.RedSalud;
+import bo.gob.bja.registrarSistema.services.IRedSaludService;
+
+@Service
+public class RedSaludServiceImpl implements IRedSaludService{
+    
+    @Autowired
+    private IRedSaludDao redSaludDao;
+    
+    @Override
+    @Transactional(readOnly = true)
+    public List<RedSalud> findAll(){
+        return (List<RedSalud>) redSaludDao.findAll();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public RedSalud findById(Long id) {
+        return redSaludDao.findById(id).orElse(null);
+    }
+
+    @Override
+    @Transactional
+    public RedSalud save(RedSalud redSalud) {
+        return redSaludDao.save(redSalud);
+    }
+
+    @Override
+    @Transactional
+    public void delete(Long id) {
+        redSaludDao.deleteById(id);
+    }
+}

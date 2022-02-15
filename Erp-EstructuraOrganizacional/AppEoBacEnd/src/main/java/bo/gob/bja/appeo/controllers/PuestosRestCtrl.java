@@ -1,7 +1,7 @@
-package bo.gob.presidencia.appeo.controllers;
+package bo.gob.bja.appeo.controllers;
 
-import bo.gob.presidencia.appeo.entities.Puestos;
-import bo.gob.presidencia.appeo.services.IPuestosService;
+import bo.gob.bja.appeo.entities.Puestos;
+import bo.gob.bja.appeo.services.IPuestosService;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;

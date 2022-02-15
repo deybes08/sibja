@@ -1,8 +1,8 @@
-package bo.gob.presidencia.appeo.services;
+package bo.gob.bja.appeo.services;
 
-import bo.gob.presidencia.appeo.entities.Organigrama;
-import bo.gob.presidencia.appeo.entities.OrganigramaDetalle;
-import bo.gob.presidencia.appeo.entities.UnidadOrganizacional;
+import bo.gob.bja.appeo.entities.Organigrama;
+import bo.gob.bja.appeo.entities.OrganigramaDetalle;
+import bo.gob.bja.appeo.entities.UnidadOrganizacional;
 import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

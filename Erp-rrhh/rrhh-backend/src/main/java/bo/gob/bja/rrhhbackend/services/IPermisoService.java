@@ -1,10 +1,10 @@
-package bo.gob.presidencia.rrhhbackend.services;
+package bo.gob.bja.rrhhbackend.services;
 
 import java.util.List;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
-import bo.gob.presidencia.rrhhbackend.entities.Permiso;
+import bo.gob.bja.rrhhbackend.entities.Permiso;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

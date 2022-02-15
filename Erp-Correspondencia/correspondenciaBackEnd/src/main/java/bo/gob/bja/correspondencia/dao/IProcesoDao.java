@@ -1,11 +1,11 @@
-package bo.gob.presidencia.correspondencia.dao;
+package bo.gob.bja.correspondencia.dao;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-import bo.gob.presidencia.correspondencia.entities.Proceso;
+import bo.gob.bja.correspondencia.entities.Proceso;
 
 public interface IProcesoDao extends JpaRepository<Proceso, Long>{
     

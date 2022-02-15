@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.implement;
+package bo.gob.bja.rrhhbackend.implement;
 
 import java.io.File;
 import java.io.IOException;
@@ -15,7 +15,7 @@ import org.springframework.core.io.UrlResource;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import bo.gob.presidencia.rrhhbackend.services.IUploadFileService;
+import bo.gob.bja.rrhhbackend.services.IUploadFileService;
 
 @Service
 public class UploadFileServiceImpl implements IUploadFileService{

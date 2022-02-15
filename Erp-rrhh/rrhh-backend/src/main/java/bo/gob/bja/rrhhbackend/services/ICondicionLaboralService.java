@@ -1,9 +1,9 @@
-package bo.gob.presidencia.rrhhbackend.services;
+package bo.gob.bja.rrhhbackend.services;
 
 import java.util.List;
 
-import bo.gob.presidencia.rrhhbackend.entities.CondicionLaboral;
-import bo.gob.presidencia.rrhhbackend.entities.FilePersonal;
+import bo.gob.bja.rrhhbackend.entities.CondicionLaboral;
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
 
 public interface ICondicionLaboralService {
     

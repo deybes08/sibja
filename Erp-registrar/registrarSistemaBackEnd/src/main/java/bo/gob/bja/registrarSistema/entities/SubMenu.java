@@ -1,4 +1,4 @@
-package bo.gob.presidencia.registrarSistema.entities;
+package bo.gob.bja.registrarSistema.entities;
 
 import java.io.Serializable;
 import java.util.Date;

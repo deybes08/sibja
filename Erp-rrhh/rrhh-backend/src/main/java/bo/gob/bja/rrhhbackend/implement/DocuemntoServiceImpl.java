@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.implement;
+package bo.gob.bja.rrhhbackend.implement;
 
 import java.util.List;
 
@@ -6,10 +6,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.rrhhbackend.dao.IDocumentoDao;
-import bo.gob.presidencia.rrhhbackend.entities.Documento;
-import bo.gob.presidencia.rrhhbackend.entities.Requisito;
-import bo.gob.presidencia.rrhhbackend.services.IDocumentoService;
+import bo.gob.bja.rrhhbackend.dao.IDocumentoDao;
+import bo.gob.bja.rrhhbackend.entities.Documento;
+import bo.gob.bja.rrhhbackend.entities.Requisito;
+import bo.gob.bja.rrhhbackend.services.IDocumentoService;
 
 @Service
 public class DocuemntoServiceImpl implements IDocumentoService {

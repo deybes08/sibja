@@ -1,11 +1,11 @@
-package bo.gob.presidencia.rrhhbackend.services;
+package bo.gob.bja.rrhhbackend.services;
 
 import java.util.List;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import bo.gob.presidencia.rrhhbackend.entities.Titulo;
+import bo.gob.bja.rrhhbackend.entities.Titulo;
 
 public interface ITituloService {
     

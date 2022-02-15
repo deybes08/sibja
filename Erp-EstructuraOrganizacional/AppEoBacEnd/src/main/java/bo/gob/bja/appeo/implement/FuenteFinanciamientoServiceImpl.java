@@ -1,9 +1,9 @@
-package bo.gob.presidencia.appeo.implement;
+package bo.gob.bja.appeo.implement;
 
-import bo.gob.presidencia.appeo.dao.IFuenteFinanciamientoDao;
-import bo.gob.presidencia.appeo.services.IFuenteFinanciamientoService;
+import bo.gob.bja.appeo.dao.IFuenteFinanciamientoDao;
+import bo.gob.bja.appeo.services.IFuenteFinanciamientoService;
 import java.util.List;
-import bo.gob.presidencia.appeo.entities.FuenteFinanciamiento;
+import bo.gob.bja.appeo.entities.FuenteFinanciamiento;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

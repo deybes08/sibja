@@ -1,9 +1,9 @@
-package bo.gob.presidencia.rrhhbackend.services;
+package bo.gob.bja.rrhhbackend.services;
 
 import java.util.List;
 
-import bo.gob.presidencia.rrhhbackend.entities.Documento;
-import bo.gob.presidencia.rrhhbackend.entities.Requisito;
+import bo.gob.bja.rrhhbackend.entities.Documento;
+import bo.gob.bja.rrhhbackend.entities.Requisito;
 
 public interface IDocumentoService {
     

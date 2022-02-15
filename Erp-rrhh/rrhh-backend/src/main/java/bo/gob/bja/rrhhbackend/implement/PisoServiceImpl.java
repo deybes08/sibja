@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.implement;
+package bo.gob.bja.rrhhbackend.implement;
 
 import java.util.List;
 
@@ -6,10 +6,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.rrhhbackend.dao.IPisoDao;
-import bo.gob.presidencia.rrhhbackend.entities.Infraestructura;
-import bo.gob.presidencia.rrhhbackend.entities.Piso;
-import bo.gob.presidencia.rrhhbackend.services.IPisoService;
+import bo.gob.bja.rrhhbackend.dao.IPisoDao;
+import bo.gob.bja.rrhhbackend.entities.Infraestructura;
+import bo.gob.bja.rrhhbackend.entities.Piso;
+import bo.gob.bja.rrhhbackend.services.IPisoService;
 
 @Service
 public class PisoServiceImpl implements IPisoService{

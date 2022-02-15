@@ -1,9 +1,9 @@
-package bo.gob.presidencia.rrhhbackend.services;
+package bo.gob.bja.rrhhbackend.services;
 
 import java.util.List;
 
-import bo.gob.presidencia.rrhhbackend.entities.Infraestructura;
-import bo.gob.presidencia.rrhhbackend.entities.Piso;
+import bo.gob.bja.rrhhbackend.entities.Infraestructura;
+import bo.gob.bja.rrhhbackend.entities.Piso;
 
 public interface IPisoService {
     

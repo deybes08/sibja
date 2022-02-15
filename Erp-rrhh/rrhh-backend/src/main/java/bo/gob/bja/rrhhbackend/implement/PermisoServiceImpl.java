@@ -1,4 +1,4 @@
-package bo.gob.presidencia.rrhhbackend.implement;
+package bo.gob.bja.rrhhbackend.implement;
 
 import java.util.List;
 import java.time.LocalDate;
@@ -8,9 +8,9 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.presidencia.rrhhbackend.dao.IPermisoDao;
-import bo.gob.presidencia.rrhhbackend.entities.Permiso;
-import bo.gob.presidencia.rrhhbackend.services.IPermisoService;
+import bo.gob.bja.rrhhbackend.dao.IPermisoDao;
+import bo.gob.bja.rrhhbackend.entities.Permiso;
+import bo.gob.bja.rrhhbackend.services.IPermisoService;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
