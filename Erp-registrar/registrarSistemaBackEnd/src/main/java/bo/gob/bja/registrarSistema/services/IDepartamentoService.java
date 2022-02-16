@@ -13,4 +13,6 @@ public interface IDepartamentoService {
     public Departamento save(Departamento departamento);
 
     public void delete(Long id);
+
+    List<Departamento> findByDepartamentos(String buscarDepartamento);
 }

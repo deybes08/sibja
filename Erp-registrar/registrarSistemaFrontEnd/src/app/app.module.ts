@@ -69,6 +69,7 @@ import { DatospruebaComponent } from './pages/views/datosPostulante/datosprueba.
 import { EntidadComponent } from './pages/views/entidad/entidad.component';
 import { PaginatorComponent } from './pages/views/paginator/paginator.component';
 import { GestionComponent } from './pages/views/gestion/gestion.component';
+import { DepartamentoComponent } from './pages/views/departamento/departamento.component';
 
 
 @NgModule({
@@ -96,7 +97,8 @@ import { GestionComponent } from './pages/views/gestion/gestion.component';
     EntidadComponent,
     PaginatorComponent,
     SafePipe,
-    GestionComponent
+    GestionComponent,
+    DepartamentoComponent
     
   ],
   imports: [

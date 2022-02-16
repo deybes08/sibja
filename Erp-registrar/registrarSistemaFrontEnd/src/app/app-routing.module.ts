@@ -4,6 +4,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
 import { ChatComponent } from './pages/views/chat/chat.component';
 import { DatospruebaComponent } from './pages/views/datosPostulante/datosprueba.component';
+import { DepartamentoComponent } from './pages/views/departamento/departamento.component';
 import { EntidadComponent } from './pages/views/entidad/entidad.component';
 import { GestionComponent } from './pages/views/gestion/gestion.component';
 import { HomeComponent } from './pages/views/home/home.component';
@@ -37,6 +38,7 @@ const routes: Routes = [
   { path: 'entidad', component: EntidadComponent, canActivate: [AuthGuard], data: { title: 'Entidad' } },
   { path: 'persona/page/:page/:nombre', component: PersonaComponent, data: { title: 'Personas mias' } },
   { path: 'gestion', component: GestionComponent, canActivate: [AuthGuard], data: { title: 'Gestion' } },
+  { path: 'departamento', component: DepartamentoComponent, canActivate: [AuthGuard], data: { title: 'Departamento' } },
   
 ];
 
