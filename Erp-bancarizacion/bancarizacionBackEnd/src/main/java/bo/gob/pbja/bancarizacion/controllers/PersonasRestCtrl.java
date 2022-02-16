@@ -1,0 +1,33 @@
+package bo.gob.pbja.bancarizacion.controllers;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import bo.gob.pbja.bancarizacion.entitiesSecondary.Persona;
+import bo.gob.pbja.bancarizacion.services.IPersonaService;
+
+@RestController
+@RequestMapping("/api")
+public class PersonasRestCtrl {
+    
+    @Autowired
+    private IPersonaService personaService;
+
+
+    @GetMapping("/persona/PersonasSinAbonoCuenta/{page}/{busqueda}")
+    public Page<Persona> PersonasSinCuenta(@PathVariable Integer page, @PathVariable String busqueda){
+        if(busqueda.isEmpty()){
+        	busqueda="";
+        }              
+        
+        return personaService.findAllPersonasSinAbonoCuenta(PageRequest.of(page, 10),busqueda);
+    }
+
+
+
+}

@@ -1,0 +1,24 @@
+package bo.gob.pbja.bancarizacion.services;
+
+import java.util.List;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+import bo.gob.pbja.bancarizacion.entities.Beneficiario;
+
+public interface IBeneficiarioService {
+
+	public List<Beneficiario> findAll();
+
+	public Beneficiario findById(Long id);
+
+	public Beneficiario save(Beneficiario beneficiario);
+
+	public void delete(Long id);
+
+	public Page<Beneficiario> findAllPersonasBeneficiario(Pageable pageable, String busqueda);
+	
+	public Page<Beneficiario> findAllBeneficiarioVerificado(Pageable pageable);
+
+}

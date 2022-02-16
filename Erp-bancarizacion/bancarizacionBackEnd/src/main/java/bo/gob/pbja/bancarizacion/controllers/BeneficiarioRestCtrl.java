@@ -1,0 +1,249 @@
+package bo.gob.pbja.bancarizacion.controllers;
+
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.UUID;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.util.StringUtils;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
+
+import bo.gob.pbja.bancarizacion.entities.Beneficiario;
+import bo.gob.pbja.bancarizacion.services.IBeneficiarioService;
+
+@RestController
+@RequestMapping("/api")
+public class BeneficiarioRestCtrl {
+
+    @Autowired
+    private IBeneficiarioService beneficiarioService;
+
+
+    @GetMapping("/beneficiario/PersonasBeneficiario/{page}/{busqueda}")
+    public Page<Beneficiario> PersonasBeneficiario(@PathVariable Integer page, @PathVariable String busqueda){
+        if(busqueda.isEmpty()){
+        	busqueda="";
+        }
+        return beneficiarioService.findAllPersonasBeneficiario(PageRequest.of(page, 10),busqueda);
+    }    
+    
+    @GetMapping("/beneficiario/BeneficiarioVerificado/{page}")
+    public Page<Beneficiario> BeneficiarioVerificado(@PathVariable Integer page){
+        return beneficiarioService.findAllBeneficiarioVerificado(PageRequest.of(page, 10));
+    }    
+    
+        
+    @GetMapping("/beneficiario/{id}")
+	public ResponseEntity<?> show(@PathVariable Long id) {
+
+		Beneficiario Beneficiario = null;
+		Map<String, Object> response = new HashMap<>();
+
+		try {
+			Beneficiario = beneficiarioService.findById(id);
+		} catch (DataAccessException e) {
+			response.put("mensaje", "Error al realizar la consulta en la base de datos");
+			response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		if (Beneficiario == null) {
+			response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+		}
+
+		return new ResponseEntity<Beneficiario>(Beneficiario, HttpStatus.OK);
+	}
+
+	@PostMapping("/beneficiario")
+	public ResponseEntity<?> create(@RequestBody Beneficiario beneficiario) {
+
+		Beneficiario BeneficiarioNew = null;
+		Map<String, Object> response = new HashMap<>();
+		
+		try {
+			BeneficiarioNew = beneficiarioService.save(beneficiario);
+		} catch (DataAccessException e) {
+			response.put("mensaje", "Error al realizar la consulta en la base de datos");
+			response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+		response.put("Beneficiario", BeneficiarioNew);
+		return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+	}
+
+	@PutMapping("/beneficiario/{idbeneficiario}")
+	public ResponseEntity<?> update(@RequestBody Beneficiario beneficiario, @PathVariable Long idbeneficiario) {
+
+		Beneficiario BeneficiarioActual = beneficiarioService.findById(idbeneficiario);
+		Beneficiario BeneficiarioUpdate = null;
+		
+		Map<String, Object> response = new HashMap<>();
+
+		if (BeneficiarioActual == null) {
+			response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(idbeneficiario.toString()).concat(" no existe en la Base de Datos"));
+			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+		}
+
+		try {			
+			BeneficiarioActual.setPrimerNombre(beneficiario.getPrimerNombre());
+			BeneficiarioActual.setSegundoNombre(beneficiario.getSegundoNombre());
+			BeneficiarioActual.setTercerNombre(beneficiario.getTercerNombre());
+			BeneficiarioActual.setPrimerApellido(beneficiario.getPrimerApellido());
+			BeneficiarioActual.setSegundoApellido(beneficiario.getSegundoApellido());
+			BeneficiarioActual.setTercerApellido(beneficiario.getTercerApellido());
+			BeneficiarioActual.setNombreCompleto(beneficiario.getNombreCompleto());
+			BeneficiarioActual.setDocumentoIdentidad(beneficiario.getDocumentoIdentidad());
+			BeneficiarioActual.setCorreoElectronico(beneficiario.getCorreoElectronico());
+			BeneficiarioActual.setFechaNacimiento(beneficiario.getFechaNacimiento());
+			BeneficiarioActual.setCelular(beneficiario.getCelular());
+			BeneficiarioActual.setCuentaBanco(beneficiario.getCuentaBanco());
+			BeneficiarioActual.setObservacion(beneficiario.getObservacion());
+			BeneficiarioActual.setCuentaBancoInformatico(beneficiario.getCuentaBancoInformatico());
+			BeneficiarioActual.setCuentaBancoEstadistico(beneficiario.getCuentaBancoEstadistico());
+			BeneficiarioActual.setVerificado(Boolean.TRUE);			
+			BeneficiarioActual.setUsuarioInformatico(beneficiario.getUsuarioInformatico());
+			BeneficiarioActual.setUsuarioEstadistico(beneficiario.getUsuarioEstadistico());
+			BeneficiarioActual.setTipoCuenta(beneficiario.getTipoCuenta());
+			BeneficiarioActual.setId(beneficiario.getId());
+			BeneficiarioActual.setCodigoUnico(beneficiario.getCodigoUnico());			
+			BeneficiarioUpdate = beneficiarioService.save(BeneficiarioActual);
+		} catch (DataAccessException e) {
+			response.put("mensaje", "Error al actualizar en la base de datos");
+			response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+
+		response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+		response.put("Beneficiario", BeneficiarioUpdate);
+		return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+	}
+	
+	
+	@PutMapping("/beneficiario/documentos")
+	public ResponseEntity<?> update(@RequestParam("extractobancario") MultipartFile extractobancario, @RequestParam("cartadesolicitud") MultipartFile cartadesolicitud,
+			@RequestParam("idbeneficiario") Long idbeneficiario) {
+
+		Beneficiario BeneficiarioActual = beneficiarioService.findById(idbeneficiario);
+		Beneficiario BeneficiarioUpdate = null;
+		Map<String, Object> response = new HashMap<>();
+
+		if (BeneficiarioActual == null) {
+			response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(idbeneficiario.toString()).concat(" no existe en la Base de Datos"));
+			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+		}
+
+		if (!extractobancario.isEmpty() || !cartadesolicitud.isEmpty()) {
+
+			String nombreArchivoAnterior = BeneficiarioActual.getExtractoBancario();
+			String nombreArchivoAnterior1 = BeneficiarioActual.getCartaSolicitud();
+			
+			if (nombreArchivoAnterior != null && nombreArchivoAnterior.length() > 0) {
+				Path rutaArchivoAnterior = Paths.get("../../recursos/uploads").resolve(nombreArchivoAnterior)
+						.toAbsolutePath();
+				File archivoAnterior = rutaArchivoAnterior.toFile();
+				if (archivoAnterior.exists() && archivoAnterior.canRead()) {
+					archivoAnterior.delete();
+				}
+			}
+			
+			if (nombreArchivoAnterior1 != null && nombreArchivoAnterior1.length() > 0) {
+				Path rutaArchivoAnterior1 = Paths.get("../../recursos/uploads").resolve(nombreArchivoAnterior1)
+						.toAbsolutePath();
+				File archivoAnterior1 = rutaArchivoAnterior1.toFile();
+				if (archivoAnterior1.exists() && archivoAnterior1.canRead()) {
+					archivoAnterior1.delete();
+				}
+			}			
+
+			String extractobancarioruta = UUID.randomUUID().toString()+"."+StringUtils.getFilenameExtension(extractobancario.getOriginalFilename());
+			String cartadesolicitudruta = UUID.randomUUID().toString()+"."+StringUtils.getFilenameExtension(cartadesolicitud.getOriginalFilename());
+			
+			Path rutaArchivo = Paths.get("../../recursos/uploads").resolve(extractobancarioruta).toAbsolutePath();
+			Path rutaArchivo1 = Paths.get("../../recursos/uploads").resolve(cartadesolicitudruta).toAbsolutePath();
+			try {
+				Files.copy(extractobancario.getInputStream(), rutaArchivo);
+				Files.copy(extractobancario.getInputStream(), rutaArchivo1);				
+			} catch (IOException e) {
+				response.put("mensaje", "Error al cargar los archivos");
+				response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
+				return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+			}//
+
+			try {
+				BeneficiarioActual.setExtractoBancario(extractobancarioruta);			
+				BeneficiarioActual.setCartaSolicitud(cartadesolicitudruta);
+				BeneficiarioUpdate = beneficiarioService.save(BeneficiarioActual);
+				
+			} catch (DataAccessException e) {
+				response.put("mensaje", "Error al actualizar en la base de datos");
+				response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+				return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+			}
+			
+			response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+			response.put("beneficiario", BeneficiarioUpdate);			
+		}else {
+			
+			response.put("mensaje", "No Existe el Archivo");
+		}
+		return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+	}
+
+	@DeleteMapping("/beneficiario/{id}")
+	public ResponseEntity<?> delete(@PathVariable Long id) {
+		
+		Beneficiario BeneficiarioActual = beneficiarioService.findById(id);
+		Map<String, Object> response = new HashMap<>();
+		try {
+	        String extractoBancarioAnterior = BeneficiarioActual.getExtractoBancario();
+	        String cartaSolicitudAnterior = BeneficiarioActual.getCartaSolicitud();
+	        if(extractoBancarioAnterior != null && extractoBancarioAnterior.length() > 0){
+	            Path rutaArchivoAnterior = Paths.get("../../recursos/uploads").resolve(extractoBancarioAnterior).toAbsolutePath();  
+	            File archivoAnterior = rutaArchivoAnterior.toFile();
+	            if(archivoAnterior.exists() && archivoAnterior.canRead()){
+	                archivoAnterior.delete();
+	            }
+	        }
+	        if(cartaSolicitudAnterior != null && cartaSolicitudAnterior.length() > 0){
+	            Path rutaArchivoAnterior = Paths.get("../../recursos/uploads").resolve(cartaSolicitudAnterior).toAbsolutePath();  
+	            File archivoAnterior = rutaArchivoAnterior.toFile();
+	            if(archivoAnterior.exists() && archivoAnterior.canRead()){
+	                archivoAnterior.delete();
+	            }
+	        }
+	        
+	        
+			beneficiarioService.delete(id);
+		} catch (DataAccessException e) {
+			response.put("mensaje", "Error al eliminar en la base de datos");
+			response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+
+		response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
+		return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+
+	}
+
+    
+}

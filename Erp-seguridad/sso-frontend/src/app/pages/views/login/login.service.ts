@@ -67,14 +67,10 @@ export class LoginService {
     params.set('grant_type','password');
     params.set('username',usuario.usuario);
     params.set('password',usuario.clave);
-    console.log('usuario = '+ usuario.usuario);
-    console.log('clave = '+ usuario.clave);
 
     let httpHeaders = new HttpHeaders({
       'Content-Type':'application/x-www-form-urlencoded',
       'Authorization':'Basic ' + btoa("ssoadmin" +':'+"insanedevil")});
-    console.log(sistema.clientId);
-    console.log(sistema.clientSecret);
 
 
     return this.http.post<any>(this.host, params.toString(), {headers: httpHeaders}).pipe(

@@ -1,0 +1,71 @@
+import { HttpClient, HttpEvent, HttpRequest } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import Swal from 'sweetalert2';
+import { host } from '../../../config/constantes';
+import { Beneficiario } from '../../../entities/beneficiario';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class BeneficiarioService {
+
+  private host = `${host}/api/beneficiario`;
+  
+  constructor(private http: HttpClient) { }
+
+  getPersonasBeneficiarioPaginado(page:number,busqueda:string): Observable<any> {
+    return this.http.get<any>(`${this.host}/PersonasBeneficiario/${page}/${busqueda}`);
+  }
+
+  getBeneficiarioVerificadoPaginado(page:number): Observable<any> {
+    return this.http.get<any>(`${this.host}/BeneficiarioVerificado/${page}`);
+  }
+
+  getBeneficiario(idbeneficiario: number):Observable<any>{
+    return this.http.get<any>(`${this.host}/${idbeneficiario}`);
+  }
+  
+  createBeneficiario(beneficiario: Beneficiario): Observable<any>{    
+    return this.http.post<any>(`${this.host}`,beneficiario).pipe(
+      catchError((e) => {
+        console.error(e.error.mensaje);
+        return throwError(e);
+      })
+    );
+  }
+
+  updateBeneficiario(beneficiario: Beneficiario): Observable<any>{    
+    return this.http.put<any>(`${this.host}/${beneficiario.idbeneficiario}`, beneficiario).pipe(
+      catchError((e)=>{
+        console.error(e.error.mensaje);
+        return throwError(e);
+      })
+    );
+  }
+
+  updateDocumentos(extractobancario: File,cartadesolicitud: File,beneficiario: Beneficiario):Observable<HttpEvent<{}>>{
+    let formData = new FormData();
+    formData.append("extractobancario",extractobancario);
+    formData.append("cartadesolicitud",cartadesolicitud);
+    formData.append("idbeneficiario",beneficiario.idbeneficiario.toString());
+
+    const req = new HttpRequest('PUT',`${this.host}/documentos`, formData,{
+      reportProgress:true
+    });
+
+    return this.http.request(req);
+  }
+
+  deleteBeneficiario(beneficiario: Beneficiario):Observable<any> {
+    return this.http.put<any>(`${this.host}/${beneficiario.idbeneficiario}`, beneficiario).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Eliminar ', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+}

@@ -1,0 +1,47 @@
+package bo.gob.pbja.bancarizacion.entities;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.Table;
+
+import lombok.Data;
+
+@Data
+@Entity
+@Table(name ="beneficiario", schema = "bancarizacion")
+public class Beneficiario implements Serializable{
+
+    private static final long serialVersionUID = 1L;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+	private Long idbeneficiario;
+	private String primerNombre;
+	private String segundoNombre;
+	private String tercerNombre;
+	private String primerApellido;
+	private String segundoApellido;
+	private String tercerApellido; 
+	private String nombreCompleto;
+	private String documentoIdentidad;
+	private String correoElectronico;
+	private LocalDate fechaNacimiento;
+	private Integer celular; 
+	private Long cuentaBanco;
+	private String extractoBancario;
+	private String cartaSolicitud;
+	private String observacion;
+	private Long cuentaBancoInformatico;
+	private Long cuentaBancoEstadistico;
+	private Boolean verificado;
+	private String usuarioInformatico;
+	private String usuarioEstadistico;
+	private String tipoCuenta;
+	private Long id;
+	private Long codigoUnico;
+	
+}

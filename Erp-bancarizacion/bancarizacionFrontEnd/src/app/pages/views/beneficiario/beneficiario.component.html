@@ -1,0 +1,73 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}">
+  <div class="panel-body">
+      <div class="row p-b-5">
+          <div class="col-md-3 text-left">Total {{totalElements}}</div>
+          <div class="col-md-6">
+              <div class="input-group">
+                  <label class="col-md-3 col-form-label text-right ">BUSCAR :</label>
+                  <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
+                  <span class="input-group-append">
+                      <button class="btn btn-info" type="button"><i class="fa fa-search"></i></button>
+                  </span>
+              </div>
+          </div>
+          <div class="col-md-3 text-right" >
+              <!--button href="javascript:void(0)" [disabled]="estadoBoton == false" class="btn btn-md btn-primary" (click)="amEntidad(undefined,ambeneficiario)" ><i class="fa fa-plus"></i></button-->
+          </div>
+      </div>
+
+      <div data-scrollbar="true" data-height="280px">
+          <div class="table-responsive">
+              <div class="alert alert-info" *ngIf="dbeneficiarios?.length == 0">
+                  <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+              </div>
+              <table class="table table-hover table-stripet" *ngIf="dbeneficiarios?.length>0">
+                  <thead>
+                      <tr>
+                          <th>Nro.</th>
+                          <th>Nombre Completo</th>
+                          <th>C.I.</th>
+                          <th>Correo Electronico</th>           
+                          <th>Cuenta Banco</th>
+                          <th>Observacion</th>
+                          <th>Usuario</th>                   
+                          <th>Opciones</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr *ngFor="let beneficiario of dbeneficiarios|
+                      slice: pageSize| 
+                      slice: 0:itemsPage|
+                      filter: [
+                      {field:'nombre', value: buscar},
+                      {field:'cuentaBanco', value: buscar}];
+                       let i = index">
+                          <td>{{i + 1}}</td>
+                          <td>{{beneficiario.primerApellido}} + {{beneficiario.segundoApellido}} + {{beneficiario.primerNombre}} + {{beneficiario.segundoNombre}}</td>
+                          <td>{{beneficiario.documentoIdentidad}}</td>
+                          <td>{{beneficiario.correoElectronico}}</td>     
+                          <td>{{beneficiario.cuentaBanco}}</td>  
+                          <td>{{beneficiario.observacion}}</td>  
+                          <td>{{beneficiario.usuario}}</td>                                                                                           
+                          <!--td>
+                              <a href="javascript:void(0)" class="btn btn-sm btn-warning" (click)="amEntidad(beneficiario, ambeneficiario)"><i class="fa fa-edit"></i></a>
+                              <a href="javascript:void(0)" class="btn btn-sm btn-danger"(click)="delete(beneficiario)"><i class="fa fa-trash"></i></a>
+                          </td-->
+                      </tr>
+  
+                  </tbody>
+              </table>
+                <ngb-pagination (pageChange)="cambioPagina($event)" [collectionSize]="totalElements" [(page)]="currenPage"
+                [pageSize]="itemsPage" [maxSize]="totalPages" [rotate]="true">
+                <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                <ng-template ngbPaginationNext>Siguiente</ng-template>
+                </ngb-pagination>
+          </div>
+      </div>
+  </div> 
+          
+</panel>
+<!-- end panel --> 
+
+<!-- end modal --> 

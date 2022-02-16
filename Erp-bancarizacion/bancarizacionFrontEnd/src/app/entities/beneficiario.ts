@@ -1,0 +1,27 @@
+export class Beneficiario {
+
+	idbeneficiario: number;
+	primerNombre : string;
+	segundoNombre : string;
+	tercerNombre : string;
+	primerApellido : string;
+	segundoApellido : string;
+	tercerApellido : string;
+	nombreCompleto : string;
+	documentoIdentidad : string;
+	correoElectronico : string;
+	fechaNacimiento: Date;
+	celular: number;
+	cuentaBanco: number;
+	extractoBancario : string;
+	cartaSolicitud : string;
+	observacion : string;
+	cuentaBancoInformatico: number;
+	cuentaBancoEstadistico: number;
+	verificado: boolean;
+	usuarioInformatico : string;
+	usuarioEstadistico : string;
+	tipoCuenta : string;
+	id: number;
+	codigoUnico: number;	
+}
