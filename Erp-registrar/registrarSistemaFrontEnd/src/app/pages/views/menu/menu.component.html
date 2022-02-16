@@ -44,8 +44,8 @@
                                 <label class="label label-success" *ngIf="menu.estado" >ACTIVO</label>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" (click)="amMenu(menu,am)"><i class="fa fa-edit"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="menu.estado==false" (click)="deshabilitar(menu)"><i class="fa fa-trash"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" (click)="amMenu(menu,am)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger mr-1" [hidden]="menu.estado==false" (click)="deshabilitar(menu)"><i class="fa fa-trash"></i></a>
                                 <a href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="menu.estado==true" (click)="habilitar(menu)"><i class="fa fa-check"></i></a>
                             </td>
                         </tr>
