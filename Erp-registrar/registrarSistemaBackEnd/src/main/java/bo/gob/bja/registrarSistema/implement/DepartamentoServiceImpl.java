@@ -45,4 +45,9 @@ public class DepartamentoServiceImpl implements IDepartamentoService{
     public List<Departamento> findByDepartamentos(String buscarDepartamento){
         return (List<Departamento>) departamentoDao.findByDepartamentos(buscarDepartamento);
     }
+
+    @Override
+    public List<Departamento> findByEstadoTrue() {
+        return departamentoDao.findByEstadoTrue();
+    }
 }

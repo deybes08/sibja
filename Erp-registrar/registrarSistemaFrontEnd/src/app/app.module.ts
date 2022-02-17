@@ -22,6 +22,7 @@ import { FooterComponent } from './components/footer/footer.component';
 import { PanelComponent } from './components/panel/panel.component';
 import { FloatSubMenuComponent } from './components/float-sub-menu/float-sub-menu.component';
 import { SafePipe } from './safe.pipe';
+import { PaginadorComponent } from './components/paginador/paginador.component';
 
 
 // Component Module
@@ -70,6 +71,7 @@ import { EntidadComponent } from './pages/views/entidad/entidad.component';
 import { PaginatorComponent } from './pages/views/paginator/paginator.component';
 import { GestionComponent } from './pages/views/gestion/gestion.component';
 import { DepartamentoComponent } from './pages/views/departamento/departamento.component';
+import { ProvinciaComponent } from './pages/views/provincia/provincia.component';
 
 
 @NgModule({
@@ -82,7 +84,7 @@ import { DepartamentoComponent } from './pages/views/departamento/departamento.c
     FooterComponent,
     PanelComponent,
     FloatSubMenuComponent,
-
+    PaginadorComponent,
     HomeComponent,   
     UsuarioComponent,
     PerfilusuarioComponent,
@@ -98,7 +100,8 @@ import { DepartamentoComponent } from './pages/views/departamento/departamento.c
     PaginatorComponent,
     SafePipe,
     GestionComponent,
-    DepartamentoComponent
+    DepartamentoComponent,
+    ProvinciaComponent
     
   ],
   imports: [

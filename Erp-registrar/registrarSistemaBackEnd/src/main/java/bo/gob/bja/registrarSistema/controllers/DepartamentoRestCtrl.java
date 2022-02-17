@@ -31,11 +31,15 @@ public class DepartamentoRestCtrl {
     public List<Departamento> findByDepartamentos(@PathVariable String buscar){
         return departamentoService.findByDepartamentos(buscar);
     }
-
     
     @GetMapping("/departamento")
     public List<Departamento> index(){
         return departamentoService.findAll();
+    }
+
+    @GetMapping("/departamento/activos")
+    public List<Departamento> departamentoActivos(){
+        return departamentoService.findByEstadoTrue();
     }
 
     @GetMapping("/departamento/{id}")

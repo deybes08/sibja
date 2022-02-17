@@ -3,10 +3,13 @@ package bo.gob.bja.registrarSistema.implement;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.registrarSistema.dao.IProvinciaDao;
+import bo.gob.bja.registrarSistema.entities.Departamento;
 import bo.gob.bja.registrarSistema.entities.Provincia;
 import bo.gob.bja.registrarSistema.services.IProvinciaService;
 
@@ -39,4 +42,13 @@ public class ProvinciaServiceImpl implements IProvinciaService{
     public void delete(Long id) {
         provinciaDao.deleteById(id);
     }
+
+    @Override
+    public Page<Provincia> findByDescripcionAndDepartamento(String descripcion,
+            Departamento departamento, Pageable pageable) {
+                
+        return provinciaDao.findByDescripcionAndDepartamentoOrderByDescripcionDesc(descripcion, departamento, pageable);
+    }
+
+    
 }

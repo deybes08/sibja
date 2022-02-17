@@ -6,6 +6,8 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import bo.gob.bja.registrarSistema.entities.Departamento;
 import bo.gob.bja.registrarSistema.entities.Provincia;
 import bo.gob.bja.registrarSistema.services.IProvinciaService;
 
@@ -51,6 +54,15 @@ public class ProvinciaRestCtrl {
         } 
 
         return new ResponseEntity<Provincia>(provincia, HttpStatus.OK);
+    }
+
+    @GetMapping("/provincia/page/{page}/{descripcion}/{departamento}")
+    public Page<Provincia> findByDescripcionAndDepartamento(@PathVariable Integer page, @PathVariable String descripcion,
+         @PathVariable Departamento departamento){
+            if(descripcion == "*"){
+                descripcion="%";
+            }
+        return provinciaService.findByDescripcionAndDepartamento(descripcion, departamento, PageRequest.of(page, 10));
     }
 
     @PostMapping("/provincia")

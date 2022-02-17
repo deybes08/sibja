@@ -14,5 +14,7 @@ public interface IDepartamentoService {
 
     public void delete(Long id);
 
-    List<Departamento> findByDepartamentos(String buscarDepartamento);
+    public List<Departamento> findByDepartamentos(String buscarDepartamento);
+
+    public List<Departamento> findByEstadoTrue();
 }

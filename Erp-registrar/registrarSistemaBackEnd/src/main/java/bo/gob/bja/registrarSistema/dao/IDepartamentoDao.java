@@ -14,4 +14,6 @@ public interface IDepartamentoDao extends JpaRepository<Departamento, Long>{
     + "WHERE descripcion like '%' || replace(?1, '*', '%') || '%' \n"   
     + "order by (descripcion)", nativeQuery = true)
     List<Departamento> findByDepartamentos(String buscarDepartamento);
+
+    List<Departamento> findByEstadoTrue();
 }
