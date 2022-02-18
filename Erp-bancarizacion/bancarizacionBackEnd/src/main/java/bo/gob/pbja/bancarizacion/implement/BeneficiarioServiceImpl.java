@@ -54,4 +54,9 @@ public class BeneficiarioServiceImpl  implements IBeneficiarioService{
 		return beneficiarioDao.findAllBeneficiarioVerificado(pageable);
 	}
 
+	@Override
+    @Transactional(readOnly = true)
+	public Beneficiario findByIdAndCodigoUnico(Long id,Long codigoUnico) {
+		return beneficiarioDao.findByIdAndCodigoUnico(id, codigoUnico);
+	}
 }

@@ -18,4 +18,6 @@ public interface IBeneficiarioDao  extends JpaRepository<Beneficiario, Long>{
     		+ "from bancarizacion.beneficiario b \n"
     		+ "where verificado = true ", nativeQuery = true)
     Page<Beneficiario> findAllBeneficiarioVerificado(Pageable pageable);
+    
+    Beneficiario findByIdAndCodigoUnico(Long id,Long codigoUnico);
 }

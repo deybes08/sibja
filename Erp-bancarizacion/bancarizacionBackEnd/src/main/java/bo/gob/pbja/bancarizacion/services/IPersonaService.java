@@ -7,6 +7,8 @@ import bo.gob.pbja.bancarizacion.entitiesSecondary.Persona;
 
 public interface IPersonaService {
 
-	public Page<Persona> findAllPersonasSinAbonoCuenta(Pageable pageable, String busqueda);
+	public Page<Persona> findAllPersonasSinAbonoCuenta(Pageable pageable, String busqueda, String estado);
+	
+	public void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado);
 
 }

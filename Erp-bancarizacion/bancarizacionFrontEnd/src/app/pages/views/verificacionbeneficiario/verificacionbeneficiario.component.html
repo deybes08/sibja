@@ -30,7 +30,6 @@
                         <th>C.I.</th>
                         <th>Correo Electronico</th>           
                         <th>Cuenta Banco</th>
-                        <th>Observacion</th>
                         <th>Usuario </th>                   
                         <th>Opciones</th>
                     </tr>
@@ -45,8 +44,7 @@
                         <td>{{beneficiario.documentoIdentidad}}</td>
                         <td>{{beneficiario.correoElectronico}}</td>     
                         <td>{{beneficiario.cuentaBanco}}</td>  
-                        <td>{{beneficiario.observacion}}</td>  
-                        <td>{{beneficiario.usuarioSubida}}</td>                                                                                           
+                        <td>{{beneficiario.usuarioInformatico}}</td>                                                                                           
                         <td>
                             <a href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="beneficiario.verificado" (click)="amBeneficiario(beneficiario, am)" ><i class="fa fa-check-circle"></i></a>
                         </td>

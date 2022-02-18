@@ -22,13 +22,13 @@ public class DataSourceConfig {
 
 	    @Bean(name = "primaryDataSource")
 	    @Primary
-	    @ConfigurationProperties("spring.datasource.primary")
+	    @ConfigurationProperties(prefix =  "spring.datasource.primary")
 	    public DataSource firstDataSource(){
 	        return DataSourceBuilder.create().build();
 	    }
 
 	    @Bean(name = "secondaryDataSource")
-	    @ConfigurationProperties("spring.datasource.secondary")
+	    @ConfigurationProperties(prefix = "spring.datasource.secondary")
 	    public DataSource secondDataSource(){
 	        return DataSourceBuilder.create().build();
 	    }

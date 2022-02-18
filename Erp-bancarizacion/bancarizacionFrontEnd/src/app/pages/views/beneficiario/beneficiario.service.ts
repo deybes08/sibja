@@ -26,6 +26,10 @@ export class BeneficiarioService {
   getBeneficiario(idbeneficiario: number):Observable<any>{
     return this.http.get<any>(`${this.host}/${idbeneficiario}`);
   }
+
+  getBeneficiarioIdCodigoUnico(id: number, codigoUnico: number):Observable<any>{
+    return this.http.get<any>(`${this.host}/CodigoUnico/${id}/${codigoUnico}`);
+  }
   
   createBeneficiario(beneficiario: Beneficiario): Observable<any>{    
     return this.http.post<any>(`${this.host}`,beneficiario).pipe(

@@ -20,5 +20,7 @@ public interface IBeneficiarioService {
 	public Page<Beneficiario> findAllPersonasBeneficiario(Pageable pageable, String busqueda);
 	
 	public Page<Beneficiario> findAllBeneficiarioVerificado(Pageable pageable);
+	
+    public Beneficiario findByIdAndCodigoUnico(Long id,Long codigoUnico);
 
 }
