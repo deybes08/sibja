@@ -5,6 +5,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { host } from '../../../config/constantes';
 import { Provincia } from '../../../entities/provincia';
 import swal from 'sweetalert2';
+import { Departamento } from '../../../entities/deparatmento';
 
 @Injectable({
   providedIn: 'root'
@@ -74,5 +75,9 @@ export class ProvinciaService {
         (response.content as Provincia[]).forEach(provincia => {});
       })
     );
+  }
+
+  getAllProvinciasActivos(departamento: Departamento): Observable<Provincia[]> {
+    return this.http.get<Provincia[]>(`${this.host}/activos/${departamento.idDepartamento}`);
   }
 }

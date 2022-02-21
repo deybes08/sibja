@@ -9,6 +9,7 @@ import { EntidadComponent } from './pages/views/entidad/entidad.component';
 import { GestionComponent } from './pages/views/gestion/gestion.component';
 import { HomeComponent } from './pages/views/home/home.component';
 import { MenuComponent } from './pages/views/menu/menu.component';
+import { MunicipioComponent } from './pages/views/municipio/municipio.component';
 import { PermisoComponent } from './pages/views/permiso/permiso.component';
 import { PersonaComponent } from './pages/views/persona/persona.component';
 import { ProvinciaComponent } from './pages/views/provincia/provincia.component';
@@ -41,6 +42,7 @@ const routes: Routes = [
   { path: 'gestion', component: GestionComponent, canActivate: [AuthGuard], data: { title: 'Gestion' } },
   { path: 'departamento', component: DepartamentoComponent, canActivate: [AuthGuard], data: { title: 'Departamento' } },
   { path: 'provincia', component: ProvinciaComponent, canActivate: [AuthGuard], data: { title: 'Provincia' } },
+  { path: 'municipio', component: MunicipioComponent, canActivate: [AuthGuard], data: { title: 'Municipio' } },
   
 ];
 

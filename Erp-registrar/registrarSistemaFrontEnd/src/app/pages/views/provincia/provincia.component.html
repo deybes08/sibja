@@ -1,14 +1,18 @@
 <panel title="{{tituloPanel}}">
     <div class="panel-body">
         <div class="row p-b-5">
-            <div class="col-md-2 text-left">Total {{total}}</div>
-            <div class="col-md-4">
+            <div class="col-md-2 text-left">
+                Total {{total}}
+            </div>
+
+            <div class="col-md-8">
                 <div class="input-group">
                     
                     <select 
                     class="form-control small p-l-5 p-r-5" 
                     name="departamento" [(ngModel)]="departamento" 
                     (ngModelChange)="(getBuscarProvincia('idDepartamento', departamento.idDepartamento, 'buscador', 0, true))"
+                    title="Departamento"
                     >
                         <option *ngFor="let departamento of departamentos" [ngValue]="departamento">{{ departamento.descripcion }}</option>
                     </select>
@@ -28,23 +32,24 @@
                         class="btn btn-info" 
                         type="button" title="BUSCAR" 
                         [disabled]="!departamento"
-                        (click)="getBuscarProvincia(buscar)"
+                        (click)="getBuscarProvincia('descripcion', buscar, 'buscador', 0, true)"
                         >
                             <i class="fa fa-search"></i>
                         </button>
                     </span>
+                    <span class="input-group-append">
+                        <button 
+                        title="NUEVO REGISTRO" 
+                        class="btn btn-md btn-primary" 
+                        [disabled]="!departamento"
+                        (click)="amProvincia(undefined, departamento,am)"
+                        >
+                            <i class="fa fa-plus"></i>
+                        </button>
+                    </span>
                 </div>
             </div>
-            <div class="col-md-4 text-right">
-                <button 
-                title="NUEVO REGISTRO" 
-                class="btn btn-md btn-primary" 
-                [disabled]="!departamento"
-                (click)="amProvincia(undefined,am)"
-                >
-                    <i class="fa fa-plus"></i>
-                </button>
-            </div>
+
         </div>
 
         <div data-scrollbar="true" data-height="280px">
@@ -74,12 +79,19 @@
                               <label class="label label-danger" *ngIf="!provincia.estado" >INACTIVO</label>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" title="EDITAR" (click)="amProvincia(provincia,am)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" title="EDITAR" (click)="amProvincia(provincia, departamento,am)"><i class="fa fa-edit"></i></a>
                                 <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="ELIMINAR" (click)="delete(provincia)"><i class="fa fa-trash"></i></a>
                             </td>
                         </tr>
                     </tbody>
                 </table>
+            </div>
+
+            <div class="paginador" *ngFor="let pagina of paginas;">
+                <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
+                  (click)="getBuscarProvincia('', undefined, 'paginador', pagina-1, true)">
+                  {{pagina}}
+                </div>
             </div>
         </div>
     </div>

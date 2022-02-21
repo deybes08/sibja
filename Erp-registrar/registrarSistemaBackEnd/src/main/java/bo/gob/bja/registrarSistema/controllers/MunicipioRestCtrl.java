@@ -6,6 +6,8 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.registrarSistema.entities.Municipio;
+import bo.gob.bja.registrarSistema.entities.Provincia;
 import bo.gob.bja.registrarSistema.services.IMunicipioService;
 
 @RestController
@@ -31,6 +34,16 @@ public class MunicipioRestCtrl {
     public List<Municipio> index(){
         return municipioService.findAll();
     }
+
+    @GetMapping("/municipio/page/{page}/{descripcion}/{provincia}")
+    public Page<Municipio> findByDescripcionAndDepartamento(@PathVariable Integer page, @PathVariable String descripcion,
+         @PathVariable Provincia provincia){
+        if(descripcion.isEmpty()){
+            descripcion="";
+        }
+        return municipioService.findByDescripcionAndProvinciaOrderByDescripcionDesc(descripcion, provincia, PageRequest.of(page, 10));
+    }
+
 
     @GetMapping("/municipio/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){

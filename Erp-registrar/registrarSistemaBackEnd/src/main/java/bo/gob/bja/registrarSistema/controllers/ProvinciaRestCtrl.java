@@ -35,6 +35,11 @@ public class ProvinciaRestCtrl {
         return provinciaService.findAll();
     }
 
+    @GetMapping("/provincia/activos/{departamento}")
+    public List<Provincia> provinciasActivosPorDepartamento(@PathVariable Departamento departamento){
+        return provinciaService.findByDepartamentoAndEstadoTrue(departamento);
+    }
+
     @GetMapping("/provincia/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){
         
@@ -59,9 +64,9 @@ public class ProvinciaRestCtrl {
     @GetMapping("/provincia/page/{page}/{descripcion}/{departamento}")
     public Page<Provincia> findByDescripcionAndDepartamento(@PathVariable Integer page, @PathVariable String descripcion,
          @PathVariable Departamento departamento){
-            if(descripcion == "*"){
-                descripcion="%";
-            }
+        if(descripcion.isEmpty()){
+            descripcion="";
+        }
         return provinciaService.findByDescripcionAndDepartamento(descripcion, departamento, PageRequest.of(page, 10));
     }
 

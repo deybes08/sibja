@@ -2,7 +2,11 @@ package bo.gob.bja.registrarSistema.services;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import bo.gob.bja.registrarSistema.entities.Municipio;
+import bo.gob.bja.registrarSistema.entities.Provincia;
 
 public interface IMunicipioService {
     
@@ -13,4 +17,6 @@ public interface IMunicipioService {
     public Municipio save(Municipio municipio);
 
     public void delete(Long id);
+
+    public Page<Municipio> findByDescripcionAndProvinciaOrderByDescripcionDesc(String descripcion, Provincia provincia, Pageable pageable);
 }

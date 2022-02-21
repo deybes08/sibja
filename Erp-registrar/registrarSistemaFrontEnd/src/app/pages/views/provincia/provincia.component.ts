@@ -10,7 +10,8 @@ import { tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-provincia',
-  templateUrl: './provincia.component.html'
+  templateUrl: './provincia.component.html',
+  styleUrls: ["../../../components/paginador/paginador.component.css"],
 })
 export class ProvinciaComponent implements OnInit {
 
@@ -43,9 +44,6 @@ export class ProvinciaComponent implements OnInit {
   }
 
   getBuscarProvincia(clave, valor, disparador, pagina, ejecutarBusqueda) {
-
-    console.log('clave:', clave);
-    console.log('valor:', valor);
 
     /*******************************************/
     if(disparador == "paginador"){
@@ -86,6 +84,8 @@ export class ProvinciaComponent implements OnInit {
     this.departamentoService.getAllDepartamentosActivos()
     .subscribe((response) => {
       this.departamentos = response;
+      this.departamento = this.departamentos[0];
+      this.getBuscarProvincia("idDepartamento", this.departamento.idDepartamento, "busqueda", 0, true);
       this.total = this.departamentos.length;
     });
   }
@@ -98,7 +98,7 @@ export class ProvinciaComponent implements OnInit {
       this.provinciaService.createProvincia(this.provincia)
       .subscribe((response) => {
         this.close();
-        //this.getAllDepartamentos();
+        this.getBuscarProvincia("idDepartamento", this.departamento.idDepartamento, "busqueda", 0, true);
         
         swal.fire({
           title: 'Nuevo Registro',
@@ -121,7 +121,7 @@ export class ProvinciaComponent implements OnInit {
     this.provinciaService.updateProvincia(this.provincia)
     .subscribe((response) => {
       this.close();
-      //this.getAllDepartamentos();
+      this.getBuscarProvincia("idDepartamento", this.departamento.idDepartamento, "busqueda", 0, true);
       swal.fire('Actualizacion', `<b>${response.provincia.descripcion}</b> : ${response.mensaje}`, 'success');
     });
   }
@@ -140,21 +140,21 @@ export class ProvinciaComponent implements OnInit {
       if (result.value) {
         this.provinciaService.deleteProvincia(provincia.idProvincia)
         .subscribe((response) => {
-          //this.getAllDepartamentos();
+          this.getBuscarProvincia("idDepartamento", this.departamento.idDepartamento, "busqueda", 0, true);
           swal.fire('Eliminado!', `${response.mensaje}`, 'success');
         });
       }
     });
   }
 
-  amProvincia(provincia, am){
+  amProvincia(provincia, departamento, am){
     this.ngModal.open(am, this.modalOptions);    
     if (provincia !== undefined) {      
-      this.titulo = 'Edicion de Registro';
+      this.titulo = `Edicion de Registro - ${departamento.descripcion}`;
       this.provincia = provincia;
       this.nuevo = false;
     } else {
-      this.titulo = 'Nuevo Registro';
+      this.titulo = `Nuevo Registro - ${departamento.descripcion}`;
       this.provincia = new Provincia();
       this.nuevo = true;
     }

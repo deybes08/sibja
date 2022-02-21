@@ -50,5 +50,8 @@ public class ProvinciaServiceImpl implements IProvinciaService{
         return provinciaDao.findByDescripcionAndDepartamentoOrderByDescripcionDesc(descripcion, departamento, pageable);
     }
 
-    
+    @Override
+    public List<Provincia> findByDepartamentoAndEstadoTrue(Departamento departamento) {
+        return provinciaDao.findByDepartamentoAndEstadoTrue(departamento);
+    }
 }

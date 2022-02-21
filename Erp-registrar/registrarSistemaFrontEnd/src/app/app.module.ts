@@ -72,6 +72,7 @@ import { PaginatorComponent } from './pages/views/paginator/paginator.component'
 import { GestionComponent } from './pages/views/gestion/gestion.component';
 import { DepartamentoComponent } from './pages/views/departamento/departamento.component';
 import { ProvinciaComponent } from './pages/views/provincia/provincia.component';
+import { MunicipioComponent } from './pages/views/municipio/municipio.component';
 
 
 @NgModule({
@@ -101,7 +102,8 @@ import { ProvinciaComponent } from './pages/views/provincia/provincia.component'
     SafePipe,
     GestionComponent,
     DepartamentoComponent,
-    ProvinciaComponent
+    ProvinciaComponent,
+    MunicipioComponent
     
   ],
   imports: [

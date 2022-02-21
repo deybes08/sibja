@@ -19,4 +19,6 @@ public interface IProvinciaService {
     public void delete(Long id);
 
     public Page<Provincia> findByDescripcionAndDepartamento(String descripcion, Departamento departamento, Pageable pageable);
+
+    public List<Provincia> findByDepartamentoAndEstadoTrue(Departamento departamento);
 }
