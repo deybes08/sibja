@@ -1,6 +1,5 @@
 import { HttpEventType } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from "sweetalert2";
 import { host } from '../../../config/constantes';
@@ -45,7 +44,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
   /*******Para LOGO*******/
   extractobancario: File;
   cartadesolicitud: File;
-  host=`${host}/api/multimedia/mostrararchivo/`;
+  host=`${host}/api/beneficiario/mostrararchivo/`;
   progreso: number = 0;
   progreso1: number = 0;
   /****************************/ 
@@ -129,6 +128,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
     this.dbeneficiario = new Beneficiario();
 
     this.dbeneficiario.usuarioInformatico = this.usuarioWara.usuario;
+    this.dbeneficiario.departamento = this.usuarioWara.departamento;
 
     this.dpersonaBJA = personabja;  
     this.dbeneficiario.primerNombre = this.dpersonaBJA.primerNombre;
@@ -245,15 +245,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
   }
 
   amDocumentos(personabja, amdocumentos) {
-    this.getBeneficiarioDocumentoIdentidad(personabja.id,personabja.codigoUnico);
-
-    if(this.dbeneficiario != null){
-      this.ngModal.open(amdocumentos, this.modalOptionsDocumentos);
-  
-      this.titulo = "Subir Documento Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
-    }else{
-      console.log('no existen datos del beneficiario');
-    }
+    this.getBeneficiarioDocumentoIdentidad(personabja,amdocumentos);
   }  
 
   seleccionarExtractoBancario(event) {

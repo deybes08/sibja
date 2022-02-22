@@ -128,7 +128,7 @@ export class LoginService {
 
   guardarUsuarioWara(tokenwara:string):void{
     let payload = this.obtenerDatosToken(tokenwara).sub[0]
-    let usuario = {usuario:payload.UserName,clave:payload.Password};
+    let usuario = {usuario:payload.UserName,clave:payload.Password,departamento:payload.Departamento};
 
 
     document.cookie = 'usuarioWara' + "=" + JSON.stringify(usuario);

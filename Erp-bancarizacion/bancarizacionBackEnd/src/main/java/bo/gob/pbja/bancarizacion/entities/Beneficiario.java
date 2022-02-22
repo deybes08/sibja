@@ -44,5 +44,6 @@ public class Beneficiario implements Serializable{
 	private Long id;
 	private Long codigoUnico;
 	private String usuarioUpdate;
+	private String departamento;
 	
 }

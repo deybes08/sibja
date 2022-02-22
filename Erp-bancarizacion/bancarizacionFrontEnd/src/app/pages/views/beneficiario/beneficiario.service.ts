@@ -15,12 +15,8 @@ export class BeneficiarioService {
   
   constructor(private http: HttpClient) { }
 
-  getPersonasBeneficiarioPaginado(page:number,busqueda:string): Observable<any> {
-    return this.http.get<any>(`${this.host}/PersonasBeneficiario/${page}/${busqueda}`);
-  }
-
-  getBeneficiarioVerificadoPaginado(page:number): Observable<any> {
-    return this.http.get<any>(`${this.host}/BeneficiarioVerificado/${page}`);
+  getBeneficiarioPaginado(page:number,busqueda:string, verificado:Boolean): Observable<any> {
+    return this.http.get<any>(`${this.host}/Beneficiarios/${page}/${busqueda}/${verificado}`);
   }
 
   getBeneficiario(idbeneficiario: number):Observable<any>{

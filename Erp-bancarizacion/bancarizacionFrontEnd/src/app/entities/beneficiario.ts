@@ -25,4 +25,5 @@ export class Beneficiario {
 	id: number;
 	codigoUnico: number;	
 	usuarioUpdate: string;
+	departamento: string;
 }

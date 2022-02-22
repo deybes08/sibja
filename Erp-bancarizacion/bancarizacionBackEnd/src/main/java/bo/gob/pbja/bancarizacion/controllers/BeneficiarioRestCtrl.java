@@ -2,6 +2,7 @@ package bo.gob.pbja.bancarizacion.controllers;
 
 import java.io.File;
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
@@ -10,11 +11,15 @@ import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.UrlResource;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.MultiValueMap;
 import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -41,18 +46,13 @@ public class BeneficiarioRestCtrl {
     @Autowired
     private IPersonaService personaService;
 
-    @GetMapping("/beneficiario/PersonasBeneficiario/{page}/{busqueda}")
-    public Page<Beneficiario> PersonasBeneficiario(@PathVariable Integer page, @PathVariable String busqueda){
+    @GetMapping("/beneficiario/Beneficiarios/{page}/{busqueda}/{verificado}")
+    public Page<Beneficiario> Beneficiarios(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable Boolean verificado){
         if(busqueda.isEmpty()){
         	busqueda="";
         }
-        return beneficiarioService.findAllPersonasBeneficiario(PageRequest.of(page, 10),busqueda);
+        return beneficiarioService.findAllBeneficiarios(PageRequest.of(page, 10),busqueda,verificado);
     }    
-    
-    @GetMapping("/beneficiario/BeneficiarioVerificado/{page}")
-    public Page<Beneficiario> BeneficiarioVerificado(@PathVariable Integer page){
-        return beneficiarioService.findAllBeneficiarioVerificado(PageRequest.of(page, 10));
-    }   
     
     @GetMapping("/beneficiario/CodigoUnico/{id}/{codigoUnico}")
 	public ResponseEntity<?> show(@PathVariable Long id,@PathVariable Long codigoUnico) {
@@ -283,6 +283,30 @@ public class BeneficiarioRestCtrl {
 		return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
 
 	}
+	
+	@GetMapping({"/beneficiario/mostrararchivo/{nombreArchivo:.+}"})
+    public ResponseEntity<Resource> verDocumentos(@PathVariable String nombreArchivo) {
+        UrlResource urlResource= null;
+        Path rutaArchivo = Paths.get("../../recursos/uploads", new String[0]).resolve(nombreArchivo).toAbsolutePath();
+        Resource recurso = null;
+        try {
+            urlResource = new UrlResource(rutaArchivo.toUri());
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+        }
+        if ( !urlResource.exists() && !urlResource.isReadable()) {
+            throw new RuntimeException("Error no se pudo cargar la imagen: " + nombreArchivo);
+        }
+        HttpHeaders cabecera = new HttpHeaders();
+        String extension = nombreArchivo.substring(nombreArchivo.length() - 3, nombreArchivo.length());
+        if (extension.equals("pdf")) {
+            cabecera.add("Content-Disposition", "inline; filename=\"" + urlResource.getFilename() + "\"");
+            cabecera.add("Content-Type", "application/pdf");
+        } else {
+            cabecera.add("Content-Disposition", "attachment; filename=\"" + urlResource.getFilename() + "\"");
+        }
+        return new ResponseEntity(urlResource, (MultiValueMap) cabecera, HttpStatus.OK);
+    }
 
     
 }
