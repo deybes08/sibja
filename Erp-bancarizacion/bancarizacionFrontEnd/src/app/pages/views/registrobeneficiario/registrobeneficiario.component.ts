@@ -87,29 +87,6 @@ export class RegistrobeneficiarioComponent implements OnInit {
     this.getPersonasSinCuentaPaginado(this.buscar,this.estado);
   };
 
- /* delete(beneficiario) {
-    swal
-      .fire({
-        title: "Estás seguro?",
-        text: "¡No podrás revertir esto!",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonColor: "#00acac",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Si, elimínalo!",
-      })
-      .then((result) => {
-        if (result.value) {
-          this.beneficiarioService
-            .deleteBeneficiario(beneficiario.idbeneficiario)
-            .subscribe((response) => {
-              this.dbeneficiarios = this.dbeneficiarios.filter((dat) => dat !== beneficiario);
-              swal.fire("Eliminado!", `${response.mensaje}`, "success");
-            });
-        }
-      });
-  }*/
-
   getBeneficiarioDocumentoIdentidad(personabja,am) {
     this.beneficiarioService.getBeneficiarioIdCodigoUnico(personabja.id,personabja.codigoUnico)
     .subscribe((response) => {

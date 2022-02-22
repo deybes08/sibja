@@ -46,13 +46,21 @@ public class BeneficiarioRestCtrl {
     @Autowired
     private IPersonaService personaService;
 
-    @GetMapping("/beneficiario/Beneficiarios/{page}/{busqueda}/{verificado}")
-    public Page<Beneficiario> Beneficiarios(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable Boolean verificado){
+    @GetMapping("/beneficiario/findAllBeneficiarios/{page}/{busqueda}/{verificado}")
+    public Page<Beneficiario> findAllBeneficiarios(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable Boolean verificado){
         if(busqueda.isEmpty()){
         	busqueda="";
         }
         return beneficiarioService.findAllBeneficiarios(PageRequest.of(page, 10),busqueda,verificado);
-    }    
+    }
+    
+    @GetMapping("/beneficiario/findAllBeneficiariosObservados/{page}/{busqueda}")
+    public Page<Beneficiario> findAllBeneficiariosObservados(@PathVariable Integer page, @PathVariable String busqueda){
+        if(busqueda.isEmpty()){
+        	busqueda="";
+        }
+        return beneficiarioService.findAllBeneficiariosObservados(PageRequest.of(page, 10),busqueda);
+    } 
     
     @GetMapping("/beneficiario/CodigoUnico/{id}/{codigoUnico}")
 	public ResponseEntity<?> show(@PathVariable Long id,@PathVariable Long codigoUnico) {
@@ -147,7 +155,7 @@ public class BeneficiarioRestCtrl {
 			BeneficiarioActual.setFechaNacimiento(beneficiario.getFechaNacimiento());
 
 			*/
-			BeneficiarioActual.setCorreoElectronico(beneficiario.getCorreoElectronico());
+			BeneficiarioActual.setCorreoElectronico(beneficiario.getCorreoElectronico()); 
 			BeneficiarioActual.setCelular(beneficiario.getCelular());
 			BeneficiarioActual.setCuentaBanco(beneficiario.getCuentaBanco());
 			BeneficiarioActual.setCuentaBancoInformatico(beneficiario.getCuentaBancoInformatico());
@@ -162,8 +170,12 @@ public class BeneficiarioRestCtrl {
 			BeneficiarioActual.setObservacion(beneficiario.getObservacion());
 			BeneficiarioUpdate = beneficiarioService.save(BeneficiarioActual);
 			
-			if(beneficiario.getUsuarioEstadistico() != null) {
+			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getObservacion() == null) {
 				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"SI");
+			}
+			
+			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getObservacion() != null) {
+				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"OBS");
 			}
 			
 		} catch (DataAccessException e) {

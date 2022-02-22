@@ -155,10 +155,6 @@
               placeholder="Ingrese el correoElectronico" required #correoElectronico="ngModel" [ngClass]="{'is-invalid': correoElectronico.invalid && correoElectronico.touched || correoElectronico.invalid && beneficiarioForm.submitted,
             'is-valid': correoElectronico.valid && correoElectronico.touched || correoElectronico.valid && beneficiarioForm.submitted}" />
           </div>
-    
-        </div>
-
-        <div class="form-group row">
 
           <label class="col-md-1 col-form-label p-l-5 p-r-5">Tipo Cuenta</label>
           <div class="col-md-3  p-l-5 p-r-5">
@@ -169,7 +165,7 @@
               <option *ngFor="let dato of dtipoCuentas" [value]="dato.desc">{{dato.desc}}</option>
             </select>
           </div>
-
+    
         </div>
 
         <div class="form-group row">
@@ -196,20 +192,12 @@
           </div>
 
         </div>
-
-        <div class="form-group row">
-
-          <label class="col-md-1 col-form-label p-l-5 p-r-5">Observacion</label>
-          <div class="col-md-6  p-l-5 p-r-5">
-            <input type="text" class="form-control" [(ngModel)]="dbeneficiario.observacion" name="observacion" placeholder="Ingrese el observacion" />
-          </div>
-
-        </div>
   
       </form>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-warning" (click)="update(beneficiarioForm)" [hidden]="nuevo"><i class="fas fa-save"></i> Editar</button>
+      <button class="btn btn-info" (click)="observarBeneficiario(dbeneficiario, amobservacion)" [hidden]="nuevo"><i class="fas fa-book"></i> Observar Beneficiario</button>
+      <button class="btn btn-warning" (click)="update(beneficiarioForm)" [hidden]="nuevo"><i class="fas fa-save"></i> Actualizar</button>
       <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
     </div>
   </ng-template>
@@ -219,6 +207,9 @@
       <h4 class="modal-title">{{titulo}}</h4>
     </div>
     <div class="modal-body">
+      <div class="row">
+        <p class="text text-danger">(*) Campos Obligatorios</p>
+      </div>
       <form class="form-horizontal form-bordered" name="posteo" #beneficiarioForm="ngForm">
   
         <div class="form-group row">
@@ -243,7 +234,32 @@
       </form>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-success" (click)="updateDocumentos(beneficiarioForm)"><i class="fas fa-check"></i> Subir Documentos</button>
+      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+  </ng-template>
+
+  <ng-template #amobservacion let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <h4 class="modal-title">{{titulo}}</h4>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <p class="text text-danger">(*) Campos Obligatorios </p>
+        <p class="text text-danger">(*) Detalle el motivo de la Observación</p>
+      </div>
+      <form class="form-horizontal form-bordered" name="observacion" #beneficiarioForm="ngForm">
+
+        <div class="form-group row">
+          <label class="col-md-1 col-form-label p-l-5 p-r-5">Observacion</label>
+          <div class="col-md-11  p-l-5 p-r-5">
+            <input type="text" class="form-control" [(ngModel)]="dbeneficiario.observacion" name="observacion" placeholder="Ingrese el observacion" />
+          </div>
+        </div>
+  
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-success" (click)="createObservacion(beneficiarioForm)"><i class="fas fa-check"></i> Registrar Observacion</button>
       <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
     </div>
   </ng-template>
