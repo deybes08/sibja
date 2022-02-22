@@ -47,8 +47,8 @@
                                 <label class="label label-success" *ngIf="submenu.estado" >ACTIVO</label>
                             </td>                        
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="submenu.estado==false" (click)="amSubmenu(submenu,am)"><i class="fa fa-edit"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="submenu.estado==false" (click)="deshabilitar(submenu)"><i class="fa fa-trash"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" [hidden]="submenu.estado==false" (click)="amSubmenu(submenu,am)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger mr-1" [hidden]="submenu.estado==false" (click)="deshabilitar(submenu)"><i class="fa fa-trash"></i></a>
                                 <a href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="submenu.estado==true" (click)="habilitar(submenu)"><i class="fa fa-check"></i></a>
                             </td>
                         </tr>

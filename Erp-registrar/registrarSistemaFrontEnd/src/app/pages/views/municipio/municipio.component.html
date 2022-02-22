@@ -1,0 +1,157 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-2 text-left">
+                Total {{total}}
+            </div>
+
+            <div class="col-md-8">
+                <div class="input-group">
+                    
+                    <select 
+                    class="form-control small p-l-5 p-r-5" 
+                    name="departamento" [(ngModel)]="departamento" 
+                    (ngModelChange)="getAllProvinciasByDepartamentoActivos(departamento)"
+                    >
+                        <option *ngFor="let departamento of departamentos" [ngValue]="departamento">{{ departamento.descripcion }}</option>
+                    </select>
+
+                    <select 
+                    class="form-control small p-l-5 p-r-5" 
+                    name="provincia" [(ngModel)]="provincia" 
+                    (ngModelChange)="(getBuscarMunicipio('idProvincia', provincia.idProvincia, 'buscador', 0, true))"
+                    [disabled] = "!departamento"
+                    >
+                        <option *ngFor="let provincia of provincias" [ngValue]="provincia">{{ provincia.descripcion }}</option>
+                    </select>
+    
+                    <input 
+                    type="text" 
+                    class="form-control" 
+                    name="buscar"  
+                    [(ngModel)]="buscar" 
+                    (ngModelChange)="buscar = $event.toUpperCase()"
+                    (keyup.enter)="getBuscarMunicipio('descripcion', buscar, 'buscador', 0, true)"
+                    [disabled] = "!provincia"
+                    >
+    
+                    <span class="input-group-append">
+                        <button 
+                        class="btn btn-info" 
+                        type="button" title="BUSCAR" 
+                        (click)="getBuscarProvincia('descripcion', buscar, 'buscador', 0, true)"
+                        [disabled] = "!provincia"
+                        >
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </span>
+                    <span class="input-group-append">
+                        <button 
+                        title="NUEVO REGISTRO" 
+                        class="btn btn-md btn-primary" 
+                        [disabled]="!provincia"
+                        (click)="amMunicipio(undefined, provincia, am)"
+                        >
+                            <i class="fa fa-plus"></i>
+                        </button>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="municipios?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet" *ngIf="municipios?.length>0">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Codigo</th>
+                            <th>Municipio</th>
+                            <th>Estado</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let municipio of municipios; let i = index " >
+                            <td>{{i + 1}}</td>
+                            <td>
+                              <b class="text-info">{{ municipio.codigo }}</b>
+                            </td>
+                            <td>{{ municipio.descripcion }}</td>
+                            <td>
+                              <label class="label label-success" *ngIf="municipio.estado" >ACTIVO</label>
+                              <label class="label label-danger" *ngIf="!municipio.estado" >INACTIVO</label>
+                            </td>
+                            <td>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-warning mr-1" 
+                                title="EDITAR" 
+                                (click)="amMunicipio(municipio, provincia, am)"
+                                >
+                                    <i class="fa fa-edit"></i>
+                                </a>
+
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-danger" 
+                                title="ELIMINAR" 
+                                (click)="delete(municipio)"
+                                >
+                                    <i class="fa fa-trash"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="paginador" *ngFor="let pagina of paginas;">
+                <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
+                  (click)="getBuscarProvincia('', undefined, 'paginador', pagina-1, true)">
+                  {{pagina}}
+                </div>
+            </div>
+        </div>
+    </div>
+</panel>
+
+<ng-template #am let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+      <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <p class="text text-danger">(*) Campos Obligatorios</p>
+      </div>
+      <form #myForm="ngForm">
+        <div class="form-row">
+            <div class="form-group col-md-12">
+                <b class="text-danger">*</b><label for="codigo">Codigo Municipio</label>
+                <input type="text" [(ngModel)]="municipio.codigo" name="codigo" class="form-control" placeholder="Codigo" #codigo="ngModel"
+                [ngClass]="{'is-invalid': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}" (ngModelChange)="municipio.codigo = $event.toUpperCase()"  required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="codigo?.errors?.required">Campo requerido</strong>
+                </div>
+            </div>
+
+            <div class="form-group col-md-12">
+                <b class="text-danger">*</b><label for="descripcion">Municipio</label>
+                <input type="text" [(ngModel)]="municipio.descripcion" name="provincia" class="form-control" placeholder="Municipio" #descripcion="ngModel"
+                [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" (ngModelChange)="municipio.descripcion = $event.toUpperCase()"  required>
+                <div class="invalid-feedback">
+                    <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+                </div>
+            </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
+      <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
+      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+  </ng-template>

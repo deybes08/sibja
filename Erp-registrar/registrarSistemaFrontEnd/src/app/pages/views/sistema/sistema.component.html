@@ -44,8 +44,8 @@
                                 <label class="label label-success" *ngIf="sistema.activo" >ACTIVO</label>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning sm" (click)="amSistema(sistema,am)"><i class="fa fa-edit"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger sm" [hidden]="sistema.activo==false" (click)="deshabilitar(sistema)"><i class="fa fa-trash"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning sm mr-1" (click)="amSistema(sistema,am)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger sm mr-1" [hidden]="sistema.activo==false" (click)="deshabilitar(sistema)"><i class="fa fa-trash"></i></a>
                                 <a href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="sistema.activo==true" (click)="habilitar(sistema)"><i class="fa fa-check"></i></a>
                             </td>
                         </tr>

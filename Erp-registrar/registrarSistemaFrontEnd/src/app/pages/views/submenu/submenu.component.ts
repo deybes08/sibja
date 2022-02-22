@@ -6,7 +6,6 @@ import swal from 'sweetalert2';
 import { MenuService } from '../menu/menu.service';
 import { SistemaService } from '../sistema/sistema.service';
 import { Sistema } from '../../../entities/sistema';
-import { ThrowStmt } from '@angular/compiler';
 
 @Component({
   selector: 'app-submenu',

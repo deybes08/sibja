@@ -39,4 +39,15 @@ public class DepartamentoServiceImpl implements IDepartamentoService{
     public void delete(Long id) {
         departamentoDao.deleteById(id);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Departamento> findByDepartamentos(String buscarDepartamento){
+        return (List<Departamento>) departamentoDao.findByDepartamentos(buscarDepartamento);
+    }
+
+    @Override
+    public List<Departamento> findByEstadoTrue() {
+        return departamentoDao.findByEstadoTrue();
+    }
 }

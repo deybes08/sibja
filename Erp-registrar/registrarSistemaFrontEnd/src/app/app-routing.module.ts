@@ -4,12 +4,15 @@ import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
 import { ChatComponent } from './pages/views/chat/chat.component';
 import { DatospruebaComponent } from './pages/views/datosPostulante/datosprueba.component';
+import { DepartamentoComponent } from './pages/views/departamento/departamento.component';
 import { EntidadComponent } from './pages/views/entidad/entidad.component';
 import { GestionComponent } from './pages/views/gestion/gestion.component';
 import { HomeComponent } from './pages/views/home/home.component';
 import { MenuComponent } from './pages/views/menu/menu.component';
+import { MunicipioComponent } from './pages/views/municipio/municipio.component';
 import { PermisoComponent } from './pages/views/permiso/permiso.component';
 import { PersonaComponent } from './pages/views/persona/persona.component';
+import { ProvinciaComponent } from './pages/views/provincia/provincia.component';
 import { RolComponent } from './pages/views/rol/rol.component';
 import { SistemaComponent } from './pages/views/sistema/sistema.component';
 import { SubmenuComponent } from './pages/views/submenu/submenu.component';
@@ -37,6 +40,9 @@ const routes: Routes = [
   { path: 'entidad', component: EntidadComponent, canActivate: [AuthGuard], data: { title: 'Entidad' } },
   { path: 'persona/page/:page/:nombre', component: PersonaComponent, data: { title: 'Personas mias' } },
   { path: 'gestion', component: GestionComponent, canActivate: [AuthGuard], data: { title: 'Gestion' } },
+  { path: 'departamento', component: DepartamentoComponent, canActivate: [AuthGuard], data: { title: 'Departamento' } },
+  { path: 'provincia', component: ProvinciaComponent, canActivate: [AuthGuard], data: { title: 'Provincia' } },
+  { path: 'municipio', component: MunicipioComponent, canActivate: [AuthGuard], data: { title: 'Municipio' } },
   
 ];
 

@@ -42,9 +42,9 @@
                                 <label class="label label-success" *ngIf="rol.estado" >ACTIVO</label>
                             </td>                        
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" title="Editar Registro" (click)="amRol(rol,am)"><i class="fa fa-edit"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-inverse" title="Asignación de Sub-Menus" [hidden]="rol.estado==false" (click)="amRolSubmenu(rol,rolmenu, dsistema)"><i class="fa fa-user"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="Dar de Baja" [hidden]="rol.estado==false"  (click)="delete(rol)"><i class="fa fa-trash"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" title="Editar Registro" (click)="amRol(rol,am)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-inverse mr-1" title="Asignación de Sub-Menus" [hidden]="rol.estado==false" (click)="amRolSubmenu(rol,rolmenu, dsistema)"><i class="fa fa-user"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger mr-1" title="Dar de Baja" [hidden]="rol.estado==false"  (click)="delete(rol)"><i class="fa fa-trash"></i></a>
                                 <a href="javascript:void(0)" class="btn btn-sm btn-success" title="Dar de Alta" [hidden]="rol.estado==true" (click)="habilitar(rol)"><i class="fa fa-check"></i></a>
                             </td>
                         </tr>    
