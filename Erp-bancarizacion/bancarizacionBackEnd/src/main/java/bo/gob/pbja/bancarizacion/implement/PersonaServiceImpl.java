@@ -18,8 +18,17 @@ public class PersonaServiceImpl implements IPersonaService{
 	
     @Override
     @Transactional(readOnly = true)
-	public Page<Persona> findAllPersonasSinAbonoCuenta(Pageable pageable, String busqueda) {
-    	return personaDao.findAllPersonasSinAbonoCuenta(pageable, busqueda);
+	public Page<Persona> findAllPersonasSinAbonoCuenta(Pageable pageable, String busqueda, String estado) {
+    	return personaDao.findAllPersonasSinAbonoCuenta(pageable, busqueda, estado);
 	}
 
+    @Override
+    @Transactional
+	public void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado) {
+		System.out.println(id.toString());
+		System.out.println(codigoUnico.toString());
+		System.out.println(estado.toString());
+		personaDao.updatePersonaAbonoCuenta(id, codigoUnico, estado);
+	}
+	
 }

@@ -19,15 +19,13 @@ public class PersonasRestCtrl {
     private IPersonaService personaService;
 
 
-    @GetMapping("/persona/PersonasSinAbonoCuenta/{page}/{busqueda}")
-    public Page<Persona> PersonasSinCuenta(@PathVariable Integer page, @PathVariable String busqueda){
+    @GetMapping("/persona/PersonasSinAbonoCuenta/{page}/{busqueda}/{estado}")
+    public Page<Persona> findAllPersonasSinAbonoCuenta(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable String estado){
         if(busqueda.isEmpty()){
         	busqueda="";
         }              
         
-        return personaService.findAllPersonasSinAbonoCuenta(PageRequest.of(page, 10),busqueda);
+        return personaService.findAllPersonasSinAbonoCuenta(PageRequest.of(page, 10),busqueda, estado);
     }
-
-
-
+    
 }

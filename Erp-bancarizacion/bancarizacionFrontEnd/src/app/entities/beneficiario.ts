@@ -24,4 +24,6 @@ export class Beneficiario {
 	tipoCuenta : string;
 	id: number;
 	codigoUnico: number;	
+	usuarioUpdate: string;
+	departamento: string;
 }

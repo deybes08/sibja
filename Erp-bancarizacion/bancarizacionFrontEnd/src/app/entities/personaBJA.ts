@@ -14,5 +14,6 @@ export class PersonaBJA {
     tercerApellido: string;
     fechaNacimiento: Date;    
     celular: number;    
+    abonoCuenta: string;
  
 }

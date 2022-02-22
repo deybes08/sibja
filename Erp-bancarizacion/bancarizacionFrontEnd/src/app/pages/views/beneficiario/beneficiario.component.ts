@@ -55,7 +55,7 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   getBeneficiarioVerificadoPaginado() {
-    this.beneficiarioService.getBeneficiarioVerificadoPaginado(this.pagina)
+   /* this.beneficiarioService.getBeneficiarioVerificadoPaginado(this.pagina)
     .subscribe((response) => {
       this.dbeneficiarios = response.content;
 
@@ -63,7 +63,7 @@ export class BeneficiarioComponent implements OnInit {
       this.currenPage = response.pageable.pageNumber+1;
       this.totalElements = response.totalElements;
       this.totalPages = response.totalPages;
-    });
+    });*/
   }
 
   cambioPagina(event) {

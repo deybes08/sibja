@@ -9,13 +9,10 @@ import bo.gob.pbja.bancarizacion.entities.Beneficiario;
 
 public interface IBeneficiarioDao  extends JpaRepository<Beneficiario, Long>{
 
-    @Query(value = "select b.* \n"
-    		+ "from bancarizacion.beneficiario b \n"
-    		+ "where CONCAT(b.primerApellido, ' ', b.segundoApellido , ' ', b.primerNombre  , ' ', b.segundoNombre)  like CONCAT('%',replace(:busqueda, '*', '%'),'%') ", nativeQuery = true)
-    Page<Beneficiario> findAllPersonasBeneficiario(Pageable pageable, String busqueda);
+    @Query(value = "select * \n"
+    		+ "from bancarizacion.beneficiario \n"
+    		+ "where verificado  = :verificado and concat(nombrecompleto ,'%', documentoidentidad) like CONCAT('%',replace(:busqueda, '*', '%'),'%')  ", nativeQuery = true)
+    Page<Beneficiario> findAllBeneficiarios(Pageable pageable, String busqueda, Boolean verificado);
     
-    @Query(value = "select b.*\n"
-    		+ "from bancarizacion.beneficiario b \n"
-    		+ "where verificado = true ", nativeQuery = true)
-    Page<Beneficiario> findAllBeneficiarioVerificado(Pageable pageable);
+    Beneficiario findByIdAndCodigoUnico(Long id,Long codigoUnico);
 }
