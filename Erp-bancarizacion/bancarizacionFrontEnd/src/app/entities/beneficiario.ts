@@ -1,3 +1,5 @@
+import { Seguimiento } from "./seguimiento";
+
 export class Beneficiario {
 
 	idbeneficiario: number;
@@ -15,7 +17,6 @@ export class Beneficiario {
 	cuentaBanco: number;
 	extractoBancario : string;
 	cartaSolicitud : string;
-	observacion : string;
 	cuentaBancoInformatico: number;
 	cuentaBancoEstadistico: number;
 	verificado: boolean;
@@ -26,4 +27,6 @@ export class Beneficiario {
 	codigoUnico: number;	
 	usuarioUpdate: string;
 	departamento: string;
+
+	seguimientos: Seguimiento[];
 }

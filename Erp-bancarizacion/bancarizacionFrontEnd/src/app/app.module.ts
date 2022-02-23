@@ -46,7 +46,6 @@ import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.component';
 import { RegistrobeneficiarioComponent } from './pages/views/registrobeneficiario/registrobeneficiario.component';
 import { VerificacionbeneficiarioComponent } from './pages/views/verificacionbeneficiario/verificacionbeneficiario.component';
-import { ObservacionbeneficiarioComponent } from './pages/views/observacionbeneficiario/observacionbeneficiario.component';
 
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true
@@ -76,8 +75,7 @@ const ngWizardConfig: NgWizardConfig = {
     ChatComponent, 
     BeneficiarioComponent,
     RegistrobeneficiarioComponent,
-    VerificacionbeneficiarioComponent,
-    ObservacionbeneficiarioComponent
+    VerificacionbeneficiarioComponent
 
   ],
   imports: [

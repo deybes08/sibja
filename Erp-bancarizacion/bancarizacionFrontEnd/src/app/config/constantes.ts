@@ -1,4 +1,4 @@
-export var serverHost = '192.168.100.30'
+export var serverHost = 'localhost'
 export var hostServer =  `http://${serverHost}:4200`;
 export var host_login =  `http://${serverHost}:4200`;
 
