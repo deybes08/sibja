@@ -3,6 +3,7 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from "sweetalert2";
 import { host } from '../../../config/constantes';
 import { Beneficiario } from '../../../entities/beneficiario';
+import { Seguimiento } from '../../../entities/seguimiento';
 import { LoginService } from '../login/login.service';
 import { BeneficiarioService } from './../beneficiario/beneficiario.service';
 
@@ -14,6 +15,8 @@ export class VerificacionbeneficiarioComponent implements OnInit {
 
   dbeneficiario: Beneficiario;
   dbeneficiarios: Beneficiario[];
+  dseguimiento: Seguimiento;
+  dseguimientos: Seguimiento[];
   total: number;
   modalOptions:NgbModalOptions;
   modalOptionsObservacion:NgbModalOptions;
@@ -106,6 +109,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
 
   mBeneficiario(beneficiario, am) {
     this.dbeneficiario = beneficiario;
+    this.dseguimiento = new Seguimiento();
     this.nuevo = false;
     this.ngModal.open(am, this.modalOptions);
     this.dtipoCuentas = [{id:'2',desc:'Banca Bono Juana Azurduy'},{id:'1',desc:'Caja Ahorro'}];
@@ -147,7 +151,13 @@ export class VerificacionbeneficiarioComponent implements OnInit {
       if (result.value) {
         this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara')); 
         this.dbeneficiario.usuarioEstadistico = this.usuarioWara.usuario;
-        this.dbeneficiario.verificado = true;
+        this.dbeneficiario.verificado = true;       
+
+        this.dseguimiento = new Seguimiento();
+        this.dseguimiento.usuario = this.usuarioWara.usuario;
+        this.dseguimiento.observacion = 'Datos Beneficiario Verificado';
+        this.dseguimiento.fechaRegistro = new Date();
+        this.dbeneficiario.seguimientos.push(this.dseguimiento);
   
         this.beneficiarioService.updateBeneficiario(this.dbeneficiario).subscribe((response) => {
           this.getBeneficiarioPaginado(this.buscar,this.estado);
@@ -170,32 +180,27 @@ export class VerificacionbeneficiarioComponent implements OnInit {
     this.titulo = "Subir Documento Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
   }  
 
-  observarBeneficiario(beneficiario, amobservacion) {    
-    this.dbeneficiario = beneficiario;
-    this.ngModal.dismissAll();
-    this.ngModal.open(amobservacion, this.modalOptionsObservacion);        
-    this.titulo = "Observar Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
-  }  
-
   createObservacion(form): void {
     if (form.form.valid) {
 
       this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara')); 
       this.dbeneficiario.usuarioEstadistico = this.usuarioWara.usuario;
 
+      this.dseguimiento.usuario = this.dbeneficiario.usuarioEstadistico;
+      this.dseguimiento.fechaRegistro = new Date();
+      this.dbeneficiario.seguimientos.push(this.dseguimiento);
+
       this.beneficiarioService.updateBeneficiario(this.dbeneficiario).subscribe((response) => {
         this.getBeneficiarioPaginado(this.buscar,this.estado);
         
         this.ngModal.dismissAll();
         swal.fire(
-          "Actualizacion Beneficiario",
+          "Observacion Registrada con Exito",
           `<b>${(response.Beneficiario.primerNombre +' '+ response.Beneficiario.segundoNombre +' '+ response.Beneficiario.tercerNombre +' '+response.Beneficiario.primerApellido +' '+ 
           response.Beneficiario.segundoApellido+' '+ response.Beneficiario.tercerApellido)}</b> : ${response.mensaje}`,
           "success"
         );
       });
-
-
     }
       else {
         swal.fire('Atencion!', 'Algunos campos del formulario no estan correctamente llenados', 'error');

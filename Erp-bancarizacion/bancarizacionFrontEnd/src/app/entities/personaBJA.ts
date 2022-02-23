@@ -3,7 +3,6 @@ export class PersonaBJA {
     id: number;
     nombreCompleto: string;
     documentoIdentidad: string;
-    observaciones: string;
     cuentaBancaria: number;
     codigoUnico: number;   
     primerNombre: string;

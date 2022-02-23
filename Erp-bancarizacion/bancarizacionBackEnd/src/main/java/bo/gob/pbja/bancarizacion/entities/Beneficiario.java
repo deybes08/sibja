@@ -2,12 +2,18 @@ package bo.gob.pbja.bancarizacion.entities;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.List;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.OneToMany;
 import javax.persistence.Table;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import lombok.Data;
 
@@ -34,7 +40,6 @@ public class Beneficiario implements Serializable{
 	private Long cuentaBanco;
 	private String extractoBancario;
 	private String cartaSolicitud;
-	private String observacion;
 	private Long cuentaBancoInformatico;
 	private Long cuentaBancoEstadistico;
 	private Boolean verificado;
@@ -45,5 +50,9 @@ public class Beneficiario implements Serializable{
 	private Long codigoUnico;
 	private String usuarioUpdate;
 	private String departamento;
+	
+	@JsonIgnoreProperties(value = {"hibernateLazyInitializer", "handler"}, allowSetters = true)
+    @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+    private List<Seguimiento> seguimientos;
 	
 }

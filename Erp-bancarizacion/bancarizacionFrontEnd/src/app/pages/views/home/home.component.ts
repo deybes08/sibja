@@ -19,17 +19,17 @@ export class HomeComponent implements OnInit {
   dsistemas :Sistema[];
   dsistema :Sistema;
   tituloPanel :String = "INICIO";
-  url: String = "localhost:4800";
+  url: String = "localhost:4400";
 
   constructor(private loginService: LoginService,private router: Router,private sistemaService: SistemaService, private sanitizer:DomSanitizer) { 
   }
 
   ngOnInit() {
-  /*  if(!this.loginService.isAuthenticated()){      
+    if(!this.loginService.isAuthenticated()){      
       this.router.navigate(['login']);      
-    }*/
+    }
 
-   // this.getAll(this.loginService._usuario.idusuario);
+    this.getAll(this.loginService._usuario.idusuario);
   }
  
   /*getAll(){

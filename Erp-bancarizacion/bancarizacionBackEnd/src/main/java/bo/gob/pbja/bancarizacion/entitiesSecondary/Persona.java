@@ -24,8 +24,6 @@ public class Persona  implements Serializable{
     private String nombreCompleto; 
     @Column(name = "DocumentoIdentidad")
     private String documentoIdentidad;
-    @Column(name = "Observaciones")
-    private String observaciones;
     @Column(name = "CuentaBancaria")
     private Long cuentaBancaria;
     @Column(name = "CodigoUnico")
