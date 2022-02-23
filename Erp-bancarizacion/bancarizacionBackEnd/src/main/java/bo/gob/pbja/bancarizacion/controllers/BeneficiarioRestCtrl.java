@@ -46,13 +46,21 @@ public class BeneficiarioRestCtrl {
     @Autowired
     private IPersonaService personaService;
 
-    @GetMapping("/beneficiario/Beneficiarios/{page}/{busqueda}/{verificado}")
-    public Page<Beneficiario> Beneficiarios(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable Boolean verificado){
+    @GetMapping("/beneficiario/findAllBeneficiarios/{page}/{busqueda}/{verificado}")
+    public Page<Beneficiario> findAllBeneficiarios(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable Boolean verificado){
         if(busqueda.isEmpty()){
         	busqueda="";
         }
         return beneficiarioService.findAllBeneficiarios(PageRequest.of(page, 10),busqueda,verificado);
-    }    
+    }
+    
+    @GetMapping("/beneficiario/findAllBeneficiariosObservados/{page}/{busqueda}")
+    public Page<Beneficiario> findAllBeneficiariosObservados(@PathVariable Integer page, @PathVariable String busqueda){
+        if(busqueda.isEmpty()){
+        	busqueda="";
+        }
+        return beneficiarioService.findAllBeneficiariosObservados(PageRequest.of(page, 10),busqueda);
+    } 
     
     @GetMapping("/beneficiario/CodigoUnico/{id}/{codigoUnico}")
 	public ResponseEntity<?> show(@PathVariable Long id,@PathVariable Long codigoUnico) {
@@ -135,19 +143,8 @@ public class BeneficiarioRestCtrl {
 			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
 		}
 
-		try {			
-			/*BeneficiarioActual.setPrimerNombre(beneficiario.getPrimerNombre());
-			BeneficiarioActual.setSegundoNombre(beneficiario.getSegundoNombre());
-			BeneficiarioActual.setTercerNombre(beneficiario.getTercerNombre());
-			BeneficiarioActual.setPrimerApellido(beneficiario.getPrimerApellido());
-			BeneficiarioActual.setSegundoApellido(beneficiario.getSegundoApellido());
-			BeneficiarioActual.setTercerApellido(beneficiario.getTercerApellido());
-			BeneficiarioActual.setNombreCompleto(beneficiario.getNombreCompleto());
-			BeneficiarioActual.setDocumentoIdentidad(beneficiario.getDocumentoIdentidad());
-			BeneficiarioActual.setFechaNacimiento(beneficiario.getFechaNacimiento());
-
-			*/
-			BeneficiarioActual.setCorreoElectronico(beneficiario.getCorreoElectronico());
+		try {	
+			BeneficiarioActual.setCorreoElectronico(beneficiario.getCorreoElectronico()); 
 			BeneficiarioActual.setCelular(beneficiario.getCelular());
 			BeneficiarioActual.setCuentaBanco(beneficiario.getCuentaBanco());
 			BeneficiarioActual.setCuentaBancoInformatico(beneficiario.getCuentaBancoInformatico());
@@ -159,11 +156,20 @@ public class BeneficiarioRestCtrl {
 			BeneficiarioActual.setId(beneficiario.getId());
 			BeneficiarioActual.setCodigoUnico(beneficiario.getCodigoUnico());	
 			BeneficiarioActual.setUsuarioUpdate(beneficiario.getUsuarioUpdate());
-			BeneficiarioActual.setObservacion(beneficiario.getObservacion());
-			BeneficiarioUpdate = beneficiarioService.save(BeneficiarioActual);
 			
-			if(beneficiario.getUsuarioEstadistico() != null) {
+			BeneficiarioActual.setSeguimientos(beneficiario.getSeguimientos());
+			BeneficiarioUpdate = beneficiarioService.save(BeneficiarioActual);
+						
+			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == true ) {
 				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"SI");
+			}
+			
+			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == false) {
+				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"OBS");
+			}
+			
+			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == false && beneficiario.getCuentaBancoEstadistico() == null) {
+				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"EP");
 			}
 			
 		} catch (DataAccessException e) {
@@ -190,61 +196,67 @@ public class BeneficiarioRestCtrl {
 			response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(idbeneficiario.toString()).concat(" no existe en la Base de Datos"));
 			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
 		}
-
-		if (!extractobancario.isEmpty() || !cartadesolicitud.isEmpty()) {
-
+		
+		if (!extractobancario.isEmpty()) {
 			String nombreArchivoAnterior = BeneficiarioActual.getExtractoBancario();
-			String nombreArchivoAnterior1 = BeneficiarioActual.getCartaSolicitud();
 			
 			if (nombreArchivoAnterior != null && nombreArchivoAnterior.length() > 0) {
-				Path rutaArchivoAnterior = Paths.get("../../recursos/uploads").resolve(nombreArchivoAnterior)
-						.toAbsolutePath();
+				Path rutaArchivoAnterior = Paths.get("../../recursos/uploads").resolve(nombreArchivoAnterior).toAbsolutePath();
 				File archivoAnterior = rutaArchivoAnterior.toFile();
 				if (archivoAnterior.exists() && archivoAnterior.canRead()) {
 					archivoAnterior.delete();
 				}
 			}
 			
+			String extractobancarioruta = UUID.randomUUID().toString()+"."+StringUtils.getFilenameExtension(extractobancario.getOriginalFilename());
+			Path rutaArchivo = Paths.get("../../recursos/uploads").resolve(extractobancarioruta).toAbsolutePath();
+			
+			try {
+				Files.copy(extractobancario.getInputStream(), rutaArchivo);
+			} catch (IOException e) {
+				response.put("mensaje", "Error al subir las imagenes");
+				response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
+				return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+			}	
+			
+			BeneficiarioActual.setExtractoBancario(extractobancarioruta);
+		}		
+
+		if (!cartadesolicitud.isEmpty()) {			
+			String nombreArchivoAnterior1 = BeneficiarioActual.getCartaSolicitud();
+						
 			if (nombreArchivoAnterior1 != null && nombreArchivoAnterior1.length() > 0) {
-				Path rutaArchivoAnterior1 = Paths.get("../../recursos/uploads").resolve(nombreArchivoAnterior1)
-						.toAbsolutePath();
+				Path rutaArchivoAnterior1 = Paths.get("../../recursos/uploads").resolve(nombreArchivoAnterior1).toAbsolutePath();
 				File archivoAnterior1 = rutaArchivoAnterior1.toFile();
 				if (archivoAnterior1.exists() && archivoAnterior1.canRead()) {
 					archivoAnterior1.delete();
 				}
 			}			
-
-			String extractobancarioruta = UUID.randomUUID().toString()+"."+StringUtils.getFilenameExtension(extractobancario.getOriginalFilename());
-			String cartadesolicitudruta = UUID.randomUUID().toString()+"."+StringUtils.getFilenameExtension(cartadesolicitud.getOriginalFilename());
 			
-			Path rutaArchivo = Paths.get("../../recursos/uploads").resolve(extractobancarioruta).toAbsolutePath();
+			String cartadesolicitudruta = UUID.randomUUID().toString()+"."+StringUtils.getFilenameExtension(cartadesolicitud.getOriginalFilename());
 			Path rutaArchivo1 = Paths.get("../../recursos/uploads").resolve(cartadesolicitudruta).toAbsolutePath();
-			try {
-				Files.copy(extractobancario.getInputStream(), rutaArchivo);
+			
+			try {				
 				Files.copy(cartadesolicitud.getInputStream(), rutaArchivo1);				
 			} catch (IOException e) {
 				response.put("mensaje", "Error al cargar los archivos");
 				response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
 				return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-			}//
-
-			try {
-				BeneficiarioActual.setExtractoBancario(extractobancarioruta);			
-				BeneficiarioActual.setCartaSolicitud(cartadesolicitudruta);
-				BeneficiarioUpdate = beneficiarioService.save(BeneficiarioActual);
-				
-			} catch (DataAccessException e) {
-				response.put("mensaje", "Error al actualizar en la base de datos");
-				response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-				return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
 			}
 			
-			response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
-			response.put("beneficiario", BeneficiarioUpdate);			
-		}else {
-			
-			response.put("mensaje", "No Existe el Archivo");
+			BeneficiarioActual.setCartaSolicitud(cartadesolicitudruta);
 		}
+		
+		try {	
+			BeneficiarioUpdate = beneficiarioService.save(BeneficiarioActual);			
+		} catch (DataAccessException e) {
+			response.put("mensaje", "Error al actualizar en la base de datos");
+			response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		
+		response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+		response.put("beneficiario", BeneficiarioUpdate);	
 		return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
 	}
 
@@ -256,6 +268,7 @@ public class BeneficiarioRestCtrl {
 		try {
 	        String extractoBancarioAnterior = BeneficiarioActual.getExtractoBancario();
 	        String cartaSolicitudAnterior = BeneficiarioActual.getCartaSolicitud();
+	        
 	        if(extractoBancarioAnterior != null && extractoBancarioAnterior.length() > 0){
 	            Path rutaArchivoAnterior = Paths.get("../../recursos/uploads").resolve(extractoBancarioAnterior).toAbsolutePath();  
 	            File archivoAnterior = rutaArchivoAnterior.toFile();
@@ -263,14 +276,14 @@ public class BeneficiarioRestCtrl {
 	                archivoAnterior.delete();
 	            }
 	        }
+	        
 	        if(cartaSolicitudAnterior != null && cartaSolicitudAnterior.length() > 0){
 	            Path rutaArchivoAnterior = Paths.get("../../recursos/uploads").resolve(cartaSolicitudAnterior).toAbsolutePath();  
 	            File archivoAnterior = rutaArchivoAnterior.toFile();
 	            if(archivoAnterior.exists() && archivoAnterior.canRead()){
 	                archivoAnterior.delete();
 	            }
-	        }
-	        
+	        }	        
 	        
 			beneficiarioService.delete(id);
 		} catch (DataAccessException e) {

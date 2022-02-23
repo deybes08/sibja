@@ -1,12 +1,10 @@
-import { HttpEventType } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from "sweetalert2";
 import { host } from '../../../config/constantes';
 import { Beneficiario } from '../../../entities/beneficiario';
-import { PersonaBJA } from '../../../entities/personaBJA';
+import { Seguimiento } from '../../../entities/seguimiento';
 import { LoginService } from '../login/login.service';
-import { PersonaBJAService } from '../personaBJA/personaBJA.service';
 import { BeneficiarioService } from './../beneficiario/beneficiario.service';
 
 @Component({
@@ -17,8 +15,11 @@ export class VerificacionbeneficiarioComponent implements OnInit {
 
   dbeneficiario: Beneficiario;
   dbeneficiarios: Beneficiario[];
+  dseguimiento: Seguimiento;
+  dseguimientos: Seguimiento[];
   total: number;
   modalOptions:NgbModalOptions;
+  modalOptionsObservacion:NgbModalOptions;
   titulo: String;
   nuevo: Boolean;
   tituloPanel: String = "VERIFICACION DE BENEFICIARIOS";
@@ -50,6 +51,12 @@ export class VerificacionbeneficiarioComponent implements OnInit {
     this.modalOptions = {
       backdrop: 'static',
       size:'xl',
+      backdropClass: 'customBackdrop',      
+      keyboard: false
+    };
+    this.modalOptionsObservacion = {
+      backdrop: 'static',
+      size:'lg',
       backdropClass: 'customBackdrop',      
       keyboard: false
     };
@@ -102,6 +109,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
 
   mBeneficiario(beneficiario, am) {
     this.dbeneficiario = beneficiario;
+    this.dseguimiento = new Seguimiento();
     this.nuevo = false;
     this.ngModal.open(am, this.modalOptions);
     this.dtipoCuentas = [{id:'2',desc:'Banca Bono Juana Azurduy'},{id:'1',desc:'Caja Ahorro'}];
@@ -143,7 +151,13 @@ export class VerificacionbeneficiarioComponent implements OnInit {
       if (result.value) {
         this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara')); 
         this.dbeneficiario.usuarioEstadistico = this.usuarioWara.usuario;
-        this.dbeneficiario.verificado = true;
+        this.dbeneficiario.verificado = true;       
+
+        this.dseguimiento = new Seguimiento();
+        this.dseguimiento.usuario = this.usuarioWara.usuario;
+        this.dseguimiento.observacion = 'Datos Beneficiario Verificado';
+        this.dseguimiento.fechaRegistro = new Date();
+        this.dbeneficiario.seguimientos.push(this.dseguimiento);
   
         this.beneficiarioService.updateBeneficiario(this.dbeneficiario).subscribe((response) => {
           this.getBeneficiarioPaginado(this.buscar,this.estado);
@@ -164,79 +178,33 @@ export class VerificacionbeneficiarioComponent implements OnInit {
     this.dbeneficiario = beneficiario;
     this.ngModal.open(amdocumentos, this.modalOptions);        
     this.titulo = "Subir Documento Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
-
   }  
 
-  seleccionarExtractoBancario(event) {
-    this.extractobancario = event.target.files[0];
-    this.progreso = 0;
-    let nombreArchivoeb = event.target.files[0].name;
-    let extencionesPermitidas =
-      /(.jpg|.jpeg|.png|.gif)$/i;
-    if (!extencionesPermitidas.exec(nombreArchivoeb)) {
-      swal.fire(
-        "Error al selecionar el Archivo",
-        "El archivo debe pertenecer a uno de los siguientes tipos Imagen",
-        "error"
-      );
-      this.extractobancario = null;
-    }
-  }
-
-  seleccionarCartadeSolicitud(event) {
-    this.cartadesolicitud = event.target.files[0];
-    this.progreso1 = 0;
-    let nombreArchivocs = event.target.files[0].name;
-    let extencionesPermitidas =
-      /(.jpg|.jpeg|.png|.gif)$/i;
-    if (!extencionesPermitidas.exec(nombreArchivocs)) {
-      swal.fire(
-        "Error al selecionar el Archivo",
-        "El archivo debe pertenecer a uno de los siguientes tipos Imagen",
-        "error"
-      );
-      this.cartadesolicitud = null;
-    }
-  }
-
-  updateDocumentos(form): void {
+  createObservacion(form): void {
     if (form.form.valid) {
-      if (this.extractobancario == undefined) {
-        this.extractobancario = new File(new Array<Blob>(), "Clear.jpg", {
-          type: "application/jpg",
-        });
-      }
 
-      if (this.cartadesolicitud == undefined) {
-        this.cartadesolicitud = new File(new Array<Blob>(), "Clear.jpg", {
-          type: "application/jpg",
-        });
-      }
+      this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara')); 
+      this.dbeneficiario.usuarioEstadistico = this.usuarioWara.usuario;
 
-      this.beneficiarioService.updateDocumentos(this.extractobancario, this.cartadesolicitud, this.dbeneficiario).subscribe((event) => {
-          if (event.type === HttpEventType.UploadProgress) {
-            this.progreso = Math.round((event.loaded / event.total) * 100);
-          } else if (event.type === HttpEventType.Response) {
-            let response: any = event.body;
-            this.getBeneficiarioPaginado(this.buscar,this.estado);
-            this.ngModal.dismissAll();
-            swal.fire(
-              "Registro Beneficiario Exitoso",
-              `<b>${response.beneficiario.primerNombre} ${response.beneficiario.segundoNombre} ${response.beneficiario.tercerApellido} ${response.beneficiario.primerApellido} ${response.beneficiario.segundoApellido} ${response.beneficiario.tercerApellido}</b> : ${response.mensaje}`,
-              "success"
-            );
-            this.extractobancario = null;
-            this.cartadesolicitud = null;
-            
-          };
-        });
-    } else {
-      swal.fire(
-        "Atencion!",
-        "Algunos campos del formulario nos estan correctamente llenados",
-        "error"
-      );
+      this.dseguimiento.usuario = this.dbeneficiario.usuarioEstadistico;
+      this.dseguimiento.fechaRegistro = new Date();
+      this.dbeneficiario.seguimientos.push(this.dseguimiento);
+
+      this.beneficiarioService.updateBeneficiario(this.dbeneficiario).subscribe((response) => {
+        this.getBeneficiarioPaginado(this.buscar,this.estado);
+        
+        this.ngModal.dismissAll();
+        swal.fire(
+          "Observacion Registrada con Exito",
+          `<b>${(response.Beneficiario.primerNombre +' '+ response.Beneficiario.segundoNombre +' '+ response.Beneficiario.tercerNombre +' '+response.Beneficiario.primerApellido +' '+ 
+          response.Beneficiario.segundoApellido+' '+ response.Beneficiario.tercerApellido)}</b> : ${response.mensaje}`,
+          "success"
+        );
+      });
     }
+      else {
+        swal.fire('Atencion!', 'Algunos campos del formulario no estan correctamente llenados', 'error');
+      }
   }
 
   close(): void {

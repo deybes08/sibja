@@ -47,7 +47,6 @@ import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.c
 import { RegistrobeneficiarioComponent } from './pages/views/registrobeneficiario/registrobeneficiario.component';
 import { VerificacionbeneficiarioComponent } from './pages/views/verificacionbeneficiario/verificacionbeneficiario.component';
 
-
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true
 };

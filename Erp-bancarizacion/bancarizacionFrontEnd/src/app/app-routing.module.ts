@@ -22,8 +22,8 @@ const routes: Routes = [
   { path: 'home', component: HomeComponent, canActivate:[AuthGuard], data: {title: 'Home' } },  
   { path: 'chat', component: ChatComponent, canActivate:[AuthGuard], data: { title: 'Chat ' } },
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Listar Beneficiarios ' } },
-  { path: 'registrobeneficiario', component: RegistrobeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Registro Cuentas ' } },
-  { path: 'verificacionbeneficiario', component: VerificacionbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Verificacion Cuentas ' } }
+  { path: 'registrobeneficiario', component: RegistrobeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Registro Beneficiario ' } },
+  { path: 'verificacionbeneficiario', component: VerificacionbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Verificacion Beneficiario ' } }
   
 ];
 

@@ -5,6 +5,7 @@ import swal from "sweetalert2";
 import { host } from '../../../config/constantes';
 import { Beneficiario } from '../../../entities/beneficiario';
 import { PersonaBJA } from '../../../entities/personaBJA';
+import { Seguimiento } from '../../../entities/seguimiento';
 import { LoginService } from '../login/login.service';
 import { PersonaBJAService } from '../personaBJA/personaBJA.service';
 import { BeneficiarioService } from './../beneficiario/beneficiario.service';
@@ -19,6 +20,8 @@ export class RegistrobeneficiarioComponent implements OnInit {
   dbeneficiario: Beneficiario;
   dpersonasBJA: PersonaBJA[];
   dpersonaBJA: PersonaBJA;
+  dseguimiento: Seguimiento;
+  dseguimientos: Seguimiento[];
   total: number;
   modalOptions:NgbModalOptions;
   modalOptionsDocumentos:NgbModalOptions;
@@ -67,7 +70,8 @@ export class RegistrobeneficiarioComponent implements OnInit {
 
   ngOnInit() {
     this.estado = "NO";
-    this.dabonoCuentas = [{id:'NO',desc:'NO'},{id:'EP',desc:'EN PROCESO'},{id:'SI',desc:'SI'}];
+    this.dabonoCuentas = [{id:'NO',desc:'NO'},{id:'EP',desc:'EN PROCESO'},{id:'SI',desc:'SI'},{id:'OBS',desc:'OBS'}];
+    this.dtipoCuentas = [{id:'2',desc:'Banca Bono Juana Azurduy'},{id:'1',desc:'Caja Ahorro'}];
   }
 
   getPersonasSinCuentaPaginado(buscar:string,estado:string) {
@@ -86,29 +90,6 @@ export class RegistrobeneficiarioComponent implements OnInit {
     this.pagina = event-1; 
     this.getPersonasSinCuentaPaginado(this.buscar,this.estado);
   };
-
- /* delete(beneficiario) {
-    swal
-      .fire({
-        title: "Estás seguro?",
-        text: "¡No podrás revertir esto!",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonColor: "#00acac",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Si, elimínalo!",
-      })
-      .then((result) => {
-        if (result.value) {
-          this.beneficiarioService
-            .deleteBeneficiario(beneficiario.idbeneficiario)
-            .subscribe((response) => {
-              this.dbeneficiarios = this.dbeneficiarios.filter((dat) => dat !== beneficiario);
-              swal.fire("Eliminado!", `${response.mensaje}`, "success");
-            });
-        }
-      });
-  }*/
 
   getBeneficiarioDocumentoIdentidad(personabja,am) {
     this.beneficiarioService.getBeneficiarioIdCodigoUnico(personabja.id,personabja.codigoUnico)
@@ -145,7 +126,6 @@ export class RegistrobeneficiarioComponent implements OnInit {
       this.dbeneficiario.cuentaBanco = this.dpersonaBJA.cuentaBancaria;
     }      
 
-    this.dtipoCuentas = [{id:'2',desc:'Banca Bono Juana Azurduy'},{id:'1',desc:'Caja Ahorro'}];
   }  
 
 
@@ -153,27 +133,27 @@ export class RegistrobeneficiarioComponent implements OnInit {
     this.getBeneficiarioDocumentoIdentidad(personabja,am);
     this.dpersonaBJA = personabja;  
     this.nuevo = false;
-    this.dtipoCuentas = [{id:'2',desc:'Banca Bono Juana Azurduy'},{id:'1',desc:'Caja Ahorro'}];
   }
 
   create(form,amdocumentos): void {
     if (form.form.valid) {
+
+      this.dseguimiento = new Seguimiento();
+      this.dbeneficiario.seguimientos = [];
+      this.dseguimiento.usuario = this.usuarioWara.usuario;
+      this.dseguimiento.observacion = 'Creacion del Beneficiario en estado Espera';
+      this.dseguimiento.fechaRegistro = new Date();
+      this.dbeneficiario.seguimientos.push(this.dseguimiento);
+
       if(this.dpersonaBJA.cuentaBancaria !== 0){
         console.log("beneficiario con cuenta ")
         if(this.dbeneficiario.cuentaBanco === this.dbeneficiario.cuentaBancoInformatico){
           this.dbeneficiario.id = this.dpersonaBJA.id;
           this.dbeneficiario.codigoUnico = this.dpersonaBJA.codigoUnico; 
-    
+   
           this.beneficiarioService.createBeneficiario(this.dbeneficiario).subscribe((response) => {
-          // this.getPersonasSinCuentaPaginado('');
             this.dbeneficiario = response.Beneficiario;
-            this.ngModal.dismissAll();
-          //   swal.fire(
-          //     "Nuevo Beneficiario",
-          //     `<b>${(response.Beneficiario.primerNombre +' '+ response.Beneficiario.segundoNombre +' '+ response.Beneficiario.tercerNombre +' '+response.Beneficiario.primerApellido +' '+ 
-          //     response.Beneficiario.segundoApellido+' '+ response.Beneficiario.tercerApellido)}</b> : ${response.mensaje}`,
-          //     "success"
-          //   );   
+            this.ngModal.dismissAll();  
           
             this.ngModal.open(amdocumentos, this.modalOptions);    
             this.titulo = "Subir Documento Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
@@ -193,15 +173,8 @@ export class RegistrobeneficiarioComponent implements OnInit {
         this.dbeneficiario.codigoUnico = this.dpersonaBJA.codigoUnico; 
   
         this.beneficiarioService.createBeneficiario(this.dbeneficiario).subscribe((response) => {
-          // this.getPersonasSinCuentaPaginado('');
           this.dbeneficiario = response.Beneficiario;
           this.ngModal.dismissAll();
-          //   swal.fire(
-          //     "Nuevo Beneficiario",
-          //     `<b>${(response.Beneficiario.primerNombre +' '+ response.Beneficiario.segundoNombre +' '+ response.Beneficiario.tercerNombre +' '+response.Beneficiario.primerApellido +' '+ 
-          //     response.Beneficiario.segundoApellido+' '+ response.Beneficiario.tercerApellido)}</b> : ${response.mensaje}`,
-          //     "success"
-          //   );
 
           this.ngModal.open(amdocumentos, this.modalOptions);    
           this.titulo = "Subir Documento Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
@@ -226,6 +199,12 @@ export class RegistrobeneficiarioComponent implements OnInit {
 
       this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara')); 
       this.dbeneficiario.usuarioUpdate = this.usuarioWara.usuario;
+
+      this.dseguimiento = new Seguimiento();
+      this.dseguimiento.usuario = this.usuarioWara.usuario;
+      this.dseguimiento.observacion = 'Modificacion de datos del beneficiario';
+      this.dseguimiento.fechaRegistro = new Date();
+      this.dbeneficiario.seguimientos.push(this.dseguimiento);
 
       this.beneficiarioService.updateBeneficiario(this.dbeneficiario).subscribe((response) => {
         this.getPersonasSinCuentaPaginado(this.buscar,this.estado);
@@ -282,6 +261,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
 
   updateDocumentos(form): void {
     if (form.form.valid) {
+
       if (this.extractobancario == undefined) {
         this.extractobancario = new File(new Array<Blob>(), "Clear.jpg", {
           type: "application/jpg",
@@ -318,6 +298,40 @@ export class RegistrobeneficiarioComponent implements OnInit {
         "error"
       );
     }
+  }
+
+  obsBeneficiario(personabja, obs) {
+    this.getBeneficiarioDocumentoIdentidad(personabja,obs);
+    this.dseguimiento = new Seguimiento();
+    this.dpersonaBJA = personabja;  
+    this.nuevo = false;
+  }  
+
+  updateObservacion(form): void {
+    if (form.form.valid) {
+
+      this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara')); 
+
+      this.dseguimiento.usuario = this.usuarioWara.usuario;
+      this.dseguimiento.observacion = 'Correccion de observaciones';
+      this.dseguimiento.fechaRegistro = new Date();
+      this.dbeneficiario.seguimientos.push(this.dseguimiento);
+
+      this.beneficiarioService.updateBeneficiario(this.dbeneficiario).subscribe((response) => {
+        this.getPersonasSinCuentaPaginado(this.buscar,this.estado);
+        
+        this.ngModal.dismissAll();
+        swal.fire(
+          "Observacion Corregida con Exito",
+          `<b>${(response.Beneficiario.primerNombre +' '+ response.Beneficiario.segundoNombre +' '+ response.Beneficiario.tercerNombre +' '+response.Beneficiario.primerApellido +' '+ 
+          response.Beneficiario.segundoApellido+' '+ response.Beneficiario.tercerApellido)}</b> : ${response.mensaje}`,
+          "success"
+        );
+      });
+    }
+      else {
+        swal.fire('Atencion!', 'Algunos campos del formulario no estan correctamente llenados', 'error');
+      }
   }
 
   close(): void {
