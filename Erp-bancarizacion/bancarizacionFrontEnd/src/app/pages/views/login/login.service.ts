@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Usuario } from '../../../entities/usuario';
-import { host_login, siglaSistema } from '../../../config/constantes';
+import { host_login, siglaSistema, host_wara} from '../../../config/constantes';
 import swal from 'sweetalert2';
 
 
@@ -15,6 +15,7 @@ export class LoginService {
   private _autenticado:Boolean;
 
   private host=`${host_login}`;
+  private host_wara=`${host_wara}`;
   private sigla = `${siglaSistema}`;
 
   constructor(private http: HttpClient) { }
@@ -78,11 +79,11 @@ export class LoginService {
   }
 
   clearListCookies() {
-    var cookies = document.cookie.split(";");
-    for (var i = 0; i < cookies.length; i++) {
-      var spcook = cookies[i].split("=");
-      this.deleteCookie(spcook[0]);
-    }
+    document.cookie.split(";").forEach(function(c) {
+      if(c.substr(0,7) != 'cliente'){
+        document.cookie = c.replace(/^ +/, "").replace(/=.*/ , "=;expires=" + new Date().toUTCString() + ";path=/");    
+      }
+    });
   }
 
   deleteCookie(cookiename) {
@@ -101,14 +102,15 @@ export class LoginService {
     this._token = null;
     this._usuario = null;
     sessionStorage.clear();
-    //this.clearListCookies();
-    document.cookie.split(";").forEach(function(c) {
-      if(c.substr(0,7) != 'cliente'){
-        document.cookie = c.replace(/^ +/, "").replace(/=.*/ , "=;expires=" + new Date().toUTCString() + ";path=/");    
-      }
-    });
 
-    window.location.href= this.host +"/",true;
+    if(this.leerCookie('usuarioWara') != null ){
+      window.location.href= this.host_wara;
+    }
+
+    if(this.leerCookie('usuarioWara') == null ){
+      window.location.href= this.host +"/",true;
+    }
+    this.clearListCookies();
     swal.fire('Login', 'Se ha cerrado la sesion', 'info');
   }
 

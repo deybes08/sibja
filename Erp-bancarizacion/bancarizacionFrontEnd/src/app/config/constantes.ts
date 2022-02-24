@@ -6,6 +6,8 @@ export var host_rrhh = `http://${serverHost}:8788/appRRHH`;
 export var host_registrarSistema = `http://${serverHost}:8781/registrarSistema`;
 
 export var host = `http://${serverHost}:7777/bancarizacion`;
+export var host_wara = `http://wara_dev.bja.gob.bo/menuPrincipal`;
+//export var host_wara = `https://wara.bja.gob.bo/`;
 export var recurso = '../../../../assets/';
 export var siglaSistema = "appbancarizacion";
 //export const host = 'http://159.89.54.124:8780/sco';

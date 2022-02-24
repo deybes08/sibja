@@ -6,6 +6,7 @@ import { host } from '../../../config/constantes';
 import { Beneficiario } from '../../../entities/beneficiario';
 import { PersonaBJA } from '../../../entities/personaBJA';
 import { Seguimiento } from '../../../entities/seguimiento';
+import { Sistema } from '../../../entities/sistema';
 import { LoginService } from '../login/login.service';
 import { PersonaBJAService } from '../personaBJA/personaBJA.service';
 import { BeneficiarioService } from './../beneficiario/beneficiario.service';
@@ -51,6 +52,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
   progreso: number = 0;
   progreso1: number = 0;
   /****************************/ 
+  carga: boolean = false;
 
   constructor(private beneficiarioService: BeneficiarioService,private personaBJAService: PersonaBJAService, private ngModal:NgbModal, private loginService: LoginService) { 
     this.modalOptions = {
@@ -72,12 +74,39 @@ export class RegistrobeneficiarioComponent implements OnInit {
     this.estado = "NO";
     this.dabonoCuentas = [{id:'NO',desc:'NO'},{id:'EP',desc:'EN PROCESO'},{id:'SI',desc:'SI'},{id:'OBS',desc:'OBS'}];
     this.dtipoCuentas = [{id:'2',desc:'Banca Bono Juana Azurduy'},{id:'1',desc:'Caja Ahorro'}];
+
+    this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara'));
+    if(this.usuarioWara == null){
+      swal
+      .fire({
+        title: "Usuario Wara no Existe?",
+        text: "¡El usuario que esta Utilizando no proviene del Sistema Wara \n"+
+           "para continuar Tiene que estar logueado con un Usuario del Sistema Wara!\n"+
+           "por lo cual sera redireccionado al Usuario WARA",
+        icon: "warning",
+        showCancelButton: false,
+        confirmButtonColor: "#00acac",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Cerrar Session!",
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        allowEnterKey :false
+      })
+      .then((result) => {
+        if (result.value) {
+          window.location.href= this.host +"/",true;
+        }
+      });
+    }
   }
 
   getPersonasSinCuentaPaginado(buscar:string,estado:string) {
+    this.dpersonasBJA = null;
+    this.carga = true;
     this.personaBJAService.getPersonasSinAbonoCuenta(this.pagina,buscar,estado)
     .subscribe((response) => {
       this.dpersonasBJA = response.content;
+      this.carga = false;
 
       this.itemsPage = response.pageable.pageSize;
       this.currenPage = response.pageable.pageNumber+1;
@@ -102,7 +131,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
 
   aBeneficiario(personabja, am) {
     this.ngModal.open(am, this.modalOptions);
-    this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara'));
+    
     
     this.nuevo = true;
     this.titulo = "Nuevo de Registro Beneficiario";
@@ -197,7 +226,6 @@ export class RegistrobeneficiarioComponent implements OnInit {
         this.dbeneficiario.cuentaBanco = this.dbeneficiario.cuentaBancoInformatico
       }
 
-      this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara')); 
       this.dbeneficiario.usuarioUpdate = this.usuarioWara.usuario;
 
       this.dseguimiento = new Seguimiento();
@@ -309,8 +337,6 @@ export class RegistrobeneficiarioComponent implements OnInit {
 
   updateObservacion(form): void {
     if (form.form.valid) {
-
-      this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara')); 
 
       this.dseguimiento.usuario = this.usuarioWara.usuario;
       this.dseguimiento.observacion = 'Correccion de observaciones';
