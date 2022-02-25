@@ -68,8 +68,8 @@
                       </tr>  
                   </tbody>
               </table>
-                <ngb-pagination class="d-flex justify-content-center" *ngIf="dpersonasBJA?.length>0" (pageChange)="cambioPagina($event)" [collectionSize]="totalElements" [(page)]="currenPage"
-                [pageSize]="itemsPage" [maxSize]="20" [rotate]="true" [boundaryLinks]="true">
+                <ngb-pagination class="d-flex justify-content-center table-responsive" *ngIf="dpersonasBJA?.length>0" (pageChange)="cambioPagina($event)" [collectionSize]="totalElements" [(page)]="currenPage"
+                [pageSize]="itemsPage" [maxSize]="15" [rotate]="true" [boundaryLinks]="true">
 
                 <ng-template ngbPaginationPrevious>Anterior</ng-template>
                 <ng-template ngbPaginationNext>Siguiente</ng-template>

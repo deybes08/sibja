@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from "sweetalert2";
-import { host } from '../../../config/constantes';
-import { Beneficiario } from '../../../entities/beneficiario';
-import { Seguimiento } from '../../../entities/seguimiento';
-import { LoginService } from '../login/login.service';
-import { BeneficiarioService } from './../beneficiario/beneficiario.service';
+import { host } from '../../../../config/constantes';
+import { Beneficiario } from '../../../../entities/beneficiario';
+import { Seguimiento } from '../../../../entities/seguimiento';
+import { LoginService } from '../../login/login.service';
+import { BeneficiarioService } from '../beneficiario.service';
 
 @Component({
   selector: 'app-verificacionbeneficiario',

@@ -2,14 +2,14 @@ import { HttpEventType } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from "sweetalert2";
-import { host } from '../../../config/constantes';
-import { Beneficiario } from '../../../entities/beneficiario';
-import { PersonaBJA } from '../../../entities/personaBJA';
-import { Seguimiento } from '../../../entities/seguimiento';
-import { Sistema } from '../../../entities/sistema';
-import { LoginService } from '../login/login.service';
-import { PersonaBJAService } from '../personaBJA/personaBJA.service';
-import { BeneficiarioService } from './../beneficiario/beneficiario.service';
+import { host } from '../../../../config/constantes';
+import { Beneficiario } from '../../../../entities/beneficiario';
+import { PersonaBJA } from '../../../../entities/personaBJA';
+import { Seguimiento } from '../../../../entities/seguimiento';
+import { LoginService } from '../../login/login.service';
+import { PersonaBJAService } from '../../personaBJA/personaBJA.service';
+import { BeneficiarioService } from '../beneficiario.service';
+
 
 
 @Component({
