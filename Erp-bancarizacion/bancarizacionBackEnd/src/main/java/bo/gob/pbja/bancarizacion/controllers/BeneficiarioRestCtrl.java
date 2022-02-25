@@ -201,7 +201,7 @@ public class BeneficiarioRestCtrl {
 			String nombreArchivoAnterior = BeneficiarioActual.getExtractoBancario();
 			
 			if (nombreArchivoAnterior != null && nombreArchivoAnterior.length() > 0) {
-				Path rutaArchivoAnterior = Paths.get("../../recursos/uploads").resolve(nombreArchivoAnterior).toAbsolutePath();
+				Path rutaArchivoAnterior = Paths.get("recursos/uploads").resolve(nombreArchivoAnterior).toAbsolutePath();
 				File archivoAnterior = rutaArchivoAnterior.toFile();
 				if (archivoAnterior.exists() && archivoAnterior.canRead()) {
 					archivoAnterior.delete();
@@ -209,7 +209,7 @@ public class BeneficiarioRestCtrl {
 			}
 			
 			String extractobancarioruta = UUID.randomUUID().toString()+"."+StringUtils.getFilenameExtension(extractobancario.getOriginalFilename());
-			Path rutaArchivo = Paths.get("../../recursos/uploads").resolve(extractobancarioruta).toAbsolutePath();
+			Path rutaArchivo = Paths.get("recursos/uploads").resolve(extractobancarioruta).toAbsolutePath();
 			
 			try {
 				Files.copy(extractobancario.getInputStream(), rutaArchivo);
@@ -226,7 +226,7 @@ public class BeneficiarioRestCtrl {
 			String nombreArchivoAnterior1 = BeneficiarioActual.getCartaSolicitud();
 						
 			if (nombreArchivoAnterior1 != null && nombreArchivoAnterior1.length() > 0) {
-				Path rutaArchivoAnterior1 = Paths.get("../../recursos/uploads").resolve(nombreArchivoAnterior1).toAbsolutePath();
+				Path rutaArchivoAnterior1 = Paths.get("recursos/uploads").resolve(nombreArchivoAnterior1).toAbsolutePath();
 				File archivoAnterior1 = rutaArchivoAnterior1.toFile();
 				if (archivoAnterior1.exists() && archivoAnterior1.canRead()) {
 					archivoAnterior1.delete();
@@ -234,7 +234,7 @@ public class BeneficiarioRestCtrl {
 			}			
 			
 			String cartadesolicitudruta = UUID.randomUUID().toString()+"."+StringUtils.getFilenameExtension(cartadesolicitud.getOriginalFilename());
-			Path rutaArchivo1 = Paths.get("../../recursos/uploads").resolve(cartadesolicitudruta).toAbsolutePath();
+			Path rutaArchivo1 = Paths.get("recursos/uploads").resolve(cartadesolicitudruta).toAbsolutePath();
 			
 			try {				
 				Files.copy(cartadesolicitud.getInputStream(), rutaArchivo1);				
@@ -270,7 +270,7 @@ public class BeneficiarioRestCtrl {
 	        String cartaSolicitudAnterior = BeneficiarioActual.getCartaSolicitud();
 	        
 	        if(extractoBancarioAnterior != null && extractoBancarioAnterior.length() > 0){
-	            Path rutaArchivoAnterior = Paths.get("../../recursos/uploads").resolve(extractoBancarioAnterior).toAbsolutePath();  
+	            Path rutaArchivoAnterior = Paths.get("recursos/uploads").resolve(extractoBancarioAnterior).toAbsolutePath();  
 	            File archivoAnterior = rutaArchivoAnterior.toFile();
 	            if(archivoAnterior.exists() && archivoAnterior.canRead()){
 	                archivoAnterior.delete();
@@ -278,7 +278,7 @@ public class BeneficiarioRestCtrl {
 	        }
 	        
 	        if(cartaSolicitudAnterior != null && cartaSolicitudAnterior.length() > 0){
-	            Path rutaArchivoAnterior = Paths.get("../../recursos/uploads").resolve(cartaSolicitudAnterior).toAbsolutePath();  
+	            Path rutaArchivoAnterior = Paths.get("recursos/uploads").resolve(cartaSolicitudAnterior).toAbsolutePath();  
 	            File archivoAnterior = rutaArchivoAnterior.toFile();
 	            if(archivoAnterior.exists() && archivoAnterior.canRead()){
 	                archivoAnterior.delete();
@@ -300,7 +300,7 @@ public class BeneficiarioRestCtrl {
 	@GetMapping({"/beneficiario/mostrararchivo/{nombreArchivo:.+}"})
     public ResponseEntity<Resource> verDocumentos(@PathVariable String nombreArchivo) {
         UrlResource urlResource= null;
-        Path rutaArchivo = Paths.get("../../recursos/uploads", new String[0]).resolve(nombreArchivo).toAbsolutePath();
+        Path rutaArchivo = Paths.get("recursos/uploads", new String[0]).resolve(nombreArchivo).toAbsolutePath();
         Resource recurso = null;
         try {
             urlResource = new UrlResource(rutaArchivo.toUri());
