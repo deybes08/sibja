@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Usuario } from '../../../entities/usuario';
-import { host_login, siglaSistema, host_wara} from '../../../config/constantes';
+import { hostServer, siglaSistema, host_wara} from '../../../config/constantes';
 import swal from 'sweetalert2';
 
 
@@ -14,7 +14,7 @@ export class LoginService {
   private _token:string;
   private _autenticado:Boolean;
 
-  private host=`${host_login}`;
+  private hostServer=`${hostServer}`;
   private host_wara=`${host_wara}`;
   private sigla = `${siglaSistema}`;
 
@@ -108,7 +108,7 @@ export class LoginService {
     }
 
     if(this.leerCookie('usuarioWara') == null ){
-      window.location.href= this.host +"/",true;
+      window.location.href= this.hostServer +"/",true;
     }
     this.clearListCookies();
     swal.fire('Login', 'Se ha cerrado la sesion', 'info');

@@ -11,6 +11,7 @@ import java.util.Map;
 import java.util.UUID;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.UrlResource;
 import org.springframework.dao.DataAccessException;
@@ -45,6 +46,9 @@ public class BeneficiarioRestCtrl {
     
     @Autowired
     private IPersonaService personaService;
+    
+    @Value("${ruta.archivos}")
+    private String rutaarchivos;
 
     @GetMapping("/beneficiario/findAllBeneficiarios/{page}/{busqueda}/{verificado}")
     public Page<Beneficiario> findAllBeneficiarios(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable Boolean verificado){
@@ -201,7 +205,7 @@ public class BeneficiarioRestCtrl {
 			String nombreArchivoAnterior = BeneficiarioActual.getExtractoBancario();
 			
 			if (nombreArchivoAnterior != null && nombreArchivoAnterior.length() > 0) {
-				Path rutaArchivoAnterior = Paths.get("recursos/uploads").resolve(nombreArchivoAnterior).toAbsolutePath();
+				Path rutaArchivoAnterior = Paths.get(rutaarchivos).resolve(nombreArchivoAnterior).toAbsolutePath();
 				File archivoAnterior = rutaArchivoAnterior.toFile();
 				if (archivoAnterior.exists() && archivoAnterior.canRead()) {
 					archivoAnterior.delete();
@@ -226,7 +230,7 @@ public class BeneficiarioRestCtrl {
 			String nombreArchivoAnterior1 = BeneficiarioActual.getCartaSolicitud();
 						
 			if (nombreArchivoAnterior1 != null && nombreArchivoAnterior1.length() > 0) {
-				Path rutaArchivoAnterior1 = Paths.get("recursos/uploads").resolve(nombreArchivoAnterior1).toAbsolutePath();
+				Path rutaArchivoAnterior1 = Paths.get(rutaarchivos).resolve(nombreArchivoAnterior1).toAbsolutePath();
 				File archivoAnterior1 = rutaArchivoAnterior1.toFile();
 				if (archivoAnterior1.exists() && archivoAnterior1.canRead()) {
 					archivoAnterior1.delete();
@@ -270,7 +274,7 @@ public class BeneficiarioRestCtrl {
 	        String cartaSolicitudAnterior = BeneficiarioActual.getCartaSolicitud();
 	        
 	        if(extractoBancarioAnterior != null && extractoBancarioAnterior.length() > 0){
-	            Path rutaArchivoAnterior = Paths.get("recursos/uploads").resolve(extractoBancarioAnterior).toAbsolutePath();  
+	            Path rutaArchivoAnterior = Paths.get(rutaarchivos).resolve(extractoBancarioAnterior).toAbsolutePath();  
 	            File archivoAnterior = rutaArchivoAnterior.toFile();
 	            if(archivoAnterior.exists() && archivoAnterior.canRead()){
 	                archivoAnterior.delete();
@@ -278,7 +282,7 @@ public class BeneficiarioRestCtrl {
 	        }
 	        
 	        if(cartaSolicitudAnterior != null && cartaSolicitudAnterior.length() > 0){
-	            Path rutaArchivoAnterior = Paths.get("recursos/uploads").resolve(cartaSolicitudAnterior).toAbsolutePath();  
+	            Path rutaArchivoAnterior = Paths.get(rutaarchivos).resolve(cartaSolicitudAnterior).toAbsolutePath();  
 	            File archivoAnterior = rutaArchivoAnterior.toFile();
 	            if(archivoAnterior.exists() && archivoAnterior.canRead()){
 	                archivoAnterior.delete();
