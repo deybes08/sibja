@@ -5,12 +5,12 @@ import { AuthGuard } from './guards/auth.guard';
 import { ChatComponent } from './pages/views/chat/chat.component';
 import { HomeComponent } from './pages/views/home/home.component';
 import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.component';
-import { RegistrobeneficiarioComponent } from './pages/views/registrobeneficiario/registrobeneficiario.component';
 // Home
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
-import { VerificacionbeneficiarioComponent } from './pages/views/verificacionbeneficiario/verificacionbeneficiario.component';
 import { WaraComponent } from './pages/views/wara/wara.component';
+import { RegistrobeneficiarioComponent } from './pages/views/beneficiario/registrobeneficiario/registrobeneficiario.component';
+import { VerificacionbeneficiarioComponent } from './pages/views/beneficiario/verificacionbeneficiario/verificacionbeneficiario.component';
 
 
 

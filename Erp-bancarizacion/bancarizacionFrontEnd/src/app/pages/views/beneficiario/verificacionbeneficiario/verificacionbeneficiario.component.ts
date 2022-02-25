@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from "sweetalert2";
-import { host } from '../../../config/constantes';
-import { Beneficiario } from '../../../entities/beneficiario';
-import { Seguimiento } from '../../../entities/seguimiento';
-import { LoginService } from '../login/login.service';
-import { BeneficiarioService } from './../beneficiario/beneficiario.service';
+import { host } from '../../../../config/constantes';
+import { Beneficiario } from '../../../../entities/beneficiario';
+import { Seguimiento } from '../../../../entities/seguimiento';
+import { LoginService } from '../../login/login.service';
+import { BeneficiarioService } from '../beneficiario.service';
 
 @Component({
   selector: 'app-verificacionbeneficiario',
@@ -65,6 +65,30 @@ export class VerificacionbeneficiarioComponent implements OnInit {
   ngOnInit() {
     this.estado = false;
     this.dabonoCuentas = [{id:false,desc:'PENDIENTE'},{id:true,desc:'VERIFICADO'}];
+
+    this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara')); 
+    if(this.usuarioWara == null){
+      swal
+      .fire({
+        title: "Usuario Wara no Existe?",
+        text: "¡El usuario que esta Utilizando no proviene del Sistema Wara \n"+
+           "para continuar Tiene que estar logueado con un Usuario del Sistema Wara!\n"+
+           "por lo cual sera redireccionado al Usuario WARA",
+        icon: "warning",
+        showCancelButton: false,
+        confirmButtonColor: "#00acac",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Cerrar Session!",
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        allowEnterKey :false
+      })
+      .then((result) => {
+        if (result.value) {
+          window.location.href= this.host +"/",true;
+        }
+      });
+    }
   }
 
   getBeneficiarioPaginado(buscar:string,estado:boolean) {
@@ -149,7 +173,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
     })
     .then((result) => {
       if (result.value) {
-        this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara')); 
+
         this.dbeneficiario.usuarioEstadistico = this.usuarioWara.usuario;
         this.dbeneficiario.verificado = true;       
 
@@ -183,7 +207,6 @@ export class VerificacionbeneficiarioComponent implements OnInit {
   createObservacion(form): void {
     if (form.form.valid) {
 
-      this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara')); 
       this.dbeneficiario.usuarioEstadistico = this.usuarioWara.usuario;
 
       this.dseguimiento.usuario = this.dbeneficiario.usuarioEstadistico;
