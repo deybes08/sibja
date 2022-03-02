@@ -4,25 +4,34 @@
       <div class="row p-b-5">
           <div class="col-md-1 text-left">Total {{totalElements}}</div>
 
-          <label class="col-md-1 col-form-label text-right ">Abono Cuenta :</label>
-          <div class="col-md-2 "> 
-            <select class="form-control" [(ngModel)]="estado" name="estado">
-              <option value="*" selected>Seleccione...</option>
-              <option *ngFor="let dato of dabonoCuentas" [value]="dato.id">{{dato.desc}}</option>
-            </select>
+          <div class="col-md-3 "> 
+            <div class="input-group">
+              <label class="col-form-label text-right ">DEPARTAMENTO : </label>
+              <select class="form-control" [(ngModel)]="departamento" name="departamento">
+                <option value=" " selected>Seleccione...</option>
+                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-3 "> 
+            <div class="input-group">
+              <label class="col-form-label text-right ">ABONO CUENTA : </label>
+              <select class="form-control" [(ngModel)]="estado" name="estado">
+                <option value="*" selected>Seleccione...</option>
+                <option *ngFor="let dato of dabonoCuentas" [value]="dato.id">{{dato.desc}}</option>
+              </select>
+            </div>
           </div>
 
           <div class="col-md-5">
               <div class="input-group">
-                  <label class="col-form-label text-right ">BUSCAR :</label>
-                  <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()" (keyup.enter)="getBeneficiarioPaginado(buscar,estado)">
+                  <label class="col-form-label text-right ">BUSCAR : </label>
+                  <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()" (keyup.enter)="getBeneficiarioPaginado(buscar,estado,departamento)">
                   <span class="input-group-append">
-                      <button class="btn btn-info" type="button" (click)="getBeneficiarioPaginado(buscar,estado)"><i class="fa fa-search"></i></button>
+                      <button class="btn btn-info" type="button" (click)="getBeneficiarioPaginado(buscar,estado,departamento)"><i class="fa fa-search"></i></button>
                   </span>
               </div>
-          </div>
-          <div class="col-md-3 text-right" >
-
           </div>
       </div>
 

@@ -1,7 +1,8 @@
+import { STRING_TYPE } from '@angular/compiler';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from "sweetalert2";
-import { host } from '../../../../config/constantes';
+import { host_wara } from '../../../../config/constantes';
 import { Beneficiario } from '../../../../entities/beneficiario';
 import { Seguimiento } from '../../../../entities/seguimiento';
 import { LoginService } from '../../login/login.service';
@@ -26,6 +27,8 @@ export class VerificacionbeneficiarioComponent implements OnInit {
   usuarioWara;
   dtipoCuentas = [];
   dabonoCuentas = [];
+  ddepartamentos = [];
+  departamento: string;
   
   /*******Para paginador*******/
  itemsPage:number;
@@ -42,7 +45,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
   /*******Para LOGO*******/
   extractobancario: File;
   cartadesolicitud: File;
-  host=`${host}/api/beneficiario/mostrararchivo/`;
+  host_wara=`${host_wara}/api/beneficiario/mostrararchivo/`;
   progreso: number = 0;
   progreso1: number = 0;
   /****************************/ 
@@ -64,7 +67,10 @@ export class VerificacionbeneficiarioComponent implements OnInit {
 
   ngOnInit() {
     this.estado = false;
+    this.departamento = '*';
     this.dabonoCuentas = [{id:false,desc:'PENDIENTE'},{id:true,desc:'VERIFICADO'}];
+    this.ddepartamentos = [{id:'*',desc:'TODOS'},{id:'CHUQUISACA',desc:'CHUQUISACA'},{id:'LA PAZ',desc:'LA PAZ'},{id:'COCHABAMBA',desc:'COCHABAMBA'},
+    {id:'ORURO',desc:'ORURO'},{id:'POTOSI',desc:'POTOSI'},{id:'TARIJA',desc:'TARIJA'},{id:'SANTA CRUZ',desc:'SANTA CRUZ'},{id:'BENI',desc:'BENI'},{id:'PANDO',desc:'PANDO'}];
 
     this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara')); 
     if(this.usuarioWara == null){
@@ -85,14 +91,14 @@ export class VerificacionbeneficiarioComponent implements OnInit {
       })
       .then((result) => {
         if (result.value) {
-          window.location.href= this.host +"/",true;
+          window.location.href= this.host_wara;
         }
       });
     }
   }
 
-  getBeneficiarioPaginado(buscar:string,estado:boolean) {
-    this.beneficiarioService.getBeneficiarioPaginado(this.pagina,buscar,estado)
+  getBeneficiarioPaginado(buscar:string,estado:boolean,departamento:string) {
+    this.beneficiarioService.getBeneficiarioPaginado(this.pagina,buscar,estado,departamento)
     .subscribe((response) => {
       this.dbeneficiarios = response.content;
 
@@ -105,7 +111,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
 
   cambioPagina(event) {
     this.pagina = event-1; 
-    this.getBeneficiarioPaginado(this.buscar,this.estado);
+    this.getBeneficiarioPaginado(this.buscar,this.estado,this.departamento);
   };
 
  /* delete(beneficiario) {
@@ -184,7 +190,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
         this.dbeneficiario.seguimientos.push(this.dseguimiento);
   
         this.beneficiarioService.updateBeneficiario(this.dbeneficiario).subscribe((response) => {
-          this.getBeneficiarioPaginado(this.buscar,this.estado);
+          this.getBeneficiarioPaginado(this.buscar,this.estado,this.departamento);
           
           this.ngModal.dismissAll();
           swal.fire(
@@ -214,7 +220,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
       this.dbeneficiario.seguimientos.push(this.dseguimiento);
 
       this.beneficiarioService.updateBeneficiario(this.dbeneficiario).subscribe((response) => {
-        this.getBeneficiarioPaginado(this.buscar,this.estado);
+        this.getBeneficiarioPaginado(this.buscar,this.estado,this.departamento);
         
         this.ngModal.dismissAll();
         swal.fire(

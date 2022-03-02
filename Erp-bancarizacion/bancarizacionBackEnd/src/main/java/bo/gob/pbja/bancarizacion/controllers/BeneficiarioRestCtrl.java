@@ -50,12 +50,12 @@ public class BeneficiarioRestCtrl {
     @Value("${ruta.archivos}")
     private String rutaarchivos;
 
-    @GetMapping("/beneficiario/findAllBeneficiarios/{page}/{busqueda}/{verificado}")
-    public Page<Beneficiario> findAllBeneficiarios(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable Boolean verificado){
+    @GetMapping("/beneficiario/findAllBeneficiarios/{page}/{busqueda}/{verificado}/{departamento}")
+    public Page<Beneficiario> findAllBeneficiarios(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable Boolean verificado, @PathVariable String departamento){
         if(busqueda.isEmpty()){
         	busqueda="";
         }
-        return beneficiarioService.findAllBeneficiarios(PageRequest.of(page, 10),busqueda,verificado);
+        return beneficiarioService.findAllBeneficiarios(PageRequest.of(page, 10),busqueda,verificado,departamento);
     }
     
     @GetMapping("/beneficiario/findAllBeneficiariosObservados/{page}/{busqueda}")

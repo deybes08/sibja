@@ -44,8 +44,8 @@ public class BeneficiarioServiceImpl  implements IBeneficiarioService{
 
     @Override
     @Transactional(readOnly = true)
-	public Page<Beneficiario> findAllBeneficiarios(Pageable pageable, String busqueda, Boolean verificado) {
-    	return beneficiarioDao.findAllBeneficiarios(pageable,busqueda,verificado);
+	public Page<Beneficiario> findAllBeneficiarios(Pageable pageable, String busqueda, Boolean verificado, String departamento) {
+    	return beneficiarioDao.findAllBeneficiarios(pageable,busqueda,verificado,departamento);
 	}
 
 	@Override
