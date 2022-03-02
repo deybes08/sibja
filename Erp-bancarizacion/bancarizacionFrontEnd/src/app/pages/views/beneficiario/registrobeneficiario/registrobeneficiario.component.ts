@@ -74,6 +74,8 @@ export class RegistrobeneficiarioComponent implements OnInit {
     this.estado = "NO";
     this.dabonoCuentas = [{id:'NO',desc:'NO'},{id:'EP',desc:'EN PROCESO'},{id:'SI',desc:'SI'},{id:'OBS',desc:'OBS'}];
     this.dtipoCuentas = [{id:'2',desc:'Banca Bono Juana Azurduy'},{id:'1',desc:'Caja Ahorro'}];
+    this.progreso = 0;
+    this.progreso1 = 0;
 
     this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara'));
     if(this.usuarioWara == null){
