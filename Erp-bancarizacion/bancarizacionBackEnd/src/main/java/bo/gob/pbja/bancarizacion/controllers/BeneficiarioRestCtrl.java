@@ -213,7 +213,7 @@ public class BeneficiarioRestCtrl {
 			}
 			
 			String extractobancarioruta = UUID.randomUUID().toString()+"."+StringUtils.getFilenameExtension(extractobancario.getOriginalFilename());
-			Path rutaArchivo = Paths.get("recursos/uploads").resolve(extractobancarioruta).toAbsolutePath();
+			Path rutaArchivo = Paths.get(rutaarchivos).resolve(extractobancarioruta).toAbsolutePath();
 			
 			try {
 				Files.copy(extractobancario.getInputStream(), rutaArchivo);
@@ -238,7 +238,7 @@ public class BeneficiarioRestCtrl {
 			}			
 			
 			String cartadesolicitudruta = UUID.randomUUID().toString()+"."+StringUtils.getFilenameExtension(cartadesolicitud.getOriginalFilename());
-			Path rutaArchivo1 = Paths.get("recursos/uploads").resolve(cartadesolicitudruta).toAbsolutePath();
+			Path rutaArchivo1 = Paths.get(rutaarchivos).resolve(cartadesolicitudruta).toAbsolutePath();
 			
 			try {				
 				Files.copy(cartadesolicitud.getInputStream(), rutaArchivo1);				
@@ -304,7 +304,7 @@ public class BeneficiarioRestCtrl {
 	@GetMapping({"/beneficiario/mostrararchivo/{nombreArchivo:.+}"})
     public ResponseEntity<Resource> verDocumentos(@PathVariable String nombreArchivo) {
         UrlResource urlResource= null;
-        Path rutaArchivo = Paths.get("recursos/uploads", new String[0]).resolve(nombreArchivo).toAbsolutePath();
+        Path rutaArchivo = Paths.get(rutaarchivos , new String[0]).resolve(nombreArchivo).toAbsolutePath();
         Resource recurso = null;
         try {
             urlResource = new UrlResource(rutaArchivo.toUri());
