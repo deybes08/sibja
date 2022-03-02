@@ -195,6 +195,9 @@ public class BeneficiarioRestCtrl {
 		Beneficiario BeneficiarioActual = beneficiarioService.findById(idbeneficiario);
 		Beneficiario BeneficiarioUpdate = null;
 		Map<String, Object> response = new HashMap<>();
+		
+		System.out.println("ruta del archivo");
+		System.out.println(rutaarchivos);
 
 		if (BeneficiarioActual == null) {
 			response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(idbeneficiario.toString()).concat(" no existe en la Base de Datos"));
