@@ -59,7 +59,13 @@ export class BeneficiarioService {
       reportProgress:true
     });
 
-    return this.http.request(req);
+    return this.http.request(req).pipe(
+      catchError((e)=>{
+        console.error(e.error.message);
+        Swal.fire('Error al Subir el Archivo ', e.error.message, 'error');
+        return throwError(e);
+      })
+    );;
   }
 
   deleteBeneficiario(beneficiario: Beneficiario):Observable<any> {

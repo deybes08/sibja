@@ -12,7 +12,7 @@ import bo.gob.pbja.bancarizacion.entitiesSecondary.Persona;
 public interface IPersonaDao extends JpaRepository<Persona, Long>{
 	
     @Query(value = "select cast(Id as bigint) as Id, cast(NombreCompleto as text) as NombreCompleto, cast(DocumentoIdentidad as text) as DocumentoIdentidad, \n"
-    		+ "cast(REPLACE(CuentaBancaria,'-','') as bigint) as CuentaBancaria, cast(CodigoUnico as bigint) CodigoUnico, cast(PrimerNombre as text) as PrimerNombre, \n"
+    		+ "COALESCE(cast(REPLACE(CuentaBancaria,'-','') as bigint),null,0) as CuentaBancaria, cast(CodigoUnico as bigint) CodigoUnico, cast(PrimerNombre as text) as PrimerNombre, \n"
     		+ "cast(SegundoNombre as text) as SegundoNombre, cast(TercerNombre as text) as TercerNombre,\n"
     		+ "cast(PrimerApellido as text) as PrimerApellido, cast(SegundoApellido as text) as SegundoApellido, \n"
     		+ "cast(TercerApellido as text) as TercerApellido, cast(FechaNacimiento as date) as FechaNacimiento,  CASE WHEN rtrim(ltrim(celular))='' \n"
@@ -26,7 +26,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "and EstadoRegistro !=2  and AbonoCuenta = :estado and not CodigoUnico is null and CodigoUnico > 0 \n"
     		+ "union all \n"
     		+ "select cast(Id as bigint) as Id, cast(NombreCompleto as text) as NombreCompleto, cast(DocumentoIdentidad as text) as DocumentoIdentidad, \n"
-    		+ "cast(REPLACE(CuentaBancaria,'-','') as bigint) as CuentaBancaria, cast(CodigoUnico as bigint) CodigoUnico, cast(PrimerNombre as text) as PrimerNombre, \n"
+    		+ "COALESCE(cast(REPLACE(CuentaBancaria,'-','') as bigint),null,0) as CuentaBancaria, cast(CodigoUnico as bigint) CodigoUnico, cast(PrimerNombre as text) as PrimerNombre, \n"
     		+ "cast(SegundoNombre as text) as SegundoNombre, cast(TercerNombre as text) as TercerNombre,\n"
     		+ "cast(PrimerApellido as text) as PrimerApellido, cast(SegundoApellido as text) as SegundoApellido, \n"
     		+ "cast(TercerApellido as text) as TercerApellido, cast(FechaNacimiento as date) as FechaNacimiento,  CASE WHEN rtrim(ltrim(celular))='' \n"

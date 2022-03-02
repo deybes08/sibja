@@ -11,6 +11,7 @@ export class WaraComponent implements OnInit {
 
   tokenWara: string;
   datostoken: string;
+  tituloPanel :String = "VERIFICADOR INGRESO WARA";
 
   constructor(private activatedRoute: ActivatedRoute, private loginService: LoginService) { }
 

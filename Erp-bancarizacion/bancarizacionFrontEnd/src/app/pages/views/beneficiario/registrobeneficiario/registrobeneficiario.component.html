@@ -155,9 +155,7 @@
 
           <label class="col-md-1 col-form-label p-l-5 p-r-5">Correo Electronico</label>
           <div class="col-md-3  p-l-5 p-r-5">
-            <input type="email" class="form-control" [(ngModel)]="dbeneficiario.correoElectronico" name="correoElectronico"
-              placeholder="Ingrese el correoElectronico" required #correoElectronico="ngModel" [ngClass]="{'is-invalid': correoElectronico.invalid && correoElectronico.touched || correoElectronico.invalid && beneficiarioForm.submitted,
-            'is-valid': correoElectronico.valid && correoElectronico.touched || correoElectronico.valid && beneficiarioForm.submitted}" />
+            <input type="email" class="form-control" [(ngModel)]="dbeneficiario.correoElectronico" name="correoElectronico" placeholder="Ingrese el correoElectronico" />
           </div>
     
         </div>
