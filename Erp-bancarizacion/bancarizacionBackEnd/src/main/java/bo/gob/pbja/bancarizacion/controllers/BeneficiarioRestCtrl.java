@@ -197,6 +197,8 @@ public class BeneficiarioRestCtrl {
 	@PutMapping("/beneficiario/documentos")
 	public ResponseEntity<?> update(@RequestParam("extractobancario") MultipartFile extractobancario, @RequestParam("cartadesolicitud") MultipartFile cartadesolicitud,
 			@RequestParam("idbeneficiario") Long idbeneficiario) {
+		
+		System.out.println("ruta del las carpetas");System.out.println(rutaarchivos);
 
 		Beneficiario BeneficiarioActual = beneficiarioService.findById(idbeneficiario);
 		Beneficiario BeneficiarioUpdate = null;
@@ -218,7 +220,7 @@ public class BeneficiarioRestCtrl {
 				}
 			}
 			
-			String extractobancarioruta = UUID.randomUUID().toString()+"."+StringUtils.getFilenameExtension(extractobancario.getOriginalFilename());
+			String extractobancarioruta = UUID.randomUUID().toString()+".jpg";
 			Path rutaArchivo = Paths.get(rutaarchivos).resolve(extractobancarioruta).toAbsolutePath();
 			
 			try {
@@ -248,7 +250,7 @@ public class BeneficiarioRestCtrl {
 				}
 			}			
 			
-			String cartadesolicitudruta = UUID.randomUUID().toString()+"."+StringUtils.getFilenameExtension(cartadesolicitud.getOriginalFilename());
+			String cartadesolicitudruta = UUID.randomUUID().toString()+".jpg";
 			Path rutaArchivo1 = Paths.get(rutaarchivos).resolve(cartadesolicitudruta).toAbsolutePath();
 			
 			try {				
