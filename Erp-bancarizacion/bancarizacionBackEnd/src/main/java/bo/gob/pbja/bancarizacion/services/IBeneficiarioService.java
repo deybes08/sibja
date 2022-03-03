@@ -1,5 +1,6 @@
 package bo.gob.pbja.bancarizacion.services;
 
+import java.awt.image.BufferedImage;
 import java.util.List;
 
 import org.springframework.data.domain.Page;
@@ -22,5 +23,7 @@ public interface IBeneficiarioService {
     public Beneficiario findByIdAndCodigoUnico(Long id,Long codigoUnico);
     
     public Page<Beneficiario> findAllBeneficiariosObservados(Pageable pageable, String busqueda);
+    
+    public BufferedImage redimension(BufferedImage imagen, int width, int height);
 
 }

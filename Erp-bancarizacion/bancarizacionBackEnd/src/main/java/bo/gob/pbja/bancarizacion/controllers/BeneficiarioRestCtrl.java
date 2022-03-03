@@ -1,5 +1,9 @@
 package bo.gob.pbja.bancarizacion.controllers;
 
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.InputStream;
 import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
@@ -9,6 +13,8 @@ import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
+
+import javax.imageio.ImageIO;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -196,9 +202,6 @@ public class BeneficiarioRestCtrl {
 		Beneficiario BeneficiarioUpdate = null;
 		Map<String, Object> response = new HashMap<>();
 		
-		System.out.println("ruta del archivo");
-		System.out.println(rutaarchivos);
-
 		if (BeneficiarioActual == null) {
 			response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(idbeneficiario.toString()).concat(" no existe en la Base de Datos"));
 			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
@@ -219,7 +222,12 @@ public class BeneficiarioRestCtrl {
 			Path rutaArchivo = Paths.get(rutaarchivos).resolve(extractobancarioruta).toAbsolutePath();
 			
 			try {
-				Files.copy(extractobancario.getInputStream(), rutaArchivo);
+				//Files.copy(extractobancario.getInputStream(), rutaArchivo);
+								
+				BufferedImage imagen = ImageIO.read(extractobancario.getInputStream());					
+				BufferedImage imagenRedimensionada = beneficiarioService.redimension(imagen, 1024, 768);
+				ImageIO.write(imagenRedimensionada, "jpg", new File(rutaArchivo.toString()));
+				
 			} catch (IOException e) {
 				response.put("mensaje", "Error al subir las imagenes");
 				response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
@@ -244,7 +252,11 @@ public class BeneficiarioRestCtrl {
 			Path rutaArchivo1 = Paths.get(rutaarchivos).resolve(cartadesolicitudruta).toAbsolutePath();
 			
 			try {				
-				Files.copy(cartadesolicitud.getInputStream(), rutaArchivo1);				
+				//Files.copy(cartadesolicitud.getInputStream(), rutaArchivo1);	
+				
+				BufferedImage imagen = ImageIO.read(cartadesolicitud.getInputStream());				
+				BufferedImage imagenRedimensionada = beneficiarioService.redimension(imagen, 1024, 768);
+				ImageIO.write(imagenRedimensionada, "jpg", new File(rutaArchivo1.toString()));
 			} catch (IOException e) {
 				response.put("mensaje", "Error al cargar los archivos");
 				response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));

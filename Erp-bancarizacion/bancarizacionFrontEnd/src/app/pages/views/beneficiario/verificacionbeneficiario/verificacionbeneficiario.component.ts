@@ -1,8 +1,7 @@
-import { STRING_TYPE } from '@angular/compiler';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from "sweetalert2";
-import { host_wara } from '../../../../config/constantes';
+import { host, host_wara } from '../../../../config/constantes';
 import { Beneficiario } from '../../../../entities/beneficiario';
 import { Seguimiento } from '../../../../entities/seguimiento';
 import { LoginService } from '../../login/login.service';
@@ -45,10 +44,16 @@ export class VerificacionbeneficiarioComponent implements OnInit {
   /*******Para LOGO*******/
   extractobancario: File;
   cartadesolicitud: File;
-  host_wara=`${host_wara}/api/beneficiario/mostrararchivo/`;
+  host=`${host}/api/beneficiario/mostrararchivo/`;
   progreso: number = 0;
   progreso1: number = 0;
   /****************************/ 
+
+  host_wara=`${host_wara}`;
+
+  /*******iamgen******/
+  imagen1 : boolean;
+  imagen2 : boolean;
 
   constructor(private beneficiarioService: BeneficiarioService, private ngModal:NgbModal, private loginService: LoginService) { 
     this.modalOptions = {
@@ -91,7 +96,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
       })
       .then((result) => {
         if (result.value) {
-          window.location.href= this.host_wara;
+          window.location.href= this.host_wara,true;
         }
       });
     }
@@ -145,6 +150,22 @@ export class VerificacionbeneficiarioComponent implements OnInit {
     this.dtipoCuentas = [{id:'2',desc:'Banca Bono Juana Azurduy'},{id:'1',desc:'Caja Ahorro'}];
 
     this.titulo = "Verificacion de Registro Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
+
+    this.imagen1 = false;
+    this.imagen2 = false;
+  }
+
+  normal(){
+    this.imagen1 = false;
+    this.imagen2 = false;
+  }
+
+  ampliar(imagen){
+    if(imagen == 'img1'){
+      this.imagen2 = true;
+    }else{
+      this.imagen1 = true;
+    }
   }
 
   update(form): void {

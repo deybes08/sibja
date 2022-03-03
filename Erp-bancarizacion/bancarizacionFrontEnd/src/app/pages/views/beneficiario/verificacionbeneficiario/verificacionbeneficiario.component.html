@@ -68,7 +68,7 @@
                           </td>
                           <td>
                               <a href="javascript:void(0)" class="btn btn-sm btn-success" (click)="mBeneficiario(beneficiario, am)" *ngIf="!beneficiario.verificado" title="Verificar Beneficiario"><i class="fa fa-check-circle"></i></a>
-                              <a href="javascript:void(0)" class="btn btn-sm btn-info" (click)="amDocumentos(beneficiario, amdocumentos)" title="Ver Documentos"><i class="fa fa-check-circle"></i></a>
+                              <a href="javascript:void(0)" class="btn btn-sm btn-info" (click)="amDocumentos(beneficiario, amdocumentos)" *ngIf="!beneficiario.verificado" title="Ver Documentos"><i class="fa fa-check-circle"></i></a>
                           </td>
                       </tr>  
                   </tbody>
@@ -87,6 +87,7 @@
 <!-- end panel --> 
 
 <!-- begin modal -->
+
 <ng-template #am let-c="close" let-d="dismiss">
     <div class="modal-header">
       <h4 class="modal-title">{{ titulo }}</h4>
@@ -211,6 +212,29 @@
               <button class="btn btn-warning" (click)="update(beneficiarioForm)" [hidden]="nuevo"><i class="fas fa-save"></i> Actualizar</button>
               <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
             </div>
+          </ng-template>
+        </ngb-tab>
+        <ngb-tab title="Documentos">
+          <ng-template ngbTabContent>   
+            <div class="form-group row">
+              <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2==true}"> <h4><b>Extracto Bancario</b> <b class="text-red">(*)</b></h4></label>
+    
+              <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1==false,'col-md-12':imagen1==true}"> <h4><b>Carta de Solicitud</b> <b class="text-red">(*)</b></h4></label>
+    
+            </div>      
+            
+            <div class="form-group row">
+              <div class=" p-l-5 p-r-5" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2==true}">
+                <img *ngIf="dbeneficiario.extractoBancario" [src]="host+dbeneficiario.extractoBancario" alt="{{dbeneficiario.extractoBancario}}"
+                  class="img-thumbnail rounded" (click)="normal()" (dblclick)="ampliar('img1')" [ngStyle]="{'max-width':imagen2==false?'100%':'300%'}">
+              </div>
+    
+              <div class="p-l-5 p-r-5"  [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1==false,'col-md-12':imagen1==true}">
+                <img *ngIf="dbeneficiario.cartaSolicitud" [src]="host+dbeneficiario.cartaSolicitud" alt="{{dbeneficiario.cartaSolicitud}}"
+                  class="img-thumbnail rounded" (click)="normal()" (dblclick)="ampliar('img2')" [ngStyle]="{'max-width':imagen1==false?'100%':'300%'}">
+              </div>              
+
+            </div> 
           </ng-template>
         </ngb-tab>
         <ngb-tab>
