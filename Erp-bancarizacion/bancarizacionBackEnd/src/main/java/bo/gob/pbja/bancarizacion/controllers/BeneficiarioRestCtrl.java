@@ -1,13 +1,9 @@
 package bo.gob.pbja.bancarizacion.controllers;
 
 import java.awt.image.BufferedImage;
-import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
-import java.io.InputStream;
 import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.HashMap;
@@ -16,6 +12,8 @@ import java.util.UUID;
 
 import javax.imageio.ImageIO;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -27,7 +25,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.MultiValueMap;
-import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -55,6 +52,8 @@ public class BeneficiarioRestCtrl {
     
     @Value("${ruta.archivos}")
     private String rutaarchivos;
+    
+    final static Logger logger = LoggerFactory.getLogger(BeneficiarioRestCtrl.class);
 
     @GetMapping("/beneficiario/findAllBeneficiarios/{page}/{busqueda}/{verificado}/{departamento}")
     public Page<Beneficiario> findAllBeneficiarios(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable Boolean verificado, @PathVariable String departamento){
@@ -166,19 +165,24 @@ public class BeneficiarioRestCtrl {
 			BeneficiarioActual.setId(beneficiario.getId());
 			BeneficiarioActual.setCodigoUnico(beneficiario.getCodigoUnico());	
 			BeneficiarioActual.setUsuarioUpdate(beneficiario.getUsuarioUpdate());
+			BeneficiarioActual.setObservado(beneficiario.getObservado());
 			
 			BeneficiarioActual.setSeguimientos(beneficiario.getSeguimientos());
 			BeneficiarioUpdate = beneficiarioService.save(BeneficiarioActual);
 						
 			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == true ) {
+				logger.info("ingreso a verificacion estadistico");
 				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"SI");
+				personaService.updatePersonaDatosCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(), beneficiario.getCuentaBancoEstadistico().toString(), beneficiario.getCorreoElectronico(), beneficiario.getCelular().toString(), beneficiario.getTipoCuenta());
 			}
 			
-			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == false) {
+			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == false && beneficiario.getObservado() == true) {
+				logger.info("ingreso a observacion estadistico");
 				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"OBS");
 			}
 			
-			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == false && beneficiario.getCuentaBancoEstadistico() == null) {
+			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == false && beneficiario.getObservado() == false) {
+				logger.info("ingreso a en proceso informatico");
 				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"EP");
 			}
 			

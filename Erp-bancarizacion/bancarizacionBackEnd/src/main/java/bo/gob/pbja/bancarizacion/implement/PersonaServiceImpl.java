@@ -1,5 +1,7 @@
 package bo.gob.pbja.bancarizacion.implement;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -26,6 +28,18 @@ public class PersonaServiceImpl implements IPersonaService{
     @Transactional
 	public void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado) {
 		personaDao.updatePersonaAbonoCuenta(id, codigoUnico, estado);
+	}
+
+    @Override
+    @Transactional(readOnly = true)
+	public List<Persona> observacionPersona(String carnet, Long codigoUnico) {
+    	return personaDao.observacionPersona(carnet, codigoUnico);
+	}
+
+    @Override
+    @Transactional
+	public void updatePersonaDatosCuenta(Long id, Long codigoUnico, String cuentabancaria, String email, String celular,String tipoCuenta) {
+    	personaDao.updatePersonaDatosCuenta(id, codigoUnico, cuentabancaria, email, celular, tipoCuenta);
 	}
 	
 }

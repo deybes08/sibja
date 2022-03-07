@@ -6,8 +6,8 @@
 
           <div class="col-md-3 "> 
             <div class="input-group">
-              <label class="col-form-label text-right ">DEPARTAMENTO : </label>
-              <select class="form-control" [(ngModel)]="departamento" name="departamento">
+              <label class="col-form-label text-right p-r-5">DEPARTAMENTO : </label>
+              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
                 <option value=" " selected>Seleccione...</option>
                 <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
               </select>
@@ -16,8 +16,8 @@
 
           <div class="col-md-3 "> 
             <div class="input-group">
-              <label class="col-form-label text-right ">ABONO CUENTA : </label>
-              <select class="form-control" [(ngModel)]="estado" name="estado">
+              <label class="col-form-label text-right p-r-5">ABONO CUENTA : </label>
+              <select class="form-control" [(ngModel)]="estado" name="estado" (ngModelChange)="pagina = 0">
                 <option value="*" selected>Seleccione...</option>
                 <option *ngFor="let dato of dabonoCuentas" [value]="dato.id">{{dato.desc}}</option>
               </select>
@@ -26,7 +26,7 @@
 
           <div class="col-md-5">
               <div class="input-group">
-                  <label class="col-form-label text-right ">BUSCAR : </label>
+                  <label class="col-form-label text-right p-r-5">BUSCAR : </label>
                   <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()" (keyup.enter)="getBeneficiarioPaginado(buscar,estado,departamento)">
                   <span class="input-group-append">
                       <button class="btn btn-info" type="button" (click)="getBeneficiarioPaginado(buscar,estado,departamento)"><i class="fa fa-search"></i></button>
@@ -47,7 +47,8 @@
                           <th>Nombre Completo</th>
                           <th>C.I.</th>            
                           <th>Cuenta Banco</th>
-                          <th>Usuario Registro</th>    
+                          <th>Usuario Registro</th>  
+                          <th>Lugar Registro</th>   
                           <th>Verificado</th>                
                           <th>Opciones</th>
                       </tr>
@@ -61,7 +62,8 @@
                           <td>{{beneficiario.nombreCompleto}}</td>
                           <td>{{beneficiario.documentoIdentidad}}</td>
                           <td>{{beneficiario.cuentaBanco}}</td>      
-                          <td>{{beneficiario.usuarioInformatico}}</td>                            
+                          <td>{{beneficiario.usuarioInformatico}}</td>    
+                          <td>{{beneficiario.departamento}}</td>                           
                           <td>
                             <label class="label label-danger" *ngIf="!beneficiario.verificado">No Verificado</label>
                             <label class="label label-success" *ngIf="beneficiario.verificado">Verificado</label>
@@ -240,7 +242,7 @@
         <ngb-tab>
           <ng-template ngbTabTitle><b>Observaciones</b></ng-template>
           <ng-template ngbTabContent>   
-            <div class="row">
+            <div>
               <p class="text text-danger">(*) Campos Obligatorios </p>
               <p class="text text-danger">(*) Detalle el motivo de la Observación</p>
             </div>

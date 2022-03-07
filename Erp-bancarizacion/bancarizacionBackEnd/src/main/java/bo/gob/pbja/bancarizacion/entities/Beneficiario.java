@@ -11,6 +11,7 @@ import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.OneToMany;
+import javax.persistence.PrePersist;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -50,9 +51,15 @@ public class Beneficiario implements Serializable{
 	private Long codigoUnico;
 	private String usuarioUpdate;
 	private String departamento;
+	private Boolean observado;
 	
 	@JsonIgnoreProperties(value = {"hibernateLazyInitializer", "handler"}, allowSetters = true)
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
     private List<Seguimiento> seguimientos;
+	
+    @PrePersist
+    public void prePersist() {
+    	this.observado = Boolean.FALSE;
+    }
 	
 }

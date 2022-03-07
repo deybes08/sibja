@@ -17,4 +17,8 @@ export class PersonaBJAService {
       return this.http.get<any>(`${this.host}/PersonasSinAbonoCuenta/${page}/${buscar}/${estado}`);
     }
 
+      getPersonasObservaciones(carnet:string,codigoUnico:number): Observable<any> {
+      return this.http.get<any>(`${this.host}/PersonasObservaciones/${carnet}/${codigoUnico}`);
+    }
+
 }

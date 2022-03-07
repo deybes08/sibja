@@ -1,5 +1,7 @@
 package bo.gob.pbja.bancarizacion.services;
 
+import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -10,5 +12,9 @@ public interface IPersonaService {
 	public Page<Persona> findAllPersonasSinAbonoCuenta(Pageable pageable, String busqueda, String estado);
 	
 	public void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado);
+	
+    public List<Persona> observacionPersona(String carnet, Long codigoUnico);
+    
+    public void updatePersonaDatosCuenta(Long id, Long codigoUnico, String cuentabancaria, String email, String celular, String tipoCuenta);
 
 }

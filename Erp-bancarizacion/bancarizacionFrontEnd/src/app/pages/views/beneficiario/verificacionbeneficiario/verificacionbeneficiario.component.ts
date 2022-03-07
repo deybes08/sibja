@@ -170,13 +170,13 @@ export class VerificacionbeneficiarioComponent implements OnInit {
 
   update(form): void {
     if (form.form.valid) {
-
       if(this.dbeneficiario.cuentaBanco === this.dbeneficiario.cuentaBancoInformatico && this.dbeneficiario.cuentaBancoInformatico === this.dbeneficiario.cuentaBancoEstadistico){
         this.confirmarUpdate();
       }else{
         swal.fire(
           "Atencion!",
-          "La Cuenta de Banco Registrada por el Informatico no Coincide con la Cuenta de Banco Ingresada",
+          `La Cuenta de Banco Registrada por el <b> Informatico Nro:  ${this.dbeneficiario.cuentaBancoInformatico} </b> no Coincide con la <b> Cuenta de Banco Ingresada: 
+          ${this.dbeneficiario.cuentaBancoEstadistico} </b>  Por Favor Ingrese de nuevo el Nro de Cuenta`,
           "error"
         );
       }
@@ -188,10 +188,9 @@ export class VerificacionbeneficiarioComponent implements OnInit {
   }
 
   confirmarUpdate():void{
-    swal
-    .fire({
+    swal.fire({
       title: "Estás seguro?",
-      text: "¡No podrás revertir esto!",
+      html: `Si confirma se Procedera a Registrar a la Beneficiaria:`+ `<b> ${this.dbeneficiario.nombreCompleto} </b> ` +`como candidado de Abono a Cuenta con el Nro de Cuenta: <b> ${this.dbeneficiario.cuentaBancoEstadistico} </b>`,
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#00acac",
@@ -235,6 +234,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
     if (form.form.valid) {
 
       this.dbeneficiario.usuarioEstadistico = this.usuarioWara.usuario;
+      this.dbeneficiario.observado = true;
 
       this.dseguimiento.usuario = this.dbeneficiario.usuarioEstadistico;
       this.dseguimiento.fechaRegistro = new Date();
@@ -259,6 +259,6 @@ export class VerificacionbeneficiarioComponent implements OnInit {
 
   close(): void {
     this.ngModal.dismissAll();
-    this.dbeneficiario = null;
+    this.dbeneficiario = new Beneficiario();
   }
 }
