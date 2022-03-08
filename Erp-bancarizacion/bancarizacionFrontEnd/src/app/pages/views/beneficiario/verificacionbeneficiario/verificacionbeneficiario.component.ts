@@ -198,7 +198,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
       confirmButtonText: "Si, estoy seguro!",
     })
     .then((result) => {
-      if (result.value) {
+      if (result.value) {  
 
         this.dbeneficiario.usuarioEstadistico = this.usuarioWara.usuario;
         this.dbeneficiario.verificado = true;       
