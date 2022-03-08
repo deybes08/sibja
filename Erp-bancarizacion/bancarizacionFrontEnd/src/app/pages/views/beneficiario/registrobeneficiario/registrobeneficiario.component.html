@@ -26,7 +26,12 @@
           </div>
       </div>
 
-      <div data-scrollbar="true" data-height="280px">
+      <div class="alert alert-info" *ngIf="cargaobservacion">
+        <span class="spinner align-bottom"></span> <br>
+        <p class="text text-center text-info-darker"><b>VERIFICANDO SI EXISTEN OBSERVACIONES ...</b></p>          
+      </div> 
+
+      <div data-scrollbar="true" data-height="280px" [hidden]="cargaobservacion">
           <div class="table-responsive">
               <div class="alert alert-info" *ngIf="carga">
                 <span class="spinner align-bottom"></span> <br>
@@ -95,6 +100,8 @@
               {{obs.nombreCompleto}}
               </li>
             </ul>
+            <p class="text text-danger" *ngIf="this.dbeneficiario.documentoIdentidad == '0' || this.dbeneficiario.documentoIdentidad == ' ' || this.dbeneficiario.documentoIdentidad == null">
+            El Beneficiario Seleccionado no tiene Documento de Identidad</p>
         </div>
       <form class="form-horizontal form-bordered" name="beneficiario" #beneficiarioForm="ngForm">
         <!--ul class="alert alert-danger" *ngIf="logs?.length>0">
@@ -174,7 +181,7 @@
               [ngClass]="{'is-invalid': tipoCuenta.invalid && tipoCuenta.touched || tipoCuenta.invalid && beneficiarioForm.submitted,
               'is-valid': tipoCuenta.valid && tipoCuenta.touched || tipoCuenta.valid && beneficiarioForm.submitted}">
               <option value="*" selected>Seleccione...</option>
-              <option *ngFor="let dato of dtipoCuentas" [value]="dato.desc">{{dato.desc}}</option>
+              <option *ngFor="let dato of dtipoCuentas" [value]="dato.id">{{dato.desc}}</option>
             </select>
           </div>
 
@@ -198,7 +205,8 @@
       </form>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-success" (click)="create(beneficiarioForm,amdocumentos)" [hidden]="!nuevo" *ngIf="dobservacionPersona?.length==0"><i class="fas fa-save"></i> Aceptar</button>
+      <button class="btn btn-success" (click)="create(beneficiarioForm,amdocumentos)" [hidden]="!nuevo" *ngIf="dobservacionPersona?.length==0 &&
+      this.dbeneficiario.documentoIdentidad != '0' && this.dbeneficiario.documentoIdentidad != ' ' && this.dbeneficiario.documentoIdentidad != null" ><i class="fas fa-save"></i> Aceptar</button>
       <button class="btn btn-warning" (click)="update(beneficiarioForm)" [hidden]="nuevo" *ngIf="dobservacionPersona?.length==0"><i class="fas fa-save"></i> Editar</button>
       <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
     </div>
@@ -293,7 +301,7 @@
                   [ngClass]="{'is-invalid': tipoCuenta.invalid && tipoCuenta.touched || tipoCuenta.invalid && beneficiarioObsForm.submitted,
                   'is-valid': tipoCuenta.valid && tipoCuenta.touched || tipoCuenta.valid && beneficiarioObsForm.submitted}">
                   <option value="*" selected>Seleccione...</option>
-                  <option *ngFor="let dato of dtipoCuentas" [value]="dato.desc">{{dato.desc}}</option>
+                  <option *ngFor="let dato of dtipoCuentas" [value]="dato.id">{{dato.desc}}</option>
                 </select>
               </div>
 
@@ -315,12 +323,41 @@
         </ng-template>
       </ngb-tab>
       <ngb-tab title="Documentos">
-        <ng-template ngbTabContent>   
+        <ng-template ngbTabContent>  
           <div class="form-group row">
             <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2==true}"> <h4><b>Extracto Bancario</b> <b class="text-red">(*)</b></h4></label>
   
             <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1==false,'col-md-12':imagen1==true}"> <h4><b>Carta de Solicitud</b> <b class="text-red">(*)</b></h4></label>
   
+            <div class="p-l-5 p-r-5" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2==true}">
+              <div class="input-group">
+                <input type="file" (change)="seleccionarExtractoBancario($event)" class="form-control" name="ruta"
+                  placeholder="Seleccionar Extracto Bancario">
+              </div>
+              <b class="text-red">(Tipos de Archivos Permitidos Imagen)</b><br>
+              <div class="progress rounded-corner m-b-15">
+                <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+                  [ngStyle]="{'width': progreso+'%'}" attr.aria-valuenow="{{progreso}}" aria-valuemin="0"
+                  aria-valuemax="100">
+                  {{progreso}}%
+                </div>
+              </div>
+            </div>     
+           
+            <div class="p-l-5 p-r-5" [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1==false,'col-md-12':imagen1==true}">
+              <div class="input-group">
+                <input type="file" (change)="seleccionarCartadeSolicitud($event)" class="form-control" name="ruta"
+                  placeholder="Seleccionar Carta de Solicitud">
+              </div>
+              <b class="text-red">(Tipos de Archivos Permitidos Imagen)</b><br>
+              <div class="progress rounded-corner m-b-15">
+                <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+                  [ngStyle]="{'width': progreso+'%'}" attr.aria-valuenow="{{progreso}}" aria-valuemin="0"
+                  aria-valuemax="100">
+                  {{progreso}}%
+                </div>
+              </div>
+            </div>
           </div>      
           
           <div class="form-group row">
@@ -335,6 +372,10 @@
             </div>              
 
           </div> 
+
+          <div class="modal-footer">
+            <button class="btn btn-success" (click)="updateObservacionDocumentos()" [hidden]="nuevo"><i class="fas fa-save"></i> Actualizar</button>
+          </div>
         </ng-template>
       </ngb-tab>
       <ngb-tab>
@@ -382,10 +423,13 @@
     </div>
     <div class="modal-body">
       <form class="form-horizontal form-bordered" name="posteo" #beneficiarioForm="ngForm">
-  
+
         <div class="form-group row">
-          <label class="col-md-1 col-form-label p-l-5 p-r-5">Extracto Bancario <b class="text-red">(*)</b></label>
-          <div class="col-md-5  p-l-5 p-r-5">
+          <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2==true}"> <h4><b>Extracto Bancario</b> <b class="text-red">(*)</b></h4></label>
+
+          <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1==false,'col-md-12':imagen1==true}"> <h4><b>Carta de Solicitud</b> <b class="text-red">(*)</b></h4></label>
+          
+          <div class="p-l-5 p-r-5" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2==true}">
             <div class="input-group">
               <input type="file" (change)="seleccionarExtractoBancario($event)" class="form-control" name="ruta"
                 placeholder="Seleccionar Extracto Bancario">
@@ -398,14 +442,9 @@
                 {{progreso}}%
               </div>
             </div>
-          </div>
-          <div class="col-md-6  p-l-5 p-r-5" [hidden]="nuevo">
-            <img *ngIf="dbeneficiario.extractoBancario" [src]="host+dbeneficiario.extractoBancario" alt="{{dbeneficiario.extractoBancario}}"
-              class="img-thumbnail rounded" width="50%">
-          </div>
-
-          <label class="col-md-1 col-form-label p-l-5 p-r-5">Carta de Solicitud <b class="text-red">(*)</b></label>
-          <div class="col-md-5  p-l-5 p-r-5">
+          </div>     
+         
+          <div class="p-l-5 p-r-5" [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1==false,'col-md-12':imagen1==true}">
             <div class="input-group">
               <input type="file" (change)="seleccionarCartadeSolicitud($event)" class="form-control" name="ruta"
                 placeholder="Seleccionar Carta de Solicitud">
@@ -419,12 +458,20 @@
               </div>
             </div>
           </div>
-          <div class="col-md-6  p-l-5 p-r-5" [hidden]="nuevo">
-            <img *ngIf="dbeneficiario.cartaSolicitud" [src]="host+dbeneficiario.cartaSolicitud" alt="{{dbeneficiario.cartaSolicitud}}"
-              class="img-thumbnail rounded" width="50%">
+        </div>      
+        
+        <div class="form-group row" [hidden]="nuevo">
+          <div class=" p-l-5 p-r-5" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2==true}">
+            <img *ngIf="dbeneficiario.extractoBancario" [src]="host+dbeneficiario.extractoBancario" alt="{{dbeneficiario.extractoBancario}}"
+              class="img-thumbnail rounded" (click)="normal()" (dblclick)="ampliar('img1')" [ngStyle]="{'max-width':imagen2==false?'100%':'300%'}">
           </div>
-        </div>        
-  
+
+          <div class="p-l-5 p-r-5"  [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1==false,'col-md-12':imagen1==true}">
+            <img *ngIf="dbeneficiario.cartaSolicitud" [src]="host+dbeneficiario.cartaSolicitud" alt="{{dbeneficiario.cartaSolicitud}}"
+              class="img-thumbnail rounded" (click)="normal()" (dblclick)="ampliar('img2')" [ngStyle]="{'max-width':imagen1==false?'100%':'300%'}">
+          </div>              
+
+        </div> 
       </form>
     </div>
     <div class="modal-footer">

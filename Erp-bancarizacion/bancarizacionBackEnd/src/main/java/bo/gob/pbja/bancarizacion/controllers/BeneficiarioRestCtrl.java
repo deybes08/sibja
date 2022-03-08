@@ -173,7 +173,7 @@ public class BeneficiarioRestCtrl {
 			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == true ) {
 				logger.info("ingreso a verificacion estadistico");
 				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"SI");
-				personaService.updatePersonaDatosCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(), beneficiario.getCuentaBancoEstadistico().toString(), beneficiario.getCorreoElectronico(), beneficiario.getCelular().toString(), beneficiario.getTipoCuenta());
+				personaService.updatePersonaDatosCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(), beneficiario.getCuentaBancoEstadistico().toString(), beneficiario.getCorreoElectronico(), beneficiario.getCelular().toString(), beneficiario.getTipoCuenta().toString());
 			}
 			
 			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == false && beneficiario.getObservado() == true) {
@@ -202,8 +202,6 @@ public class BeneficiarioRestCtrl {
 	public ResponseEntity<?> update(@RequestParam("extractobancario") MultipartFile extractobancario, @RequestParam("cartadesolicitud") MultipartFile cartadesolicitud,
 			@RequestParam("idbeneficiario") Long idbeneficiario) {
 		
-		System.out.println("ruta del las carpetas");System.out.println(rutaarchivos);
-
 		Beneficiario BeneficiarioActual = beneficiarioService.findById(idbeneficiario);
 		Beneficiario BeneficiarioUpdate = null;
 		Map<String, Object> response = new HashMap<>();
@@ -212,7 +210,7 @@ public class BeneficiarioRestCtrl {
 			response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(idbeneficiario.toString()).concat(" no existe en la Base de Datos"));
 			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
 		}
-		
+		 
 		if (!extractobancario.isEmpty()) {
 			String nombreArchivoAnterior = BeneficiarioActual.getExtractoBancario();
 			

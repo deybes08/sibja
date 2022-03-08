@@ -54,6 +54,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
   progreso1: number = 0;
   /****************************/ 
   carga: boolean = false;
+  cargaobservacion: boolean = false;
   host_wara = `${host_wara}`;
 
     /*******iamgen******/
@@ -82,6 +83,9 @@ export class RegistrobeneficiarioComponent implements OnInit {
     this.dtipoCuentas = [{id:'2',desc:'Banca Bono Juana Azurduy'},{id:'1',desc:'Caja Ahorro'}];
     this.progreso = 0;
     this.progreso1 = 0;
+    this.buscar = '*'
+    this.imagen1 = false;
+    this.imagen2 = false;
 
     this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara'));
     if(this.usuarioWara == null){
@@ -138,15 +142,16 @@ export class RegistrobeneficiarioComponent implements OnInit {
   }
 
   getPersonasObservaciones(carnet,codigoUnico,am) {
+    this.cargaobservacion = true;
     this.personaBJAService.getPersonasObservaciones(carnet,codigoUnico)
     .subscribe((response) => {
+      this.cargaobservacion = false;
       this.dobservacionPersona = response;
       this.ngModal.open(am, this.modalOptions);
     });
   }
 
   aBeneficiario(personabja, am) {
-
 
     this.nuevo = true;
     this.titulo = "Nuevo de Registro Beneficiario";
@@ -221,7 +226,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
           this.dbeneficiario = response.Beneficiario;
           this.ngModal.dismissAll();
 
-          this.ngModal.open(amdocumentos, this.modalOptions);    
+          this.ngModal.open(amdocumentos, this.modalOptions);   
           this.titulo = "Subir Documento Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
         });
       }
@@ -269,6 +274,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
 
   amDocumentos(personabja, amdocumentos) {
     this.getBeneficiarioDocumentoIdentidad(personabja,amdocumentos);
+    this.nuevo = false;
   }  
 
   seleccionarExtractoBancario(event) {
@@ -305,36 +311,15 @@ export class RegistrobeneficiarioComponent implements OnInit {
 
   updateDocumentos(form): void {
     if (form.form.valid) {
-
-      if (this.extractobancario == undefined) {
-        this.extractobancario = new File(new Array<Blob>(), "Clear.jpg", {
-          type: "application/jpg",
-        });
+      if(this.dbeneficiario.extractoBancario == null && this.dbeneficiario.cartaSolicitud == null){
+        if(this.extractobancario == undefined && this.cartadesolicitud == undefined){
+          swal.fire('Atencion!', 'El Extracto bancario y la Carta de Solicitud son de Caracter !Obligatorio', 'error');
+        }else{
+          this.cargarDocumentos();
+        }
+      }else{
+          this.cargarDocumentos();
       }
-
-      if (this.cartadesolicitud == undefined) {
-        this.cartadesolicitud = new File(new Array<Blob>(), "Clear.jpg", {
-          type: "application/jpg",
-        });
-      }
-
-      this.beneficiarioService.updateDocumentos(this.extractobancario, this.cartadesolicitud, this.dbeneficiario).subscribe((event) => {
-          if (event.type === HttpEventType.UploadProgress) {
-            this.progreso = Math.round((event.loaded / event.total) * 100);
-          } else if (event.type === HttpEventType.Response) {
-            let response: any = event.body;
-            this.getPersonasSinCuentaPaginado(this.buscar,this.estado);
-            this.ngModal.dismissAll();
-            swal.fire(
-              "Registro Beneficiario Exitoso",
-              `<b>${response.beneficiario.primerNombre} ${response.beneficiario.segundoNombre} ${response.beneficiario.tercerApellido} ${response.beneficiario.primerApellido} ${response.beneficiario.segundoApellido} ${response.beneficiario.tercerApellido}</b> : ${response.mensaje}`,
-              "success"
-            );
-            this.extractobancario = null;
-            this.cartadesolicitud = null;
-            
-          };
-        });
     } else {
       swal.fire(
         "Atencion!",
@@ -344,13 +329,42 @@ export class RegistrobeneficiarioComponent implements OnInit {
     }
   }
 
+  cargarDocumentos(){
+    if (this.extractobancario == undefined) {
+      this.extractobancario = new File(new Array<Blob>(), "Clear.jpg", {
+        type: "application/jpg",
+      });
+    }
+    if (this.cartadesolicitud == undefined) {
+      this.cartadesolicitud = new File(new Array<Blob>(), "Clear.jpg", {
+        type: "application/jpg",
+      });
+    }
+
+    this.beneficiarioService.updateDocumentos(this.extractobancario, this.cartadesolicitud, this.dbeneficiario).subscribe((event) => {
+      if (event.type === HttpEventType.UploadProgress) {
+        this.progreso = Math.round((event.loaded / event.total) * 100);
+      } else if (event.type === HttpEventType.Response) {
+        let response: any = event.body;
+        this.getPersonasSinCuentaPaginado(this.buscar,this.estado);
+        this.ngModal.dismissAll();
+        swal.fire(
+          "Actualizacion de Documentos Beneficiario Exitoso",
+          `<b>${response.beneficiario.primerNombre} ${response.beneficiario.segundoNombre} ${response.beneficiario.tercerApellido} ${response.beneficiario.primerApellido} ${response.beneficiario.segundoApellido} ${response.beneficiario.tercerApellido}</b> : ${response.mensaje}`,
+          "success"
+        );
+        this.extractobancario = null;
+        this.cartadesolicitud = null;
+        
+      };
+    });
+  }
+
   obsBeneficiario(personabja, obs) {
     this.getBeneficiarioDocumentoIdentidad(personabja,obs);
     this.dseguimiento = new Seguimiento();
     this.dpersonaBJA = personabja;  
     this.nuevo = false;
-    this.imagen1 = false;
-    this.imagen2 = false;
   }  
 
   normal(){
@@ -393,6 +407,27 @@ export class RegistrobeneficiarioComponent implements OnInit {
       else {
         swal.fire('Atencion!', 'Algunos campos del formulario no estan correctamente llenados', 'error');
       }
+  }
+
+  
+  updateObservacionDocumentos(): void {
+
+      this.dbeneficiario.observado = false;
+      this.dbeneficiario.cuentaBanco = this.dbeneficiario.cuentaBancoInformatico;
+      this.dbeneficiario.usuarioUpdate = this.usuarioWara.usuario;
+
+      this.dseguimiento.usuario = this.usuarioWara.usuario;
+      this.dseguimiento.observacion = 'Correccion de observaciones Documentos';
+      this.dseguimiento.fechaRegistro = new Date();
+      this.dbeneficiario.seguimientos.push(this.dseguimiento);
+
+      this.beneficiarioService.updateBeneficiario(this.dbeneficiario).subscribe((response) => {
+        this.getPersonasSinCuentaPaginado(this.buscar,this.estado);
+        
+        this.ngModal.dismissAll();
+        this.cargarDocumentos();
+      });
+
   }
 
   close(): void {

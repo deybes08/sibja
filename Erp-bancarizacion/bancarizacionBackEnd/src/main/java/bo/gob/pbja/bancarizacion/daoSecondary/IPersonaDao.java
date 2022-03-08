@@ -49,9 +49,9 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     				+ "and EstadoRegistro !=2  and AbonoCuenta = :estado and not CodigoUnico is null and CodigoUnico > 0 \n"
     				+ "union all \n"
     				+ "select cast(t.id as bigint) as Id \n"
-    				+ "from BJACENTRAL.dbo.Tutores t \r\n"
-    				+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 \r\n"
-    				+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\r\n"
+    				+ "from BJACENTRAL.dbo.Tutores t \n"
+    				+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 \n"
+    				+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
     				+ "and t.EstadoRegistro !=2 and t.AbonoCuenta = :estado and not t.CodigoUnico is null and t.CodigoUnico > 0 and t.Sexo = 'F'"
     				+ ") mt",
     		nativeQuery = true)
@@ -65,11 +65,12 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     
     @Modifying
     @Transactional
-    @Query(value = "select distinct 0 as Id,  at.observacion as NombreCompleto, '' as DocumentoIdentidad, 0 as CuentaBancaria, 0 as CodigoUnico, \n"
+    @Query(value = "select distinct 0 as Id,  concat(at.observacion,' - ', bco.Definicion  ) as NombreCompleto, '' as DocumentoIdentidad, 0 as CuentaBancaria, 0 as CodigoUnico, \n"
     		+ "'' as PrimerNombre, '' as SegundoNombre,'' as TercerNombre, '' as PrimerApellido, '' as SegundoApellido, '' as TercerApellido, null as FechaNacimiento, \n"
-    		+ "0 as Celular, '' as AbonoCuenta from  \n"
-    		+ " BJAEnlaceSintesis.dbo.ActivacionBeneficios ab \n"
+    		+ "0 as Celular, '' as AbonoCuenta \n"
+    		+ "from  BJAEnlaceSintesis.dbo.ActivacionBeneficios ab \n"
     		+ " inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on  at.CodigoUnico=ab.CodigoUnico\n"
+    		+ " inner join BJACENTRAL.dbo.BrigadaCatalogoObservacion bco on bco.Codigo = at.observacion \n"
     		+ "where  at.DocumentoIdentidad=:carnet and at.activar='no' and at.CodigoUnico = :codigoUnico ", nativeQuery = true)
      List<Persona> observacionPersona(String carnet, Long codigoUnico);
     
