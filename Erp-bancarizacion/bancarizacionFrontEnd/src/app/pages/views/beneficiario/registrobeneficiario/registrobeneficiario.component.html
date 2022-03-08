@@ -4,9 +4,9 @@
       <div class="row p-b-5">
           <div class="col-md-1 text-left">Total {{totalElements}}</div>
 
-          <label class="col-md-1 col-form-label text-right ">Abono Cuenta :</label>
+          <label class="col-md-1 col-form-label text-right p-r-5 ">Abono Cuenta : </label>
           <div class="col-md-2 "> 
-            <select class="form-control" [(ngModel)]="estado" name="estado">
+            <select class="form-control" [(ngModel)]="estado" name="estado" (ngModelChange)="pagina = 0">
               <option value="*" selected>Seleccione...</option>
               <option *ngFor="let dato of dabonoCuentas" [value]="dato.id">{{dato.desc}}</option>
             </select>
@@ -14,7 +14,7 @@
 
           <div class="col-md-5">
               <div class="input-group">
-                  <label class="col-form-label text-right ">BUSCAR :</label>
+                  <label class="col-form-label text-right p-r-5">BUSCAR : </label>
                   <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()" (keyup.enter)="getPersonasSinCuentaPaginado(buscar,estado)">
                   <span class="input-group-append">
                       <button class="btn btn-info" type="button" (click)="getPersonasSinCuentaPaginado(buscar,estado)"><i class="fa fa-search"></i></button>
@@ -87,8 +87,14 @@
       <h4 class="modal-title">{{ titulo }}</h4>
     </div>
     <div class="modal-body">
-        <div class="row">
+        <div>
             <p class="text text-danger">(*) Campos Obligatorios</p>
+            <p class="text text-danger" *ngIf="dobservacionPersona?.length>0">El Beneficiario Seleccionado tiene las Siguientes Observaciones Codigo</p>
+            <ul class="alert alert-danger" *ngIf="dobservacionPersona?.length>0">
+              <li *ngFor="let obs of dobservacionPersona">
+              {{obs.nombreCompleto}}
+              </li>
+            </ul>
         </div>
       <form class="form-horizontal form-bordered" name="beneficiario" #beneficiarioForm="ngForm">
         <!--ul class="alert alert-danger" *ngIf="logs?.length>0">
@@ -155,9 +161,7 @@
 
           <label class="col-md-1 col-form-label p-l-5 p-r-5">Correo Electronico</label>
           <div class="col-md-3  p-l-5 p-r-5">
-            <input type="email" class="form-control" [(ngModel)]="dbeneficiario.correoElectronico" name="correoElectronico"
-              placeholder="Ingrese el correoElectronico" required #correoElectronico="ngModel" [ngClass]="{'is-invalid': correoElectronico.invalid && correoElectronico.touched || correoElectronico.invalid && beneficiarioForm.submitted,
-            'is-valid': correoElectronico.valid && correoElectronico.touched || correoElectronico.valid && beneficiarioForm.submitted}" />
+            <input type="email" class="form-control" [(ngModel)]="dbeneficiario.correoElectronico" name="correoElectronico" placeholder="Ingrese el correoElectronico" />
           </div>
     
         </div>
@@ -194,8 +198,8 @@
       </form>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-success" (click)="create(beneficiarioForm,amdocumentos)" [hidden]="!nuevo"><i class="fas fa-save"></i> Aceptar</button>
-      <button class="btn btn-warning" (click)="update(beneficiarioForm)" [hidden]="nuevo"><i class="fas fa-save"></i> Editar</button>
+      <button class="btn btn-success" (click)="create(beneficiarioForm,amdocumentos)" [hidden]="!nuevo" *ngIf="dobservacionPersona?.length==0"><i class="fas fa-save"></i> Aceptar</button>
+      <button class="btn btn-warning" (click)="update(beneficiarioForm)" [hidden]="nuevo" *ngIf="dobservacionPersona?.length==0"><i class="fas fa-save"></i> Editar</button>
       <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
     </div>
   </ng-template>
@@ -211,7 +215,7 @@
           <div class="row">
             <p class="text text-danger">(*) Campos Obligatorios</p>
           </div>
-          <form class="form-horizontal form-bordered" name="beneficiario" #beneficiarioForm="ngForm">
+          <form class="form-horizontal form-bordered" name="beneficiario" #beneficiarioObsForm="ngForm">
             <!--ul class="alert alert-danger" *ngIf="logs?.length>0">
             <li *ngFor="log err of logs">
               {{log}}
@@ -222,8 +226,8 @@
               <label class="col-md-1 col-form-label p-l-5 p-r-5">Primer Nombre</label>
               <div class="col-md-3  p-l-5 p-r-5">
                 <input type="text" class="form-control" [(ngModel)]="dbeneficiario.primerNombre" name="nombre" disabled
-                  placeholder="Ingrese el primerNombre" required #primerNombre="ngModel" [ngClass]="{'is-invalid': primerNombre.invalid && primerNombre.touched || primerNombre.invalid && beneficiarioForm.submitted,
-                'is-valid': primerNombre.valid && primerNombre.touched || primerNombre.valid && beneficiarioForm.submitted}" />
+                  placeholder="Ingrese el primerNombre" required #primerNombre="ngModel" [ngClass]="{'is-invalid': primerNombre.invalid && primerNombre.touched || primerNombre.invalid && beneficiarioObsForm.submitted,
+                'is-valid': primerNombre.valid && primerNombre.touched || primerNombre.valid && beneficiarioObsForm.submitted}" />
               </div>
       
               <label class="col-md-1 col-form-label p-l-5 p-r-5">Segundo Nombre </label>
@@ -239,8 +243,8 @@
               <label class="col-md-1 col-form-label p-l-5 p-r-5">Primer Apellido</label>
               <div class="col-md-3  p-l-5 p-r-5">
                 <input type="text" class="form-control" [(ngModel)]="dbeneficiario.primerApellido" name="primerApellido" disabled
-                  placeholder="Ingrese el primerApellido" required #primerApellido="ngModel" [ngClass]="{'is-invalid': primerApellido.invalid && primerApellido.touched || primerApellido.invalid && beneficiarioForm.submitted,
-                'is-valid': primerApellido.valid && primerApellido.touched || primerApellido.valid && beneficiarioForm.submitted}" />
+                  placeholder="Ingrese el primerApellido" required #primerApellido="ngModel" [ngClass]="{'is-invalid': primerApellido.invalid && primerApellido.touched || primerApellido.invalid && beneficiarioObsForm.submitted,
+                'is-valid': primerApellido.valid && primerApellido.touched || primerApellido.valid && beneficiarioObsForm.submitted}" />
               </div>
       
               <label class="col-md-1 col-form-label p-l-5 p-r-5">Segundo Apellido</label>
@@ -256,29 +260,27 @@
               <label class="col-md-1 col-form-label p-l-5 p-r-5">Carnet</label>
               <div class="col-md-3  p-l-5 p-r-5">
                 <input type="text" class="form-control" [(ngModel)]="dbeneficiario.documentoIdentidad" name="documentoIdentidad" disabled
-                  placeholder="Ingrese el documentoIdentidad" required #documentoIdentidad="ngModel" [ngClass]="{'is-invalid': documentoIdentidad.invalid && documentoIdentidad.touched || documentoIdentidad.invalid && beneficiarioForm.submitted,
-                'is-valid': documentoIdentidad.valid && documentoIdentidad.touched || documentoIdentidad.valid && beneficiarioForm.submitted}" />
+                  placeholder="Ingrese el documentoIdentidad" required #documentoIdentidad="ngModel" [ngClass]="{'is-invalid': documentoIdentidad.invalid && documentoIdentidad.touched || documentoIdentidad.invalid && beneficiarioObsForm.submitted,
+                'is-valid': documentoIdentidad.valid && documentoIdentidad.touched || documentoIdentidad.valid && beneficiarioObsForm.submitted}" />
               </div>
 
               <label class="col-md-1 col-form-label p-l-5 p-r-5">Fecha Nacimiento</label>
               <div class="col-md-3  p-l-5 p-r-5">
                 <input type="date" class="form-control" [(ngModel)]="dbeneficiario.fechaNacimiento" name="fechaNacimiento" disabled
-                  placeholder="Ingrese el fechaNacimiento" required #fechaNacimiento="ngModel" [ngClass]="{'is-invalid': fechaNacimiento.invalid && fechaNacimiento.touched || fechaNacimiento.invalid && beneficiarioForm.submitted,
-                'is-valid': fechaNacimiento.valid && fechaNacimiento.touched || fechaNacimiento.valid && beneficiarioForm.submitted}" />
+                  placeholder="Ingrese el fechaNacimiento" required #fechaNacimiento="ngModel" [ngClass]="{'is-invalid': fechaNacimiento.invalid && fechaNacimiento.touched || fechaNacimiento.invalid && beneficiarioObsForm.submitted,
+                'is-valid': fechaNacimiento.valid && fechaNacimiento.touched || fechaNacimiento.valid && beneficiarioObsForm.submitted}" />
               </div>
 
               <label class="col-md-1 col-form-label p-l-5 p-r-5">Celular <b class="text-red">(*)</b></label>
               <div class="col-md-3  p-l-5 p-r-5">
                 <input type="number" class="form-control" [(ngModel)]="dbeneficiario.celular" name="celular" maxlength="8"
-                  placeholder="Ingrese el celular" required #celular="ngModel" [ngClass]="{'is-invalid': celular.invalid && celular.touched || celular.invalid && beneficiarioForm.submitted,
-                'is-valid': celular.valid && celular.touched || celular.valid && beneficiarioForm.submitted }" />
+                  placeholder="Ingrese el celular" required #celular="ngModel" [ngClass]="{'is-invalid': celular.invalid && celular.touched || celular.invalid && beneficiarioObsForm.submitted,
+                'is-valid': celular.valid && celular.touched || celular.valid && beneficiarioObsForm.submitted }" />
               </div>
 
               <label class="col-md-1 col-form-label p-l-5 p-r-5">Correo Electronico</label>
               <div class="col-md-3  p-l-5 p-r-5">
-                <input type="email" class="form-control" [(ngModel)]="dbeneficiario.correoElectronico" name="correoElectronico"
-                  placeholder="Ingrese el correoElectronico" required #correoElectronico="ngModel" [ngClass]="{'is-invalid': correoElectronico.invalid && correoElectronico.touched || correoElectronico.invalid && beneficiarioForm.submitted,
-                'is-valid': correoElectronico.valid && correoElectronico.touched || correoElectronico.valid && beneficiarioForm.submitted}" />
+                <input type="email" class="form-control" [(ngModel)]="dbeneficiario.correoElectronico" name="correoElectronico" placeholder="Ingrese el correoElectronico"/>
               </div>
         
             </div>
@@ -288,26 +290,18 @@
               <label class="col-md-1 col-form-label p-l-5 p-r-5">Tipo Cuenta  <b class="text-red">(*)</b></label>
               <div class="col-md-3  p-l-5 p-r-5">
                 <select class="form-control" [(ngModel)]="dbeneficiario.tipoCuenta" name="tipoCuenta" required #tipoCuenta="ngModel"
-                  [ngClass]="{'is-invalid': tipoCuenta.invalid && tipoCuenta.touched || tipoCuenta.invalid && beneficiarioForm.submitted,
-                  'is-valid': tipoCuenta.valid && tipoCuenta.touched || tipoCuenta.valid && beneficiarioForm.submitted}">
+                  [ngClass]="{'is-invalid': tipoCuenta.invalid && tipoCuenta.touched || tipoCuenta.invalid && beneficiarioObsForm.submitted,
+                  'is-valid': tipoCuenta.valid && tipoCuenta.touched || tipoCuenta.valid && beneficiarioObsForm.submitted}">
                   <option value="*" selected>Seleccione...</option>
                   <option *ngFor="let dato of dtipoCuentas" [value]="dato.desc">{{dato.desc}}</option>
                 </select>
               </div>
 
-              <label class="col-md-1 col-form-label p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancaria != 0 && dpersonaBJA.cuentaBancaria != null">Cuenta Banco <b class="text-red">(*)</b></label>
-              <div class="col-md-3  p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancaria != 0 && dpersonaBJA.cuentaBancaria != null">
-                <input type="number" class="form-control" [(ngModel)]="dbeneficiario.cuentaBanco" name="cuentaBanco"
-                  placeholder="Ingrese el cuentaBanco" required disabled #cuentaBanco="ngModel" [ngClass]="{'is-invalid': cuentaBanco.invalid && cuentaBanco.touched || cuentaBanco.invalid && beneficiarioForm.submitted,
-                'is-valid': cuentaBanco.valid && cuentaBanco.touched || cuentaBanco.valid && beneficiarioForm.submitted}" />
-              </div>
-
-              <label class="col-md-1 col-form-label p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancaria != 0 && dpersonaBJA.cuentaBancaria != null">Verificar Cuenta Banco <b class="text-red">(*)</b></label>
-              <label class="col-md-1 col-form-label p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancaria == 0 || dpersonaBJA.cuentaBancaria == null">Cuenta Banco <b class="text-red">(*)</b></label>
+              <label class="col-md-1 col-form-label p-l-5 p-r-5">Cuenta Banco Informático <b class="text-red">(*)</b></label>
               <div class="col-md-3  p-l-5 p-r-5">
                 <input type="number" class="form-control" [(ngModel)]="dbeneficiario.cuentaBancoInformatico" name="cuentaBancoInformatico"
-                  placeholder="Ingrese el cuentaBancoInformatico" required #cuentaBancoInformatico="ngModel" [ngClass]="{'is-invalid': cuentaBancoInformatico.invalid && cuentaBancoInformatico.touched || cuentaBancoInformatico.invalid && beneficiarioForm.submitted,
-                'is-valid': cuentaBancoInformatico.valid && cuentaBancoInformatico.touched || cuentaBancoInformatico.valid && beneficiarioForm.submitted}" />
+                  placeholder="Ingrese el cuenta Banco Informatico" required #cuentaBancoInformatico="ngModel" [ngClass]="{'is-invalid': cuentaBancoInformatico.invalid && cuentaBancoInformatico.touched || cuentaBancoInformatico.invalid && beneficiarioObsForm.submitted,
+                'is-valid': cuentaBancoInformatico.valid && cuentaBancoInformatico.touched || cuentaBancoInformatico.valid && beneficiarioObsForm.submitted}" />
               </div>
 
             </div>
@@ -315,9 +309,32 @@
           </form>
 
           <div class="modal-footer">
-            <button class="btn btn-success" (click)="updateObservacion(beneficiarioForm)" [hidden]="nuevo"><i class="fas fa-save"></i> Actualizar</button>
+            <button class="btn btn-success" (click)="updateObservacion(beneficiarioObsForm)" [hidden]="nuevo"><i class="fas fa-save"></i> Actualizar</button>
             <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
           </div>
+        </ng-template>
+      </ngb-tab>
+      <ngb-tab title="Documentos">
+        <ng-template ngbTabContent>   
+          <div class="form-group row">
+            <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2==true}"> <h4><b>Extracto Bancario</b> <b class="text-red">(*)</b></h4></label>
+  
+            <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1==false,'col-md-12':imagen1==true}"> <h4><b>Carta de Solicitud</b> <b class="text-red">(*)</b></h4></label>
+  
+          </div>      
+          
+          <div class="form-group row">
+            <div class=" p-l-5 p-r-5" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2==true}">
+              <img *ngIf="dbeneficiario.extractoBancario" [src]="host+dbeneficiario.extractoBancario" alt="{{dbeneficiario.extractoBancario}}"
+                class="img-thumbnail rounded" (click)="normal()" (dblclick)="ampliar('img1')" [ngStyle]="{'max-width':imagen2==false?'100%':'300%'}">
+            </div>
+  
+            <div class="p-l-5 p-r-5"  [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1==false,'col-md-12':imagen1==true}">
+              <img *ngIf="dbeneficiario.cartaSolicitud" [src]="host+dbeneficiario.cartaSolicitud" alt="{{dbeneficiario.cartaSolicitud}}"
+                class="img-thumbnail rounded" (click)="normal()" (dblclick)="ampliar('img2')" [ngStyle]="{'max-width':imagen1==false?'100%':'300%'}">
+            </div>              
+
+          </div> 
         </ng-template>
       </ngb-tab>
       <ngb-tab>

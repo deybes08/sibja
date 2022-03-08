@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from "sweetalert2";
-import { host } from '../../../../config/constantes';
+import { host, host_wara } from '../../../../config/constantes';
 import { Beneficiario } from '../../../../entities/beneficiario';
 import { Seguimiento } from '../../../../entities/seguimiento';
 import { LoginService } from '../../login/login.service';
@@ -26,6 +26,8 @@ export class VerificacionbeneficiarioComponent implements OnInit {
   usuarioWara;
   dtipoCuentas = [];
   dabonoCuentas = [];
+  ddepartamentos = [];
+  departamento: string;
   
   /*******Para paginador*******/
  itemsPage:number;
@@ -47,6 +49,12 @@ export class VerificacionbeneficiarioComponent implements OnInit {
   progreso1: number = 0;
   /****************************/ 
 
+  host_wara=`${host_wara}`;
+
+  /*******iamgen******/
+  imagen1 : boolean;
+  imagen2 : boolean;
+
   constructor(private beneficiarioService: BeneficiarioService, private ngModal:NgbModal, private loginService: LoginService) { 
     this.modalOptions = {
       backdrop: 'static',
@@ -64,7 +72,10 @@ export class VerificacionbeneficiarioComponent implements OnInit {
 
   ngOnInit() {
     this.estado = false;
+    this.departamento = '*';
     this.dabonoCuentas = [{id:false,desc:'PENDIENTE'},{id:true,desc:'VERIFICADO'}];
+    this.ddepartamentos = [{id:'*',desc:'TODOS'},{id:'CHUQUISACA',desc:'CHUQUISACA'},{id:'LA PAZ',desc:'LA PAZ'},{id:'COCHABAMBA',desc:'COCHABAMBA'},
+    {id:'ORURO',desc:'ORURO'},{id:'POTOSI',desc:'POTOSI'},{id:'TARIJA',desc:'TARIJA'},{id:'SANTA CRUZ',desc:'SANTA CRUZ'},{id:'BENI',desc:'BENI'},{id:'PANDO',desc:'PANDO'}];
 
     this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara')); 
     if(this.usuarioWara == null){
@@ -85,14 +96,14 @@ export class VerificacionbeneficiarioComponent implements OnInit {
       })
       .then((result) => {
         if (result.value) {
-          window.location.href= this.host +"/",true;
+          window.location.href= this.host_wara,true;
         }
       });
     }
   }
 
-  getBeneficiarioPaginado(buscar:string,estado:boolean) {
-    this.beneficiarioService.getBeneficiarioPaginado(this.pagina,buscar,estado)
+  getBeneficiarioPaginado(buscar:string,estado:boolean,departamento:string) {
+    this.beneficiarioService.getBeneficiarioPaginado(this.pagina,buscar,estado,departamento)
     .subscribe((response) => {
       this.dbeneficiarios = response.content;
 
@@ -105,7 +116,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
 
   cambioPagina(event) {
     this.pagina = event-1; 
-    this.getBeneficiarioPaginado(this.buscar,this.estado);
+    this.getBeneficiarioPaginado(this.buscar,this.estado,this.departamento);
   };
 
  /* delete(beneficiario) {
@@ -139,17 +150,33 @@ export class VerificacionbeneficiarioComponent implements OnInit {
     this.dtipoCuentas = [{id:'2',desc:'Banca Bono Juana Azurduy'},{id:'1',desc:'Caja Ahorro'}];
 
     this.titulo = "Verificacion de Registro Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
+
+    this.imagen1 = false;
+    this.imagen2 = false;
+  }
+
+  normal(){
+    this.imagen1 = false;
+    this.imagen2 = false;
+  }
+
+  ampliar(imagen){
+    if(imagen == 'img1'){
+      this.imagen2 = true;
+    }else{
+      this.imagen1 = true;
+    }
   }
 
   update(form): void {
     if (form.form.valid) {
-
       if(this.dbeneficiario.cuentaBanco === this.dbeneficiario.cuentaBancoInformatico && this.dbeneficiario.cuentaBancoInformatico === this.dbeneficiario.cuentaBancoEstadistico){
         this.confirmarUpdate();
       }else{
         swal.fire(
           "Atencion!",
-          "La Cuenta de Banco Registrada por el Informatico no Coincide con la Cuenta de Banco Ingresada",
+          `La Cuenta de Banco Registrada por el <b> Informatico Nro:  ${this.dbeneficiario.cuentaBancoInformatico} </b> no Coincide con la <b> Cuenta de Banco Ingresada: 
+          ${this.dbeneficiario.cuentaBancoEstadistico} </b>  Por Favor Ingrese de nuevo el Nro de Cuenta`,
           "error"
         );
       }
@@ -161,10 +188,9 @@ export class VerificacionbeneficiarioComponent implements OnInit {
   }
 
   confirmarUpdate():void{
-    swal
-    .fire({
+    swal.fire({
       title: "Estás seguro?",
-      text: "¡No podrás revertir esto!",
+      html: `Si confirma se Procedera a Registrar a la Beneficiaria:`+ `<b> ${this.dbeneficiario.nombreCompleto} </b> ` +`como candidado de Abono a Cuenta con el Nro de Cuenta: <b> ${this.dbeneficiario.cuentaBancoEstadistico} </b>`,
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#00acac",
@@ -184,7 +210,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
         this.dbeneficiario.seguimientos.push(this.dseguimiento);
   
         this.beneficiarioService.updateBeneficiario(this.dbeneficiario).subscribe((response) => {
-          this.getBeneficiarioPaginado(this.buscar,this.estado);
+          this.getBeneficiarioPaginado(this.buscar,this.estado,this.departamento);
           
           this.ngModal.dismissAll();
           swal.fire(
@@ -208,13 +234,14 @@ export class VerificacionbeneficiarioComponent implements OnInit {
     if (form.form.valid) {
 
       this.dbeneficiario.usuarioEstadistico = this.usuarioWara.usuario;
+      this.dbeneficiario.observado = true;
 
       this.dseguimiento.usuario = this.dbeneficiario.usuarioEstadistico;
       this.dseguimiento.fechaRegistro = new Date();
       this.dbeneficiario.seguimientos.push(this.dseguimiento);
 
       this.beneficiarioService.updateBeneficiario(this.dbeneficiario).subscribe((response) => {
-        this.getBeneficiarioPaginado(this.buscar,this.estado);
+        this.getBeneficiarioPaginado(this.buscar,this.estado,this.departamento);
         
         this.ngModal.dismissAll();
         swal.fire(
@@ -232,6 +259,6 @@ export class VerificacionbeneficiarioComponent implements OnInit {
 
   close(): void {
     this.ngModal.dismissAll();
-    this.dbeneficiario = null;
+    this.dbeneficiario = new Beneficiario();
   }
 }

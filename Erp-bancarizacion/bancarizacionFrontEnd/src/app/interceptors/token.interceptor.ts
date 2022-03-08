@@ -10,7 +10,7 @@ export class TokenInterceptor implements HttpInterceptor {
 
     intercept(req:HttpRequest<any>,next:HttpHandler):
     Observable<HttpEvent<any>>{
-        console.log("token interceptor")
+      // console.log("token interceptor")
         let token = this.loginService.token;
         if(token != null){
             const authReq = req.clone({

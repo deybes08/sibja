@@ -15,8 +15,8 @@ export class BeneficiarioService {
   
   constructor(private http: HttpClient) { }
 
-  getBeneficiarioPaginado(page:number,busqueda:string, verificado:Boolean): Observable<any> {
-    return this.http.get<any>(`${this.host}/findAllBeneficiarios/${page}/${busqueda}/${verificado}`);
+  getBeneficiarioPaginado(page:number,busqueda:string, verificado:Boolean, departamento:string): Observable<any> {
+    return this.http.get<any>(`${this.host}/findAllBeneficiarios/${page}/${busqueda}/${verificado}/${departamento}`);
   }
 
   getBeneficiarioObservadoPaginado(page:number,busqueda:string): Observable<any> {
@@ -59,7 +59,13 @@ export class BeneficiarioService {
       reportProgress:true
     });
 
-    return this.http.request(req);
+    return this.http.request(req).pipe(
+      catchError((e)=>{
+        console.error(e.error.message);
+        Swal.fire('Error al Subir el Archivo ', e.error.message, 'error');
+        return throwError(e);
+      })
+    );;
   }
 
   deleteBeneficiario(beneficiario: Beneficiario):Observable<any> {

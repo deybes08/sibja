@@ -2,7 +2,7 @@ import { HttpEventType } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from "sweetalert2";
-import { host } from '../../../../config/constantes';
+import { host, host_wara } from '../../../../config/constantes';
 import { Beneficiario } from '../../../../entities/beneficiario';
 import { PersonaBJA } from '../../../../entities/personaBJA';
 import { Seguimiento } from '../../../../entities/seguimiento';
@@ -23,6 +23,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
   dpersonaBJA: PersonaBJA;
   dseguimiento: Seguimiento;
   dseguimientos: Seguimiento[];
+  dobservacionPersona: PersonaBJA[];
   total: number;
   modalOptions:NgbModalOptions;
   modalOptionsDocumentos:NgbModalOptions;
@@ -53,6 +54,11 @@ export class RegistrobeneficiarioComponent implements OnInit {
   progreso1: number = 0;
   /****************************/ 
   carga: boolean = false;
+  host_wara = `${host_wara}`;
+
+    /*******iamgen******/
+    imagen1 : boolean;
+    imagen2 : boolean;
 
   constructor(private beneficiarioService: BeneficiarioService,private personaBJAService: PersonaBJAService, private ngModal:NgbModal, private loginService: LoginService) { 
     this.modalOptions = {
@@ -96,7 +102,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
       })
       .then((result) => {
         if (result.value) {
-          window.location.href= this.host +"/",true;
+          window.location.href= this.host_wara,true;
         }
       });
     }
@@ -131,10 +137,17 @@ export class RegistrobeneficiarioComponent implements OnInit {
     });
   }
 
+  getPersonasObservaciones(carnet,codigoUnico,am) {
+    this.personaBJAService.getPersonasObservaciones(carnet,codigoUnico)
+    .subscribe((response) => {
+      this.dobservacionPersona = response;
+      this.ngModal.open(am, this.modalOptions);
+    });
+  }
+
   aBeneficiario(personabja, am) {
-    this.ngModal.open(am, this.modalOptions);
-    
-    
+
+
     this.nuevo = true;
     this.titulo = "Nuevo de Registro Beneficiario";
     this.dbeneficiario = new Beneficiario();
@@ -157,8 +170,9 @@ export class RegistrobeneficiarioComponent implements OnInit {
       this.dbeneficiario.cuentaBanco = this.dpersonaBJA.cuentaBancaria;
     }      
 
-  }  
+    this.getPersonasObservaciones(this.dpersonaBJA.documentoIdentidad,this.dpersonaBJA.codigoUnico,am);
 
+  }
 
   mBeneficiario(personabja, am) {
     this.getBeneficiarioDocumentoIdentidad(personabja,am);
@@ -335,10 +349,29 @@ export class RegistrobeneficiarioComponent implements OnInit {
     this.dseguimiento = new Seguimiento();
     this.dpersonaBJA = personabja;  
     this.nuevo = false;
+    this.imagen1 = false;
+    this.imagen2 = false;
   }  
+
+  normal(){
+    this.imagen1 = false;
+    this.imagen2 = false;
+  }
+
+  ampliar(imagen){
+    if(imagen == 'img1'){
+      this.imagen2 = true;
+    }else{
+      this.imagen1 = true;
+    }
+  }
 
   updateObservacion(form): void {
     if (form.form.valid) {
+
+      this.dbeneficiario.observado = false;
+      this.dbeneficiario.cuentaBanco = this.dbeneficiario.cuentaBancoInformatico;
+      this.dbeneficiario.usuarioUpdate = this.usuarioWara.usuario;
 
       this.dseguimiento.usuario = this.usuarioWara.usuario;
       this.dseguimiento.observacion = 'Correccion de observaciones';

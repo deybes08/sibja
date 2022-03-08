@@ -1,5 +1,7 @@
 package bo.gob.pbja.bancarizacion.controllers;
 
+import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -26,6 +28,12 @@ public class PersonasRestCtrl {
         }              
         
         return personaService.findAllPersonasSinAbonoCuenta(PageRequest.of(page, 10),busqueda, estado);
+    }
+    
+    @GetMapping("/persona/PersonasObservaciones/{carnet}/{codigoUnico}")
+    public List<Persona> personasObservaciones(@PathVariable String carnet, @PathVariable Long codigoUnico){          
+        
+        return personaService.observacionPersona(carnet, codigoUnico);
     }
     
 }

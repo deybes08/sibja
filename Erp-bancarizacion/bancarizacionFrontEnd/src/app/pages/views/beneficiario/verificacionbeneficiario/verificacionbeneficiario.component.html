@@ -4,25 +4,34 @@
       <div class="row p-b-5">
           <div class="col-md-1 text-left">Total {{totalElements}}</div>
 
-          <label class="col-md-1 col-form-label text-right ">Abono Cuenta :</label>
-          <div class="col-md-2 "> 
-            <select class="form-control" [(ngModel)]="estado" name="estado">
-              <option value="*" selected>Seleccione...</option>
-              <option *ngFor="let dato of dabonoCuentas" [value]="dato.id">{{dato.desc}}</option>
-            </select>
+          <div class="col-md-3 "> 
+            <div class="input-group">
+              <label class="col-form-label text-right p-r-5">DEPARTAMENTO : </label>
+              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
+                <option value=" " selected>Seleccione...</option>
+                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-3 "> 
+            <div class="input-group">
+              <label class="col-form-label text-right p-r-5">ABONO CUENTA : </label>
+              <select class="form-control" [(ngModel)]="estado" name="estado" (ngModelChange)="pagina = 0">
+                <option value="*" selected>Seleccione...</option>
+                <option *ngFor="let dato of dabonoCuentas" [value]="dato.id">{{dato.desc}}</option>
+              </select>
+            </div>
           </div>
 
           <div class="col-md-5">
               <div class="input-group">
-                  <label class="col-form-label text-right ">BUSCAR :</label>
-                  <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()" (keyup.enter)="getBeneficiarioPaginado(buscar,estado)">
+                  <label class="col-form-label text-right p-r-5">BUSCAR : </label>
+                  <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()" (keyup.enter)="getBeneficiarioPaginado(buscar,estado,departamento)">
                   <span class="input-group-append">
-                      <button class="btn btn-info" type="button" (click)="getBeneficiarioPaginado(buscar,estado)"><i class="fa fa-search"></i></button>
+                      <button class="btn btn-info" type="button" (click)="getBeneficiarioPaginado(buscar,estado,departamento)"><i class="fa fa-search"></i></button>
                   </span>
               </div>
-          </div>
-          <div class="col-md-3 text-right" >
-
           </div>
       </div>
 
@@ -38,7 +47,8 @@
                           <th>Nombre Completo</th>
                           <th>C.I.</th>            
                           <th>Cuenta Banco</th>
-                          <th>Usuario Registro</th>    
+                          <th>Usuario Registro</th>  
+                          <th>Lugar Registro</th>   
                           <th>Verificado</th>                
                           <th>Opciones</th>
                       </tr>
@@ -52,14 +62,15 @@
                           <td>{{beneficiario.nombreCompleto}}</td>
                           <td>{{beneficiario.documentoIdentidad}}</td>
                           <td>{{beneficiario.cuentaBanco}}</td>      
-                          <td>{{beneficiario.usuarioInformatico}}</td>                            
+                          <td>{{beneficiario.usuarioInformatico}}</td>    
+                          <td>{{beneficiario.departamento}}</td>                           
                           <td>
                             <label class="label label-danger" *ngIf="!beneficiario.verificado">No Verificado</label>
                             <label class="label label-success" *ngIf="beneficiario.verificado">Verificado</label>
                           </td>
                           <td>
                               <a href="javascript:void(0)" class="btn btn-sm btn-success" (click)="mBeneficiario(beneficiario, am)" *ngIf="!beneficiario.verificado" title="Verificar Beneficiario"><i class="fa fa-check-circle"></i></a>
-                              <a href="javascript:void(0)" class="btn btn-sm btn-info" (click)="amDocumentos(beneficiario, amdocumentos)" title="Ver Documentos"><i class="fa fa-check-circle"></i></a>
+                              <a href="javascript:void(0)" class="btn btn-sm btn-info" (click)="amDocumentos(beneficiario, amdocumentos)" *ngIf="beneficiario.verificado" title="Ver Documentos"><i class="fa fa-check-circle"></i></a>
                           </td>
                       </tr>  
                   </tbody>
@@ -78,6 +89,7 @@
 <!-- end panel --> 
 
 <!-- begin modal -->
+
 <ng-template #am let-c="close" let-d="dismiss">
     <div class="modal-header">
       <h4 class="modal-title">{{ titulo }}</h4>
@@ -204,10 +216,33 @@
             </div>
           </ng-template>
         </ngb-tab>
+        <ngb-tab title="Documentos">
+          <ng-template ngbTabContent>   
+            <div class="form-group row">
+              <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2==true}"> <h4><b>Extracto Bancario</b> <b class="text-red">(*)</b></h4></label>
+    
+              <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1==false,'col-md-12':imagen1==true}"> <h4><b>Carta de Solicitud</b> <b class="text-red">(*)</b></h4></label>
+    
+            </div>      
+            
+            <div class="form-group row">
+              <div class=" p-l-5 p-r-5" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2==true}">
+                <img *ngIf="dbeneficiario.extractoBancario" [src]="host+dbeneficiario.extractoBancario" alt="{{dbeneficiario.extractoBancario}}"
+                  class="img-thumbnail rounded" (click)="normal()" (dblclick)="ampliar('img1')" [ngStyle]="{'max-width':imagen2==false?'100%':'300%'}">
+              </div>
+    
+              <div class="p-l-5 p-r-5"  [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1==false,'col-md-12':imagen1==true}">
+                <img *ngIf="dbeneficiario.cartaSolicitud" [src]="host+dbeneficiario.cartaSolicitud" alt="{{dbeneficiario.cartaSolicitud}}"
+                  class="img-thumbnail rounded" (click)="normal()" (dblclick)="ampliar('img2')" [ngStyle]="{'max-width':imagen1==false?'100%':'300%'}">
+              </div>              
+
+            </div> 
+          </ng-template>
+        </ngb-tab>
         <ngb-tab>
           <ng-template ngbTabTitle><b>Observaciones</b></ng-template>
           <ng-template ngbTabContent>   
-            <div class="row">
+            <div>
               <p class="text text-danger">(*) Campos Obligatorios </p>
               <p class="text text-danger">(*) Detalle el motivo de la Observación</p>
             </div>
@@ -268,23 +303,24 @@
       <form class="form-horizontal form-bordered" name="posteo" #beneficiarioForm="ngForm">
   
         <div class="form-group row">
-          <label class="col-md-6 col-form-label p-l-5 p-r-5 text-center">Extracto Bancario <b class="text-red">(*)</b></label>
+          <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2==true}"> <h4><b>Extracto Bancario</b> <b class="text-red">(*)</b></h4></label>
 
-          <label class="col-md-6 col-form-label p-l-5 p-r-5 text-center">Carta de Solicitud <b class="text-red">(*)</b></label>
+          <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1==false,'col-md-12':imagen1==true}"> <h4><b>Carta de Solicitud</b> <b class="text-red">(*)</b></h4></label>
 
         </div>      
         
         <div class="form-group row">
-          <div class="col-md-6  p-l-5 p-r-5">
-            <img *ngIf="dbeneficiario.extractoBancario" [src]="host+dbeneficiario.extractoBancario" alt="{{dbeneficiario.extractoBancario}}" 
-              class="img-thumbnail rounded" width="150%">
+          <div class=" p-l-5 p-r-5" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2==true}">
+            <img *ngIf="dbeneficiario.extractoBancario" [src]="host+dbeneficiario.extractoBancario" alt="{{dbeneficiario.extractoBancario}}"
+              class="img-thumbnail rounded" (click)="normal()" (dblclick)="ampliar('img1')" [ngStyle]="{'max-width':imagen2==false?'100%':'300%'}">
           </div>
 
-          <div class="col-md-6  p-l-5 p-r-5">
+          <div class="p-l-5 p-r-5"  [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1==false,'col-md-12':imagen1==true}">
             <img *ngIf="dbeneficiario.cartaSolicitud" [src]="host+dbeneficiario.cartaSolicitud" alt="{{dbeneficiario.cartaSolicitud}}"
-              class="img-thumbnail rounded" width="150%">
-          </div>
-        </div>   
+              class="img-thumbnail rounded" (click)="normal()" (dblclick)="ampliar('img2')" [ngStyle]="{'max-width':imagen1==false?'100%':'300%'}">
+          </div>              
+
+        </div>  
   
       </form>
     </div>

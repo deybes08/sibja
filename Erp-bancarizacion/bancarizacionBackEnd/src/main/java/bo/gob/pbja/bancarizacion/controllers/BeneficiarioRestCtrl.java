@@ -1,15 +1,19 @@
 package bo.gob.pbja.bancarizacion.controllers;
 
+import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
 import java.net.MalformedURLException;
-import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
 
+import javax.imageio.ImageIO;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
@@ -21,7 +25,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.util.MultiValueMap;
-import org.springframework.util.StringUtils;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -49,13 +52,15 @@ public class BeneficiarioRestCtrl {
     
     @Value("${ruta.archivos}")
     private String rutaarchivos;
+    
+    final static Logger logger = LoggerFactory.getLogger(BeneficiarioRestCtrl.class);
 
-    @GetMapping("/beneficiario/findAllBeneficiarios/{page}/{busqueda}/{verificado}")
-    public Page<Beneficiario> findAllBeneficiarios(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable Boolean verificado){
+    @GetMapping("/beneficiario/findAllBeneficiarios/{page}/{busqueda}/{verificado}/{departamento}")
+    public Page<Beneficiario> findAllBeneficiarios(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable Boolean verificado, @PathVariable String departamento){
         if(busqueda.isEmpty()){
         	busqueda="";
         }
-        return beneficiarioService.findAllBeneficiarios(PageRequest.of(page, 10),busqueda,verificado);
+        return beneficiarioService.findAllBeneficiarios(PageRequest.of(page, 10),busqueda,verificado,departamento);
     }
     
     @GetMapping("/beneficiario/findAllBeneficiariosObservados/{page}/{busqueda}")
@@ -160,19 +165,24 @@ public class BeneficiarioRestCtrl {
 			BeneficiarioActual.setId(beneficiario.getId());
 			BeneficiarioActual.setCodigoUnico(beneficiario.getCodigoUnico());	
 			BeneficiarioActual.setUsuarioUpdate(beneficiario.getUsuarioUpdate());
+			BeneficiarioActual.setObservado(beneficiario.getObservado());
 			
 			BeneficiarioActual.setSeguimientos(beneficiario.getSeguimientos());
 			BeneficiarioUpdate = beneficiarioService.save(BeneficiarioActual);
 						
 			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == true ) {
+				logger.info("ingreso a verificacion estadistico");
 				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"SI");
+				personaService.updatePersonaDatosCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(), beneficiario.getCuentaBancoEstadistico().toString(), beneficiario.getCorreoElectronico(), beneficiario.getCelular().toString(), beneficiario.getTipoCuenta());
 			}
 			
-			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == false) {
+			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == false && beneficiario.getObservado() == true) {
+				logger.info("ingreso a observacion estadistico");
 				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"OBS");
 			}
 			
-			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == false && beneficiario.getCuentaBancoEstadistico() == null) {
+			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == false && beneficiario.getObservado() == false) {
+				logger.info("ingreso a en proceso informatico");
 				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"EP");
 			}
 			
@@ -191,11 +201,13 @@ public class BeneficiarioRestCtrl {
 	@PutMapping("/beneficiario/documentos")
 	public ResponseEntity<?> update(@RequestParam("extractobancario") MultipartFile extractobancario, @RequestParam("cartadesolicitud") MultipartFile cartadesolicitud,
 			@RequestParam("idbeneficiario") Long idbeneficiario) {
+		
+		System.out.println("ruta del las carpetas");System.out.println(rutaarchivos);
 
 		Beneficiario BeneficiarioActual = beneficiarioService.findById(idbeneficiario);
 		Beneficiario BeneficiarioUpdate = null;
 		Map<String, Object> response = new HashMap<>();
-
+		
 		if (BeneficiarioActual == null) {
 			response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(idbeneficiario.toString()).concat(" no existe en la Base de Datos"));
 			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
@@ -212,11 +224,16 @@ public class BeneficiarioRestCtrl {
 				}
 			}
 			
-			String extractobancarioruta = UUID.randomUUID().toString()+"."+StringUtils.getFilenameExtension(extractobancario.getOriginalFilename());
+			String extractobancarioruta = UUID.randomUUID().toString()+".jpg";
 			Path rutaArchivo = Paths.get(rutaarchivos).resolve(extractobancarioruta).toAbsolutePath();
 			
 			try {
-				Files.copy(extractobancario.getInputStream(), rutaArchivo);
+				//Files.copy(extractobancario.getInputStream(), rutaArchivo);
+								
+				BufferedImage imagen = ImageIO.read(extractobancario.getInputStream());					
+				BufferedImage imagenRedimensionada = beneficiarioService.redimension(imagen, 1024, 768);
+				ImageIO.write(imagenRedimensionada, "jpg", new File(rutaArchivo.toString()));
+				
 			} catch (IOException e) {
 				response.put("mensaje", "Error al subir las imagenes");
 				response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
@@ -237,11 +254,15 @@ public class BeneficiarioRestCtrl {
 				}
 			}			
 			
-			String cartadesolicitudruta = UUID.randomUUID().toString()+"."+StringUtils.getFilenameExtension(cartadesolicitud.getOriginalFilename());
+			String cartadesolicitudruta = UUID.randomUUID().toString()+".jpg";
 			Path rutaArchivo1 = Paths.get(rutaarchivos).resolve(cartadesolicitudruta).toAbsolutePath();
 			
 			try {				
-				Files.copy(cartadesolicitud.getInputStream(), rutaArchivo1);				
+				//Files.copy(cartadesolicitud.getInputStream(), rutaArchivo1);	
+				
+				BufferedImage imagen = ImageIO.read(cartadesolicitud.getInputStream());				
+				BufferedImage imagenRedimensionada = beneficiarioService.redimension(imagen, 1024, 768);
+				ImageIO.write(imagenRedimensionada, "jpg", new File(rutaArchivo1.toString()));
 			} catch (IOException e) {
 				response.put("mensaje", "Error al cargar los archivos");
 				response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));

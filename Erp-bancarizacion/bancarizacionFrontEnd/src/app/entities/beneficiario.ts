@@ -27,6 +27,7 @@ export class Beneficiario {
 	codigoUnico: number;	
 	usuarioUpdate: string;
 	departamento: string;
+	observado: boolean;
 
 	seguimientos: Seguimiento[];
 }
