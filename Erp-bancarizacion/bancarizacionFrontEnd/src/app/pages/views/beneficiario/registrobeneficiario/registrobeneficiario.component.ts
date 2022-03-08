@@ -367,7 +367,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
   }
 
   updateObservacion(form): void {
-    if (form.form.valid) {
+    if (form.form.valid) {  
 
       this.dbeneficiario.observado = false;
       this.dbeneficiario.cuentaBanco = this.dbeneficiario.cuentaBancoInformatico;

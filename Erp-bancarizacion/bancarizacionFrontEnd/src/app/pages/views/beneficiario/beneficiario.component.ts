@@ -67,7 +67,7 @@ export class BeneficiarioComponent implements OnInit {
   ngOnInit() {
     this.estado = "NO";
     this.dabonoCuentas = [{id:'NO',desc:'NO'},{id:'EP',desc:'EN PROCESO'},{id:'SI',desc:'SI'},{id:'OBS',desc:'OBS'}];
-  }
+  }  
 
   getPersonasSinCuentaPaginado(buscar:string,estado:string) {
     this.dpersonasBJA = null;
