@@ -6,6 +6,7 @@ import java.io.IOException;
 import java.net.MalformedURLException;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.UUID;
@@ -122,7 +123,7 @@ public class BeneficiarioRestCtrl {
 		
 		try {
 
-			personaService.updatePersonaAbonoCuenta(beneficiario.getId(),beneficiario.getCodigoUnico(),"EP");
+			personaService.updatePersonaAbonoCuenta(beneficiario.getId(),beneficiario.getCodigoUnico(),"EP",beneficiario.getDepartamento());
 			beneficiario.setNombreCompleto(beneficiario.getPrimerApellido().concat(" ").concat(beneficiario.getSegundoApellido()).concat(" ").concat(beneficiario.getTercerApellido())
 					.concat(" ").concat(beneficiario.getPrimerNombre()).concat(" ").concat(beneficiario.getSegundoNombre()).concat(" ").concat(beneficiario.getTercerNombre()));
 			
@@ -172,18 +173,21 @@ public class BeneficiarioRestCtrl {
 						
 			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == true ) {
 				logger.info("ingreso a verificacion estadistico");
-				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"SI");
-				personaService.updatePersonaDatosCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(), beneficiario.getCuentaBancoEstadistico().toString(), beneficiario.getCorreoElectronico(), beneficiario.getCelular().toString(), beneficiario.getTipoCuenta().toString());
+				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"SI",BeneficiarioActual.getDepartamento());
+				personaService.updatePersonaDatosCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(), beneficiario.getCuentaBancoEstadistico().toString(), 
+				beneficiario.getCorreoElectronico(), beneficiario.getCelular().toString(), beneficiario.getTipoCuenta().toString(),LocalDate.now());
 			}
 			
 			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == false && beneficiario.getObservado() == true) {
 				logger.info("ingreso a observacion estadistico");
-				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"OBS");
+				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"OBS",BeneficiarioActual.getDepartamento());
+				
 			}
 			
 			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == false && beneficiario.getObservado() == false) {
 				logger.info("ingreso a en proceso informatico");
-				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"EP");
+				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"EP",BeneficiarioActual.getDepartamento());
+				
 			}
 			
 		} catch (DataAccessException e) {

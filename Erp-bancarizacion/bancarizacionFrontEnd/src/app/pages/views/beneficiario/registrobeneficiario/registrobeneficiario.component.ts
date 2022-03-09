@@ -115,7 +115,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
   getPersonasSinCuentaPaginado(buscar:string,estado:string) {
     this.dpersonasBJA = null;
     this.carga = true;
-    this.personaBJAService.getPersonasSinAbonoCuenta(this.pagina,buscar,estado)
+    this.personaBJAService.getPersonasSinAbonoCuenta(this.pagina,buscar.toUpperCase(),estado,this.usuarioWara.departamento)
     .subscribe((response) => {
       this.dpersonasBJA = response.content;
       this.carga = false;
@@ -141,17 +141,17 @@ export class RegistrobeneficiarioComponent implements OnInit {
     });
   }
 
-  getPersonasObservaciones(carnet,codigoUnico,am) {
+  getPersonasObservaciones(carnet,codigoUnico) {
     this.cargaobservacion = true;
     this.personaBJAService.getPersonasObservaciones(carnet,codigoUnico)
     .subscribe((response) => {
       this.cargaobservacion = false;
       this.dobservacionPersona = response;
-      this.ngModal.open(am, this.modalOptions);
     });
   }
 
   aBeneficiario(personabja, am) {
+    this.ngModal.open(am, this.modalOptions);
 
     this.nuevo = true;
     this.titulo = "Nuevo de Registro Beneficiario";
@@ -173,10 +173,9 @@ export class RegistrobeneficiarioComponent implements OnInit {
 
     if(this.dpersonaBJA.cuentaBancaria !== 0){
       this.dbeneficiario.cuentaBanco = this.dpersonaBJA.cuentaBancaria;
-    }      
+    }     
 
-    this.getPersonasObservaciones(this.dpersonaBJA.documentoIdentidad,this.dpersonaBJA.codigoUnico,am);
-
+    this.getPersonasObservaciones(this.dpersonaBJA.documentoIdentidad,this.dpersonaBJA.codigoUnico);
   }
 
   mBeneficiario(personabja, am) {

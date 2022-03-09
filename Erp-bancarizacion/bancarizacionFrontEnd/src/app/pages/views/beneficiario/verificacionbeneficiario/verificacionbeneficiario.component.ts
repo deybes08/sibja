@@ -104,7 +104,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
   }
 
   getBeneficiarioPaginado(buscar:string,estado:boolean,departamento:string) {
-    this.beneficiarioService.getBeneficiarioPaginado(this.pagina,buscar,estado,departamento)
+    this.beneficiarioService.getBeneficiarioPaginado(this.pagina,buscar.toUpperCase(),estado,departamento)
     .subscribe((response) => {
       this.dbeneficiarios = response.content;
 
