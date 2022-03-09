@@ -5,6 +5,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { host } from '../../../config/constantes';
 import { Municipio } from '../../../entities/municipio';
 import swal from 'sweetalert2';
+import { Provincia } from '../../../entities/provincia';
 
 @Injectable({
   providedIn: 'root'
@@ -70,5 +71,9 @@ export class MunicipioService {
         return throwError(e);
       })
     );
+  }
+
+  getAllMunicipiosActivos(provincia: Provincia): Observable<Municipio[]> {
+    return this.http.get<Municipio[]>(`${this.host}/activos/${provincia.idProvincia}`);
   }
 }

@@ -2,6 +2,10 @@ package bo.gob.bja.registrarSistema.services;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+import bo.gob.bja.registrarSistema.entities.Departamento;
 import bo.gob.bja.registrarSistema.entities.RedSalud;
 
 public interface IRedSaludService {
@@ -13,4 +17,8 @@ public interface IRedSaludService {
     public RedSalud save(RedSalud redSalud);
 
     public void delete(Long id);
+
+    public Page<RedSalud> findByNombreRedSaludAndDepartamentoOrderByNombreRedSaludDesc(String descripcion, Departamento departamento, Pageable pageable);
+
+    public List<RedSalud> findByDepartamentoAndEstadoTrue(Departamento departamento);
 }

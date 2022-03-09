@@ -36,7 +36,13 @@ export class ProvinciaComponent implements OnInit {
   constructor(private departamentoService: DepartamentoService,
     private provinciaService: ProvinciaService, 
     private ngModal:NgbModal,
-    private paginadorService: PaginadorService) { }
+    private paginadorService: PaginadorService) {
+      this.modalOptions = {
+        backdrop: 'static',
+        backdropClass: 'customBackdrop',
+        keyboard: false
+      };
+    }
 
   ngOnInit() {
     this.estadoBoton = true;

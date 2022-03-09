@@ -6,6 +6,8 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -17,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import bo.gob.bja.registrarSistema.entities.Departamento;
 import bo.gob.bja.registrarSistema.entities.RedSalud;
 import bo.gob.bja.registrarSistema.services.IRedSaludService;
 
@@ -30,6 +33,20 @@ public class RedSaludRestCtrl {
     @GetMapping("/redSalud")
     public List<RedSalud> index(){
         return redSaludService.findAll();
+    }
+
+    @GetMapping("/redSalud/activos/{departamento}")
+    public List<RedSalud> redSaludActivosPorDepartamento(@PathVariable Departamento departamento){
+        return redSaludService.findByDepartamentoAndEstadoTrue(departamento);
+    }
+
+    @GetMapping("/redSalud/page/{page}/{descripcion}/{departamento}")
+    public Page<RedSalud> findByDescripcionAndDepartamento(@PathVariable Integer page, @PathVariable String descripcion,
+         @PathVariable Departamento departamento){
+        if(descripcion.isEmpty()){
+            descripcion="";
+        }
+        return redSaludService.findByNombreRedSaludAndDepartamentoOrderByNombreRedSaludDesc(descripcion, departamento, PageRequest.of(page, 10));
     }
 
     @GetMapping("/redSalud/{id}")
@@ -86,9 +103,8 @@ public class RedSaludRestCtrl {
         try {
             redSaludActual.setCodigo(redSalud.getCodigo());
             redSaludActual.setDepartamento(redSalud.getDepartamento());
-            redSaludActual.setDireccion(redSalud.getDireccion());
             redSaludActual.setNombreRedSalud(redSalud.getNombreRedSalud());
-            redSaludActual.setTelefono(redSalud.getTelefono());
+            redSaludActual.setEstado(redSalud.getEstado());
 
             redSaludUpdate = redSaludService.save(redSaludActual);
         } catch (DataAccessException e) {

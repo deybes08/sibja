@@ -27,8 +27,7 @@ public class RedSalud implements Serializable{
     private Long idRedSalud;
     private String nombreRedSalud;
     private String codigo;
-    private String direccion;
-    private String telefono;
+    private Boolean estado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

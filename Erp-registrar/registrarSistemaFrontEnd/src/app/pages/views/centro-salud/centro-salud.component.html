@@ -1,0 +1,322 @@
+<panel title="{{ tituloPanel }}">
+  <div class="panel-body">
+    <div class="row p-b-5">
+      <div class="col-md-1 text-left">Total {{ total }}</div>
+      <div class="col-md-11">
+        <div class="input-group">
+          <select
+            class="form-control small p-l-5 p-r-5"
+            name="departamento"
+            [(ngModel)]="departamento"
+            (ngModelChange)="
+              getAllProvinciasByDepartamentoActivos(departamento)
+            "
+            title="DEPARTAMENTO"
+          >
+            <option
+              *ngFor="let departamento of departamentos"
+              [ngValue]="departamento"
+            >
+              {{ departamento.descripcion }}
+            </option>
+          </select>
+
+          <select
+            class="form-control small p-l-5 p-r-5"
+            name="provincia"
+            [(ngModel)]="provincia"
+            [disabled]="!verCmdProvincia"
+            (ngModelChange)="getAllMunicipiosByProvinciasActivos(provincia)"
+            title="PROVINCIAS"
+          >
+            <option *ngFor="let provincia of provincias" [ngValue]="provincia">
+              {{ provincia.descripcion }}
+            </option>
+          </select>
+
+          <select
+            class="form-control small p-l-5 p-r-5"
+            name="municipio"
+            [(ngModel)]="municipio"
+            [disabled]="!verCmdMunicipio"
+            (ngModelChange)="
+              getBuscarCentroSalud(
+                'idMunicipio',
+                municipio.idMunicipio,
+                'buscador',
+                0,
+                true
+              )
+            "
+            title="MUNICIPIOS"
+          >
+            <option *ngFor="let municipio of municipios" [ngValue]="municipio">
+              {{ municipio.descripcion }}
+            </option>
+          </select>
+
+          <input
+            type="text"
+            class="form-control"
+            name="buscar"
+            [(ngModel)]="buscar"
+            (ngModelChange)="buscar = $event.toUpperCase()"
+            (keyup.enter)="
+              getBuscarCentroSalud(
+                'descripcion',
+                buscar,
+                'buscador',
+                0,
+                true
+              )
+            "
+            [disabled]="!verTxtBuscar"
+          />
+
+          <span class="input-group-append">
+            <button
+              class="btn btn-info"
+              type="button"
+              title="BUSCAR"
+              (click)="getBuscarCentroSalud(
+                'descripcion',
+                buscar,
+                'buscador',
+                0,
+                true
+              )"
+              [disabled]="!verTxtBuscar"
+            >
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
+
+          <span class="input-group-append">
+            <button
+              class="btn btn-primary"
+              type="button"
+              title="NUEVO REGISTRO"
+              (click)="amCentroSalud(undefined, municipio, am)"
+              [disabled]="!verTxtBuscar"
+            >
+              <i class="fa fa-plus"></i>
+            </button>
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <div data-scrollbar="true" data-height="280px">
+        <div class="table-responsive">
+            <div class="alert alert-info" *ngIf="centrosSalud?.length == 0">
+            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+            </div>
+            <table
+            class="table table-hover table-stripet"
+            *ngIf="centrosSalud?.length > 0"
+            >
+            <thead>
+                <tr>
+                <th>Nro.</th>
+                <th>Codigo</th>
+                <th>Centro de Salud</th>
+                <th>Telefono</th>
+                <th>Dirección</th>
+                <th>Estado</th>
+                <th>Opciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let centroSalud of centrosSalud; let i = index">
+                <td>{{ i + 1 }}</td>
+                <td>
+                    <b class="text-info">{{ centroSalud.codigo }}</b>
+                </td>
+                <td>{{ centroSalud.nombreCentroSalud }}</td>
+                <td>{{ centroSalud.telefono }}</td>
+                <td>{{ centroSalud.direccion }}</td>
+                <td>
+                    <label class="label label-success" *ngIf="centroSalud.estado"
+                    >ACTIVO</label
+                    >
+                    <label class="label label-danger" *ngIf="!centroSalud.estado"
+                    >INACTIVO</label
+                    >
+                </td>
+                <td>
+                    <a
+                    href="javascript:void(0)"
+                    class="btn btn-sm btn-warning mr-1"
+                    title="EDITAR"
+                    (click)="amCentroSalud(centroSalud, municipio, am)"
+                    *ngIf="centroSalud.estado"
+                    ><i class="fa fa-edit"></i
+                    ></a>
+
+                    <a
+                    href="javascript:void(0)"
+                    class="btn btn-sm btn-danger"
+                    title="DAR BAJA CENTRO DE SALUD"
+                    (click)="darBaja(centroSalud)"
+                    *ngIf="centroSalud.estado"
+                    ><i class="fa fa-thumbs-down"></i
+                    ></a>
+
+                    <a
+                    href="javascript:void(0)"
+                    class="btn btn-sm btn-success"
+                    title="DAR DE ALTA CENTRO DE SALUD"
+                    (click)="darAlta(centroSalud)"
+                    *ngIf="!centroSalud.estado"
+                    ><i class="fa fa-thumbs-up"></i
+                    ></a>
+                </td>
+                </tr>
+            </tbody>
+            </table>
+        </div>
+
+        <div class="paginador" *ngFor="let pagina of paginas">
+            <div
+            [ngClass]="
+                pagina == botonActivoPaginador ? 'paginaActiva' : 'paginas'
+            "
+            (click)="
+            getBuscarCentroSalud('', undefined, 'paginador', pagina - 1, true)
+            "
+            *ngIf="centrosSalud?.length > 0"
+            >
+            {{ pagina }}
+            </div>
+        </div>
+    </div>
+  </div>
+</panel>
+
+<ng-template #am let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">{{ titulo }}</h4>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <p class="text text-danger">(*) Campos Obligatorios</p>
+    </div>
+    <form #myForm="ngForm">
+      <div class="form-row">
+        <div class="form-group col-md-12">
+          <b class="text-danger">*</b
+          ><label for="codigo">Codigo Centro Salud</label>
+          <input
+            type="text"
+            [(ngModel)]="centroSalud.codigo"
+            name="codigo"
+            class="form-control"
+            placeholder="Codigo"
+            #codigo="ngModel"
+            [ngClass]="{
+              'is-invalid':
+                codigo?.errors && (codigo?.touched || codigo?.dirty),
+              'is-valid': codigo?.valid
+            }"
+            (ngModelChange)="centroSalud.codigo = $event.toUpperCase()"
+            required
+          />
+          <div class="invalid-feedback">
+            <strong *ngIf="codigo?.errors?.required">Campo requerido</strong>
+          </div>
+        </div>
+
+        <div class="form-group col-md-12">
+          <b class="text-danger">*</b
+          ><label for="descripcion">Nombre Centro Salud</label>
+          <input
+            type="text"
+            [(ngModel)]="centroSalud.nombreCentroSalud"
+            name="centroSalud"
+            class="form-control"
+            placeholder="Nombre Centro Salud"
+            #nombreCentroSalud="ngModel"
+            [ngClass]="{
+              'is-invalid':
+                nombreCentroSalud?.errors &&
+                (nombreCentroSalud?.touched || nombreCentroSalud?.dirty),
+              'is-valid': nombreCentroSalud?.valid
+            }"
+            (ngModelChange)="
+              centroSalud.nombreCentroSalud = $event.toUpperCase()
+            "
+            required
+          />
+          <div class="invalid-feedback">
+            <strong *ngIf="nombreCentroSalud?.errors?.required"
+              >Campo requerido</strong
+            >
+          </div>
+        </div>
+
+        <div class="form-group col-md-12">
+          <b class="text-danger">*</b><label for="descripcion">Telefono</label>
+          <input
+            type="text"
+            [(ngModel)]="centroSalud.telefono"
+            name="telefono"
+            class="form-control"
+            placeholder="Telefono"
+            #telefono="ngModel"
+            [ngClass]="{
+              'is-invalid':
+                telefono?.errors && (telefono?.touched || telefono?.dirty),
+              'is-valid': telefono?.valid
+            }"
+            required
+          />
+          <div class="invalid-feedback">
+            <strong *ngIf="telefono?.errors?.required">Campo requerido</strong>
+          </div>
+        </div>
+
+        <div class="form-group col-md-12">
+          <b class="text-danger">*</b><label for="descripcion">Dirección</label>
+          <input
+            type="text"
+            [(ngModel)]="centroSalud.direccion"
+            name="direccion"
+            class="form-control"
+            placeholder="Dirección"
+            #direccion="ngModel"
+            [ngClass]="{
+              'is-invalid':
+                direccion?.errors && (direccion?.touched || direccion?.dirty),
+              'is-valid': direccion?.valid
+            }"
+            required
+          />
+          <div class="invalid-feedback">
+            <strong *ngIf="direccion?.errors?.required">Campo requerido</strong>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button
+      class="btn btn-success"
+      (click)="create()"
+      [hidden]="!nuevo"
+      [disabled]="myForm.invalid"
+    >
+      <i class="fas fa-check"></i> Guardar
+    </button>
+    <button
+      class="btn btn-warning"
+      (click)="update()"
+      [hidden]="nuevo"
+      [disabled]="myForm.invalid"
+    >
+      <i class="fas fa-save"></i>Guardar Cambios
+    </button>
+    <button class="btn btn-danger" (click)="close()">
+      <i class="fas fa-times"></i> Cerrar
+    </button>
+  </div>
+</ng-template>
