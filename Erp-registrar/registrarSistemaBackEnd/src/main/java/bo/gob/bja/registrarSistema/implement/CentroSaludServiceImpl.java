@@ -3,11 +3,15 @@ package bo.gob.bja.registrarSistema.implement;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.registrarSistema.dao.ICentroSaludDao;
 import bo.gob.bja.registrarSistema.entities.CentroSalud;
+import bo.gob.bja.registrarSistema.entities.Municipio;
+import bo.gob.bja.registrarSistema.entities.RedSalud;
 import bo.gob.bja.registrarSistema.services.ICentroSaludService;
 
 @Service
@@ -38,5 +42,17 @@ public class CentroSaludServiceImpl implements ICentroSaludService{
     @Transactional
     public void delete(Long id) {
         centroSaludDao.deleteById(id);
+    }
+
+    @Override
+    public Page<CentroSalud> findByDescripcionAndMunicipioOrderByCodigoDesc(String descripcion, Municipio municipio,
+            Pageable pageable) {
+        return centroSaludDao.findByDescripcionAndMunicipioOrderByCodigoDesc(descripcion, municipio, pageable);
+    }
+
+    @Override
+    public Page<CentroSalud> findByDescripcionAndRedSaludOrderByCodigoDesc(String descripcion, RedSalud redSalud,
+            Pageable pageable) {
+        return centroSaludDao.findByDescripcionAndRedSaludOrderByCodigoDesc(descripcion, redSalud, pageable);
     }
 }

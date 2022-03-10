@@ -3,10 +3,13 @@ package bo.gob.bja.registrarSistema.implement;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.registrarSistema.dao.IRedSaludDao;
+import bo.gob.bja.registrarSistema.entities.Departamento;
 import bo.gob.bja.registrarSistema.entities.RedSalud;
 import bo.gob.bja.registrarSistema.services.IRedSaludService;
 
@@ -38,5 +41,16 @@ public class RedSaludServiceImpl implements IRedSaludService{
     @Transactional
     public void delete(Long id) {
         redSaludDao.deleteById(id);
+    }
+
+    @Override
+    public Page<RedSalud> findByNombreRedSaludAndDepartamentoOrderByNombreRedSaludDesc(String descripcion,
+            Departamento departamento, Pageable pageable) {
+        return redSaludDao.findByNombreRedSaludAndDepartamentoOrderByNombreRedSaludDesc(descripcion, departamento, pageable);
+    }
+
+    @Override
+    public List<RedSalud> findByDepartamentoAndEstadoTrue(Departamento departamento) {
+        return redSaludDao.findByDepartamentoAndEstadoTrue(departamento);
     }
 }

@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
+import { CentroSaludComponent } from './pages/views/centro-salud/centro-salud.component';
 import { ChatComponent } from './pages/views/chat/chat.component';
 import { DatospruebaComponent } from './pages/views/datosPostulante/datosprueba.component';
 import { DepartamentoComponent } from './pages/views/departamento/departamento.component';
@@ -13,6 +14,7 @@ import { MunicipioComponent } from './pages/views/municipio/municipio.component'
 import { PermisoComponent } from './pages/views/permiso/permiso.component';
 import { PersonaComponent } from './pages/views/persona/persona.component';
 import { ProvinciaComponent } from './pages/views/provincia/provincia.component';
+import { RedSaludComponent } from './pages/views/red-salud/red-salud.component';
 import { RolComponent } from './pages/views/rol/rol.component';
 import { SistemaComponent } from './pages/views/sistema/sistema.component';
 import { SubmenuComponent } from './pages/views/submenu/submenu.component';
@@ -43,7 +45,8 @@ const routes: Routes = [
   { path: 'departamento', component: DepartamentoComponent, canActivate: [AuthGuard], data: { title: 'Departamento' } },
   { path: 'provincia', component: ProvinciaComponent, canActivate: [AuthGuard], data: { title: 'Provincia' } },
   { path: 'municipio', component: MunicipioComponent, canActivate: [AuthGuard], data: { title: 'Municipio' } },
-  
+  { path: 'centro_salud', component: CentroSaludComponent, canActivate: [AuthGuard], data: { title: 'Centro Salud' } },
+  { path: 'red_salud', component: RedSaludComponent, canActivate: [AuthGuard], data: { title: 'Red de Salud' } },
 ];
 
 @NgModule({

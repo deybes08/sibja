@@ -29,11 +29,7 @@ public class CentroSalud implements Serializable{
     private String codigo;
     private String telefono;
     private String direccion;
-
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idRedSalud")
-    private RedSalud redSalud;
+    private Boolean estado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

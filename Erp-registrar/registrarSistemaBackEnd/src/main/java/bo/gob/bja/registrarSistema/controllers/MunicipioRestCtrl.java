@@ -35,6 +35,11 @@ public class MunicipioRestCtrl {
         return municipioService.findAll();
     }
 
+    @GetMapping("/municipio/activos/{provincia}")
+    public List<Municipio> municipiosActivosPorProvincia(@PathVariable Provincia provincia){
+        return municipioService.findByProvinciaAndEstadoTrue(provincia);
+    }
+
     @GetMapping("/municipio/page/{page}/{descripcion}/{provincia}")
     public Page<Municipio> findByDescripcionAndDepartamento(@PathVariable Integer page, @PathVariable String descripcion,
          @PathVariable Provincia provincia){

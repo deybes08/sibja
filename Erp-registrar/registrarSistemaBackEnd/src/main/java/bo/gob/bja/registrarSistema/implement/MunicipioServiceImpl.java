@@ -48,4 +48,9 @@ public class MunicipioServiceImpl implements IMunicipioService{
             Pageable pageable) {
         return municipioDao.findByDescripcionAndProvinciaOrderByDescripcionDesc(descripcion, provincia, pageable);
     }
+
+    @Override
+    public List<Municipio> findByProvinciaAndEstadoTrue(Provincia provincia) {
+        return municipioDao.findByProvinciaAndEstadoTrue(provincia);
+    }
 }

@@ -2,7 +2,12 @@ package bo.gob.bja.registrarSistema.services;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import bo.gob.bja.registrarSistema.entities.CentroSalud;
+import bo.gob.bja.registrarSistema.entities.Municipio;
+import bo.gob.bja.registrarSistema.entities.RedSalud;
 
 public interface ICentroSaludService {
     
@@ -13,4 +18,8 @@ public interface ICentroSaludService {
     public CentroSalud save(CentroSalud centroSalud);
 
     public void delete(Long id);
+
+    public Page<CentroSalud> findByDescripcionAndMunicipioOrderByCodigoDesc(String descripcion, Municipio municipio, Pageable pageable);
+
+    public Page<CentroSalud> findByDescripcionAndRedSaludOrderByCodigoDesc(String descripcion, RedSalud redSalud, Pageable pageable);
 }

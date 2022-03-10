@@ -73,6 +73,8 @@ import { GestionComponent } from './pages/views/gestion/gestion.component';
 import { DepartamentoComponent } from './pages/views/departamento/departamento.component';
 import { ProvinciaComponent } from './pages/views/provincia/provincia.component';
 import { MunicipioComponent } from './pages/views/municipio/municipio.component';
+import { CentroSaludComponent } from './pages/views/centro-salud/centro-salud.component';
+import { RedSaludComponent } from './pages/views/red-salud/red-salud.component';
 
 
 @NgModule({
@@ -103,7 +105,9 @@ import { MunicipioComponent } from './pages/views/municipio/municipio.component'
     GestionComponent,
     DepartamentoComponent,
     ProvinciaComponent,
-    MunicipioComponent
+    MunicipioComponent,
+    CentroSaludComponent,
+    RedSaludComponent,
     
   ],
   imports: [

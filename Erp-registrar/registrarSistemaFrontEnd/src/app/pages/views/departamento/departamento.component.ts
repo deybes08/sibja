@@ -21,7 +21,13 @@ export class DepartamentoComponent implements OnInit {
   buscar:string;
   estadoBoton: boolean;
 
-  constructor(private departamentoService: DepartamentoService, private ngModal:NgbModal) { }
+  constructor(private departamentoService: DepartamentoService, private ngModal:NgbModal) {
+    this.modalOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false
+    };
+   }
 
   ngOnInit() {
     this.estadoBoton = true;
@@ -45,6 +51,7 @@ export class DepartamentoComponent implements OnInit {
     this.departamentoService.getAllDepartamentos()
     .subscribe((response) => {
       this.departamentos = response;
+      if( this.departamentos.length > 0 )
       this.total = this.departamentos.length;
     });
   }

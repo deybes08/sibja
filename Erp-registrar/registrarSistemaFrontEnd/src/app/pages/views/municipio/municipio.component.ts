@@ -41,7 +41,13 @@ export class MunicipioComponent implements OnInit {
     private provinciaService: ProvinciaService, 
     private municipioService: MunicipioService,
     private ngModal:NgbModal,
-    private paginadorService: PaginadorService) { }
+    private paginadorService: PaginadorService) {
+      this.modalOptions = {
+        backdrop: 'static',
+        backdropClass: 'customBackdrop',
+        keyboard: false
+      };
+    }
 
   ngOnInit() {
     this.estadoBoton = true;
@@ -127,7 +133,7 @@ export class MunicipioComponent implements OnInit {
         swal.fire({
           title: 'Nuevo Registro',
           html:
-          `<b>${response.provincia.descripcion}</b> : ${response.mensaje}`,
+          `<b>${response.municipio.descripcion}</b> : ${response.mensaje}`,
           icon: 'success',
           confirmButtonColor: '#3085d6',
           confirmButtonText: 'Si'
@@ -146,7 +152,7 @@ export class MunicipioComponent implements OnInit {
     .subscribe((response) => {
       this.close();
       this.getBuscarMunicipio("idProvincia", this.provincia.idProvincia, "busqueda", 0, true);
-      swal.fire('Actualizacion', `<b>${response.provincia.descripcion}</b> : ${response.mensaje}`, 'success');
+      swal.fire('Actualizacion', `<b>${response.municipio.descripcion}</b> : ${response.mensaje}`, 'success');
     });
   }
 

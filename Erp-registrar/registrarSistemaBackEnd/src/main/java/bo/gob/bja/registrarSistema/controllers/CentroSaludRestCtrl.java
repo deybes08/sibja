@@ -6,6 +6,8 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,6 +20,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.registrarSistema.entities.CentroSalud;
+import bo.gob.bja.registrarSistema.entities.Municipio;
+import bo.gob.bja.registrarSistema.entities.RedSalud;
 import bo.gob.bja.registrarSistema.services.ICentroSaludService;
 
 @RestController
@@ -30,6 +34,24 @@ public class CentroSaludRestCtrl {
     @GetMapping("/centroSalud")
     public List<CentroSalud> index(){
         return centroSaludService.findAll();
+    }
+
+    @GetMapping("/centroSalud/page/{page}/{descripcion}/{municipio}")
+    public Page<CentroSalud> findByMunicipio(@PathVariable Integer page, @PathVariable String descripcion,
+         @PathVariable Municipio municipio){
+        if(descripcion.isEmpty()){
+            descripcion="";
+        }
+        return centroSaludService.findByDescripcionAndMunicipioOrderByCodigoDesc(descripcion, municipio, PageRequest.of(page, 10));
+    }
+
+    @GetMapping("/centroSalud/red_salud/page/{page}/{descripcion}/{redSalud}")
+    public Page<CentroSalud> findByRedSalud(@PathVariable Integer page, @PathVariable String descripcion,
+         @PathVariable RedSalud redSalud){
+        if(descripcion.isEmpty()){
+            descripcion="";
+        }
+        return centroSaludService.findByDescripcionAndRedSaludOrderByCodigoDesc(descripcion, redSalud, PageRequest.of(page, 10));
     }
 
     @GetMapping("/centroSalud/{id}")
@@ -89,7 +111,7 @@ public class CentroSaludRestCtrl {
             centroSaludActual.setMunicipio(centroSalud.getMunicipio());
             centroSaludActual.setNombreCentroSalud(centroSalud.getNombreCentroSalud());
             centroSaludActual.setTelefono(centroSalud.getTelefono());
-            centroSaludActual.setRedSalud(centroSalud.getRedSalud());
+            centroSaludActual.setEstado(centroSalud.getEstado());
 
             centroSaludUpdate = centroSaludService.save(centroSaludActual);
         } catch (DataAccessException e) {
