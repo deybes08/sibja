@@ -79,7 +79,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
 
   ngOnInit() {
     this.estado = "NO";
-    this.dabonoCuentas = [{id:'NO',desc:'NO'},{id:'EP',desc:'EN PROCESO'},{id:'SI',desc:'SI'},{id:'OBS',desc:'OBS'}];
+    this.dabonoCuentas = [{id:'NO',desc:'NO'},{id:'EP',desc:'EN PROCESO'},{id:'SI',desc:'SI'},{id:'OBS',desc:'OBS'},{id:'CONSULTAR',desc:'VER ESTADO'}];
     this.dtipoCuentas = [{id:'2',desc:'Banca Bono Juana Azurduy'},{id:'1',desc:'Caja Ahorro'}];
     this.progreso = 0;
     this.progreso1 = 0;
@@ -127,8 +127,23 @@ export class RegistrobeneficiarioComponent implements OnInit {
         this.totalElements = response.totalElements;
         this.totalPages = response.totalPages;
       });
-    }else{
+    }
+
+    if((estado == 'EP' || estado == 'SI' || estado == 'OBS')){
       this.personaBJAService.getPersonasSinAbonoCuentaDepartamento(this.pagina,buscar.toUpperCase(),estado,this.usuarioWara.departamento) 
+      .subscribe((response) => {
+        this.dpersonasBJA = response.content;
+        this.carga = false;
+  
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber+1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
+      });
+    }
+
+    if(estado == 'CONSULTAR'){
+      this.personaBJAService.getPersonasSinAbonoCuentaEstado(this.pagina,buscar.toUpperCase(),'SI') 
       .subscribe((response) => {
         this.dpersonasBJA = response.content;
         this.carga = false;
