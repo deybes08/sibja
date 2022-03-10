@@ -115,16 +115,30 @@ export class RegistrobeneficiarioComponent implements OnInit {
   getPersonasSinCuentaPaginado(buscar:string,estado:string) {
     this.dpersonasBJA = null;
     this.carga = true;
-    this.personaBJAService.getPersonasSinAbonoCuenta(this.pagina,buscar.toUpperCase(),estado,this.usuarioWara.departamento) 
-    .subscribe((response) => {
-      this.dpersonasBJA = response.content;
-      this.carga = false;
-
-      this.itemsPage = response.pageable.pageSize;
-      this.currenPage = response.pageable.pageNumber+1;
-      this.totalElements = response.totalElements;
-      this.totalPages = response.totalPages;
-    });
+    
+    if(estado == 'NO'){
+      this.personaBJAService.getPersonasSinAbonoCuentaEstado(this.pagina,buscar.toUpperCase(),estado) 
+      .subscribe((response) => {
+        this.dpersonasBJA = response.content;
+        this.carga = false;
+  
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber+1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
+      });
+    }else{
+      this.personaBJAService.getPersonasSinAbonoCuentaDepartamento(this.pagina,buscar.toUpperCase(),estado,this.usuarioWara.departamento) 
+      .subscribe((response) => {
+        this.dpersonasBJA = response.content;
+        this.carga = false;
+  
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber+1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
+      });
+    }
   }
 
   cambioPagina(event) {
