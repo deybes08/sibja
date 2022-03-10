@@ -22,6 +22,7 @@ export class LoginComponent implements OnInit {
   pageSettings = pageSettings;
   recurso = recurso;
   dsistema: Sistema;
+  usuarioWara;
 
   constructor(private loginService: LoginService, private router: Router) { 
     this.usuario=new Usuario();
@@ -53,6 +54,14 @@ export class LoginComponent implements OnInit {
     this.getSistema();
 
     this.bucleChangeBg(this.bgList);
+    
+    this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara'));
+    if(this.usuarioWara != null ){
+      this.usuario.usuario = this.usuarioWara.usuario;
+      this.usuario.clave = this.usuarioWara.clave;
+      this.login();
+    }
+
   }
 
   bucleChangeBg(listaBg){
