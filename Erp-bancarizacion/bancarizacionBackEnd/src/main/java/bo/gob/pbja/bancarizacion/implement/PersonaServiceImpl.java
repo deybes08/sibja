@@ -1,5 +1,6 @@
 package bo.gob.pbja.bancarizacion.implement;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,8 +27,8 @@ public class PersonaServiceImpl implements IPersonaService{
 
     @Override
     @Transactional
-	public void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado) {
-		personaDao.updatePersonaAbonoCuenta(id, codigoUnico, estado);
+	public void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado, String departamentoBancarizacion) {
+		personaDao.updatePersonaAbonoCuenta(id, codigoUnico, estado, departamentoBancarizacion);
 	}
 
     @Override
@@ -38,8 +39,14 @@ public class PersonaServiceImpl implements IPersonaService{
 
     @Override
     @Transactional
-	public void updatePersonaDatosCuenta(Long id, Long codigoUnico, String cuentabancaria, String email, String celular,String tipoCuenta) {
-    	personaDao.updatePersonaDatosCuenta(id, codigoUnico, cuentabancaria, email, celular, tipoCuenta);
+	public void updatePersonaDatosCuenta(Long id, Long codigoUnico, String cuentabancaria, String email, String celular,String tipoCuenta, LocalDate fechaBancarizacion) {
+    	personaDao.updatePersonaDatosCuenta(id, codigoUnico, cuentabancaria, email, celular, tipoCuenta, fechaBancarizacion);
+	}
+
+    @Override
+    @Transactional(readOnly = true)
+	public Page<Persona> findAllPersonasSinAbonoCuentaDepartamento(Pageable pageable, String busqueda, String estado, String departamento) {
+    	return personaDao.findAllPersonasSinAbonoCuentaDepartamento(pageable, busqueda, estado, departamento);
 	}
 	
 }

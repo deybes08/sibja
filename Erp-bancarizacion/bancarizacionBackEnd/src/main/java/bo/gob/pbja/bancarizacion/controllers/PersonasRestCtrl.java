@@ -21,13 +21,17 @@ public class PersonasRestCtrl {
     private IPersonaService personaService;
 
 
-    @GetMapping("/persona/PersonasSinAbonoCuenta/{page}/{busqueda}/{estado}")
-    public Page<Persona> findAllPersonasSinAbonoCuenta(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable String estado){
+    @GetMapping("/persona/PersonasSinAbonoCuenta/{page}/{busqueda}/{estado}/{departamento}")
+    public Page<Persona> findAllPersonasSinAbonoCuenta(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable String estado, @PathVariable String departamento){
         if(busqueda.isEmpty()){
         	busqueda="";
-        }              
-        
-        return personaService.findAllPersonasSinAbonoCuenta(PageRequest.of(page, 10),busqueda, estado);
+        }
+        if(estado.equals("NO")) {
+            return personaService.findAllPersonasSinAbonoCuenta(PageRequest.of(page, 10),busqueda, estado);
+        }else {
+            return personaService.findAllPersonasSinAbonoCuentaDepartamento(PageRequest.of(page, 10),busqueda, estado, departamento);
+        }        
+
     }
     
     @GetMapping("/persona/PersonasObservaciones/{carnet}/{codigoUnico}")

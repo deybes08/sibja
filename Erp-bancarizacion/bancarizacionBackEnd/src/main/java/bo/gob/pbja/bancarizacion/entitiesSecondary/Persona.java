@@ -45,4 +45,8 @@ public class Persona implements Serializable{
     private Integer celular;
     @Column(name = "AbonoCuenta")
     private String abonoCuenta;
+    @Column(name = "FechaBancarizacion")
+    private LocalDate fechaBancarizacion;
+    @Column(name = "DepartamentoBancarizacion")
+    private String departamentoBancarizacion;
 }

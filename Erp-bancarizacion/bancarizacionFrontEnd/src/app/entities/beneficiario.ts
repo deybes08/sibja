@@ -22,7 +22,7 @@ export class Beneficiario {
 	verificado: boolean;
 	usuarioInformatico : string;
 	usuarioEstadistico : string;
-	tipoCuenta : string;
+	tipoCuenta : number;
 	id: number;
 	codigoUnico: number;	
 	usuarioUpdate: string;
