@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
+import { AsignacionRedsaludCentrosaludComponent } from './pages/views/asignacion-redsalud-centrosalud/asignacion-redsalud-centrosalud.component';
 import { CentroSaludComponent } from './pages/views/centro-salud/centro-salud.component';
 import { ChatComponent } from './pages/views/chat/chat.component';
 import { DatospruebaComponent } from './pages/views/datosPostulante/datosprueba.component';
@@ -47,6 +48,7 @@ const routes: Routes = [
   { path: 'municipio', component: MunicipioComponent, canActivate: [AuthGuard], data: { title: 'Municipio' } },
   { path: 'centro_salud', component: CentroSaludComponent, canActivate: [AuthGuard], data: { title: 'Centro Salud' } },
   { path: 'red_salud', component: RedSaludComponent, canActivate: [AuthGuard], data: { title: 'Red de Salud' } },
+  { path: 'asignacion_redsalud_centrosalud', component: AsignacionRedsaludCentrosaludComponent, canActivate: [AuthGuard], data: { title: 'Asignacion C.S. a rede de salud' } },
 ];
 
 @NgModule({

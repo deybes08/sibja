@@ -1,0 +1,88 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-1 text-left">Total {{ total }}</div>
+            <div class="col-md-11">
+                <div class="input-group">
+                    <select
+                        class="form-control small p-l-5 p-r-5"
+                        name="departamento"
+                        [(ngModel)]="departamento"
+                        (ngModelChange)="
+                        getAllCentrosSaludByDepartamentoAndActivos(departamento)
+                        "
+                        title="DEPARTAMENTO"
+                    >
+                        <option
+                        *ngFor="let departamento of departamentos"
+                        [ngValue]="departamento"
+                        >
+                        {{ departamento.descripcion }}
+                        </option>
+                    </select>
+
+                    <select
+                        class="form-control small p-l-5 p-r-5"
+                        name="redSalud"
+                        [(ngModel)]="redSalud"
+                        [disabled]="!verCmdRedSalud"
+                        (ngModelChange)="getAllMunicipiosByProvinciasActivos(redesSalud)"
+                        title="REDES DE SALUD"
+                    >
+                        <option *ngFor="let redSalud of redesSalud" [ngValue]="redSalud">
+                        {{ redSalud.nombreRedSalud }}
+                        </option>
+                    </select>
+
+                    <input
+                        type="text"
+                        class="form-control"
+                        name="buscar"
+                        [(ngModel)]="buscar"
+                        (ngModelChange)="buscar = $event.toUpperCase()"
+                        (keyup.enter)="
+                        getBuscarCentroSalud(
+                            'descripcion',
+                            buscar,
+                            'buscador',
+                            0,
+                            true
+                        )
+                        "
+                        [disabled]="!verTxtBuscar"
+                    />
+
+                    <span class="input-group-append">
+                        <button
+                        class="btn btn-info"
+                        type="button"
+                        title="BUSCAR"
+                        (click)="getBuscarCentroSalud(
+                            'descripcion',
+                            buscar,
+                            'buscador',
+                            0,
+                            true
+                        )"
+                        [disabled]="!verTxtBuscar"
+                        >
+                        <i class="fa fa-search"></i>
+                        </button>
+                    </span>
+
+                    <span class="input-group-append">
+                        <button
+                        class="btn btn-primary"
+                        type="button"
+                        title="NUEVO REGISTRO"
+                        (click)="amCentroSalud(undefined, municipio, am)"
+                        [disabled]="!verTxtBuscar"
+                        >
+                        <i class="fa fa-plus"></i>
+                        </button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</panel>
