@@ -6,7 +6,7 @@
 
           <label class="col-md-1 col-form-label text-right p-r-5 ">Abono Cuenta : </label>
           <div class="col-md-2 "> 
-            <select class="form-control" [(ngModel)]="estado" name="estado" (ngModelChange)="pagina = 0">
+            <select class="form-control" [(ngModel)]="estado" name="estado" (ngModelChange)="pagina = 0; dpersonasBJA = [] ">
               <option value="*" selected>Seleccione...</option>
               <option *ngFor="let dato of dabonoCuentas" [value]="dato.id">{{dato.desc}}</option>
             </select>
@@ -45,7 +45,9 @@
                           <th>Fecha Nacimiento</th>
                           <th>Cuenta Banco</th>
                           <th>Codigo Unico</th>                   
-                          <th>Opciones</th>
+                          <th *ngIf="estado != 'SI' && estado != 'CONSULTAR'">Opciones</th>
+                          <th *ngIf="estado == 'SI' || estado == 'CONSULTAR'">Fecha Bancarizacion</th>
+                          <th *ngIf="estado == 'SI' || estado == 'CONSULTAR'">Estado</th>
                       </tr>
                   </thead>
                   <tbody>
@@ -58,12 +60,16 @@
                           <td>{{personabja.documentoIdentidad}}</td>
                           <td>{{personabja.fechaNacimiento}}</td>     
                           <td>{{personabja.cuentaBancaria}}</td>  
-                          <td>{{personabja.codigoUnico}}</td>                                                                                             
-                          <td>
-                              <a href="javascript:void(0)" class="btn btn-sm btn-success" (click)="aBeneficiario(personabja, am)" *ngIf="personabja.abonoCuenta == 'NO'" title="Registrar Beneficiario"><i class="fa fa-check-circle"></i></a>
-                              <a href="javascript:void(0)" class="btn btn-sm btn-warning" (click)="mBeneficiario(personabja, am)" *ngIf="personabja.abonoCuenta == 'EP'" title="Editar Beneficiario"><i class="fa fa-check-circle"></i></a>
-                              <a href="javascript:void(0)" class="btn btn-sm btn-info" (click)="amDocumentos(personabja, amdocumentos)" *ngIf="personabja.abonoCuenta == 'EP'" title="Subir Documentos"><i class="fa fa-check-circle"></i></a>
-                              <a href="javascript:void(0)" class="btn btn-sm btn-warning" (click)="obsBeneficiario(personabja, obs)" *ngIf="personabja.abonoCuenta == 'OBS'" title="Observacion Beneficiario"><i class="fa fa-check-circle"></i></a>
+                          <td>{{personabja.codigoUnico}}</td>
+                          <td *ngIf="personabja.abonoCuenta == 'SI'">{{personabja.fechaBancarizacion}}</td> 
+                          <td *ngIf="personabja.abonoCuenta == 'SI'">
+                            <label class="label label-success">Bancarizado</label>
+                          </td>                                                                                              
+                          <td *ngIf="personabja.abonoCuenta != 'SI'">
+                              <a href="javascript:void(0)" class="btn btn-sm btn-success m-r-5" (click)="aBeneficiario(personabja, am)" *ngIf="personabja.abonoCuenta == 'NO'" title="Registrar Beneficiario"><i class="fa fa-check-circle"></i></a>
+                              <a href="javascript:void(0)" class="btn btn-sm btn-warning m-r-5" (click)="mBeneficiario(personabja, am)" *ngIf="personabja.abonoCuenta == 'EP'" title="Editar Beneficiario"><i class="fa fa-check-circle"></i></a>
+                              <a href="javascript:void(0)" class="btn btn-sm btn-info m-r-5" (click)="amDocumentos(personabja, amdocumentos)" *ngIf="personabja.abonoCuenta == 'EP'" title="Subir Documentos"><i class="fa fa-check-circle"></i></a>
+                              <a href="javascript:void(0)" class="btn btn-sm btn-warning m-r-5" (click)="obsBeneficiario(personabja, obs)" *ngIf="personabja.abonoCuenta == 'OBS'" title="Observacion Beneficiario"><i class="fa fa-check-circle"></i></a>
                           </td>
                       </tr>  
                   </tbody>
