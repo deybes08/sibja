@@ -32,7 +32,7 @@ public class Persona implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idpersona;
     @Column(name = "nro_documento", nullable = false, length = 100)
-    private Integer nroDocumento;
+    private String nroDocumento;
     @Column(length = 5)
     private String complemento;
     @Column(nullable = false, length = 100)
