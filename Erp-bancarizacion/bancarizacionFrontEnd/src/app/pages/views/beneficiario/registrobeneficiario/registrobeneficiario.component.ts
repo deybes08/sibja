@@ -115,7 +115,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
   getPersonasSinCuentaPaginado(buscar:string,estado:string) {
     this.dpersonasBJA = null;
     this.carga = true;
-    this.personaBJAService.getPersonasSinAbonoCuenta(this.pagina,buscar.toUpperCase(),estado,this.usuarioWara.departamento)
+    this.personaBJAService.getPersonasSinAbonoCuenta(this.pagina,buscar.toUpperCase(),estado,this.usuarioWara.departamento) 
     .subscribe((response) => {
       this.dpersonasBJA = response.content;
       this.carga = false;
