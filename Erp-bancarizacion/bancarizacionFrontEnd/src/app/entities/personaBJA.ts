@@ -14,5 +14,7 @@ export class PersonaBJA {
     fechaNacimiento: Date;    
     celular: number;    
     abonoCuenta: string;
+    fechaBancarizacion: Date;
+    departamentoBancarizacion: string;
  
 }

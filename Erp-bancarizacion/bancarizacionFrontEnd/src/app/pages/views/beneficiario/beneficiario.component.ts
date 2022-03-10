@@ -66,13 +66,14 @@ export class BeneficiarioComponent implements OnInit {
 
   ngOnInit() {
     this.estado = "NO";
+    this.buscar = '*'
     this.dabonoCuentas = [{id:'NO',desc:'NO'},{id:'EP',desc:'EN PROCESO'},{id:'SI',desc:'SI'},{id:'OBS',desc:'OBS'}];
   }  
 
   getPersonasSinCuentaPaginado(buscar:string,estado:string) {
     this.dpersonasBJA = null;
     this.carga = true;
-    this.personaBJAService.getPersonasSinAbonoCuenta(this.pagina,buscar,estado)
+    this.personaBJAService.getPersonasSinAbonoCuentaEstado(this.pagina,buscar.toUpperCase(),estado)
     .subscribe((response) => {
       this.dpersonasBJA = response.content;
       this.carga = false;

@@ -73,6 +73,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
   ngOnInit() {
     this.estado = false;
     this.departamento = '*';
+    this.buscar = '*'
     this.dabonoCuentas = [{id:false,desc:'PENDIENTE'},{id:true,desc:'VERIFICADO'}];
     this.ddepartamentos = [{id:'*',desc:'TODOS'},{id:'CHUQUISACA',desc:'CHUQUISACA'},{id:'LA PAZ',desc:'LA PAZ'},{id:'COCHABAMBA',desc:'COCHABAMBA'},
     {id:'ORURO',desc:'ORURO'},{id:'POTOSI',desc:'POTOSI'},{id:'TARIJA',desc:'TARIJA'},{id:'SANTA CRUZ',desc:'SANTA CRUZ'},{id:'BENI',desc:'BENI'},{id:'PANDO',desc:'PANDO'}];
@@ -103,7 +104,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
   }
 
   getBeneficiarioPaginado(buscar:string,estado:boolean,departamento:string) {
-    this.beneficiarioService.getBeneficiarioPaginado(this.pagina,buscar,estado,departamento)
+    this.beneficiarioService.getBeneficiarioPaginado(this.pagina,buscar.toUpperCase(),estado,departamento)
     .subscribe((response) => {
       this.dbeneficiarios = response.content;
 
