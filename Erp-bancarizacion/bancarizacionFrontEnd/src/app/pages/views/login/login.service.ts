@@ -125,7 +125,7 @@ export class LoginService {
 
   guardarcliente():void{
     //sessionStorage.setItem('cliente', 'ssoadmin');    
-    document.cookie = 'cliente' + "=" + this.sigla; 
+    document.cookie = 'cliente' + "=" + this.sigla+';path=/'; 
   }
 
   guardarUsuarioWara(tokenwara:string):void{
@@ -133,6 +133,6 @@ export class LoginService {
     let usuario = {usuario:payload.UserName,clave:payload.Password,departamento:payload.Departamento};
 
 
-    document.cookie = 'usuarioWara' + "=" + JSON.stringify(usuario);
+    document.cookie = 'usuarioWara' + "=" + JSON.stringify(usuario)+';path=/'; 
   }
 }
