@@ -92,14 +92,14 @@ export class LoginService {
     this._usuario.persona.idpersona = payload.idp;
     this._usuario.persona.foto = payload.foto;
 
-    document.cookie = 'usuario' + "=" + JSON.stringify(this._usuario);
+    document.cookie = 'usuario' + "=" + JSON.stringify(this._usuario)+';path=/';
     //sessionStorage.setItem('usuario',JSON.stringify(this._usuario));
   }
 
   guardarToken(accessToken:string):void{
     this._token = accessToken;
     //sessionStorage.setItem('token', accessToken);
-    document.cookie = 'token' + "=" + accessToken;
+    document.cookie = 'token' + "=" + accessToken+';path=/';
   }
 
   obtenerDatosToken(accessToken:string):any{

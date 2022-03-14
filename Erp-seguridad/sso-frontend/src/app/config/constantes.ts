@@ -1,9 +1,14 @@
 
-export var serverHost = 'localhost'
+/*export var serverHost = 'localhost'
 export var host = `http://${serverHost}:8780/sso-seguridad`;
-export var recurso = '../../../../assets/';
-//export const host = 'http://159.89.54.124:8780/sco';
-//export const recurso = 'assets/';
+export var recurso = '../../../../assets/'; */
+
+/*************  Para Produccion  ***************************/
+export var serverHost = 'desarrollo.bja.gob.bo'
+export var host = "http://desarrollo.bja.gob.bo:8780/sso-seguridad";
+//export var host =  `http://${serverHost}/sso-seguridad`;
+export const recurso = 'assets/';
+/***********************************************************/
 
 export const eliminar = ({
     title: 'Estás seguro?',

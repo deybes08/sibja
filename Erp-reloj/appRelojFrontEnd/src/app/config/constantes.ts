@@ -1,16 +1,26 @@
-export var serverHost = 'localhost'
+/*export var serverHost = 'localhost'
 export var hostServer =  `http://${serverHost}:4200`;
 export var host_login =  `http://${serverHost}:4200`;
 export var host_seguridad = `http://${serverHost}:8780`;
 export var host_registrarSistema = `http://${serverHost}:8781/registrarSistema`;
 export var host_rrhh = `http://${serverHost}:8788/appRRHH`;
-//export var host_appeo = `http://${serverHost}:8782/appeo`;
 export var host_appReloj = `http://${serverHost}:8785/appReloj`;
-
 export var recurso = '../../../../assets/';
+*/
+
 export var siglaSistema = "appReloj";
-//export const host = 'http://159.89.54.124:8780/sco';
-//export const recurso = 'assets/';
+
+/*************  Para Produccion  ***************************/
+export var serverHost = 'desarrollo.bja.gob.bo'
+export var localServerHost = 'desarrollo.bja.gob.bo'
+export var hostServer =  `http://${serverHost}/sso-seguridad`;
+export var host_login =  `http://${serverHost}/sso-seguridad`;
+export var host_seguridad = `http://${localServerHost}:8780/sso-seguridad`;
+export const host_registrarSistema = `http://${localServerHost}:8781/registrarSistema`;
+export var host_rrhh = `http://${localServerHost}:8788/appRRHH`;
+export var host_appReloj = `http://${localServerHost}:8785/appReloj`;
+export const recurso = 'assets/';
+/***********************************************************/
 
 export const eliminar = ({
     title: 'Estás seguro?',

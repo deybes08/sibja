@@ -93,6 +93,6 @@ export class LoginService {
 
   guardarcliente():void{
     //sessionStorage.setItem('cliente', 'ssoadmin');    
-    document.cookie = 'cliente' + "=" + this.sigla; 
+    document.cookie = 'cliente' + "=" + this.sigla+';path=/'; 
   }
 }
