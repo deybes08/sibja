@@ -98,4 +98,31 @@ export class CentroSaludService {
       })
     );
   }
+
+  getCentrosSaludAsignadosRedSalud(page: number, parametrosBusqueda: object): Observable<any> {
+
+    /***************extraer variables del objeto******************/
+    let descripcion = parametrosBusqueda["descripcion"];
+    let idRedSalud = parametrosBusqueda["idRedSalud"];
+    /*************************************************************/
+
+    if( descripcion == undefined ){
+      descripcion = '*';
+    }
+    
+    return this.http.get(`${this.host}/asignadosByRed/page/${page}/${descripcion}/${idRedSalud}`).pipe(
+      tap((response: any) => {
+        (response.content as CentroSalud[]).forEach(centroSalud => {});
+      }),
+      map((response: any) => {
+        (response.content as CentroSalud[]).map(centroSalud => {
+          return centroSalud;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as CentroSalud[]).forEach(centroSalud => {});
+      })
+    );
+  }
 }
