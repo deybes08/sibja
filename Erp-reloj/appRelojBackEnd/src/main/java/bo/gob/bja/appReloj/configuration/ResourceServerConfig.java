@@ -58,7 +58,7 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
         RemoteTokenServices tokenServices = new RemoteTokenServices();
         tokenServices.setClientId("ssoadmin");
         tokenServices.setClientSecret("insanedevil");
-        tokenServices.setCheckTokenEndpointUrl("http://localhost:8780/sso-seguridad/oauth/check_token");
+        tokenServices.setCheckTokenEndpointUrl("https://desarrollo.bja.gob.bo:8780/sso-seguridad/oauth/check_token");
         return tokenServices;        
     }
 

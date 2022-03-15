@@ -11,5 +11,4 @@ public class registrarSistemaApplication{
 	public static void main(String[] args) {
 		SpringApplication.run(registrarSistemaApplication.class, args);
 	}
-
 }

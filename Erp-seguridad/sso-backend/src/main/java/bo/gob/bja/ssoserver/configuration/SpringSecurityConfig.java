@@ -36,10 +36,12 @@ public class SpringSecurityConfig extends WebSecurityConfigurerAdapter{
 
     @Override
     public void configure(HttpSecurity http) throws Exception{
-       http.authorizeRequests()
-       .anyRequest().authenticated()
-       .and()
+       http
+       .requiresChannel(channel -> channel.anyRequest().requiresSecure())
+       .authorizeRequests(authorize -> authorize.anyRequest().authenticated())
        .csrf().disable()
        .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
    } 
+    
+
 }
