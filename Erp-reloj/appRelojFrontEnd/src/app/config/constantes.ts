@@ -1,24 +1,24 @@
 /*export var serverHost = 'localhost'
-export var hostServer =  `http://${serverHost}:4200`;
-export var host_login =  `http://${serverHost}:4200`;
-export var host_seguridad = `http://${serverHost}:8780`;
-export var host_registrarSistema = `http://${serverHost}:8781/registrarSistema`;
-export var host_rrhh = `http://${serverHost}:8788/appRRHH`;
-export var host_appReloj = `http://${serverHost}:8785/appReloj`;
+export var hostServer =  `https://${serverHost}:4200`;
+export var host_login =  `https://${serverHost}:4200`;
+export var host_seguridad = `https://${serverHost}:8780`;
+export var host_registrarSistema = `https://${serverHost}:8781/registrarSistema`;
+export var host_rrhh = `https://${serverHost}:8788/appRRHH`;
+export var host_appReloj = `https://${serverHost}:8785/appReloj`;
 export var recurso = '../../../../assets/';
 */
 
 export var siglaSistema = "appReloj";
 
 /*************  Para Produccion  ***************************/
-export var serverHost = 'desarrollo.bja.gob.bo'
-export var localServerHost = 'desarrollo.bja.gob.bo'
-export var hostServer =  `http://${serverHost}/sso-seguridad`;
-export var host_login =  `http://${serverHost}/sso-seguridad`;
-export var host_seguridad = `http://${localServerHost}:8780/sso-seguridad`;
-export const host_registrarSistema = `http://${localServerHost}:8781/registrarSistema`;
-export var host_rrhh = `http://${localServerHost}:8788/appRRHH`;
-export var host_appReloj = `http://${localServerHost}:8785/appReloj`;
+export var serverHost = 'sibja.bja.gob.bo'
+export var localServerHost = 'sibja.bja.gob.bo'
+export var hostServer =  `https://${serverHost}/sso-seguridad`;
+export var host_login =  `https://${serverHost}/sso-seguridad`;
+export var host_seguridad = `https://${localServerHost}:8780/sso-seguridad`;
+export const host_registrarSistema = `https://${localServerHost}:8781/registrarSistema`;
+export var host_rrhh = `https://${localServerHost}:8788/appRRHH`;
+export var host_appReloj = `https://${localServerHost}:8785/appReloj`;
 export const recurso = 'assets/';
 /***********************************************************/
 

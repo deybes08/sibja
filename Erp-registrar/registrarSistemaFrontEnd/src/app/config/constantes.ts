@@ -1,18 +1,18 @@
 //export var serverHost = 'localhost'
-//export var hostServer =  `http://${serverHost}:4200`;
-//export var host_login =  `http://${serverHost}:4200`;
-//export var host = `http://${serverHost}:8781/registrarSistema`;
-//export var host_rrhh = `http://${serverHost}:8788/appRRHH`;
+//export var hostServer =  `https://${serverHost}:4200`;
+//export var host_login =  `https://${serverHost}:4200`;
+//export var host = `https://${serverHost}:8781/registrarSistema`;
+//export var host_rrhh = `https://${serverHost}:8788/appRRHH`;
 //export var recurso = '../../../../assets/';
 export var siglaSistema = "registrarSistema";
 
 /*************  Para Produccion  ***************************/
-export var serverHost = 'desarrollo.bja.gob.bo'
-export var localServerHost = 'desarrollo.bja.gob.bo'
-export var hostServer =  `http://${serverHost}/sso-seguridad`;
-export var host_login =  `http://${serverHost}/sso-seguridad`;
-export var host = `http://${localServerHost}:8781/registrarSistema`;
-export var host_rrhh = `http://${localServerHost}:8788/appRRHH`;
+export var serverHost = 'sibja.bja.gob.bo'
+export var localServerHost = 'sibja.bja.gob.bo'
+export var hostServer =  `https://${serverHost}/sso-seguridad`;
+export var host_login =  `https://${serverHost}/sso-seguridad`;
+export var host = `https://${localServerHost}:8781/registrarSistema`;
+export var host_rrhh = `https://${localServerHost}:8788/appRRHH`;
 //export const host = 'http://159.89.54.124:8780/sco';
 export const recurso = 'assets/';
 /***********************************************************/

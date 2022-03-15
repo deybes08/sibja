@@ -1,12 +1,12 @@
 
 /*export var serverHost = 'localhost'
-export var host = `http://${serverHost}:8780/sso-seguridad`;
+export var host = `https://${serverHost}:8780/sso-seguridad`;
 export var recurso = '../../../../assets/'; */
 
 /*************  Para Produccion  ***************************/
-export var serverHost = 'desarrollo.bja.gob.bo'
-export var host = "http://desarrollo.bja.gob.bo:8780/sso-seguridad";
-//export var host =  `http://${serverHost}/sso-seguridad`;
+export var serverHost = 'sibja.bja.gob.bo'
+export var host = "https://sibja.bja.gob.bo:8780/sso-seguridad";
+//export var host =  `https://${serverHost}/sso-seguridad`;
 export const recurso = 'assets/';
 /***********************************************************/
 

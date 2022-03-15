@@ -1,10 +1,10 @@
 export var serverHost = 'localhost';
-export var hostServer =  `http://${serverHost}:4200`;
-export var host_login =  `http://${serverHost}:4200/sso-seguridad`;
-export var host_local = `http://${serverHost}:8790/appCorrespondencia`;
-export var host = `http://${serverHost}:8781/registrarSistema`;
-export var host_rrhh = `http://${serverHost}:8788/appRRHH`;
-export var host_eo = `http://${serverHost}:8782/appeo`;
+export var hostServer =  `https://${serverHost}:4200`;
+export var host_login =  `https://${serverHost}:4200/sso-seguridad`;
+export var host_local = `https://${serverHost}:8790/appCorrespondencia`;
+export var host = `https://${serverHost}:8781/registrarSistema`;
+export var host_rrhh = `https://${serverHost}:8788/appRRHH`;
+export var host_eo = `https://${serverHost}:8782/appeo`;
 export var recurso = 'assets/';
 export var siglaSistema = "appCorrespondencia";
 //export const host = 'http://159.89.54.124:8780/sco';
