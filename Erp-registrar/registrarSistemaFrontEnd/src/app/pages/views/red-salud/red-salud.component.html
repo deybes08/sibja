@@ -13,6 +13,7 @@
                         getBuscarRedSalud('idDepartamento', departamento.idDepartamento, 'buscador', 0, true)"
                         title="DEPARTAMENTO"
                     >
+                        <option value="undefined" disabled selected>Departamentos</option>
                         <option
                         *ngFor="let departamento of departamentos"
                         [ngValue]="departamento"
@@ -26,6 +27,7 @@
                     class="form-control" 
                     name="buscar"  
                     [(ngModel)]="buscar" 
+                    placeholder="Buscar"
                     (ngModelChange)="buscar = $event.toUpperCase()"
                     (keyup.enter)="getBuscarRedSalud('descripcion', buscar, 'buscador', 0, true)"
                     [disabled]="!departamento"

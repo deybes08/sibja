@@ -13,6 +13,7 @@
             "
             title="DEPARTAMENTO"
           >
+            <option value="undefined" disabled selected>Departamentos</option>
             <option
               *ngFor="let departamento of departamentos"
               [ngValue]="departamento"
@@ -37,6 +38,7 @@
             "
             title="REDES DE SALUD"
           >
+            <option value="undefined" disabled selected>Redes de Salud</option>
             <option *ngFor="let redSalud of redesSalud" [ngValue]="redSalud">
               {{ redSalud.nombreRedSalud }}
             </option>
@@ -48,6 +50,7 @@
             name="buscar"
             [(ngModel)]="buscar"
             (ngModelChange)="buscar = $event.toUpperCase()"
+            placeholder="Buscar"
             (keyup.enter)="
               getBuscarCentroSalud('descripcion', buscar, 'buscador', 0, true)
             "
@@ -157,6 +160,7 @@
                 [(ngModel)]="provincia"
                 (ngModelChange)="getAllMunicipiosByProvinciaActivos(provincia)"
                 >
+                <option value="undefined" disabled selected>Seleccione . . .</option>
                 <option *ngFor="let provincia of provincias" [ngValue]="provincia">
                     {{ provincia.descripcion }}
                 </option>
@@ -172,6 +176,7 @@
                 getAllCentroSalusAsignadosPorRedSalud();
                 getAllCentroSaludDisponible(municipio);"
             >
+                <option value="undefined" disabled selected>Seleccione . . .</option>
                 <option *ngFor="let municipio of municipios" [ngValue]="municipio">
                 {{ municipio.descripcion }}
                 </option>
