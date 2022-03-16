@@ -374,7 +374,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
         this.progreso = Math.round((event.loaded / event.total) * 100);
       } else if (event.type === HttpEventType.Response) {
         let response: any = event.body;
-        this.getPersonasSinCuentaPaginado(this.buscar,this.estado);
+        //this.getPersonasSinCuentaPaginado(this.buscar,this.estado);
         this.ngModal.dismissAll();
         swal.fire(
           "Actualizacion de Documentos Beneficiario Exitoso",
@@ -383,6 +383,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
         );
         this.extractobancario = null;
         this.cartadesolicitud = null;
+        this.dpersonasBJA = [];
         
       };
     });

@@ -176,7 +176,7 @@
                     [ngClass]="{'is-invalid': tipoCuenta.invalid && tipoCuenta.touched || tipoCuenta.invalid && beneficiarioForm.submitted,
                     'is-valid': tipoCuenta.valid && tipoCuenta.touched || tipoCuenta.valid && beneficiarioForm.submitted}">
                     <option value="*" selected>Seleccione...</option>
-                    <option *ngFor="let dato of dtipoCuentas" [value]="dato.desc">{{dato.desc}}</option>
+                    <option *ngFor="let dato of dtipoCuentas" [value]="dato.id">{{dato.desc}}</option>
                   </select>
                 </div>
           
