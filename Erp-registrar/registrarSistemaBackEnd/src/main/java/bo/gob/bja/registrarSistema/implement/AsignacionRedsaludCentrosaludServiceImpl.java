@@ -8,6 +8,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.registrarSistema.dao.IAsignacionRedsaludCentrosaludDao;
 import bo.gob.bja.registrarSistema.entities.AsignacionRedsaludCentrosalud;
+import bo.gob.bja.registrarSistema.entities.CentroSalud;
+import bo.gob.bja.registrarSistema.entities.RedSalud;
 import bo.gob.bja.registrarSistema.services.IAsignacionRedsaludCentrosaludService;
 
 @Service
@@ -32,5 +34,16 @@ public class AsignacionRedsaludCentrosaludServiceImpl implements IAsignacionReds
     @Transactional
     public AsignacionRedsaludCentrosalud save(AsignacionRedsaludCentrosalud asignacionRedsaludCentrosalud) {
         return asignacionRedsaludCentroSaludDao.save(asignacionRedsaludCentrosalud);
+    }
+
+    @Override
+    public List<AsignacionRedsaludCentrosalud> findByRedSaludAndEstadoTrue(RedSalud redSalud) {
+        return asignacionRedsaludCentroSaludDao.findByRedSaludAndEstadoTrue(redSalud);
+    }
+
+    @Override
+    public AsignacionRedsaludCentrosalud findByCentroSaludAndRedSaludAndEstadoFalse(CentroSalud centroSalud,
+            RedSalud redSalud) {
+        return asignacionRedsaludCentroSaludDao.findByCentroSaludAndRedSaludAndEstadoFalse(centroSalud, redSalud);
     }
 }

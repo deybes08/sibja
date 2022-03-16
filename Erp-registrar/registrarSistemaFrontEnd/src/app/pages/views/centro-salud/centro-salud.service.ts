@@ -5,6 +5,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { host } from '../../../config/constantes';
 import { CentroSalud } from '../../../entities/centro-salud';
 import swal from 'sweetalert2';
+import { Municipio } from '../../../entities/municipio';
 
 @Injectable({
   providedIn: 'root'
@@ -124,5 +125,9 @@ export class CentroSaludService {
         (response.content as CentroSalud[]).forEach(centroSalud => {});
       })
     );
+  }
+
+  getAllCentroSaludDisponiblesPorMunicipio(municipio: Municipio): Observable<CentroSalud[]> {
+    return this.http.get<CentroSalud[]>(`${this.host}/centrosSaludDisponible/${municipio.idMunicipio}`);
   }
 }

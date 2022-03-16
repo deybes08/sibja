@@ -2,6 +2,7 @@ import { Component, OnInit } from "@angular/core";
 import { NgbModal, NgbModalOptions } from "@ng-bootstrap/ng-bootstrap";
 import { tap } from "rxjs/operators";
 import { PaginadorService } from "../../../components/paginador/paginador.service";
+import { AsignacionRedSaludCentroSalud } from "../../../entities/AsignacionRedSaludCentroSalud";
 import { CentroSalud } from "../../../entities/centro-salud";
 import { Departamento } from "../../../entities/deparatmento";
 import { Municipio } from "../../../entities/municipio";
@@ -12,6 +13,8 @@ import { DepartamentoService } from "../departamento/departamento.service";
 import { MunicipioService } from "../municipio/municipio.service";
 import { ProvinciaService } from "../provincia/provincia.service";
 import { RedSaludService } from "../red-salud/red-salud.service";
+import { AsignacionRedsaludCentrosaludService } from "./asignacion-redsalud-centrosalud.service";
+import swal from 'sweetalert2';
 
 @Component({
   selector: "app-asignacion-redsalud-centrosalud",
@@ -25,6 +28,7 @@ export class AsignacionRedsaludCentrosaludComponent implements OnInit {
   verTxtBuscar: boolean;
   total: number;
   titulo: string;
+  estadoBoton: boolean;
 
   departamentos: Departamento[];
   departamento: Departamento;
@@ -35,6 +39,9 @@ export class AsignacionRedsaludCentrosaludComponent implements OnInit {
   redesSalud: RedSalud[];
   redSalud: RedSalud;
   centrosSalud: CentroSalud[];
+  centrosSaludDisponible: CentroSalud[];
+  asignacionesRedSaludCentroSalud: AsignacionRedSaludCentroSalud[];
+  asignacionRedsaludCentrosalud: AsignacionRedSaludCentroSalud;
 
   modalOptionsAsignacion:NgbModalOptions;
 
@@ -52,7 +59,8 @@ export class AsignacionRedsaludCentrosaludComponent implements OnInit {
     private redSaludService: RedSaludService,
     private centroSaludService: CentroSaludService,
     private provinciaService: ProvinciaService,
-    private municipioService: MunicipioService
+    private municipioService: MunicipioService,
+    private asignacionRedsaludCentrosaludService: AsignacionRedsaludCentrosaludService
   ) {
     this.modalOptionsAsignacion = {
       size: "lg",
@@ -63,6 +71,7 @@ export class AsignacionRedsaludCentrosaludComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.estadoBoton = true;
     this.verTxtBuscar = false;
     this.verCmdRedSalud = false;
     this.getAllDepartamentosActivos();
@@ -77,6 +86,12 @@ export class AsignacionRedsaludCentrosaludComponent implements OnInit {
   }
 
   getAllCentrosSaludByDepartamentoAndActivos(departamento) {
+    this.redesSalud = [];
+    this.municipios = [];
+    this.provincias = [];
+    this.asignacionesRedSaludCentroSalud = [];
+    this.centrosSaludDisponible = [];
+
     this.redSaludService
       .getAllRedesSaludActivosByDepartamento(departamento)
       .subscribe((response) => {
@@ -96,6 +111,12 @@ export class AsignacionRedsaludCentrosaludComponent implements OnInit {
   getBuscarCentroSalud(clave, valor, disparador, pagina, ejecutarBusqueda) {
 
     this.verTxtBuscar = true;
+    this.asignacionesRedSaludCentroSalud = [];
+    this.centrosSaludDisponible = [];
+    this.municipios = [];
+
+    if( this.provincia != undefined)
+      this.getAllMunicipiosByProvinciaActivos(this.provincia);
 
     /*******************************************/
     if(disparador == "paginador"){
@@ -133,11 +154,8 @@ export class AsignacionRedsaludCentrosaludComponent implements OnInit {
   }
 
   openModalAsignacion(modal) {
-
-    this.municipios = [];
-
     this.ngModal.open(modal, this.modalOptionsAsignacion);
-    this.titulo = `Administración de Centros de Salud de la Red de Salud: ${this.redSalud.nombreRedSalud}`;
+    this.titulo = `(Departamento de: ${this.departamento.descripcion}) - (Red de Salud: ${this.redSalud.nombreRedSalud})`;
 
     this.getAllProvinciasByDepartamentoActivos(this.departamento);
   }
@@ -150,10 +168,107 @@ export class AsignacionRedsaludCentrosaludComponent implements OnInit {
   }
 
   getAllMunicipiosByProvinciaActivos(provincia) {
+    this.municipios = [];
+    this.centrosSaludDisponible = [];
+
     this.municipioService.getAllMunicipiosActivos(provincia)
     .subscribe((response) => {
       this.municipios = response;
     });
+  }
+
+  getAllCentroSalusAsignadosPorRedSalud() {
+    this.asignacionRedsaludCentrosaludService.getAllCentroSaludAsignadosPorRedSalud(this.redSalud)
+    .subscribe((response) => {
+      this.asignacionesRedSaludCentroSalud = response;
+    });
+  }
+
+  getAllCentroSaludDisponible(municipio) {
+    this.centroSaludService.getAllCentroSaludDisponiblesPorMunicipio(municipio)
+    .subscribe((response) => {
+      this.centrosSaludDisponible = response;
+    });
+  }
+
+  asignarCentroSaludRedSalud(centroSalud) {
+
+    this.asignacionRedsaludCentrosaludService.getAsignacionSiExiste(centroSalud, this.redSalud)
+    .subscribe((response) => {
+
+      if( response !== null) {
+        this.asignacionRedsaludCentrosalud = response;
+        this.asignacionRedsaludCentrosalud.estado = true;
+
+        this.updated();
+      } else {
+        this.asignacionRedsaludCentrosalud = new AsignacionRedSaludCentroSalud();
+        this.asignacionRedsaludCentrosalud.estado = true;
+        this.asignacionRedsaludCentrosalud.centroSalud = centroSalud;
+        this.asignacionRedsaludCentrosalud.redSalud = this.redSalud;
+
+        this.create();
+      }
+    });
+  }
+
+  darBajaAsignacion(asignacion) {
+    this.asignacionRedsaludCentrosalud = asignacion;
+    this.asignacionRedsaludCentrosalud.estado = false;
+
+    this.updated();
+  }
+
+  create(): void {
+    if ( this.estadoBoton == true){
+      this.estadoBoton = false;
+      this.asignacionRedsaludCentrosaludService.createAsignacionCentroSaludRedSalud(this.asignacionRedsaludCentrosalud)
+      .subscribe((response) => {
+        this.getAllCentroSalusAsignadosPorRedSalud();
+        this.getAllCentroSaludDisponible(this.municipio);
+        this.getBuscarCentroSalud('idRedSalud', this.redSalud.idRedSalud, 'buscador', 0,  true);
+        
+        swal.fire({
+          title: 'Nuevo Registro',
+          html:
+          `<b>${response.asignacionRedsaludCentrosalud.centroSalud.nombreCentroSalud}</b> : ${response.mensaje}`,
+          icon: 'success',
+          confirmButtonColor: '#3085d6',
+          confirmButtonText: 'Si'
+        })
+        .then((result) => {
+          if (result.value) {
+            this.estadoBoton = true;
+          }
+        });
+      });
+    } 
+  }
+
+  updated(): void {
+    if ( this.estadoBoton == true){
+      this.estadoBoton = false;
+      this.asignacionRedsaludCentrosaludService.updateAsignacionCentroSaludRedSalud(this.asignacionRedsaludCentrosalud)
+      .subscribe((response) => {
+        this.getAllCentroSalusAsignadosPorRedSalud();
+        this.getAllCentroSaludDisponible(this.municipio);
+        this.getBuscarCentroSalud('idRedSalud', this.redSalud.idRedSalud, 'buscador', 0,  true);
+        
+        swal.fire({
+          title: 'Nuevo Registro',
+          html:
+          `<b>${response.asignacionRedsaludCentrosalud.centroSalud.nombreCentroSalud}</b> : ${response.mensaje}`,
+          icon: 'success',
+          confirmButtonColor: '#3085d6',
+          confirmButtonText: 'Si'
+        })
+        .then((result) => {
+          if (result.value) {
+            this.estadoBoton = true;
+          }
+        });
+      });
+    } 
   }
 
   close() {

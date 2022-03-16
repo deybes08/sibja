@@ -33,7 +33,7 @@
                 'buscador',
                 0,
                 true
-              )
+              );
             "
             title="REDES DE SALUD"
           >
@@ -168,6 +168,9 @@
             <select
                 class="form-control small p-l-5 p-r-5"
                 [(ngModel)]="municipio"
+                (ngModelChange)="
+                getAllCentroSalusAsignadosPorRedSalud();
+                getAllCentroSaludDisponible(municipio);"
             >
                 <option *ngFor="let municipio of municipios" [ngValue]="municipio">
                 {{ municipio.descripcion }}
@@ -177,7 +180,7 @@
     </div>
 
     <div class="form-group row">
-      <div class="col-md-6 table-responsive p-5">
+      <div class="col-md-6 table-responsive p-5 border border-secondary">
         <table class="table table-bordered table-hover table-condensed">
           <thead>
             <tr class="success">
@@ -187,18 +190,18 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let rol of drolNoAsignado">
+            <tr *ngFor="let disponible of centrosSaludDisponible">
               <td class="text-center p-5">
                 <p class="m-0">
-                  <b>{{ rol.rol }}</b>
+                  <b>{{ disponible.nombreCentroSalud }}</b>
                 </p>
               </td>
               <td class="text-center p-5">
                 <a
                   class="btn btn-success btn-icon btn-circle btn-sm"
-                  (click)="asignarPermisoRol(rol)"
+                  (click)="asignarCentroSaludRedSalud(disponible)"
                 >
-                  <i class="fa fa-check"></i>
+                  <i class="fa fa-arrow-right"></i>
                 </a>
               </td>
             </tr>
@@ -206,7 +209,7 @@
         </table>
       </div>
 
-      <div class="col-md-6 table-responsive p-5">
+      <div class="col-md-6 table-responsive p-5 border border-secondary">
         <table class="table table-bordered table-hover table-condensed">
           <thead>
             <tr class="info">
@@ -216,18 +219,16 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let rol of drolAsignado">
-              <td class="text-center p-5 form-group-lg">
-                <p class="m-0">
-                  <b>{{ rol.rol }}</b>
-                </p>
+            <tr *ngFor="let asignado of asignacionesRedSaludCentroSalud">
+              <td class="text-center form-group-lg">
+                <h6>{{ asignado.centroSalud.nombreCentroSalud }}</h6>
               </td>
               <td class="text-center p-5">
                 <a
                   class="btn btn-danger btn-icon btn-circle btn-sm"
-                  (click)="eliminarPermisoRol(rol)"
+                  (click)="darBajaAsignacion(asignado)"
                 >
-                  <i class="fa fa-trash"></i>
+                  <i class="fa fa-arrow-left"></i>
                 </a>
               </td>
             </tr>
