@@ -2,11 +2,12 @@ package bo.gob.pbja.bancarizacion.configuration;
 
 import java.util.Arrays;
 
-import org.springframework.beans.factory.annotation.Value;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.web.servlet.FilterRegistrationBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.Ordered;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.oauth2.config.annotation.web.configuration.ResourceServerConfigurerAdapter;
@@ -20,8 +21,8 @@ import org.springframework.web.filter.CorsFilter;
 @Configuration
 public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
 
-    @Value("${spring.profiles.active}")
-    private String profile;
+	@Autowired
+	private Environment environment;
 	
     @Override
     public void configure(HttpSecurity http) throws Exception{
@@ -58,17 +59,21 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
         tokenServices.setClientId("ssoadmin");
         tokenServices.setClientSecret("insanedevil");
         
-        switch (profile) {
+        String[] profiles = environment.getActiveProfiles();
+        String endpoint="";
+        
+        switch (profiles[0]) {
 			case "dev":
-				tokenServices.setCheckTokenEndpointUrl("http://localhost:8780/sso-seguridad/oauth/check_token");
+		        endpoint="http://localhost:8780/app-seguridad/oauth/check_token";
 			break;
 			case "pre":
-				tokenServices.setCheckTokenEndpointUrl("http://desarrollo.bja.gob.bo:8780/sso-seguridad/oauth/check_token");
+		        endpoint="http://desarrollo.bja.gob.bo:8780/app-seguridad/oauth/check_token";
 			break;
 			case "prod":
-				tokenServices.setCheckTokenEndpointUrl("https://sibja.bja.gob.bo:8780/sso-seguridad/oauth/check_token");
+		        endpoint="https://sibja.bja.gob.bo:8780/app-seguridad/oauth/check_token";
 			break;
-		}        
+		}    
+        tokenServices.setCheckTokenEndpointUrl(endpoint);      
         return tokenServices;        
     }
 
