@@ -3,6 +3,7 @@ package bo.gob.bja.rrhhbackend.entities;
 import java.io.Serializable;
 
 import javax.persistence.Column;
+import javax.persistence.DiscriminatorColumn;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
@@ -22,6 +23,7 @@ import lombok.Data;
 @Entity
 @Table(name = "persona", schema = "nucleo")
 @Inheritance(strategy = InheritanceType.JOINED)
+@DiscriminatorColumn(name="type_class")
 public class Persona implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -43,6 +45,8 @@ public class Persona implements Serializable {
     private String correoElectronico;
     @Column (length = 200)
     private String foto;
+    @Column(length = 25)
+    private String type_class;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

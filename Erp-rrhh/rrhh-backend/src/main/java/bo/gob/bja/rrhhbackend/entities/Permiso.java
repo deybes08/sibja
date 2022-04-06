@@ -7,9 +7,6 @@ import javax.persistence.Entity;
 import javax.persistence.Table;
 
 import lombok.Data;
-import javax.persistence.CascadeType;
-
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @Entity
 @Table(name ="permiso", schema = "rrhh")
