@@ -11,6 +11,7 @@ import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinTable;
 import javax.persistence.OneToMany;
 import javax.persistence.PrePersist;
 import javax.persistence.Table;
@@ -72,6 +73,7 @@ public class Beneficiario implements Serializable{
 	
 	@JsonIgnoreProperties(value = {"hibernateLazyInitializer", "handler"}, allowSetters = true)
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	@JoinTable(schema = "bancarizacion" )
     private List<Seguimiento> seguimientos;
 	
     @PrePersist

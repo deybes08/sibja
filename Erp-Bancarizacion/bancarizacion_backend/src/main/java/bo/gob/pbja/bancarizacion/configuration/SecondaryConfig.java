@@ -1,5 +1,6 @@
 package bo.gob.pbja.bancarizacion.configuration;
 
+import org.hibernate.cfg.AvailableSettings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.orm.jpa.EntityManagerFactoryBuilder;
@@ -33,7 +34,8 @@ public class SecondaryConfig {
 
 	    @Bean(name = "entityManagerFactorySecondary")
 	    public LocalContainerEntityManagerFactoryBean entityManagerFactorySecondary(EntityManagerFactoryBuilder builder){
-	        return builder
+	    	vendorProperties.put(AvailableSettings.HBM2DDL_AUTO, "none");
+	    	return builder
 	                .dataSource(secondaryDataSource)
 	                .properties(vendorProperties)
 	                .packages("bo.gob.pbja.bancarizacion.entitiesSecondary")

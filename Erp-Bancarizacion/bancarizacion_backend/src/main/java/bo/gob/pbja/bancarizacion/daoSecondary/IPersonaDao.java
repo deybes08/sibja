@@ -122,9 +122,12 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "'' as PrimerNombre, '' as SegundoNombre,'' as TercerNombre, '' as PrimerApellido, '' as SegundoApellido, '' as TercerApellido, null as FechaNacimiento, \n"
     		+ "0 as Celular, '' as AbonoCuenta,'1970-01-01' as FechaBancarizacion, '' as DepartamentoBancarizacion \n"
     		+ "from  BJAEnlaceSintesis.dbo.ActivacionBeneficios ab \n"
-    		+ " inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on  at.CodigoUnico=ab.CodigoUnico\n"
-    		+ " inner join BJACENTRAL.dbo.BrigadaCatalogoObservacion bco on bco.Codigo = at.observacion \n"
-    		+ "where  at.DocumentoIdentidad=:carnet and at.activar='no' and at.CodigoUnico = :codigoUnico ", nativeQuery = true)
+    		+ "inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on  at.CodigoUnico=ab.CodigoUnico\n"
+    		+ "where  at.DocumentoIdentidad=:carnet and at.activar='no' and at.CodigoUnico = :codigoUnico\n"
+    		+ "and at.IdActivacion >= (select max(at.idActivacion) \n"
+    		+ "from  BJAEnlaceSintesis.dbo.ActivacionBeneficios ab \n"
+    		+ "inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on  at.CodigoUnico=ab.CodigoUnico\n"
+    		+ "where  at.DocumentoIdentidad=:carnet and at.activar='no' and at.CodigoUnico = :codigoUnico and at.observacion!='000' ", nativeQuery = true)
      List<Persona> observacionPersona(String carnet, Long codigoUnico);
     
     @Modifying

@@ -1,5 +1,11 @@
 package bo.gob.pbja.subsidio.configuration;
 
+import java.util.Map;
+
+import javax.persistence.EntityManager;
+import javax.sql.DataSource;
+
+import org.hibernate.cfg.AvailableSettings;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.orm.jpa.EntityManagerFactoryBuilder;
@@ -11,9 +17,7 @@ import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
-import javax.persistence.EntityManager;
-import javax.sql.DataSource;
-import java.util.Map;
+import ch.qos.logback.core.joran.action.Action;
 
 @Configuration
 @EnableTransactionManagement
@@ -29,11 +33,12 @@ public class SecondaryConfig {
 
 	    @Autowired
 	    @Qualifier("vendorProperties")
-	    private Map<String, Object> vendorProperties;
+	    private Map<String, Object> vendorProperties;	    
 
 	    @Bean(name = "entityManagerFactorySecondary")
 	    public LocalContainerEntityManagerFactoryBean entityManagerFactorySecondary(EntityManagerFactoryBuilder builder){
-	        return builder
+	    	vendorProperties.put(AvailableSettings.HBM2DDL_AUTO, "none");
+	    	return builder
 	                .dataSource(secondaryDataSource)
 	                .properties(vendorProperties)
 	                .packages("bo.gob.pbja.subsidio.entitiesSecondary")
