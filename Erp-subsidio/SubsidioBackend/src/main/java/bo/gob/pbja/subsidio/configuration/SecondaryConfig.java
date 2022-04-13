@@ -17,8 +17,6 @@ import org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean;
 import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.annotation.EnableTransactionManagement;
 
-import ch.qos.logback.core.joran.action.Action;
-
 @Configuration
 @EnableTransactionManagement
 @EnableJpaRepositories(
