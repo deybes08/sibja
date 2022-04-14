@@ -15,6 +15,7 @@ import lombok.Data;
 @DiscriminatorColumn(name="type_class")
 public class Beneficiario extends Persona{
 
+    @Column(name = "codigo_beneficioario")
     private String codigoBeneficiario;
     private Boolean defuncion;
     @Column(length = 25)

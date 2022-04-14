@@ -3,6 +3,7 @@ package bo.gob.pbja.subsidio.entities;
 import java.io.Serializable;
 import java.time.LocalDate;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
@@ -26,7 +27,9 @@ public class ControlSubsidio implements Serializable{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_control_subsidio")
     private Long idControlSubsidio;
+    @Column(name = "fecha_control")
     private LocalDate fechaControl;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})

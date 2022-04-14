@@ -3,6 +3,7 @@ package bo.gob.pbja.subsidio.entities;
 import java.io.Serializable;
 import java.time.LocalDate;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
@@ -25,8 +26,11 @@ public class Subsidio implements Serializable{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_subsidio")
     private Long idSubsidio;
+    @Column(name = "fecha_habilitacion")
     private LocalDate fechaHabilitacion;
+    @Column(name = "fecha_conclusion")
     private LocalDate fechaConclusion;
     private Boolean estado;
 

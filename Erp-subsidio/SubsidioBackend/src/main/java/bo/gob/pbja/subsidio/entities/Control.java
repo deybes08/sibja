@@ -3,6 +3,7 @@ package bo.gob.pbja.subsidio.entities;
 import java.io.Serializable;
 import java.time.LocalDate;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -24,10 +25,14 @@ public class Control implements Serializable{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_control")
     private Long idControl;
+    @Column(name = "fecha_registro")
     private LocalDate fechaRegistro;
+    @Column(name = "fecha_control")
     private LocalDate fechaControl;
     private float peso;
+    @Column(name = "numero_control")
     private Integer numeroControl;
 
     @PrePersist

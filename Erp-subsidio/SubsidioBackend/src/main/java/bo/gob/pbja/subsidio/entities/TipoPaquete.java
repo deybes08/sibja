@@ -2,6 +2,7 @@ package bo.gob.pbja.subsidio.entities;
 
 import java.io.Serializable;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
@@ -19,7 +20,9 @@ public class TipoPaquete implements Serializable{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_tipo_paquete")
     private Long idTipoPaquete;
+    @Column(name = "descripcion_tipo_paquete")
     private String descripcionTipoPaquete;
     private Boolean estado;
 }
