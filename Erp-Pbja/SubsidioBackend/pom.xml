@@ -12,7 +12,7 @@
 	<groupId>bo.gob.bja</groupId>
 	<artifactId>error</artifactId>
 	<version>1</version>
-	<name>SubsidioBackEnd</name>
+	<name>Pbja_backend</name>
 	<description>Subsidio beneficiarios pbja</description>
 
 	<properties>
