@@ -13,7 +13,7 @@
 	<artifactId>error</artifactId>
 	<version>1</version>
 	<name>Pbja_backend</name>
-	<description>Subsidio beneficiarios pbja</description>
+	<description>Programa Bono Juana Azurduy pbja</description>
 
 	<properties>
 		<java.version>11</java.version>
