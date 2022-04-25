@@ -13,6 +13,7 @@ import lombok.Data;
 @Table(name ="beneficiario", schema = "nucleo_bono")
 @DiscriminatorValue("BENEFICIARIO")
 @DiscriminatorColumn(name="type_class")
+
 public class Beneficiario extends Persona{
 
     @Column(name = "codigo_beneficioario")
