@@ -20,7 +20,7 @@ import java.util.Map;
 @EnableJpaRepositories(
         entityManagerFactoryRef = "entityManagerFactoryPrimary",
         transactionManagerRef = "transactionManagerPrimary",
-        basePackages = {"bo.gob.pbja.subsidio.dao"}// La posición de la capa Dao
+        basePackages = {"bo.gob.bja.pbja.dao"}// La posición de la capa Dao
 )
 
 public class PrimaryConfig {
@@ -39,7 +39,7 @@ public class PrimaryConfig {
         return builder
                 .dataSource(primaryDataSource)
                 .properties(vendorProperties)
-                .packages("bo.gob.pbja.subsidio.entities")// La ubicación de la clase de entidad
+                .packages("bo.gob.bja.pbja.entities")// La ubicación de la clase de entidad
                 .persistenceUnit("primaryPersistenceUnit")
                 .build();
     }
