@@ -15,7 +15,7 @@ public class CorresponsabilidadMadre extends Corresponsabilidad{
     
     private static final long serialVersionUID = 1L;
 	
-	@Column(name = "numero_embarazon")
+	@Column(name = "numero_embarazo")
     private Integer numeroEmbarazo;
     @Column(name = "fecha_ultima_menstruacion")
     private LocalDate fechaUltimaMenstruacion;
