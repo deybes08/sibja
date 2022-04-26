@@ -29,19 +29,22 @@ public class Verificacion implements Serializable{
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_verificacion")
     private Long idVerificacion;
-    @Column(length = 40)
+    @Column(name = "extracto_bancario", length = 40)
     private String extractoBancario;
-    @Column(length = 40)
+    @Column(name = "carta_solicitud", length = 40)
     private String cartaSolicitud;
+    @Column(name = "nro_cuenta_informatico")
     private Long nroCuentaInformatico;
+    @Column(name = "nro_cuenta_estadistico")
     private Long nroCuentaEstadistico;
-    @Column(length = 25)
+    @Column(name = "usuario_informatico", length = 25)
     private String usuarioInformatico;
-    @Column(length = 25)
+    @Column(name = "usuario_estadistico", length = 25)
     private String usuarioEstadistico;
-    @Column(length = 25)
-    private String usuarioUpate;
+    @Column(name = "usuario_update", length = 25)
+    private String usuarioUpdate;
     @Column(length = 15)
     private String departamento;
     private Boolean verificado;
@@ -49,16 +52,16 @@ public class Verificacion implements Serializable{
     
 	@JsonIgnoreProperties(value = {"verificacion","hibernateLazyInitializer", "handler"},allowSetters = true)
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idCuentaBancaria")
+    @JoinColumn(name = "id_cuenta_bancaria")
     private CuentaBancaria cuentaBancaria;
     
 	@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "idTipoCuenta")
+	@JoinColumn(name = "id_tipo_cuenta")
     private TipoCuenta tipoCuenta;
 	
 	@JsonIgnoreProperties(value = { "hibernateLazyInitializer", "handler" })
 	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-	@JoinColumn(name = "idVerificacion")
+	@JoinColumn(name = "id_verificacion")
 	private List<Seguimiento> seguimientos;
  }

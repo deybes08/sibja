@@ -25,14 +25,15 @@ public class TipoCuenta implements Serializable{
 	private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name="id_tipo_cuenta")
     private Integer idTipoCuenta;
-    @Column(length = 150)
+    @Column(name="codigo_beneficiario", length = 150)
     private String descripcionTipoCuenta;
     private Boolean estado;
     
 	@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
 	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "idEntidadBancaria")
+	@JoinColumn(name = "id_entidad_bancaria")
     private EntidadBancaria entidadBancaria;
     
     @PrePersist

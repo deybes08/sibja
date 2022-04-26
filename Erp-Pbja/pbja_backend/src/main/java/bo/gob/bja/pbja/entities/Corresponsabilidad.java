@@ -30,6 +30,8 @@ public class Corresponsabilidad implements Serializable{
     @Column(name = "fecha_registro")
     private LocalDate fechaRegistro;
     private Boolean discapacidad;
+    @Column(name = "id_medico", length = 15)
+    private String idMedico;
 
     @PrePersist
     public void prePersist() {

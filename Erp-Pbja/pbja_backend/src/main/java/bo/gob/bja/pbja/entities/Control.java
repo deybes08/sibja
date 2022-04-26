@@ -31,9 +31,16 @@ public class Control implements Serializable{
     private LocalDate fechaRegistro;
     @Column(name = "fecha_control")
     private LocalDate fechaControl;
+    @Column(name = "fecha_programada")
+    private LocalDate fecha_programada;
+    @Column(name = "observaciones")
+    private String observaciones;
+    private float talla;
     private float peso;
     @Column(name = "numero_control")
     private Integer numeroControl;
+    @Column(name = "estado_pago")
+    private Integer estadoPago;
 
     @PrePersist
     public void prePersist() {

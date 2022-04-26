@@ -19,9 +19,10 @@ public class Familia implements Serializable{
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_familia")
     private Long idFamilia;
     private Boolean estado;
-    @Column(length = 40)
+    @Column(name = "nombre_familia", length = 40)
     private String nombreFamilia;
     @Column(length = 80)
     private String direccion;
