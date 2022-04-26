@@ -22,7 +22,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 @EnableJpaRepositories(
         entityManagerFactoryRef = "entityManagerFactorySecondary",
         transactionManagerRef = "transactionManagerSecondary",
-        basePackages = {"bo.gob.pbja.subsidio.daoSecondary"}
+        basePackages = {"bo.gob.bja.pbja.daoSecondary"}
 )
 public class SecondaryConfig {
 	 @Autowired
@@ -39,7 +39,7 @@ public class SecondaryConfig {
 	    	return builder
 	                .dataSource(secondaryDataSource)
 	                .properties(vendorProperties)
-	                .packages("bo.gob.pbja.subsidio.entitiesSecondary")
+	                .packages("bo.gob.bja.pbja.entitiesSecondary")
 	                .persistenceUnit("secondaryPersistenceUnit")
 	                .build();
 	    }

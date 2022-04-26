@@ -1,4 +1,4 @@
-package bo.gob.pbja.subsidio;
+package bo.gob.bja.pbja;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
