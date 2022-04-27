@@ -10,6 +10,7 @@ import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { WaraComponent } from './pages/views/wara/wara.component';
 import { RegistrobeneficiarioComponent } from './pages/views/beneficiario/registrobeneficiario/registrobeneficiario.component';
 import { VerificacionbeneficiarioComponent } from './pages/views/beneficiario/verificacionbeneficiario/verificacionbeneficiario.component';
+import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
 
 
 
@@ -21,8 +22,8 @@ const routes: Routes = [
   { path: 'home', component: HomeComponent, canActivate:[AuthGuard], data: {title: 'Home' } },  
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Listar Beneficiarios ' } },
   { path: 'registrobeneficiario', component: RegistrobeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Registro Beneficiario ' } },
-  { path: 'verificacionbeneficiario', component: VerificacionbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Verificacion Beneficiario ' } }
-  
+  { path: 'verificacionbeneficiario', component: VerificacionbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Verificacion Beneficiario ' } },
+  { path: 'tipoFamilia', component: TipoFamiliaComponent, canActivate:[AuthGuard], data: { title: 'Tipo Familia' } }
 ];
 
 @NgModule({

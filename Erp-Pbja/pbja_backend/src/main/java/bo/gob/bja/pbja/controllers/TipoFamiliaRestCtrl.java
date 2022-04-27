@@ -6,6 +6,8 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -30,6 +32,14 @@ public class TipoFamiliaRestCtrl {
     @GetMapping("/tipoFamilia")
     public List<TipoFamilia> index(){
         return tipoFamiliaService.findAll();
+    }
+
+    @GetMapping("/tipoFamilia/{page}/{descripcionTipoFamilia}")
+    public Page<TipoFamilia> index(@PathVariable Integer page, @PathVariable String descripcionTipoFamilia){
+
+        if(descripcionTipoFamilia == null) { descripcionTipoFamilia = "*"; }
+        
+        return tipoFamiliaService.findByDescripcion(descripcionTipoFamilia, PageRequest.of(page, 10));
     }
 
     @GetMapping("/tipoFamilia/{id}")

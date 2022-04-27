@@ -46,6 +46,7 @@ import { RegistrobeneficiarioComponent } from './pages/views/beneficiario/regist
 import { VerificacionbeneficiarioComponent } from './pages/views/beneficiario/verificacionbeneficiario/verificacionbeneficiario.component';
 import { TokenInterceptor } from './interceptors/token.interceptor';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
+import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
 
 @NgModule({
   declarations: [
@@ -64,7 +65,8 @@ import { AuthInterceptor } from './interceptors/auth.interceptor';
     PerfilusuarioComponent,
     BeneficiarioComponent,
     RegistrobeneficiarioComponent,
-    VerificacionbeneficiarioComponent
+    VerificacionbeneficiarioComponent,
+    TipoFamiliaComponent
 
   ],
   imports: [

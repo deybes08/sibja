@@ -22,6 +22,7 @@ public class TipoFamilia implements Serializable{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_tipo_familia")
     private Long IdTipoFamilia;
+    @Column(name = "descripcion_tipo_familia")
     private String descripcionTipoFamilia;
     private Boolean estado;
 }
