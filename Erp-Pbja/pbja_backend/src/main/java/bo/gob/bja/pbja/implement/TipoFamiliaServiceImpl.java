@@ -17,7 +17,7 @@ public class TipoFamiliaServiceImpl implements ITipoFamiliaService{
     
     @Autowired
     private ITipoFamiliaDao tipoFamiliaDao;
-    
+    	
     @Override
     @Transactional(readOnly = true)
     public List<TipoFamilia> findAll(){

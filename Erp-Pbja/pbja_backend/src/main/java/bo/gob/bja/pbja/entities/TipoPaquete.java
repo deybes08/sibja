@@ -22,7 +22,7 @@ public class TipoPaquete implements Serializable{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_tipo_paquete")
     private Long idTipoPaquete;
-    @Column(name = "descripcion_tipo_paquete")
+    @Column(name = "descripcion_tipo_paquete", length = 150)
     private String descripcionTipoPaquete;
     private Boolean estado;
 }

@@ -13,14 +13,15 @@ import lombok.Data;
 @Table(name ="corresponsabilidad_madre", schema = "nucleo_bono")
 public class CorresponsabilidadMadre extends Corresponsabilidad{
     
-    @Column(name = "numero_embarazon")
+    private static final long serialVersionUID = 1L;
+	
+	@Column(name = "numero_embarazo")
     private Integer numeroEmbarazo;
     @Column(name = "fecha_ultima_menstruacion")
     private LocalDate fechaUltimaMenstruacion;
     @Column(name = "fecha_ultimo_parto")
     private LocalDate fechaUltimoParto;
-    private float talla;
-    @Column(name = "diagnostico_cie_10")
+    @Column(name = "diagnostico_cie_10", length = 100)
     private String diagnosticoCie10;
     private Boolean aro;
 }

@@ -26,7 +26,7 @@ public class Familia implements Serializable{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_familia")
-    private Long IdFamilia;
+    private Long idFamilia;
     @Column(name = "nombre_familia")
     private String nombreFamilia;
     private String direccion;

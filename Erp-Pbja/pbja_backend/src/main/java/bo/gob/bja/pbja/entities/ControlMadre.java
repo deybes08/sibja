@@ -9,5 +9,7 @@ import lombok.Data;
 @Entity
 @Table(name ="control_madre", schema = "nucleo_bono")
 public class ControlMadre extends Control{
+	
+	private static final long serialVersionUID = 1L;
     
 }
