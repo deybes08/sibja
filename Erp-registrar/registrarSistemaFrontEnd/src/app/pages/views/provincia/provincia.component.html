@@ -21,6 +21,7 @@
                     type="text" 
                     class="form-control" 
                     name="buscar"  
+                    placeholder="Buscar"
                     [(ngModel)]="buscar" 
                     [disabled]="!departamento"
                     (ngModelChange)="buscar = $event.toUpperCase()"

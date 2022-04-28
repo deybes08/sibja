@@ -89,7 +89,7 @@ export class CentroformacionComponent implements OnInit {
     });
   }
 
-  delete(genero) {
+  delete(centroFormacion) {
     swal.fire({
       title: 'Estás seguro?',
       text: '¡No podrás revertir esto!',
@@ -101,7 +101,7 @@ export class CentroformacionComponent implements OnInit {
     })
     .then((result) => {
       if (result.value) {
-        this.centroFormacionService.deleteCentroFormacion(this.centroFormacion)
+        this.centroFormacionService.deleteCentroFormacion(centroFormacion)
         .subscribe((response) => {
           this.getAllCentroFormaciones();
           swal.fire('Eliminado!', `${response.mensaje}`, 'success');

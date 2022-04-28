@@ -5,6 +5,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { host } from '../../../config/constantes';
 import { CentroSalud } from '../../../entities/centro-salud';
 import swal from 'sweetalert2';
+import { Municipio } from '../../../entities/municipio';
 
 @Injectable({
   providedIn: 'root'
@@ -97,5 +98,36 @@ export class CentroSaludService {
         return throwError(e);
       })
     );
+  }
+
+  getCentrosSaludAsignadosRedSalud(page: number, parametrosBusqueda: object): Observable<any> {
+
+    /***************extraer variables del objeto******************/
+    let descripcion = parametrosBusqueda["descripcion"];
+    let idRedSalud = parametrosBusqueda["idRedSalud"];
+    /*************************************************************/
+
+    if( descripcion == undefined ){
+      descripcion = '*';
+    }
+    
+    return this.http.get(`${this.host}/asignadosByRed/page/${page}/${descripcion}/${idRedSalud}`).pipe(
+      tap((response: any) => {
+        (response.content as CentroSalud[]).forEach(centroSalud => {});
+      }),
+      map((response: any) => {
+        (response.content as CentroSalud[]).map(centroSalud => {
+          return centroSalud;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as CentroSalud[]).forEach(centroSalud => {});
+      })
+    );
+  }
+
+  getAllCentroSaludDisponiblesPorMunicipio(municipio: Municipio): Observable<CentroSalud[]> {
+    return this.http.get<CentroSalud[]>(`${this.host}/centrosSaludDisponible/${municipio.idMunicipio}`);
   }
 }

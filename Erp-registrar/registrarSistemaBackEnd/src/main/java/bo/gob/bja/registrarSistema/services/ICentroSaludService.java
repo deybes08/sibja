@@ -21,5 +21,7 @@ public interface ICentroSaludService {
 
     public Page<CentroSalud> findByDescripcionAndMunicipioOrderByCodigoDesc(String descripcion, Municipio municipio, Pageable pageable);
 
-    public Page<CentroSalud> findByDescripcionAndRedSaludOrderByCodigoDesc(String descripcion, RedSalud redSalud, Pageable pageable);
+    public Page<CentroSalud> findByDescripcionAndRedSaludAsignados(String descripcion, RedSalud redSalud, Pageable pageable);
+
+    public List<CentroSalud> findCentroSaludDisponiblesByMunicipio(Municipio municipio);
 }

@@ -51,8 +51,13 @@ public class CentroSaludServiceImpl implements ICentroSaludService{
     }
 
     @Override
-    public Page<CentroSalud> findByDescripcionAndRedSaludOrderByCodigoDesc(String descripcion, RedSalud redSalud,
+    public Page<CentroSalud> findByDescripcionAndRedSaludAsignados(String descripcion, RedSalud redSalud,
             Pageable pageable) {
-        return centroSaludDao.findByDescripcionAndRedSaludOrderByCodigoDesc(descripcion, redSalud, pageable);
+        return centroSaludDao.findByDescripcionAndRedSaludAsignados(descripcion, redSalud, pageable);
+    }
+
+    @Override
+    public List<CentroSalud> findCentroSaludDisponiblesByMunicipio(Municipio municipio) {
+        return centroSaludDao.findCentroSaludDisponiblesByMunicipio(municipio);
     }
 }
