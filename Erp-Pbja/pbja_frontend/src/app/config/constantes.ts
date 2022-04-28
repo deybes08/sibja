@@ -52,3 +52,17 @@ export const httpOptionsPDF ={
   responseType:'arraybuffer' as 'json',
 
 }
+
+//propiedades del reporte
+export class parametrosReporte {
+    gestion: string;
+    mes: string;
+    departamento: string;
+    provincia: string;
+    municipio: string;
+    redSalud: string;
+    centroSalud: string;
+}
+
+export const gestiones = JSON.stringify([{id:'*',desc:'TODOS'},{id:'2016',desc:'2016'},{id:'2017',desc:'2017'},{id:'2018',desc:'2018'},
+{id:'2019',desc:'2019'},{id:'2020',desc:'2020'},{id:'2021',desc:'2021'},{id:'2022',desc:'2022'}]);

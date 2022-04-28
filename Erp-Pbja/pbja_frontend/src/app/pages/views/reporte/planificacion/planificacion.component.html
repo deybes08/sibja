@@ -6,9 +6,9 @@
           <div class="col-md-3 "> 
             <div class="input-group">
               <label class="col-form-label text-right p-r-5">Gestion : </label>
-              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
+              <select class="form-control" [(ngModel)]="dparametros.gestion" name="gestion">
                 <option value=" " selected>Seleccione...</option>
-                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+                <option *ngFor="let dato of dgestions" [value]="dato.id">{{dato.desc}}</option>
               </select>
             </div>
           </div>
@@ -16,9 +16,9 @@
           <div class="col-md-3 "> 
             <div class="input-group">
               <label class="col-form-label text-right p-r-5">Mes : </label>
-              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
+              <select class="form-control" [(ngModel)]="dparametros.mes" name="mes" >
                 <option value=" " selected>Seleccione...</option>
-                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+                <option *ngFor="let dato of dmeses" [value]="dato.id">{{dato.desc}}</option>
               </select>
             </div>
           </div>
@@ -26,9 +26,9 @@
           <div class="col-md-3 "> 
             <div class="input-group">
               <label class="col-form-label text-right p-r-5">Departamento : </label>
-              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
+              <select class="form-control" [(ngModel)]="dparametros.departamento" name="departamento" (ngModelChange)="getAllProvincias(dparametros.departamento); getAllRedSaluds(dparametros.departamento)">
                 <option value=" " selected>Seleccione...</option>
-                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+                <option *ngFor="let dato of ddepartamentos" [value]="dato.idDepartamento">{{dato.descripcion}}</option>
               </select>
             </div>
           </div>
@@ -36,9 +36,9 @@
           <div class="col-md-3 "> 
             <div class="input-group">
               <label class="col-form-label text-right p-r-5">Provincia : </label>
-              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
+              <select class="form-control" [(ngModel)]="dparametros.provincia" name="provincia" (ngModelChange)="getAllMunicipios(dparametros.provincia)">
                 <option value=" " selected>Seleccione...</option>
-                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+                <option *ngFor="let dato of dprovincias" [value]="dato.idProvincia">{{dato.descripcion}}</option>
               </select>
             </div>
           </div>
@@ -46,9 +46,9 @@
           <div class="col-md-3 "> 
             <div class="input-group">
               <label class="col-form-label text-right p-r-5">Municipio : </label>
-              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
+              <select class="form-control" [(ngModel)]="dparametros.municipio" name="municipio">
                 <option value=" " selected>Seleccione...</option>
-                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+                <option *ngFor="let dato of dmunicipios" [value]="dato.idMunicipio">{{dato.descripcion}}</option>
               </select>
             </div>
           </div>
@@ -56,9 +56,9 @@
           <div class="col-md-3 "> 
             <div class="input-group">
               <label class="col-form-label text-right p-r-5">Red de Salud : </label>
-              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
+              <select class="form-control" [(ngModel)]="dparametros.redSalud" name="redSalud" (ngModelChange)="getAllCentroSaluds(dparametros.municipio,dparametros.redSalud)">
                 <option value=" " selected>Seleccione...</option>
-                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+                <option *ngFor="let dato of dredSaluds" [value]="dato.idRedSalud">{{dato.nombreRedSalud}}</option>
               </select>
             </div>
           </div>
@@ -66,15 +66,16 @@
           <div class="col-md-3 "> 
             <div class="input-group">
               <label class="col-form-label text-right p-r-5">Centro de Salud : </label>
-              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
+              <select class="form-control" [(ngModel)]="dparametros.centroSalud" name="centroSalud" >
                 <option value=" " selected>Seleccione...</option>
-                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+                <option *ngFor="let dato of dcentroSaluds" [value]="dato.idCentroSalud">{{dato.nombreCentroSalud}}</option>
               </select>
             </div>
           </div>
       </div>
 
       <div class="col-md-12">
+        <button class="btn btn-success mr-2 mt-4" type="button" (click)="getMadresInscritasPDF('pdf')" ><i class="fa fa-file-pdf-o"></i> Genera XLS </button> 
         pdf
       </div>
   </div> 
