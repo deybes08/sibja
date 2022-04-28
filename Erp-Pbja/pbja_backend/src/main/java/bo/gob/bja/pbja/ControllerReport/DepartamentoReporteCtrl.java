@@ -47,21 +47,21 @@ public class DepartamentoReporteCtrl {
         //JasperReport jasperReport2 = (JasperReport) JRLoader.loadObject(file);
 
         Map<String, Object> datos = new HashMap<>();         
-            //datos.put("dirlogo", logo.toString());
-            //datos.put("format", tipo);
-            
-            System.err.println("Ingreso La conexion a la base de datos");
-            Connection connection =secondaryDataSource.getConnection(); 
+        //datos.put("dirlogo", logo.toString());
+        //datos.put("format", tipo);
         
-            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos
-            , connection);
-           // Path rutaArchivo = Paths.get("uploads/documentos").resolve("report.pdf").toAbsolutePath();
-           //JasperExportManager.exportReportToPdfFile(jasperPrint,rutaArchivo.toString());
+        System.err.println("Ingreso La conexion a la base de datos");
+        Connection connection =secondaryDataSource.getConnection(); 
+    
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos
+        , connection);
+        // Path rutaArchivo = Paths.get("uploads/documentos").resolve("report.pdf").toAbsolutePath();
+        //JasperExportManager.exportReportToPdfFile(jasperPrint,rutaArchivo.toString());
 
-           response.setContentType("application/x-pdf");
-            response.setHeader("Content-disposition", "inline; filename=ejemplo1.pdf");
-            OutputStream outStream = response.getOutputStream();
-            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+        response.setContentType("application/x-pdf");
+        response.setHeader("Content-disposition", "inline; filename=ejemplo1.pdf");
+        OutputStream outStream = response.getOutputStream();
+        JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
             
     };
 }
