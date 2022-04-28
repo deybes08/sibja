@@ -1,4 +1,4 @@
-export var siglaSistema = "appeo";
+export var siglaSistema = "app-estorganizacion";
 
 export const eliminar = ({
     title: 'Estás seguro?',

@@ -1,33 +1,11 @@
-import { Seguimiento } from "./seguimiento";
+import { Persona } from "./persona";
 
-export class Beneficiario {
+export class Beneficiario extends Persona{
 
-	idbeneficiario: number;
-	primerNombre : string;
-	segundoNombre : string;
-	tercerNombre : string;
-	primerApellido : string;
-	segundoApellido : string;
-	tercerApellido : string;
-	nombreCompleto : string;
-	documentoIdentidad : string;
-	correoElectronico : string;
-	fechaNacimiento: Date;
-	celular: number;
-	cuentaBanco: number;
-	extractoBancario : string;
-	cartaSolicitud : string;
-	cuentaBancoInformatico: number;
-	cuentaBancoEstadistico: number;
-	verificado: boolean;
-	usuarioInformatico : string;
-	usuarioEstadistico : string;
-	tipoCuenta : number;
-	id: number;
-	codigoUnico: number;	
-	usuarioUpdate: string;
-	departamento: string;
-	observado: boolean;
-
-	seguimientos: Seguimiento[];
+    codigoBeneficiario: string;
+    defuncion: boolean;
+    departamento: string;
+    provincia: string;
+    mucicpio: string;
+    pais: string;    
 }

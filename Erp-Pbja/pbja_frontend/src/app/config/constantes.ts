@@ -1,4 +1,4 @@
-export var siglaSistema = "appbancarizacion";
+export var siglaSistema = "app-pbja";
 
 export const eliminar = ({
     title: 'Estás seguro?',

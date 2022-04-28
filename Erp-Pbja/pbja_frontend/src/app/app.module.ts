@@ -36,6 +36,11 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 //pipes
 import { PipesModule } from 'w-ng5';
 
+//Chars nvd3
+import { NvD3Module }                      from 'ng2-nvd3';
+import 'd3';
+import 'nvd3';
+
 // Pages
 import { WaraComponent } from './pages/views/wara/wara.component';
 import { HomeComponent } from './pages/views/home/home.component';
@@ -82,7 +87,9 @@ import { AuthInterceptor } from './interceptors/auth.interceptor';
     //http
     HttpClientModule,
     //pipes
-    PipesModule
+    PipesModule,
+    //chars 
+    NvD3Module
   ],
   providers: [
     Title, 
