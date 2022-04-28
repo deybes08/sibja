@@ -112,26 +112,29 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     
     @Modifying
     @Transactional
-    @Query(value = "update BJACENTRAL.dbo.Madres set AbonoCuenta = :estado, DepartamentoBancarizacion =:departamentoBancarizacion where Id = :id  and CodigoUnico  = :codigoUnico ;\n"
-    		+ "update BJACENTRAL.dbo.Tutores set AbonoCuenta = :estado, DepartamentoBancarizacion =:departamentoBancarizacion where Id = :id  and CodigoUnico  = :codigoUnico ; ", nativeQuery = true)
+    @Query(value = "update BJACENTRAL.dbo.Madres set AbonoCuenta = :estado, DepartamentoBancarizacion =:departamentoBancarizacion where Id = :id  and CodigoUnico  = :codigoUnico and EstadoRegistro!=2 ;\n"
+    		+ "update BJACENTRAL.dbo.Tutores set AbonoCuenta = :estado, DepartamentoBancarizacion =:departamentoBancarizacion where Id = :id  and CodigoUnico  = :codigoUnico and EstadoRegistro!=2 ; ", nativeQuery = true)
     void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado, String departamentoBancarizacion);
     
     @Modifying
     @Transactional
-    @Query(value = "select distinct 0 as Id,  concat(at.observacion,' - ', bco.Definicion  ) as NombreCompleto, '' as DocumentoIdentidad, 0 as CuentaBancaria, 0 as CodigoUnico, \n"
-    		+ "'' as PrimerNombre, '' as SegundoNombre,'' as TercerNombre, '' as PrimerApellido, '' as SegundoApellido, '' as TercerApellido, null as FechaNacimiento, \n"
-    		+ "0 as Celular, '' as AbonoCuenta,'1970-01-01' as FechaBancarizacion, '' as DepartamentoBancarizacion \n"
-    		+ "from  BJAEnlaceSintesis.dbo.ActivacionBeneficios ab \n"
-    		+ " inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on  at.CodigoUnico=ab.CodigoUnico\n"
-    		+ " inner join BJACENTRAL.dbo.BrigadaCatalogoObservacion bco on bco.Codigo = at.observacion \n"
-    		+ "where  at.DocumentoIdentidad=:carnet and at.activar='no' and at.CodigoUnico = :codigoUnico ", nativeQuery = true)
+    @Query(value = "select distinct 0 as Id,  at.observacion as NombreCompleto, '' as DocumentoIdentidad, 0 as CuentaBancaria, 0 as CodigoUnico, \n" 
+		+ "'' as PrimerNombre, '' as SegundoNombre,'' as TercerNombre, '' as PrimerApellido, '' as SegundoApellido, '' as TercerApellido, null as FechaNacimiento, \n" 
+		+ "0 as Celular, '' as AbonoCuenta,'1970-01-01' as FechaBancarizacion, '' as DepartamentoBancarizacion \n" 
+		+ "from  BJAEnlaceSintesis.dbo.ActivacionBeneficios ab \n"
+		+ "inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on  at.CodigoUnico=ab.CodigoUnico \n"
+		+ "where  at.DocumentoIdentidad=:carnet and at.activar='si' and at.CodigoUnico = :codigoUnico \n"
+		+ "and at.IdActivacion >= (select max(at.idActivacion) \n"
+		+ "from  BJAEnlaceSintesis.dbo.ActivacionBeneficios ab \n"
+		+ "inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on  at.CodigoUnico=ab.CodigoUnico \n"
+		+ "where  at.DocumentoIdentidad=:carnet and at.activar='si' and at.CodigoUnico = :codigoUnico and at.observacion!='000')", nativeQuery = true)
      List<Persona> observacionPersona(String carnet, Long codigoUnico);
     
     @Modifying
     @Transactional
     @Query(value = "update BJACENTRAL.dbo.Madres set CuentaBancaria = :cuentabancaria,Email = :email, Celular =:celular, TipoCuenta = :tipoCuenta, "
-    		+ "FechaBancarizacion =:fechaBancarizacion, IdBanco = 0020 where Id = :id  and CodigoUnico  = :codigoUnico ;\n"
+    		+ "FechaBancarizacion =:fechaBancarizacion, IdBanco = 0020 where Id = :id  and CodigoUnico  = :codigoUnico and EstadoRegistro!=2;\n"
     		+ "update BJACENTRAL.dbo.Tutores set CuentaBancaria = :cuentabancaria,Email = :email, Celular =:celular, TipoCuenta = :tipoCuenta, "
-    		+ "FechaBancarizacion =:fechaBancarizacion, IdBanco = 0020 where Id = :id  and CodigoUnico  = :codigoUnico ; ", nativeQuery = true)
+    		+ "FechaBancarizacion =:fechaBancarizacion, IdBanco = 0020 where Id = :id  and CodigoUnico  = :codigoUnico and EstadoRegistro!=2; ", nativeQuery = true)
     void updatePersonaDatosCuenta(Long id, Long codigoUnico, String cuentabancaria, String email, String celular, String tipoCuenta, LocalDate fechaBancarizacion);
 }
