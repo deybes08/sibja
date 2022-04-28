@@ -46,11 +46,9 @@ import { WaraComponent } from './pages/views/wara/wara.component';
 import { HomeComponent } from './pages/views/home/home.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
-import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.component';
-import { RegistrobeneficiarioComponent } from './pages/views/beneficiario/registrobeneficiario/registrobeneficiario.component';
-import { VerificacionbeneficiarioComponent } from './pages/views/beneficiario/verificacionbeneficiario/verificacionbeneficiario.component';
 import { TokenInterceptor } from './interceptors/token.interceptor';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
+import { PlanificacionComponent } from './pages/views/reporte/planificacion/planificacion.component';
 
 @NgModule({
   declarations: [
@@ -67,9 +65,7 @@ import { AuthInterceptor } from './interceptors/auth.interceptor';
     HomeComponent,   
     UsuarioComponent,
     PerfilusuarioComponent,
-    BeneficiarioComponent,
-    RegistrobeneficiarioComponent,
-    VerificacionbeneficiarioComponent
+    PlanificacionComponent
 
   ],
   imports: [

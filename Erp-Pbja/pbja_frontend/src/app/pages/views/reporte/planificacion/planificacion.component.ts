@@ -3,11 +3,12 @@ import { Madre } from '../../../../entities/madre';
 import { ReporteService } from '../reporte.service';
 
 @Component({
-  selector: 'app-madresInscritas',
-  templateUrl: './madresInscritas.component.html'
+  selector: 'app-planificacion',
+  templateUrl: './planificacion.component.html'
 })
-export class MadresInscritasComponent implements OnInit {
+export class PlanificacionComponent implements OnInit {
 
+  tituloPanel :String = "Reportes Planificacion";
   dmadres: Madre[];
   ddepartamentos = [];
   departamento: string;
