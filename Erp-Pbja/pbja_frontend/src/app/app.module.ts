@@ -49,6 +49,7 @@ import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { TokenInterceptor } from './interceptors/token.interceptor';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { PlanificacionComponent } from './pages/views/reporte/planificacion/planificacion.component';
+import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
 
 @NgModule({
   declarations: [
@@ -65,7 +66,8 @@ import { PlanificacionComponent } from './pages/views/reporte/planificacion/plan
     HomeComponent,   
     UsuarioComponent,
     PerfilusuarioComponent,
-    PlanificacionComponent
+    PlanificacionComponent,
+    TipoFamiliaComponent
 
   ],
   imports: [

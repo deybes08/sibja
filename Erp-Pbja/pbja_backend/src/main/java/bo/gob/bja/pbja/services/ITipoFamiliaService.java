@@ -2,6 +2,9 @@ package bo.gob.bja.pbja.services;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import bo.gob.bja.pbja.entities.TipoFamilia;
 
 public interface ITipoFamiliaService {
@@ -13,4 +16,6 @@ public interface ITipoFamiliaService {
     public TipoFamilia save(TipoFamilia tipoFamilia);
 
     public void delete(Long id);
+
+    public Page<TipoFamilia> findByDescripcion(String descripcionTipoFamilia, Pageable pageable);
 }

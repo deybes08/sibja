@@ -8,6 +8,7 @@ import { PlanificacionComponent } from './pages/views/reporte/planificacion/plan
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { WaraComponent } from './pages/views/wara/wara.component';
+import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
 
 
 
@@ -18,7 +19,7 @@ const routes: Routes = [
   { path: 'perfil', component: PerfilusuarioComponent, canActivate:[AuthGuard], data: { title: 'Perfil Usuario' } },
   { path: 'home', component: HomeComponent, canActivate:[AuthGuard], data: {title: 'Home' } },  
   { path: 'planificacion', component: PlanificacionComponent, canActivate:[AuthGuard], data: { title: 'Reportes Planificacion ' } },
-  
+  { path: 'tipoFamilia', component: TipoFamiliaComponent, canActivate:[AuthGuard], data: { title: 'Tipo Familia' } }
 ];
 
 @NgModule({
