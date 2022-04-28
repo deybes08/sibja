@@ -1,5 +1,5 @@
 
-export var siglaSistema = "registrarSistema";
+export var siglaSistema = "app-registrarSistema";
 
 export const eliminar = ({
     title: 'Estás seguro?',

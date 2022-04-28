@@ -1,5 +1,5 @@
 <!-- begin panel -->
-<div class="panel" [ngClass]="[ (this.expand) ? 'panel-expand': '', (this.reload) ? 'panel-loading': '', (this.panelClass) ? this.panelClass : '', (this.variant) ? 'panel-' + this.variant : 'panel-info' ]" *ngIf="!this.remove">
+<div class="panel m-b-0" [ngClass]="[ (this.expand) ? 'panel-expand': '', (this.reload) ? 'panel-loading': '', (this.panelClass) ? this.panelClass : '', (this.variant) ? 'panel-' + this.variant : 'panel-info' ]" *ngIf="!this.remove">
   <!-- begin panel-heading -->
   <div class="panel-heading" id="barra_cabecera">
     <h4 class="panel-title" *ngIf="this.title">{{ title }}</h4>
@@ -18,7 +18,7 @@
   <!-- end before-body -->
 
   <!-- begin panel-body -->
-  <div class="panel-body" [ngClass]="[ (this.collapse) ? 'd-none': '', (this.bodyClass) ? this.bodyClass : '' ]" *ngIf="!this.noBody">
+  <div class="panel-body p-5" [ngClass]="[ (this.collapse) ? 'd-none': '', (this.bodyClass) ? this.bodyClass : '' ]" *ngIf="!this.noBody">
     <ng-content></ng-content>
     <div class="panel-loader" *ngIf="this.reload"><span class="spinner-small"></span></div>
   </div>

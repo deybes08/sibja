@@ -12,7 +12,7 @@
 	<groupId>bo.gob.bja</groupId>
 	<artifactId>app-pbja</artifactId>
 	<version>1</version>
-	<name>pbja_backend</name>
+	<name>pbja</name>
 	<description>Programa Bono Juana Azurduy pbja</description>
 
 	<properties>
