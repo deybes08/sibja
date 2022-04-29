@@ -1,0 +1,77 @@
+import { CommonModule } from '@angular/common';
+import { NgModule } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
+import { AuthGuard } from './guards/auth.guard';
+import { ComisionestudioComponent } from './pages/views/comisionestudio/comisionestudio.component';
+import { EmpleadoComponent } from './pages/views/empleado/empleado.component';
+import { FilepersonalComponent } from './pages/views/filepersonal/filepersonal.component';
+import { GeneroComponent } from './pages/views/genero/genero.component';
+import { HomeComponent } from './pages/views/home/home.component';
+import { KardexfuncionarioComponent } from './pages/views/kardexfuncionario/kardexfuncionario.component';
+import { KardexpersonalComponent } from './pages/views/kardexpersonal/kardexpersonal.component';
+import { KpermisosComponent } from './pages/views/kpermisos/kpermisos.component';
+import { TipodocumentoComponent } from './pages/views/tipodocumento/tipodocumento.component';
+import { VacacionComponent } from './pages/views/vacacion/vacacion.component';
+import { InfraestructuraComponent } from './pages/views/infraestructura/infraestructura.component';
+import { PisoComponent } from './pages/views/piso/piso.component';
+import { KardexlicenciasComponent } from './pages/views/kardexlicencias/kardexlicencias.component';
+import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
+import { CondicionlaboralComponent } from './pages/views/condicionlaboral/condicionlaboral.component';
+import { FuentefinanciamientoComponent } from './pages/views/fuentefinanciamiento/fuentefinanciamiento.component';
+import { TipocontratoComponent } from './pages/views/tipocontrato/tipocontrato.component';
+import { TipomemorandumComponent } from './pages/views/tipomemorandum/tipomemorandum.component';
+import { MemorandumComponent } from './pages/views/memorandum/memorandum.component';
+import { InstitucionComponent } from './pages/views/institucion/institucion.component';
+import { CentroformacionComponent } from './pages/views/centroformacion/centroformacion.component';
+import { TituloComponent } from './pages/views/titulo/titulo.component';
+import { CursoComponent } from './pages/views/curso/curso.component';
+import { CasComponent } from './pages/views/cas/cas.component';
+import { DocumentoComponent } from './pages/views/documento/documento.component';
+import { RequisitoComponent } from './pages/views/requisito/requisito.component';
+import { OficinaComponent } from './pages/views/oficina/oficina.component';
+
+// Home
+
+
+const routes: Routes = [
+  { path: '', redirectTo: 'home', pathMatch: 'full' },
+  { path: 'home', component: HomeComponent, canActivate:[AuthGuard], data: {title: 'Home' } },
+  { path: 'kpermisos', component: KpermisosComponent, canActivate:[AuthGuard], data: {title: 'Kardex Permisos' } },
+  { path: 'perfil', component: PerfilusuarioComponent, canActivate:[AuthGuard], data: { title: 'Perfil Usuario' } },
+  { path: 'empleado', component: EmpleadoComponent, canActivate: [AuthGuard], data: { title: 'Entidad' } },
+  { path: 'tipodocumento', component: TipodocumentoComponent, canActivate: [AuthGuard], data: { title: 'Tipo Documento' } },
+  { path: 'genero', component: GeneroComponent, canActivate: [AuthGuard], data: { title: 'Genero' } },
+  { path: 'filepersonal', component: FilepersonalComponent, canActivate: [AuthGuard], data: { title: 'File Personal' } },
+  { path: 'vacacion', component: VacacionComponent, canActivate: [AuthGuard], data: { title: 'Vacacion' } },
+  { path: 'empleado/page/:page/:nombre', component: EmpleadoComponent, data: { title: 'Funcionarios' } },
+  { path: 'filepersonal/page/:page/:nombre', component: FilepersonalComponent, data: { title: 'Files personales' } },
+  { path: 'kardexfuncionario', component: KardexfuncionarioComponent, canActivate: [AuthGuard], data: { title: 'Kardex Funcionario' } },
+  { path: 'comisionestudio', component: ComisionestudioComponent, canActivate: [AuthGuard], data: { title: 'Comision Estudio' } },
+  { path: 'kardexpersonal', component: KardexpersonalComponent, canActivate: [AuthGuard], data: { title: 'Kardex personal' } },
+  { path: 'infraestructura', component: InfraestructuraComponent, canActivate: [AuthGuard], data: { title: 'Infraestructura' } },
+  { path: 'piso', component: PisoComponent, canActivate: [AuthGuard], data: { title: 'Piso' } },
+  { path: 'kardexlicencias', component: KardexlicenciasComponent, canActivate: [AuthGuard], data: { title: 'Kardex licencias' } },
+  { path: 'condicionlaboral/:idempleado', component: CondicionlaboralComponent, data: { title: 'Condicion Laboral' } },
+  { path: 'fuentefinanciamiento', component: FuentefinanciamientoComponent, canActivate: [AuthGuard], data: { title: 'Fuente Financiamiento' } },
+  { path: 'tipocontrato', component: TipocontratoComponent, canActivate: [AuthGuard], data: { title: 'Tipo Contrato' } },
+  { path: 'tipomemorandum', component: TipomemorandumComponent, canActivate: [AuthGuard], data: { title: 'Tipo Memorandum' } },
+  { path: 'memorandum/:idempleado', component: MemorandumComponent, canActivate: [AuthGuard], data: { title: 'Memorandum' } },
+  { path: 'institucion', component: InstitucionComponent, canActivate: [AuthGuard], data: { title: 'Institucion' } },
+  { path: 'centroformacion', component: CentroformacionComponent, canActivate: [AuthGuard], data: { title: 'Centro Formacion' } },
+  { path: 'titulo/:idempleado', component: TituloComponent, data: { title: 'Titulo' } },
+  { path: 'curso/:idempleado', component: CursoComponent, data: { title: 'Curso' } },
+  { path: 'cas/:idempleado', component: CasComponent, data: { title: 'Cas' } },
+  { path: 'documento/:idempleado', component: DocumentoComponent, data: { title: 'Documento' } },
+  { path: 'requisito', component: RequisitoComponent, canActivate: [AuthGuard], data: { title: 'Requisito' } },
+  { path: 'oficina', component: OficinaComponent, canActivate: [AuthGuard], data: { title: 'Oficina' } },
+];
+
+@NgModule({
+  imports: [CommonModule, RouterModule.forRoot(routes)],
+  exports: [RouterModule],
+  declarations: []
+})
+
+
+export class AppRoutingModule { }
+

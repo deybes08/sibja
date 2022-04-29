@@ -1,0 +1,111 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4">
+                Total: {{total}}
+            </div>
+        </div>
+
+        <div class="row p-b-5">
+            <div class="col-md-4">
+                <label for="sistema">Sistemas</label>
+                <select class="form-control small p-l-5 p-r-5" name="menu" [(ngModel)]="sistema" (ngModelChange)="(getAllMenuSistema(sistema))">
+                    <option *ngFor="let sistema of sistemas" [ngValue]="sistema">{{sistema.nombre}}</option>
+                </select>  
+            </div>
+            <div class="col-md-4 text-left"></div>
+            <div class="col-md-4 text-right">
+                <button class="btn btn-md btn-primary" [disabled]="estadoBoton == false" (click)="amMenu(undefined,am)" [hidden]="!sistema"><i class="fa fa-plus"></i></button>
+            </div>
+        </div>
+        
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <table class="table table-hover table-stripet">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Menu</th>
+                            <th>Icono</th>
+                            <th>Descripcion</th>
+                            <th>Estado</th>
+                            <th>Opcionesdaasds</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let menu of dmenus; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{menu.title}}</td>
+                            <td>{{menu.icon}} <i class={{menu.icon}}></i></td>
+                            <td>{{menu.descripcion}}</td>
+                            <td>
+                                <label class="label label-danger" *ngIf="!menu.estado" >INACTIVO</label>
+                                <label class="label label-success" *ngIf="menu.estado" >ACTIVO</label>
+                            </td>
+                            <td>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" (click)="amMenu(menu,am)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger mr-1" [hidden]="menu.estado==false" (click)="deshabilitar(menu)"><i class="fa fa-trash"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="menu.estado==true" (click)="habilitar(menu)"><i class="fa fa-check"></i></a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</panel>
+<!-- end panel -->   
+
+<!-- begin modal -->
+<ng-template #am let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+      <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <p class="text text-danger">(*) Campos Obligatorios</p>
+      </div>
+      <form #myForm="ngForm">
+        <div class="form-row">
+            <div class="form-group col-md-12">
+                <b class="text-danger">*</b><label for="title">Menu</label>
+                <input type="text" [(ngModel)]="dmenu.title" name="title" class="form-control"  placeholder="Menu"  #title="ngModel"
+                [ngClass]="{'is-invalid': title?.errors && (title?.touched || title?.dirty), 'is-valid':title?.valid}" (ngModelChange)="dmenu.title = $event.toUpperCase()" required>
+                <div class="invalid-feedback">
+                  <strong *ngIf="title?.errors?.required">Campo requerido</strong>
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <b class="text-danger">*</b><label for="descripcion">Descripción</label>
+                <input type="text" [(ngModel)]="dmenu.descripcion" name="descripcion" class="form-control"  placeholder="Descripción"  #descripcion="ngModel"
+                [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" required>
+                <div class="invalid-feedback">
+                  <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+                </div>
+            </div>
+            <div class="form-group col-md-12">
+                <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Icono</label>
+                <div class="col-md-12 p-l-5 p-r-5">
+                    <select class="form-control small p-l-5 p-r-5" name="icon" [(ngModel)]="dmenu.icon" #icono="ngModel"
+                    [ngClass]="{'is-invalid': icono?.errors && (icono?.touched || icono?.dirty), 'is-valid':icono?.valid}" required>
+                        <option *ngFor="let _itemp of iconomenu" [value]="_itemp.id">{{_itemp.label}}</option>
+                    </select> 
+                    <div class="invalid-feedback">
+                        <strong *ngIf="icono?.errors?.required">Campo requerido</strong>
+                    </div>  
+                </div>              
+            </div>
+            <div class="form-group col-md-12 p-l-5 p-r-5 text-center">
+                <i class="{{dmenu.icon}} fa-5x"></i>
+            </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-success" (click)="create(sistema)" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
+      <button class="btn btn-warning" (click)="update(sistema)" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
+      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+</ng-template>
+<!-- end modal -->

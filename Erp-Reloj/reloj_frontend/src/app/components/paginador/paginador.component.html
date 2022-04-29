@@ -1,0 +1,5 @@
+<div class="paginador" *ngFor="let pagina of paginas?.reverse(); let i = index ">
+    <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'" (click)="getBuscarEmpleado('', undefined, 'paginador', pagina-1, true)">
+      {{pagina}}
+    </div>
+  </div>

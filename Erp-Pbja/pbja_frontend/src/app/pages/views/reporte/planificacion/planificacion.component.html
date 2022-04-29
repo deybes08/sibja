@@ -1,0 +1,89 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}">
+  <div class="panel-body">
+      <div class="row p-b-5">
+
+          <div class="col-md-3 "> 
+            <div class="input-group">
+              <label class="col-form-label text-right p-r-5">Gestion : </label>
+              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
+                <option value=" " selected>Seleccione...</option>
+                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-3 "> 
+            <div class="input-group">
+              <label class="col-form-label text-right p-r-5">Mes : </label>
+              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
+                <option value=" " selected>Seleccione...</option>
+                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-3 "> 
+            <div class="input-group">
+              <label class="col-form-label text-right p-r-5">Departamento : </label>
+              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
+                <option value=" " selected>Seleccione...</option>
+                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-3 "> 
+            <div class="input-group">
+              <label class="col-form-label text-right p-r-5">Provincia : </label>
+              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
+                <option value=" " selected>Seleccione...</option>
+                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-3 "> 
+            <div class="input-group">
+              <label class="col-form-label text-right p-r-5">Municipio : </label>
+              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
+                <option value=" " selected>Seleccione...</option>
+                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-3 "> 
+            <div class="input-group">
+              <label class="col-form-label text-right p-r-5">Red de Salud : </label>
+              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
+                <option value=" " selected>Seleccione...</option>
+                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-3 "> 
+            <div class="input-group">
+              <label class="col-form-label text-right p-r-5">Centro de Salud : </label>
+              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
+                <option value=" " selected>Seleccione...</option>
+                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+              </select>
+            </div>
+          </div>
+      </div>
+
+      <div class="col-md-12">
+        pdf
+      </div>
+  </div> 
+          
+</panel>
+<!-- end panel --> 
+
+<!-- begin modal -->
+
+
+  <!-- end modal -->
+<!-- end modal --> 
