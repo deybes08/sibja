@@ -1,11 +1,11 @@
+import { LoginService } from "../pages/views/login/login.service";
 import { Departamento } from "./departamento";
 
 export class Provincia {
 
-    idProvincia: number;
-    descripcion: string;
-    estado: boolean;
+    id: number;
     codigo: string;
+    descripcion: string;
 
-    departamento: Departamento
+    idDepartamento: number;
 }

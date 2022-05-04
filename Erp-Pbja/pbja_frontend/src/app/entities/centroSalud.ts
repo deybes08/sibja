@@ -1,12 +1,11 @@
 import { Municipio } from "./municipio";
+import { RedSalud } from "./redSalud";
 
 export class CentroSalud {
 
-    idCentroSalud:number;
-	nombreCentroSalud: string;
-	estado: boolean;
+    id:number;
+	nombre: string;
 	codigo: string;
-	telefono:number;
-	direccion: string;
-    municipio: Municipio;
+    idMunicipio: number;
+	idRedSalud: number;
 }

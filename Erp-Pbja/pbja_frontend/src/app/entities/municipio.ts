@@ -2,10 +2,9 @@ import { Provincia } from "./provincia";
 
 export class Municipio {
 
-    idMunicipio: number;
-    descripcion: string;
-    estado: boolean;
+    id: number;
     codigo: string;
+    descripcion: string;
 
-    provincia: Provincia;
+    IdProvincia: number;
 }

@@ -1,0 +1,95 @@
+package bo.gob.bja.pbja.ControllerReport;
+
+import java.io.File;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.sql.Date;
+import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.Map;
+
+import javax.servlet.http.HttpServletResponse;
+import javax.sql.DataSource;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.util.ResourceUtils;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import bo.gob.bja.pbja.entities.BeneficiarioBancarizacion;
+import bo.gob.bja.pbja.entities.ParametrosReporte;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.export.ooxml.JRXlsxExporter;
+import net.sf.jasperreports.export.SimpleExporterInput;
+import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
+import net.sf.jasperreports.export.SimpleXlsxReportConfiguration;
+
+@RestController
+@RequestMapping("/api")
+public class PlanificacionRestCtrl {
+	  
+    @Autowired
+    @Qualifier("secondaryDataSource")
+    private DataSource secondaryDataSource;
+    
+    @PostMapping("/planificacion/MadresInscritas")
+    public void reporteDepartamentos(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+    	//Path logo = Paths.get("logos").resolve("3.jpg").toAbsolutePath();  
+        Path reporte = Paths.get("reportes").resolve("MadresInscritas.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();         
+        datos.put("gestion", parametrosReporte.getGestion());
+        datos.put("mes", parametrosReporte.getMes());
+        datos.put("departamento", parametrosReporte.getDepartamento());
+        datos.put("provincia", parametrosReporte.getProvincia());
+        datos.put("municipio", parametrosReporte.getMunicipio());
+        datos.put("redSalud", parametrosReporte.getRedSalud());
+        datos.put("centroSalud", parametrosReporte.getCentroSalud());
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
+        datos.put("format", parametrosReporte.getTipo());
+            
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        
+        if(parametrosReporte.getTipo().equals("pdf")){
+            response.setContentType("application/x-pdf");
+        }else{
+            response.setContentType("application/vnd.ms-excel");
+        }
+
+        response.setHeader("Content-disposition", "inline; filename=MadresInscritras."+parametrosReporte.getTipo());
+
+        OutputStream outStream = response.getOutputStream();
+
+        if(parametrosReporte.getTipo().equals("pdf")){
+            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+        }
+        if(parametrosReporte.getTipo().equals("xlsx")){
+            JRXlsxExporter exporter = new JRXlsxExporter();
+            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+            configuration.setOnePagePerSheet(true);
+            configuration.setDetectCellType(true);
+            exporter.setConfiguration(configuration);
+            exporter.exportReport();
+        }
+            
+    };
+}
