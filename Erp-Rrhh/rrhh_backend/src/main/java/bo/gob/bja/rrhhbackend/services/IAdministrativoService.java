@@ -1,0 +1,11 @@
+package bo.gob.bja.rrhhbackend.services;
+
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
+import bo.gob.bja.rrhhbackend.entities.Administrativo;
+
+public interface IAdministrativoService {
+    
+    public Page<Administrativo> findEmpleadoAdministrativo(String nombre, Pageable pageable);
+}
