@@ -17,7 +17,7 @@ export class RankingService {
     constructor(private http: HttpClient) { }
   
     getRankingActivacionPagos(parametrosReporte:ParametrosReporte): Observable<any> {
-      return this.http.post<any>(`${this.host}/activacionPagos`,parametrosReporte).pipe(
+      return this.http.post<any>(`${this.host}/activacionPagos`,parametrosReporte,httpOptionsPDF).pipe(
         catchError(e=>{
           console.log(e.error.mensaje);
           Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');

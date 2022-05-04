@@ -177,26 +177,13 @@ export class PlanificacionComponent implements OnInit {
     })
   }
 
-  habilitarfecha(parametroReporte){
-    if(parametroReporte.gestion.toString() != 'undefined'){
+  habilitarfecha(valor){
+    if(valor.toString() != 'undefined'){
       this.deshabilitar = true;
-    }
-
-    if(parametroReporte.mes.toString() != 'undefined'){
-      this.deshabilitar = true;
-    }
-
-    if (parametroReporte.gestion.toString() == 'undefined'){
+    } 
+    if (valor.toString() == 'undefined'){
       this.deshabilitar = false;
     }
-
-    if (parametroReporte.mes.toString() == 'undefined'){
-      this.deshabilitar = false;
-    }
-
-    console.log(parametroReporte.gestion)
-    console.log(parametroReporte.mes)
-    console.log(this.deshabilitar)
   }
 
   close(): void {

@@ -6,7 +6,7 @@
           <div class="col-md-2"> 
             <div class="input-group">
               <label class="col-form-label text-right p-r-5">Gestion : </label>
-              <select class="form-control" [(ngModel)]="dparametrosReporte.gestion" name="gestion" (ngModelChange)="habilitarfecha(dparametrosReporte)">
+              <select class="form-control" [(ngModel)]="dparametrosReporte.gestion" name="gestion" (ngModelChange)="habilitarfecha(dparametrosReporte.gestion)">
                 <option value="undefined" selected>Elija Gestion</option>
                 <option *ngFor="let dato of dgestions" [value]="dato.id">{{dato.desc}}</option>
               </select>
@@ -16,7 +16,7 @@
           <div class="col-md-2"> 
             <div class="input-group">
               <label class="col-form-label text-right p-r-5">Mes : </label>
-              <select class="form-control" [(ngModel)]="dparametrosReporte.mes" name="mes" (ngModelChange)="habilitarfecha(dparametrosReporte)">
+              <select class="form-control" [(ngModel)]="dparametrosReporte.mes" name="mes" (ngModelChange)="habilitarfecha(dparametrosReporte.mes)">
                 <option value="undefined" selected>Elija Mes</option>
                 <option *ngFor="let dato of dmeses" [value]="dato.desc">{{dato.desc}}</option>
               </select>

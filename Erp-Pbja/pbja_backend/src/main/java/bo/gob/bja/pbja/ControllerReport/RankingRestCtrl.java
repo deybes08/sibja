@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.sql.Date;
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
@@ -51,14 +52,14 @@ public class RankingRestCtrl {
 
         Map<String, Object> datos = new HashMap<>();         
         datos.put("gestion", parametrosReporte.getGestion());
-        datos.put("mes", parametrosReporte.getGestion());
-        datos.put("departamento", parametrosReporte.getGestion());
-        datos.put("provincia", parametrosReporte.getGestion());
-        datos.put("municipio", parametrosReporte.getGestion());
-        datos.put("redSalud", parametrosReporte.getGestion());
-        datos.put("centroSalud", parametrosReporte.getGestion());
-        datos.put("fechaInicio", parametrosReporte.getGestion());
-        datos.put("fechaFin", parametrosReporte.getGestion());
+        datos.put("mes", parametrosReporte.getMes());
+        datos.put("departamento", parametrosReporte.getDepartamento());
+        datos.put("provincia", parametrosReporte.getProvincia());
+        datos.put("municipio", parametrosReporte.getMunicipio());
+        datos.put("redSalud", parametrosReporte.getRedSalud());
+        datos.put("centroSalud", parametrosReporte.getCentroSalud());
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
         datos.put("format", parametrosReporte.getTipo());
             
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
