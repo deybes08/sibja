@@ -195,6 +195,7 @@ export class OrganigramaComponent implements OnInit {
     if (this.estadoBoton == true) {
       this.estadoBoton = false;
       this.organigrama.estado = "BORRADOR";
+
       this.organigramaService
         .createOrganigrama(this.organigrama)
         .subscribe((response) => {
