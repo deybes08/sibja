@@ -1,7 +1,6 @@
 export class Departamento {
 
-    idDepartamento: number;
-    estado: boolean;
+    id: number;
     descripcion: string;
     codigo: string;
 }

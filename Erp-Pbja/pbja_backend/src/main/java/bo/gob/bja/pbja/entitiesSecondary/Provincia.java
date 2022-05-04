@@ -21,8 +21,5 @@ public class Provincia implements Serializable{
     private Long Id;
     private String Codigo;
     private String Descripcion;
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "IdDepartamento")
-    private Departamento departamento;
+    private Long IdDepartamento;
 }

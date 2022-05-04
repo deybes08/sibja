@@ -36,6 +36,7 @@ public class SecondaryConfig {
 	    @Bean(name = "entityManagerFactorySecondary")
 	    public LocalContainerEntityManagerFactoryBean entityManagerFactorySecondary(EntityManagerFactoryBuilder builder){
 	    	vendorProperties.put(AvailableSettings.HBM2DDL_AUTO, "none");
+	    	vendorProperties.put(AvailableSettings.DIALECT, "org.hibernate.dialect.SQLServer2012Dialect");
 	    	return builder
 	                .dataSource(secondaryDataSource)
 	                .properties(vendorProperties)

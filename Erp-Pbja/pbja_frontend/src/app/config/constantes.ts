@@ -1,3 +1,5 @@
+import { ParametrosReporte } from "../entities/parametrosReporte";
+
 export var siglaSistema = "app-pbja";
 
 export const eliminar = ({
@@ -47,22 +49,119 @@ export const formatohora = function(fecha) {
     return horaFormateada;
 }
 
+export const formatdatepicker = function(fecha) {
+
+    var anio = fecha.year;
+    var mes=fecha.month;
+    var dia=fecha.day;
+
+    var str_mes=new String(mes);
+    var str_dia=new String(dia);
+
+    if(str_mes.length===1){mes="0"+mes;}
+    if(str_dia.length===1){dia="0"+dia;}
+
+    var resultado = anio +'-'+mes +'-'+ dia;
+
+    return resultado;
+};
+
+export const verificadorFiltroReporte = function(parametrosReporte:ParametrosReporte) {
+    let nuevoParametroReporte = new ParametrosReporte();
+    nuevoParametroReporte.tipo = parametrosReporte.tipo;
+
+    if (parametrosReporte.fechaInicio == undefined){
+        nuevoParametroReporte.fechaInicio = '2015-01-01';
+    }else{
+        nuevoParametroReporte.fechaInicio = parametrosReporte.fechaInicio;
+    }
+
+    if (parametrosReporte.fechaFin == undefined){
+        nuevoParametroReporte.fechaFin = (new Date().toISOString().split('T')[0]).toString();
+    }else{
+        nuevoParametroReporte.fechaFin = parametrosReporte.fechaFin;
+    }
+
+    if (parametrosReporte.gestion == undefined){
+        nuevoParametroReporte.gestion = '%';
+    }else{
+        nuevoParametroReporte.gestion = parametrosReporte.gestion;
+        nuevoParametroReporte.fechaInicio = (new Date(parseInt(parametrosReporte.gestion), 0, 1).toISOString().split('T')[0]).toString();
+        nuevoParametroReporte.fechaFin = (new Date(parseInt(parametrosReporte.gestion), 11, 31).toISOString().split('T')[0]).toString();
+    }    
+    if (parametrosReporte.mes == undefined){
+        nuevoParametroReporte.mes = '%';
+    }else{
+        nuevoParametroReporte.mes = parametrosReporte.mes;
+    }
+
+    if (parametrosReporte.mes != '%' && parametrosReporte.mes != undefined  && parametrosReporte.gestion != undefined){
+        nuevoParametroReporte.fechaInicio = (new Date(parseInt(parametrosReporte.gestion), dameMes(parametrosReporte.mes), 1).toISOString().split('T')[0]).toString();
+        nuevoParametroReporte.fechaFin = (new Date(parseInt(parametrosReporte.gestion), dameMes(parametrosReporte.mes)+1, 0).toISOString().split('T')[0]).toString();
+    }
+
+    if (parametrosReporte.departamento == undefined){
+        nuevoParametroReporte.departamento = '%';
+    }else{
+        nuevoParametroReporte.departamento = parametrosReporte.departamento;
+    }
+
+    if (parametrosReporte.provincia == undefined){
+        nuevoParametroReporte.provincia = '%';
+    }else{
+        nuevoParametroReporte.provincia = parametrosReporte.provincia;
+    }
+
+    if (parametrosReporte.municipio == undefined){
+        nuevoParametroReporte.municipio = '%';
+    }else{
+        nuevoParametroReporte.municipio = parametrosReporte.municipio;
+    }
+
+    if (parametrosReporte.redSalud == undefined){
+        nuevoParametroReporte.redSalud = '%';
+    }else{
+        nuevoParametroReporte.redSalud = parametrosReporte.redSalud;
+    }
+
+    if (parametrosReporte.centroSalud == undefined){
+        nuevoParametroReporte.centroSalud = '%';
+    }else{
+        nuevoParametroReporte.centroSalud = parametrosReporte.centroSalud;
+    }    
+
+    console.log(nuevoParametroReporte)
+    return nuevoParametroReporte;
+};
+
+const dameMes = function(mes){
+    let indice = 0;
+    switch (mes) {
+        case 'Enero': indice = 0; break;
+        case 'Febrero': indice = 1; break;
+        case 'Marzo': indice = 2; break;
+        case 'Abril': indice = 3; break;
+        case 'Mayo': indice = 4; break;
+        case 'Junio': indice = 5; break;
+        case 'Julio': indice = 6; break;
+        case 'Agosto': indice = 7; break;
+        case 'Septiembre': indice = 8; break;
+        case 'Octubre': indice = 9; break;
+        case 'Noviembre': indice = 10; break;
+        case 'Diciembre': indice = 11; break;
+    }
+
+    return indice;
+}
 
 export const httpOptionsPDF ={
   responseType:'arraybuffer' as 'json',
 
 }
 
-//propiedades del reporte
-export class parametrosReporte {
-    gestion: string;
-    mes: string;
-    departamento: string;
-    provincia: string;
-    municipio: string;
-    redSalud: string;
-    centroSalud: string;
-}
-
-export const gestiones = JSON.stringify([{id:'*',desc:'TODOS'},{id:'2016',desc:'2016'},{id:'2017',desc:'2017'},{id:'2018',desc:'2018'},
+export const gestiones = JSON.stringify([{id:'2016',desc:'2016'},{id:'2017',desc:'2017'},{id:'2018',desc:'2018'},
 {id:'2019',desc:'2019'},{id:'2020',desc:'2020'},{id:'2021',desc:'2021'},{id:'2022',desc:'2022'}]);
+
+export const meses = JSON.stringify([{id:'%',desc:'TODOS'},{id:'01',desc:'Enero'},{id:'02',desc:'Febrero'},{id:'03',desc:'Marzo'},
+{id:'04',desc:'Abril'},{id:'05',desc:'Mayo'},{id:'06',desc:'Junio'},{id:'07',desc:'Julio'},{id:'08',desc:'Agosto'},
+{id:'09',desc:'Septiembre'},{id:'10',desc:'Octubre'},{id:'11',desc:'Noviembre'},{id:'12',desc:'Diciembre'}]);

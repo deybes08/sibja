@@ -35,6 +35,7 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 
 //pipes
 import { PipesModule } from 'w-ng5';
+import { SafePipe } from './components/pipeSanitizine/safe.pipe';
 
 //Chars nvd3
 import { NvD3Module }                      from 'ng2-nvd3';
@@ -50,6 +51,8 @@ import { TokenInterceptor } from './interceptors/token.interceptor';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { PlanificacionComponent } from './pages/views/reporte/planificacion/planificacion.component';
 import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
+import { RankingComponent } from './pages/views/reporte/ranking/ranking.component';
+
 
 @NgModule({
   declarations: [
@@ -61,13 +64,15 @@ import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.co
     FooterComponent,
     PanelComponent,
     FloatSubMenuComponent,
+    SafePipe,
 
     WaraComponent, ////envio de datos wara
     HomeComponent,   
     UsuarioComponent,
     PerfilusuarioComponent,
     PlanificacionComponent,
-    TipoFamiliaComponent
+    TipoFamiliaComponent,
+    RankingComponent
 
   ],
   imports: [

@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 
 @Component({
   selector: 'app-menoresInscritos',
-  templateUrl: './menoresInscritos.component.html'
+  templateUrl: './ranking.component.html'
 })
-export class MenoresInscritosComponent implements OnInit {
+export class RankingComponent implements OnInit {
 
   constructor() { }
 
