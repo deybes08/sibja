@@ -5,7 +5,6 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Path;
 import java.nio.file.Paths;
-import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
@@ -27,6 +26,10 @@ import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.export.ooxml.JRXlsxExporter;
+import net.sf.jasperreports.export.SimpleExporterInput;
+import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
+import net.sf.jasperreports.export.SimpleXlsxReportConfiguration;
 
 @RestController
 @RequestMapping("/api")
@@ -34,34 +37,46 @@ public class DepartamentoReporteCtrl {
     
     @Autowired
     @Qualifier("secondaryDataSource")
-    DataSource secondaryDataSource;
+    private DataSource secondaryDataSource;
     
-    @GetMapping("/report/Departamentos/{tipo}")
+    @GetMapping("/reporte/Departamentos/{tipo}")
     public void reporteDepartamentos(HttpServletResponse response, @PathVariable String tipo)throws JRException, IOException, SQLException {
-        //Path logo = Paths.get("logos").resolve("3.jpg").toAbsolutePath();  
-        System.err.println("Ingreso al Reporte");
+        
+    	//Path logo = Paths.get("logos").resolve("3.jpg").toAbsolutePath();  
         Path reporte = Paths.get("reportes").resolve("Waves.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
-        //JasperReport jasperReport2 = (JasperReport) JRLoader.loadObject(file);
 
         Map<String, Object> datos = new HashMap<>();         
         //datos.put("dirlogo", logo.toString());
-        //datos.put("format", tipo);
+        datos.put("format", tipo);
+            
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
         
-        System.err.println("Ingreso La conexion a la base de datos");
-        Connection connection =secondaryDataSource.getConnection(); 
-    
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos
-        , connection);
-        // Path rutaArchivo = Paths.get("uploads/documentos").resolve("report.pdf").toAbsolutePath();
-        //JasperExportManager.exportReportToPdfFile(jasperPrint,rutaArchivo.toString());
+        if(tipo.equals("pdf")){
+            response.setContentType("application/x-pdf");
+        }else{
+            response.setContentType("application/vnd.ms-excel");
+        }
 
-        response.setContentType("application/x-pdf");
-        response.setHeader("Content-disposition", "inline; filename=ejemplo1.pdf");
+        response.setHeader("Content-disposition", "inline; filename=departamentos."+tipo);
+
         OutputStream outStream = response.getOutputStream();
-        JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+
+        if(tipo.equals("pdf")){
+            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+        }
+        if(tipo.equals("xlsx")){
+            JRXlsxExporter exporter = new JRXlsxExporter();
+            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+            configuration.setOnePagePerSheet(true);
+            configuration.setDetectCellType(true);
+            exporter.setConfiguration(configuration);
+            exporter.exportReport();
+        }
             
     };
 }

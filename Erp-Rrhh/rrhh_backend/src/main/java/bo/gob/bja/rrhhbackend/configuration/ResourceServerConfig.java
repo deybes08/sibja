@@ -68,7 +68,7 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
 		        endpoint="http://localhost:8780/app-seguridad/oauth/check_token";
 			break;
 			case "pre":
-		        endpoint="http://desarrollo.bja.gob.bo:8780/app-seguridad/oauth/check_token";
+		        endpoint="https://desarrollo.bja.gob.bo:8780/app-seguridad/oauth/check_token";
 			break;
 			case "prod":
 		        endpoint="https://sibja.bja.gob.bo:8780/app-seguridad/oauth/check_token";
