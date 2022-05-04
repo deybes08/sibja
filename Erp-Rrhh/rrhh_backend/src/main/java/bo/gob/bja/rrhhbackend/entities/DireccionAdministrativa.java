@@ -1,11 +1,11 @@
 
 package bo.gob.bja.rrhhbackend.entities;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -20,9 +20,13 @@ import javax.persistence.PrePersist;
 import javax.persistence.PreUpdate;
 import javax.persistence.Table;
 import javax.servlet.http.HttpServletRequest;
-import lombok.Data;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
+
+import lombok.Data;
 
 @Entity
 @Table(name= "direccion_administrativa", schema = "estructura_organizacional")

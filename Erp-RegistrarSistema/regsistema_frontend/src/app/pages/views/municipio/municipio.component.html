@@ -14,6 +14,7 @@
             "
             title="DEPARTAMENTO"
           >
+          <option value="undefined" disabled selected>Depatamentos</option>
             <option
               *ngFor="let departamento of departamentos"
               [ngValue]="departamento"
@@ -38,6 +39,7 @@
             [disabled]="!departamento"
             title="PROVINCIA"
           >
+            <option value="undefined" disabled selected>Provincias</option>
             <option *ngFor="let provincia of provincias" [ngValue]="provincia">
               {{ provincia.descripcion }}
             </option>
@@ -47,6 +49,7 @@
             type="text"
             class="form-control"
             name="buscar"
+            placeholder="Buscar"
             [(ngModel)]="buscar"
             (ngModelChange)="buscar = $event.toUpperCase()"
             (keyup.enter)="

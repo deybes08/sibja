@@ -21,10 +21,14 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import bo.gob.bja.rrhhbackend.entities.Administrativo;
 import bo.gob.bja.rrhhbackend.entities.Empleado;
 import bo.gob.bja.rrhhbackend.entities.FilePersonal;
+import bo.gob.bja.rrhhbackend.entities.Medico;
+import bo.gob.bja.rrhhbackend.services.IAdministrativoService;
 import bo.gob.bja.rrhhbackend.services.IEmpleadoService;
 import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
+import bo.gob.bja.rrhhbackend.services.IMedicoService;
 import bo.gob.bja.rrhhbackend.services.IUploadFileService;
 
 import org.springframework.web.bind.annotation.RequestParam;
@@ -39,6 +43,12 @@ public class EmpleadoRestCtrl {
     
     @Autowired
     private IEmpleadoService empleadoService;
+
+    @Autowired
+    private IAdministrativoService administrativoService;
+
+    @Autowired
+    private IMedicoService medicoService;
     
     @Autowired
     private IUploadFileService uploadService;
@@ -76,6 +86,16 @@ public class EmpleadoRestCtrl {
     @GetMapping("/empleado/page/{page}/{nombre}")
     public Page<Empleado> index(@PathVariable Integer page, @PathVariable String nombre){
         return empleadoService.findEmpleado(nombre, PageRequest.of(page, 12));
+    }
+
+    @GetMapping("/empleado/administrativo/page/{page}/{nombre}")
+    public Page<Administrativo> EmpleadosAdministrativos(@PathVariable Integer page, @PathVariable String nombre){
+        return administrativoService.findEmpleadoAdministrativo(nombre, PageRequest.of(page, 12));
+    }
+
+    @GetMapping("/empleado/medico/page/{page}/{nombre}")
+    public Page<Medico> EmpleadosMedicos(@PathVariable Integer page, @PathVariable String nombre){
+        return medicoService.findEmpleadoMedico(nombre, PageRequest.of(page, 12));
     }
 
     @GetMapping("/empleado/documento/{nroDocumento}")

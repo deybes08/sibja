@@ -9,6 +9,7 @@
                     class="form-control" 
                     name="buscar"  
                     [(ngModel)]="buscar" 
+                    placeholder="Buscar"
                     (ngModelChange)="buscar = $event.toUpperCase()"
                     (keyup.enter)="getBuscarDepartamento(buscar)"
                     >

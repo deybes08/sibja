@@ -75,7 +75,7 @@
                                 <label class="label label-danger" *ngIf="escalaSalarial.estado=='ANULADO'">ANULADO</label>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="escalaSalarial.estado!='BORRADOR'" title="EIDTAR REGISTRO" (click)="amDetalleEscalaSalarial(detalleEscalaSalarial, am, escalaSalarial)"><i class="fa fa-handshake"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" [hidden]="escalaSalarial.estado!='BORRADOR'" title="EIDTAR REGISTRO" (click)="amDetalleEscalaSalarial(detalleEscalaSalarial, am, escalaSalarial)"><i class="fa fa-edit"></i></a>
                                 <a href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="escalaSalarial.estado!='BORRADOR'" title="ANULAR" (click)="anularEscalaSalarial(escalaSalarial)"><i class="fa fa-trash"></i></a>
                             </td>
                         </tr>

@@ -10,14 +10,14 @@ import org.springframework.data.jpa.repository.Query;
 public interface IEmpleadoDao extends JpaRepository<Empleado, Long>{
     
     /****************************************Cambio para paginacion******************************************/
-    @Query(value = "SELECT persona.*, empleado.* FROM  \n" +
-"nucleo.persona JOIN rrhh.empleado USING (idpersona) WHERE nombres like '%' || replace(?1, '*', '%')  || '%'    \n" +
+    @Query(value = "SELECT persona.*, empleado.*, 0 as clazz_ FROM  \n" +
+        "nucleo.persona JOIN rrhh.empleado USING (idpersona) WHERE nombres like '%' || replace(?1, '*', '%')  || '%'    \n" +
 				"or primer_apellido like '%' || replace(?1, '*', '%') || '%'  \n" +
         "or segundo_apellido like '%' || replace(?1, '*', '%') || '%' \n" +
         "or extension like '%' || replace(?1, '*', '%') \n" +
         "order by (primer_apellido, segundo_apellido, nombres)",
     countQuery =  "SELECT count(*) FROM  \n" +
-"nucleo.persona JOIN rrhh.empleado USING (idpersona) WHERE nombres like '%' || replace(?1, '*', '%')  || '%'    \n" +
+        "nucleo.persona JOIN rrhh.empleado USING (idpersona) WHERE nombres like '%' || replace(?1, '*', '%')  || '%'    \n" +
 				"or primer_apellido like '%' || replace(?1, '*', '%') || '%'  \n" +
         "or segundo_apellido like '%' || replace(?1, '*', '%') || '%' \n" +
         "or extension like '%' || replace(?1, '*', '%') \n" +

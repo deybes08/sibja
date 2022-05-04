@@ -4,6 +4,8 @@ import java.time.LocalDate;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
+import javax.persistence.DiscriminatorColumn;
+import javax.persistence.DiscriminatorValue;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.JoinColumn;
@@ -17,6 +19,8 @@ import lombok.Data;
 
 @Entity
 @Table(name ="empleado", schema = "rrhh")
+@DiscriminatorValue("EMPLEADO")
+@DiscriminatorColumn(name="type_class")
 @Data
 public class Empleado extends Persona{
     
@@ -34,6 +38,8 @@ public class Empleado extends Persona{
     private String extension;
     @Column(unique = true, nullable = false, length = 20)
     private Integer codigo;
+    @Column(length = 25)
+    private String type_class;
 
     @JsonIgnoreProperties(value={"empleado", "hibernateLazyInitializer", "handler"}, allowSetters=true)
 	@OneToOne(fetch = FetchType.LAZY, mappedBy = "empleado", cascade = CascadeType.ALL)

@@ -196,8 +196,7 @@ export class CentroSaludComponent implements OnInit {
           }
         });
       });
-    }
-    
+    } 
   }
 
   update(): void {

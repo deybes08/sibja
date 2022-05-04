@@ -36,6 +36,20 @@ public class CentroSaludRestCtrl {
         return centroSaludService.findAll();
     }
 
+    @GetMapping("/centroSalud/centrosSaludDisponible/{municipio}")
+    public List<CentroSalud> findByPersonas(@PathVariable Municipio municipio){
+        return centroSaludService.findCentroSaludDisponiblesByMunicipio(municipio);
+    }
+
+    @GetMapping("/centroSalud/asignadosByRed/page/{page}/{descripcion}/{redSalud}")
+    public Page<CentroSalud> findByDescripcionAndRedSaludAsignados(@PathVariable Integer page, @PathVariable String descripcion,
+         @PathVariable RedSalud redSalud){
+        if(descripcion.isEmpty()){
+            descripcion="";
+        }
+        return centroSaludService.findByDescripcionAndRedSaludAsignados(descripcion, redSalud, PageRequest.of(page, 10));
+    }
+
     @GetMapping("/centroSalud/page/{page}/{descripcion}/{municipio}")
     public Page<CentroSalud> findByMunicipio(@PathVariable Integer page, @PathVariable String descripcion,
          @PathVariable Municipio municipio){
@@ -43,15 +57,6 @@ public class CentroSaludRestCtrl {
             descripcion="";
         }
         return centroSaludService.findByDescripcionAndMunicipioOrderByCodigoDesc(descripcion, municipio, PageRequest.of(page, 10));
-    }
-
-    @GetMapping("/centroSalud/red_salud/page/{page}/{descripcion}/{redSalud}")
-    public Page<CentroSalud> findByRedSalud(@PathVariable Integer page, @PathVariable String descripcion,
-         @PathVariable RedSalud redSalud){
-        if(descripcion.isEmpty()){
-            descripcion="";
-        }
-        return centroSaludService.findByDescripcionAndRedSaludOrderByCodigoDesc(descripcion, redSalud, PageRequest.of(page, 10));
     }
 
     @GetMapping("/centroSalud/{id}")
