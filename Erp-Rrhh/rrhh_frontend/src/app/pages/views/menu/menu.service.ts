@@ -13,7 +13,7 @@ import { LoginService } from '../login/login.service';
 })
 export class MenuService {
 
-  private host = `${environment.host}/api/menu`;
+  private host = `${environment.host_registrarSistema}/api/menu`;
 
   private sigla = `${siglaSistema}`;
 
