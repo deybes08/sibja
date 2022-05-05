@@ -70,7 +70,7 @@
         <div class="form-group row">
             <label class="col-md-3 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>&nbsp;Codigo :</label>
             <div class="col-md-9  p-l-5 p-r-5"> 
-                <input type="number" class="form-control" [(ngModel)]="entidad.codigo" name="codigo" placeholder="Ingrese el Codigo " #codigo="ngModel"
+                <input type="text" class="form-control" [(ngModel)]="entidad.codigo" name="codigo" placeholder="Ingrese el Codigo " #codigo="ngModel"
                 [ngClass]="{'is-invalid': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}" required/>
                 <div class="invalid-feedback">
                     <strong *ngIf="codigo?.errors?.required">Campo requerido</strong>
