@@ -67,7 +67,18 @@
       <div class="row">
         <p class="text text-danger">(*) Campos Obligatorios</p>
       </div>
-      <form #myForm="ngForm" class="form-horizontal form-bordered" name="fuenteFinanciamiento">        
+      <form #myForm="ngForm" class="form-horizontal form-bordered" name="fuenteFinanciamiento">   
+        <div class="form-group row">
+          <label for="descripcion" class="col-md-4 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>&nbsp;Codigo</label>
+          <div class="col-md-8  p-l-5 p-r-5">
+            <input type="text" [(ngModel)]="fuenteFinanciamiento.codigo" name="codigo" class="form-control" placeholder="Codigo" #codigo="ngModel"
+            [ngClass]="{'is-invalid': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}" (ngModelChange)="fuenteFinanciamiento.codigo = $event.toUpperCase()"  required>          
+            <div class="invalid-feedback">
+              <strong *ngIf="codigo?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+        </div>
+             
         <div class="form-group row">
           <label for="fuenteFinanciamiento" class="col-md-4 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>&nbsp;Fuente Financiamiento</label>
           <div class="col-md-8  p-l-5 p-r-5">
@@ -79,16 +90,6 @@
             </div>
           </div>
         </div> 
-        <div class="form-group row">
-          <label for="descripcion" class="col-md-4 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>&nbsp;Codigo</label>
-          <div class="col-md-8  p-l-5 p-r-5">
-            <input type="text" [(ngModel)]="fuenteFinanciamiento.codigo" name="codigo" class="form-control" placeholder="Codigo" #codigo="ngModel"
-            [ngClass]="{'is-invalid': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}" (ngModelChange)="fuenteFinanciamiento.codigo = $event.toUpperCase()"  required>          
-            <div class="invalid-feedback">
-              <strong *ngIf="codigo?.errors?.required">Campo requerido</strong>
-            </div>
-          </div>
-        </div>        
       </form>
     </div>
     <div class="modal-footer">
