@@ -20,7 +20,7 @@ import { RankingService } from './ranking.service';
 })
 export class RankingComponent implements OnInit {
 
-  tituloPanel :String = "Reportes Planificacion";
+  tituloPanel :String = "Reportes Rankigs";
   titulo: String;
   modalOptions:NgbModalOptions;
   model: NgbDateStruct;
