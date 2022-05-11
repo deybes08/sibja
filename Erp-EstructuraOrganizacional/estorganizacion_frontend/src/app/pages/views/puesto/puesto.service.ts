@@ -19,11 +19,13 @@ import { LoginService } from '../login/login.service';
       return this.http.get<Puesto[]>(this.host);
     }
 
-    getAllPuestosPage(page: number, parametrosBusqueda: object): Observable<any> {
-      /***************extraer variables del objeto******************/
-      let descripcion = parametrosBusqueda["descripcion"];   
-      /*************************************************************/
-      return this.http.get(this.host + '/page/' + page  + '/' + descripcion).pipe(
+    getPuestosByEscalaSalarial(idEscalaSalarial: number): Observable<Puesto[]> {
+      return this.http.get<Puesto[]>(`${this.host}/byEscalaSalarial/${idEscalaSalarial}`);
+    }
+
+    getAllPuestosPage(buscar: string, page: number): Observable<any> {
+
+      return this.http.get<any>(`${this.host}/page/${page}/${buscar}`).pipe(
         tap((response: any) => {
           (response.content as Puesto[]).forEach(puesto => {});
         }),

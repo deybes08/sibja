@@ -15,30 +15,49 @@
         </div>
 
         <div class="row mb-2">
-            <div class="col-md-3">
+            <div class="col-md-2">
                 <label>GESTION:</label>
-                <select class="form-control" name="da" [(ngModel)]="gestion">
+                <select 
+                class="form-control" 
+                name="da" 
+                [(ngModel)]="gestion"
+                (ngModelChange)="vaciarResultado()">
                     <option *ngFor="let gestion of gestiones" [ngValue]="gestion">{{gestion.gestion}}</option>
                 </select>
             </div>
 
             <div class="col-md-3">
                 <label>FUENTE FINANCIAMIENTO:</label>
-                <select class="form-control" name="da" [(ngModel)]="fuenteFinanciamiento" (ngModelChange)="(getOrganoFinanciadorByfuenteFinanciamiento(fuenteFinanciamiento))">
+                <select 
+                class="form-control" 
+                name="da" 
+                [(ngModel)]="fuenteFinanciamiento" 
+                (ngModelChange)="(getOrganoFinanciadorByfuenteFinanciamiento(fuenteFinanciamiento))"
+                [disabled]="!gestion">
                     <option *ngFor="let fuenteFinanciamiento of fuenteFinanciamientos" [ngValue]="fuenteFinanciamiento">{{fuenteFinanciamiento.fuenteFinanciamiento}}</option>
                 </select>
             </div>
 
             <div class="col-md-3">
                 <label>ORGANO FINANCIADOR:</label>
-                <select class="form-control" name="organoFinanciador" [(ngModel)]="organoFinanciador" (ngModelChange)="(getEscalaSalarial(gestion, organoFinanciador))">
+                <select 
+                class="form-control" 
+                name="organoFinanciador" 
+                [(ngModel)]="organoFinanciador" 
+                (ngModelChange)="(getEscalaSalarial(gestion, organoFinanciador))"
+                [disabled]="!gestion">
                     <option *ngFor="let organoFinanciador of organoFinanciadores" [ngValue]="organoFinanciador">{{organoFinanciador.descripcion}}</option>
                 </select>
             </div>
 
-            <div class="col-md-3">
+            <div class="col-md-4">
                 <label>ESCALA SALARIAL:</label>
-                <select class="form-control" name="escalaSalarial" [(ngModel)]="escalaSalarial" (ngModelChange)="(getBuscarDetalleEscalaSalarial('idEscalaSalarial', escalaSalarial.idEscalaSalarial, 'busqueda', 0, true))">
+                <select 
+                class="form-control" 
+                name="escalaSalarial" 
+                [(ngModel)]="escalaSalarial" 
+                (ngModelChange)="getBuscarDetalleEscalaSalarial()"
+                [disabled]="!gestion">
                     <option *ngFor="let escalaSalarial of escalaSalariales" [ngValue]="escalaSalarial">{{escalaSalarial.denominacion + " [" + escalaSalarial.estado + "]"}}</option>
                 </select>
             </div>
@@ -54,9 +73,10 @@
                         <tr>
                             <th>Nro.</th>
                             <th>Categoria</th>
-                            <th>Nivel Escala Salarial</th>
-                            <th>Haber Básico</th>
-                            <th>Cantidad Ítem</th>
+                            <th class="text-center">Nivel Escala Salarial</th>
+                            <th>Puesto</th>
+                            <th class="text-right">Haber Básico</th>
+                            <th class="text-center">Cantidad</th>
                             <th>Estado</th>
                             <th>Opciones</th>
                         </tr>
@@ -65,9 +85,10 @@
                         <tr *ngFor="let detalleEscalaSalarial of detalleEscalaSalariales; let i = index">
                             <td>{{i + 1}}</td>
                             <td>{{detalleEscalaSalarial.categorias.descripcion}}</td>
-                            <td>{{detalleEscalaSalarial.nivelEscalaSalarial}}</td>
-                            <td>{{detalleEscalaSalarial.haberBasico}}</td>
-                            <td>{{detalleEscalaSalarial.cantidadItem}}</td>
+                            <td class="text-center">{{detalleEscalaSalarial.nivelEscalaSalarial}}</td>
+                            <td class="text-left">{{ detalleEscalaSalarial.puestos.descripcion }}</td>
+                            <td class="text-right">{{detalleEscalaSalarial.haberBasico + " Bs."}}</td>
+                            <td class="text-center">{{detalleEscalaSalarial.cantidadItem}}</td>
                             <td>
                                 <label class="label label-default" *ngIf="escalaSalarial.estado=='BORRADOR'">BORRADOR</label>
                                 <label class="label label-warning" *ngIf="escalaSalarial.estado=='APROBADO'">APROBADO</label>
@@ -81,12 +102,21 @@
                         </tr>
                     </tbody>
                 </table>
-                <div class="paginador" *ngFor="let pagina of paginas;">
-                    <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
-                        (click)="getBuscarEscalaSalarial('', undefined, 'paginador', pagina-1, true)">
-                        {{pagina}}
-                    </div>
-                </div>
+                
+                <ngb-pagination 
+                class="d-flex justify-content-center table-responsive" 
+                *ngIf="detalleEscalaSalariales?.length>0" 
+                (pageChange)="cambioPagina($event)" 
+                [collectionSize]="totalElements" 
+                [(page)]="currenPage"
+                [pageSize]="itemsPage" 
+                [maxSize]="10" 
+                [rotate]="true" 
+                [boundaryLinks]="true"
+                >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+                </ngb-pagination>
             </div>
         </div>
     </div>
@@ -103,12 +133,33 @@
         <form class="form-horizontal form-bordered" name="cargo" #myForm="ngForm">
             <div class="row">
                 <b class="text-danger">*</b><label for="institucion">Categoria</label>
-                <select [compareWith]="compararCategoria" name="categorias" class="form-control" [(ngModel)]="detalleEscalaSalarial.categorias" #categori="ngModel"
-                [ngClass]="{'is-invalid': categori?.errors && (categori?.touched || categori?.dirty), 'is-valid':categori?.valid}" required>
+                <select 
+                [compareWith]="compararCategoria" 
+                name="categorias" class="form-control" 
+                [(ngModel)]="detalleEscalaSalarial.categorias" 
+                #categori="ngModel"
+                [ngClass]="{'is-invalid': categori?.errors && (categori?.touched || categori?.dirty), 'is-valid':categori?.valid}" 
+                required>
                     <option *ngFor="let categoria of categorias" [ngValue]="categoria">{{categoria.descripcion}}</option>
                 </select>
                 <div class="invalid-feedback">
                   <strong *ngIf="categori?.errors?.required">Campo requerido</strong>
+                </div>
+            </div>
+            <div class="row">
+                <b class="text-danger">*</b><label for="puesto">Puesto</label>
+                <select 
+                [compareWith]="compararPuesto" 
+                name="puestos" class="form-control" 
+                [(ngModel)]="detalleEscalaSalarial.puestos" 
+                #puest="ngModel"
+                [ngClass]="{'is-invalid': puest?.errors && (puest?.touched || puest?.dirty), 'is-valid':puest?.valid}"
+                [disabled]="estadoPuesto" 
+                required>
+                    <option *ngFor="let puesto of puestos" [ngValue]="puesto"> {{puesto.descripcion}} </option>
+                </select>
+                <div class="invalid-feedback">
+                  <strong *ngIf="puest?.errors?.required">Campo requerido</strong>
                 </div>
             </div>
             <div class="row">
@@ -128,7 +179,7 @@
                 </div>
             </div>
             <div class="row">
-                <b class="text-danger">*</b><label for="institucion">Catindad Ítem:</label>
+                <b class="text-danger">*</b><label for="institucion">Catindad:</label>
                 <input type="number" [(ngModel)]="detalleEscalaSalarial.cantidadItem" name="cantidadItem" class="form-control" placeholder="Catidad Ítem" #cantidadItem="ngModel"
                     [ngClass]="{'is-invalid': cantidadItem?.errors && (cantidadItem?.touched || cantidadItem?.dirty), 'is-valid':cantidadItem?.valid}" required>
                 <div class="invalid-feedback">

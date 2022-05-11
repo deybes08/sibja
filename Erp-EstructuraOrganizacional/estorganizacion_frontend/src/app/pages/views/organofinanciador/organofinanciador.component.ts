@@ -27,12 +27,17 @@ export class OrganofinanciadorComponent implements OnInit {
   tituloPanel: String = "ORGANOS FINANCIADORES";
   estadoBoton: boolean;
 
-   /*******Para paginador*******/
-   buscar: any;
-   paginas: number[];
-   botonActivoPaginador: number = 0;
-   parametrosBusqueda: object = {};
-   /****************************/
+  /*******Para paginador*******/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(private organoFinanciadorService: OrganofinanciadorService, private ngModal: NgbModal,
     private paginadorService: PaginadorService, private fuenteFinanciamientoService: FuentefinanciamientoService) {
@@ -69,7 +74,7 @@ export class OrganofinanciadorComponent implements OnInit {
       this.organoFinanciadorService.createOrganoFinanciador(this.organoFinanciador).subscribe((response) => {
         console.log(response);
         this.close();
-        this.getBuscarOrganoFinanciador('idFuenteFinanciamiento', this.fuenteFinanciamiento.idFuenteFinanciamiento, 'busqueda', 0, true);
+        this.getBuscarOrganoFinanciador();
         Swal.fire({
           title: "Nuevo Registro",
           html: `<b>${response.organoFinanciador.descripcion}</b>: Se ha creado correctamente en la Base de Datos`,
@@ -96,27 +101,25 @@ export class OrganofinanciadorComponent implements OnInit {
     });
   }
 
-  getBuscarOrganoFinanciador(clave, valor, disparador, pagina, ejecutarBusqueda) {
+  getBuscarOrganoFinanciador() {
 
-    if (disparador != "disparador") {
-      this.parametrosBusqueda[clave] = valor;
-    }
-    if (ejecutarBusqueda == true) {
-      this.organoFinanciadorService
-        .getBuscarOrganoFinanciador(pagina, this.parametrosBusqueda)
-        .pipe(
-          tap((response) => {
-            (response.content as OrganoFinanciador[]).forEach((cargo) => {});
-          })
-        )
-        .subscribe((response) => {
-          this.organoFinanciadores = response.content as OrganoFinanciador[];
-          this.total = this.organoFinanciadores.length;
-          this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-          this.paginas = this.paginadorService.ordenarPaginador(pagina,response.totalPages);
-          this.paginas.reverse();
-        });
-    }
+    this.organoFinanciadorService.getBuscarOrganoFinanciador(
+    this.fuenteF.idFuenteFinanciamiento, 
+    this.pagina)
+    .pipe(
+      tap((response) => {
+        (response.content as OrganoFinanciador[]).forEach((cargo) => {});
+      })
+    )
+    .subscribe((response) => {
+      this.organoFinanciadores = response.content as OrganoFinanciador[];
+      this.total = response.totalElements;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
   getAllFuenteFinanciamientoVigentes() {
@@ -130,4 +133,9 @@ export class OrganofinanciadorComponent implements OnInit {
   close(): void {
     this.ngModal.dismissAll();
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarOrganoFinanciador();
+  };
 }

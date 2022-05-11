@@ -22,11 +22,9 @@ export class CategoriaService {
     return this.http.get<any>(`${this.host}/${idcategoria}`);
   }
 
-  getAllCategoriaPage(page: number, parametrosBusqueda: object): Observable<any> {
-    /***************extraer variables del objeto******************/
-    let descripcion = parametrosBusqueda["descripcion"];
-    /*************************************************************/
-    return this.http.get(`${this.host}/page/${page}/${descripcion}`).pipe(
+  getAllCategoriaPage(buscar: string, page: number): Observable<any> {
+
+    return this.http.get<any>(`${this.host}/page/${page}/${buscar}`).pipe(
       tap((response: any) => {
         (response.content as Categoria[]).forEach((categoria) => {});
       }),

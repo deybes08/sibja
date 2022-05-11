@@ -16,7 +16,7 @@ public interface IDetalleEscalaSalarialService {
     
     public DetalleEscalaSalarial save(DetalleEscalaSalarial detalleEscalaSalarial);
 
-    public Page<DetalleEscalaSalarial> findByEscalaSalarial(EscalaSalarial escalaSalarial, Pageable pageable); 
+    public Page<DetalleEscalaSalarial> findByEscalaSalarialOrderByIdDetalleEscalaSalarialDesc(EscalaSalarial escalaSalarial, Pageable pageable); 
 
     public List<DetalleEscalaSalarial> findByDetalleEscalaSalarialDisponible(Long idEscalaSalarial);
 }

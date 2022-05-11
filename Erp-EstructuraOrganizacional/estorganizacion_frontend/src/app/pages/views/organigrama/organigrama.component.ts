@@ -30,12 +30,18 @@ export class OrganigramaComponent implements OnInit {
   startDate = new FormControl(new Date());
   endDate = new FormControl(new Date());
   clonarBoton: boolean;
+  
   /*******Para paginador*******/
-  buscar: any;
-  paginas: number[];
-  botonActivoPaginador: number = 0;
-  parametrosBusqueda: object = {};
-  /****************************/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(
     private organigramaService: OrganigramaService,
@@ -58,8 +64,9 @@ export class OrganigramaComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.buscar = '';
     this.getAllEntidades();
-    this.getBuscarOrganigrama("descripcion", "*", "busqueda", 0, true);
+    this.getBuscarOrganigrama();
     this.estadoBoton = true;
   }
 
@@ -70,45 +77,25 @@ export class OrganigramaComponent implements OnInit {
     });
   }
 
-  getBuscarOrganigrama(clave, valor, disparador, pagina, ejecutarBusqueda) {
-    if (disparador == "paginador") {
-      if (
-        this.buscar == null ||
-        this.buscar === "" ||
-        this.buscar === undefined
-      ) {
-        valor = "*";
-      } else {
-        valor = this.buscar;
-      }
-    } else {
-      if (valor == null || valor === "" || valor === undefined) {
-        valor = "*";
-      }
-    }
+  getBuscarOrganigrama() {
 
-    if (disparador != "disparador") {
-      this.parametrosBusqueda[clave] = valor;
-    }
-    if (ejecutarBusqueda == true) {
-      this.organigramaService
-        .getAllOrganigramaBuscador(pagina, this.parametrosBusqueda)
-        .pipe(
-          tap((response) => {
-            (response.content as Organigrama[]).forEach((organigrama) => {});
-          })
-        )
-        .subscribe((response) => {
-          this.organigramas = response.content as Organigrama[];
-          this.total = this.organigramas.length;
-          this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-          this.paginas = this.paginadorService.ordenarPaginador(
-            pagina,
-            response.totalPages
-          );
-          this.paginas.reverse();
-        });
-    }
+    this.organigramaService.getAllOrganigramaBuscador(
+    this.buscar == '' ? '*' : this.buscar, 
+    this.pagina)
+    .pipe(
+      tap((response) => {
+        (response.content as Organigrama[]).forEach((organigrama) => {});
+      })
+    )
+    .subscribe((response) => {
+      this.organigramas = response.content as Organigrama[];
+      this.total = response.totalElements;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
   getOrganigramaById(organigrama) {
@@ -134,7 +121,7 @@ export class OrganigramaComponent implements OnInit {
         }).then((result) => {
           if (result.value) {
             this.clonarBoton = true;
-            this.getBuscarOrganigrama("", "*", "busqueda", 0, true);
+            this.getBuscarOrganigrama();
           }
         });
       });
@@ -200,7 +187,7 @@ export class OrganigramaComponent implements OnInit {
         .createOrganigrama(this.organigrama)
         .subscribe((response) => {
           this.close();
-          this.getBuscarOrganigrama("", "*", "busqueda", 0, true);
+          this.getBuscarOrganigrama();
           Swal.fire({
             title: "Nuevo Registro",
             html: `<b>${response.organigrama.descripcion}</b>: Se ha creado correctamente en la Base de Datos`,
@@ -221,7 +208,7 @@ export class OrganigramaComponent implements OnInit {
       .updateOrganigrama(this.organigrama)
       .subscribe((response) => {
         this.close();
-        this.getBuscarOrganigrama("", "*", "busqueda", 0, true);
+        this.getBuscarOrganigrama();
         Swal.fire(
           `Actualizacion`,
           `<b>${response.organigrama.descripcion}</b> : ${response.mensaje}`,
@@ -245,7 +232,7 @@ export class OrganigramaComponent implements OnInit {
         this.organigramaService
           .updateOrganigrama(organigrama)
           .subscribe((response) => {
-            this.getBuscarOrganigrama("", "*", "busqueda", 0, true);
+            this.getBuscarOrganigrama();
             Swal.fire("Eliminado!", `${response.mensaje}`, "success");
           });
       }
@@ -261,4 +248,9 @@ export class OrganigramaComponent implements OnInit {
   close(): void {
     this.ngModal.dismissAll();
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarOrganigrama();
+  };
 }

@@ -39,8 +39,8 @@ public class DetalleEscalaSalarialServiceImpl implements IDetalleEscalaSalarialS
 
     @Override
     @Transactional(readOnly = true)
-    public Page<DetalleEscalaSalarial> findByEscalaSalarial(EscalaSalarial escalaSalarial, Pageable pageable) {
-        return detalleEscalaSalarialDao.findByEscalaSalarial(escalaSalarial, pageable);
+    public Page<DetalleEscalaSalarial> findByEscalaSalarialOrderByIdDetalleEscalaSalarialDesc(EscalaSalarial escalaSalarial, Pageable pageable) {
+        return detalleEscalaSalarialDao.findByEscalaSalarialOrderByIdDetalleEscalaSalarialDesc(escalaSalarial, pageable);
     }
 
     @Override

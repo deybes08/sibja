@@ -77,11 +77,6 @@ public class OrganigramaDetalle implements Serializable{
     
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idpuesto", nullable = false)
-    private Puestos puestos;
-    
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idDetalleEscalaSalarial")
     private DetalleEscalaSalarial detalleEscalaSalarial;
     

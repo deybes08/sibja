@@ -12,7 +12,7 @@ import bo.gob.bja.appeo.entities.EscalaSalarial;
 
 public interface IDetalleEscalaSalarialDao extends JpaRepository<DetalleEscalaSalarial, Long> {
     
-    Page<DetalleEscalaSalarial> findByEscalaSalarial(EscalaSalarial escalaSalarial, Pageable pageable); 
+    Page<DetalleEscalaSalarial> findByEscalaSalarialOrderByIdDetalleEscalaSalarialDesc(EscalaSalarial escalaSalarial, Pageable pageable); 
 
     @Query(value = "select * \n"
     +"from estructura_organizacional.detalle_escala_salarial as des \n"

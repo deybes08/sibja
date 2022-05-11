@@ -13,6 +13,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -45,7 +46,7 @@ public class DetalleEscalaSalarialRestCtrl {
 
     @GetMapping("detalleEscalaSalarial/page/{page}/{escalaSalarial}")
     public Page<DetalleEscalaSalarial> index(@PathVariable Integer page, @PathVariable EscalaSalarial escalaSalarial){
-        return detalleEscalaSalarialService.findByEscalaSalarial(escalaSalarial, PageRequest.of(page, 10));
+        return detalleEscalaSalarialService.findByEscalaSalarialOrderByIdDetalleEscalaSalarialDesc(escalaSalarial, PageRequest.of(page, 10));
     }
 
     @GetMapping("/detalleEscalaSalarial/escalasalarial/{idGestion}/{organoFinanciador}")
@@ -89,6 +90,37 @@ public class DetalleEscalaSalarialRestCtrl {
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("detalleEscalaSalarial", detalleEscalaSalarialNew);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/detalleEscalaSalarial/{id}")
+    public ResponseEntity<?> update (@RequestBody DetalleEscalaSalarial detalleEscalaSalarial, @PathVariable Long id){
+        
+        DetalleEscalaSalarial detalleEscalaSalarialActual = detalleEscalaSalarialService.findById(id);
+        DetalleEscalaSalarial detalleEscalaSalarialUpdate = null;
+
+        Map<String, Object> response = new HashMap<>();
+        
+        if (detalleEscalaSalarialActual == null){
+            response.put("mensaje", "Error: no se pudo editar el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }
+        
+        try {
+            detalleEscalaSalarialActual.setCantidadItem(detalleEscalaSalarial.getCantidadItem());
+            detalleEscalaSalarialActual.setCategorias(detalleEscalaSalarial.getCategorias());
+            detalleEscalaSalarialActual.setEscalaSalarial(detalleEscalaSalarial.getEscalaSalarial());           
+            detalleEscalaSalarialActual.setHaberBasico(detalleEscalaSalarial.getHaberBasico());
+            detalleEscalaSalarialActual.setNivelEscalaSalarial(detalleEscalaSalarial.getNivelEscalaSalarial());
+
+            detalleEscalaSalarialUpdate = detalleEscalaSalarialService.save(detalleEscalaSalarialActual);            
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("detalleEscalaSalarial", detalleEscalaSalarialUpdate);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 }

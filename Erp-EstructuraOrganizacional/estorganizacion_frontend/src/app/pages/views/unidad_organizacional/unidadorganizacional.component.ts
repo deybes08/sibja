@@ -29,20 +29,26 @@ export class UnidadorganizacionalComponent implements OnInit {
   nuevo: Boolean;
   tituloPanel: String = "UNIDADES ORGANIZACIONALES";
   denominacion: string;
-  ddireccionesAdministrativas: String;
+  ddireccionesAdministrativas: DireccionAdministrativa;
   entidadpru: string;
   mostrarBotonNuevo: boolean = false;
   dunidadOrganizacional: UnidadOrganizacional;
   estadoBoton: Boolean;
   startDate = new FormControl(new Date());
   endDate = new FormControl(new Date());
-  mostrarBusqueda: Boolean = false;
+  
+  
   /*******Para paginador*******/
-  buscar: any;
-  paginas: number[];
-  botonActivoPaginador: number = 0;
-  parametrosBusqueda: object = {};
-  /****************************/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(
     private ngModal: NgbModal,
@@ -62,54 +68,33 @@ export class UnidadorganizacionalComponent implements OnInit {
   ngOnInit() {
     this.getAllEntidades();
     this.estadoBoton = true;
+    this.buscar = '';
   }
 
-  getBuscarUnidadOrganizacional(clave,valor,disparador,pagina,ejecutarBusqueda) {
-    if (disparador == "paginador") {
-      if (
-        this.buscar == null ||
-        this.buscar === "" ||
-        this.buscar === undefined
-      ) {
-        valor = "*";
-      } else {
-        valor = this.buscar;
-      }
-    } else {
-      if (valor == null || valor === "" || valor === undefined) {
-        valor = "*";
-      }
-    }
+  getBuscarUnidadOrganizacional() {
 
-    if (disparador != "disparador") {
-      this.parametrosBusqueda[clave] = valor;
-    }
+    this.denominacion = this.ddireccionesAdministrativas.descripcion;
 
-    if (ejecutarBusqueda == true) {
-      this.denominacion = this.parametrosBusqueda[
-        "objetoDireccionesAdministrativas"
-      ].descripcion;      
-      this.uoService
-        .getAllUnidadOrganizacionalPage(pagina, this.parametrosBusqueda)
-        .pipe(
-          tap((response) => {
-            (response.content as UnidadOrganizacional[]).forEach(
-              (unidadOrganizacional) => {}
-            );
-          })
-        )
-        .subscribe((response) => {
-          this.unidadesOrganizacionales = response.content as UnidadOrganizacional[];
-          this.total = this.unidadesOrganizacionales.length;
-          if(this.total > 0){
-            this.mostrarBusqueda = true;
-          };
-          this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-          this.paginas = this.paginadorService.ordenarPaginador(pagina,response.totalPages);
-          this.paginas.reverse();
-          this.mostrarBotonNuevo = true;
-        });
-    }
+    this.uoService.getAllUnidadOrganizacionalPage(
+    this.ddireccionesAdministrativas.idda,
+    this.buscar == '' ? '*' : this.buscar, 
+    this.pagina)
+    .pipe(
+      tap((response) => {
+        (response.content as UnidadOrganizacional[]).forEach(
+          (unidadOrganizacional) => {}
+        );
+      })
+    )
+    .subscribe((response) => {
+      this.unidadesOrganizacionales = response.content as UnidadOrganizacional[];
+      this.total = response.totalElements;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
   //Funcion que optiene la lista de Entidades
@@ -120,15 +105,12 @@ export class UnidadorganizacionalComponent implements OnInit {
   }
   //Funcion que optiene la lista de Direcciones Administrativas por Entidad
   getAllDasByEntidad(entidad) {
-    this.paginas = [];
+    this.ddireccionesAdministrativas = null;
     this.direccionesAdministrativas = null;
     this.daService.getListaDaByEntidad(entidad).subscribe((response) => {
       this.direccionesAdministrativas = response;
       this.total = this.direccionesAdministrativas.length;
-      if (this.total == 0) {
-        this.mostrarBotonNuevo = false;
-        this.unidadesOrganizacionales = null;
-      }
+
       this.unidadesOrganizacionales = null;      
     });
   }
@@ -137,16 +119,6 @@ export class UnidadorganizacionalComponent implements OnInit {
     this.uoService.getAllUnidadOrganizacional().subscribe((response) => {
       this.unidadesOrganizacionales = response;
     });
-  }
-  //Funcion que optiene la lista de Unidades Organizacionales por Direccion Administrativa
-  getAllUnidadOrganizacionalByDa(direcAdministrativa) {
-    this.denominacion = direcAdministrativa.descripcion;
-    this.uoService
-      .getAllUnidadOrganizacionalByDa(direcAdministrativa.idda)
-      .subscribe((response) => {
-        this.unidadesOrganizacionales = response;
-        this.total = this.unidadesOrganizacionales.length;
-      });
   }
 
   amUnidadOrganizacional(dUnidadOrganizacional, amunidadorganizacional) {
@@ -172,13 +144,8 @@ export class UnidadorganizacionalComponent implements OnInit {
         .createUnidadOrganizacional(this.unidadOrganizacional)
         .subscribe((response) => {
           this.close();          
-          this.getBuscarUnidadOrganizacional(
-            "objetoDireccionesAdministrativas",
-            direccionAdministrativa,
-            "2ndcombo",
-            0,
-            true
-          );
+          this.getBuscarUnidadOrganizacional();
+
           Swal.fire({
             title: "Nuevo Registro",
             html: `<b>${response.unidadOrganizacional.descripcion}</b>: Se ha creado correctamente en la Base de Datos`,
@@ -199,13 +166,8 @@ export class UnidadorganizacionalComponent implements OnInit {
       .updateUnidadOrganizacional(this.unidadOrganizacional)
       .subscribe((response) => {
         this.ngModal.dismissAll();        
-        this.getBuscarUnidadOrganizacional(
-          "objetoDireccionesAdministrativas",
-          this.unidadOrganizacional.direccionAdministrativa,
-          "2ndcombo",
-          0,
-          true
-        );
+        this.getBuscarUnidadOrganizacional();
+        
         Swal.fire(
           `Actualizacion`,
           `<b>${response.unidadOrganizacional.descripcion}</b> : ${response.mensaje}`,
@@ -229,9 +191,7 @@ export class UnidadorganizacionalComponent implements OnInit {
         this.uoService
           .updateUnidadOrganizacional(unidadOrganizacional)
           .subscribe((response) => {
-            this.getAllUnidadOrganizacionalByDa(
-              unidadOrganizacional.direccionAdministrativa
-            );
+            this.getBuscarUnidadOrganizacional();
             Swal.fire("Eliminado!", `${response.mensaje}`, "success");
           });
       }
@@ -241,4 +201,9 @@ export class UnidadorganizacionalComponent implements OnInit {
   close(): void {
     this.ngModal.dismissAll();
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarUnidadOrganizacional();
+  };
 }

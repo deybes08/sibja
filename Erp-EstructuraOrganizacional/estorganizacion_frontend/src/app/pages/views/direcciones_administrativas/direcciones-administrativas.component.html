@@ -13,7 +13,7 @@
             <label class="col-md-2 col-form-label">ENTIDAD:</label>
           </div>
           <select class="form-control col-md-8" name="da" [(ngModel)]="entidad"
-            (ngModelChange)="(getBuscarDirecAdmin('objetoEntidad', entidad, '1Combo', 0, true))">
+            (ngModelChange)="getBuscarDirecAdmin()">
             <option *ngFor="let entidad of entidades" [ngValue]="entidad">{{entidad.descripcion}}</option>
           </select>
         </div>
@@ -23,9 +23,14 @@
           <div>
             <label class="col-md-2 col-form-label">BUSCAR:&nbsp;</label>
           </div>
-          <input type="text" class="form-control" name="buscar"
-            (keyup.enter)="getBuscarDirecAdmin('descripcion',buscar,'busqueda',0, true)" [(ngModel)]="buscar"
-            (ngModelChange)="buscar = $event.toUpperCase()">
+          <input 
+          type="text" 
+          class="form-control" 
+          name="buscar"
+          (keyup.enter)="getBuscarDirecAdmin('descripcion',buscar,'busqueda',0, true)" 
+          [(ngModel)]="buscar"
+          (ngModelChange)="buscar = $event.toUpperCase()"
+          [disabled]="!entidad">
           <span class="input-group-append">
             <button class="btn btn-info" type="button" title="BUSCAR"
               (click)="getBuscarDirecAdmin('descripcion',buscar,'busqueda',0, true)"><i
@@ -67,7 +72,7 @@
                 <label class="label label-success" *ngIf="da.estadoRegistro">Activo</label>
               </td>
               <td>
-                <a href="javascript:void(0)" class="btn btn-sm btn-warning"
+                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1"
                   (click)="amDireccionAdministrativa(da,amda)"><i class="fa fa-edit"></i></a>
                 <a href="javascript:void(0)" class="btn btn-sm btn-danger" (click)="delete(da)"><i
                     class="fa fa-trash"></i></a>
@@ -75,12 +80,21 @@
             </tr>
           </tbody>
         </table>
-        <div class="paginador" *ngFor="let pagina of paginas;">
-          <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
-            (click)="getBuscarDirecAdmin('', undefined, 'paginador', pagina-1, true)">
-            {{pagina}}
-          </div>
-        </div>
+        
+        <ngb-pagination 
+          class="d-flex justify-content-center table-responsive" 
+          *ngIf="das?.length>0" 
+          (pageChange)="cambioPagina($event)" 
+          [collectionSize]="totalElements" 
+          [(page)]="currenPage"
+          [pageSize]="itemsPage" 
+          [maxSize]="10" 
+          [rotate]="true" 
+          [boundaryLinks]="true"
+          >
+              <ng-template ngbPaginationPrevious>Anterior</ng-template>
+              <ng-template ngbPaginationNext>Siguiente</ng-template>
+        </ngb-pagination>
       </div>
     </div>
   </div>

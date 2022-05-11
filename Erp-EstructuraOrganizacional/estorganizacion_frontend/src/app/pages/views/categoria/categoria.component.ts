@@ -24,11 +24,16 @@ export class CategoriaComponent implements OnInit {
   estadoBoton:    Boolean;
 
   /*******Para paginador*******/
-  buscar: any;
-  paginas: number[];
-  botonActivoPaginador: number = 0;
-  parametrosBusqueda: object = {};
-  /****************************/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(
     private categoriaService: CategoriaService,
@@ -44,45 +49,30 @@ export class CategoriaComponent implements OnInit {
    }
 
   ngOnInit() {
-    this.getBuscarCategoria("descripcion", "*", "busqueda", 0, true); //Parametros para paginador
+    this.buscar = '';
+    this.getBuscarCategoria(); //Parametros para paginador
     this.estadoBoton = true;
   }
 
-  getBuscarCategoria(clave, valor, disparador, pagina, ejecutarBusqueda) {
-    if (disparador == "paginador") {
-      if (
-        this.buscar == null ||
-        this.buscar === "" ||
-        this.buscar === undefined
-      ) {
-        valor = "*";
-      } else {
-        valor = this.buscar;
-      }
-    } else {
-      if (valor == null || valor === "" || valor === undefined) {
-        valor = "*";
-      }
-    }
-    if (disparador != "disparador") {
-      this.parametrosBusqueda[clave] = valor;
-    }
-    if (ejecutarBusqueda == true) {
-      this.categoriaService
-        .getAllCategoriaPage(pagina, this.parametrosBusqueda)
-        .pipe(
-          tap((response) => {
-            (response.content as Categoria[]).forEach((categoria) => {});
-          })
-        )
-        .subscribe((response) => {
-          this.categorias = response.content as Categoria[];
-          this.total = this.categorias.length;
-          this.botonActivoPaginador = pagina + 1;
-          this.paginas = this.paginadorService.ordenarPaginador(pagina,response.totalPages);
-          this.paginas.reverse();
-        });
-    }
+  getBuscarCategoria() {
+
+    this.categoriaService.getAllCategoriaPage(
+    this.buscar == '' ? '*' : this.buscar, 
+    this.pagina)
+    .pipe(
+      tap((response) => {
+        (response.content as Categoria[]).forEach((categoria) => {});
+      })
+    )
+    .subscribe((response) => {
+      this.categorias = response.content as Categoria[];
+      this.total = response.totalElements;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
   amCategoria(dcategoria, amcategoria) {
@@ -103,7 +93,7 @@ export class CategoriaComponent implements OnInit {
       this.estadoBoton = false;      
       this.categoriaService.createCategoria(this.categoria).subscribe((response) => {
         this.close();
-        this.getBuscarCategoria("descripcion", "*", "busqueda", 0, true);
+        this.getBuscarCategoria();
         Swal.fire({
           title: "Nuevo Registro",
           html: `<b>${response.Categorias.descripcion}</b>: Se ha creado correctamente en la Base de Datos`,
@@ -122,7 +112,7 @@ export class CategoriaComponent implements OnInit {
   update(): void {
     this.categoriaService.updateCategoria(this.categoria).subscribe((response) => {
       this.close();
-      this.getBuscarCategoria("descripcion", "*", "busqueda", 0, true);
+      this.getBuscarCategoria();
       Swal.fire(
         `Actualizacion`,
         `<b>${response.Categorias.descripcion}</b> : ${response.mensaje}`,
@@ -146,7 +136,7 @@ export class CategoriaComponent implements OnInit {
         this.categoriaService
           .updateCategoria(categoria)
           .subscribe((response) => {
-            this.getBuscarCategoria("", "*", "busqueda", 0, true);
+            this.getBuscarCategoria();
             Swal.fire("Eliminado!", `${response.mensaje}`, "success");
           });
       }
@@ -170,7 +160,7 @@ export class CategoriaComponent implements OnInit {
         this.categoriaService
           .updateCategoria(this.categoria)
           .subscribe((response) => {
-            this.getBuscarCategoria("", "*", "busqueda", 0, true);
+            this.getBuscarCategoria();
             Swal.fire("Aprobado!", `${response.mensaje}`, "success");
           });
       }
@@ -193,7 +183,7 @@ export class CategoriaComponent implements OnInit {
         this.categoriaService
           .updateCategoria(this.categoria)
           .subscribe((response) => {
-            this.getBuscarCategoria("", "*", "busqueda", 0, true);
+            this.getBuscarCategoria();
             Swal.fire("Anulado!", `${response.mensaje}`, "success");
           });
       }
@@ -216,7 +206,7 @@ export class CategoriaComponent implements OnInit {
         this.categoriaService
           .updateCategoria(this.categoria)
           .subscribe((response) => {
-            this.getBuscarCategoria("", "*", "busqueda", 0, true);
+            this.getBuscarCategoria();
             Swal.fire("Vigente!", `${response.mensaje}`, "success");
           });
       }
@@ -227,4 +217,8 @@ export class CategoriaComponent implements OnInit {
     this.ngModal.dismissAll();
   }
 
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarCategoria();
+  };
 }

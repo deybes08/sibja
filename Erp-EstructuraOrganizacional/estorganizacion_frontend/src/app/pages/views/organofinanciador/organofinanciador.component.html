@@ -44,12 +44,21 @@
                 </table>
             </div>
         </div>
-        <div class="paginador" *ngFor="let pagina of paginas;">
-            <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
-                (click)="getBuscarCargo('idFuenteFinanciamiento', fuenteFinanciamiento.idFuenteFinanciamiento, 'paginador', pagina-1, true)">
-                {{pagina}}
-            </div>
-        </div>
+        
+        <ngb-pagination 
+        class="d-flex justify-content-center table-responsive" 
+        *ngIf="organoFinanciadores?.length>0" 
+        (pageChange)="cambioPagina($event)" 
+        [collectionSize]="totalElements" 
+        [(page)]="currenPage"
+        [pageSize]="itemsPage" 
+        [maxSize]="10" 
+        [rotate]="true" 
+        [boundaryLinks]="true"
+        >
+            <ng-template ngbPaginationPrevious>Anterior</ng-template>
+            <ng-template ngbPaginationNext>Siguiente</ng-template>
+        </ngb-pagination>
     </div>
 </panel>
 

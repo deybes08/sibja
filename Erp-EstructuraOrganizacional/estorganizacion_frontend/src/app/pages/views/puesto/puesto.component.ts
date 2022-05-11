@@ -27,12 +27,18 @@ export class PuestoComponent implements OnInit {
   endDate     = new FormControl(new Date());
   filtroNumeros: RegExp = /^[0-9]/;
   validacionNumero: boolean = false;
+  
   /*******Para paginador*******/
-  buscar:any;
-  paginas: number[];
-  botonActivoPaginador:number = 0;
-  parametrosBusqueda:object = {};
-/****************************/  
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(private puestoService: PuestoService,private paginadorService: PaginadorService, private ngModal:NgbModal, private activateRoute: ActivatedRoute) {
     this.modalOptions={
@@ -43,7 +49,8 @@ export class PuestoComponent implements OnInit {
    }
 
   ngOnInit() {
-    this.getBuscarPuesto('descripcion', "*", 'busqueda', 0, true);//Parametros para paginador
+    this.buscar = '';
+    this.getBuscarPuesto();//Parametros para paginador
     this.estadoBoton = true;
   }
   
@@ -55,36 +62,24 @@ export class PuestoComponent implements OnInit {
     });
   }
 
-  getBuscarPuesto(clave, valor, disparador, pagina, ejecutarBusqueda) {
-    if(disparador == "paginador"){
-      if (this.buscar == null || this.buscar === '' || this.buscar === undefined) {
-        valor = '*';
-      }else{
-        valor = this.buscar;
-      }
-    }else{
-      if (valor == null || valor === '' || valor === undefined) {
-        valor = '*';
-      }
-    }
+  getBuscarPuesto() {
 
-    if(disparador != "disparador"){
-      this.parametrosBusqueda[clave] = valor;  
-    }  
-    if(ejecutarBusqueda == true){
-      this.puestoService.getAllPuestosPage(pagina, this.parametrosBusqueda)
-        .pipe(
-          tap(response => {
-            (response.content as Puesto[]).forEach(puesto => {});
-          })
-        ).subscribe(response => {
-          this.puestos = response.content as Puesto[];
-          this.total = this.puestos.length;                    
-          this.botonActivoPaginador = pagina + 1;           
-          this.paginas = this.paginadorService.ordenarPaginador(pagina, response.totalPages);
-          this.paginas.reverse();
-        });      
-    }
+    this.puestoService.getAllPuestosPage(
+    this.buscar == '' ? '*' : this.buscar, 
+    this.pagina)
+    .pipe(
+      tap(response => {
+        (response.content as Puesto[]).forEach(puesto => {});
+      })
+    ).subscribe(response => {
+      this.puestos = response.content as Puesto[];
+      this.total = response.totalElements;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    }); 
   }
 
   inputLongitud() {
@@ -114,7 +109,7 @@ export class PuestoComponent implements OnInit {
       this.puestoService.createPuesto(this.puesto)    
       .subscribe((response) => {            
         this.close()
-        this.getBuscarPuesto('descripcion', "*", 'busqueda', 0, true);        
+        this.getBuscarPuesto();        
         Swal.fire({
           title: 'Nuevo Registro',
           html:
@@ -136,7 +131,7 @@ export class PuestoComponent implements OnInit {
     this.puestoService.updatePuesto(this.puesto)
     .subscribe((response) => {
       this.ngModal.dismissAll();
-      this.getBuscarPuesto('descripcion', "*", 'busqueda', 0, true);
+      this.getBuscarPuesto();
       Swal.fire(`Actualizacion`, `<b>${response.Puesto.codigo}</b> : ${response.mensaje}`, 'success');
     });
   } 
@@ -156,7 +151,7 @@ export class PuestoComponent implements OnInit {
         puesto.estadoRegistro = false;
         this.puestoService.deletePuesto(puesto)
         .subscribe((response) => {
-          this.getBuscarPuesto('descripcion', "*", 'busqueda', 0, true);
+          this.getBuscarPuesto();
           Swal.fire('Eliminado!', `${response.mensaje}`, 'success');
         });
       }
@@ -166,4 +161,9 @@ export class PuestoComponent implements OnInit {
   close(): void {
     this.ngModal.dismissAll();
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarPuesto();
+  };
 }

@@ -23,25 +23,20 @@ import { Entidad } from '../../../entities/entidad';
       return this.http.get<any>(`${this.host}/${idda}`);
     }
 
-    getAllDireccionAdministrativaPage(page: number, parametrosBusqueda: object): Observable<any> {
-      let descripcion = parametrosBusqueda["descripcion"];
-      if(descripcion == null || descripcion === '' || descripcion === undefined){
-        descripcion = "*";
-      }
-      let identidad = parametrosBusqueda["objetoEntidad"].identidad;
-      return this.http.get(this.host + '/page/' + page  + '/' + identidad + '/' + descripcion).pipe(
-        tap((response: any) => {
-          (response.content as DireccionAdministrativa[]).forEach(direccionAdministrativa => {});
-        }),
-        map((response: any) => {
-          (response.content as DireccionAdministrativa[]).map(direccionAdministrativa => {
-            return direccionAdministrativa;
-          });
-          return response;
-        }),
-        tap(response => {
-          (response.content as DireccionAdministrativa[]).forEach(direccionAdministrativa => {});
-        })
+    getAllDireccionAdministrativaPage(identidad: number, buscar: string, page: number): Observable<any> {
+      return this.http.get<any>(`${this.host}/page/${page}/${identidad}/${buscar}`).pipe(
+      tap((response: any) => {
+        (response.content as DireccionAdministrativa[]).forEach(direccionAdministrativa => {});
+      }),
+      map((response: any) => {
+        (response.content as DireccionAdministrativa[]).map(direccionAdministrativa => {
+          return direccionAdministrativa;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as DireccionAdministrativa[]).forEach(direccionAdministrativa => {});
+      })
       );
     }
     

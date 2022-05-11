@@ -71,11 +71,6 @@ public class OrganigramaDetalle implements Serializable{
     @JoinColumn(name = "idcargo", nullable = false)
     private Cargos cargos;
     
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idpuesto", nullable = false)
-    private Puestos puestos;
-    
     @PrePersist
     public void prePersist() {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())

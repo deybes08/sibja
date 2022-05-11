@@ -40,11 +40,9 @@ export class DestalleescalasalarialService {
     return this.http.get<EscalaSalarial[]>(`${this.host}/escalasalarial/${gestion.idGestion}/${organoFinanciador.idOrganoFinanciador}`);
   }
 
-  getDetalleEscalaSalarialByEscalaSalarial(page: number, parametrosBusqueda: object): Observable<any> {
-    /***************extraer variables del objeto******************/
-    let idEscalaSalarial = parametrosBusqueda["idEscalaSalarial"];
-    /*************************************************************/
-    return this.http.get(`${this.host}/page/${page}/${idEscalaSalarial}`).pipe(
+  getDetalleEscalaSalarialByEscalaSalarial(idEscalaSalarial: number, page: number): Observable<any> {
+
+    return this.http.get<any>(`${this.host}/page/${page}/${idEscalaSalarial}`).pipe(
       tap((response: any) => {
         (response.content as DetalleEscalaSalarial[]).forEach((detalleEscalaSalarial) => {});
       }),
@@ -56,6 +54,16 @@ export class DestalleescalasalarialService {
       }),
       tap((response) => {
         (response.content as DetalleEscalaSalarial[]).forEach((detalleEscalaSalarial) => {});
+      })
+    );
+  }
+
+  updateDetalleEscalaSalarial(detalleEscalaSalarial: DetalleEscalaSalarial):Observable<any> {
+    return this.http.put<any>(`${this.host}/${detalleEscalaSalarial.idDetalleEscalaSalarial}`, detalleEscalaSalarial).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        Swal.fire('Error al editar ', e.error.mensaje,'error');
+        return throwError(e);
       })
     );
   }

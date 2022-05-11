@@ -5,6 +5,7 @@ import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { PaginadorService } from '../../../components/paginador/paginador.service';
+import { Administrativo } from '../../../entities/Administrativo';
 import { Empleado } from '../../../entities/empleado';
 import { Genero } from '../../../entities/genero';
 import { Infraestructura } from '../../../entities/infraestructura';
@@ -41,6 +42,8 @@ export class EmpleadoComponent implements OnInit {
   piso: Piso;
   oficinas: Oficina[];
   oficina: Oficina;
+  tipoPersonal: string;
+  administrativos: Administrativo[];
   //progreso: number = 0;
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
@@ -56,10 +59,15 @@ export class EmpleadoComponent implements OnInit {
   complementoYaExiste: boolean = false;
 
   /*******Para paginador*******/
-  buscar: any;
-  paginas: number[];
-  botonActivoPaginador: number = 0;
-  parametrosBusqueda: object = {};
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
   /****************************/
 
   permitirActualizar: boolean;
@@ -111,52 +119,9 @@ export class EmpleadoComponent implements OnInit {
       });
     });
 
-    this.getBuscarEmpleado("nombre", "*", "busqueda", 0, true); //Parametros para paginador
+    this.buscar = '';
     this.estadoBoton = true;
     this.getAllInfraestructura();
-  }
-
-  getBuscarEmpleado(clave, valor, disparador, pagina, ejecutarBusqueda) {
-    if (disparador == "paginador") {
-      if (
-        this.buscar == null ||
-        this.buscar === "" ||
-        this.buscar === undefined
-      ) {
-        valor = "*";
-      } else {
-        valor = this.buscar;
-      }
-    } else {
-      if (valor == null || valor === "" || valor === undefined) {
-        valor = "*";
-      }
-    }
-
-    if (disparador != "disparador") {
-      this.parametrosBusqueda[clave] = valor;
-    }
-
-    if (ejecutarBusqueda == true) {
-      this.empleadoService
-        .getAllEmpleadosByNombre(pagina, this.parametrosBusqueda)
-        .pipe(
-          tap((response) => {
-            (response.content as Empleado[]).forEach((empleado) => {});
-          })
-        )
-        .subscribe((response) => {
-          this.empleados = response.content as Empleado[];
-          this.total = response.numberOfElements;
-
-          this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-          this.paginas = this.paginadorService.ordenarPaginador(
-            pagina,
-            response.totalPages
-          );
-          this.paginas.reverse(); // Correccion para problema con Nginx
-        });
-    }
   }
 
   getAllEmpleados() {
@@ -343,7 +308,7 @@ export class EmpleadoComponent implements OnInit {
           .subscribe((response) => {
             this.close();
             this.buscar = "";
-            this.getBuscarEmpleado("nombre", "*", "busqueda", 0, true);
+            //this.getBuscarEmpleado("nombre", "*", "busqueda", 0, true);
             swal
               .fire({
                 title: "Nuevo Registro",
@@ -375,7 +340,7 @@ export class EmpleadoComponent implements OnInit {
         .subscribe((response) => {
           this.close();
           this.buscar = "";
-          this.getBuscarEmpleado("nombre", "*", "busqueda", 0, true);
+          //this.getBuscarEmpleado("nombre", "*", "busqueda", 0, true);
           swal.fire(
             "Actualizacion",
             `<b>${response.empleado.nombres}</b> : ${response.mensaje}`,
@@ -483,6 +448,28 @@ export class EmpleadoComponent implements OnInit {
     this.oficinaService.getAllOficinasByPiso(piso)
     .subscribe((response) => {
       this.oficinas = response;
+    });
+  }
+
+  getEmpleados(tipo){
+
+    if(tipo == 'ADMINISTRATIVO') {
+      this.getEmpleadoAdminstrativoByDescripcion();
+    } else {
+      console.log('empleados medicos');
+    }
+  }
+
+  getEmpleadoAdminstrativoByDescripcion() {
+    this.empleadoService.getEmpleadoAdministrativoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
+    .subscribe((response) => {
+      this.administrativos = response.content;
+      this.total = this.administrativos.length;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
     });
   }
 

@@ -22,15 +22,9 @@ import { UnidadOrganizacional } from '../../../entities/unidadorganizacional';
         return this.http.get<any>(`${this.host}/${iduo}`);
     }
 
-    getAllUnidadOrganizacionalPage(page: number, parametrosBusqueda: object): Observable<any> {
-      /***************extraer variables del objeto******************/
-      let descripcion = parametrosBusqueda["buscarVarios"];
-      if(!descripcion){
-        descripcion = "*";
-      }
-      let idda = parametrosBusqueda["objetoDireccionesAdministrativas"].idda;      
-      /*************************************************************/
-      return this.http.get(this.host + '/page/' + idda  + '/' + page  + '/' + descripcion).pipe(
+    getAllUnidadOrganizacionalPage(idda: number, buscar: string, page: number): Observable<any> {
+
+      return this.http.get<any>(`${this.host}/page/${idda}/${page}/${buscar}`).pipe(
         tap((response: any) => {
           (response.content as UnidadOrganizacional[]).forEach(unidadOrganizacional => {});
         }),

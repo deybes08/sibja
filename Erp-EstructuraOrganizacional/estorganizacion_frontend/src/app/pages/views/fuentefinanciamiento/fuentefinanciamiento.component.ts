@@ -21,12 +21,18 @@ export class FuentefinanciamientoComponent implements OnInit {
   titulo: String;
   nuevo: Boolean;  
   estadoBoton: boolean;
+  
   /*******Para paginador*******/
-  buscar:any;
-  paginas: number[];
-  botonActivoPaginador:number = 0;
-  parametrosBusqueda:object = {};
-/****************************/  
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(private fuenteFinanciamientoService: FuentefinanciamientoService, private ngModal:NgbModal, private paginadorService: PaginadorService) {
     this.modalOptions= {
@@ -37,7 +43,8 @@ export class FuentefinanciamientoComponent implements OnInit {
    }
 
   ngOnInit() {
-    this.getBuscarFuenteFinanciamiento('descripcion', "*", 'busqueda', 0, true);
+    this.buscar = '';
+    this.getBuscarFuenteFinanciamiento();
     this.estadoBoton = true;
   }
 
@@ -49,36 +56,24 @@ export class FuentefinanciamientoComponent implements OnInit {
     });
   }
 
-  getBuscarFuenteFinanciamiento(clave, valor, disparador, pagina, ejecutarBusqueda) {  
-    if(disparador == "paginador"){
-      if (this.buscar == null || this.buscar === '' || this.buscar === undefined) {
-        valor = '*';
-      }else{
-        valor = this.buscar;
-      }
-    }else{
-      if (valor == null || valor === '' || valor === undefined) {
-        valor = '*';
-      }
-    }
+  getBuscarFuenteFinanciamiento() {
 
-    if(disparador != "disparador"){
-      this.parametrosBusqueda[clave] = valor;  
-    }
-    if(ejecutarBusqueda == true){
-      this.fuenteFinanciamientoService.getAllFuenteFinanciamientoPage(pagina, this.parametrosBusqueda)
-        .pipe(
-          tap(response => {
-            (response.content as FuenteFinanciamiento[]).forEach(cargo => {});
-          })
-        ).subscribe(response => {
-          this.fuenteFinanciamientos = response.content as FuenteFinanciamiento[];
-          this.total = this.fuenteFinanciamientos.length;
-          this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta          
-          this.paginas = this.paginadorService.ordenarPaginador(pagina, response.totalPages);
-          this.paginas.reverse();
-        });      
-    }
+    this.fuenteFinanciamientoService.getAllFuenteFinanciamientoPage(
+    this.buscar == '' ? '*' : this.buscar, 
+    this.pagina)
+    .pipe(
+      tap(response => {
+        (response.content as FuenteFinanciamiento[]).forEach(cargo => {});
+      })
+    ).subscribe(response => {
+      this.fuenteFinanciamientos = response.content as FuenteFinanciamiento[];
+      this.total = response.totalElements;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
   amFuenteFinanciamiento(fuenteFinanciamiento, am){
@@ -144,7 +139,7 @@ export class FuentefinanciamientoComponent implements OnInit {
         this.fuenteFinanciamientoService
           .updateFuenteFinanciamiento(fuenteFinanciamiento)
           .subscribe((response) => {
-            this.getBuscarFuenteFinanciamiento("", "*", "busqueda", 0, true);
+            this.getBuscarFuenteFinanciamiento();
             Swal.fire("Eliminado!", `${response.mensaje}`, "success");
           });
       }
@@ -167,7 +162,7 @@ export class FuentefinanciamientoComponent implements OnInit {
         this.fuenteFinanciamientoService
           .updateFuenteFinanciamiento(this.fuenteFinanciamiento)
           .subscribe((response) => {
-            this.getBuscarFuenteFinanciamiento("", "*", "busqueda", 0, true);
+            this.getBuscarFuenteFinanciamiento();
             Swal.fire("Anulado!", `${response.mensaje}`, "success");
           });
       }
@@ -190,7 +185,7 @@ export class FuentefinanciamientoComponent implements OnInit {
         this.fuenteFinanciamientoService
           .updateFuenteFinanciamiento(this.fuenteFinanciamiento)
           .subscribe((response) => {
-            this.getBuscarFuenteFinanciamiento("", "*", "busqueda", 0, true);
+            this.getBuscarFuenteFinanciamiento();
             Swal.fire("Aprobado!", `${response.mensaje}`, "success");
           });
       }
@@ -213,7 +208,7 @@ export class FuentefinanciamientoComponent implements OnInit {
         this.fuenteFinanciamientoService
           .updateFuenteFinanciamiento(this.fuenteFinanciamiento)
           .subscribe((response) => {
-            this.getBuscarFuenteFinanciamiento("", "*", "busqueda", 0, true);
+            this.getBuscarFuenteFinanciamiento();
             Swal.fire("Aprobado!", `${response.mensaje}`, "success");
           });
       }
@@ -223,5 +218,10 @@ export class FuentefinanciamientoComponent implements OnInit {
   close(): void {
     this.ngModal.dismissAll();
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarFuenteFinanciamiento();
+  };
 
 }

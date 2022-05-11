@@ -35,6 +35,7 @@ public class EscalaSalarial implements Serializable {
     private String denominacion;
     @Column(length = 10)
     private String estado;
+    private Boolean eventual;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

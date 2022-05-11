@@ -41,7 +41,6 @@ import { LeafletModule } from '@asymmetrik/ngx-leaflet';
 // http
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 
-
 // Pages
 import { HomeComponent }  from './pages/views/home/home.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
@@ -141,16 +140,24 @@ import { PaginadorComponent } from './components/paginador/paginador.component';
     MatButtonModule,
     MatFormFieldModule,
     MatSelectModule,
-    LeafletModule
+    LeafletModule,
+    MatFormFieldModule,
+    MatNativeDateModule,
+    MatInputModule
+
   ],
   providers: [
     Title, 
+    {provide: MAT_DATE_LOCALE, useValue: 'es-BO'},
     {provide: PERFECT_SCROLLBAR_CONFIG,
     useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG},
     {provide: LocationStrategy, useClass: HashLocationStrategy},
     
     {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
-    {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true}    
+    {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true},
+    MatDatepickerModule,
+    MatNativeDateModule
+    
   ],
   bootstrap: [AppComponent]
 })

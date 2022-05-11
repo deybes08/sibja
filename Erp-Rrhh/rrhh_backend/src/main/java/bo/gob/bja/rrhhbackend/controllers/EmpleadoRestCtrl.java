@@ -135,6 +135,58 @@ public class EmpleadoRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
+    @PostMapping("/empleado/administrativo")
+    public ResponseEntity<?> createAdministrativo(@RequestBody Administrativo administrativo) {
+
+        Administrativo administrativoNew = null;
+        Empleado empleadoActual = null;
+
+        FilePersonal filePersonal = new FilePersonal();
+        
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            administrativoNew = administrativoService.save(administrativo);
+
+            empleadoActual = empleadoService.findById(administrativoNew.getIdpersona());
+            filePersonal.setEmpleado(empleadoActual);
+            filePersonalService.save(filePersonal);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+        response.put("administrativo", administrativoNew);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PostMapping("/empleado/medico")
+    public ResponseEntity<?> createMedico(@RequestBody Medico medico) {
+
+        Medico medicoNew = null;
+        Empleado empleadoActual = null;
+
+        FilePersonal filePersonal = new FilePersonal();
+        
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            medicoNew = medicoService.save(medico);
+
+            empleadoActual = empleadoService.findById(medicoNew.getIdpersona());
+            filePersonal.setEmpleado(empleadoActual);
+            filePersonalService.save(filePersonal);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+        response.put("medico", medicoNew);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
     @PutMapping("/empleado/{id}")
     public ResponseEntity<?> update(@RequestBody Empleado empleado, @PathVariable Long id) {
         

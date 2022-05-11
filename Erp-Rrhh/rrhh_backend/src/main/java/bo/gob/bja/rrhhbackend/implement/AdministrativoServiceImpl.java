@@ -21,4 +21,9 @@ public class AdministrativoServiceImpl implements IAdministrativoService{
     public Page<Administrativo> findEmpleadoAdministrativo(String nombre, Pageable pageable) {
         return administrativoDao.findEmpleadoAdministrativo(nombre, pageable);
     }
+
+    @Override
+    public Administrativo save(Administrativo administrativo) {
+        return administrativoDao.save(administrativo);
+    }
 }

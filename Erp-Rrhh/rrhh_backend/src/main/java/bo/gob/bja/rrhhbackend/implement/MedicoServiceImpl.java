@@ -21,4 +21,9 @@ public class MedicoServiceImpl implements IMedicoService{
     public Page<Medico> findEmpleadoMedico(String nombre, Pageable pageable) {
         return medicoDao.findEmpleadoMedico(nombre, pageable);
     }
+
+    @Override
+    public Medico save(Medico medico) {
+        return medicoDao.save(medico);
+    }
 }

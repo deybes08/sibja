@@ -56,12 +56,19 @@ export class OrganigramaDetalleComponent implements OnInit {
   escalaSalariales: EscalaSalarial[];
   detalleEscalaSalariales: DetalleEscalaSalarial[];
   escalaSalarial: EscalaSalarial;
+  estadoItem: Boolean;
+
   /*******Para paginador*******/
-  buscar: any;
-  paginas: number[];
-  botonActivoPaginador: number = 0;
-  parametrosBusqueda: object = {};
-  /****************************/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(
     private ngModal: NgbModal,
@@ -86,6 +93,8 @@ export class OrganigramaDetalleComponent implements OnInit {
     this.getAllCargos();
     this.getAllPuestos();
     this.getAllOrganigrama();
+
+    this.estadoItem = false;
   }
 
   getAllOrganigrama() {
@@ -108,9 +117,9 @@ export class OrganigramaDetalleComponent implements OnInit {
   }
   //Funcion que Obtiene el nombre de la Entidad
   getNombreEntidad(organigrama) {    
-    this.organigramasDetalles = null;
-    this.direccionesAdministrativas = null;
-    this.unidadesOrganizacionales = null;
+    this.organigramasDetalles = [];
+    this.direccionesAdministrativas = [];
+    this.unidadesOrganizacionales = [];
     this.mostrarBotonNuevo = false;
     this.nombreEntidad = organigrama.entidad.descripcion;    
     this.getAllDasByEntidad(organigrama.entidad);
@@ -133,8 +142,8 @@ export class OrganigramaDetalleComponent implements OnInit {
   }
   //Funcion que Obtiene la lista de Unidades Organizacionales por Direccion Administrativa
   getAllUnidadOrgByDa(direccionAdministrativa) {
-    this.unidadesOrganizacionales = null;
-    this.organigramasDetalles = null;
+    this.unidadesOrganizacionales = [];
+    this.organigramasDetalles = [];
     if (direccionAdministrativa !== undefined) {
       if (
         direccionAdministrativa.unidadOrganizacional !== undefined &&
@@ -146,40 +155,35 @@ export class OrganigramaDetalleComponent implements OnInit {
             this.unidadesOrganizacionales = response;
             //this.mostrarBotonNuevo = true;
           });
-         } else {
-            this.getAllOrganigramaByUnidadOrg(0, undefined, undefined);            
+         } else {           
             this.mostrarBotonNuevo = false;
       }
-       } else{
-          this.getAllOrganigramaByUnidadOrg(0, undefined, undefined);          
+       } else{          
           this.mostrarBotonNuevo = false;
     }
   }
+  
   //Funcion que Obtiene una lista de organigrama detalle por Unidad Organizacional
-  getAllOrganigramaByUnidadOrg(pagina,organigrama, unidadOrganizacional) {  
-    if (unidadOrganizacional !== undefined && unidadOrganizacional !== null) {
-      this.cabecera = unidadOrganizacional.descripcion;
-      this.organigramaDetService.getAllOrganigramaDetByUnidadOrg(pagina, organigrama, unidadOrganizacional)
-        .subscribe((response) => {
-          this.organigramasDetalles = response.content as OrganigramaDetalle[];
-          this.total = this.organigramasDetalles.length;
-          this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-          this.paginas = this.paginadorService.ordenarPaginador(
-            pagina,
-            response.totalPages
-          );
-          this.paginas.reverse();
-          if (organigrama.estado == 'BORRADOR'){
-            this.mostrarBotonNuevo = true;
-          };
-        });
-    } else {
-      this.organigramasDetalles = undefined;
-      this.total = 0;
-      this.mostrarBotonNuevo = false;
-      this.unidadesOrganizacionales = null;
-    }
+  getAllOrganigramaByUnidadOrg() {  
+    
+    this.cabecera = this.dunidadOrganizacional.descripcion;
+    
+    if (this.organigrama.estado == 'BORRADOR'){
+      this.mostrarBotonNuevo = true;
+    };
+
+    this.organigramaDetService.getAllOrganigramaDetByUnidadOrg(this.pagina, this.organigrama, this.dunidadOrganizacional)
+    .subscribe((response) => {
+      this.organigramasDetalles = response.content as OrganigramaDetalle[];
+      this.total = response.totalElements;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
+  
   //Modal para Crear nuevo Registro y para Actualizar
   amOrganigramaDet(
     dorganigramaDet,
@@ -196,7 +200,6 @@ export class OrganigramaDetalleComponent implements OnInit {
       this.escalaSalarial = dorganigramaDet.detalleEscalaSalarial.escalaSalarial;
       this.getDetalleEscalaSalarialDisponible(this.escalaSalarial);
       this.organigramaDetalle = dorganigramaDet;
-      console.log(this.organigramaDetalle);
       this.titulo = "Edicion de Organigrama Detalle";
       this.nuevo = false;
     } else {
@@ -218,11 +221,11 @@ export class OrganigramaDetalleComponent implements OnInit {
       this.organigramaDetService.createOrganigramaDetalle(this.organigramaDetalle)
       .subscribe((response) => {
         this.close();
-        this.getAllOrganigramaByUnidadOrg(0,this.organigrama,this.unidadOrganizacional);        
+        this.getAllOrganigramaByUnidadOrg();        
         Swal.fire({
           title: 'Nuevo Registro',
           html:
-          `<b>${response.organigramaDetalle.puestos.descripcion}</b>: Se ha creado correctamente en la Base de Datos`,
+          `<b>${response.organigramaDetalle.cargos.descripcion}</b>: Se ha creado correctamente en la Base de Datos`,
           icon: 'success',
           confirmButtonColor: '#3085d6',
           confirmButtonText: 'Si'
@@ -240,7 +243,7 @@ export class OrganigramaDetalleComponent implements OnInit {
     this.organigramaDetService.updateOrganigramaDetalle(this.organigramaDetalle)
     .subscribe((response) => {
       this.ngModal.dismissAll();
-      this.getAllOrganigramaByUnidadOrg(0,this.organigrama,this.organigramaDetalle.unidadorganizacional);
+      this.getAllOrganigramaByUnidadOrg();
       Swal.fire(`Actualizacion`, `<b>${response.organigramaDetalle.idorganigramadetalle}</b> : ${response.mensaje}`, 'success');
     });
   }
@@ -261,7 +264,7 @@ export class OrganigramaDetalleComponent implements OnInit {
         organigramaDetalle.estadoRegistro = false;
         this.organigramaDetService.updateOrganigramaDetalle(organigramaDetalle)
         .subscribe((response) => {
-          this.getAllOrganigramaByUnidadOrg(0,this.organigramaDetalle.organigrama,organigramaDetalle.unidadorganizacional);
+          this.getAllOrganigramaByUnidadOrg();
           Swal.fire('Eliminado!', `${response.mensaje}`, 'success');
         });
       }
@@ -300,6 +303,18 @@ export class OrganigramaDetalleComponent implements OnInit {
   }
 
   getDetalleEscalaSalarialDisponible(escalaSalarial) {
+
+    this.organigramaDetalle.fechaInicio = escalaSalarial.fechaInicio;
+    this.detalleEscalaSalariales = [];
+
+    if (escalaSalarial.eventual) {
+      this.organigramaDetalle.item = 'N/C';
+      this.estadoItem = true;
+    } else {
+      this.organigramaDetalle.item = '';
+      this.estadoItem = false;
+    }
+
     this.destalleescalasalarialService.getDetalleEscalaSalarialDisponible(escalaSalarial.idEscalaSalarial).subscribe((response) => {
       this.detalleEscalaSalariales = response;
     });
@@ -308,4 +323,9 @@ export class OrganigramaDetalleComponent implements OnInit {
   close(): void {
     this.ngModal.dismissAll();
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getAllOrganigramaByUnidadOrg();
+  };
 }

@@ -18,13 +18,12 @@ public interface ICargosDao extends JpaRepository<Cargos, Long>{
         "or cast (c.fecha_inicio as varchar)like concat('%',replace(replace(?1,' ',''), '*', '%'), '%')\n" +
         "or cast(c.fecha_fin as varchar) like concat('%',replace(replace(?1,' ',''), '*', '%'), '%') )\n" +
         "and c.estado_registro is true \n" +    
-        "group by c.idcargo order by (c.codigo, c.descripcion)",    
+        "order by idcargo desc",    
     countQuery = "SELECT count(*) FROM estructura_organizacional.cargos c\n" +
         "WHERE (replace(upper(c.descripcion), ' ', '') like concat('%',replace(replace(upper(?1),' ',''), '*', '%'), '%')\n" +
         "or replace(c.codigo, ' ','') like concat('%',replace(replace(?1,' ',''), '*', '%'), '%')\n" +
         "or cast (c.fecha_inicio as varchar)like concat('%',replace(replace(?1,' ',''), '*', '%'), '%')\n" +
         "or cast(c.fecha_fin as varchar) like concat('%',replace(replace(?1,' ',''), '*', '%'), '%') )\n" +
-        "and c.estado_registro is true \n" +    
-        "group by c.idcargo order by (c.codigo, c.descripcion)",nativeQuery = true)
+        "and c.estado_registro is true ",nativeQuery = true)
     Page<Cargos> findCargos(String descripcion, Pageable pageable); 
 }

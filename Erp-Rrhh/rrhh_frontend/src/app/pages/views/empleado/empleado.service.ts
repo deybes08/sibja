@@ -89,16 +89,6 @@ export class EmpleadoService {
     );
   }
 
-  /*deleteEmpleado(empleado: Empleado): Observable<any> {
-    return this.http.delete<any>(`${this.host}/${empleado.idpersona}`).pipe(
-      catchError(e => {
-        console.log(e.error.mensaje);
-        swal.fire('Error al Eliminar', e.error.mensaje, 'error');
-        return throwError(e);
-      })
-    );
-  }*/
-  
   subirFoto(archivo: File, id): Observable<HttpEvent<{}>> {
     let formData = new FormData();
     formData.append('archivo', archivo);
@@ -117,5 +107,9 @@ export class EmpleadoService {
     });
 
     return this.http.request(req);
+  }
+
+  getEmpleadoAdministrativoByDescripcion(buscar: string, page: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/administrativo/page/${page}/${buscar}`);
   }
 }

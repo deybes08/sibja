@@ -26,14 +26,9 @@ export class OrganigramaService {
     return this.http.get<any>(`${this.host}/clonar/${idorganigrama}`);
   }
 
-  getAllOrganigramaBuscador(
-    page: number,
-    parametrosBusqueda: object
-  ): Observable<any> {
-    /***************extraer variables del objeto******************/
-    let descripcion = parametrosBusqueda["descripcion"];
-    /*************************************************************/
-    return this.http.get(`${this.host}/buscador/${page}/${descripcion}`).pipe(
+  getAllOrganigramaBuscador(buscar: string, page: number): Observable<any> {
+
+    return this.http.get<any>(`${this.host}/buscador/${page}/${buscar}`).pipe(
       tap((response: any) => {
         (response.content as Organigrama[]).forEach((organigrama) => {});
       }),
@@ -50,7 +45,6 @@ export class OrganigramaService {
   }
 
   createOrganigrama(organigrama: Organigrama): Observable<any> {
-    console.log(organigrama);
     return this.http.post<any>(this.host, organigrama).pipe(
       catchError((e) => {
         console.log(e.error.mensaje);

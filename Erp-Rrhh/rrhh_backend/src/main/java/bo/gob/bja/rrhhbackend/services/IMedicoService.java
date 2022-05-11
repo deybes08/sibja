@@ -6,6 +6,8 @@ import org.springframework.data.domain.Pageable;
 import bo.gob.bja.rrhhbackend.entities.Medico;
 
 public interface IMedicoService {
+
+    public Medico save(Medico medico);
     
     public Page<Medico> findEmpleadoMedico(String nombre, Pageable pageable);
 }

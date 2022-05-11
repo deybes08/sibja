@@ -30,6 +30,11 @@ public class PuestosRestCtrl {
     public List<Puestos> index(){
         return puestoService.findByEstadoRegistro();
     }
+
+    @GetMapping("/puestos/byEscalaSalarial/{idEscalaSalarial}")
+    public List<Puestos> puestoByEscalaSalarial(@PathVariable Long idEscalaSalarial){
+        return puestoService.findPuestosByEscalaSalarial(idEscalaSalarial);
+    }
     
     @GetMapping("puestos/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){

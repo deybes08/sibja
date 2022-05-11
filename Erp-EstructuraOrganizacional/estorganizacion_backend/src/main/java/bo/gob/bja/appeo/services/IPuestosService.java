@@ -18,4 +18,5 @@ public interface IPuestosService {
     
     public Page<Puestos> findPuestos(String descripcion, Pageable pageable); 
     
+    public List<Puestos> findPuestosByEscalaSalarial(Long idEscalaSalarial);
 }

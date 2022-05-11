@@ -26,12 +26,18 @@ export class CargoComponent implements OnInit {
   endDate = new FormControl(new Date());
   filtroNumeros: RegExp = /^[0-9]/;
   validacionNumero: boolean = false;
+  
   /*******Para paginador*******/
-  buscar: any;
-  paginas: number[];
-  botonActivoPaginador: number = 0;
-  parametrosBusqueda: object = {};
-  /****************************/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(
     private cargoService: CargoService,
@@ -47,46 +53,30 @@ export class CargoComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.getBuscarCargo("descripcion", "*", "busqueda", 0, true); //Parametros para paginador
+    this.buscar = ''; 
+    this.getBuscarCargo(); //Parametros para paginador
     this.estadoBoton = true;
   }
 
-  getBuscarCargo(clave, valor, disparador, pagina, ejecutarBusqueda) {
-    if (disparador == "paginador") {
-      if (
-        this.buscar == null ||
-        this.buscar === "" ||
-        this.buscar === undefined
-      ) {
-        valor = "*";
-      } else {
-        valor = this.buscar;
-      }
-    } else {
-      if (valor == null || valor === "" || valor === undefined) {
-        valor = "*";
-      }
-    }
+  getBuscarCargo() {
 
-    if (disparador != "disparador") {
-      this.parametrosBusqueda[clave] = valor;
-    }
-    if (ejecutarBusqueda == true) {
-      this.cargoService
-        .getAllCargosPage(pagina, this.parametrosBusqueda)
-        .pipe(
-          tap((response) => {
-            (response.content as Cargo[]).forEach((cargo) => {});
-          })
-        )
-        .subscribe((response) => {
-          this.cargos = response.content as Cargo[];
-          this.total = this.cargos.length;
-          this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-          this.paginas = this.paginadorService.ordenarPaginador(pagina,response.totalPages);
-          this.paginas.reverse();
-        });
-    }
+    this.cargoService.getAllCargosPage(
+    this.buscar == '' ? '*' : this.buscar, 
+    this.pagina)
+    .pipe(
+      tap((response) => {
+        (response.content as Cargo[]).forEach((cargo) => {});
+      })
+    )
+    .subscribe((response) => {
+      this.cargos = response.content as Cargo[];
+      this.total = response.totalElements;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
   inputLongitud() {
@@ -116,7 +106,7 @@ export class CargoComponent implements OnInit {
       this.cargo.estadoRegistro = true;
       this.cargoService.createCargo(this.cargo).subscribe((response) => {
         this.close();
-        this.getBuscarCargo("descripcion", "*", "busqueda", 0, true);
+        this.getBuscarCargo();
         Swal.fire({
           title: "Nuevo Registro",
           html: `<b>${response.Cargo.descripcion}</b>: Se ha creado correctamente en la Base de Datos`,
@@ -135,7 +125,7 @@ export class CargoComponent implements OnInit {
   update(): void {
     this.cargoService.updateCargo(this.cargo).subscribe((response) => {
       this.close();
-      this.getBuscarCargo("descripcion", "*", "busqueda", 0, true);
+      this.getBuscarCargo();
       Swal.fire(
         `Actualizacion`,
         `<b>${response.Cargo.codigo}</b> : ${response.mensaje}`,
@@ -157,7 +147,7 @@ export class CargoComponent implements OnInit {
       if (result.value) {
         cargo.estadoRegistro = false;
         this.cargoService.deleteCargo(cargo).subscribe((response) => {
-          this.getBuscarCargo("descripcion", "*", "busqueda", 0, true);
+          this.getBuscarCargo();
           Swal.fire("Eliminado!", `${response.mensaje}`, "success");
         });
       }
@@ -167,4 +157,9 @@ export class CargoComponent implements OnInit {
   close(): void {
     this.ngModal.dismissAll();
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarCargo();
+  };
 }

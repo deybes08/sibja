@@ -7,37 +7,48 @@
             </div>
             <div class="col-md-4"></div>            
             <div class="col-md-4 text-right">
-                <button href="javascript:void(0)" [disabled]="estadoBoton == false" class="btn btn-md btn-primary"
-                    *ngIf="mostrarBotonNuevo" (click)="amUnidadOrganizacional(undefined,amunidadorganizacional)"><i
-                        class="fa fa-plus"></i></button>
+                <button 
+                href="javascript:void(0)" 
+                [disabled]="!ddireccionesAdministrativas" 
+                class="btn btn-md btn-primary"
+                (click)="amUnidadOrganizacional(undefined,amunidadorganizacional)">
+                    <i class="fa fa-plus"></i>
+                </button>
             </div>
         </div>
         <div class="row p-b-5">
             <div class="col-md-3">
                 <label class="col-md-5 col-form-label p-l-5 p-r-5">ENTIDAD</label>
-                <!--<select class="form-control small p-l-5 p-r-5" name="entidad" [(ngModel)]="entidadpru" (ngModelChange)="(getAllDasByEntidad(entidadpru))">-->
-                <select class="form-control small p-l-5 p-r-5" name="entidad" [(ngModel)]="entidadpru"
-                    (ngModelChange)="(getAllDasByEntidad(entidadpru))">
+                <select 
+                class="form-control small p-l-5 p-r-5" 
+                name="entidad" 
+                [(ngModel)]="entidadpru"
+                (ngModelChange)="(getAllDasByEntidad(entidadpru))">
                     <option *ngFor="let entidad of entidades" [ngValue]="entidad">{{entidad.descripcion}}</option>
                 </select>
             </div>
             <div class="col-md-5">
                 <label class="col-md-12 col-form-label p-l-5 p-r-5">DIRECCION ADMINISTRATIVA</label>
-                <!--<select class="form-control small p-l-5 p-r-5" name="direccionAdministrativa" [(ngModel)]="ddireccionesAdministrativas" (ngModelChange)="(getBuscarUniOrganizacional(ddireccionesAdministrativas, buscar))">-->
-                <select class="form-control col-md-12 p-l-5 p-r-5" name="direccionAdministrativa"
-                    [(ngModel)]="ddireccionesAdministrativas"
-                    (ngModelChange)="(getBuscarUnidadOrganizacional('objetoDireccionesAdministrativas', ddireccionesAdministrativas, '2ndcombo', 0, true))">
+                <select 
+                class="form-control col-md-12 p-l-5 p-r-5" 
+                name="direccionAdministrativa"
+                [(ngModel)]="ddireccionesAdministrativas"
+                (ngModelChange)="getBuscarUnidadOrganizacional()">
                     <option *ngFor="let direccionAdministrativa of direccionesAdministrativas"
                         [ngValue]="direccionAdministrativa">{{direccionAdministrativa.descripcion}}</option>
                 </select>
             </div>
-            <div class="input-group col-md-4" [hidden]="!mostrarBusqueda">
+            <div class="input-group col-md-4">
                 <label class="col-md-12 col-form-label">BUSCAR:&nbsp;</label>                
-                <!-- Para filtros que SI disparan la busqueda la funcion es getBuscarEmpleado([nombre de clave], [valor], [nombre de disparador], [numero de pagina a buscar], [orden para ejecutar la busqueda booleano]) -->
-                <input type="text" class="form-control" name="buscar" (keyup.enter)="getBuscarUnidadOrganizacional('buscarVarios', buscar, 'busqueda', 0, true)" 
-                    [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
+                <input 
+                type="text" 
+                class="form-control" 
+                name="buscar" 
+                (keyup.enter)="getBuscarUnidadOrganizacional()" 
+                [(ngModel)]="buscar" 
+                (ngModelChange)="buscar = $event.toUpperCase()"
+                [disabled]="!ddireccionesAdministrativas">
                 <span class="input-group-append">
-                <!-- Para filtros que SI disparan la busqueda la funcion es getBuscarEmpleado([nombre de clave], [valor], [nombre de disparador], [numero de pagina a buscar], [orden para ejecutar la busqueda booleano]) -->
                 <button class="btn btn-info" type="button" title="BUSCAR" (click)="getBuscarUnidadOrganizacional('buscarVarios', buscar, 'busqueda', 0, true)">
                     <i class="fa fa-search"></i></button>
                 </span>                
@@ -72,7 +83,7 @@
                                     *ngIf="unidadOrganizacional.estadoRegistro">Activo</label>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning"
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1"
                                     (click)="amUnidadOrganizacional(unidadOrganizacional,amunidadorganizacional)"><i
                                         class="fa fa-edit"></i></a>
                                 <a href="javascript:void(0)" class="btn btn-sm btn-danger"
@@ -82,14 +93,20 @@
                     </tbody>
                 </table>
 
-                <!--Paginador-->
-                <div class="paginador" *ngFor="let pagina of paginas;">
-                    <!--Para filtros que SI disparan la busqueda la funcion es getBuscarEmpleado([nombre de clave], [valor], [nombre de disparador], [numero de pagina a buscar], [orden para ejecutar la busqueda booleano])-->
-                    <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
-                        (click)="getBuscarUnidadOrganizacional('', undefined, 'paginador', pagina-1, true)">
-                        {{pagina}}
-                    </div>
-                </div>
+                <ngb-pagination 
+                class="d-flex justify-content-center table-responsive" 
+                *ngIf="unidadesOrganizacionales?.length>0" 
+                (pageChange)="cambioPagina($event)" 
+                [collectionSize]="totalElements" 
+                [(page)]="currenPage"
+                [pageSize]="itemsPage" 
+                [maxSize]="10" 
+                [rotate]="true" 
+                [boundaryLinks]="true"
+                >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+                </ngb-pagination>
             </div>
         </div>
     </div>

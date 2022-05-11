@@ -1,5 +1,6 @@
 import { Categoria } from "./categoria";
 import { EscalaSalarial } from "./escalasalarial";
+import { Puesto } from "./puesto";
 
 export class DetalleEscalaSalarial {
 
@@ -11,4 +12,5 @@ export class DetalleEscalaSalarial {
 
     escalaSalarial: EscalaSalarial;
     categorias: Categoria;
+    puestos: Puesto;
 }

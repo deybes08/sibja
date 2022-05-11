@@ -38,7 +38,7 @@ import { PipesModule } from 'w-ng5';
 import { SafePipe } from './components/pipeSanitizine/safe.pipe';
 
 //Chars nvd3
-import { NvD3Module }                      from 'ng2-nvd3';
+import { NvD3Module } from 'ng2-nvd3';
 import 'd3';
 import 'nvd3';
 

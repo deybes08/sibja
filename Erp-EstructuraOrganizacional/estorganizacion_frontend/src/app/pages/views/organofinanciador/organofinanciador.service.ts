@@ -44,24 +44,22 @@ export class OrganofinanciadorService {
     );
   }
 
-  getBuscarOrganoFinanciador(page: number, parametrosBusqueda: object): Observable<any> {
-    /***************extraer variables del objeto******************/
-    let idFuenteFinanciamiento = parametrosBusqueda["idFuenteFinanciamiento"];   
-    /*************************************************************/
-   return this.http.get(`${this.host}/${page}/${idFuenteFinanciamiento}`).pipe(
-     tap((response: any) => {
-       (response.content as FuenteFinanciamiento[]).forEach(cargo => {});
-     }),
-     map((response: any) => {
-       (response.content as FuenteFinanciamiento[]).map(cargo => {
-         return cargo;
-       });
-       return response;
-     }),
-     tap(response => {
-       (response.content as FuenteFinanciamiento[]).forEach(cargo => {});
-     })
-   );
+  getBuscarOrganoFinanciador(idFuenteFinanciamiento: number, page: number): Observable<any> {
+
+    return this.http.get<any>(`${this.host}/${page}/${idFuenteFinanciamiento}`).pipe(
+      tap((response: any) => {
+        (response.content as FuenteFinanciamiento[]).forEach(cargo => {});
+      }),
+      map((response: any) => {
+        (response.content as FuenteFinanciamiento[]).map(cargo => {
+          return cargo;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as FuenteFinanciamiento[]).forEach(cargo => {});
+      })
+    );
   }
 
   getOrganoFinanciadorByFuenteFinanciamiento(fuenteFinanciamiento: FuenteFinanciamiento): Observable<OrganoFinanciador[]> {

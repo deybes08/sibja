@@ -11,6 +11,7 @@ export class EscalaSalarial{
     fechaFin: Date;
     denominacion: string;
     estado: string;
+    eventual: boolean;
 
     gestion: Gestion;
     organoFinanciador: OrganoFinanciador;

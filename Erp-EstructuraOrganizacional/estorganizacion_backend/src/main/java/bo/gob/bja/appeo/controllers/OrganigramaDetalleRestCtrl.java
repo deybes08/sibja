@@ -101,7 +101,6 @@ public class OrganigramaDetalleRestCtrl {
             organigramaDetActual.setFechaFin(organigramaDet.getFechaFin());
             organigramaDetActual.setEstado(organigramaDet.getEstado());
             organigramaDetActual.setCargos(organigramaDet.getCargos());
-            organigramaDetActual.setPuestos(organigramaDet.getPuestos());
             organigramaDetActual.setItem(organigramaDet.getItem());
             organigramaDetActual.setPermitirConsultoria(organigramaDet.getPermitirConsultoria());
             organigramaDetActual.setUnidadorganizacional(organigramaDet.getUnidadorganizacional());

@@ -14,6 +14,8 @@ import { FuentefinanciamientoService } from '../fuentefinanciamiento/fuentefinan
 import { OrganofinanciadorService } from '../organofinanciador/organofinanciador.service';
 import { DestalleescalasalarialService } from './destalleescalasalarial.service';
 import Swal from 'sweetalert2';
+import { PuestoService } from '../puesto/puesto.service';
+import { Puesto } from '../../../entities/puesto';
 
 @Component({
   selector: 'app-detalleescalasalarial',
@@ -35,6 +37,7 @@ export class DetalleescalasalarialComponent implements OnInit {
   categorias: Categoria[];
   categoria: Categoria;
   gestion: Gestion;
+  puestos: Puesto[];
   
   modalOptions: NgbModalOptions;
   tituloPanel: string = 'DETALLE ESCALA SALARIAL';
@@ -42,19 +45,27 @@ export class DetalleescalasalarialComponent implements OnInit {
   total: number;
   titulo: string;
   nuevo: boolean;
+  estadoPuesto: Boolean;
 
   /*******Para paginador*******/
-  buscar: any;
-  paginas: number[];
-  botonActivoPaginador: number = 0;
-  parametrosBusqueda: object = {};
-  /****************************/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
+
 
   constructor(
     private escalaSalarialService: EscalasalarialService,
     private fuenteFinanciamientoService: FuentefinanciamientoService,
     private organoFinaciadorService: OrganofinanciadorService,
     private detalleEscalaSalarialService: DestalleescalasalarialService,
+    private puestoService: PuestoService,
     private paginadorService: PaginadorService,
     private ngModal: NgbModal,
     private categoriaService: CategoriaService) {
@@ -68,6 +79,7 @@ export class DetalleescalasalarialComponent implements OnInit {
   ngOnInit() {
     this.getAllGestion();
     this.estadoBoton = true;
+    this.estadoPuesto = true;
     this.getCategoriasVigentes();
     this.getAllFuenteFinanciamientoVigentes();
   }
@@ -86,6 +98,7 @@ export class DetalleescalasalarialComponent implements OnInit {
   }
 
   getOrganoFinanciadorByfuenteFinanciamiento(fuenteFinanciamiento) {
+    this.detalleEscalaSalariales = [];
     this.organoFinanciadores = [];
     this.escalaSalariales = [];
     this.organoFinaciadorService.getOrganoFinanciadorByFuenteFinanciamiento(fuenteFinanciamiento)
@@ -95,6 +108,7 @@ export class DetalleescalasalarialComponent implements OnInit {
   }
 
   getEscalaSalarial(gestion, organoFinanciador) {
+    this.detalleEscalaSalariales = [];
     this.escalaSalariales = [];
     this.detalleEscalaSalarialService.getEscalaSalarialByGestionAndOrganoFinanciador(gestion, organoFinanciador)
     .subscribe((response) => {
@@ -102,40 +116,47 @@ export class DetalleescalasalarialComponent implements OnInit {
     });
   }
 
-  getBuscarDetalleEscalaSalarial(clave, valor, disparador, pagina, ejecutarBusqueda) {
-    if (disparador != "disparador") {
-      this.parametrosBusqueda[clave] = valor;
-    }
-    if (ejecutarBusqueda == true) {
-      this.detalleEscalaSalarialService
-        .getDetalleEscalaSalarialByEscalaSalarial(pagina, this.parametrosBusqueda)
-        .pipe(
-          tap((response) => {
-            (response.content as DetalleEscalaSalarial[]).forEach((detalleEscalaSalarial) => {});
-          })
-        )
-        .subscribe((response) => {
-          this.detalleEscalaSalariales = response.content as DetalleEscalaSalarial[];
-          this.total = this.detalleEscalaSalariales.length;
-          this.botonActivoPaginador = pagina + 1;
-          this.paginas = this.paginadorService.ordenarPaginador(pagina,response.totalPages);
-          this.paginas.reverse();
-        });
-    }
+  getBuscarDetalleEscalaSalarial() {
+
+    this.detalleEscalaSalarialService.getDetalleEscalaSalarialByEscalaSalarial(
+    this.escalaSalarial.idEscalaSalarial, 
+    this.pagina)
+    .pipe(
+      tap((response) => {
+        (response.content as DetalleEscalaSalarial[]).forEach((detalleEscalaSalarial) => {});
+      })
+    )
+    .subscribe((response) => {
+      this.detalleEscalaSalariales = response.content as DetalleEscalaSalarial[];
+      this.total = response.totalElements;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
   amDetalleEscalaSalarial(detalleEscalaSalarial, am, escalaSalarial) {
-    this.ngModal.open(am, this.modalOptions);
+    
     this.escalaSalarial = escalaSalarial;
+    this.puestos = [];
+
     if (detalleEscalaSalarial !== undefined) {
-      this.titulo = "Edicion de Cargo";
+      this.titulo = "Edicion de detalle de escala salarial";
       this.detalleEscalaSalarial = detalleEscalaSalarial;
+      this.getPuestos();
+      this.estadoPuesto = true;
       this.nuevo = false;
     } else {
-      this.titulo = "Nuevo Cargo";
+      this.titulo = "Nuevo Registro de detalle de escala salarial";
       this.detalleEscalaSalarial= new DetalleEscalaSalarial();
+      this.getPuestosByEscalaSalarial(this.escalaSalarial.idEscalaSalarial);
+      this.estadoPuesto = false;
       this.nuevo = true;
     }
+
+    this.ngModal.open(am, this.modalOptions);
   }
 
   getCategoriasVigentes() {
@@ -145,6 +166,20 @@ export class DetalleescalasalarialComponent implements OnInit {
     });
   }
 
+  getPuestosByEscalaSalarial(idEscalaSalarial) {
+    this.puestoService.getPuestosByEscalaSalarial(idEscalaSalarial)
+    .subscribe((response) => {
+      this.puestos = response;
+    });
+  }
+
+  getPuestos() {
+    this.puestoService.getAllPuestos()
+    .subscribe((response) => {
+      this.puestos = response;
+    })
+  }
+
   create(): void {
     if (this.estadoBoton == true) {
       this.estadoBoton = false; 
@@ -152,7 +187,7 @@ export class DetalleescalasalarialComponent implements OnInit {
       this.detalleEscalaSalarial.escalaSalarial = this.escalaSalarial;     
       this.detalleEscalaSalarialService.createDetalleEscalaSalarial(this.detalleEscalaSalarial).subscribe((response) => {
         this.close();
-        this.getBuscarDetalleEscalaSalarial("idEscalaSalarial", this.escalaSalarial.idEscalaSalarial, "busqueda", 0, true);
+        this.getBuscarDetalleEscalaSalarial();
         Swal.fire({
           title: "Nuevo Registro",
           html: `<b>Detalle</b>: Se ha creado correctamente en la Base de Datos`,
@@ -168,11 +203,36 @@ export class DetalleescalasalarialComponent implements OnInit {
     }
   }
 
+  update(): void {
+    this.detalleEscalaSalarialService.updateDetalleEscalaSalarial(this.detalleEscalaSalarial).subscribe((response) => {
+      this.close();
+      this.getBuscarDetalleEscalaSalarial();
+      Swal.fire(
+        `Actualizacion`,
+        `${response.mensaje}`,
+        "success"
+      );
+    });
+  }
+
+  vaciarResultado(){
+    this.detalleEscalaSalariales = [];
+  }
+
   compararCategoria(o1: Categoria, o2: Categoria): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined? false: o1.idcategoria === o2.idcategoria;
+  }
+
+  compararPuesto(o1: Puesto, o2: Puesto): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined? false: o1.idpuesto === o2.idpuesto;
   }
 
   close(): void {
     this.ngModal.dismissAll();
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarDetalleEscalaSalarial();
+  };
 }

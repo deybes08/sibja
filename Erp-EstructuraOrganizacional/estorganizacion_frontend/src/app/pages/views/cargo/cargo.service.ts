@@ -22,11 +22,9 @@ import { Cargo } from '../../../entities/cargo';
       return this.http.get<any>(`${this.host}/${idcargo}`);
     }
 
-    getAllCargosPage(page: number, parametrosBusqueda: object): Observable<any> {
-       /***************extraer variables del objeto******************/
-       let descripcion = parametrosBusqueda["descripcion"];   
-       /*************************************************************/
-      return this.http.get(this.host + '/page/' + page  + '/' + descripcion).pipe(
+    getAllCargosPage(buscar: string, page: number): Observable<any> {
+
+      return this.http.get<any>(`${this.host}/page/${page}/${buscar}`).pipe(
         tap((response: any) => {
           (response.content as Cargo[]).forEach(cargo => {});
         }),

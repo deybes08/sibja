@@ -15,12 +15,11 @@ public interface ICategoriasDao extends JpaRepository<Categorias, Long>{
         "where c.estado_registro is true \n" +
         "and (replace(upper(c.descripcion),' ','') like concat('%',replace(replace(upper(?1),' ',''),'*', '%'),'%')\n" +
         "or replace(upper(c.estado),' ','') like concat('%',replace(replace(upper(?1),' ',''),'*', '%'),'%'))\n" +
-        "group by c.idcategoria order by c.idcategoria",    
+        "order by c.idcategoria",    
     countQuery = "select count(*) from estructura_organizacional.categorias c \n" +
         "where c.estado_registro is true \n" +
         "and (replace(upper(c.descripcion),' ','') like concat('%',replace(replace(upper(?1),' ',''),'*', '%'),'%')\n" +
-        "or replace(upper(c.estado),' ','') like concat('%',replace(replace(upper(?1),' ',''),'*', '%'),'%'))\n" +
-        "group by c.idcategoria order by c.idcategoria",nativeQuery = true)
+        "or replace(upper(c.estado),' ','') like concat('%',replace(replace(upper(?1),' ',''),'*', '%'),'%'))",nativeQuery = true)
     Page<Categorias> findCategorias(String descripcion, Pageable pageable); 
 
     List<Categorias> findByEstado(String estado);

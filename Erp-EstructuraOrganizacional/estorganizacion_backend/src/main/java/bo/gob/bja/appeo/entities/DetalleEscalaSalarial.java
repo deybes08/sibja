@@ -42,4 +42,9 @@ public class DetalleEscalaSalarial implements Serializable{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idcategoria")
     private Categorias categorias;
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idpuesto")
+    private Puestos puestos;
 }

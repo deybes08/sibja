@@ -12,8 +12,7 @@ import { PaginadorService } from "../../../components/paginador/paginador.servic
 
 @Component({
   selector: "app-direcciones-administrativas",
-  templateUrl: "./direcciones-administrativas.component.html",
-  styleUrls: ["../../../components/paginador/paginador.component.css"],
+  templateUrl: "./direcciones-administrativas.component.html"
 })
 export class DireccionesAdministrativasComponent implements OnInit {
   das: DireccionAdministrativa[];
@@ -32,12 +31,18 @@ export class DireccionesAdministrativasComponent implements OnInit {
   endDate = new FormControl(new Date());
   filtroNumeros: RegExp = /^[0-9]/;
   validacionNumero: boolean = false;
+
   /*******Para paginador*******/
-  buscar: any;
-  paginas: number[];
-  botonActivoPaginador: number = 0;
-  parametrosBusqueda: object = {};
-  /****************************/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(
     private daService: DireccionAdministrativaService,
@@ -54,6 +59,7 @@ export class DireccionesAdministrativasComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.buscar = '';
     this.getAllEntidades();
     this.estadoBoton = true;
   }
@@ -64,56 +70,37 @@ export class DireccionesAdministrativasComponent implements OnInit {
       this.total = this.das.length;
     });
   }
-  //Funcion que optiene la lista de Unidades Organizacionales por Direccion Administrativa
-  getBuscarDirecAdmin(clave, valor, disparador, pagina, ejecutarBusqueda) {
-    if (disparador == "paginador") {
-      if (
-        this.buscar == null ||
-        this.buscar === "" ||
-        this.buscar === undefined
-      ) {
-        valor = "*";
-      } else {
-        valor = this.buscar;
-      }
-    } else {
-      if (valor == null || valor === "" || valor === undefined) {
-        valor = "*";
-      }
-    }
 
-    if (disparador != "disparador") {
-      this.parametrosBusqueda[clave] = valor;
-    }
-    if (ejecutarBusqueda == true) {
-      this.daService
-        .getAllDireccionAdministrativaPage(pagina, this.parametrosBusqueda)
-        .pipe(
-          tap((response) => {
-            (response.content as DireccionAdministrativa[]).forEach(
-              (direccionAdministrativa) => {}
-            );
-          })
-        )
-        .subscribe((response) => {
-          this.das = response.content as DireccionAdministrativa[];
-          this.total = response.totalPages;
+  getBuscarDirecAdmin() { 
+    this.daService.getAllDireccionAdministrativaPage(
+    this.entidad.identidad,
+    this.buscar == '' ? '*' : this.buscar, 
+    this.pagina)
+    .pipe(
+      tap((response) => {
+        (response.content as DireccionAdministrativa[]).forEach(
+          (direccionAdministrativa) => {}
+        );
+      })
+    )
+    .subscribe((response) => {
+      this.das = response.content as DireccionAdministrativa[];
+      this.total = response.totalElements;
 
-          this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-          this.paginas = this.paginadorService.ordenarPaginador(
-            pagina,
-            this.total
-          );
-          this.paginas.reverse();
-        });
-    }
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
+
   //Funcion que optiene la lista Entidades
   getAllEntidades() {
     this.entidadService.getAllEntidad().subscribe((response) => {
       this.entidades = response;
     });
   }
+
   //Funcion que optiene la lista de Direcciones Administrativas
   getAllDireccionesAdministrativas() {
     this.daService.getAllDireccionesAdministrativas().subscribe((response) => {
@@ -152,7 +139,7 @@ export class DireccionesAdministrativasComponent implements OnInit {
         .createDireccionAdministrativa(this.da)
         .subscribe((response) => {
           this.close();          
-          this.getBuscarDirecAdmin('objetoEntidad', entidad, '1Combo', 0, true);
+          this.getBuscarDirecAdmin();
           Swal.fire({
             title: "Nuevo Registro",
             html: `<b>${response.direccionadministrativa.descripcion}</b>: Se ha creado correctamente en la Base de Datos`,
@@ -174,7 +161,7 @@ export class DireccionesAdministrativasComponent implements OnInit {
       .subscribe((response) => {
         this.close();
         
-        this.getBuscarDirecAdmin('objetoEntidad', this.entidad, '1Combo', 0, true);
+        this.getBuscarDirecAdmin();
         Swal.fire(
           `Actualizacion`,
           `<b>${response.direccionadministrativa.codigo}</b> : ${response.mensaje}`,
@@ -200,6 +187,7 @@ export class DireccionesAdministrativasComponent implements OnInit {
           .subscribe((response) => {
             this.getAllDasByEntidad(this.entidad);
             Swal.fire("Eliminado!", `${response.mensaje}`, "success");
+            this.getBuscarDirecAdmin();
           });
       }
     });
@@ -208,4 +196,9 @@ export class DireccionesAdministrativasComponent implements OnInit {
   close(): void {
     this.ngModal.dismissAll();
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarDirecAdmin();
+  };
 }

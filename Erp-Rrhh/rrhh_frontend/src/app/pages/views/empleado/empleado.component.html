@@ -1,7 +1,19 @@
 <panel title="{{tituloPanel}}">
   <div class="panel-body">
     <div class="row p-b-5">
-      <div class="col-md-4 text-left">Total {{total}}</div>
+      <div class="col-md-2 text-left">Total {{total}}</div>
+      <div class="col-md-2">
+        <select 
+        name="tipoPersonal"
+        class="form form-control"
+        [(ngModel)]="tipoPersonal"
+        (ngModelChange)="getEmpleados(tipoPersonal)"
+        >
+          <option value="undefined" disabled selected>Tipo Personal</option>
+          <option value="ADMINISTRATIVO">Personal Administrativo</option>
+          <option value="MEDICO">Personal Medico</option>
+        </select>
+      </div>
       <div class="col-md-4">
         <div class="input-group">
           <!--Para filtros que SI disparan la busqueda la funcion es getBuscarEmpleado([nombre de clave], [valor], [nombre de disparador], [numero de pagina a buscar], [orden para ejecutar la busqueda booleano])-->
@@ -21,12 +33,12 @@
       </div>
     </div>
 
-    <div data-scrollbar="true" data-height="280px">
+    <div data-scrollbar="true" data-height="280px" *ngIf="tipoPersonal == 'ADMINISTRATIVO'">
       <div class="table-responsive">
-        <div class="alert alert-info" *ngIf="empleados?.length == 0">
+        <div class="alert alert-info" *ngIf="administrativos?.length == 0">
           <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
         </div>
-        <table class="table" *ngIf="empleados?.length>0">
+        <table class="table" *ngIf="administrativos?.length>0">
           <thead>
             <tr>
               <th>Nro.</th>
@@ -45,7 +57,7 @@
             </tr>
           </thead>
           <tbody>
-            <tr *ngFor="let empleado of empleados; let i = index ">
+            <tr *ngFor="let empleado of administrativos; let i = index ">
               <td>{{i + 1}}</td>
               <td class="text-center">
                 <img (click)="modalSubir(empleado,modal)" *ngIf="empleado?.foto" src="{{rutaImagen+empleado.foto}}"
@@ -77,12 +89,21 @@
             </tr>
           </tbody>
         </table>
-      </div>
-      <div class="paginador" *ngFor="let pagina of paginas;">
-        <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
-          (click)="getBuscarEmpleado('', undefined, 'paginador', pagina-1, true)">
-          {{pagina}}
-        </div>
+
+        <ngb-pagination 
+          class="d-flex justify-content-center table-responsive" 
+          *ngIf="administrativos?.length>0" 
+          (pageChange)="cambioPagina($event)" 
+          [collectionSize]="totalElements" 
+          [(page)]="currenPage"
+          [pageSize]="itemsPage" 
+          [maxSize]="10" 
+          [rotate]="true" 
+          [boundaryLinks]="true"
+          >
+              <ng-template ngbPaginationPrevious>Anterior</ng-template>
+              <ng-template ngbPaginationNext>Siguiente</ng-template>
+        </ngb-pagination>
       </div>
     </div>
   </div>

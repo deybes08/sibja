@@ -45,6 +45,11 @@ public class PuestosServiceImpl implements IPuestosService{
     public Page<Puestos> findPuestos(String descripcion, Pageable pageable) {
         return puestoDao.findPuestos(descripcion, pageable);
     }
+
+    @Override
+    public List<Puestos> findPuestosByEscalaSalarial(Long idEscalaSalarial) {
+        return puestoDao.findPuestosByEscalaSalarial(idEscalaSalarial);
+    }
     
     
 }

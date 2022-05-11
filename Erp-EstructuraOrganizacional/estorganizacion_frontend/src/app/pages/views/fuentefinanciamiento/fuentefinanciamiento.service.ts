@@ -19,24 +19,22 @@ export class FuentefinanciamientoService {
     return this.http.get<FuenteFinanciamiento[]>(this.host);
   }
 
-  getAllFuenteFinanciamientoPage(page: number, parametrosBusqueda: object): Observable<any> {
-    /***************extraer variables del objeto******************/
-    let descripcion = parametrosBusqueda["descripcion"];   
-    /*************************************************************/
-   return this.http.get(`${this.host}/page/${page}/${descripcion}`).pipe(
-     tap((response: any) => {
-       (response.content as FuenteFinanciamiento[]).forEach(fuenteFinanciamiento => {});
-     }),
-     map((response: any) => {
-       (response.content as FuenteFinanciamiento[]).map(fuenteFinanciamiento => {
-         return fuenteFinanciamiento;
-       });
-       return response;
-     }),
-     tap(response => {
-       (response.content as FuenteFinanciamiento[]).forEach(fuenteFinanciamiento => {});
-     })
-   );
+  getAllFuenteFinanciamientoPage(buscar: string, page: number): Observable<any> {
+
+    return this.http.get<any>(`${this.host}/page/${page}/${buscar}`).pipe(
+      tap((response: any) => {
+        (response.content as FuenteFinanciamiento[]).forEach(fuenteFinanciamiento => {});
+      }),
+      map((response: any) => {
+        (response.content as FuenteFinanciamiento[]).map(fuenteFinanciamiento => {
+          return fuenteFinanciamiento;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as FuenteFinanciamiento[]).forEach(fuenteFinanciamiento => {});
+      })
+    );
   }
 
   createFuenteFinanciamiento(fuenteFinanciamiento: FuenteFinanciamiento): Observable<any> {

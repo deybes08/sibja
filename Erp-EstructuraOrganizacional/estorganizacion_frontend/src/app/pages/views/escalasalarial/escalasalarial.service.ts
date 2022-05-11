@@ -26,10 +26,9 @@ export class EscalasalarialService {
     return this.http.get<EscalaSalarial[]>(this.host);
   }
 
-  getAllEscalaSalarialPage(page: number, parametrosBusqueda: object): Observable<any> {
-    let idGestion = parametrosBusqueda["idGestion"];
-    
-    return this.http.get(`${this.host}/page/${page}/${idGestion}`).pipe(
+  getAllEscalaSalarialPage(idGestion: number, page: number): Observable<any> {
+
+    return this.http.get<any>(`${this.host}/page/${page}/${idGestion}`).pipe(
       tap((response: any) => {
         (response.content as EscalaSalarial[]).forEach(escalaSalarial => {});
       }),
