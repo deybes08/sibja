@@ -5,10 +5,10 @@
             <div class="col-md-4">
                 <div class="input-group">
                     <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()"
-                    (keyup.enter)="getBuscarFuenteFinanciamiento('descripcion', buscar, 'busqueda', 0, true)">
+                    (keyup.enter)="getBuscarFuenteFinanciamiento()">
                     <span class="input-group-append">
                         <button class="btn btn-info" type="button" title="BUSCAR" 
-                        (click)="getBuscarFuenteFinanciamiento('descripcion', buscar, 'busqueda', 0, true)"><i class="fa fa-search"></i></button>
+                        (click)="getBuscarFuenteFinanciamiento()"><i class="fa fa-search"></i></button>
                     </span>
                 </div>
             </div>
@@ -46,9 +46,9 @@
                             <label class="label label-danger" *ngIf="fuente.estado=='ANULADO'">ANULADO</label>                               
                         </td>
                           <td>
-                            <a href="javascript:void(0)" class="btn btn-sm btn-warning" title="Modificar Registro" [hidden]="fuente.estado=='APROBADO' || fuente.estado=='VIGENTE' || fuente.estado=='ANULADO'" (click)="amFuenteFinanciamiento(fuente, am)"><i class="fa fa-edit"></i></a>
-                            <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="Anular Fuente Financiamiento" [hidden]="fuente.estado=='ANULADO'" (click)="anularFuenteFinanciamiento(fuente)"><i class="fa fa-trash"></i></a>
-                            <a href="javascript:void(0)" class="btn btn-sm btn-success" title="Aprobar" (click)="aprobarFuenteFinanciamiento(fuente)" [hidden]="fuente.estado !=='BORRADOR'"><i class="fa fa-check-circle"></i></a>
+                            <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" title="Modificar Registro" [hidden]="fuente.estado=='APROBADO' || fuente.estado=='VIGENTE' || fuente.estado=='ANULADO'" (click)="amFuenteFinanciamiento(fuente, am)"><i class="fa fa-edit"></i></a>
+                            <a href="javascript:void(0)" class="btn btn-sm btn-danger mr-1" title="Anular Fuente Financiamiento" [hidden]="fuente.estado=='ANULADO'" (click)="anularFuenteFinanciamiento(fuente)"><i class="fa fa-trash"></i></a>
+                            <a href="javascript:void(0)" class="btn btn-sm btn-success mr-1" title="Aprobar" (click)="aprobarFuenteFinanciamiento(fuente)" [hidden]="fuente.estado !=='BORRADOR'"><i class="fa fa-check-circle"></i></a>
                             <a href="javascript:void(0)" class="btn btn-sm btn-primary" title="Poner en Vigencia" (click)="ponerVigenteFuenteFinanciamiento(fuente)" [hidden]="fuente.estado !=='APROBADO'"><i class="fa fa-thumbs-up"></i></a>
                           </td>
                       </tr>

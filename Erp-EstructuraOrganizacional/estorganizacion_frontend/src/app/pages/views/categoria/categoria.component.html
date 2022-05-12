@@ -7,11 +7,11 @@
                 <div class="input-group">
                     <label class="col-md-3 col-form-label text-right ">BUSCAR:</label>
                     <input type="text" class="form-control" name="buscar"
-                        (keyup.enter)="getBuscarCategoria('descripcion', buscar, 'busqueda', 0, true)" [(ngModel)]="buscar"
+                        (keyup.enter)="getBuscarCategoria()" [(ngModel)]="buscar"
                         (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
                         <button class="btn btn-info" type="button" title="BUSCAR"
-                            (click)="getBuscarCategoria('descripcion', buscar, 'busqueda', 0, true)"><i
+                            (click)="getBuscarCategoria()"><i
                                 class="fa fa-search"></i></button>
                     </span>
                 </div>
@@ -47,9 +47,9 @@
                                 <label class="label label-danger" *ngIf="categoria.estado=='ANULADO'">ANULADO</label>                         
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="categoria.estado=='APROBADO' || categoria.estado=='VIGENTE' || categoria.estado=='ANULADO'" (click)="amCategoria(categoria, amcategoria)"><i class="fa fa-edit"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="categoria.estado=='ANULADO'" (click)="anularCategoria(categoria)"><i class="fa fa-trash"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-success" title="Aprobar" (click)="aprobarCategoria(categoria)" [hidden]="categoria.estado !=='BORRADOR'"><i class="fa fa-check-circle"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" [hidden]="categoria.estado=='APROBADO' || categoria.estado=='VIGENTE' || categoria.estado=='ANULADO'" (click)="amCategoria(categoria, amcategoria)"><i class="fa fa-edit"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger mr-1" [hidden]="categoria.estado=='ANULADO'" (click)="anularCategoria(categoria)"><i class="fa fa-trash"></i></a>
+                                <a href="javascript:void(0)" class="btn btn-sm btn-success mr-1" title="Aprobar" (click)="aprobarCategoria(categoria)" [hidden]="categoria.estado !=='BORRADOR'"><i class="fa fa-check-circle"></i></a>
                                 <a href="javascript:void(0)" class="btn btn-sm btn-primary" title="Poner en Vigencia" (click)="ponerVigenteCategoria(categoria)" [hidden]="categoria.estado !=='APROBADO'"><i class="fa fa-thumbs-up"></i></a>
                             </td>
                         </tr>

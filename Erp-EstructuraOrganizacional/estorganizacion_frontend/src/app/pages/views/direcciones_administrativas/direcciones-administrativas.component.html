@@ -27,13 +27,13 @@
           type="text" 
           class="form-control" 
           name="buscar"
-          (keyup.enter)="getBuscarDirecAdmin('descripcion',buscar,'busqueda',0, true)" 
+          (keyup.enter)="getBuscarDirecAdmin()" 
           [(ngModel)]="buscar"
           (ngModelChange)="buscar = $event.toUpperCase()"
           [disabled]="!entidad">
           <span class="input-group-append">
             <button class="btn btn-info" type="button" title="BUSCAR"
-              (click)="getBuscarDirecAdmin('descripcion',buscar,'busqueda',0, true)"><i
+              (click)="getBuscarDirecAdmin()"><i
                 class="fa fa-search"></i></button>
           </span>
         </div>

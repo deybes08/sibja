@@ -57,11 +57,11 @@ export class OrganofinanciadorComponent implements OnInit {
     this.fuenteFinanciamiento = fuenteFinanciamiento;
     this.ngModal.open(am, this.modalOptions);
     if (organoFinanciador !== undefined) {
-      this.titulo = "Edicion de Cargo";
+      this.titulo = "Edicion de organo financiador";
       this.organoFinanciador = organoFinanciador;
       this.nuevo = false;
     } else {
-      this.titulo = "Nuevo Cargo";
+      this.titulo = "Nuevo organo financiador";
       this.organoFinanciador = new OrganoFinanciador();
       this.nuevo = true;
     }

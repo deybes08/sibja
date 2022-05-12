@@ -18,12 +18,12 @@
         <div class="input-group">
           <!--Para filtros que SI disparan la busqueda la funcion es getBuscarEmpleado([nombre de clave], [valor], [nombre de disparador], [numero de pagina a buscar], [orden para ejecutar la busqueda booleano])-->
           <input type="text" class="form-control" name="buscar" placeholder="Nombre..."
-            (keyup.enter)="getBuscarEmpleado('nombre', buscar, 'busqueda', 0, true)" [(ngModel)]="buscar"
+             [(ngModel)]="buscar"
             (ngModelChange)="buscar = $event.toUpperCase()">
           <span class="input-group-append">
             <!--Para filtros que SI disparan la busqueda la funcion es getBuscarEmpleado([nombre de clave], [valor], [nombre de disparador], [numero de pagina a buscar], [orden para ejecutar la busqueda booleano])-->
             <button class="btn btn-info" type="button" title="BUSCAR"
-              (click)="getBuscarEmpleado('nombre', buscar, 'busqueda', 0, true)"><i class="fa fa-search"></i></button>
+              ><i class="fa fa-search"></i></button>
           </span>
         </div>
       </div>

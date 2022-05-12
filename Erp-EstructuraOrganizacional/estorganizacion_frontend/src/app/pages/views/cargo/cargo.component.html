@@ -7,11 +7,11 @@
                 <div class="input-group">
                     <label class="col-md-3 col-form-label text-right ">BUSCAR:</label>
                     <input type="text" class="form-control" name="buscar"
-                        (keyup.enter)="getBuscarCargo('descripcion', buscar, 'busqueda', 0, true)" [(ngModel)]="buscar"
+                        (keyup.enter)="getBuscarCargo()" [(ngModel)]="buscar"
                         (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
                         <button class="btn btn-info" type="button" title="BUSCAR"
-                            (click)="getBuscarCargo('descripcion', buscar, 'busqueda', 0, true)"><i
+                            (click)="getBuscarCargo()"><i
                                 class="fa fa-search"></i></button>
                     </span>
                 </div>

@@ -145,12 +145,14 @@ export class DetalleescalasalarialComponent implements OnInit {
     if (detalleEscalaSalarial !== undefined) {
       this.titulo = "Edicion de detalle de escala salarial";
       this.detalleEscalaSalarial = detalleEscalaSalarial;
+      console.log('ejecuto todos los puestos');
       this.getPuestos();
       this.estadoPuesto = true;
       this.nuevo = false;
     } else {
       this.titulo = "Nuevo Registro de detalle de escala salarial";
       this.detalleEscalaSalarial= new DetalleEscalaSalarial();
+      console.log('ejecuto solo puestos libres');
       this.getPuestosByEscalaSalarial(this.escalaSalarial.idEscalaSalarial);
       this.estadoPuesto = false;
       this.nuevo = true;

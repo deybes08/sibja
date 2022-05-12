@@ -110,6 +110,7 @@ export class EscalasalarialComponent implements OnInit {
     } else {
       this.titulo = "Nuevo Escala Salarial";
       this.escalaSalarial = new EscalaSalarial();
+      this.escalaSalarial.eventual = false;
       this.nuevo = true;
     }
   }
@@ -119,12 +120,13 @@ export class EscalasalarialComponent implements OnInit {
       this.escalaSalarial.gestion = this.gestion;
       this.estadoBoton = false;
       this.escalaSalarial.estado = 'BORRADOR';
+
       this.escalaSalarialService.createEscalaSalarial(this.escalaSalarial).subscribe((response) => {
         this.close();
         this.getBuscarEscalaSalarial();
         Swal.fire({
           title: "Nuevo Registro",
-          html: `<b>${response.EscalaSalarial.denominacionPuesto}</b>: Se ha creado correctamente en la Base de Datos`,
+          html: `<b>${response.EscalaSalarial.denominacion}</b>: Se ha creado correctamente en la Base de Datos`,
           icon: "success",
           confirmButtonColor: "#3085d6",
           confirmButtonText: "Si",
@@ -171,21 +173,13 @@ export class EscalasalarialComponent implements OnInit {
       confirmButtonText: "Si, Poner en Vigencia!",
     }).then((result) => {
       if (result.value) {
-        this.escalaSalarialService.getEscalaSalarial(escalaSalarial)
-        .subscribe((response)=>{
-          if(response){
-            Swal.fire('Operación no válida!', `Ya existe una Escala Salarial Vigente`, 'info');
-            
-          }else{
-            this.escalaSalarial = escalaSalarial;
-            this.escalaSalarial.estado = 'VIGENTE';
-            this.escalaSalarialService
-            .updateEscalaSalarial(escalaSalarial)
-            .subscribe((response) => {
-              this.getBuscarEscalaSalarial();
-              Swal.fire("Vigente!", `${response.mensaje}`, "success");
-            });
-          }
+        this.escalaSalarial = escalaSalarial;
+        this.escalaSalarial.estado = 'VIGENTE';
+        this.escalaSalarialService
+        .updateEscalaSalarial(escalaSalarial)
+        .subscribe((response) => {
+          this.getBuscarEscalaSalarial();
+          Swal.fire("Vigente!", `${response.mensaje}`, "success");
         });
       }
     });

@@ -11,8 +11,16 @@
         <div class="row p-b-5">
             <div class="col-md-4">
                 <label>Fuente Financiamiento</label>
-                <select class="form-control small p-l-5 p-r-5" name="fuenteFinanciamiento" [(ngModel)]="fuenteF" (ngModelChange)="(getBuscarOrganoFinanciador('idFuenteFinanciamiento', fuenteF.idFuenteFinanciamiento, 'busqueda', 0, true))">
-                    <option *ngFor="let fuenteFinanciamiento of fuenteFinanciamientos" [ngValue]="fuenteFinanciamiento">{{fuenteFinanciamiento.fuenteFinanciamiento}}</option>
+                <select 
+                class="form-control small p-l-5 p-r-5" 
+                name="fuenteFinanciamiento" 
+                [(ngModel)]="fuenteF" 
+                (ngModelChange)="getBuscarOrganoFinanciador()">
+                    <option 
+                    *ngFor="let fuenteFinanciamiento of fuenteFinanciamientos" 
+                    [ngValue]="fuenteFinanciamiento">
+                        {{fuenteFinanciamiento.fuenteFinanciamiento}}
+                    </option>
                 </select>
             </div>
         </div>

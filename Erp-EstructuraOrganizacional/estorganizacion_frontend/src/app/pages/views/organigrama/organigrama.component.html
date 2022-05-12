@@ -7,11 +7,11 @@
                 <div class="input-group">
                     <label class="col-md-3 col-form-label text-right ">BUSCAR:</label>
                     <input type="text" class="form-control" name="buscar"
-                        (keyup.enter)="getBuscarOrganigrama('descripcion', buscar, 'busqueda', 0, true)"
+                        (keyup.enter)="getBuscarOrganigrama()"
                         [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
                         <button class="btn btn-info" type="button" title="BUSCAR"
-                            (click)="getBuscarOrganigrama('descripcion', buscar, 'busqueda', 0, true)"><i
+                            (click)="getBuscarOrganigrama()"><i
                                 class="fa fa-search"></i></button>
                     </span>
                 </div>
@@ -55,22 +55,22 @@
                                     *ngIf="organigrama.estado=='VIGENTE'">{{organigrama.estado}}</label>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" title="Editar"
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" title="Editar"
                                     (click)="amOrganigrama(organigrama, amorganigrama)"
                                     [hidden]="organigrama.estado !=='BORRADOR'"><i class="fa fa-edit"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="Eliminar"
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger mr-1" title="Eliminar"
                                     (click)="delete(organigrama)" [hidden]="organigrama.estado !=='BORRADOR'"><i
                                         class="fa fa-trash"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-success" title="Aprobar"
+                                <a href="javascript:void(0)" class="btn btn-sm btn-success mr-1" title="Aprobar"
                                     (click)="putEstado(organigrama,'APROBADO')"
                                     [hidden]="organigrama.estado !=='BORRADOR'"><i class="fa fa-check-circle"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-secondary" title="Desaprobar"
+                                <a href="javascript:void(0)" class="btn btn-sm btn-secondary mr-1" title="Desaprobar"
                                     (click)="putEstado(organigrama,'BORRADOR')"
                                     [hidden]="organigrama.estado !=='APROBADO'"><i class="fa fa-thumbs-down"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-primary" title="Poner en Vigencia"
+                                <a href="javascript:void(0)" class="btn btn-sm btn-primary mr-1" title="Poner en Vigencia"
                                     (click)="putEstado(organigrama,'VIGENTE')"
                                     [hidden]="organigrama.estado !=='APROBADO'"><i class="fa fa-thumbs-up"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-info" title="Clonar"
+                                <a href="javascript:void(0)" class="btn btn-sm btn-info mr-1" title="Clonar"
                                     (click)="getOrganigramaClonar(organigrama)"
                                     [hidden]="organigrama.estado !=='VIGENTE'"><i class="fas fa-clone"></i></a>
                             </td>

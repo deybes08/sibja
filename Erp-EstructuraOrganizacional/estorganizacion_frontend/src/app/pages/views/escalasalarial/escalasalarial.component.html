@@ -18,7 +18,7 @@
         <div class="row">
             <div class="col-md-2">
                 <label>GESTION:</label>
-                <select class="form-control" name="da" [(ngModel)]="gestion" (ngModelChange)="(getBuscarEscalaSalarial('idGestion', gestion.idGestion, 'buscar',0,true))">
+                <select class="form-control" name="da" [(ngModel)]="gestion" (ngModelChange)="getBuscarEscalaSalarial()">
                     <option *ngFor="let gestion of gestiones" [ngValue]="gestion">{{gestion.gestion}}</option>
                 </select>
             </div>
@@ -60,9 +60,32 @@
                                 <label class="label label-danger" *ngIf="escalaSalarial.estado=='ANULADO'">ANULADO</label>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" [hidden]="escalaSalarial.estado!='BORRADOR'" title="APROBAR" (click)="aprobarEscalaSalarial(escalaSalarial)"><i class="fa fa-handshake"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-success mr-1" [hidden]="escalaSalarial.estado!='APROBADO'" title="PONER EN VIGENCIA" (click)="ponerVigenteEscalaSalarial(escalaSalarial)"><i class="fa fa-check"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="escalaSalarial.estado!='BORRADOR' && escalaSalarial.estado!='VIGENTE' && escalaSalarial.estado!='APROBADO'" title="ANULAR" (click)="anularEscalaSalarial(escalaSalarial)"><i class="fa fa-trash"></i></a>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-warning mr-1" 
+                                [hidden]="escalaSalarial.estado!='BORRADOR'" 
+                                title="APROBAR" 
+                                (click)="aprobarEscalaSalarial(escalaSalarial)">
+                                    <i class="fa fa-handshake"></i>
+                                </a>
+
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-success mr-1" 
+                                [hidden]="escalaSalarial.estado!='APROBADO'" 
+                                title="PONER EN VIGENCIA" 
+                                (click)="ponerVigenteEscalaSalarial(escalaSalarial)">
+                                    <i class="fa fa-check"></i>
+                                </a>
+
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-danger" 
+                                [hidden]="escalaSalarial.estado!='BORRADOR' && escalaSalarial.estado!='VIGENTE' && escalaSalarial.estado!='APROBADO'" 
+                                title="ANULAR" 
+                                (click)="anularEscalaSalarial(escalaSalarial)">
+                                    <i class="fa fa-trash"></i>
+                                </a>
                             </td>
                         </tr>
                     </tbody>
@@ -138,9 +161,13 @@
                 </div>
             </div> 
             <div class="row mt-2">
-                <label for="eventual" class="col-form-label p-l-5 p-r-5">Tipo ítem</label><br>{{escalaSalarial.eventual}}
+                <label for="eventual" class="col-form-label p-l-5 p-r-5">Tipo Eventual</label><br>
                 <div class="switcher mt-2">
-                    <input type="checkbox" name="eventual" id="eventual" [(ngModel)]="escalaSalarial.eventual">
+                    <input 
+                    type="checkbox" 
+                    name="eventual" 
+                    id="eventual" 
+                    [(ngModel)]="escalaSalarial.eventual">
                     <label for="eventual"></label>
                 </div>
             </div> 

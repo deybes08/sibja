@@ -58,7 +58,11 @@
                 [(ngModel)]="escalaSalarial" 
                 (ngModelChange)="getBuscarDetalleEscalaSalarial()"
                 [disabled]="!gestion">
-                    <option *ngFor="let escalaSalarial of escalaSalariales" [ngValue]="escalaSalarial">{{escalaSalarial.denominacion + " [" + escalaSalarial.estado + "]"}}</option>
+                    <option 
+                    *ngFor="let escalaSalarial of escalaSalariales" 
+                    [ngValue]="escalaSalarial">
+                        {{escalaSalarial.denominacion + " [" + escalaSalarial.estado + "] -" + " [" + (escalaSalarial.eventual?'EVENTUAL':'ITEM') + "]"}}
+                    </option>
                 </select>
             </div>
         </div>
