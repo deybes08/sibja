@@ -19,12 +19,12 @@ import { RankingPagoService } from '../rankingPago.service';
 })
 export class RankingPagoMedicoComponent implements OnInit {
 
-  tituloPanel :String = "Ranking Pago Nacional";
+  tituloPanel :String = "Ranking Pago por Medico";
   titulo: String;
   modalOptions:NgbModalOptions;
   model: NgbDateStruct;
   reporteURL: string;
-  nombreReporte: string;
+  nombreReporte: string = 'RankingPagoMedico';
   formatdatepicker = formatdatepicker;
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
@@ -105,6 +105,23 @@ export class RankingPagoMedicoComponent implements OnInit {
 
   getRankingPagoMedico(){
     this.rankingPagoService.getRankingPagoMedico(this.dparametrosReporte).subscribe( data=> {
+      const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
+      this.reporteURL = window.URL.createObjectURL(file);
+      this.carga = false;
+      this.visualizarReporte();
+    })
+  }
+
+  getCargarReporteExcel(tipo:string){
+    this.dparametrosReporte.tipo = tipo;
+    this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
+    this.carga = true;
+    this.deletehijo();
+    this.getRankingPagoMedicoExcel();
+  }
+
+  getRankingPagoMedicoExcel(){
+    this.rankingPagoService.getRankingPagoMedicoExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;

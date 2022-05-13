@@ -85,4 +85,76 @@ export class RankingPagoService {
         })
       );
     }
+
+    /*Excel bruto*/
+
+    getRankingPagoNacionalExcel(parametrosReporte:ParametrosReporte): Observable<any> {
+      return this.http.post<any>(`${this.host}/nacionalExcel`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+          console.log(e.error.mensaje);
+          Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+          return throwError(e);
+        })
+      );
+    }
+
+    getRankingPagoDepartamentoExcel(parametrosReporte:ParametrosReporte): Observable<any> {
+      return this.http.post<any>(`${this.host}/departamentoExcel`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+          console.log(e.error.mensaje);
+          Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+          return throwError(e);
+        })
+      );
+    }
+
+    getRankingPagoProvinciaExcel(parametrosReporte:ParametrosReporte): Observable<any> {
+      return this.http.post<any>(`${this.host}/provinciaExcel`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+          console.log(e.error.mensaje);
+          Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+          return throwError(e);
+        })
+      );
+    }
+
+    getRankingPagoMunicipioExcel(parametrosReporte:ParametrosReporte): Observable<any> {
+      return this.http.post<any>(`${this.host}/municipioExcel`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+          console.log(e.error.mensaje);
+          Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+          return throwError(e);
+        })
+      );
+    }
+
+    getRankingPagoRedSaludExcel(parametrosReporte:ParametrosReporte): Observable<any> {
+      return this.http.post<any>(`${this.host}/redSaludExcel`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+          console.log(e.error.mensaje);
+          Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+          return throwError(e);
+        })
+      );
+    }
+
+    getRankingPagoEstablecimientoExcel(parametrosReporte:ParametrosReporte): Observable<any> {
+      return this.http.post<any>(`${this.host}/establecimientoExcel`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+          console.log(e.error.mensaje);
+          Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+          return throwError(e);
+        })
+      );
+    }
+
+    getRankingPagoMedicoExcel(parametrosReporte:ParametrosReporte): Observable<any> {
+      return this.http.post<any>(`${this.host}/medicoExcel`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+          console.log(e.error.mensaje);
+          Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+          return throwError(e);
+        })
+      );
+    }
 }

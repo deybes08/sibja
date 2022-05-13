@@ -39,22 +39,28 @@
               (dateSelect)="dparametrosReporte.fechaFin = formatdatepicker($event)" [disabled]="deshabilitar">
               <button class="btn btn-primary fa fa-calendar" (click)="fechafin.toggle()" type="button" [disabled]="deshabilitar"></button>
             </div>
-          </div>       
+          </div>   
+
+          <div class="col-md-2"> 
+            <div class="input-group">
+              <label class="col-form-label text-right p-r-5">Departamento : </label>
+              <select class="form-control" [(ngModel)]="ddepartamento" name="departamento" 
+              (ngModelChange)="getAllRedSaluds(ddepartamento); dparametrosReporte.departamento = ddepartamento.codigo">
+                <option value="undefined" selected>Elija Departamento</option>
+                <option *ngFor="let dato of ddepartamentos" [ngValue]="dato">{{dato.descripcion}}</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="col-md-2 text-right">
+            <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" ><i class="fa fa-file-pdf"></i> PDF </button>   
+            <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" ><i class="fa fa-file-excel"></i> XLS </button>
+            <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" ><i class="fa fa-file-excel"></i> XLS </button>
+          </div> 
 
       </div>
 
       <div class="row p-b-5">
-
-        <div class="col-md-2"> 
-          <div class="input-group">
-            <label class="col-form-label text-right p-r-5">Departamento : </label>
-            <select class="form-control" [(ngModel)]="ddepartamento" name="departamento" 
-            (ngModelChange)="getAllRedSaluds(ddepartamento); dparametrosReporte.departamento = ddepartamento.codigo">
-              <option value="undefined" selected>Elija Departamento</option>
-              <option *ngFor="let dato of ddepartamentos" [ngValue]="dato">{{dato.descripcion}}</option>
-            </select>
-          </div>
-        </div>
 
         <div class="col-md-3 "> 
           <div class="input-group">
@@ -88,13 +94,6 @@
             </select>
           </div>
         </div>
-
-        <div class="col-md-2">
-          <div class="text-right">
-              <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" ><i class="fa fa-file-pdf"></i> PDF </button>   
-              <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" ><i class="fa fa-file-excel"></i> XLS </button>
-          </div>
-        </div> 
 
       </div>
 
