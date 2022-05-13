@@ -602,7 +602,7 @@ public class RankingPagosRestCtrl {
     @PostMapping("/rankingPagos/medicoExcel")
     public void rankingPagosMedicoExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte).resolve("RankingPagosMedico.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte).resolve("RankingPagosMedicoExcel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());

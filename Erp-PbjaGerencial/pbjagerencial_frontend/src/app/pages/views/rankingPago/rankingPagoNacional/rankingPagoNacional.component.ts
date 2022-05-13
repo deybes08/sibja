@@ -16,7 +16,7 @@ export class RankingPagoNacionalComponent implements OnInit {
   modalOptions:NgbModalOptions;
   model: NgbDateStruct;
   reporteURL: string;
-  nombreReporte: string;
+  nombreReporte: string = 'RankingPagoNacional';
   formatdatepicker = formatdatepicker;
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
@@ -58,6 +58,23 @@ export class RankingPagoNacionalComponent implements OnInit {
 
   getRankingPagoNacional(){
     this.rankingPagoService.getRankingPagoNacional(this.dparametrosReporte).subscribe( data=> {
+      const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
+      this.reporteURL = window.URL.createObjectURL(file);
+      this.carga = false;
+      this.visualizarReporte();
+    })
+  }
+
+  getCargarReporteExcel(tipo:string){
+    this.dparametrosReporte.tipo = tipo;
+    this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
+    this.carga = true;
+    this.deletehijo();
+    this.getRankingPagoNacionalExcel();
+  }
+
+  getRankingPagoNacionalExcel(){
+    this.rankingPagoService.getRankingPagoNacionalExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
