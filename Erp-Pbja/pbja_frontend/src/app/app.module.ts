@@ -49,9 +49,7 @@ import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.comp
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { TokenInterceptor } from './interceptors/token.interceptor';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
-import { PlanificacionComponent } from './pages/views/reporte/planificacion/planificacion.component';
 import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
-import { RankingComponent } from './pages/views/reporte/ranking/ranking.component';
 
 
 @NgModule({
@@ -70,9 +68,7 @@ import { RankingComponent } from './pages/views/reporte/ranking/ranking.componen
     HomeComponent,   
     UsuarioComponent,
     PerfilusuarioComponent,
-    PlanificacionComponent,
-    TipoFamiliaComponent,
-    RankingComponent
+    TipoFamiliaComponent
 
   ],
   imports: [

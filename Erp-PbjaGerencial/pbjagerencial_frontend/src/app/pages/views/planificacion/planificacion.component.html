@@ -1,0 +1,339 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}" class="m-b-0">
+  <div class="panel-body p-5">
+      <div class="row">
+
+          <div class="col-md-2"> 
+            <div class="input-group">
+              <label class="col-form-label text-right p-r-5">Gestion : </label>
+              <select class="form-control" [(ngModel)]="dparametrosReporte.gestion" name="gestion" (ngModelChange)="habilitarfecha(dparametrosReporte.gestion)">
+                <option value="undefined" selected>Elija Gestion</option>
+                <option *ngFor="let dato of dgestions" [value]="dato.id">{{dato.desc}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-2"> 
+            <div class="input-group">
+              <label class="col-form-label text-right p-r-5">Mes : </label>
+              <select class="form-control" [(ngModel)]="dparametrosReporte.mes" name="mes" (ngModelChange)="habilitarfecha(dparametrosReporte.mes)">
+                <option value="undefined" selected>Elija Mes</option>
+                <option *ngFor="let dato of dmeses" [value]="dato.desc">{{dato.desc}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-2"> 
+            <div class="input-group">
+              <label class="col-form-label text-right p-r-5">Departamento : </label>
+              <select class="form-control" [(ngModel)]="ddepartamento" name="departamento" 
+              (ngModelChange)="getAllProvincias(ddepartamento); getAllRedSaluds(ddepartamento); dparametrosReporte.departamento = ddepartamento.codigo">
+                <option value="undefined" selected>Elija Departamento</option>
+                <option *ngFor="let dato of ddepartamentos" [ngValue]="dato">{{dato.descripcion}}</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="col-md-3 "> 
+            <div class="input-group">
+              <label class="col-form-label text-right p-r-5">Provincia : </label>
+              <select class="form-control" [(ngModel)]="dprovincia" name="provincia" 
+              (ngModelChange)="getAllMunicipios(dprovincia); dparametrosReporte.provincia = dprovincia.codigo">
+                <option value="undefined" selected>Elija Provincia</option>
+                <option *ngFor="let dato of dprovincias" [ngValue]="dato">{{dato.descripcion}}</option>
+              </select>
+            </div>
+          </div>
+  
+          <div class="col-md-3 "> 
+            <div class="input-group">
+              <label class="col-form-label text-right p-r-5">Municipio : </label>
+              <select class="form-control" [(ngModel)]="dmunicipio" name="municipio"
+              (ngModelChange)="dparametrosReporte.municipio = dmunicipio.codigo">
+                <option value="undefined" selected>Elija Municipio</option>
+                <option *ngFor="let dato of dmunicipios" [ngValue]="dato">{{dato.descripcion}}</option>
+              </select>
+            </div>
+          </div>
+
+      </div>
+
+      <div class="row p-t-10">
+
+        <div class="col-md-3 "> 
+          <div class="input-group">
+            <label class="col-form-label text-right p-r-5">Red de Salud : </label>
+            <select class="form-control" [(ngModel)]="dredSalud" name="redSalud" 
+            (ngModelChange)="getAllCentroSaluds(dmunicipio,dredSalud); dparametrosReporte.redSalud = dredSalud.codigo">
+              <option value="undefined" selected>Elija Red Salud</option>
+              <option *ngFor="let dato of dredSaluds" [ngValue]="dato">{{dato.nombre}}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="col-md-3 "> 
+          <div class="input-group">
+            <label class="col-form-label text-right p-r-5">Centro de Salud : </label>
+            <select class="form-control" [(ngModel)]="dcentroSalud" name="centroSalud" 
+            (ngModelChange)="dparametrosReporte.centroSalud = dcentroSalud.codigo">
+              <option value="undefined" selected>Elija Centro Salud</option>
+              <option *ngFor="let dato of dcentroSaluds" [ngValue]="dato">{{dato.nombre}}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="col-md-3 "> 
+          <div class="input-group ">
+            <label class="col-form-label text-right p-r-5">Fecha Inicio: </label>
+            <input class="form-control" id="fechai" placeholder="yyyy-mm-dd" ngbDatepicker #fechainicio="ngbDatepicker" (click)="fechainicio.toggle()" 
+            (dateSelect)="dparametrosReporte.fechaInicio = formatdatepicker($event)" [disabled]="deshabilitar">
+            <button class="btn btn-primary fa fa-calendar" (click)="fechainicio.toggle()" type="button" [disabled]="deshabilitar"></button>
+          </div>
+        </div>
+
+        <div class="col-md-3 "> 
+          <div class="input-group">
+            <label class="col-form-label text-right p-r-5">Fecha Fin : </label>
+            <input class="form-control" id="fechaf" placeholder="yyyy-mm-dd" ngbDatepicker #fechafin="ngbDatepicker" (click)="fechafin.toggle()" 
+            (dateSelect)="dparametrosReporte.fechaFin = formatdatepicker($event)" [disabled]="deshabilitar">
+            <button class="btn btn-primary fa fa-calendar" (click)="fechafin.toggle()" type="button" [disabled]="deshabilitar"></button>
+          </div>
+        </div>
+
+      </div>
+
+      <hr class="m-5"/>
+
+      <div class="row-fluid p-t-10">
+        <ngb-tabset type="pills">
+          <ngb-tab title="Reportes Madres">
+            <ng-template ngbTabContent>
+                <div class="row-fluid p-l-10 p-r-10" >
+                  <label class="text text-danger"><b>(*) Elija una opcion para generar el Reporte</b></label>
+                </div>
+
+                <div class="form-group row  p-l-10 p-r-10">
+
+                  <div class="col-xl-3 col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>1.Madres Inscritas</h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('MadresInscritas','1.Madres Inscritas',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>2.Madres CPN</h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('MadresCPN','2.Madres CPN',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>
+                  </div>  
+
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3> 3.Madres Inscritas Mes Gestacion </h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('MadresInscritasMesGestacion','3.Madres Inscritas Mes Gestacion',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>              
+                  </div>  
+
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>4.Madres Inscritas Mes Gestacion Moda Dep</h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('MadresInscritasMesGestacionModaDep','4.Madres Inscritas Mes Gestacion Moda Dep',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>
+                  </div>  
+
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>5. Madres CPP</h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('MadresCPP','5. Madres CPP',am)" >Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div> 
+                  </div>  
+                  
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>6. Madres 5to Mes Gestacion</h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('Madres5toMesGestacion','6. Madres 5to Mes Gestacion',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>
+                  </div>  
+
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>7. Madres Promocionadas</h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('MadresPromocionadas','7. Madres Promocionadas',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>
+                  </div>  
+
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>8. Madres Con Y Sin Post Parto </h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('MadresConYSinPostParto','8. Madres Con Y Sin Post Parto',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>
+                  </div>  
+                  
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>1. Anexo madres fechasins fechacontrol</h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('AnexoMadresFechasInsFechacontrol','1. Anexo madres fechasins fechacontrol',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>
+                  </div>  
+
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>2. Anexo madres concepcion 30 dias</h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('AnexoMadresConcepcion30Dias','2. Anexo madres concepcion 30 dias',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>
+                  </div> 
+
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>3. Anexo madres pic fum fup</h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('AnexoMadresPicFumFup','3. Anexo madres pic fum fup',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>
+                  </div> 
+                </div>    
+
+            </ng-template>
+          </ngb-tab>
+          <ngb-tab title="Reportes Menores">
+            <ng-template ngbTabContent>  
+                <div class="row-fluid  p-l-10 p-r-10">
+                  <label class="text text-danger"><b>(*) Elija una opcion para generar el Reporte</b></label>
+                </div>
+
+                <div class="form-group row  p-l-10 p-r-10">
+
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>1. Menores Inscritos</h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('MenoresInscritos','1. Menores Inscritos',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>
+                  </div> 
+
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>2. Menores Promocionados</h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('MenoresPromocionados','2. Menores Promocionados',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>
+                  </div> 
+
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>3. Menores CIS</h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('MenoresCIS','3. Menores CIS',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>1.Anexo menores cis7 InscNuevas</h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('AnexoMenorescis7InscNuevas','1.Anexo menores cis7 InscNuevas',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>
+                  </div> 
+
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>2. Anexo Menores Fechains Fechacontrol</h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('2.Anexo_menores_fechains_fechacontrol','2. Anexo Menores Fechains Fechacontrol',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>
+                  </div> 
+
+                  <div class="col-xl-3 col-md-2">
+                    <div class="widget widget-stats bg-blue m-b-10">
+                      <div class="stats-icon"><i class="fa fa-file-download"></i></div>
+                      <div class="stats-info"> <h3>3. Anexo Menores Pic</h3> </div>
+                      <div class="stats-link">
+                        <a href="javascript:;" (click)="mostrarReporte('AnexoMenoresPic','3. Anexo Menores Pic',am)">Cargar Reporte <i class="fa fa-arrow-alt-circle-right"></i></a>
+                      </div>
+                    </div>
+                  </div> 
+
+                </div>   
+    
+            </ng-template>
+          </ngb-tab>
+        </ngb-tabset>
+        
+      </div>
+
+</div> 
+          
+</panel>
+<!-- end panel --> 
+
+<!-- begin modal -->
+
+<ng-template #am let-c="close" let-d="dismiss">
+  <div class="modal-header">
+  <h4 class="modal-title">{{titulo}}</h4>
+  </div>
+  <div class="modal-body">
+  <form class="form-horizontal form-bordered" name="reportes" #reporteForm="ngForm">
+
+      <div class="form-group row">
+        <label class="col-md-9 col-form-label p-5 text-center">Seleccione una Opcion para Generar el Reporte <b class="text-red">(*)</b></label> 
+
+        <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" ><i class="fa fa-file-pdf"></i> Genera PDF </button>   
+        <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" ><i class="fa fa-file-excel"></i> Genera XLS </button>
+      </div>            
+      
+      <div class="form-group row" id="pdfvizualizador">
+          <!--embed id="pdfvizualizador" [src]="reporteURL | safe : 'url'" type="application/pdf" width="100%" height="600px" /-->
+      </div>
+
+  </form>
+  </div>
+  <div class="modal-footer">
+  <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+  </div>
+</ng-template>
+  <!-- end modal -->
+<!-- end modal --> 
