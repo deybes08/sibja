@@ -20,7 +20,7 @@ export class RankingPagoProvinciaComponent implements OnInit {
   modalOptions:NgbModalOptions;
   model: NgbDateStruct;
   reporteURL: string;
-  nombreReporte: string;
+  nombreReporte: string = 'RankingPagoProvincia';
   formatdatepicker = formatdatepicker;
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
@@ -82,6 +82,23 @@ export class RankingPagoProvinciaComponent implements OnInit {
 
   getRankingPagoProvincia(){
     this.rankingPagoService.getRankingPagoProvincia(this.dparametrosReporte).subscribe( data=> {
+      const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
+      this.reporteURL = window.URL.createObjectURL(file);
+      this.carga = false;
+      this.visualizarReporte();
+    })
+  }
+
+  getCargarReporteExcel(tipo:string){
+    this.dparametrosReporte.tipo = tipo;
+    this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
+    this.carga = true;
+    this.deletehijo();
+    this.getRankingPagoProvinciaExcel();
+  }
+
+  getRankingPagoProvinciaExcel(){
+    this.rankingPagoService.getRankingPagoProvinciaExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
