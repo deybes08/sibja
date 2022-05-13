@@ -73,7 +73,7 @@ public class Beneficiario implements Serializable{
 	
 	@JsonIgnoreProperties(value = {"hibernateLazyInitializer", "handler"}, allowSetters = true)
     @OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
-	@JoinTable(schema = "bancarizacion" )
+	//@JoinTable(schema = "bancarizacion" )
     private List<Seguimiento> seguimientos;
 	
     @PrePersist
