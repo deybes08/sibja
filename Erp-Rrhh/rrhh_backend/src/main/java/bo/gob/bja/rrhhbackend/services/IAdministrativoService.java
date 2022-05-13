@@ -7,6 +7,8 @@ import bo.gob.bja.rrhhbackend.entities.Administrativo;
 
 public interface IAdministrativoService {
 
+    public Administrativo findById(Long id);
+
     public Administrativo save(Administrativo administrativo);
     
     public Page<Administrativo> findEmpleadoAdministrativo(String nombre, Pageable pageable);

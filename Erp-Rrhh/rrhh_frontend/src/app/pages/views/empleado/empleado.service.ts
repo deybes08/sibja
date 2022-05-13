@@ -4,6 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
+import { Administrativo } from '../../../entities/Administrativo';
 import { Empleado } from '../../../entities/empleado';
 import { LoginService } from '../login/login.service';
 
@@ -89,6 +90,26 @@ export class EmpleadoService {
     );
   }
 
+  createAdministrativo(administrativo: Administrativo): Observable<any> {
+    return this.http.post<any>(`${this.host}/administrativo`, administrativo).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.error, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  updateAdministrativo(administrativo: Administrativo): Observable<any> {
+    return this.http.put<any>(`${this.host}/administrativo/${administrativo.idpersona}`, administrativo).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   subirFoto(archivo: File, id): Observable<HttpEvent<{}>> {
     let formData = new FormData();
     formData.append('archivo', archivo);
@@ -102,6 +123,26 @@ export class EmpleadoService {
     }
 
     const req = new HttpRequest('POST', `${this.host}/upload`, formData, {
+      reportProgress: true,
+      headers: httpHeaders
+    });
+
+    return this.http.request(req);
+  }
+
+  subirFotoAdministrativo(archivo: File, id): Observable<HttpEvent<{}>> {
+    let formData = new FormData();
+    formData.append('archivo', archivo);
+    formData.append('id', id);
+    console.log("subiendo:"+formData);
+
+    let httpHeaders = new HttpHeaders();
+    let token = this.loginService.token;
+    if (token != null) {
+      httpHeaders = httpHeaders.append('Authorization', 'Bearer' + token);
+    }
+
+    const req = new HttpRequest('POST', `${this.host}/administrativo/upload`, formData, {
       reportProgress: true,
       headers: httpHeaders
     });

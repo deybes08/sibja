@@ -21,8 +21,7 @@ import { EmpleadoService } from './empleado.service';
 
 @Component({
   selector: "app-empleado",
-  templateUrl: "./empleado.component.html",
-  styleUrls: ["../../../components/paginador/paginador.component.css"],
+  templateUrl: "./empleado.component.html"
 })
 export class EmpleadoComponent implements OnInit {
   tituloPanel: string = "EMPLEADOS";
@@ -31,19 +30,22 @@ export class EmpleadoComponent implements OnInit {
   generos: Genero[];
   genero: Genero = new Genero();
   tipoDocumentos: TipoDocumento[];
-  total: number;
-  modalOptions: NgbModalOptions;
-  titulo: String;
-  nuevo: Boolean;
-  mostrarCampos: Boolean;
   infraestructuras: Infraestructura[];
   infraestructura: Infraestructura;
   pisos: Piso[];
   piso: Piso;
   oficinas: Oficina[];
   oficina: Oficina;
-  tipoPersonal: string;
   administrativos: Administrativo[];
+  administrativo: Administrativo;
+
+  total: number;
+  modalOptions: NgbModalOptions;
+  titulo: String;
+  nuevo: Boolean;
+  mostrarCampos: Boolean;
+  tipoPersonal: string;
+  
   //progreso: number = 0;
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
@@ -91,7 +93,6 @@ export class EmpleadoComponent implements OnInit {
     private ngModal: NgbModal,
     private tipoDocumentoService: TipodocumentoService,
     private generoService: GeneroService,
-    private paginadorService: PaginadorService,
     private infraestructuraService: InfraestructuraService,
     private pisoService: PisoService,
     private oficinaService: OficinaService
@@ -105,17 +106,17 @@ export class EmpleadoComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.ruta = "/empleado/page";
+    //this.ruta = "/empleado/page";
 
     this.getAllTipoDocumentos();
     this.getAllGenero();
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
-    this.empleadoService.notificarUpload.subscribe((empleado) => {
-      this.empleados = this.empleados.map((empleadoOriginal) => {
-        if (empleado.idpersona === empleadoOriginal.idpersona) {
-          empleadoOriginal.foto = empleado.foto;
+    this.empleadoService.notificarUpload.subscribe((administrativo) => {
+      this.administrativos = this.administrativos.map((administrativoOriginal) => {
+        if (administrativo.idpersona === administrativoOriginal.idpersona) {
+          administrativoOriginal.foto = administrativo.foto;
         }
-        return empleadoOriginal;
+        return administrativoOriginal;
       });
     });
 
@@ -143,26 +144,26 @@ export class EmpleadoComponent implements OnInit {
     });
   }
 
-  amEmpleado(empleado, am) {
+  amAdministrativo(administrativo, am) {
     this.ngModal.open(am, this.modalOptions);
     
-    if (empleado !== undefined) {
-      this.infraestructura = empleado.oficina.piso.infraestructura;
-      this.piso = empleado.oficina.piso;
+    if (administrativo !== undefined) {
+      this.infraestructura = administrativo.oficina.piso.infraestructura;
+      this.piso = administrativo.oficina.piso;
       this.getAllPiso(this.infraestructura);
       this.getAllOficinas(this.piso);
       this.titulo = "Edicion de Registro";
-      this.empleado = empleado;
+      this.administrativo = administrativo;
       this.nuevo = false;
 
-      if (empleado.extension != "") {
+      if (administrativo.extension != "") {
         this.mostrarCampos = true;
       } else {
         this.mostrarCampos = false;
       }
     } else {
       this.titulo = "Nuevo Registro";
-      this.empleado = new Empleado();
+      this.administrativo = new Administrativo();
       this.nuevo = true;
     }
   }
@@ -172,31 +173,31 @@ export class EmpleadoComponent implements OnInit {
       this.mostrarCampos = true;
     } else {
       this.mostrarCampos = false;
-      this.empleado.complemento = "";
-      this.empleado.extension = null;
+      this.administrativo.complemento = "";
+      this.administrativo.extension = null;
     }
-    this.empleado.codigo = null;
+    this.administrativo.codigo = null;
   }
 
   habilitarBotonGuardar() {
-    if (this.empleado.tipoDocumento.idTipoDocumento == 1) {
+    if (this.administrativo.tipoDocumento.idTipoDocumento == 1) {
       if (
-        (this.empleado.fechaNacimiento != undefined ||
-          this.empleado.fechaNacimiento != null) &&
-        this.empleado.tipoDocumento.tipoDocumento != "" &&
-        this.empleado.nroDocumento != "" &&
-        this.empleado.nroDocumento != undefined &&
-        this.empleado.extension != "" &&
-        this.empleado.extension != undefined &&
-        this.empleado.nombres != "" &&
-        this.empleado.primerApellido != "" &&
-        this.empleado.genero != undefined &&
-        this.empleado.genero.descripcion != "" &&
-        this.empleado.tipoSangre != "" &&
-        this.empleado.correoElectronico != "" &&
-        this.empleado.direccion != "" &&
-        (this.empleado.celular != undefined || this.empleado.celular != null) &&
-        (this.empleado.codigo != undefined || this.empleado.codigo != null)
+        (this.administrativo.fechaNacimiento != undefined ||
+        this.administrativo.fechaNacimiento != null) &&
+        this.administrativo.tipoDocumento.tipoDocumento != "" &&
+        this.administrativo.nroDocumento != "" &&
+        this.administrativo.nroDocumento != undefined &&
+        this.administrativo.extension != "" &&
+        this.administrativo.extension != undefined &&
+        this.administrativo.nombres != "" &&
+        this.administrativo.primerApellido != "" &&
+        this.administrativo.genero != undefined &&
+        this.administrativo.genero.descripcion != "" &&
+        this.administrativo.tipoSangre != "" &&
+        this.administrativo.correoElectronico != "" &&
+        this.administrativo.direccion != "" &&
+        (this.administrativo.celular != undefined || this.administrativo.celular != null) &&
+        (this.administrativo.codigo != undefined || this.administrativo.codigo != null)
       ) {
         this.validarCorreo();
       } else {
@@ -204,20 +205,20 @@ export class EmpleadoComponent implements OnInit {
       }
     } else {
       if (
-        (this.empleado.fechaNacimiento != undefined ||
-          this.empleado.fechaNacimiento != null) &&
-        this.empleado.tipoDocumento.tipoDocumento != "" &&
-        this.empleado.nroDocumento != "" &&
-        this.empleado.nroDocumento != undefined &&
-        this.empleado.nombres != "" &&
-        this.empleado.primerApellido != "" &&
-        this.empleado.genero != undefined &&
-        this.empleado.genero.descripcion != "" &&
-        this.empleado.tipoSangre != "" &&
-        this.empleado.correoElectronico != "" &&
-        this.empleado.direccion != "" &&
-        (this.empleado.celular != undefined || this.empleado.celular != null) &&
-        (this.empleado.codigo != undefined || this.empleado.codigo != null)
+        (this.administrativo.fechaNacimiento != undefined ||
+        this.administrativo.fechaNacimiento != null) &&
+        this.administrativo.tipoDocumento.tipoDocumento != "" &&
+        this.administrativo.nroDocumento != "" &&
+        this.administrativo.nroDocumento != undefined &&
+        this.administrativo.nombres != "" &&
+        this.administrativo.primerApellido != "" &&
+        this.administrativo.genero != undefined &&
+        this.administrativo.genero.descripcion != "" &&
+        this.administrativo.tipoSangre != "" &&
+        this.administrativo.correoElectronico != "" &&
+        this.administrativo.direccion != "" &&
+        (this.administrativo.celular != undefined || this.administrativo.celular != null) &&
+        (this.administrativo.codigo != undefined || this.administrativo.codigo != null)
       ) {
         this.validarCorreo();
       } else {
@@ -228,7 +229,7 @@ export class EmpleadoComponent implements OnInit {
 
   generarCodigoA() {
     this.empleadoService
-      .getDocumentoByNroDocumento(this.empleado.nroDocumento)
+      .getDocumentoByNroDocumento(this.administrativo.nroDocumento)
       .subscribe((response) => {
         if (response == 1) {
           this.documentoYaExiste = true;
@@ -238,21 +239,21 @@ export class EmpleadoComponent implements OnInit {
       });
 
     try {
-      if (this.empleado.tipoDocumento.idTipoDocumento == 1) {
+      if (this.administrativo.tipoDocumento.idTipoDocumento == 1) {
         try {
-          if (this.filtroNumeros.test(this.empleado.nroDocumento)) {
-            this.empleado.codigo = parseInt(this.empleado.nroDocumento);
+          if (this.filtroNumeros.test(this.administrativo.nroDocumento)) {
+            this.administrativo.codigo = parseInt(this.administrativo.nroDocumento);
           }
         } catch (err2) {
           //Ignorar
         }
-      } else if (this.empleado.tipoDocumento.idTipoDocumento > 1) {
+      } else if (this.administrativo.tipoDocumento.idTipoDocumento > 1) {
         let cadenaCodigo = "";
-        this.empleadoService.getByIdTipoDocumento(this.empleado.tipoDocumento.idTipoDocumento)
+        this.empleadoService.getByIdTipoDocumento(this.administrativo.tipoDocumento.idTipoDocumento)
           .subscribe((response) => {
             
             cadenaCodigo += (80000000 + response + 1).toString();
-            this.empleado.codigo = parseInt(cadenaCodigo);
+            this.administrativo.codigo = parseInt(cadenaCodigo);
           });
       }
     } catch (err1) {
@@ -261,10 +262,10 @@ export class EmpleadoComponent implements OnInit {
   }
 
   generarCodigoB() {
-    if (this.empleado.complemento.length > 0) {
+    if (this.administrativo.complemento.length > 0) {
       let cadenaCodigo = "";
 
-      this.empleadoService.getDocumentoByNroDocumentoAndComplemento(this.empleado.nroDocumento, this.empleado.complemento)
+      this.empleadoService.getDocumentoByNroDocumentoAndComplemento(this.administrativo.nroDocumento, this.administrativo.complemento)
         .subscribe((response) => {
           if(response == 1){
             this.complementoYaExiste = true;
@@ -274,37 +275,38 @@ export class EmpleadoComponent implements OnInit {
         });
 
 
-        this.empleadoService.getByIdTipoDocumento(this.empleado.tipoDocumento.idTipoDocumento)
+        this.empleadoService.getByIdTipoDocumento(this.administrativo.tipoDocumento.idTipoDocumento)
           .subscribe((response) => {
             
             cadenaCodigo += (80000000 + response + 1).toString();
-            this.empleado.codigo = parseInt(cadenaCodigo);
+            this.administrativo.codigo = parseInt(cadenaCodigo);
           });
     } else {
-      this.empleado.codigo = parseInt(this.empleado.nroDocumento);
+      this.administrativo.codigo = parseInt(this.administrativo.nroDocumento);
     }
   }
 
   validarCorreo() {
-    if (this.filtroEmail.test(this.empleado.correoElectronico)) {
+    if (this.filtroEmail.test(this.administrativo.correoElectronico)) {
       this.permitirActualizar = true;
     } else {
       this.permitirActualizar = false;
-      this.empleado.correoElectronico = "";
+      this.administrativo.correoElectronico = "";
     }
   }
 
-  create(): void {
+  createAdministrativo(): void {
+
     if (this.estadoBoton == true) {
       if (this.permitirActualizar == true) {
         if (
-          this.empleado.extension == null ||
-          this.empleado.extension == undefined
+          this.administrativo.extension == null ||
+          this.administrativo.extension == undefined
         ) {
-          this.empleado.extension = "";
+          this.administrativo.extension = "";
         }
         this.empleadoService
-          .createEmpleado(this.empleado)
+          .createAdministrativo(this.administrativo)
           .subscribe((response) => {
             this.close();
             this.buscar = "";
@@ -312,7 +314,7 @@ export class EmpleadoComponent implements OnInit {
             swal
               .fire({
                 title: "Nuevo Registro",
-                html: `<b>${response.empleado.nombres}</b> : ${response.mensaje}`,
+                html: `<b>${response.administrativo.nombres}</b> : ${response.mensaje}`,
                 icon: "success",
                 confirmButtonColor: "#3085d6",
                 confirmButtonText: "Si",
@@ -333,17 +335,17 @@ export class EmpleadoComponent implements OnInit {
     }
   }
 
-  update(): void {
+  updateAdministrativo(): void {
     if (this.permitirActualizar == true) {
       this.empleadoService
-        .updateEmpleado(this.empleado)
+        .updateAdministrativo(this.administrativo)
         .subscribe((response) => {
           this.close();
           this.buscar = "";
           //this.getBuscarEmpleado("nombre", "*", "busqueda", 0, true);
           swal.fire(
             "Actualizacion",
-            `<b>${response.empleado.nombres}</b> : ${response.mensaje}`,
+            `<b>${response.administrativo.nombres}</b> : ${response.mensaje}`,
             "success"
           );
         });
@@ -356,9 +358,9 @@ export class EmpleadoComponent implements OnInit {
     }
   }
 
-  modalSubir(empleado, modalSubir) {
+  modalSubir(administrativo, modalSubir) {
     this.ngModal.open(modalSubir, this.modalOptions);
-    this.empleado = empleado;
+    this.administrativo = administrativo;
     this.titulo = "Subir Foto";
     this.progreso = 0;
   }
@@ -389,6 +391,31 @@ export class EmpleadoComponent implements OnInit {
             this.empleado = response.empleado as Empleado;
 
             this.empleadoService.notificarUpload.emit(this.empleado);
+            swal.fire(
+              "La foto se ha subido completamente!",
+              response.mensaje,
+              "success"
+            );
+            this.fotoSeleccionada = null;
+          }
+        });
+    }
+  }
+
+  subirFotoAdministrativo() {
+    if (!this.fotoSeleccionada) {
+      swal.fire("Error Upload", "Debe Seleccionar una foto", "error");
+    } else {
+      this.empleadoService
+        .subirFotoAdministrativo(this.fotoSeleccionada, this.administrativo.idpersona)
+        .subscribe((event) => {
+          if (event.type === HttpEventType.UploadProgress) {
+            this.progreso = Math.round((event.loaded / event.total) * 100);
+          } else if (event.type === HttpEventType.Response) {
+            let response: any = event.body;
+            this.administrativo = response.administrativo as Administrativo;
+
+            this.empleadoService.notificarUpload.emit(this.administrativo);
             swal.fire(
               "La foto se ha subido completamente!",
               response.mensaje,
@@ -464,6 +491,7 @@ export class EmpleadoComponent implements OnInit {
     this.empleadoService.getEmpleadoAdministrativoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
     .subscribe((response) => {
       this.administrativos = response.content;
+
       this.total = this.administrativos.length;
 
       this.itemsPage = response.pageable.pageSize;
