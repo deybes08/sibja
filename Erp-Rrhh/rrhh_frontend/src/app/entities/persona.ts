@@ -13,8 +13,8 @@ export class Persona {
     genero: Genero;
     correoElectronico: string;
     foto: string;
+    type_class: string;
 
     tipoDocumento: TipoDocumento;
-    usuario: Usuario;
  
 }

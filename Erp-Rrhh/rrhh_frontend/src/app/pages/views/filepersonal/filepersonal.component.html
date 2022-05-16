@@ -1,50 +1,185 @@
 <panel title="{{tituloPanel}}">
     <div class="panel-body">
         <div class="row p-b-5">
-            <div class="col-md-4 text-left">Total {{total}}</div>
+            <div class="col-md-2 text-left">
+                Total {{total}}
+            </div>
+
+            <div class="col-md-2">
+                <select 
+                name="tipoPersonal"
+                class="form form-control"
+                [(ngModel)]="tipoPersonal"
+                (ngModelChange)="getEmpleados(tipoPersonal)"
+                >
+                  <option value="undefined" disabled selected>Tipo Personal</option>
+                  <option value="ADMINISTRATIVO">Personal Administrativo</option>
+                  <option value="MEDICO">Personal Medico</option>
+                </select>
+            </div>
+
             <div class="col-md-4">
                 <div class="input-group">
-                    <input type="text" class="form-control" name="buscar" (keyup.enter)="getBuscarEmpleado('nombre', buscar, 'buscador', 0, true)" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
+                    <input type="text" 
+                    class="form-control" 
+                    name="buscar" 
+                    (keyup.enter)="getEmpleados(tipoPersonal)" 
+                    [(ngModel)]="buscar" 
+                    (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
-                        <button class="btn btn-info" type="button" title="BUSCAR" (click)="getBuscarEmpleado('nombre', buscar, 'buscador', 0, true)"><i class="fa fa-search"></i></button>
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        title="BUSCAR" 
+                        (click)="getEmpleados(tipoPersonal)">
+                            <i class="fa fa-search"></i>
+                        </button>
                     </span>
                 </div>
             </div>
         </div>
-        <div class="row mt-3">
-            <div class="card card bg-purple-transparent-1 mb-2 mr-2" style="width: 25rem;" *ngFor="let empleado of empleados">
+
+        <div class="row mt-3" *ngIf="tipoPersonal == 'ADMINISTRATIVO'">
+            <div class="card card bg-purple-transparent-1 mb-2 mr-2" style="width: 25rem;" *ngFor="let administrativo of administrativos">
                 <div class="row">
                     <div class="col-auto container justify-content-center mt-2">
-                        <h5 class="text-success"><b>{{" " + empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}</b></h5>
+                        <h5 class="text-success">
+                            <b>{{" " + administrativo.primerApellido + " " + administrativo.segundoApellido + " " + administrativo.nombres}}</b>
+                        </h5>
                     </div>
                 </div>
                 <div class="row container justify-content-center mb-2">
                     <div class="col-auto justify-content-center">
-                        <img *ngIf="empleado?.foto" src="{{rutaImagen+empleado.foto}}" alt="{{empleado.foto}}" class="img-thumbnail rounded mx-auto d-block" style="width: auto; height: auto;max-width: 120px;max-height: 115px">
-                        <img *ngIf="!empleado?.foto" src="{{rutaImagenDefault}}" class="img-thumbnail rounded mx-auto d-block" style="width: 110px;">
+                        <img 
+                        *ngIf="administrativo?.foto" 
+                        src="{{rutaImagen+administrativo.foto}}" 
+                        alt="{{administrativo.foto}}" 
+                        class="img-thumbnail rounded mx-auto d-block" 
+                        style="width: auto; height: auto;max-width: 120px;max-height: 115px">
+
+                        <img 
+                        *ngIf="!administrativo?.foto" 
+                        src="{{rutaImagenDefault}}" 
+                        class="img-thumbnail rounded mx-auto d-block" 
+                        style="width: 110px;">
                     </div>
+                    
                     <div class="col-auto">
-                        <p class="card-text"><b>Nro. Documento:</b>{{" " + empleado.nroDocumento}}</p>
-                        <p class="card-text"><b>Fecha Nacimiento:</b>{{" " + empleado.fechaNacimiento}}</p>
-                        <p class="card-text"><b>Tipo Sangre:</b>{{" " + empleado.tipoSangre}}</p>
-                        <p class="card-text"><b>Celular:</b>{{" " + empleado.celular}}</p>
+                        <p class="card-text"><b>Nro. Documento:</b>{{" " + administrativo.nroDocumento}}</p>
+                        <p class="card-text"><b>Fecha Nacimiento:</b>{{" " + administrativo.fechaNacimiento}}</p>
+                        <p class="card-text"><b>Tipo Sangre:</b>{{" " + administrativo.tipoSangre}}</p>
+                        <p class="card-text"><b>Celular:</b>{{" " + administrativo.celular}}</p>
                     </div>
                 </div>
                 <div class="row container justify-content-center mb-2">
                     <div class="col-auto">
-                        <a class="btn btn-primary btn-sm mr-1" [routerLink]="[ruta, empleado.idpersona]">Condición Laboral</a>
-                        <a class="btn btn-info btn-sm mr-1" [routerLink]="[rutaMemorandum, empleado.idpersona]">Memorandum</a>
-                        <a class="btn btn-dark text-white btn-sm" (click)="amOpciones(am, empleado)">File Personal</a>
+                        <a 
+                        class="btn btn-primary btn-sm mr-1" 
+                        [routerLink]="[ruta, administrativo.idpersona]">
+                            Condición Laboral
+                        </a>
+
+                        <a 
+                        class="btn btn-info btn-sm mr-1" 
+                        [routerLink]="[rutaMemorandum, administrativo.idpersona]">
+                            Memorandum
+                        </a>
+
+                        <a 
+                        class="btn btn-dark text-white btn-sm" 
+                        (click)="amOpciones(am, administrativo)">
+                            File Personal
+                        </a>
                     </div>
                 </div>
             </div>
+
+            <ngb-pagination 
+            class="d-flex justify-content-center table-responsive" 
+            *ngIf="administrativos?.length>0" 
+            (pageChange)="cambioPagina($event)" 
+            [collectionSize]="totalElements" 
+            [(page)]="currenPage"
+            [pageSize]="itemsPage" 
+            [maxSize]="10" 
+            [rotate]="true" 
+            [boundaryLinks]="true"
+            >
+                <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                <ng-template ngbPaginationNext>Siguiente</ng-template>
+            </ngb-pagination>
         </div>
 
-        <div class="paginador" *ngFor="let pagina of paginas?.reverse(); let i = index ">
-            <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'" (click)="getBuscarEmpleado('', undefined, 'paginador', pagina-1, true)">
-              {{pagina}}
+        <div class="row mt-3" *ngIf="tipoPersonal == 'MEDICO'">
+            <div class="card card bg-purple-transparent-1 mb-2 mr-2" style="width: 25rem;" *ngFor="let medico of medicos">
+                <div class="row">
+                    <div class="col-auto container justify-content-center mt-2">
+                        <h5 class="text-success">
+                            <b>{{" " + medico.primerApellido + " " + medico.segundoApellido + " " + medico.nombres}}</b>
+                        </h5>
+                    </div>
+                </div>
+                <div class="row container justify-content-center mb-2">
+                    <div class="col-auto justify-content-center">
+                        <img 
+                        *ngIf="medico?.foto" 
+                        src="{{rutaImagen+medico.foto}}" 
+                        alt="{{medico.foto}}" 
+                        class="img-thumbnail rounded mx-auto d-block" 
+                        style="width: auto; height: auto;max-width: 120px;max-height: 115px">
+
+                        <img 
+                        *ngIf="!medico?.foto" 
+                        src="{{rutaImagenDefault}}" 
+                        class="img-thumbnail rounded mx-auto d-block" 
+                        style="width: 110px;">
+                    </div>
+                    
+                    <div class="col-auto">
+                        <p class="card-text"><b>Nro. Documento:</b>{{" " + medico.nroDocumento}}</p>
+                        <p class="card-text"><b>Fecha Nacimiento:</b>{{" " + medico.fechaNacimiento}}</p>
+                        <p class="card-text"><b>Tipo Sangre:</b>{{" " + medico.tipoSangre}}</p>
+                        <p class="card-text"><b>Celular:</b>{{" " + medico.celular}}</p>
+                    </div>
+                </div>
+                <div class="row container justify-content-center mb-2">
+                    <div class="col-auto">
+                        <a 
+                        class="btn btn-primary btn-sm mr-1" 
+                        [routerLink]="[ruta, medico.idpersona]">
+                            Condición Laboral
+                        </a>
+
+                        <a 
+                        class="btn btn-info btn-sm mr-1" 
+                        [routerLink]="[rutaMemorandum, medico.idpersona]">
+                            Memorandum
+                        </a>
+
+                        <a 
+                        class="btn btn-dark text-white btn-sm" 
+                        (click)="amOpciones(am, medico)">
+                            File Personal
+                        </a>
+                    </div>
+                </div>
             </div>
-          </div>
+
+            <ngb-pagination 
+            class="d-flex justify-content-center table-responsive" 
+            *ngIf="medicos?.length>0" 
+            (pageChange)="cambioPagina($event)" 
+            [collectionSize]="totalElements" 
+            [(page)]="currenPage"
+            [pageSize]="itemsPage" 
+            [maxSize]="10" 
+            [rotate]="true" 
+            [boundaryLinks]="true"
+            >
+                <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                <ng-template ngbPaginationNext>Siguiente</ng-template>
+            </ngb-pagination>
+        </div>
     </div>
 </panel>
 
@@ -54,11 +189,40 @@
     </div>
     <div class="modal-body">
         <div class="container text-center">
-            <a class="btn btn-dark text-white mr-2 mb-2" [routerLink]="[rutaTitulo, empleado.idpersona]" (click)="close()"><i class="fas fa-address-book fa-5x"></i><br>ESTUDIOS</a>
-            <a class="btn btn-dark text-white mr-2 mb-2" [routerLink]="[rutaCurso, empleado.idpersona]" (click)="close()"><i class="fas fa-list-alt fa-5x"></i><br>CURSOS</a>
-            <a class="btn btn-dark text-white mr-2 mb-2" [routerLink]="[rutaCas, empleado.idpersona]" (click)="close()"><i class="fas fa-address-card fa-5x"></i><br>CAS</a>
-            <a class="btn btn-dark text-white mr-2 mb-2" [routerLink]="[rutaDocumento, empleado.idpersona]" (click)="close()"><i class="fas fa-folder fa-5x"></i><br>DOCUMENTOS</a>
-            <a class="btn btn-dark text-white mr-2 mb-2" (click)="amOpciones(am)"><i class="fas fa-file-pdf fa-5x"></i><br>PERFIL EMPLEADO</a>
+            <a 
+            class="btn btn-dark text-white mr-2 mb-2" 
+            [routerLink]="[rutaTitulo, empleado.idpersona]" 
+            (click)="close()">
+                <i class="fas fa-address-book fa-5x"></i>
+                <br>ESTUDIOS
+            </a>
+            <a 
+            class="btn btn-dark text-white mr-2 mb-2" 
+            [routerLink]="[rutaCurso, empleado.idpersona]" 
+            (click)="close()">
+                <i class="fas fa-list-alt fa-5x"></i>
+                <br>CURSOS
+            </a>
+            <a 
+            class="btn btn-dark text-white mr-2 mb-2" 
+            [routerLink]="[rutaCas, empleado.idpersona]" 
+            (click)="close()">
+                <i class="fas fa-address-card fa-5x"></i>
+                <br>CAS
+            </a>
+            <a 
+            class="btn btn-dark text-white mr-2 mb-2" 
+            [routerLink]="[rutaDocumento, empleado.idpersona]" 
+            (click)="close()">
+                <i class="fas fa-folder fa-5x"></i>
+                <br>DOCUMENTOS
+            </a>
+            <a 
+            class="btn btn-dark text-white mr-2 mb-2" 
+            (click)="amOpciones(am)">
+                <i class="fas fa-file-pdf fa-5x"></i>
+                <br>PERFIL EMPLEADO
+            </a>
         </div>
     </div>
     <div class="modal-footer">

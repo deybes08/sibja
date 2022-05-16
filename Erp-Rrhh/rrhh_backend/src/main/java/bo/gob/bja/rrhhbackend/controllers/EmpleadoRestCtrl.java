@@ -85,17 +85,17 @@ public class EmpleadoRestCtrl {
 
     @GetMapping("/empleado/page/{page}/{nombre}")
     public Page<Empleado> index(@PathVariable Integer page, @PathVariable String nombre){
-        return empleadoService.findEmpleado(nombre, PageRequest.of(page, 12));
+        return empleadoService.findEmpleado(nombre, PageRequest.of(page, 10));
     }
 
     @GetMapping("/empleado/administrativo/page/{page}/{nombre}")
     public Page<Administrativo> EmpleadosAdministrativos(@PathVariable Integer page, @PathVariable String nombre){
-        return administrativoService.findEmpleadoAdministrativo(nombre, PageRequest.of(page, 12));
+        return administrativoService.findEmpleadoAdministrativo(nombre, PageRequest.of(page, 10));
     }
 
     @GetMapping("/empleado/medico/page/{page}/{nombre}")
     public Page<Medico> EmpleadosMedicos(@PathVariable Integer page, @PathVariable String nombre){
-        return medicoService.findEmpleadoMedico(nombre, PageRequest.of(page, 12));
+        return medicoService.findEmpleadoMedico(nombre, PageRequest.of(page, 10));
     }
 
     @GetMapping("/empleado/documento/{nroDocumento}")
@@ -158,6 +158,89 @@ public class EmpleadoRestCtrl {
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("administrativo", administrativoNew);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/empleado/administrativo/{id}")
+    public ResponseEntity<?> updateAdministrativo(@RequestBody Administrativo administrativo, @PathVariable Long id) {
+        
+        Administrativo administrativoActual = administrativoService.findById(id);
+        Administrativo administrativoUpdate = null;
+
+        Map<String, Object> response = new HashMap<>();
+
+        if (administrativoActual==null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        try {
+            administrativoActual.setCelular(administrativo.getCelular());
+            administrativoActual.setComplemento(administrativo.getComplemento());
+            administrativoActual.setCorreoElectronico(administrativo.getCorreoElectronico());
+            administrativoActual.setDireccion(administrativo.getDireccion());
+            administrativoActual.setFechaNacimiento(administrativo.getFechaNacimiento());
+            administrativoActual.setGenero(administrativo.getGenero());
+            administrativoActual.setNombres(administrativo.getNombres());
+            administrativoActual.setNroDocumento(administrativo.getNroDocumento());
+            administrativoActual.setPrimerApellido(administrativo.getPrimerApellido());
+            administrativoActual.setSegundoApellido(administrativo.getSegundoApellido());
+            administrativoActual.setTelefono(administrativo.getTelefono());
+            administrativoActual.setTipoDocumento(administrativo.getTipoDocumento());
+            administrativoActual.setTipoSangre(administrativo.getTipoSangre());
+            administrativoActual.setOficina(administrativo.getOficina());
+            
+            administrativoUpdate = administrativoService.save(administrativoActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("administrativo", administrativoUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/empleado/medico/{id}")
+    public ResponseEntity<?> updateMedico(@RequestBody Medico medico, @PathVariable Long id) {
+        
+        Medico medicoActual = medicoService.findById(id);
+        Medico medicoUpdate = null;
+
+        Map<String, Object> response = new HashMap<>();
+
+        if (medicoActual==null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        try {
+            medicoActual.setCelular(medico.getCelular());
+            medicoActual.setComplemento(medico.getComplemento());
+            medicoActual.setCorreoElectronico(medico.getCorreoElectronico());
+            medicoActual.setDireccion(medico.getDireccion());
+            medicoActual.setFechaNacimiento(medico.getFechaNacimiento());
+            medicoActual.setGenero(medico.getGenero());
+            medicoActual.setNombres(medico.getNombres());
+            medicoActual.setNroDocumento(medico.getNroDocumento());
+            medicoActual.setPrimerApellido(medico.getPrimerApellido());
+            medicoActual.setSegundoApellido(medico.getSegundoApellido());
+            medicoActual.setTelefono(medico.getTelefono());
+            medicoActual.setTipoDocumento(medico.getTipoDocumento());
+            medicoActual.setTipoSangre(medico.getTipoSangre());
+            medicoActual.setMatriculaColegioMedico(medico.getMatriculaColegioMedico());
+            medicoActual.setOficina(medico.getOficina());
+            
+            medicoUpdate = medicoService.save(medicoActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("medico", medicoUpdate);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
@@ -242,6 +325,7 @@ public class EmpleadoRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
     }
+
     @PostMapping("/empleado/upload")
     public ResponseEntity<?> upload(@RequestParam("archivo") MultipartFile archivo, @RequestParam("id") Long id){
 		Map<String, Object> response = new HashMap<>();
@@ -268,6 +352,72 @@ public class EmpleadoRestCtrl {
 			empleadoService.save(empleado);
 			
 			response.put("empleado", empleado);
+			response.put("mensaje", "Has subido correctamente la imagen: " + nombreArchivo);
+			
+		}
+		
+		return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PostMapping("/empleado/administrativo/upload")
+    public ResponseEntity<?> uploadAdministrativo(@RequestParam("archivo") MultipartFile archivo, @RequestParam("id") Long id){
+		Map<String, Object> response = new HashMap<>();
+		
+		Administrativo administrativo = administrativoService.findById(id);
+		
+		if(!archivo.isEmpty()) {
+
+			String nombreArchivo = null;
+			try {
+				nombreArchivo = uploadService.copiar(archivo);
+			} catch (IOException e) {
+				response.put("mensaje", "Error al subir la imagen del empleado");
+				response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
+				return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+			}
+			
+			String nombreFotoAnterior = administrativo.getFoto();
+			
+			uploadService.eliminar(nombreFotoAnterior);
+						
+			administrativo.setFoto(nombreArchivo);
+			
+			administrativoService.save(administrativo);
+			
+			response.put("administrativo", administrativo);
+			response.put("mensaje", "Has subido correctamente la imagen: " + nombreArchivo);
+			
+		}
+		
+		return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PostMapping("/empleado/medico/upload")
+    public ResponseEntity<?> uploadMedico(@RequestParam("archivo") MultipartFile archivo, @RequestParam("id") Long id){
+		Map<String, Object> response = new HashMap<>();
+		
+		Medico medico = medicoService.findById(id);
+		
+		if(!archivo.isEmpty()) {
+
+			String nombreArchivo = null;
+			try {
+				nombreArchivo = uploadService.copiar(archivo);
+			} catch (IOException e) {
+				response.put("mensaje", "Error al subir la imagen del empleado");
+				response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
+				return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+			}
+			
+			String nombreFotoAnterior = medico.getFoto();
+			
+			uploadService.eliminar(nombreFotoAnterior);
+						
+			medico.setFoto(nombreArchivo);
+			
+			medicoService.save(medico);
+			
+			response.put("medico", medico);
 			response.put("mensaje", "Has subido correctamente la imagen: " + nombreArchivo);
 			
 		}

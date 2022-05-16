@@ -11,17 +11,17 @@ import javax.persistence.FetchType;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.OneToOne;
+import javax.persistence.PrimaryKeyJoinColumn;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import lombok.Data;
-
+@Data
 @Entity
 @Table(name ="empleado", schema = "rrhh")
+@PrimaryKeyJoinColumn(name = "idpersona")
 @DiscriminatorValue("EMPLEADO")
-@DiscriminatorColumn(name="type_class")
-@Data
 public class Empleado extends Persona{
     
     @Column(length = 8)
@@ -38,8 +38,6 @@ public class Empleado extends Persona{
     private String extension;
     @Column(unique = true, nullable = false, length = 20)
     private Integer codigo;
-    @Column(length = 25)
-    private String type_class;
 
     @JsonIgnoreProperties(value={"empleado", "hibernateLazyInitializer", "handler"}, allowSetters=true)
 	@OneToOne(fetch = FetchType.LAZY, mappedBy = "empleado", cascade = CascadeType.ALL)

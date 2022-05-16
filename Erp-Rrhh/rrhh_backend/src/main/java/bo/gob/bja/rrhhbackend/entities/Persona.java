@@ -45,8 +45,6 @@ public class Persona implements Serializable {
     private String correoElectronico;
     @Column (length = 200)
     private String foto;
-    @Column(length = 25)
-    private String type_class;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

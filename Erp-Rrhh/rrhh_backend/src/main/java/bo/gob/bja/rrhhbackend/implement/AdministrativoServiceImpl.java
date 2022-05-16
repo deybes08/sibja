@@ -26,4 +26,9 @@ public class AdministrativoServiceImpl implements IAdministrativoService{
     public Administrativo save(Administrativo administrativo) {
         return administrativoDao.save(administrativo);
     }
+
+    @Override
+    public Administrativo findById(Long id) {
+        return administrativoDao.findById(id).orElse(null);
+    }
 }
