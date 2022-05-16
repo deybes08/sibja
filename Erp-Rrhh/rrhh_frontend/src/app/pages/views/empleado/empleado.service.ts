@@ -6,6 +6,7 @@ import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { Administrativo } from '../../../entities/Administrativo';
 import { Empleado } from '../../../entities/empleado';
+import { Medico } from '../../../entities/Medico';
 import { LoginService } from '../login/login.service';
 
 @Injectable({
@@ -16,6 +17,8 @@ export class EmpleadoService {
   empleado: Empleado;
 
   private _notificarUpload = new EventEmitter<any>();
+  private _notificarUploadMedico = new EventEmitter<any>();
+
   private host = `${environment.host}/api/empleado`;
 
   constructor(private http: HttpClient, private loginService: LoginService) { }
@@ -27,6 +30,10 @@ export class EmpleadoService {
   get notificarUpload(): EventEmitter<any> {
     return this._notificarUpload;
   }  
+
+  get notificarUploadMedico(): EventEmitter<any> {
+    return this._notificarUploadMedico;
+  }
 
   getEmpleado(idpersona: number): Observable<Empleado> {
     return this.http.get<any>(`${this.host}/${idpersona}`).pipe(
@@ -100,8 +107,28 @@ export class EmpleadoService {
     );
   }
 
+  createMedico(medico: Medico): Observable<any> {
+    return this.http.post<any>(`${this.host}/medico`, medico).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.error, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   updateAdministrativo(administrativo: Administrativo): Observable<any> {
     return this.http.put<any>(`${this.host}/administrativo/${administrativo.idpersona}`, administrativo).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  updateMedico(medico: Medico): Observable<any> {
+    return this.http.put<any>(`${this.host}/medico/${medico.idpersona}`, medico).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Editar', e.error.mensaje, 'error');
@@ -150,7 +177,31 @@ export class EmpleadoService {
     return this.http.request(req);
   }
 
+  subirFotoMedico(archivo: File, id): Observable<HttpEvent<{}>> {
+    let formData = new FormData();
+    formData.append('archivo', archivo);
+    formData.append('id', id);
+    console.log("subiendo:"+formData);
+
+    let httpHeaders = new HttpHeaders();
+    let token = this.loginService.token;
+    if (token != null) {
+      httpHeaders = httpHeaders.append('Authorization', 'Bearer' + token);
+    }
+
+    const req = new HttpRequest('POST', `${this.host}/medico/upload`, formData, {
+      reportProgress: true,
+      headers: httpHeaders
+    });
+
+    return this.http.request(req);
+  }
+
   getEmpleadoAdministrativoByDescripcion(buscar: string, page: number): Observable<any> {
     return this.http.get<any>(`${this.host}/administrativo/page/${page}/${buscar}`);
+  }
+
+  getEmpleadoMedicoByDescripcion(buscar: string, page: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/medico/page/${page}/${buscar}`);
   }
 }

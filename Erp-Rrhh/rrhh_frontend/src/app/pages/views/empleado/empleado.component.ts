@@ -1,4 +1,5 @@
 import { HttpEventType } from '@angular/common/http';
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
@@ -9,6 +10,7 @@ import { Administrativo } from '../../../entities/Administrativo';
 import { Empleado } from '../../../entities/empleado';
 import { Genero } from '../../../entities/genero';
 import { Infraestructura } from '../../../entities/infraestructura';
+import { Medico } from '../../../entities/Medico';
 import { Oficina } from '../../../entities/oficina';
 import { Piso } from '../../../entities/piso';
 import { TipoDocumento } from '../../../entities/tipodocumento';
@@ -38,6 +40,8 @@ export class EmpleadoComponent implements OnInit {
   oficina: Oficina;
   administrativos: Administrativo[];
   administrativo: Administrativo;
+  medicos: Medico[];
+  medico: Medico;
 
   total: number;
   modalOptions: NgbModalOptions;
@@ -50,10 +54,7 @@ export class EmpleadoComponent implements OnInit {
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
 
-  //paginador: any;
   progreso: number = 0;
-  b: any;
-  ruta: any;
 
   //generos: Object[];
   extension: Object[];
@@ -72,8 +73,6 @@ export class EmpleadoComponent implements OnInit {
   pageSize:number;
   /****************************/
 
-  permitirActualizar: boolean;
-  filtroEmail: RegExp = /^([\w-]+(?:\.[\w-]+)*)@((?:[\w-]+\.)*\w[\w-]{0,66})\.([a-z]{2,6}(?:\.[a-z]{2})?)$/i;
   filtroNumeros: RegExp = /^[0-9]/;
   estadoBoton: boolean;
   date = new Date();
@@ -106,11 +105,13 @@ export class EmpleadoComponent implements OnInit {
   }
 
   ngOnInit() {
-    //this.ruta = "/empleado/page";
+    this.tipoPersonal = 'ADMINISTRATIVO';
 
     this.getAllTipoDocumentos();
     this.getAllGenero();
+
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
+
     this.empleadoService.notificarUpload.subscribe((administrativo) => {
       this.administrativos = this.administrativos.map((administrativoOriginal) => {
         if (administrativo.idpersona === administrativoOriginal.idpersona) {
@@ -120,9 +121,19 @@ export class EmpleadoComponent implements OnInit {
       });
     });
 
+    this.empleadoService.notificarUploadMedico.subscribe((medico) => {
+      this.medicos = this.medicos.map((medicoOriginal) => {
+        if (medico.idpersona === medicoOriginal.idpersona) {
+          medicoOriginal.foto = medico.foto;
+        }
+        return medicoOriginal;
+      });
+    });
+
     this.buscar = '';
     this.estadoBoton = true;
     this.getAllInfraestructura();
+    this.getEmpleados('ADMINISTRATIVO');
   }
 
   getAllEmpleados() {
@@ -144,14 +155,14 @@ export class EmpleadoComponent implements OnInit {
     });
   }
 
-  amAdministrativo(administrativo, am) {
-    this.ngModal.open(am, this.modalOptions);
+  amAdministrativo(administrativo, amAdmin) {
+    this.ngModal.open(amAdmin, this.modalOptions);
     
     if (administrativo !== undefined) {
       this.infraestructura = administrativo.oficina.piso.infraestructura;
       this.piso = administrativo.oficina.piso;
-      this.getAllPiso(this.infraestructura);
-      this.getAllOficinas(this.piso);
+      this.getAllPiso(this.infraestructura, 'UPDATE');
+      this.getAllOficinas(this.piso, 'UPDATE');
       this.titulo = "Edicion de Registro";
       this.administrativo = administrativo;
       this.nuevo = false;
@@ -168,6 +179,30 @@ export class EmpleadoComponent implements OnInit {
     }
   }
 
+  amMedico(medico, amMedico) {
+    this.ngModal.open(amMedico, this.modalOptions);
+    
+    if (medico !== undefined) {
+      this.infraestructura = medico.oficina.piso.infraestructura;
+      this.piso = medico.oficina.piso;
+      this.getAllPiso(this.infraestructura, 'UPDATE');
+      this.getAllOficinas(this.piso, 'UPDATE');
+      this.titulo = "Edicion de Registro";
+      this.medico = medico;
+      this.nuevo = false;
+
+      if (medico.extension != "") {
+        this.mostrarCampos = true;
+      } else {
+        this.mostrarCampos = false;
+      }
+    } else {
+      this.titulo = "Nuevo Registro";
+      this.medico = new Medico();
+      this.nuevo = true;
+    }
+  }
+
   validarCampos(tipoDocumento) {
     if (tipoDocumento.idTipoDocumento == 1) {
       this.mostrarCampos = true;
@@ -179,52 +214,15 @@ export class EmpleadoComponent implements OnInit {
     this.administrativo.codigo = null;
   }
 
-  habilitarBotonGuardar() {
-    if (this.administrativo.tipoDocumento.idTipoDocumento == 1) {
-      if (
-        (this.administrativo.fechaNacimiento != undefined ||
-        this.administrativo.fechaNacimiento != null) &&
-        this.administrativo.tipoDocumento.tipoDocumento != "" &&
-        this.administrativo.nroDocumento != "" &&
-        this.administrativo.nroDocumento != undefined &&
-        this.administrativo.extension != "" &&
-        this.administrativo.extension != undefined &&
-        this.administrativo.nombres != "" &&
-        this.administrativo.primerApellido != "" &&
-        this.administrativo.genero != undefined &&
-        this.administrativo.genero.descripcion != "" &&
-        this.administrativo.tipoSangre != "" &&
-        this.administrativo.correoElectronico != "" &&
-        this.administrativo.direccion != "" &&
-        (this.administrativo.celular != undefined || this.administrativo.celular != null) &&
-        (this.administrativo.codigo != undefined || this.administrativo.codigo != null)
-      ) {
-        this.validarCorreo();
-      } else {
-        this.permitirActualizar = false;
-      }
+  validarCamposMedico(tipoDocumento) {
+    if (tipoDocumento.idTipoDocumento == 1) {
+      this.mostrarCampos = true;
     } else {
-      if (
-        (this.administrativo.fechaNacimiento != undefined ||
-        this.administrativo.fechaNacimiento != null) &&
-        this.administrativo.tipoDocumento.tipoDocumento != "" &&
-        this.administrativo.nroDocumento != "" &&
-        this.administrativo.nroDocumento != undefined &&
-        this.administrativo.nombres != "" &&
-        this.administrativo.primerApellido != "" &&
-        this.administrativo.genero != undefined &&
-        this.administrativo.genero.descripcion != "" &&
-        this.administrativo.tipoSangre != "" &&
-        this.administrativo.correoElectronico != "" &&
-        this.administrativo.direccion != "" &&
-        (this.administrativo.celular != undefined || this.administrativo.celular != null) &&
-        (this.administrativo.codigo != undefined || this.administrativo.codigo != null)
-      ) {
-        this.validarCorreo();
-      } else {
-        this.permitirActualizar = false;
-      }
+      this.mostrarCampos = false;
+      this.medico.complemento = "";
+      this.medico.extension = null;
     }
+    this.medico.codigo = null;
   }
 
   generarCodigoA() {
@@ -257,7 +255,41 @@ export class EmpleadoComponent implements OnInit {
           });
       }
     } catch (err1) {
-      // Ignorar
+      console.log(err1);
+    }
+  }
+
+  generarCodigoAMedico() {
+    this.empleadoService
+      .getDocumentoByNroDocumento(this.medico.nroDocumento)
+      .subscribe((response) => {
+        if (response == 1) {
+          this.documentoYaExiste = true;
+        }else{
+          this.documentoYaExiste = false;
+        }
+      });
+
+    try {
+      if (this.medico.tipoDocumento.idTipoDocumento == 1) {
+        try {
+          if (this.filtroNumeros.test(this.medico.nroDocumento)) {
+            this.medico.codigo = parseInt(this.medico.nroDocumento);
+          }
+        } catch (err2) {
+          console.log(err2);
+        }
+      } else if (this.medico.tipoDocumento.idTipoDocumento > 1) {
+        let cadenaCodigo = "";
+        this.empleadoService.getByIdTipoDocumento(this.medico.tipoDocumento.idTipoDocumento)
+          .subscribe((response) => {
+            
+            cadenaCodigo += (80000000 + response + 1).toString();
+            this.medico.codigo = parseInt(cadenaCodigo);
+          });
+      }
+    } catch (err1) {
+      console.log(err1);
     }
   }
 
@@ -286,81 +318,114 @@ export class EmpleadoComponent implements OnInit {
     }
   }
 
-  validarCorreo() {
-    if (this.filtroEmail.test(this.administrativo.correoElectronico)) {
-      this.permitirActualizar = true;
-    } else {
-      this.permitirActualizar = false;
-      this.administrativo.correoElectronico = "";
-    }
-  }
-
   createAdministrativo(): void {
 
     if (this.estadoBoton == true) {
-      if (this.permitirActualizar == true) {
-        if (
-          this.administrativo.extension == null ||
-          this.administrativo.extension == undefined
-        ) {
-          this.administrativo.extension = "";
-        }
-        this.empleadoService
-          .createAdministrativo(this.administrativo)
-          .subscribe((response) => {
-            this.close();
-            this.buscar = "";
-            //this.getBuscarEmpleado("nombre", "*", "busqueda", 0, true);
-            swal
-              .fire({
-                title: "Nuevo Registro",
-                html: `<b>${response.administrativo.nombres}</b> : ${response.mensaje}`,
-                icon: "success",
-                confirmButtonColor: "#3085d6",
-                confirmButtonText: "Si",
-              })
-              .then((result) => {
-                if (result.value) {
-                  this.estadoBoton = true;
-                }
-              });
-          });
-      } else {
-        swal.fire(
-          "Error LLenar campos: ",
-          "Los campos obligatorios deben ser llenados",
-          "error"
-        );
+      if (
+        this.administrativo.extension == null ||
+        this.administrativo.extension == undefined
+      ) {
+        this.administrativo.extension = "";
       }
+      
+      this.empleadoService
+        .createAdministrativo(this.administrativo)
+        .subscribe((response) => {
+          this.close();
+          this.buscar = "";
+          this.getEmpleados(this.tipoPersonal);
+          swal
+            .fire({
+              title: "Nuevo Registro",
+              html: `<b>${response.administrativo.nombres}</b> : ${response.mensaje}`,
+              icon: "success",
+              confirmButtonColor: "#3085d6",
+              confirmButtonText: "Si",
+            })
+            .then((result) => {
+              if (result.value) {
+                this.estadoBoton = true;
+              }
+            });
+        });
+    }
+  }
+
+  createMedico(): void {
+
+    if (this.estadoBoton == true) {
+      if (
+        this.medico.extension == null ||
+        this.medico.extension == undefined
+      ) {
+        this.medico.extension = "";
+      }
+      
+      this.empleadoService
+        .createMedico(this.medico)
+        .subscribe((response) => {
+          this.close();
+          this.buscar = "";
+          this.getEmpleados(this.tipoPersonal);
+          swal
+            .fire({
+              title: "Nuevo Registro",
+              html: `<b>${response.medico.nombres}</b> : ${response.mensaje}`,
+              icon: "success",
+              confirmButtonColor: "#3085d6",
+              confirmButtonText: "Si",
+            })
+            .then((result) => {
+              if (result.value) {
+                this.estadoBoton = true;
+              }
+            });
+        });
     }
   }
 
   updateAdministrativo(): void {
-    if (this.permitirActualizar == true) {
-      this.empleadoService
-        .updateAdministrativo(this.administrativo)
-        .subscribe((response) => {
-          this.close();
-          this.buscar = "";
-          //this.getBuscarEmpleado("nombre", "*", "busqueda", 0, true);
-          swal.fire(
-            "Actualizacion",
-            `<b>${response.administrativo.nombres}</b> : ${response.mensaje}`,
-            "success"
-          );
-        });
-    } else {
-      swal.fire(
-        "Error LLenar campos: ",
-        "Los campos obligatorios deben ser llenados",
-        "error"
-      );
-    }
+
+    this.empleadoService
+      .updateAdministrativo(this.administrativo)
+      .subscribe((response) => {
+        this.close();
+        this.buscar = "";
+        this.getEmpleados(this.tipoPersonal);
+        swal.fire(
+          "Actualizacion",
+          `<b>${response.administrativo.nombres}</b> : ${response.mensaje}`,
+          "success"
+        );
+      });
+  }
+
+  updateMedico(): void {
+
+    this.empleadoService
+      .updateMedico(this.medico)
+      .subscribe((response) => {
+        this.close();
+        this.buscar = "";
+        this.getEmpleados(this.tipoPersonal);
+        swal.fire(
+          "Actualizacion",
+          `<b>${response.medico.nombres}</b> : ${response.mensaje}`,
+          "success"
+        );
+      });
   }
 
   modalSubir(administrativo, modalSubir) {
     this.ngModal.open(modalSubir, this.modalOptions);
     this.administrativo = administrativo;
+    this.titulo = "Subir Foto";
+    this.progreso = 0;
+  }
+
+  modalSubirFotoMedico(medico, modalSubir) {
+    this.ngModal.open(modalSubir, this.modalOptions);
+    this.medico = medico;
     this.titulo = "Subir Foto";
     this.progreso = 0;
   }
@@ -427,6 +492,31 @@ export class EmpleadoComponent implements OnInit {
     }
   }
 
+  subirFotoMedico() {
+    if (!this.fotoSeleccionada) {
+      swal.fire("Error Upload", "Debe Seleccionar una foto", "error");
+    } else {
+      this.empleadoService
+        .subirFotoMedico(this.fotoSeleccionada, this.medico.idpersona)
+        .subscribe((event) => {
+          if (event.type === HttpEventType.UploadProgress) {
+            this.progreso = Math.round((event.loaded / event.total) * 100);
+          } else if (event.type === HttpEventType.Response) {
+            let response: any = event.body;
+            this.medico = response.medico as Medico;
+
+            this.empleadoService.notificarUploadMedico.emit(this.medico);
+            swal.fire(
+              "La foto se ha subido completamente!",
+              response.mensaje,
+              "success"
+            );
+            this.fotoSeleccionada = null;
+          }
+        });
+    }
+  }
+
   compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
@@ -464,14 +554,56 @@ export class EmpleadoComponent implements OnInit {
     });
   }
 
-  getAllPiso(infraestructura) {
+  getAllPiso(infraestructura, valor) {
+
+    if( valor == 'NUEVO' ) {
+      this.pisos = [];
+      this.oficinas = [];
+      this.piso = null;
+      this.administrativo.oficina = null;
+    }
+
     this.pisoService.getAllPiso(infraestructura)
     .subscribe((response) => {
       this.pisos = response;
     });
   }
 
-  getAllOficinas(piso) {
+  getAllPisoMedico(infraestructura, valor) {
+
+    if( valor == 'NUEVO' ) {
+      this.pisos = [];
+      this.oficinas = [];
+      this.piso = null;
+      this.medico.oficina = null;
+    }
+
+    this.pisoService.getAllPiso(infraestructura)
+    .subscribe((response) => {
+      this.pisos = response;
+    });
+  }
+
+  getAllOficinas(piso, valor) {
+
+    if( valor == 'NUEVO' ){
+      this.oficinas = [];
+      this.administrativo.oficina = null; 
+    }
+
+    this.oficinaService.getAllOficinasByPiso(piso)
+    .subscribe((response) => {
+      this.oficinas = response;
+    });
+  }
+
+  getAllOficinasMedico(piso, valor) {
+
+    if( valor == 'NUEVO' ){
+      this.oficinas = [];
+      this.medico.oficina = null; 
+    }
+
     this.oficinaService.getAllOficinasByPiso(piso)
     .subscribe((response) => {
       this.oficinas = response;
@@ -483,16 +615,36 @@ export class EmpleadoComponent implements OnInit {
     if(tipo == 'ADMINISTRATIVO') {
       this.getEmpleadoAdminstrativoByDescripcion();
     } else {
-      console.log('empleados medicos');
+      this.getEmpleadoMedicoByDescripcion();
     }
   }
 
   getEmpleadoAdminstrativoByDescripcion() {
+
+    this.administrativos = [];
+
     this.empleadoService.getEmpleadoAdministrativoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
     .subscribe((response) => {
       this.administrativos = response.content;
 
-      this.total = this.administrativos.length;
+      this.total = response.totalElements;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
+  }
+
+  getEmpleadoMedicoByDescripcion() {
+
+    this.medicos = [];
+
+    this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
+    .subscribe((response) => {
+      this.medicos = response.content;
+
+      this.total = response.totalElements;
 
       this.itemsPage = response.pageable.pageSize;
       this.currenPage = response.pageable.pageNumber+1;
@@ -504,4 +656,14 @@ export class EmpleadoComponent implements OnInit {
   close(): void {
     this.ngModal.dismissAll();
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+
+    if( this.tipoPersonal === 'ADMINISTRATIVO') {
+      this.getEmpleadoAdminstrativoByDescripcion();
+    } else {
+      this.getEmpleadoMedicoByDescripcion();
+    }
+  };
 }

@@ -7,6 +7,8 @@ import bo.gob.bja.rrhhbackend.entities.Medico;
 
 public interface IMedicoService {
 
+    public Medico findById(Long id);
+
     public Medico save(Medico medico);
     
     public Page<Medico> findEmpleadoMedico(String nombre, Pageable pageable);

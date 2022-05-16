@@ -5,8 +5,10 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 import { PaginadorService } from '../../../components/paginador/paginador.service';
+import { Administrativo } from '../../../entities/Administrativo';
 import { Empleado } from '../../../entities/empleado';
 import { FilePersonal } from '../../../entities/filepersonal';
+import { Medico } from '../../../entities/Medico';
 import { EmpleadoService } from '../empleado/empleado.service';
 
 @Component({
@@ -19,6 +21,12 @@ export class FilepersonalComponent implements OnInit {
   empleado: Empleado;
   filesPersonales: FilePersonal[];
   filesPersonal: FilePersonal;
+  administrativos: Administrativo[];
+  administrativo: Administrativo;
+  medicos: Medico[];
+  medico: Medico;
+
+  tipoPersonal: string;
   total: number;
   tituloPanel: string = "ARCHIVOS PERSONALES";
   rutaImagen: string;
@@ -26,7 +34,6 @@ export class FilepersonalComponent implements OnInit {
   titulo: string; 
   modalOptions: NgbModalOptions;
 
-  paginador: any;
   progreso: number = 0;
   b: any;
   ruta: any;
@@ -38,16 +45,24 @@ export class FilepersonalComponent implements OnInit {
 
   generos: Object[];
   extension: Object[];
-  //buscar;
 
-    /*******Para paginador*******/
-    buscar:any;
-    paginas: number[];
-    botonActivoPaginador:number = 0;
-    parametrosBusqueda:object = {};
-    /****************************/
+   /*******Para paginador*******/
+   itemsPage:number;
+   currenPage:number;
+   totalElements:number;
+   totalPages:number;
+   pagina:number=0;  
+ 
+   buscar:string;
+   estado:string;
+   pageSize:number;
+   /****************************/
 
-  constructor(private empleadoService: EmpleadoService, private ngModal: NgbModal, private activateRoute: ActivatedRoute, private paginadorService: PaginadorService) {
+  constructor(
+    private empleadoService: EmpleadoService, 
+    private ngModal: NgbModal, 
+    private activateRoute: ActivatedRoute, 
+    private paginadorService: PaginadorService) {
     this.modalOptions= {
       backdrop: 'static',
       backdropClass: 'customBackdrop',      
@@ -57,52 +72,18 @@ export class FilepersonalComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.buscar = '';
+    this.tipoPersonal = 'ADMINISTRATIVO';
     this.ruta = '/condicionlaboral';
     this.rutaMemorandum = '/memorandum';
     this.rutaTitulo = '/titulo';
     this.rutaCurso = '/curso';
     this.rutaCas = '/cas';
     this.rutaDocumento = '/documento';
-    //this.getAllEmpleados();
+
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
 
-    this.getBuscarEmpleado('nombre', '*', 'busqueda', 0, true);
-  }
-
-  getBuscarEmpleado(clave, valor, disparador, pagina, ejecutarBusqueda) {
-    /*******************************************/
-    if(disparador == "paginador"){
-      if (this.buscar == null || this.buscar === '' || this.buscar === undefined) {
-        valor = '*';
-      }else{
-        valor = this.buscar;
-      }
-    }else{
-      if (valor == null || valor === '' || valor === undefined) {
-        valor = '*';
-      }
-    }
-
-    if(disparador != "disparador"){
-      this.parametrosBusqueda[clave] = valor;
-    }
-    /*******************************************/
-    if(ejecutarBusqueda == true){
-      //console.log(Object.keys(this.parametrosBusqueda).length);
-      this.empleadoService.getAllEmpleadosByNombre(pagina, this.parametrosBusqueda)
-      .pipe(
-        tap(response => {
-          (response.content as Empleado[]).forEach(empleado => {});
-        })
-      ).subscribe(response => {
-        this.empleados = response.content as Empleado[];
-        this.total = response.totalPages;
-        
-        this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-        this.paginas = new Array();
-        this.paginas = this.paginadorService.ordenarPaginador(pagina, this.total);
-      });
-    }
+    this.getEmpleados('ADMINISTRATIVO');
   }
 
   getAllEmpleados() {
@@ -119,7 +100,62 @@ export class FilepersonalComponent implements OnInit {
     this.empleado = empleado;
   }
 
+  getEmpleados(tipo){
+
+    if(tipo == 'ADMINISTRATIVO') {
+      this.getEmpleadoAdminstrativoByDescripcion();
+    } else {
+      this.getEmpleadoMedicoByDescripcion();
+    }
+  }
+
+  getEmpleadoAdminstrativoByDescripcion() {
+
+    this.administrativos = [];
+
+    this.empleadoService.getEmpleadoAdministrativoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
+    .subscribe((response) => {
+
+      this.administrativos = response.content;
+
+      this.total = response.totalElements;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
+  }
+
+  getEmpleadoMedicoByDescripcion() {
+
+    this.medicos = [];
+
+    this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
+    .subscribe((response) => {
+
+      this.medicos = response.content;
+
+      this.total = response.totalElements;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
+  }
+
   close(): void {
     this.ngModal.dismissAll();
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+
+    if( this.tipoPersonal === 'ADMINISTRATIVO') {
+      this.getEmpleadoAdminstrativoByDescripcion();
+    } else {
+      this.getEmpleadoMedicoByDescripcion();
+    }
+  };
 }

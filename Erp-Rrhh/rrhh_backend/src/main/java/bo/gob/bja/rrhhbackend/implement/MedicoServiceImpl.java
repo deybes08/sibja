@@ -26,4 +26,9 @@ public class MedicoServiceImpl implements IMedicoService{
     public Medico save(Medico medico) {
         return medicoDao.save(medico);
     }
+
+    @Override
+    public Medico findById(Long id) {
+        return medicoDao.findById(id).orElse(null);
+    }
 }
