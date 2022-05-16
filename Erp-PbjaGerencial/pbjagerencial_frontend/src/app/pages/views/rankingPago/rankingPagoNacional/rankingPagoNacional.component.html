@@ -3,48 +3,28 @@
   <div class="panel-body p-5">
       <div class="row p-b-5">
 
-          <div class="col-md-2"> 
-            <div class="input-group">
-              <label class="col-form-label text-right p-r-5">Gestion : </label>
-              <select class="form-control" [(ngModel)]="dparametrosReporte.gestion" name="gestion" (ngModelChange)="habilitarfecha(dparametrosReporte.gestion)">
-                <option value="undefined" selected>Elija Gestion</option>
-                <option *ngFor="let dato of dgestions" [value]="dato.id">{{dato.desc}}</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="col-md-2"> 
-            <div class="input-group">
-              <label class="col-form-label text-right p-r-5">Mes : </label>
-              <select class="form-control" [(ngModel)]="dparametrosReporte.mes" name="mes" (ngModelChange)="habilitarfecha(dparametrosReporte.mes)">
-                <option value="undefined" selected>Elija Mes</option>
-                <option *ngFor="let dato of dmeses" [value]="dato.desc">{{dato.desc}}</option>
-              </select>
-            </div>
-          </div>
-
           <div class="col-md-2 "> 
             <div class="input-group ">
-              <label class="col-form-label text-right p-r-5">Fecha Inicio: </label>
-              <input class="form-control" id="fechai" placeholder="yyyy-mm-dd" ngbDatepicker #fechainicio="ngbDatepicker" (click)="fechainicio.toggle()" 
+              <label class="col-form-label text-right p-r-5">Del : </label>
+              <input class="form-control" id="fechai" placeholder="yyyy-mm-dd" ngbDatepicker #fi="ngbDatepicker" [(ngModel)]="fechainicio" (click)="fi.toggle()" 
               (dateSelect)="dparametrosReporte.fechaInicio = formatdatepicker($event)" [disabled]="deshabilitar">
-              <button class="btn btn-primary fa fa-calendar" (click)="fechainicio.toggle()" type="button" [disabled]="deshabilitar"></button>
+              <button class="btn btn-primary fa fa-calendar" (click)="fi.toggle()" type="button" [disabled]="deshabilitar"></button>
             </div>
           </div>
   
           <div class="col-md-2 "> 
             <div class="input-group">
-              <label class="col-form-label text-right p-r-5">Fecha Fin : </label>
-              <input class="form-control" id="fechaf" placeholder="yyyy-mm-dd" ngbDatepicker #fechafin="ngbDatepicker" (click)="fechafin.toggle()" 
-              (dateSelect)="dparametrosReporte.fechaFin = formatdatepicker($event)" [disabled]="deshabilitar">
-              <button class="btn btn-primary fa fa-calendar" (click)="fechafin.toggle()" type="button" [disabled]="deshabilitar"></button>
+              <label class="col-form-label text-right p-r-5">Hasta : </label>
+              <input class="form-control" id="fechaf" placeholder="yyyy-mm-dd" ngbDatepicker #ff="ngbDatepicker" [(ngModel)]="fechafin" (click)="ff.toggle()" 
+              (dateSelect)="dparametrosReporte.fechaFin = formatdatepicker($event)">
+              <button class="btn btn-primary fa fa-calendar" (click)="ff.toggle()" type="button"></button>
             </div>
           </div>
 
-          <div class="col-md-4 text-right">
-            <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" ><i class="fa fa-file-pdf"></i> PDF </button>   
-            <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" ><i class="fa fa-file-excel"></i> XLS </button>
-            <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" ><i class="fa fa-file-excel"></i> XLS </button>
+          <div class="col-md-8 text-right">
+            <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>   
+            <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
+            <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button>
           </div>         
 
       </div>

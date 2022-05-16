@@ -14,7 +14,7 @@ public class Medico implements Serializable{
     private static final long serialVersionUID = 1L;
 
     @Id
-    private Long Id; 
+    private String Id; 
     private String Nombres;
     private String PrimerApellido; 
     private String SegundoApellido; 
