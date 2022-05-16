@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDateStruct, NgbModal, NgbModalOptions, NgbCalendar, NgbDate } from '@ng-bootstrap/ng-bootstrap';
 import { formatdatepicker, gestiones, meses, verificadorFiltroReporte } from '../../../../config/constantes';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
 import { LoginService } from '../../login/login.service';
@@ -14,30 +14,32 @@ export class RankingPagoNacionalComponent implements OnInit {
   tituloPanel :String = "Ranking Pago Nacional";
   titulo: String;
   modalOptions:NgbModalOptions;
-  model: NgbDateStruct;
+  fechainicio: NgbDateStruct;
+  fechafin: NgbDateStruct;
   reporteURL: string;
   nombreReporte: string = 'RankingPagoNacional';
   formatdatepicker = formatdatepicker;
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
-  deshabilitar: Boolean = false;
+  deshabilitar: Boolean = true;
   carga: boolean = false;
-
-  dgestions = [];
-  dmeses = [];
   
-  constructor(private rankingPagoService: RankingPagoService, private loginService : LoginService, private ngModal:NgbModal) {
+  constructor(private rankingPagoService: RankingPagoService, private loginService : LoginService,
+     private calendar: NgbCalendar, private ngModal:NgbModal) {
       this.modalOptions = {
         backdrop: 'static',
         size:'xl',
         backdropClass: 'customBackdrop',      
         keyboard: false
       };
+
+      this.fechainicio = { year: new Date().getFullYear(), month: 1, day: 1 };
+      this.fechafin = this.calendar.getToday(); 
     }
 
-  ngOnInit() {   
-    this.dgestions = JSON.parse(gestiones);
-    this.dmeses = JSON.parse(meses);
+  ngOnInit() {  
+    this.dparametrosReporte.fechaInicio =  (new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0]).toString();
+    this.dparametrosReporte.fechaFin = formatdatepicker(this.calendar.getToday())
   }
 
   getCargarReporte(tipo:string){
@@ -103,18 +105,7 @@ export class RankingPagoNacionalComponent implements OnInit {
       reporte.click();
     }
 
-    this.dparametrosReporte = new ParametrosReporte();
-    this.deshabilitar = false;
   }  
-
-  habilitarfecha(valor){
-    if(valor.toString() != 'undefined'){
-      this.deshabilitar = true;
-    } 
-    if (valor.toString() == 'undefined'){
-      this.deshabilitar = false;
-    }
-  }
 
 }
 
