@@ -1,17 +1,19 @@
 import { Component, OnInit } from '@angular/core';
-import { NgbCalendar, NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { NgbCalendar, NgbDatepickerI18n, NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { formatdatepicker, gestiones, meses, verificadorFiltroReporte } from '../../../../config/constantes';
 import { Departamento } from '../../../../entities/departamento';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
 import { Provincia } from '../../../../entities/provincia';
 import { LoginService } from '../../login/login.service';
+import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18n.module';
 import { DepartamentoService } from '../../services/departamento/departamento.service';
 import { ProvinciaService } from '../../services/provincia/provincia.service';
 import { RankingPagoService } from '../rankingPago.service';
 
 @Component({
   selector: 'app-rankingPagoProvincia',
-  templateUrl: './rankingPagoProvincia.component.html'
+  templateUrl: './rankingPagoProvincia.component.html',
+  providers: [I18n,{provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService}]
 })
 export class RankingPagoProvinciaComponent implements OnInit {
 

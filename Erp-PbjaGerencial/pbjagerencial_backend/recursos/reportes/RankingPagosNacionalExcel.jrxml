@@ -149,7 +149,7 @@ from Activaciones a
 		<property name="com.jaspersoft.studio.field.name" value="pagadoSintesis"/>
 		<property name="com.jaspersoft.studio.field.label" value="pagadoSintesis"/>
 	</field>
-	<field name="porcentajeSintesis" class="java.math.BigDecimal">
+	<field name="porcentajeSintesis" class="java.lang.Double">
 		<property name="com.jaspersoft.studio.field.name" value="porcentajeSintesis"/>
 		<property name="com.jaspersoft.studio.field.label" value="porcentajeSintesis"/>
 	</field>
@@ -157,7 +157,7 @@ from Activaciones a
 		<property name="com.jaspersoft.studio.field.name" value="porcobrarSintesis"/>
 		<property name="com.jaspersoft.studio.field.label" value="porcobrarSintesis"/>
 	</field>
-	<field name="porcentajeCobrar" class="java.math.BigDecimal">
+	<field name="porcentajeCobrar" class="java.lang.Double">
 		<property name="com.jaspersoft.studio.field.name" value="porcentajeCobrar"/>
 		<property name="com.jaspersoft.studio.field.label" value="porcentajeCobrar"/>
 	</field>
@@ -169,7 +169,7 @@ from Activaciones a
 		<property name="com.jaspersoft.studio.field.name" value="totalPagadoAbono"/>
 		<property name="com.jaspersoft.studio.field.label" value="totalPagadoAbono"/>
 	</field>
-	<field name="porcentajeAbono" class="java.math.BigDecimal">
+	<field name="porcentajeAbono" class="java.lang.Double">
 		<property name="com.jaspersoft.studio.field.name" value="porcentajeAbono"/>
 		<property name="com.jaspersoft.studio.field.label" value="porcentajeAbono"/>
 	</field>

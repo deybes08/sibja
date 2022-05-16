@@ -1,13 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { NgbDateStruct, NgbModal, NgbModalOptions, NgbCalendar, NgbDate } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDateStruct, NgbModal, NgbModalOptions, NgbCalendar, NgbDate, NgbDatepickerI18n } from '@ng-bootstrap/ng-bootstrap';
 import { formatdatepicker, gestiones, meses, verificadorFiltroReporte } from '../../../../config/constantes';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
 import { LoginService } from '../../login/login.service';
+import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18n.module';
 import { RankingPagoService } from '../rankingPago.service';
 
 @Component({
   selector: 'app-menoresInscritos',
-  templateUrl: './rankingPagoNacional.component.html'
+  templateUrl: './rankingPagoNacional.component.html',
+  providers: [I18n,{provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService}]
 })
 export class RankingPagoNacionalComponent implements OnInit {
 

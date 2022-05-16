@@ -205,7 +205,7 @@ from Activaciones a
 	<columnHeader>
 		<band height="42" splitType="Stretch">
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="0" y="12" width="19" height="30" forecolor="#000000" backcolor="#EDF1F7" uuid="007c2ff2-b675-46f5-9192-ea947bab9335">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="0" y="12" width="19" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="007c2ff2-b675-46f5-9192-ea947bab9335">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="cm"/>
 				</reportElement>
@@ -222,7 +222,7 @@ from Activaciones a
 				<text><![CDATA[Nro]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="729" y="12" width="50" height="30" forecolor="#000000" backcolor="#EDF1F7" uuid="84d86ebc-286e-4552-8f0f-db4250c778c8">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="729" y="12" width="50" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="84d86ebc-286e-4552-8f0f-db4250c778c8">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box>
@@ -238,7 +238,7 @@ from Activaciones a
 				<text><![CDATA[(%) TOTAL COBRADO  FIN DE SEMANA]]></text>
 			</staticText>
 			<textField>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="679" y="12" width="50" height="30" backcolor="#EDF1F7" uuid="c9f69909-c151-4983-a2a2-e7fde3ad38c9">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="679" y="12" width="50" height="30" backcolor="#CCE0FC" uuid="c9f69909-c151-4983-a2a2-e7fde3ad38c9">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -255,7 +255,7 @@ from Activaciones a
 				<textFieldExpression><![CDATA["TOTAL COBRADO FIN DE "+ DATEFORMAT($P{fechaFin},"yyyy-MM-dd")]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="519" y="12" width="50" height="30" forecolor="#000000" backcolor="#EDF1F7" uuid="ab8ce9cf-f785-4e91-b82c-b76944f631db">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="519" y="12" width="50" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="ab8ce9cf-f785-4e91-b82c-b76944f631db">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 				</reportElement>
@@ -272,7 +272,7 @@ from Activaciones a
 				<text><![CDATA[MONTO COBRADO (Bs.)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="267" y="12" width="75" height="30" forecolor="#000000" backcolor="#EDF1F7" uuid="295474cd-39d3-4043-abd6-1c510a630351">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="267" y="12" width="75" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="295474cd-39d3-4043-abd6-1c510a630351">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -289,7 +289,7 @@ from Activaciones a
 				<text><![CDATA[RED SALUD]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="649" y="12" width="30" height="30" forecolor="#000000" backcolor="#EDF1F7" uuid="a7aeccc3-e18e-42c9-a4c7-1f70ed371c88">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="649" y="12" width="30" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="a7aeccc3-e18e-42c9-a4c7-1f70ed371c88">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box>
@@ -305,7 +305,7 @@ from Activaciones a
 				<text><![CDATA[(%) POR COBRAR]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="47" y="12" width="52" height="30" forecolor="#000000" backcolor="#EDF1F7" uuid="891a9400-b11a-4bef-8aec-9ce0f68bc6bc">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="47" y="12" width="52" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="891a9400-b11a-4bef-8aec-9ce0f68bc6bc">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -321,7 +321,7 @@ from Activaciones a
 				<text><![CDATA[DEPARTAMENTO]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="599" y="12" width="50" height="30" forecolor="#000000" backcolor="#EDF1F7" uuid="c975f34e-3abb-4ddb-9b04-b2fad666e753">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="599" y="12" width="50" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="c975f34e-3abb-4ddb-9b04-b2fad666e753">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 				</reportElement>
@@ -338,7 +338,7 @@ from Activaciones a
 				<text><![CDATA[MONTO POR COBRAR (Bs.)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="239" y="12" width="28" height="30" forecolor="#000000" backcolor="#EDF1F7" uuid="390ea835-a325-4ba8-817c-c639c1008479">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="239" y="12" width="28" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="390ea835-a325-4ba8-817c-c639c1008479">
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 				</reportElement>
 				<box>
@@ -354,7 +354,7 @@ from Activaciones a
 				<text><![CDATA[CODIGO]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="469" y="12" width="50" height="30" forecolor="#000000" backcolor="#EDF1F7" uuid="6043fc2b-cf8a-4b11-8e64-b4e6670d5661">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="469" y="12" width="50" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="6043fc2b-cf8a-4b11-8e64-b4e6670d5661">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 				</reportElement>
@@ -371,7 +371,7 @@ from Activaciones a
 				<text><![CDATA[MONTO ACTIVADO (Bs.)]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="99" y="12" width="40" height="30" forecolor="#000000" backcolor="#EDF1F7" uuid="75d7fd4c-52df-47b4-aff8-6003e7098661">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="99" y="12" width="40" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="75d7fd4c-52df-47b4-aff8-6003e7098661">
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 				</reportElement>
 				<box>
@@ -387,7 +387,7 @@ from Activaciones a
 				<text><![CDATA[CODIGO]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="342" y="12" width="28" height="30" forecolor="#000000" backcolor="#EDF1F7" uuid="1fdb5d79-b3be-482d-977c-3bbd4bf604f6">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="342" y="12" width="28" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="1fdb5d79-b3be-482d-977c-3bbd4bf604f6">
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 				</reportElement>
@@ -404,7 +404,7 @@ from Activaciones a
 				<text><![CDATA[CODIGO]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="139" y="12" width="100" height="30" forecolor="#000000" backcolor="#EDF1F7" uuid="fbb1e4b8-6a34-40f6-bf35-e2359dbcd7d7">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="139" y="12" width="100" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="fbb1e4b8-6a34-40f6-bf35-e2359dbcd7d7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -421,7 +421,7 @@ from Activaciones a
 				<text><![CDATA[MEDICO]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="370" y="12" width="99" height="30" forecolor="#000000" backcolor="#EDF1F7" uuid="e7ee2ab9-904e-45dd-9b3e-b0e2732f1e22">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="370" y="12" width="99" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="e7ee2ab9-904e-45dd-9b3e-b0e2732f1e22">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -438,7 +438,7 @@ from Activaciones a
 				<text><![CDATA[ESTABLECIMIENTO]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="19" y="12" width="28" height="30" forecolor="#000000" backcolor="#EDF1F7" uuid="a90324df-03a6-49cf-a5d4-14453fc0c51a">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="19" y="12" width="28" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="a90324df-03a6-49cf-a5d4-14453fc0c51a">
 					<property name="com.jaspersoft.studio.unit.y" value="cm"/>
 				</reportElement>
 				<box>
@@ -454,7 +454,7 @@ from Activaciones a
 				<text><![CDATA[CODIGO]]></text>
 			</staticText>
 			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="569" y="12" width="30" height="30" forecolor="#000000" backcolor="#EDF1F7" uuid="800ac0f8-b0c1-4d61-811e-2a3f36544f97">
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="569" y="12" width="30" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="800ac0f8-b0c1-4d61-811e-2a3f36544f97">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box>
