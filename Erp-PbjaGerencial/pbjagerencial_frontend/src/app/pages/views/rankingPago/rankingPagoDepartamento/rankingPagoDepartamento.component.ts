@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { NgbCalendar, NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { formatdatepicker, gestiones, meses, verificadorFiltroReporte } from '../../../../config/constantes';
 import { Departamento } from '../../../../entities/departamento';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
@@ -16,33 +16,35 @@ export class RankingPagoDepartamentoComponent implements OnInit {
   tituloPanel :String = "Ranking Pago por Departamento";
   titulo: String;
   modalOptions:NgbModalOptions;
-  model: NgbDateStruct;
+  fechainicio: NgbDateStruct;
+  fechafin: NgbDateStruct;
   reporteURL: string;
   nombreReporte: string = 'RankingPagoDepartamento';
   formatdatepicker = formatdatepicker;
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
-  deshabilitar: Boolean = false;
+  deshabilitar: Boolean = true;
   carga: boolean = false;
 
-  dgestions = [];
-  dmeses = [];
   ddepartamentos: Departamento[];
   ddepartamento: Departamento;
   
   constructor(private rankingPagoService: RankingPagoService, private loginService : LoginService, 
-    private departamentoService: DepartamentoService, private ngModal:NgbModal) {
+    private departamentoService: DepartamentoService, private calendar: NgbCalendar, private ngModal:NgbModal) {
       this.modalOptions = {
         backdrop: 'static',
         size:'xl',
         backdropClass: 'customBackdrop',      
         keyboard: false
       };
+
+      this.fechainicio = { year: new Date().getFullYear(), month: 1, day: 1 };
+      this.fechafin = this.calendar.getToday(); 
     }
 
   ngOnInit() {   
-    this.dgestions = JSON.parse(gestiones);
-    this.dmeses = JSON.parse(meses);
+    this.dparametrosReporte.fechaInicio =  (new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0]).toString();
+    this.dparametrosReporte.fechaFin = formatdatepicker(this.calendar.getToday())
     this.getAllDepartamentos();
   }
 
@@ -115,19 +117,6 @@ export class RankingPagoDepartamentoComponent implements OnInit {
       reporte.download = this.nombreReporte+"."+this.dparametrosReporte.tipo;
       reporte.click();
     }
-
-    this.dparametrosReporte = new ParametrosReporte();
-    this.ddepartamento = new Departamento();
-    this.deshabilitar = false;
   }  
-
-  habilitarfecha(valor){
-    if(valor.toString() != 'undefined'){
-      this.deshabilitar = true;
-    } 
-    if (valor.toString() == 'undefined'){
-      this.deshabilitar = false;
-    }
-  }
 
 }

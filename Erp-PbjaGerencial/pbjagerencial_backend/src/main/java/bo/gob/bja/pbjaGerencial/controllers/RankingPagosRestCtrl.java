@@ -66,9 +66,7 @@ public class RankingPagosRestCtrl {
         datos.put("format", parametrosReporte.getTipo());        
         datos.put("usuario", parametrosReporte.getUsuario());
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
-        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
-        datos.put("gestion", parametrosReporte.getGestion());
-        datos.put("mes", parametrosReporte.getMes());       
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
             
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
         
@@ -115,9 +113,7 @@ public class RankingPagosRestCtrl {
         datos.put("format", parametrosReporte.getTipo());        
         datos.put("usuario", parametrosReporte.getUsuario());    
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
-        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
-        datos.put("gestion", parametrosReporte.getGestion());
-        datos.put("mes", parametrosReporte.getMes());        
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));  
         datos.put("departamento", parametrosReporte.getDepartamento());
             
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
@@ -164,9 +160,7 @@ public class RankingPagosRestCtrl {
         datos.put("format", parametrosReporte.getTipo());        
         datos.put("usuario", parametrosReporte.getUsuario());    
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
-        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
-        datos.put("gestion", parametrosReporte.getGestion());
-        datos.put("mes", parametrosReporte.getMes());        
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));  
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("provincia", parametrosReporte.getProvincia());
             
@@ -214,9 +208,7 @@ public class RankingPagosRestCtrl {
         datos.put("format", parametrosReporte.getTipo());        
         datos.put("usuario", parametrosReporte.getUsuario());    
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
-        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
-        datos.put("gestion", parametrosReporte.getGestion());
-        datos.put("mes", parametrosReporte.getMes());        
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("provincia", parametrosReporte.getProvincia());
         datos.put("municipio", parametrosReporte.getMunicipio());
@@ -265,9 +257,7 @@ public class RankingPagosRestCtrl {
         datos.put("format", parametrosReporte.getTipo());        
         datos.put("usuario", parametrosReporte.getUsuario());    
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
-        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
-        datos.put("gestion", parametrosReporte.getGestion());
-        datos.put("mes", parametrosReporte.getMes());        
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));    
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("redSalud", parametrosReporte.getRedSalud());
             
@@ -315,9 +305,7 @@ public class RankingPagosRestCtrl {
         datos.put("format", parametrosReporte.getTipo());        
         datos.put("usuario", parametrosReporte.getUsuario());    
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
-        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
-        datos.put("gestion", parametrosReporte.getGestion());
-        datos.put("mes", parametrosReporte.getMes());        
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));   
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("redSalud", parametrosReporte.getRedSalud());
         datos.put("centroSalud", parametrosReporte.getCentroSalud());
@@ -366,9 +354,7 @@ public class RankingPagosRestCtrl {
         datos.put("format", parametrosReporte.getTipo());        
         datos.put("usuario", parametrosReporte.getUsuario());    
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
-        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
-        datos.put("gestion", parametrosReporte.getGestion());
-        datos.put("mes", parametrosReporte.getMes());        
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));      
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("redSalud", parametrosReporte.getRedSalud());
         datos.put("centroSalud", parametrosReporte.getCentroSalud());
@@ -413,9 +399,7 @@ public class RankingPagosRestCtrl {
         Map<String, Object> datos = new HashMap<>();       
         datos.put("format", parametrosReporte.getTipo());    
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
-        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
-        datos.put("gestion", parametrosReporte.getGestion());
-        datos.put("mes", parametrosReporte.getMes());       
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
             
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
         
@@ -445,8 +429,6 @@ public class RankingPagosRestCtrl {
         datos.put("format", parametrosReporte.getTipo());       
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
         datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
-        datos.put("gestion", parametrosReporte.getGestion());
-        datos.put("mes", parametrosReporte.getMes());        
         datos.put("departamento", parametrosReporte.getDepartamento());
             
         JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
@@ -476,9 +458,7 @@ public class RankingPagosRestCtrl {
         Map<String, Object> datos = new HashMap<>();     
         datos.put("format", parametrosReporte.getTipo());        
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
-        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
-        datos.put("gestion", parametrosReporte.getGestion());
-        datos.put("mes", parametrosReporte.getMes());        
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("provincia", parametrosReporte.getProvincia());
             
@@ -510,8 +490,6 @@ public class RankingPagosRestCtrl {
         datos.put("format", parametrosReporte.getTipo());        
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
         datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
-        datos.put("gestion", parametrosReporte.getGestion());
-        datos.put("mes", parametrosReporte.getMes());        
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("provincia", parametrosReporte.getProvincia());
         datos.put("municipio", parametrosReporte.getMunicipio());
@@ -544,8 +522,6 @@ public class RankingPagosRestCtrl {
         datos.put("format", parametrosReporte.getTipo());     
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
         datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
-        datos.put("gestion", parametrosReporte.getGestion());
-        datos.put("mes", parametrosReporte.getMes());        
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("redSalud", parametrosReporte.getRedSalud());
             
@@ -577,8 +553,6 @@ public class RankingPagosRestCtrl {
         datos.put("format", parametrosReporte.getTipo());     
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
         datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
-        datos.put("gestion", parametrosReporte.getGestion());
-        datos.put("mes", parametrosReporte.getMes());        
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("redSalud", parametrosReporte.getRedSalud());
         datos.put("centroSalud", parametrosReporte.getCentroSalud());
@@ -611,8 +585,6 @@ public class RankingPagosRestCtrl {
         datos.put("format", parametrosReporte.getTipo());      
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
         datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
-        datos.put("gestion", parametrosReporte.getGestion());
-        datos.put("mes", parametrosReporte.getMes());        
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("redSalud", parametrosReporte.getRedSalud());
         datos.put("centroSalud", parametrosReporte.getCentroSalud());

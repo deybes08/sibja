@@ -85,7 +85,7 @@ export const verificadorFiltroReporte = function(parametrosReporte:ParametrosRep
         nuevoParametroReporte.fechaFin = parametrosReporte.fechaFin;
     }
 
-    if (parametrosReporte.gestion === undefined || parametrosReporte.gestion === "undefined"){
+    /*if (parametrosReporte.gestion === undefined || parametrosReporte.gestion === "undefined"){
         nuevoParametroReporte.gestion = '%';
     }else{
         nuevoParametroReporte.gestion = parametrosReporte.gestion;
@@ -103,7 +103,7 @@ export const verificadorFiltroReporte = function(parametrosReporte:ParametrosRep
      && parametrosReporte.gestion !== '%' && parametrosReporte.gestion !== undefined && parametrosReporte.gestion !== "undefined"){
         nuevoParametroReporte.fechaInicio = (new Date(parseInt(parametrosReporte.gestion), dameMes(parametrosReporte.mes), 1).toISOString().split('T')[0]).toString();
         nuevoParametroReporte.fechaFin = (new Date(parseInt(parametrosReporte.gestion), dameMes(parametrosReporte.mes)+1, 0).toISOString().split('T')[0]).toString();
-    }
+    }*/
 
     if (parametrosReporte.departamento === undefined || parametrosReporte.departamento === "undefined"){
         nuevoParametroReporte.departamento = '%';
