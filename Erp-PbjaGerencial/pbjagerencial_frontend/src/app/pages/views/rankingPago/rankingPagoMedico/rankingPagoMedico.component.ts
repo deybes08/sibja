@@ -56,6 +56,7 @@ export class RankingPagoMedicoComponent implements OnInit {
     this.dgestions = JSON.parse(gestiones);
     this.dmeses = JSON.parse(meses);
     this.getAllDepartamentos();
+    this.getAllMedicos();
   }
 
   getAllDepartamentos() {
@@ -72,8 +73,8 @@ export class RankingPagoMedicoComponent implements OnInit {
     });
   }
 
-  getAllCentroSaluds(munucipio,redSalud) {
-    this.centroSaludService.getAllCentroSaluds(munucipio.id,redSalud.id)
+  getAllCentroSaluds(redSalud) {
+    this.centroSaludService.getAllCentroSaludsRedSalud(redSalud.id)
     .subscribe((response) => {
       this.dcentroSaluds = response;
     });
