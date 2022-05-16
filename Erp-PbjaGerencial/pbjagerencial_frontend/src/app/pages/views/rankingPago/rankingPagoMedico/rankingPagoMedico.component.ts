@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { NgbCalendar, NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { NgbCalendar, NgbDatepickerI18n, NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { formatdatepicker, gestiones, meses, verificadorFiltroReporte } from '../../../../config/constantes';
 import { CentroSalud } from '../../../../entities/centroSalud';
 import { Departamento } from '../../../../entities/departamento';
@@ -8,6 +8,7 @@ import { ParametrosReporte } from '../../../../entities/parametrosReporte';
 import { RedSalud } from '../../../../entities/redSalud';
 import { LoginService } from '../../login/login.service';
 import { CentroSaludService } from '../../services/centroSalud/centroSalud.service';
+import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18n.module';
 import { DepartamentoService } from '../../services/departamento/departamento.service';
 import { MedicoService } from '../../services/medico/medico.service';
 import { RedSaludService } from '../../services/redSalud/redSalud.service';
@@ -15,7 +16,8 @@ import { RankingPagoService } from '../rankingPago.service';
 
 @Component({
   selector: 'app-rankingPagoMedico',
-  templateUrl: './rankingPagoMedico.component.html'
+  templateUrl: './rankingPagoMedico.component.html',
+  providers: [I18n,{provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService}]
 })
 export class RankingPagoMedicoComponent implements OnInit {
 
