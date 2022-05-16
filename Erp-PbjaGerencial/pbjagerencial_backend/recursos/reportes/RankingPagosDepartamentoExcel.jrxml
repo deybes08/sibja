@@ -110,7 +110,7 @@ from Activaciones a
 		<property name="com.jaspersoft.studio.field.name" value="totalCobradofecha"/>
 		<property name="com.jaspersoft.studio.field.label" value="totalCobradofecha"/>
 	</field>
-	<field name="porcentajeFecha" class="java.math.BigDecimal">
+	<field name="porcentajeFecha" class="java.lang.Double">
 		<property name="com.jaspersoft.studio.field.name" value="porcentajeFecha"/>
 		<property name="com.jaspersoft.studio.field.label" value="porcentajeFecha"/>
 	</field>
