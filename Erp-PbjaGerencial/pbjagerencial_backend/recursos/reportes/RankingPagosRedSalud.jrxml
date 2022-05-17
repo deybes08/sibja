@@ -236,7 +236,7 @@ from Activaciones a
 				</textField>
 				<staticText>
 					<reportElement stretchType="ContainerHeight" mode="Opaque" x="218" y="15" width="50" height="30" forecolor="#000000" backcolor="#9FC6FC" uuid="1ead4777-824b-4613-a937-4d0b59611ef4">
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 					</reportElement>
 					<box>
 						<pen lineWidth="1.0"/>
@@ -330,7 +330,7 @@ from Activaciones a
 					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font size="6" isBold="true"/>
 					</textElement>
-					<text><![CDATA[Codigo]]></text>
+					<text><![CDATA[CODIGO]]></text>
 				</staticText>
 				<staticText>
 					<reportElement stretchType="ContainerHeight" mode="Opaque" x="348" y="15" width="30" height="30" forecolor="#000000" backcolor="#9FC6FC" uuid="a5c5cba3-5464-42a8-bdeb-ee9d27ae399f">
@@ -659,7 +659,7 @@ from Activaciones a
 		<band height="10" splitType="Stretch">
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 			<textField textAdjust="StretchHeight">
-				<reportElement stretchType="RelativeToBandHeight" x="21" y="0" width="19" height="10" uuid="7fbf96ef-1a34-4294-8793-936ac25d651b">
+				<reportElement stretchType="ElementGroupHeight" x="21" y="0" width="19" height="10" uuid="7fbf96ef-1a34-4294-8793-936ac25d651b">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -676,7 +676,7 @@ from Activaciones a
 				<textFieldExpression><![CDATA[$V{contador}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="40" y="0" width="28" height="10" uuid="e1fb5ff0-8bc1-414e-828f-3b9ab87e8821">
+				<reportElement stretchType="ElementGroupHeight" x="40" y="0" width="28" height="10" uuid="e1fb5ff0-8bc1-414e-828f-3b9ab87e8821">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="42d680bb-387c-4b9e-8291-8d2e29dc1fb8"/>
 				</reportElement>
 				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
@@ -692,7 +692,7 @@ from Activaciones a
 				<textFieldExpression><![CDATA[$F{codigoRed}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement x="68" y="0" width="100" height="10" uuid="9371edf9-4c09-4a1c-8c03-feacf76dce56">
+				<reportElement stretchType="ElementGroupHeight" x="68" y="0" width="100" height="10" uuid="9371edf9-4c09-4a1c-8c03-feacf76dce56">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="417e7fa8-7149-44da-8bef-e4613908eef6"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -712,7 +712,7 @@ from Activaciones a
 				<textFieldExpression><![CDATA[$F{descripcionRed}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement x="168" y="0" width="50" height="10" uuid="ba847451-de9e-47ef-a15f-ff0c55dc0d93">
+				<reportElement stretchType="ElementGroupHeight" x="168" y="0" width="50" height="10" uuid="ba847451-de9e-47ef-a15f-ff0c55dc0d93">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="7233de8c-bc45-4f33-8677-8fb050602898"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -731,7 +731,7 @@ from Activaciones a
 				<textFieldExpression><![CDATA[$F{totalActivado}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement x="218" y="0" width="50" height="10" uuid="f8d5013f-cd98-4406-bb46-6148ec2b57fd">
+				<reportElement stretchType="ElementGroupHeight" x="218" y="0" width="50" height="10" uuid="f8d5013f-cd98-4406-bb46-6148ec2b57fd">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b7e6e837-3cff-4e3d-bcf4-dc9f0ad1d36d"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
@@ -750,7 +750,7 @@ from Activaciones a
 				<textFieldExpression><![CDATA[$F{totalPagado}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0.##">
-				<reportElement style="SEMAFORO" x="268" y="0" width="30" height="10" uuid="ab68b98c-67be-40f2-be9b-ab0696b463be">
+				<reportElement style="SEMAFORO" stretchType="ElementGroupHeight" x="268" y="0" width="30" height="10" uuid="ab68b98c-67be-40f2-be9b-ab0696b463be">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="efb0d8cc-e127-472f-ab13-8a489797a569"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 				</reportElement>
@@ -768,7 +768,7 @@ from Activaciones a
 				<textFieldExpression><![CDATA[$F{porcentaje}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement x="298" y="0" width="50" height="10" uuid="295ca602-57f4-452c-a0f4-dc69988ef3b1">
+				<reportElement stretchType="ElementGroupHeight" x="298" y="0" width="50" height="10" uuid="295ca602-57f4-452c-a0f4-dc69988ef3b1">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="89242edb-4293-4856-83ad-d6f7b8051086"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -787,7 +787,7 @@ from Activaciones a
 				<textFieldExpression><![CDATA[$F{porcobrar}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0.##">
-				<reportElement x="348" y="0" width="30" height="10" uuid="35cb9878-2472-4b53-bf97-c352860e7e0c">
+				<reportElement stretchType="ElementGroupHeight" x="348" y="0" width="30" height="10" uuid="35cb9878-2472-4b53-bf97-c352860e7e0c">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="fd985600-c687-4bf8-81a9-6c74786b8f8b"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 				</reportElement>
@@ -805,7 +805,7 @@ from Activaciones a
 				<textFieldExpression><![CDATA[$F{porcentajeCobrar}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement x="378" y="0" width="50" height="10" uuid="e3c31de0-8ca2-46b4-8bec-fa880b7b4971">
+				<reportElement stretchType="ElementGroupHeight" x="378" y="0" width="50" height="10" uuid="e3c31de0-8ca2-46b4-8bec-fa880b7b4971">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3fc570ae-2749-49e2-894d-70a070a1d069"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -824,7 +824,7 @@ from Activaciones a
 				<textFieldExpression><![CDATA[$F{totalCobradofecha}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,##0.##">
-				<reportElement x="428" y="0" width="50" height="10" uuid="16f13476-0899-43d0-b0cd-7fddce14a31d">
+				<reportElement stretchType="ElementGroupHeight" x="428" y="0" width="50" height="10" uuid="16f13476-0899-43d0-b0cd-7fddce14a31d">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="019b80fa-2d29-4eab-86de-e6b7c6f6d052"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>

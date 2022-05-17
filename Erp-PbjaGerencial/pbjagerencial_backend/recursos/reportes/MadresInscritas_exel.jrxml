@@ -432,8 +432,8 @@
 	</columnHeader>
 	<detail>
 		<band height="15" splitType="Stretch">
-			<textField>
-				<reportElement x="0" y="0" width="37" height="15" uuid="b7464f80-bc76-4bce-8014-a6be19c83655">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="37" height="15" uuid="b7464f80-bc76-4bce-8014-a6be19c83655">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2e2b9410-3dce-4884-b051-e8644ef45300"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -446,8 +446,8 @@
 				</box>
 				<textFieldExpression><![CDATA[$F{Gestion}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="37" y="0" width="42" height="15" uuid="8a9d2101-814f-421c-ad2e-d96ccc37f7a6">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="37" y="0" width="42" height="15" uuid="8a9d2101-814f-421c-ad2e-d96ccc37f7a6">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2577f643-9ad8-4275-a559-3500eae7e807"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -460,8 +460,8 @@
 				</box>
 				<textFieldExpression><![CDATA[$F{Mes}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="79" y="0" width="50" height="15" uuid="870f235f-704a-4b44-bc57-570213d60028">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="79" y="0" width="50" height="15" uuid="870f235f-704a-4b44-bc57-570213d60028">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="42d680bb-387c-4b9e-8291-8d2e29dc1fb8"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -474,8 +474,8 @@
 				</box>
 				<textFieldExpression><![CDATA[$F{Cod_Dep}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="129" y="0" width="61" height="15" uuid="36506ebd-a625-4b0b-a3cd-6fd5431086bb">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="129" y="0" width="61" height="15" uuid="36506ebd-a625-4b0b-a3cd-6fd5431086bb">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="417e7fa8-7149-44da-8bef-e4613908eef6"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -488,8 +488,8 @@
 				</box>
 				<textFieldExpression><![CDATA[$F{Departamento}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="190" y="0" width="50" height="15" uuid="f866d148-7e44-463f-9a8a-54fdafda91c4">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="190" y="0" width="50" height="15" uuid="f866d148-7e44-463f-9a8a-54fdafda91c4">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="7233de8c-bc45-4f33-8677-8fb050602898"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -502,8 +502,8 @@
 				</box>
 				<textFieldExpression><![CDATA[$F{Cod_Prov}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="240" y="0" width="60" height="15" uuid="8284a399-e6ea-41cc-bbac-775dd87c4fda">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="240" y="0" width="60" height="15" uuid="8284a399-e6ea-41cc-bbac-775dd87c4fda">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b7e6e837-3cff-4e3d-bcf4-dc9f0ad1d36d"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -516,8 +516,8 @@
 				</box>
 				<textFieldExpression><![CDATA[$F{Provincia}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="300" y="0" width="50" height="15" uuid="7b30f650-c1cf-485a-8080-684771208b7e">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="300" y="0" width="50" height="15" uuid="7b30f650-c1cf-485a-8080-684771208b7e">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="efb0d8cc-e127-472f-ab13-8a489797a569"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -530,8 +530,8 @@
 				</box>
 				<textFieldExpression><![CDATA[$F{Cod_Mun}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="350" y="0" width="60" height="15" uuid="7461001e-443d-4d6c-9224-a99d4716ce51">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="350" y="0" width="60" height="15" uuid="7461001e-443d-4d6c-9224-a99d4716ce51">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="89242edb-4293-4856-83ad-d6f7b8051086"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -544,8 +544,8 @@
 				</box>
 				<textFieldExpression><![CDATA[$F{Municipio}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="410" y="0" width="50" height="15" uuid="5975a6f2-8c2a-4797-801f-ab4fe4fbf762">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="410" y="0" width="50" height="15" uuid="5975a6f2-8c2a-4797-801f-ab4fe4fbf762">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="fd985600-c687-4bf8-81a9-6c74786b8f8b"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -558,8 +558,8 @@
 				</box>
 				<textFieldExpression><![CDATA[$F{Cod_RedSalud}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="460" y="0" width="60" height="15" uuid="b3c07d02-b014-4e1a-80c9-2d859e19506e">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="460" y="0" width="60" height="15" uuid="b3c07d02-b014-4e1a-80c9-2d859e19506e">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3fc570ae-2749-49e2-894d-70a070a1d069"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -572,8 +572,8 @@
 				</box>
 				<textFieldExpression><![CDATA[$F{Red_de_Salud}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="520" y="0" width="50" height="15" uuid="16deecbd-3b35-417c-b252-63e9b17bf898">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="520" y="0" width="50" height="15" uuid="16deecbd-3b35-417c-b252-63e9b17bf898">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="019b80fa-2d29-4eab-86de-e6b7c6f6d052"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -586,8 +586,8 @@
 				</box>
 				<textFieldExpression><![CDATA[$F{Cod_CentroSalud}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="570" y="0" width="84" height="15" uuid="7d18fabc-b0c4-4e61-b317-ea44d22f43e4">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="570" y="0" width="84" height="15" uuid="7d18fabc-b0c4-4e61-b317-ea44d22f43e4">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="af4f2448-b24b-4213-85f4-9bec4fcde9b7"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -600,8 +600,8 @@
 				</box>
 				<textFieldExpression><![CDATA[$F{Centro_de_Salud}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="654" y="0" width="41" height="15" uuid="cab4b05e-af9b-48e5-a6c2-9ceaf5fcf444">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="654" y="0" width="41" height="15" uuid="cab4b05e-af9b-48e5-a6c2-9ceaf5fcf444">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a184898e-2243-4698-8bea-efb1ba395fca"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -614,8 +614,8 @@
 				</box>
 				<textFieldExpression><![CDATA[$F{NumeroControl}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="695" y="0" width="41" height="15" uuid="b8cba0cb-9858-4b3c-bedf-a4b361e21616">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="695" y="0" width="41" height="15" uuid="b8cba0cb-9858-4b3c-bedf-a4b361e21616">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a4e6810f-151e-45bf-9353-f49a48e4dea8"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
