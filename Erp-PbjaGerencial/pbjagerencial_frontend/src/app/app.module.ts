@@ -57,6 +57,7 @@ import { RankingPagoMunicipioComponent } from './pages/views/rankingPago/ranking
 import { RankingPagoRedSaludComponent } from './pages/views/rankingPago/rankingPagoRedSalud/rankingPagoRedSalud.component'; 
 import { RankingPagoEstablecimientoComponent } from './pages/views/rankingPago/rankingPagoEstablecimiento/rankingPagoEstablecimiento.component'; 
 import { RankingPagoMedicoComponent } from './pages/views/rankingPago/rankingPagoMedico/rankingPagoMedico.component'; 
+import { SeguimientoActPagGeneralComponent } from './pages/views/seguimientoActPag/seguimientoActPagGeneral/seguimientoActPagGeneral.component';
 
 
 @NgModule({
@@ -81,7 +82,8 @@ import { RankingPagoMedicoComponent } from './pages/views/rankingPago/rankingPag
     RankingPagoMunicipioComponent,
     RankingPagoRedSaludComponent,
     RankingPagoEstablecimientoComponent,
-    RankingPagoMedicoComponent
+    RankingPagoMedicoComponent,
+    SeguimientoActPagGeneralComponent
 
   ],
   imports: [

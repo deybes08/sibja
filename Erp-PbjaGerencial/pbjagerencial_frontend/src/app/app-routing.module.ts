@@ -14,6 +14,7 @@ import { RankingPagoMunicipioComponent } from './pages/views/rankingPago/ranking
 import { RankingPagoRedSaludComponent } from './pages/views/rankingPago/rankingPagoRedSalud/rankingPagoRedSalud.component';
 import { RankingPagoEstablecimientoComponent } from './pages/views/rankingPago/rankingPagoEstablecimiento/rankingPagoEstablecimiento.component';
 import { RankingPagoMedicoComponent } from './pages/views/rankingPago/rankingPagoMedico/rankingPagoMedico.component';
+import { SeguimientoActPagGeneralComponent } from './pages/views/seguimientoActPag/seguimientoActPagGeneral/seguimientoActPagGeneral.component';
 
 
 
@@ -30,7 +31,9 @@ const routes: Routes = [
   { path: 'rankingPagoMunicipio', component: RankingPagoMunicipioComponent, canActivate:[AuthGuard], data: { title: 'Ranking Pago por Municipio' } },
   { path: 'rankingPagoRedSalud', component: RankingPagoRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Ranking Pago por Red Salud' } },
   { path: 'rankingPagoEstablecimiento', component: RankingPagoEstablecimientoComponent, canActivate:[AuthGuard], data: { title: 'Ranking Pago por Establecimiento' } },
-  { path: 'rankingPagoMedico', component: RankingPagoMedicoComponent, canActivate:[AuthGuard], data: { title: 'Ranking Pago por Medico' } }
+  { path: 'rankingPagoMedico', component: RankingPagoMedicoComponent, canActivate:[AuthGuard], data: { title: 'Ranking Pago por Medico' } },
+  //seguimiento activacion pagos
+  { path: 'seguimientoActPagGeneral', component: SeguimientoActPagGeneralComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento ACtivacion Pago General' } }
 
 ];
 
