@@ -827,7 +827,7 @@ group by
 		<band height="10" splitType="Stretch">
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 			<textField textAdjust="StretchHeight">
-				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="18" height="10" uuid="7fbf96ef-1a34-4294-8793-936ac25d651b">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="18" height="10" uuid="7fbf96ef-1a34-4294-8793-936ac25d651b">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -843,8 +843,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$V{contador}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
-				<reportElement mode="Transparent" x="732" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="003e30ff-22c1-497e-acd5-8a41123cd6f0">
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="732" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="003e30ff-22c1-497e-acd5-8a41123cd6f0">
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
 				</reportElement>
@@ -861,8 +861,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{CPP_A}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
-				<reportElement mode="Transparent" x="872" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="918b4468-0397-4f53-a93f-fd323669f067">
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="872" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="918b4468-0397-4f53-a93f-fd323669f067">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
@@ -880,8 +880,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{CPN_P}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
-				<reportElement mode="Transparent" x="642" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="179c62e2-b597-4a3b-a571-61dbdc11d0bd">
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="642" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="179c62e2-b597-4a3b-a571-61dbdc11d0bd">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
@@ -902,8 +902,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{CIS_A}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
-				<reportElement mode="Transparent" x="962" y="0" width="50" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="19d18697-e4bf-4b01-9378-34ae4a202561">
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="962" y="0" width="50" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="19d18697-e4bf-4b01-9378-34ae4a202561">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
@@ -921,8 +921,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{montoPagado}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
-				<reportElement mode="Transparent" x="917" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="898908cb-b531-4f2e-b147-07090a85db4b">
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="917" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="898908cb-b531-4f2e-b147-07090a85db4b">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
@@ -940,8 +940,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{CPP_P}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
-				<reportElement mode="Transparent" x="827" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="288af476-8e11-4a8d-b15f-2602010f35e0">
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="827" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="288af476-8e11-4a8d-b15f-2602010f35e0">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
@@ -959,8 +959,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{CIS_P}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
-				<reportElement mode="Transparent" x="687" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="060e36ae-704d-4483-b77f-d685730338b1">
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="687" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="060e36ae-704d-4483-b77f-d685730338b1">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
 				</reportElement>
 				<box rightPadding="0">
@@ -976,8 +976,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{CPN_A}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
-				<reportElement mode="Transparent" x="777" y="0" width="50" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="b02bdccb-a691-4c25-b2cd-998500c9b0a3">
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="777" y="0" width="50" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="b02bdccb-a691-4c25-b2cd-998500c9b0a3">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
@@ -995,8 +995,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{montoActivado}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
-				<reportElement mode="Transparent" x="170" y="0" width="28" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="76952078-5971-4237-b872-00daec52cab1">
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="170" y="0" width="28" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="76952078-5971-4237-b872-00daec52cab1">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
@@ -1015,8 +1015,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{Cod_Prov}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
-				<reportElement mode="Transparent" x="396" y="0" width="28" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="e582f328-7af8-48f0-9988-8f45987983bc">
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="396" y="0" width="28" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="e582f328-7af8-48f0-9988-8f45987983bc">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -1033,8 +1033,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{Cod_Mun}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
-				<reportElement mode="Transparent" x="424" y="0" width="95" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="8afd2f59-63e4-4b67-b05b-c7c9ab68be44">
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="424" y="0" width="95" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="8afd2f59-63e4-4b67-b05b-c7c9ab68be44">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -1052,8 +1052,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{Municipio}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
-				<reportElement mode="Transparent" x="283" y="0" width="28" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="cb400991-d296-480a-a27a-581db97a23d7">
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="283" y="0" width="28" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="cb400991-d296-480a-a27a-581db97a23d7">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
 				<box rightPadding="0">
@@ -1069,8 +1069,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{Cod_RedSalud}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,##0.##">
-				<reportElement mode="Transparent" x="311" y="0" width="85" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="079fa3ad-61fa-47a7-9eba-3654254fe777">
+			<textField textAdjust="StretchHeight" pattern="#,##0.##">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="311" y="0" width="85" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="079fa3ad-61fa-47a7-9eba-3654254fe777">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -1087,8 +1087,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{Red_de_Salud}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
-				<reportElement mode="Transparent" x="547" y="0" width="95" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="b14adeaa-0f09-4376-936f-8753000e4242">
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="547" y="0" width="95" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="b14adeaa-0f09-4376-936f-8753000e4242">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -1106,8 +1106,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{Centro_de_Salud}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,##0.##">
-				<reportElement mode="Transparent" x="519" y="0" width="28" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="91d781c7-ec45-4cfc-977c-774d9acdc98a">
+			<textField textAdjust="StretchHeight" pattern="#,##0.##">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="519" y="0" width="28" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="91d781c7-ec45-4cfc-977c-774d9acdc98a">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -1125,8 +1125,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{Cod_CentroSalud}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,##0.##">
-				<reportElement mode="Transparent" x="198" y="0" width="85" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="98b667f3-f88e-4e09-a2fd-6b29d78ba5f0">
+			<textField textAdjust="StretchHeight" pattern="#,##0.##">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="198" y="0" width="85" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="98b667f3-f88e-4e09-a2fd-6b29d78ba5f0">
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -1143,8 +1143,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{Provincia}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,##0.##">
-				<reportElement mode="Transparent" x="102" y="0" width="68" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="cd4d8f7d-e2fe-4c48-b513-9e81adbd2c5d">
+			<textField textAdjust="StretchHeight" pattern="#,##0.##">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="102" y="0" width="68" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="cd4d8f7d-e2fe-4c48-b513-9e81adbd2c5d">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -1161,8 +1161,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{Departamento}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
-				<reportElement mode="Transparent" x="18" y="0" width="28" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="c617b7ff-5171-462c-8639-a9925c053ab9">
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="18" y="0" width="28" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="c617b7ff-5171-462c-8639-a9925c053ab9">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
@@ -1181,8 +1181,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{gestion}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
-				<reportElement mode="Transparent" x="74" y="0" width="28" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="165929af-8cbf-481f-ac6f-9f1c1ef30aed">
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="74" y="0" width="28" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="165929af-8cbf-481f-ac6f-9f1c1ef30aed">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -1199,8 +1199,8 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{Cod_Dep}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,##0.##">
-				<reportElement mode="Transparent" x="46" y="0" width="28" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="2c7d19b8-a36c-413f-988a-19582718c0b0">
+			<textField textAdjust="StretchHeight" pattern="#,##0.##">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="46" y="0" width="28" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="2c7d19b8-a36c-413f-988a-19582718c0b0">
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
