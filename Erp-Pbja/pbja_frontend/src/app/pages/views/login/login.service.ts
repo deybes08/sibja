@@ -70,11 +70,9 @@ export class LoginService {
             
       let payload = this.obtenerDatosToken(this.token);
       if (payload != null && payload.user_name && payload.user_name.length>0) {
-      //  console.log(true);
         return true;
       } else {
-        //console.log(false);
-       // window.location.href = host_login;
+        window.location.href = this.host_login;
         return false};  
     
   }
@@ -104,17 +102,11 @@ export class LoginService {
     this._usuario = null;
     sessionStorage.clear();
 
-    if(this.leerCookie('usuarioWara') != null ){
-      window.location.href= this.host_wara;
-    }
-
-    if(this.leerCookie('usuarioWara') == null ){
-      window.location.href= this.host_login +"/",true;
-    }
     this.clearListCookies();
+    window.location.href= this.host_login +"/",true;
     swal.fire('Login', 'Se ha cerrado la sesion', 'info');
   }
-
+  
   hasrole(rol:string): boolean{
     let payload = this.obtenerDatosToken(this.token);
     
@@ -127,13 +119,5 @@ export class LoginService {
   guardarcliente():void{
     //sessionStorage.setItem('cliente', 'ssoadmin');    
     document.cookie = 'cliente' + "=" + this.sigla+';path=/'; 
-  }
-
-  guardarUsuarioWara(tokenwara:string):void{
-    let payload = this.obtenerDatosToken(tokenwara).sub[0]
-    let usuario = {usuario:payload.UserName,clave:payload.Password,departamento:payload.Departamento};
-
-
-    document.cookie = 'usuarioWara' + "=" + JSON.stringify(usuario)+';path=/'; 
   }
 }

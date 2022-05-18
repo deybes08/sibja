@@ -26,7 +26,7 @@
               <label class="col-form-label text-right p-r-5">Departamento : </label>
               <select class="form-control" [(ngModel)]="ddepartamento" name="departamento" 
               (ngModelChange)="getAllRedSaluds(ddepartamento); dparametrosReporte.departamento = ddepartamento.codigo">
-                <option value="undefined" selected>Elija Departamento</option>
+                <option value="undefined" selected>Todos</option>
                 <option *ngFor="let dato of ddepartamentos" [ngValue]="dato">{{dato.descripcion}}</option>
               </select>
             </div>
@@ -37,7 +37,7 @@
               <label class="col-form-label text-right p-r-5">Red de Salud : </label>
               <select class="form-control" [(ngModel)]="dredSalud" name="redSalud" 
               (ngModelChange)="dparametrosReporte.redSalud = dredSalud.codigo">
-                <option value="undefined" selected>Elija Red Salud</option>
+                <option value="undefined" selected>Todos</option>
                 <option *ngFor="let dato of dredSaluds" [ngValue]="dato">{{dato.nombre}}</option>
               </select>
             </div>

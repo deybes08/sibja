@@ -70,11 +70,9 @@ export class LoginService {
             
       let payload = this.obtenerDatosToken(this.token);
       if (payload != null && payload.user_name && payload.user_name.length>0) {
-      //  console.log(true);
         return true;
       } else {
-        //console.log(false);
-       // window.location.href = host_login;
+        window.location.href = this.host_login;
         return false};  
     
   }

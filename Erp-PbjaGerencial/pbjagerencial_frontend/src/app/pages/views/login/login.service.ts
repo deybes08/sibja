@@ -65,17 +65,13 @@ export class LoginService {
     return null;
   }
 
-  isAuthenticated(): boolean{
-            
+  isAuthenticated(): boolean{            
       let payload = this.obtenerDatosToken(this.token);
       if (payload != null && payload.user_name && payload.user_name.length>0) {
-      //  console.log(true);
         return true;
       } else {
-        //console.log(false);
-       // window.location.href = host_login;
-        return false};  
-    
+        window.location.href = this.host_login;
+        return false};      
   }
 
   clearListCookies() {
@@ -104,6 +100,7 @@ export class LoginService {
     sessionStorage.clear();
 
     this.clearListCookies();
+    window.location.href= this.host_login +"/",true;
     swal.fire('Login', 'Se ha cerrado la sesion', 'info');
   }
 

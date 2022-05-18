@@ -65,16 +65,13 @@ export class LoginService {
     return null;
   }
 
-  isAuthenticated(): boolean{
-      
-      
+  isAuthenticated(): boolean{    
       let payload = this.obtenerDatosToken(this.token);
       if (payload != null && payload.user_name && payload.user_name.length>0) {
         return true;
       } else {
         window.location.href = environment.host_login;
-        return false}; 
-    
+        return false};     
   }
 
   clearListCookies() {
