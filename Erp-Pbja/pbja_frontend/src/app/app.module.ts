@@ -50,6 +50,8 @@ import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { TokenInterceptor } from './interceptors/token.interceptor';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
+import { CausaComponent } from './pages/views/causa/causa.component';
+import { ProductoComponent } from './pages/views/producto/producto.component';
 
 
 @NgModule({
@@ -68,7 +70,9 @@ import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.co
     HomeComponent,   
     UsuarioComponent,
     PerfilusuarioComponent,
-    TipoFamiliaComponent
+    TipoFamiliaComponent,
+    CausaComponent,
+    ProductoComponent
 
   ],
   imports: [

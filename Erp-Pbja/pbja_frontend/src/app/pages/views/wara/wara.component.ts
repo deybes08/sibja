@@ -17,11 +17,11 @@ export class WaraComponent implements OnInit {
 
   ngOnInit() {
     this.activatedRoute.paramMap.subscribe(params => {
-      this.tokenWara = params.get('token');      
+      this.tokenWara = params.get('token');
     });
 
     if(this.tokenWara != null){
-      this.loginService.guardarUsuarioWara(this.tokenWara);
+      //this.loginService.guardarUsuarioWara(this.tokenWara);
       this.loginService.guardarcliente();
       window.location.href= environment.host_login;
     }
