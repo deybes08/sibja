@@ -26,7 +26,7 @@
               <label class="col-form-label text-right p-r-5">Departamento : </label>
               <select class="form-control" [(ngModel)]="ddepartamento" name="departamento" 
               (ngModelChange)="dparametrosReporte.departamento = ddepartamento.codigo">
-                <option value="undefined" selected>Elija Departamento</option>
+                <option value="undefined" selected>Todos</option>
                 <option *ngFor="let dato of ddepartamentos" [ngValue]="dato">{{dato.descripcion}}</option>
               </select>
             </div>

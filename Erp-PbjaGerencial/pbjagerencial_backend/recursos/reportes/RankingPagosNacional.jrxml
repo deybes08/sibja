@@ -897,12 +897,13 @@ from Activaciones a
 		</band>
 	</pageFooter>
 	<summary>
-		<band height="10">
+		<band height="11">
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="121" height="10" backcolor="#9FC6FC" uuid="7b1dc7dd-5e72-45b0-bb6d-128f53f23bfa">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="121" height="11" forecolor="#030303" backcolor="#9FC6FC" uuid="7b1dc7dd-5e72-45b0-bb6d-128f53f23bfa">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box rightPadding="0">
 					<pen lineWidth="1.0"/>
@@ -915,13 +916,14 @@ from Activaciones a
 					<font size="8" isBold="true"/>
 					<paragraph rightIndent="2"/>
 				</textElement>
-				<text><![CDATA[TOTAL:  ]]></text>
+				<text><![CDATA[TOTAL: ]]></text>
 			</staticText>
 			<textField pattern="#,###">
-				<reportElement mode="Opaque" x="121" y="0" width="64" height="10" backcolor="#9FC6FC" uuid="3afc63f1-fe72-473a-9948-e60877605af3">
+				<reportElement mode="Opaque" x="121" y="0" width="64" height="11" backcolor="#9FC6FC" uuid="3afc63f1-fe72-473a-9948-e60877605af3">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box rightPadding="0">
 					<pen lineWidth="1.0"/>
@@ -931,15 +933,16 @@ from Activaciones a
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="8" isBold="true" isItalic="false"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumarMontoActivado}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,###">
-				<reportElement mode="Opaque" x="185" y="0" width="64" height="10" backcolor="#9FC6FC" uuid="d460a91d-1391-4446-8a3b-e0a6d2a79c8a">
+				<reportElement mode="Opaque" x="185" y="0" width="64" height="11" backcolor="#9FC6FC" uuid="d460a91d-1391-4446-8a3b-e0a6d2a79c8a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box rightPadding="0">
 					<pen lineWidth="1.0"/>
@@ -949,15 +952,16 @@ from Activaciones a
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="8" isBold="true" isItalic="false"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumarMontoCobrado}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0.##">
-				<reportElement mode="Opaque" x="249" y="0" width="38" height="10" backcolor="#9FC6FC" uuid="2050247f-7288-48d7-a88e-49538373e0f0">
+				<reportElement mode="Opaque" x="249" y="0" width="38" height="11" backcolor="#9FC6FC" uuid="2050247f-7288-48d7-a88e-49538373e0f0">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box rightPadding="0">
 					<pen lineWidth="1.0"/>
@@ -967,15 +971,14 @@ from Activaciones a
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="8" isBold="true" isItalic="false"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumarMontoCobrado}/$V{sumarMontoActivado}*100]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,###">
-				<reportElement mode="Opaque" x="287" y="0" width="64" height="10" backcolor="#9FC6FC" uuid="4eda681a-98b8-48cf-a1f7-452e50307c2b">
+				<reportElement mode="Opaque" x="287" y="0" width="64" height="11" backcolor="#9FC6FC" uuid="4eda681a-98b8-48cf-a1f7-452e50307c2b">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -990,14 +993,15 @@ from Activaciones a
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="8" isBold="true" isItalic="false"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumarMontoPorCobrar}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0.##">
-				<reportElement mode="Opaque" x="351" y="0" width="50" height="10" backcolor="#9FC6FC" uuid="2aaeb1f6-3b6c-4b93-94c2-694af8cc6cbf">
+				<reportElement mode="Opaque" x="351" y="0" width="50" height="11" backcolor="#9FC6FC" uuid="2aaeb1f6-3b6c-4b93-94c2-694af8cc6cbf">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box rightPadding="0">
 					<pen lineWidth="1.0"/>
@@ -1007,15 +1011,16 @@ from Activaciones a
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="8" isBold="true" isItalic="false"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumarMontoPorCobrar}/$V{sumarMontoActivado}*100]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,###">
-				<reportElement mode="Opaque" x="401" y="0" width="64" height="10" backcolor="#9FC6FC" uuid="e0428c28-54ba-42d7-9c56-93c2cf87e04b">
+				<reportElement mode="Opaque" x="401" y="0" width="64" height="11" backcolor="#9FC6FC" uuid="e0428c28-54ba-42d7-9c56-93c2cf87e04b">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box rightPadding="0">
 					<pen lineWidth="1.0"/>
@@ -1025,16 +1030,17 @@ from Activaciones a
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="8" isBold="true" isItalic="false"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumarTotalCobrado}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0.##">
-				<reportElement mode="Opaque" x="465" y="0" width="64" height="10" backcolor="#9FC6FC" uuid="2c3b5c31-5ce0-45f3-b662-b5781cab96ac">
+				<reportElement mode="Opaque" x="465" y="0" width="64" height="11" backcolor="#9FC6FC" uuid="2c3b5c31-5ce0-45f3-b662-b5781cab96ac">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 					<pen lineWidth="1.0"/>
@@ -1044,16 +1050,17 @@ from Activaciones a
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="8" isBold="true" isItalic="false"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumarTotalCobrado}/$V{sumarMontoPorCobrar}*100]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,###">
-				<reportElement mode="Opaque" x="529" y="0" width="64" height="10" backcolor="#9FC6FC" uuid="1bc11b27-c896-4309-840f-e9fc10ff7f7d">
+				<reportElement mode="Opaque" x="529" y="0" width="64" height="11" backcolor="#9FC6FC" uuid="1bc11b27-c896-4309-840f-e9fc10ff7f7d">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 					<pen lineWidth="1.0"/>
@@ -1063,16 +1070,17 @@ from Activaciones a
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="8" isBold="true" isItalic="false"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumarMontoActivadoabono}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,###">
-				<reportElement mode="Opaque" x="593" y="0" width="64" height="10" backcolor="#9FC6FC" uuid="fdef094e-8998-4a69-8968-a7c6bf4c138b">
+				<reportElement mode="Opaque" x="593" y="0" width="64" height="11" backcolor="#9FC6FC" uuid="fdef094e-8998-4a69-8968-a7c6bf4c138b">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 					<pen lineWidth="1.0"/>
@@ -1082,16 +1090,17 @@ from Activaciones a
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="8" isBold="true" isItalic="false"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumarMontoCobradoAbono}]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,##0.##">
-				<reportElement mode="Opaque" x="657" y="0" width="38" height="10" backcolor="#9FC6FC" uuid="8e715a4c-57b2-4123-adaa-400d34a57405">
+				<reportElement mode="Opaque" x="657" y="0" width="38" height="11" backcolor="#9FC6FC" uuid="8e715a4c-57b2-4123-adaa-400d34a57405">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 					<pen lineWidth="1.0"/>
@@ -1101,16 +1110,17 @@ from Activaciones a
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="8" isBold="true" isItalic="false"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumarMontoCobradoAbono}/$V{sumarMontoActivadoabono}*100]]></textFieldExpression>
 			</textField>
 			<textField pattern="#,###">
-				<reportElement mode="Opaque" x="695" y="0" width="68" height="10" backcolor="#9FC6FC" uuid="01d2a5f1-d6a5-4d4b-8da3-5cef1c2fbc35">
+				<reportElement mode="Opaque" x="695" y="0" width="68" height="11" backcolor="#9FC6FC" uuid="01d2a5f1-d6a5-4d4b-8da3-5cef1c2fbc35">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
 					<pen lineWidth="1.0"/>
@@ -1120,7 +1130,7 @@ from Activaciones a
 					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="8" isBold="true" isItalic="false"/>
 					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumarMontoRevertidoAbono}]]></textFieldExpression>
