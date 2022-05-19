@@ -21,15 +21,15 @@ export class TipoFamiliaComponent implements OnInit {
   estadoBoton: Boolean;
 
   /*******Para paginador*******/
- itemsPage:number;
- currenPage:number;
- totalElements:number;
- totalPages:number;
- pagina:number=0;  
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
 
- buscar:string;
- estado:string;
- pageSize:number;
+  buscar:string;
+  estado:string;
+  pageSize:number;
   /****************************/  
 
   constructor(private tipoFamiliaService: TipoFamiliaService, private ngModal:NgbModal) { }
@@ -43,6 +43,8 @@ export class TipoFamiliaComponent implements OnInit {
 
     this.buscar = '';
     this.estadoBoton = true;
+
+    this.getTipoFamiliasByDescripcion();
   }
 
   amTipoFamilia(tipoFamilia, am){
