@@ -1,6 +1,6 @@
 export class Medico {
 
-    id : number;
+    id : string;
     Nombres: string;
     PrimerApellido: string;
     SegundoApellido: string;
