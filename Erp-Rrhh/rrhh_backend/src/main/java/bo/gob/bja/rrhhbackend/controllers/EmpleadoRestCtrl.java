@@ -90,12 +90,12 @@ public class EmpleadoRestCtrl {
 
     @GetMapping("/empleado/administrativo/page/{page}/{nombre}")
     public Page<Administrativo> EmpleadosAdministrativos(@PathVariable Integer page, @PathVariable String nombre){
-        return administrativoService.findEmpleadoAdministrativo(nombre, PageRequest.of(page, 10));
+        return administrativoService.findEmpleadoAdministrativo(nombre, PageRequest.of(page, 12));
     }
 
     @GetMapping("/empleado/medico/page/{page}/{nombre}")
     public Page<Medico> EmpleadosMedicos(@PathVariable Integer page, @PathVariable String nombre){
-        return medicoService.findEmpleadoMedico(nombre, PageRequest.of(page, 10));
+        return medicoService.findEmpleadoMedico(nombre, PageRequest.of(page, 12));
     }
 
     @GetMapping("/empleado/documento/{nroDocumento}")
@@ -230,7 +230,6 @@ public class EmpleadoRestCtrl {
             medicoActual.setTipoDocumento(medico.getTipoDocumento());
             medicoActual.setTipoSangre(medico.getTipoSangre());
             medicoActual.setMatriculaColegioMedico(medico.getMatriculaColegioMedico());
-            medicoActual.setOficina(medico.getOficina());
             
             medicoUpdate = medicoService.save(medicoActual);
         } catch (DataAccessException e) {
@@ -296,7 +295,6 @@ public class EmpleadoRestCtrl {
             empleadoActual.setTelefono(empleado.getTelefono());
             empleadoActual.setTipoDocumento(empleado.getTipoDocumento());
             empleadoActual.setTipoSangre(empleado.getTipoSangre());
-            empleadoActual.setOficina(empleado.getOficina());
             
             empleadoUpdate = empleadoService.save(empleadoActual);
         } catch (DataAccessException e) {

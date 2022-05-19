@@ -1,0 +1,112 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-1 text-left">Total {{ total }}</div>
+            <div class="col-md-11">
+            <div class="input-group">
+                <select
+                class="form-control small p-l-5 p-r-5"
+                name="departamento"
+                [(ngModel)]="departamento"
+                (ngModelChange)="
+                getAllProvinciasByDepartamentoActivos(departamento)
+                "
+                title="DEPARTAMENTO"
+                >
+                <option value="undefined" disabled selected>Departamentos</option>
+                <option
+                *ngFor="let departamento of departamentos"
+                [ngValue]="departamento"
+                >
+                {{ departamento.descripcion }}
+                </option>
+                </select>
+
+                <select
+                class="form-control small p-l-5 p-r-5"
+                name="provincia"
+                [(ngModel)]="provincia"
+                [disabled]="!verCmdProvincia"
+                (ngModelChange)="getAllMunicipiosByProvinciasActivos(provincia)"
+                title="PROVINCIAS"
+                >
+                <option value="undefined" disabled selected>Provincias</option>
+                <option *ngFor="let provincia of provincias" [ngValue]="provincia">
+                {{ provincia.descripcion }}
+                </option>
+                </select>
+
+                <select
+                class="form-control small p-l-5 p-r-5"
+                name="municipio"
+                [(ngModel)]="municipio"
+                [disabled]="!verCmdMunicipio"
+                (ngModelChange)="
+                getBuscarCentroSalud(
+                'idMunicipio',
+                municipio.idMunicipio,
+                'buscador',
+                0,
+                true
+                )"
+                title="MUNICIPIOS"
+                >
+                <option value="undefined" disabled selected>Municipios</option>
+                <option *ngFor="let municipio of municipios" [ngValue]="municipio">
+                {{ municipio.descripcion }}
+                </option>
+                </select>
+
+                <input
+                type="text"
+                class="form-control"
+                name="buscar"
+                [(ngModel)]="buscar"
+                (ngModelChange)="buscar = $event.toUpperCase()"
+                placeholder="Buscar"
+                (keyup.enter)="
+                getBuscarCentroSalud(
+                    'descripcion',
+                    buscar,
+                    'buscador',
+                    0,
+                    true
+                    )
+                "
+                [disabled]="!verTxtBuscar"
+                />
+
+                <span class="input-group-append">
+                <button
+                class="btn btn-info"
+                type="button"
+                title="BUSCAR"
+                (click)="getBuscarCentroSalud(
+                'descripcion',
+                buscar,
+                'buscador',
+                0,
+                true
+                )"
+                [disabled]="!verTxtBuscar"
+                >
+                <i class="fa fa-search"></i>
+                </button>
+                </span>
+
+                <span class="input-group-append">
+                <button
+                class="btn btn-primary"
+                type="button"
+                title="NUEVO REGISTRO"
+                (click)="amCentroSalud(undefined, municipio, am)"
+                [disabled]="!verTxtBuscar"
+                >
+                <i class="fa fa-plus"></i>
+                </button>
+                </span>
+            </div>
+            </div>
+        </div>
+    </div>
+</panel>
