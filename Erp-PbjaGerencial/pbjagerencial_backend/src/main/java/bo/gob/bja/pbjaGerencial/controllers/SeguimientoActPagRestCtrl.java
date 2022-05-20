@@ -55,7 +55,7 @@ public class SeguimientoActPagRestCtrl {
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuados.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosGeneral.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -77,7 +77,7 @@ public class SeguimientoActPagRestCtrl {
             response.setContentType("application/vnd.ms-excel");
         }
 
-        response.setHeader("Content-disposition", "inline; filename=seguimientoGeneral."+parametrosReporte.getTipo());
+        response.setHeader("Content-disposition", "inline; filename=seguimientoActPagGeneral."+parametrosReporte.getTipo());
 
         OutputStream outStream = response.getOutputStream();
 
@@ -96,10 +96,305 @@ public class SeguimientoActPagRestCtrl {
         }            
     };
     
+    @PostMapping("/seguimientoActPag/departamento")
+    public void seguimientoActPagDepartamento(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
+        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
+        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
+        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosDepartamento.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();         
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("dirmagua", dirmagua.toString());
+        datos.put("dirlogopie", dirlogopie.toString());
+        datos.put("format", parametrosReporte.getTipo());        
+        datos.put("usuario", parametrosReporte.getUsuario());
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+        datos.put("departamento", parametrosReporte.getDepartamento());
+            
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        
+        if(parametrosReporte.getTipo().equals("pdf")){
+            response.setContentType("application/x-pdf");
+        }else{
+            response.setContentType("application/vnd.ms-excel");
+        }
+
+        response.setHeader("Content-disposition", "inline; filename=seguimientoActPagDepartamento."+parametrosReporte.getTipo());
+
+        OutputStream outStream = response.getOutputStream();
+
+        if(parametrosReporte.getTipo().equals("pdf")){
+            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+        }
+        if(parametrosReporte.getTipo().equals("xlsx")){
+            JRXlsxExporter exporter = new JRXlsxExporter();
+            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+            configuration.setOnePagePerSheet(true);
+            configuration.setDetectCellType(true);
+            exporter.setConfiguration(configuration);
+            exporter.exportReport();
+        }            
+    };
+    
+    @PostMapping("/seguimientoActPag/provincia")
+    public void seguimientoActPagProvincia(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
+        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
+        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
+        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosProvincia.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();         
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("dirmagua", dirmagua.toString());
+        datos.put("dirlogopie", dirlogopie.toString());
+        datos.put("format", parametrosReporte.getTipo());        
+        datos.put("usuario", parametrosReporte.getUsuario());
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+        datos.put("departamento", parametrosReporte.getDepartamento());
+        datos.put("provincia", parametrosReporte.getProvincia());
+            
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        
+        if(parametrosReporte.getTipo().equals("pdf")){
+            response.setContentType("application/x-pdf");
+        }else{
+            response.setContentType("application/vnd.ms-excel");
+        }
+
+        response.setHeader("Content-disposition", "inline; filename=seguimientoActPagProvincia."+parametrosReporte.getTipo());
+
+        OutputStream outStream = response.getOutputStream();
+
+        if(parametrosReporte.getTipo().equals("pdf")){
+            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+        }
+        if(parametrosReporte.getTipo().equals("xlsx")){
+            JRXlsxExporter exporter = new JRXlsxExporter();
+            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+            configuration.setOnePagePerSheet(true);
+            configuration.setDetectCellType(true);
+            exporter.setConfiguration(configuration);
+            exporter.exportReport();
+        }            
+    };
+    
+    @PostMapping("/seguimientoActPag/municipio")
+    public void seguimientoActMunicipio(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
+        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
+        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
+        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosMunicipio.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();         
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("dirmagua", dirmagua.toString());
+        datos.put("dirlogopie", dirlogopie.toString());
+        datos.put("format", parametrosReporte.getTipo());        
+        datos.put("usuario", parametrosReporte.getUsuario());
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+        datos.put("departamento", parametrosReporte.getDepartamento());
+        datos.put("provincia", parametrosReporte.getProvincia());
+        datos.put("municipio", parametrosReporte.getMunicipio());
+            
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        
+        if(parametrosReporte.getTipo().equals("pdf")){
+            response.setContentType("application/x-pdf");
+        }else{
+            response.setContentType("application/vnd.ms-excel");
+        }
+
+        response.setHeader("Content-disposition", "inline; filename=seguimientoActMunicipio."+parametrosReporte.getTipo());
+
+        OutputStream outStream = response.getOutputStream();
+
+        if(parametrosReporte.getTipo().equals("pdf")){
+            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+        }
+        if(parametrosReporte.getTipo().equals("xlsx")){
+            JRXlsxExporter exporter = new JRXlsxExporter();
+            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+            configuration.setOnePagePerSheet(true);
+            configuration.setDetectCellType(true);
+            exporter.setConfiguration(configuration);
+            exporter.exportReport();
+        }            
+    };
+    
+    @PostMapping("/seguimientoActPag/redSalud")
+    public void seguimientoActRedSalud(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
+        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
+        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
+        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosRedSalud.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();         
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("dirmagua", dirmagua.toString());
+        datos.put("dirlogopie", dirlogopie.toString());
+        datos.put("format", parametrosReporte.getTipo());        
+        datos.put("usuario", parametrosReporte.getUsuario());
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+        datos.put("departamento", parametrosReporte.getDepartamento());
+        datos.put("redSalud", parametrosReporte.getRedSalud());
+            
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        
+        if(parametrosReporte.getTipo().equals("pdf")){
+            response.setContentType("application/x-pdf");
+        }else{
+            response.setContentType("application/vnd.ms-excel");
+        }
+
+        response.setHeader("Content-disposition", "inline; filename=seguimientoActRedSalud."+parametrosReporte.getTipo());
+
+        OutputStream outStream = response.getOutputStream();
+
+        if(parametrosReporte.getTipo().equals("pdf")){
+            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+        }
+        if(parametrosReporte.getTipo().equals("xlsx")){
+            JRXlsxExporter exporter = new JRXlsxExporter();
+            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+            configuration.setOnePagePerSheet(true);
+            configuration.setDetectCellType(true);
+            exporter.setConfiguration(configuration);
+            exporter.exportReport();
+        }            
+    };
+    
+    @PostMapping("/seguimientoActPag/establecimiento")
+    public void seguimientoActPagEstablecimiento(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
+        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
+        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
+        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosEstablecimiento.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();         
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("dirmagua", dirmagua.toString());
+        datos.put("dirlogopie", dirlogopie.toString());
+        datos.put("format", parametrosReporte.getTipo());        
+        datos.put("usuario", parametrosReporte.getUsuario());
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+        datos.put("departamento", parametrosReporte.getDepartamento());
+        datos.put("redSalud", parametrosReporte.getRedSalud());
+        datos.put("centroSalud", parametrosReporte.getCentroSalud());
+            
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        
+        if(parametrosReporte.getTipo().equals("pdf")){
+            response.setContentType("application/x-pdf");
+        }else{
+            response.setContentType("application/vnd.ms-excel");
+        }
+
+        response.setHeader("Content-disposition", "inline; filename=seguimientoActPagEstablecimiento."+parametrosReporte.getTipo());
+
+        OutputStream outStream = response.getOutputStream();
+
+        if(parametrosReporte.getTipo().equals("pdf")){
+            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+        }
+        if(parametrosReporte.getTipo().equals("xlsx")){
+            JRXlsxExporter exporter = new JRXlsxExporter();
+            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+            configuration.setOnePagePerSheet(true);
+            configuration.setDetectCellType(true);
+            exporter.setConfiguration(configuration);
+            exporter.exportReport();
+        }            
+    };
+    
+    @PostMapping("/seguimientoActPag/medico")
+    public void seguimientoActPagMedico(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
+        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
+        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
+        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosMedico.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();         
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("dirmagua", dirmagua.toString());
+        datos.put("dirlogopie", dirlogopie.toString());
+        datos.put("format", parametrosReporte.getTipo());        
+        datos.put("usuario", parametrosReporte.getUsuario());
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+            
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        
+        if(parametrosReporte.getTipo().equals("pdf")){
+            response.setContentType("application/x-pdf");
+        }else{
+            response.setContentType("application/vnd.ms-excel");
+        }
+
+        response.setHeader("Content-disposition", "inline; filename=seguimientoActPagMedico."+parametrosReporte.getTipo());
+
+        OutputStream outStream = response.getOutputStream();
+
+        if(parametrosReporte.getTipo().equals("pdf")){
+            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+        }
+        if(parametrosReporte.getTipo().equals("xlsx")){
+            JRXlsxExporter exporter = new JRXlsxExporter();
+            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+            configuration.setOnePagePerSheet(true);
+            configuration.setDetectCellType(true);
+            exporter.setConfiguration(configuration);
+            exporter.exportReport();
+        }            
+    };
+    
+    /*reportes excel sin formato*/
+    
     @PostMapping("/seguimientoActPag/generalExcel")
     public void seguimientoActPagGeneralExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosExcel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosGeneralExcel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -113,6 +408,191 @@ public class SeguimientoActPagRestCtrl {
         
         response.setContentType("application/vnd.ms-excel");
         response.setHeader("Content-disposition", "inline; filename=seguimientoGeneralExcel."+parametrosReporte.getTipo());
+
+        OutputStream outStream = response.getOutputStream();
+        JRXlsxExporter exporter = new JRXlsxExporter();
+        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+        configuration.setOnePagePerSheet(true);
+        configuration.setDetectCellType(true);
+        exporter.setConfiguration(configuration);
+        exporter.exportReport();                   
+    };
+    
+    @PostMapping("/seguimientoActPag/departamentoExcel")
+    public void seguimientoActPagDepartamentoExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosDepartamentoExcel.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();       
+        datos.put("format", parametrosReporte.getTipo());    
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+        datos.put("departamento", parametrosReporte.getDepartamento());
+            
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        
+        response.setContentType("application/vnd.ms-excel");
+        response.setHeader("Content-disposition", "inline; filename=seguimientoActPagGeneralExcel."+parametrosReporte.getTipo());
+
+        OutputStream outStream = response.getOutputStream();
+        JRXlsxExporter exporter = new JRXlsxExporter();
+        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+        configuration.setOnePagePerSheet(true);
+        configuration.setDetectCellType(true);
+        exporter.setConfiguration(configuration);
+        exporter.exportReport();                   
+    };
+    
+    @PostMapping("/seguimientoActPag/provinciaExcel")
+    public void seguimientoActPagProvinciaExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosProvinciaExcel.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();       
+        datos.put("format", parametrosReporte.getTipo());    
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+        datos.put("departamento", parametrosReporte.getDepartamento());
+        datos.put("provincia", parametrosReporte.getProvincia());
+            
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        
+        response.setContentType("application/vnd.ms-excel");
+        response.setHeader("Content-disposition", "inline; filename=seguimientoActPagProvinciaExcel."+parametrosReporte.getTipo());
+
+        OutputStream outStream = response.getOutputStream();
+        JRXlsxExporter exporter = new JRXlsxExporter();
+        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+        configuration.setOnePagePerSheet(true);
+        configuration.setDetectCellType(true);
+        exporter.setConfiguration(configuration);
+        exporter.exportReport();                   
+    };
+    
+    @PostMapping("/seguimientoActPag/municipioExcel")
+    public void seguimientoActPagMunicipioExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosMunicipioExcel.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();       
+        datos.put("format", parametrosReporte.getTipo());    
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+        datos.put("departamento", parametrosReporte.getDepartamento());
+        datos.put("provincia", parametrosReporte.getProvincia());
+        datos.put("municipio", parametrosReporte.getMunicipio());
+            
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        
+        response.setContentType("application/vnd.ms-excel");
+        response.setHeader("Content-disposition", "inline; filename=seguimientoActPagMunicipioExcel."+parametrosReporte.getTipo());
+
+        OutputStream outStream = response.getOutputStream();
+        JRXlsxExporter exporter = new JRXlsxExporter();
+        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+        configuration.setOnePagePerSheet(true);
+        configuration.setDetectCellType(true);
+        exporter.setConfiguration(configuration);
+        exporter.exportReport();                   
+    };
+    
+    @PostMapping("/seguimientoActPag/redSaludExcel")
+    public void seguimientoActPagRedSaludExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosRedSaludExcel.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();       
+        datos.put("format", parametrosReporte.getTipo());    
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+        datos.put("departamento", parametrosReporte.getDepartamento());
+        datos.put("redSalud", parametrosReporte.getRedSalud());
+            
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        
+        response.setContentType("application/vnd.ms-excel");
+        response.setHeader("Content-disposition", "inline; filename=seguimientoActPagRedSaludExcel."+parametrosReporte.getTipo());
+
+        OutputStream outStream = response.getOutputStream();
+        JRXlsxExporter exporter = new JRXlsxExporter();
+        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+        configuration.setOnePagePerSheet(true);
+        configuration.setDetectCellType(true);
+        exporter.setConfiguration(configuration);
+        exporter.exportReport();                   
+    };
+    
+    @PostMapping("/seguimientoActPag/establecimientoExcel")
+    public void seguimientoActPagEstablecimientoExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosEstablecimientoExcel.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();       
+        datos.put("format", parametrosReporte.getTipo());    
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+        datos.put("departamento", parametrosReporte.getDepartamento());
+        datos.put("redSalud", parametrosReporte.getRedSalud());
+        datos.put("centroSalud", parametrosReporte.getCentroSalud());
+            
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        
+        response.setContentType("application/vnd.ms-excel");
+        response.setHeader("Content-disposition", "inline; filename=seguimientoActPagEstablecimientoExcel."+parametrosReporte.getTipo());
+
+        OutputStream outStream = response.getOutputStream();
+        JRXlsxExporter exporter = new JRXlsxExporter();
+        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+        configuration.setOnePagePerSheet(true);
+        configuration.setDetectCellType(true);
+        exporter.setConfiguration(configuration);
+        exporter.exportReport();                   
+    };
+    
+    @PostMapping("/seguimientoActPag/medicoExcel")
+    public void seguimientoActPagMedicoExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+        
+        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosMedicoExcel.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();       
+        datos.put("format", parametrosReporte.getTipo());    
+        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+            
+        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        
+        response.setContentType("application/vnd.ms-excel");
+        response.setHeader("Content-disposition", "inline; filename=seguimientoActPagMedicoExcel."+parametrosReporte.getTipo());
 
         OutputStream outStream = response.getOutputStream();
         JRXlsxExporter exporter = new JRXlsxExporter();

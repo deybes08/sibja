@@ -38,6 +38,14 @@
             
         </div> 
 
+        <div class="progress rounded-corner m-b-15" *ngIf="carga">
+          <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+            [ngStyle]="{'width': progreso+'%'}" attr.aria-valuenow="{{progreso}}" aria-valuemin="0"
+            aria-valuemax="100">
+            {{progreso}}%
+          </div>
+        </div>
+
         <div id="pdfvizualizador">          
         </div>
 

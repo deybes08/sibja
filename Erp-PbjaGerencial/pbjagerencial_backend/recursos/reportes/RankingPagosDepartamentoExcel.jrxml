@@ -61,7 +61,7 @@ AS
 	inner join BJACENTRAL.dbo.Provincias pro on pro.Id =mun.IdProvincia and pro.EstadoRegistro!=2
 	inner join BJACENTRAL.dbo.Departamentos dep on dep.id=pro.Iddepartamento and dep.EstadoRegistro!=2
 	where dep.Codigo like LTRIM($P{departamento}) 
-	and bp.[Fecha de Pago] = DATEADD(DAY,-1,cast($P{fechaFin} as Date)) 
+	and bp.[Fecha de Pago] = $P{fechaFin}
 	GROUP BY dep.codigo,dep.[Descripcion]
 )
 
@@ -248,7 +248,7 @@ from Activaciones a
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="6" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["TOTAL COBRADO FIN DE "+ DATEFORMAT($P{fechaFin},"yyyy-MM-dd")]]></textFieldExpression>
+				<textFieldExpression><![CDATA["TOTAL COBRADO AL "+ DATEFORMAT($P{fechaFin},"yyyy-MM-dd")]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement stretchType="ContainerHeight" mode="Opaque" x="244" y="15" width="50" height="30" forecolor="#000000" backcolor="rgba(42, 133, 245, 0.60784316)" uuid="85779e53-5fe4-4d6b-9e90-2f8f395e8374">
@@ -265,23 +265,6 @@ from Activaciones a
 					<font size="6" isBold="true"/>
 				</textElement>
 				<text><![CDATA[MONTO COBRADO (Bs.)]]></text>
-			</staticText>
-			<staticText>
-				<reportElement stretchType="ContainerHeight" mode="Opaque" x="454" y="15" width="50" height="30" forecolor="#000000" backcolor="rgba(42, 133, 245, 0.60784316)" uuid="ea027c73-8173-4187-8747-d3d879810674">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="6" isBold="true"/>
-				</textElement>
-				<text><![CDATA[TOTAL COBRADO  FIN DE SEMANA (%) ]]></text>
 			</staticText>
 			<staticText>
 				<reportElement stretchType="ContainerHeight" mode="Opaque" x="47" y="15" width="19" height="30" forecolor="#000000" backcolor="rgba(42, 133, 245, 0.60784316)" uuid="a61c7475-37a3-49b7-92da-b25110ba6355">
@@ -316,6 +299,24 @@ from Activaciones a
 				</textElement>
 				<text><![CDATA[Codigo]]></text>
 			</staticText>
+			<textField>
+				<reportElement stretchType="ContainerHeight" mode="Opaque" x="454" y="15" width="50" height="30" backcolor="rgba(42, 133, 245, 0.60784316)" uuid="78f88510-df81-4337-8baa-d8c0fbfff91c">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["TOTAL COBRADO AL "+ DATEFORMAT($P{fechaFin},"yyyy-MM-dd")]]></textFieldExpression>
+			</textField>
 		</band>
 	</columnHeader>
 	<detail>
@@ -374,7 +375,7 @@ from Activaciones a
 				</textElement>
 				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###">
+			<textField textAdjust="StretchHeight" pattern="#,###.##">
 				<reportElement stretchType="ElementGroupHeight" x="194" y="0" width="50" height="10" uuid="ba847451-de9e-47ef-a15f-ff0c55dc0d93">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="7233de8c-bc45-4f33-8677-8fb050602898"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
@@ -393,7 +394,7 @@ from Activaciones a
 				</textElement>
 				<textFieldExpression><![CDATA[$F{totalActivado}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###">
+			<textField textAdjust="StretchHeight" pattern="#,###.##">
 				<reportElement stretchType="ElementGroupHeight" x="244" y="0" width="50" height="10" uuid="f8d5013f-cd98-4406-bb46-6148ec2b57fd">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b7e6e837-3cff-4e3d-bcf4-dc9f0ad1d36d"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -430,7 +431,7 @@ from Activaciones a
 				</textElement>
 				<textFieldExpression><![CDATA[$F{porcentaje}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###">
+			<textField textAdjust="StretchHeight" pattern="#,###.##">
 				<reportElement stretchType="ElementGroupHeight" x="324" y="0" width="50" height="10" uuid="295ca602-57f4-452c-a0f4-dc69988ef3b1">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="89242edb-4293-4856-83ad-d6f7b8051086"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
@@ -467,7 +468,7 @@ from Activaciones a
 				</textElement>
 				<textFieldExpression><![CDATA[$F{porcentajeCobrar}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###">
+			<textField textAdjust="StretchHeight" pattern="#,###.##">
 				<reportElement stretchType="ElementGroupHeight" x="404" y="0" width="50" height="10" uuid="e3c31de0-8ca2-46b4-8bec-fa880b7b4971">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3fc570ae-2749-49e2-894d-70a070a1d069"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
