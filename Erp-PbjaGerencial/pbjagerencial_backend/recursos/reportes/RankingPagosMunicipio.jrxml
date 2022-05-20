@@ -79,7 +79,7 @@ AS
 	where dep.Codigo like LTRIM($P{departamento})
 	and pro.Codigo like LTRIM( $P{provincia})
 	and mun.Codigo like LTRIM($P{municipio})
-	and bp.[Fecha de Pago] = DATEADD(DAY,-1,cast($P{fechaFin} as Date))
+	and bp.[Fecha de Pago] = $P{fechaFin}
 	GROUP BY dep.codigo,dep.[Descripcion],pro.codigo,pro.[Descripcion],mun.codigo,mun.[Descripcion]
 )
 
@@ -225,7 +225,7 @@ from Activaciones a
 		</groupHeader>
 		<groupFooter>
 			<band height="10">
-				<textField pattern="#,###">
+				<textField pattern="#,###.##">
 					<reportElement x="399" y="0" width="50" height="10" uuid="e156baad-2bd5-4851-9cc7-5a6361d6b431">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -282,7 +282,7 @@ from Activaciones a
 					</textElement>
 					<textFieldExpression><![CDATA[$V{MontoCobradoDepto}/$V{MontoActivadoDepto}*100]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,###">
+				<textField pattern="#,###.##">
 					<reportElement x="189" y="0" width="50" height="10" uuid="9e3a43e7-62f5-4ddb-811d-07494f79e6de">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
@@ -317,7 +317,7 @@ from Activaciones a
 					</textElement>
 					<textFieldExpression><![CDATA[$V{TotalCobradoDepto}/$V{MontoPorCobrarDepto}*100]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,###">
+				<textField pattern="#,###.##">
 					<reportElement x="319" y="0" width="50" height="10" uuid="3258b1a4-332a-48a2-8767-43995a8f83d5">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
@@ -339,7 +339,7 @@ from Activaciones a
 					</textElement>
 					<textFieldExpression><![CDATA[$V{MontoPorCobrarDepto}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,###">
+				<textField pattern="#,###.##">
 					<reportElement x="239" y="0" width="50" height="10" uuid="39a995e7-963c-4739-983d-790381d207fc">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
@@ -401,22 +401,6 @@ from Activaciones a
 					<text><![CDATA[CODIGO]]></text>
 				</staticText>
 				<staticText>
-					<reportElement stretchType="ContainerHeight" mode="Opaque" x="449" y="15" width="50" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="6546c250-1269-45a3-bfeb-cb8e10be1025">
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					</reportElement>
-					<box>
-						<pen lineWidth="1.0"/>
-						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					</box>
-					<textElement textAlignment="Center" verticalAlignment="Middle">
-						<font size="6" isBold="true"/>
-					</textElement>
-					<text><![CDATA[TOTAL COBRADO  FIN DE SEMANA (%) ]]></text>
-				</staticText>
-				<staticText>
 					<reportElement stretchType="ContainerHeight" mode="Opaque" x="289" y="15" width="30" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="21b51f9b-e811-48df-adf4-dfe7096cbbf7">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -463,7 +447,7 @@ from Activaciones a
 					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font size="6" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["TOTAL COBRADO FIN DE "+ DATEFORMAT($P{fechaFin},"yyyy-MM-dd")]]></textFieldExpression>
+					<textFieldExpression><![CDATA["TOTAL COBRADO AL "+ DATEFORMAT($P{fechaFin},"yyyy-MM-dd")]]></textFieldExpression>
 				</textField>
 				<staticText>
 					<reportElement stretchType="ContainerHeight" mode="Opaque" x="319" y="15" width="50" height="30" forecolor="#000000" backcolor="#CCE0FC" uuid="6638242a-10b9-4483-a8db-41f3d7cdc4b2">
@@ -566,11 +550,28 @@ from Activaciones a
 					</textElement>
 					<textFieldExpression><![CDATA[CONCATENATE("▼   PROVINCIA : ",$F{codigoProv},"  -  ",$F{descripcionProv})]]></textFieldExpression>
 				</textField>
+				<textField>
+					<reportElement stretchType="ContainerHeight" mode="Opaque" x="449" y="15" width="50" height="30" backcolor="#CCE0FC" uuid="ec2b0006-ef9d-4d4c-8c18-00cc70a604ec">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0"/>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="6" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["TOTAL COBRADO AL "+ DATEFORMAT($P{fechaFin},"yyyy-MM-dd") + " (%)"]]></textFieldExpression>
+				</textField>
 			</band>
 		</groupHeader>
 		<groupFooter>
 			<band height="10">
-				<textField pattern="#,###">
+				<textField pattern="#,###.##">
 					<reportElement mode="Opaque" x="189" y="0" width="50" height="10" backcolor="#9FC6FC" uuid="74ab8e7d-2746-485c-9f04-d235f755de17">
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -589,7 +590,7 @@ from Activaciones a
 					</textElement>
 					<textFieldExpression><![CDATA[$V{MontoActivadoProv}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,###">
+				<textField pattern="#,###.##">
 					<reportElement mode="Opaque" x="399" y="0" width="50" height="10" backcolor="#9FC6FC" uuid="80915f7b-d498-4a85-a1cd-8649836ea2e2">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -660,7 +661,7 @@ from Activaciones a
 					</textElement>
 					<textFieldExpression><![CDATA["SUBTOTAL PROVINCIA ("+$F{descripcionProv}+")"]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,###">
+				<textField pattern="#,###.##">
 					<reportElement mode="Opaque" x="239" y="0" width="50" height="10" backcolor="#9FC6FC" uuid="b9f5e09d-a837-4278-8406-be47bcb19611">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
@@ -678,7 +679,7 @@ from Activaciones a
 					</textElement>
 					<textFieldExpression><![CDATA[$V{MontoCobradoProv}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,###">
+				<textField pattern="#,###.##">
 					<reportElement mode="Opaque" x="319" y="0" width="50" height="10" backcolor="#9FC6FC" uuid="79c6653b-0764-4d92-b5f2-86bd42444a16">
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -911,7 +912,7 @@ from Activaciones a
 				</textElement>
 				<textFieldExpression><![CDATA[$F{descripcionMun}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###">
+			<textField textAdjust="StretchHeight" pattern="#,###.##">
 				<reportElement stretchType="ElementGroupHeight" x="189" y="0" width="50" height="10" uuid="ba847451-de9e-47ef-a15f-ff0c55dc0d93">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="7233de8c-bc45-4f33-8677-8fb050602898"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
@@ -930,7 +931,7 @@ from Activaciones a
 				</textElement>
 				<textFieldExpression><![CDATA[$F{totalActivado}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###">
+			<textField textAdjust="StretchHeight" pattern="#,###.##">
 				<reportElement stretchType="ElementGroupHeight" x="239" y="0" width="50" height="10" uuid="f8d5013f-cd98-4406-bb46-6148ec2b57fd">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b7e6e837-3cff-4e3d-bcf4-dc9f0ad1d36d"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -967,7 +968,7 @@ from Activaciones a
 				</textElement>
 				<textFieldExpression><![CDATA[$F{porcentaje}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###">
+			<textField textAdjust="StretchHeight" pattern="#,###.##">
 				<reportElement stretchType="ElementGroupHeight" x="319" y="0" width="50" height="10" uuid="295ca602-57f4-452c-a0f4-dc69988ef3b1">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="89242edb-4293-4856-83ad-d6f7b8051086"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
@@ -1004,7 +1005,7 @@ from Activaciones a
 				</textElement>
 				<textFieldExpression><![CDATA[$F{porcentajeCobrar}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###">
+			<textField textAdjust="StretchHeight" pattern="#,###.##">
 				<reportElement stretchType="ElementGroupHeight" x="399" y="0" width="50" height="10" uuid="e3c31de0-8ca2-46b4-8bec-fa880b7b4971">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3fc570ae-2749-49e2-894d-70a070a1d069"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
@@ -1078,7 +1079,7 @@ from Activaciones a
 				</textElement>
 				<text><![CDATA[TOTAL:  ]]></text>
 			</staticText>
-			<textField pattern="#,###">
+			<textField pattern="#,###.##">
 				<reportElement mode="Opaque" x="189" y="0" width="50" height="10" backcolor="#519BFC" uuid="3afc63f1-fe72-473a-9948-e60877605af3">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -1097,7 +1098,7 @@ from Activaciones a
 				</textElement>
 				<textFieldExpression><![CDATA[$V{MontoActivado}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
+			<textField pattern="#,###.##">
 				<reportElement mode="Opaque" x="239" y="0" width="50" height="10" backcolor="#519BFC" uuid="d460a91d-1391-4446-8a3b-e0a6d2a79c8a">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
@@ -1133,7 +1134,7 @@ from Activaciones a
 				</textElement>
 				<textFieldExpression><![CDATA[$V{MontoCobrado}/$V{MontoActivado}*100]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
+			<textField pattern="#,###.##">
 				<reportElement mode="Opaque" x="319" y="0" width="50" height="10" backcolor="#519BFC" uuid="4eda681a-98b8-48cf-a1f7-452e50307c2b">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -1174,7 +1175,7 @@ from Activaciones a
 				</textElement>
 				<textFieldExpression><![CDATA[$V{MontoPorCobrar}/$V{MontoActivado}*100]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###">
+			<textField pattern="#,###.##">
 				<reportElement mode="Opaque" x="399" y="0" width="50" height="10" backcolor="#519BFC" uuid="e0428c28-54ba-42d7-9c56-93c2cf87e04b">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
