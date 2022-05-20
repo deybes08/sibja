@@ -13,6 +13,8 @@ import { ProvinciaService } from '../provincia/provincia.service';
 import { RedSaludService } from '../red-salud/red-salud.service';
 import { CentroSaludService } from './centro-salud.service';
 import swal from 'sweetalert2';
+import { AsignacionRedsaludCentrosaludService } from '../asignacion-redsalud-centrosalud/asignacion-redsalud-centrosalud.service';
+import { AsignacionRedsaludCentrosalud } from '../../../entities/AsignacionRedsaludCentrosalud';
 
 @Component({
   selector: 'app-centro-salud',
@@ -40,27 +42,42 @@ export class CentroSaludComponent implements OnInit {
   centroSalud: CentroSalud;
   redesSalud: RedSalud[];
   redSalud: RedSalud;
+  asignacionesRedsaludCentrosalud: AsignacionRedsaludCentrosalud[];
+  asignacionRedsaludCentrosalud: AsignacionRedsaludCentrosalud;
 
   modalOptions: NgbModalOptions;
+  modalOptionsAsignacion: NgbModalOptions;
 
   /*******Para paginador*******/
-  buscar: any;
-  paginas: number[];
-  botonActivoPaginador: number = 0;
-  parametrosBusqueda: object = {};
-  /****************************/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(private departamentoService: DepartamentoService,
     private provinciaService: ProvinciaService, 
     private municipioService: MunicipioService,
     private ngModal:NgbModal,
-    private paginadorService: PaginadorService,
     private centroSaludService: CentroSaludService,
-    private redSaludService: RedSaludService) {
+    private redSaludService: RedSaludService,
+    private asignacionRedsaludCentrosaludService: AsignacionRedsaludCentrosaludService) {
       this.modalOptions = {
         backdrop: 'static',
         backdropClass: 'customBackdrop',
         keyboard: false
+      };
+
+      this.modalOptionsAsignacion = {
+        backdrop: 'static',
+        backdropClass: 'customBackdrop',
+        keyboard: false,
+        size: 'lg'
       };
     }
 
@@ -69,6 +86,8 @@ export class CentroSaludComponent implements OnInit {
     this.verCmdProvincia = false;
     this.verCmdMunicipio = false;
     this.verTxtBuscar = false;
+    this.buscar = '';
+
     this.getAllDepartamentosActivos();
   }
 
@@ -79,9 +98,12 @@ export class CentroSaludComponent implements OnInit {
     });
   }
 
-  getAllCentrosSaludByDepartamentoAndActivos(departamento) {
-    this.provincias = [];
-    this.redSaludService.getAllRedesSaludActivosByDepartamento(departamento)
+  getRedesNoAsignados() {
+
+    this.redesSalud = [];
+    this.redSalud = null;
+    
+    this.redSaludService.getAllRedesSaludNoAsignados(this.departamento, this.centroSalud)
     .subscribe((response) => {
       this.redesSalud = response;
     });
@@ -120,56 +142,62 @@ export class CentroSaludComponent implements OnInit {
     });
   }
 
-  getBuscarCentroSalud(clave, valor, disparador, pagina, ejecutarBusqueda) {
+  getBuscarCentroSalud() { 
 
     this.verTxtBuscar = true;
 
-    /*******************************************/
-    if(disparador == "paginador"){
-      if (this.buscar == null || this.buscar === '' || this.buscar === undefined) {
-        valor = '*';
-      }else{
-        valor = this.buscar;
-      }
-    }else{
-      if (valor == null || valor === '' || valor === undefined) {
-        valor = '*';
-      }
-    }
+    this.centroSaludService.getByDescripcionAndMunicipio(
+    this.municipio.idMunicipio,
+    this.buscar == '' ? '*' : this.buscar, 
+    this.pagina)
+    .pipe(
+      tap((response) => {
+        (response.content as CentroSalud[]).forEach(
+          (centrosSalud) => {}
+        );
+      })
+    )
+    .subscribe((response) => {
+      this.centrosSalud = response.content as CentroSalud[];
+      this.total = response.totalElements;
 
-    if(disparador != "disparador"){
-      this.parametrosBusqueda[clave] = valor;
-    }
-    /*******************************************/
-    if(ejecutarBusqueda == true){
-      //console.log(Object.keys(this.parametrosBusqueda).length);
-      this.centroSaludService.getByDescripcionAndMunicipio(pagina, this.parametrosBusqueda)
-      .pipe(
-        tap(response => {
-          (response.content as CentroSalud[]).forEach(centroSalud => {});
-        })
-      ).subscribe(response => {
-        this.centrosSalud = response.content as CentroSalud[];
-        this.total = response.totalPages;
-        
-        this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-        this.paginas = new Array();
-        this.paginas = this.paginadorService.ordenarPaginador(pagina, this.total);
-      });
-    }
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
-  amCentroSalud(centroSalud, municipio, am){
+  amCentroSalud(centroSalud, am){
     this.ngModal.open(am, this.modalOptions);    
     if (centroSalud !== undefined) {      
       this.titulo = `Edicion Registro - ${this.municipio.descripcion}`;
-      this.centroSalud = centroSalud;
+      this.centroSalud = centroSalud;centroSalud
       this.nuevo = false;
     } else {
       this.titulo = `Nuevo Registro - ${this.municipio.descripcion}`;
       this.centroSalud = new CentroSalud();
       this.nuevo = true;
     }
+  }
+
+  asignacionRed(asig, centroSalud){
+
+    this.centroSalud = centroSalud;
+
+    this.ngModal.open(asig, this.modalOptionsAsignacion); 
+    this.titulo = `Asignación de red de salud al centro de salud: ${this.centroSalud.nombreCentroSalud}`;
+
+    this.getRedesNoAsignados();
+    this.getRedSaludAsignados();
+    this.getExisteRegistroAsignacion();
+  }
+
+  getRedSaludAsignados() {
+    this.asignacionRedsaludCentrosaludService.getAllRedesAsignadosCentroSalud(this.centroSalud)
+    .subscribe((response) => {
+      this.asignacionesRedsaludCentrosalud = response;
+    });
   }
 
   create(): void {
@@ -180,7 +208,7 @@ export class CentroSaludComponent implements OnInit {
       this.centroSaludService.createCentroSalud(this.centroSalud)
       .subscribe((response) => {
         this.close();
-        this.getBuscarCentroSalud("idMunicipio", this.municipio.idMunicipio, "busqueda", 0, true);
+        this.getBuscarCentroSalud();
         
         swal.fire({
           title: 'Nuevo Registro',
@@ -203,7 +231,7 @@ export class CentroSaludComponent implements OnInit {
     this.centroSaludService.updateCentroSalud(this.centroSalud)
     .subscribe((response) => {
       this.close();
-      this.getBuscarCentroSalud("idMunicipio", this.municipio.idMunicipio, "busqueda", 0, true);
+      this.getBuscarCentroSalud();
       swal.fire('Actualizacion', `<b>${response.centroSalud.nombreCentroSalud}</b> : ${response.mensaje}`, 'success');
     });
   }
@@ -244,7 +272,7 @@ export class CentroSaludComponent implements OnInit {
         centroSalud.estado = false;
         this.centroSaludService.updateCentroSalud(centroSalud)
         .subscribe((response) => {
-          this.getBuscarCentroSalud("idMunicipio", this.municipio.idMunicipio, "busqueda", 0, true);
+          this.getBuscarCentroSalud();
           swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
         });
       }
@@ -266,11 +294,52 @@ export class CentroSaludComponent implements OnInit {
         centroSalud.estado = true;
         this.centroSaludService.updateCentroSalud(centroSalud)
         .subscribe((response) => {
-          this.getBuscarCentroSalud("idMunicipio", this.municipio.idMunicipio, "busqueda", 0, true);
+          this.getBuscarCentroSalud();
           swal.fire('La alta fue exitosa!', `${response.mensaje}`, 'success');
         });
       }
     });
+  }
+
+  getExisteRegistroAsignacion() {
+    this.asignacionRedsaludCentrosaludService.getRegistroActivoByCentroSalud(this.centroSalud)
+    .subscribe((response) => {
+      this.asignacionRedsaludCentrosalud = response;
+    });
+  }
+
+  createAsignacion() {
+
+    if( this.asignacionRedsaludCentrosalud == null ){
+
+      this.asignacionRedsaludCentrosalud = new AsignacionRedsaludCentrosalud;
+      
+      this.asignacionRedsaludCentrosalud.estado = true;
+      this.asignacionRedsaludCentrosalud.centroSalud = this.centroSalud;
+      this.asignacionRedsaludCentrosalud.redSalud = this.redSalud;
+      
+      this.asignacionRedsaludCentrosaludService.createAsignacionRedsaludCentrosalud(this.asignacionRedsaludCentrosalud)
+      .subscribe((response) => {
+        swal.fire({
+          title: 'Nuevo Registro',
+          html:
+          `<b>${this.redSalud.nombreRedSalud}</b> fue agregado exitosamente: ${response.mensaje}`,
+          icon: 'success',
+          confirmButtonColor: '#3085d6',
+          confirmButtonText: 'Si'
+        })
+        .then((result) => {
+          if (result.value) {
+            this.estadoBoton = true;
+          }
+        });
+
+        this.getRedesNoAsignados();
+        this.getRedSaludAsignados();
+      });
+    } else {
+      swal.fire('ALERTA!', `El centro de salud: ${this.centroSalud.nombreCentroSalud} tiene una asignación de Red de Salud activa.`, 'warning');
+    }
   }
 
   validar(valor) {
@@ -287,7 +356,58 @@ export class CentroSaludComponent implements OnInit {
     }
   }
 
+  darBajaAsignacion(asignacion) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `¡Daras de baja la asignación de Red de Salud: ${asignacion.redSalud.nombreRedSalud}!`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, dar de Baja!'
+    })
+    .then((result) => {
+      if (result.value) {
+        asignacion.estado = false;
+        this.asignacionRedsaludCentrosaludService.updateAsignacionRedsaludCentrosalud(asignacion)
+        .subscribe((response) => {
+          this.getRedSaludAsignados();
+          swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+        });
+      }
+    });
+  }
+
+  darAltaAsignacion(asignacion) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `¡Daras de alta la asignación de Red de Salud: ${asignacion.redSalud.nombreRedSalud}!`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, dar de Alta!'
+    })
+    .then((result) => {
+      if ( result.value && this.asignacionRedsaludCentrosalud == null ) {
+        asignacion.estado = true;
+        this.asignacionRedsaludCentrosaludService.updateAsignacionRedsaludCentrosalud(asignacion)
+        .subscribe((response) => {
+          this.getRedSaludAsignados();
+          swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+        });
+      } else {
+        swal.fire('ALERTA!', `No es posible dar de alta por que ya existe una Red de Salud activa`, 'info');
+      }
+    });
+  }
+
   close(): void {
     this.ngModal.dismissAll();
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarCentroSalud();
+  };
 }

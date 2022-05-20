@@ -41,9 +41,14 @@ public class CentroSaludRestCtrl {
         return centroSaludService.findCentroSaludDisponiblesByMunicipio(municipio);
     }
 
+    @GetMapping("/centroSalud/departamento/{idDepartamento}")
+    public List<CentroSalud> findByDepartamento(@PathVariable Long idDepartamento){
+        return centroSaludService.findCentroSaludByDepartamento(idDepartamento);
+    }
+
     @GetMapping("/centroSalud/asignadosByRed/page/{page}/{descripcion}/{redSalud}")
     public Page<CentroSalud> findByDescripcionAndRedSaludAsignados(@PathVariable Integer page, @PathVariable String descripcion,
-         @PathVariable RedSalud redSalud){
+        @PathVariable RedSalud redSalud){
         if(descripcion.isEmpty()){
             descripcion="";
         }
@@ -52,7 +57,7 @@ public class CentroSaludRestCtrl {
 
     @GetMapping("/centroSalud/page/{page}/{descripcion}/{municipio}")
     public Page<CentroSalud> findByMunicipio(@PathVariable Integer page, @PathVariable String descripcion,
-         @PathVariable Municipio municipio){
+        @PathVariable Municipio municipio){
         if(descripcion.isEmpty()){
             descripcion="";
         }
