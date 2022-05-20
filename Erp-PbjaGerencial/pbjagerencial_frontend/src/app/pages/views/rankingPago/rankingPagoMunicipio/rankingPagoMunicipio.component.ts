@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
-import { NgbCalendar, NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { formatdatepicker, gestiones, meses, verificadorFiltroReporte } from '../../../../config/constantes';
+import { NgbCalendar, NgbDatepickerI18n, NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,verificadorFiltroReporte } from '../../../../config/constantes';
 import { Departamento } from '../../../../entities/departamento';
 import { Municipio } from '../../../../entities/municipio';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
 import { Provincia } from '../../../../entities/provincia';
 import { LoginService } from '../../login/login.service';
+import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18n.module';
 import { DepartamentoService } from '../../services/departamento/departamento.service';
 import { MunicipioService } from '../../services/municipio/municipio.service';
 import { ProvinciaService } from '../../services/provincia/provincia.service';
@@ -13,7 +14,8 @@ import { RankingPagoService } from '../rankingPago.service';
 
 @Component({
   selector: 'app-rankingPagoMunicipio',
-  templateUrl: './rankingPagoMunicipio.component.html'
+  templateUrl: './rankingPagoMunicipio.component.html',
+  providers: [I18n,{provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService}]
 })
 export class RankingPagoMunicipioComponent implements OnInit {
 
@@ -47,13 +49,13 @@ export class RankingPagoMunicipioComponent implements OnInit {
         keyboard: false
       };
 
-      this.fechainicio = { year: new Date().getFullYear(), month: 1, day: 1 };
-      this.fechafin = this.calendar.getToday(); 
+      this.fechainicio = { year: danio, month: 1, day: 1 };
+      this.fechafin = { year: danio, month: dmes, day: ddia-1 };
     }
 
   ngOnInit() { 
-    this.dparametrosReporte.fechaInicio =  (new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0]).toString();
-    this.dparametrosReporte.fechaFin = formatdatepicker(this.calendar.getToday())
+    this.dparametrosReporte.fechaInicio =  dfechainicio;
+    this.dparametrosReporte.fechaFin = dfechafin;
     this.getAllDepartamentos();
   }
 
@@ -83,7 +85,7 @@ export class RankingPagoMunicipioComponent implements OnInit {
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
-    this.deletehijo();
+    //this.deletehijo();
     this.getRankingPagoMunicipio();
   }
 
@@ -107,7 +109,7 @@ export class RankingPagoMunicipioComponent implements OnInit {
     this.dparametrosReporte.tipo = tipo;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
-    this.deletehijo();
+    //this.deletehijo();
     this.getRankingPagoMunicipioExcel();
   }
 

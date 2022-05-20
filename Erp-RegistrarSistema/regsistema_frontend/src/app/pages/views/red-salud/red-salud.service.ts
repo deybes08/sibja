@@ -4,6 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
+import { CentroSalud } from '../../../entities/centro-salud';
 import { Departamento } from '../../../entities/deparatmento';
 import { RedSalud } from '../../../entities/red-salud';
 
@@ -75,5 +76,9 @@ export class RedSaludService {
 
   getAllRedesSaludActivosByDepartamento(departamento: Departamento): Observable<RedSalud[]> {
     return this.http.get<RedSalud[]>(`${this.host}/activos/${departamento.idDepartamento}`);
+  }
+
+  getAllRedesSaludNoAsignados(departamento: Departamento, centroSalud: CentroSalud): Observable<RedSalud[]> {
+    return this.http.get<RedSalud[]>(`${this.host}/noAsignados/${departamento.idDepartamento}/${centroSalud.idCentroSalud}`);
   }
 }

@@ -7,13 +7,11 @@ import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.co
 // Home
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
-import { WaraComponent } from './pages/views/wara/wara.component';
 
 
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: 'wara/:token', component: WaraComponent, data: {title: 'Wara' } },  
   { path: 'usuario', component: UsuarioComponent, canActivate:[AuthGuard], data: { title: 'Usuario' } },
   { path: 'perfil', component: PerfilusuarioComponent, canActivate:[AuthGuard], data: { title: 'Perfil Usuario' } },
   { path: 'home', component: HomeComponent, canActivate:[AuthGuard], data: {title: 'Home' } },  

@@ -7,7 +7,7 @@
             <div class="input-group">
               <label class="col-form-label text-right p-r-5">Gestion : </label>
               <select class="form-control" [(ngModel)]="dparametrosReporte.gestion" name="gestion" (ngModelChange)="habilitarfecha(dparametrosReporte.gestion)">
-                <option value="undefined" selected>Elija Gestion</option>
+                <option value="undefined" selected>Todos</option>
                 <option *ngFor="let dato of dgestions" [value]="dato.id">{{dato.desc}}</option>
               </select>
             </div>
@@ -17,7 +17,7 @@
             <div class="input-group">
               <label class="col-form-label text-right p-r-5">Mes : </label>
               <select class="form-control" [(ngModel)]="dparametrosReporte.mes" name="mes" (ngModelChange)="habilitarfecha(dparametrosReporte.mes)">
-                <option value="undefined" selected>Elija Mes</option>
+                <option value="undefined" selected>Todos</option>
                 <option *ngFor="let dato of dmeses" [value]="dato.desc">{{dato.desc}}</option>
               </select>
             </div>
@@ -28,7 +28,7 @@
               <label class="col-form-label text-right p-r-5">Departamento : </label>
               <select class="form-control" [(ngModel)]="ddepartamento" name="departamento" 
               (ngModelChange)="getAllProvincias(ddepartamento); getAllRedSaluds(ddepartamento); dparametrosReporte.departamento = ddepartamento.codigo">
-                <option value="undefined" selected>Elija Departamento</option>
+                <option value="undefined" selected>Todos</option>
                 <option *ngFor="let dato of ddepartamentos" [ngValue]="dato">{{dato.descripcion}}</option>
               </select>
             </div>
@@ -39,7 +39,7 @@
               <label class="col-form-label text-right p-r-5">Provincia : </label>
               <select class="form-control" [(ngModel)]="dprovincia" name="provincia" 
               (ngModelChange)="getAllMunicipios(dprovincia); dparametrosReporte.provincia = dprovincia.codigo">
-                <option value="undefined" selected>Elija Provincia</option>
+                <option value="undefined" selected>Todos</option>
                 <option *ngFor="let dato of dprovincias" [ngValue]="dato">{{dato.descripcion}}</option>
               </select>
             </div>
@@ -50,7 +50,7 @@
               <label class="col-form-label text-right p-r-5">Municipio : </label>
               <select class="form-control" [(ngModel)]="dmunicipio" name="municipio"
               (ngModelChange)="dparametrosReporte.municipio = dmunicipio.codigo">
-                <option value="undefined" selected>Elija Municipio</option>
+                <option value="undefined" selected>Todos</option>
                 <option *ngFor="let dato of dmunicipios" [ngValue]="dato">{{dato.descripcion}}</option>
               </select>
             </div>
@@ -65,7 +65,7 @@
             <label class="col-form-label text-right p-r-5">Red de Salud : </label>
             <select class="form-control" [(ngModel)]="dredSalud" name="redSalud" 
             (ngModelChange)="getAllCentroSaluds(dmunicipio,dredSalud); dparametrosReporte.redSalud = dredSalud.codigo">
-              <option value="undefined" selected>Elija Red Salud</option>
+              <option value="undefined" selected>Todos</option>
               <option *ngFor="let dato of dredSaluds" [ngValue]="dato">{{dato.nombre}}</option>
             </select>
           </div>
@@ -76,7 +76,7 @@
             <label class="col-form-label text-right p-r-5">Centro de Salud : </label>
             <select class="form-control" [(ngModel)]="dcentroSalud" name="centroSalud" 
             (ngModelChange)="dparametrosReporte.centroSalud = dcentroSalud.codigo">
-              <option value="undefined" selected>Elija Centro Salud</option>
+              <option value="undefined" selected>Todos</option>
               <option *ngFor="let dato of dcentroSaluds" [ngValue]="dato">{{dato.nombre}}</option>
             </select>
           </div>

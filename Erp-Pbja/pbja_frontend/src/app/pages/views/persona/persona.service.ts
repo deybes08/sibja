@@ -4,7 +4,6 @@ import { Observable, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
-import { httpOptionsPDF } from '../../../config/constantes';
 import { Persona } from '../../../entities/persona';
 import { Usuario } from '../../../entities/usuario';
 import { LoginService } from '../login/login.service';
@@ -108,15 +107,5 @@ export class PersonaService {
         return throwError(e);
       })
     );
-  }
-
-  reporteRelojesBiometricos(tipo:string):Observable<any>{
-    console.log(tipo);
-    return this.http.get<any>(`${this.host}/Asistencia/${tipo}`,httpOptionsPDF ).pipe(
-      catchError (e=> {
-        console.log(e.error.message);
-        swal.fire('Error al Obtener el reporte', e.error.mensaje, 'error');
-        return throwError(e);
-      } ))
   }
 }

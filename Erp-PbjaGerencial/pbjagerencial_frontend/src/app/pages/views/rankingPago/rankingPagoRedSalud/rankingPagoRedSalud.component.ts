@@ -1,17 +1,19 @@
 import { Component, OnInit } from '@angular/core';
-import { NgbCalendar, NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { formatdatepicker, gestiones, meses, verificadorFiltroReporte } from '../../../../config/constantes';
+import { NgbCalendar, NgbDatepickerI18n, NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,verificadorFiltroReporte } from '../../../../config/constantes';
 import { Departamento } from '../../../../entities/departamento';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
 import { RedSalud } from '../../../../entities/redSalud';
 import { LoginService } from '../../login/login.service';
+import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18n.module';
 import { DepartamentoService } from '../../services/departamento/departamento.service';
 import { RedSaludService } from '../../services/redSalud/redSalud.service';
 import { RankingPagoService } from '../rankingPago.service';
 
 @Component({
   selector: 'app-rankingPagoRedSalud',
-  templateUrl: './rankingPagoRedSalud.component.html'
+  templateUrl: './rankingPagoRedSalud.component.html',
+  providers: [I18n,{provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService}]
 })
 export class RankingPagoRedSaludComponent implements OnInit {
 
@@ -42,13 +44,13 @@ export class RankingPagoRedSaludComponent implements OnInit {
         keyboard: false
       };
       
-      this.fechainicio = { year: new Date().getFullYear(), month: 1, day: 1 };
-      this.fechafin = this.calendar.getToday(); 
+      this.fechainicio = { year: danio, month: 1, day: 1 };
+      this.fechafin = { year: danio, month: dmes, day: ddia-1 };
     }
 
   ngOnInit() {   
-    this.dparametrosReporte.fechaInicio =  (new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0]).toString();
-    this.dparametrosReporte.fechaFin = formatdatepicker(this.calendar.getToday())
+    this.dparametrosReporte.fechaInicio =  dfechainicio;
+    this.dparametrosReporte.fechaFin = dfechafin;
     this.getAllDepartamentos();
   }
 
@@ -71,7 +73,7 @@ export class RankingPagoRedSaludComponent implements OnInit {
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
-    this.deletehijo();
+    //this.deletehijo();
     this.getRankingPagoRedSalud();
   }
 
@@ -95,7 +97,7 @@ export class RankingPagoRedSaludComponent implements OnInit {
     this.dparametrosReporte.tipo = tipo;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
-    this.deletehijo();
+    //this.deletehijo();
     this.getRankingPagoRedSaludExcel();
   }
 
