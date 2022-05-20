@@ -373,6 +373,7 @@ export class CentroSaludComponent implements OnInit {
         .subscribe((response) => {
           this.getRedSaludAsignados();
           swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+          this.getExisteRegistroAsignacion();
         });
       }
     });
@@ -394,10 +395,10 @@ export class CentroSaludComponent implements OnInit {
         this.asignacionRedsaludCentrosaludService.updateAsignacionRedsaludCentrosalud(asignacion)
         .subscribe((response) => {
           this.getRedSaludAsignados();
-          swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+          swal.fire('La alta fue exitosa!', `${response.mensaje}`, 'success');
         });
       } else {
-        swal.fire('ALERTA!', `No es posible dar de alta por que ya existe una Red de Salud activa`, 'info');
+        swal.fire('ALERTA!', `No es posible dar de alta por que ya existe una Red de Salud activa`, 'warning');
       }
     });
   }
