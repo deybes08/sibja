@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { Producto } from '../../../entities/producto';
 import { ProductoService } from './producto.service';
@@ -20,7 +22,20 @@ export class ProductoComponent implements OnInit {
   modalOptions: NgbModalOptions;
   estadoBoton: boolean = true;
 
-  constructor(private productoService: ProductoService, private ngModal: NgbModal) {
+  /*******Para paginador*******/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
+
+  constructor(private productoService: ProductoService, private ngModal: NgbModal
+    , private activateRoute: ActivatedRoute) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
@@ -30,17 +45,25 @@ export class ProductoComponent implements OnInit {
 
   ngOnInit() {
     this.tituloPanel = 'pagina producto';
+    this.buscar = '';
     this.getAllProducto();
   }
-
   getAllProducto() {
-    this.productoService.getAllProducto()
-    .subscribe((response) => {
-      this.productos = response;
-      console.log('causas:', this.productos);
-    });
-  }
+    this.productoService.getAllProductos(this.pagina,this.buscar == '' ? '*' : this.buscar)
+      .pipe(
+        tap(response => {
+          (response.content as Producto[]).forEach(producto => {});
+        })
+      ).subscribe(response => {
+        this.productos = response.content as Producto[];
+        this.total = response.totalElements;
 
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber+1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
+      });
+  }
   amProducto (producto, am) {
     this.ngModal.open(am, this.modalOptions);
     if (producto !== undefined) {
@@ -57,7 +80,8 @@ export class ProductoComponent implements OnInit {
 
   create(): void {
     if ( this.estadoBoton ) {
-      this.estadoBoton = false;
+      this.estadoBoton = true;
+      this.producto.estado = true;
       this.productoService.createProducto(this.producto)
       .subscribe((response) => {
         this.getAllProducto();
@@ -84,10 +108,10 @@ export class ProductoComponent implements OnInit {
     .subscribe((response) => {
       this.close();
       this.getAllProducto();
-      swal.fire('Actualizacion', `<b>Causa</b> : ${response.mensaje}`, 'success');
+      swal.fire('Actualizacion', `<b>Producto</b> : ${response.mensaje}`, 'success');
     });
   }
-  delete(producto) {
+  deshabilitar(producto) {
     swal.fire({
       title: 'Estás seguro?',
       text: '¡No podrás revertir esto!',
@@ -99,7 +123,8 @@ export class ProductoComponent implements OnInit {
     })
     .then((result) => {
       if (result.value) {
-        this.productoService.deleteProducto(producto)
+        producto.estado = false;
+        this.productoService.updateProducto(producto)
         .subscribe((response) => {
           this.getAllProducto();
           swal.fire('Eliminado!', `${response.mensaje}`, 'success');
@@ -107,10 +132,35 @@ export class ProductoComponent implements OnInit {
       }
     });
   }
+  habilitar(producto) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: '¡Dar de alta!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, dar de Alta!'
+    })
+    .then((result) => {
+      if (result.value) {
+        producto.estado = true;
+        this.productoService.updateProducto(producto)
+        .subscribe((response) => {
+          swal.fire('Habilitado!', `${response.mensaje}`, 'success')
+          this.getAllProducto();
+        })
+      }
+    });
+  }
 
+
+  cambioPagina(event) {
+    this.pagina = event-1;
+    this.getAllProducto();
+  }
   close() {
     this.getAllProducto();
     this.ngModal.dismissAll();
   }
-
 }

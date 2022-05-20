@@ -1,16 +1,24 @@
 <panel title="{{tituloPanel}}" >
   <div class="panel-body">
       <div class="row p-b-5">
-          <div class="col-md-2 text-left">
-              Total {{total}}
+        <div class="col-md-4 text-left">Total {{total}}</div>
+        <div class="col-md-4">
+          <div class="input-group">
+            <input type="text" class="form-control" name="buscar"
+            (keyup.enter)="getAllProducto()" [(ngModel)]="buscar"
+            (ngModelChange)="buscar = $event.toUpperCase()">
+            <span class="input-group-append">
+                <button class="btn btn-info" type="button" title="BUSCAR"
+                (click)="getAllProducto()"><i class="fa fa-search"></i></button>
+            </span>
           </div>
-          <div class="col-md-8"></div>
-          <div class="col-md-2 text-right">
+        </div>
+          <div class="col-md-4 text-right">
             <button
             [disabled]="estadoBoton == false"
             href="javascript:void(0)"
             class="btn btn-md btn-primary mt-4"
-            (click)="amCausa(undefined,am)">
+            (click)="amProducto(undefined,am)">
               <i class="fa fa-plus"></i>
             </button>
           </div>
@@ -36,30 +44,116 @@
                         <td>{{i + 1}}</td>
                         <td>{{producto.descripcionProducto}}</td>
                         <td>{{producto.unidad}}</td>
-                        <td>{{producto.estado}}</td>
+                        <td>
+                          <label class="label label-success" *ngIf="producto.estado">ACTIVO</label>
+                          <label class="label label-danger" *ngIf="!producto.estado">INACTIVO</label>
+                        </td>
                         <td>
                             <a
-                            href="javascript:void(0)"
-                            class="btn btn-sm btn-warning"
+                            href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="producto.estado==false"
                             title="EDITAR PRODUCTOS"
-                            (click)="amProducto(producto,am)">
-                              <i class="fa fa-edit"></i>
-                            </a>
-
+                            (click)="amProducto(producto,am)"><i class="fa fa-edit"></i></a>
                             <a
-                            href="javascript:void(0)"
-                            class="btn btn-sm btn-danger"
+                            href="javascript:void(0)" class="btn btn-sm btn-danger"  [hidden]="producto.estado==false"
                             title="ANULAR REGISTRO"
-                            (click)="delete(producto)">
-                              <i class="fa fa-trash"></i>
-                            </a>
+                            (click)="delete(producto)"><i class="fa fa-trash"></i></a>
+                            <a
+                            href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="producto.estado==true"
+                            title="HABILITAR REGISTRO"
+                            (click)="habilitar(producto)"><i class="fa fa-check"></i></a>
                         </td>
                     </tr>
                 </tbody>
             </table>
+
+            <ngb-pagination
+            class="d-flex justify-content-center table-responsive"
+            *ngIf="productos?.length>0"
+            (pageChange)="cambioPagina($event)"
+            [collectionSize]="totalElements"
+            [(page)]="currenPage"
+            [pageSize]="itemsPage"
+            [maxSize]="10"
+            [rotate]="true"
+            [boundaryLinks]="true"
+            >
+                <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                <ng-template ngbPaginationNext>Siguiente</ng-template>
+            </ngb-pagination>
         </div>
 
     </div>
   </div>
-
 </panel>
+
+
+<ng-template #am let-c="close" let-d="dismiss" >
+  <div class="modal-header">
+    <h4 class="modal-title">{{ titulo }}</h4>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <p class="text text-danger">(*) Campos Obligatorios</p>
+    </div>
+    <form #myForm="ngForm">
+      <div class="form-row">
+        <div class="form-group col-md-12">
+          <b class="text-danger">*</b><label for="nombre">Nombre</label>
+          <input
+          type="text"
+          [(ngModel)]="producto.descripcionProducto"
+          name="nombre" class="form-control"
+          placeholder="Producto"
+          #nombre="ngModel"
+          [ngClass]="{'is-invalid': nombre?.errors && (nombre?.touched || nombre?.dirty),
+          'is-valid':nombre?.valid}"
+          (ngModelChange)="producto.descripcionProducto = $event.toUpperCase()"  required>
+          <div class="invalid-feedback">
+            <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
+          </div>
+        </div>
+        <div class="form-group col-md-12">
+          <b class="text-danger">*</b><label for="unidad">Unidad</label>
+          <input
+          type="text"
+          [(ngModel)]="producto.unidad"
+          name="unidad" class="form-control"
+          placeholder="Producto"
+          #nombre="ngModel"
+          [ngClass]="{'is-invalid': unidad?.errors && (unidad?.touched || unidad?.dirty),
+          'is-valid':unidad?.valid}"
+          (ngModelChange)="producto.unidad = $event.toUpperCase()"  required>
+          <div class="invalid-feedback">
+            <strong *ngIf="unidad?.errors?.required">Campo requerido</strong>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button
+    class="btn btn-success"
+    (click)="create()"
+    [hidden]="!nuevo"
+    [disabled]="myForm.invalid">
+      <i class="fas fa-save"></i>
+      Guardar
+    </button>
+
+    <button
+    class="btn btn-warning"
+    (click)="update()"
+    [hidden]="nuevo"
+    [disabled]="myForm.invalid">
+      <i class="fas fa-save"></i>
+      Guardar Cambios
+    </button>
+
+    <button
+    class="btn btn-danger"
+    (click)="close()">
+      <i class="fas fa-times"></i>
+      Cerrar
+    </button>
+  </div>
+</ng-template>

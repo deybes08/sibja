@@ -2,6 +2,9 @@ package bo.gob.bja.pbja.services;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import bo.gob.bja.pbja.entities.Producto;
 
 public interface IProductoService {
@@ -13,4 +16,6 @@ public interface IProductoService {
     public Producto save(Producto producto);
 
     public void delete(Long id);
+
+    public Page<Producto> findProductos(String descripcion,Pageable pageable); 
 }

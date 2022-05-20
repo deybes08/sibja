@@ -1,11 +1,19 @@
 <panel title="{{tituloPanel}}" >
   <div class="panel-body">
       <div class="row p-b-5">
-          <div class="col-md-2 text-left">
-              Total {{total}}
+          <div class="col-md-4 text-left">Total {{total}}</div>
+          <div class="col-md-4">
+            <div class="input-group">
+              <input type="text" class="form-control" name="buscar"
+              (keyup.enter)="getAllCausa()" [(ngModel)]="buscar"
+              (ngModelChange)="buscar = $event.toUpperCase()">
+              <span class="input-group-append">
+                  <button class="btn btn-info" type="button" title="BUSCAR"
+                  (click)="getAllCausa()"><i class="fa fa-search"></i></button>
+              </span>
+            </div>
           </div>
-          <div class="col-md-8"></div>
-          <div class="col-md-2 text-right">
+          <div class="col-md-4 text-right">
             <button
             [disabled]="estadoBoton == false"
             href="javascript:void(0)"
@@ -34,27 +42,42 @@
                     <tr *ngFor="let causa of causas; let i = index " >
                         <td>{{i + 1}}</td>
                         <td>{{causa.descripcionCausa}}</td>
-                        <td>{{causa.estado}}</td>
+                        <td>
+                          <label class="label label-success" *ngIf="causa.estado">ACTIVO</label>
+                          <label class="label label-danger" *ngIf="!causa.estado">INACTIVO</label>
+                        </td>
                         <td>
                             <a
-                            href="javascript:void(0)"
-                            class="btn btn-sm btn-warning"
+                            href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" [hidden]="causa.estado==false"
                             title="EDITAR CURSO"
-                            (click)="amCausa(causa,am)">
-                              <i class="fa fa-edit"></i>
-                            </a>
-
+                            (click)="amCausa(causa,am)"><i class="fa fa-edit"></i></a>
                             <a
-                            href="javascript:void(0)"
-                            class="btn btn-sm btn-danger"
-                            title="ANULAR REGISTRO"
-                            (click)="delete(causa)">
-                              <i class="fa fa-trash"></i>
-                            </a>
+                            href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="causa.estado==false"
+                            title="DESHABILITAR REGISTRO"
+                            (click)="deshabilitar(causa)"><i class="fa fa-trash"></i></a>
+                            <a
+                            href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="causa.estado==true"
+                            title="HABILITAR REGISTRO"
+                            (click)="habilitar(causa)"><i class="fa fa-check"></i></a>
                         </td>
                     </tr>
                 </tbody>
             </table>
+
+            <ngb-pagination
+            class="d-flex justify-content-center table-responsive"
+            *ngIf="causas?.length>0"
+            (pageChange)="cambioPagina($event)"
+            [collectionSize]="totalElements"
+            [(page)]="currenPage"
+            [pageSize]="itemsPage"
+            [maxSize]="10"
+            [rotate]="true"
+            [boundaryLinks]="true"
+            >
+                <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                <ng-template ngbPaginationNext>Siguiente</ng-template>
+            </ngb-pagination>
         </div>
 
     </div>
@@ -86,21 +109,6 @@
           (ngModelChange)="causa.descripcionCausa = $event.toUpperCase()"  required>
           <div class="invalid-feedback">
             <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
-          </div>
-        </div>
-        <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label for="estado">Estado</label>
-          <input
-          type="text"
-          [(ngModel)]="causa.estado"
-          name="estado" class="form-control"
-          placeholder="Causa"
-          #nombre="ngModel"
-          [ngClass]="{'is-invalid': estado?.errors && (estado?.touched || estado?.dirty),
-          'is-valid':estado?.valid}"
-          (ngModelChange)="causa.estado = $event.toLowerCase()"  required>
-          <div class="invalid-feedback">
-            <strong *ngIf="estado?.errors?.required">Campo requerido</strong>
           </div>
         </div>
       </div>

@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { Causa } from '../../../entities/causa.';
@@ -17,6 +17,23 @@ export class CausaService {
 
   getAllCausa(): Observable<Causa[]> {
     return this.http.get<Causa[]>(this.host);
+  }
+
+  getAllCausas(page: number, buscar: string): Observable<any> {
+    return this.http.get(this.host + '/page/' + page  + '/' + buscar).pipe(
+      tap((response: any) => {
+        (response.content as Causa[]).forEach(causa => {});
+      }),
+      map((response: any) => {
+        (response.content as Causa[]).map(causa => {
+          return causa;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as Causa[]).forEach(causa => {});
+      })
+    );
   }
 
   createCausa(causa: Causa): Observable<any> {

@@ -85,10 +85,8 @@ public class PaqueteRestCtrl {
         try {
             paqueteActual.setEstado(paquete.getEstado());
             paqueteActual.setDescripcionPaquete(paquete.getDescripcionPaquete());
-            //paqueteActual.setTipoPaquete(paquete.getTipoPaquete());
-            //paqueteActual.setConvenioSedem(paquete.getConvenioSedem());
-            paqueteActual.setIdPaquete(paquete.getIdPaquete());
-
+            paqueteActual.setTipoPaquete(paquete.getTipoPaquete());
+            paqueteActual.setConvenioSedem(paquete.getConvenioSedem());
             paqueteUpdate = paqueteService.save(paqueteActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");

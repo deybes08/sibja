@@ -11,8 +11,8 @@ import { WaraComponent } from './pages/views/wara/wara.component';
 //
 import { CausaComponent } from './pages/views/causa/causa.component';
 import { ProductoComponent } from './pages/views/producto/producto.component';
-
-
+import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.component';
+import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-sedem.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -23,6 +23,8 @@ const routes: Routes = [
   { path: 'tipoFamilia', component: TipoFamiliaComponent, canActivate:[AuthGuard], data: { title: 'Tipo Familia' } },
   { path: 'causa', component: CausaComponent, canActivate: [AuthGuard], data: { title: 'Causa' } },
   { path: 'producto', component: ProductoComponent, canActivate: [AuthGuard], data: { title: 'Producto' } },
+  { path: 'tipoPaquete', component: TipoPaqueteComponent, canActivate: [AuthGuard], data: { title: 'Tipo Paquete' } },
+  { path: 'convenioSedem', component: ConvenioSedemComponent, canActivate: [AuthGuard], data: { title: 'Convenio Sedem' } }
 ];
 
 @NgModule({
