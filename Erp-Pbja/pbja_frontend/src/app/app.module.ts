@@ -43,7 +43,6 @@ import 'd3';
 import 'nvd3';
 
 // Pages
-import { WaraComponent } from './pages/views/wara/wara.component';
 import { HomeComponent } from './pages/views/home/home.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
@@ -63,8 +62,6 @@ import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.co
     PanelComponent,
     FloatSubMenuComponent,
     SafePipe,
-
-    WaraComponent, ////envio de datos wara
     HomeComponent,   
     UsuarioComponent,
     PerfilusuarioComponent,
