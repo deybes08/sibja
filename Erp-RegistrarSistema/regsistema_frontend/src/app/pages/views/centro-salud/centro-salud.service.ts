@@ -15,18 +15,8 @@ export class CentroSaludService {
 
   constructor(private http: HttpClient) { }
 
-  getByDescripcionAndMunicipio(page: number, parametrosBusqueda: object): Observable<any> {
-
-    /***************extraer variables del objeto******************/
-    let descripcion = parametrosBusqueda["descripcion"];
-    let idMunicipio = parametrosBusqueda["idMunicipio"];
-    /*************************************************************/
-
-    if( descripcion == undefined ){
-      descripcion = '*';
-    }
-    
-    return this.http.get(`${this.host}/page/${page}/${descripcion}/${idMunicipio}`).pipe(
+  getByDescripcionAndMunicipio(idMunicipio: number, buscar: string, page: number): Observable<any> {
+    return this.http.get(`${this.host}/page/${page}/${buscar}/${idMunicipio}`).pipe(
       tap((response: any) => {
         (response.content as CentroSalud[]).forEach(centroSalud => {});
       }),
