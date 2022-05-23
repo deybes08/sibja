@@ -8,7 +8,10 @@ import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.co
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 <<<<<<< HEAD
+<<<<<<< HEAD
 import { WaraComponent } from './pages/views/wara/wara.component';
+=======
+>>>>>>> 0c39b99023c75cebee1f65edd8614bd136707d43
 //
 import { CausaComponent } from './pages/views/causa/causa.component';
 import { ProductoComponent } from './pages/views/producto/producto.component';
@@ -17,6 +20,7 @@ import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-se
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
+<<<<<<< HEAD
   { path: 'wara/:token', component: WaraComponent, data: {title: 'Wara' } },
 =======
 
@@ -25,6 +29,8 @@ const routes: Routes = [
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
 >>>>>>> e0af6607b66b6b1e80659c69ebff28e21bcde48f
+=======
+>>>>>>> 0c39b99023c75cebee1f65edd8614bd136707d43
   { path: 'usuario', component: UsuarioComponent, canActivate:[AuthGuard], data: { title: 'Usuario' } },
   { path: 'perfil', component: PerfilusuarioComponent, canActivate:[AuthGuard], data: { title: 'Perfil Usuario' } },
   { path: 'home', component: HomeComponent, canActivate:[AuthGuard], data: {title: 'Home' } },

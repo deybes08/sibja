@@ -67,12 +67,16 @@ import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-se
     FloatSubMenuComponent,
     SafePipe,
 <<<<<<< HEAD
+<<<<<<< HEAD
 
     WaraComponent, ////envio de datos wara
     HomeComponent,
 =======
     HomeComponent,   
 >>>>>>> e0af6607b66b6b1e80659c69ebff28e21bcde48f
+=======
+    HomeComponent,
+>>>>>>> 0c39b99023c75cebee1f65edd8614bd136707d43
     UsuarioComponent,
     PerfilusuarioComponent,
     TipoFamiliaComponent,

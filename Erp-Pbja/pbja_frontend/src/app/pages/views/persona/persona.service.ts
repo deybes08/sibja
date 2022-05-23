@@ -5,9 +5,12 @@ import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 <<<<<<< HEAD
+<<<<<<< HEAD
 //import { httpOptionsPDF } from '../../../config/constantes';
 =======
 >>>>>>> e0af6607b66b6b1e80659c69ebff28e21bcde48f
+=======
+>>>>>>> 0c39b99023c75cebee1f65edd8614bd136707d43
 import { Persona } from '../../../entities/persona';
 import { Usuario } from '../../../entities/usuario';
 import { LoginService } from '../login/login.service';
@@ -113,6 +116,7 @@ export class PersonaService {
     );
   }
 <<<<<<< HEAD
+<<<<<<< HEAD
 
   // reporteRelojesBiometricos(tipo:string):Observable<any>{
   //   console.log(tipo);
@@ -125,4 +129,6 @@ export class PersonaService {
   // }
 =======
 >>>>>>> e0af6607b66b6b1e80659c69ebff28e21bcde48f
+=======
+>>>>>>> 0c39b99023c75cebee1f65edd8614bd136707d43
 }
