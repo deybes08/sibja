@@ -4,7 +4,10 @@ import { Observable, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
+<<<<<<< HEAD
 //import { httpOptionsPDF } from '../../../config/constantes';
+=======
+>>>>>>> e0af6607b66b6b1e80659c69ebff28e21bcde48f
 import { Persona } from '../../../entities/persona';
 import { Usuario } from '../../../entities/usuario';
 import { LoginService } from '../login/login.service';
@@ -109,6 +112,7 @@ export class PersonaService {
       })
     );
   }
+<<<<<<< HEAD
 
   // reporteRelojesBiometricos(tipo:string):Observable<any>{
   //   console.log(tipo);
@@ -119,4 +123,6 @@ export class PersonaService {
   //       return throwError(e);
   //     } ))
   // }
+=======
+>>>>>>> e0af6607b66b6b1e80659c69ebff28e21bcde48f
 }

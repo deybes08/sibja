@@ -43,7 +43,6 @@ import 'd3';
 import 'nvd3';
 
 // Pages
-import { WaraComponent } from './pages/views/wara/wara.component';
 import { HomeComponent } from './pages/views/home/home.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
@@ -67,9 +66,13 @@ import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-se
     PanelComponent,
     FloatSubMenuComponent,
     SafePipe,
+<<<<<<< HEAD
 
     WaraComponent, ////envio de datos wara
     HomeComponent,
+=======
+    HomeComponent,   
+>>>>>>> e0af6607b66b6b1e80659c69ebff28e21bcde48f
     UsuarioComponent,
     PerfilusuarioComponent,
     TipoFamiliaComponent,

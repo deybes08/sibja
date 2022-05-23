@@ -55,7 +55,6 @@ import { CentroSaludComponent } from './pages/views/centro-salud/centro-salud.co
 import { RedSaludComponent } from './pages/views/red-salud/red-salud.component';
 import { PaginadorComponent } from './components/paginador/paginador.component';
 import { SafePipe } from './safe.pipe';
-import { AsignacionRedsaludCentrosaludComponent } from './pages/views/asignacion-redsalud-centrosalud/asignacion-redsalud-centrosalud.component';
 
 
 @NgModule({
@@ -87,7 +86,6 @@ import { AsignacionRedsaludCentrosaludComponent } from './pages/views/asignacion
     MunicipioComponent,
     CentroSaludComponent,
     RedSaludComponent,
-    AsignacionRedsaludCentrosaludComponent,
     
   ],
   imports: [

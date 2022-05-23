@@ -40,9 +40,14 @@ public class RedSaludRestCtrl {
         return redSaludService.findByDepartamentoAndEstadoTrue(departamento);
     }
 
+    @GetMapping("/redSalud/noAsignados/{idDepartamento}/{idCentroSalud}")
+    public List<RedSalud> findNoAsignados(@PathVariable Long idDepartamento, @PathVariable Long idCentroSalud){
+        return redSaludService.findNoAsignados(idDepartamento, idCentroSalud);
+    }
+
     @GetMapping("/redSalud/page/{page}/{descripcion}/{departamento}")
     public Page<RedSalud> findByDescripcionAndDepartamento(@PathVariable Integer page, @PathVariable String descripcion,
-         @PathVariable Departamento departamento){
+        @PathVariable Departamento departamento){
         if(descripcion.isEmpty()){
             descripcion="";
         }

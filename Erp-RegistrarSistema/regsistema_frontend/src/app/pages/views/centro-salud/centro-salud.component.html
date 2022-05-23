@@ -100,7 +100,7 @@
               class="btn btn-primary"
               type="button"
               title="NUEVO REGISTRO"
-              (click)="amCentroSalud(undefined, municipio, am)"
+              (click)="amCentroSalud(undefined, am)"
               [disabled]="!verTxtBuscar"
             >
               <i class="fa fa-plus"></i>
@@ -150,16 +150,16 @@
                 <td>
                     <a
                     href="javascript:void(0)"
-                    class="btn btn-sm btn-warning mr-1"
+                    class="btn btn-sm btn-warning"
                     title="EDITAR"
-                    (click)="amCentroSalud(centroSalud, municipio, am)"
+                    (click)="amCentroSalud(centroSalud, am)"
                     *ngIf="centroSalud.estado"
                     ><i class="fa fa-edit"></i
                     ></a>
 
                     <a
                     href="javascript:void(0)"
-                    class="btn btn-sm btn-danger"
+                    class="btn btn-sm btn-danger ml-1"
                     title="DAR BAJA CENTRO DE SALUD"
                     (click)="darBaja(centroSalud)"
                     *ngIf="centroSalud.estado"
@@ -168,11 +168,20 @@
 
                     <a
                     href="javascript:void(0)"
-                    class="btn btn-sm btn-success"
+                    class="btn btn-sm btn-success ml-1"
                     title="DAR DE ALTA CENTRO DE SALUD"
                     (click)="darAlta(centroSalud)"
                     *ngIf="!centroSalud.estado"
                     ><i class="fa fa-thumbs-up"></i
+                    ></a>
+
+                    <a
+                    href="javascript:void(0)"
+                    class="btn btn-sm btn-dark ml-1"
+                    title="AGREGAR A UNA RED DE SALUD"
+                    (click)="asignacionRed(asig, centroSalud)"
+                    *ngIf="centroSalud.estado"
+                    ><i class="fa fa-city"></i
                     ></a>
                 </td>
                 </tr>
@@ -180,23 +189,25 @@
             </table>
         </div>
 
-        <div class="paginador" *ngFor="let pagina of paginas">
-            <div
-            [ngClass]="
-                pagina == botonActivoPaginador ? 'paginaActiva' : 'paginas'
-            "
-            (click)="
-            getBuscarCentroSalud('', undefined, 'paginador', pagina - 1, true)
-            "
-            *ngIf="centrosSalud?.length > 0"
-            >
-            {{ pagina }}
-            </div>
-        </div>
+        <ngb-pagination 
+          class="d-flex justify-content-center table-responsive" 
+          *ngIf="centrosSalud?.length>0" 
+          (pageChange)="cambioPagina($event)" 
+          [collectionSize]="totalElements" 
+          [(page)]="currenPage"
+          [pageSize]="itemsPage" 
+          [maxSize]="10" 
+          [rotate]="true" 
+          [boundaryLinks]="true"
+          >
+              <ng-template ngbPaginationPrevious>Anterior</ng-template>
+              <ng-template ngbPaginationNext>Siguiente</ng-template>
+        </ngb-pagination>
     </div>
   </div>
 </panel>
 
+<!-- Modal registro de centro de salud -->
 <ng-template #am let-c="close" let-d="dismiss">
   <div class="modal-header">
     <h4 class="modal-title">{{ titulo }}</h4>
@@ -324,3 +335,119 @@
     </button>
   </div>
 </ng-template>
+<!-- fin de modal de registro de centro de salud -->
+
+<!-- Asignacion de red de salud -->
+<ng-template #asig let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">{{ titulo }}</h4>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <p class="text text-danger">(*) Campos Obligatorios</p>
+    </div>
+    <form #myForm="ngForm">
+      <div class="form-row">
+        <div class="input-group">
+          <select
+          class="form-control small p-l-5 p-r-5"
+          name="redSalud"
+          [(ngModel)]="redSalud"
+          title="RED DE SALUD"
+          #redS="ngModel"
+          [ngClass]="{'is-invalid': redS?.errors && (redS?.touched || redS?.dirty), 'is-valid':redS?.valid}"   
+          required
+          >
+            <option value="undefined" disabled selected>Red Salud</option>
+            <option
+              *ngFor="let redSalud of redesSalud"
+              [ngValue]="redSalud"
+            >
+              {{ redSalud.nombreRedSalud }}
+            </option>
+          </select>
+
+          <button
+          class="btn btn-success"
+          (click)="createAsignacion()"
+          [disabled]="myForm.invalid"
+          >
+            <i class="fas fa-check"></i> 
+            Asignar Red de Salud
+          </button>
+
+          <div class="invalid-feedback">
+            <strong *ngIf="redS?.errors?.required">Campo requerido</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="from-row">
+        <div data-scrollbar="true" data-height="280px">
+          <div class="table-responsive">
+              <div class="alert alert-info mt-3" *ngIf="asignacionesRedsaludCentrosalud?.length == 0">
+                  <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+              </div>
+
+              <div class="mt-3 text-center" *ngIf="asignacionesRedsaludCentrosalud?.length > 0">
+                <label><h3>Lista de Redes de Salud a los que fue asignado.</h3></label>
+              </div>
+
+              <table class="table table-hover table-stripet" *ngIf="asignacionesRedsaludCentrosalud?.length>0">
+                  <thead>
+                      <tr>
+                          <th>Nro.</th>
+                          <th>Fecha Registro</th>
+                          <th>Red Salud</th>
+                          <th>Estado</th>
+                          <th>Opciones</th>
+                      </tr>
+                  </thead>
+                  <tbody>
+                      <tr *ngFor="let asignacion of asignacionesRedsaludCentrosalud; let i = index " >
+                          <td>{{i + 1}}</td>
+                          <td>
+                            <b class="text-info">{{ asignacion.fechaRegistro }}</b>
+                          </td>
+                          <td>{{ asignacion.redSalud.nombreRedSalud }}</td>
+                          <td>
+                            <label class="label label-success" *ngIf="asignacion.estado" >ACTIVO</label>
+                            <label class="label label-danger" *ngIf="!asignacion.estado" >INACTIVO</label>
+                          </td>
+                          <td>
+                              <a 
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-success mr-1" 
+                              title="DAR DE ALTA EL REGISTRO" 
+                              *ngIf="!asignacion.estado"
+                              (click)="darAltaAsignacion(asignacion)">
+                                <i class="fa fa-thumbs-up"></i>
+                              </a>
+
+                              <a 
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-danger" 
+                              title="DAR DE BAJA EL REGISTRO" 
+                              *ngIf="asignacion.estado"
+                              (click)="darBajaAsignacion(asignacion)">
+                                <i class="fa fa-thumbs-down"></i>
+                              </a>
+                          </td>
+                      </tr>
+                  </tbody>
+              </table>
+          </div>
+      </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button 
+    class="btn btn-danger" 
+    (click)="close()">
+      <i class="fas fa-times"></i> 
+      Cerrar
+    </button>
+  </div>
+</ng-template>
+<!-- fin asignacion de de red de salud -->

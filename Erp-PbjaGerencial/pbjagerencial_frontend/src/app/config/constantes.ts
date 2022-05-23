@@ -1,3 +1,4 @@
+import { NgbDateStruct } from "@ng-bootstrap/ng-bootstrap";
 import { ParametrosReporte } from "../entities/parametrosReporte";
 
 export var siglaSistema = "app-pbjaGerencial";
@@ -166,7 +167,7 @@ const dameMes = function(mes){
 
 export const httpOptionsPDF ={
   responseType:'arraybuffer' as 'json',
-
+  reportProgress:true  
 }
 
 export const gestiones = JSON.stringify([{id:'2016',desc:'2016'},{id:'2017',desc:'2017'},{id:'2018',desc:'2018'},
@@ -175,3 +176,9 @@ export const gestiones = JSON.stringify([{id:'2016',desc:'2016'},{id:'2017',desc
 export const meses = JSON.stringify([{id:'01',desc:'Enero'},{id:'02',desc:'Febrero'},{id:'03',desc:'Marzo'},
 {id:'04',desc:'Abril'},{id:'05',desc:'Mayo'},{id:'06',desc:'Junio'},{id:'07',desc:'Julio'},{id:'08',desc:'Agosto'},
 {id:'09',desc:'Septiembre'},{id:'10',desc:'Octubre'},{id:'11',desc:'Noviembre'},{id:'12',desc:'Diciembre'}]);
+
+export const danio = new Date().getFullYear();
+export const dmes = new Date().getMonth()+1;
+export const ddia = new Date().getDate();
+export const dfechainicio = (new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0]).toString();
+export const dfechafin = (new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).toString();

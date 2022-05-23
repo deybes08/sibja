@@ -27,7 +27,7 @@ export class DepartamentoComponent implements OnInit {
       backdropClass: 'customBackdrop',
       keyboard: false
     };
-   }
+  }
 
   ngOnInit() {
     this.estadoBoton = true;

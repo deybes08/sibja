@@ -53,4 +53,9 @@ public class RedSaludServiceImpl implements IRedSaludService{
     public List<RedSalud> findByDepartamentoAndEstadoTrue(Departamento departamento) {
         return redSaludDao.findByDepartamentoAndEstadoTrue(departamento);
     }
+
+    @Override
+    public List<RedSalud> findNoAsignados(Long idDepartamento, Long idCentroSalud) {
+        return redSaludDao.findNoAsignados(idDepartamento, idCentroSalud);
+    }
 }

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbDateStruct, NgbModal, NgbModalOptions, NgbCalendar, NgbDate, NgbDatepickerI18n } from '@ng-bootstrap/ng-bootstrap';
-import { formatdatepicker, gestiones, meses, verificadorFiltroReporte } from '../../../../config/constantes';
+import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,verificadorFiltroReporte } from '../../../../config/constantes';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
 import { LoginService } from '../../login/login.service';
 import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18n.module';
@@ -19,12 +19,13 @@ export class SeguimientoActPagGeneralComponent implements OnInit {
   fechainicio: NgbDateStruct;
   fechafin: NgbDateStruct;
   reporteURL: string;
-  nombreReporte: string = 'RankingPagoNacional';
+  nombreReporte: string = 'SeguimientoActivacionPagoGeneral';
   formatdatepicker = formatdatepicker;
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
   deshabilitar: Boolean = true;
   carga: boolean = false;
+  progreso: number = 0;
   
   constructor(private seguimientoActPagService: SeguimientoActPagService, private loginService : LoginService,
      private calendar: NgbCalendar, private ngModal:NgbModal) {
@@ -35,13 +36,13 @@ export class SeguimientoActPagGeneralComponent implements OnInit {
         keyboard: false
       };
 
-      this.fechainicio = { year: new Date().getFullYear(), month: 1, day: 1 };
-      this.fechafin = this.calendar.getToday(); 
+      this.fechainicio = { year: danio, month: 1, day: 1 };
+      this.fechafin = { year: danio, month: dmes, day: ddia-1 };
     }
 
   ngOnInit() {  
-    this.dparametrosReporte.fechaInicio =  (new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0]).toString();
-    this.dparametrosReporte.fechaFin = formatdatepicker(this.calendar.getToday())
+    this.dparametrosReporte.fechaInicio =  dfechainicio;
+    this.dparametrosReporte.fechaFin = dfechafin;
   }
 
   getCargarReporte(tipo:string){
@@ -49,7 +50,7 @@ export class SeguimientoActPagGeneralComponent implements OnInit {
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
-    this.deletehijo();
+    //this.deletehijo();
     this.getSeguimientoActPagGeneral();
   }
 
@@ -73,7 +74,7 @@ export class SeguimientoActPagGeneralComponent implements OnInit {
     this.dparametrosReporte.tipo = tipo;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
-    this.deletehijo();
+    //this.deletehijo();
     this.getSeguimientoActPagGeneralExcel();
   }
 
