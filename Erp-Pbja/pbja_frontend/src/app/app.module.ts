@@ -49,6 +49,10 @@ import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { TokenInterceptor } from './interceptors/token.interceptor';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
+import { CausaComponent } from './pages/views/causa/causa.component';
+import { ProductoComponent } from './pages/views/producto/producto.component';
+import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.component';
+import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-sedem.component';
 
 
 @NgModule({
@@ -62,10 +66,14 @@ import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.co
     PanelComponent,
     FloatSubMenuComponent,
     SafePipe,
-    HomeComponent,   
+    HomeComponent,
     UsuarioComponent,
     PerfilusuarioComponent,
-    TipoFamiliaComponent
+    TipoFamiliaComponent,
+    CausaComponent,
+    ProductoComponent,
+    TipoPaqueteComponent,
+    ConvenioSedemComponent
 
   ],
   imports: [
@@ -84,17 +92,17 @@ import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.co
     HttpClientModule,
     //pipes
     PipesModule,
-    //chars 
+    //chars
     NvD3Module
   ],
   providers: [
-    Title, 
+    Title,
     {provide: PERFECT_SCROLLBAR_CONFIG,
     useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG},
     {provide: LocationStrategy, useClass: HashLocationStrategy},
-    
+
     {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
-    {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true}    
+    {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true}
   ],
   bootstrap: [AppComponent]
 })
