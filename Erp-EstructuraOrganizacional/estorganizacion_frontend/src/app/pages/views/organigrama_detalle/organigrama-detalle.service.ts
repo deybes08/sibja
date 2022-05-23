@@ -62,7 +62,7 @@ export class OrganigramaDetalleService {
     return this.http.post<any>(this.host, organigramaDetalle).pipe(
       catchError((e) => {
         console.log(e.error.mensaje);
-        Swal.fire("Error al Crear", e.error.mensaje, "error");
+        Swal.fire("Error al Crear", e.error.error, "error");
         return throwError(e);
       })
     );

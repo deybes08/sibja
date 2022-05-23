@@ -31,7 +31,7 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
 };
 //material
 import {MatDatepickerModule, MAT_DATE_LOCALE, MatInputModule} from '@angular/material'; 
-import { MatNativeDateModule } from '@angular/material/core';
+import { MatMomentDateModule } from '@angular/material-moment-adapter';
 import {MatFormFieldModule} from '@angular/material/form-field';
 
 // http
@@ -104,7 +104,7 @@ import { DetalleescalasalarialComponent } from './pages/views/detalleescalasalar
     HttpClientModule,
     MatDatepickerModule,
     MatFormFieldModule,
-    MatNativeDateModule,
+    MatMomentDateModule,
     MatInputModule
   ],
   providers: [
@@ -114,11 +114,9 @@ import { DetalleescalasalarialComponent } from './pages/views/detalleescalasalar
     useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG},
     {provide: LocationStrategy, useClass: HashLocationStrategy},
     
-    {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
-    {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true},
-    {provide: MAT_DATE_LOCALE, useValue: 'es-BO'},
-    MatDatepickerModule,
-    MatNativeDateModule
+    {provide: HTTP_INTERCEPTORS, useClass:TokenInterceptor, multi:true},
+    {provide: HTTP_INTERCEPTORS, useClass:AuthInterceptor, multi:true},
+    MatDatepickerModule
   ],
   bootstrap: [AppComponent]
 })
