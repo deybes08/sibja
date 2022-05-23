@@ -53,6 +53,7 @@ import { CausaComponent } from './pages/views/causa/causa.component';
 import { ProductoComponent } from './pages/views/producto/producto.component';
 import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-sedem.component';
 import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.component';
+import { PaqueteComponent } from './pages/views/paquete/paquete.component';
 
 
 @NgModule({
@@ -73,7 +74,8 @@ import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.co
     CausaComponent,
     ProductoComponent,
     TipoPaqueteComponent,
-    ConvenioSedemComponent
+    ConvenioSedemComponent,
+    PaqueteComponent
 
   ],
   imports: [

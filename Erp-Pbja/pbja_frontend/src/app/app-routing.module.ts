@@ -11,7 +11,7 @@ import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.co
 // Home
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
-
+import { PaqueteComponent } from './pages/views/paquete/paquete.component';
 
 
 const routes: Routes = [
@@ -23,7 +23,8 @@ const routes: Routes = [
   { path: 'causa', component: CausaComponent, canActivate: [AuthGuard], data: { title: 'Causa' } },
   { path: 'producto', component: ProductoComponent, canActivate: [AuthGuard], data: { title: 'Producto' } },
   { path: 'tipoPaquete', component: TipoPaqueteComponent, canActivate: [AuthGuard], data: { title: 'Tipo Paquete' } },
-  { path: 'convenioSedem', component: ConvenioSedemComponent, canActivate: [AuthGuard], data: { title: 'Convenio Sedem' } }
+  { path: 'convenioSedem', component: ConvenioSedemComponent, canActivate: [AuthGuard], data: { title: 'Convenio Sedem' } },
+  { path: 'paquete', component: PaqueteComponent, canActivate: [AuthGuard], data: { title: 'Paquete' } }
 ];
 
 @NgModule({

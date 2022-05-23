@@ -25,19 +25,19 @@ export class TipoFamiliaComponent implements OnInit {
   currenPage:number;
   totalElements:number;
   totalPages:number;
-  pagina:number=0;  
+  pagina:number=0;
 
   buscar:string;
   estado:string;
   pageSize:number;
-  /****************************/  
+  /****************************/
 
   constructor(private tipoFamiliaService: TipoFamiliaService, private ngModal:NgbModal) { }
 
   ngOnInit() {
     this.modalOptions= {
       backdrop: 'static',
-      backdropClass: 'customBackdrop',      
+      backdropClass: 'customBackdrop',
       keyboard: false
     };
 
@@ -48,8 +48,8 @@ export class TipoFamiliaComponent implements OnInit {
   }
 
   amTipoFamilia(tipoFamilia, am){
-    this.ngModal.open(am, this.modalOptions);    
-    if (tipoFamilia !== undefined) {      
+    this.ngModal.open(am, this.modalOptions);
+    if (tipoFamilia !== undefined) {
       this.titulo = 'Edicion de Registro';
       this.tipoFamilia = tipoFamilia;
       this.nuevo = false;
@@ -68,7 +68,7 @@ export class TipoFamiliaComponent implements OnInit {
       .subscribe((response) => {
         this.close();
         //this.getAllGestion();
-        
+
         swal.fire({
           title: 'Nuevo Registro',
           html:
@@ -84,7 +84,7 @@ export class TipoFamiliaComponent implements OnInit {
         });
       });
     }
-    
+
   }
 
   update(): void {
