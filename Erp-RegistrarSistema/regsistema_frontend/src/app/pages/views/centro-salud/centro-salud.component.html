@@ -343,11 +343,11 @@
     <h4 class="modal-title">{{ titulo }}</h4>
   </div>
   <div class="modal-body">
-    <div class="row">
+    <div class="row" *ngIf="redesSalud?.length > 0">
       <p class="text text-danger">(*) Campos Obligatorios</p>
     </div>
     <form #myForm="ngForm">
-      <div class="form-row">
+      <div class="form-row" *ngIf="redesSalud?.length > 0">
         <div class="input-group">
           <select
           class="form-control small p-l-5 p-r-5"
