@@ -43,15 +43,16 @@ import 'd3';
 import 'nvd3';
 
 // Pages
-import { WaraComponent } from './pages/views/wara/wara.component';
 import { HomeComponent } from './pages/views/home/home.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { TokenInterceptor } from './interceptors/token.interceptor';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
-import { PlanificacionComponent } from './pages/views/reporte/planificacion/planificacion.component';
 import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
-import { RankingComponent } from './pages/views/reporte/ranking/ranking.component';
+import { CausaComponent } from './pages/views/causa/causa.component';
+import { ProductoComponent } from './pages/views/producto/producto.component';
+import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.component';
+import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-sedem.component';
 
 
 @NgModule({
@@ -65,14 +66,14 @@ import { RankingComponent } from './pages/views/reporte/ranking/ranking.componen
     PanelComponent,
     FloatSubMenuComponent,
     SafePipe,
-
-    WaraComponent, ////envio de datos wara
-    HomeComponent,   
+    HomeComponent,
     UsuarioComponent,
     PerfilusuarioComponent,
-    PlanificacionComponent,
     TipoFamiliaComponent,
-    RankingComponent
+    CausaComponent,
+    ProductoComponent,
+    TipoPaqueteComponent,
+    ConvenioSedemComponent
 
   ],
   imports: [
@@ -91,17 +92,17 @@ import { RankingComponent } from './pages/views/reporte/ranking/ranking.componen
     HttpClientModule,
     //pipes
     PipesModule,
-    //chars 
+    //chars
     NvD3Module
   ],
   providers: [
-    Title, 
+    Title,
     {provide: PERFECT_SCROLLBAR_CONFIG,
     useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG},
     {provide: LocationStrategy, useClass: HashLocationStrategy},
-    
+
     {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
-    {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true}    
+    {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true}
   ],
   bootstrap: [AppComponent]
 })

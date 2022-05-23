@@ -3,25 +3,26 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
 import { HomeComponent } from './pages/views/home/home.component';
-import { PlanificacionComponent } from './pages/views/reporte/planificacion/planificacion.component';
+import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
 // Home
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
-import { WaraComponent } from './pages/views/wara/wara.component';
-import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
-import { RankingComponent } from './pages/views/reporte/ranking/ranking.component';
-
-
+//
+import { CausaComponent } from './pages/views/causa/causa.component';
+import { ProductoComponent } from './pages/views/producto/producto.component';
+import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.component';
+import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-sedem.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
-  { path: 'wara/:token', component: WaraComponent, data: {title: 'Wara' } },  
   { path: 'usuario', component: UsuarioComponent, canActivate:[AuthGuard], data: { title: 'Usuario' } },
   { path: 'perfil', component: PerfilusuarioComponent, canActivate:[AuthGuard], data: { title: 'Perfil Usuario' } },
-  { path: 'home', component: HomeComponent, canActivate:[AuthGuard], data: {title: 'Home' } },  
-  { path: 'planificacion', component: PlanificacionComponent, canActivate:[AuthGuard], data: { title: 'Reportes Planificacion ' } },
+  { path: 'home', component: HomeComponent, canActivate:[AuthGuard], data: {title: 'Home' } },
   { path: 'tipoFamilia', component: TipoFamiliaComponent, canActivate:[AuthGuard], data: { title: 'Tipo Familia' } },
-  { path: 'ranking', component: RankingComponent, canActivate:[AuthGuard], data: { title: 'Reportes Rankings ' } }
+  { path: 'causa', component: CausaComponent, canActivate: [AuthGuard], data: { title: 'Causa' } },
+  { path: 'producto', component: ProductoComponent, canActivate: [AuthGuard], data: { title: 'Producto' } },
+  { path: 'tipoPaquete', component: TipoPaqueteComponent, canActivate: [AuthGuard], data: { title: 'Tipo Paquete' } },
+  { path: 'convenioSedem', component: ConvenioSedemComponent, canActivate: [AuthGuard], data: { title: 'Convenio Sedem' } }
 ];
 
 @NgModule({
