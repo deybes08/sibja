@@ -2,35 +2,20 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
+import { CausaComponent } from './pages/views/causa/causa.component';
+import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-sedem.component';
 import { HomeComponent } from './pages/views/home/home.component';
+import { ProductoComponent } from './pages/views/producto/producto.component';
 import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
+import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.component';
 // Home
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
-<<<<<<< HEAD
-<<<<<<< HEAD
-import { WaraComponent } from './pages/views/wara/wara.component';
-=======
->>>>>>> 0c39b99023c75cebee1f65edd8614bd136707d43
-//
-import { CausaComponent } from './pages/views/causa/causa.component';
-import { ProductoComponent } from './pages/views/producto/producto.component';
-import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.component';
-import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-sedem.component';
-
-const routes: Routes = [
-  { path: '', redirectTo: 'home', pathMatch: 'full' },
-<<<<<<< HEAD
-  { path: 'wara/:token', component: WaraComponent, data: {title: 'Wara' } },
-=======
 
 
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
->>>>>>> e0af6607b66b6b1e80659c69ebff28e21bcde48f
-=======
->>>>>>> 0c39b99023c75cebee1f65edd8614bd136707d43
   { path: 'usuario', component: UsuarioComponent, canActivate:[AuthGuard], data: { title: 'Usuario' } },
   { path: 'perfil', component: PerfilusuarioComponent, canActivate:[AuthGuard], data: { title: 'Perfil Usuario' } },
   { path: 'home', component: HomeComponent, canActivate:[AuthGuard], data: {title: 'Home' } },

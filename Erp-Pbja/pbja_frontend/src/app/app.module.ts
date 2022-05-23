@@ -51,8 +51,8 @@ import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
 import { CausaComponent } from './pages/views/causa/causa.component';
 import { ProductoComponent } from './pages/views/producto/producto.component';
-import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.component';
 import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-sedem.component';
+import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.component';
 
 
 @NgModule({
@@ -66,17 +66,7 @@ import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-se
     PanelComponent,
     FloatSubMenuComponent,
     SafePipe,
-<<<<<<< HEAD
-<<<<<<< HEAD
-
-    WaraComponent, ////envio de datos wara
     HomeComponent,
-=======
-    HomeComponent,   
->>>>>>> e0af6607b66b6b1e80659c69ebff28e21bcde48f
-=======
-    HomeComponent,
->>>>>>> 0c39b99023c75cebee1f65edd8614bd136707d43
     UsuarioComponent,
     PerfilusuarioComponent,
     TipoFamiliaComponent,
