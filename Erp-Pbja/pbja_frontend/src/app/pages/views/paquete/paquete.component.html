@@ -33,9 +33,9 @@
                 <thead>
                     <tr>
                         <th>Nro.</th>
-                        <th>Nombre</th>
-                        <th>Tipo Paquete</th>
                         <th>Convenio Sedem</th>
+                        <th>Tipo Paquete</th>
+                        <th>Nombre</th>
                         <th>Estado</th>
                         <th>Opciones</th>
                     </tr>
@@ -43,9 +43,9 @@
                 <tbody>
                     <tr *ngFor="let paquete of paquetes; let i = index " >
                         <td>{{i + 1}}</td>
-                        <td>{{paquete.descripcionPaquete}}</td>
-                        <td>{{paquete.tipoPaquete.descripcionTipoPaquete}}</td>
                         <td>{{paquete.convenioSedem.descripcionConvenio}}</td>
+                        <td>{{paquete.tipoPaquete.descripcionTipoPaquete}}</td>
+                        <td>{{paquete.descripcionPaquete}}</td>
                         <td>
                           <label class="label label-success" *ngIf="paquete.estado">ACTIVO</label>
                           <label class="label label-danger" *ngIf="!paquete.estado">INACTIVO</label>
@@ -55,6 +55,10 @@
                             href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" [hidden]="paquete.estado==false"
                             title="EDITAR CURSO"
                             (click)="amPaquete(paquete,am)"><i class="fa fa-edit"></i></a>
+                            <a
+                            href="javascript:void(0)" class="btn btn-sm btn-inverse mr-1" [hidden]="paquete.estado==false"
+                            title="Asignación de Productos"
+                            (click)="amRolSubmenu(paquete,paquetes,am)"><i class="fa fa-user"></i></a>
                             <a
                             href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="paquete.estado==false"
                             title="DESHABILITAR REGISTRO"
@@ -86,10 +90,10 @@
 
     </div>
   </div>
-
 </panel>
+<!-- end panel -->
 
-
+<!-- begin modal am -->
 <ng-template #am let-c="close" let-d="dismiss" >
   <div class="modal-header">
     <h4 class="modal-title">{{ titulomodal }}</h4>
@@ -101,16 +105,13 @@
     <form #myForm="ngForm">
       <div class="form-row">
         <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label for="nombre">Nombre</label>
-          <input
-          type="text" [(ngModel)]="paquete.descripcionPaquete"
-          name="nombre" class="form-control" placeholder="Paquete" #nombre="ngModel"
-          [ngClass]="{'is-invalid': nombre?.errors && (nombre?.touched || nombre?.dirty),
-          'is-valid':nombre?.valid}"
-          (ngModelChange)="paquete.descripcionPaquete = $event.toUpperCase()"  required>
-          <div class="invalid-feedback">
-            <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
-          </div>
+          <b class="text-danger">*</b><label>Convenio SEDEM</label>
+          <select class="form-control small p-l-5 p-r-5" name="convenioSedem" [(ngModel)]="paquete.convenioSedem"
+          (ngModelChange)="(getAllPaqueteConvenioSedem(paquete.convenioSedem))" [compareWith]="compararConvenioSedem"
+          [ngClass]="{'is-invalid': convenioSedem?.errors && (convenioSedem?.touched || convenioSedem?.dirty), 'is-valid':convenioSedem?.valid}" required>
+              <option *ngFor="let _item of conveniosSedem" [ngValue]="_item">
+                {{_item.descripcionConvenio}}</option>
+          </select>
         </div>
         <div class="form-group col-md-12">
           <b class="text-danger">*</b><label>Tipo Paquete</label>
@@ -122,13 +123,16 @@
           </select>
         </div>
         <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label>Convenio SEDEM</label>
-          <select class="form-control small p-l-5 p-r-5" name="convenioSedem" [(ngModel)]="paquete.convenioSedem"
-          (ngModelChange)="(getAllPaqueteConvenioSedem(paquete.convenioSedem))" [compareWith]="compararConvenioSedem"
-          [ngClass]="{'is-invalid': convenioSedem?.errors && (convenioSedem?.touched || convenioSedem?.dirty), 'is-valid':convenioSedem?.valid}" required>
-              <option *ngFor="let _item of conveniosSedem" [ngValue]="_item">
-                {{_item.descripcionConvenio}}</option>
-          </select>
+          <b class="text-danger">*</b><label for="nombre">Nombre</label>
+          <input
+          type="text" [(ngModel)]="paquete.descripcionPaquete"
+          name="nombre" class="form-control" placeholder="Paquete" #nombre="ngModel"
+          [ngClass]="{'is-invalid': nombre?.errors && (nombre?.touched || nombre?.dirty),
+          'is-valid':nombre?.valid}"
+          (ngModelChange)="paquete.descripcionPaquete = $event.toUpperCase()"  required>
+          <div class="invalid-feedback">
+            <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
+          </div>
         </div>
       </div>
     </form>
@@ -160,4 +164,67 @@
     </button>
   </div>
 </ng-template>
+<!-- end modal -->
 
+<!-- begin modal paquetemenu -->
+<ng-template #paquetemenu let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">{{ titulomodal }}</h4>
+  </div>
+  <div class="modal-body">
+
+    <div class="form-group row">
+      <div class="col-md-6 table-responsive p-5">
+          <table  class="table  table-bordered table-hover table-condensed">
+              <thead>
+                  <tr class="success">
+                      <th class="text-center" colspan="2">
+                        <h4 class="m-0"><b class="p-0">Disponibles</b></h4>
+                      </th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr  *ngFor="let submenu of dsubmenusNoAsignado">
+                      <td class="text-center p-5">
+                          <p class="m-0"><b>{{submenu.title}}</b></p>
+                      </td>
+                      <td class="text-center p-5">
+                        <a class="btn btn-success btn-icon btn-circle btn-sm" (click)="asignarRolSubMenu(submenu)">
+                          <i class="fa fa-check"></i>
+                        </a>
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
+      </div>
+
+      <div class="col-md-6 table-responsive p-5">
+          <table  class="table  table-bordered table-hover table-condensed">
+              <thead>
+                  <tr class="info">
+                      <th class="text-center" colspan="2">
+                        <h4 class="m-0"><b class="p-0">Asignados</b></h4>
+                      </th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr *ngFor="let submenu of dsubmenusAsignado">
+                      <td class="text-center p-5 form-group-lg">
+                        <p class="m-0"><b>{{submenu.title}}</b></p>
+                      </td>
+                      <td class="text-center p-5">
+                        <a class="btn btn-danger btn-icon btn-circle btn-sm" (click)="eliminarRolSubMenu(submenu)">
+                          <i class="fa fa-trash"></i>
+                        </a>
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+  </div>
+</ng-template>
+<!-- end modal -->

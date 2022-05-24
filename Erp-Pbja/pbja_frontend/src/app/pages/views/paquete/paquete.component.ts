@@ -4,7 +4,9 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { ConvenioSedem } from '../../../entities/convenioSedem';
+import { DetallePaquete } from '../../../entities/detallePaquete';
 import { Paquete } from '../../../entities/paquete';
+import { Producto } from '../../../entities/producto';
 import { TipoPaquete } from '../../../entities/tipoPaquete';
 import { ConvenioSedemService } from '../convenio-sedem/convenio-sedem.service';
 import { TipoPaqueteService } from '../tipo-paquete/tipo-paquete.service';
@@ -25,10 +27,15 @@ export class PaqueteComponent implements OnInit {
   titulomodal: string;
   modalOptions: NgbModalOptions;
   estadoBoton: boolean = true;
+
   tipoPaquetes: TipoPaquete[];
   tipoPaquete: TipoPaquete;
   conveniosSedem: ConvenioSedem[];
   convenioSedem: ConvenioSedem;
+  productos: Producto[];
+  producto: Producto;
+  detallePaquetes: DetallePaquete[];
+  detallePaquete: DetallePaquete;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -45,7 +52,8 @@ export class PaqueteComponent implements OnInit {
   constructor(private paqueteService: PaqueteService, private ngModal: NgbModal
     , private activateRoute: ActivatedRoute
     , private tipoPaqueteService: TipoPaqueteService
-    , private convenioSedemService: ConvenioSedemService) {
+    , private convenioSedemService: ConvenioSedemService
+     ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
@@ -90,6 +98,14 @@ export class PaqueteComponent implements OnInit {
       this.nuevo = true;
     }
   }
+  //amDetallePaquete (paquete, paquetemenu) {
+  //  this.ngModal.open(paquetemenu, this.modalOptions);
+  //  if (paquete !== undefined) {
+  //    this.titulomodal = 'Detalle Paquete';
+  //    //this.detallePaquete = detallePaquete;
+  //    this.nuevo = false;
+  //  }
+  //}
 
 
   create(): void {
@@ -175,7 +191,7 @@ export class PaqueteComponent implements OnInit {
   getAllTipoPaquete() {
     this.tipoPaqueteService.getAllTipoPaquete()
     .subscribe((response) => {
-      this.tipoPaquetes = response;
+      this.tipoPaquetes = response.filter(tipoPaq => tipoPaq.estado == true);
     });
   }
   getAllPaqueteTipoPaquete(tipoPaquete){
@@ -185,12 +201,13 @@ export class PaqueteComponent implements OnInit {
   getAllConvenioSedem() {
     this.convenioSedemService.getAllConvenioSedem()
     .subscribe((response) => {
-      this.conveniosSedem = response;
+      this.conveniosSedem = response.filter(convenioSed => convenioSed.estado == true);
     });
   }
   getAllPaqueteConvenioSedem(convenioSedem){
     this.paquete.convenioSedem = convenioSedem;
   }
+
   compararTipoPaquete(o1: TipoPaquete, o2: TipoPaquete): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
