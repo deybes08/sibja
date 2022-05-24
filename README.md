@@ -56,13 +56,18 @@ El presente Nucleo de Sistemas Maneja un Grupo de perfiles de Desarrollo tanto p
 # Activar el perfil a Utilizar en el archivo Principal de la aplicacion antes de compilar el proyecto,
   el cual tiene la anotacion: '@SpringBootApplication'
 
-# De manera predifinida la Aplicacion se ejecutara con el perfil 'dev': 
+# De manera predifinida la configuracion de la Aplicacion se ejecutara con el perfil 'dev' el cual esta descomentado: 
   springApp.setAdditionalProfiles("dev");
   //springApp.setAdditionalProfiles("pre");
   //springApp.setAdditionalProfiles("prod");
 
 # Comando de Ejecucion Spring-Boot:
   mvn sprig-boot:run
+
+# Ahora bien tambien se da el caso que todo este comentado, en ese caso para correr el programa debe añadir el comando
+ -D para cargar el perfil con el cual trabajara en desarrollo:
+# Comando de Ejecucion Spring-Boot con perfiles en modo desarrollo:
+  mvn spring-boot:run -Dspring-boot.run.profiles=dev
 
 # Comando de Ejecucion Maven:
   mvn clean install
