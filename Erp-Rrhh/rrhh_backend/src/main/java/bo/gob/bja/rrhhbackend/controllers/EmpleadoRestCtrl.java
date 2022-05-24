@@ -230,6 +230,7 @@ public class EmpleadoRestCtrl {
             medicoActual.setTipoDocumento(medico.getTipoDocumento());
             medicoActual.setTipoSangre(medico.getTipoSangre());
             medicoActual.setMatriculaColegioMedico(medico.getMatriculaColegioMedico());
+            medicoActual.setAsignacionRedsaludCentrosalud(medico.getAsignacionRedsaludCentrosalud());
             
             medicoUpdate = medicoService.save(medicoActual);
         } catch (DataAccessException e) {

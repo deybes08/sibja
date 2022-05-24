@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.registrarSistema.entities.AsignacionRedsaludCentrosalud;
 import bo.gob.bja.registrarSistema.entities.CentroSalud;
+import bo.gob.bja.registrarSistema.entities.RedSalud;
 import bo.gob.bja.registrarSistema.services.IAsignacionRedsaludCentrosaludService;
 
 @RestController
@@ -82,4 +83,10 @@ public class AsignacionRedsaludCentrosaludRestCtrl {
     public AsignacionRedsaludCentrosalud findByCentroSaludActivo(@PathVariable CentroSalud centroSalud){
         return asignacionRedsaludCentrosaludService.findByCentroSaludAndEstadoTrue(centroSalud);
     }
+
+    @GetMapping("/asignacionRedsaludCentrosalud/activos/{redSalud}")
+    public List<AsignacionRedsaludCentrosalud> findByRedSaludActivos(@PathVariable RedSalud redSalud){
+        return asignacionRedsaludCentrosaludService.findByRedSaludAndEstadoTrue(redSalud);
+    }
+
 }

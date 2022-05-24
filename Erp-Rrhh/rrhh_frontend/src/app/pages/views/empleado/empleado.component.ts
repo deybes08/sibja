@@ -7,17 +7,23 @@ import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { PaginadorService } from '../../../components/paginador/paginador.service';
 import { Administrativo } from '../../../entities/Administrativo';
+import { AsignacionRedsaludCentrosalud } from '../../../entities/AsignacionRedsaludCentrosalud';
+import { Departamento } from '../../../entities/departamento';
 import { Empleado } from '../../../entities/empleado';
 import { Genero } from '../../../entities/genero';
 import { Infraestructura } from '../../../entities/infraestructura';
 import { Medico } from '../../../entities/Medico';
 import { Oficina } from '../../../entities/oficina';
 import { Piso } from '../../../entities/piso';
+import { RedSalud } from '../../../entities/red-salud';
 import { TipoDocumento } from '../../../entities/tipodocumento';
+import { AsignacionRedsaludCentrosaludService } from '../asignacion-redsalud-centrosalud/asignacion-redsalud-centrosalud.service';
+import { DepartamentoService } from '../departamento/departamento.service';
 import { GeneroService } from '../genero/genero.service';
 import { InfraestructuraService } from '../infraestructura/infraestructura.service';
 import { OficinaService } from '../oficina/oficina.service';
 import { PisoService } from '../piso/piso.service';
+import { RedSaludService } from '../red-salud/red-salud.service';
 import { TipodocumentoService } from '../tipodocumento/tipodocumento.service';
 import { EmpleadoService } from './empleado.service';
 
@@ -42,6 +48,13 @@ export class EmpleadoComponent implements OnInit {
   administrativo: Administrativo;
   medicos: Medico[];
   medico: Medico;
+  departamentos: Departamento[];
+  departamento: Departamento;
+  redesSalud: RedSalud[];
+  redSalud: RedSalud;
+  asignaciones: AsignacionRedsaludCentrosalud[];
+  asignacionRedsaludCentrosalud: AsignacionRedsaludCentrosalud;
+  asignacionAnterior: AsignacionRedsaludCentrosalud;
 
   total: number;
   modalOptions: NgbModalOptions;
@@ -49,6 +62,7 @@ export class EmpleadoComponent implements OnInit {
   nuevo: Boolean;
   mostrarCampos: Boolean;
   tipoPersonal: string;
+  verCentroLista: Boolean = false;
   
   //progreso: number = 0;
   rutaImagen: string;
@@ -94,7 +108,10 @@ export class EmpleadoComponent implements OnInit {
     private generoService: GeneroService,
     private infraestructuraService: InfraestructuraService,
     private pisoService: PisoService,
-    private oficinaService: OficinaService
+    private oficinaService: OficinaService,
+    private departamentoService: DepartamentoService,
+    private redSaludService: RedSaludService,
+    private asignacionService: AsignacionRedsaludCentrosaludService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -133,6 +150,7 @@ export class EmpleadoComponent implements OnInit {
     this.buscar = '';
     this.estadoBoton = true;
     this.getAllInfraestructura();
+    this.getAllDepartamentos();
     this.getEmpleados('ADMINISTRATIVO');
   }
 
@@ -183,13 +201,17 @@ export class EmpleadoComponent implements OnInit {
     this.ngModal.open(amMedico, this.modalOptions);
     
     if (medico !== undefined) {
-      this.infraestructura = medico.oficina.piso.infraestructura;
-      this.piso = medico.oficina.piso;
-      this.getAllPiso(this.infraestructura, 'UPDATE');
-      this.getAllOficinas(this.piso, 'UPDATE');
+      this.departamento = medico.asignacionRedsaludCentrosalud.redSalud.departamento;
+      this.redSalud = medico.asignacionRedsaludCentrosalud.redSalud;
+      this.asignacionAnterior = medico.asignacionRedsaludCentrosalud;
+
+      this.getRedSaludByDepartamento(this.departamento, 'UPDATE');
+      this.getAsignacionesByRedSalud(this.redSalud, 'UPDATE');
+
       this.titulo = "Edicion de Registro";
       this.medico = medico;
       this.nuevo = false;
+      this.verCentroLista = false;
 
       if (medico.extension != "") {
         this.mostrarCampos = true;
@@ -413,6 +435,8 @@ export class EmpleadoComponent implements OnInit {
           `<b>${response.medico.nombres}</b> : ${response.mensaje}`,
           "success"
         );
+
+        this.verCentroLista = true;
       });
   }
 
@@ -547,6 +571,24 @@ export class EmpleadoComponent implements OnInit {
       : o1.idOficina === o2.idOficina;
   }
 
+  compararDepartamento(o1: Departamento, o2: Departamento): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idDepartamento === o2.idDepartamento;
+  }
+
+  compararRedSalud(o1: RedSalud, o2: RedSalud): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idRedSalud === o2.idRedSalud;
+  }
+
+  compararAsignacion(o1: AsignacionRedsaludCentrosalud, o2: AsignacionRedsaludCentrosalud): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idAsignacionRedsaludCentrosalud === o2.idAsignacionRedsaludCentrosalud;
+  }
+
   getAllInfraestructura() {
     this.infraestructuraService.getAllInfraestructura()
     .subscribe((response) => {
@@ -646,6 +688,10 @@ export class EmpleadoComponent implements OnInit {
 
       this.total = response.totalElements;
 
+      if( this.total > 0 ) {
+        this.verCentroLista = true;
+      }
+
       this.itemsPage = response.pageable.pageSize;
       this.currenPage = response.pageable.pageNumber+1;
       this.totalElements = response.totalElements;
@@ -655,6 +701,48 @@ export class EmpleadoComponent implements OnInit {
 
   close(): void {
     this.ngModal.dismissAll();
+  }
+
+  closeUpdateMedico(): void {
+    this.medico.asignacionRedsaludCentrosalud = this.asignacionAnterior;
+    this.verCentroLista = true;
+    this.ngModal.dismissAll();
+  }
+
+  getAsignacionesByRedSalud(redSalud, valor) {
+
+    if( valor == 'NUEVO' ) {
+      this.asignaciones = [];
+      this.medico.asignacionRedsaludCentrosalud = null;
+    }
+
+    this.asignacionService.getAsignacionByRedSalud(redSalud)
+    .subscribe((response) => {
+      this.asignaciones = response;
+    });
+  }
+
+  getRedSaludByDepartamento(departamento, valor) {
+
+    if( valor == 'NUEVO' ) {
+      this.redesSalud=[];
+      this.redSalud = null;
+      this.asignaciones = [];
+      this.medico.asignacionRedsaludCentrosalud = null;
+    }
+
+    this.redSaludService.getAllRedesSaludActivosByDepartamento(departamento)
+    .subscribe((response) => {
+      this.redesSalud = response;
+      this.departamento = this.departamento;
+    });
+  }
+
+  getAllDepartamentos() {
+    this.departamentoService.getAllDepartamentos()
+    .subscribe((response) => {
+      this.departamentos = response;
+    });
   }
 
   cambioPagina(event) {

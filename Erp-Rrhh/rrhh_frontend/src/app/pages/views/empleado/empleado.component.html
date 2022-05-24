@@ -164,6 +164,7 @@
             <tr>
               <th>Nro.</th>
               <th>Foto</th>
+              <th>Centro de Salud</th> 
               <th>Nro. Documento</th>
               <th>Matricula Colegio Medico</th>
               <th>Nombre Completo</th>
@@ -194,6 +195,10 @@
                 src="{{rutaImagenDefault}}"
                 class="img-thumbnail rounded" 
                 style="width: 56px; cursor: pointer;">
+              </td>
+
+              <td *ngIf="verCentroLista">
+                <b class="text-info">{{medico.asignacionRedsaludCentrosalud.centroSalud.nombreCentroSalud}}</b>
               </td>
 
               <td>
@@ -1232,7 +1237,7 @@
           </div>
         </div>
         
-        <div class="form-group col-md-3">
+        <div class="form-group col-md-4">
           <b class="text-danger">*</b>
           <label for="codigo">Codigo</label>
           <input 
@@ -1251,7 +1256,7 @@
           </div>
         </div>
 
-        <div class="form-group col-md-3">
+        <div class="form-group col-md-5">
           <b class="text-danger">*</b>
           <label for="matriculaColegioMedico">Matricula colegio medico</label>
           <input 
@@ -1273,74 +1278,74 @@
 
       <div class="form-row">
         <div class="form-group col-md-3">
-          <label for="infraestructura">Infraestructura</label>
+          <label for="departamento">Departamento</label>
           <select 
           class="form-control small p-l-5 p-r-5" 
-          [compareWith]="compararInfraestructura" 
-          name="infraestructura" 
-          [(ngModel)]="infraestructura" 
-          (ngModelChange)="(getAllPisoMedico(infraestructura, 'NUEVO'))"
-          #infra="ngModel" 
-          [ngClass]="{'is-invalid animated shake': infra?.errors && (infra?.touched || infra?.dirty), 'is-valid':infra?.valid}" 
+          [compareWith]="compararDepartamento" 
+          name="departamento" 
+          [(ngModel)]="departamento" 
+          (ngModelChange)="(getRedSaludByDepartamento(departamento, 'NUEVO'))"
+          #depa="ngModel" 
+          [ngClass]="{'is-invalid animated shake': depa?.errors && (depa?.touched || depa?.dirty), 'is-valid':depa?.valid}" 
           required>
               <option 
-              *ngFor="let infraestructura of infraestructuras" 
-              [ngValue]="infraestructura">
-                {{infraestructura.descripcion}}
+              *ngFor="let departamento of departamentos" 
+              [ngValue]="departamento">
+                {{departamento.descripcion}}
               </option>
           </select>
 
           <div class="invalid-feedback">
-            <strong *ngIf="infra?.errors?.required">
+            <strong *ngIf="depa?.errors?.required">
               Campo requerido
             </strong>
           </div>
         </div>
 
-        <div class="form-group col-md-3">
-          <label for="piso">Piso</label>
+        <div class="form-group col-md-4">
+          <label for="piso">Red de Salud</label>
           <select 
           class="form-control small p-l-5 p-r-5" 
-          [compareWith]="compararPiso" 
-          name="piso" 
-          [(ngModel)]="piso" 
-          (ngModelChange)="(getAllOficinasMedico(piso, 'NUEVO'))" 
-          #pisoelegido="ngModel" 
-          [ngClass]="{'is-invalid animated shake': pisoelegido?.errors && (pisoelegido?.touched || pisoelegido?.dirty), 'is-valid':pisoelegido?.valid}" 
+          [compareWith]="compararRedSalud" 
+          name="redSalud" 
+          [(ngModel)]="redSalud" 
+          (ngModelChange)="getAsignacionesByRedSalud(redSalud, 'NUEVO')" 
+          #redSalu="ngModel" 
+          [ngClass]="{'is-invalid animated shake': redSalu?.errors && (redSalu?.touched || redSalu?.dirty), 'is-valid':redSalu?.valid}" 
           required>
               <option 
-              *ngFor="let piso of pisos" 
-              [ngValue]="piso">
-                {{piso.nombre}}
+              *ngFor="let redSalud of redesSalud" 
+              [ngValue]="redSalud">
+                {{redSalud.nombreRedSalud}}
               </option>
           </select>
           
           <div class="invalid-feedback">
-            <strong *ngIf="pisoelegido?.errors?.required">
+            <strong *ngIf="redSalu?.errors?.required">
               Campo requerido
             </strong>
           </div>
         </div>
 
-        <div class="form-group col-md-3">
-          <label for="piso">Oficina</label>
+        <div class="form-group col-md-5">
+          <label for="piso">Centro Salud</label>
           <select 
           class="form-control small p-l-5 p-r-5" 
-          [compareWith]="compararOficina" 
-          name="oficina" 
-          [(ngModel)]="medico.oficina"
-          #oficina="ngModel" 
-          [ngClass]="{'is-invalid animated shake': oficina?.errors && (oficina?.touched || oficina?.dirty), 'is-valid':oficina?.valid}" 
+          [compareWith]="compararAsignacion" 
+          name="asignacionRedsaludCentrosalud" 
+          [(ngModel)]="medico.asignacionRedsaludCentrosalud"
+          #asig="ngModel" 
+          [ngClass]="{'is-invalid animated shake': asig?.errors && (asig?.touched || asig?.dirty), 'is-valid':asig?.valid}" 
           required>
               <option 
-              *ngFor="let oficina of oficinas" 
-              [ngValue]="oficina">
-                {{oficina.descripcion}}
+              *ngFor="let asignacionRedsaludCentrosalud of asignaciones" 
+              [ngValue]="asignacionRedsaludCentrosalud">
+                {{asignacionRedsaludCentrosalud.centroSalud.nombreCentroSalud}}
               </option>
           </select>
           
           <div class="invalid-feedback">
-            <strong *ngIf="oficina?.errors?.required">
+            <strong *ngIf="asig?.errors?.required">
               Campo requerido
             </strong>
           </div>
@@ -1370,7 +1375,8 @@
 
     <button 
     class="btn btn-danger" 
-    (click)="close()">
+    (click)="closeUpdateMedico()"
+    >
       <i class="fas fa-times"></i> 
       Cerrar
     </button>
