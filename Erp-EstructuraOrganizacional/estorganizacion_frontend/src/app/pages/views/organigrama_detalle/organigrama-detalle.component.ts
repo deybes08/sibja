@@ -187,37 +187,37 @@ export class OrganigramaDetalleComponent implements OnInit {
   //Modal para Crear nuevo Registro y para Actualizar
   amOrganigramaDet(
     dorganigramaDet,
-    amorganigramaDet,
-    cargos,
-    puestos,
-    unidadorganizacional
+    amorganigramaDet
   ) {
     this.ngModal.open(amorganigramaDet, this.modalOptions);
     this.escalaSalarial = null;
     this.escalaSalariales = [];
+
     this.getAllEscalaSalarialVigente();
-    if (dorganigramaDet !== undefined) {
+
+    if (dorganigramaDet != undefined) {
       this.escalaSalarial = dorganigramaDet.detalleEscalaSalarial.escalaSalarial;
-      this.getDetalleEscalaSalarialDisponible(this.escalaSalarial);
+
       this.organigramaDetalle = dorganigramaDet;
+      this.getDetalleEscalaSalarialDisponible(this.escalaSalarial);
+      
       this.titulo = "Edicion de Organigrama Detalle";
       this.nuevo = false;
     } else {
       this.titulo = "Nuevo Organigrama Detalle";
       this.organigramaDetalle = new OrganigramaDetalle();
       this.nuevo = true;
-      this.cargos = cargos;
-      this.puestos = puestos;
-      this.unidadOrganizacional = unidadorganizacional;
     }
   }
+
   //Creacion de un registro
   create(): void {    
     if ( this.mostrarBotonNuevo == true){
       this.mostrarBotonNuevo = false;      
       this.organigramaDetalle.estado = 'BORRADOR';
       this.organigramaDetalle.organigrama = this.organigrama;
-      this.organigramaDetalle.unidadorganizacional = this.unidadOrganizacional as UnidadOrganizacional;            
+      this.organigramaDetalle.unidadorganizacional = this.dunidadOrganizacional; 
+      console.log('Unidad Organizacional:', this.organigramaDetalle);           
       this.organigramaDetService.createOrganigramaDetalle(this.organigramaDetalle)
       .subscribe((response) => {
         this.close();
@@ -303,8 +303,7 @@ export class OrganigramaDetalleComponent implements OnInit {
   }
 
   getDetalleEscalaSalarialDisponible(escalaSalarial) {
-
-    this.organigramaDetalle.fechaInicio = escalaSalarial.fechaInicio;
+    
     this.detalleEscalaSalariales = [];
 
     if (escalaSalarial.eventual) {
