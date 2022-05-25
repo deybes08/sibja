@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.pbja.dao.IDetallePaqueteDao;
 import bo.gob.bja.pbja.entities.DetallePaquete;
+import bo.gob.bja.pbja.entities.Paquete;
 import bo.gob.bja.pbja.services.IDetallePaqueteService;
 
 @Service
@@ -39,10 +40,9 @@ public class DetallePaqueteServiceImpl implements IDetallePaqueteService{
     public void delete(Long id) {
         detallePaqueteDao.deleteById(id);
     }
-    
+
     @Override
-    @Transactional(readOnly = true)
-    public List<DetallePaquete> listaProductoPaquete(String idPaquete) {
-        return detallePaqueteDao.listaProductoPaquete(idPaquete);
+    public List<DetallePaquete> findByPaquete(Paquete paquete) {
+        return detallePaqueteDao.findByPaquete(paquete);
     }
 }

@@ -3,6 +3,7 @@ package bo.gob.bja.pbja.services;
 import java.util.List;
 
 import bo.gob.bja.pbja.entities.DetallePaquete;
+import bo.gob.bja.pbja.entities.Paquete;
 
 public interface IDetallePaqueteService {
 
@@ -14,5 +15,5 @@ public interface IDetallePaqueteService {
 
     public void delete(Long id);
     
-    public List<DetallePaquete> listaProductoPaquete(String idPaquete);
+    public List<DetallePaquete> findByPaquete(Paquete paquete);
 }
