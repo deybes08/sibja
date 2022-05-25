@@ -2,6 +2,9 @@ package bo.gob.bja.pbja.services;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import bo.gob.bja.pbja.entities.Causa;
 
 public interface ICausaService {
@@ -12,5 +15,7 @@ public interface ICausaService {
 
     public Causa save(Causa causa);
 
-    public void delete(Long id);   
+    public void delete(Long id);
+    
+    public Page<Causa> findCausas(String descripcion,Pageable pageable); 
 }

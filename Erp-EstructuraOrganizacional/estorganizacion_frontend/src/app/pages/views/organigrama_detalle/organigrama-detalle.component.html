@@ -89,11 +89,22 @@
                                     *ngIf="organigramaDetalle.estado == 'VIGENTE'">{{organigramaDetalle.estado}}</label>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1"
-                                    (click)="amOrganigramaDet(organigramaDetalle,amorganigramaDet)" [hidden]="organigramaDetalle.estado !=='BORRADOR'"><i
-                                        class="fa fa-edit"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger"
-                                    (click)="delete(organigramaDetalle)" [hidden]="organigramaDetalle.estado !=='BORRADOR'"><i class="fa fa-trash"></i></a>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-warning mr-1"
+                                (click)="amOrganigramaDet(organigramaDetalle, amorganigramaDet)" 
+                                [hidden]="organigramaDetalle.estado !=='BORRADOR'"
+                                >
+                                    <i class="fa fa-edit"></i>
+                                </a>
+
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-danger"
+                                (click)="delete(organigramaDetalle)" 
+                                [hidden]="organigramaDetalle.estado !=='BORRADOR'">
+                                    <i class="fa fa-trash"></i>
+                                </a>
                             </td>
                         </tr>
                     </tbody>
@@ -121,7 +132,7 @@
 <!--begin modal -->
 <ng-template #amorganigramaDet let-c="close" let-d="dismiss" >
     <div class="modal-header">
-      <h4 class="modal-title">{{ titulo }}</h4>
+        <h4 class="modal-title">{{ titulo }}</h4>
     </div>
     <div class="modal-body">    
         <div class="row">
@@ -137,7 +148,13 @@
             <div class="form-group row">
                 <label class="col-md-4 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>&nbsp;Escala Salarial:</label>
                 <div class="col-md-8  p-l-5 p-r-5">
-                    <select  [compareWith]="compararEscalaSalarial"  class="form-control" name="escalaSalarial" [(ngModel)]="escalaSalarial" (ngModelChange)="(getDetalleEscalaSalarialDisponible(escalaSalarial))" [disabled]="!nuevo">
+                    <select  
+                    [compareWith]="compararEscalaSalarial"  
+                    class="form-control" 
+                    name="escalaSalarial" 
+                    [(ngModel)]="escalaSalarial" 
+                    (ngModelChange)="(getDetalleEscalaSalarialDisponible(escalaSalarial))" 
+                    [disabled]="!nuevo">
                         <option *ngFor="let escalaSalarial of escalaSalariales" [ngValue]="escalaSalarial">{{escalaSalarial.denominacion + " [ " + (escalaSalarial.eventual?'EVENTUAL':'ITEM') + " ]"}}</option>
                     </select>                     
                 </div>
