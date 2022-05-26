@@ -5,6 +5,7 @@ export class Paquete {
   idPaquete:          number;
   descripcionPaquete: string;
   estado:             boolean;
+  estadoPaquete:      string;
   tipoPaquete:        TipoPaquete;
   convenioSedem:      ConvenioSedem;
 }

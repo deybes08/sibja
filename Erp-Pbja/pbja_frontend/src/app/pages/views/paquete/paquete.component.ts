@@ -38,6 +38,7 @@ export class PaqueteComponent implements OnInit {
   productos: Producto[];
   producto: Producto;
   modalOptionsCantidadProducto: NgbModalOptions;
+  titulomodalCantidad: string;
   detallePaquetes: DetallePaquete[];
   detallePaquete: DetallePaquete;
   totalProductosAsignados: number = 0;
@@ -137,24 +138,30 @@ export class PaqueteComponent implements OnInit {
       this.nuevo = false;
     }
   }
+  listDetallePaquete (paquete, paqueteventanalectura) {
+    this.ngModal.open(paqueteventanalectura, this.modalOptions);
+    if (paquete !== undefined) {
+      this.getAllDetallePaquete(paquete);
+      this.titulomodal = 'Detalle Paquete';
+      this.paquete = paquete;
+      this.nuevo = false;
+    }
+  }
   asignarProductoAlPaquete(detallePaquete, producto,cantidadMod) {
     this.ngModal.open(cantidadMod, this.modalOptionsCantidadProducto);
     if (detallePaquete !== undefined) {
       this.detallePaquete = detallePaquete;
       this.nuevo = false;
-      if (producto !== undefined){
-        this.producto = producto;
-      }else{
-        this.producto = new Producto();
-      }
+
+      this.producto = detallePaquete.producto;
+      this.titulomodalCantidad = 'Edición Producto Asignado';
     } else {
       this.detallePaquete = new DetallePaquete();
       this.nuevo = true;
-      if (producto !== undefined){
-        this.producto = producto;
-      }else{
-        this.producto = new Producto();
-      }
+
+      this.producto = producto;
+      this.detallePaquete.producto = producto;
+      this.titulomodalCantidad = 'Nuevo Producto Para Asignar';
     }
  }
  createDetallePaquete(): void {
@@ -244,6 +251,7 @@ habilitarDetallePaquete(detallePaquete) {
       this.estadoBoton = false;
 
       this.paquete.estado = true;
+      this.paquete.estadoPaquete = 'BORRADOR';
       this.paqueteService.createPaquete(this.paquete)
       .subscribe((response) => {
         this.getAllPaquete();
@@ -273,10 +281,34 @@ habilitarDetallePaquete(detallePaquete) {
       swal.fire('Actualizacion', `<b>Paquete</b> : ${response.mensaje}`, 'success');
     });
   }
+  putEstadoPaquete(paquete, estadoPaquete) {
+    let estadoMensaje = "";
+    if (estadoPaquete === "APROBADO") estadoMensaje = "Aprobar";
+
+    if (estadoPaquete === "VIGENTE") estadoMensaje = "Poner en Vigencia";
+
+    if (estadoPaquete === "BORRADOR") estadoMensaje = "Desaprobar";
+
+    swal.fire({
+      title: "Estás seguro?",
+      text: "¡No podrás revertir esto!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#00acac",
+      cancelButtonColor: "#d33",
+      confirmButtonText: `Si, ${estadoMensaje}!`,
+    }).then((result) => {
+      if (result.value) {
+        this.paquete = paquete;
+        this.paquete.estadoPaquete = estadoPaquete;
+        this.update();
+      }
+    });
+  }
   deshabilitar(paquete) {
     swal.fire({
       title: 'Estás seguro?',
-      text: '¡De dar de Baja!',
+      text: '¡No podrás revertir esto!',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#00acac',
@@ -286,6 +318,7 @@ habilitarDetallePaquete(detallePaquete) {
     .then((result) => {
       if (result.value) {
         paquete.estado = false;
+        paquete.estadoPaquete = 'ELIMINAR';
         this.paqueteService.updatePaquete(paquete)
         .subscribe((response) => {
           this.getAllPaquete();
@@ -357,7 +390,7 @@ habilitarDetallePaquete(detallePaquete) {
   getAllDetallePaquete(paquete) {
     this.detallePaqueteService.getAllDetallePaquetes(paquete)
     .subscribe((response) => {
-      this.detallePaquetes = response;
+      this.detallePaquetes = response.filter(productoItem => productoItem.estado == true);;
       this.totalProductosAsignados = this.detallePaquetes.length;
     });
   }

@@ -30,6 +30,8 @@ public class Paquete implements Serializable{
     @Column(name = "descripcion_paquete")
     private String descripcionPaquete;
     private Boolean estado;
+    @Column(name = "estado_paquete")
+    private String estadoPaquete;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
