@@ -1,11 +1,8 @@
 import { HttpEventType } from '@angular/common/http';
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
-import { PaginadorService } from '../../../components/paginador/paginador.service';
 import { Administrativo } from '../../../entities/Administrativo';
 import { AsignacionRedsaludCentrosalud } from '../../../entities/AsignacionRedsaludCentrosalud';
 import { Departamento } from '../../../entities/departamento';

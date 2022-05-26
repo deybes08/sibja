@@ -22,6 +22,7 @@ import { Planta } from '../../../entities/planta';
 
 
 import { PaginadorService } from '../../../components/paginador/paginador.service';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-condicionlaboral',
@@ -39,11 +40,16 @@ export class CondicionlaboralComponent implements OnInit {
   entidades: Entidad[];
   direccionAdministrativas: DireccionAdministrativa[];
   unidadesOrganizacionales: UnidadOrganizacional[];
+  unidadOrganizacional: UnidadOrganizacional;
   organigramaDetalles: OrganigramaDetalle[];
+  organigramaDetalleInformacion: OrganigramaDetalle;
   fuenteFinanciamiento: FuenteFinanciamiento;
   recindirCondicionLaboral: RecindirCondicionLaboral = new RecindirCondicionLaboral();
   tipoContrato: TipoContrato;
   contrato: Contrato;
+  contratoInformacion: CondicionLaboral;
+  plantaInformacion: CondicionLaboral;
+  itemInformacion: OrganigramaDetalle;
 
   modalOptions: NgbModalOptions;
 
@@ -60,6 +66,13 @@ export class CondicionlaboralComponent implements OnInit {
   titulo: string;
   total: number;
   tipo: string;
+  verDetalle: Boolean = false;
+  verContrato: Boolean = false;
+  verItem: Boolean = false;
+  verInactivo: Boolean = false;
+
+  rutaImagen: string;
+  rutaImagenDefault: string = `${environment.host}/image/user.png`;
   
   /*******Para paginador*******/
 	buscar:any;
@@ -68,17 +81,25 @@ export class CondicionlaboralComponent implements OnInit {
 	parametrosBusqueda:object = {};
 	/****************************/
 
-  constructor(private empleadoService: EmpleadoService, private condicionLaboralService: CondicionlaboralService, 
-    private activateRoute: ActivatedRoute, private ngModal: NgbModal, private tipoContratoService: TipocontratoService,
-    private fuenteFinanciamientoService: FuentefinanciamientoService, private paginadorService:PaginadorService) {
+  constructor(
+    private empleadoService: EmpleadoService, 
+    private condicionLaboralService: CondicionlaboralService, 
+    private activateRoute: ActivatedRoute, 
+    private ngModal: NgbModal, 
+    private tipoContratoService: TipocontratoService,
+    private fuenteFinanciamientoService: FuentefinanciamientoService, 
+    private paginadorService:PaginadorService) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
-      keyboard: false
+      keyboard: false,
+      size: 'lg'
     };
   }
 
   ngOnInit() {
+    this.rutaImagen = `${environment.host}/api/uploads/img/`;
+
     this.activateRoute.params.subscribe(
       (params: Params) => {
         this.getEmpleado(params.idempleado);
@@ -92,7 +113,9 @@ export class CondicionlaboralComponent implements OnInit {
 
   getEmpleado(idempleado) {
     this.empleadoService.getEmpleado(idempleado).subscribe((response) => {
+      
       this.empleado = response;
+
       this.condicionLaboralService.getFilePersonal(this.empleado).subscribe((filepersonal) => {
         this.filePersonal = filepersonal;
         this.agregarParametrosBusquedaPaginador('filePersonal', this.filePersonal, 'getEmpleado', 0, false);
@@ -104,13 +127,13 @@ export class CondicionlaboralComponent implements OnInit {
   agregarParametrosBusquedaPaginador(clave, valor, disparador, pagina, ejecutarBusqueda){
     if(disparador == "paginador"){
 			if (this.buscar == null || this.buscar === '' || this.buscar === undefined) {
-			  	valor = '*';
+			  valor = '*';
 			}else{
-			  	valor = this.buscar;
+		    valor = this.buscar;
 			}
 		}else{
 			if (valor == null || valor === '' || valor === undefined) {
-			  	valor = '*';
+			  valor = '*';
 			}
 		}
 
@@ -122,6 +145,35 @@ export class CondicionlaboralComponent implements OnInit {
   getCondicionLaboral() {
     this.condicionLaboralService.getCondicionLaboral(this.filePersonal).subscribe((condicionlaboral) => {
       this.condicionLaboral = condicionlaboral;
+
+      if( this.condicionLaboral !== null ) {
+        if( this.condicionLaboral.tipo == 'CONTRATO') {
+          this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
+          .subscribe((response) => {
+            this.contratoInformacion = response;
+            this.verContrato = true;
+            this.verItem = false;
+            this.verInactivo = false; 
+          });
+        } else {
+          this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
+          .subscribe((response) => {
+            this.plantaInformacion = response;
+
+            this.condicionLaboralService.getDetalleOrganigramaById(this.plantaInformacion.organigramaDetalle.idorganigramadetalle)
+            .subscribe((response) => {
+              this.itemInformacion = response;
+              this.verContrato = false;
+              this.verItem = true;
+              this.verInactivo = false;
+            });
+          });
+        }
+      } else {
+        this.verContrato = false;
+        this.verItem = false;
+        this.verInactivo = true;
+      }
     });
   }
 
@@ -159,20 +211,20 @@ export class CondicionlaboralComponent implements OnInit {
   getContratos(clave, valor, disparador, pagina, ejecutarBusqueda) {
     if(disparador == "paginador"){
 			if (this.buscar == null || this.buscar === '' || this.buscar === undefined) {
-			  	valor = '*';
+			  valor = '*';
 			}else{
 			  	valor = this.buscar;
 			}
 		}else{
 			if (valor == null || valor === '' || valor === undefined) {
-			  	valor = '*';
+			  valor = '*';
 			}
 		}
 
 		if(disparador != "disparador"){	
 			this.parametrosBusqueda[clave] = valor;
 		}
-	  
+
 		if(ejecutarBusqueda == true){
       this.mostrarCombos();
       this.condicionLaboralService.getContratoByTipoContratoAndFilePersonal(pagina, this.parametrosBusqueda)
@@ -182,6 +234,7 @@ export class CondicionlaboralComponent implements OnInit {
           })
         ).subscribe(response => {
           this.contratos = response.content as Contrato[];
+
           this.total = this.contratos.length;
 
           this.botonActivoPaginador = pagina + 1;
@@ -249,7 +302,8 @@ export class CondicionlaboralComponent implements OnInit {
       this.botonNuevoContrato = true;
     }
 
-    this.getDetalleOrganigrama(unidadOrganizacional);
+    this.unidadOrganizacional = unidadOrganizacional;
+    this.tipo = tipo;
   }
 
   amPlanta (planta, amplanta) {
@@ -257,21 +311,35 @@ export class CondicionlaboralComponent implements OnInit {
     this.titulo = 'Nuevo Registro';
     this.planta = new Planta();
     this.nuevo = true;
+
+    this.getDetalleOrganigrama();
   }
 
   amContrato (contrato, tipoContrato, am) {
+
     this.tipoContrato = tipoContrato;
     this.ngModal.open(am, this.modalOptions);
     this.titulo = 'Nuevo Registro';
     this.contrato = new Contrato();
     this.nuevo = true;
+
+    this.getDetalleOrganigrama();
   }
 
-  getDetalleOrganigrama(unidadOrganizacional) {
-    this.condicionLaboralService.getDetalleOrganigrama(unidadOrganizacional)
-    .subscribe((response) => {                  
-      this.organigramaDetalles = response;           
-    })
+  getDetalleOrganigrama() {
+
+    if ( this.tipo === 'planta' ) { 
+      this.condicionLaboralService.getDetalleOrganigramaItem(this.unidadOrganizacional)
+      .subscribe((response) => {                  
+        this.organigramaDetalles = response;           
+      })
+    } else {
+      this.condicionLaboralService.getDetalleOrganigramaEventual(this.unidadOrganizacional)
+      .subscribe((response) => {                  
+        this.organigramaDetalles = response;           
+      })
+    }
+    
   }
 
   createContrato(): void {
@@ -279,7 +347,6 @@ export class CondicionlaboralComponent implements OnInit {
     this.contrato.filePersonal = this.filePersonal;
     this.contrato.tipo = 'CONTRATO';
     this.contrato.estado = true;
-    this.contrato.nroContrato = 'PRESIDENCIA/01/2020';
     
     this.condicionLaboralService.createContrato(this.contrato)
     .subscribe((response) => {
@@ -289,6 +356,7 @@ export class CondicionlaboralComponent implements OnInit {
       this.botonNuevoPlanta = false;
       this.botonNuevoContrato = false;
       swal.fire('Nuevo Registro', `<b>${response.contrato.tipo}</b> : ${response.mensaje}`, 'success');
+      this.getCondicionLaboral();
     });
   }
 
@@ -305,6 +373,7 @@ export class CondicionlaboralComponent implements OnInit {
       this.botonNuevoPlanta = false;
       this.botonNuevoContrato = false;
       swal.fire('Nuevo Registro', `<b>${response.planta.tipo}</b> : ${response.mensaje}`, 'success');
+      this.getCondicionLaboral();
     });
   }
 
@@ -318,6 +387,8 @@ export class CondicionlaboralComponent implements OnInit {
       this.btnRecindirContrato = false;
       this.btnRecindirPlanta = true;
     }
+
+    this.getCondicionLaboral();
   }
 
   createRecindirCondicionLaboralContrato(): void {
@@ -344,6 +415,11 @@ export class CondicionlaboralComponent implements OnInit {
       this.botonNuevoContrato = true;
       swal.fire('Nuevo Registro', `<b>Contrato</b> : ${response.mensaje}`, 'success');
     });
+  }
+
+  cargarDatos(contrato) {
+    this.organigramaDetalleInformacion = contrato;
+    this.verDetalle = true;
   }
 
   close(): void {

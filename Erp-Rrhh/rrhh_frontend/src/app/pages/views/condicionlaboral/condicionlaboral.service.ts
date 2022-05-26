@@ -32,6 +32,10 @@ export class CondicionlaboralService {
     return this.http.get<CondicionLaboral>(`${this.host}/activo/${filepersonal.idFilePersonal}`);
   }
 
+  getCondicionLaboralVigente(condicionLaboral: CondicionLaboral): Observable<Contrato> {
+    return this.http.get<Contrato>(`${this.host}/${condicionLaboral.idCondicionLaboral}`);
+  }
+
   getContratoByTipoContratoAndFilePersonal(page: number, parametrosBusqueda: object): Observable<any> {
     /***************extraer variables del objeto******************/
     let tipoContrato = parametrosBusqueda["tipoContrato"];
@@ -106,6 +110,14 @@ export class CondicionlaboralService {
     return this.http.get<any>(`${this.host_eo}organigramaDetalle/detalleuo/${unidadOrganizacional.iduo}`);
   }
 
+  getDetalleOrganigramaItem(unidadOrganizacional: UnidadOrganizacional):Observable<any>{
+    return this.http.get<any>(`${this.host_eo}organigramaDetalle/detalleuo/item/${unidadOrganizacional.iduo}`);
+  }
+
+  getDetalleOrganigramaEventual(unidadOrganizacional: UnidadOrganizacional):Observable<any>{
+    return this.http.get<any>(`${this.host_eo}organigramaDetalle/detalleuo/eventual/${unidadOrganizacional.iduo}`);
+  }
+
   getListPlantasCondicionLaboral(page: number, filepersonal: FilePersonal): Observable<any> {
     return this.http.get(`${this.host}/planta/${page}/${filepersonal.idFilePersonal}`).pipe(
       tap((response: any) => {
@@ -141,6 +153,10 @@ export class CondicionlaboralService {
         return throwError(e);
       })
     );
+  }
+
+  getDetalleOrganigramaById(id: number):Observable<any>{
+    return this.http.get<any>(`${this.host_eo}organigramaDetalle/${id}`);
   }
   
 }

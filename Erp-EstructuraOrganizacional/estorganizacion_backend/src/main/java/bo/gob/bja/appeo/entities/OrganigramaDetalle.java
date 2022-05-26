@@ -83,11 +83,11 @@ public class OrganigramaDetalle implements Serializable{
     @PrePersist
     public void prePersist() {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
-           .getRequest();
-           fechaCreacion = LocalDateTime.now();
-           estadoRegistro = true;
-           hostCreacion = request.getRemoteHost();
-           usuarioCreacion =request.getUserPrincipal().getName();
+        .getRequest();
+        fechaCreacion = LocalDateTime.now();
+        estadoRegistro = true;
+        hostCreacion = request.getRemoteHost();
+        usuarioCreacion =request.getUserPrincipal().getName();
     }
 
     @PreUpdate

@@ -67,6 +67,16 @@ public class OrganigramaDetalleServiceImpl implements IOrganigramaDetalleService
 
     @Override
     public void actulaizarOrganigramaDetalle(String estado, Long idorganigrama) {
-       organigramaDetDao.actulaizarOrganigramaDetalle(estado, idorganigrama);
+        organigramaDetDao.actulaizarOrganigramaDetalle(estado, idorganigrama);
+    }
+
+    @Override
+    public List<OrganigramaDetalle> findDetalleByUnidadOrganizacionalItem(Long iduo) {
+        return organigramaDetDao.findDetalleByUnidadOrganizacionalItem(iduo);
+    }
+
+    @Override
+    public List<OrganigramaDetalle> findDetalleByUnidadOrganizacionalEventual(Long iduo) {
+        return organigramaDetDao.findDetalleByUnidadOrganizacionalEventual(iduo);
     }
 }
