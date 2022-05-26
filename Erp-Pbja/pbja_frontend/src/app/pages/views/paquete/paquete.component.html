@@ -53,12 +53,12 @@
                         <td>
                             <a
                             href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" [hidden]="paquete.estado==false"
-                            title="EDITAR CURSO"
+                            title="EDITAR PAQUETE"
                             (click)="amPaquete(paquete,am)"><i class="fa fa-edit"></i></a>
                             <a
                             href="javascript:void(0)" class="btn btn-sm btn-inverse mr-1" [hidden]="paquete.estado==false"
-                            title="Asignación de Productos"
-                            (click)="amRolSubmenu(paquete,paquetes,am)"><i class="fa fa-user"></i></a>
+                            title="ASIGNACIÓN DE PRODUCTOS"
+                            (click)="amDetallePaquete(paquete,paqueteventana)"><i class="fa fa-user"></i></a>
                             <a
                             href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="paquete.estado==false"
                             title="DESHABILITAR REGISTRO"
@@ -166,56 +166,102 @@
 </ng-template>
 <!-- end modal -->
 
-<!-- begin modal paquetemenu -->
-<ng-template #paquetemenu let-c="close" let-d="dismiss">
+<!-- begin modal paqueteventana -->
+<ng-template #paqueteventana let-c="close" let-d="dismiss">
   <div class="modal-header">
     <h4 class="modal-title">{{ titulomodal }}</h4>
   </div>
   <div class="modal-body">
-
     <div class="form-group row">
+      <div class="input-group">
+        <input type="text" class="form-control" name="buscarPro" placeholder="BUSCAR PRODUCTO DISPONIBLE"
+        (keyup.enter)="getAllProductos()" [(ngModel)]="buscarPro"
+        (ngModelChange)="buscarPro = $event.toUpperCase()">
+        <span class="input-group-append">
+            <button class="btn btn-info" type="button" title="BUSCAR PRODUCTO DISPONIBLE"
+            (click)="getAllProductos()"><i class="fa fa-search"></i></button>
+        </span>
+      </div>
       <div class="col-md-6 table-responsive p-5">
           <table  class="table  table-bordered table-hover table-condensed">
               <thead>
                   <tr class="success">
-                      <th class="text-center" colspan="2">
-                        <h4 class="m-0"><b class="p-0">Disponibles</b></h4>
+                      <th class="text-center" colspan="3">
+                        <h4 class="m-0"><b class="p-0">Productos Disponibles</b></h4>
                       </th>
                   </tr>
+                  <tr class="info">
+                    <th class="text-center p-5 form-group-lg"><b class="p-0">Producto</b></th>
+                    <th class="text-center p-5 form-group-lg"><b class="p-0">Cantidad</b></th>
+                    <th class="text-center p-5 form-group-lg"><b class="p-0">Opciones</b></th>
+                </tr>
               </thead>
               <tbody>
-                  <tr  *ngFor="let submenu of dsubmenusNoAsignado">
+                  <tr  *ngFor="let producto of productos">
+                      <td class="text-center p-5"><p class="m-0"><b>{{producto.descripcionProducto}}</b></p></td>
+                      <td class="text-center p-5"><p class="m-0"><b>{{producto.unidad}}</b></p></td>
                       <td class="text-center p-5">
-                          <p class="m-0"><b>{{submenu.title}}</b></p>
-                      </td>
-                      <td class="text-center p-5">
-                        <a class="btn btn-success btn-icon btn-circle btn-sm" (click)="asignarRolSubMenu(submenu)">
+                        <a class="btn btn-success btn-icon btn-circle btn-sm"
+                        (click)="asignarProductoAlPaquete(undefined,producto,cantidadMod)">
                           <i class="fa fa-check"></i>
                         </a>
                       </td>
                   </tr>
               </tbody>
           </table>
+          <ngb-pagination
+          class="d-flex justify-content-center table-responsive"
+          *ngIf="productos?.length>0"
+          (pageChange)="cambioPaginaProducto($event)"
+          [collectionSize]="totalElementsPro"
+          [(page)]="currenPagePro"
+          [pageSize]="itemsPagePro"
+          [maxSize]="10"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          >
+              <ng-template ngbPaginationPrevious>Ant.</ng-template>
+              <ng-template ngbPaginationNext>Sig.</ng-template>
+          </ngb-pagination>
       </div>
 
       <div class="col-md-6 table-responsive p-5">
           <table  class="table  table-bordered table-hover table-condensed">
               <thead>
                   <tr class="info">
-                      <th class="text-center" colspan="2">
-                        <h4 class="m-0"><b class="p-0">Asignados</b></h4>
+                      <th class="text-center" colspan="3">
+                        <h4 class="m-0"><b class="p-0">{{totalProductosAsignados}} Productos Asignados</b></h4>
                       </th>
                   </tr>
+                  <tr class="info">
+                    <th class="text-center p-5 form-group-lg"><b class="p-0">Nro.</b></th>
+                    <th class="text-center p-5 form-group-lg"><b class="p-0">Producto</b></th>
+                    <th class="text-center p-5 form-group-lg"><b class="p-0">Cantidad</b></th>
+                    <th class="text-center p-5 form-group-lg"><b class="p-0">Opciones</b></th>
+                </tr>
               </thead>
               <tbody>
-                  <tr *ngFor="let submenu of dsubmenusAsignado">
+                  <tr *ngFor="let detallePaquete of detallePaquetes; let i = index">
+                      <td class="text-center p-5 form-group-lg"><b>{{i + 1}}</b></td>
                       <td class="text-center p-5 form-group-lg">
-                        <p class="m-0"><b>{{submenu.title}}</b></p>
+                        <p class="m-0"><b>{{detallePaquete.producto.descripcionProducto}}</b></p>
+                      </td>
+                      <td class="text-center p-5 form-group-lg">
+                        <p class="m-0"><b>{{detallePaquete.cantidad}}</b></p>
                       </td>
                       <td class="text-center p-5">
-                        <a class="btn btn-danger btn-icon btn-circle btn-sm" (click)="eliminarRolSubMenu(submenu)">
-                          <i class="fa fa-trash"></i>
-                        </a>
+                        <a class="btn btn-warning btn-icon btn-circle btn-sm" [hidden]="detallePaquete.estado==false"
+                          title="EDITAR CANTIDAD"
+                          (click)="asignarProductoAlPaquete(detallePaquete,producto,cantidadMod)">
+                          <i class="fa fa-edit"></i></a>
+                        <a class="btn btn-danger btn-icon btn-circle btn-sm" [hidden]="detallePaquete.estado==false"
+                          title="DESHABILITAR PRODUCTO"
+                          (click)="deshabilitarDetallePaquete(detallePaquete)">
+                          <i class="fa fa-trash"></i></a>
+                        <a class="btn btn-success btn-icon btn-circle btn-sm" [hidden]="detallePaquete.estado==true"
+                          title="HABILITAR PRODUCTO"
+                          (click)="habilitarDetallePaquete(detallePaquete)">
+                          <i class="fa fa-check"></i></a>
                       </td>
                   </tr>
               </tbody>
@@ -225,6 +271,60 @@
   </div>
   <div class="modal-footer">
     <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+  </div>
+</ng-template>
+<!-- end modal -->
+
+<!-- begin modal am -->
+<ng-template #cantidadMod let-c="close" let-d="dismiss" >
+  <div class="modal-header">
+    <h4 class="modal-title">Cantidad de Productos</h4>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <p class="text text-danger">(*) Campos Obligatorios</p>
+    </div>
+    <form #myForm="ngForm">
+      <div class="form-row">
+        <div class="form-group col-md-12">
+          <b class="text-danger">*</b><label for="nombre">Cantidad</label>
+          <input
+          type="text" [(ngModel)]="detallePaquete.cantidad"
+          name="cantidad" class="form-control" placeholder="Cantidad" #cantidad="ngModel"
+          [ngClass]="{'is-invalid': cantidad?.errors && (cantidad?.touched || cantidad?.dirty),
+          'is-valid':cantidad?.valid}" required>
+          <div class="invalid-feedback">
+            <strong *ngIf="cantidad?.errors?.required">Campo requerido</strong>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button
+    class="btn btn-success"
+    (click)="createDetallePaquete()"
+    [hidden]="!nuevo"
+    [disabled]="myForm.invalid">
+      <i class="fas fa-save"></i>
+      Guardar
+    </button>
+
+    <button
+    class="btn btn-warning"
+    (click)="updateDetallePaquete()"
+    [hidden]="nuevo"
+    [disabled]="myForm.invalid">
+      <i class="fas fa-save"></i>
+      Guardar Cambios
+    </button>
+
+    <button
+    class="btn btn-danger"
+    (click)="closeCantidad()">
+      <i class="fas fa-times"></i>
+      Cerrar
+    </button>
   </div>
 </ng-template>
 <!-- end modal -->

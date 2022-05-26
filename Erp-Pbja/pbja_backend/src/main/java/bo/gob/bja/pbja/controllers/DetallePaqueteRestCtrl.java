@@ -18,6 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.pbja.entities.DetallePaquete;
+import bo.gob.bja.pbja.entities.Paquete;
 import bo.gob.bja.pbja.services.IDetallePaqueteService;
 
 @RestController
@@ -122,8 +123,8 @@ public class DetallePaqueteRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
 
-    @GetMapping("/detallePaquete/listaProductoPaquete/{idPaquete}")
-    public List<DetallePaquete> listaProductoPaquete(@PathVariable String idPaquete){
-        return detallePaqueteService.listaProductoPaquete(idPaquete);
+    @GetMapping("/detallePaquete/listaProductoPaquete/{paquete}")
+    public List<DetallePaquete> listaProductoPaquete(@PathVariable Paquete paquete){
+        return detallePaqueteService.findByPaquete(paquete);
     }
 }

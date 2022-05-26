@@ -5,6 +5,7 @@ import swal from 'sweetalert2';
 import { catchError } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 import { DetallePaquete } from '../../../entities/detallePaquete';
+import { Paquete } from '../../../entities/paquete';
 
 @Injectable({
   providedIn: 'root'
@@ -19,22 +20,9 @@ export class DetallePaqueteService {
     return this.http.get<DetallePaquete[]>(this.host);
   }
 
-  //getAllDetallePaquetes(page: number, buscar: string): Observable<any> {
-  //  return this.http.get(this.host + '/page/' + page  + '/' + buscar).pipe(
-  //    tap((response: any) => {
-  //      (response.content as DetallePaquete[]).forEach(detallePaquete => {});
-  //    }),
-  //    map((response: any) => {
-  //      (response.content as DetallePaquete[]).map(detallePaquete => {
-  //        return detallePaquete;
-  //      });
-  //      return response;
-  //    }),
-  //    tap(response => {
-  //      (response.content as DetallePaquete[]).forEach(detallePaquete => {});
-  //    })
-  //  );
-  //}
+  getAllDetallePaquetes(paquete: Paquete): Observable<any> {
+    return this.http.get<DetallePaquete[]>(this.host + '/listaProductoPaquete/' + paquete.idPaquete);
+  }
 
   createDetallePaquete(detallePaquete: DetallePaquete): Observable<any> {
     return this.http.post<any>(this.host, detallePaquete).pipe(
