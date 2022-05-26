@@ -153,6 +153,7 @@
                 </a>
             </div>
         </div>
+
         <div class="row p-b-5">
             <div class="col-md-4">
                 <label for="sexo">Condición Laboral</label>
@@ -180,6 +181,7 @@
                 </select>
             </div>
         </div>
+
         <div class="row p-b-5" *ngIf="combosNuevoRegistro">
             <div class="col-md-4">
                 <label>Entidad</label>
@@ -227,15 +229,16 @@
             </div>
         </div>
 
-        <div class="alert alert-info" *ngIf="plantas?.length == 0 && tipo=='item'">
+        <div class="alert alert-info" *ngIf="plantas?.length == 0 && tipo=='planta'">
             <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
         </div>
 
         <div class="alert alert-info" *ngIf="contratos?.length == 0 && tipo=='contrato'">
             <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
         </div>
+
         <div data-scrollbar="true" data-height="280px">
-            <div class="table-responsive">
+            <div class="table-responsive" *ngIf="plantas?.length > 0">
                 <table class="table table-hover xs" *ngIf="plantas?.length > 0">
                     <thead>
                         <tr>
@@ -262,6 +265,23 @@
                     </tbody>
                 </table>
 
+                <ngb-pagination 
+                class="d-flex justify-content-center table-responsive" 
+                *ngIf="plantas?.length>0" 
+                (pageChange)="cambioPaginaPlanta($event)" 
+                [collectionSize]="totalElements" 
+                [(page)]="currenPage"
+                [pageSize]="itemsPage" 
+                [maxSize]="10" 
+                [rotate]="true" 
+                [boundaryLinks]="true"
+                >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+                </ngb-pagination>
+            </div>
+
+            <div class="table-responsive" *ngIf="contratos?.length > 0">
                 <table class="table table-hover xs" *ngIf="contratos?.length > 0">
                     <thead>
                         <tr>
@@ -299,11 +319,20 @@
                     </tbody>
                 </table>
 
-                <div class="paginador" *ngFor="let pagina of paginas;">
-                    <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'" (click)="getContratos('', undefined, 'paginador', pagina-1, true)">
-                        {{pagina}}
-                    </div>
-                </div>
+                <ngb-pagination 
+                class="d-flex justify-content-center table-responsive" 
+                *ngIf="contratos?.length>0" 
+                (pageChange)="cambioPaginaContrato($event)" 
+                [collectionSize]="totalElements" 
+                [(page)]="currenPage"
+                [pageSize]="itemsPage" 
+                [maxSize]="10" 
+                [rotate]="true" 
+                [boundaryLinks]="true"
+                >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+                </ngb-pagination>
             </div>
         </div>
     </div>

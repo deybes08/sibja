@@ -75,11 +75,16 @@ export class CondicionlaboralComponent implements OnInit {
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
   
   /*******Para paginador*******/
-	buscar:any;
-	paginas: number[];
-	botonActivoPaginador:number = 0;
-	parametrosBusqueda:object = {};
-	/****************************/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(
     private empleadoService: EmpleadoService, 
@@ -118,28 +123,9 @@ export class CondicionlaboralComponent implements OnInit {
 
       this.condicionLaboralService.getFilePersonal(this.empleado).subscribe((filepersonal) => {
         this.filePersonal = filepersonal;
-        this.agregarParametrosBusquedaPaginador('filePersonal', this.filePersonal, 'getEmpleado', 0, false);
         this.getCondicionLaboral();
       });
     });
-  }
-
-  agregarParametrosBusquedaPaginador(clave, valor, disparador, pagina, ejecutarBusqueda){
-    if(disparador == "paginador"){
-			if (this.buscar == null || this.buscar === '' || this.buscar === undefined) {
-			  valor = '*';
-			}else{
-		    valor = this.buscar;
-			}
-		}else{
-			if (valor == null || valor === '' || valor === undefined) {
-			  valor = '*';
-			}
-		}
-
-		if(disparador != "disparador"){	
-      this.parametrosBusqueda[clave] = valor;
-		}
   }
 
   getCondicionLaboral() {
@@ -178,6 +164,7 @@ export class CondicionlaboralComponent implements OnInit {
   }
 
   opcionCombos(tipo) {
+    this.entidades = [];
     this.contratos = [];
     this.plantas = [];
     this.botonNuevoPlanta = false;
@@ -185,6 +172,7 @@ export class CondicionlaboralComponent implements OnInit {
     this.combosNuevoRegistro = false;
     this.direccionAdministrativas = [];
     this.unidadesOrganizacionales = [];
+    this.getAllEntidad();
     if (tipo === 'planta') {
       this.getCondicionLaboralPlantas();
       this.mostrarCombos();
@@ -208,52 +196,46 @@ export class CondicionlaboralComponent implements OnInit {
     });
   }
 
-  getContratos(clave, valor, disparador, pagina, ejecutarBusqueda) {
-    if(disparador == "paginador"){
-			if (this.buscar == null || this.buscar === '' || this.buscar === undefined) {
-			  valor = '*';
-			}else{
-			  	valor = this.buscar;
-			}
-		}else{
-			if (valor == null || valor === '' || valor === undefined) {
-			  valor = '*';
-			}
-		}
+  getContratos() {
 
-		if(disparador != "disparador"){	
-			this.parametrosBusqueda[clave] = valor;
-		}
+    this.mostrarCombos();
 
-		if(ejecutarBusqueda == true){
-      this.mostrarCombos();
-      this.condicionLaboralService.getContratoByTipoContratoAndFilePersonal(pagina, this.parametrosBusqueda)
-        .pipe(
-          tap(response => {
-            (response.content as Contrato[]).forEach(contrato => {});
-          })
-        ).subscribe(response => {
-          this.contratos = response.content as Contrato[];
+    this.condicionLaboralService.getContratoByTipoContratoAndFilePersonal(
+      this.tipoContrato, 
+      this.filePersonal,
+      this.pagina)
+      .pipe(
+        tap(response => {
+          (response.content as Contrato[]).forEach(contrato => {});
+        })
+      ).subscribe(response => {
+        this.contratos = response.content as Contrato[];
 
-          this.total = this.contratos.length;
+        this.total = response.totalElements;
 
-          this.botonActivoPaginador = pagina + 1;
-          this.paginas = this.paginadorService.ordenarPaginador(pagina, response.totalPages);
-          this.paginas.reverse();
-      });
-		}
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber+1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
+    });
   }
 
   getCondicionLaboralPlantas() {
     this.mostrarCombos();
-    this.condicionLaboralService.getPlantaByFilePersonal(0, this.filePersonal)
+    this.condicionLaboralService.getPlantaByFilePersonal(this.pagina, this.filePersonal)
       .pipe(
         tap(response => {
           (response.content as Planta[]).forEach(planta => {});
         })
       ).subscribe(response => {
+
         this.plantas = response.content as Planta[];
-        this.total = this.plantas.length;
+        this.total = response.totalElements;
+
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber+1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
       });
   }
 
@@ -352,7 +334,7 @@ export class CondicionlaboralComponent implements OnInit {
     .subscribe((response) => {
       this.ngModal.dismissAll();
       this.getCondicionLaboral();
-      this.getContratos("tipoContrato", this.tipoContrato, "busqueda", 0, true);
+      this.getContratos();
       this.botonNuevoPlanta = false;
       this.botonNuevoContrato = false;
       swal.fire('Nuevo Registro', `<b>${response.contrato.tipo}</b> : ${response.mensaje}`, 'success');
@@ -397,7 +379,7 @@ export class CondicionlaboralComponent implements OnInit {
     .subscribe((response) => {
       this.ngModal.dismissAll();
       this.getCondicionLaboral();
-      this.getContratos("tipoContrato", this.tipoContrato, "busqueda", 0, true);
+      this.getContratos();
       this.botonNuevoPlanta = false;
       this.botonNuevoContrato = true;
       swal.fire('Nuevo Registro', `<b>Contrato</b> : ${response.mensaje}`, 'success');
@@ -421,6 +403,16 @@ export class CondicionlaboralComponent implements OnInit {
     this.organigramaDetalleInformacion = contrato;
     this.verDetalle = true;
   }
+
+  cambioPaginaContrato(event) {
+    this.pagina = event-1; 
+    this.getAllTipoContrato();
+  };
+
+  cambioPaginaPlanta(event) {
+    this.pagina = event-1; 
+    this.getCondicionLaboralPlantas();
+  };
 
   close(): void {
     this.ngModal.dismissAll();

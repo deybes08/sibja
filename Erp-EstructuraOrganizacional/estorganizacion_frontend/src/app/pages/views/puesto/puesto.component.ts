@@ -46,7 +46,7 @@ export class PuestoComponent implements OnInit {
       backdropClass: 'customBackdrop',
       keyboard: false
     };
-   }
+  }
 
   ngOnInit() {
     this.buscar = '';

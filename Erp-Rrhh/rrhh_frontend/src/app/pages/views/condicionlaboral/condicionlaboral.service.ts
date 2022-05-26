@@ -12,6 +12,7 @@ import { Entidad } from '../../../entities/entidad';
 import { FilePersonal } from '../../../entities/filepersonal';
 import { Planta } from '../../../entities/planta';
 import { RecindirCondicionLaboral } from '../../../entities/recindircondicionlaboral';
+import { TipoContrato } from '../../../entities/tipocontrato';
 import { UnidadOrganizacional } from '../../../entities/unidadorganizacional';
 
 @Injectable({
@@ -36,11 +37,8 @@ export class CondicionlaboralService {
     return this.http.get<Contrato>(`${this.host}/${condicionLaboral.idCondicionLaboral}`);
   }
 
-  getContratoByTipoContratoAndFilePersonal(page: number, parametrosBusqueda: object): Observable<any> {
-    /***************extraer variables del objeto******************/
-    let tipoContrato = parametrosBusqueda["tipoContrato"];
-    let filePersonal = parametrosBusqueda["filePersonal"];
-    /*************************************************************/
+  getContratoByTipoContratoAndFilePersonal(tipoContrato: TipoContrato, filePersonal: FilePersonal, page: number): Observable<any> {
+
     return this.http.get(`${this.host}/contrato/${page}/${tipoContrato.idTipoContrato}/${filePersonal.idFilePersonal}`).pipe(
       tap((response: any) => {
         (response.content as Contrato[]).forEach(contrato => {});
