@@ -57,10 +57,33 @@
             <div class="col-md-4">
             </div>
             <div class="col-md-4 text-right">
-                <a class="btn btn-dark text-white mr-1" title="CURSOS" [routerLink]="[rutaCurso, empleado.idpersona]"><i class="fas fa-list-alt"></i></a>
-                <a class="btn btn-dark text-white mr-1" title="TITULO" [routerLink]="[rutaTitulo, empleado.idpersona]"><i class="fas fa-address-book"></i></a>
-                <a class="btn btn-dark text-white mr-1" title="CAS" [routerLink]="[rutaCas, empleado.idpersona]"><i class="fas fa-address-card"></i></a>
-                <a title="VOLVER A FILE PERSONAL" class="btn btn-md btn-black mr-1" [routerLink]="[ruta]"><i class="fa fa-arrow-left"></i></a>
+                <a 
+                class="btn btn-dark text-white mr-1" 
+                title="CURSOS" 
+                [routerLink]="[rutaCurso, empleado.idpersona]">
+                    <i class="fas fa-list-alt"> CURSOS</i>
+                </a>
+
+                <a 
+                class="btn btn-dark text-white mr-1" 
+                title="TITULO" 
+                [routerLink]="[rutaTitulo, empleado.idpersona]">
+                    <i class="fas fa-address-book"> TITULO</i>
+                </a>
+
+                <a 
+                class="btn btn-dark text-white mr-1" 
+                title="CAS" 
+                [routerLink]="[rutaCas, empleado.idpersona]">
+                    <i class="fas fa-address-card"> CAS</i>
+                </a>
+
+                <a 
+                title="VOLVER A FILE PERSONAL" 
+                class="btn btn-md btn-black mr-1" 
+                [routerLink]="[ruta]">
+                    <i class="fa fa-arrow-left"></i>
+                </a>
             </div>
         </div>
         <div data-scrollbar="true" data-height="280px">

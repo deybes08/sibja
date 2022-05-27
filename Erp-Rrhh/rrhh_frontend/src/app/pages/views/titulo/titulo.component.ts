@@ -12,6 +12,9 @@ import { TituloService } from './titulo.service';
 import swal from 'sweetalert2';
 import { tap } from 'rxjs/operators';
 import { PaginadorService } from '../../../components/paginador/paginador.service';
+import { environment } from '../../../../environments/environment';
+import { CondicionLaboral } from '../../../entities/condicionlaboral';
+import { OrganigramaDetalle } from '../../../entities/organigramadetalle';
 
 @Component({
   selector: 'app-titulo',
@@ -23,9 +26,13 @@ export class TituloComponent implements OnInit {
   empleado: Empleado = new Empleado;
   titulo: Titulo;
   titulos: Titulo[];
+  contratoInformacion: CondicionLaboral;
+  plantaInformacion: CondicionLaboral;
+  itemInformacion: OrganigramaDetalle;
   filePersonal: FilePersonal;
   centroFormaciones: CentroFormacion[];
   modalOptions: NgbModalOptions;
+  condicionLaboral: CondicionLaboral;
 
   tituloPanel: String = "TITULOS";
   ruta: String = '/filepersonal';
@@ -35,6 +42,11 @@ export class TituloComponent implements OnInit {
   rutaCurso: string = '/curso';
   rutaCas: string = '/cas';
   rutaDocumento: string = '/documento';
+  rutaImagen: string;
+  rutaImagenDefault: string = `${environment.host}/image/user.png`;
+  verContrato: Boolean = false;
+  verItem: Boolean = false;
+  verInactivo: Boolean = false; 
   
   /*******Para paginador*******/
   buscar: any;
@@ -55,6 +67,8 @@ export class TituloComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.rutaImagen = `${environment.host}/api/uploads/img/`;
+
     this.activateRoute.params.subscribe(
       (params: Params) => {
         this.getEmpleado(params.idempleado);
@@ -112,9 +126,45 @@ export class TituloComponent implements OnInit {
       this.empleado = response;
       this.condicionLaboralService.getFilePersonal(this.empleado).subscribe((filepersonal) => {
         this.filePersonal = filepersonal;
+        this.getCondicionLaboral();
         this.getBuscarTitulo("idFilePersonal", this.filePersonal.idFilePersonal, "busqueda", 0, false);
         this.getBuscarTitulo("titulo", "*", "busqueda", 0, true);
       });
+    });
+  }
+
+  getCondicionLaboral() {
+    this.condicionLaboralService.getCondicionLaboral(this.filePersonal).subscribe((condicionlaboral) => {
+      this.condicionLaboral = condicionlaboral;
+
+      if( this.condicionLaboral !== null ) {
+        if( this.condicionLaboral.tipo == 'CONTRATO') {
+          this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
+          .subscribe((response) => {
+            this.contratoInformacion = response;
+            this.verContrato = true;
+            this.verItem = false;
+            this.verInactivo = false; 
+          });
+        } else {
+          this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
+          .subscribe((response) => {
+            this.plantaInformacion = response;
+
+            this.condicionLaboralService.getDetalleOrganigramaById(this.plantaInformacion.organigramaDetalle.idorganigramadetalle)
+            .subscribe((response) => {
+              this.itemInformacion = response;
+              this.verContrato = false;
+              this.verItem = true;
+              this.verInactivo = false;
+            });
+          });
+        }
+      } else {
+        this.verContrato = false;
+        this.verItem = false;
+        this.verInactivo = true;
+      }
     });
   }
 
