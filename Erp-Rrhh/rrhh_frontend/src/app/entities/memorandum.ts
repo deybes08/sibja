@@ -8,6 +8,7 @@ export class Memorandum {
     fechaRegistro: Date;
     nroMemorandum: string;
     nombreArchivo: string;
+    resumen: string;
 
     tipoMemorandum: TipoMemorandum;
     empleado: Empleado;
