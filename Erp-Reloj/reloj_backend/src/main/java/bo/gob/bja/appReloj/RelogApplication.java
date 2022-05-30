@@ -10,7 +10,7 @@ public class RelogApplication{
 
 	public static void main(String[] args) {
 		SpringApplication springApp = new SpringApplication(RelogApplication.class);
-		   springApp.setAdditionalProfiles("dev");
+		   //springApp.setAdditionalProfiles("dev");
 		   //springApp.setAdditionalProfiles("pre");
 		   //springApp.setAdditionalProfiles("prod");
 		   springApp.run(args);
