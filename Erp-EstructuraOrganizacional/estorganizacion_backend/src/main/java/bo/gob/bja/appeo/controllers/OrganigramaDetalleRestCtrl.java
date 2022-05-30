@@ -126,4 +126,14 @@ public class OrganigramaDetalleRestCtrl {
     public List<OrganigramaDetalle> listaDetalleUnidadOrganizacional(@PathVariable Long iduo) {
         return organigramadetService.findDetalleByUnidadOrganizacional(iduo);
     }
+
+    @GetMapping("/organigramaDetalle/detalleuo/item/{iduo}")
+    public List<OrganigramaDetalle> listaDetalleUnidadOrganizacionalItem(@PathVariable Long iduo) {
+        return organigramadetService.findDetalleByUnidadOrganizacionalItem(iduo);
+    }
+
+    @GetMapping("/organigramaDetalle/detalleuo/eventual/{iduo}")
+    public List<OrganigramaDetalle> listaDetalleUnidadOrganizacionalEventual(@PathVariable Long iduo) {
+        return organigramadetService.findDetalleByUnidadOrganizacionalEventual(iduo);
+    }
 }

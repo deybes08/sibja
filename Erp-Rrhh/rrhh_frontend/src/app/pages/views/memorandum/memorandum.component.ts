@@ -12,6 +12,8 @@ import { EmpleadoService } from '../empleado/empleado.service';
 import { TipomemorandumService } from '../tipomemorandum/tipomemorandum.service';
 import { MemorandumService } from './memorandum.service';
 import swal from 'sweetalert2';
+import { environment } from '../../../../environments/environment';
+import { OrganigramaDetalle } from '../../../entities/organigramadetalle';
 
 @Component({
   selector: 'app-memorandum',
@@ -27,10 +29,33 @@ export class MemorandumComponent implements OnInit {
   tipoMemorandum: TipoMemorandum;
   memorandums: Memorandum[];
   memorandum: Memorandum;
+  contratoInformacion: CondicionLaboral;
+  plantaInformacion: CondicionLaboral;
+  itemInformacion: OrganigramaDetalle;
+
+
   tituloPanel: string = "MEMORAMDUMS";
-  total: number;
+  total: number = 0;
   titulo: string;
   ruta: string;
+  verContrato: Boolean = false;
+  verItem: Boolean = false;
+  verInactivo: Boolean = false;
+
+  rutaImagen: string = `${environment.host}/api/uploads/img/`;
+  rutaImagenDefault: string = `${environment.host}/image/user.png`;
+
+  /*******Para paginador*******/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(private empleadoService: EmpleadoService, private activateRoute: ActivatedRoute,
     private condicionLaboralService: CondicionlaboralService, private tipoMemorandumService: TipomemorandumService,
@@ -52,6 +77,7 @@ export class MemorandumComponent implements OnInit {
     this.getAllTipoMemorandums();
 
     this.ruta = '/filepersonal';
+    this.buscar = '';
   }
 
   getAllTipoMemorandums() {
@@ -74,18 +100,57 @@ export class MemorandumComponent implements OnInit {
   getCondicionLaboral() {
     this.condicionLaboralService.getCondicionLaboral(this.filePersonal).subscribe((condicionlaboral) => {
       this.condicionLaboral = condicionlaboral;
+
+      if( this.condicionLaboral !== null ) {
+        if( this.condicionLaboral.tipo == 'CONTRATO') {
+          this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
+          .subscribe((response) => {
+            this.contratoInformacion = response;
+            this.verContrato = true;
+            this.verItem = false;
+            this.verInactivo = false; 
+          });
+        } else {
+          this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
+          .subscribe((response) => {
+            this.plantaInformacion = response;
+
+            this.condicionLaboralService.getDetalleOrganigramaById(this.plantaInformacion.organigramaDetalle.idorganigramadetalle)
+            .subscribe((response) => {
+              this.itemInformacion = response;
+              this.verContrato = false;
+              this.verItem = true;
+              this.verInactivo = false;
+            });
+          });
+        }
+      } else {
+        this.verContrato = false;
+        this.verItem = false;
+        this.verInactivo = true;
+      }
     });
   }
 
-  getMemorandums(tipoMemorandum) {
-    this.memorandumService.getMemorandumByTipoMemorandum(0, tipoMemorandum.idTipoMemorandum, this.filePersonal.idFilePersonal)
+  getMemorandums() {
+    this.memorandumService.getMemorandumByTipoMemorandum(
+      this.pagina, 
+      this.tipoMemorandum.idTipoMemorandum, 
+      this.filePersonal.idFilePersonal,
+      this.buscar == '' ? '*' : this.buscar,
+      )
       .pipe(
         tap(response => {
           (response.content as Memorandum[]).forEach(memorandum => {});
         })
       ).subscribe(response => {
         this.memorandums = response.content as Memorandum[];
-        this.total = this.memorandums.length;
+        this.total = response.totalElements;
+
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber+1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
       });
   }
 
@@ -97,18 +162,27 @@ export class MemorandumComponent implements OnInit {
     this.memorandumService.createMemorandum(this.memorandum)
     .subscribe((response) => {
       this.ngModal.dismissAll();
-      this.getMemorandums(this.tipoMemorandum);
+      this.getMemorandums();
       swal.fire('Nuevo Registro', `<b>${response.memorandum.nroMemoraundum}</b> : ${response.mensaje}`, 'success');
     });
   }
 
   amMemorandum(memorandum, tipoMemorandum, am) {
-    this.tipoMemorandum = tipoMemorandum;
-    this.memorandum = memorandum;
-    this.ngModal.open(am, this.modalOptions);
-    this.titulo = 'Nuevo Registro';
-    this.memorandum = new Memorandum();
+    if ( this.condicionLaboral !== null ) {
+      this.tipoMemorandum = tipoMemorandum;
+      this.memorandum = memorandum;
+      this.ngModal.open(am, this.modalOptions);
+      this.titulo = 'Nuevo Registro';
+      this.memorandum = new Memorandum();
+    } else {
+      swal.fire('Alerta', `<b>No puede realizar un registro, por que no tiene un Item o contrato VIGENTE</b>`, 'warning');
+    }
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getMemorandums();
+  };
 
   close(): void {
     this.ngModal.dismissAll();

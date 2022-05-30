@@ -34,9 +34,10 @@ public class MemorandumRestCtrl {
         return memorandumService.findAll();
     }
 
-    @GetMapping("/memorandum/page/{page}/{idTipoMemorandum}/{idFilePersonal}")
-    public Page<Memorandum> index(@PathVariable Integer page, @PathVariable Long idTipoMemorandum, @PathVariable Long idFilePersonal){
-        return memorandumService.findByTipoMemorandumAndFilePersonal(idTipoMemorandum, idFilePersonal, PageRequest.of(page, 12));
+    @GetMapping("/memorandum/page/{page}/{idTipoMemorandum}/{idFilePersonal}/{nroMemorandum}")
+    public Page<Memorandum> index(@PathVariable Integer page, @PathVariable Long idTipoMemorandum, 
+    @PathVariable String nroMemorandum, @PathVariable Long idFilePersonal){
+        return memorandumService.findByTipoMemorandumAndFilePersonal(idTipoMemorandum, idFilePersonal, nroMemorandum, PageRequest.of(page, 12));
     }
 
     @GetMapping("/memorandum/{id}")
@@ -91,6 +92,9 @@ public class MemorandumRestCtrl {
 
         try {
             memorandumActual.setTipoMemorandum(memorandum.getTipoMemorandum());
+            memorandumActual.setFechaRecepcion(memorandum.getFechaRecepcion());
+            memorandumActual.setNroMemorandum(memorandum.getNroMemorandum());
+            memorandumActual.setResumen(memorandum.getResumen());
             memorandunUpdate = memorandumService.save(memorandumActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");

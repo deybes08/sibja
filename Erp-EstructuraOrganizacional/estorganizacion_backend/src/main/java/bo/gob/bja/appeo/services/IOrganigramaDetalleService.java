@@ -26,4 +26,8 @@ public interface IOrganigramaDetalleService {
     public List<OrganigramaDetalle> findDetalleByUnidadOrganizacional(Long iduo);
 
     public void actulaizarOrganigramaDetalle(String estado, Long idorganigrama);
+
+    public List<OrganigramaDetalle> findDetalleByUnidadOrganizacionalItem(Long iduo);
+
+    public List<OrganigramaDetalle> findDetalleByUnidadOrganizacionalEventual(Long iduo);
 }

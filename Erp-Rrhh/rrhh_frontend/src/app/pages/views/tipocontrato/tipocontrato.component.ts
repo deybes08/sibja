@@ -28,7 +28,7 @@ export class TipocontratoComponent implements OnInit {
       backdropClass: 'customBackdrop',      
       keyboard: false
     };
-   }
+  }
 
   ngOnInit() {
     this.getAllTipoContratos();
@@ -59,6 +59,7 @@ export class TipocontratoComponent implements OnInit {
   create(): void {
     if ( this.estadoBoton == true){
       this.estadoBoton = false;
+      this.tipoContrato.estado = true;
       this.tipoContratoService.createTipoContrato(this.tipoContrato)
       .subscribe((response) => {
         this.close();

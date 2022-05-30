@@ -1,58 +1,129 @@
 <panel title="{{tituloPanel}}" >
     <div class="panel-body">
         <div class="row">
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                    <label>
-                        {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
-                    </label>
-                </b>
+            <div class="col-md-3 text-center">
+                <img 
+                *ngIf="empleado?.foto" 
+                src="{{rutaImagen+empleado.foto}}"
+                alt="{{empleado.foto}}" 
+                class="img-thumbnail rounded mx-auto" 
+                style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
+    
+                <img  
+                *ngIf="!empleado?.foto" 
+                src="{{rutaImagenDefault}}"
+                class="img-thumbnail rounded" 
+                style="width: 150px;">
             </div>
             <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                    <label>
-                        {{empleado.nroDocumento}}
-                    </label>
-                </b>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                        <label>
+                            {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">FECHA NACIMEINTO:</label>
+                        <label>
+                            {{empleado.fechaNacimiento}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">NRO. DOCUMENTO:</label>
+                        <label>
+                            {{empleado.nroDocumento}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">TIPO SANGRE:</label>
+                        <label>
+                            {{empleado.tipoSangre}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">CORREO:</label>
+                        <label>
+                            {{empleado.correoElectronico}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">CELULAR:</label>
+                        <label>
+                            {{empleado.celular}}
+                        </label>
+                    </b>
+                </div>
             </div>
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">FECHA NACIMEINTO:</label>
-                    <label>
-                        {{empleado.fechaNacimiento}}
-                    </label>
-                </b>
+            <div class="col-md-4">
+                <div *ngIf="verContrato" class="text-center mt-3">
+                    <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
+                        <div class="stats-icon stats-icon-lg">
+                            <i class="fa fa-users fa-fw"></i>
+                        </div>
+                        <div class="stats-content">
+                            <div class="stats-title text-white-lighter text-center">
+                                <h4><b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b></h4>
+                            </div>
+                            <div class="stats-number text-center m-b-5">
+                                {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
+                            </div>
+                            <div class="stats-desc text-white-lighter text-center mt-1">
+                                <h5>{{ contratoInformacion.fechaInicio + '  -  ' + contratoInformacion.fechaFin }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="verItem">
+                    <div class="widget widget-stats bg-gradient-green m-b-5">
+                        <div class="stats-icon stats-icon-lg">
+                            <i class="fa fa-users fa-fw"></i>
+                        </div>
+                        <div class="stats-content">
+                            <div class="stats-title text-white-lighter text-center">
+                                <h4><b>{{ 'ITEM: ' + itemInformacion.item }}</b></h4>
+                            </div>
+                            <div class="stats-number m-b-5 text-center">
+                                {{ plantaInformacion.organigramaDetalle.cargos.descripcion }}
+                            </div>
+                            <div class="stats-desc text-white-lighter mt-1 text-center">
+                                <h5>{{ plantaInformacion.organigramaDetalle.unidadorganizacional.descripcion }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="verInactivo" class="text-center mt-3">
+                    <div class="widget widget-stats bg-gradient-orange-red m-b-5">
+                        <div class="stats-icon stats-icon-lg">
+                            <i class="fa fa-users fa-fw"></i>
+                        </div>
+                        <div class="stats-content">
+                            <div class="stats-title text-white-lighter text-center">
+                                <h4>No se encotro un Contrato o Item</h4>
+                            </div>
+                            <div class="stats-number m-b-5">
+                                ACTIVO
+                            </div>
+                            <div class="stats-desc text-white-lighter text-center mt-1">
+                                <h5>Registrado dentro el sistema para este empleado.</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="row mb-4">
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">TIPO SANGRE:</label>
-                    <label>
-                        {{empleado.tipoSangre}}
-                    </label>
-                </b>
-            </div>
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">CORREO:</label>
-                    <label>
-                        {{empleado.correoElectronico}}
-                    </label>
-                </b>
-            </div>
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">CELULAR:</label>
-                    <label>
-                        {{empleado.celular}}
-                    </label>
-                </b>
-            </div>
-        </div>
-        <div class="row p-b-5">
+        
+        <div class="row p-b-5 mt-2 mb-2">
             <div class="col-md-4 text-left">Total {{total}}</div>
             <div class="col-md-4">
                 <div class="input-group">
@@ -63,11 +134,40 @@
                 </div>
             </div>
             <div class="col-md-4 text-right">
-                <a class="btn btn-dark text-white mr-1" title="CURSOS" [routerLink]="[rutaCurso, empleado.idpersona]"><i class="fas fa-list-alt"></i></a>
-                <a class="btn btn-dark text-white mr-1" title="CAS" [routerLink]="[rutaCas, empleado.idpersona]"><i class="fas fa-address-card"></i></a>
-                <a class="btn btn-dark text-white mr-1" title="DOCUMENTOS" [routerLink]="[rutaDocumento, empleado.idpersona]"><i class="fas fa-folder"></i></a>
-                <a  title="VOLVER A FILE PERSONAL" class="btn btn-md btn-black mr-1" [routerLink]="[ruta]"><i class="fa fa-arrow-left"></i></a>
-                <a  title="NUEVO REGISTRO TITULO" class="btn btn-md btn-primary" (click)="amTitulo(undefined,am)"><i class="fa fa-plus"></i></a>
+                <a 
+                class="btn btn-dark text-white mr-1" 
+                title="CURSOS" 
+                [routerLink]="[rutaCurso, empleado.idpersona]">
+                    <i class="fas fa-list-alt"> CURSOS</i>
+                </a>
+
+                <a 
+                class="btn btn-dark text-white mr-1" 
+                title="CAS" 
+                [routerLink]="[rutaCas, empleado.idpersona]">
+                    <i class="fas fa-address-card"> CAS</i>
+                </a>
+
+                <a 
+                class="btn btn-dark text-white mr-1" 
+                title="DOCUMENTOS" 
+                [routerLink]="[rutaDocumento, empleado.idpersona]">
+                    <i class="fas fa-folder"> DOCUMENTOS</i>
+                </a>
+
+                <a  
+                title="VOLVER A FILE PERSONAL" 
+                class="btn btn-md btn-black mr-1" 
+                [routerLink]="[ruta]">
+                    <i class="fa fa-arrow-left"></i>
+                </a>
+
+                <a  
+                title="NUEVO REGISTRO TITULO" 
+                class="btn btn-md btn-primary" 
+                (click)="amTitulo(undefined,am)">
+                    <i class="fa fa-plus"></i>
+                </a>
             </div>
         </div>
         <div data-scrollbar="true" data-height="280px">
@@ -102,9 +202,32 @@
                                 <label class="label label-danger" *ngIf="titulo.estado=='ANULADO'" >ANULADO</label>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="titulo.estado!='ENTREGADO'" title="EDITAR REGISTRO" (click)="amTitulo(titulo,am)"><i class="fa fa-edit"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="titulo.estado!='ENTREGADO'" title="VERIFICAR TITULO" (click)="verificarTitulo(titulo)"><i class="fa fa-check"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="titulo.estado=='ANULADO' || titulo.estado=='VERIFICADO'" title="ANULAR REGISTRO" (click)="anularTitulo(titulo)"><i class="fa fa-trash"></i></a>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-warning mr-1" 
+                                [hidden]="titulo.estado!='ENTREGADO'" 
+                                title="EDITAR REGISTRO" 
+                                (click)="amTitulo(titulo,am)">
+                                    <i class="fa fa-edit"></i>
+                                </a>
+
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-success mr-1" 
+                                [hidden]="titulo.estado!='ENTREGADO'" 
+                                title="VERIFICAR TITULO" 
+                                (click)="verificarTitulo(titulo)">
+                                    <i class="fa fa-check"></i>
+                                </a>
+
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-danger" 
+                                [hidden]="titulo.estado=='ANULADO' || titulo.estado=='VERIFICADO'" 
+                                title="ANULAR REGISTRO" 
+                                (click)="anularTitulo(titulo)">
+                                    <i class="fa fa-trash"></i>
+                                </a>
                             </td>
                         </tr>
                     </tbody>
@@ -112,8 +235,8 @@
             </div>
             <div class="paginador" *ngFor="let pagina of paginas;">
                 <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
-                  (click)="getBuscarEmpleado('', undefined, 'paginador', pagina-1, true)">
-                  {{pagina}}
+                    (click)="getBuscarEmpleado('', undefined, 'paginador', pagina-1, true)">
+                    {{pagina}}
                 </div>
             </div>
         </div>
@@ -122,83 +245,154 @@
 
 <ng-template #am let-c="close" let-d="dismiss" >
     <div class="modal-header">
-      <h4 class="modal-title">{{ titulomodal }}</h4>
+        <h4 class="modal-title">{{ titulomodal }}</h4>
     </div>
     <div class="modal-body">
-      <div class="row">
-        <p class="text text-danger">(*) Campo Obligatorio</p>
-      </div>
-      <form #myForm="ngForm">
-        <div class="form-row">
-            <div class="form-group col-md-6">
-              <b class="text-danger">*</b><label for="ci">Nro. Título</label>
-              <input type="text" [(ngModel)]="titulo.numerotitulo" name="numerotitulo" class="form-control" placeholder="Nro. Título" minlength="4" #numerotitulo="ngModel"
-              [ngClass]="{'is-invalid': numerotitulo?.errors && (numerotitulo?.touched || numerotitulo?.dirty), 'is-valid':numerotitulo?.valid}" (ngModelChange)="titulo.numerotitulo = $event.toUpperCase()" required>
-              <div class="invalid-feedback">
-                <strong *ngIf="numerotitulo?.errors?.required">Campo requerido</strong>
-                <strong *ngIf="numerotitulo?.errors?.minlength">
-                  Se requiere {{numerotitulo?.errors?.minlength.requiredLength}} caracteres.
-                </strong>
-              </div>
-            </div>
-            <div class="form-group col-md-6">
-                <b class="text-danger">*</b><label for="centroFormacion">Centro de Formación</label>
-                <select [compareWith]="comprarCentroFormacion" name="centroFormacion" class="form-control" [(ngModel)]="titulo.centroFormacion" #centroF="ngModel"
-                [ngClass]="{'is-invalid': centroF?.errors && (centroF?.touched || centroF?.dirty), 'is-valid':centroF?.valid}" required>
-                    <option *ngFor="let centroFormacion of centroFormaciones" [ngValue]="centroFormacion">{{centroFormacion.centroFormacion}}</option>
-                </select>
-                <div class="invalid-feedback">
-                  <strong *ngIf="centroFormacion?.errors?.required">Campo requerido</strong>
-                </div>
-            </div>
+        <div class="row">
+            <p class="text text-danger">(*) Campo Obligatorio</p>
         </div>
-        <div class="form-row">
-            <div class="form-group col-md-12">
-                <b class="text-danger">*</b><label for="titulo">Título</label>
-                <input type="text" [(ngModel)]="titulo.titulo" name="titulo" class="form-control"  placeholder="Título" minlength="6"  #titu="ngModel"
-                [ngClass]="{'is-invalid': titu?.errors && (titu?.touched || titu?.dirty), 'is-valid':titu?.valid}" (ngModelChange)="titulo.titulo = $event.toUpperCase()" required>
-                <div class="invalid-feedback">
-                  <strong *ngIf="titu?.errors?.required">Campo requerido</strong>
-                  <strong *ngIf="titu?.errors?.minlength">
-                    Se requiere {{titu?.errors?.minlength.requiredLength}} caracteres.
-                  </strong>
+        <form #myForm="ngForm">
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <b class="text-danger">*</b>
+                    <label for="ci">Nro. Título</label>
+                    <input 
+                    type="text" 
+                    [(ngModel)]="titulo.numerotitulo" 
+                    name="numerotitulo" 
+                    class="form-control" 
+                    placeholder="Nro. Título" 
+                    minlength="4" 
+                    #numerotitulo="ngModel"
+                    [ngClass]="{'is-invalid': numerotitulo?.errors && (numerotitulo?.touched || numerotitulo?.dirty), 'is-valid':numerotitulo?.valid}" 
+                    (ngModelChange)="titulo.numerotitulo = $event.toUpperCase()" 
+                    required>
+
+                    <div class="invalid-feedback">
+                        <strong *ngIf="numerotitulo?.errors?.required">
+                            Campo requerido
+                        </strong>
+                        <strong *ngIf="numerotitulo?.errors?.minlength">
+                            Se requiere {{numerotitulo?.errors?.minlength.requiredLength}} caracteres.
+                        </strong>
+                    </div>
+                </div>
+                <div class="form-group col-md-6">
+                    <b class="text-danger">*</b>
+                    <label for="centroFormacion">Centro de Formación</label>
+                    <select 
+                    [compareWith]="comprarCentroFormacion" 
+                    name="centroFormacion" 
+                    class="form-control" 
+                    [(ngModel)]="titulo.centroFormacion" 
+                    #centroF="ngModel"
+                    [ngClass]="{'is-invalid': centroF?.errors && (centroF?.touched || centroF?.dirty), 'is-valid':centroF?.valid}" 
+                    required>
+                        <option 
+                        *ngFor="let centroFormacion of centroFormaciones" 
+                        [ngValue]="centroFormacion">
+                            {{centroFormacion.centroFormacion}}
+                        </option>
+                    </select>
+
+                    <div class="invalid-feedback">
+                        <strong *ngIf="centroFormacion?.errors?.required">Campo requerido</strong>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="form-row">
-            <div class="form-group col-md-6">
-                <div>
-                    <b class="text-danger">*</b><label for="fechanacimiento">Fecha Obtenida</label>
-                </div>
-                <input [matDatepicker]="miDatepicker" class="form-control" [(ngModel)]="titulo.fechaobtenida" name="fechaobtenida" style="display: inline; width:auto" #fechaobtenida="ngModel"
-                [ngClass]="{'is-invalid': fechaobtenida?.errors && (fechaobtenida?.touched || fechaobtenida?.dirty), 'is-valid':fechaobtenida?.valid}" readonly required>
-                <mat-datepicker-toggle [for]="miDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
-                <mat-datepicker #miDatepicker></mat-datepicker>
-                <div class="invalid-feedback">
-                    <strong *ngIf="fechaobtenida?.errors?.required">Campo requerido</strong>
-                </div>
-            </div>
-            <div class="form-group col-md-6">
-                <b class="text-danger">*</b><label for="gradoestudio">Grado Estudio</label>
-                <select name="gradoestudio" class="form-control" [(ngModel)]="titulo.gradoestudio" #gradoestudio="ngModel"
-                [ngClass]="{'is-invalid': gradoestudio?.errors && (gradoestudio?.touched || gradoestudio?.dirty), 'is-valid':gradoestudio?.valid}" required>
-                    <option value="BACHILLER">BACHILLER</option>
-                    <option value="TEC. MEDIO">TEC. MEDIO</option>
-                    <option value="TEC. SUPERIOR">TEC. SUPERIOR</option>
-                    <option value="LICENCIADO">LICENCIADO</option>
-                    <option value="MAGISTER">MAGISTER</option>
-                    <option value="DOCTORADO">DOCTORADO</option>
-                </select>
-                <div class="invalid-feedback">
-                    <strong *ngIf="gradoestudio?.errors?.required">Campo requerido</strong>
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label for="titulo">Título</label>
+                    <input 
+                    type="text" 
+                    [(ngModel)]="titulo.titulo" 
+                    name="titulo" 
+                    class="form-control"  
+                    placeholder="Título" 
+                    minlength="6"  
+                    #titu="ngModel"
+                    [ngClass]="{'is-invalid': titu?.errors && (titu?.touched || titu?.dirty), 'is-valid':titu?.valid}" 
+                    (ngModelChange)="titulo.titulo = $event.toUpperCase()" 
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="titu?.errors?.required">Campo requerido</strong>
+                        <strong *ngIf="titu?.errors?.minlength">
+                            Se requiere {{titu?.errors?.minlength.requiredLength}} caracteres.
+                        </strong>
+                    </div>
                 </div>
             </div>
-        </div>
-      </form>
+            <div class="form-row">
+                <div class="form-group col-md-6">
+                    <div>
+                        <b class="text-danger">*</b>
+                        <label for="fechanacimiento">Fecha Obtenida</label>
+                    </div>
+                    <input 
+                    [matDatepicker]="miDatepicker" 
+                    class="form-control" 
+                    [(ngModel)]="titulo.fechaobtenida" 
+                    name="fechaobtenida" 
+                    style="display: inline; width:auto" 
+                    #fechaobtenida="ngModel"
+                    [ngClass]="{'is-invalid': fechaobtenida?.errors && (fechaobtenida?.touched || fechaobtenida?.dirty), 'is-valid':fechaobtenida?.valid}" 
+                    readonly 
+                    required>
+                    <mat-datepicker-toggle [for]="miDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
+                    <mat-datepicker #miDatepicker></mat-datepicker>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="fechaobtenida?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+                <div class="form-group col-md-6">
+                    <b class="text-danger">*</b>
+                    <label for="gradoestudio">Grado Estudio</label>
+                    <select 
+                    name="gradoestudio" 
+                    class="form-control" 
+                    [(ngModel)]="titulo.gradoestudio" 
+                    #gradoestudio="ngModel"
+                    [ngClass]="{'is-invalid': gradoestudio?.errors && (gradoestudio?.touched || gradoestudio?.dirty), 'is-valid':gradoestudio?.valid}" 
+                    required>
+                        <option value="BACHILLER">BACHILLER</option>
+                        <option value="TEC. MEDIO">TEC. MEDIO</option>
+                        <option value="TEC. SUPERIOR">TEC. SUPERIOR</option>
+                        <option value="LICENCIADO">LICENCIADO</option>
+                        <option value="MAGISTER">MAGISTER</option>
+                        <option value="DOCTORADO">DOCTORADO</option>
+                    </select>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="gradoestudio?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+            </div>
+        </form>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
-      <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
-      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+        <button 
+        class="btn btn-success" 
+        (click)="create()" 
+        [hidden]="!nuevo" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-check"></i> 
+            Guardar
+        </button>
+
+        <button 
+        class="btn btn-warning" 
+        (click)="update()" 
+        [hidden]="nuevo" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i>
+            Guardar Cambios
+        </button>
+
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
     </div>
-  </ng-template>
+</ng-template>
