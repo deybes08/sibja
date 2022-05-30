@@ -57,10 +57,33 @@
             <div class="col-md-4">
             </div>
             <div class="col-md-4 text-right">
-                <a class="btn btn-dark text-white mr-1" title="CURSOS" [routerLink]="[rutaCurso, empleado.idpersona]"><i class="fas fa-list-alt"></i></a>
-                <a class="btn btn-dark text-white mr-1" title="TITULO" [routerLink]="[rutaTitulo, empleado.idpersona]"><i class="fas fa-address-book"></i></a>
-                <a class="btn btn-dark text-white mr-1" title="CAS" [routerLink]="[rutaCas, empleado.idpersona]"><i class="fas fa-address-card"></i></a>
-                <a title="VOLVER A FILE PERSONAL" class="btn btn-md btn-black mr-1" [routerLink]="[ruta]"><i class="fa fa-arrow-left"></i></a>
+                <a 
+                class="btn btn-dark text-white mr-1" 
+                title="CURSOS" 
+                [routerLink]="[rutaCurso, empleado.idpersona]">
+                    <i class="fas fa-list-alt"> CURSOS</i>
+                </a>
+
+                <a 
+                class="btn btn-dark text-white mr-1" 
+                title="TITULO" 
+                [routerLink]="[rutaTitulo, empleado.idpersona]">
+                    <i class="fas fa-address-book"> TITULO</i>
+                </a>
+
+                <a 
+                class="btn btn-dark text-white mr-1" 
+                title="CAS" 
+                [routerLink]="[rutaCas, empleado.idpersona]">
+                    <i class="fas fa-address-card"> CAS</i>
+                </a>
+
+                <a 
+                title="VOLVER A FILE PERSONAL" 
+                class="btn btn-md btn-black mr-1" 
+                [routerLink]="[ruta]">
+                    <i class="fa fa-arrow-left"></i>
+                </a>
             </div>
         </div>
         <div data-scrollbar="true" data-height="280px">
@@ -76,83 +99,83 @@
 
 <ng-template #am let-c="close" let-d="dismiss" >
     <div class="modal-header">
-      <h4 class="modal-title">{{ tituloModal | uppercase }}</h4>
+        <h4 class="modal-title">{{ tituloModal | uppercase }}</h4>
     </div>
     <div class="modal-body">
-      <form #myForm="ngForm">
-        <div [hidden]="mostrarVentana">
-            <div class="row">
-                <div class="col-md-6">
-                    <b>
-                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                        <label>
-                            {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
-                        </label>
-                    </b>
-                </div>
-            </div>
-            <div class="row">
-                <div class="col-md-4 text-left">Total {{totalDocumentos}}</div>
-                <div class="col-md-4">
-                </div>
-                <div class="col-md-4 text-right">
-                    <a href="javascript:void(0)" title="NUEVO" class="btn btn-md btn-primary" (click)="validarVentana(undefined)"><i class="fa fa-plus"></i></a>
-                </div>
-            </div>
-            <div class="row">
-                <div class="table-responsive">
-                    <div class="alert alert-info" *ngIf="documentos?.length == 0">
-                        <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+        <form #myForm="ngForm">
+            <div [hidden]="mostrarVentana">
+                <div class="row">
+                    <div class="col-md-6">
+                        <b>
+                            <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                            <label>
+                                {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
+                            </label>
+                        </b>
                     </div>
-                    <table class="table table-hover table-stripet" *ngIf="documentos?.length>0">
-                        <thead>
-                            <tr>
-                                <th>Nro.</th>
-                                <th>Fecha Registro</th>
-                                <th>Observación</th>
-                                <th>Estado</th>
-                                <th>Opciones</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr *ngFor="let documento of documentos; let i = index " >
-                                <td>{{i + 1}}</td>
-                                <td>{{documento.fechaRegistro}}</td>
-                                <td>{{documento.observacion}}</td>
-                                <td>
-                                    <label class="label label-default" *ngIf="documento.estado=='ENTREGADO'" >ENTREGADO</label>
-                                    <label class="label label-success" *ngIf="documento.estado=='VERIFICADO'" >VERIFICADO</label>
-                                    <label class="label label-danger" *ngIf="documento.estado=='ANULADO'" >ANULADO</label>
-                                </td>
-                                <td>
-                                    <a href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="documento.estado=='VERIFICADO' || documento.estado=='ANULADO'" title="EDITAR REGISTRO" (click)="validarVentana(documento)"><i class="fa fa-edit"></i></a>
-                                    <a href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="documento.estado=='VERIFICADO' || documento.estado=='ANULADO'" title="VERIFICAR DOCUMENTO" (click)="verificarDocumento(documento)"><i class="fa fa-check"></i></a>
-                                    <a href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="documento.estado=='VERIFICADO' || documento.estado=='ANULADO'" title="ELIMINAR REGISTRO" (click)="anularDocumento(documento)"><i class="fa fa-trash"></i></a>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                </div>
+                <div class="row">
+                    <div class="col-md-4 text-left">Total {{totalDocumentos}}</div>
+                    <div class="col-md-4">
+                    </div>
+                    <div class="col-md-4 text-right">
+                        <a href="javascript:void(0)" title="NUEVO" class="btn btn-md btn-primary" (click)="validarVentana(undefined)"><i class="fa fa-plus"></i></a>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="table-responsive">
+                        <div class="alert alert-info" *ngIf="documentos?.length == 0">
+                            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                        </div>
+                        <table class="table table-hover table-stripet" *ngIf="documentos?.length>0">
+                            <thead>
+                                <tr>
+                                    <th>Nro.</th>
+                                    <th>Fecha Registro</th>
+                                    <th>Observación</th>
+                                    <th>Estado</th>
+                                    <th>Opciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let documento of documentos; let i = index " >
+                                    <td>{{i + 1}}</td>
+                                    <td>{{documento.fechaRegistro}}</td>
+                                    <td>{{documento.observacion}}</td>
+                                    <td>
+                                        <label class="label label-default" *ngIf="documento.estado=='ENTREGADO'" >ENTREGADO</label>
+                                        <label class="label label-success" *ngIf="documento.estado=='VERIFICADO'" >VERIFICADO</label>
+                                        <label class="label label-danger" *ngIf="documento.estado=='ANULADO'" >ANULADO</label>
+                                    </td>
+                                    <td>
+                                        <a href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="documento.estado=='VERIFICADO' || documento.estado=='ANULADO'" title="EDITAR REGISTRO" (click)="validarVentana(documento)"><i class="fa fa-edit"></i></a>
+                                        <a href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="documento.estado=='VERIFICADO' || documento.estado=='ANULADO'" title="VERIFICAR DOCUMENTO" (click)="verificarDocumento(documento)"><i class="fa fa-check"></i></a>
+                                        <a href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="documento.estado=='VERIFICADO' || documento.estado=='ANULADO'" title="ELIMINAR REGISTRO" (click)="anularDocumento(documento)"><i class="fa fa-trash"></i></a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
-        </div>
-        <div [hidden]="!mostrarVentana">
-            <div class="row col-md-12 mb-3">
-                <b class="text-danger">*</b><label for="observacion">Observación</label>
-                <textarea name="observacion" class="form-control" [(ngModel)]="documento.observacion" placeholder="Observación" #observacion="ngModel"
-                [ngClass]="{'is-invalid': observacion?.errors && (observacion?.touched || observacion?.dirty), 'is-valid':observacion?.valid}" required></textarea>
-                <div class="invalid-feedback">
-                    <strong *ngIf="observacion?.errors?.required">Campo requerido</strong>
+            <div [hidden]="!mostrarVentana">
+                <div class="row col-md-12 mb-3">
+                    <b class="text-danger">*</b><label for="observacion">Observación</label>
+                    <textarea name="observacion" class="form-control" [(ngModel)]="documento.observacion" placeholder="Observación" #observacion="ngModel"
+                    [ngClass]="{'is-invalid': observacion?.errors && (observacion?.touched || observacion?.dirty), 'is-valid':observacion?.valid}" required></textarea>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="observacion?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+                <div class="row col-md-12 container">
+                    <button class="btn btn-success ml-auto" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
+                    <button class="btn btn-warning ml-auto" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
+                    <button class="btn btn-danger " (click)="cerrarVentana()"><i class="fas fa-times"></i> Atras</button>
                 </div>
             </div>
-            <div class="row col-md-12 container">
-                <button class="btn btn-success ml-auto" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
-                <button class="btn btn-warning ml-auto" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
-                <button class="btn btn-danger " (click)="cerrarVentana()"><i class="fas fa-times"></i> Atras</button>
-            </div>
-        </div>
-      </form>
+        </form>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
     </div>
-  </ng-template>
+</ng-template>

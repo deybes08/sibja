@@ -12,9 +12,9 @@
                 [(ngModel)]="tipoPersonal"
                 (ngModelChange)="getEmpleados(tipoPersonal)"
                 >
-                  <option value="undefined" disabled selected>Tipo Personal</option>
-                  <option value="ADMINISTRATIVO">Personal Administrativo</option>
-                  <option value="MEDICO">Personal Medico</option>
+                    <option value="undefined" disabled selected>Tipo Personal</option>
+                    <option value="ADMINISTRATIVO">Personal Administrativo</option>
+                    <option value="MEDICO">Personal Medico</option>
                 </select>
             </div>
 
@@ -185,7 +185,7 @@
 
 <ng-template #am let-c="close" let-d="dismiss" >
     <div class="modal-header">
-      <h4 class="modal-title">{{ titulo }}</h4>
+        <h4 class="modal-title">{{ titulo }}</h4>
     </div>
     <div class="modal-body">
         <div class="container text-center">
@@ -226,7 +226,7 @@
         </div>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
     </div>
-  </ng-template>
+</ng-template>
   <!--<paginator-nav *ngIf="paginador" [paginador] = "paginador" [ruta]="ruta" [buscar]="b"></paginator-nav>-->

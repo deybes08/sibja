@@ -644,7 +644,7 @@ from Activaciones a
 					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["RANKING DE PAGOS POR PROVINCIA" + "\n" + "Del "+DATEFORMAT($P{fechaInicio},"dd/MM/yyyy") +" al "+DATEFORMAT($P{fechaFin},"dd/MM/yyyy")]]></textFieldExpression>
+					<textFieldExpression><![CDATA["MONITOREO DE PAGOS POR PROVINCIA" + "\n" + "Del "+DATEFORMAT($P{fechaInicio},"dd/MM/yyyy") +" al "+DATEFORMAT($P{fechaFin},"dd/MM/yyyy")]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>

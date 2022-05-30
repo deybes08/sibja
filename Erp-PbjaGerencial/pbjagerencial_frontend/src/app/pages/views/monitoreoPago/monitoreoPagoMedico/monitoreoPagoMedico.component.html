@@ -38,7 +38,7 @@
               <select class="form-control" [(ngModel)]="dredSalud" name="redSalud" 
               (ngModelChange)="getAllCentroSaluds(dredSalud); dparametrosReporte.redSalud = dredSalud.codigo">
                 <option value="undefined" selected>Todos</option>
-                <option *ngFor="let dato of dredSaluds" [ngValue]="dato">{{dato.nombres}} {{dato.primerApellido}} {{dato.segundoApellido}}</option>
+                <option *ngFor="let dato of dredSaluds" [ngValue]="dato">{{dato.nombre}}</option>
               </select>
             </div>
           </div>
@@ -58,7 +58,7 @@
           <div class="input-group">
             <label class="col-form-label text-right p-r-5">Centro de Salud : </label>
             <select class="form-control" [(ngModel)]="dcentroSalud" name="centroSalud" 
-            (ngModelChange)="dparametrosReporte.centroSalud = dcentroSalud.codigo">
+            (ngModelChange)="getAllMedicosCentroSalud(dcentroSalud); dparametrosReporte.centroSalud = dcentroSalud.codigo">
               <option value="undefined" selected>Todos</option>
               <option *ngFor="let dato of dcentroSaluds" [ngValue]="dato">{{dato.nombre}}</option>
             </select>
@@ -71,7 +71,7 @@
             <select class="form-control" [(ngModel)]="dmedico" name="medico" 
             (ngModelChange)="dparametrosReporte.medico = dmedico.id">
               <option value="undefined" selected>Todos</option>
-              <option *ngFor="let dato of dmedicos" [ngValue]="dato">{{dato.Nombres}} {{dato.PrimerApellido}} {{dato.SegundoApellido}}</option>
+              <option *ngFor="let dato of dmedicos" [ngValue]="dato">{{dato.nombres}} {{dato.primerApellido}} {{dato.segundoApellido}} </option>
             </select>
           </div>
         </div>

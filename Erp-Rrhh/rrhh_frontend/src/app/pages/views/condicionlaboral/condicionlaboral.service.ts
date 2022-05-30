@@ -12,6 +12,7 @@ import { Entidad } from '../../../entities/entidad';
 import { FilePersonal } from '../../../entities/filepersonal';
 import { Planta } from '../../../entities/planta';
 import { RecindirCondicionLaboral } from '../../../entities/recindircondicionlaboral';
+import { TipoContrato } from '../../../entities/tipocontrato';
 import { UnidadOrganizacional } from '../../../entities/unidadorganizacional';
 
 @Injectable({
@@ -32,11 +33,12 @@ export class CondicionlaboralService {
     return this.http.get<CondicionLaboral>(`${this.host}/activo/${filepersonal.idFilePersonal}`);
   }
 
-  getContratoByTipoContratoAndFilePersonal(page: number, parametrosBusqueda: object): Observable<any> {
-    /***************extraer variables del objeto******************/
-    let tipoContrato = parametrosBusqueda["tipoContrato"];
-    let filePersonal = parametrosBusqueda["filePersonal"];
-    /*************************************************************/
+  getCondicionLaboralVigente(condicionLaboral: CondicionLaboral): Observable<Contrato> {
+    return this.http.get<Contrato>(`${this.host}/${condicionLaboral.idCondicionLaboral}`);
+  }
+
+  getContratoByTipoContratoAndFilePersonal(tipoContrato: TipoContrato, filePersonal: FilePersonal, page: number): Observable<any> {
+
     return this.http.get(`${this.host}/contrato/${page}/${tipoContrato.idTipoContrato}/${filePersonal.idFilePersonal}`).pipe(
       tap((response: any) => {
         (response.content as Contrato[]).forEach(contrato => {});
@@ -106,6 +108,14 @@ export class CondicionlaboralService {
     return this.http.get<any>(`${this.host_eo}organigramaDetalle/detalleuo/${unidadOrganizacional.iduo}`);
   }
 
+  getDetalleOrganigramaItem(unidadOrganizacional: UnidadOrganizacional):Observable<any>{
+    return this.http.get<any>(`${this.host_eo}organigramaDetalle/detalleuo/item/${unidadOrganizacional.iduo}`);
+  }
+
+  getDetalleOrganigramaEventual(unidadOrganizacional: UnidadOrganizacional):Observable<any>{
+    return this.http.get<any>(`${this.host_eo}organigramaDetalle/detalleuo/eventual/${unidadOrganizacional.iduo}`);
+  }
+
   getListPlantasCondicionLaboral(page: number, filepersonal: FilePersonal): Observable<any> {
     return this.http.get(`${this.host}/planta/${page}/${filepersonal.idFilePersonal}`).pipe(
       tap((response: any) => {
@@ -141,6 +151,10 @@ export class CondicionlaboralService {
         return throwError(e);
       })
     );
+  }
+
+  getDetalleOrganigramaById(id: number):Observable<any>{
+    return this.http.get<any>(`${this.host_eo}organigramaDetalle/${id}`);
   }
   
 }

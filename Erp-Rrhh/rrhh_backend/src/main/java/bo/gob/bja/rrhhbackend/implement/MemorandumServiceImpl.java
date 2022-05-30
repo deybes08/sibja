@@ -45,8 +45,8 @@ public class MemorandumServiceImpl implements IMemorandumService{
     }
 
     @Override
-    @Transactional(readOnly = true)
-    public Page<Memorandum> findByTipoMemorandumAndFilePersonal(Long idTipoMemorandum, Long idFilePersonal, Pageable pageable) {
-        return memorandumDao.findByTipoMemorandumAndFilePersonal(idTipoMemorandum, idFilePersonal, pageable);
+    public Page<Memorandum> findByTipoMemorandumAndFilePersonal(Long idTipoMemorandum, Long idFilePersonal,
+            String nroMemorandum, Pageable pageable) {
+        return memorandumDao.findByTipoMemorandumAndFilePersonal(idTipoMemorandum, idFilePersonal, nroMemorandum, pageable);
     }
 }
