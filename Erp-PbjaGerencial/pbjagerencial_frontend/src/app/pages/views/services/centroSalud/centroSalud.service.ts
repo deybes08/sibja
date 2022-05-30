@@ -18,6 +18,7 @@ export class CentroSaludService {
   }
 
   getAllCentroSaludsRedSalud(idredSalud:number): Observable<CentroSalud[]> {
+    if(idredSalud.toString() !== 'undefined')
     return this.http.get<CentroSalud[]>(`${this.host}/redSalud/${idredSalud}`);
   }
 

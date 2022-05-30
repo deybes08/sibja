@@ -1,0 +1,173 @@
+import { Component, OnInit } from '@angular/core';
+import { NgbCalendar, NgbDatepickerI18n, NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,verificadorFiltroReporte } from '../../../../config/constantes';
+import { CentroSalud } from '../../../../entities/centroSalud';
+import { Departamento } from '../../../../entities/departamento';
+import { Medico } from '../../../../entities/medico';
+import { ParametrosReporte } from '../../../../entities/parametrosReporte';
+import { RedSalud } from '../../../../entities/redSalud';
+import { LoginService } from '../../login/login.service';
+import { CentroSaludService } from '../../services/centroSalud/centroSalud.service';
+import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18n.module';
+import { DepartamentoService } from '../../services/departamento/departamento.service';
+import { MedicoService } from '../../services/medico/medico.service';
+import { RedSaludService } from '../../services/redSalud/redSalud.service';
+import { MonitoreoPagoService } from '../monitoreoPago.service';
+
+@Component({
+  selector: 'app-monitoreoPagoMedico',
+  templateUrl: './monitoreoPagoMedico.component.html',
+  providers: [I18n,{provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService}]
+})
+export class MonitoreoPagoMedicoComponent implements OnInit {
+
+  tituloPanel :String = "Monitoreo Pago por Medico";
+  titulo: String;
+  modalOptions:NgbModalOptions;
+  fechainicio: NgbDateStruct;
+  fechafin: NgbDateStruct;
+  reporteURL: string;
+  nombreReporte: string = 'MonitoreoPagoMedico';
+  formatdatepicker = formatdatepicker;
+
+  dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
+  deshabilitar: Boolean = true;
+  carga: boolean = false;
+
+  ddepartamentos: Departamento[];
+  dredSaluds: RedSalud[];
+  dcentroSaluds: CentroSalud[];
+  dmedicos: Medico[];
+  ddepartamento: Departamento;
+  dredSalud: RedSalud;
+  dcentroSalud: CentroSalud;
+  dmedico: Medico;
+  
+  constructor(private monitoreoPagoService: MonitoreoPagoService, private loginService : LoginService, private departamentoService: DepartamentoService,
+    private redSaludService: RedSaludService, private centroSaludService: CentroSaludService, private medicoService: MedicoService, private calendar: NgbCalendar,
+     ngModal:NgbModal) {
+      this.modalOptions = {
+        backdrop: 'static',
+        size:'xl',
+        backdropClass: 'customBackdrop',      
+        keyboard: false
+      };
+
+      this.fechainicio = { year: danio, month: 1, day: 1 };
+      this.fechafin = { year: danio, month: dmes, day: ddia-1 };
+    }
+
+  ngOnInit() {   
+    this.dparametrosReporte.fechaInicio =  dfechainicio;
+    this.dparametrosReporte.fechaFin = dfechafin;
+    this.getAllDepartamentos();
+    this.getAllMedicos();
+  }
+
+  getAllDepartamentos() {
+    this.dparametrosReporte.departamento = "undefined";
+    this.dparametrosReporte.redSalud = "undefined";
+    this.dparametrosReporte.centroSalud = "undefined";
+    this.dparametrosReporte.medico = "undefined";
+    this.departamentoService.getAllDepartamentos()
+    .subscribe((response) => {
+      this.ddepartamentos = response;
+    });
+  }
+
+  getAllRedSaluds(departamento) {
+    this.dparametrosReporte.redSalud = "undefined";
+    this.dparametrosReporte.centroSalud = "undefined";
+    this.dparametrosReporte.medico = "undefined";
+    this.redSaludService.getAllRedSaluds(departamento.id)
+    .subscribe((response) => {
+      this.dredSaluds = response;
+    });
+  }
+
+  getAllCentroSaluds(redSalud) {
+    this.dparametrosReporte.centroSalud = "undefined";
+    this.dparametrosReporte.medico = "undefined";
+    this.centroSaludService.getAllCentroSaludsRedSalud(redSalud.id)
+    .subscribe((response) => {
+      this.dcentroSaluds = response;
+    });
+  }
+
+  getAllMedicos() {
+    this.dparametrosReporte.medico = "undefined";
+    this.medicoService.getAllMedicos()
+    .subscribe((response) => {
+      this.dmedicos = response;
+    });
+  }
+
+  getCargarReporte(tipo:string){
+    this.dparametrosReporte.tipo = tipo;
+    this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
+    this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
+    this.carga = true;
+    if(tipo === 'pdf'){
+      this.deletehijo();
+    }
+    this.getMonitoreoPagoMedico();
+  }
+
+  deletehijo(){
+    var removetag = document.getElementById("pdfvizualizador");
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+  }
+
+  getMonitoreoPagoMedico(){
+    this.monitoreoPagoService.getMonitoreoPagoMedico(this.dparametrosReporte).subscribe( data=> {
+      const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
+      this.reporteURL = window.URL.createObjectURL(file);
+      this.carga = false;
+      this.visualizarReporte();
+    })
+  }
+
+  getCargarReporteExcel(tipo:string){
+    this.dparametrosReporte.tipo = tipo;
+    this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
+    this.carga = true;
+    //this.deletehijo();
+    this.getMonitoreoPagoMedicoExcel();
+  }
+
+  getMonitoreoPagoMedicoExcel(){
+    this.monitoreoPagoService.getMonitoreoPagoMedicoExcel(this.dparametrosReporte).subscribe( data=> {
+      const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
+      this.reporteURL = window.URL.createObjectURL(file);
+      this.carga = false;
+      this.visualizarReporte();
+    })
+  }
+
+  visualizarReporte(){
+    if(this.dparametrosReporte.tipo == 'pdf'){
+
+      const reporte = document.createElement("embed");
+      reporte.setAttribute("style", "display:block;");
+      reporte.src = this.reporteURL;
+      reporte.type = "application/pdf"
+      reporte.width = "100%"
+      reporte.height = "600px"
+      document.getElementById("pdfvizualizador").appendChild(reporte);
+    }
+
+    if(this.dparametrosReporte.tipo== 'xlsx'){
+      const reporte = document.createElement("a");
+      reporte.setAttribute("style", "display:none;");
+      document.body.appendChild(reporte);
+      reporte.href = this.reporteURL;
+      reporte.download = this.nombreReporte+"."+this.dparametrosReporte.tipo;
+      reporte.click();
+    }
+
+  }  
+
+}
+
