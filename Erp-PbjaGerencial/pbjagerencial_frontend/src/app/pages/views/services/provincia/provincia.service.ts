@@ -14,6 +14,7 @@ export class ProvinciaService {
   constructor(private http: HttpClient) { }
 
   getAllProvincias(iddepartamento:number): Observable<Provincia[]> {
+    if(iddepartamento.toString() !== 'undefined')
     return this.http.get<Provincia[]>(`${this.host}/${iddepartamento}`);
   }
 

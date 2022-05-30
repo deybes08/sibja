@@ -55,7 +55,7 @@ public class SeguimientoActPagRestCtrl {
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosGeneral.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("SeguimientoActPagGeneral.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -102,7 +102,7 @@ public class SeguimientoActPagRestCtrl {
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosDepartamento.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("SeguimientoActPagDepartamento.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -150,7 +150,7 @@ public class SeguimientoActPagRestCtrl {
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosProvincia.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("SeguimientoActPagProvincia.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -199,7 +199,7 @@ public class SeguimientoActPagRestCtrl {
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosMunicipio.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("SeguimientoActPagMunicipio.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -249,7 +249,7 @@ public class SeguimientoActPagRestCtrl {
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosRedSalud.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("SeguimientoActPagRedSalud.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -298,7 +298,7 @@ public class SeguimientoActPagRestCtrl {
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosEstablecimiento.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("SeguimientoActPagEstablecimiento.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -348,7 +348,7 @@ public class SeguimientoActPagRestCtrl {
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosMedico.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("SeguimientoActPagMedico.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -394,7 +394,7 @@ public class SeguimientoActPagRestCtrl {
     @PostMapping("/seguimientoActPag/generalExcel")
     public void seguimientoActPagGeneralExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosGeneralExcel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("SeguimientoActPagGeneralExcel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -423,7 +423,7 @@ public class SeguimientoActPagRestCtrl {
     @PostMapping("/seguimientoActPag/departamentoExcel")
     public void seguimientoActPagDepartamentoExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosDepartamentoExcel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("SeguimientoActPagDepartamentoExcel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -453,7 +453,7 @@ public class SeguimientoActPagRestCtrl {
     @PostMapping("/seguimientoActPag/provinciaExcel")
     public void seguimientoActPagProvinciaExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosProvinciaExcel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("SeguimientoActPagProvinciaExcel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -484,7 +484,7 @@ public class SeguimientoActPagRestCtrl {
     @PostMapping("/seguimientoActPag/municipioExcel")
     public void seguimientoActPagMunicipioExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosMunicipioExcel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("SeguimientoActPagMunicipioExcel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -516,7 +516,7 @@ public class SeguimientoActPagRestCtrl {
     @PostMapping("/seguimientoActPag/redSaludExcel")
     public void seguimientoActPagRedSaludExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosRedSaludExcel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("SeguimientoActPagRedSaludExcel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -547,7 +547,7 @@ public class SeguimientoActPagRestCtrl {
     @PostMapping("/seguimientoActPag/establecimientoExcel")
     public void seguimientoActPagEstablecimientoExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosEstablecimientoExcel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("SeguimientoActPagEstablecimientoExcel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -579,7 +579,7 @@ public class SeguimientoActPagRestCtrl {
     @PostMapping("/seguimientoActPag/medicoExcel")
     public void seguimientoActPagMedicoExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
-        Path reporte = Paths.get(rutareporte).resolve("ActivacionPagosEfectuadosMedicoExcel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("SeguimientoActPagMedicoExcel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());

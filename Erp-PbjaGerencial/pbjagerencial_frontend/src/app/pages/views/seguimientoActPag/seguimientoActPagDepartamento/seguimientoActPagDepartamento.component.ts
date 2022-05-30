@@ -63,7 +63,9 @@ export class SeguimientoActPagDepartamentoComponent implements OnInit {
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
-    //this.deletehijo();
+    if(tipo === 'pdf'){
+      this.deletehijo();
+    }
     this.getSeguimientoActPagDepartamento();
   }
 

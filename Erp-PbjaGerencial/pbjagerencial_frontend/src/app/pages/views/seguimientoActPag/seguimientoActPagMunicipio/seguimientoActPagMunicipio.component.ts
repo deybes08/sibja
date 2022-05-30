@@ -59,6 +59,9 @@ export class SeguimientoActPagMunicipioComponent implements OnInit {
   }
 
   getAllDepartamentos() {
+    this.dparametrosReporte.departamento = "undefined";
+    this.dparametrosReporte.provincia = "undefined";
+    this.dparametrosReporte.municipio = "undefined";
     this.departamentoService.getAllDepartamentos()
     .subscribe((response) => {
       this.ddepartamentos = response;
@@ -66,17 +69,21 @@ export class SeguimientoActPagMunicipioComponent implements OnInit {
   }
 
   getAllProvincias(departamento) {
+    this.dparametrosReporte.provincia = "undefined";
+    this.dparametrosReporte.municipio = "undefined";
     this.provinciaService.getAllProvincias(departamento.id)
     .subscribe((response) => {
       this.dprovincias = response;
     });
   }
 
-  getAllMunicipios(provincia) {
+  getAllMunicipios(provincia) {    
+    this.dparametrosReporte.municipio = "undefined";
     this.municipioService.getAllMunicipios(provincia.id)
     .subscribe((response) => {
       this.dmunicipios = response;
     });
+    console.log(this.dparametrosReporte.municipio)
   }
 
   getCargarReporte(tipo:string){
@@ -84,7 +91,9 @@ export class SeguimientoActPagMunicipioComponent implements OnInit {
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
-    //this.deletehijo();
+    if(tipo === 'pdf'){
+      this.deletehijo();
+    }
     this.getRankingPagoMunicipio();
   }
 
