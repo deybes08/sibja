@@ -49,12 +49,8 @@ export class TituloService {
     );
   }
 
-  getAllTituloByTitulo(page: number, parametrosBusqueda: object): Observable<any> {
-    /***************extraer variables del objeto******************/
-    let titulo = parametrosBusqueda["titulo"];
-    let idFilePersonal = parametrosBusqueda["idFilePersonal"];
-    /*************************************************************/
-    return this.http.get(`${this.host}/${page}/${titulo}/${idFilePersonal}`).pipe(
+  getAllTituloByTitulo(page: number, idFilePersonal: number, buscar: string): Observable<any> {
+    return this.http.get(`${this.host}/${page}/${buscar}/${idFilePersonal}`).pipe(
       tap((response: any) => {
         (response.content as Titulo[]).forEach(titulo => {});
       }),

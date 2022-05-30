@@ -10,6 +10,9 @@ import { CondicionlaboralService } from '../condicionlaboral/condicionlaboral.se
 import { EmpleadoService } from '../empleado/empleado.service';
 import { CasService } from './cas.service';
 import swal from 'sweetalert2';
+import { environment } from '../../../../environments/environment';
+import { CondicionLaboral } from '../../../entities/condicionlaboral';
+import { OrganigramaDetalle } from '../../../entities/organigramadetalle';
 
 @Component({
   selector: 'app-cas',
@@ -23,6 +26,10 @@ export class CasComponent implements OnInit {
   empleado: Empleado = new Empleado();
   filePersonal: FilePersonal;
   modalOptions: NgbModalOptions;
+  condicionLaboral: CondicionLaboral;
+  contratoInformacion: CondicionLaboral;
+  plantaInformacion: CondicionLaboral;
+  itemInformacion: OrganigramaDetalle;
 
   ruta: String = '/filepersonal';
   tituloPanel: string = "CAS";
@@ -33,13 +40,23 @@ export class CasComponent implements OnInit {
   rutaCurso: string = '/curso';
   rutaTitulo: string = '/titulo';
   rutaDocumento: string = '/documento';
+  rutaImagen: string;
+  rutaImagenDefault: string = `${environment.host}/image/user.png`;
+  verContrato: Boolean = false;
+  verItem: Boolean = false;
+  verInactivo: Boolean = false;
 
   /*******Para paginador*******/
-  buscar: any;
-  paginas: number[];
-  botonActivoPaginador: number = 0;
-  parametrosBusqueda: object = {};
-  /****************************/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(private activateRoute: ActivatedRoute, private empleadoService: EmpleadoService,
     private condicionLaboralService: CondicionlaboralService, private ngModal: NgbModal,
@@ -52,11 +69,13 @@ export class CasComponent implements OnInit {
     }
 
   ngOnInit() {
+    this.rutaImagen = `${environment.host}/api/uploads/img/`;
     this.activateRoute.params.subscribe(
       (params: Params) => {
         this.getEmpleado(params.idempleado);
       }
     );
+    this.buscar = '';
   }
 
   getEmpleado(idempleado) {
@@ -64,10 +83,45 @@ export class CasComponent implements OnInit {
       this.empleado = response;
       this.condicionLaboralService.getFilePersonal(this.empleado).subscribe((filepersonal) => {
         this.filePersonal = filepersonal;
-        this.getBuscarCas("idFilePersonal", this.filePersonal.idFilePersonal, "busqueda", 0, false);
-        this.getBuscarCas("codigo", "*", "busqueda", 0, true);
+        this.getCondicionLaboral();
+        this.getBuscarCas();
         this.getCasVigente();
       });
+    });
+  }
+
+  getCondicionLaboral() {
+    this.condicionLaboralService.getCondicionLaboral(this.filePersonal).subscribe((condicionlaboral) => {
+      this.condicionLaboral = condicionlaboral;
+
+      if( this.condicionLaboral !== null ) {
+        if( this.condicionLaboral.tipo == 'CONTRATO') {
+          this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
+          .subscribe((response) => {
+            this.contratoInformacion = response;
+            this.verContrato = true;
+            this.verItem = false;
+            this.verInactivo = false; 
+          });
+        } else {
+          this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
+          .subscribe((response) => {
+            this.plantaInformacion = response;
+
+            this.condicionLaboralService.getDetalleOrganigramaById(this.plantaInformacion.organigramaDetalle.idorganigramadetalle)
+            .subscribe((response) => {
+              this.itemInformacion = response;
+              this.verContrato = false;
+              this.verItem = true;
+              this.verInactivo = false;
+            });
+          });
+        }
+      } else {
+        this.verContrato = false;
+        this.verItem = false;
+        this.verInactivo = true;
+      }
     });
   }
 
@@ -90,7 +144,7 @@ export class CasComponent implements OnInit {
     this.casService.createCas(this.cas)
     .subscribe((response) => {
       this.ngModal.dismissAll();
-      this.getBuscarCas("codigo", "*", "busqueda", 0, true);
+      this.getBuscarCas();
       this.btnNuevo = false;
       swal.fire('Nuevo Registro', `<b>${response.cas.codigo}</b> : ${response.mensaje}`, 'success');
     });
@@ -112,7 +166,7 @@ export class CasComponent implements OnInit {
         this.cas.estado = false;
         this.casService.updateCas(this.cas)
         .subscribe((response) => {
-          this.getBuscarCas("codigo", "*", "busqueda", 0, true);
+          this.getBuscarCas();
           this.btnNuevo=true;
           swal.fire('ANULADO!', `${response.mensaje}`, 'success');
         });
@@ -120,47 +174,27 @@ export class CasComponent implements OnInit {
     });
   }
 
-  getBuscarCas(clave, valor, disparador, pagina, ejecutarBusqueda) {
-    if (disparador == "paginador") {
-      if (
-        this.buscar == null ||
-        this.buscar === "" ||
-        this.buscar === undefined
-      ) {
-        valor = "*";
-      } else {
-        valor = this.buscar;
-      }
-    } else {
-      if (valor == null || valor === "" || valor === undefined) {
-        valor = "*";
-      }
-    }
+  getBuscarCas() {
+    this.casService
+    .getAllCasByCodigo(
+      this.pagina, 
+      this.filePersonal.idFilePersonal,
+      this.buscar == '' ? '*' : this.buscar
+      )
+    .pipe(
+      tap((response) => {
+        (response.content as Cas[]).forEach((cas) => {});
+      })
+    )
+    .subscribe((response) => {
+      this.cases = response.content as Cas[];
+      this.total = response.totalElements;
 
-    if (disparador != "disparador") {
-      this.parametrosBusqueda[clave] = valor;
-    }
-
-    if (ejecutarBusqueda == true) {
-      this.casService
-        .getAllCasByCodigo(pagina, this.parametrosBusqueda)
-        .pipe(
-          tap((response) => {
-            (response.content as Cas[]).forEach((cas) => {});
-          })
-        )
-        .subscribe((response) => {
-          this.cases = response.content as Cas[];
-          this.total = response.numberOfElements;
-
-          this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-          this.paginas = this.paginadorService.ordenarPaginador(
-            pagina,
-            response.totalPages
-          );
-          this.paginas.reverse(); // Correccion para problema con Nginx
-        });
-    }
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
   getCasVigente() {
@@ -173,6 +207,11 @@ export class CasComponent implements OnInit {
       }
     });
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarCas();
+  };
 
   close(): void {
     this.ngModal.dismissAll();

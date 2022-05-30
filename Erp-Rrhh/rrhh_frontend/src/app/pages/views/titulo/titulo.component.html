@@ -127,9 +127,21 @@
             <div class="col-md-4 text-left">Total {{total}}</div>
             <div class="col-md-4">
                 <div class="input-group">
-                    <input type="text" class="form-control" name="buscar" (keyup.enter)="getBuscarTitulo('titulo',buscar,'busqueda', 0, true)" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
+                    <input 
+                    type="text" 
+                    class="form-control" 
+                    name="buscar" 
+                    (keyup.enter)="getBuscarTitulo()" 
+                    [(ngModel)]="buscar" 
+                    (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
-                        <button class="btn btn-info" type="button" title="BUSCAR" (click)="getBuscarTitulo('titulo',buscar,'busqueda', 0, true)"><i class="fa fa-search"></i></button>
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        title="BUSCAR" 
+                        (click)="getBuscarTitulo()">
+                            <i class="fa fa-search"></i>
+                        </button>
                     </span>
                 </div>
             </div>
@@ -233,12 +245,20 @@
                     </tbody>
                 </table>
             </div>
-            <div class="paginador" *ngFor="let pagina of paginas;">
-                <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
-                    (click)="getBuscarEmpleado('', undefined, 'paginador', pagina-1, true)">
-                    {{pagina}}
-                </div>
-            </div>
+            <ngb-pagination 
+            class="d-flex justify-content-center table-responsive" 
+            *ngIf="titulos?.length>0" 
+            (pageChange)="cambioPagina($event)" 
+            [collectionSize]="totalElements" 
+            [(page)]="currenPage"
+            [pageSize]="itemsPage" 
+            [maxSize]="10" 
+            [rotate]="true" 
+            [boundaryLinks]="true"
+            >
+                <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                <ng-template ngbPaginationNext>Siguiente</ng-template>
+            </ngb-pagination>
         </div>
     </div>
 </panel>

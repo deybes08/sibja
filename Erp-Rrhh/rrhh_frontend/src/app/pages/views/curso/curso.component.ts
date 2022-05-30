@@ -12,6 +12,9 @@ import { EmpleadoService } from '../empleado/empleado.service';
 import { InstitucionService } from '../institucion/institucion.service';
 import { CursoService } from './curso.service';
 import swal from 'sweetalert2';
+import { environment } from '../../../../environments/environment';
+import { CondicionLaboral } from '../../../entities/condicionlaboral';
+import { OrganigramaDetalle } from '../../../entities/organigramadetalle';
 
 @Component({
   selector: 'app-curso',
@@ -25,6 +28,10 @@ export class CursoComponent implements OnInit {
   empleado: Empleado = new Empleado();
   filePersonal: FilePersonal;
   instituciones: Institucion[];
+  condicionLaboral: CondicionLaboral;
+  contratoInformacion: CondicionLaboral;
+  plantaInformacion: CondicionLaboral;
+  itemInformacion: OrganigramaDetalle;
   modalOptions: NgbModalOptions;
 
   ruta: String = '/filepersonal';
@@ -35,13 +42,23 @@ export class CursoComponent implements OnInit {
   rutaCas: string = '/cas';
   rutaTitulo: string = '/titulo';
   rutaDocumento: string = '/documento';
+  rutaImagen: string;
+  rutaImagenDefault: string = `${environment.host}/image/user.png`;
+  verContrato: Boolean = false;
+  verItem: Boolean = false;
+  verInactivo: Boolean = false;
 
   /*******Para paginador*******/
-  buscar: any;
-  paginas: number[];
-  botonActivoPaginador: number = 0;
-  parametrosBusqueda: object = {};
-  /****************************/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(private activateRoute: ActivatedRoute, private empleadoService: EmpleadoService,
     private condicionLaboralService: CondicionlaboralService, private ngModal: NgbModal,
@@ -55,6 +72,7 @@ export class CursoComponent implements OnInit {
     }
 
   ngOnInit() {
+    this.rutaImagen = `${environment.host}/api/uploads/img/`;
     this.activateRoute.params.subscribe(
       (params: Params) => {
         this.getEmpleado(params.idempleado);
@@ -62,6 +80,7 @@ export class CursoComponent implements OnInit {
     );
 
     this.getAllInstituciones();
+    this.buscar = '';
   }
 
   getEmpleado(idempleado) {
@@ -69,9 +88,44 @@ export class CursoComponent implements OnInit {
       this.empleado = response;
       this.condicionLaboralService.getFilePersonal(this.empleado).subscribe((filepersonal) => {
         this.filePersonal = filepersonal;
-        this.getBuscarCurso("idFilePersonal", this.filePersonal.idFilePersonal, "busqueda", 0, false);
-        this.getBuscarCurso("tematica", "*", "busqueda", 0, true);
+        this.getCondicionLaboral();
+        this.getBuscarCurso();
       });
+    });
+  }
+
+  getCondicionLaboral() {
+    this.condicionLaboralService.getCondicionLaboral(this.filePersonal).subscribe((condicionlaboral) => {
+      this.condicionLaboral = condicionlaboral;
+
+      if( this.condicionLaboral !== null ) {
+        if( this.condicionLaboral.tipo == 'CONTRATO') {
+          this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
+          .subscribe((response) => {
+            this.contratoInformacion = response;
+            this.verContrato = true;
+            this.verItem = false;
+            this.verInactivo = false; 
+          });
+        } else {
+          this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
+          .subscribe((response) => {
+            this.plantaInformacion = response;
+
+            this.condicionLaboralService.getDetalleOrganigramaById(this.plantaInformacion.organigramaDetalle.idorganigramadetalle)
+            .subscribe((response) => {
+              this.itemInformacion = response;
+              this.verContrato = false;
+              this.verItem = true;
+              this.verInactivo = false;
+            });
+          });
+        }
+      } else {
+        this.verContrato = false;
+        this.verItem = false;
+        this.verInactivo = true;
+      }
     });
   }
 
@@ -101,52 +155,32 @@ export class CursoComponent implements OnInit {
     this.cursoService.createCurso(this.curso)
     .subscribe((response) => {
       this.ngModal.dismissAll();
-      this.getBuscarCurso("tematica", "*", "busqueda", 0, true);
+      this.getBuscarCurso();
       swal.fire('Nuevo Registro', `<b>${response.curso.tematica}</b> : ${response.mensaje}`, 'success');
     });
   }
 
-  getBuscarCurso(clave, valor, disparador, pagina, ejecutarBusqueda) {
-    if (disparador == "paginador") {
-      if (
-        this.buscar == null ||
-        this.buscar === "" ||
-        this.buscar === undefined
-      ) {
-        valor = "*";
-      } else {
-        valor = this.buscar;
-      }
-    } else {
-      if (valor == null || valor === "" || valor === undefined) {
-        valor = "*";
-      }
-    }
+  getBuscarCurso() {
+    this.cursoService
+    .getAllCursoByCurso(
+      this.pagina, 
+      this.filePersonal.idFilePersonal, 
+      this.buscar == '' ? '*' : this.buscar
+      )
+    .pipe(
+      tap((response) => {
+        (response.content as Curso[]).forEach((curso) => {});
+      })
+    )
+    .subscribe((response) => {
+      this.cursos = response.content as Curso[];
+      this.total = response.totalElements;
 
-    if (disparador != "disparador") {
-      this.parametrosBusqueda[clave] = valor;
-    }
-
-    if (ejecutarBusqueda == true) {
-      this.cursoService
-        .getAllCursoByCurso(pagina, this.parametrosBusqueda)
-        .pipe(
-          tap((response) => {
-            (response.content as Curso[]).forEach((curso) => {});
-          })
-        )
-        .subscribe((response) => {
-          this.cursos = response.content as Curso[];
-          this.total = response.numberOfElements;
-
-          this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-          this.paginas = this.paginadorService.ordenarPaginador(
-            pagina,
-            response.totalPages
-          );
-          this.paginas.reverse(); // Correccion para problema con Nginx
-        });
-    }
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
   verificarCurso(curso) {
@@ -165,7 +199,7 @@ export class CursoComponent implements OnInit {
         this.curso.estado = 'VERIFICADO';
         this.cursoService.updateCurso(this.curso)
         .subscribe((response) => {
-          this.getBuscarCurso("tematica", "*", "busqueda", 0, true);
+          this.getBuscarCurso();
           swal.fire('VERIFICADO!', `${response.mensaje}`, 'success');
         });
       }
@@ -188,7 +222,7 @@ export class CursoComponent implements OnInit {
         this.curso.estado = 'ANULADO';
         this.cursoService.updateCurso(this.curso)
         .subscribe((response) => {
-          this.getBuscarCurso("tematica", "*", "busqueda", 0, true);
+          this.getBuscarCurso();
           swal.fire('ANULADO!', `${response.mensaje}`, 'success');
         });
       }
@@ -198,6 +232,11 @@ export class CursoComponent implements OnInit {
   compararInstitucion(o1: Institucion, o2: Institucion): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined ? false : o1.idInstitucion === o2.idInstitucion;
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarCurso();
+  };
 
   close(): void {
     this.ngModal.dismissAll();
