@@ -343,7 +343,7 @@ from Activaciones a
 					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["RANKING DE PAGOS NACIONAL (SINTESIS Y ABONO A CUENTA)" + "\n" + "Del "+DATEFORMAT($P{fechaInicio},"dd/MM/yyyy") +" al "+DATEFORMAT($P{fechaFin},"dd/MM/yyyy")]]></textFieldExpression>
+					<textFieldExpression><![CDATA["MONITOREO DE PAGOS NACIONAL (SINTESIS Y ABONO A CUENTA)" + "\n" + "Del "+DATEFORMAT($P{fechaInicio},"dd/MM/yyyy") +" al "+DATEFORMAT($P{fechaFin},"dd/MM/yyyy")]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>
@@ -446,7 +446,7 @@ from Activaciones a
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["TOTAL COBRADO AL "+ DATEFORMAT($P{fechaFin},"yyyy-MM-dd") + "            (Bs.)" ]]></textFieldExpression>
+				<textFieldExpression><![CDATA["TOTAL COBRADO AL "+ DATEFORMAT($P{fechaFin},"yyyy-MM-dd") + "            (Bs.)"]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement stretchType="ContainerHeight" mode="Opaque" x="185" y="26" width="64" height="44" forecolor="#000000" backcolor="#CCE0FC" uuid="85779e53-5fe4-4d6b-9e90-2f8f395e8374"/>

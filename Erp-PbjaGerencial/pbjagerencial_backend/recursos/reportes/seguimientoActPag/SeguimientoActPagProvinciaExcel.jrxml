@@ -373,7 +373,7 @@ group BY
 					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["RELACION DE ACTIVACIONES Y PAGOS EFECTUADOS POR PROVINCIA" + "\n" + "Del "+DATEFORMAT($P{fechaInicio},"dd/MM/yyyy") +" al "+DATEFORMAT($P{fechaFin},"dd/MM/yyyy")]]></textFieldExpression>
+					<textFieldExpression><![CDATA["SEGUIMIENTO DE ACTIVACIONES Y PAGOS EFECTUADOS POR PROVINCIA" + "\n" + "Del "+DATEFORMAT($P{fechaInicio},"dd/MM/yyyy") +" al "+DATEFORMAT($P{fechaFin},"dd/MM/yyyy")]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>

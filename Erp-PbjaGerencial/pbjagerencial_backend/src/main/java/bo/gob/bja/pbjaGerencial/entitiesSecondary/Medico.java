@@ -15,9 +15,9 @@ public class Medico implements Serializable{
 
     @Id
     private String Id; 
-    private String Nombres;
-    private String PrimerApellido; 
-    private String SegundoApellido; 
-    private String TercerApellido;
-    private String DocumentoIdentidad;
+    private String nombres;
+    private String primerApellido; 
+    private String segundoApellido; 
+    private String tercerApellido;
+    private String documentoIdentidad;
 }

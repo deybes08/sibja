@@ -213,7 +213,7 @@ from Activaciones a
 					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["RANKING DE PAGOS NACIONAL (SINTESIS Y ABONO A CUENTA)" + "\n" + "Del "+DATEFORMAT($P{fechaInicio},"dd/MM/yyyy") +" al "+DATEFORMAT($P{fechaFin},"dd/MM/yyyy")]]></textFieldExpression>
+					<textFieldExpression><![CDATA["MONITOREO DE PAGOS NACIONAL (SINTESIS Y ABONO A CUENTA)" + "\n" + "Del "+DATEFORMAT($P{fechaInicio},"dd/MM/yyyy") +" al "+DATEFORMAT($P{fechaFin},"dd/MM/yyyy")]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>

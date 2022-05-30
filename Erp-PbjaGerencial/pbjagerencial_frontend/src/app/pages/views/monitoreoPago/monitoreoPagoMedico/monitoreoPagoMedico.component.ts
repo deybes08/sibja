@@ -61,7 +61,6 @@ export class MonitoreoPagoMedicoComponent implements OnInit {
     this.dparametrosReporte.fechaInicio =  dfechainicio;
     this.dparametrosReporte.fechaFin = dfechafin;
     this.getAllDepartamentos();
-    this.getAllMedicos();
   }
 
   getAllDepartamentos() {
@@ -94,9 +93,9 @@ export class MonitoreoPagoMedicoComponent implements OnInit {
     });
   }
 
-  getAllMedicos() {
+  getAllMedicosCentroSalud(centroSalud) {
     this.dparametrosReporte.medico = "undefined";
-    this.medicoService.getAllMedicos()
+    this.medicoService.getAllMedicosCentroSalud(centroSalud.id)
     .subscribe((response) => {
       this.dmedicos = response;
     });

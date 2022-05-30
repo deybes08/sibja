@@ -1,9 +1,9 @@
 export class Medico {
 
     id : string;
-    Nombres: string;
-    PrimerApellido: string;
-    SegundoApellido: string;
-    TercerApellido: string;
-    DocumentoIdentidad: string;
+    nombres: string;
+    primerApellido: string;
+    segundoApellido: string;
+    tercerApellido: string;
+    documentoIdentidad: string;
 }
