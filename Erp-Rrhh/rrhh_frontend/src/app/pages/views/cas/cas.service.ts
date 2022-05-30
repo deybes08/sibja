@@ -51,12 +51,8 @@ export class CasService {
     );
   }
 
-  getAllCasByCodigo(page: number, parametrosBusqueda: object): Observable<any> {
-    /***************extraer variables del objeto******************/
-    let codigo = parametrosBusqueda["codigo"];
-    let idFilePersonal = parametrosBusqueda["idFilePersonal"];
-    /*************************************************************/
-    return this.http.get(`${this.host}/${page}/${codigo}/${idFilePersonal}`).pipe(
+  getAllCasByCodigo(page: number, idFilePersonal: number, buscar: string): Observable<any> {
+    return this.http.get(`${this.host}/${page}/${buscar}/${idFilePersonal}`).pipe(
       tap((response: any) => {
         (response.content as Cas[]).forEach(cas => {});
       }),

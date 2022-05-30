@@ -49,11 +49,16 @@ export class TituloComponent implements OnInit {
   verInactivo: Boolean = false; 
   
   /*******Para paginador*******/
-  buscar: any;
-  paginas: number[];
-  botonActivoPaginador: number = 0;
-  parametrosBusqueda: object = {};
-  /****************************/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(private activateRoute: ActivatedRoute, private empleadoService: EmpleadoService,
     private condicionLaboralService: CondicionlaboralService, private ngModal: NgbModal,
@@ -76,49 +81,30 @@ export class TituloComponent implements OnInit {
     );
 
     this.getAllCentroFormaciones();
+    this.buscar = '';
   }
 
-  getBuscarTitulo(clave, valor, disparador, pagina, ejecutarBusqueda) {
-    if (disparador == "paginador") {
-      if (
-        this.buscar == null ||
-        this.buscar === "" ||
-        this.buscar === undefined
-      ) {
-        valor = "*";
-      } else {
-        valor = this.buscar;
-      }
-    } else {
-      if (valor == null || valor === "" || valor === undefined) {
-        valor = "*";
-      }
-    }
-
-    if (disparador != "disparador") {
-      this.parametrosBusqueda[clave] = valor;
-    }
-
-    if (ejecutarBusqueda == true) {
+  getBuscarTitulo() {
       this.tituloService
-        .getAllTituloByTitulo(pagina, this.parametrosBusqueda)
-        .pipe(
-          tap((response) => {
-            (response.content as Titulo[]).forEach((titulo) => {});
-          })
+      .getAllTituloByTitulo(
+        this.pagina, 
+        this.filePersonal.idFilePersonal, 
+        this.buscar == '' ? '*' : this.buscar
         )
-        .subscribe((response) => {
-          this.titulos = response.content as Titulo[];
-          this.total = response.numberOfElements;
+      .pipe(
+        tap((response) => {
+          (response.content as Titulo[]).forEach((titulo) => {});
+        })
+      )
+      .subscribe((response) => {
+        this.titulos = response.content as Titulo[];
+        this.total = response.totalElements;
 
-          this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-          this.paginas = this.paginadorService.ordenarPaginador(
-            pagina,
-            response.totalPages
-          );
-          this.paginas.reverse(); // Correccion para problema con Nginx
-        });
-    }
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber+1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
+      });
   }
 
   getEmpleado(idempleado) {
@@ -127,8 +113,7 @@ export class TituloComponent implements OnInit {
       this.condicionLaboralService.getFilePersonal(this.empleado).subscribe((filepersonal) => {
         this.filePersonal = filepersonal;
         this.getCondicionLaboral();
-        this.getBuscarTitulo("idFilePersonal", this.filePersonal.idFilePersonal, "busqueda", 0, false);
-        this.getBuscarTitulo("titulo", "*", "busqueda", 0, true);
+        this.getBuscarTitulo();
       });
     });
   }
@@ -194,7 +179,7 @@ export class TituloComponent implements OnInit {
     this.tituloService.createTitulo(this.titulo)
     .subscribe((response) => {
       this.ngModal.dismissAll();
-      this.getBuscarTitulo("titulo", "*", "busqueda", 0, true);
+      this.getBuscarTitulo();
       swal.fire('Nuevo Registro', `<b>${response.titulo.titulo}</b> : ${response.mensaje}`, 'success');
     });
   }
@@ -223,7 +208,7 @@ export class TituloComponent implements OnInit {
         this.titulo.estado = 'VERIFICADO';
         this.tituloService.updateTitulo(this.titulo)
         .subscribe((response) => {
-          this.getBuscarTitulo("titulo", "*", "busqueda", 0, true);
+          this.getBuscarTitulo();
           swal.fire('VERIFICADO!', `${response.mensaje}`, 'success');
         });
       }
@@ -246,7 +231,7 @@ export class TituloComponent implements OnInit {
         this.titulo.estado = 'ANULADO';
         this.tituloService.updateTitulo(this.titulo)
         .subscribe((response) => {
-          this.getBuscarTitulo("titulo", "*", "busqueda", 0, true);
+          this.getBuscarTitulo();
           swal.fire('ANULADO!', `${response.mensaje}`, 'success');
         });
       }
@@ -256,6 +241,11 @@ export class TituloComponent implements OnInit {
   comprarCentroFormacion(o1: CentroFormacion, o2: CentroFormacion): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined ? false : o1.idCentroFormacion === o2.idCentroFormacion;
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarTitulo();
+  };
 
   close(): void {
     this.ngModal.dismissAll();

@@ -49,12 +49,8 @@ export class CursoService {
     );
   }
 
-  getAllCursoByCurso(page: number, parametrosBusqueda: object): Observable<any> {
-    /***************extraer variables del objeto******************/
-    let tematica = parametrosBusqueda["tematica"];
-    let idFilePersonal = parametrosBusqueda["idFilePersonal"];
-    /*************************************************************/
-    return this.http.get(`${this.host}/${page}/${tematica}/${idFilePersonal}`).pipe(
+  getAllCursoByCurso(page: number, idFilePersonal: number, buscar: string): Observable<any> {
+    return this.http.get(`${this.host}/${page}/${buscar}/${idFilePersonal}`).pipe(
       tap((response: any) => {
         (response.content as Curso[]).forEach(titulo => {});
       }),
