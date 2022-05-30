@@ -48,8 +48,8 @@
             </div>
             <div class="paginador" *ngFor="let pagina of paginas;">
                 <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
-                  (click)="getAllOficina('idPiso', piso.idPiso, 'paginador', pagina-1, true)">
-                  {{pagina}}
+                    (click)="getAllOficina('idPiso', piso.idPiso, 'paginador', pagina-1, true)">
+                    {{pagina}}
                 </div>
             </div>
         </div>
@@ -58,28 +58,34 @@
 
 <ng-template #am let-c="close" let-d="dismiss" >
     <div class="modal-header">
-      <h4 class="modal-title">{{ titulo }}</h4>
+        <h4 class="modal-title">{{ titulo }}</h4>
     </div>
     <div class="modal-body">
-      <div class="row">
-        <p class="text text-danger">(*) Campos Obligatorios</p>
-      </div>
-      <form #myForm="ngForm">
-        <div class="form-row">
-          <div class="form-group col-md-12">
-            <b class="text-danger">*</b><label for="descripcion">Oficina</label>
-            <input type="text" [(ngModel)]="oficina.descripcion" name="descripcion" class="form-control" placeholder="Oficina" #descripcion="ngModel"
-            [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" (ngModelChange)="oficina.descripcion = $event.toUpperCase()"  required>
-            <div class="invalid-feedback">
-              <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
-            </div>
-          </div>
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
         </div>
-      </form>
+        <form #myForm="ngForm">
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b><label for="descripcion">Oficina</label>
+                    <input 
+                    type="text" 
+                    [(ngModel)]="oficina.descripcion" 
+                    name="descripcion" 
+                    class="form-control" 
+                    placeholder="Oficina" 
+                    #descripcion="ngModel"
+                    [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" (ngModelChange)="oficina.descripcion = $event.toUpperCase()"  required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+            </div>
+        </form>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i> Guardar</button>
-      <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
-      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+        <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i> Guardar</button>
+        <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
     </div>
-  </ng-template>
+</ng-template>

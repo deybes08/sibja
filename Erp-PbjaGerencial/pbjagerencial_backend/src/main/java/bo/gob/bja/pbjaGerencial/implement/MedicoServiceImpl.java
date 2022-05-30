@@ -33,4 +33,10 @@ public class MedicoServiceImpl implements IMedicoService{
 	public List<Medico> listMedicos() {
         return (List<Medico>) medicoDao.listMedicos();
 	}
+
+	@Override
+    @Transactional(readOnly = true)
+	public List<Medico> listMedicosEstableciemiento(Long idEstablecimientoSalud) {
+        return (List<Medico>) medicoDao.listMedicosEstableciemiento(idEstablecimientoSalud);
+	}
 }

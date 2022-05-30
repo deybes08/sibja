@@ -35,4 +35,20 @@ public interface IOrganigramaDetalleDao extends JpaRepository<OrganigramaDetalle
     @Modifying
     @Query(value = "update estructura_organizacional.organigrama_detalle set estado=:estado where idorganigrama=:idorganigrama ",nativeQuery = true)
     void actulaizarOrganigramaDetalle(String estado, Long idorganigrama);
+
+    @Query(value = "select od.* \n"
+    +"from estructura_organizacional.organigrama_detalle as od join estructura_organizacional.unidad_organizacional uo using(iduo)\n"
+    +"where not exists (select condicion_laboral.*\n"
+    +"                    from estructura_organizacional.organigrama_detalle join rrhh.condicion_laboral using(idorganigramadetalle)\n"
+    +"                    where organigrama_detalle.idorganigramadetalle=od.idorganigramadetalle and condicion_laboral.estado is true)	\n"
+    +"and od.estado = 'VIGENTE' and od.estado_registro is true and uo.iduo=:iduo and od.item <> 'N/C'",nativeQuery = true)
+    List<OrganigramaDetalle> findDetalleByUnidadOrganizacionalItem(Long iduo);
+
+    @Query(value = "select od.* \n"
+    +"from estructura_organizacional.organigrama_detalle as od join estructura_organizacional.unidad_organizacional uo using(iduo)\n"
+    +"where not exists (select condicion_laboral.*\n"
+    +"                    from estructura_organizacional.organigrama_detalle join rrhh.condicion_laboral using(idorganigramadetalle)\n"
+    +"                    where organigrama_detalle.idorganigramadetalle=od.idorganigramadetalle and condicion_laboral.estado is true)	\n"
+    +"and od.estado = 'VIGENTE' and od.estado_registro is true and uo.iduo=:iduo and od.item = 'N/C'",nativeQuery = true)
+    List<OrganigramaDetalle> findDetalleByUnidadOrganizacionalEventual(Long iduo);
 }

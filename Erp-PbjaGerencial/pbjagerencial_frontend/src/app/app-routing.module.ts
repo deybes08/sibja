@@ -7,13 +7,13 @@ import { PlanificacionComponent } from './pages/views/planificacion/planificacio
 // Home
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
-import { RankingPagoNacionalComponent } from './pages/views/rankingPago/rankingPagoNacional/rankingPagoNacional.component'; 
-import { RankingPagoDepartamentoComponent } from './pages/views/rankingPago/rankingPagoDepartamento/rankingPagoDepartamento.component';
-import { RankingPagoProvinciaComponent } from './pages/views/rankingPago/rankingPagoProvincia/rankingPagoProvincia.component';
-import { RankingPagoMunicipioComponent } from './pages/views/rankingPago/rankingPagoMunicipio/rankingPagoMunicipio.component';
-import { RankingPagoRedSaludComponent } from './pages/views/rankingPago/rankingPagoRedSalud/rankingPagoRedSalud.component';
-import { RankingPagoEstablecimientoComponent } from './pages/views/rankingPago/rankingPagoEstablecimiento/rankingPagoEstablecimiento.component';
-import { RankingPagoMedicoComponent } from './pages/views/rankingPago/rankingPagoMedico/rankingPagoMedico.component';
+import { MonitoreoPagoNacionalComponent } from './pages/views/monitoreoPago/monitoreoPagoNacional/monitoreoPagoNacional.component'; 
+import { MonitoreoPagoDepartamentoComponent } from './pages/views/monitoreoPago/monitoreoPagoDepartamento/monitoreoPagoDepartamento.component';
+import { MonitoreoPagoProvinciaComponent } from './pages/views/monitoreoPago/monitoreoPagoProvincia/monitoreoPagoProvincia.component';
+import { MonitoreoPagoMunicipioComponent } from './pages/views/monitoreoPago/monitoreoPagoMunicipio/monitoreoPagoMunicipio.component';
+import { MonitoreoPagoRedSaludComponent } from './pages/views/monitoreoPago/monitoreoPagoRedSalud/monitoreoPagoRedSalud.component';
+import { MonitoreoPagoEstablecimientoComponent } from './pages/views/monitoreoPago/monitoreoPagoEstablecimiento/monitoreoPagoEstablecimiento.component';
+import { MonitoreoPagoMedicoComponent } from './pages/views/monitoreoPago/monitoreoPagoMedico/monitoreoPagoMedico.component';
 import { SeguimientoActPagGeneralComponent } from './pages/views/seguimientoActPag/seguimientoActPagGeneral/seguimientoActPagGeneral.component';
 import { SeguimientoActPagDepartamentoComponent } from './pages/views/seguimientoActPag/seguimientoActPagDepartamento/seguimientoActPagDepartamento.component';
 import { SeguimientoActPagProvinciaComponent } from './pages/views/seguimientoActPag/seguimientoActPagProvincia/seguimientoActPagProvincia.component';
@@ -29,14 +29,14 @@ const routes: Routes = [
   { path: 'perfil', component: PerfilusuarioComponent, canActivate:[AuthGuard], data: { title: 'Perfil Usuario' } },
   { path: 'home', component: HomeComponent, canActivate:[AuthGuard], data: {title: 'Home' } },  
   { path: 'planificacionDepartamento', component: PlanificacionComponent, canActivate:[AuthGuard], data: { title: 'Planificacion por Departamento ' } },
-  //rankign de pagos disgragado//
-  { path: 'rankingPagoNacional', component: RankingPagoNacionalComponent, canActivate:[AuthGuard], data: { title: 'Ranking Pago Nacional' } },
-  { path: 'rankingPagoDepartamento', component: RankingPagoDepartamentoComponent, canActivate:[AuthGuard], data: { title: 'Ranking Pago por Departamentos' } },
-  { path: 'rankingPagoProvincia', component: RankingPagoProvinciaComponent, canActivate:[AuthGuard], data: { title: 'Ranking Pago por Provincia' } },
-  { path: 'rankingPagoMunicipio', component: RankingPagoMunicipioComponent, canActivate:[AuthGuard], data: { title: 'Ranking Pago por Municipio' } },
-  { path: 'rankingPagoRedSalud', component: RankingPagoRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Ranking Pago por Red Salud' } },
-  { path: 'rankingPagoEstablecimiento', component: RankingPagoEstablecimientoComponent, canActivate:[AuthGuard], data: { title: 'Ranking Pago por Establecimiento' } },
-  { path: 'rankingPagoMedico', component: RankingPagoMedicoComponent, canActivate:[AuthGuard], data: { title: 'Ranking Pago por Medico' } },
+  //monitoreo de pagos disgragado//
+  { path: 'monitoreoPagoNacional', component: MonitoreoPagoNacionalComponent, canActivate:[AuthGuard], data: { title: 'Monitoreo Pago Nacional' } },
+  { path: 'monitoreoPagoDepartamento', component: MonitoreoPagoDepartamentoComponent, canActivate:[AuthGuard], data: { title: 'Monitoreo Pago por Departamentos' } },
+  { path: 'monitoreoPagoProvincia', component: MonitoreoPagoProvinciaComponent, canActivate:[AuthGuard], data: { title: 'Monitoreo Pago por Provincia' } },
+  { path: 'monitoreoPagoMunicipio', component: MonitoreoPagoMunicipioComponent, canActivate:[AuthGuard], data: { title: 'Monitoreo Pago por Municipio' } },
+  { path: 'monitoreoPagoRedSalud', component: MonitoreoPagoRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Monitoreo Pago por Red Salud' } },
+  { path: 'monitoreoPagoEstablecimiento', component: MonitoreoPagoEstablecimientoComponent, canActivate:[AuthGuard], data: { title: 'Monitoreo Pago por Establecimiento' } },
+  { path: 'monitoreoPagoMedico', component: MonitoreoPagoMedicoComponent, canActivate:[AuthGuard], data: { title: 'Monitoreo Pago por Medico' } },
   //seguimiento activacion pagos
   { path: 'seguimientoActPagGeneral', component: SeguimientoActPagGeneralComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Activacion Pago General' } },
   { path: 'seguimientoActPagDepartamento', component: SeguimientoActPagDepartamentoComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Activacion Pago Departamento' } },

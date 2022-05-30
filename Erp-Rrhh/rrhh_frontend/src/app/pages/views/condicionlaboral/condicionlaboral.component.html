@@ -1,118 +1,249 @@
 <panel title="{{tituloPanel}}" >
     <div class="panel-body">
         <div class="row">
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                    <label>
-                        {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
-                    </label>
-                </b>
+            <div class="col-md-3 text-center">
+                <img 
+                *ngIf="empleado?.foto" 
+                src="{{rutaImagen+empleado.foto}}"
+                alt="{{empleado.foto}}" 
+                class="img-thumbnail rounded mx-auto" 
+                style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
+    
+                <img  
+                *ngIf="!empleado?.foto" 
+                src="{{rutaImagenDefault}}"
+                class="img-thumbnail rounded" 
+                style="width: 150px;">
             </div>
             <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                    <label>
-                        {{empleado.nroDocumento}}
-                    </label>
-                </b>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                        <label>
+                            {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">FECHA NACIMEINTO:</label>
+                        <label>
+                            {{empleado.fechaNacimiento}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">NRO. DOCUMENTO:</label>
+                        <label>
+                            {{empleado.nroDocumento}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">TIPO SANGRE:</label>
+                        <label>
+                            {{empleado.tipoSangre}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">CORREO:</label>
+                        <label>
+                            {{empleado.correoElectronico}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">CELULAR:</label>
+                        <label>
+                            {{empleado.celular}}
+                        </label>
+                    </b>
+                </div>
             </div>
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">FECHA NACIMEINTO:</label>
-                    <label>
-                        {{empleado.fechaNacimiento}}
-                    </label>
-                </b>
+            <div class="col-md-4">
+                <div *ngIf="verContrato" class="text-center mt-3">
+                    <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
+                        <div class="stats-icon stats-icon-lg">
+                            <i class="fa fa-users fa-fw"></i>
+                        </div>
+                        <div class="stats-content">
+                            <div class="stats-title text-white-lighter text-center">
+                                <h4><b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b></h4>
+                            </div>
+                            <div class="stats-number text-center m-b-5">
+                                {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
+                            </div>
+                            <div class="stats-desc text-white-lighter text-center mt-1">
+                                <h5>{{ contratoInformacion.fechaInicio + '  -  ' + contratoInformacion.fechaFin }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="verItem">
+                    <div class="widget widget-stats bg-gradient-green m-b-5">
+                        <div class="stats-icon stats-icon-lg">
+                            <i class="fa fa-users fa-fw"></i>
+                        </div>
+                        <div class="stats-content">
+                            <div class="stats-title text-white-lighter text-center">
+                                <h4><b>{{ 'ITEM: ' + itemInformacion.item }}</b></h4>
+                            </div>
+                            <div class="stats-number m-b-5 text-center">
+                                {{ plantaInformacion.organigramaDetalle.cargos.descripcion }}
+                            </div>
+                            <div class="stats-desc text-white-lighter mt-1 text-center">
+                                <h5>{{ plantaInformacion.organigramaDetalle.unidadorganizacional.descripcion }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="verInactivo" class="text-center mt-3">
+                    <div class="widget widget-stats bg-gradient-orange-red m-b-5">
+                        <div class="stats-icon stats-icon-lg">
+                            <i class="fa fa-users fa-fw"></i>
+                        </div>
+                        <div class="stats-content">
+                            <div class="stats-title text-white-lighter text-center">
+                                <h4>No se encotro un Contrato o Item</h4>
+                            </div>
+                            <div class="stats-number m-b-5">
+                                ACTIVO
+                            </div>
+                            <div class="stats-desc text-white-lighter text-center mt-1">
+                                <h5>Registrado dentro el sistema para este empleado.</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="row mb-4">
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">TIPO SANGRE:</label>
-                    <label>
-                        {{empleado.tipoSangre}}
-                    </label>
-                </b>
-            </div>
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">CORREO:</label>
-                    <label>
-                        {{empleado.correoElectronico}}
-                    </label>
-                </b>
-            </div>
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">CELULAR:</label>
-                    <label>
-                        {{empleado.celular}}
-                    </label>
-                </b>
-            </div>
-        </div>
+        
         <div class="row p-b-5">
             <div class="col-md-4 text-left">Total {{total}}</div>
             <div class="col-md-8 text-right">
-                <a href="javascript:void(0)" title="NUEVO REGISTRO DE CONTRATO" class="btn btn-md btn-primary" (click)="amContrato(undefined,tipoContrato,am)" [hidden]="!botonNuevoContrato"><i class="fa fa-plus"></i></a>
-                <a href="javascript:void(0)" title="NUEVO REGISTRO DE PLANTA" class="btn btn-md btn-primary" (click)="amPlanta(undefined,amplanta)" [hidden]="!botonNuevoPlanta"><i class="fa fa-plus"></i></a>
-                <a href="javascript:void(0)" title="VOLVER A FILE PERSONAL" class="btn btn-md btn-black" [routerLink]="[ruta]"><i class="fa fa-arrow-left"></i></a>
+                <a 
+                href="javascript:void(0)" 
+                title="NUEVO REGISTRO DE CONTRATO" 
+                class="btn btn-md btn-primary" 
+                (click)="amContrato(undefined,tipoContrato,am)" 
+                [hidden]="!botonNuevoContrato">
+                    <i class="fa fa-plus"></i>
+                </a>
+
+                <a 
+                href="javascript:void(0)" 
+                title="NUEVO REGISTRO DE PLANTA" 
+                class="btn btn-md btn-primary" 
+                (click)="amPlanta(undefined,amplanta)" 
+                [hidden]="!botonNuevoPlanta">
+                    <i class="fa fa-plus"></i>
+                </a>
+
+                <a 
+                href="javascript:void(0)" 
+                title="VOLVER A FILE PERSONAL" 
+                class="btn btn-md btn-black" 
+                [routerLink]="[ruta]">
+                    <i class="fa fa-arrow-left"></i>
+                </a>
             </div>
         </div>
+
         <div class="row p-b-5">
-            <div class="col-md-2">
+            <div class="col-md-4">
                 <label for="sexo">Condición Laboral</label>
-                <select name="tipo" class="form-control" [(ngModel)]="tipo" (ngModelChange)="(opcionCombos(tipo))">
+                <select 
+                name="tipo" 
+                class="form-control" 
+                [(ngModel)]="tipo" 
+                (ngModelChange)="(opcionCombos(tipo))">
                     <option value="contrato">CONTRATO</option>
                     <option value="planta">PLANTA</option>
                 </select>
             </div>
-            <div class="col-md-3" [hidden]="tipo!='contrato'">
+            <div class="col-md-4" [hidden]="tipo!='contrato'">
                 <label>Tipo Contrato</label>
-                <select class="form-control small p-l-5 p-r-5" name="tipoContrato" [(ngModel)]="tipoContrato" (ngModelChange)="(getContratos('tipoContrato', tipoContrato, 'select', 0, true))">
-                    <option *ngFor="let tipoContrato of tipoContratos" [ngValue]="tipoContrato">{{tipoContrato.tipoContrato}}</option>
+                <select 
+                class="form-control small p-l-5 p-r-5" 
+                name="tipoContrato" 
+                [(ngModel)]="tipoContrato" 
+                (ngModelChange)="(getContratos())">
+                    <option 
+                    *ngFor="let tipoContrato of tipoContratos" 
+                    [ngValue]="tipoContrato">
+                        {{tipoContrato.tipoContrato}}
+                    </option>
                 </select>
             </div>
         </div>
+
         <div class="row p-b-5" *ngIf="combosNuevoRegistro">
             <div class="col-md-4">
                 <label>Entidad</label>
-                <select class="form-control small p-l-5 p-r-5" name="entidad" [(ngModel)]="entidad" (ngModelChange)="(getAllDasByEntidad(entidad))">
-                    <option *ngFor="let entidad of entidades" [ngValue]="entidad">{{entidad.descripcion}}</option>
+                <select 
+                class="form-control small p-l-5 p-r-5" 
+                name="entidad" 
+                [(ngModel)]="entidad" 
+                (ngModelChange)="(getAllDasByEntidad(entidad))">
+                    <option 
+                    *ngFor="let entidad of entidades" 
+                    [ngValue]="entidad">
+                        {{entidad.descripcion}}
+                    </option>
                 </select>
             </div>
 
             <div class="col-md-4">
                 <label>Dirección Administrativa</label>
-                <select class="form-control small p-l-5 p-r-5" name="direccionAdministrativa" [(ngModel)]="direccionAdministrativa" (ngModelChange)="(getAllUnidadOrganizacionalByDa(direccionAdministrativa))">
-                    <option *ngFor="let direccionAdministrativa of direccionAdministrativas" [ngValue]="direccionAdministrativa">{{direccionAdministrativa.descripcion}}</option>
+                <select 
+                class="form-control small p-l-5 p-r-5" 
+                name="direccionAdministrativa" 
+                [(ngModel)]="direccionAdministrativa" 
+                (ngModelChange)="(getAllUnidadOrganizacionalByDa(direccionAdministrativa))">
+                    <option 
+                    *ngFor="let direccionAdministrativa of direccionAdministrativas" 
+                    [ngValue]="direccionAdministrativa">
+                        {{direccionAdministrativa.descripcion}}
+                    </option>
                 </select>
             </div>
 
             <div class="col-md-4">
                 <label>Unidad Organizacional</label>
-                <select class="form-control small p-l-5 p-r-5" name="unidadOrganizacional" [(ngModel)]="unidadOrganizacional" (ngModelChange)="(validarBotones(tipo, unidadOrganizacional))">
-                    <option *ngFor="let unidadOrganizacional of unidadesOrganizacionales" [ngValue]="unidadOrganizacional">{{unidadOrganizacional.descripcion}}</option>
+                <select 
+                class="form-control small p-l-5 p-r-5" 
+                name="unidadOrganizacional" 
+                [(ngModel)]="unidadOrganizacional" 
+                (ngModelChange)="(validarBotones(tipo, unidadOrganizacional))">
+                    <option 
+                    *ngFor="let unidadOrganizacional of unidadesOrganizacionales" 
+                    [ngValue]="unidadOrganizacional">
+                        {{unidadOrganizacional.descripcion}}
+                    </option>
                 </select>
             </div>
         </div>
 
-        <div class="alert alert-info" *ngIf="plantas?.length == 0 && tipo=='item'">
+        <div class="alert alert-info" *ngIf="plantas?.length == 0 && tipo=='planta'">
             <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
         </div>
 
         <div class="alert alert-info" *ngIf="contratos?.length == 0 && tipo=='contrato'">
             <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
         </div>
+
         <div data-scrollbar="true" data-height="280px">
-            <div class="table-responsive">
+            <div class="table-responsive" *ngIf="plantas?.length > 0">
                 <table class="table table-hover xs" *ngIf="plantas?.length > 0">
                     <thead>
                         <tr>
                             <th>Nro.</th>
                             <th>Cargo</th>
-                            <th>Puesto</th>
                             <th>Fecha Finalización</th>
                             <th>Estado</th>
                             <th>Obciones</th>
@@ -122,7 +253,6 @@
                         <tr *ngFor="let planta of plantas; let i = index">
                             <td>{{i + 1}}</td>
                             <td>{{planta.organigramaDetalle.cargos.descripcion}}</td>
-                            <td>{{planta.organigramaDetalle.puestos.descripcion}}</td>
                             <td>{{planta.fechaFinalizacion}}</td>
                             <td>
                                 <label class="label label-danger" *ngIf="!planta.estado" >INACTIVO</label>
@@ -135,6 +265,23 @@
                     </tbody>
                 </table>
 
+                <ngb-pagination 
+                class="d-flex justify-content-center table-responsive" 
+                *ngIf="plantas?.length>0" 
+                (pageChange)="cambioPaginaPlanta($event)" 
+                [collectionSize]="totalElements" 
+                [(page)]="currenPage"
+                [pageSize]="itemsPage" 
+                [maxSize]="10" 
+                [rotate]="true" 
+                [boundaryLinks]="true"
+                >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+                </ngb-pagination>
+            </div>
+
+            <div class="table-responsive" *ngIf="contratos?.length > 0">
                 <table class="table table-hover xs" *ngIf="contratos?.length > 0">
                     <thead>
                         <tr>
@@ -143,7 +290,6 @@
                             <th>Fecha Inicio</th>
                             <th>Fecha Fin</th>
                             <th>Cargo</th>
-                            <th>Puesto</th>
                             <th>Estado</th>
                             <th>Obciones</th>
                         </tr>
@@ -155,134 +301,347 @@
                             <td>{{contrato.fechaInicio}}</td>
                             <td>{{contrato.fechaFin}}</td>
                             <td>{{contrato.organigramaDetalle.cargos.descripcion}}</td>
-                            <td>{{contrato.organigramaDetalle.puestos.descripcion}}</td>
                             <td>
                                 <label class="label label-danger" *ngIf="!contrato.estado" >INACTIVO</label>
                                 <label class="label label-success" *ngIf="contrato.estado" >ACTIVO</label>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="DAR BAJA ITEM" (click)="amRecindir(amrecindir, 'contrato')" [hidden]="!contrato.estado"><i class="fa fa-arrow-circle-down"></i></a>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-danger" 
+                                title="DAR BAJA ITEM" 
+                                (click)="amRecindir(amrecindir, 'contrato')" 
+                                [hidden]="!contrato.estado">
+                                    <i class="fa fa-arrow-circle-down"></i>
+                                </a>
                             </td>
                         </tr>
                     </tbody>
                 </table>
 
-                <div class="paginador" *ngFor="let pagina of paginas;">
-                    <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'" (click)="getContratos('', undefined, 'paginador', pagina-1, true)">
-                      {{pagina}}
-                    </div>
-                </div>
+                <ngb-pagination 
+                class="d-flex justify-content-center table-responsive" 
+                *ngIf="contratos?.length>0" 
+                (pageChange)="cambioPaginaContrato($event)" 
+                [collectionSize]="totalElements" 
+                [(page)]="currenPage"
+                [pageSize]="itemsPage" 
+                [maxSize]="10" 
+                [rotate]="true" 
+                [boundaryLinks]="true"
+                >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+                </ngb-pagination>
             </div>
         </div>
     </div>
 </panel>
 
+<!--Modal Item-->
 <ng-template #amplanta let-c="close" let-d="dismiss" >
     <div class="modal-header">
-      <h4 class="modal-title">{{ titulo }}</h4>
+        <h4 class="modal-title">{{ titulo }}</h4>
     </div>
     <div class="modal-body">
-      <div class="row">
-        <p class="text text-danger">(*) Campos Obligatorios</p>
-      </div>
-      <form #myForm="ngForm">
-        <div class="form-row">
-            <div class="form-group col-md-12">
-                <b class="text-danger">*</b><label> <strong>Descripción Item:</strong> [<b class="text-info">Cargo</b>]-[<b class="text-info">Puesto</b>]-[<b class="text-info">Nro. Item</b>]</label>
-                <select class="form-control small p-l-5 p-r-5" name="organigramaDetalle" [(ngModel)]="planta.organigramaDetalle" #organigrama="ngModel" 
-                [ngClass]="{'is-invalid': organigrama?.errors && (organigrama?.touched || organigrama?.dirty), 'is-valid':organigrama?.valid}" required>
-                    <option *ngFor="let organigramaDetalle of organigramaDetalles" [ngValue]="organigramaDetalle">[{{" "+organigramaDetalle.cargos.descripcion+" "}}]-[{{" "+organigramaDetalle.puestos.descripcion+" "}}]-[{{" "+organigramaDetalle.item+" "}}]</option>
-                </select>
-                <div class="invalid-feedback">
-                    <strong *ngIf="organigrama?.errors?.required">Campo requerido</strong>
-                </div>
-            </div>
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
         </div>
-      </form>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-success" (click)="createPlanta()" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
-      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
-    </div>
-  </ng-template>
+        <form #myForm="ngForm">
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label> 
+                        <b class="text-info">Cargo - Nro. Item</b>
+                    </label>
+                    <select 
+                    class="form-control small p-l-5 p-r-5" 
+                    name="organigramaDetalle" 
+                    [(ngModel)]="planta.organigramaDetalle" 
+                    #organigrama="ngModel" 
+                    [ngClass]="{'is-invalid': organigrama?.errors && (organigrama?.touched || organigrama?.dirty), 'is-valid':organigrama?.valid}" 
+                    (ngModelChange)="cargarDatos(planta)"
+                    required>
+                        <option 
+                        *ngFor="let organigramaDetalle of organigramaDetalles" 
+                        [ngValue]="organigramaDetalle">
+                            {{ organigramaDetalle.cargos.descripcion + " - " + organigramaDetalle.item }}
+                        </option>
+                    </select>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="organigrama?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
 
-  <ng-template #am let-c="close" let-d="dismiss" >
-    <div class="modal-header">
-      <h4 class="modal-title">{{ titulo }}</h4>
-    </div>
-    <div class="modal-body">
-      <div class="row">
-        <p class="text text-danger">(*) Campos Obligatorios</p>
-      </div>
-      <form #myForm="ngForm">
-        <div class="form-row">
-            <div class="form-group col-md-12">
-                <b class="text-danger">*</b><label>Descripción Item</label>
-                <select class="form-control small p-l-5 p-r-5" name="unidadOrganizacional" [(ngModel)]="contrato.organigramaDetalle" #detalle="ngModel" 
-                [ngClass]="{'is-invalid': detalle?.errors && (detalle?.touched || detalle?.dirty), 'is-valid':detalle?.valid}" required>
-                    <option *ngFor="let organigramaDetalle of organigramaDetalles" [ngValue]="organigramaDetalle">{{organigramaDetalle.cargos.descripcion}}/{{organigramaDetalle.puestos.descripcion}}/{{organigramaDetalle.item}}</option>
-                </select>
-                <div class="invalid-feedback">
-                    <strong *ngIf="detalle?.errors?.required">Campo requerido</strong>
+                <div class="form-group col-md-12 card bg-purple-transparent-1" *ngIf="verDetalle">
+                    <div class="row mt-2">
+                        <div class="col-md-12 text-center">
+                            <h4 class="text-center">INFORMACIÓN DEL CARGO</h4>
+                        </div>
+                    </div>
+                    <div class="row mb-1 mt-2">
+                        <div class="col-md-8">
+                            <b class="text-info"> UNIDAD ORGANIZACIONAL: </b>
+                            {{ organigramaDetalleInformacion.organigramaDetalle.unidadorganizacional.descripcion }}
+                        </div>
+                        <div class="col-md-4">
+                            <b class="text-info"> GESTIÓN: </b>
+                            {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.escalaSalarial.gestion.gestion }}
+                        </div>
+                    </div>
+                    <div class="row mb-1">
+                        <div class="col-md-4">
+                            <b class="text-info"> CATEGORIA: </b>
+                            {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.categorias.descripcion }}
+                        </div>
+                        <div class="col-md-4">
+                            <b class="text-info"> PUETO: </b> 
+                            {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.puestos.descripcion }} 
+                        </div>
+                        <div class="col-md-4">
+                            <b class="text-info"> NIVEL ESCALA SALARIAL: </b>
+                            {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.nivelEscalaSalarial }}
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-12">
+                            <b class="text-info"> HABER BÁSICO: </b>
+                            {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.haberBasico + ' Bs.' }}
+                        </div>
+                    </div>
                 </div>
             </div>
-            <div class="form-group col-md-6">
-                <div>
-                  <b class="text-danger">*</b><label for="fechainicio">Fecha Inicio</label>
-                </div>
-                <input [matDatepicker]="inicioDatepicker" class="form-control" [(ngModel)]="contrato.fechaInicio" name="fechainicio" style="display: inline; width:auto" #fechainicio="ngModel"
-                [ngClass]="{'is-invalid': fechainicio?.errors && (fechainicio?.touched || fechainicio?.dirty), 'is-valid':fechainicio?.valid}" readonly required>
-                <mat-datepicker-toggle [for]="inicioDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
-                <mat-datepicker #inicioDatepicker></mat-datepicker>
-                <div class="invalid-feedback">
-                  <strong *ngIf="fechainicio?.errors?.required">Campo requerido</strong>
-                </div>
-            </div>
-            <div class="form-group col-md-6">
-                <div>
-                  <b class="text-danger">*</b><label for="fechafin">Fecha Fin</label>
-                </div>
-                <input [matDatepicker]="finDatepicker" class="form-control" [(ngModel)]="contrato.fechaFin" name="fechafin" style="display: inline; width:auto" #fechafin="ngModel"
-                [ngClass]="{'is-invalid': fechafin?.errors && (fechafin?.touched || fechafin?.dirty), 'is-valid':fechafin?.valid}" readonly required>
-                <mat-datepicker-toggle [for]="finDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
-                <mat-datepicker #finDatepicker></mat-datepicker>
-                <div class="invalid-feedback">
-                  <strong *ngIf="fechafin?.errors?.required">Campo requerido</strong>
-                </div>
-            </div>
-        </div>
-      </form>
+        </form>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-success" (click)="createContrato(tipocontrato)" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
-      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
-    </div>
-  </ng-template>
+        <button 
+        class="btn btn-success" 
+        (click)="createPlanta()" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-check"></i> 
+            Guardar
+        </button>
 
-  <ng-template #amrecindir let-c="close" let-d="dismiss" >
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!--Fin Modal Item-->
+
+<!--Inicio Modal Contrato-->
+<ng-template #am let-c="close" let-d="dismiss" >
     <div class="modal-header">
-      <h4 class="modal-title">{{titulo}}</h4>
+        <h4 class="modal-title">{{ titulo }}</h4>
     </div>
     <div class="modal-body">
-      <div class="row">
-        <p class="text text-danger">(*) Campos Obligatorios</p>
-      </div>
-      <form #myForm="ngForm">
-        <div class="form-row">
-            <div class="form-group col-md-12">
-              <b class="text-danger">*</b><label for="motivo">Motivo</label>
-              <textarea name="motivo" class="form-control" [(ngModel)]="recindirCondicionLaboral.motivo" placeholder="Motivo" #motivo="ngModel"
-              [ngClass]="{'is-invalid': motivo?.errors && (motivo?.touched || motivo?.dirty), 'is-valid':motivo?.valid}" required></textarea>
-              <div class="invalid-feedback">
-                <strong *ngIf="motivo?.errors?.required">Campo requerido</strong>
-              </div>
-            </div>
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
         </div>
-      </form>
+        <form #myForm="ngForm">
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                    <b>Número de contrato</b>{{contrato.nroContrato}}
+                    <input 
+                    type="text" 
+                    [(ngModel)]="contrato.nroContrato" 
+                    name="nroContrato" 
+                    class="form-control" 
+                    placeholder="C-PBJA-4585" 
+                    #nroContrato="ngModel"
+                    [ngClass]="{'is-invalid': nroContrato?.errors && (nroContrato?.touched || nroContrato?.dirty), 'is-valid':nroContrato?.valid}" 
+                    (ngModelChange)="contrato.nroContrato = $event.toUpperCase()"  
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+                <div class="form-group col-md-12">
+                    <b class="text-info">Cargo - Nro. Item</b>
+                    <select 
+                    class="form-control small p-l-5 p-r-5" 
+                    name="unidadOrganizacional" 
+                    [(ngModel)]="contrato.organigramaDetalle" 
+                    #detalle="ngModel" 
+                    [ngClass]="{'is-invalid': detalle?.errors && (detalle?.touched || detalle?.dirty), 'is-valid':detalle?.valid}"
+                    (ngModelChange)="cargarDatos(contrato)"  
+                    required>
+                        <option 
+                        *ngFor="let organigramaDetalle of organigramaDetalles" 
+                        [ngValue]="organigramaDetalle">
+                            {{organigramaDetalle.cargos.descripcion + '  -  ' + organigramaDetalle.item}}
+                        </option>
+                    </select>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="detalle?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+
+                <div class="form-group col-md-12 card bg-purple-transparent-1" *ngIf="verDetalle">
+                    <div class="row mt-2">
+                        <div class="col-md-12 text-center">
+                            <h4 class="text-center">INFORMACIÓN DEL CARGO</h4>
+                        </div>
+                    </div>
+                    <div class="row mb-1 mt-2">
+                        <div class="col-md-8">
+                            <b class="text-info"> UNIDAD ORGANIZACIONAL: </b>
+                            {{ organigramaDetalleInformacion.organigramaDetalle.unidadorganizacional.descripcion }}
+                        </div>
+                        <div class="col-md-4">
+                            <b class="text-info"> GESTIÓN: </b>
+                            {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.escalaSalarial.gestion.gestion }}
+                        </div>
+                    </div>
+                    <div class="row mb-1">
+                        <div class="col-md-4">
+                            <b class="text-info"> CATEGORIA: </b>
+                            {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.categorias.descripcion }}
+                        </div>
+                        <div class="col-md-4">
+                            <b class="text-info"> PUETO: </b> 
+                            {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.puestos.descripcion }} 
+                        </div>
+                        <div class="col-md-4">
+                            <b class="text-info"> NIVEL ESCALA SALARIAL: </b>
+                            {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.nivelEscalaSalarial }}
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-12">
+                            <b class="text-info"> HABER BÁSICO: </b>
+                            {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.haberBasico + ' Bs.' }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group col-md-6 text-center">
+                    <div>
+                        <b class="text-danger">*</b><label for="fechainicio">Fecha Inicio</label>
+                    </div>
+                    <input 
+                    [matDatepicker]="inicioDatepicker" 
+                    class="form-control" 
+                    [(ngModel)]="contrato.fechaInicio" 
+                    name="fechainicio" 
+                    style="display: inline; width:auto" 
+                    #fechainicio="ngModel"
+                    [ngClass]="{'is-invalid': fechainicio?.errors && (fechainicio?.touched || fechainicio?.dirty), 'is-valid':fechainicio?.valid}" 
+                    readonly 
+                    required>
+                    <mat-datepicker-toggle 
+                    [for]="inicioDatepicker" 
+                    style="z-index:1151 !important">
+                    </mat-datepicker-toggle>
+                    
+                    <mat-datepicker #inicioDatepicker></mat-datepicker>
+                    <div class="invalid-feedback">
+                    <strong *ngIf="fechainicio?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+
+                <div class="form-group col-md-6 text-center">
+                    <div>
+                        <b class="text-danger">*</b><label for="fechafin">Fecha Fin</label>
+                    </div>
+                    <input 
+                    [matDatepicker]="finDatepicker" 
+                    class="form-control" 
+                    [(ngModel)]="contrato.fechaFin" 
+                    name="fechafin" 
+                    style="display: inline; width:auto" 
+                    #fechafin="ngModel"
+                    [ngClass]="{'is-invalid': fechafin?.errors && (fechafin?.touched || fechafin?.dirty), 'is-valid':fechafin?.valid}" 
+                    readonly 
+                    required>
+                    <mat-datepicker-toggle [for]="finDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
+                    <mat-datepicker #finDatepicker></mat-datepicker>
+                    
+                    <div class="invalid-feedback">
+                    <strong *ngIf="fechafin?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="modal-footer">
+        <button 
+        class="btn btn-success" 
+        (click)="createContrato(tipocontrato)" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-check"></i> 
+            Guardar
+        </button>
+
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!--Fin Modal Contrato-->
+
+<!--Modal Recindir Contrato-->
+<ng-template #amrecindir let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+        <h4 class="modal-title">{{titulo}}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+        <form #myForm="ngForm">
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b>   
+                    <label for="motivo">Motivo</label>
+                    <textarea 
+                    name="motivo" 
+                    class="form-control" 
+                    [(ngModel)]="recindirCondicionLaboral.motivo" 
+                    placeholder="Motivo" 
+                    #motivo="ngModel"
+                    [ngClass]="{'is-invalid': motivo?.errors && (motivo?.touched || motivo?.dirty), 'is-valid':motivo?.valid}" 
+                    required>
+                    </textarea>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="motivo?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+            </div>
+        </form>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-success" (click)="createRecindirCondicionLaboralContrato()" [disabled]="myForm.invalid" [hidden]="!btnRecindirContrato"><i class="fas fa-check"></i> Guardar</button>
-      <button class="btn btn-success" (click)="createRecindirCondicionLaboralPlanta()" [disabled]="myForm.invalid" [hidden]="!btnRecindirPlanta"><i class="fas fa-check"></i> Guardar</button>
-      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+        <button 
+        class="btn btn-success" 
+        (click)="createRecindirCondicionLaboralContrato()" 
+        [disabled]="myForm.invalid" 
+        [hidden]="!btnRecindirContrato">
+            <i class="fas fa-check"></i> 
+            Guardar
+        </button>
+
+        <button 
+        class="btn btn-success" 
+        (click)="createRecindirCondicionLaboralPlanta()" 
+        [disabled]="myForm.invalid" 
+        [hidden]="!btnRecindirPlanta">
+            <i class="fas fa-check"></i> 
+            Guardar
+        </button>
+
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
     </div>
-  </ng-template>
+</ng-template>
+<!--Fin Modal Recindir Contrato-->

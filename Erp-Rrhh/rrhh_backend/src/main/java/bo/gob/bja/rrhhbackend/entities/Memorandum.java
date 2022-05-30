@@ -37,6 +37,7 @@ public class Memorandum implements Serializable{
     private String nombreArchivo;
     @Column(name = "fecha_recepcion")
     private LocalDate fechaRecepcion;
+    private String resumen;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

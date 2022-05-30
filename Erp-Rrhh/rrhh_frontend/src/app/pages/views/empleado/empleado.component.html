@@ -17,23 +17,23 @@
 
       <div class="col-md-4">
         <div class="input-group">
-        <input 
-        type="text" 
-        class="form-control" 
-        name="buscar" 
-        placeholder="Nombre..."
-        [(ngModel)]="buscar"
-        (ngModelChange)="buscar = $event.toUpperCase()"
-        (keyup.enter)="getEmpleados(tipoPersonal)"
-        [disabled]="!tipoPersonal">
-          <span class="input-group-append">
-            <button 
-            class="btn btn-info" 
-            type="button" 
-            title="BUSCAR">
-              <i class="fa fa-search"></i>
-            </button>
-          </span>
+          <input 
+          type="text" 
+          class="form-control" 
+          name="buscar" 
+          placeholder="Nombre..."
+          [(ngModel)]="buscar"
+          (ngModelChange)="buscar = $event.toUpperCase()"
+          (keyup.enter)="getEmpleados(tipoPersonal)"
+          [disabled]="!tipoPersonal">
+            <span class="input-group-append">
+              <button 
+              class="btn btn-info" 
+              type="button" 
+              title="BUSCAR">
+                <i class="fa fa-search"></i>
+              </button>
+            </span>
         </div>
       </div>
 

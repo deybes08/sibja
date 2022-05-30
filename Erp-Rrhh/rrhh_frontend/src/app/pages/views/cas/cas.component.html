@@ -1,73 +1,185 @@
 <panel title="{{tituloPanel}}" >
     <div class="panel-body">
-        <div class="row">
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                    <label>
-                        {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
-                    </label>
-                </b>
+        <div class="row mb-3">
+            <div class="col-md-3 text-center">
+                <img 
+                *ngIf="empleado?.foto" 
+                src="{{rutaImagen+empleado.foto}}"
+                alt="{{empleado.foto}}" 
+                class="img-thumbnail rounded mx-auto" 
+                style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
+    
+                <img  
+                *ngIf="!empleado?.foto" 
+                src="{{rutaImagenDefault}}"
+                class="img-thumbnail rounded" 
+                style="width: 150px;">
             </div>
             <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                    <label>
-                        {{empleado.nroDocumento}}
-                    </label>
-                </b>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                        <label>
+                            {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">FECHA NACIMEINTO:</label>
+                        <label>
+                            {{empleado.fechaNacimiento}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">NRO. DOCUMENTO:</label>
+                        <label>
+                            {{empleado.nroDocumento}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">TIPO SANGRE:</label>
+                        <label>
+                            {{empleado.tipoSangre}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">CORREO:</label>
+                        <label>
+                            {{empleado.correoElectronico}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">CELULAR:</label>
+                        <label>
+                            {{empleado.celular}}
+                        </label>
+                    </b>
+                </div>
             </div>
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">FECHA NACIMEINTO:</label>
-                    <label>
-                        {{empleado.fechaNacimiento}}
-                    </label>
-                </b>
-            </div>
-        </div>
-        <div class="row mb-4">
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">TIPO SANGRE:</label>
-                    <label>
-                        {{empleado.tipoSangre}}
-                    </label>
-                </b>
-            </div>
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">CORREO:</label>
-                    <label>
-                        {{empleado.correoElectronico}}
-                    </label>
-                </b>
-            </div>
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">CELULAR:</label>
-                    <label>
-                        {{empleado.celular}}
-                    </label>
-                </b>
-            </div>
-        </div>
-        <div class="row p-b-5">
-            <div class="col-md-4 text-left">Total {{total}}</div>
             <div class="col-md-4">
+                <div *ngIf="verContrato" class="text-center mt-3">
+                    <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
+                        <div class="stats-icon stats-icon-lg">
+                            <i class="fa fa-users fa-fw"></i>
+                        </div>
+                        <div class="stats-content">
+                            <div class="stats-title text-white-lighter text-center">
+                                <h4><b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b></h4>
+                            </div>
+                            <div class="stats-number text-center m-b-5">
+                                {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
+                            </div>
+                            <div class="stats-desc text-white-lighter text-center mt-1">
+                                <h5>{{ contratoInformacion.fechaInicio + '  -  ' + contratoInformacion.fechaFin }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="verItem">
+                    <div class="widget widget-stats bg-gradient-green m-b-5">
+                        <div class="stats-icon stats-icon-lg">
+                            <i class="fa fa-users fa-fw"></i>
+                        </div>
+                        <div class="stats-content">
+                            <div class="stats-title text-white-lighter text-center">
+                                <h4><b>{{ 'ITEM: ' + itemInformacion.item }}</b></h4>
+                            </div>
+                            <div class="stats-number m-b-5 text-center">
+                                {{ plantaInformacion.organigramaDetalle.cargos.descripcion }}
+                            </div>
+                            <div class="stats-desc text-white-lighter mt-1 text-center">
+                                <h5>{{ plantaInformacion.organigramaDetalle.unidadorganizacional.descripcion }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="verInactivo" class="text-center mt-3">
+                    <div class="widget widget-stats bg-gradient-orange-red m-b-5">
+                        <div class="stats-icon stats-icon-lg">
+                            <i class="fa fa-users fa-fw"></i>
+                        </div>
+                        <div class="stats-content">
+                            <div class="stats-title text-white-lighter text-center">
+                                <h4>No se encotro un Contrato o Item</h4>
+                            </div>
+                            <div class="stats-number m-b-5">
+                                ACTIVO
+                            </div>
+                            <div class="stats-desc text-white-lighter text-center mt-1">
+                                <h5>Registrado dentro el sistema para este empleado.</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row p-b-5 mb-3">
+            <div class="col-md-3 text-left">Total {{total}}</div>
+            <div class="col-md-3">
                 <div class="input-group">
-                    <input type="text" class="form-control" name="buscar" (keyup.enter)="getBuscarCas('codigo',buscar,'busqueda', 0, true)" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
+                    <input 
+                    type="text" 
+                    class="form-control" 
+                    name="buscar" 
+                    (keyup.enter)="getBuscarCas()" 
+                    [(ngModel)]="buscar" 
+                    (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
-                        <button class="btn btn-info" type="button" title="BUSCAR" (click)="getBuscarCas('codigo',buscar,'busqueda', 0, true)"><i class="fa fa-search"></i></button>
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        title="BUSCAR" 
+                        (click)="getBuscarCas()">
+                            <i class="fa fa-search"></i>
+                        </button>
                     </span>
                 </div>
             </div>
-            <div class="col-md-4 text-right">
-                <a class="btn btn-dark text-white mr-1" title="CURSOS" [routerLink]="[rutaCurso, empleado.idpersona]"><i class="fas fa-list-alt"></i></a>
-                <a class="btn btn-dark text-white mr-1" title="TITULO" [routerLink]="[rutaTitulo, empleado.idpersona]"><i class="fas fa-address-book"></i></a>
-                <a class="btn btn-dark text-white mr-1" title="DOCUMENTOS" [routerLink]="[rutaDocumento, empleado.idpersona]"><i class="fas fa-folder"></i></a>
-                <a title="VOLVER A FILE PERSONAL" class="btn btn-md btn-black mr-1" [routerLink]="[ruta]"><i class="fa fa-arrow-left"></i></a>
-                <a title="NUEVO REGISTRO TITULO" class="btn btn-md btn-primary" [hidden]="!btnNuevo" (click)="amCas(undefined,am)"><i class="fa fa-plus"></i></a>
+            <div class="col-md-6 text-right">
+                <a 
+                class="btn btn-dark text-white mr-1" 
+                title="CURSOS" 
+                [routerLink]="[rutaCurso, empleado.idpersona]">
+                    <i class="fas fa-list-alt"> CURSOS</i>
+                </a>
+
+                <a 
+                class="btn btn-dark text-white mr-1" 
+                title="TITULO" 
+                [routerLink]="[rutaTitulo, empleado.idpersona]">
+                    <i class="fas fa-address-book"> TITULO</i>
+                </a>
+
+                <a 
+                class="btn btn-dark text-white mr-1" 
+                title="DOCUMENTOS" 
+                [routerLink]="[rutaDocumento, empleado.idpersona]">
+                    <i class="fas fa-folder"> DOCUMENTOS</i>
+                </a>
+
+                <a 
+                title="VOLVER A FILE PERSONAL" 
+                class="btn btn-md btn-black mr-1" 
+                [routerLink]="[ruta]">
+                    <i class="fa fa-arrow-left"></i>
+                </a>
+
+                <a 
+                title="NUEVO REGISTRO TITULO" 
+                class="btn btn-md btn-primary" 
+                [hidden]="!btnNuevo" 
+                (click)="amCas(undefined,am)">
+                    <i class="fa fa-plus"></i>
+                </a>
             </div>
         </div>
         <div data-scrollbar="true" data-height="280px">
@@ -110,12 +222,20 @@
                     </tbody>
                 </table>
             </div>
-            <div class="paginador" *ngFor="let pagina of paginas;">
-                <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
-                (click)="getBuscarEmpleado('', undefined, 'paginador', pagina-1, true)">
-                {{pagina}}
-                </div>
-            </div>
+            <ngb-pagination 
+            class="d-flex justify-content-center table-responsive" 
+            *ngIf="cases?.length>0" 
+            (pageChange)="cambioPagina($event)" 
+            [collectionSize]="totalElements" 
+            [(page)]="currenPage"
+            [pageSize]="itemsPage" 
+            [maxSize]="10" 
+            [rotate]="true" 
+            [boundaryLinks]="true"
+            >
+                <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                <ng-template ngbPaginationNext>Siguiente</ng-template>
+            </ngb-pagination>
         </div>
     </div>
 </panel>

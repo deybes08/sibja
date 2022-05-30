@@ -49,8 +49,8 @@ export class MemorandumService {
     );
   }
 
-  getMemorandumByTipoMemorandum(page: number, idTipoMemorandum: number, idFilePersonal: number): Observable<any> {
-    return this.http.get(`${this.host}/page/${page}/${idTipoMemorandum}/${idFilePersonal}`).pipe(
+  getMemorandumByTipoMemorandum(page: number, idTipoMemorandum: number, idFilePersonal: number, buscar: string): Observable<any> {
+    return this.http.get(`${this.host}/page/${page}/${idTipoMemorandum}/${idFilePersonal}/${buscar}`).pipe(
       tap((response: any) => {
         (response.content as Memorandum[]).forEach(memorandum => {});
       }),

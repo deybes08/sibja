@@ -54,6 +54,8 @@ export class SeguimientoActPagRedSaludComponent implements OnInit {
   }
 
   getAllDepartamentos() {
+    this.dparametrosReporte.departamento = "undefined";
+    this.dparametrosReporte.redSalud = "undefined";
     this.departamentoService.getAllDepartamentos()
     .subscribe((response) => {
       this.ddepartamentos = response;
@@ -61,6 +63,7 @@ export class SeguimientoActPagRedSaludComponent implements OnInit {
   }
 
   getAllRedSaluds(departamento) {
+    this.dparametrosReporte.redSalud = "undefined";
     this.redSaludService.getAllRedSaluds(departamento.id)
     .subscribe((response) => {
       this.dredSaluds = response;
@@ -72,7 +75,9 @@ export class SeguimientoActPagRedSaludComponent implements OnInit {
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
-    //this.deletehijo();
+    if(tipo === 'pdf'){
+      this.deletehijo();
+    }
     this.getSeguimientoActPagRedSalud();
   }
 

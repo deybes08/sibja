@@ -42,14 +42,7 @@
             [(ngModel)]="municipio"
             [disabled]="!verCmdMunicipio"
             (ngModelChange)="
-              getBuscarCentroSalud(
-                'idMunicipio',
-                municipio.idMunicipio,
-                'buscador',
-                0,
-                true
-              )
-            "
+              getBuscarCentroSalud()"
             title="MUNICIPIOS"
           >
             <option value="undefined" disabled selected>Municipios</option>
@@ -66,14 +59,7 @@
             (ngModelChange)="buscar = $event.toUpperCase()"
             placeholder="Buscar"
             (keyup.enter)="
-              getBuscarCentroSalud(
-                'descripcion',
-                buscar,
-                'buscador',
-                0,
-                true
-              )
-            "
+              getBuscarCentroSalud()"
             [disabled]="!verTxtBuscar"
           />
 
