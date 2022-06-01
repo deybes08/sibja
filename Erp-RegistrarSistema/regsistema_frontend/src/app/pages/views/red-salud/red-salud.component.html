@@ -10,7 +10,7 @@
                         name="departamento"
                         [(ngModel)]="departamento"
                         (ngModelChange)="
-                        getBuscarRedSalud('idDepartamento', departamento.idDepartamento, 'buscador', 0, true)"
+                        getAllProvinciasByDepartamentoActivos(departamento)"
                         title="DEPARTAMENTO"
                     >
                         <option value="undefined" disabled selected>Departamentos</option>
@@ -19,6 +19,35 @@
                         [ngValue]="departamento"
                         >
                         {{ departamento.descripcion }}
+                        </option>
+                    </select>
+
+                    <select
+                        class="form-control small p-l-5 p-r-5"
+                        name="provincia"
+                        [(ngModel)]="provincia"
+                        [disabled]="!verCmdProvincia"
+                        (ngModelChange)="getAllMunicipiosByProvinciasActivos(provincia)"
+                        title="PROVINCIAS"
+                    >
+                        <option value="undefined" disabled selected>Provincias</option>
+                        <option *ngFor="let provincia of provincias" [ngValue]="provincia">
+                        {{ provincia.descripcion }}
+                        </option>
+                    </select>
+
+                    <select
+                        class="form-control small p-l-5 p-r-5"
+                        name="municipio"
+                        [(ngModel)]="municipio"
+                        [disabled]="!verCmdMunicipio"
+                        (ngModelChange)="
+                        getBuscarRedSalud()"
+                        title="MUNICIPIOS"
+                    >
+                        <option value="undefined" disabled selected>Municipios</option>
+                        <option *ngFor="let municipio of municipios" [ngValue]="municipio">
+                        {{ municipio.descripcion }}
                         </option>
                     </select>
 

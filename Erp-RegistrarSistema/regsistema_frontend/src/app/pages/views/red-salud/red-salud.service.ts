@@ -6,6 +6,8 @@ import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { CentroSalud } from '../../../entities/centro-salud';
 import { Departamento } from '../../../entities/deparatmento';
+import { Municipio } from '../../../entities/municipio';
+import { Provincia } from '../../../entities/provincia';
 import { RedSalud } from '../../../entities/red-salud';
 
 @Injectable({
@@ -17,18 +19,45 @@ export class RedSaludService {
   
   constructor(private http: HttpClient) { }
 
-  getByDescripcionAndDepartamento(page: number, parametrosBusqueda: object): Observable<any> {
-
-    /***************extraer variables del objeto******************/
-    let descripcion = parametrosBusqueda["descripcion"];
-    let idDepartamento = parametrosBusqueda["idDepartamento"];
-    /*************************************************************/
-
-    if( descripcion == undefined ){
-      descripcion = '*';
-    }
+  getByDescripcionAndDepartamento(page: number, buscar: string, departamento: Departamento): Observable<any> {
     
-    return this.http.get(`${this.host}/page/${page}/${descripcion}/${idDepartamento}`).pipe(
+    return this.http.get(`${this.host}/page/${page}/${buscar}/${departamento.idDepartamento}`).pipe(
+      tap((response: any) => {
+        (response.content as RedSalud[]).forEach(redSalud => {});
+      }),
+      map((response: any) => {
+        (response.content as RedSalud[]).map(redSalud => {
+          return redSalud;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as RedSalud[]).forEach(RedSalud => {});
+      })
+    );
+  }
+
+  getByDescripcionAndDepartamentoProvincia(page: number, buscar: string, departamento: Departamento, provincia: Provincia): Observable<any> {
+    
+    return this.http.get(`${this.host}/provincia/page/${page}/${buscar}/${departamento.idDepartamento}/${provincia.idProvincia}`).pipe(
+      tap((response: any) => {
+        (response.content as RedSalud[]).forEach(redSalud => {});
+      }),
+      map((response: any) => {
+        (response.content as RedSalud[]).map(redSalud => {
+          return redSalud;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as RedSalud[]).forEach(RedSalud => {});
+      })
+    );
+  }
+
+  getByDescripcionAndDepartamentoProvinciaMunicipio(page: number, buscar: string, departamento: Departamento, provincia: Provincia, municipio: Municipio): Observable<any> {
+    
+    return this.http.get(`${this.host}/municipio/page/${page}/${buscar}/${departamento.idDepartamento}/${provincia.idProvincia}/${municipio.idMunicipio}`).pipe(
       tap((response: any) => {
         (response.content as RedSalud[]).forEach(redSalud => {});
       }),
