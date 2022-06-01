@@ -2,7 +2,7 @@ import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { stackedCharOptionsMultiBarChartCantidad, stackedChartOptionsAreaChartCantidad, stackedChartOptionsAreaChartMonto, stackedChartOptionsMultiBarChartMonto } from '../../../config/configuracionChars';
-import { nombremes } from '../../../config/constantes';
+import { dfechafin, dfechainicio, nombremes } from '../../../config/constantes';
 import { ActivacionPagosDTO } from '../../../entities/activacionPagosDTO';
 import { ActivacionPagosDTOMes } from '../../../entities/activacionPagosDTOMes';
 import { LoginService } from '../login/login.service';
@@ -30,8 +30,8 @@ export class HomeComponent implements OnInit {
   tituloPanel :String = "BIENVENIDO - PBJA GERENCIAL";
   url: String = "localhost:4400";
 
-  fechaInicio = '2022-01-01'; 
-  fechaFin = '2022-05-31'; 
+  fechaInicio = dfechainicio; 
+  fechaFin = dfechafin; 
 
   //chars
 
