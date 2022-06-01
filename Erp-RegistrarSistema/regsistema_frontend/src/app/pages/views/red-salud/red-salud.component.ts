@@ -7,6 +7,11 @@ import { RedSalud } from '../../../entities/red-salud';
 import { DepartamentoService } from '../departamento/departamento.service';
 import { RedSaludService } from './red-salud.service';
 import swal from 'sweetalert2';
+import { CentroSalud } from '../../../entities/centro-salud';
+import { Provincia } from '../../../entities/provincia';
+import { Municipio } from '../../../entities/municipio';
+import { ProvinciaService } from '../provincia/provincia.service';
+import { MunicipioService } from '../municipio/municipio.service';
 
 @Component({
   selector: 'app-red-salud',
@@ -22,23 +27,39 @@ export class RedSaludComponent implements OnInit {
   departamento: Departamento;
   redesSalud: RedSalud[];
   redSalud: RedSalud;
+  centrosSalud: CentroSalud[];
+  provincias: Provincia[];
+  provincia: Provincia;
+  municipios: Municipio[];
+  municipio: Municipio;
+
   titulo: string;
   nuevo: boolean;
   estadoBoton: boolean;
+  verCmdProvincia: boolean;
+  verCmdMunicipio: boolean;
+  verTxtBuscar: boolean;
 
   modalOptions: NgbModalOptions;
 
   /*******Para paginador*******/
-  buscar: any;
-  paginas: number[];
-  botonActivoPaginador: number = 0;
-  parametrosBusqueda: object = {};
-  /****************************/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(private departamentoService: DepartamentoService,
     private ngModal:NgbModal,
     private paginadorService: PaginadorService,
-    private redSaludService: RedSaludService) {
+    private redSaludService: RedSaludService,
+    private provinciaService: ProvinciaService,
+    private municipioService: MunicipioService) {
       this.modalOptions = {
         backdrop: 'static',
         backdropClass: 'customBackdrop',
@@ -49,6 +70,7 @@ export class RedSaludComponent implements OnInit {
   ngOnInit() {
     this.estadoBoton = true;
     this.getAllDepartamentosActivos();
+    this.buscar = '';
   }
 
   getAllDepartamentosActivos() {
@@ -58,52 +80,87 @@ export class RedSaludComponent implements OnInit {
     });
   }
 
-  getBuscarRedSalud(clave, valor, disparador, pagina, ejecutarBusqueda) {
+  getBuscarRedSalud() {
 
-    /*******************************************/
-    if(disparador == "paginador"){
-      if (this.buscar == null || this.buscar === '' || this.buscar === undefined) {
-        valor = '*';
-      }else{
-        valor = this.buscar;
-      }
-    }else{
-      if (valor == null || valor === '' || valor === undefined) {
-        valor = '*';
-      }
-    }
+    if( this.departamento != null && this.provincia == null && this.municipio == null  ){
 
-    if(disparador != "disparador"){
-      this.parametrosBusqueda[clave] = valor;
-    }
-    /*******************************************/
-    if(ejecutarBusqueda == true){
-      //console.log(Object.keys(this.parametrosBusqueda).length);
-      this.redSaludService.getByDescripcionAndDepartamento(pagina, this.parametrosBusqueda)
+      this.redSaludService.getByDescripcionAndDepartamento(
+        this.pagina,
+        this.buscar == '' ? '*' : this.buscar,
+        this.departamento)
       .pipe(
         tap(response => {
           (response.content as RedSalud[]).forEach(redSalud => {});
         })
       ).subscribe(response => {
         this.redesSalud = response.content as RedSalud[];
-        this.total = response.totalPages;
-        
-        this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-        this.paginas = new Array();
-        this.paginas = this.paginadorService.ordenarPaginador(pagina, this.total);
+        this.total = response.totalElements;
+  
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber+1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
       });
     }
+
+    if( this.departamento != null && this.provincia != null && this.municipio == null ){
+      this.redSaludService.getByDescripcionAndDepartamentoProvincia(
+        this.pagina,
+        this.buscar == '' ? '*' : this.buscar,
+        this.departamento,
+        this.provincia
+      )
+      .pipe(
+        tap(response => {
+          (response.content as RedSalud[]).forEach(redSalud => {});
+        })
+      ).subscribe( response => {
+        this.redesSalud = response.content as RedSalud[];
+
+        this.total = response.totalElements;
+  
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber+1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
+      })
+    }
+
+    if( this.departamento != null && this.provincia != null && this.municipio != null ){
+      this.redSaludService.getByDescripcionAndDepartamentoProvinciaMunicipio(
+        this.pagina,
+        this.buscar == '' ? '*' : this.buscar,
+        this.departamento,
+        this.provincia,
+        this.municipio
+      )
+      .pipe(
+        tap(response => {
+          (response.content as RedSalud[]).forEach(redSalud => {});
+        })
+      ).subscribe( response => {
+        this.redesSalud = response.content as RedSalud[];
+        
+        this.total = response.totalElements;
+  
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber+1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
+      })
+    }
+
   }
 
   create(): void {
     if ( this.estadoBoton == true){
       this.estadoBoton = false;
       this.redSalud.estado = true;
-      this.redSalud.departamento = this.departamento;
+      this.redSalud.municipio = this.municipio;
       this.redSaludService.createRedSalud(this.redSalud)
       .subscribe((response) => {
         this.close();
-        this.getBuscarRedSalud("idDepartamento", this.departamento.idDepartamento, "busqueda", 0, true);
+        this.getBuscarRedSalud();
         
         swal.fire({
           title: 'Nuevo Registro',
@@ -126,7 +183,7 @@ export class RedSaludComponent implements OnInit {
     this.redSaludService.updateRedSalud(this.redSalud)
     .subscribe((response) => {
       this.close();
-      this.getBuscarRedSalud("idDepartamento", this.departamento.idDepartamento, "busqueda", 0, true);
+      this.getBuscarRedSalud();
       swal.fire('Actualizacion', `<b>${response.redSalud.nombreRedSalud}</b> : ${response.mensaje}`, 'success');
     });
   }
@@ -146,7 +203,7 @@ export class RedSaludComponent implements OnInit {
         redSalud.estado = false;
         this.redSaludService.updateRedSalud(redSalud)
         .subscribe((response) => {
-          this.getBuscarRedSalud("idDepartamento", this.departamento.idDepartamento, "busqueda", 0, true);
+          this.getBuscarRedSalud();
           swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
         });
       }
@@ -168,7 +225,7 @@ export class RedSaludComponent implements OnInit {
         redSalud.estado = true;
         this.redSaludService.updateRedSalud(redSalud)
         .subscribe((response) => {
-          this.getBuscarRedSalud("idDepartamento", this.departamento.idDepartamento, "busqueda", 0, true);
+          this.getBuscarRedSalud();
           swal.fire('La alta fue exitosa!', `${response.mensaje}`, 'success');
         });
       }
@@ -189,7 +246,7 @@ export class RedSaludComponent implements OnInit {
       if (result.value) {
         this.redSaludService.deleteRedSalud(redSalud.idRedSalud)
         .subscribe((response) => {
-          this.getBuscarRedSalud("idDepartamento", this.departamento.idDepartamento, "busqueda", 0, true);
+          this.getBuscarRedSalud();
           swal.fire('Eliminado!', `${response.mensaje}`, 'success');
         });
       }
@@ -207,6 +264,56 @@ export class RedSaludComponent implements OnInit {
       this.redSalud = new RedSalud();
       this.nuevo = true;
     }
+  }
+
+  validar(valor) {
+    
+    if( valor == 'DEPARTAMENTO' ) {
+      this.centrosSalud = [];
+      this.provincias = [];
+      this.municipios = [];
+    }
+
+    if( valor == 'PROVINCIA' ) {
+      this.centrosSalud = [];
+      this.municipios = [];
+    }
+  }
+
+  getAllProvinciasByDepartamentoActivos(departamento) {
+    this.validar('DEPARTAMENTO');
+    this.provinciaService.getAllProvinciasActivos(departamento)
+    .subscribe((response) => {
+      this.provincias = response;
+      
+      this.verTxtBuscar = false;
+
+      if( this.provincias.length > 0) {
+        this.verCmdProvincia = true;
+      } else {
+        this.verCmdProvincia = false;
+        this.verCmdMunicipio = false;
+      }
+    });
+    this.getBuscarRedSalud();
+  }
+
+  getAllMunicipiosByProvinciasActivos(provincia) {
+    this.validar('PROVINCIA')
+    this.municipioService.getAllMunicipiosActivos(provincia)
+    .subscribe((response) => {
+      this.municipios = response;
+
+      this.verTxtBuscar = false;
+
+      if( this.municipios.length > 0) {
+        this.verCmdMunicipio = true;
+      } else {
+        this.verCmdMunicipio = false;
+      }
+    });
+
+    this.getBuscarRedSalud();
   }
 
   close(): void {

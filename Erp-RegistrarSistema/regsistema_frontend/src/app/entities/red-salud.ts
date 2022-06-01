@@ -1,4 +1,4 @@
-import { Departamento } from "./deparatmento";
+import { Municipio } from "./municipio";
 
 export class RedSalud {
 
@@ -9,5 +9,5 @@ export class RedSalud {
     ptelefono: string;
     estado: boolean;
 
-    departamento: Departamento;
+    municipio: Municipio;
 }
