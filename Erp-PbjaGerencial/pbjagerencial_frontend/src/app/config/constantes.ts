@@ -177,6 +177,8 @@ export const meses = JSON.stringify([{id:'01',desc:'Enero'},{id:'02',desc:'Febre
 {id:'04',desc:'Abril'},{id:'05',desc:'Mayo'},{id:'06',desc:'Junio'},{id:'07',desc:'Julio'},{id:'08',desc:'Agosto'},
 {id:'09',desc:'Septiembre'},{id:'10',desc:'Octubre'},{id:'11',desc:'Noviembre'},{id:'12',desc:'Diciembre'}]);
 
+export const nombremes = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
 export const danio = new Date().getFullYear();
 export const dmes = new Date().getMonth()+1;
 export const ddia = new Date().getDate();

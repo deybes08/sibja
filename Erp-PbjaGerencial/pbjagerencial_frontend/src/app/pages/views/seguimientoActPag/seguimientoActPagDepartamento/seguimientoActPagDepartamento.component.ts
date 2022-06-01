@@ -26,7 +26,7 @@ export class SeguimientoActPagDepartamentoComponent implements OnInit {
   formatdatepicker = formatdatepicker;
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
-  deshabilitar: Boolean = true;
+  deshabilitar: Boolean = false;
   carga: boolean = false;
 
   ddepartamentos: Departamento[];

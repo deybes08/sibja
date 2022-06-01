@@ -23,7 +23,7 @@ export class MonitoreoPagoNacionalComponent implements OnInit {
   formatdatepicker = formatdatepicker;
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
-  deshabilitar: Boolean = true;
+  deshabilitar: Boolean = false;
   carga: boolean = false;
   
   constructor(private monitoreoPagoService: MonitoreoPagoService, private loginService : LoginService,
