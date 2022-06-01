@@ -35,11 +35,6 @@ public class DetalleCausa implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idProvincia")
-    private Provincia provincia;
-
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idSuspencionSubsidio")
     private SuspencionSubsidio suspencionSubsidio;
 }

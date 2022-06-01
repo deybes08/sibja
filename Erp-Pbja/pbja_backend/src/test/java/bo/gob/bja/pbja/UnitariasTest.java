@@ -8,10 +8,19 @@ import org.springframework.web.context.WebApplicationContext;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.testng.annotations.BeforeClass;
+import bo.gob.bja.pbja.entities.Causa;
+import bo.gob.bja.pbja.entities.DetalleCausa;
 
+import bo.gob.bja.pbja.entities.Subsidio;
+import bo.gob.bja.pbja.entities.SuspencionSubsidio;
 import bo.gob.bja.pbja.entities.TipoFamilia;
+import bo.gob.bja.pbja.services.ICausaService;
+import bo.gob.bja.pbja.services.IDetalleCausaService;
+import bo.gob.bja.pbja.services.ISuspencionSubsidioService;
 import bo.gob.bja.pbja.services.ITipoFamiliaService;
 import static org.testng.Assert.*;
+
+import java.time.LocalDate;
 
 
 @SpringBootTest(classes=PbjaApplication.class)
@@ -24,7 +33,16 @@ public class UnitariasTest extends AbstractTestNGSpringContextTests{
 	
 	@Autowired
     private ITipoFamiliaService tipoFamiliaService;
-	
+
+	@Autowired
+    private IDetalleCausaService detalleCausaService;
+
+	@Autowired
+    private ISuspencionSubsidioService suspencionSubsidioService;
+
+	@Autowired
+    private ICausaService causaService;
+
 	@BeforeClass
 	public void setup()
 	{
@@ -49,9 +67,61 @@ public class UnitariasTest extends AbstractTestNGSpringContextTests{
 		assertNotNull(tf);
 		assertEquals(id,tf.getIdTipoFamilia());
 		assertEquals("familia",tf.getDescripcionTipoFamilia());
-		
-
-		
+				
 	}
 
+	@Test
+	public void unitariaTestCausa() throws Exception {
+		
+		Causa c=new Causa();
+		c.setDescripcionCausa("OTROS");
+		c.setEstado(true);
+		causaService.save(c);
+		
+		
+		Long id=c.getIdCausa();
+		String descripcionCausa=c.getDescripcionCausa();	
+		System.out.println("Causa id "+id);
+		assertTrue(descripcionCausa!=null);
+
+		c=causaService.findById(id);
+		System.out.println("buscar por id "+c);
+		assertNotNull(c);
+		assertEquals(id,c.getIdCausa());
+		assertEquals("OTROS",c.getDescripcionCausa());
+				
+	}
+
+	@Test
+	public void unitariaTestDetalle() throws Exception {
+		Causa c=new Causa();
+		c=causaService.findById(7L);
+		Subsidio s=new Subsidio();
+		s=null;
+	
+		SuspencionSubsidio ss=new SuspencionSubsidio();
+		ss.setComprobanteCausal("comprobante3");
+		LocalDate fecha = LocalDate.now();
+		ss.setFechaSuspencion(fecha);
+		ss.setSubsidio(s);
+		suspencionSubsidioService.save(ss);
+
+		DetalleCausa dc=new DetalleCausa();
+		dc.setCausa(c);
+		dc.setSuspencionSubsidio(ss);
+		detalleCausaService.save(dc);
+
+		Long id=dc.getIdDetalleCausa();
+		Causa ca=dc.getCausa();	
+		System.out.println("DetalleCausa id "+id);
+		assertNotNull(ca);
+
+		DetalleCausa dc1=new DetalleCausa();
+		dc1=detalleCausaService.findById(id);
+		System.out.println("buscar por id "+dc1.getIdDetalleCausa());
+		assertNotNull(dc1);
+		assertEquals(id,dc1.getIdDetalleCausa());
+								
+	}
+		
 }
