@@ -23,7 +23,7 @@ export class SeguimientoActPagGeneralComponent implements OnInit {
   formatdatepicker = formatdatepicker;
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
-  deshabilitar: Boolean = true;
+  deshabilitar: Boolean = false;
   carga: boolean = false;
   progreso: number = 0;
   
