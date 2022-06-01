@@ -54,6 +54,7 @@ import { ProductoComponent } from './pages/views/producto/producto.component';
 import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-sedem.component';
 import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.component';
 import { PaqueteComponent } from './pages/views/paquete/paquete.component';
+import { PaqueteDepartamentoComponent } from './pages/views/paquete-departamento/paquete-departamento.component';
 
 
 @NgModule({
@@ -75,7 +76,8 @@ import { PaqueteComponent } from './pages/views/paquete/paquete.component';
     ProductoComponent,
     TipoPaqueteComponent,
     ConvenioSedemComponent,
-    PaqueteComponent
+    PaqueteComponent,
+    PaqueteDepartamentoComponent
 
   ],
   imports: [
