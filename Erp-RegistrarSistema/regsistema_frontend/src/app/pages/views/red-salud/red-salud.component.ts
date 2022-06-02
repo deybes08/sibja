@@ -316,6 +316,11 @@ export class RedSaludComponent implements OnInit {
     this.getBuscarRedSalud();
   }
 
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarRedSalud();
+  };
+
   close(): void {
     this.ngModal.dismissAll();
   }
