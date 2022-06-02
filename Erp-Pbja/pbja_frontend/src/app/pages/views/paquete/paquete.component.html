@@ -5,7 +5,7 @@
           <div class="col-md-4">
             <div class="input-group">
               <input type="text" class="form-control" name="buscar"
-              (keyup.enter)="getAllPaquete()" [(ngModel)]="buscar" placeholder="busca por paquete"
+              (keyup.enter)="getAllPaquete()" [(ngModel)]="buscar" placeholder="busca por Nombre Paquete"
               (ngModelChange)="buscar = $event.toUpperCase()">
               <span class="input-group-append">
                   <button class="btn btn-info" type="button" title="BUSCAR"
@@ -43,7 +43,7 @@
                 <tbody>
                     <tr *ngFor="let paquete of paquetes; let i = index " >
                         <td>{{i + 1}}</td>
-                        <td>{{paquete.descripcionPaquete}}</td>
+                        <td><b>{{paquete.descripcionPaquete}}</b></td>
                         <td>{{paquete.convenioSedem.descripcionConvenio}}</td>
                         <td>{{paquete.tipoPaquete.descripcionTipoPaquete}}</td>
                         <td>

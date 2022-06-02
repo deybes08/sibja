@@ -13,7 +13,7 @@ import bo.gob.bja.pbja.entities.Departamento;
 
 public interface IPaqueteDepartamentoDao extends JpaRepository<PaqueteDepartamento, Long>{
     
-    @Query(value = "SELECT paquete_departamento.* \n" 
+    @Query(value = "SELECT paquete_departamento.*, 0 as clazz_ \n" 
     + "FROM subsidio.paquete_departamento \n" 
     + "WHERE idpaquete in \n" 
     + "(select id_paquete from subsidio.paquete \n"
@@ -31,5 +31,5 @@ public interface IPaqueteDepartamentoDao extends JpaRepository<PaqueteDepartamen
 
     List<PaqueteDepartamento> findByPaquete(Paquete paquete); 
 
-    List<PaqueteDepartamento> findByDepartamento(Departamento departamento); 
+    List<PaqueteDepartamento> findByDepartamentoIdDepartamento(Long idDepartamento); 
 }

@@ -67,7 +67,7 @@ export class PaqueteDepartamentoService {
     );
   }
 
-  getAllListaPaqueteDepartamentoPorDepartamento(departamento: Departamento): Observable<any> {
-    return this.http.get(this.host + '/listaPaqueteDepartamentoPorDepartamento/' + departamento);
+  getAllListaPorDepartamento(idDepartamento: number): Observable<any> {
+    return this.http.get(this.host + '/listaPorDepartamento/' + idDepartamento);
   }
 }

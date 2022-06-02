@@ -18,9 +18,10 @@ public interface IPaqueteDepartamentoService {
 
     public void delete(Long id);
 
+    public Page<PaqueteDepartamento> findPaqueteDepartamentos(String descripcion,Pageable pageable); 
+
     public List<PaqueteDepartamento> findByPaquete(Paquete paquete);
 
-    public List<PaqueteDepartamento> findByDepartamento(Departamento departamento);
-
-    public Page<PaqueteDepartamento> findPaqueteDepartamentos(String descripcion,Pageable pageable); 
+    public List<PaqueteDepartamento> findByDepartamentoIdDepartamento(Long idDepartamento);
+    
 }
