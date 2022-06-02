@@ -33,14 +33,6 @@ public class DetalleCausaRestCtrl {
         return detalleCausaService.findAll();
     }
 
-    //@GetMapping("detallePaquete/page/{page}/{idPaquete}")
-    //public Page<DetallePaquete> index(@PathVariable Integer page, @PathVariable String idPaquete){  
-    //    if(idPaquete.isEmpty()){
-    //        idPaquete="0";
-    //    }      
-    //    return detallePaqueteService.findDetallePaquete_IdPaquete(idPaquete, PageRequest.of(page, 10));
-    //}
-    
     @GetMapping("/detalleCausa/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){
         
@@ -104,7 +96,7 @@ public class DetalleCausaRestCtrl {
         }
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
-        response.put("detallePaquete", detalleCausaUpdate);
+        response.put("detalleCausa", detalleCausaUpdate);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
