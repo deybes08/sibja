@@ -4,14 +4,30 @@
             <div class="col-md-4 text-left">Total {{total}}</div>
             <div class="col-md-4">
                 <div class="input-group">
-                    <input type="text" class="form-control" name="buscar"  [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
+                    <input 
+                    type="text" 
+                    class="form-control" 
+                    name="buscar"  
+                    [(ngModel)]="buscar" 
+                    (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
-                        <button class="btn btn-info" type="button" title="BUSCAR" ><i class="fa fa-search"></i></button>
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        title="BUSCAR" >
+                          <i class="fa fa-search"></i>
+                        </button>
                     </span>
                 </div>
             </div>
             <div class="col-md-4 text-right">
-                <button title="NUEVO REGISTRO" [disabled]="estadoBoton == false" class="btn btn-md btn-primary" (click)="amTipoMemorandum(undefined,am)"><i class="fa fa-plus"></i></button>
+                <button 
+                title="NUEVO REGISTRO" 
+                [disabled]="estadoBoton == false" 
+                class="btn btn-md btn-primary" 
+                (click)="amTipoMemorandum(undefined,am)">
+                  <i class="fa fa-plus"></i>
+                </button>
             </div>
         </div>
 
@@ -35,8 +51,20 @@
                             <b class="text-info">{{tipoMemorandum.descripcion}}</b>
                           </td>
                           <td>
-                              <a href="javascript:void(0)" class="btn btn-sm btn-warning" title="EDITAR REGISTRO" (click)="amTipoMemorandum(tipoMemorandum,am)"><i class="fa fa-edit"></i></a>
-                              <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="ELIMINAR REGISTRO" (click)="delete(tipoMemorandum)"><i class="fa fa-trash"></i></a>
+                              <a 
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-warning mr-1" 
+                              title="EDITAR REGISTRO" 
+                              (click)="amTipoMemorandum(tipoMemorandum,am)">
+                                <i class="fa fa-edit"></i>
+                              </a>
+                              <a 
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-danger" 
+                              title="ELIMINAR REGISTRO" 
+                              (click)="delete(tipoMemorandum)">
+                                <i class="fa fa-trash"></i>
+                              </a>
                           </td>
                       </tr>
                   </tbody>
@@ -57,20 +85,50 @@
       <form #myForm="ngForm">
         <div class="form-row">
           <div class="form-group col-md-12">
-            <b class="text-danger">*</b><label for="tipoMemorandum">Tipo Memoramdum</label>
-            <input type="text" [(ngModel)]="tipoMemorandum.descripcion" name="tipoMemorandum" class="form-control" placeholder="Tipo Memorandum" #descripcion="ngModel"
-            [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" (ngModelChange)="tipoMemorandum.descripcion = $event.toUpperCase()"  required>
+            <b class="text-danger">*</b>
+            <label for="tipoMemorandum">Tipo Memoramdum</label>
+            <input 
+            type="text" 
+            [(ngModel)]="tipoMemorandum.descripcion" 
+            name="tipoMemorandum" 
+            class="form-control" 
+            placeholder="Tipo Memorandum" 
+            #descripcion="ngModel"
+            [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" 
+            (ngModelChange)="tipoMemorandum.descripcion = $event.toUpperCase()" 
+            required>
             <div class="invalid-feedback">
-              <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+              <strong *ngIf="descripcion?.errors?.required">
+                Campo requerido
+              </strong>
             </div>
           </div>
         </div>
       </form>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
-      <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
-      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+      <button 
+      class="btn btn-success" 
+      (click)="create()" 
+      [hidden]="!nuevo" 
+      [disabled]="myForm.invalid">
+        <i class="fas fa-check"></i>
+        Guardar
+      </button>
+      <button 
+      class="btn btn-warning" 
+      (click)="update()" 
+      [hidden]="nuevo" 
+      [disabled]="myForm.invalid">
+        <i class="fas fa-save"></i>
+        Guardar Cambios
+      </button>
+      <button 
+      class="btn btn-danger" 
+      (click)="close()">
+        <i class="fas fa-times"></i> 
+        Cerrar
+      </button>
     </div>
   </ng-template>
 

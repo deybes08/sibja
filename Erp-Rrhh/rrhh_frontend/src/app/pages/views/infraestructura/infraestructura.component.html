@@ -5,15 +5,25 @@
             <div class="col-md-4 text-left">Total {{total}}</div>
             <div class="col-md-4">
                 <div class="input-group">
-                    <input type="text" class="form-control">
+                    <input 
+                    type="text" 
+                    class="form-control">
                     <span class="input-group-append">
-                        <button class="btn btn-info" type="button"><i class="fa fa-search"></i></button>
+                        <button 
+                        class="btn btn-info" 
+                        type="button">
+                            <i class="fa fa-search"></i>
+                        </button>
                     </span>
                 </div>
             </div>
             <div class="col-md-4 text-right">
-                <a href="javascript:void(0)" class="btn btn-md btn-primary" (click)="amInfraestructura(undefined,am)"><i
-                        class="fa fa-plus"></i></a>
+                <a 
+                href="javascript:void(0)" 
+                class="btn btn-md btn-primary" 
+                (click)="amInfraestructura(undefined,am)">
+                    <i class="fa fa-plus"></i>
+                </a>
             </div>
         </div>
 
@@ -36,10 +46,19 @@
                             <td>{{infraestructura.latitud}}</td>
                             <td>{{infraestructura.longitud}}</td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning"
-                                    (click)="amInfraestructura(infraestructura,am)"><i class="fa fa-edit"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger"
-                                    (click)="delete(infraestructura)"><i class="fa fa-trash"></i></a>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-warning mr-1"
+                                (click)="amInfraestructura(infraestructura,am)">
+                                    <i class="fa fa-edit"></i>
+                                </a>
+
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-danger"
+                                (click)="delete(infraestructura)">
+                                    <i class="fa fa-trash"></i>
+                                </a>
                             </td>
                         </tr>
                     </tbody>
@@ -49,6 +68,7 @@
     </div>
 </panel>
 <!-- end panel -->
+
 <!-- begin modal -->
 <ng-template #am let-c="close" let-d="dismiss">
     <div class="modal-header">
@@ -58,29 +78,61 @@
         <form #myForm="ngForm">
             <div class="form-group row">
                 <div class="form-group col-md-12">
-                    <b class="text-danger">*</b><label for="descripcion">Nombre Infraestructura</label>
-                    <input type="text" [(ngModel)]="dinfraestructura.descripcion" name="descripcion"
-                        class="form-control" placeholder="Inglrese Nombre de la Infraestructura" #descripcion="ngModel"
-                        [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}"
-                        (ngModelChange)="dinfraestructura.descripcion = $event.toUpperCase()" required>
+                    <b class="text-danger">*</b>
+                    <label for="descripcion">Nombre Infraestructura</label>
+                    <input 
+                    type="text" 
+                    [(ngModel)]="dinfraestructura.descripcion" 
+                    name="descripcion"
+                    class="form-control" 
+                    placeholder="Ingrese Nombre de la Infraestructura" 
+                    #descripcion="ngModel"
+                    [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}"
+                    (ngModelChange)="dinfraestructura.descripcion = $event.toUpperCase()" 
+                    autocomplete="off"
+                    required>
                     <div class="invalid-feedback">
-                        <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+                        <strong *ngIf="descripcion?.errors?.required">
+                            Campo requerido
+                        </strong>
                     </div>
                 </div>
             </div>
             <div class="text-center">
-                <div leaflet style="width: 470px; height: 400px; max-width: 100%;max-height: 100%; cursor: pointer;" [leafletOptions]="mapOptions"
-                    (leafletMapReady)="onMapReady($event)" (leafletClick)="onClickMap($event)">
+                <div 
+                leaflet style="width: 470px; height: 400px; max-width: 100%;max-height: 100%; cursor: pointer;" 
+                [leafletOptions]="mapOptions"
+                (leafletMapReady)="onMapReady($event)" 
+                (leafletClick)="onClickMap($event)">
                 </div>
             </div>
         </form>
     </div>
     <div class="modal-footer">
-        <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i
-                class="fas fa-check"></i> Guardar</button>
-        <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i
-                class="fas fa-save"></i> Guardar Cambios</button>
-        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+        <button 
+        class="btn btn-success mr-1" 
+        (click)="create()" 
+        [hidden]="!nuevo" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-check"></i> 
+            Guardar
+        </button>
+
+        <button 
+        class="btn btn-warning mr-1" 
+        (click)="update()" 
+        [hidden]="nuevo" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i> 
+            Guardar Cambios
+        </button>
+
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
     </div>
 </ng-template>
 <!-- end modal -->

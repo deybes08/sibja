@@ -4,21 +4,42 @@
             <div class="col-md-4 text-left">Total {{total}}</div>
             <div class="col-md-4">
                 <div class="input-group">
-                    <input type="text" class="form-control" name="buscar" (keyup.enter)="getAllTipoDocumentos()" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
+                    <input 
+                    type="text" 
+                    class="form-control" 
+                    name="buscar" 
+                    (keyup.enter)="getAllTipoDocumentos()" 
+                    [(ngModel)]="buscar" 
+                    (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
-                        <button class="btn btn-info" type="button" title="BUSCAR" (click)="getAllTipoDocumentos()"><i class="fa fa-search"></i></button>
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        title="BUSCAR" 
+                        (click)="getAllTipoDocumentos()">
+                          <i class="fa fa-search"></i>
+                        </button>
                     </span>
                 </div>
             </div>
             <div class="col-md-4 text-right">
-                <button href="javascript:void(0)" title="NUEVO REGISTRO" class="btn btn-md btn-primary"  [disabled]="estadoBoton == false" (click)="amTipoDocumento(undefined,am)"><i class="fa fa-plus"></i></button>
+                <button 
+                href="javascript:void(0)" 
+                title="NUEVO REGISTRO" 
+                class="btn btn-md btn-primary"  
+                [disabled]="estadoBoton == false" 
+                (click)="amTipoDocumento(undefined,am)">
+                  <i class="fa fa-plus"></i>
+                </button>
             </div>
         </div>
 
         <div data-scrollbar="true" data-height="280px">
           <div class="table-responsive">
               <div class="alert alert-info" *ngIf="tipoDocumentos?.length == 0">
-                  <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                  <p class="text text-center">
+                    <b>NO EXISTE REGISTROS</b>
+                  </p>
               </div>
               <table class="table table-hover table-stripet" *ngIf="tipoDocumentos?.length>0">
                   <thead>
@@ -35,8 +56,21 @@
                             <b class="text-info">{{tipoDocumento.tipoDocumento}}</b>
                           </td>
                           <td>
-                              <button href="javascript:void(0)" class="btn btn-sm btn-warning" title="EDITAR REGISTRO"  [disabled]="estadoBoton == false" (click)="amTipoDocumento(tipoDocumento,am)"><i class="fa fa-edit"></i></button>
-                              <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="ELIMINAR REGISTRO" (click)="delete(tipoDocumento)"><i class="fa fa-trash"></i></a>
+                              <button 
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-warning mr-1" 
+                              title="EDITAR REGISTRO"  
+                              [disabled]="estadoBoton == false" 
+                              (click)="amTipoDocumento(tipoDocumento,am)">
+                                <i class="fa fa-edit"></i>
+                              </button>
+                              <a 
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-danger" 
+                              title="ELIMINAR REGISTRO" 
+                              (click)="delete(tipoDocumento)">
+                                <i class="fa fa-trash"></i>
+                              </a>
                           </td>
                       </tr>
                   </tbody>
@@ -57,9 +91,18 @@
       <form #myForm="ngForm">
         <div class="form-row">
           <div class="form-group col-md-12">
-            <b class="text-danger">*</b><label for="nroDocumento">Tipo Documento</label>
-            <input type="text" [(ngModel)]="tipoDocumento.tipoDocumento" name="tipoDocumento" class="form-control" placeholder="Tipo Documento" #tDocumento="ngModel"
-            [ngClass]="{'is-invalid': tDocumento?.errors && (tDocumento?.touched || tDocumento?.dirty), 'is-valid':tDocumento?.valid}" (ngModelChange)="tipoDocumento.tipoDocumento = $event.toUpperCase()"  required>
+            <b class="text-danger">*</b>
+            <label for="nroDocumento">Tipo Documento</label>
+            <input 
+            type="text" 
+            [(ngModel)]="tipoDocumento.tipoDocumento" 
+            name="tipoDocumento" 
+            class="form-control" 
+            placeholder="Tipo Documento" 
+            #tDocumento="ngModel"
+            [ngClass]="{'is-invalid': tDocumento?.errors && (tDocumento?.touched || tDocumento?.dirty), 'is-valid':tDocumento?.valid}" 
+            (ngModelChange)="tipoDocumento.tipoDocumento = $event.toUpperCase()"  
+            required>
             <div class="invalid-feedback">
               <strong *ngIf="tDocumento?.errors?.required">Campo requerido</strong>
             </div>
@@ -68,8 +111,27 @@
       </form>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i> Guardar</button>
-      <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
-      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+      <button 
+      class="btn btn-success" 
+      (click)="create()" 
+      [hidden]="!nuevo" 
+      [disabled]="myForm.invalid">
+        <i class="fas fa-save"></i> 
+        Guardar
+      </button>
+      <button 
+      class="btn btn-warning" 
+      (click)="update()" 
+      [hidden]="nuevo" 
+      [disabled]="myForm.invalid">
+        <i class="fas fa-save"></i>
+        Guardar Cambios
+      </button>
+      <button 
+      class="btn btn-danger" 
+      (click)="close()">
+        <i class="fas fa-times"></i> 
+        Cerrar
+      </button>
     </div>
   </ng-template>

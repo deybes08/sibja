@@ -6,12 +6,23 @@
                 <div class="input-group">
                     <input type="text" class="form-control" name="buscar" >
                     <span class="input-group-append">
-                        <button class="btn btn-info" type="button" title="BUSCAR" ><i class="fa fa-search"></i></button>
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        title="BUSCAR" >
+                          <i class="fa fa-search"></i>
+                        </button>
                     </span>
                 </div>
             </div>
             <div class="col-md-4 text-right">
-                <button [disabled]="estadoBoton == false" title="NUEVO REGISTRO" class="btn btn-md btn-primary" (click)="amCentroFormacion(undefined,am)"><i class="fa fa-plus"></i></button>
+                <button 
+                [disabled]="estadoBoton == false" 
+                title="NUEVO REGISTRO" 
+                class="btn btn-md btn-primary" 
+                (click)="amCentroFormacion(undefined,am)">
+                  <i class="fa fa-plus"></i>
+                </button>
             </div>
         </div>
 
@@ -39,8 +50,20 @@
                           <td>{{centroFormacion.pais}}</td>
                           <td>{{centroFormacion.ciudad}}</td>
                           <td>
-                              <a href="javascript:void(0)" class="btn btn-sm btn-warning" title="EDITAR REGISTRO" (click)="amCentroFormacion(centroFormacion,am)"><i class="fa fa-edit"></i></a>
-                              <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="ELIMINAR REGISTRO" (click)="delete(centroFormacion)"><i class="fa fa-trash"></i></a>
+                              <a 
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-warning mr-1" 
+                              title="EDITAR REGISTRO" 
+                              (click)="amCentroFormacion(centroFormacion,am)">
+                                <i class="fa fa-edit"></i>
+                              </a>
+                              <a 
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-danger" 
+                              title="ELIMINAR REGISTRO" 
+                              (click)="delete(centroFormacion)">
+                                <i class="fa fa-trash"></i>
+                              </a>
                           </td>
                       </tr>
                   </tbody>
@@ -61,36 +84,87 @@
       <form #myForm="ngForm">
         <div class="form-row">
           <div class="form-group col-md-12">
-            <b class="text-danger">*</b><label for="institucion">Centro Formacion</label>
-            <input type="text" [(ngModel)]="centroFormacion.centroFormacion" name="centroFormacion" class="form-control" placeholder="Centro Formacion" #centro="ngModel"
-            [ngClass]="{'is-invalid': centro?.errors && (centro?.touched || centro?.dirty), 'is-valid':centro?.valid}" (ngModelChange)="centroFormacion.centroFormacion = $event.toUpperCase()"  required>
+            <b class="text-danger">*</b>
+            <label for="institucion">Centro Formacion</label>
+            <input 
+            type="text" 
+            [(ngModel)]="centroFormacion.centroFormacion" 
+            name="centroFormacion" 
+            class="form-control" 
+            placeholder="Centro Formacion" 
+            #centro="ngModel"
+            [ngClass]="{'is-invalid': centro?.errors && (centro?.touched || centro?.dirty), 'is-valid':centro?.valid}" 
+            (ngModelChange)="centroFormacion.centroFormacion = $event.toUpperCase()"  
+            required>
             <div class="invalid-feedback">
-              <strong *ngIf="centro?.errors?.required">Campo requerido</strong>
+              <strong *ngIf="centro?.errors?.required">
+                Campo requerido
+              </strong>
             </div>
           </div>
           <div class="form-group col-md-12">
             <b class="text-danger">*</b><label for="pais">Pais</label>
-            <input type="text" [(ngModel)]="centroFormacion.pais" name="pais" class="form-control" placeholder="Pais" #pais="ngModel"
-            [ngClass]="{'is-invalid': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}" (ngModelChange)="centroFormacion.pais = $event.toUpperCase()"  required>
+            <input 
+            type="text" 
+            [(ngModel)]="centroFormacion.pais" 
+            name="pais" 
+            class="form-control" 
+            placeholder="Pais" 
+            #pais="ngModel"
+            [ngClass]="{'is-invalid': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}" 
+            (ngModelChange)="centroFormacion.pais = $event.toUpperCase()"  
+            required>
             <div class="invalid-feedback">
-              <strong *ngIf="pais?.errors?.required">Campo requerido</strong>
+              <strong *ngIf="pais?.errors?.required">
+                Campo requerido
+              </strong>
             </div>
           </div>
           <div class="form-group col-md-12">
-            <b class="text-danger">*</b><label for="ciudad">Ciudad</label>
-            <input type="text" [(ngModel)]="centroFormacion.ciudad" name="ciudad" class="form-control" placeholder="Ciudad" #ciudad="ngModel"
-            [ngClass]="{'is-invalid': ciudad?.errors && (ciudad?.touched || ciudad?.dirty), 'is-valid':ciudad?.valid}" (ngModelChange)="centroFormacion.ciudad = $event.toUpperCase()"  required>
+            <b class="text-danger">*</b>
+            <label for="ciudad">Ciudad</label>
+            <input 
+            type="text" 
+            [(ngModel)]="centroFormacion.ciudad" 
+            name="ciudad" 
+            class="form-control" 
+            placeholder="Ciudad" 
+            #ciudad="ngModel"
+            [ngClass]="{'is-invalid': ciudad?.errors && (ciudad?.touched || ciudad?.dirty), 'is-valid':ciudad?.valid}" 
+            (ngModelChange)="centroFormacion.ciudad = $event.toUpperCase()"  
+            required>
             <div class="invalid-feedback">
-              <strong *ngIf="ciudad?.errors?.required">Campo requerido</strong>
+              <strong *ngIf="ciudad?.errors?.required">
+                Campo requerido
+              </strong>
             </div>
           </div>
         </div>
       </form>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
-      <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
-      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+      <button 
+      class="btn btn-success" 
+      (click)="create()" 
+      [hidden]="!nuevo" 
+      [disabled]="myForm.invalid">
+        <i class="fas fa-check"></i> 
+        Guardar
+      </button>
+      <button 
+      class="btn btn-warning" 
+      (click)="update()" 
+      [hidden]="nuevo" 
+      [disabled]="myForm.invalid">
+        <i class="fas fa-save"></i>
+        Guardar Cambios
+      </button>
+      <button 
+      class="btn btn-danger" 
+      (click)="close()">
+        <i class="fas fa-times"></i> 
+        Cerrar
+      </button>
     </div>
   </ng-template>
 
