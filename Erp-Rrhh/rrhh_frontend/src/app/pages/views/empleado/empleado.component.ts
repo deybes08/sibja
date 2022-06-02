@@ -10,16 +10,20 @@ import { Empleado } from '../../../entities/empleado';
 import { Genero } from '../../../entities/genero';
 import { Infraestructura } from '../../../entities/infraestructura';
 import { Medico } from '../../../entities/Medico';
+import { Municipio } from '../../../entities/Municipio';
 import { Oficina } from '../../../entities/oficina';
 import { Piso } from '../../../entities/piso';
+import { Provincia } from '../../../entities/Provincia';
 import { RedSalud } from '../../../entities/red-salud';
 import { TipoDocumento } from '../../../entities/tipodocumento';
 import { AsignacionRedsaludCentrosaludService } from '../asignacion-redsalud-centrosalud/asignacion-redsalud-centrosalud.service';
 import { DepartamentoService } from '../departamento/departamento.service';
 import { GeneroService } from '../genero/genero.service';
 import { InfraestructuraService } from '../infraestructura/infraestructura.service';
+import { MunicipioService } from '../municipio/municipio.service';
 import { OficinaService } from '../oficina/oficina.service';
 import { PisoService } from '../piso/piso.service';
+import { ProvinciaService } from '../provincia/provincia.service';
 import { RedSaludService } from '../red-salud/red-salud.service';
 import { TipodocumentoService } from '../tipodocumento/tipodocumento.service';
 import { EmpleadoService } from './empleado.service';
@@ -51,7 +55,12 @@ export class EmpleadoComponent implements OnInit {
   redSalud: RedSalud;
   asignaciones: AsignacionRedsaludCentrosalud[];
   asignacionRedsaludCentrosalud: AsignacionRedsaludCentrosalud;
-  asignacionAnterior: AsignacionRedsaludCentrosalud;
+  provincias: Provincia[];
+  provincia: Provincia;
+  municipios: Municipio[];
+  municipio: Municipio;
+  municipioAnterior: Municipio;
+  oficinaAnterior: Oficina;
 
   total: number;
   modalOptions: NgbModalOptions;
@@ -59,7 +68,8 @@ export class EmpleadoComponent implements OnInit {
   nuevo: Boolean;
   mostrarCampos: Boolean;
   tipoPersonal: string;
-  verCentroLista: Boolean = false;
+  verDescripcionMunicipio: Boolean = true;
+  verDatoInfraestructura: Boolean = true;
   
   //progreso: number = 0;
   rutaImagen: string;
@@ -108,7 +118,9 @@ export class EmpleadoComponent implements OnInit {
     private oficinaService: OficinaService,
     private departamentoService: DepartamentoService,
     private redSaludService: RedSaludService,
-    private asignacionService: AsignacionRedsaludCentrosaludService
+    private asignacionService: AsignacionRedsaludCentrosaludService,
+    private provinciaService: ProvinciaService,
+    private municipioService: MunicipioService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -176,8 +188,7 @@ export class EmpleadoComponent implements OnInit {
     if (administrativo !== undefined) {
       this.infraestructura = administrativo.oficina.piso.infraestructura;
       this.piso = administrativo.oficina.piso;
-      this.getAllPiso(this.infraestructura, 'UPDATE');
-      this.getAllOficinas(this.piso, 'UPDATE');
+      
       this.titulo = "Edicion de Registro";
       this.administrativo = administrativo;
       this.nuevo = false;
@@ -187,6 +198,12 @@ export class EmpleadoComponent implements OnInit {
       } else {
         this.mostrarCampos = false;
       }
+
+      this.oficinaAnterior = administrativo.oficina;
+      this.verDatoInfraestructura = false;
+
+      this.getAllPiso('UPDATE');
+      this.getAllOficinas('UPDATE');
     } else {
       this.titulo = "Nuevo Registro";
       this.administrativo = new Administrativo();
@@ -198,17 +215,18 @@ export class EmpleadoComponent implements OnInit {
     this.ngModal.open(amMedico, this.modalOptions);
     
     if (medico !== undefined) {
-      this.departamento = medico.asignacionRedsaludCentrosalud.redSalud.departamento;
-      this.redSalud = medico.asignacionRedsaludCentrosalud.redSalud;
-      this.asignacionAnterior = medico.asignacionRedsaludCentrosalud;
+      this.municipio = medico.municipio;
+      this.provincia = medico.municipio.provincia;
+      this.departamento = medico.municipio.provincia.departamento;
+      this.municipioAnterior = medico.municipio;
 
-      this.getRedSaludByDepartamento(this.departamento, 'UPDATE');
-      this.getAsignacionesByRedSalud(this.redSalud, 'UPDATE');
+      this.getAllProvinciasByDepartamentoActivos('UPDATE');
+      this.getAllMunicipiosByProvinciasActivos('UPDATE');
 
       this.titulo = "Edicion de Registro";
       this.medico = medico;
       this.nuevo = false;
-      this.verCentroLista = false;
+      this.verDescripcionMunicipio = false;
 
       if (medico.extension != "") {
         this.mostrarCampos = true;
@@ -417,6 +435,7 @@ export class EmpleadoComponent implements OnInit {
           "success"
         );
       });
+      this.verDatoInfraestructura = true;
   }
 
   updateMedico(): void {
@@ -432,9 +451,8 @@ export class EmpleadoComponent implements OnInit {
           `<b>${response.medico.nombres}</b> : ${response.mensaje}`,
           "success"
         );
-
-        this.verCentroLista = true;
       });
+      this.verDescripcionMunicipio = true;
   }
 
   modalSubir(administrativo, modalSubir) {
@@ -538,54 +556,6 @@ export class EmpleadoComponent implements OnInit {
     }
   }
 
-  compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idTipoDocumento === o2.idTipoDocumento;
-  }
-
-  compararGenero(o1: Genero, o2: Genero): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idParametrica === o2.idParametrica;
-  }
-
-  compararInfraestructura(o1: Infraestructura, o2: Infraestructura): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idInfraestructura === o2.idInfraestructura;
-  }
-
-  compararPiso(o1: Piso, o2: Piso): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idPiso === o2.idPiso;
-  }
-
-  compararOficina(o1: Oficina, o2: Oficina): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idOficina === o2.idOficina;
-  }
-
-  compararDepartamento(o1: Departamento, o2: Departamento): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idDepartamento === o2.idDepartamento;
-  }
-
-  compararRedSalud(o1: RedSalud, o2: RedSalud): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idRedSalud === o2.idRedSalud;
-  }
-
-  compararAsignacion(o1: AsignacionRedsaludCentrosalud, o2: AsignacionRedsaludCentrosalud): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idAsignacionRedsaludCentrosalud === o2.idAsignacionRedsaludCentrosalud;
-  }
-
   getAllInfraestructura() {
     this.infraestructuraService.getAllInfraestructura()
     .subscribe((response) => {
@@ -593,7 +563,7 @@ export class EmpleadoComponent implements OnInit {
     });
   }
 
-  getAllPiso(infraestructura, valor) {
+  getAllPiso(valor) {
 
     if( valor == 'NUEVO' ) {
       this.pisos = [];
@@ -602,7 +572,7 @@ export class EmpleadoComponent implements OnInit {
       this.administrativo.oficina = null;
     }
 
-    this.pisoService.getAllPiso(infraestructura)
+    this.pisoService.getAllPiso(this.infraestructura)
     .subscribe((response) => {
       this.pisos = response;
     });
@@ -623,14 +593,14 @@ export class EmpleadoComponent implements OnInit {
     });
   }
 
-  getAllOficinas(piso, valor) {
+  getAllOficinas(valor) {
 
     if( valor == 'NUEVO' ){
       this.oficinas = [];
       this.administrativo.oficina = null; 
     }
 
-    this.oficinaService.getAllOficinasByPiso(piso)
+    this.oficinaService.getAllOficinasByPiso(this.piso)
     .subscribe((response) => {
       this.oficinas = response;
     });
@@ -685,10 +655,6 @@ export class EmpleadoComponent implements OnInit {
 
       this.total = response.totalElements;
 
-      if( this.total > 0 ) {
-        this.verCentroLista = true;
-      }
-
       this.itemsPage = response.pageable.pageSize;
       this.currenPage = response.pageable.pageNumber+1;
       this.totalElements = response.totalElements;
@@ -696,21 +662,10 @@ export class EmpleadoComponent implements OnInit {
     });
   }
 
-  close(): void {
-    this.ngModal.dismissAll();
-  }
-
-  closeUpdateMedico(): void {
-    this.medico.asignacionRedsaludCentrosalud = this.asignacionAnterior;
-    this.verCentroLista = true;
-    this.ngModal.dismissAll();
-  }
-
   getAsignacionesByRedSalud(redSalud, valor) {
 
     if( valor == 'NUEVO' ) {
       this.asignaciones = [];
-      this.medico.asignacionRedsaludCentrosalud = null;
     }
 
     this.asignacionService.getAsignacionByRedSalud(redSalud)
@@ -725,7 +680,6 @@ export class EmpleadoComponent implements OnInit {
       this.redesSalud=[];
       this.redSalud = null;
       this.asignaciones = [];
-      this.medico.asignacionRedsaludCentrosalud = null;
     }
 
     this.redSaludService.getAllRedesSaludActivosByDepartamento(departamento)
@@ -742,6 +696,33 @@ export class EmpleadoComponent implements OnInit {
     });
   }
 
+  getAllProvinciasByDepartamentoActivos(valor) {
+
+    if( valor == 'NUEVO' ) {
+      this.provincias = [];
+      this.provincia = null;
+      this.municipios = [];
+      this.medico.municipio = null;
+    }
+
+    this.provinciaService.getAllProvinciasActivos(this.departamento)
+    .subscribe((response) => {
+      this.provincias = response;
+    });
+  }
+
+  getAllMunicipiosByProvinciasActivos(valor) {
+
+    if( valor == 'NUEVO' ) {
+      this.municipios = [];
+      this.medico.municipio = null;  
+    }
+    this.municipioService.getAllMunicipiosActivos(this.provincia)
+    .subscribe((response) => {
+      this.municipios = response;
+    });
+  }
+
   cambioPagina(event) {
     this.pagina = event-1; 
 
@@ -751,4 +732,68 @@ export class EmpleadoComponent implements OnInit {
       this.getEmpleadoMedicoByDescripcion();
     }
   };
+
+  compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idTipoDocumento === o2.idTipoDocumento;
+  }
+
+  compararGenero(o1: Genero, o2: Genero): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
+  }
+
+  compararInfraestructura(o1: Infraestructura, o2: Infraestructura): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idInfraestructura === o2.idInfraestructura;
+  }
+
+  compararPiso(o1: Piso, o2: Piso): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idPiso === o2.idPiso;
+  }
+
+  compararOficina(o1: Oficina, o2: Oficina): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idOficina === o2.idOficina;
+  }
+
+  compararDepartamento(o1: Departamento, o2: Departamento): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idDepartamento === o2.idDepartamento;
+  }
+
+  compararProvincia(o1: Provincia, o2: Provincia): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idProvincia === o2.idProvincia;
+  }
+
+  compararMunicipio(o1: Municipio, o2: Municipio): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idMunicipio === o2.idMunicipio;
+  }
+
+  closeModalMedico(): void {
+    this.medico.municipio = this.municipioAnterior;
+    this.verDescripcionMunicipio = true;
+    this.ngModal.dismissAll();
+  }
+
+  closeModalAdministrativo(): void {
+    this.administrativo.oficina = this.oficinaAnterior;
+    this.verDatoInfraestructura = true;
+    this.ngModal.dismissAll();
+  }
+
+  close(): void {
+    this.ngModal.dismissAll();
+  }
 }

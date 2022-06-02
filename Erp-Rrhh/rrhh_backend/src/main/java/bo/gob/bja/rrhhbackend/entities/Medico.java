@@ -22,6 +22,6 @@ public class Medico extends Empleado {
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idAsignacionRedsaludCentrosalud")
-    private AsignacionRedsaludCentrosalud asignacionRedsaludCentrosalud;
+    @JoinColumn(name = "idMunicipio")
+    private Municipio municipio;
 }
