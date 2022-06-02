@@ -2,6 +2,7 @@ package bo.gob.bja.registrarSistema.entities;
 
 import java.io.Serializable;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
@@ -30,6 +31,10 @@ public class CentroSalud implements Serializable{
     private String telefono;
     private String direccion;
     private Boolean estado;
+    @Column(length = 20, nullable = true)
+    private String latitud;
+    @Column(length = 20, nullable = true)
+    private String longitud; 
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

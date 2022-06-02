@@ -33,6 +33,9 @@ const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
 // http
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 
+//componente de mapa
+import { LeafletModule } from '@asymmetrik/ngx-leaflet';
+
 // Pages
 import { HomeComponent }  from './pages/views/home/home.component';
 import { TokenInterceptor } from './interceptors/token.interceptor';
@@ -102,6 +105,7 @@ import { SafePipe } from './safe.pipe';
     SweetAlert2Module.forRoot(),
     //http
     HttpClientModule,
+    LeafletModule,
   ],
   providers: [
     Title, 

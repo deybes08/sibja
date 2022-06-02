@@ -26,7 +26,12 @@
                 </div>
             </div>
             <div class="col-md-4 text-right">
-                <a href="javascript:void(0)" title="NUEVO REGISTRO" class="btn btn-md btn-primary" (click)="amDepartamento(undefined,am)"><i class="fa fa-plus"></i></a>
+                <a href="javascript:void(0)" 
+                title="NUEVO REGISTRO" 
+                class="btn btn-md btn-primary" 
+                (click)="amDepartamento(undefined,am)">
+                    <i class="fa fa-plus"></i>
+                </a>
             </div>
         </div>
 
@@ -49,7 +54,7 @@
                         <tr *ngFor="let departamento of departamentos; let i = index " >
                             <td>{{i + 1}}</td>
                             <td>
-                              <b class="text-info">{{ departamento.codigo }}</b>
+                                <b class="text-info">{{ departamento.codigo }}</b>
                             </td>
                             <td>{{ departamento.descripcion }}</td>
                             <td>
@@ -57,8 +62,19 @@
                               <label class="label label-danger" *ngIf="!departamento.estado" >INACTIVO</label>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" title="EDITAR" (click)="amDepartamento(departamento,am)"><i class="fa fa-edit"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="ELIMINAR" (click)="delete(departamento)"><i class="fa fa-trash"></i></a>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-warning mr-1" 
+                                title="EDITAR" 
+                                (click)="amDepartamento(departamento,am)">
+                                    <i class="fa fa-edit"></i>
+                                </a>
+                                <a href="javascript:void(0)" 
+                                class="btn btn-sm btn-danger" 
+                                title="ELIMINAR" 
+                                (click)="delete(departamento)">
+                                    <i class="fa fa-trash"></i>
+                                </a>
                             </td>
                         </tr>
                     </tbody>
@@ -70,37 +86,140 @@
 
 <ng-template #am let-c="close" let-d="dismiss" >
     <div class="modal-header">
-      <h4 class="modal-title">{{ titulo }}</h4>
+        <h4 class="modal-title">{{ titulo }}</h4>
     </div>
     <div class="modal-body">
-      <div class="row">
-        <p class="text text-danger">(*) Campos Obligatorios</p>
-      </div>
-      <form #myForm="ngForm">
-        <div class="form-row">
-            <div class="form-group col-md-12">
-                <b class="text-danger">*</b><label for="descripcion">Codigo Departamento</label>
-                <input type="text" [(ngModel)]="departamento.codigo" name="codigo" class="form-control" placeholder="Codigo" #codigo="ngModel"
-                [ngClass]="{'is-invalid': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}" (ngModelChange)="departamento.codigo = $event.toUpperCase()"  required>
-                <div class="invalid-feedback">
-                    <strong *ngIf="codigo?.errors?.required">Campo requerido</strong>
-                </div>
-            </div>
-
-            <div class="form-group col-md-12">
-                <b class="text-danger">*</b><label for="descripcion">Departamento</label>
-                <input type="text" [(ngModel)]="departamento.descripcion" name="departamento" class="form-control" placeholder="Departamento" #descripcion="ngModel"
-                [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" (ngModelChange)="departamento.descripcion = $event.toUpperCase()"  required>
-                <div class="invalid-feedback">
-                    <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
-                </div>
-            </div>
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
         </div>
-      </form>
+        <form #myForm="ngForm">
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label for="descripcion">Codigo Departamento</label>
+                    <input 
+                    type="text" 
+                    [(ngModel)]="departamento.codigo" 
+                    name="codigo" 
+                    class="form-control" 
+                    placeholder="Codigo" 
+                    #codigo="ngModel"
+                    [ngClass]="{'is-invalid': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}" 
+                    (ngModelChange)="departamento.codigo = $event.toUpperCase()"
+                    autocomplete="off"  
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="codigo?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label for="descripcion">Departamento</label>
+                    <input 
+                    type="text" 
+                    [(ngModel)]="departamento.descripcion" 
+                    name="departamento" 
+                    class="form-control" 
+                    placeholder="Departamento" 
+                    #descripcion="ngModel"
+                    [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" 
+                    (ngModelChange)="departamento.descripcion = $event.toUpperCase()"
+                    autocomplete="off"  
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="descripcion?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label for="latitud">Latitud</label>
+                    <input 
+                    type="text" 
+                    [(ngModel)]="departamento.latitud" 
+                    name="latitud" 
+                    class="form-control" 
+                    placeholder="Ej.: -16.4966348012818" 
+                    #latitud="ngModel"
+                    [ngClass]="{'is-invalid': latitud?.errors && (latitud?.touched || latitud?.dirty), 'is-valid':latitud?.valid}"
+                    autocomplete="off"  
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="latitud?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label for="logitud">Longitud</label>
+                    <input 
+                    type="text" 
+                    [(ngModel)]="departamento.longitud" 
+                    name="longitud" 
+                    class="form-control" 
+                    placeholder="Ej.: -16.4966348012818" 
+                    #longitud="ngModel"
+                    [ngClass]="{'is-invalid': longitud?.errors && (longitud?.touched || longitud?.dirty), 'is-valid':longitud?.valid}"
+                    autocomplete="off"  
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="longitud?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
+                </div>
+
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label for="logitud">Zoom</label>
+                    <input 
+                    type="number" 
+                    [(ngModel)]="departamento.zoom" 
+                    name="zoom" 
+                    class="form-control" 
+                    placeholder="Ej.: 13" 
+                    #zoom="ngModel"
+                    [ngClass]="{'is-invalid': zoom?.errors && (zoom?.touched || zoom?.dirty), 'is-valid':zoom?.valid}"
+                    autocomplete="off"  
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="zoom?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
+                </div>
+            </div>
+        </form>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
-      <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
-      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+        <button 
+        class="btn btn-success" 
+        (click)="create()" 
+        [hidden]="!nuevo" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-check"></i> 
+            Guardar
+        </button>
+        <button 
+        class="btn btn-warning" 
+        (click)="update()" 
+        [hidden]="nuevo" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i>
+            Guardar Cambios
+        </button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
     </div>
-  </ng-template>
+</ng-template>

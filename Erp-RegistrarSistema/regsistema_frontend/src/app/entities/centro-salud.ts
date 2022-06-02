@@ -9,6 +9,8 @@ export class CentroSalud {
     telefono: string;
     direccion: string;
     estado: boolean;
+    latitud: string;
+    longitud: string;
 
     redSalud: RedSalud;
     municipio: Municipio;

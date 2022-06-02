@@ -122,6 +122,8 @@ public class CentroSaludRestCtrl {
             centroSaludActual.setNombreCentroSalud(centroSalud.getNombreCentroSalud());
             centroSaludActual.setTelefono(centroSalud.getTelefono());
             centroSaludActual.setEstado(centroSalud.getEstado());
+            centroSaludActual.setLatitud(centroSalud.getLatitud());
+            centroSaludActual.setLongitud(centroSalud.getLongitud());
 
             centroSaludUpdate = centroSaludService.save(centroSaludActual);
         } catch (DataAccessException e) {

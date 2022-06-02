@@ -97,6 +97,9 @@ public class DepartamentoRestCtrl {
             departamentoActual.setCodigo(departamento.getCodigo());
             departamentoActual.setDescripcion(departamento.getDescripcion());
             departamentoActual.setEstado(departamento.getEstado());
+            departamentoActual.setLatitud(departamento.getLatitud());
+            departamentoActual.setLongitud(departamento.getLongitud());
+            departamentoActual.setZoom(departamento.getZoom());
             
             departamentoUpdate = departamentoService.save(departamentoActual);
         } catch (DataAccessException e) {
