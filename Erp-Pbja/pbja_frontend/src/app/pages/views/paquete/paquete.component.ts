@@ -390,7 +390,7 @@ habilitarDetallePaquete(detallePaquete) {
   getAllDetallePaquete(paquete) {
     this.detallePaqueteService.getAllDetallePaquetes(paquete)
     .subscribe((response) => {
-      this.detallePaquetes = response.filter(productoItem => productoItem.estado == true);;
+      this.detallePaquetes = response.filter(productoItem => productoItem.estado == true);
       this.totalProductosAsignados = this.detallePaquetes.length;
     });
   }

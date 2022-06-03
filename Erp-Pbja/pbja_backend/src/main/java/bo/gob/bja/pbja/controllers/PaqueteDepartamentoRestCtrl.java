@@ -97,7 +97,8 @@ public class PaqueteDepartamentoRestCtrl {
 
         try {
             paqueteDepartamentoActual.setEstado(paqueteDepartamento.getEstado());
-
+            paqueteDepartamentoActual.setDepartamento(paqueteDepartamento.getDepartamento());
+            paqueteDepartamentoActual.setPaquete(paqueteDepartamento.getPaquete());
             paqueteDepartamentoUpdate = paqueteDepartamentoService.save(paqueteDepartamentoActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
@@ -131,8 +132,8 @@ public class PaqueteDepartamentoRestCtrl {
         return paqueteDepartamentoService.findByPaquete(paquete);
     }
 
-    @GetMapping("/paqueteDepartamento/listaPorDepartamento/{departamento}")
-    public List<PaqueteDepartamento> listaPorDepartamento(@PathVariable Departamento departamento){
-        return paqueteDepartamentoService.findByDepartamento(departamento);
+    @GetMapping("/paqueteDepartamento/listaPorDepartamento/{idDepartamento}")
+    public List<PaqueteDepartamento> listaPorDepartamento(@PathVariable Long idDepartamento){
+        return paqueteDepartamentoService.findByDepartamentoIdDepartamento(idDepartamento);
     }
 }

@@ -42,6 +42,12 @@ public class PaqueteDepartamentoServiceImpl implements IPaqueteDepartamentoServi
     public void delete(Long id) {
         paqueteDepartamentoDao.deleteById(id);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<PaqueteDepartamento> findPaqueteDepartamentos(String descripcion,Pageable pageable) {
+        return paqueteDepartamentoDao.findPaqueteDepartamentos(descripcion,pageable);
+    }
     
     @Override
     @Transactional(readOnly = true)
@@ -51,13 +57,9 @@ public class PaqueteDepartamentoServiceImpl implements IPaqueteDepartamentoServi
 
     @Override
     @Transactional(readOnly = true)
-    public List<PaqueteDepartamento> findByDepartamento(Departamento departamento) {
-        return paqueteDepartamentoDao.findByDepartamento(departamento);
+    public List<PaqueteDepartamento> findByDepartamentoIdDepartamento(Long idDepartamento) {
+        return paqueteDepartamentoDao.findByDepartamentoIdDepartamento(idDepartamento);
     }
 
-    @Override
-    @Transactional(readOnly = true)
-    public Page<PaqueteDepartamento> findPaqueteDepartamentos(String descripcion,Pageable pageable) {
-        return paqueteDepartamentoDao.findPaqueteDepartamentos(descripcion,pageable);
-    }
+    
 }

@@ -1,35 +1,32 @@
 <panel title="{{tituloPanel}}" >
   <div class="panel-body">
       <div class="row p-b-5">
-          <div class="col-md-4 text-left">
-            <div class="col-md-12 text-left">
-              <label for="sistema">Departamento</label>
-              <select class="form-control small p-l-5 p-r-5" name="departamento" [(ngModel)]="Departamento"
-              (ngModelChange)="(getAllListaPaqueteDepartamentoPorDepartamento(Departamento))">
-                  <option *ngFor="let _item of departamentos" [ngValue]="_item">
-                    {{_item.descripcion}}</option>
-              </select>
-            </div>
-            <div class="col-md-12 text-left">Total {{total}}</div>
-          </div>
-          <div class="col-md-4">
-            <div class="input-group">
-              <input type="text" class="form-control" name="buscar"
+        <div class="col-md-2 text-left">Total {{total}}</div>
+        <div class="col-md-8">
+          <div class="input-group">
+            <select class="form-control small p-l-5 p-r-5" name="nom" [(ngModel)]="departamento"
+            (ngModelChange)="(getAllListaPorDepartamentos(departamento))">
+                <option *ngFor="let _item of departamentos" [ngValue]="_item">
+                  {{_item.descripcion}}</option>
+            </select>
+
+            <input type="text" class="form-control" name="buscar" placeholder="Buscar por Nombre Paquete"
               (keyup.enter)="getAllPaqueteDepartamento()" [(ngModel)]="buscar"
               (ngModelChange)="buscar = $event.toUpperCase()">
-              <span class="input-group-append">
-                  <button class="btn btn-info" type="button" title="BUSCAR"
-                  (click)="getAllPaqueteDepartamento()"><i class="fa fa-search"></i></button>
-              </span>
-            </div>
-          </div>
-          <div class="col-md-4 text-right">
-            <button
-            [disabled]="estadoBoton == false" href="javascript:void(0)"
-            class="btn btn-md btn-primary mt-4" (click)="amPaqueteDepartamento(undefined,am)">
+
+            <span class="input-group-append">
+                <button class="btn btn-info" type="button" title="BUSCAR"
+                (click)="getAllPaqueteDepartamento()"><i class="fa fa-search"></i></button>
+            </span>
+            <span class="input-group-append">
+              <button [disabled]="estadoBoton == false" href="javascript:void(0)" title="NUEVO REGISTRO"
+                class="btn btn-md btn-primary" (click)="amPaqueteDepartamento(undefined,am)">
               <i class="fa fa-plus"></i>
             </button>
+            </span>
+
           </div>
+        </div>
       </div>
 
       <div data-scrollbar="true" data-height="280px">
@@ -41,6 +38,7 @@
                 <thead>
                     <tr>
                       <th>Nro.</th>
+                      <th>Departamento</th>
                       <th>Nombre Paquete</th>
                       <th>Convenio SEDEM</th>
                       <th>Tipo Paquete</th>
@@ -51,7 +49,8 @@
                 <tbody>
                     <tr *ngFor="let paqueteDepartamento of paqueteDepartamentos; let i = index " >
                         <td>{{i + 1}}</td>
-                        <td>{{paqueteDepartamento.paquete.descripcionPaquete}}</td>
+                        <td>{{paqueteDepartamento.departamento.descripcion}}</td>
+                        <td><b>{{paqueteDepartamento.paquete.descripcionPaquete}}</b></td>
                         <td>{{paqueteDepartamento.paquete.convenioSedem.descripcionConvenio}}</td>
                         <td>{{paqueteDepartamento.paquete.tipoPaquete.descripcionTipoPaquete}}</td>
                         <td>
@@ -97,31 +96,68 @@
 
 </panel>
 
-
+<!-- begin modal am -->
 <ng-template #am let-c="close" let-d="dismiss" >
   <div class="modal-header">
-    <h4 class="modal-title">{{ titulomodal }}</h4>
+    <h4 class="modal-title">{{ titulomodal }} [Departamento - {{ paqueteDepartamento.departamento.descripcion}}]</h4>
   </div>
   <div class="modal-body">
-    <div class="row">
-      <p class="text text-danger">(*) Campos Obligatorios</p>
-    </div>
     <form #myForm="ngForm">
-      <div class="form-row">
-        <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label for="nombre">Nombre</label>
+      <div class="form-group row">
+
+        <div class="form-group col-md-1"><label>Paquete</label></div>
+        <div class="form-group col-md-3">
+          <select class="form-control small p-l-5 p-r-5" name="descripcionPaquete" [(ngModel)]="paqueteDepartamento.paquete"
+          (ngModelChange)="(getAlldetallePaquetes(paqueteDepartamento.paquete))" [compareWith]="compararpaquete">
+              <option *ngFor="let _item of paquetes" [ngValue]="_item">
+                {{_item.descripcionPaquete}}</option>
+          </select>
+        </div>
+        <div class="form-group col-md-1"><label>Convenio SEDEM</label></div>
+        <div class="form-group col-md-4">
           <input
-          type="text"
-          [(ngModel)]="paqueteDepartamento.estado"
-          name="nombre" class="form-control"
-          placeholder="Estado"
-          #nombre="ngModel"
-          [ngClass]="{'is-invalid': nombre?.errors && (nombre?.touched || nombre?.dirty),
-          'is-valid':nombre?.valid}"
-          (ngModelChange)="paqueteDepartamento.estado = $event.toUpperCase()"  required>
-          <div class="invalid-feedback">
-            <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
-          </div>
+          type="text" [(ngModel)]="paqueteDepartamento.paquete.convenioSedem.descripcionConvenio" readonly
+          name="descripcionConvenio" class="form-control" #nombre="ngModel" required>
+        </div>
+
+        <div class="form-group col-md-1"><label>Tipo Paquete</label></div>
+        <div class="form-group col-md-2">
+          <input
+          type="text" [(ngModel)]="paqueteDepartamento.paquete.tipoPaquete.descripcionTipoPaquete" readonly
+          name="descripcionTipoPaquete" class="form-control" #nombre="ngModel">
+        </div>
+
+        <!-- detalle -->
+        <div class="col-md-12 table-responsive p-5">
+            <table  class="table  table-bordered table-hover table-condensed">
+                <thead>
+                    <tr class="info">
+                        <th class="text-center" colspan="4">
+                          <h4 class="m-0"><b class="p-0">{{totalProductosAsignados}} Productos Asignados</b></h4>
+                        </th>
+                    </tr>
+                    <tr class="info">
+                      <th class="text-center p-5 form-group-lg"><b class="p-0">Nro.</b></th>
+                      <th class="text-center p-5 form-group-lg"><b class="p-0">Producto</b></th>
+                      <th class="text-center p-5 form-group-lg"><b class="p-0">Unidad</b></th>
+                      <th class="text-center p-5 form-group-lg"><b class="p-0">Cantidad</b></th>
+                  </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let detallePaquete of detallePaquetes; let i = index">
+                        <td class="text-center p-5 form-group-lg"><b>{{i + 1}}</b></td>
+                        <td class="text-center p-5 form-group-lg">
+                          <p class="m-0"><b>{{detallePaquete.producto.descripcionProducto}}</b></p>
+                        </td>
+                        <td class="text-center p-5 form-group-lg">
+                          <p class="m-0"><b>{{detallePaquete.producto.unidad}}</b></p>
+                        </td>
+                        <td class="text-center p-5 form-group-lg">
+                          <p class="m-0"><b>{{detallePaquete.cantidad}}</b></p>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
         </div>
       </div>
     </form>
