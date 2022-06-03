@@ -8,7 +8,6 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import bo.gob.bja.pbja.entities.Paquete;
-import bo.gob.bja.pbja.entities.Departamento;
 import bo.gob.bja.pbja.dao.IPaqueteDepartamentoDao;
 import bo.gob.bja.pbja.entities.PaqueteDepartamento;
 import bo.gob.bja.pbja.services.IPaqueteDepartamentoService;

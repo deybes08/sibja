@@ -9,7 +9,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import bo.gob.bja.pbja.entities.PaqueteDepartamento;
 import org.springframework.data.jpa.repository.Query;
 import bo.gob.bja.pbja.entities.Paquete;
-import bo.gob.bja.pbja.entities.Departamento;
+
 
 public interface IPaqueteDepartamentoDao extends JpaRepository<PaqueteDepartamento, Long>{
     

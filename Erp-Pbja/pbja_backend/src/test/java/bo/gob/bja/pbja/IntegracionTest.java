@@ -1,7 +1,5 @@
 package bo.gob.bja.pbja;
 
-import org.hamcrest.core.IsNot;
-import org.mockito.internal.matchers.NotNull;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
@@ -16,16 +14,14 @@ import org.testng.annotations.Test;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import static org.hamcrest.Matchers.*;
-import static org.junit.Assert.assertTrue;
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
-import static org.mockito.ArgumentMatchers.isNotNull;
 
 import bo.gob.bja.pbja.entities.Causa;
+import bo.gob.bja.pbja.entities.ControlSubsidio;
 import bo.gob.bja.pbja.entities.DetalleCausa;
 import bo.gob.bja.pbja.entities.Subsidio;
 import bo.gob.bja.pbja.entities.SuspencionSubsidio;
 import bo.gob.bja.pbja.services.ICausaService;
+import bo.gob.bja.pbja.services.IControlSubsidioService;
 import bo.gob.bja.pbja.services.IDetalleCausaService;
 import bo.gob.bja.pbja.services.ISubsidioService;
 import bo.gob.bja.pbja.services.ISuspencionSubsidioService;
@@ -56,6 +52,9 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	@Autowired
     private ISubsidioService subsidioService;
 
+	@Autowired
+    private IControlSubsidioService controlSubsidioService;
+
 	@BeforeClass
 	public void setup()
 	{
@@ -66,6 +65,24 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	
 	@Test
 	public void indexDetalleCausa() throws Exception {
+		Causa c=new Causa();
+		c.setDescripcionCausa("OTROS");
+		c.setEstado(true);
+		causaService.save(c);
+
+		Subsidio s=new Subsidio();s=null;
+		SuspencionSubsidio ss=new SuspencionSubsidio();
+		ss.setComprobanteCausal("comprobante");
+		LocalDate fecha = LocalDate.now();
+		ss.setFechaSuspencion(fecha);
+		ss.setSubsidio(s);
+		suspencionSubsidioService.save(ss);
+		
+		DetalleCausa dc=new DetalleCausa();
+		dc.setCausa(c);
+		dc.setSuspencionSubsidio(ss);
+		detalleCausaService.save(dc);
+
 		mockMvc.perform(get("/api/detalleCausa")).andExpect(status().isOk())
 		.andExpect(jsonPath("$.size()", greaterThan(0)));
 
@@ -75,12 +92,13 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	public void showDetalleCausa() throws Exception {
 			
 	Causa c=new Causa();
-	c=causaService.findById(7L);
-	Subsidio s=new Subsidio();
-	s=null;
+	c.setDescripcionCausa("OTROS");
+	c.setEstado(true);
+	causaService.save(c);
 	
+	Subsidio s=new Subsidio();s=null;
 	SuspencionSubsidio ss=new SuspencionSubsidio();
-	ss.setComprobanteCausal("comprobante3");
+	ss.setComprobanteCausal("comprobante");
 	LocalDate fecha = LocalDate.now();
 	ss.setFechaSuspencion(fecha);
 	ss.setSubsidio(s);
@@ -102,11 +120,17 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	@Test
 	public void createDetalleCausa() throws Exception {
 	Causa c=new Causa();
-	c=causaService.findById(7L);
+	c.setDescripcionCausa("OTROS");
+	c.setEstado(true);
+	causaService.save(c);
 		
 	Subsidio s=new Subsidio();s=null;
 	SuspencionSubsidio ss=new SuspencionSubsidio();
-	ss=suspencionSubsidioService.findById(7L);
+	ss.setComprobanteCausal("comprobante");
+	LocalDate fecha = LocalDate.now();
+	ss.setFechaSuspencion(fecha);
+	ss.setSubsidio(s);
+	suspencionSubsidioService.save(ss);
 		
 	DetalleCausa dc=new DetalleCausa();
 	dc.setCausa(c);
@@ -123,20 +147,20 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 					)
 					//.andExpect(status().isOk())
 					//.andExpect(jsonPath("$.causa*", isEmptyOrNullString()))
-					.andExpect(MockMvcResultMatchers.status().isCreated()) //201 400
+					.andExpect(MockMvcResultMatchers.status().isCreated())
 					.andDo(MockMvcResultHandlers.print());
 	}
 
 	@Test
 	public void updateDetalleCausa() throws Exception {
 	Causa c=new Causa();
-	c.setDescripcionCausa("OTROS4");
+	c.setDescripcionCausa("OTROS");
 	c.setEstado(true);
 	causaService.save(c);
-	Subsidio s=new Subsidio();s=null;
 
+	Subsidio s=new Subsidio();s=null;
 	SuspencionSubsidio ss=new SuspencionSubsidio();
-	ss.setComprobanteCausal("comprobante4");
+	ss.setComprobanteCausal("comprobante");
 	LocalDate fecha = LocalDate.now();
 	ss.setFechaSuspencion(fecha);
 	ss.setSubsidio(s);
@@ -152,7 +176,9 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	om.registerModule(new JavaTimeModule());	
 	
 	Causa c1=new Causa();
-	c1=causaService.findById(7L);
+	c1.setDescripcionCausa("OTROS");
+	c1.setEstado(true);
+	causaService.save(c1);
 
 	dc.setCausa(c1);	
 	
@@ -173,7 +199,25 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	ObjectMapper om=new ObjectMapper();
 	om.registerModule(new JavaTimeModule());	
 	
-	Long id=7L;	
+	Causa c=new Causa();
+	c.setDescripcionCausa("OTROS");
+	c.setEstado(true);
+	causaService.save(c);
+
+	Subsidio s=new Subsidio();s=null;
+	SuspencionSubsidio ss=new SuspencionSubsidio();
+	ss.setComprobanteCausal("comprobante");
+	LocalDate fecha = LocalDate.now();
+	ss.setFechaSuspencion(fecha);
+	ss.setSubsidio(s);
+	suspencionSubsidioService.save(ss);
+		
+	DetalleCausa dc=new DetalleCausa();
+	dc.setCausa(c);
+	dc.setSuspencionSubsidio(ss);
+	detalleCausaService.save(dc);
+
+	Long id=dc.getIdDetalleCausa();
 	
 	mockMvc.perform(
 					delete("/api/detalleCausa/"+id)
@@ -188,7 +232,14 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 
 	@Test
 	public void indexSuspencionSubsidio() throws Exception {
-	
+	Subsidio s=new Subsidio();s=null;
+	SuspencionSubsidio ss=new SuspencionSubsidio();
+	ss.setComprobanteCausal("comprobante5");
+	LocalDate fecha = LocalDate.now();
+	ss.setFechaSuspencion(fecha);
+	ss.setSubsidio(s);
+	suspencionSubsidioService.save(ss);
+
 	mockMvc.perform(get("/api/suspencionSubsidio")).andExpect(status().isOk())
 	.andExpect(jsonPath("$.size()", greaterThan(0)))//;
 	.andDo(MockMvcResultHandlers.print());
@@ -269,7 +320,14 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	ObjectMapper om=new ObjectMapper();
 	om.registerModule(new JavaTimeModule());	
 	
-	Long id=6L;	
+	Subsidio s=new Subsidio();s=null;
+	SuspencionSubsidio ss=new SuspencionSubsidio();
+	ss.setComprobanteCausal("comprobante4");
+	LocalDate fecha = LocalDate.now();
+	ss.setFechaSuspencion(fecha);
+	ss.setSubsidio(s);
+	suspencionSubsidioService.save(ss);
+	Long id=ss.getIdSuspencionSubsidio();
 	
 	mockMvc.perform(
 					delete("/api/suspencionSubsidio/"+id)
@@ -387,7 +445,17 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	
 	ObjectMapper om=new ObjectMapper();
 	om.registerModule(new JavaTimeModule());	
-	Long id=1L;	
+	
+	Subsidio s=new Subsidio();
+	s.setCorresponsabilidadMadre(null);
+	s.setEstado(true);
+	LocalDate fechac = LocalDate.now();
+	LocalDate fechah = LocalDate.now();
+	s.setFechaConclusion(fechac);
+	s.setFechaHabilitacion(fechah);
+	subsidioService.save(s);
+	
+	Long id=s.getIdSubsidio();
 	
 	mockMvc.perform(
 					delete("/api/subsidio/"+id)
@@ -398,5 +466,155 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 					.andDo(MockMvcResultHandlers.print());
 	}
 
+	/*********************ControlSubsidio*************************/
+
+	@Test
+	public void indexControlSubsidio() throws Exception {
+	
+		Subsidio s=new Subsidio();
+		s.setCorresponsabilidadMadre(null);
+		s.setEstado(true);
+		LocalDate fechac = LocalDate.now();
+		LocalDate fechah = LocalDate.now();
+		s.setFechaConclusion(fechac);
+		s.setFechaHabilitacion(fechah);
+		subsidioService.save(s);
+
+		ControlSubsidio cs=new ControlSubsidio();
+		cs.setSubsidio(s);
+		cs.setControlMadre(null);
+		controlSubsidioService.save(cs);
+		
+		mockMvc.perform(get("/api/controlSubsidio")).andExpect(status().isOk())
+		.andExpect(jsonPath("$.size()", greaterThan(0)))//;
+		.andDo(MockMvcResultHandlers.print());
+
+	}
+
+	@Test
+	public void showControlSubsidio() throws Exception {
+			
+	Subsidio s=new Subsidio();
+	s.setCorresponsabilidadMadre(null);
+	s.setEstado(true);
+	LocalDate fechac = LocalDate.now();
+	LocalDate fechah = LocalDate.now();
+	s.setFechaConclusion(fechac);
+	s.setFechaHabilitacion(fechah);
+	subsidioService.save(s);
+
+	ControlSubsidio cs=new ControlSubsidio();
+	cs.setSubsidio(s);
+	cs.setControlMadre(null);
+	controlSubsidioService.save(cs);
+	Long id=cs.getIdControlSubsidio();
+	
+	mockMvc.perform(get("/api/controlSubsidio/"+id)).andExpect(status().isOk())
+	.andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
+	.andExpect(jsonPath("$.fechaControl", notNullValue()))
+	.andDo(MockMvcResultHandlers.print());
+
+	}
+
+	@Test
+	public void createControlSubsidio() throws Exception {
+	Subsidio s=new Subsidio();
+	s.setCorresponsabilidadMadre(null);
+	s.setEstado(true);
+	LocalDate fechac = LocalDate.now();
+	LocalDate fechah = LocalDate.now();
+	s.setFechaConclusion(fechac);
+	s.setFechaHabilitacion(fechah);	
+	subsidioService.save(s);
+
+	ControlSubsidio cs=new ControlSubsidio();
+	cs.setSubsidio(s);
+	cs.setControlMadre(null);
+		
+	ObjectMapper om=new ObjectMapper();
+	om.registerModule(new JavaTimeModule());	
+	
+	mockMvc.perform(
+					post("/api/controlSubsidio")
+					.contentType(MediaType.APPLICATION_JSON)
+					.accept(MediaType.APPLICATION_JSON)
+					.content(om.writeValueAsString(cs))
+					)
+					.andExpect(MockMvcResultMatchers.status().isCreated())
+					.andExpect(jsonPath("$.controlSubsidio.fechaControl", notNullValue())) //201 400
+					.andDo(MockMvcResultHandlers.print());
+	
+	}
+
+	@Test
+	public void updateControlSubsidio() throws Exception {
+	
+	Subsidio s=new Subsidio();
+	s.setCorresponsabilidadMadre(null);
+	s.setEstado(true);
+	LocalDate fechac = LocalDate.now();
+	LocalDate fechah = LocalDate.now();
+	s.setFechaConclusion(fechac);
+	s.setFechaHabilitacion(fechah);
+	subsidioService.save(s);
+
+	Subsidio s1=new Subsidio();
+	s1.setCorresponsabilidadMadre(null);
+	s1.setEstado(true);
+	s.setFechaConclusion(fechac);
+	s.setFechaHabilitacion(fechah);
+	subsidioService.save(s1);
+	
+	ControlSubsidio cs=new ControlSubsidio();
+	cs.setSubsidio(s);
+	cs.setControlMadre(null);
+	controlSubsidioService.save(cs);	
+
+	Long id=cs.getIdControlSubsidio();
+	cs.setSubsidio(s1);
+
+	ObjectMapper om=new ObjectMapper();
+	om.registerModule(new JavaTimeModule());	
+				
+	mockMvc.perform(
+					put("/api/controlSubsidio/"+id)
+					.contentType(MediaType.APPLICATION_JSON)
+					.accept(MediaType.APPLICATION_JSON)
+					.content(om.writeValueAsString(cs))
+					)
+					.andExpect(MockMvcResultMatchers.status().isCreated())
+					.andDo(MockMvcResultHandlers.print());
+	}
+
+	@Test
+	public void deleteControlSubsidio() throws Exception {
+	
+	ObjectMapper om=new ObjectMapper();
+	om.registerModule(new JavaTimeModule());	
+	
+	Subsidio s=new Subsidio();
+	s.setCorresponsabilidadMadre(null);
+	s.setEstado(true);
+	LocalDate fechac = LocalDate.now();
+	LocalDate fechah = LocalDate.now();
+	s.setFechaConclusion(fechac);
+	s.setFechaHabilitacion(fechah);
+	subsidioService.save(s);
+
+	ControlSubsidio cs=new ControlSubsidio();
+	cs.setSubsidio(s);
+	cs.setControlMadre(null);
+	controlSubsidioService.save(cs);
+	Long id=cs.getIdControlSubsidio();
+	
+	
+	mockMvc.perform(
+					delete("/api/controlSubsidio/"+id)
+					.contentType(MediaType.APPLICATION_JSON)
+					.accept(MediaType.APPLICATION_JSON)
+					)
+					.andExpect(status().isOk())
+					.andDo(MockMvcResultHandlers.print());
+	}
 
 }

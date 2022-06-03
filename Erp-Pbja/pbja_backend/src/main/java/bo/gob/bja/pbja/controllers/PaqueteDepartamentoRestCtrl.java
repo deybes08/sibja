@@ -20,7 +20,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.pbja.entities.Paquete;
-import bo.gob.bja.pbja.entities.Departamento;
 import bo.gob.bja.pbja.entities.PaqueteDepartamento;
 import bo.gob.bja.pbja.services.IPaqueteDepartamentoService;
 

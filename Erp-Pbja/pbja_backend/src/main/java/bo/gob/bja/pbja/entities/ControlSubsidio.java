@@ -29,6 +29,7 @@ public class ControlSubsidio implements Serializable{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_control_subsidio")
     private Long idControlSubsidio;
+    
     @Column(name = "fecha_control")
     private LocalDate fechaControl;
 

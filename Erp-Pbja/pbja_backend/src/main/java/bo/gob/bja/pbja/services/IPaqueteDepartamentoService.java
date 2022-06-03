@@ -2,7 +2,6 @@ package bo.gob.bja.pbja.services;
 
 import java.util.List;
 import bo.gob.bja.pbja.entities.Paquete;
-import bo.gob.bja.pbja.entities.Departamento;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 

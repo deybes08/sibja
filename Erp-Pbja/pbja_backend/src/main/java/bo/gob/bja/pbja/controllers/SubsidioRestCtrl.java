@@ -17,10 +17,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.pbja.entities.DetalleCausa;
+
 import bo.gob.bja.pbja.entities.Subsidio;
-import bo.gob.bja.pbja.entities.Causa;
-import bo.gob.bja.pbja.services.IDetalleCausaService;
 import bo.gob.bja.pbja.services.ISubsidioService;
 
 @RestController
