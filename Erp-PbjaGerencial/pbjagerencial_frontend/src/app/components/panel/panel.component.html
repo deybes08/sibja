@@ -1,14 +1,14 @@
 <!-- begin panel -->
-<div class="panel m-b-0" [ngClass]="[ (this.expand) ? 'panel-expand': '', (this.reload) ? 'panel-loading': '', (this.panelClass) ? this.panelClass : '', (this.variant) ? 'panel-' + this.variant : 'panel-info' ]" *ngIf="!this.remove">
+<div class="panel" [ngClass]="[ (this.expand) ? 'panel-expand': '', (this.reload) ? 'panel-loading': '', (this.panelClass) ? this.panelClass : '', (this.variant) ? 'panel-' + this.variant : 'panel-inverse' ]" *ngIf="!this.remove">
   <!-- begin panel-heading -->
-  <div class="panel-heading" id="barra_cabecera">
-    <h4 class="panel-title" *ngIf="this.title">{{ title }}</h4>
+  <div class="panel-heading">
+    <h4 class="panel-title" *ngIf="this.title"> <b>{{ title }}</b></h4>
     <ng-content select="[header]"></ng-content>
     <div class="panel-heading-btn" *ngIf="!this.noButton">
       <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-default" (click)="panelExpand()"><i class="fa fa-expand"></i></a>
       <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-success" (click)="panelReload()"><i class="fa fa-redo"></i></a>
       <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-warning" (click)="panelCollapse()"><i class="fa fa-minus"></i></a>
-      <!-- <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-danger" (click)="panelRemove()"><i class="fa fa-times"></i></a> -->
+      <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-danger" (click)="panelRemove()"><i class="fa fa-times"></i></a>
     </div>
   </div>
   <!-- end panel-heading -->
@@ -18,7 +18,7 @@
   <!-- end before-body -->
 
   <!-- begin panel-body -->
-  <div class="panel-body p-5" [ngClass]="[ (this.collapse) ? 'd-none': '', (this.bodyClass) ? this.bodyClass : '' ]" *ngIf="!this.noBody">
+  <div class="panel-body" [ngClass]="[ (this.collapse) ? 'd-none': '', (this.bodyClass) ? this.bodyClass : '' ]" *ngIf="!this.noBody">
     <ng-content></ng-content>
     <div class="panel-loader" *ngIf="this.reload"><span class="spinner-small"></span></div>
   </div>
