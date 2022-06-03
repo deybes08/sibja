@@ -85,6 +85,8 @@ public class RequisitoRestCtrl {
         try {
             requisitoActual.setAbreviatura(requisito.getAbreviatura());
             requisitoActual.setDescripcion(requisito.getDescripcion());
+            requisitoActual.setFechaInicio(requisito.getFechaInicio());
+            requisitoActual.setFechaFin(requisito.getFechaFin());
             requisitoActual.setEstado(requisito.getEstado());
             
             requisitoUpdate = requisitoService.save(requisitoActual);

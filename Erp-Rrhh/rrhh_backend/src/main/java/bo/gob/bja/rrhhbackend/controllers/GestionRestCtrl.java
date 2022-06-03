@@ -83,7 +83,7 @@ public class GestionRestCtrl {
         } 
 
         try {
-            gestionActual.setDescripcionGestion(gestion.getDescripcionGestion());
+            gestionActual.setGestion(gestion.getGestion());
             gestionUpdate = gestionService.save(gestionActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
