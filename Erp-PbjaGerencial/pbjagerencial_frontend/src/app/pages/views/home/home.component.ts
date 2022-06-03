@@ -27,7 +27,6 @@ export class HomeComponent implements OnInit {
   dPagos :ActivacionPagosDTO[];
   dPago :ActivacionPagosDTO;
 
-  tituloPanel :String = "BIENVENIDO - PBJA GERENCIAL";
   url: String = "localhost:4400";
 
   fechaInicio = dfechainicio; 
@@ -49,8 +48,9 @@ export class HomeComponent implements OnInit {
   
 
   donutChartOptions;
-  donutChartData;
-
+  donutChartDataInscritos;
+  donutChartDataActivacionPago;
+  donutChartDataPresupuesto;
 
   constructor(private loginService: LoginService,private router: Router,private homeService: HomeService, private sanitizer:DomSanitizer) { 
   }
@@ -75,9 +75,27 @@ export class HomeComponent implements OnInit {
 
     this.stackedCharOptionsActivacionCantidad = stackedCharOptionsMultiBarChartCantidad;
 
+    this.donutChartOptions = {
+      chart: {
+        type: 'pieChart',
+        height: 270,
+        x: function(d){return d.key;},
+        y: function(d){return d.y;},
+        margin : { top: 10, right: 10, bottom: 10, left: 10 },
+        showLegend: true,
+        showControls:true,
+        donut: true,
+        growOnHover: true,
+        duration: 3000,
+        donutRatio: 0.3
+      }
+    }
+
+
   }
 
   getpagosSintesis(){
+
     this.homeService.getpagosSintesis(this.fechaInicio,this.fechaFin).subscribe((response) => {
       this.dPagos = response;
 
@@ -107,6 +125,22 @@ export class HomeComponent implements OnInit {
 
   getacivacionSintesisxMes(){
     this.homeService.getacivacionSintesisxMes(this.fechaInicio,this.fechaFin).subscribe((response) => {
+
+      this.donutChartDataInscritos = [
+        { key: 'Madres ', y : 784466, 'color': '#49b6d6'},
+        { key: 'Menores ', y : 416747, 'color': '#348fe2'}
+      ];
+
+      this.donutChartDataActivacionPago = [
+        { key: 'Total Activado', y : 784466, 'color': '#00acac'},
+        { key: 'Total Pagado', y : 416747, 'color': '#32a932'}
+      ];
+
+      this.donutChartDataPresupuesto = [
+        { key: 'Activado Bs', y : 784466, 'color': '#f59c1a'},
+        { key: 'Pagado Bs', y : 416747, 'color': '#ff5b57'}
+      ];
+      
       this.dActivacions = response;
 
       this.stackedChartDataActivacionMonto = [];

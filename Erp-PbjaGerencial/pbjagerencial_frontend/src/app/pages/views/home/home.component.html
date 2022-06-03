@@ -1,173 +1,212 @@
 <!-- begin panel -->
-<panel title="{{tituloPanel}}" panelClass="m-0" bodyClass="p-5">
+<panel title="PROGRAMA BONO JUANA AZURDUY" panelClass="m-0" bodyClass="p-5 bg-gradient-dark">
   <div class="row">
-    <div class="col-md-4">
-      <panel title="Beneficiarios Inscritos" noButton="true" variant="primary" panelClass="m-0" bodyClass="p-5">
+    <div class="col-md-4 p-r-5">
+      <panel title="BENEFICIARIOS INSCRITOS" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
-        <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
+        <div class="widget widget-stats bg-gradient-cyan-blue-to-top m-b-5">
           <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
           <div class="stats-content">
-            <div class="stats-title text-white-lighter"><b>MADRES INSCRITAS</b></div>
+            <div class="stats-title text-white-lighter"><b>TOTAL INSCRITOS</b></div>
             <div class="stats-number m-b-5">15,000</div>
             <div class="stats-progress progress m-b-10">
               <div class="progress-bar" style="width: 70.1%;"></div>
             </div>
-            <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
-          </div>
-          <div class="stats-link" style="position: relative !important;">
-            <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+            <div class="stats-desc text-white-lighter"><b>Cantidad Global de Inscritos (70.1%)</b></div>
           </div>
         </div>
 
-        <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
-          <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
-          <div class="stats-content">
-            <div class="stats-title text-white-lighter"><b>MENORES INSCRITOS</b></div>
-            <div class="stats-number m-b-5">15,000</div>
-            <div class="stats-progress progress m-b-10">
-              <div class="progress-bar" style="width: 70.1%;"></div>
-            </div>
-            <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
-          </div>
-          <div class="stats-link" style="position: relative !important;">
-            <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-          </div>
-        </div>
+        <div class="row">
+          <div class="col-md-7 p-r-5">
 
-        <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
-          <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
-          <div class="stats-content">
-            <div class="stats-title text-white-lighter"><b>TOTAL</b></div>
-            <div class="stats-number m-b-5">15,000</div>
-            <div class="stats-progress progress m-b-10">
-              <div class="progress-bar" style="width: 70.1%;"></div>
+            <div class="widget widget-stats bg-gradient-cyan-blue-to-left m-b-5">
+              <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
+              <div class="stats-content">
+                <div class="stats-title text-white-lighter"><b>MADRES INSCRITAS</b></div>
+                <div class="stats-number m-b-5">15,000,000</div>
+                <div class="stats-progress progress m-b-10">
+                  <div class="progress-bar" style="width: 70.1%;"></div>
+                </div>
+                <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
+              </div>
+              <div class="stats-link" style="position: relative !important;">
+                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+              </div>
             </div>
-            <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
+    
+            <div class="widget widget-stats bg-gradient-cyan-blue-to-right m-b-5">
+              <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
+              <div class="stats-content">
+                <div class="stats-title text-white-lighter"><b>MENORES INSCRITOS</b></div>
+                <div class="stats-number m-b-5">15,000</div>
+                <div class="stats-progress progress m-b-10">
+                  <div class="progress-bar" style="width: 70.1%;"></div>
+                </div>
+                <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
+              </div>
+              <div class="stats-link" style="position: relative !important;">
+                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+              </div>
+            </div>
+
           </div>
-          <div class="stats-link" style="position: relative !important;">
-            <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-          </div>
+          <div class="col-md-5 p-l-5">
+
+            <div class="bg-gradient-dark" style="border-radius: 4px !important;">
+              <div class="nvd3-inverse-mode">
+                <nvd3 [options]="donutChartOptions" [data]="donutChartDataInscritos"></nvd3>
+              </div>
+            </div>
+
+          </div>  
         </div>
 
       </panel>  
     </div>
   
-    <div class="col-md-4">  
-      <panel title="Activacion y Pagos" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5">
-          <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
+    <div class="col-md-4 p-l-5 p-r-5">  
+      <panel title="ACTIVACION Y PAGOS" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+
+          <div class="widget widget-stats bg-gradient-teal-green-to-top m-b-5">
             <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
             <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>MADRES INSCRITAS</b></div>
+              <div class="stats-title text-white-lighter"><b>AVANCE </b></div>
               <div class="stats-number m-b-5">15,000</div>
               <div class="stats-progress progress m-b-10">
                 <div class="progress-bar" style="width: 70.1%;"></div>
               </div>
-              <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
-            </div>
-            <div class="stats-link" style="position: relative !important;">
-              <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+              <div class="stats-desc text-white-lighter"><b>Avance de Pagos en Relacion a Activaciones   (70.1%)</b></div>
             </div>
           </div>
+
+        <div class="row">
+          <div class="col-md-7 p-r-5">
+
+            <div class="widget widget-stats bg-gradient-teal-green-to-left m-b-5">
+              <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+              <div class="stats-content">
+                <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
+                <div class="stats-number m-b-5">15,000</div>
+                <div class="stats-progress progress m-b-10">
+                  <div class="progress-bar" style="width: 70.1%;"></div>
+                </div>
+                <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
+              </div>
+              <div class="stats-link" style="position: relative !important;">
+                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+              </div>
+            </div>
+    
+            <div class="widget widget-stats bg-gradient-teal-green-to-right m-b-5">
+              <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+              <div class="stats-content">
+                <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
+                <div class="stats-number m-b-5">15,000</div>
+                <div class="stats-progress progress m-b-10">
+                  <div class="progress-bar" style="width: 70.1%;"></div>
+                </div>
+                <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
+              </div>
+              <div class="stats-link" style="position: relative !important;">
+                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+              </div>
+            </div>
+
+          </div>
+          <div class="col-md-5 p-l-5">
+
+            <div class="bg-gradient-dark" style="border-radius: 4px !important;">
+              <div class="nvd3-inverse-mode">
+                <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago"></nvd3>
+              </div>
+            </div>
+
+          </div>  
+        </div>
   
-          <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>MENORES INSCRITOS</b></div>
-              <div class="stats-number m-b-5">15,000</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" style="width: 70.1%;"></div>
-              </div>
-              <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
-            </div>
-            <div class="stats-link" style="position: relative !important;">
-              <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-            </div>
-          </div>
-  
-          <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>TOTAL</b></div>
-              <div class="stats-number m-b-5">15,000</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" style="width: 70.1%;"></div>
-              </div>
-              <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
-            </div>
-            <div class="stats-link" style="position: relative !important;">
-              <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-            </div>
-          </div>
       </panel>
   
     </div>
   
-    <div class="col-md-4">  
-      <panel title="Presupuesto Ejecutado" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5">
-          <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
+    <div class="col-md-4 p-l-5">  
+      <panel title="PRESUPUESTO EJECUTADO" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+
+          <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
+            <div class="stats-icon stats-icon-lg"><i class="fa fa-file fa-fw"></i></div>
             <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>MADRES INSCRITAS</b></div>
+              <div class="stats-title text-white-lighter"><b>PRESUPUESTO INSCRITO</b></div>
               <div class="stats-number m-b-5">15,000</div>
               <div class="stats-progress progress m-b-10">
                 <div class="progress-bar" style="width: 70.1%;"></div>
               </div>
-              <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
-            </div>
-            <div class="stats-link" style="position: relative !important;">
-              <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-            </div>
-          </div>
-  
-          <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>MENORES INSCRITOS</b></div>
-              <div class="stats-number m-b-5">15,000</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" style="width: 70.1%;"></div>
-              </div>
-              <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
-            </div>
-            <div class="stats-link" style="position: relative !important;">
-              <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+              <div class="stats-desc text-white-lighter"><b>Pesupuesto Inscrito por MINSALUD</b></div>
             </div>
           </div>
 
-          <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>TOTAL</b></div>
-              <div class="stats-number m-b-5">15,000</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" style="width: 70.1%;"></div>
+          <div class="row">
+            <div class="col-md-7 p-r-5">
+
+              <div class="widget widget-stats bg-gradient-orange-red-to-left m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>ACTIVADO</b></div>
+                  <div class="stats-number m-b-5">15,000</div>
+                  <div class="stats-progress progress m-b-10">
+                    <div class="progress-bar" style="width: 70.1%;"></div>
+                  </div>
+                  <div class="stats-desc text-white-lighter"><b>Total Activado (70.1%)</b></div>
+                </div>
+                <div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle</b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div>
               </div>
-              <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
+      
+              <div class="widget widget-stats bg-gradient-orange-red-to-right m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>PAGADO</b></div>
+                  <div class="stats-number m-b-5">15,000</div>
+                  <div class="stats-progress progress m-b-10">
+                    <div class="progress-bar" style="width: 70.1%;"></div>
+                  </div>
+                  <div class="stats-desc text-white-lighter"><b>Total Pagado (70.1%)</b></div>
+                </div>
+                <div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle</b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div>
+              </div>
+
             </div>
-            <div class="stats-link" style="position: relative !important;">
-              <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-            </div>
-          </div>
+            <div class="col-md-5 p-l-5">
+  
+              <div class="bg-gradient-dark" style="border-radius: 4px !important;">
+                <div class="nvd3-inverse-mode">
+                  <nvd3 [options]="donutChartOptions" [data]="donutChartDataPresupuesto"></nvd3>
+                </div>
+              </div>
+  
+            </div>  
+          </div>              
 
       </panel>  
     </div>
   </div>
 </panel>
 
-<hr>
+<br>
 
-<panel title="{{tituloPanel}}" panelClass="m-0" bodyClass="p-5">
+<panel title="SUBSIDIO UNIVERSAL POR LA VIDA" panelClass="m-0" bodyClass="p-5 bg-gradient-dark">
   <div class="row">
-    <div class="col-md-4">
-      <div class="widget widget-stats bg-gradient-yellow-orange m-b-5">
-        <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+    <div class="col-md-4 p-r-5">
+      <div class="widget widget-stats bg-gradient-yellow-orange-to-left m-b-5">
+        <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
         <div class="stats-content">
-          <div class="stats-title text-white-lighter"><b>CONTROLES PAGADOS</b></div>
+          <div class="stats-title text-white-lighter"><b>MUJERES GESTANTES</b></div>
           <div class="stats-number m-b-5">15,000</div>
           <div class="stats-progress progress m-b-10">
             <div class="progress-bar" style="width: 70.1%;"></div>
           </div>
-          <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
+          <div class="stats-desc text-white-lighter"><b>Mujeres Gestantes Inscritas (70.1%)</b></div>
         </div>
         <div class="stats-link" style="position: relative !important;">
           <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle</b> <i class="fa fa-arrow-alt-circle-right"></i></a>
@@ -175,16 +214,16 @@
       </div>
     </div>
   
-    <div class="col-md-4">  
-      <div class="widget widget-stats bg-gradient-yellow-orange m-b-5">
+    <div class="col-md-4 p-l-5 p-r-5">  
+      <div class="widget widget-stats bg-gradient-yellow-orange-to-left m-b-5">
         <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
         <div class="stats-content">
-          <div class="stats-title text-white-lighter"><b>CONTROLES PAGADOS</b></div>
+          <div class="stats-title text-white-lighter"><b>PAQUETES ENTREGADOS</b></div>
           <div class="stats-number m-b-5">15,000</div>
           <div class="stats-progress progress m-b-10">
             <div class="progress-bar" style="width: 70.1%;"></div>
           </div>
-          <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
+          <div class="stats-desc text-white-lighter"><b>Paquetes Entregados a Beneficiarias (70.1%)</b></div>
         </div>
         <div class="stats-link" style="position: relative !important;">
           <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle</b> <i class="fa fa-arrow-alt-circle-right"></i></a>
@@ -192,16 +231,16 @@
       </div>  
     </div>
   
-    <div class="col-md-4">  
-      <div class="widget widget-stats bg-gradient-yellow-orange m-b-5">
+    <div class="col-md-4 p-l-5">  
+      <div class="widget widget-stats bg-gradient-yellow-orange-diagonal-down m-b-5">
         <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
         <div class="stats-content">
-          <div class="stats-title text-white-lighter"><b>CONTROLES PAGADOS</b></div>
+          <div class="stats-title text-white-lighter"><b>MONTO TOTAL PAQUETES</b></div>
           <div class="stats-number m-b-5">15,000</div>
           <div class="stats-progress progress m-b-10">
             <div class="progress-bar" style="width: 70.1%;"></div>
           </div>
-          <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
+          <div class="stats-desc text-white-lighter"><b> Monto Total de Paquetes (70.1%)</b></div>
         </div>
         <div class="stats-link" style="position: relative !important;">
           <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle</b> <i class="fa fa-arrow-alt-circle-right"></i></a>
@@ -212,16 +251,16 @@
   </div>
 </panel>
 
-<hr>
+<br>
 
-<panel title="{{tituloPanel}}" panelClass="m-0" bodyClass="p-5">
+<panel title="DETALLE ACTIVACION - PAGOS" panelClass="m-0" bodyClass="p-5 bg-gradient-dark">
   <div class="row">
     
-    <div class="col-xl-6 col-md-12">
+    <div class="col-md-6 p-r-5">
       <!-- begin nav-tabs -->
       <ngb-tabset type="pills">
         <ngb-tab>
-          <ng-template ngbTabTitle><b>Activaciones Monto</b></ng-template>
+          <ng-template ngbTabTitle> <i class="fa fa-camera fa-lg m-r-5"></i> <span class="d-none d-md-inline">Activaciones Monto</span></ng-template>
           <ng-template ngbTabContent>
               <div class="widget-chart with-sidebar inverse-mode">
                 <div class="widget-chart-content bg-dark">
@@ -237,7 +276,7 @@
           </ng-template>
           </ngb-tab>
           <ngb-tab>
-            <ng-template ngbTabTitle><b>Activaciones Cantidad</b></ng-template>
+            <ng-template ngbTabTitle> <i class="fa fa-camera fa-lg m-r-5"></i> <span class="d-none d-md-inline">Activaciones Cantidad</span> </ng-template>
             <ng-template ngbTabContent>
               <div class="widget-chart with-sidebar inverse-mode">
                 <div class="widget-chart-content bg-dark">
@@ -256,11 +295,11 @@
         <!-- end nav-tabs -->
       </div>
 
-      <div class="col-xl-6 col-md-12">
+      <div class="col-md-6 p-l-5">
       <!-- begin nav-tabs -->
       <ngb-tabset type="pills">
         <ngb-tab>
-          <ng-template ngbTabTitle><b>Pagos Monto</b></ng-template>
+          <ng-template ngbTabTitle><i class="fa fa-camera fa-lg m-r-5"></i> <span class="d-none d-md-inline">Pagos Monto</span> </ng-template>
           <ng-template ngbTabContent>
               <div class="widget-chart with-sidebar inverse-mode">
                 <div class="widget-chart-content bg-dark">
@@ -276,7 +315,7 @@
           </ng-template>
           </ngb-tab>
           <ngb-tab>
-            <ng-template ngbTabTitle><b>Pagos Cantidad </b></ng-template>
+            <ng-template ngbTabTitle> <i class="fa fa-camera fa-lg m-r-5"></i> <span class="d-none d-md-inline">Pagos Cantidad</span> </ng-template>
             <ng-template ngbTabContent>
               <div class="widget-chart with-sidebar inverse-mode">
                 <div class="widget-chart-content bg-dark">
@@ -297,235 +336,5 @@
 
 
   </div>
-</panel>
-
-
-
-
-
-
-<panel title="{{tituloPanel}}" class="m-b-0">
-  <div class="panel-body p-5">
-      <div class="row">
-        <div class="col-xl-3 col-md-6">
-          <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>MADRES INSCRITAS</b></div>
-              <div class="stats-number m-b-5">15,000</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" style="width: 70.1%;"></div>
-              </div>
-              <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
-            </div>
-            <div class="stats-link" style="position: relative !important;">
-              <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-          <div class="widget widget-stats bg-gradient-green m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>MENORES INSCRITOS</b></div>
-              <div class="stats-number m-b-5">15,000</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" style="width: 70.1%;"></div>
-              </div>
-              <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
-            </div>
-            <div class="stats-link" style="position: relative !important;">
-              <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle</b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-          <div class="widget widget-stats bg-gradient-orange-red m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-file fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>CONTROLES REGISTRADOS</b></div>
-              <div class="stats-number m-b-5">15,000</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" style="width: 70.1%;"></div>
-              </div>
-              <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
-            </div>
-            <div class="stats-link" style="position: relative !important;">
-              <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle</b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-          <div class="widget widget-stats bg-gradient-yellow-orange m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>CONTROLES PAGADOS</b></div>
-              <div class="stats-number m-b-5">15,000</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" style="width: 70.1%;"></div>
-              </div>
-              <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
-            </div>
-            <div class="stats-link" style="position: relative !important;">
-              <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle</b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-          <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-file fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>BENEFICIARIOS BANCARIZADOS</b></div>
-              <div class="stats-number m-b-5">15,000</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" style="width: 70.1%;"></div>
-              </div>
-              <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
-            </div>
-            <div class="stats-link" style="position: relative !important;">
-              <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle</b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-          <div class="widget widget-stats bg-gradient-green m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>ABONO A CUENTA</b></div>
-              <div class="stats-number m-b-5">15,000</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" style="width: 70.1%;"></div>
-              </div>
-              <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
-            </div>
-            <div class="stats-link" style="position: relative !important;">
-              <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle</b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-          <div class="widget widget-stats bg-gradient-orange-red m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>ABONO MENSUAL</b></div>
-              <div class="stats-number m-b-5">15,000</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" style="width: 70.1%;"></div>
-              </div>
-              <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
-            </div>
-            <div class="stats-link" style="position: relative !important;">
-              <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle</b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-        <div class="col-xl-3 col-md-6">
-          <div class="widget widget-stats bg-gradient-yellow-orange m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-user-friends fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>BRIGADAS</b></div>
-              <div class="stats-number m-b-5">15,000</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" style="width: 70.1%;"></div>
-              </div>
-              <div class="stats-desc text-white-lighter"><b>Inscritos desde la ultimo control (70.1%)</b></div>
-            </div>
-            <div class="stats-link" style="position: relative !important;">
-              <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle</b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="row">
-        <div class="col-xl-6 col-md-12">
-        <!-- begin nav-tabs -->
-        <ngb-tabset type="pills">
-          <ngb-tab>
-            <ng-template ngbTabTitle><b>Activaciones Monto</b></ng-template>
-            <ng-template ngbTabContent>
-                <div class="widget-chart with-sidebar inverse-mode">
-                  <div class="widget-chart-content bg-dark">
-                    <h4 class="chart-title">
-                      Activaciones Efectuadas por Montos (Bs)
-                      <!--small>Where do our visitors come from</!--small-->
-                    </h4>
-                    <div class="widget-chart-full-width nvd3-inverse-mode">
-                      <nvd3 [options]="stackedChartOptionsActivacionMonto" [data]="stackedChartDataActivacionMonto"></nvd3>
-                    </div>
-                  </div>
-                </div>
-            </ng-template>
-            </ngb-tab>
-            <ngb-tab>
-              <ng-template ngbTabTitle><b>Activaciones Cantidad</b></ng-template>
-              <ng-template ngbTabContent>
-                <div class="widget-chart with-sidebar inverse-mode">
-                  <div class="widget-chart-content bg-dark">
-                    <h4 class="chart-title">
-                      Activaciones Efectuadas por Cantidad
-                      <!--small>Where do our visitors come from</!--small-->
-                    </h4>
-                    <div class="widget-chart-full-width nvd3-inverse-mode">
-                      <nvd3 [options]="stackedCharOptionsActivacionCantidad" [data]="stackedChartDataActivacionCantidad"></nvd3>
-                    </div>
-                  </div>
-                </div>
-              </ng-template>
-            </ngb-tab>
-          </ngb-tabset>
-          <!-- end nav-tabs -->
-        </div>
-
-        <div class="col-xl-6 col-md-12">
-        <!-- begin nav-tabs -->
-        <ngb-tabset type="pills">
-          <ngb-tab>
-            <ng-template ngbTabTitle><b>Pagos Monto</b></ng-template>
-            <ng-template ngbTabContent>
-                <div class="widget-chart with-sidebar inverse-mode">
-                  <div class="widget-chart-content bg-dark">
-                    <h4 class="chart-title">
-                      Pagos Efectuados por Montos (Bs)
-                      <!--small>Where do our visitors come from</!--small-->
-                    </h4>
-                    <div class="widget-chart-full-width nvd3-inverse-mode">
-                      <nvd3 [options]="stackedChartOptionsPagosMonto" [data]="stackedChartDataPagosMonto"></nvd3>
-                    </div>
-                  </div>
-                </div>
-            </ng-template>
-            </ngb-tab>
-            <ngb-tab>
-              <ng-template ngbTabTitle><b>Pagos Cantidad </b></ng-template>
-              <ng-template ngbTabContent>
-                <div class="widget-chart with-sidebar inverse-mode">
-                  <div class="widget-chart-content bg-dark">
-                    <h4 class="chart-title">
-                      Pagos Efectuados por Cantidad
-                      <!--small>Where do our visitors come from</!--small-->
-                    </h4>
-                    <div class="widget-chart-full-width nvd3-inverse-mode">
-                      <nvd3 [options]="stackedChartOptionsPagosCantidad" [data]="stackedChartDataPagosCantidad"></nvd3>
-                    </div>
-                  </div>
-                </div>
-              </ng-template>
-            </ngb-tab>
-          </ngb-tabset>
-          <!-- end nav-tabs -->
-        </div>
-
-      </div>
-
-  </div>           
 </panel>
 <!-- end panel --> 
