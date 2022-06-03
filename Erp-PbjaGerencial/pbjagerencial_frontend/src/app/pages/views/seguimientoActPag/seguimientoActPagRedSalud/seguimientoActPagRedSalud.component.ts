@@ -44,7 +44,7 @@ export class SeguimientoActPagRedSaludComponent implements OnInit {
       };
       
       this.fechainicio = { year: danio, month: 1, day: 1 };
-      this.fechafin = { year: danio, month: dmes, day: ddia-1 };
+      this.fechafin = { year: danio, month: dmes, day: ddia };
     }
 
   ngOnInit() {   

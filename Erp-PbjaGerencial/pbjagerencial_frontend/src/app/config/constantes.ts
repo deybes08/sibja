@@ -179,8 +179,8 @@ export const meses = JSON.stringify([{id:'01',desc:'Enero'},{id:'02',desc:'Febre
 
 export const nombremes = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
 
-export const danio = new Date().getFullYear();
-export const dmes = new Date().getMonth()+1;
-export const ddia = new Date().getDate();
+export const danio = new Date(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).getFullYear();
+export const dmes = new Date(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).getMonth()+1;
+export const ddia = new Date(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).getDate()+1;
 export const dfechainicio = (new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0]).toString();
 export const dfechafin = (new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).toString();
