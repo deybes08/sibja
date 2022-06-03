@@ -28,10 +28,13 @@ public class Subsidio implements Serializable{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_subsidio")
     private Long idSubsidio;
+    
     @Column(name = "fecha_habilitacion")
     private LocalDate fechaHabilitacion;
+    
     @Column(name = "fecha_conclusion")
     private LocalDate fechaConclusion;
+    
     private Boolean estado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})

@@ -110,7 +110,7 @@ public class UnitariasTest extends AbstractTestNGSpringContextTests{
 		dc.setCausa(c);
 		dc.setSuspencionSubsidio(ss);
 		detalleCausaService.save(dc);
-
+		
 		Long id=dc.getIdDetalleCausa();
 		Causa ca=dc.getCausa();	
 		System.out.println("DetalleCausa id "+id);
