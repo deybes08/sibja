@@ -21,7 +21,7 @@ public class Parentesco implements Serializable{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_parentesco")
-    private Long IdParentesco;
+    private Long idParentesco;
     @Column(name = "descripcion_parentesco")
     private String descripcionParentesco;
     private Boolean estado;

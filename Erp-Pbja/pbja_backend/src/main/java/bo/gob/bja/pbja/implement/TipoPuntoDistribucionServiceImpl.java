@@ -3,6 +3,8 @@ package bo.gob.bja.pbja.implement;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,5 +40,11 @@ public class TipoPuntoDistribucionServiceImpl implements ITipoPuntoDistribucionS
     @Transactional
     public void delete(Long id) {
         tipoPuntoDistribucionDao.deleteById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<TipoPuntoDistribucion> findTipoPuntosDistribucion(String descripcion,Pageable pageable) {
+        return tipoPuntoDistribucionDao.findTipoPuntosDistribucion(descripcion,pageable);
     }
 }

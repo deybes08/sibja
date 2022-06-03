@@ -35,9 +35,7 @@ export class PaqueteDepartamentoComponent implements OnInit {
   departamentos: Departamento[];
   departamento: Departamento;
   paquetes: Paquete[];
-  paquete: Paquete;
   detallePaquetes: DetallePaquete[];
-  detallePaquete: DetallePaquete;
   totalProductosAsignados: number = 0;
 
   /*******Para paginador*******/
@@ -98,33 +96,19 @@ export class PaqueteDepartamentoComponent implements OnInit {
   amPaqueteDepartamento (paqueteDepartamento, am) {
     this.paquetes = null;
     this.detallePaquetes = null;
-
     if (paqueteDepartamento !== undefined) {
       this.titulomodal = 'Edición De Registro';
-
       this.paqueteDepartamento = paqueteDepartamento;
-      this.paquete = this.paqueteDepartamento.paquete;
-      this.detallePaquete = new DetallePaquete();
-      this.detallePaquete.paquete = this.paqueteDepartamento.paquete;
       this.nuevo = false;
 
-      this.ngModal.open(am, this.modalOptionsGrande);
       this.getAllPaquetes(false, am);
     } else {
       this.titulomodal = 'Nuevo Registro';
-
       this.paqueteDepartamento = new PaqueteDepartamento();
       this.paqueteDepartamento.departamento = this.departamento;
       this.paqueteDepartamento.paquete = new Paquete();
       this.paqueteDepartamento.paquete.convenioSedem = new ConvenioSedem();
       this.paqueteDepartamento.paquete.tipoPaquete = new TipoPaquete();
-
-      this.paquete = this.paqueteDepartamento.paquete;
-
-      this.detallePaquete = new DetallePaquete();
-      this.detallePaquete.paquete = this.paqueteDepartamento.paquete;
-      this.detallePaquete.producto = new Producto();
-
       this.nuevo = true;
 
       this.getAllPaquetes(true, am);
@@ -239,12 +223,11 @@ export class PaqueteDepartamentoComponent implements OnInit {
             paqueteItem.idPaquete != this.paqueteDepartamentos[i].paquete.idPaquete
             );
         }
-        this.paquete = this.paquetes[0];
-        this.paqueteDepartamento.paquete = this.paquete;
+        this.paqueteDepartamento.paquete = this.paquetes[0];
       }
       else{
         for (let i=0; i < this.paqueteDepartamentos.length; i++){
-          if(this.paquete.idPaquete != this.paqueteDepartamentos[i].paquete.idPaquete){
+          if(this.paqueteDepartamento.paquete.idPaquete != this.paqueteDepartamentos[i].paquete.idPaquete){
             this.paquetes = this.paquetes.filter(paqueteItem =>
               paqueteItem.idPaquete != this.paqueteDepartamentos[i].paquete.idPaquete
               );
@@ -253,7 +236,7 @@ export class PaqueteDepartamentoComponent implements OnInit {
       }
       if(this.paquetes.length > 0){
         this.ngModal.open(am, this.modalOptionsGrande);
-        this.getAlldetallePaquetes(this.paquete, nuevoPaquete);
+        this.getAlldetallePaquete(this.paqueteDepartamento.paquete);
       }
       else{
         swal.fire('CUIDADO', `<b>Mensaje</b> : No existe un listado para la asignación`, 'warning');
@@ -261,14 +244,11 @@ export class PaqueteDepartamentoComponent implements OnInit {
     });
   }
 
-  getAlldetallePaquetes(paquete, nuevoPaquete){
+  getAlldetallePaquete(paquete){
     this.detallePaqueteService.getAllDetallePaquetes(paquete)
     .subscribe((response) => {
       this.detallePaquetes = response.filter(detallePaqueteItem => detallePaqueteItem.estado == true);
       this.totalProductosAsignados = this.detallePaquetes.length;
-      if (nuevoPaquete == 0){
-        this.detallePaquete = this.detallePaquetes[0];
-      }
     });
   }
 
