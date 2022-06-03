@@ -4,14 +4,30 @@
             <div class="col-md-4 text-left">Total {{total}}</div>
             <div class="col-md-4">
                 <div class="input-group">
-                    <input type="text" class="form-control" name="buscar"  [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
+                    <input 
+                    type="text" 
+                    class="form-control" 
+                    name="buscar"  
+                    [(ngModel)]="buscar" 
+                    (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
-                        <button class="btn btn-info" type="button" title="BUSCAR" ><i class="fa fa-search"></i></button>
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        title="BUSCAR" >
+                          <i class="fa fa-search"></i>
+                        </button>
                     </span>
                 </div>
             </div>
             <div class="col-md-4 text-right">
-                <button [disabled]="estadoBoton == false" title="NUEVO REGISTRO" class="btn btn-md btn-primary" (click)="amTipoContrato(undefined,am)"><i class="fa fa-plus"></i></button>
+                <button 
+                [disabled]="estadoBoton == false" 
+                title="NUEVO REGISTRO" 
+                class="btn btn-md btn-primary" 
+                (click)="amTipoContrato(undefined,am)">
+                  <i class="fa fa-plus"></i>
+                </button>
             </div>
         </div>
 
@@ -35,8 +51,20 @@
                             <b class="text-info">{{tipocontrato.tipoContrato}}</b>
                           </td>
                           <td>
-                              <a href="javascript:void(0)" class="btn btn-sm btn-warning" title="EDITAR REGISTRO" (click)="amTipoContrato(tipocontrato,am)"><i class="fa fa-edit"></i></a>
-                              <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="ELIMINAR REGISTRO" (click)="delete(tipocontrato)"><i class="fa fa-trash"></i></a>
+                              <a 
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-warning mr-1" 
+                              title="EDITAR REGISTRO" 
+                              (click)="amTipoContrato(tipocontrato,am)">
+                                <i class="fa fa-edit"></i>
+                              </a>
+                              <a 
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-danger" 
+                              title="ELIMINAR REGISTRO" 
+                              (click)="delete(tipocontrato)">
+                                <i class="fa fa-trash"></i>
+                              </a>
                           </td>
                       </tr>
                   </tbody>
@@ -58,18 +86,47 @@
         <div class="form-row">
           <div class="form-group col-md-12">
             <b class="text-danger">*</b><label for="tipoContrato">Tipo Contrato</label>
-            <input type="text" [(ngModel)]="tipoContrato.tipoContrato" name="tipoContrato" class="form-control" placeholder="Tipo Contrato" #tcontrato="ngModel"
-            [ngClass]="{'is-invalid': tcontrato?.errors && (tcontrato?.touched || tcontrato?.dirty), 'is-valid':tcontrato?.valid}" (ngModelChange)="tipoContrato.tipoContrato = $event.toUpperCase()"  required>
+            <input 
+            type="text" 
+            [(ngModel)]="tipoContrato.tipoContrato" 
+            name="tipoContrato" 
+            class="form-control" 
+            placeholder="Tipo Contrato" 
+            #tcontrato="ngModel"
+            [ngClass]="{'is-invalid': tcontrato?.errors && (tcontrato?.touched || tcontrato?.dirty), 'is-valid':tcontrato?.valid}" 
+            (ngModelChange)="tipoContrato.tipoContrato = $event.toUpperCase()"  
+            required>
             <div class="invalid-feedback">
-              <strong *ngIf="tcontrato?.errors?.required">Campo requerido</strong>
+              <strong *ngIf="tcontrato?.errors?.required">
+                Campo requerido
+              </strong>
             </div>
           </div>
         </div>
       </form>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
-      <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
-      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+      <button 
+      class="btn btn-success" 
+      (click)="create()" 
+      [hidden]="!nuevo" 
+      [disabled]="myForm.invalid">
+        <i class="fas fa-check"></i> 
+        Guardar
+      </button>
+      <button 
+      class="btn btn-warning" 
+      (click)="update()" 
+      [hidden]="nuevo" 
+      [disabled]="myForm.invalid">
+        <i class="fas fa-save"></i>
+        Guardar Cambios
+      </button>
+      <button 
+      class="btn btn-danger" 
+      (click)="close()">
+        <i class="fas fa-times"></i> 
+        Cerrar
+      </button>
     </div>
   </ng-template>

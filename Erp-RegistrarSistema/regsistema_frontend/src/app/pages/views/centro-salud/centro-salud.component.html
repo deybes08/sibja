@@ -197,97 +197,111 @@
       <p class="text text-danger">(*) Campos Obligatorios</p>
     </div>
     <form #myForm="ngForm">
-      <div class="form-row">
-        <div class="form-group col-md-12">
-          <b class="text-danger">*</b
-          ><label for="codigo">Codigo Centro Salud</label>
-          <input
-            type="text"
-            [(ngModel)]="centroSalud.codigo"
-            name="codigo"
-            class="form-control"
-            placeholder="Codigo"
-            #codigo="ngModel"
-            [ngClass]="{
-              'is-invalid':
-                codigo?.errors && (codigo?.touched || codigo?.dirty),
-              'is-valid': codigo?.valid
-            }"
-            (ngModelChange)="centroSalud.codigo = $event.toUpperCase()"
-            required
-          />
-          <div class="invalid-feedback">
-            <strong *ngIf="codigo?.errors?.required">Campo requerido</strong>
+      <div class="row">
+        <div class="form-row col-md-4">
+          <div class="form-group col-md-12">
+            <b class="text-danger">*</b
+            ><label for="codigo">Codigo Centro Salud</label>
+            <input
+              type="text"
+              [(ngModel)]="centroSalud.codigo"
+              name="codigo"
+              class="form-control"
+              placeholder="Codigo"
+              #codigo="ngModel"
+              [ngClass]="{
+                'is-invalid':
+                  codigo?.errors && (codigo?.touched || codigo?.dirty),
+                'is-valid': codigo?.valid
+              }"
+              (ngModelChange)="centroSalud.codigo = $event.toUpperCase()"
+              autocomplete="off"
+              required
+            />
+            <div class="invalid-feedback">
+              <strong *ngIf="codigo?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+
+          <div class="form-group col-md-12">
+            <b class="text-danger">*</b
+            ><label for="descripcion">Nombre Centro Salud</label>
+            <input
+              type="text"
+              [(ngModel)]="centroSalud.nombreCentroSalud"
+              name="centroSalud"
+              class="form-control"
+              placeholder="Nombre Centro Salud"
+              #nombreCentroSalud="ngModel"
+              [ngClass]="{
+                'is-invalid':
+                  nombreCentroSalud?.errors &&
+                  (nombreCentroSalud?.touched || nombreCentroSalud?.dirty),
+                'is-valid': nombreCentroSalud?.valid
+              }"
+              (ngModelChange)="
+                centroSalud.nombreCentroSalud = $event.toUpperCase()
+              "
+              autocomplete="off"
+              required
+            />
+            <div class="invalid-feedback">
+              <strong *ngIf="nombreCentroSalud?.errors?.required"
+                >Campo requerido</strong
+              >
+            </div>
+          </div>
+
+          <div class="form-group col-md-12">
+            <b class="text-danger">*</b><label for="descripcion">Telefono</label>
+            <input
+              type="text"
+              [(ngModel)]="centroSalud.telefono"
+              name="telefono"
+              class="form-control"
+              placeholder="Telefono"
+              #telefono="ngModel"
+              [ngClass]="{
+                'is-invalid':
+                  telefono?.errors && (telefono?.touched || telefono?.dirty),
+                'is-valid': telefono?.valid
+              }"
+              autocomplete="off"
+              required
+            />
+            <div class="invalid-feedback">
+              <strong *ngIf="telefono?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+
+          <div class="form-group col-md-12">
+            <b class="text-danger">*</b><label for="descripcion">Dirección</label>
+            <input
+              type="text"
+              [(ngModel)]="centroSalud.direccion"
+              name="direccion"
+              class="form-control"
+              placeholder="Dirección"
+              #direccion="ngModel"
+              [ngClass]="{
+                'is-invalid':
+                  direccion?.errors && (direccion?.touched || direccion?.dirty),
+                'is-valid': direccion?.valid
+              }"
+              autocomplete="off"
+              required
+            />
+            <div class="invalid-feedback">
+              <strong *ngIf="direccion?.errors?.required">Campo requerido</strong>
+            </div>
           </div>
         </div>
-
-        <div class="form-group col-md-12">
-          <b class="text-danger">*</b
-          ><label for="descripcion">Nombre Centro Salud</label>
-          <input
-            type="text"
-            [(ngModel)]="centroSalud.nombreCentroSalud"
-            name="centroSalud"
-            class="form-control"
-            placeholder="Nombre Centro Salud"
-            #nombreCentroSalud="ngModel"
-            [ngClass]="{
-              'is-invalid':
-                nombreCentroSalud?.errors &&
-                (nombreCentroSalud?.touched || nombreCentroSalud?.dirty),
-              'is-valid': nombreCentroSalud?.valid
-            }"
-            (ngModelChange)="
-              centroSalud.nombreCentroSalud = $event.toUpperCase()
-            "
-            required
-          />
-          <div class="invalid-feedback">
-            <strong *ngIf="nombreCentroSalud?.errors?.required"
-              >Campo requerido</strong
-            >
-          </div>
-        </div>
-
-        <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label for="descripcion">Telefono</label>
-          <input
-            type="text"
-            [(ngModel)]="centroSalud.telefono"
-            name="telefono"
-            class="form-control"
-            placeholder="Telefono"
-            #telefono="ngModel"
-            [ngClass]="{
-              'is-invalid':
-                telefono?.errors && (telefono?.touched || telefono?.dirty),
-              'is-valid': telefono?.valid
-            }"
-            required
-          />
-          <div class="invalid-feedback">
-            <strong *ngIf="telefono?.errors?.required">Campo requerido</strong>
-          </div>
-        </div>
-
-        <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label for="descripcion">Dirección</label>
-          <input
-            type="text"
-            [(ngModel)]="centroSalud.direccion"
-            name="direccion"
-            class="form-control"
-            placeholder="Dirección"
-            #direccion="ngModel"
-            [ngClass]="{
-              'is-invalid':
-                direccion?.errors && (direccion?.touched || direccion?.dirty),
-              'is-valid': direccion?.valid
-            }"
-            required
-          />
-          <div class="invalid-feedback">
-            <strong *ngIf="direccion?.errors?.required">Campo requerido</strong>
+        <div class="text-center col-md-8">
+          <div 
+          leaflet style="width: 800px; height: 400px; max-width: 100%;max-height: 100%; cursor: pointer;" 
+          [leafletOptions]="mapOptions"
+          (leafletMapReady)="onMapReady($event)" 
+          (leafletClick)="onClickMap($event)">
           </div>
         </div>
       </div>

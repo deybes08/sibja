@@ -25,4 +25,9 @@ public class Departamento implements Serializable{
     private Boolean estado;
     private String descripcion;
     private String codigo;
+    @Column(length = 20, nullable = true)
+    private String latitud;
+    @Column(length = 20, nullable = true)
+    private String longitud;
+    private Integer zoom;
 }

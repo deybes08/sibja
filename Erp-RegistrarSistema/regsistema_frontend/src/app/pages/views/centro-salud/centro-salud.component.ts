@@ -15,6 +15,9 @@ import { CentroSaludService } from './centro-salud.service';
 import swal from 'sweetalert2';
 import { AsignacionRedsaludCentrosaludService } from '../asignacion-redsalud-centrosalud/asignacion-redsalud-centrosalud.service';
 import { AsignacionRedsaludCentrosalud } from '../../../entities/AsignacionRedsaludCentrosalud';
+import * as L from 'leaflet';
+import { icon, latLng, Map, MapOptions, Marker, tileLayer } from 'leaflet';
+import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-centro-salud',
@@ -31,6 +34,9 @@ export class CentroSaludComponent implements OnInit {
   verCmdProvincia: boolean;
   verCmdMunicipio: boolean;
   verTxtBuscar: boolean;
+  latitudDepartamento: string;
+  longitudDepartamento: string;
+  zoomMapaDepartamento: number;
 
   departamentos: Departamento[];
   provincias: Provincia[];
@@ -60,6 +66,12 @@ export class CentroSaludComponent implements OnInit {
   pageSize:number;
   /*****************************/
 
+  /* Opciones de Mapa */
+  map: Map;
+  mapOptions: MapOptions;
+  marcador:Marker = new Marker([0,0]);
+  /* Fin opciones de Mapa */
+
   constructor(private departamentoService: DepartamentoService,
     private provinciaService: ProvinciaService, 
     private municipioService: MunicipioService,
@@ -70,7 +82,8 @@ export class CentroSaludComponent implements OnInit {
       this.modalOptions = {
         backdrop: 'static',
         backdropClass: 'customBackdrop',
-        keyboard: false
+        keyboard: false,
+        size: 'xl'
       };
 
       this.modalOptionsAsignacion = {
@@ -89,6 +102,47 @@ export class CentroSaludComponent implements OnInit {
     this.buscar = '';
 
     this.getAllDepartamentosActivos();
+  }
+
+  initializeMapOptions() {
+    this.mapOptions = {
+      center: latLng(this.latitudDepartamento, this.longitudDepartamento),
+      zoom: this.zoomMapaDepartamento,
+      layers: [
+        tileLayer(
+          'http://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',
+          {
+            maxZoom: 18,
+            attribution: 'Map data © OpenStreetMap contributors'
+          })
+      ],
+    };
+  }
+
+  onMapReady(map: Map) {
+    this.map = map;
+  }
+
+  onClickMap(map) {
+    let latlong = map.latlng;
+    this.centroSalud.latitud = latlong.lat;
+    this.centroSalud.longitud = latlong.lng;
+    console.log('latitud:', this.centroSalud.latitud);
+    console.log('longitud:', this.centroSalud.longitud);
+    this.addMarker(latlong.lat, latlong.lng);
+  }
+
+  addMarker(latitud, longitud) {
+    this.marcador.remove();
+    this.marcador = new Marker([latitud, longitud])
+      .setIcon(
+        icon({
+          iconSize: [25, 41],
+          iconAnchor: [13, 41],
+          iconUrl: environment.recurso + 'img/icon/marker-icon.png'
+        }));
+    this.marcador.addTo(this.map);
+    this.map.panTo(new L.LatLng(parseFloat(latitud), parseFloat(longitud)));
   }
 
   getAllDepartamentosActivos() {
@@ -111,6 +165,10 @@ export class CentroSaludComponent implements OnInit {
 
   getAllProvinciasByDepartamentoActivos(departamento) {
     this.validar('DEPARTAMENTO');
+    this.latitudDepartamento = departamento.latitud;
+    this.longitudDepartamento = departamento.longitud;
+    this.zoomMapaDepartamento = departamento.zoom;
+
     this.provinciaService.getAllProvinciasActivos(departamento)
     .subscribe((response) => {
       this.provincias = response;
@@ -169,8 +227,12 @@ export class CentroSaludComponent implements OnInit {
   }
 
   amCentroSalud(centroSalud, am){
+    this.initializeMapOptions();
     this.ngModal.open(am, this.modalOptions);    
-    if (centroSalud !== undefined) {      
+    if (centroSalud !== undefined) { 
+      setTimeout(()=>{
+        this.addMarker(this.centroSalud.latitud, this.centroSalud.longitud);
+      }, 500 );      
       this.titulo = `Edicion Registro - ${this.municipio.descripcion}`;
       this.centroSalud = centroSalud;centroSalud
       this.nuevo = false;
@@ -202,28 +264,32 @@ export class CentroSaludComponent implements OnInit {
 
   create(): void {
     if ( this.estadoBoton == true){
-      this.estadoBoton = false;
-      this.centroSalud.municipio = this.municipio;
-      this.centroSalud.estado = true;
-      this.centroSaludService.createCentroSalud(this.centroSalud)
-      .subscribe((response) => {
-        this.close();
-        this.getBuscarCentroSalud();
-        
-        swal.fire({
-          title: 'Nuevo Registro',
-          html:
-          `<b>${response.centroSalud.nombreCentroSalud}</b> : ${response.mensaje}`,
-          icon: 'success',
-          confirmButtonColor: '#3085d6',
-          confirmButtonText: 'Si'
-        })
-        .then((result) => {
-          if (result.value) {
-            this.estadoBoton = true;
-          }
+      if(this.centroSalud.latitud == null || this.centroSalud.longitud == null) {
+        swal.fire('Alerta', `<b>Debe</b> : Seleccionar hubicacion en el mapa`, 'warning');
+      }else{
+        this.estadoBoton = false;
+        this.centroSalud.municipio = this.municipio;
+        this.centroSalud.estado = true;
+        this.centroSaludService.createCentroSalud(this.centroSalud)
+        .subscribe((response) => {
+          this.close();
+          this.getBuscarCentroSalud();
+          
+          swal.fire({
+            title: 'Nuevo Registro',
+            html:
+            `<b>${response.centroSalud.nombreCentroSalud}</b> : ${response.mensaje}`,
+            icon: 'success',
+            confirmButtonColor: '#3085d6',
+            confirmButtonText: 'Si'
+          })
+          .then((result) => {
+            if (result.value) {
+              this.estadoBoton = true;
+            }
+          });
         });
-      });
+      }
     } 
   }
 
