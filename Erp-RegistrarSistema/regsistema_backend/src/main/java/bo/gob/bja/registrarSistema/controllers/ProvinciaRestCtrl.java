@@ -63,7 +63,7 @@ public class ProvinciaRestCtrl {
 
     @GetMapping("/provincia/page/{page}/{descripcion}/{departamento}")
     public Page<Provincia> findByDescripcionAndDepartamento(@PathVariable Integer page, @PathVariable String descripcion,
-         @PathVariable Departamento departamento){
+        @PathVariable Departamento departamento){
         if(descripcion.isEmpty()){
             descripcion="";
         }

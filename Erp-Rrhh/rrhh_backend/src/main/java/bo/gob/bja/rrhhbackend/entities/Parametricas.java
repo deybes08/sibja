@@ -25,7 +25,7 @@ public class Parametricas implements Serializable{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_parametrica")
     private Long idParametrica;
-    @Column(nullable = false, length = 5)
+    @Column(nullable = false, length = 10)
     private String abreviatura;
     @Column(nullable = false, length = 50)
     private String descripcion;
