@@ -177,7 +177,7 @@ export class RequisitoComponent implements OnInit {
       tap(response => {
         (response.content as Requisito[]).forEach(requisito => {});
       })
-    ).subscribe(response => {  
+    ).subscribe(response => {   
       this.requisitos = response.content as Requisito[];
       this.total = response.totalElements;
 
