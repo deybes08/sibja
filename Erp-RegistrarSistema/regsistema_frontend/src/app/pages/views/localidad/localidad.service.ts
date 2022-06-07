@@ -21,7 +21,7 @@ export class LocalidadService {
   }
 
   getAllLocalidades(page: number, buscar: string, municipio: Municipio): Observable<any> {
-    return this.http.get(this.host + '/page/' + page  + '/' + buscar + '/' + municipio).pipe(
+    return this.http.get(this.host + '/page/' + page  + '/' + buscar + '/' + municipio.idMunicipio).pipe(
       tap((response: any) => {
         (response.content as Localidad[]).forEach(localidad => {});
       }),
