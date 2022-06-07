@@ -18,11 +18,13 @@ import static org.hamcrest.Matchers.*;
 import bo.gob.bja.pbja.entities.Causa;
 import bo.gob.bja.pbja.entities.ControlSubsidio;
 import bo.gob.bja.pbja.entities.DetalleCausa;
+import bo.gob.bja.pbja.entities.PaqueteHabilitado;
 import bo.gob.bja.pbja.entities.Subsidio;
 import bo.gob.bja.pbja.entities.SuspencionSubsidio;
 import bo.gob.bja.pbja.services.ICausaService;
 import bo.gob.bja.pbja.services.IControlSubsidioService;
 import bo.gob.bja.pbja.services.IDetalleCausaService;
+import bo.gob.bja.pbja.services.IPaqueteHabilitadoService;
 import bo.gob.bja.pbja.services.ISubsidioService;
 import bo.gob.bja.pbja.services.ISuspencionSubsidioService;
 
@@ -610,6 +612,181 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	
 	mockMvc.perform(
 					delete("/api/controlSubsidio/"+id)
+					.contentType(MediaType.APPLICATION_JSON)
+					.accept(MediaType.APPLICATION_JSON)
+					)
+					.andExpect(status().isOk())
+					.andDo(MockMvcResultHandlers.print());
+	}
+
+	/*********************PaqueteHabilitado*************************/
+
+	@Autowired
+    private IPaqueteHabilitadoService paqueteHabilitadoService;
+
+	@Test
+	public void indexPaqueteHabilitado() throws Exception {
+	
+		Subsidio s=new Subsidio();
+		s.setCorresponsabilidadMadre(null);
+		s.setEstado(true);
+		LocalDate fechac = LocalDate.now();
+		LocalDate fechah = LocalDate.now();
+		s.setFechaConclusion(fechac);
+		s.setFechaHabilitacion(fechah);
+		subsidioService.save(s);
+
+		ControlSubsidio cs=new ControlSubsidio();
+		cs.setSubsidio(s);
+		cs.setControlMadre(null);
+		controlSubsidioService.save(cs);
+		
+		PaqueteHabilitado ph=new PaqueteHabilitado();
+		ph.setControlSubsidio(cs);
+		ph.setPaquete(null);
+		paqueteHabilitadoService.save(ph);
+
+
+		mockMvc.perform(get("/api/paqueteHabilitado")).andExpect(status().isOk())
+		.andExpect(jsonPath("$.size()", greaterThan(0)))//;
+		.andDo(MockMvcResultHandlers.print());
+
+	}
+
+	@Test
+	public void showPaqueteHabilitado() throws Exception {
+			
+		Subsidio s=new Subsidio();
+		s.setCorresponsabilidadMadre(null);
+		s.setEstado(true);
+		LocalDate fechac = LocalDate.now();
+		LocalDate fechah = LocalDate.now();
+		s.setFechaConclusion(fechac);
+		s.setFechaHabilitacion(fechah);
+		subsidioService.save(s);
+
+		ControlSubsidio cs=new ControlSubsidio();
+		cs.setSubsidio(s);
+		cs.setControlMadre(null);
+		controlSubsidioService.save(cs);
+		
+		PaqueteHabilitado ph=new PaqueteHabilitado();
+		ph.setControlSubsidio(cs);
+		ph.setPaquete(null);
+		paqueteHabilitadoService.save(ph);
+		Long id=ph.getIdPaqueteHabilitado();
+	
+	mockMvc.perform(get("/api/paqueteHabilitado/"+id)).andExpect(status().isOk())
+	.andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
+	.andExpect(jsonPath("$.controlSubsidio", notNullValue()))
+	.andDo(MockMvcResultHandlers.print());
+
+	}
+
+	@Test
+	public void createPaqueteHabilitado() throws Exception {
+		
+		Subsidio s=new Subsidio();
+		s.setCorresponsabilidadMadre(null);
+		s.setEstado(true);
+		LocalDate fechac = LocalDate.now();
+		LocalDate fechah = LocalDate.now();
+		s.setFechaConclusion(fechac);
+		s.setFechaHabilitacion(fechah);
+		subsidioService.save(s);
+
+		ControlSubsidio cs=new ControlSubsidio();
+		cs.setSubsidio(s);
+		cs.setControlMadre(null);
+		controlSubsidioService.save(cs);
+		
+		PaqueteHabilitado ph=new PaqueteHabilitado();
+		ph.setControlSubsidio(cs);
+		ph.setPaquete(null);
+		
+	ObjectMapper om=new ObjectMapper();
+	om.registerModule(new JavaTimeModule());	
+	
+	mockMvc.perform(
+					post("/api/paqueteHabilitado")
+					.contentType(MediaType.APPLICATION_JSON)
+					.accept(MediaType.APPLICATION_JSON)
+					.content(om.writeValueAsString(ph))
+					)
+					.andExpect(MockMvcResultMatchers.status().isCreated())
+					.andExpect(jsonPath("$.paqueteHabilitado.controlSubsidio", notNullValue())) //201 400
+					.andDo(MockMvcResultHandlers.print());
+	
+	}
+
+	@Test
+	public void updatePaqueteHabilitado() throws Exception {
+	
+		Subsidio s=new Subsidio();
+		s.setCorresponsabilidadMadre(null);
+		s.setEstado(true);
+		LocalDate fechac = LocalDate.now();
+		LocalDate fechah = LocalDate.now();
+		s.setFechaConclusion(fechac);
+		s.setFechaHabilitacion(fechah);
+		subsidioService.save(s);
+
+		ControlSubsidio cs=new ControlSubsidio();
+		cs.setSubsidio(s);
+		cs.setControlMadre(null);
+		controlSubsidioService.save(cs);
+
+		ControlSubsidio cs1=new ControlSubsidio();
+		cs.setSubsidio(s);
+		cs.setControlMadre(null);
+		controlSubsidioService.save(cs1);
+		
+		PaqueteHabilitado ph=new PaqueteHabilitado();
+		ph.setControlSubsidio(cs);
+		ph.setPaquete(null);
+		paqueteHabilitadoService.save(ph);
+		
+		Long id=ph.getIdPaqueteHabilitado();
+		ph.setControlSubsidio(cs1);
+
+	ObjectMapper om=new ObjectMapper();
+	om.registerModule(new JavaTimeModule());	
+				
+	mockMvc.perform(
+					put("/api/paqueteHabilitado/"+id)
+					.contentType(MediaType.APPLICATION_JSON)
+					.accept(MediaType.APPLICATION_JSON)
+					.content(om.writeValueAsString(ph))
+					)
+					.andExpect(MockMvcResultMatchers.status().isCreated())
+					.andDo(MockMvcResultHandlers.print());
+	}
+
+	@Test
+	public void deletePaqueteHabilitado() throws Exception {
+	
+	Subsidio s=new Subsidio();
+	s.setCorresponsabilidadMadre(null);
+	s.setEstado(true);
+	LocalDate fechac = LocalDate.now();
+	LocalDate fechah = LocalDate.now();
+	s.setFechaConclusion(fechac);
+	s.setFechaHabilitacion(fechah);
+	subsidioService.save(s);
+
+	ControlSubsidio cs=new ControlSubsidio();
+	cs.setSubsidio(s);
+	cs.setControlMadre(null);
+	controlSubsidioService.save(cs);
+		
+	PaqueteHabilitado ph=new PaqueteHabilitado();
+	ph.setControlSubsidio(cs);
+	ph.setPaquete(null);
+	paqueteHabilitadoService.save(ph);
+	Long id=ph.getIdPaqueteHabilitado();
+		
+	mockMvc.perform(
+					delete("/api/paqueteHabilitado/"+id)
 					.contentType(MediaType.APPLICATION_JSON)
 					.accept(MediaType.APPLICATION_JSON)
 					)
