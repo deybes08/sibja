@@ -3,11 +3,14 @@ package bo.gob.bja.rrhhbackend.implement;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.rrhhbackend.dao.IDetalleRequisitoDao;
 import bo.gob.bja.rrhhbackend.entities.DetalleRequisito;
+import bo.gob.bja.rrhhbackend.entities.Gestion;
 import bo.gob.bja.rrhhbackend.services.IDetalleRequisitoService;
 
 @Service
@@ -38,5 +41,10 @@ public class DetalleRequisitoServiceImpl implements IDetalleRequisitoService{
     @Transactional
     public void delete(Long id) {
         detalleRequisitoDao.deleteById(id);
+    }
+
+    @Override
+    public Page<DetalleRequisito> findByGestion(Gestion gestion, Pageable page) {
+        return detalleRequisitoDao.findByGestion(gestion, page);
     }
 }

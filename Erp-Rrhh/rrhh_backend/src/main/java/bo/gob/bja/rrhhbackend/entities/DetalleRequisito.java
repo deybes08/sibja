@@ -27,7 +27,6 @@ public class DetalleRequisito implements Serializable{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_detalle_requito")
     private Long idDetalleRequisito;
-    private String descripcion;
     private String estadoDetalle;
     private Boolean estado;
 
@@ -35,4 +34,9 @@ public class DetalleRequisito implements Serializable{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idParametrica")
     private Requisito requisito;
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idGestion")
+    private Gestion gestion;
 }

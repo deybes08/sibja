@@ -6,6 +6,8 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -30,6 +32,15 @@ public class RequisitoRestCtrl {
     @GetMapping("/requisito")
     public List<Requisito> index(){
         return requisitoService.findAll();
+    }
+
+    @GetMapping("/requisito/{page}/{descripcion}")
+    public Page<Requisito> index(@PathVariable Integer page, @PathVariable String descripcion){
+
+        if( descripcion.isEmpty() || descripcion.equals("*") ){
+            descripcion = "%";
+        }
+        return requisitoService.findByDescripcion(descripcion, PageRequest.of(page, 10));
     }
 
     @GetMapping("/requisito/{id}")
@@ -85,8 +96,6 @@ public class RequisitoRestCtrl {
         try {
             requisitoActual.setAbreviatura(requisito.getAbreviatura());
             requisitoActual.setDescripcion(requisito.getDescripcion());
-            requisitoActual.setFechaInicio(requisito.getFechaInicio());
-            requisitoActual.setFechaFin(requisito.getFechaFin());
             requisitoActual.setEstado(requisito.getEstado());
             
             requisitoUpdate = requisitoService.save(requisitoActual);

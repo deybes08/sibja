@@ -1,9 +1,10 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
+import { Gestion } from '../../../entities/gestion';
 import { Requisito } from '../../../entities/requisito';
 
 @Injectable({
@@ -45,6 +46,23 @@ export class RequisitoService {
         console.log(e.error.mensaje);
         swal.fire('Error al Eliminar', e.error.mensaje, 'error');
         return throwError(e);
+      })
+    );
+  }
+
+  getAllRequisitoByDescripcion(buscar: String, page: number): Observable<any> {
+    return this.http.get<Requisito[]>(`${this.host}/${page}/${buscar}`).pipe(
+      tap((response: any) => {
+        (response.content as Requisito[]).forEach(requisito => {});
+      }),
+      map((response: any) => {
+        (response.content as Requisito[]).map(requisito => {
+          return requisito;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as Requisito[]).forEach(requisito => {});
       })
     );
   }

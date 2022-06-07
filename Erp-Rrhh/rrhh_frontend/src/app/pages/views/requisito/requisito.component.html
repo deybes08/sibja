@@ -1,105 +1,127 @@
 <panel title="{{tituloPanel}}">
-    <div class="panel-body">
-        <div class="row p-b-5">
-            <div class="col-md-4 text-left">Total {{total}}</div>
-            <div class="col-md-4">
-                <div class="input-group">
-                    <input 
-                    type="text" 
-                    class="form-control" 
-                    name="buscar" 
-                    >
-                    <span class="input-group-append">
-                        <button 
-                        class="btn btn-info" 
-                        type="button" 
-                        title="BUSCAR" >
-                          <i class="fa fa-search"></i>
-                        </button>
-                    </span>
-                </div>
-            </div>
-            <div class="col-md-4 text-right">
-                <button 
-                [disabled]="estadoBoton == false" 
-                title="NUEVO REGISTRO" 
-                class="btn btn-md btn-primary" 
-                (click)="amRequisito(undefined,am)">
-                  <i class="fa fa-plus"></i>
-                </button>
-            </div>
+  <div class="panel-body">
+    <div class="row p-b-5">
+      <div class="col-md-4 text-left">
+        Total {{total}}
+      </div>
+      <div class="col-md-4">
+        <div class="input-group">
+          <input 
+          type="text" 
+          class="form-control" 
+          name="buscar"
+          (keyup.enter)="getBuscarRequisito()" 
+          [(ngModel)]="buscar"
+          (ngModelChange)="buscar = $event.toUpperCase()"
+          >
+          <span class="input-group-append">
+            <button 
+            class="btn btn-info" 
+            type="button" 
+            title="BUSCAR"
+            (click)="getBuscarRequisito()"
+            >
+              <i class="fa fa-search"></i>
+            </button>
+          </span>
         </div>
-
-        <div data-scrollbar="true" data-height="280px">
-          <div class="table-responsive">
-              <div class="alert alert-info" *ngIf="requisitos?.length == 0">
-                  <p class="text text-center">
-                    <b>NO EXISTE REGISTROS</b>
-                  </p>
-              </div>
-              <table class="table table-hover table-stripet" *ngIf="requisitos?.length>0">
-                  <thead>
-                      <tr>
-                          <th>Nro.</th>
-                          <th>Requisito</th>
-                          <th>Abreviatura</th>
-                          <th>Estado</th>
-                          <th>Opciones</th>
-                      </tr>
-                  </thead>
-                  <tbody>
-                      <tr *ngFor="let requisito of requisitos; let i = index " >
-                          <td>{{i + 1}}</td>
-                          <td>
-                            <b class="text-info">{{requisito.descripcion}}</b>
-                          </td>
-                          <td>{{requisito.abreviatura}}</td>
-                          <td>
-                            <label 
-                            class="label label-success" 
-                            *ngIf="requisito.estado" 
-                            >
-                              ACTIVO
-                            </label>
-                            <label 
-                            class="label label-danger" 
-                            *ngIf="!requisito.estado" 
-                            >
-                              INACTIVO
-                            </label>
-                          </td>
-                          <td>
-                              <a 
-                              href="javascript:void(0)" 
-                              class="btn btn-sm btn-warning mr-1" 
-                              [hidden]="!requisito.estado" 
-                              title="EDITAR REGISTRO" 
-                              (click)="amRequisito(requisito,am)">
-                                <i class="fa fa-edit"></i>
-                              </a>
-                              <a 
-                              href="javascript:void(0)" 
-                              class="btn btn-sm btn-success mr-1" 
-                              [hidden]="requisito.estado" 
-                              title="ACTIVAR REQUISITO" 
-                              (click)="activarRequisito(requisito)">
-                                <i class="fa fa-check"></i>
-                              </a>
-                              <a 
-                              href="javascript:void(0)" 
-                              class="btn btn-sm btn-danger" 
-                              [hidden]="!requisito.estado" 
-                              title="ANULAR REQUISITO" 
-                              (click)="anularRequisito(requisito)">
-                                <i class="fa fa-trash"></i>
-                              </a>
-                          </td>
-                      </tr>
-                  </tbody>
-              </table>
-          </div>
-        </div>
+      </div>
+      <div class="col-md-4 text-right">
+        <button 
+        [disabled]="estadoBoton == false" 
+        title="NUEVO REGISTRO" 
+        class="btn btn-md btn-primary" 
+        (click)="amRequisito(undefined,am)">
+          <i class="fa fa-plus"></i>
+        </button>
+      </div>
     </div>
+
+    <div data-scrollbar="true" data-height="280px">
+      <div class="table-responsive">
+        <div class="alert alert-info" *ngIf="requisitos?.length == 0">
+          <p class="text text-center">
+            <b>NO EXISTE REGISTROS</b>
+          </p>
+        </div>
+        <table class="table table-hover table-stripet" *ngIf="requisitos?.length>0">
+          <thead>
+            <tr>
+              <th>Nro.</th>
+              <th>Requisito</th>
+              <th>Abreviatura</th>
+              <th>Estado</th>
+              <th>Opciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let requisito of requisitos; let i = index " >
+              <td>{{i + 1}}</td>
+              <td>
+                <b class="text-info">{{requisito.descripcion}}</b>
+              </td>
+              <td>{{requisito.abreviatura}}</td>
+              <td>
+                <label 
+                class="label label-success" 
+                *ngIf="requisito.estado" 
+                >
+                  ACTIVO
+                </label>
+                <label 
+                class="label label-danger" 
+                *ngIf="!requisito.estado" 
+                >
+                  INACTIVO
+                </label>
+              </td>
+              <td>
+                <a 
+                href="javascript:void(0)" 
+                class="btn btn-sm btn-warning mr-1" 
+                [hidden]="!requisito.estado" 
+                title="EDITAR REGISTRO" 
+                (click)="amRequisito(requisito,am)">
+                  <i class="fa fa-edit"></i>
+                </a>
+                <a 
+                href="javascript:void(0)" 
+                class="btn btn-sm btn-success mr-1" 
+                [hidden]="requisito.estado" 
+                title="ACTIVAR REQUISITO" 
+                (click)="activarRequisito(requisito)">
+                  <i class="fa fa-check"></i>
+                </a>
+                <a 
+                href="javascript:void(0)" 
+                class="btn btn-sm btn-danger" 
+                [hidden]="!requisito.estado" 
+                title="ANULAR REQUISITO" 
+                (click)="anularRequisito(requisito)">
+                  <i class="fa fa-trash"></i>
+                </a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+        <ngb-pagination 
+        class="d-flex justify-content-center table-responsive" 
+        *ngIf="requisitos?.length>0" 
+        (pageChange)="cambioPagina($event)" 
+        [collectionSize]="totalElements" 
+        [(page)]="currenPage"
+        [pageSize]="itemsPage" 
+        [maxSize]="10" 
+        [rotate]="true" 
+        [boundaryLinks]="true"
+        >
+            <ng-template ngbPaginationPrevious>Anterior</ng-template>
+            <ng-template ngbPaginationNext>Siguiente</ng-template>
+        </ngb-pagination>
+      </div>
+    </div>
+  </div>
 </panel>
 
 <ng-template #am let-c="close" let-d="dismiss" >
@@ -123,7 +145,8 @@
             placeholder="Requisito" 
             #descripcion="ngModel"
             [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" 
-            (ngModelChange)="requisito.descripcion = $event.toUpperCase()"  
+            (ngModelChange)="requisito.descripcion = $event.toUpperCase()"
+            autocomplete="off"  
             required>
             <div class="invalid-feedback">
               <strong *ngIf="descripcion?.errors?.required">
@@ -142,7 +165,8 @@
             placeholder="Abreviatura" 
             #abreviatura="ngModel"
             [ngClass]="{'is-invalid': pais?.errors && (abreviatura?.touched || abreviatura?.dirty), 'is-valid':abreviatura?.valid}" 
-            (ngModelChange)="requisito.abreviatura = $event.toUpperCase()"  
+            (ngModelChange)="requisito.abreviatura = $event.toUpperCase()" 
+            autocomplete="off" 
             required>
             <div class="invalid-feedback">
               <strong *ngIf="abreviatura?.errors?.required">

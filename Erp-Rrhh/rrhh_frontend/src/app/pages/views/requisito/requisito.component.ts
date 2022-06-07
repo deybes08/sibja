@@ -3,6 +3,9 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { Requisito } from '../../../entities/requisito';
 import { RequisitoService } from './requisito.service';
 import swal from 'sweetalert2';
+import { GestionService } from '../gestion/gestion.service';
+import { Gestion } from '../../../entities/gestion';
+import { tap } from 'rxjs/operators';
 
 @Component({
   selector: 'app-requisito',
@@ -13,13 +16,32 @@ export class RequisitoComponent implements OnInit {
   tituloPanel: string = "REQUISITOS";
   requisitos: Requisito[];
   requisito: Requisito;
+  gestion: Gestion = new Gestion();
+  gestiones: Gestion[];
+
   total: number;
   modalOptions: NgbModalOptions;
   titulo: String;
   nuevo: Boolean;
   estadoBoton: boolean;
 
-  constructor(private requisitoService: RequisitoService, private ngModal:NgbModal) {
+  /*******Para paginador*******/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
+
+  constructor(
+    private requisitoService: RequisitoService, 
+    private ngModal:NgbModal,
+    private gestionService: GestionService
+    ) {
     this.modalOptions= {
       backdrop: 'static',
       backdropClass: 'customBackdrop',      
@@ -29,7 +51,9 @@ export class RequisitoComponent implements OnInit {
 
   ngOnInit() {
     this.estadoBoton = true;
-    this.getAllRequisitos();
+
+    this.buscar = '';
+    this.getBuscarRequisito();
   }
 
   getAllRequisitos() {
@@ -134,6 +158,40 @@ export class RequisitoComponent implements OnInit {
       }
     });
   }
+
+  getGestionActivo() {
+    this.gestionService.getGestion()
+    .subscribe((response) => {
+      this.gestion = response;
+
+      console.log(this.gestion!=null);
+    });
+  }
+
+  getBuscarRequisito() {
+
+    this.requisitoService.getAllRequisitoByDescripcion(
+      this.buscar == '' ? '*' : this.buscar, 
+      this.pagina)
+    .pipe(
+      tap(response => {
+        (response.content as Requisito[]).forEach(requisito => {});
+      })
+    ).subscribe(response => {   
+      this.requisitos = response.content as Requisito[];
+      this.total = response.totalElements;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    }); 
+  }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarRequisito();
+  };
 
   close(): void {
     this.ngModal.dismissAll();
