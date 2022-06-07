@@ -19,6 +19,7 @@ import { SubmenuComponent } from './pages/views/submenu/submenu.component';
 // Home
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
+import { LocalidadComponent } from './pages/views/localidad/localidad.component';
 
 
 
@@ -27,7 +28,7 @@ const routes: Routes = [
   { path: 'usuario', component: UsuarioComponent, canActivate:[AuthGuard], data: { title: 'Usuario' } },
   { path: 'perfil', component: PerfilusuarioComponent, canActivate:[AuthGuard], data: { title: 'Perfil Usuario' } },
   { path: 'home', component: HomeComponent, canActivate:[AuthGuard], data: {title: 'Home' } },
-  
+
   { path: 'menu', component: MenuComponent, canActivate: [AuthGuard], data: { title: 'Menu' } },
   { path: 'submenu', component: SubmenuComponent, canActivate: [AuthGuard], data: { title: 'Sub Menu' } },
   { path: 'rol', component: RolComponent, canActivate: [AuthGuard], data: { title: 'Rol' } },
@@ -43,6 +44,7 @@ const routes: Routes = [
   { path: 'municipio', component: MunicipioComponent, canActivate: [AuthGuard], data: { title: 'Municipio' } },
   { path: 'centro_salud', component: CentroSaludComponent, canActivate: [AuthGuard], data: { title: 'Centro Salud' } },
   { path: 'red_salud', component: RedSaludComponent, canActivate: [AuthGuard], data: { title: 'Red de Salud' } },
+  { path: 'localidad', component: LocalidadComponent, canActivate: [AuthGuard], data: { title: 'Localidad' } },
 ];
 
 @NgModule({
