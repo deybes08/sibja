@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.sql.Connection;
 import java.sql.Date;
 import java.sql.SQLException;
 import java.util.HashMap;
@@ -13,6 +14,7 @@ import java.util.Map;
 import javax.servlet.http.HttpServletResponse;
 import javax.sql.DataSource;
 
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -48,6 +50,8 @@ public class MonitoreoPagosRestCtrl {
     @Value("${ruta.reporte}")
     private String rutareporte;
     
+    private static org.slf4j.Logger logger = LoggerFactory.getLogger(MonitoreoPagosRestCtrl.class);
+    
     @PostMapping("/monitoreoPagos/nacional")
     public void monitoreoPagosNacional(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
@@ -67,32 +71,42 @@ public class MonitoreoPagosRestCtrl {
         datos.put("usuario", parametrosReporte.getUsuario());
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
         datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
-            
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
         
-        if(parametrosReporte.getTipo().equals("pdf")){
-            response.setContentType("application/x-pdf");
-        }else{
-            response.setContentType("application/vnd.ms-excel");
-        }
-
-        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosNacional."+parametrosReporte.getTipo());
-
-        OutputStream outStream = response.getOutputStream();
-
-        if(parametrosReporte.getTipo().equals("pdf")){
-            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
-        }
-        if(parametrosReporte.getTipo().equals("xlsx")){
-            JRXlsxExporter exporter = new JRXlsxExporter();
-            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
-            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
-            configuration.setOnePagePerSheet(true);
-            configuration.setDetectCellType(true);
-            exporter.setConfiguration(configuration);
-            exporter.exportReport();
-        }            
+        try {
+        	Connection conexion = secondaryDataSource.getConnection();
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);  
+        
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            response.setContentType("application/x-pdf");
+	        }else{
+	            response.setContentType("application/vnd.ms-excel");
+	        }
+	
+	        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosNacional."+parametrosReporte.getTipo());
+	
+	        OutputStream outStream = response.getOutputStream();
+	
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+	        }
+	        if(parametrosReporte.getTipo().equals("xlsx")){
+	            JRXlsxExporter exporter = new JRXlsxExporter();
+	            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+	            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+	            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+	            configuration.setOnePagePerSheet(true);
+	            configuration.setDetectCellType(true);
+	            exporter.setConfiguration(configuration);
+	            exporter.exportReport();
+	        }   
+        
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+			logger.error("Error");
+			logger.error(e.toString());
+			logger.error("Error");
+			logger.error(e.toString());
+		}   
     };
     
     @PostMapping("/monitoreoPagos/departamento")
@@ -116,30 +130,37 @@ public class MonitoreoPagosRestCtrl {
         datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));  
         datos.put("departamento", parametrosReporte.getDepartamento());
             
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        try {
+        	Connection conexion = secondaryDataSource.getConnection();
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);  
         
-        if(parametrosReporte.getTipo().equals("pdf")){
-            response.setContentType("application/x-pdf");
-        }else{
-            response.setContentType("application/vnd.ms-excel");
-        }
-
-        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosDepartamento."+parametrosReporte.getTipo());
-        OutputStream outStream = response.getOutputStream();
-
-        if(parametrosReporte.getTipo().equals("pdf")){
-            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
-        }
-        if(parametrosReporte.getTipo().equals("xlsx")){
-            JRXlsxExporter exporter = new JRXlsxExporter();
-            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
-            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
-            configuration.setOnePagePerSheet(true);
-            configuration.setDetectCellType(true);
-            exporter.setConfiguration(configuration);
-            exporter.exportReport();
-        }            
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            response.setContentType("application/x-pdf");
+	        }else{
+	            response.setContentType("application/vnd.ms-excel");
+	        }
+	
+	        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosDepartamento."+parametrosReporte.getTipo());
+	        OutputStream outStream = response.getOutputStream();
+	
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+	        }
+	        if(parametrosReporte.getTipo().equals("xlsx")){
+	            JRXlsxExporter exporter = new JRXlsxExporter();
+	            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+	            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+	            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+	            configuration.setOnePagePerSheet(true);
+	            configuration.setDetectCellType(true);
+	            exporter.setConfiguration(configuration);
+	            exporter.exportReport();
+	        }     
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+			logger.error("Error");
+			logger.error(e.toString());
+		}  
     };
     
     @PostMapping("/monitoreoPagos/provincia")
@@ -164,30 +185,37 @@ public class MonitoreoPagosRestCtrl {
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("provincia", parametrosReporte.getProvincia());
             
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        try {
+        	Connection conexion = secondaryDataSource.getConnection();
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
-        if(parametrosReporte.getTipo().equals("pdf")){
-            response.setContentType("application/x-pdf");
-        }else{
-            response.setContentType("application/vnd.ms-excel");
-        }
-
-        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosProvincia."+parametrosReporte.getTipo());
-        OutputStream outStream = response.getOutputStream();
-
-        if(parametrosReporte.getTipo().equals("pdf")){
-            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
-        }
-        if(parametrosReporte.getTipo().equals("xlsx")){
-            JRXlsxExporter exporter = new JRXlsxExporter();
-            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
-            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
-            configuration.setOnePagePerSheet(true);
-            configuration.setDetectCellType(true);
-            exporter.setConfiguration(configuration);
-            exporter.exportReport();
-        }            
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            response.setContentType("application/x-pdf");
+	        }else{
+	            response.setContentType("application/vnd.ms-excel");
+	        }
+	
+	        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosProvincia."+parametrosReporte.getTipo());
+	        OutputStream outStream = response.getOutputStream();
+	
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+	        }
+	        if(parametrosReporte.getTipo().equals("xlsx")){
+	            JRXlsxExporter exporter = new JRXlsxExporter();
+	            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+	            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+	            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+	            configuration.setOnePagePerSheet(true);
+	            configuration.setDetectCellType(true);
+	            exporter.setConfiguration(configuration);
+	            exporter.exportReport();
+	        }       
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+			logger.error("Error");
+			logger.error(e.toString());
+		}  
     };
     
     @PostMapping("/monitoreoPagos/municipio")
@@ -213,30 +241,37 @@ public class MonitoreoPagosRestCtrl {
         datos.put("provincia", parametrosReporte.getProvincia());
         datos.put("municipio", parametrosReporte.getMunicipio());
             
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        try {
+        	Connection conexion = secondaryDataSource.getConnection();
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
-        if(parametrosReporte.getTipo().equals("pdf")){
-            response.setContentType("application/x-pdf");
-        }else{
-            response.setContentType("application/vnd.ms-excel");
-        }
-
-        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosMunicipio."+parametrosReporte.getTipo());
-        OutputStream outStream = response.getOutputStream();
-
-        if(parametrosReporte.getTipo().equals("pdf")){
-            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
-        }
-        if(parametrosReporte.getTipo().equals("xlsx")){
-            JRXlsxExporter exporter = new JRXlsxExporter();
-            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
-            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
-            configuration.setOnePagePerSheet(true);
-            configuration.setDetectCellType(true);
-            exporter.setConfiguration(configuration);
-            exporter.exportReport();
-        }            
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            response.setContentType("application/x-pdf");
+	        }else{
+	            response.setContentType("application/vnd.ms-excel");
+	        }
+	
+	        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosMunicipio."+parametrosReporte.getTipo());
+	        OutputStream outStream = response.getOutputStream();
+	
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+	        }
+	        if(parametrosReporte.getTipo().equals("xlsx")){
+	            JRXlsxExporter exporter = new JRXlsxExporter();
+	            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+	            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+	            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+	            configuration.setOnePagePerSheet(true);
+	            configuration.setDetectCellType(true);
+	            exporter.setConfiguration(configuration);
+	            exporter.exportReport();
+	        }     
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+			logger.error("Error");
+			logger.error(e.toString());
+		}         
     };
     
     @PostMapping("/monitoreoPagos/redSalud")
@@ -261,30 +296,37 @@ public class MonitoreoPagosRestCtrl {
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("redSalud", parametrosReporte.getRedSalud());
             
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        try {
+        	Connection conexion = secondaryDataSource.getConnection();
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);  
         
-        if(parametrosReporte.getTipo().equals("pdf")){
-            response.setContentType("application/x-pdf");
-        }else{
-            response.setContentType("application/vnd.ms-excel");
-        }
-
-        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosRedSalud."+parametrosReporte.getTipo());
-        OutputStream outStream = response.getOutputStream();
-
-        if(parametrosReporte.getTipo().equals("pdf")){
-            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
-        }
-        if(parametrosReporte.getTipo().equals("xlsx")){
-            JRXlsxExporter exporter = new JRXlsxExporter();
-            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
-            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
-            configuration.setOnePagePerSheet(true);
-            configuration.setDetectCellType(true);
-            exporter.setConfiguration(configuration);
-            exporter.exportReport();
-        }            
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            response.setContentType("application/x-pdf");
+	        }else{
+	            response.setContentType("application/vnd.ms-excel");
+	        }
+	
+	        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosRedSalud."+parametrosReporte.getTipo());
+	        OutputStream outStream = response.getOutputStream();
+	
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+	        }
+	        if(parametrosReporte.getTipo().equals("xlsx")){
+	            JRXlsxExporter exporter = new JRXlsxExporter();
+	            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+	            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+	            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+	            configuration.setOnePagePerSheet(true);
+	            configuration.setDetectCellType(true);
+	            exporter.setConfiguration(configuration);
+	            exporter.exportReport();
+	        }            
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+			logger.error("Error");
+			logger.error(e.toString());
+		}   
     };
     
     @PostMapping("/monitoreoPagos/establecimiento")
@@ -310,30 +352,39 @@ public class MonitoreoPagosRestCtrl {
         datos.put("redSalud", parametrosReporte.getRedSalud());
         datos.put("centroSalud", parametrosReporte.getCentroSalud());
             
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        try {
+        	Connection conexion = secondaryDataSource.getConnection();
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
-        if(parametrosReporte.getTipo().equals("pdf")){
-            response.setContentType("application/x-pdf");
-        }else{
-            response.setContentType("application/vnd.ms-excel");
-        }
-
-        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosEstablecimiento."+parametrosReporte.getTipo());
-        OutputStream outStream = response.getOutputStream();
-
-        if(parametrosReporte.getTipo().equals("pdf")){
-            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
-        }
-        if(parametrosReporte.getTipo().equals("xlsx")){
-            JRXlsxExporter exporter = new JRXlsxExporter();
-            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
-            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
-            configuration.setOnePagePerSheet(true);
-            configuration.setDetectCellType(true);
-            exporter.setConfiguration(configuration);
-            exporter.exportReport();
-        }            
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            response.setContentType("application/x-pdf");
+	        }else{
+	            response.setContentType("application/vnd.ms-excel");
+	        }
+	
+	        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosEstablecimiento."+parametrosReporte.getTipo());
+	        OutputStream outStream = response.getOutputStream();
+	
+	        if(parametrosReporte.getTipo().equals("pdf")){
+	            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+	        }
+	        if(parametrosReporte.getTipo().equals("xlsx")){
+	            JRXlsxExporter exporter = new JRXlsxExporter();
+	            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+	            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+	            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+	            configuration.setOnePagePerSheet(true);
+	            configuration.setDetectCellType(true);
+	            exporter.setConfiguration(configuration);
+	            exporter.exportReport();
+	        }      
+        
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+			logger.error("Error");
+			logger.error(e.toString());
+		}   
+        
     };
     
     @PostMapping("/monitoreoPagos/medico")
@@ -358,32 +409,42 @@ public class MonitoreoPagosRestCtrl {
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("redSalud", parametrosReporte.getRedSalud());
         datos.put("centroSalud", parametrosReporte.getCentroSalud());
-        datos.put("medico", parametrosReporte.getMedico());
-            
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
-        
-        if(parametrosReporte.getTipo().equals("pdf")){
-            response.setContentType("application/x-pdf");
-        }else{
-            response.setContentType("application/vnd.ms-excel");
-        }
+        datos.put("medico", parametrosReporte.getMedico());        
+               
+        try {
+        	Connection conexion = secondaryDataSource.getConnection();
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
+        	
+            if(parametrosReporte.getTipo().equals("pdf")){
+                response.setContentType("application/x-pdf");
+            }else{
+                response.setContentType("application/vnd.ms-excel");
+            }
 
-        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosMedico."+parametrosReporte.getTipo());
-        OutputStream outStream = response.getOutputStream();
+            response.setHeader("Content-disposition", "inline; filename=monitoreoPagosMedico."+parametrosReporte.getTipo());
+            OutputStream outStream = response.getOutputStream();
 
-        if(parametrosReporte.getTipo().equals("pdf")){
-            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
-        }
-        if(parametrosReporte.getTipo().equals("xlsx")){
-            JRXlsxExporter exporter = new JRXlsxExporter();
-            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
-            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
-            configuration.setOnePagePerSheet(true);
-            configuration.setDetectCellType(true);
-            exporter.setConfiguration(configuration);
-            exporter.exportReport();
-        }            
+            if(parametrosReporte.getTipo().equals("pdf")){
+                JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+            }
+            if(parametrosReporte.getTipo().equals("xlsx")){
+                JRXlsxExporter exporter = new JRXlsxExporter();
+                exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+                exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+                SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+                configuration.setOnePagePerSheet(true);
+                configuration.setDetectCellType(true);
+                exporter.setConfiguration(configuration);
+                exporter.exportReport();
+            }    
+        	
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+			logger.error("Error");
+			logger.error(e.toString());
+			System.out.print("*********************////error\\\\*****************");
+
+		}                
     };
     
     /*reportes excel sin formato*/
@@ -401,20 +462,27 @@ public class MonitoreoPagosRestCtrl {
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
         datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
             
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        try {
+        	Connection conexion = secondaryDataSource.getConnection();
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);   
         
-        response.setContentType("application/vnd.ms-excel");
-        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosNacional."+parametrosReporte.getTipo());
-
-        OutputStream outStream = response.getOutputStream();
-        JRXlsxExporter exporter = new JRXlsxExporter();
-        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
-        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
-        configuration.setOnePagePerSheet(true);
-        configuration.setDetectCellType(true);
-        exporter.setConfiguration(configuration);
-        exporter.exportReport();                   
+	        response.setContentType("application/vnd.ms-excel");
+	        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosNacional."+parametrosReporte.getTipo());
+	
+	        OutputStream outStream = response.getOutputStream();
+	        JRXlsxExporter exporter = new JRXlsxExporter();
+	        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+	        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+	        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+	        configuration.setOnePagePerSheet(true);
+	        configuration.setDetectCellType(true);
+	        exporter.setConfiguration(configuration);
+	        exporter.exportReport();    
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+			logger.error("Error");
+			logger.error(e.toString());
+		}  
     };
     
     @PostMapping("/monitoreoPagos/departamentoExcel")
@@ -431,20 +499,27 @@ public class MonitoreoPagosRestCtrl {
         datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
         datos.put("departamento", parametrosReporte.getDepartamento());
             
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        try {
+        	Connection conexion = secondaryDataSource.getConnection();
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
-        response.setContentType("application/vnd.ms-excel");
-        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosDepartamento."+parametrosReporte.getTipo());
-        OutputStream outStream = response.getOutputStream();
-
-	    JRXlsxExporter exporter = new JRXlsxExporter();
-	    exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-	    exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
-	    SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
-	    configuration.setOnePagePerSheet(true);
-	    configuration.setDetectCellType(true);
-	    exporter.setConfiguration(configuration);
-	    exporter.exportReport();       
+	        response.setContentType("application/vnd.ms-excel");
+	        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosDepartamento."+parametrosReporte.getTipo());
+	        OutputStream outStream = response.getOutputStream();
+	
+		    JRXlsxExporter exporter = new JRXlsxExporter();
+		    exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+		    exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+		    SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+		    configuration.setOnePagePerSheet(true);
+		    configuration.setDetectCellType(true);
+		    exporter.setConfiguration(configuration);
+		    exporter.exportReport();     
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+			logger.error("Error");
+			logger.error(e.toString());
+		}  
     };
     
     @PostMapping("/monitoreoPagos/provinciaExcel")
@@ -462,20 +537,27 @@ public class MonitoreoPagosRestCtrl {
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("provincia", parametrosReporte.getProvincia());
             
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        try {
+        	Connection conexion = secondaryDataSource.getConnection();
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
-        response.setContentType("application/vnd.ms-excel");
-        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosProvincia."+parametrosReporte.getTipo());
-        OutputStream outStream = response.getOutputStream();
-
-        JRXlsxExporter exporter = new JRXlsxExporter();
-        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
-        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
-        configuration.setOnePagePerSheet(true);
-        configuration.setDetectCellType(true);
-        exporter.setConfiguration(configuration);
-        exporter.exportReport();          
+	        response.setContentType("application/vnd.ms-excel");
+	        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosProvincia."+parametrosReporte.getTipo());
+	        OutputStream outStream = response.getOutputStream();
+	
+	        JRXlsxExporter exporter = new JRXlsxExporter();
+	        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+	        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+	        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+	        configuration.setOnePagePerSheet(true);
+	        configuration.setDetectCellType(true);
+	        exporter.setConfiguration(configuration);
+	        exporter.exportReport();   
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+			logger.error("Error");
+			logger.error(e.toString());
+		}    
     };
     
     @PostMapping("/monitoreoPagos/municipioExcel")
@@ -494,20 +576,27 @@ public class MonitoreoPagosRestCtrl {
         datos.put("provincia", parametrosReporte.getProvincia());
         datos.put("municipio", parametrosReporte.getMunicipio());
             
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        try {
+        	Connection conexion = secondaryDataSource.getConnection();
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
-        response.setContentType("application/vnd.ms-excel");
-        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosMunicipio."+parametrosReporte.getTipo());
-        OutputStream outStream = response.getOutputStream();
-
-        JRXlsxExporter exporter = new JRXlsxExporter();
-        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
-        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
-        configuration.setOnePagePerSheet(true);
-        configuration.setDetectCellType(true);
-        exporter.setConfiguration(configuration);
-        exporter.exportReport();           
+	        response.setContentType("application/vnd.ms-excel");
+	        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosMunicipio."+parametrosReporte.getTipo());
+	        OutputStream outStream = response.getOutputStream();
+	
+	        JRXlsxExporter exporter = new JRXlsxExporter();
+	        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+	        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+	        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+	        configuration.setOnePagePerSheet(true);
+	        configuration.setDetectCellType(true);
+	        exporter.setConfiguration(configuration);
+	        exporter.exportReport();   
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+			logger.error("Error");
+			logger.error(e.toString());
+		}    
     };
     
     @PostMapping("/monitoreoPagos/redSaludExcel")
@@ -525,20 +614,27 @@ public class MonitoreoPagosRestCtrl {
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("redSalud", parametrosReporte.getRedSalud());
             
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        try {
+        	Connection conexion = secondaryDataSource.getConnection();
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
-        response.setContentType("application/vnd.ms-excel");
-        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosRedSalud."+parametrosReporte.getTipo());
-        OutputStream outStream = response.getOutputStream();
-
-        JRXlsxExporter exporter = new JRXlsxExporter();
-        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
-        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
-        configuration.setOnePagePerSheet(true);
-        configuration.setDetectCellType(true);
-        exporter.setConfiguration(configuration);
-        exporter.exportReport();           
+	        response.setContentType("application/vnd.ms-excel");
+	        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosRedSalud."+parametrosReporte.getTipo());
+	        OutputStream outStream = response.getOutputStream();
+	
+	        JRXlsxExporter exporter = new JRXlsxExporter();
+	        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+	        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+	        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+	        configuration.setOnePagePerSheet(true);
+	        configuration.setDetectCellType(true);
+	        exporter.setConfiguration(configuration);
+	        exporter.exportReport();       
+			} catch (JRException| SQLException  e) {
+				e.printStackTrace();
+			logger.error("Error");
+			logger.error(e.toString());
+			}  
     };
     
     @PostMapping("/monitoreoPagos/establecimientoExcel")
@@ -557,20 +653,27 @@ public class MonitoreoPagosRestCtrl {
         datos.put("redSalud", parametrosReporte.getRedSalud());
         datos.put("centroSalud", parametrosReporte.getCentroSalud());
             
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        try {
+        	Connection conexion = secondaryDataSource.getConnection();
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
-        response.setContentType("application/vnd.ms-excel");
-        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosEstablecimiento."+parametrosReporte.getTipo());
-        OutputStream outStream = response.getOutputStream();
-
-	    JRXlsxExporter exporter = new JRXlsxExporter();
-	    exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-	    exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
-	    SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
-	    configuration.setOnePagePerSheet(true);
-	    configuration.setDetectCellType(true);
-	    exporter.setConfiguration(configuration);
-	    exporter.exportReport();        
+	        response.setContentType("application/vnd.ms-excel");
+	        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosEstablecimiento."+parametrosReporte.getTipo());
+	        OutputStream outStream = response.getOutputStream();
+	
+		    JRXlsxExporter exporter = new JRXlsxExporter();
+		    exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+		    exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+		    SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+		    configuration.setOnePagePerSheet(true);
+		    configuration.setDetectCellType(true);
+		    exporter.setConfiguration(configuration);
+		    exporter.exportReport();        
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+			logger.error("Error");
+			logger.error(e.toString());
+		}
     };
     
     @PostMapping("/monitoreoPagos/medicoExcel")
@@ -590,19 +693,26 @@ public class MonitoreoPagosRestCtrl {
         datos.put("centroSalud", parametrosReporte.getCentroSalud());
         datos.put("medico", parametrosReporte.getMedico());
             
-        JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, secondaryDataSource.getConnection());
+        try {
+        	Connection conexion = secondaryDataSource.getConnection();
+        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
-        response.setContentType("application/vnd.ms-excel");
-        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosMedico."+parametrosReporte.getTipo());
-        OutputStream outStream = response.getOutputStream();
-
-        JRXlsxExporter exporter = new JRXlsxExporter();
-        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
-        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
-        configuration.setOnePagePerSheet(true);
-        configuration.setDetectCellType(true);
-        exporter.setConfiguration(configuration);
-        exporter.exportReport();           
+	        response.setContentType("application/vnd.ms-excel");
+	        response.setHeader("Content-disposition", "inline; filename=monitoreoPagosMedico."+parametrosReporte.getTipo());
+	        OutputStream outStream = response.getOutputStream();
+	
+	        JRXlsxExporter exporter = new JRXlsxExporter();
+	        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+	        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+	        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+	        configuration.setOnePagePerSheet(true);
+	        configuration.setDetectCellType(true);
+	        exporter.setConfiguration(configuration);
+	        exporter.exportReport();       
+		} catch (JRException| SQLException  e) {
+			e.printStackTrace();
+			logger.error("Error");
+			logger.error(e.toString());
+		}
     };
 }

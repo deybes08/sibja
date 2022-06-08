@@ -65,7 +65,7 @@ export class BeneficiarioService {
         Swal.fire('Error al Subir el Archivo ', e.error.message, 'error');
         return throwError(e);
       })
-    );;
+    );
   }
 
   deleteBeneficiario(beneficiario: Beneficiario):Observable<any> {

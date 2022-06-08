@@ -67,7 +67,6 @@ export const formatdatepicker = function(fecha) {
     return resultado;
 };
 
-
 export const verificadorFiltroReporte = function(parametrosReporte:ParametrosReporte) {
 
     let nuevoParametroReporte = new ParametrosReporte();
