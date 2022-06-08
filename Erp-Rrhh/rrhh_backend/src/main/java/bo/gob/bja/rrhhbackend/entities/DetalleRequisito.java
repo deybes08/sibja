@@ -27,7 +27,6 @@ public class DetalleRequisito implements Serializable{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_detalle_requito")
     private Long idDetalleRequisito;
-    private String estadoDetalle;
     private Boolean estado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})

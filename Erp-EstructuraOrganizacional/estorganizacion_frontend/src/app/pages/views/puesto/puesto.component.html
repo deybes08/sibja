@@ -118,8 +118,16 @@
                 <label class="col-md-3 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>&nbsp;Descripcion
                     :</label>
                 <div class="col-md-8  p-l-5 p-r-5">
-                    <input type="text" class="form-control" [(ngModel)]="puesto.descripcion" (ngModelChange)="puesto.descripcion = $event.toUpperCase()" name="descripcion" placeholder="Ingrese descripcion "  #descripcion="ngModel" 
-                    [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" required/>
+                    <input 
+                    type="text" 
+                    class="form-control" 
+                    [(ngModel)]="puesto.descripcion" 
+                    (ngModelChange)="puesto.descripcion = $event.toUpperCase()" 
+                    name="descripcion" 
+                    placeholder="Ingrese descripcion "  
+                    #descripcion="ngModel" 
+                    [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" 
+                    required/>
                     <div class="invalid-feedback">
                         <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
                     </div>

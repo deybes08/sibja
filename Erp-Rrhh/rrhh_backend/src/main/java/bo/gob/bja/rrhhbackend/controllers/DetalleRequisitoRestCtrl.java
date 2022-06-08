@@ -41,6 +41,11 @@ public class DetalleRequisitoRestCtrl {
         return detalleRequisitoService.findByGestion(gestion, PageRequest.of(page, 10));
     }
 
+    @GetMapping("/detalleRequisito/asignados/{gestion}")
+    public List<DetalleRequisito> findByGestion(@PathVariable Gestion gestion){
+        return detalleRequisitoService.findByGestion(gestion);
+    }
+
     @GetMapping("/detalleRequisito/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){
         
@@ -93,8 +98,6 @@ public class DetalleRequisitoRestCtrl {
         } 
 
         try {
-            detalleRequisitoActual.setGestion(detalleRequisito.getGestion());
-            detalleRequisitoActual.setEstadoDetalle(detalleRequisito.getEstadoDetalle());
             detalleRequisitoActual.setEstado(detalleRequisito.getEstado());
             
             detalleRequisitoUpdate = detalleRequisitoService.save(detalleRequisitoActual);

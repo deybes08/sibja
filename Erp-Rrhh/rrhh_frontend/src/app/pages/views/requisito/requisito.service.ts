@@ -20,6 +20,10 @@ export class RequisitoService {
     return this.http.get<Requisito[]>(this.host);
   }
 
+  getRequisitoByGestionSinAsignar(gestion: Gestion): Observable<Requisito[]> {
+    return this.http.get<Requisito[]>(`${this.host}/sinAsignar/${gestion.idGestion}`);
+  }
+
   createRequisito(requisito: Requisito): Observable<any> {
     return this.http.post<any>(this.host, requisito).pipe(
       catchError(e => {

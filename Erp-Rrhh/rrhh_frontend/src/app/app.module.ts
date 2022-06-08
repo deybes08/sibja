@@ -73,6 +73,8 @@ import { DocumentoComponent } from './pages/views/documento/documento.component'
 import { RequisitoComponent } from './pages/views/requisito/requisito.component';
 import { OficinaComponent } from './pages/views/oficina/oficina.component';
 import { PaginadorComponent } from './components/paginador/paginador.component';
+import { RequsitosHabilitadosComponent } from './pages/views/requsitos-habilitados/requsitos-habilitados.component';
+import { DetalleRequisitoComponent } from './pages/views/detalle-requisito/detalle-requisito.component';
 
 @NgModule({
   declarations: [
@@ -113,7 +115,9 @@ import { PaginadorComponent } from './components/paginador/paginador.component';
     CasComponent,
     DocumentoComponent,
     RequisitoComponent,
-    OficinaComponent
+    OficinaComponent,
+    RequsitosHabilitadosComponent,
+    DetalleRequisitoComponent
    
   ],
   imports: [

@@ -47,4 +47,9 @@ public class DetalleRequisitoServiceImpl implements IDetalleRequisitoService{
     public Page<DetalleRequisito> findByGestion(Gestion gestion, Pageable page) {
         return detalleRequisitoDao.findByGestion(gestion, page);
     }
+
+    @Override
+    public List<DetalleRequisito> findByGestion(Gestion gestion) {
+        return detalleRequisitoDao.findByGestion(gestion);
+    }
 }
