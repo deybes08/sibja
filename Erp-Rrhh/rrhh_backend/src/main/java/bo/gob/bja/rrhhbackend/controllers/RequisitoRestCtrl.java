@@ -43,6 +43,11 @@ public class RequisitoRestCtrl {
         return requisitoService.findByDescripcion(descripcion, PageRequest.of(page, 10));
     }
 
+    @GetMapping("/requisito/sinAsignar/{idGestion}")
+    public List<Requisito> findByGestionSinAsignar(@PathVariable Long idGestion){
+        return requisitoService.findByGestionSinAsignar(idGestion);
+    }
+
     @GetMapping("/requisito/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){
         

@@ -40,7 +40,10 @@ export class PuestoComponent implements OnInit {
   pageSize:number;
   /*****************************/
 
-  constructor(private puestoService: PuestoService,private paginadorService: PaginadorService, private ngModal:NgbModal, private activateRoute: ActivatedRoute) {
+  constructor(
+    private puestoService: PuestoService, 
+    private ngModal:NgbModal
+    ) {
     this.modalOptions={
       backdrop: 'static',
       backdropClass: 'customBackdrop',

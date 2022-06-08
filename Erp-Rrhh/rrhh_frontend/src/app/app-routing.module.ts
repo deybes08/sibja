@@ -29,6 +29,8 @@ import { CasComponent } from './pages/views/cas/cas.component';
 import { DocumentoComponent } from './pages/views/documento/documento.component';
 import { RequisitoComponent } from './pages/views/requisito/requisito.component';
 import { OficinaComponent } from './pages/views/oficina/oficina.component';
+import { RequsitosHabilitadosComponent } from './pages/views/requsitos-habilitados/requsitos-habilitados.component';
+import { DetalleRequisitoComponent } from './pages/views/detalle-requisito/detalle-requisito.component';
 
 // Home
 
@@ -64,6 +66,8 @@ const routes: Routes = [
   { path: 'documento/:idempleado', component: DocumentoComponent, data: { title: 'Documento' } },
   { path: 'requisito', component: RequisitoComponent, canActivate: [AuthGuard], data: { title: 'Requisito' } },
   { path: 'oficina', component: OficinaComponent, canActivate: [AuthGuard], data: { title: 'Oficina' } },
+  { path: 'requisitosHabilitados', component: RequsitosHabilitadosComponent, canActivate: [AuthGuard], data: { title: 'Red de Salud' } },
+  { path: 'detalleRequisitos', component: DetalleRequisitoComponent, canActivate: [AuthGuard], data: { title: 'Detalle Requisitos' } },
 ];
 
 @NgModule({

@@ -20,4 +20,6 @@ public interface IRequisitoService {
     public List<Requisito> findByEstadoTrue();
 
     public Page<Requisito> findByDescripcion(String descripcion, Pageable pageable);
+
+    public List<Requisito> findByGestionSinAsignar(Long idGestion);
 }

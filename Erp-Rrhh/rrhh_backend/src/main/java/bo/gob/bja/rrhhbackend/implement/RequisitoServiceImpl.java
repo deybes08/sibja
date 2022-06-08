@@ -52,4 +52,9 @@ public class RequisitoServiceImpl implements IRequisitoService {
     public Page<Requisito> findByDescripcion(String descripcion, Pageable pageable) {
         return requisitoDao.findByDescripcion(descripcion, pageable);
     }
+
+    @Override
+    public List<Requisito> findByGestionSinAsignar(Long idGestion) {
+        return requisitoDao.findByGestionSinAsignar(idGestion);
+    }
 }

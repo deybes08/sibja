@@ -22,4 +22,14 @@ public interface IRequisitoDao extends JpaRepository<Requisito, Long> {
                     + "inner join rrhh.parametricas on parametricas.id_parametrica = requisito.id_parametrica \n"
                     + "where descripcion like concat('%', :descripcion, '%')", nativeQuery = true)
     Page<Requisito> findByDescripcion(String descripcion, Pageable pageable);
+
+    @Query(value = "select * \n"
+            + "from rrhh.parametricas p \n"
+            + "inner join rrhh.requisito r on p.id_parametrica = r.id_parametrica \n"
+            + "where not exists (select * \n"
+            + "                from rrhh.detalle_requisito dr \n"
+            + "                where dr.id_parametrica = p.id_parametrica \n"
+            + "                and dr.id_gestion = :idGestion) \n"
+            + "and p.estado = true", nativeQuery = true)
+    List<Requisito> findByGestionSinAsignar(Long idGestion);
 }

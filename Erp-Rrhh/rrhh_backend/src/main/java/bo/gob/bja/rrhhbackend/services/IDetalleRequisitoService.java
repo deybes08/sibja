@@ -19,4 +19,8 @@ public interface IDetalleRequisitoService {
     public void delete(Long id);
 
     public Page<DetalleRequisito> findByGestion(Gestion gestion, Pageable page);
+
+    public List<DetalleRequisito> findByGestion(Gestion gestion);
+
+    public List<DetalleRequisito> findRequisitosDisponibles(Long idGestion, Long idFilePersonal);
 }

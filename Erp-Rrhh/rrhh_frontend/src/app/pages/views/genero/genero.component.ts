@@ -26,7 +26,7 @@ export class GeneroComponent implements OnInit {
       backdropClass: 'customBackdrop',      
       keyboard: false
     };
-   }
+  }
 
   ngOnInit() {
     this.getAllGeneros();
@@ -75,8 +75,7 @@ export class GeneroComponent implements OnInit {
           }
         });
       });
-    }
-    
+    }  
   }
 
   update(): void {

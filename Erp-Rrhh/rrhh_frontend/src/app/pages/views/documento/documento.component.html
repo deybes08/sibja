@@ -1,60 +1,149 @@
 <panel title="{{tituloPanel}}" >
     <div class="panel-body">
-        <div class="row">
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                    <label>
-                        {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
-                    </label>
-                </b>
+        <div class="row mb-3">
+            <div class="col-md-3 text-center">
+                <img 
+                *ngIf="empleado?.foto" 
+                src="{{rutaImagen+empleado.foto}}"
+                alt="{{empleado.foto}}" 
+                class="img-thumbnail rounded mx-auto" 
+                style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
+    
+                <img  
+                *ngIf="!empleado?.foto" 
+                src="{{rutaImagenDefault}}"
+                class="img-thumbnail rounded" 
+                style="width: 150px;">
             </div>
             <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                    <label>
-                        {{empleado.nroDocumento}}
-                    </label>
-                </b>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                        <label>
+                            {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">FECHA NACIMEINTO:</label>
+                        <label>
+                            {{empleado.fechaNacimiento}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">NRO. DOCUMENTO:</label>
+                        <label>
+                            {{empleado.nroDocumento}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">TIPO SANGRE:</label>
+                        <label>
+                            {{empleado.tipoSangre}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">CORREO:</label>
+                        <label>
+                            {{empleado.correoElectronico}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">CELULAR:</label>
+                        <label>
+                            {{empleado.celular}}
+                        </label>
+                    </b>
+                </div>
             </div>
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">FECHA NACIMEINTO:</label>
-                    <label>
-                        {{empleado.fechaNacimiento}}
-                    </label>
-                </b>
+
+            <div class="col-md-4">
+                <div *ngIf="verContrato" class="text-center mt-3">
+                    <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
+                        <div class="stats-icon stats-icon-lg">
+                            <i class="fa fa-users fa-fw"></i>
+                        </div>
+                        <div class="stats-content">
+                            <div class="stats-title text-white-lighter text-center">
+                                <h4><b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b></h4>
+                            </div>
+                            <div class="stats-number text-center m-b-5">
+                                {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
+                            </div>
+                            <div class="stats-desc text-white-lighter text-center mt-1">
+                                <h5>{{ contratoInformacion.fechaInicio + '  -  ' + contratoInformacion.fechaFin }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="verItem">
+                    <div class="widget widget-stats bg-gradient-green m-b-5">
+                        <div class="stats-icon stats-icon-lg">
+                            <i class="fa fa-users fa-fw"></i>
+                        </div>
+                        <div class="stats-content">
+                            <div class="stats-title text-white-lighter text-center">
+                                <h4><b>{{ 'ITEM: ' + itemInformacion.item }}</b></h4>
+                            </div>
+                            <div class="stats-number m-b-5 text-center">
+                                {{ plantaInformacion.organigramaDetalle.cargos.descripcion }}
+                            </div>
+                            <div class="stats-desc text-white-lighter mt-1 text-center">
+                                <h5>{{ plantaInformacion.organigramaDetalle.unidadorganizacional.descripcion }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="verInactivo" class="text-center mt-3">
+                    <div class="widget widget-stats bg-gradient-orange-red m-b-5">
+                        <div class="stats-icon stats-icon-lg">
+                            <i class="fa fa-users fa-fw"></i>
+                        </div>
+                        <div class="stats-content">
+                            <div class="stats-title text-white-lighter text-center">
+                                <h4>No se encotro un Contrato o Item</h4>
+                            </div>
+                            <div class="stats-number m-b-5">
+                                ACTIVO
+                            </div>
+                            <div class="stats-desc text-white-lighter text-center mt-1">
+                                <h5>Registrado dentro el sistema para este empleado.</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-        <div class="row mb-4">
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">TIPO SANGRE:</label>
-                    <label>
-                        {{empleado.tipoSangre}}
-                    </label>
-                </b>
-            </div>
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">CORREO:</label>
-                    <label>
-                        {{empleado.correoElectronico}}
-                    </label>
-                </b>
-            </div>
-            <div class="col-md-4 text-left">
-                <b>
-                    <label class="text-info mr-2">CELULAR:</label>
-                    <label>
-                        {{empleado.celular}}
-                    </label>
-                </b>
-            </div>
-        </div>
-        <div class="row p-b-5">
+        
+        <div class="row p-b-5 mt-3 mb-3">
             <div class="col-md-4 text-left">Total {{total}}</div>
             <div class="col-md-4">
+                <div class="input-group">
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="gestion"
+                    [(ngModel)]="gestion"
+                    (ngModelChange)="getDocumentosVerificados()"
+                    title="GESTION"
+                    >
+                    <option value="undefined" disabled selected>Gestión</option>
+                        <option
+                        *ngFor="let gestion of gestiones"
+                        [ngValue]="gestion"
+                        >
+                        {{ gestion.gestion }}
+                        </option>
+                    </select>
+                </div>
             </div>
             <div class="col-md-4 text-right">
                 <a 
@@ -84,98 +173,165 @@
                 [routerLink]="[ruta]">
                     <i class="fa fa-arrow-left"></i>
                 </a>
+
+                <button 
+                title="NUEVO REGISTRO REQUISITO PRESENTADO" 
+                class="btn btn-md btn-primary" 
+                [disabled]="gestion.estado != 'VIGENTE'" 
+                (click)="agregarDetalleRequisito(modalVerificacion)">
+                    <i class="fa fa-plus"></i>
+                </button>
             </div>
         </div>
         <div data-scrollbar="true" data-height="280px">
             <div class="table-responsive">
-                <div class="alert alert-info" *ngIf="requisitos?.length == 0">
+                <div class="alert alert-info" *ngIf="requisitosVerificados?.length == 0">
                     <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                 </div>
-                <a *ngFor="let requisito of requisitos" class="btn btn-dark text-white mr-2 mb-2" (click)="amDocumento(requisito, am)"><i class="fas fa-folder-open fa-7x"></i><br>{{requisito.descripcion}}</a>
+                <table class="table table-hover table-stripet" *ngIf="requisitosVerificados?.length>0">
+                <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Requisito</th>
+                            <th class="text-center">Estado</th>
+                            <th class="text-center">Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let requisitoVerificado of requisitosVerificados; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{requisitoVerificado.detalleRequisito.requisito.descripcion}}</td>
+                            <td class="text-center">
+                                <label 
+                                class="label label-success" 
+                                *ngIf="requisitoVerificado.estado">
+                                    ACTIVO
+                                </label>
+                                <label 
+                                class="label label-danger" 
+                                *ngIf="!requisitoVerificado.estado">
+                                    INACTIVO
+                                </label>
+                            </td>
+                            <td class="text-center">
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-success mr-1"
+                                (click)="darAlta(requisitoVerificado)"
+                                *ngIf="!requisitoVerificado.estado  && gestion.estado=='VIGENTE'">
+                                    <i class="fa fa-thumbs-up"></i>
+                                </a>
+
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-danger" 
+                                (click)="darBaja(requisitoVerificado)"
+                                *ngIf="requisitoVerificado.estado && gestion.estado=='VIGENTE'">
+                                    <i class="fa fa-thumbs-down"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <ngb-pagination 
+                class="d-flex justify-content-center table-responsive" 
+                *ngIf="requisitosVerificados?.length>0" 
+                (pageChange)="cambioPagina($event)" 
+                [collectionSize]="totalElements" 
+                [(page)]="currenPage"
+                [pageSize]="itemsPage" 
+                [maxSize]="10" 
+                [rotate]="true" 
+                [boundaryLinks]="true"
+                >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+                </ngb-pagination>
             </div>
         </div>
     </div>
 </panel>
 
-<ng-template #am let-c="close" let-d="dismiss" >
+<ng-template #modalVerificacion let-c="close" let-d="dismiss" >
     <div class="modal-header">
-        <h4 class="modal-title">{{ tituloModal | uppercase }}</h4>
+        <h4 class="modal-title">{{ titulo | uppercase }}</h4>
     </div>
     <div class="modal-body">
-        <form #myForm="ngForm">
-            <div [hidden]="mostrarVentana">
-                <div class="row">
-                    <div class="col-md-6">
-                        <b>
-                            <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                            <label>
-                                {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
-                            </label>
-                        </b>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="col-md-4 text-left">Total {{totalDocumentos}}</div>
-                    <div class="col-md-4">
-                    </div>
-                    <div class="col-md-4 text-right">
-                        <a href="javascript:void(0)" title="NUEVO" class="btn btn-md btn-primary" (click)="validarVentana(undefined)"><i class="fa fa-plus"></i></a>
-                    </div>
-                </div>
-                <div class="row">
-                    <div class="table-responsive">
-                        <div class="alert alert-info" *ngIf="documentos?.length == 0">
-                            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
-                        </div>
-                        <table class="table table-hover table-stripet" *ngIf="documentos?.length>0">
-                            <thead>
-                                <tr>
-                                    <th>Nro.</th>
-                                    <th>Fecha Registro</th>
-                                    <th>Observación</th>
-                                    <th>Estado</th>
-                                    <th>Opciones</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr *ngFor="let documento of documentos; let i = index " >
-                                    <td>{{i + 1}}</td>
-                                    <td>{{documento.fechaRegistro}}</td>
-                                    <td>{{documento.observacion}}</td>
-                                    <td>
-                                        <label class="label label-default" *ngIf="documento.estado=='ENTREGADO'" >ENTREGADO</label>
-                                        <label class="label label-success" *ngIf="documento.estado=='VERIFICADO'" >VERIFICADO</label>
-                                        <label class="label label-danger" *ngIf="documento.estado=='ANULADO'" >ANULADO</label>
-                                    </td>
-                                    <td>
-                                        <a href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="documento.estado=='VERIFICADO' || documento.estado=='ANULADO'" title="EDITAR REGISTRO" (click)="validarVentana(documento)"><i class="fa fa-edit"></i></a>
-                                        <a href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="documento.estado=='VERIFICADO' || documento.estado=='ANULADO'" title="VERIFICAR DOCUMENTO" (click)="verificarDocumento(documento)"><i class="fa fa-check"></i></a>
-                                        <a href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="documento.estado=='VERIFICADO' || documento.estado=='ANULADO'" title="ELIMINAR REGISTRO" (click)="anularDocumento(documento)"><i class="fa fa-trash"></i></a>
-                                    </td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
+        <div class="row" *ngIf="detallesRequisito?.length > 0">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+        <form class="form-horizontal form-bordered" name="detalleRequisito" #validarForm="ngForm">
+            <div class="input-group mb-3" *ngIf="detallesRequisito?.length > 0">
+                <select
+                class="form-control small p-l-5 p-r-5"
+                name="detalleRequisito"
+                [(ngModel)]="verificacionRequisito.detalleRequisito"
+                title="Detalle Requisito"
+                #requisit="ngModel"
+                [ngClass]="{'is-invalid': requisit?.errors && (requisit?.touched || requisit?.dirty), 'is-valid':requisit?.valid}" 
+                required
+                >
+                    <option value="undefined" disabled selected>Requisito</option>
+                    <option *ngFor="let detalleRequisito of detallesRequisito" [ngValue]="detalleRequisito">
+                        {{ detalleRequisito.requisito.descripcion }}
+                    </option>
+                </select>
+                <span class="input-group-append">
+                    <button 
+                    class="btn btn-primary" 
+                    type="button" 
+                    title="AGREGAR"
+                    (click)="create()"
+                    [disabled]="validarForm.invalid">
+                        <i class="fa fa-plus"></i>
+                    </button>
+                </span>
             </div>
-            <div [hidden]="!mostrarVentana">
-                <div class="row col-md-12 mb-3">
-                    <b class="text-danger">*</b><label for="observacion">Observación</label>
-                    <textarea name="observacion" class="form-control" [(ngModel)]="documento.observacion" placeholder="Observación" #observacion="ngModel"
-                    [ngClass]="{'is-invalid': observacion?.errors && (observacion?.touched || observacion?.dirty), 'is-valid':observacion?.valid}" required></textarea>
-                    <div class="invalid-feedback">
-                        <strong *ngIf="observacion?.errors?.required">Campo requerido</strong>
-                    </div>
-                </div>
-                <div class="row col-md-12 container">
-                    <button class="btn btn-success ml-auto" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
-                    <button class="btn btn-warning ml-auto" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
-                    <button class="btn btn-danger " (click)="cerrarVentana()"><i class="fas fa-times"></i> Atras</button>
-                </div>
+
+            <div class="alert alert-info" *ngIf="requisitosAsignados?.length == 0">
+                <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+            </div>
+
+            <div class="table-wrapper-scroll-y my-custom-scrollbar">
+                <table class="table table-bordered table-striped mb-0" *ngIf="requisitosAsignados?.length>0">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Abreviatura</th>
+                            <th>Requisito</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let detalleRequisitoAsignado of requisitosAsignados; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{detalleRequisitoAsignado.detalleRequisito.requisito.abreviatura}}</td>
+                            <td>{{detalleRequisitoAsignado.detalleRequisito.requisito.descripcion}}</td>
+                            <td class="text-center">
+                                <label 
+                                class="label label-success" 
+                                *ngIf="detalleRequisitoAsignado.estado">
+                                    ACTIVO
+                                </label>
+                                <label 
+                                class="label label-danger" 
+                                *ngIf="!detalleRequisitoAsignado.estado">
+                                    INACTIVO
+                                </label>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
             </div>
         </form>
     </div>
     <div class="modal-footer">
-        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
     </div>
 </ng-template>

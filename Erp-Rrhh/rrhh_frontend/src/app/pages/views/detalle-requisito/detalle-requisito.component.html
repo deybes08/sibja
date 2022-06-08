@@ -1,0 +1,202 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5 mb-3">
+            <div class="col-md-2 text-left">
+                Total {{total}}
+            </div>
+
+            <div class="col-md-8">
+                <div class="input-group">
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="gestion"
+                    [(ngModel)]="gestion"
+                    (ngModelChange)="getDetalleRequisitoByGestion()"
+                    title="GESTION"
+                    >
+                        <option value="undefined" disabled selected>Gestión</option>
+                        <option *ngFor="let gestion of gestiones" [ngValue]="gestion">
+                        {{ gestion.gestion }}
+                        </option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="col-md-2 text-right">
+                <button 
+                [disabled]="estadoBoton == false" 
+                title="NUEVO REGISTRO" 
+                class="btn btn-md btn-primary" 
+                (click)="agregarDetalleRequisito(addDetalleRequisito)"
+                [disabled]="gestion.estado != 'VIGENTE'"
+                >
+                    <i class="fa fa-plus"></i>
+                </button>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="detalleRequisitos?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet" *ngIf="detalleRequisitos?.length>0">
+                <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Abreviatura</th>
+                            <th>Descripcion</th>
+                            <th>Estado</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let detalleRequisito of detalleRequisitos; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{detalleRequisito.requisito.abreviatura}}</td>
+                            <td>{{detalleRequisito.requisito.descripcion}}</td>
+                            <td class="text-center">
+                                <label 
+                                class="label label-success" 
+                                *ngIf="detalleRequisito.estado">
+                                    ACTIVO
+                                </label>
+                                <label 
+                                class="label label-danger" 
+                                *ngIf="!detalleRequisito.estado">
+                                    INACTIVO
+                                </label>
+                            </td>
+                            <td>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-success mr-1"
+                                (click)="darAlta(detalleRequisito)"
+                                *ngIf="!detalleRequisito.estado">
+                                    <i class="fa fa-thumbs-up"></i>
+                                </a>
+
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-danger" 
+                                (click)="darBaja(detalleRequisito)"
+                                *ngIf="detalleRequisito.estado">
+                                    <i class="fa fa-thumbs-down"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <ngb-pagination 
+                class="d-flex justify-content-center table-responsive" 
+                *ngIf="detalleRequisitos?.length>0" 
+                (pageChange)="cambioPagina($event)" 
+                [collectionSize]="totalElements" 
+                [(page)]="currenPage"
+                [pageSize]="itemsPage" 
+                [maxSize]="10" 
+                [rotate]="true" 
+                [boundaryLinks]="true"
+                >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</panel>
+
+<!-- begin modal -->
+<ng-template #addDetalleRequisito let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row" *ngIf="requisitosSinAsignar?.length > 0">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+        <form class="form-horizontal form-bordered" name="puesto" #requisitoForm="ngForm">
+            <div class="input-group" *ngIf="requisitosSinAsignar?.length > 0">
+                <select
+                class="form-control small p-l-5 p-r-5"
+                name="requisito"
+                [(ngModel)]="detalleRequisito.requisito"
+                title="REQUISITO"
+                #requisit="ngModel"
+                [ngClass]="{'is-invalid': requisit?.errors && (requisit?.touched || requisit?.dirty), 'is-valid':requisit?.valid}" 
+                required
+                >
+                    <option value="undefined" disabled selected>Requisito</option>
+                    <option *ngFor="let requisito of requisitosSinAsignar" [ngValue]="requisito">
+                        {{ requisito.descripcion }}
+                    </option>
+                </select>
+                <span class="input-group-append">
+                    <button 
+                    class="btn btn-primary" 
+                    type="button" 
+                    title="AGREGAR"
+                    (click)="create()"
+                    [disabled]="requisitoForm.invalid">
+                        <i class="fa fa-plus"></i>
+                    </button>
+                </span>
+            </div>
+
+            <div class="alert alert-info" *ngIf="requisitosAsignados?.length == 0">
+                <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+            </div>
+
+            <div class="table-wrapper-scroll-y my-custom-scrollbar">
+                <table class="table table-bordered table-striped mb-0" *ngIf="requisitosAsignados?.length>0">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Abreviatura</th>
+                            <th>Descripcion</th>
+                            <th>Estado</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let detalleRequisitoAsignado of requisitosAsignados; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{detalleRequisitoAsignado.requisito.abreviatura}}</td>
+                            <td>{{detalleRequisitoAsignado.requisito.descripcion}}</td>
+                            <td class="text-center">
+                                <label 
+                                class="label label-success" 
+                                *ngIf="detalleRequisitoAsignado.estado">
+                                    ACTIVO
+                                </label>
+                                <label 
+                                class="label label-danger" 
+                                *ngIf="!detalleRequisitoAsignado.estado">
+                                    INACTIVO
+                                </label>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-success" 
+        (click)="create()" 
+        [hidden]="!nuevo"
+        [disabled]="!requisito">
+            <i class="fas fa-check"></i> 
+            Guardar
+        </button>
+        
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
+    </div>
+</ng-template>
+<!-- end modal -->

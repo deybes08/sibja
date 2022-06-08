@@ -27,6 +27,7 @@ public class VerificacionRequisito implements Serializable{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_verificacion_requisito")
     private Long idVerificacionRequisito;
+    private Boolean estado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
@@ -37,4 +38,9 @@ public class VerificacionRequisito implements Serializable{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idFilePersonal")
     private FilePersonal filePersonal;
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idGestion")
+    private Gestion gestion;
 }
