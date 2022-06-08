@@ -142,7 +142,7 @@
         </table>
         <ngb-pagination
             class="d-flex justify-content-center table-responsive"
-            *ngIf="paqueteDepartamentos?.length>0"
+            *ngIf="municipios?.length>0"
             (pageChange)="cambioPagina($event)"
             [collectionSize]="totalElements"
             [(page)]="currenPage"
