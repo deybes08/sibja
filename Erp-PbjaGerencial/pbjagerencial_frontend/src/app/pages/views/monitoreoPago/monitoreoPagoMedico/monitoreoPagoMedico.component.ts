@@ -64,10 +64,6 @@ export class MonitoreoPagoMedicoComponent implements OnInit {
   }
 
   getAllDepartamentos() {
-    this.dparametrosReporte.departamento = "undefined";
-    this.dparametrosReporte.redSalud = "undefined";
-    this.dparametrosReporte.centroSalud = "undefined";
-    this.dparametrosReporte.medico = "undefined";
     this.departamentoService.getAllDepartamentos()
     .subscribe((response) => {
       this.ddepartamentos = response;
@@ -78,27 +74,42 @@ export class MonitoreoPagoMedicoComponent implements OnInit {
     this.dparametrosReporte.redSalud = "undefined";
     this.dparametrosReporte.centroSalud = "undefined";
     this.dparametrosReporte.medico = "undefined";
-    this.redSaludService.getAllRedSaluds(departamento.id)
-    .subscribe((response) => {
-      this.dredSaluds = response;
-    });
+    if(departamento === undefined || departamento === "undefined"){
+      this.dredSaluds = [];
+      this.dcentroSaluds = [];
+      this.dmedicos = [];
+    }else{
+      this.redSaludService.getAllRedSaluds(departamento.id)
+      .subscribe((response) => {
+        this.dredSaluds = response;
+      });
+    }
   }
 
   getAllCentroSaluds(redSalud) {
     this.dparametrosReporte.centroSalud = "undefined";
     this.dparametrosReporte.medico = "undefined";
-    this.centroSaludService.getAllCentroSaludsRedSalud(redSalud.id)
-    .subscribe((response) => {
-      this.dcentroSaluds = response;
-    });
+    if(redSalud === undefined || redSalud === "undefined"){
+      this.dcentroSaluds = [];
+      this.dmedicos = [];
+    }else{
+      this.centroSaludService.getAllCentroSaludsRedSalud(redSalud.id)
+      .subscribe((response) => {
+        this.dcentroSaluds = response;
+      });
+    }
   }
 
   getAllMedicosCentroSalud(centroSalud) {
     this.dparametrosReporte.medico = "undefined";
-    this.medicoService.getAllMedicosCentroSalud(centroSalud.id)
-    .subscribe((response) => {
-      this.dmedicos = response;
-    });
+    if(centroSalud === undefined || centroSalud === "undefined"){
+      this.dmedicos = [];
+    }else{
+      this.medicoService.getAllMedicosCentroSalud(centroSalud.id)
+      .subscribe((response) => {
+        this.dmedicos = response;
+      });
+    }
   }
 
   getCargarReporte(tipo:string){

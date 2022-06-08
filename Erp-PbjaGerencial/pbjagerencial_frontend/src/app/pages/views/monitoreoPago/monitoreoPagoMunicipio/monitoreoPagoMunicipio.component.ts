@@ -60,9 +60,6 @@ export class MonitoreoPagoMunicipioComponent implements OnInit {
   }
 
   getAllDepartamentos() {
-    this.dparametrosReporte.departamento = "undefined";
-    this.dparametrosReporte.provincia = "undefined";
-    this.dparametrosReporte.municipio = "undefined";
     this.departamentoService.getAllDepartamentos()
     .subscribe((response) => {
       this.ddepartamentos = response;
@@ -72,18 +69,27 @@ export class MonitoreoPagoMunicipioComponent implements OnInit {
   getAllProvincias(departamento) {
     this.dparametrosReporte.provincia = "undefined";
     this.dparametrosReporte.municipio = "undefined";
-    this.provinciaService.getAllProvincias(departamento.id)
-    .subscribe((response) => {
-      this.dprovincias = response;
-    });
+    if(departamento === undefined || departamento === "undefined"){
+      this.dprovincias = [];
+      this.dmunicipios = [];
+    }else{
+      this.provinciaService.getAllProvincias(departamento.id)
+      .subscribe((response) => {
+        this.dprovincias = response;
+      });
+    }
   }
 
   getAllMunicipios(provincia) {
     this.dparametrosReporte.municipio = "undefined";
-    this.municipioService.getAllMunicipios(provincia.id)
-    .subscribe((response) => {
-      this.dmunicipios = response;
-    });
+    if(provincia === undefined || provincia === "undefined"){
+      this.dmunicipios = [];
+    }else{
+      this.municipioService.getAllMunicipios(provincia.id)
+      .subscribe((response) => {
+        this.dmunicipios = response;
+      });
+    }
   }
 
   getCargarReporte(tipo:string){

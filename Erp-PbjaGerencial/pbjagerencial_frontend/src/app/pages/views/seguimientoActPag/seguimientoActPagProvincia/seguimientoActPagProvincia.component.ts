@@ -57,8 +57,6 @@ export class SeguimientoActPagProvinciaComponent implements OnInit {
   }
 
   getAllDepartamentos() {
-    this.dparametrosReporte.departamento = "undefined";
-    this.dparametrosReporte.provincia = "undefined";
     this.departamentoService.getAllDepartamentos()
     .subscribe((response) => {
       this.ddepartamentos = response;
@@ -67,10 +65,14 @@ export class SeguimientoActPagProvinciaComponent implements OnInit {
 
   getAllProvincias(departamento) {
     this.dparametrosReporte.provincia = "undefined";
-    this.provinciaService.getAllProvincias(departamento.id)
-    .subscribe((response) => {
-      this.dprovincias = response;
-    });
+    if(departamento === undefined || departamento === "undefined"){
+      this.dprovincias = [];
+    }else{
+      this.provinciaService.getAllProvincias(departamento.id)
+      .subscribe((response) => {
+        this.dprovincias = response;
+      });
+    }
   }
 
   getCargarReporte(tipo:string){
