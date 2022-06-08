@@ -52,4 +52,9 @@ public class DetalleRequisitoServiceImpl implements IDetalleRequisitoService{
     public List<DetalleRequisito> findByGestion(Gestion gestion) {
         return detalleRequisitoDao.findByGestion(gestion);
     }
+
+    @Override
+    public List<DetalleRequisito> findRequisitosDisponibles(Long idGestion, Long idFilePersonal) {
+        return detalleRequisitoDao.findRequisitosDisponibles(idGestion, idFilePersonal);
+    }
 }

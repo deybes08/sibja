@@ -7,6 +7,7 @@ import { environment } from '../../../../environments/environment';
 import { DetalleRequisito } from '../../../entities/DetalleRequisito';
 import { Gestion } from '../../../entities/gestion';
 import swal from 'sweetalert2';
+import { FilePersonal } from '../../../entities/filepersonal';
 
 @Injectable({
   providedIn: 'root'
@@ -57,5 +58,9 @@ export class DetalleRequisitoService {
         return throwError(e);
       })
     );
+  }
+  
+  getRequisitosDisponibles(gestion: Gestion, filePersonal: FilePersonal): Observable<DetalleRequisito[]> {
+    return this.http.get<DetalleRequisito[]>(`${this.host}/disponible/${gestion.idGestion}/${filePersonal.idFilePersonal}`);
   }
 }

@@ -36,6 +36,11 @@ public class DetalleRequisitoRestCtrl {
         return detalleRequisitoService.findAll();
     }
 
+    @GetMapping("/detalleRequisito/disponible/{idGestion}/{idFilePersonal}")
+    public List<DetalleRequisito> detalleDispible(@PathVariable Long idGestion, @PathVariable Long idFilePersonal){
+        return detalleRequisitoService.findRequisitosDisponibles(idGestion, idFilePersonal);
+    }
+
     @GetMapping("/detalleRequisito/page/{page}/{gestion}")
     public Page<DetalleRequisito> findByDescripcionAndDepartamento(@PathVariable Integer page, @PathVariable Gestion gestion){
         return detalleRequisitoService.findByGestion(gestion, PageRequest.of(page, 10));

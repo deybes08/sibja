@@ -9,22 +9,40 @@ import { CondicionlaboralService } from '../condicionlaboral/condicionlaboral.se
 import { EmpleadoService } from '../empleado/empleado.service';
 import { DocumentoService } from './documento.service';
 import swal from 'sweetalert2';
+import { environment } from '../../../../environments/environment';
+import { CondicionLaboral } from '../../../entities/condicionlaboral';
+import { OrganigramaDetalle } from '../../../entities/organigramadetalle';
+import { GestionService } from '../gestion/gestion.service';
+import { Gestion } from '../../../entities/gestion';
+import { tap } from 'rxjs/operators';
+import { VerificacionRequisito } from '../../../entities/VerificacionRequisito';
+import { DetalleRequisitoService } from '../detalle-requisito/detalle-requisito.service';
+import { DetalleRequisito } from '../../../entities/DetalleRequisito';
 
 @Component({
   selector: 'app-documento',
-  templateUrl: './documento.component.html'
+  templateUrl: './documento.component.html',
+  styleUrls: ["./documento.component.css"],
 })
 export class DocumentoComponent implements OnInit {
 
-  documento: Documento = new Documento();
-  documentos: Documento[];
   empleado: Empleado = new Empleado();
   filePersonal: FilePersonal;
   modalOptions: NgbModalOptions;
   requisitos: Requisito[];
   requisito: Requisito;
+  condicionLaboral: CondicionLaboral;
+  contratoInformacion: CondicionLaboral;
+  plantaInformacion: CondicionLaboral;
+  itemInformacion: OrganigramaDetalle;
+  gestiones: Gestion[];
+  gestion: Gestion = new Gestion();
+  requisitosVerificados: VerificacionRequisito[];
+  detallesRequisito: DetalleRequisito[];
+  verificacionRequisito: VerificacionRequisito = new VerificacionRequisito();
+  requisitosAsignados: VerificacionRequisito[];
 
-  tituloPanel: string = 'DOCUMENTOS';
+  tituloPanel: string = 'REQUISITOS PRESENTADOS';
   tituloModal: string;
   total: number;
   mostrarVentana: boolean;
@@ -34,10 +52,35 @@ export class DocumentoComponent implements OnInit {
   rutaCurso: string = '/curso';
   rutaTitulo: string = '/titulo';
   rutaCas: string = '/cas';
+  rutaImagen: string;
+  rutaImagenDefault: string = `${environment.host}/image/user.png`;
+  verContrato: Boolean = false;
+  verItem: Boolean = false;
+  verInactivo: Boolean = false;
+  titulo: string;
+  estadoBoton: boolean;
 
-  constructor(private activateRoute: ActivatedRoute, private empleadoService: EmpleadoService,
-    private condicionLaboralService: CondicionlaboralService, private ngModal: NgbModal,
-    private documentoService: DocumentoService) {
+  /*******Para paginador*******/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
+
+  constructor(
+    private activateRoute: ActivatedRoute, 
+    private empleadoService: EmpleadoService,
+    private condicionLaboralService: CondicionlaboralService, 
+    private ngModal: NgbModal,
+    private documentoService: DocumentoService,
+    private gestionService: GestionService,
+    private detalleRequisitoService: DetalleRequisitoService
+    ) {
       this.modalOptions = {
         backdrop: 'static',
         backdropClass: 'customBackdrop',
@@ -54,6 +97,9 @@ export class DocumentoComponent implements OnInit {
     );
 
     this.getAllRequisitosActivos();
+    this.rutaImagen = `${environment.host}/api/uploads/img/`;
+    this.getAllGestion();
+    this.estadoBoton = true;
   }
 
   getEmpleado(idempleado) {
@@ -61,8 +107,65 @@ export class DocumentoComponent implements OnInit {
       this.empleado = response;
       this.condicionLaboralService.getFilePersonal(this.empleado).subscribe((filepersonal) => {
         this.filePersonal = filepersonal;
+        this.getCondicionLaboral();
       });
     });
+  }
+
+  getCondicionLaboral() {
+    this.condicionLaboralService.getCondicionLaboral(this.filePersonal).subscribe((condicionlaboral) => {
+      this.condicionLaboral = condicionlaboral;
+
+      if( this.condicionLaboral !== null ) {
+        if( this.condicionLaboral.tipo == 'CONTRATO') {
+          this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
+          .subscribe((response) => {
+            this.contratoInformacion = response;
+            this.verContrato = true;
+            this.verItem = false;
+            this.verInactivo = false; 
+          });
+        } else {
+          this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
+          .subscribe((response) => {
+            this.plantaInformacion = response;
+
+            this.condicionLaboralService.getDetalleOrganigramaById(this.plantaInformacion.organigramaDetalle.idorganigramadetalle)
+            .subscribe((response) => {
+              this.itemInformacion = response;
+              this.verContrato = false;
+              this.verItem = true;
+              this.verInactivo = false;
+            });
+          });
+        }
+      } else {
+        this.verContrato = false;
+        this.verItem = false;
+        this.verInactivo = true;
+      }
+    });
+  }
+
+  getDocumentosVerificados() {
+
+    this.documentoService.getRequisitosPresentados(
+      this.gestion,
+      this.filePersonal,
+      this.pagina)
+    .pipe(
+      tap(response => {
+        (response.content as VerificacionRequisito[]).forEach(verificacionRequisito => {});
+      })
+    ).subscribe(response => {
+      this.requisitosVerificados = response.content as VerificacionRequisito[];
+      this.total = response.totalElements;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    }); 
   }
 
   getAllRequisitosActivos() {
@@ -73,90 +176,111 @@ export class DocumentoComponent implements OnInit {
     });
   }
 
-  amDocumento (requisito, am) {
-    this.ngModal.open(am, this.modalOptions);
-    this.tituloModal = requisito.descripcion;
-    this.getDocumentos(requisito);
-    this.requisito = requisito;
-    this.mostrarVentana = false;
+  agregarDetalleRequisito(modalVerificacion){
+    this.getAllRequisitosActivos();
+    this.getAllRequisitosSinAsignar();
+    this.getRequisitoPresentado();
+    this.ngModal.open(modalVerificacion, this.modalOptions);
+    this.titulo = `Requisitos presentado en la gestión: ${this.gestion.gestion}`;    
   }
 
-  getDocumentos(requisito) {
-    this.documentoService.getAllDocumentoByRequisito(requisito)
+  getAllRequisitosSinAsignar() {
+    this.detallesRequisito = [];
+    this.verificacionRequisito.detalleRequisito = null;
+
+    this.detalleRequisitoService.getRequisitosDisponibles(this.gestion, this.filePersonal)
     .subscribe((response) => {
-      this.documentos = response;
-      this.totalDocumentos = this.documentos.length;
+      this.detallesRequisito = response;
     });
-  }
-
-  validarVentana(documento) {
-    this.mostrarVentana = true;
-    if (documento !== undefined) {
-      this.documento = documento;
-      this.nuevo = false;
-    } else {
-      this.nuevo = true;
-      this.documento = new Documento;
-    }
   }
 
   create(): void {
-    this.documento.filePersonal = this.filePersonal;
-    this.documento.requisito = this.requisito;
-    this.documento.estado = 'ENTREGADO';
-    this.documentoService.createDocumento(this.documento)
+    if ( this.estadoBoton == true){
+      this.verificacionRequisito.estado = true;
+      this.verificacionRequisito.gestion = this.gestion;
+      this.verificacionRequisito.filePersonal = this.filePersonal;
+      this.documentoService.createVerificacion(this.verificacionRequisito)
+      .subscribe((response) => {
+        
+        swal.fire({
+          title: 'Nuevo Registro',
+          html:
+          `<b>${this.verificacionRequisito.detalleRequisito.requisito.descripcion}</b> : ${response.mensaje}`,
+          icon: 'success',
+          confirmButtonColor: '#3085d6',
+          confirmButtonText: 'Si'
+        })
+        .then((result) => {
+          if (result.value) {
+            this.estadoBoton = true;
+            this.getDocumentosVerificados();
+            this.getRequisitoPresentado();
+            this.getAllRequisitosSinAsignar();
+          }
+        });
+      });
+    } 
+  }
+
+  darAlta(verificacionRequisito) {
+    swal.fire({
+      title: "Estás seguro?",
+      text: "¡Daras de alta al requisito!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#00acac",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Si, dar de alta!",
+    }).then((result) => {
+      if (result.value) {
+        verificacionRequisito.estado = true;
+        this.documentoService.updateVerificacion(verificacionRequisito).subscribe((response) => {
+          this.getAllRequisitosActivos();
+          swal.fire("Activado!", `${response.mensaje}`, "success");
+        });
+      }
+    });
+  }
+
+  darBaja(getAllRequisitosActivos) {
+    swal.fire({
+      title: "Estás seguro?",
+      text: "¡Daras de baja al requisito!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#00acac",
+      cancelButtonColor: "#d33",
+      confirmButtonText: "Si, dar de baja!",
+    }).then((result) => {
+      if (result.value) {
+        getAllRequisitosActivos.estado = false;
+        this.documentoService.updateVerificacion(getAllRequisitosActivos).subscribe((response) => {
+          this.getAllRequisitosActivos();
+          swal.fire("Inactivado!", `${response.mensaje}`, "success");
+        });
+      }
+    });
+  }
+
+  getRequisitoPresentado() {
+    this.documentoService.getRequisitosAsignadoByGestionAndFilePersonal(this.gestion, this.filePersonal)
     .subscribe((response) => {
-      this.getDocumentos(this.requisito);
-      this.mostrarVentana = false;
-      swal.fire('Nuevo Registro', `<b>${this.requisito.descripcion}</b> : ${response.mensaje}`, 'success');
+      this.requisitosAsignados = response;
+      console.log('verificacionAsignado:', this.requisitosAsignados);
     });
   }
 
-  verificarDocumento(documento) {
-    swal.fire({
-      title: 'Estás seguro?',
-      text: '¡No podra revertir este proceso!',
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#00acac',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Si, Verificar!'
-    })
-    .then((result) => {
-      if (result.value) {
-        this.documento = documento;
-        this.documento.estado = "VERIFICADO";
-        this.documentoService.updateDocumento(this.documento)
-        .subscribe((response) => {
-          this.getDocumentos(this.requisito);
-          swal.fire('VERIFICADO!', `${response.mensaje}`, 'success');
-        });
-      }
+  getAllGestion() {
+    this.gestionService.getAllGestion()
+    .subscribe((response) => {
+      this.gestiones = response;
     });
   }
 
-  anularDocumento(documento) {
-    swal.fire({
-      title: 'Estás seguro?',
-      text: '¡Anular Registro de Documento!',
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#00acac',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Si, Anular!'
-    })
-    .then((result) => {
-      if (result.value) {
-        this.documento = documento;
-        this.documento.estado = 'ANULADO';
-        this.documentoService.updateDocumento(this.documento)
-        .subscribe((response) => {
-          this.getDocumentos(this.requisito);
-          swal.fire('ANULADO!', `${response.mensaje}`, 'success');
-        });
-      }
-    });
-  }
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getDocumentosVerificados();
+  };
 
   cerrarVentana(): void {
     this.mostrarVentana = false;
