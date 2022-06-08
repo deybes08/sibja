@@ -1,5 +1,6 @@
 package bo.gob.bja.pbjaGerencial.configuration;
 
+import java.sql.SQLException;
 import java.util.Map;
 
 import javax.persistence.EntityManager;
@@ -34,7 +35,7 @@ public class SecondaryConfig {
 	    private Map<String, Object> vendorProperties;	    
 
 	    @Bean(name = "entityManagerFactorySecondary")
-	    public LocalContainerEntityManagerFactoryBean entityManagerFactorySecondary(EntityManagerFactoryBuilder builder){
+	    public LocalContainerEntityManagerFactoryBean entityManagerFactorySecondary(EntityManagerFactoryBuilder builder) throws SQLException{
 	    	vendorProperties.put(AvailableSettings.HBM2DDL_AUTO, "none");
 	    	vendorProperties.put(AvailableSettings.DIALECT, "org.hibernate.dialect.SQLServer2012Dialect");
 	    	return builder
@@ -46,12 +47,12 @@ public class SecondaryConfig {
 	    }
 
 	    @Bean(name = "entityManagerSecondary")
-	    public EntityManager entityManager(EntityManagerFactoryBuilder builder){
+	    public EntityManager entityManager(EntityManagerFactoryBuilder builder) throws SQLException{
 	        return entityManagerFactorySecondary(builder).getObject().createEntityManager();
 	    }
 
 	    @Bean(name = "transactionManagerSecondary")
-	    PlatformTransactionManager transactionManagerSecondary(EntityManagerFactoryBuilder builder){
+	    PlatformTransactionManager transactionManagerSecondary(EntityManagerFactoryBuilder builder) throws SQLException{
 	        return new JpaTransactionManager(entityManagerFactorySecondary(builder).getObject());
 	    }
 }

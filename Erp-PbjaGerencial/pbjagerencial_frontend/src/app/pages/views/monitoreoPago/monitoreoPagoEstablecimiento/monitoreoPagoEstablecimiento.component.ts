@@ -60,9 +60,6 @@ export class MonitoreoPagoEstablecimientoComponent implements OnInit {
   }
 
   getAllDepartamentos() {
-    this.dparametrosReporte.departamento = "undefined";
-    this.dparametrosReporte.redSalud = "undefined";
-    this.dparametrosReporte.centroSalud = "undefined";
     this.departamentoService.getAllDepartamentos()
     .subscribe((response) => {
       this.ddepartamentos = response;
@@ -72,18 +69,28 @@ export class MonitoreoPagoEstablecimientoComponent implements OnInit {
   getAllRedSaluds(departamento) {
     this.dparametrosReporte.redSalud = "undefined";
     this.dparametrosReporte.centroSalud = "undefined";
-    this.redSaludService.getAllRedSaluds(departamento.id)
-    .subscribe((response) => {
-      this.dredSaluds = response;
-    });
+
+    if(departamento === undefined || departamento === "undefined"){
+      this.dredSaluds = [];
+      this.dcentroSaluds = [];
+    }else{
+      this.redSaludService.getAllRedSaluds(departamento.id)
+      .subscribe((response) => {
+        this.dredSaluds = response;
+      });
+    }
   }
 
   getAllCentroSaluds(redSalud) {
     this.dparametrosReporte.centroSalud = "undefined";
-    this.centroSaludService.getAllCentroSaludsRedSalud(redSalud.id)
-    .subscribe((response) => {
-      this.dcentroSaluds = response;
-    });
+    if(redSalud === undefined || redSalud === "undefined"){
+      this.dcentroSaluds = [];
+    }else{
+      this.centroSaludService.getAllCentroSaludsRedSalud(redSalud.id)
+      .subscribe((response) => {
+        this.dcentroSaluds = response;
+      });
+    }
   }
 
   getCargarReporte(tipo:string){
