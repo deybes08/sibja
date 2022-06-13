@@ -24,8 +24,6 @@ public class Embarazo extends Inscripcion{
     private LocalDate fechaUltimaMenstruacion;
     @Column(name = "fecha_ultimo_parto")
     private LocalDate fechaUltimoParto;
-    @Column(name = "fecha_inscripcion")
-    private LocalDate fechaInscripcoin;
     private Boolean aro;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
