@@ -37,11 +37,6 @@ public class ControlSubsidio implements Serializable{
     @JoinColumn(name = "idSubsidio")
     private Subsidio subsidio;
 
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idControl")
-    private ControlMadre controlMadre;
-
     @PrePersist
     public void prePersist() {
         fechaControl = LocalDate.now();
