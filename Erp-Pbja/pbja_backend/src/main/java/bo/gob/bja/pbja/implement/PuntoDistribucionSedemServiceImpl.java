@@ -1,0 +1,42 @@
+package bo.gob.bja.pbja.implement;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import bo.gob.bja.pbja.dao.IPuntoDistribucionSedemDao;
+import bo.gob.bja.pbja.entities.PuntoDistribucionSedem;
+import bo.gob.bja.pbja.services.IPuntoDistribucionSedemService;
+
+@Service
+public class PuntoDistribucionSedemServiceImpl implements IPuntoDistribucionSedemService{
+    
+    @Autowired
+    private IPuntoDistribucionSedemDao puntoDistribucionSedemDao;
+    
+    @Override
+    @Transactional(readOnly = true)
+    public List<PuntoDistribucionSedem> findAll(){
+        return (List<PuntoDistribucionSedem>) puntoDistribucionSedemDao.findAll();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public PuntoDistribucionSedem findById(Long id) {
+        return puntoDistribucionSedemDao.findById(id).orElse(null);
+    }
+
+    @Override
+    @Transactional
+    public PuntoDistribucionSedem save(PuntoDistribucionSedem puntoDistribucionSedem) {
+        return puntoDistribucionSedemDao.save(puntoDistribucionSedem);
+    }
+
+    @Override
+    @Transactional
+    public void delete(Long id) {
+        puntoDistribucionSedemDao.deleteById(id);
+    }
+}
