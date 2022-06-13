@@ -416,7 +416,7 @@ group BY
 		</groupHeader>
 		<groupFooter>
 			<band height="10">
-				<textField pattern="#,###.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="387" y="0" width="45" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="f543c4b6-98cd-4d3d-b028-ad9c751cd04f">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					</reportElement>
@@ -433,7 +433,7 @@ group BY
 					</textElement>
 					<textFieldExpression><![CDATA[$V{sumActCISDepto}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,###.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="662" y="0" width="45" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="38e92e6c-ef95-43ab-ad35-34ef28ce80d4">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -451,7 +451,7 @@ group BY
 					</textElement>
 					<textFieldExpression><![CDATA[$V{sumPagCPPDepto}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,###.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="477" y="0" width="45" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="463a5b59-b187-4ed6-9b9a-a773dc8b5181">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="cm"/>
@@ -469,7 +469,7 @@ group BY
 					</textElement>
 					<textFieldExpression><![CDATA[$V{sumActCPPDepto}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,###.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="432" y="0" width="45" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="f5a3255b-d206-4462-a6b3-0406b920b71b">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					</reportElement>
@@ -486,7 +486,7 @@ group BY
 					</textElement>
 					<textFieldExpression><![CDATA[$V{sumActCPNDepto}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,##0.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="522" y="0" width="50" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="74b3895c-2f7c-42e8-8481-e0104763fc4f">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -505,7 +505,7 @@ group BY
 					</textElement>
 					<textFieldExpression><![CDATA[$V{sumarTotalActivadoDepto}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,##0.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="617" y="0" width="45" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="96050116-c837-4f2b-9a43-3daf17bb641a">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					</reportElement>
@@ -522,7 +522,7 @@ group BY
 					</textElement>
 					<textFieldExpression><![CDATA[$V{sumPagCPNDepto}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,##0.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="707" y="0" width="50" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="5c4e177d-e377-4022-b0e0-62de1362a674">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -540,7 +540,7 @@ group BY
 					</textElement>
 					<textFieldExpression><![CDATA[$V{sumTotalPagadoDepto}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,###.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="572" y="0" width="45" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="c6e8cbd0-9fd4-4dab-a856-c32b64058f48">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
@@ -860,7 +860,7 @@ group BY
 		</groupHeader>
 		<groupFooter>
 			<band height="10">
-				<textField pattern="#,###.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="387" y="0" width="45" height="10" backcolor="#1F94F3" uuid="654126fd-80ec-4932-b8d1-d103bf7146a1">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					</reportElement>
@@ -877,7 +877,7 @@ group BY
 					</textElement>
 					<textFieldExpression><![CDATA[$V{sumActCISProv}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,###.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="662" y="0" width="45" height="10" backcolor="#1F94F3" uuid="80c86fae-f2b8-4dc5-b3c1-b2290d352160">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -895,7 +895,7 @@ group BY
 					</textElement>
 					<textFieldExpression><![CDATA[$V{sumPagCPPProv}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,###.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="477" y="0" width="45" height="10" backcolor="#1F94F3" uuid="67350e92-69a4-462e-b609-5bb365106f81">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="cm"/>
@@ -913,7 +913,7 @@ group BY
 					</textElement>
 					<textFieldExpression><![CDATA[$V{sumActCPPProv}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,###.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="432" y="0" width="45" height="10" backcolor="#1F94F3" uuid="32a25e0f-bbdd-404a-99b4-bbb02596a79c">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					</reportElement>
@@ -930,7 +930,7 @@ group BY
 					</textElement>
 					<textFieldExpression><![CDATA[$V{sumActCPNProv}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,##0.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="522" y="0" width="50" height="10" backcolor="#1F94F3" uuid="57c065fa-7cc2-4979-b39e-0866e5e7847b">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -949,7 +949,7 @@ group BY
 					</textElement>
 					<textFieldExpression><![CDATA[$V{sumarTotalActivadoProv}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,##0.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="617" y="0" width="45" height="10" backcolor="#1F94F3" uuid="160d18a3-9944-40ba-b458-ef927b063cda">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					</reportElement>
@@ -966,7 +966,7 @@ group BY
 					</textElement>
 					<textFieldExpression><![CDATA[$V{sumPagCPNProv}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,##0.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="707" y="0" width="50" height="10" backcolor="#1F94F3" uuid="ce072a8e-60b9-4444-9d11-138bc845198a">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -984,7 +984,7 @@ group BY
 					</textElement>
 					<textFieldExpression><![CDATA[$V{sumTotalPagadoProv}]]></textFieldExpression>
 				</textField>
-				<textField pattern="#,###.##">
+				<textField pattern="#,##0">
 					<reportElement mode="Opaque" x="572" y="0" width="45" height="10" backcolor="#1F94F3" uuid="e415ac3b-6826-409e-8091-b4d83d6caa73">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
@@ -1179,7 +1179,7 @@ group BY
 				</textElement>
 				<textFieldExpression><![CDATA[$V{contador}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###.##">
+			<textField textAdjust="StretchHeight" pattern="#,##0">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="477" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="003e30ff-22c1-497e-acd5-8a41123cd6f0">
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
@@ -1197,7 +1197,7 @@ group BY
 				</textElement>
 				<textFieldExpression><![CDATA[$F{CPP_A}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###.##">
+			<textField textAdjust="StretchHeight" pattern="#,##0">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="617" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="918b4468-0397-4f53-a93f-fd323669f067">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -1216,7 +1216,7 @@ group BY
 				</textElement>
 				<textFieldExpression><![CDATA[$F{CPN_P}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###.##">
+			<textField textAdjust="StretchHeight" pattern="#,##0">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="387" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="179c62e2-b597-4a3b-a571-61dbdc11d0bd">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -1238,7 +1238,7 @@ group BY
 				</textElement>
 				<textFieldExpression><![CDATA[$F{CIS_A}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###.##">
+			<textField textAdjust="StretchHeight" pattern="#,##0">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="707" y="0" width="50" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="19d18697-e4bf-4b01-9378-34ae4a202561">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -1257,7 +1257,7 @@ group BY
 				</textElement>
 				<textFieldExpression><![CDATA[$F{montoPagado}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###.##">
+			<textField textAdjust="StretchHeight" pattern="#,##0">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="662" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="898908cb-b531-4f2e-b147-07090a85db4b">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -1276,7 +1276,7 @@ group BY
 				</textElement>
 				<textFieldExpression><![CDATA[$F{CPP_P}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###.##">
+			<textField textAdjust="StretchHeight" pattern="#,##0">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="572" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="288af476-8e11-4a8d-b15f-2602010f35e0">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -1295,7 +1295,7 @@ group BY
 				</textElement>
 				<textFieldExpression><![CDATA[$F{CIS_P}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###.##">
+			<textField textAdjust="StretchHeight" pattern="#,##0">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="432" y="0" width="45" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="060e36ae-704d-4483-b77f-d685730338b1">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
 				</reportElement>
@@ -1312,7 +1312,7 @@ group BY
 				</textElement>
 				<textFieldExpression><![CDATA[$F{CPN_A}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###.##">
+			<textField textAdjust="StretchHeight" pattern="#,##0">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="522" y="0" width="50" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="b02bdccb-a691-4c25-b2cd-998500c9b0a3">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -1440,7 +1440,7 @@ group BY
 				</textElement>
 				<text><![CDATA[TOTAL:   ]]></text>
 			</staticText>
-			<textField pattern="#,###.##">
+			<textField pattern="#,##0">
 				<reportElement mode="Opaque" x="387" y="0" width="45" height="10" forecolor="#FFFFFF" backcolor="#1045A1" uuid="4eda681a-98b8-48cf-a1f7-452e50307c2b">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -1463,7 +1463,7 @@ group BY
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumActCIS}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###.##">
+			<textField pattern="#,##0">
 				<reportElement mode="Opaque" x="432" y="0" width="45" height="10" forecolor="#FFFFFF" backcolor="#1045A1" uuid="2aaeb1f6-3b6c-4b93-94c2-694af8cc6cbf">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="cm"/>
 				</reportElement>
@@ -1480,7 +1480,7 @@ group BY
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumActCPN}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###.##">
+			<textField pattern="#,##0">
 				<reportElement mode="Opaque" x="477" y="0" width="45" height="10" forecolor="#FFFFFF" backcolor="#1045A1" uuid="e0428c28-54ba-42d7-9c56-93c2cf87e04b">
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
 				</reportElement>
@@ -1497,7 +1497,7 @@ group BY
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumActCPP}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###.##">
+			<textField pattern="#,##0">
 				<reportElement mode="Opaque" x="522" y="0" width="50" height="10" forecolor="#FFFFFF" backcolor="#1045A1" uuid="2c3b5c31-5ce0-45f3-b662-b5781cab96ac">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -1516,7 +1516,7 @@ group BY
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumarTotalActivado}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###.##">
+			<textField pattern="#,##0">
 				<reportElement mode="Opaque" x="572" y="0" width="45" height="10" forecolor="#FFFFFF" backcolor="#1045A1" uuid="1bc11b27-c896-4309-840f-e9fc10ff7f7d">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -1535,7 +1535,7 @@ group BY
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumPagCIS}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###.##">
+			<textField pattern="#,##0">
 				<reportElement mode="Opaque" x="617" y="0" width="45" height="10" forecolor="#FFFFFF" backcolor="#1045A1" uuid="fdef094e-8998-4a69-8968-a7c6bf4c138b">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -1554,7 +1554,7 @@ group BY
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumPagCPN}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###.##">
+			<textField pattern="#,##0">
 				<reportElement mode="Opaque" x="662" y="0" width="45" height="10" forecolor="#FFFFFF" backcolor="#1045A1" uuid="8e715a4c-57b2-4123-adaa-400d34a57405">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -1573,7 +1573,7 @@ group BY
 				</textElement>
 				<textFieldExpression><![CDATA[$V{sumPagCPP}]]></textFieldExpression>
 			</textField>
-			<textField pattern="#,###.##">
+			<textField pattern="#,##0">
 				<reportElement mode="Opaque" x="707" y="0" width="50" height="10" forecolor="#FFFFFF" backcolor="#1045A1" uuid="01d2a5f1-d6a5-4d4b-8da3-5cef1c2fbc35">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="cm"/>

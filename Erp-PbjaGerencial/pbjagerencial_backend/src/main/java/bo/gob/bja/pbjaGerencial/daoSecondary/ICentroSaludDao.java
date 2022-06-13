@@ -15,9 +15,12 @@ public interface ICentroSaludDao extends JpaRepository<CentroSalud, Long> {
     + "and EstadoRegistro <> 2", nativeQuery = true)
     List<CentroSalud> listCentroSaludByIdMunicipioAndIdRedSalud(Long IdMunicipio, Long IdRedSalud);
     
-    @Query(value = "select Id, Codigo, Nombre, IdMunicipio, IdRedSalud \n"
-    + "from EstablecimientosSalud \n"
-    + "where IdRedSalud = :IdRedSalud \n"
-    + "and EstadoRegistro <> 2", nativeQuery = true)
+    @Query(value = "select e.Id, e.Codigo, e.Nombre, e.IdMunicipio, e.IdRedSalud \n"
+    		+ "    from BJACENTRAL.dbo.EstablecimientosSalud e\n"
+    		+ "    inner join  BJACENTRAL.dbo.AsignacionesMedico am on am.IdEstablecimientoSalud = e.Id\n"
+    		+ "    where e.IdRedSalud = :IdRedSalud \n"
+    		+ "    and e.EstadoRegistro != 2\n"
+    		+ "    and am.EstadoRegistro != 2 \n"
+    		+ "    group by e.Id, e.Codigo, e.Nombre, e.IdMunicipio, e.IdRedSalud", nativeQuery = true)
     List<CentroSalud> listCentroSaludByIdRedSalud(Long IdRedSalud);
 }
