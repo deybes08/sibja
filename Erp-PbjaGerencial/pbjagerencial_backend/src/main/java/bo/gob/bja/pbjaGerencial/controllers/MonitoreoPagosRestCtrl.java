@@ -71,11 +71,11 @@ public class MonitoreoPagosRestCtrl {
         datos.put("usuario", parametrosReporte.getUsuario());
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
         datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
-        
-        try {
-        	Connection conexion = secondaryDataSource.getConnection();
-        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);  
-        
+
+        try (Connection conexion = secondaryDataSource.getConnection();){
+        	
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion); 
+            
 	        if(parametrosReporte.getTipo().equals("pdf")){
 	            response.setContentType("application/x-pdf");
 	        }else{
@@ -108,7 +108,7 @@ public class MonitoreoPagosRestCtrl {
 			logger.error(e.toString());
 		}   
     };
-    
+     
     @PostMapping("/monitoreoPagos/departamento")
     public void monitoreoPagosDepartamento(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
         
@@ -130,8 +130,8 @@ public class MonitoreoPagosRestCtrl {
         datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));  
         datos.put("departamento", parametrosReporte.getDepartamento());
             
-        try {
-        	Connection conexion = secondaryDataSource.getConnection();
+        try (Connection conexion = secondaryDataSource.getConnection();){
+        	
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);  
         
 	        if(parametrosReporte.getTipo().equals("pdf")){
@@ -162,6 +162,7 @@ public class MonitoreoPagosRestCtrl {
 			logger.error(e.toString());
 		}  
     };
+
     
     @PostMapping("/monitoreoPagos/provincia")
     public void monitoreoPagosProvincia(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
@@ -185,8 +186,8 @@ public class MonitoreoPagosRestCtrl {
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("provincia", parametrosReporte.getProvincia());
             
-        try {
-        	Connection conexion = secondaryDataSource.getConnection();
+        try (Connection conexion = secondaryDataSource.getConnection();){
+        	
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
 	        if(parametrosReporte.getTipo().equals("pdf")){
@@ -241,8 +242,8 @@ public class MonitoreoPagosRestCtrl {
         datos.put("provincia", parametrosReporte.getProvincia());
         datos.put("municipio", parametrosReporte.getMunicipio());
             
-        try {
-        	Connection conexion = secondaryDataSource.getConnection();
+        try (Connection conexion = secondaryDataSource.getConnection();){
+        	
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
 	        if(parametrosReporte.getTipo().equals("pdf")){
@@ -296,8 +297,8 @@ public class MonitoreoPagosRestCtrl {
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("redSalud", parametrosReporte.getRedSalud());
             
-        try {
-        	Connection conexion = secondaryDataSource.getConnection();
+        try (Connection conexion = secondaryDataSource.getConnection();){
+        	
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);  
         
 	        if(parametrosReporte.getTipo().equals("pdf")){
@@ -352,8 +353,8 @@ public class MonitoreoPagosRestCtrl {
         datos.put("redSalud", parametrosReporte.getRedSalud());
         datos.put("centroSalud", parametrosReporte.getCentroSalud());
             
-        try {
-        	Connection conexion = secondaryDataSource.getConnection();
+        try (Connection conexion = secondaryDataSource.getConnection();){
+        	
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
 	        if(parametrosReporte.getTipo().equals("pdf")){
@@ -411,8 +412,8 @@ public class MonitoreoPagosRestCtrl {
         datos.put("centroSalud", parametrosReporte.getCentroSalud());
         datos.put("medico", parametrosReporte.getMedico());        
                
-        try {
-        	Connection conexion = secondaryDataSource.getConnection();
+        try (Connection conexion = secondaryDataSource.getConnection();){
+        	
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         	
             if(parametrosReporte.getTipo().equals("pdf")){
@@ -462,8 +463,8 @@ public class MonitoreoPagosRestCtrl {
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
         datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
             
-        try {
-        	Connection conexion = secondaryDataSource.getConnection();
+        try (Connection conexion = secondaryDataSource.getConnection();){
+        	
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);   
         
 	        response.setContentType("application/vnd.ms-excel");
@@ -499,8 +500,8 @@ public class MonitoreoPagosRestCtrl {
         datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
         datos.put("departamento", parametrosReporte.getDepartamento());
             
-        try {
-        	Connection conexion = secondaryDataSource.getConnection();
+        try (Connection conexion = secondaryDataSource.getConnection();){
+        	
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
 	        response.setContentType("application/vnd.ms-excel");
@@ -537,8 +538,8 @@ public class MonitoreoPagosRestCtrl {
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("provincia", parametrosReporte.getProvincia());
             
-        try {
-        	Connection conexion = secondaryDataSource.getConnection();
+        try (Connection conexion = secondaryDataSource.getConnection();){
+        	
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
 	        response.setContentType("application/vnd.ms-excel");
@@ -576,8 +577,8 @@ public class MonitoreoPagosRestCtrl {
         datos.put("provincia", parametrosReporte.getProvincia());
         datos.put("municipio", parametrosReporte.getMunicipio());
             
-        try {
-        	Connection conexion = secondaryDataSource.getConnection();
+        try (Connection conexion = secondaryDataSource.getConnection();){
+        	
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
 	        response.setContentType("application/vnd.ms-excel");
@@ -614,8 +615,8 @@ public class MonitoreoPagosRestCtrl {
         datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("redSalud", parametrosReporte.getRedSalud());
             
-        try {
-        	Connection conexion = secondaryDataSource.getConnection();
+        try (Connection conexion = secondaryDataSource.getConnection();){
+        	
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
 	        response.setContentType("application/vnd.ms-excel");
@@ -653,8 +654,8 @@ public class MonitoreoPagosRestCtrl {
         datos.put("redSalud", parametrosReporte.getRedSalud());
         datos.put("centroSalud", parametrosReporte.getCentroSalud());
             
-        try {
-        	Connection conexion = secondaryDataSource.getConnection();
+        try (Connection conexion = secondaryDataSource.getConnection();){
+        	
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
 	        response.setContentType("application/vnd.ms-excel");
@@ -693,8 +694,8 @@ public class MonitoreoPagosRestCtrl {
         datos.put("centroSalud", parametrosReporte.getCentroSalud());
         datos.put("medico", parametrosReporte.getMedico());
             
-        try {
-        	Connection conexion = secondaryDataSource.getConnection();
+        try (Connection conexion = secondaryDataSource.getConnection();){
+        	
         	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
         
 	        response.setContentType("application/vnd.ms-excel");
