@@ -172,7 +172,7 @@
                 class="form-control small p-l-5 p-r-5" 
                 name="tipoContrato" 
                 [(ngModel)]="tipoContrato" 
-                (ngModelChange)="(getContratos('tipoContrato', tipoContrato, 'select', 0, true))">
+                (ngModelChange)="(getContratos())">
                     <option 
                     *ngFor="let tipoContrato of tipoContratos" 
                     [ngValue]="tipoContrato">

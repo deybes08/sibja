@@ -26,7 +26,7 @@ export class SeguimientoActPagRedSaludComponent implements OnInit {
   formatdatepicker = formatdatepicker;
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
-  deshabilitar: Boolean = true;
+  deshabilitar: Boolean = false;
   carga: boolean = false;
 
   ddepartamentos: Departamento[];
@@ -44,7 +44,7 @@ export class SeguimientoActPagRedSaludComponent implements OnInit {
       };
       
       this.fechainicio = { year: danio, month: 1, day: 1 };
-      this.fechafin = { year: danio, month: dmes, day: ddia-1 };
+      this.fechafin = { year: danio, month: dmes, day: ddia };
     }
 
   ngOnInit() {   
@@ -61,10 +61,15 @@ export class SeguimientoActPagRedSaludComponent implements OnInit {
   }
 
   getAllRedSaluds(departamento) {
-    this.redSaludService.getAllRedSaluds(departamento.id)
-    .subscribe((response) => {
-      this.dredSaluds = response;
-    });
+    this.dparametrosReporte.redSalud = "undefined";
+    if(departamento === undefined || departamento === "undefined"){
+      this.dredSaluds = [];
+    }else{
+      this.redSaludService.getAllRedSaluds(departamento.id)
+      .subscribe((response) => {
+        this.dredSaluds = response;
+      });
+    }
   }
 
   getCargarReporte(tipo:string){
@@ -72,7 +77,9 @@ export class SeguimientoActPagRedSaludComponent implements OnInit {
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
-    //this.deletehijo();
+    if(tipo === 'pdf'){
+      this.deletehijo();
+    }
     this.getSeguimientoActPagRedSalud();
   }
 

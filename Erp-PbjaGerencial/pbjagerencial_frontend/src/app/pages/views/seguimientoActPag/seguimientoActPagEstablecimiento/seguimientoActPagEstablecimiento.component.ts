@@ -1,3 +1,4 @@
+import { HttpEventType } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { NgbCalendar, NgbDatepickerI18n, NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,verificadorFiltroReporte } from '../../../../config/constantes';
@@ -28,7 +29,7 @@ export class SeguimientoActPagEstablecimientoComponent implements OnInit {
   formatdatepicker = formatdatepicker;
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
-  deshabilitar: Boolean = true;
+  deshabilitar: Boolean = false;
   carga: boolean = false;
 
   ddepartamentos: Departamento[];
@@ -37,6 +38,8 @@ export class SeguimientoActPagEstablecimientoComponent implements OnInit {
   ddepartamento: Departamento;
   dredSalud: RedSalud;
   dcentroSalud: CentroSalud;
+
+  progreso: number = 0;
   
   constructor(private seguimientoActPagService: SeguimientoActPagService, private loginService : LoginService, private departamentoService: DepartamentoService,
     private redSaludService: RedSaludService, private centroSaludService: CentroSaludService, private calendar: NgbCalendar,
@@ -49,7 +52,7 @@ export class SeguimientoActPagEstablecimientoComponent implements OnInit {
       };
 
       this.fechainicio = { year: danio, month: 1, day: 1 };
-      this.fechafin = { year: danio, month: dmes, day: ddia-1 };
+      this.fechafin = { year: danio, month: dmes, day: ddia };
     }
 
   ngOnInit() {   
@@ -66,17 +69,30 @@ export class SeguimientoActPagEstablecimientoComponent implements OnInit {
   }
 
   getAllRedSaluds(departamento) {
-    this.redSaludService.getAllRedSaluds(departamento.id)
-    .subscribe((response) => {
-      this.dredSaluds = response;
-    });
+    this.dparametrosReporte.redSalud = "undefined";
+    this.dparametrosReporte.centroSalud = "undefined";
+
+    if(departamento === undefined || departamento === "undefined"){
+      this.dredSaluds = [];
+      this.dcentroSaluds = [];
+    }else{
+      this.redSaludService.getAllRedSaluds(departamento.id)
+      .subscribe((response) => {
+        this.dredSaluds = response;
+      });
+    }
   }
 
   getAllCentroSaluds(redSalud) {
-    this.centroSaludService.getAllCentroSaludsRedSalud(redSalud.id)
-    .subscribe((response) => {
-      this.dcentroSaluds = response;
-    });
+    this.dparametrosReporte.centroSalud = "undefined";
+    if(redSalud === undefined || redSalud === "undefined"){
+      this.dcentroSaluds = [];
+    }else{
+      this.centroSaludService.getAllCentroSaludsRedSalud(redSalud.id)
+      .subscribe((response) => {
+        this.dcentroSaluds = response;
+      });
+    }
   }
 
   getCargarReporte(tipo:string){
@@ -84,7 +100,9 @@ export class SeguimientoActPagEstablecimientoComponent implements OnInit {
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
-    //this.deletehijo();
+    if(tipo === 'pdf'){
+      this.deletehijo();
+    }
     this.getSeguimientoActPagEstablecimiento();
   }
 

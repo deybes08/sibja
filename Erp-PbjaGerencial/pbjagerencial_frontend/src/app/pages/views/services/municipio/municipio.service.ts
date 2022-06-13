@@ -14,6 +14,7 @@ export class MunicipioService {
   constructor(private http: HttpClient) { }
 
   getAllMunicipios(idprovincia:number): Observable<Municipio[]> {
+    if(idprovincia.toString() !== 'undefined')
     return this.http.get<Municipio[]>(`${this.host}/${idprovincia}`);
   }
 

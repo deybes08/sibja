@@ -58,6 +58,7 @@ import { CentroSaludComponent } from './pages/views/centro-salud/centro-salud.co
 import { RedSaludComponent } from './pages/views/red-salud/red-salud.component';
 import { PaginadorComponent } from './components/paginador/paginador.component';
 import { SafePipe } from './safe.pipe';
+import { LocalidadComponent } from './pages/views/localidad/localidad.component';
 
 
 @NgModule({
@@ -89,6 +90,7 @@ import { SafePipe } from './safe.pipe';
     MunicipioComponent,
     CentroSaludComponent,
     RedSaludComponent,
+    LocalidadComponent,
     
   ],
   imports: [
@@ -123,7 +125,7 @@ export class AppModule {
   constructor(private router: Router, private titleService: Title, private route: ActivatedRoute) {
     router.events.subscribe((e) => {
       if (e instanceof NavigationEnd) {
-        var title = 'Bono Juana Azurdy - MINSALUD  |' + this.route.snapshot.firstChild.data['title'];
+        var title = 'PBJA  |' + this.route.snapshot.firstChild.data['title'];
         this.titleService.setTitle(title);
       }
     });

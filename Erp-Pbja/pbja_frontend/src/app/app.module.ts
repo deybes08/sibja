@@ -54,6 +54,9 @@ import { ProductoComponent } from './pages/views/producto/producto.component';
 import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-sedem.component';
 import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.component';
 import { PaqueteComponent } from './pages/views/paquete/paquete.component';
+import { PaqueteDepartamentoComponent } from './pages/views/paquete-departamento/paquete-departamento.component';
+import { TipoPuntoDistribucionComponent } from './pages/views/tipo-punto-distribucion/tipo-punto-distribucion.component';
+import { ParentescoComponent } from './pages/views/parentesco/parentesco.component';
 
 
 @NgModule({
@@ -75,7 +78,10 @@ import { PaqueteComponent } from './pages/views/paquete/paquete.component';
     ProductoComponent,
     TipoPaqueteComponent,
     ConvenioSedemComponent,
-    PaqueteComponent
+    PaqueteComponent,
+    PaqueteDepartamentoComponent,
+    TipoPuntoDistribucionComponent,
+    ParentescoComponent
 
   ],
   imports: [
@@ -113,7 +119,7 @@ export class AppModule {
   constructor(private router: Router, private titleService: Title, private route: ActivatedRoute) {
     router.events.subscribe((e) => {
       if (e instanceof NavigationEnd) {
-        var title = 'Bono Juana Azurdy - MINSALUD  | ' + this.route.snapshot.firstChild.data['title'];
+        var title = 'PBJA  | ' + this.route.snapshot.firstChild.data['title'];
         this.titleService.setTitle(title);
       }
     });

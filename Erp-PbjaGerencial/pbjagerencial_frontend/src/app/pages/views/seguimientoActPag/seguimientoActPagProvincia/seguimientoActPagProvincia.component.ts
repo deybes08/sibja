@@ -28,7 +28,7 @@ export class SeguimientoActPagProvinciaComponent implements OnInit {
   formatdatepicker = formatdatepicker;
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
-  deshabilitar: Boolean = true;
+  deshabilitar: Boolean = false;
   carga: boolean = false;
 
   ddepartamentos: Departamento[];
@@ -47,7 +47,7 @@ export class SeguimientoActPagProvinciaComponent implements OnInit {
       };
 
       this.fechainicio = { year: danio, month: 1, day: 1 };
-      this.fechafin = { year: danio, month: dmes, day: ddia-1 };
+      this.fechafin = { year: danio, month: dmes, day: ddia };
     }
 
   ngOnInit() {   
@@ -64,10 +64,15 @@ export class SeguimientoActPagProvinciaComponent implements OnInit {
   }
 
   getAllProvincias(departamento) {
-    this.provinciaService.getAllProvincias(departamento.id)
-    .subscribe((response) => {
-      this.dprovincias = response;
-    });
+    this.dparametrosReporte.provincia = "undefined";
+    if(departamento === undefined || departamento === "undefined"){
+      this.dprovincias = [];
+    }else{
+      this.provinciaService.getAllProvincias(departamento.id)
+      .subscribe((response) => {
+        this.dprovincias = response;
+      });
+    }
   }
 
   getCargarReporte(tipo:string){
@@ -75,7 +80,9 @@ export class SeguimientoActPagProvinciaComponent implements OnInit {
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
-    //this.deletehijo();
+    if(tipo === 'pdf'){
+      this.deletehijo();
+    }
     this.getSeguimientoActPagProvincia();
   }
 

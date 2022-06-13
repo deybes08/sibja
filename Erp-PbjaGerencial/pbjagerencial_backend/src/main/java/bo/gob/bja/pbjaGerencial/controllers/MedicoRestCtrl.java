@@ -32,5 +32,10 @@ public class MedicoRestCtrl {
     public List<Medico> medicoTodos(){
         return medicoService.listMedicos();
     }
+    
+    @GetMapping("/medico/establecimiento/{idCentroSalud}")
+    public List<Medico> medicoTodos(@PathVariable Long idCentroSalud){
+        return medicoService.listMedicosEstableciemiento(idCentroSalud);
+    }
 
 }

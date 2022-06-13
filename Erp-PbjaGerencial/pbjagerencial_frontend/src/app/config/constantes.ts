@@ -67,7 +67,6 @@ export const formatdatepicker = function(fecha) {
     return resultado;
 };
 
-
 export const verificadorFiltroReporte = function(parametrosReporte:ParametrosReporte) {
 
     let nuevoParametroReporte = new ParametrosReporte();
@@ -177,8 +176,10 @@ export const meses = JSON.stringify([{id:'01',desc:'Enero'},{id:'02',desc:'Febre
 {id:'04',desc:'Abril'},{id:'05',desc:'Mayo'},{id:'06',desc:'Junio'},{id:'07',desc:'Julio'},{id:'08',desc:'Agosto'},
 {id:'09',desc:'Septiembre'},{id:'10',desc:'Octubre'},{id:'11',desc:'Noviembre'},{id:'12',desc:'Diciembre'}]);
 
-export const danio = new Date().getFullYear();
-export const dmes = new Date().getMonth()+1;
-export const ddia = new Date().getDate();
+export const nombremes = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+export const danio = new Date(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).getFullYear();
+export const dmes = new Date(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).getMonth()+1;
+export const ddia = new Date(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).getDate()+1;
 export const dfechainicio = (new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0]).toString();
 export const dfechafin = (new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).toString();

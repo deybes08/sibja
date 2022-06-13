@@ -50,13 +50,13 @@ import { TokenInterceptor } from './interceptors/token.interceptor';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
 import { PlanificacionComponent } from './pages/views/planificacion/planificacion.component';
 //rankign pagos disgregados
-import { RankingPagoNacionalComponent } from './pages/views/rankingPago/rankingPagoNacional/rankingPagoNacional.component';
-import { RankingPagoDepartamentoComponent } from './pages/views/rankingPago/rankingPagoDepartamento/rankingPagoDepartamento.component'; 
-import { RankingPagoProvinciaComponent } from './pages/views/rankingPago/rankingPagoProvincia/rankingPagoProvincia.component'; 
-import { RankingPagoMunicipioComponent } from './pages/views/rankingPago/rankingPagoMunicipio/rankingPagoMunicipio.component'; 
-import { RankingPagoRedSaludComponent } from './pages/views/rankingPago/rankingPagoRedSalud/rankingPagoRedSalud.component'; 
-import { RankingPagoEstablecimientoComponent } from './pages/views/rankingPago/rankingPagoEstablecimiento/rankingPagoEstablecimiento.component'; 
-import { RankingPagoMedicoComponent } from './pages/views/rankingPago/rankingPagoMedico/rankingPagoMedico.component'; 
+import { MonitoreoPagoNacionalComponent } from './pages/views/monitoreoPago/monitoreoPagoNacional/monitoreoPagoNacional.component';
+import { MonitoreoPagoDepartamentoComponent } from './pages/views/monitoreoPago/monitoreoPagoDepartamento/monitoreoPagoDepartamento.component'; 
+import { MonitoreoPagoProvinciaComponent } from './pages/views/monitoreoPago/monitoreoPagoProvincia/monitoreoPagoProvincia.component'; 
+import { MonitoreoPagoMunicipioComponent } from './pages/views/monitoreoPago/monitoreoPagoMunicipio/monitoreoPagoMunicipio.component'; 
+import { MonitoreoPagoRedSaludComponent } from './pages/views/monitoreoPago/monitoreoPagoRedSalud/monitoreoPagoRedSalud.component'; 
+import { MonitoreoPagoEstablecimientoComponent } from './pages/views/monitoreoPago/monitoreoPagoEstablecimiento/monitoreoPagoEstablecimiento.component'; 
+import { MonitoreoPagoMedicoComponent } from './pages/views/monitoreoPago/monitoreoPagoMedico/monitoreoPagoMedico.component'; 
 import { SeguimientoActPagGeneralComponent } from './pages/views/seguimientoActPag/seguimientoActPagGeneral/seguimientoActPagGeneral.component';
 import { SeguimientoActPagDepartamentoComponent } from './pages/views/seguimientoActPag/seguimientoActPagDepartamento/seguimientoActPagDepartamento.component';
 import { SeguimientoActPagProvinciaComponent } from './pages/views/seguimientoActPag/seguimientoActPagProvincia/seguimientoActPagProvincia.component';
@@ -81,13 +81,13 @@ import { SeguimientoActPagEstablecimientoComponent } from './pages/views/seguimi
     UsuarioComponent,
     PerfilusuarioComponent,
     PlanificacionComponent,
-    RankingPagoNacionalComponent,
-    RankingPagoDepartamentoComponent,
-    RankingPagoProvinciaComponent,
-    RankingPagoMunicipioComponent,
-    RankingPagoRedSaludComponent,
-    RankingPagoEstablecimientoComponent,
-    RankingPagoMedicoComponent,
+    MonitoreoPagoNacionalComponent,
+    MonitoreoPagoDepartamentoComponent,
+    MonitoreoPagoProvinciaComponent,
+    MonitoreoPagoMunicipioComponent,
+    MonitoreoPagoRedSaludComponent,
+    MonitoreoPagoEstablecimientoComponent,
+    MonitoreoPagoMedicoComponent,
     SeguimientoActPagGeneralComponent,
     SeguimientoActPagDepartamentoComponent,
     SeguimientoActPagProvinciaComponent,
@@ -131,7 +131,7 @@ export class AppModule {
   constructor(private router: Router, private titleService: Title, private route: ActivatedRoute) {
     router.events.subscribe((e) => {
       if (e instanceof NavigationEnd) {
-        var title = 'Bono Juana Azurdy - MINSALUD  | ' + this.route.snapshot.firstChild.data['title'];
+        var title = 'PBJA  | ' + this.route.snapshot.firstChild.data['title'];
         this.titleService.setTitle(title);
       }
     });

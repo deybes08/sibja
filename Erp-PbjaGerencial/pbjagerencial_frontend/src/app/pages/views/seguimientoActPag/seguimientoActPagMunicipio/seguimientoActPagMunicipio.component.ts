@@ -28,7 +28,7 @@ export class SeguimientoActPagMunicipioComponent implements OnInit {
   formatdatepicker = formatdatepicker;
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
-  deshabilitar: Boolean = true;
+  deshabilitar: Boolean = false;
   carga: boolean = false;
 
   ddepartamentos: Departamento[];
@@ -49,7 +49,7 @@ export class SeguimientoActPagMunicipioComponent implements OnInit {
       };
 
       this.fechainicio = { year: danio, month: 1, day: 1 };
-      this.fechafin = { year: danio, month: dmes, day: ddia-1 };
+      this.fechafin = { year: danio, month: dmes, day: ddia };
     }
 
   ngOnInit() { 
@@ -66,17 +66,29 @@ export class SeguimientoActPagMunicipioComponent implements OnInit {
   }
 
   getAllProvincias(departamento) {
-    this.provinciaService.getAllProvincias(departamento.id)
-    .subscribe((response) => {
-      this.dprovincias = response;
-    });
+    this.dparametrosReporte.provincia = "undefined";
+    this.dparametrosReporte.municipio = "undefined";
+    if(departamento === undefined || departamento === "undefined"){
+      this.dprovincias = [];
+      this.dmunicipios = [];
+    }else{
+      this.provinciaService.getAllProvincias(departamento.id)
+      .subscribe((response) => {
+        this.dprovincias = response;
+      });
+    }
   }
 
-  getAllMunicipios(provincia) {
-    this.municipioService.getAllMunicipios(provincia.id)
-    .subscribe((response) => {
-      this.dmunicipios = response;
-    });
+  getAllMunicipios(provincia) {    
+    this.dparametrosReporte.municipio = "undefined";
+    if(provincia === undefined || provincia === "undefined"){
+      this.dmunicipios = [];
+    }else{
+      this.municipioService.getAllMunicipios(provincia.id)
+      .subscribe((response) => {
+        this.dmunicipios = response;
+      });
+   }
   }
 
   getCargarReporte(tipo:string){
@@ -84,7 +96,9 @@ export class SeguimientoActPagMunicipioComponent implements OnInit {
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
-    //this.deletehijo();
+    if(tipo === 'pdf'){
+      this.deletehijo();
+    }
     this.getRankingPagoMunicipio();
   }
 

@@ -13,8 +13,8 @@ export class MedicoService {
   
   constructor(private http: HttpClient) { }
 
-  getAllMedicos(): Observable<Medico[]> {
-    return this.http.get<Medico[]>(`${this.host}/todos`);
+  getAllMedicosCentroSalud(idCentroSalud:string): Observable<Medico[]> {
+    return this.http.get<Medico[]>(`${this.host}/establecimiento/${idCentroSalud}`);
   }
 
 }

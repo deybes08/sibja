@@ -1,12 +1,17 @@
+import { Variable } from '@angular/compiler/src/render3/r3_ast';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { ConvenioSedem } from '../../../entities/convenioSedem';
+import { DetallePaquete } from '../../../entities/detallePaquete';
 import { Paquete } from '../../../entities/paquete';
+import { Producto } from '../../../entities/producto';
 import { TipoPaquete } from '../../../entities/tipoPaquete';
 import { ConvenioSedemService } from '../convenio-sedem/convenio-sedem.service';
+import { DetallePaqueteService } from '../detalle-paquete/detalle-paquete.service';
+import { ProductoService } from '../producto/producto.service';
 import { TipoPaqueteService } from '../tipo-paquete/tipo-paquete.service';
 import { PaqueteService } from './paquete.service';
 
@@ -25,10 +30,18 @@ export class PaqueteComponent implements OnInit {
   titulomodal: string;
   modalOptions: NgbModalOptions;
   estadoBoton: boolean = true;
+
   tipoPaquetes: TipoPaquete[];
   tipoPaquete: TipoPaquete;
   conveniosSedem: ConvenioSedem[];
   convenioSedem: ConvenioSedem;
+  productos: Producto[];
+  producto: Producto;
+  modalOptionsCantidadProducto: NgbModalOptions;
+  titulomodalCantidad: string;
+  detallePaquetes: DetallePaquete[];
+  detallePaquete: DetallePaquete;
+  totalProductosAsignados: number = 0;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -42,11 +55,34 @@ export class PaqueteComponent implements OnInit {
   pageSize:number;
   /*****************************/
 
+  /*******Para paginador Producto*******/
+  itemsPagePro:number;
+  currenPagePro:number;
+  totalElementsPro:number;
+  totalPagesPro:number;
+  paginaPro:number=0;
+
+  buscarPro:string;
+  estadoPro:string;
+  pageSizePro:number;
+  /*****************************/
+
+  paqueteventana: Variable;
+
   constructor(private paqueteService: PaqueteService, private ngModal: NgbModal
     , private activateRoute: ActivatedRoute
     , private tipoPaqueteService: TipoPaqueteService
-    , private convenioSedemService: ConvenioSedemService) {
+    , private convenioSedemService: ConvenioSedemService
+    , private productoService: ProductoService
+    , private detallePaqueteService: DetallePaqueteService
+     ) {
     this.modalOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'xl'
+    };
+    this.modalOptionsCantidadProducto = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
       keyboard: false
@@ -56,6 +92,7 @@ export class PaqueteComponent implements OnInit {
   ngOnInit() {
     this.tituloPanel = 'pagina paquete';
     this.buscar = '';
+    this.buscarPro = '';
     //carga los combos
     this.getAllTipoPaquete();
     this.getAllConvenioSedem();
@@ -79,7 +116,7 @@ export class PaqueteComponent implements OnInit {
       });
   }
   amPaquete (paquete, am) {
-    this.ngModal.open(am, this.modalOptions);
+    this.ngModal.open(am, this.modalOptionsCantidadProducto);
     if (paquete !== undefined) {
       this.titulomodal = 'Edición De Registro';
       this.paquete = paquete;
@@ -90,6 +127,123 @@ export class PaqueteComponent implements OnInit {
       this.nuevo = true;
     }
   }
+  amDetallePaquete (paquete, paqueteventana) {
+    this.paqueteventana = paqueteventana;
+    this.ngModal.open(paqueteventana, this.modalOptions);
+    this.getAllProductos();
+    if (paquete !== undefined) {
+      this.getAllDetallePaquete(paquete);
+      this.titulomodal = 'Detalle Paquete';
+      this.paquete = paquete;
+      this.nuevo = false;
+    }
+  }
+  listDetallePaquete (paquete, paqueteventanalectura) {
+    this.ngModal.open(paqueteventanalectura, this.modalOptions);
+    if (paquete !== undefined) {
+      this.getAllDetallePaquete(paquete);
+      this.titulomodal = 'Detalle Paquete';
+      this.paquete = paquete;
+      this.nuevo = false;
+    }
+  }
+  asignarProductoAlPaquete(detallePaquete, producto,cantidadMod) {
+    this.ngModal.open(cantidadMod, this.modalOptionsCantidadProducto);
+    if (detallePaquete !== undefined) {
+      this.detallePaquete = detallePaquete;
+      this.nuevo = false;
+
+      this.producto = detallePaquete.producto;
+      this.titulomodalCantidad = 'Edición Producto Asignado';
+    } else {
+      this.detallePaquete = new DetallePaquete();
+      this.nuevo = true;
+
+      this.producto = producto;
+      this.detallePaquete.producto = producto;
+      this.titulomodalCantidad = 'Nuevo Producto Para Asignar';
+    }
+ }
+ createDetallePaquete(): void {
+  if (this.estadoBoton ) {
+    this.estadoBoton = false;
+
+    this.detallePaquete.estado = true;
+    this.detallePaquete.producto = this.producto;
+    this.detallePaquete.paquete = this.paquete;
+    this.detallePaqueteService.createDetallePaquete(this.detallePaquete)
+    .subscribe((response) => {
+      this.close();
+      this.amDetallePaquete(this.detallePaquete.paquete, this.paqueteventana);
+
+      swal.fire({
+        title: 'Nuevo Registro',
+        html:
+        `<b>${this.producto.descripcionProducto}</b> : ${response.mensaje}`,
+        icon: 'success',
+        confirmButtonColor: '#3085d6',
+        confirmButtonText: 'Si'
+      })
+      .then((result) => {
+        if (result.value) {
+          this.estadoBoton = true;
+        }
+      });
+    });
+  }
+}
+updateDetallePaquete(): void {
+  this.detallePaqueteService.updateDetallePaquete(this.detallePaquete)
+  .subscribe((response) => {
+    this.close();
+    this.amDetallePaquete(this.detallePaquete.paquete, this.paqueteventana);
+    swal.fire('Actualizacion', `<b>Paquete</b> : ${response.mensaje}`, 'success');
+  });
+}
+deshabilitarDetallePaquete(detallePaquete) {
+  swal.fire({
+    title: 'Estás seguro?',
+    text: '¡De dar de Baja!',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#00acac',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Si, dar de baja!'
+  })
+  .then((result) => {
+    if (result.value) {
+      detallePaquete.estado = false;
+      this.detallePaqueteService.updateDetallePaquete(detallePaquete)
+      .subscribe((response) => {
+        swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');
+        this.close();
+        this.amDetallePaquete(this.paquete, this.paqueteventana);
+      });
+    }
+  });
+}
+habilitarDetallePaquete(detallePaquete) {
+  swal.fire({
+    title: 'Estás seguro?',
+    text: '¡Dar de alta!',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#00acac',
+    cancelButtonColor: '#d33',
+    confirmButtonText: 'Si, dar de Alta!'
+  })
+  .then((result) => {
+    if (result.value) {
+      detallePaquete.estado = true;
+      this.detallePaqueteService.updateDetallePaquete(detallePaquete)
+      .subscribe((response) => {
+        swal.fire('Habilitado!', `${response.mensaje}`, 'success')
+        this.close();
+        this.amDetallePaquete(this.paquete, this.paqueteventana);
+      })
+    }
+  });
+}
 
 
   create(): void {
@@ -97,8 +251,7 @@ export class PaqueteComponent implements OnInit {
       this.estadoBoton = false;
 
       this.paquete.estado = true;
-      console.log(this.paquete.tipoPaquete);
-      console.log(this.paquete.convenioSedem);
+      this.paquete.estadoPaquete = 'BORRADOR';
       this.paqueteService.createPaquete(this.paquete)
       .subscribe((response) => {
         this.getAllPaquete();
@@ -128,10 +281,34 @@ export class PaqueteComponent implements OnInit {
       swal.fire('Actualizacion', `<b>Paquete</b> : ${response.mensaje}`, 'success');
     });
   }
+  putEstadoPaquete(paquete, estadoPaquete) {
+    let estadoMensaje = "";
+    if (estadoPaquete === "APROBADO") estadoMensaje = "Aprobar";
+
+    if (estadoPaquete === "VIGENTE") estadoMensaje = "Poner en Vigencia";
+
+    if (estadoPaquete === "BORRADOR") estadoMensaje = "Desaprobar";
+
+    swal.fire({
+      title: "Estás seguro?",
+      text: "¡No podrás revertir esto!",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#00acac",
+      cancelButtonColor: "#d33",
+      confirmButtonText: `Si, ${estadoMensaje}!`,
+    }).then((result) => {
+      if (result.value) {
+        this.paquete = paquete;
+        this.paquete.estadoPaquete = estadoPaquete;
+        this.update();
+      }
+    });
+  }
   deshabilitar(paquete) {
     swal.fire({
       title: 'Estás seguro?',
-      text: '¡De dar de Baja!',
+      text: '¡No podrás revertir esto!',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#00acac',
@@ -141,6 +318,7 @@ export class PaqueteComponent implements OnInit {
     .then((result) => {
       if (result.value) {
         paquete.estado = false;
+        paquete.estadoPaquete = 'ELIMINAR';
         this.paqueteService.updatePaquete(paquete)
         .subscribe((response) => {
           this.getAllPaquete();
@@ -175,7 +353,7 @@ export class PaqueteComponent implements OnInit {
   getAllTipoPaquete() {
     this.tipoPaqueteService.getAllTipoPaquete()
     .subscribe((response) => {
-      this.tipoPaquetes = response;
+      this.tipoPaquetes = response.filter(tipoPaq => tipoPaq.estado == true);
     });
   }
   getAllPaqueteTipoPaquete(tipoPaquete){
@@ -185,12 +363,39 @@ export class PaqueteComponent implements OnInit {
   getAllConvenioSedem() {
     this.convenioSedemService.getAllConvenioSedem()
     .subscribe((response) => {
-      this.conveniosSedem = response;
+      this.conveniosSedem = response.filter(convenioSed => convenioSed.estado == true);
     });
   }
   getAllPaqueteConvenioSedem(convenioSedem){
     this.paquete.convenioSedem = convenioSedem;
   }
+
+  getAllProductos() {
+    this.productoService.getAllProductos(this.paginaPro,this.buscarPro == '' ? '*' : this.buscarPro)
+      .pipe(
+        tap(response => {
+          (response.content as Producto[]).forEach(producto => {});
+        })
+      ).subscribe(response => {
+        this.productos = response.content as Producto[];
+        this.productos = this.productos.filter(productoItem => productoItem.estado == true);
+
+        this.itemsPagePro = response.pageable.pageSize;
+        this.currenPagePro = response.pageable.pageNumber+1;
+        this.totalElementsPro = response.totalElements;
+        this.totalPagesPro = response.totalPages;
+      });
+  }
+
+  getAllDetallePaquete(paquete) {
+    this.detallePaqueteService.getAllDetallePaquetes(paquete)
+    .subscribe((response) => {
+      this.detallePaquetes = response.filter(productoItem => productoItem.estado == true);
+      this.totalProductosAsignados = this.detallePaquetes.length;
+    });
+  }
+
+
   compararTipoPaquete(o1: TipoPaquete, o2: TipoPaquete): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
@@ -209,5 +414,13 @@ export class PaqueteComponent implements OnInit {
   close() {
     this.getAllPaquete();
     this.ngModal.dismissAll();
+  }
+  cambioPaginaProducto(event) {
+    this.paginaPro = event-1;
+    this.getAllProductos();
+  }
+  closeCantidad() {
+    this.ngModal.dismissAll();
+    this.amDetallePaquete(this.detallePaquete.paquete, this.paqueteventana);
   }
 }

@@ -3,8 +3,7 @@ import { Component, ViewChild, AfterViewInit } 		 from '@angular/core';
 @Component({
   selector: 'panel',
   inputs: ['title', 'variant', 'noBody', 'noButton', 'bodyClass', 'footerClass', 'panelClass'],
-  templateUrl: './panel.component.html',
-  styleUrls: ['./panel.component.css']
+  templateUrl: './panel.component.html'
 })
 
 export class PanelComponent implements AfterViewInit {

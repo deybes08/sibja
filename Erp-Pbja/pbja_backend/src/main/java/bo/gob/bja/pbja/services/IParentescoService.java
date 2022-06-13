@@ -2,6 +2,9 @@ package bo.gob.bja.pbja.services;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import bo.gob.bja.pbja.entities.Parentesco;
 
 public interface IParentescoService {
@@ -13,4 +16,6 @@ public interface IParentescoService {
     public Parentesco save(Parentesco parentesco);
 
     public void delete(Long id);
+
+    public Page<Parentesco> findParentescos(String descripcion,Pageable pageable);
 }

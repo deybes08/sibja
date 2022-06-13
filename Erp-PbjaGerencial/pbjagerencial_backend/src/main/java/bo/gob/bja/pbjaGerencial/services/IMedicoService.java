@@ -11,4 +11,6 @@ public interface IMedicoService {
     public Medico medicoById(Long IdMedico);
     
     public List<Medico> listMedicos();
+    
+    public List<Medico> listMedicosEstableciemiento(Long idEstablecimientoSalud);
 }
