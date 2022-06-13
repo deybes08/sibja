@@ -1,11 +1,12 @@
 package bo.gob.bja.pbja.implement;
 
 import java.util.List;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 import bo.gob.bja.pbja.dao.ISubsidioDao;
-import bo.gob.bja.pbja.entities.CorresponsabilidadMadre;
 import bo.gob.bja.pbja.entities.Subsidio;
 import bo.gob.bja.pbja.services.ISubsidioService;
 
@@ -37,10 +38,5 @@ public class SubsidioServiceImpl implements ISubsidioService{
     @Transactional
     public void delete(Long id) {
         subsidioDao.deleteById(id);
-    }
-
-    @Override
-    public List<CorresponsabilidadMadre> findByCorresponsabilidadMadre(CorresponsabilidadMadre corresponsabilidadMadre) {
-        return subsidioDao.findByCorresponsabilidadMadre(corresponsabilidadMadre);
     }
 }

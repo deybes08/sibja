@@ -88,7 +88,6 @@ public class SubsidioRestCtrl {
             subsidioActual.setFechaConclusion(subsidio.getFechaConclusion());
             subsidioActual.setFechaHabilitacion(subsidio.getFechaHabilitacion());
             subsidioActual.setEstado(subsidio.getEstado());
-            subsidioActual.setCorresponsabilidadMadre(subsidio.getCorresponsabilidadMadre());
             subsidioUpdate = subsidioService.save(subsidioActual);
 
         } catch (DataAccessException e) {

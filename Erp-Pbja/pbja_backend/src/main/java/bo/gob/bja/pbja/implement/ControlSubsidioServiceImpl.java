@@ -46,10 +46,4 @@ public class ControlSubsidioServiceImpl implements IControlSubsidioService{
     public List<Subsidio> findBySubsidio(Subsidio subsidio) {
         return controlSubsidioDao.findBySubsidio(subsidio);
     }
-
-    @Override
-    public List<ControlMadre> findByControlMadre(ControlMadre controlMadre) {
-        return controlSubsidioDao.findByControlMadre(controlMadre);
-    }
-    
 }

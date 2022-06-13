@@ -95,7 +95,8 @@ public class CausaRestCtrl {
 
         try {
             causaActual.setEstado(causa.getEstado());
-            causaActual.setDescripcionCausa(causa.getDescripcionCausa());
+            causaActual.setDescripcion(causa.getDescripcion());
+            causaActual.setEstado(causa.getEstado());
 
             causaUpdate = causaService.save(causaActual);
         } catch (DataAccessException e) {

@@ -85,7 +85,6 @@ public class ControlSubsidioRestCtrl {
         } 
 
         try {
-            controlSubsidioActual.setControlMadre(controlSubsidio.getControlMadre());
             controlSubsidioActual.setSubsidio(controlSubsidio.getSubsidio());
 
             controlSubsidioUpdate = controlSubsidioService.save(controlSubsidioActual);

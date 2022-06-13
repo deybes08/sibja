@@ -74,21 +74,21 @@ public class UnitariasTest extends AbstractTestNGSpringContextTests{
 	public void unitariaTestCausa() throws Exception {
 		
 		Causa c=new Causa();
-		c.setDescripcionCausa("OTROS");
+		c.setDescripcion("OTROS");
 		c.setEstado(true);
 		causaService.save(c);
 		
 		
-		Long id=c.getIdCausa();
-		String descripcionCausa=c.getDescripcionCausa();	
+		Long id=c.getIdParametrica();
+		String descripcionCausa=c.getDescripcion();	
 		System.out.println("Causa id "+id);
 		assertTrue(descripcionCausa!=null);
 
 		c=causaService.findById(id);
 		System.out.println("buscar por id "+c);
 		assertNotNull(c);
-		assertEquals(id,c.getIdCausa());
-		assertEquals("OTROS",c.getDescripcionCausa());
+		assertEquals(id,c.getIdParametrica());
+		assertEquals("OTROS",c.getDescripcion());
 				
 	}
 

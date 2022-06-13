@@ -28,12 +28,10 @@ public class DetalleCausa implements Serializable{
     @Column(name = "id_detalle_causa")
     private Long idDetalleCausa;
 
-    
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idCausa")
+    @JoinColumn(name = "idParametrica")
     private Causa causa;
-
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

@@ -68,7 +68,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	@Test
 	public void indexDetalleCausa() throws Exception {
 		Causa c=new Causa();
-		c.setDescripcionCausa("OTROS");
+		c.setDescripcion("OTROS");
 		c.setEstado(true);
 		causaService.save(c);
 
@@ -94,7 +94,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	public void showDetalleCausa() throws Exception {
 			
 	Causa c=new Causa();
-	c.setDescripcionCausa("OTROS");
+	c.setDescripcion("OTROS");
 	c.setEstado(true);
 	causaService.save(c);
 	
@@ -122,7 +122,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	@Test
 	public void createDetalleCausa() throws Exception {
 	Causa c=new Causa();
-	c.setDescripcionCausa("OTROS");
+	c.setDescripcion("OTROS");
 	c.setEstado(true);
 	causaService.save(c);
 		
@@ -156,7 +156,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	@Test
 	public void updateDetalleCausa() throws Exception {
 	Causa c=new Causa();
-	c.setDescripcionCausa("OTROS");
+	c.setDescripcion("OTROS");
 	c.setEstado(true);
 	causaService.save(c);
 
@@ -178,7 +178,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	om.registerModule(new JavaTimeModule());	
 	
 	Causa c1=new Causa();
-	c1.setDescripcionCausa("OTROS");
+	c1.setDescripcion("OTROS");
 	c1.setEstado(true);
 	causaService.save(c1);
 
@@ -202,7 +202,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	om.registerModule(new JavaTimeModule());	
 	
 	Causa c=new Causa();
-	c.setDescripcionCausa("OTROS");
+	c.setDescripcion("OTROS");
 	c.setEstado(true);
 	causaService.save(c);
 
@@ -346,7 +346,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	public void indexSubsidio() throws Exception {
 	
 	Subsidio s=new Subsidio();
-	s.setCorresponsabilidadMadre(null);
 	s.setEstado(true);
 	LocalDate fechac = LocalDate.now();
 	LocalDate fechah = LocalDate.now();
@@ -364,7 +363,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	public void showSubsidio() throws Exception {
 			
 	Subsidio s=new Subsidio();
-	s.setCorresponsabilidadMadre(null);
 	s.setEstado(true);
 	LocalDate fechac = LocalDate.now();
 	LocalDate fechah = LocalDate.now();
@@ -383,7 +381,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	@Test
 	public void createSubsidio() throws Exception {
 	Subsidio s=new Subsidio();
-	s.setCorresponsabilidadMadre(null);
 	s.setEstado(true);
 	LocalDate fechac = LocalDate.now();
 	LocalDate fechah = LocalDate.now();
@@ -420,7 +417,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	public void updateSubsidio() throws Exception {
 	
 	Subsidio s=new Subsidio();
-	s.setCorresponsabilidadMadre(null);
 	s.setEstado(true);
 	LocalDate fechac = LocalDate.now();
 	LocalDate fechah = LocalDate.now();
@@ -449,7 +445,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	om.registerModule(new JavaTimeModule());	
 	
 	Subsidio s=new Subsidio();
-	s.setCorresponsabilidadMadre(null);
 	s.setEstado(true);
 	LocalDate fechac = LocalDate.now();
 	LocalDate fechah = LocalDate.now();
@@ -474,7 +469,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	public void indexControlSubsidio() throws Exception {
 	
 		Subsidio s=new Subsidio();
-		s.setCorresponsabilidadMadre(null);
 		s.setEstado(true);
 		LocalDate fechac = LocalDate.now();
 		LocalDate fechah = LocalDate.now();
@@ -484,7 +478,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 
 		ControlSubsidio cs=new ControlSubsidio();
 		cs.setSubsidio(s);
-		cs.setControlMadre(null);
 		controlSubsidioService.save(cs);
 		
 		mockMvc.perform(get("/api/controlSubsidio")).andExpect(status().isOk())
@@ -497,7 +490,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	public void showControlSubsidio() throws Exception {
 			
 	Subsidio s=new Subsidio();
-	s.setCorresponsabilidadMadre(null);
 	s.setEstado(true);
 	LocalDate fechac = LocalDate.now();
 	LocalDate fechah = LocalDate.now();
@@ -507,7 +499,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 
 	ControlSubsidio cs=new ControlSubsidio();
 	cs.setSubsidio(s);
-	cs.setControlMadre(null);
 	controlSubsidioService.save(cs);
 	Long id=cs.getIdControlSubsidio();
 	
@@ -521,7 +512,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	@Test
 	public void createControlSubsidio() throws Exception {
 	Subsidio s=new Subsidio();
-	s.setCorresponsabilidadMadre(null);
 	s.setEstado(true);
 	LocalDate fechac = LocalDate.now();
 	LocalDate fechah = LocalDate.now();
@@ -531,7 +521,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 
 	ControlSubsidio cs=new ControlSubsidio();
 	cs.setSubsidio(s);
-	cs.setControlMadre(null);
 		
 	ObjectMapper om=new ObjectMapper();
 	om.registerModule(new JavaTimeModule());	
@@ -552,7 +541,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	public void updateControlSubsidio() throws Exception {
 	
 	Subsidio s=new Subsidio();
-	s.setCorresponsabilidadMadre(null);
 	s.setEstado(true);
 	LocalDate fechac = LocalDate.now();
 	LocalDate fechah = LocalDate.now();
@@ -561,7 +549,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	subsidioService.save(s);
 
 	Subsidio s1=new Subsidio();
-	s1.setCorresponsabilidadMadre(null);
 	s1.setEstado(true);
 	s.setFechaConclusion(fechac);
 	s.setFechaHabilitacion(fechah);
@@ -569,7 +556,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	
 	ControlSubsidio cs=new ControlSubsidio();
 	cs.setSubsidio(s);
-	cs.setControlMadre(null);
 	controlSubsidioService.save(cs);	
 
 	Long id=cs.getIdControlSubsidio();
@@ -595,7 +581,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	om.registerModule(new JavaTimeModule());	
 	
 	Subsidio s=new Subsidio();
-	s.setCorresponsabilidadMadre(null);
 	s.setEstado(true);
 	LocalDate fechac = LocalDate.now();
 	LocalDate fechah = LocalDate.now();
@@ -605,7 +590,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 
 	ControlSubsidio cs=new ControlSubsidio();
 	cs.setSubsidio(s);
-	cs.setControlMadre(null);
 	controlSubsidioService.save(cs);
 	Long id=cs.getIdControlSubsidio();
 	
@@ -628,7 +612,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	public void indexPaqueteHabilitado() throws Exception {
 	
 		Subsidio s=new Subsidio();
-		s.setCorresponsabilidadMadre(null);
 		s.setEstado(true);
 		LocalDate fechac = LocalDate.now();
 		LocalDate fechah = LocalDate.now();
@@ -638,7 +621,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 
 		ControlSubsidio cs=new ControlSubsidio();
 		cs.setSubsidio(s);
-		cs.setControlMadre(null);
 		controlSubsidioService.save(cs);
 		
 		PaqueteHabilitado ph=new PaqueteHabilitado();
@@ -657,7 +639,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	public void showPaqueteHabilitado() throws Exception {
 			
 		Subsidio s=new Subsidio();
-		s.setCorresponsabilidadMadre(null);
 		s.setEstado(true);
 		LocalDate fechac = LocalDate.now();
 		LocalDate fechah = LocalDate.now();
@@ -667,7 +648,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 
 		ControlSubsidio cs=new ControlSubsidio();
 		cs.setSubsidio(s);
-		cs.setControlMadre(null);
 		controlSubsidioService.save(cs);
 		
 		PaqueteHabilitado ph=new PaqueteHabilitado();
@@ -687,7 +667,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	public void createPaqueteHabilitado() throws Exception {
 		
 		Subsidio s=new Subsidio();
-		s.setCorresponsabilidadMadre(null);
 		s.setEstado(true);
 		LocalDate fechac = LocalDate.now();
 		LocalDate fechah = LocalDate.now();
@@ -697,7 +676,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 
 		ControlSubsidio cs=new ControlSubsidio();
 		cs.setSubsidio(s);
-		cs.setControlMadre(null);
 		controlSubsidioService.save(cs);
 		
 		PaqueteHabilitado ph=new PaqueteHabilitado();
@@ -723,7 +701,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	public void updatePaqueteHabilitado() throws Exception {
 	
 		Subsidio s=new Subsidio();
-		s.setCorresponsabilidadMadre(null);
 		s.setEstado(true);
 		LocalDate fechac = LocalDate.now();
 		LocalDate fechah = LocalDate.now();
@@ -733,12 +710,10 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 
 		ControlSubsidio cs=new ControlSubsidio();
 		cs.setSubsidio(s);
-		cs.setControlMadre(null);
 		controlSubsidioService.save(cs);
 
 		ControlSubsidio cs1=new ControlSubsidio();
 		cs.setSubsidio(s);
-		cs.setControlMadre(null);
 		controlSubsidioService.save(cs1);
 		
 		PaqueteHabilitado ph=new PaqueteHabilitado();
@@ -766,7 +741,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	public void deletePaqueteHabilitado() throws Exception {
 	
 	Subsidio s=new Subsidio();
-	s.setCorresponsabilidadMadre(null);
 	s.setEstado(true);
 	LocalDate fechac = LocalDate.now();
 	LocalDate fechah = LocalDate.now();
@@ -776,7 +750,6 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 
 	ControlSubsidio cs=new ControlSubsidio();
 	cs.setSubsidio(s);
-	cs.setControlMadre(null);
 	controlSubsidioService.save(cs);
 		
 	PaqueteHabilitado ph=new PaqueteHabilitado();
