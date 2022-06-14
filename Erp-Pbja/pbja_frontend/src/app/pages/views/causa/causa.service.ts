@@ -47,7 +47,7 @@ export class CausaService {
   }
 
   updateCausa(causa: Causa): Observable<any> {
-    return this.http.put<any>(`${this.host}/${causa.idCausa}`, causa).pipe(
+    return this.http.put<any>(`${this.host}/${causa.idParametrica}`, causa).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Editar', e.error.mensaje, 'error');
@@ -57,7 +57,7 @@ export class CausaService {
   }
 
   deleteCausa(causa: Causa): Observable<any> {
-    return this.http.delete<any>(`${this.host}/${causa.idCausa}`).pipe(
+    return this.http.delete<any>(`${this.host}/${causa.idParametrica}`).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Eliminar', e.error.mensaje, 'error');

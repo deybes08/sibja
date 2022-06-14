@@ -8,17 +8,15 @@ import org.springframework.data.jpa.repository.Query;
 import bo.gob.bja.pbja.entities.Causa;
 
 public interface ICausaDao extends JpaRepository<Causa, Long> {
-    
-    @Query(value = "SELECT causa.*, 0 as clazz_ \n" 
-    + "FROM subsidio.causa \n" 
-    + "WHERE descripcion_causa like '%' || replace(?1, '*', '%') || '%' \n" 
-    + "group by id_causa \n" 
-    + "order by (descripcion_causa)",
-    countQuery = "SELECT count(*) \n" 
-    + "FROM subsidio.causa \n" 
-    + "WHERE descripcion_causa like concat('%', replace(?1, '*', '%'), '%') \n" 
-    + "group by id_causa \n" 
-    + "order by (descripcion_causa)",nativeQuery = true)
-    Page<Causa> findCausas(String descripcion,Pageable pageable); 
 
+    @Query(
+    value = "SELECT * FROM rrhh.parametricas inner join subsidio.causa \n" 
+    + "on parametricas.id_parametrica = causa.id_parametrica \n" 
+    + "WHERE descripcion like '%' || replace(?1, '*', '%') || '%' \n"
+    + "ORDER BY parametricas.id_parametrica", 
+    countQuery = "FROM rrhh.parametricas inner join subsidio.causa \n" 
+    + "on parametricas.id_parametrica = causa.id_parametrica \n" 
+    + "WHERE descripcion like '%' || replace(?1, '*', '%') || '%'", 
+    nativeQuery = true)
+    Page<Causa> findAllCausasWithPagination(String descripcion, Pageable pageable);
 }
