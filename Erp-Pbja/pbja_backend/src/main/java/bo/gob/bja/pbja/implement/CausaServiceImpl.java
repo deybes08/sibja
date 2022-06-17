@@ -44,7 +44,7 @@ public class CausaServiceImpl implements ICausaService{
     
     @Override
     @Transactional(readOnly = true)
-    public Page<Causa> findCausas(String descripcion,Pageable pageable) {
-        return causaDao.findCausas(descripcion,pageable);
+    public Page<Causa> findAllCausasWithPagination(String descripcion,Pageable pageable) {
+        return causaDao.findAllCausasWithPagination(descripcion,pageable);
     }
 }

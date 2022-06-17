@@ -17,5 +17,5 @@ public interface ICausaService {
 
     public void delete(Long id);
     
-    public Page<Causa> findCausas(String descripcion,Pageable pageable); 
+    public Page<Causa> findAllCausasWithPagination(String descripcion,Pageable pageable); 
 }

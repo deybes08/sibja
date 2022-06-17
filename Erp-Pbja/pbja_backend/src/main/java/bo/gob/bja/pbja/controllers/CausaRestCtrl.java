@@ -39,7 +39,7 @@ public class CausaRestCtrl {
         if(descripcion.isEmpty()){
             descripcion="";
         }      
-        return causaService.findCausas(descripcion, PageRequest.of(page, 10));
+        return causaService.findAllCausasWithPagination(descripcion, PageRequest.of(page, 10));
     }
 
     @GetMapping("/causa/{id}")
@@ -94,7 +94,7 @@ public class CausaRestCtrl {
         } 
 
         try {
-            causaActual.setEstado(causa.getEstado());
+            causaActual.setAbreviatura(causa.getAbreviatura());
             causaActual.setDescripcion(causa.getDescripcion());
             causaActual.setEstado(causa.getEstado());
 

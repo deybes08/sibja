@@ -80,6 +80,7 @@ export class CausaComponent implements OnInit {
   create(): void {
     if ( this.estadoBoton ) {
       this.estadoBoton = false;
+
       this.causa.estado = true;
       this.causaService.createCausa(this.causa)
       .subscribe((response) => {
