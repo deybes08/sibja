@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.pbja.dao.IControlSubsidioDao;
-import bo.gob.bja.pbja.entities.ControlMadre;
 import bo.gob.bja.pbja.entities.ControlSubsidio;
 import bo.gob.bja.pbja.entities.Subsidio;
 import bo.gob.bja.pbja.services.IControlSubsidioService;

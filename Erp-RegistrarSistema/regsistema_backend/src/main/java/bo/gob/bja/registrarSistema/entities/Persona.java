@@ -1,7 +1,9 @@
 package bo.gob.bja.registrarSistema.entities;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
+import javax.persistence.CascadeType;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -12,11 +14,10 @@ import javax.persistence.Inheritance;
 import javax.persistence.InheritanceType;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import javax.persistence.CascadeType;
-import javax.persistence.OneToOne;
 
 import lombok.Data;
 
@@ -45,6 +46,18 @@ public class Persona implements Serializable {
     private String correoElectronico;
     @Column (length = 200)
     private String foto;
+    @Column(length = 8)
+    private Integer telefono;
+    @Column (length = 8)
+    private Integer celular;
+    @Column (length = 150)
+    private String direccion;
+    @Column(name = "fecha_nacimiento", nullable = false)
+    private LocalDate fechaNacimiento;
+    @Column(name = "tipo_sangre", nullable = false, length = 10)
+    private String tipoSangre;
+    @Column(nullable = false, length =4)
+    private String extension;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
