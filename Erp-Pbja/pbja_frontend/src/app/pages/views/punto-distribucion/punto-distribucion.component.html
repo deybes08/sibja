@@ -4,6 +4,75 @@
             <div class="col-md-4 text-left">
                 Total: {{total}}
             </div>
+            <div class="col-md-8">
+                <div class="input-group">
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="departamento"
+                    [(ngModel)]="departamento"
+                    (ngModelChange)="
+                    getAllProvinciasByDepartamentoActivos(departamento)
+                    "
+                    title="DEPARTAMENTO"
+                    >
+                        <option value="undefined" disabled selected>Departamentos</option>
+                        <option
+                        *ngFor="let departamento of departamentos"
+                        [ngValue]="departamento"
+                        >
+                        {{ departamento.descripcion }}
+                        </option>
+                    </select>
+
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="provincia"
+                    [(ngModel)]="provincia"
+                    (ngModelChange)="
+                    getBuscarMunicipio(
+                        'idProvincia',
+                        provincia.idProvincia,
+                        'buscador',
+                        0,
+                        true
+                    )"
+                    [disabled]="!departamento"
+                    title="PROVINCIA"
+                    >
+                        <option value="undefined" disabled selected>Provincias</option>
+                        <option *ngFor="let provincia of provincias" [ngValue]="provincia">
+                        {{ provincia.descripcion }}
+                        </option>
+                    </select>
+
+                    <select
+                        class="form-control small p-l-5 p-r-5"
+                        name="municipio"
+                        [(ngModel)]="municipio"
+                        [disabled]="!verCmdMunicipio"
+                        (ngModelChange)="
+                        getBuscarRedSalud()"
+                        title="MUNICIPIOS"
+                    >
+                        <option value="undefined" disabled selected>Municipios</option>
+                        <option *ngFor="let municipio of municipios" [ngValue]="municipio">
+                        {{ municipio.descripcion }}
+                        </option>.
+                    </select>
+
+                    <mat-form-field appearance="standard">
+                        <mat-label>Fecha de Nacimiento</mat-label>
+                        <input 
+                        matInput [matDatepicker]="picker1" 
+                        name="fechaNacimiento"
+                        [max]="maxDate" 
+                        readonly 
+                        required>
+                        <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                        <mat-datepicker #picker1></mat-datepicker>
+                    </mat-form-field>
+                </div>
+            </div>
         </div>
     </div>
 </panel>

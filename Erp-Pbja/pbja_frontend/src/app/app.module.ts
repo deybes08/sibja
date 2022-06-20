@@ -6,7 +6,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MatSortModule, MatTableModule } from '@angular/material';
+import { MatSortModule, MatTableModule, MatNativeDateModule, MatInputModule, MAT_DATE_LOCALE } from '@angular/material';
 import * as global from './config/globals';
 
 // Main Component
@@ -29,6 +29,9 @@ import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true
 };
+
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatMomentDateModule } from '@angular/material-moment-adapter';
 
 // http
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
@@ -103,16 +106,24 @@ import { PuntoDistribucionComponent } from './pages/views/punto-distribucion/pun
     //pipes
     PipesModule,
     //chars
-    NvD3Module
+    NvD3Module,
+    //material componentes
+    MatDatepickerModule,
+    MatNativeDateModule, 
+    MatMomentDateModule,
+    MatInputModule,
   ],
   providers: [
     Title,
+    {provide: MAT_DATE_LOCALE, useValue: 'es-BO'},
     {provide: PERFECT_SCROLLBAR_CONFIG,
     useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG},
     {provide: LocationStrategy, useClass: HashLocationStrategy},
 
     {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
-    {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true}
+    {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true},
+    MatDatepickerModule,
+    MatNativeDateModule
   ],
   bootstrap: [AppComponent]
 })
