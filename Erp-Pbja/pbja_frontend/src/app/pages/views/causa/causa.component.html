@@ -34,6 +34,7 @@
                     <tr>
                         <th>Nro.</th>
                         <th>Nombre</th>
+                        <th>Abreviatura</th>
                         <th>Estado</th>
                         <th>Opciones</th>
                     </tr>
@@ -41,7 +42,8 @@
                 <tbody>
                     <tr *ngFor="let causa of causas; let i = index " >
                         <td>{{i + 1}}</td>
-                        <td>{{causa.descripcionCausa}}</td>
+                        <td>{{causa.descripcion}}</td>
+                        <td>{{causa.abreviatura}}</td>
                         <td>
                           <label class="label label-success" *ngIf="causa.estado">ACTIVO</label>
                           <label class="label label-danger" *ngIf="!causa.estado">INACTIVO</label>
@@ -99,16 +101,27 @@
         <div class="form-group col-md-12">
           <b class="text-danger">*</b><label for="nombre">Nombre</label>
           <input
-          type="text"
-          [(ngModel)]="causa.descripcionCausa"
+          type="text" [(ngModel)]="causa.descripcion"
           name="nombre" class="form-control"
-          placeholder="Causa"
-          #nombre="ngModel"
+          placeholder="Causa" #nombre="ngModel"
           [ngClass]="{'is-invalid': nombre?.errors && (nombre?.touched || nombre?.dirty),
           'is-valid':nombre?.valid}"
-          (ngModelChange)="causa.descripcionCausa = $event.toUpperCase()"  required>
+          (ngModelChange)="causa.descripcion = $event.toUpperCase()"  required>
           <div class="invalid-feedback">
             <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
+          </div>
+        </div>
+        <div class="form-group col-md-12">
+          <b class="text-danger">*</b><label for="abreviatura">Abreviatura</label>
+          <input
+          type="text" [(ngModel)]="causa.abreviatura"
+          name="abreviatura" class="form-control"
+          placeholder="Abreviatura" #abreviatura="ngModel"
+          [ngClass]="{'is-invalid': abreviatura?.errors && (abreviatura?.touched || abreviatura?.dirty),
+          'is-valid':abreviatura?.valid}"
+          (ngModelChange)="causa.abreviatura = $event.toUpperCase()"  required>
+          <div class="invalid-feedback">
+            <strong *ngIf="abreviatura?.errors?.required">Campo requerido</strong>
           </div>
         </div>
       </div>

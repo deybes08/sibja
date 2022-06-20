@@ -1,5 +1,4 @@
-export class Causa {
-  idCausa:              number;
-  descripcionCausa:     string;
-  estado:               boolean;
+import { Parametricas } from "./Parametricas";
+
+export class Causa extends Parametricas{
 }

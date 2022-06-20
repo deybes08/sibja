@@ -44,10 +44,11 @@ export class TipoPuntoDistribucionComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.tituloPanel = 'pagina causa';
+    this.tituloPanel = 'Tipo Punto de Distribución';
     this.buscar = '';
     this.getAllTipoPuntoDistribucion();
   }
+  
   getAllTipoPuntoDistribucion() {
       this.tipoPuntoDistribucionService.getAllTipoPuntosDistribucion(this.pagina,this.buscar == '' ? '*' : this.buscar)
       .pipe(
@@ -64,6 +65,7 @@ export class TipoPuntoDistribucionComponent implements OnInit {
         this.totalPages = response.totalPages;
       });
   }
+
   amTipoPuntoDistribucion (tipoPuntoDistribucion, am) {
     this.ngModal.open(am, this.modalOptions);
     if (tipoPuntoDistribucion !== undefined) {
@@ -76,7 +78,6 @@ export class TipoPuntoDistribucionComponent implements OnInit {
       this.nuevo = true;
     }
   }
-
 
   create(): void {
     if ( this.estadoBoton ) {
@@ -103,6 +104,7 @@ export class TipoPuntoDistribucionComponent implements OnInit {
       });
     }
   }
+
   update(): void {
     this.tipoPuntoDistribucionService.updateTipoPuntoDistribucion(this.tipoPuntoDistribucion)
     .subscribe((response) => {
@@ -111,6 +113,7 @@ export class TipoPuntoDistribucionComponent implements OnInit {
       swal.fire('Actualizacion', `<b>TipoPuntoDistribucion</b> : ${response.mensaje}`, 'success');
     });
   }
+
   deshabilitar(tipoPuntoDistribucion) {
     swal.fire({
       title: 'Estás seguro?',
@@ -132,6 +135,7 @@ export class TipoPuntoDistribucionComponent implements OnInit {
       }
     });
   }
+
   habilitar(tipoPuntoDistribucion) {
     swal.fire({
       title: 'Estás seguro?',
@@ -154,11 +158,11 @@ export class TipoPuntoDistribucionComponent implements OnInit {
     });
   }
 
-
   cambioPagina(event) {
     this.pagina = event-1;
     this.getAllTipoPuntoDistribucion();
   }
+
   close() {
     this.getAllTipoPuntoDistribucion();
     this.ngModal.dismissAll();

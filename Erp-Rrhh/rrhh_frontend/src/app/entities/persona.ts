@@ -10,11 +10,16 @@ export class Persona {
     nombres: string;
     primerApellido: string;
     segundoApellido: string;
-    genero: Genero;
     correoElectronico: string;
     foto: string;
+    telefono: number;
+    celular: number;
+    direccion: string;
+    fechaNacimiento: Date;
+    tipoSangre: string;
+    extension: string;
     type_class: string;
 
+    genero: Genero;
     tipoDocumento: TipoDocumento;
- 
 }

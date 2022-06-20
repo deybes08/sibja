@@ -57,6 +57,8 @@ import { PaqueteComponent } from './pages/views/paquete/paquete.component';
 import { PaqueteDepartamentoComponent } from './pages/views/paquete-departamento/paquete-departamento.component';
 import { TipoPuntoDistribucionComponent } from './pages/views/tipo-punto-distribucion/tipo-punto-distribucion.component';
 import { ParentescoComponent } from './pages/views/parentesco/parentesco.component';
+import { PuntoDistribucionComponent } from './pages/views/punto-distribucion/punto-distribucion.component';
+import { TitularComponent } from './pages/views/titular/titular.component';
 
 
 @NgModule({
@@ -81,7 +83,9 @@ import { ParentescoComponent } from './pages/views/parentesco/parentesco.compone
     PaqueteComponent,
     PaqueteDepartamentoComponent,
     TipoPuntoDistribucionComponent,
-    ParentescoComponent
+    ParentescoComponent,
+    PuntoDistribucionComponent,
+    TitularComponent
 
   ],
   imports: [
