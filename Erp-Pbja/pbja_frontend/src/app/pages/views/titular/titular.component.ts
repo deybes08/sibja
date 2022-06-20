@@ -1,11 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { Console } from 'console';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
+import { Genero } from '../../../entities/Genero';
 import { Persona } from '../../../entities/persona';
+import { TipoDocumento } from '../../../entities/tipodocumento';
 import { Titular } from '../../../entities/titular';
+import { GeneroService } from '../genero/genero.service';
+import { TipoDocumentoService } from '../tipo-documento/tipo-documento.service';
 import { TitularService } from './titular.service';
 
 @Component({
@@ -23,6 +26,10 @@ export class TitularComponent implements OnInit {
   titulomodal: string;
   modalOptions: NgbModalOptions;
   estadoBoton: boolean = true;
+  tipoDocumentos: TipoDocumento[];
+  generos: Genero[];
+  mostrarCampos: boolean;
+
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -37,6 +44,8 @@ export class TitularComponent implements OnInit {
   /*****************************/
 
   constructor(private titularService: TitularService, private ngModal: NgbModal
+    , private tipoDocumentoService: TipoDocumentoService
+    , private generoService: GeneroService
     , private activateRoute: ActivatedRoute) {
     this.modalOptions = {
       backdrop: 'static',
@@ -48,6 +57,9 @@ export class TitularComponent implements OnInit {
   ngOnInit() {
     this.tituloPanel = 'pagina titular';
     this.buscar = '';
+
+    this.getAllTipoDocumentos();
+    this.getAllGenero();
     this.getAllTitular();
   }
   getAllTitular() {
@@ -159,6 +171,37 @@ export class TitularComponent implements OnInit {
     });
   }
 
+  getAllTipoDocumentos() {
+    this.tipoDocumentoService.getAllTipoDocumentos().subscribe((response) => {
+      this.tipoDocumentos = response;
+    });
+  }
+  getAllGenero() {
+    this.generoService.getAllGenero().subscribe((response) => {
+      this.generos = response;
+    });
+  }
+  validarCampos(tipoDocumento) {
+    if (tipoDocumento.idTipoDocumento == 1) {
+      this.mostrarCampos = true;
+    } else {
+      this.mostrarCampos = false;
+      this.titular.persona.complemento = "";
+      //this.titular.extension = null;
+    }
+  }
+
+  compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idTipoDocumento === o2.idTipoDocumento;
+  }
+
+  compararGenero(o1: Genero, o2: Genero): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
+  }
 
   cambioPagina(event) {
     this.pagina = event-1;

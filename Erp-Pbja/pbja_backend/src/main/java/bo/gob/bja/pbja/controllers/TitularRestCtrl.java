@@ -68,7 +68,7 @@ public class TitularRestCtrl {
 
         Titular titularNew = null;
         Map<String, Object> response = new HashMap<>();
-
+        
         try {
             titularNew = titularService.save(titular);
         } catch (DataAccessException e) {
