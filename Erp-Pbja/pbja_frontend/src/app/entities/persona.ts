@@ -13,6 +13,13 @@ export class Persona {
     correoElectronico: string;
     foto: string;
 
+    telefono: number;
+    celular: number;
+    direccion: string;
+    fechaNacimiento: Date;
+    tipoSangre: string;
+    extension: string;
+
     genero: Genero;
     tipoDocumento: TipoDocumento;
 

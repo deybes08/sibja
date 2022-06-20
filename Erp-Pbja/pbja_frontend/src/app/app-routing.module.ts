@@ -16,6 +16,7 @@ import { PaqueteDepartamentoComponent } from './pages/views/paquete-departamento
 import { TipoPuntoDistribucionComponent } from './pages/views/tipo-punto-distribucion/tipo-punto-distribucion.component';
 import { ParentescoComponent } from './pages/views/parentesco/parentesco.component';
 import { TitularComponent } from './pages/views/titular/titular.component';
+import { PuntoDistribucionComponent } from './pages/views/punto-distribucion/punto-distribucion.component';
 
 
 const routes: Routes = [
@@ -32,7 +33,9 @@ const routes: Routes = [
   { path: 'paqueteDepartamento', component: PaqueteDepartamentoComponent, canActivate: [AuthGuard], data: { title: 'Paquete Departamento' } },
   { path: 'tipoPuntoDistribucion', component: TipoPuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Tipo Punto Distribucion' } },
   { path: 'parentesco', component: ParentescoComponent, canActivate: [AuthGuard], data: { title: 'Parentesco' } },
-  { path: 'titular', component: TitularComponent, canActivate: [AuthGuard], data: { title: 'titular' } }
+  { path: 'titular', component: TitularComponent, canActivate: [AuthGuard], data: { title: 'titular' } },
+  { path: 'tipoPuntoDistribucion', component: TipoPuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Tipo Punto Distribucion' } },
+  { path: 'puntoDistribucion', component: PuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Punto Distribucion' } }
 ];
 
 @NgModule({

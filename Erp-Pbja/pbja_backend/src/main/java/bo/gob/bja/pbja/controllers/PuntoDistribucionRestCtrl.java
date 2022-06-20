@@ -85,7 +85,7 @@ public class PuntoDistribucionRestCtrl {
 
         try {
             puntoDistribucionSedemActual.setDireccion(puntoDistribucionSedem.getDireccion());
-            puntoDistribucionSedemActual.setLocalidad(puntoDistribucionSedem.getLocalidad());
+            puntoDistribucionSedemActual.setMunipio(puntoDistribucionSedem.getMunipio());
             puntoDistribucionSedemActual.setTipoPuntoDistribucion(puntoDistribucionSedem.getTipoPuntoDistribucion());
 
             puntoDistribucionSedemUpdate = puntoDistribucionSedemService.save(puntoDistribucionSedemActual);

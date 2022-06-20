@@ -43,6 +43,17 @@ export class TitularComponent implements OnInit {
   pageSize:number;
   /*****************************/
 
+  filtroNumeros: RegExp = /^[0-9]/;
+  date = new Date();
+  maxDate = new Date(
+    this.date.getFullYear() -
+      16 +
+      "/" +
+      (this.date.getMonth() + 1) +
+      "/" +
+      this.date.getDay()
+  );
+
   constructor(private titularService: TitularService, private ngModal: NgbModal
     , private tipoDocumentoService: TipoDocumentoService
     , private generoService: GeneroService
@@ -50,7 +61,8 @@ export class TitularComponent implements OnInit {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
-      keyboard: false
+      keyboard: false,
+      size: "xl",
     };
   }
 
@@ -62,6 +74,7 @@ export class TitularComponent implements OnInit {
     this.getAllGenero();
     this.getAllTitular();
   }
+
   getAllTitular() {
       this.titularService.getAllTitulares(this.pagina,this.buscar == '' ? '*' : this.buscar)
       .pipe(
@@ -187,7 +200,7 @@ export class TitularComponent implements OnInit {
     } else {
       this.mostrarCampos = false;
       this.titular.persona.complemento = "";
-      //this.titular.extension = null;
+      this.titular.persona.extension = null;
     }
   }
 

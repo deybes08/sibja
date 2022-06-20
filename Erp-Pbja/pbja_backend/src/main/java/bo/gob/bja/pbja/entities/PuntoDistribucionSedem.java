@@ -31,8 +31,8 @@ public class PuntoDistribucionSedem implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idLocalidad")
-    private Localidad localidad;
+    @JoinColumn(name = "idMunicipio")
+    private Municipio munipio;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

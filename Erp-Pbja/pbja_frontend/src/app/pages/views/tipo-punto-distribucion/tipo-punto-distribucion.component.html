@@ -4,12 +4,21 @@
           <div class="col-md-4 text-left">Total {{total}}</div>
           <div class="col-md-4">
             <div class="input-group">
-              <input type="text" class="form-control" name="buscar"
-              (keyup.enter)="getAllTipoPuntoDistribucion()" [(ngModel)]="buscar"
+              <input 
+              type="text" 
+              class="form-control" 
+              name="buscar"
+              (keyup.enter)="getAllTipoPuntoDistribucion()" 
+              [(ngModel)]="buscar"
               (ngModelChange)="buscar = $event.toUpperCase()">
               <span class="input-group-append">
-                  <button class="btn btn-info" type="button" title="BUSCAR"
-                  (click)="getAllTipoPuntoDistribucion()"><i class="fa fa-search"></i></button>
+                  <button 
+                  class="btn btn-info" 
+                  type="button" 
+                  title="BUSCAR"
+                  (click)="getAllTipoPuntoDistribucion()">
+                    <i class="fa fa-search"></i>
+                  </button>
               </span>
             </div>
           </div>
@@ -48,17 +57,29 @@
                         </td>
                         <td>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" [hidden]="tipoPuntoDistribucion.estado==false"
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-warning mr-1" 
+                            [hidden]="tipoPuntoDistribucion.estado==false"
                             title="EDITAR TipoPuntoDistribucion"
-                            (click)="amTipoPuntoDistribucion(tipoPuntoDistribucion,am)"><i class="fa fa-edit"></i></a>
+                            (click)="amTipoPuntoDistribucion(tipoPuntoDistribucion,am)">
+                              <i class="fa fa-edit"></i>
+                            </a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="tipoPuntoDistribucion.estado==false"
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-danger" 
+                            [hidden]="tipoPuntoDistribucion.estado==false"
                             title="DESHABILITAR REGISTRO"
-                            (click)="deshabilitar(tipoPuntoDistribucion)"><i class="fa fa-trash"></i></a>
+                            (click)="deshabilitar(tipoPuntoDistribucion)">
+                              <i class="fa fa-trash"></i>
+                            </a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="tipoPuntoDistribucion.estado==true"
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-success" 
+                            [hidden]="tipoPuntoDistribucion.estado==true"
                             title="HABILITAR REGISTRO"
-                            (click)="habilitar(tipoPuntoDistribucion)"><i class="fa fa-check"></i></a>
+                            (click)="habilitar(tipoPuntoDistribucion)">
+                              <i class="fa fa-check"></i>
+                            </a>
                         </td>
                     </tr>
                 </tbody>
@@ -106,7 +127,9 @@
           #nombre="ngModel"
           [ngClass]="{'is-invalid': nombre?.errors && (nombre?.touched || nombre?.dirty),
           'is-valid':nombre?.valid}"
-          (ngModelChange)="tipoPuntoDistribucion.descripcionTipoPuntoDistribucion = $event.toUpperCase()"  required>
+          (ngModelChange)="tipoPuntoDistribucion.descripcionTipoPuntoDistribucion = $event.toUpperCase()"  
+          autocomplete="off"
+          required>
           <div class="invalid-feedback">
             <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
           </div>

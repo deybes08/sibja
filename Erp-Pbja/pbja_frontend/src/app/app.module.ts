@@ -6,8 +6,11 @@ import { AppRoutingModule } from './app-routing.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
-import { MatSortModule, MatTableModule } from '@angular/material';
+import { MatSortModule, MatTableModule , MatNativeDateModule} from '@angular/material';
 import * as global from './config/globals';
+
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatMomentDateModule } from '@angular/material-moment-adapter';
 
 // Main Component
 import { AppComponent } from './app.component';
@@ -58,6 +61,7 @@ import { PaqueteDepartamentoComponent } from './pages/views/paquete-departamento
 import { TipoPuntoDistribucionComponent } from './pages/views/tipo-punto-distribucion/tipo-punto-distribucion.component';
 import { ParentescoComponent } from './pages/views/parentesco/parentesco.component';
 import { TitularComponent } from './pages/views/titular/titular.component';
+import { PuntoDistribucionComponent } from './pages/views/punto-distribucion/punto-distribucion.component';
 
 
 @NgModule({
@@ -83,7 +87,8 @@ import { TitularComponent } from './pages/views/titular/titular.component';
     PaqueteDepartamentoComponent,
     TipoPuntoDistribucionComponent,
     ParentescoComponent,
-    TitularComponent
+    TitularComponent,
+    PuntoDistribucionComponent
 
   ],
   imports: [
@@ -103,13 +108,19 @@ import { TitularComponent } from './pages/views/titular/titular.component';
     //pipes
     PipesModule,
     //chars
-    NvD3Module
+    NvD3Module,
+    MatMomentDateModule,
+    MatDatepickerModule,
+    MatNativeDateModule
   ],
   providers: [
     Title,
     {provide: PERFECT_SCROLLBAR_CONFIG,
     useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG},
     {provide: LocationStrategy, useClass: HashLocationStrategy},
+
+    MatDatepickerModule,
+    MatNativeDateModule,
 
     {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
     {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true}
