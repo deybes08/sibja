@@ -36,6 +36,7 @@ const routes: Routes = [
   { path: 'titular', component: TitularComponent, canActivate: [AuthGuard], data: { title: 'titular' } },
   { path: 'tipoPuntoDistribucion', component: TipoPuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Tipo Punto Distribucion' } },
   { path: 'puntoDistribucion', component: PuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Punto Distribucion' } }
+
 ];
 
 @NgModule({
