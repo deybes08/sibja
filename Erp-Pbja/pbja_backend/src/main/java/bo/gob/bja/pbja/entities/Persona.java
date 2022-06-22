@@ -1,6 +1,7 @@
 package bo.gob.bja.pbja.entities;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -38,4 +39,16 @@ public class Persona implements Serializable {
     private String correoElectronico;
     @Column (length = 200)
     private String foto;
+    @Column(length = 8)
+    private Integer telefono;
+    @Column (length = 8)
+    private Integer celular;
+    @Column (length = 150)
+    private String direccion;
+    @Column(name = "fecha_nacimiento", nullable = false)
+    private LocalDate fechaNacimiento;
+    @Column(name = "tipo_sangre", nullable = false, length = 10)
+    private String tipoSangre;
+    @Column(nullable = false, length =4)
+    private String extension;
 }
