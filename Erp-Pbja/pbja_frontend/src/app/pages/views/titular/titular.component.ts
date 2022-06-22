@@ -96,11 +96,14 @@ export class TitularComponent implements OnInit {
     if (titular !== undefined) {
       this.titulomodal = 'Edición De Registro';
       this.titular = titular;
+      this.validarCampos(this.titular.persona.tipoDocumento);
+
       this.nuevo = false;
     } else {
       this.titulomodal = 'Nuevo Registro';
       this.titular = new Titular();
       this.titular.persona = new Persona();
+      this.mostrarCampos = false;
       this.nuevo = true;
     }
   }
@@ -109,9 +112,15 @@ export class TitularComponent implements OnInit {
   create(): void {
     if ( this.estadoBoton ) {
       this.estadoBoton = false;
+
+      if (this.titular.persona.extension == null ||
+        this.titular.persona.extension == undefined) {
+        this.titular.persona.extension = "";
+      }
+
       console.log('entro.............');
       console.log(this.titular);
-      //this.titular.estado = true;
+
       this.titularService.createTitular(this.titular)
       .subscribe((response) => {
         this.getAllTitular();

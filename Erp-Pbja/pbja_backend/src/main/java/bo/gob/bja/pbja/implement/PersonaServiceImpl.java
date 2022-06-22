@@ -1,52 +1,42 @@
 package bo.gob.bja.pbja.implement;
 
-import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.bja.pbja.daoSecondary.IPersonaDao;
-import bo.gob.bja.pbja.entitiesSecondary.Persona;
+import bo.gob.bja.pbja.dao.IPersonaDao;
+import bo.gob.bja.pbja.entities.Persona;
 import bo.gob.bja.pbja.services.IPersonaService;
 
 @Service
 public class PersonaServiceImpl implements IPersonaService{
-
-	@Autowired
-	private IPersonaDao personaDao;
-	
+    
+    @Autowired
+    private IPersonaDao personaDao;
+    
     @Override
     @Transactional(readOnly = true)
-	public Page<Persona> findAllPersonasSinAbonoCuenta(Pageable pageable, String busqueda, String estado) {
-    	return personaDao.findAllPersonasSinAbonoCuenta(pageable, busqueda, estado);
-	}
+    public List<Persona> findAll(){
+        return (List<Persona>) personaDao.findAll();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Persona findById(Long id) {
+        return personaDao.findById(id).orElse(null);
+    }
 
     @Override
     @Transactional
-	public void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado, String departamentoBancarizacion) {
-		personaDao.updatePersonaAbonoCuenta(id, codigoUnico, estado, departamentoBancarizacion);
-	}
-
-    @Override
-    @Transactional(readOnly = true)
-	public List<Persona> observacionPersona(String carnet, Long codigoUnico) {
-    	return personaDao.observacionPersona(carnet, codigoUnico);
-	}
+    public Persona save(Persona persona) {
+        return personaDao.save(persona);
+    }
 
     @Override
     @Transactional
-	public void updatePersonaDatosCuenta(Long id, Long codigoUnico, String cuentabancaria, String email, String celular,String tipoCuenta, LocalDate fechaBancarizacion) {
-    	personaDao.updatePersonaDatosCuenta(id, codigoUnico, cuentabancaria, email, celular, tipoCuenta, fechaBancarizacion);
-	}
-
-    @Override
-    @Transactional(readOnly = true)
-	public Page<Persona> findAllPersonasSinAbonoCuentaDepartamento(Pageable pageable, String busqueda, String estado, String departamento) {
-    	return personaDao.findAllPersonasSinAbonoCuentaDepartamento(pageable, busqueda, estado, departamento);
-	}
-	
+    public void delete(Long id) {
+        personaDao.deleteById(id);
+    }
 }

@@ -39,7 +39,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import bo.gob.bja.pbja.entities.BeneficiarioBancarizacion;
 import bo.gob.bja.pbja.services.IBeneficiarioService;
-import bo.gob.bja.pbja.services.IPersonaService;
+import bo.gob.bja.pbja.services.IPersonaMadresService;
 
 @RestController
 @RequestMapping("/api")
@@ -49,7 +49,7 @@ public class BeneficiarioRestCtrl {
     private IBeneficiarioService beneficiarioService;
     
     @Autowired
-    private IPersonaService personaService;
+    private IPersonaMadresService personaService;
     
     @Value("${ruta.archivos}")
     private String rutaarchivos;

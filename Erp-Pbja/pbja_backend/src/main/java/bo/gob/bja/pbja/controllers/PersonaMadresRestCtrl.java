@@ -10,19 +10,19 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.pbja.entitiesSecondary.Persona;
-import bo.gob.bja.pbja.services.IPersonaService;
+import bo.gob.bja.pbja.entitiesSecondary.PersonaMadres;
+import bo.gob.bja.pbja.services.IPersonaMadresService;
 
 @RestController
 @RequestMapping("/api")
-public class PersonasRestCtrl {
+public class PersonaMadresRestCtrl {
     
     @Autowired
-    private IPersonaService personaService;
+    private IPersonaMadresService personaService;
 
 
-    @GetMapping("/persona/PersonasSinAbonoCuentaDepartamento/{page}/{busqueda}/{estado}/{departamento}")
-    public Page<Persona> findAllPersonasSinAbonoCuentaDepartamento(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable String estado, @PathVariable String departamento){
+    @GetMapping("/personaMadres/PersonasSinAbonoCuentaDepartamento/{page}/{busqueda}/{estado}/{departamento}")
+    public Page<PersonaMadres> findAllPersonasSinAbonoCuentaDepartamento(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable String estado, @PathVariable String departamento){
         if(busqueda.isEmpty()){
         	busqueda="";
         }
@@ -31,8 +31,8 @@ public class PersonasRestCtrl {
 
     }
     
-    @GetMapping("/persona/PersonasSinAbonoCuentaEstado/{page}/{busqueda}/{estado}")
-    public Page<Persona> PersonasSinAbonoCuentaEstado(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable String estado){
+    @GetMapping("/personaMadres/PersonasSinAbonoCuentaEstado/{page}/{busqueda}/{estado}")
+    public Page<PersonaMadres> PersonasSinAbonoCuentaEstado(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable String estado){
         if(busqueda.isEmpty()){
         	busqueda="";
         }
@@ -40,8 +40,8 @@ public class PersonasRestCtrl {
         return personaService.findAllPersonasSinAbonoCuenta(PageRequest.of(page, 10),busqueda, estado);   
     }
     
-    @GetMapping("/persona/PersonasObservaciones/{carnet}/{codigoUnico}")
-    public List<Persona> personasObservaciones(@PathVariable String carnet, @PathVariable Long codigoUnico){          
+    @GetMapping("/personaMadres/PersonasObservaciones/{carnet}/{codigoUnico}")
+    public List<PersonaMadres> personasObservaciones(@PathVariable String carnet, @PathVariable Long codigoUnico){          
         
         return personaService.observacionPersona(carnet, codigoUnico);
     }
