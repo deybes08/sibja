@@ -28,11 +28,14 @@ public class PuntoDistribucionSedem implements Serializable{
     @Column(name = "id_punto_distribucion_sedem")
     private Long idPuntoDistribucionSedem;
     private String direccion;
+    private String codigo;
+    private String nombre;
+    private Boolean estado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idMunicipio")
-    private Municipio munipio;
+    @JoinColumn(name = "id_municipio")
+    private Municipio municipio;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
