@@ -2,6 +2,9 @@ package bo.gob.bja.pbja.services;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import bo.gob.bja.pbja.entities.PuntoDistribucionSedem;
 
 public interface IPuntoDistribucionSedemService {
@@ -13,4 +16,6 @@ public interface IPuntoDistribucionSedemService {
     public PuntoDistribucionSedem save(PuntoDistribucionSedem puntoDistribucionSedem);
 
     public void delete(Long id);
+
+    public Page<PuntoDistribucionSedem> findByMunicipioIdMunicipio(Long idMunicipio, Pageable pageable);
 }
