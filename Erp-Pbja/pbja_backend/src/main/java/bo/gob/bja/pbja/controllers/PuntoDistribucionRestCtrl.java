@@ -6,6 +6,8 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -30,6 +32,11 @@ public class PuntoDistribucionRestCtrl {
     @GetMapping("/puntoDistribucionSedem")
     public List<PuntoDistribucionSedem> index(){
         return puntoDistribucionSedemService.findAll();
+    }
+
+    @GetMapping("puntoDistribucionSedem/page/{page}/{idMunicipio}")
+    public Page<PuntoDistribucionSedem> index(@PathVariable Integer page, @PathVariable Long idMunicipio){  
+        return puntoDistribucionSedemService.findByMunicipioIdMunicipio(idMunicipio, PageRequest.of(page, 10));
     }
 
     @GetMapping("/puntoDistribucionSedem/{id}")
@@ -85,8 +92,9 @@ public class PuntoDistribucionRestCtrl {
 
         try {
             puntoDistribucionSedemActual.setDireccion(puntoDistribucionSedem.getDireccion());
-            puntoDistribucionSedemActual.setMunipio(puntoDistribucionSedem.getMunipio());
+            puntoDistribucionSedemActual.setMunicipio(puntoDistribucionSedem.getMunicipio());
             puntoDistribucionSedemActual.setTipoPuntoDistribucion(puntoDistribucionSedem.getTipoPuntoDistribucion());
+            puntoDistribucionSedemActual.setEstado(puntoDistribucionSedem.getEstado());
 
             puntoDistribucionSedemUpdate = puntoDistribucionSedemService.save(puntoDistribucionSedemActual);
         } catch (DataAccessException e) {
