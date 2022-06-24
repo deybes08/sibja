@@ -1,9 +1,20 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from '../../../../environments/environment';
+import { Municipio } from '../../../entities/Municipio';
+import { Provincia } from '../../../entities/Provincia';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MunicipioService {
 
-  constructor() { }
+  private host=`${environment.host_registrarSistema}/api/municipio`;
+
+  constructor(private http: HttpClient) { }
+
+  getAllMunicipiosActivos(provincia: Provincia): Observable<Municipio[]> {
+    return this.http.get<Municipio[]>(`${this.host}/activos/${provincia.idProvincia}`);
+  }
 }
