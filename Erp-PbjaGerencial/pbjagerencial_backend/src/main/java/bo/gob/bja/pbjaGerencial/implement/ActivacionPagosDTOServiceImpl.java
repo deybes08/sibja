@@ -9,8 +9,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.pbjaGerencial.daoSecondary.IActivacionPagosDTODao;
 import bo.gob.bja.pbjaGerencial.daoSecondary.IActivacionPagosDTOMesDao;
+import bo.gob.bja.pbjaGerencial.daoSecondary.IActivacionPagosMontosDTODao;
 import bo.gob.bja.pbjaGerencial.entitiesSecondary.ActivacionPagosDTO;
 import bo.gob.bja.pbjaGerencial.entitiesSecondary.ActivacionPagosDTOMes;
+import bo.gob.bja.pbjaGerencial.entitiesSecondary.ActivacionPagosMontosDTO;
 import bo.gob.bja.pbjaGerencial.services.IActivacionPagosDTOService;
 
 @Service
@@ -21,6 +23,9 @@ public class ActivacionPagosDTOServiceImpl implements IActivacionPagosDTOService
 	
 	@Autowired
     private IActivacionPagosDTOMesDao activacionPagosDTOMesDao;
+	
+	@Autowired
+    private IActivacionPagosMontosDTODao activacionPagosMontosDTODao;
 
     @Override
     @Transactional(readOnly = true)
@@ -38,6 +43,12 @@ public class ActivacionPagosDTOServiceImpl implements IActivacionPagosDTOService
     @Transactional(readOnly = true)
 	public List<ActivacionPagosDTOMes> listActivacionMesSintesis(Date fechaInicio, Date fechaFin) {
 		return (List<ActivacionPagosDTOMes>) activacionPagosDTOMesDao.listActivacionMesSintesis(fechaInicio, fechaFin);
+	}
+
+    @Override
+    @Transactional(readOnly = true)
+	public List<ActivacionPagosMontosDTO> listActivacionPagosMontos(Date fechaInicio, Date fechaFin) {
+		return (List<ActivacionPagosMontosDTO>) activacionPagosMontosDTODao.listActivacionPagosMontos(fechaInicio, fechaFin); 
 	}
 
 }

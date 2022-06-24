@@ -1,3 +1,4 @@
+import { calcPossibleSecurityContexts } from '@angular/compiler/src/template_parser/binding_parser';
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
@@ -5,6 +6,8 @@ import { stackedCharOptionsMultiBarChartCantidad, stackedChartOptionsAreaChartCa
 import { dfechafin, dfechainicio, nombremes } from '../../../config/constantes';
 import { ActivacionPagosDTO } from '../../../entities/activacionPagosDTO';
 import { ActivacionPagosDTOMes } from '../../../entities/activacionPagosDTOMes';
+import { ActivacionPagosMontosDTO } from '../../../entities/activacionPagosMontosDTO';
+import { MadresMenoresInscDTO } from '../../../entities/madresMenoresInscDTO';
 import { LoginService } from '../login/login.service';
 import { HomeService } from './home.service';
 
@@ -26,6 +29,23 @@ export class HomeComponent implements OnInit {
   dActivacion :ActivacionPagosDTOMes;
   dPagos :ActivacionPagosDTO[];
   dPago :ActivacionPagosDTO;
+  dmadresMenoresInsc :  MadresMenoresInscDTO[];
+  dactivacionPagos : ActivacionPagosMontosDTO[];
+  
+  dpresupuesto : number = 187398327;
+  dmontoActivado : number;
+  dmontoPagado : number;
+  dporcentajeActivadoPresupuesto : number;  
+  dporcentajePagadoPresupuesto : number;  
+  dmontoPorCobrar : number;
+  dporcentajemontoPorCobrar : number;
+  dporcentajeAvance : number;
+
+  dtotalinscritos : number;
+  dmadresInscritas : number;
+  dporcentajeMadresInscritas: number;
+  dmenoresInscritos : number;
+  dporcentajemenoresInscritos : number;
 
   url: String = "localhost:4400";
 
@@ -60,6 +80,8 @@ export class HomeComponent implements OnInit {
     this.getpagosSintesis();
     this.getacivacionSintesisxMes();
     this.initializeChart();
+    this.getactivacionPagosMontos();
+    this.getmadresMenoresInscritos();
 
   }
  
@@ -80,7 +102,7 @@ export class HomeComponent implements OnInit {
         type: 'pieChart',
         height: 270,
         x: function(d){return d.key;},
-        y: function(d){return d.y;},
+        y: function(d){return Math.trunc(d.y);},
         margin : { top: 10, right: 10, bottom: 10, left: 10 },
         showLegend: true,
         showControls:true,
@@ -125,22 +147,7 @@ export class HomeComponent implements OnInit {
 
   getacivacionSintesisxMes(){
     this.homeService.getacivacionSintesisxMes(this.fechaInicio,this.fechaFin).subscribe((response) => {
-
-      this.donutChartDataInscritos = [
-        { key: 'Madres ', y : 784466, 'color': '#49b6d6'},
-        { key: 'Menores ', y : 416747, 'color': '#348fe2'}
-      ];
-
-      this.donutChartDataActivacionPago = [
-        { key: 'Total Activado', y : 784466, 'color': '#00acac'},
-        { key: 'Total Pagado', y : 416747, 'color': '#32a932'}
-      ];
-
-      this.donutChartDataPresupuesto = [
-        { key: 'Activado Bs', y : 784466, 'color': '#f59c1a'},
-        { key: 'Pagado Bs', y : 416747, 'color': '#ff5b57'}
-      ];
-      
+     
       this.dActivacions = response;
 
       this.stackedChartDataActivacionMonto = [];
@@ -164,6 +171,51 @@ export class HomeComponent implements OnInit {
       this.stackedChartDataActivacionCantidad.push({"key":"CIS" ,"color":"#5AC8FA","values":cis_C},
       {"key":"CPN","color": "#348fe2","values":cpn_C},
       {"key":"CPP","color": "#00ACAC","values":cpp_C});
+    });
+  }
+
+
+  getactivacionPagosMontos(){
+    this.homeService.getactivacionPagosMontos(this.fechaInicio,this.fechaFin).subscribe((response) => {
+      this.dactivacionPagos = response;
+
+      this.donutChartDataActivacionPago = [
+        { key: 'Total Activado', y : this.dactivacionPagos[0].totalActivado, 'color': '#00acac'},
+        { key: 'Total Pagado', y : this.dactivacionPagos[0].totalPagado, 'color': '#32a932'}
+      ];
+
+      this.donutChartDataPresupuesto = [
+        { key: 'Activado Bs', y : this.dactivacionPagos[0].totalActivado, 'color': '#f59c1a'},
+        { key: 'Pagado Bs', y : this.dactivacionPagos[0].totalPagado, 'color': '#ff5b57'}
+      ];
+
+      this.dmontoActivado = this.dactivacionPagos[0].totalActivado;
+      this.dmontoPagado = this.dactivacionPagos[0].totalPagado;
+      this.dporcentajeActivadoPresupuesto = Math.round((this.dmontoActivado / this.dpresupuesto) * 100);  
+      this.dporcentajePagadoPresupuesto = Math.round((this.dmontoPagado / this.dpresupuesto) * 100);  
+
+      this.dmontoPorCobrar = (this.dmontoActivado - this.dmontoPagado)-this.dactivacionPagos[0].montoRevertidoAbono;  
+      this.dporcentajemontoPorCobrar = Math.round((this.dmontoPorCobrar / this.dmontoActivado) * 100);  
+      this.dporcentajeAvance = Math.round((this.dmontoPagado / this.dmontoActivado) * 100);  
+
+    });
+  } 
+
+  getmadresMenoresInscritos(){
+    this.homeService.getmadresMenoresInscritos(this.fechaInicio,this.fechaFin).subscribe((response) => {
+      this.dmadresMenoresInsc = response;
+
+      this.donutChartDataInscritos = [
+        { key: 'Madres ', y : this.dmadresMenoresInsc[0].madresinscritas, 'color': '#49b6d6'},
+        { key: 'Menores ', y : this.dmadresMenoresInsc[0].menoresinscritos, 'color': '#348fe2'}
+      ];
+
+      this.dtotalinscritos = this.dmadresMenoresInsc[0].madresinscritas + this.dmadresMenoresInsc[0].menoresinscritos;
+      this.dmadresInscritas = this.dmadresMenoresInsc[0].madresinscritas;
+      this.dporcentajeMadresInscritas= Math.round((this.dmadresInscritas  / this.dtotalinscritos) * 100);
+      this.dmenoresInscritos = this.dmadresMenoresInsc[0].menoresinscritos;
+      this.dporcentajemenoresInscritos = Math.round((this.dmenoresInscritos  / this.dtotalinscritos) * 100);
+
     });
   }
 
