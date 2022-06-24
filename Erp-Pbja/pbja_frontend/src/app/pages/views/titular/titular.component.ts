@@ -1,3 +1,4 @@
+import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
@@ -5,9 +6,11 @@ import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { Genero } from '../../../entities/Genero';
 import { Persona } from '../../../entities/persona';
+import { PersonaBusqueda } from '../../../entities/personaBusqueda';
 import { TipoDocumento } from '../../../entities/tipodocumento';
 import { Titular } from '../../../entities/titular';
 import { GeneroService } from '../genero/genero.service';
+import { PersonaService } from '../persona/persona.service';
 import { TipoDocumentoService } from '../tipo-documento/tipo-documento.service';
 import { TitularService } from './titular.service';
 
@@ -25,11 +28,15 @@ export class TitularComponent implements OnInit {
   nuevo: boolean;
   titulomodal: string;
   modalOptions: NgbModalOptions;
+  modalOptionsBuscaPersona: NgbModalOptions;
   estadoBoton: boolean = true;
   tipoDocumentos: TipoDocumento[];
   generos: Genero[];
   mostrarCampos: boolean;
 
+  personaBusqueda: PersonaBusqueda;
+  personas: Persona[];
+  pipe: DatePipe;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -57,6 +64,7 @@ export class TitularComponent implements OnInit {
   constructor(private titularService: TitularService, private ngModal: NgbModal
     , private tipoDocumentoService: TipoDocumentoService
     , private generoService: GeneroService
+    , private personaService: PersonaService
     , private activateRoute: ActivatedRoute) {
     this.modalOptions = {
       backdrop: 'static',
@@ -64,15 +72,42 @@ export class TitularComponent implements OnInit {
       keyboard: false,
       size: "xl",
     };
+    this.modalOptionsBuscaPersona = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false
+    };
   }
 
   ngOnInit() {
+    this.pipe = new DatePipe('en-US');
     this.tituloPanel = 'pagina titular';
     this.buscar = '';
 
     this.getAllTipoDocumentos();
     this.getAllGenero();
     this.getAllTitular();
+  }
+
+  busquedaVentanaPersona (busquedaVentana) {
+    this.ngModal.open(busquedaVentana, this.modalOptionsBuscaPersona);
+    this.personaBusqueda = new PersonaBusqueda();
+  }
+  buscaPersona(){
+    this.personaService.getBuscarPersonaPorParametros(
+      this.personaBusqueda.nroDocumento
+      ,this.pipe.transform(this.personaBusqueda.fechaNacimiento, 'yyyy-MM-dd')
+      ,this.personaBusqueda.complemento)
+      .subscribe(response => {
+        this.personas = response as Persona[];
+        if(response.length > 0){
+//existe
+        }
+        else{
+//no existe
+        }
+        console.log(this.personas);
+      });
   }
 
   getAllTitular() {
@@ -117,10 +152,6 @@ export class TitularComponent implements OnInit {
         this.titular.persona.extension == undefined) {
         this.titular.persona.extension = "";
       }
-
-      console.log('entro.............');
-      console.log(this.titular);
-
       this.titularService.createTitular(this.titular)
       .subscribe((response) => {
         this.getAllTitular();
@@ -230,6 +261,11 @@ export class TitularComponent implements OnInit {
     this.getAllTitular();
   }
   close() {
+    this.getAllTitular();
+    this.ngModal.dismissAll();
+  }
+
+  closeBusqueda() {
     this.getAllTitular();
     this.ngModal.dismissAll();
   }

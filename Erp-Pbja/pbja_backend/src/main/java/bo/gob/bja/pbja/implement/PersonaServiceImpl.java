@@ -1,5 +1,6 @@
 package bo.gob.bja.pbja.implement;
 
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,5 +39,11 @@ public class PersonaServiceImpl implements IPersonaService{
     @Transactional
     public void delete(Long id) {
         personaDao.deleteById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Persona> findPersonaBusqueda(String nroDocumento, String complemento, Date fechaNacimiento){
+        return (List<Persona>) personaDao.findPersonaBusqueda(nroDocumento, complemento, fechaNacimiento);
     }
 }

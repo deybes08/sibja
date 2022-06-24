@@ -18,7 +18,7 @@
             [disabled]="estadoBoton == false"
             href="javascript:void(0)"
             class="btn btn-md btn-primary mt-4"
-            (click)="amTitular(undefined,am)">
+            (click)="busquedaVentanaPersona(busquedaVentana)">
               <i class="fa fa-plus"></i>
             </button>
           </div>
@@ -80,7 +80,75 @@
 
 </panel>
 
+<!-- begin modal cantidadMod -->
+<ng-template #busquedaVentana let-c="close" let-d="dismiss" >
+  <div class="modal-header">
+    <h4 class="modal-title">Búsqueda de Persona</h4>
+  </div>
+  <div class="modal-body">
+    <form #myForm="ngForm">
+      <div class="form-row">
+        <div class="form-group col-md-8">
+          <label for="nombre">Número Documento</label>
+          <input
+            type="text" [(ngModel)]="personaBusqueda.nroDocumento"
+            name="documento" class="form-control"
+            placeholder="Documento" #documento="ngModel"
+            [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
+            'is-valid':documento?.valid}"
+            (ngModelChange)="personaBusqueda.nroDocumento = $event.toUpperCase()"  required>
+            <div class="invalid-feedback">
+              <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
+            </div>
+        </div>
+        <div class="form-group col-md-4">
+          <label for="unidad">Complemento</label>
+          <input
+            type="text" [(ngModel)]="personaBusqueda.complemento"
+            name="complemento" class="form-control"
+            placeholder="Complemento" #complemento="ngModel"
+            [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
+            'is-valid':complemento?.valid}"
+            (ngModelChange)="personaBusqueda.complemento = $event.toUpperCase()">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <mat-form-field appearance="standard">
+            <mat-label><b>Fecha Nacimiento</b></mat-label>
+            <input
+            matInput [matDatepicker]="picker1"
+            [(ngModel)]="personaBusqueda.fechaNacimiento"
+            name="fechaNacimiento" [max]="maxDate" readonly required
+            class="form-control">
+            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button
+    class="btn btn-success"
+    (click)="buscaPersona()"
+    [hidden]="Buscar"
+    [disabled]="myForm.invalid">
+      <i class="fas fa-save"></i>
+      Buscar
+    </button>
 
+    <button
+    class="btn btn-danger"
+    (click)="closeBusqueda()">
+      <i class="fas fa-times"></i>
+      Cerrar
+    </button>
+  </div>
+</ng-template>
+<!-- end modal -->
+
+<!-- NUEVO - EDICIÓN -->
 <ng-template #am let-c="close" let-d="dismiss" >
   <div class="modal-header">
     <h4 class="modal-title">{{ titulomodal }}</h4>
@@ -374,3 +442,4 @@
     </button>
   </div>
 </ng-template>
+<!-- end modal -->

@@ -1,13 +1,14 @@
 package bo.gob.bja.pbja.controllers;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -128,5 +129,12 @@ public class PersonaRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
+    }
+    
+    @GetMapping("/persona/busca/{documento}/{nacimiento}/{complemento}")
+    public List<Persona> busca(@PathVariable String documento,@PathVariable String nacimiento
+    , @PathVariable String complemento) throws ParseException {
+        Date fechaNacimiento = new SimpleDateFormat("yyyy-MM-dd").parse(nacimiento);
+        return personaService.findPersonaBusqueda(documento, complemento, fechaNacimiento);
     }
 }
