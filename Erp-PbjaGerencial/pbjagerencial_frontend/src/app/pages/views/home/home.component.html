@@ -1,5 +1,6 @@
 <!-- begin panel -->
 <panel title="PROGRAMA BONO JUANA AZURDUY" panelClass="m-0" bodyClass="p-5 bg-gradient-dark">
+  <span header class="label label-success m-r-10 text-left"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h6"> VERIFICADO</strong> </span>
   <div class="row">
     <div class="col-md-4 p-r-5">
       <panel title="BENEFICIARIOS INSCRITOS" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
@@ -8,7 +9,7 @@
           <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
           <div class="stats-content">
             <div class="stats-title text-white-lighter"><b>TOTAL INSCRITOS</b></div>
-            <div class="stats-number m-b-5">{{dtotalinscritos | number}} Beneficiarios </div>
+            <div class="stats-number m-b-5">{{dtotalinscritos | number}} Beneficiarios(a) </div>
             <div class="stats-progress progress m-b-10">
               <div class="progress-bar" style="width: 100%;"></div>
             </div>
@@ -28,9 +29,9 @@
                 </div>
                 <div class="stats-desc text-white-lighter"><b>Porcentaje Madres ({{dporcentajeMadresInscritas}} %)</b></div>
               </div>
-              <div class="stats-link" style="position: relative !important;">
+              <!--div class="stats-link" style="position: relative !important;">
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div>
+              </div-->
             </div>
     
             <div class="widget widget-stats bg-gradient-cyan-blue-to-right m-b-5">
@@ -43,9 +44,9 @@
                 </div>
                 <div class="stats-desc text-white-lighter"><b>Porcentaje Menores ({{dporcentajemenoresInscritos}} %)</b></div>
               </div>
-              <div class="stats-link" style="position: relative !important;">
+              <!--div class="stats-link" style="position: relative !important;">
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div>
+              </div-->
             </div>
 
           </div>
@@ -67,10 +68,10 @@
       <panel title="ACTIVACION Y PAGOS" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
           <div class="widget widget-stats bg-gradient-teal-green-to-top m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
+            <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
             <div class="stats-content">
               <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
-              <div class="stats-number m-b-5">{{dmontoPorCobrar | number}}</div>
+              <div class="stats-number m-b-5">{{dmontoPorCobrar | number}} Bs.</div>
               <div class="stats-progress progress m-b-10">
                 <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar+'%'}"></div>
               </div>
@@ -85,26 +86,26 @@
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
                 <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoActivado | number}}</div>
+                <div class="stats-number m-b-5">{{dmontoActivado | number}} Bs.</div>
               </div>
-              <div class="stats-link" style="position: relative !important;">
+              <!--div class="stats-link" style="position: relative !important;">
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div>
+              </div-->
             </div>
     
             <div class="widget widget-stats bg-gradient-teal-green-to-right m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
                 <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoPagado | number}}</div>
+                <div class="stats-number m-b-5">{{dmontoPagado | number}} Bs.</div>
                 <div class="stats-progress progress m-b-10">
                   <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance+'%'}"></div>
                 </div>
-                <div class="stats-desc text-white-lighter"><b>Avance de Pagos en Relacion a Activaciones   ({{dporcentajeAvance}} %)</b></div>
+                <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance}} %)</b></div>
               </div>
-              <div class="stats-link" style="position: relative !important;">
+              <!--div class="stats-link" style="position: relative !important;">
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div>
+              </div-->
             </div>
 
           </div>
@@ -127,14 +128,14 @@
       <panel title="PRESUPUESTO EJECUTADO" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
           <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-file fa-fw"></i></div>
+            <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
             <div class="stats-content">
               <div class="stats-title text-white-lighter"><b>PRESUPUESTO INSCRITO</b></div>
-              <div class="stats-number m-b-5">{{dpresupuesto | number}}</div>
+              <div class="stats-number m-b-5">{{dpresupuesto | number}} Bs.</div>
               <div class="stats-progress progress m-b-10">
                 <div class="progress-bar" style="width: 100%;"></div>
               </div>
-              <div class="stats-desc text-white-lighter"><b>Pesupuesto Inscrito por MINSALUD</b></div>
+              <div class="stats-desc text-white-lighter"><b>Pesupuesto Inscrito para Pago Beneficios</b></div>
             </div>
           </div>
 
@@ -145,30 +146,30 @@
                 <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
                 <div class="stats-content">
                   <div class="stats-title text-white-lighter"><b>ACTIVADO</b></div>
-                  <div class="stats-number m-b-5">{{dmontoActivado | number}}</div>
+                  <div class="stats-number m-b-5">{{dmontoActivado | number}} Bs.</div>
                   <div class="stats-progress progress m-b-10">
                     <div class="progress-bar" [ngStyle]="{'width': dporcentajeActivadoPresupuesto+'%'}"></div>
                   </div>
-                  <div class="stats-desc text-white-lighter"><b>Total Activado ({{dporcentajeActivadoPresupuesto}} %)</b></div>
+                  <div class="stats-desc text-white-lighter"><b>Porcentaje Total Activado en Relacion al Presupuesto Inscrito - ({{dporcentajeActivadoPresupuesto}} %)</b></div>
                 </div>
-                <div class="stats-link" style="position: relative !important;">
-                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle</b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-                </div>
+              <!--div class="stats-link" style="position: relative !important;">
+                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+              </div-->
               </div>
       
               <div class="widget widget-stats bg-gradient-orange-red-to-right m-b-5">
                 <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
                 <div class="stats-content">
                   <div class="stats-title text-white-lighter"><b>PAGADO</b></div>
-                  <div class="stats-number m-b-5">{{dmontoPagado | number}}</div>
+                  <div class="stats-number m-b-5">{{dmontoPagado | number}} Bs.</div>
                   <div class="stats-progress progress m-b-10">
                     <div class="progress-bar" style="width: 70.1%;" [ngStyle]="{'width': dporcentajePagadoPresupuesto+'%'}"></div>
                   </div>
-                  <div class="stats-desc text-white-lighter"><b>Total Pagado ({{dporcentajePagadoPresupuesto}} %)</b></div>
+                  <div class="stats-desc text-white-lighter"><b>Porcentaje Total Pagado en Relacion al Presupuesto Inscrito - ({{dporcentajePagadoPresupuesto}} %)</b></div>
                 </div>
-                <div class="stats-link" style="position: relative !important;">
-                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle</b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-                </div>
+              <!--div class="stats-link" style="position: relative !important;">
+                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+              </div-->
               </div>
 
             </div>
@@ -191,6 +192,7 @@
 <br>
 
 <panel title="SUBSIDIO UNIVERSAL POR LA VIDA" panelClass="m-0" bodyClass="p-5 bg-gradient-dark">
+  <span header class="label label-warning m-r-10 text-left"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h6"> EN PROCESO</strong> </span>
   <div class="row">
     <div class="col-md-4 p-r-5">
       <div class="widget widget-stats bg-gradient-yellow-orange-to-left m-b-5">
@@ -249,6 +251,7 @@
 <br>
 
 <panel title="DETALLE ACTIVACION - PAGOS" panelClass="m-0" bodyClass="p-5 bg-gradient-dark">
+  <span header class="label label-success m-r-10 text-left"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h6"> VERIFICADO</strong> </span>
   <div class="row">
     
     <div class="col-md-6 p-r-5">

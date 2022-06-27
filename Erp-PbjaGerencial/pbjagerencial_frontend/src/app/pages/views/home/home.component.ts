@@ -101,8 +101,8 @@ export class HomeComponent implements OnInit {
       chart: {
         type: 'pieChart',
         height: 270,
-        x: function(d){return d.key;},
-        y: function(d){return Math.trunc(d.y);},
+        x: function(d){return d.porcentaje;},
+        y: function(d){return d.y;},
         margin : { top: 10, right: 10, bottom: 10, left: 10 },
         showLegend: true,
         showControls:true,
@@ -179,24 +179,26 @@ export class HomeComponent implements OnInit {
     this.homeService.getactivacionPagosMontos(this.fechaInicio,this.fechaFin).subscribe((response) => {
       this.dactivacionPagos = response;
 
+      this.dmontoActivado = this.dactivacionPagos[0].totalActivado;
+      this.dmontoPagado = this.dactivacionPagos[0].totalPagado;
+      this.dporcentajeActivadoPresupuesto = Math.round((this.dmontoActivado / this.dpresupuesto) * 100);  
+      this.dporcentajePagadoPresupuesto = Math.round((this.dmontoPagado / this.dpresupuesto) * 100);  
+      let dporcentajePresuouestoFaltante = 100 - this.dporcentajePagadoPresupuesto; 
+
+      this.dmontoPorCobrar = (this.dmontoActivado - this.dmontoPagado)-this.dactivacionPagos[0].montoRevertidoAbono;  
+      this.dporcentajemontoPorCobrar = Math.round((this.dmontoPorCobrar / this.dmontoActivado) * 100);  
+      this.dporcentajeAvance = Math.round((this.dmontoPagado / this.dmontoActivado) * 100);  
+
       this.donutChartDataActivacionPago = [
         { key: 'Total Activado', y : this.dactivacionPagos[0].totalActivado, 'color': '#00acac'},
         { key: 'Total Pagado', y : this.dactivacionPagos[0].totalPagado, 'color': '#32a932'}
       ];
 
       this.donutChartDataPresupuesto = [
-        { key: 'Activado Bs', y : this.dactivacionPagos[0].totalActivado, 'color': '#f59c1a'},
-        { key: 'Pagado Bs', y : this.dactivacionPagos[0].totalPagado, 'color': '#ff5b57'}
+        { key: 'Ejecutado' + this.dactivacionPagos[0].totalPagado + 'Bs', y : this.dactivacionPagos[0].totalPagado, 'color': '#f59c1a', porcentaje:this.dporcentajePagadoPresupuesto},
+        { key: 'Por Ejecutar' + this.dpresupuesto +  ' Bs' , y : this.dpresupuesto, 'color': '#ff5b57', porcentaje:dporcentajePresuouestoFaltante}
       ];
 
-      this.dmontoActivado = this.dactivacionPagos[0].totalActivado;
-      this.dmontoPagado = this.dactivacionPagos[0].totalPagado;
-      this.dporcentajeActivadoPresupuesto = Math.round((this.dmontoActivado / this.dpresupuesto) * 100);  
-      this.dporcentajePagadoPresupuesto = Math.round((this.dmontoPagado / this.dpresupuesto) * 100);  
-
-      this.dmontoPorCobrar = (this.dmontoActivado - this.dmontoPagado)-this.dactivacionPagos[0].montoRevertidoAbono;  
-      this.dporcentajemontoPorCobrar = Math.round((this.dmontoPorCobrar / this.dmontoActivado) * 100);  
-      this.dporcentajeAvance = Math.round((this.dmontoPagado / this.dmontoActivado) * 100);  
 
     });
   } 
