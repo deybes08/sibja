@@ -101,7 +101,7 @@ export class HomeComponent implements OnInit {
       chart: {
         type: 'pieChart',
         height: 270,
-        x: function(d){return d.porcentaje;},
+        x: function(d){return d.key;},
         y: function(d){return d.y;},
         margin : { top: 10, right: 10, bottom: 10, left: 10 },
         showLegend: true,
@@ -195,9 +195,12 @@ export class HomeComponent implements OnInit {
       ];
 
       this.donutChartDataPresupuesto = [
-        { key: 'Ejecutado' + this.dactivacionPagos[0].totalPagado + 'Bs', y : this.dactivacionPagos[0].totalPagado, 'color': '#f59c1a', porcentaje:this.dporcentajePagadoPresupuesto},
-        { key: 'Por Ejecutar' + this.dpresupuesto +  ' Bs' , y : this.dpresupuesto, 'color': '#ff5b57', porcentaje:dporcentajePresuouestoFaltante}
+        { key: 'Ejecutado ' + this.dporcentajePagadoPresupuesto + ' %', y : this.dactivacionPagos[0].totalPagado, 'color': '#f59c1a'},
+        { key: 'Por Ejecutar ' + dporcentajePresuouestoFaltante +  ' %', y : this.dpresupuesto, 'color': '#ff5b57'}
       ];
+
+   /*   { key: 'Ejecutado ' + this.dactivacionPagos[0].totalPagado + 'Bs', y : this.dporcentajePagadoPresupuesto, 'color': '#f59c1a', porcentaje:this.dporcentajePagadoPresupuesto},
+      { key: 'Por Ejecutar ' + this.dpresupuesto +  ' Bs' , y : dporcentajePresuouestoFaltante, 'color': '#ff5b57', porcentaje:dporcentajePresuouestoFaltante}*/
 
 
     });
