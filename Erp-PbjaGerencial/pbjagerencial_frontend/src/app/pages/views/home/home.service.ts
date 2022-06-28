@@ -4,6 +4,8 @@ import { Observable } from 'rxjs';
 import { environment } from '../../../../environments/environment';
 import { ActivacionPagosDTO } from '../../../entities/activacionPagosDTO';
 import { ActivacionPagosDTOMes } from '../../../entities/activacionPagosDTOMes';
+import { ActivacionPagosMontosDTO } from '../../../entities/activacionPagosMontosDTO';
+import { MadresMenoresInscDTO } from '../../../entities/madresMenoresInscDTO';
 
 @Injectable({
   providedIn: 'root'
@@ -11,6 +13,7 @@ import { ActivacionPagosDTOMes } from '../../../entities/activacionPagosDTOMes';
 export class HomeService {
 
   private host = `${environment.host}/api/activacionpagos`;
+  private hostMadresMenores = `${environment.host}/api/madresMenores`;
   
   constructor(private http: HttpClient) { }
 
@@ -24,6 +27,15 @@ export class HomeService {
 
   getacivacionSintesisxMes(fechaInicio:string,fechaFin:string): Observable<ActivacionPagosDTOMes[]> {
     return this.http.get<ActivacionPagosDTOMes[]>(`${this.host}/acivacionSintesisxMes/${fechaInicio}/${fechaFin}`);
+  }
+
+  getactivacionPagosMontos(fechaInicio:string,fechaFin:string): Observable<ActivacionPagosMontosDTO[]> {
+    return this.http.get<ActivacionPagosMontosDTO[]>(`${this.host}/activacionPagosMontos/${fechaInicio}/${fechaFin}`);
+  }
+
+
+  getmadresMenoresInscritos(fechaInicio:string,fechaFin:string): Observable<MadresMenoresInscDTO[]> {
+    return this.http.get<MadresMenoresInscDTO[]>(`${this.hostMadresMenores}/madresMenoresInscritos/${fechaInicio}/${fechaFin}`);
   }
 
 }
