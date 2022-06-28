@@ -10,7 +10,7 @@ import { nombremes } from "./constantes";
       y: function(d){return d[1];},
       pointSize: 0.2,
       margin : { top: 20, right: 25, bottom: 40, left: 95 },
-      controlLabels: { stacked: 'Stacked' },
+      controlLabels: { stacked: 'Apilado',stream: 'Corriente',expanded: 'Expandido' },
       showControls: true,
       duration: 300,
       xAxis: {
@@ -40,7 +40,7 @@ import { nombremes } from "./constantes";
       y: function(d){return d[1];},
       pointSize: 0.5,
       margin : { top: 20, right: 25, bottom: 40, left: 60 },
-      controlLabels: { stacked: 'Stacked' },
+      controlLabels: { stacked: 'Apilado',stream: 'Corriente',expanded: 'Expandido' },
       showControls: true,
       duration: 300,
       xAxis: {
@@ -73,6 +73,7 @@ import { nombremes } from "./constantes";
       },
       x: function(d){return d.label},
       y: function(d){return d.value},
+      controlLabels: { stacked: 'Apilado',grouped: 'Agrupado'},
       showControls: true,
       showValues: false,
       duration: 500,
@@ -102,6 +103,7 @@ import { nombremes } from "./constantes";
       },
       x: function(d){return d.label},
       y: function(d){return d.value},
+      controlLabels: { stacked: 'Apilado',grouped: 'Agrupado'},
       showControls: true,
       showValues: false,
       duration: 500,
