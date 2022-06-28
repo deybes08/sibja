@@ -29,6 +29,7 @@ export class TitularComponent implements OnInit {
   titulomodal: string;
   modalOptions: NgbModalOptions;
   modalOptionsBuscaPersona: NgbModalOptions;
+  modalOptionsCalendario: NgbModalOptions;
   estadoBoton: boolean = true;
   tipoDocumentos: TipoDocumento[];
   generos: Genero[];
@@ -77,16 +78,24 @@ export class TitularComponent implements OnInit {
       backdropClass: 'customBackdrop',
       keyboard: false
     };
+    this.modalOptionsCalendario = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: "sm",
+    };
   }
 
   ngOnInit() {
     this.pipe = new DatePipe('en-US');
     this.tituloPanel = 'pagina titular';
     this.buscar = '';
+    this.estadoBoton = false;
 
     this.getAllTipoDocumentos();
     this.getAllGenero();
-    this.getAllTitular();
+    this.personaBusqueda = new PersonaBusqueda();
+    //this.getAllTitular();
   }
 
   busquedaVentanaPersona (busquedaVentana) {
@@ -100,13 +109,15 @@ export class TitularComponent implements OnInit {
       ,this.personaBusqueda.complemento)
       .subscribe(response => {
         this.personas = response as Persona[];
+        this.total = this.personas.length;
+
         if(response.length > 0){
 //existe
         }
         else{
-//no existe
+          swal.fire('Fin Búsqueda', `no se encontró a la <b>Persona</b>`, 'warning');
+          this.estadoBoton = true;
         }
-        console.log(this.personas);
       });
   }
 
@@ -267,6 +278,18 @@ export class TitularComponent implements OnInit {
 
   closeBusqueda() {
     this.getAllTitular();
+    this.ngModal.dismissAll();
+  }
+
+  calendarioModal (calendario) {
+    this.ngModal.open(calendario, this.modalOptionsCalendario);    
+  }
+  cambioFecha(date){
+    this.personaBusqueda.fechaNacimiento = this.pipe.transform(date, 'yyyy-MM-dd');
+    this.ngModal.dismissAll();
+  }
+  closeCalendario() {
+    this.personaBusqueda.fechaNacimiento = null;
     this.ngModal.dismissAll();
   }
 }

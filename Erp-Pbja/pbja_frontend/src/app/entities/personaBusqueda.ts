@@ -2,5 +2,5 @@ export class PersonaBusqueda {
 
   nroDocumento: string;
   complemento: string;
-  fechaNacimiento: Date;
+  fechaNacimiento: string;
 }

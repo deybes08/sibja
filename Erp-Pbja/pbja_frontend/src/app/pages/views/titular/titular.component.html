@@ -1,24 +1,53 @@
 <panel title="{{tituloPanel}}" >
   <div class="panel-body">
-      <div class="row p-b-5">
-          <div class="col-md-4 text-left">Total {{total}}</div>
-          <div class="col-md-4">
+      <div class="row">
+          <div class="col-md-3 text-left">Total {{total}}</div>
+          <div class="col-md-6">
             <div class="input-group">
-              <input type="text" class="form-control" name="buscar"
-              (keyup.enter)="getAllTitular()" [(ngModel)]="buscar"
-              (ngModelChange)="buscar = $event.toUpperCase()">
+              <input
+                type="text" [(ngModel)]="personaBusqueda.nroDocumento"
+                name="documento" class="form-control"
+                placeholder="Documento Identidad" #documento="ngModel"
+                [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
+                'is-valid':documento?.valid}" required
+                (ngModelChange)="personaBusqueda.nroDocumento = $event.toUpperCase()">
+              <div class="invalid-feedback">
+                <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
+              </div>
+              <input
+                type="text" [(ngModel)]="personaBusqueda.complemento"
+                name="complemento" class="form-control"
+                placeholder="Complemento" #complemento="ngModel"
+                [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
+                'is-valid':complemento?.valid}"
+                (ngModelChange)="personaBusqueda.complemento = $event.toUpperCase()">
+              <input
+                type="text" [(ngModel)]="personaBusqueda.fechaNacimiento"
+                name="fechaNacimiento" class="form-control"
+                [ngClass]="{'is-invalid': fechaNacimiento?.errors && (fechaNacimiento?.touched || fechaNacimiento?.dirty),
+                'is-valid':fechaNacimiento?.valid}"
+                placeholder="Fecha Nacimiento" #fechaNacimiento="ngModel" readonly required>
+              <div class="invalid-feedback">
+                <strong *ngIf="fechaNacimiento?.errors?.required">Campo requerido</strong>
+              </div>
               <span class="input-group-append">
-                  <button class="btn btn-info" type="button" title="BUSCAR"
-                  (click)="getAllTitular()"><i class="fa fa-search"></i></button>
+                  <button class="btn btn-warning" type="button" title="Calendario"
+                  (click)="calendarioModal(calendario)"><i class="fa fa-edit"></i></button>
+              </span>
+
+              <span class="input-group-append">
+                <button class="btn btn-info" type="button" title="BUSCAR"
+                (click)="buscaPersona()"><i class="fa fa-search"></i></button>
               </span>
             </div>
           </div>
-          <div class="col-md-4 text-right">
+          <!-- [disabled]="estadoBoton == false" -->
+          <div class="col-md-3 text-right">
             <button
-            [disabled]="estadoBoton == false"
-            href="javascript:void(0)"
+            [hidden]="estadoBoton==false"
+            href="javascript:void(0)" title="Nuevo Registro"
             class="btn btn-md btn-primary mt-4"
-            (click)="busquedaVentanaPersona(busquedaVentana)">
+            (click)="amTitular(undefined,am)">
               <i class="fa fa-plus"></i>
             </button>
           </div>
@@ -80,8 +109,26 @@
 
 </panel>
 
+<!-- begin modal CALENDARIO -->
+<ng-template #calendario let-c="close" let-d="dismiss" >
+  <div class="modal-header">
+    <h4 class="modal-title">Fecha Nacimiento</h4>
+  </div>
+  <div class="modal-body">
+    <form #myForm="ngForm">
+      <mat-calendar (selectedChange)="cambioFecha($event)">
+      </mat-calendar>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button class="btn btn-danger" (click)="closeCalendario()"> <i class="fas fa-times"></i> Cerrar y limpiar</button>
+  </div>
+</ng-template>
+<!-- end modal -->
+
+
 <!-- begin modal cantidadMod -->
-<ng-template #busquedaVentana let-c="close" let-d="dismiss" >
+<!-- <ng-template #busquedaVentana let-c="close" let-d="dismiss" >
   <div class="modal-header">
     <h4 class="modal-title">Búsqueda de Persona</h4>
   </div>
@@ -145,7 +192,7 @@
       Cerrar
     </button>
   </div>
-</ng-template>
+</ng-template> -->
 <!-- end modal -->
 
 <!-- NUEVO - EDICIÓN -->
