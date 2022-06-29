@@ -20,9 +20,8 @@ public class PersonaBJARestCtrl {
 
     @GetMapping("/personaBja/buscar/{documento}/{nacimiento}")
     public List<PersonaBJA> buscaPersonaBja(@PathVariable String documento, @PathVariable String nacimiento){
-        if(nacimiento != ""){
-            return personaBJAService.buscaPersonaBja(documento, nacimiento);
-        }
-        return null;
+        // DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
+        // String dateToString = df.format(dt);
+        return personaBJAService.buscaPersonaBja(documento, nacimiento);
     }
 }
