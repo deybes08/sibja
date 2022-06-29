@@ -1,19 +1,16 @@
 <panel title="{{tituloPanel}}" >
   <div class="panel-body">
       <div class="row">
-          <div class="col-md-3 text-left">Total {{total}}</div>
+          <div class="col-md-3 text-left">Total encontrados {{total}}</div>
           <div class="col-md-6">
             <div class="input-group">
               <input
                 type="text" [(ngModel)]="personaBusqueda.nroDocumento"
-                name="documento" class="form-control"
-                placeholder="Documento Identidad" #documento="ngModel"
-                [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
-                'is-valid':documento?.valid}" required
+                name="documentoB" class="form-control"
+                placeholder="Documento Identidad" #documentoB="ngModel"
+                [ngClass]="{'is-invalid': documentoB?.errors && (documentoB?.touched || documentoB?.dirty),
+                'is-valid':documentoB?.valid}" 
                 (ngModelChange)="personaBusqueda.nroDocumento = $event.toUpperCase()">
-              <div class="invalid-feedback">
-                <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
-              </div>
               <input
                 type="text" [(ngModel)]="personaBusqueda.complemento"
                 name="complemento" class="form-control"
@@ -23,13 +20,8 @@
                 (ngModelChange)="personaBusqueda.complemento = $event.toUpperCase()">
               <input
                 type="text" [(ngModel)]="personaBusqueda.fechaNacimiento"
-                name="fechaNacimiento" class="form-control"
-                [ngClass]="{'is-invalid': fechaNacimiento?.errors && (fechaNacimiento?.touched || fechaNacimiento?.dirty),
-                'is-valid':fechaNacimiento?.valid}"
-                placeholder="Fecha Nacimiento" #fechaNacimiento="ngModel" readonly required>
-              <div class="invalid-feedback">
-                <strong *ngIf="fechaNacimiento?.errors?.required">Campo requerido</strong>
-              </div>
+                name="fechaNacimientoB" class="form-control"                
+                placeholder="Fecha Nacimiento" #fechaNacimientoB="ngModel" readonly >
               <span class="input-group-append">
                   <button class="btn btn-warning" type="button" title="Calendario"
                   (click)="calendarioModal(calendario)"><i class="fa fa-edit"></i></button>
@@ -112,7 +104,11 @@
 <!-- begin modal CALENDARIO -->
 <ng-template #calendario let-c="close" let-d="dismiss" >
   <div class="modal-header">
-    <h4 class="modal-title">Fecha Nacimiento</h4>
+      <div class="col-md-10 text-left"><h4 class="modal-title">Fecha Nacimiento</h4></div>
+      <div class="col-md-2 text-right">
+        <button type="button" class="btn btn-danger" title="Cerrar y Limpiar" 
+        (click)="closeCalendario()"><i class="fa fa-times"></i></button>
+      </div>
   </div>
   <div class="modal-body">
     <form #myForm="ngForm">
@@ -120,9 +116,9 @@
       </mat-calendar>
     </form>
   </div>
-  <div class="modal-footer">
+  <!-- <div class="modal-footer">
     <button class="btn btn-danger" (click)="closeCalendario()"> <i class="fas fa-times"></i> Cerrar y limpiar</button>
-  </div>
+  </div> -->
 </ng-template>
 <!-- end modal -->
 
