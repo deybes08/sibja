@@ -12,8 +12,13 @@ import { Persona } from '../../../entities/persona';
 export class PersonaService {
 
   private host = `${environment.host}/api/persona`;
+  private hostBja = `${environment.host}/api/personaBja`;
 
   constructor(private http: HttpClient) { }
+
+  getBuscarPersonaBja(): Observable<Persona[]> {
+    return this.http.get<Persona[]>(this.hostBja);
+  }
 
   getAllPersona(): Observable<Persona[]> {
     return this.http.get<Persona[]>(this.host);

@@ -1,11 +1,8 @@
 package bo.gob.bja.pbja.controllers;
 
-import java.io.Console;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-
-import javax.print.PrintService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
@@ -22,7 +19,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.pbja.entities.CuentaBancaria;
 import bo.gob.bja.pbja.entities.Persona;
 import bo.gob.bja.pbja.entities.Titular;
 import bo.gob.bja.pbja.services.IPersonaService;

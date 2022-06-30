@@ -1,6 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { PersonaBJAService } from '../personaBJA/personaBJA.service';
 
 @Component({
   selector: 'app-beneficiario',
@@ -18,7 +19,8 @@ export class BeneficiarioComponent implements OnInit {
   pipe: DatePipe;
 
   constructor(
-    private ngModal: NgbModal
+    private ngModal: NgbModal,
+    private personaBjaService: PersonaBJAService
   ) {
     this.modalOptionsCalendario = {
       backdrop: 'static',
