@@ -106,10 +106,9 @@ export class TitularComponent implements OnInit {
   }
   buscaPersona(){
     if(this.personaBusqueda.nroDocumento.length > 0 && this.personaBusqueda.fechaNacimiento.length > 0){
+      var nacimientoFormato = this.pipe.transform(this.personaBusqueda.fechaNacimiento, 'yyyy-MM-dd');
       this.personaService.getBuscarPersonaPorParametros(
-        this.personaBusqueda.nroDocumento
-        ,this.pipe.transform(this.personaBusqueda.fechaNacimiento, 'yyyy-MM-dd')
-        ,this.personaBusqueda.complemento)
+        this.personaBusqueda.nroDocumento, nacimientoFormato, this.personaBusqueda.complemento)
         .subscribe(response => {
           this.personas = response as Persona[];
           this.total = this.personas.length;
@@ -118,6 +117,8 @@ export class TitularComponent implements OnInit {
             //existe
           }
           else{
+
+            
             swal.fire('Fin Búsqueda', `no se encontró a la <b>Persona</b>`, 'warning');
             //this.estadoBoton = true;
           }
