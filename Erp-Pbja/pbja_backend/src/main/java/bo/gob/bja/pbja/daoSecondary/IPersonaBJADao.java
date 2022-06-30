@@ -1,5 +1,6 @@
 package bo.gob.bja.pbja.daoSecondary;
 
+import java.sql.Date;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -54,8 +55,8 @@ public interface IPersonaBJADao extends JpaRepository<PersonaBJA, Long>{
         + "where EstadoRegistro != 2 and ([DocumentoIdentidad] != '0' and [DocumentoIdentidad] != '') \n"
         + ") tb left join [BJACENTRAL].[dbo].Departamentos dep on tb.IdLugarExpedido = dep.Id \n"
         + "where tb.DocumentoIdentidad = :documento \n"
-        + "and tb.FechaNacimiento = cast(:nacimiento as datetime) \n"
+        + "and tb.FechaNacimiento = :nacimiento \n"
 		+ "order by tb.[CodigoUnico]"
         , nativeQuery = true)
-     List<PersonaBJA> buscaPersonaBja(String documento, String nacimiento);
+    List<PersonaBJA> buscaPersonaBja(String documento, Date nacimiento);
 }

@@ -1,5 +1,6 @@
 package bo.gob.bja.pbja.implement;
 
+import java.sql.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,7 +19,7 @@ public class PersonaBJAServiceImpl implements IPersonaBJAService{
 
     @Override
     @Transactional(readOnly = true)
-	public List<PersonaBJA> buscaPersonaBja(String documento, String nacimiento) {
+	public List<PersonaBJA> buscaPersonaBja(String documento, Date nacimiento) {
     	return personaBJADao.buscaPersonaBja(documento, nacimiento);
 	}
 }

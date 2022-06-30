@@ -4,7 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
-import { Genero } from '../../../entities/Genero';
+import { Genero } from '../../../entities/genero';
 import { Persona } from '../../../entities/persona';
 import { PersonaBusqueda } from '../../../entities/personaBusqueda';
 import { TipoDocumento } from '../../../entities/tipodocumento';

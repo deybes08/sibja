@@ -62,6 +62,7 @@ import { TipoPuntoDistribucionComponent } from './pages/views/tipo-punto-distrib
 import { ParentescoComponent } from './pages/views/parentesco/parentesco.component';
 import { PuntoDistribucionComponent } from './pages/views/punto-distribucion/punto-distribucion.component';
 import { TitularComponent } from './pages/views/titular/titular.component';
+import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.component';
 
 
 @NgModule({
@@ -88,7 +89,8 @@ import { TitularComponent } from './pages/views/titular/titular.component';
     TipoPuntoDistribucionComponent,
     ParentescoComponent,
     PuntoDistribucionComponent,
-    TitularComponent
+    TitularComponent,
+    BeneficiarioComponent
 
   ],
   imports: [

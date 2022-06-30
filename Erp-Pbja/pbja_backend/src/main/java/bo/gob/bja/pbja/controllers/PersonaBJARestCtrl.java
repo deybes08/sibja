@@ -1,5 +1,6 @@
 package bo.gob.bja.pbja.controllers;
 
+import java.sql.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,8 +21,6 @@ public class PersonaBJARestCtrl {
 
     @GetMapping("/personaBja/buscar/{documento}/{nacimiento}")
     public List<PersonaBJA> buscaPersonaBja(@PathVariable String documento, @PathVariable String nacimiento){
-        // DateFormat df = new SimpleDateFormat("dd/MM/yyyy");
-        // String dateToString = df.format(dt);
-        return personaBJAService.buscaPersonaBja(documento, nacimiento);
+        return personaBJAService.buscaPersonaBja(documento, Date.valueOf(nacimiento));
     }
 }

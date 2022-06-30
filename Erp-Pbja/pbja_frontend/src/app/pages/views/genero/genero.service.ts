@@ -4,7 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import swal from 'sweetalert2';
 import { catchError } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
-import { Genero } from '../../../entities/Genero';
+import { Genero } from '../../../entities/genero';
 
 @Injectable({
   providedIn: 'root'
