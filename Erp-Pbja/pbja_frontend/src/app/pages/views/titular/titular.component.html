@@ -45,8 +45,64 @@
             </button>
           </div>
       </div>
-
+<!-- tabla persona -->
       <div data-scrollbar="true" data-height="280px">
+        <div class="table-responsive">
+            <div class="alert alert-info" *ngIf="personas?.length == 0">
+                <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+            </div>
+            <table class="table table-hover table-stripet" *ngIf="personas?.length>0">
+                <thead>
+                    <tr>
+                        <th>Nro.</th>
+                        <th>Número Documento</th>
+                        <th>Complemento</th>
+                        <th>Primer Apellido</th>
+                        <th>Segundo Apellido</th>
+                        <th>Nombres</th>
+                        <th>Fecha Nacimiento</th>
+                        <th>Genero</th>
+                        <th>Opciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let persona of personas; let i = index " >
+                        <td>{{i + 1}}</td>
+                        <td>{{persona.nroDocumento}}</td>
+                        <td>{{persona.complemento}}</td>
+                        <td>{{persona.primerApellido}}</td>
+                        <td>{{persona.segundoApellido}}</td>
+                        <td>{{persona.nombres}}</td>
+                        <td>{{persona.fechaNacimiento}}</td>
+                        <td>{{persona.genero.descripcion}}</td>
+                        <td>
+                            <a
+                            href="javascript:void(0)" class="btn btn-sm btn-warning mr-1"
+                            title="EDITAR TITULAR"
+                            (click)="amTitular(persona,am)"><i class="fa fa-edit"></i></a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <ngb-pagination
+            class="d-flex justify-content-center table-responsive"
+            *ngIf="personas?.length>0"
+            (pageChange)="cambioPagina($event)"
+            [collectionSize]="totalElements"
+            [(page)]="currenPage"
+            [pageSize]="itemsPage"
+            [maxSize]="10"
+            [rotate]="true"
+            [boundaryLinks]="true"
+            >
+                <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                <ng-template ngbPaginationNext>Siguiente</ng-template>
+            </ngb-pagination>
+        </div>
+      </div>
+<!-- tabla titulares -->
+      <!-- <div data-scrollbar="true" data-height="280px">
         <div class="table-responsive">
             <div class="alert alert-info" *ngIf="titulares?.length == 0">
                 <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
@@ -96,8 +152,7 @@
                 <ng-template ngbPaginationNext>Siguiente</ng-template>
             </ngb-pagination>
         </div>
-
-    </div>
+      </div> -->
   </div>
 
 </panel>

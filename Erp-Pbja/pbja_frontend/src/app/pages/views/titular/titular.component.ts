@@ -9,8 +9,10 @@ import { Persona } from '../../../entities/persona';
 import { PersonaBusqueda } from '../../../entities/personaBusqueda';
 import { TipoDocumento } from '../../../entities/tipodocumento';
 import { Titular } from '../../../entities/titular';
+import { PersonaBJA } from '../../../entitiesSecondary/personaBJA';
 import { GeneroService } from '../genero/genero.service';
 import { PersonaService } from '../persona/persona.service';
+import { PersonaBJAService } from '../personaBJA/personaBJA.service';
 import { TipoDocumentoService } from '../tipo-documento/tipo-documento.service';
 import { TitularService } from './titular.service';
 
@@ -37,6 +39,8 @@ export class TitularComponent implements OnInit {
 
   personaBusqueda: PersonaBusqueda;
   personas: Persona[];
+  persona: Persona;
+  personasBJA: PersonaBJA[];
   pipe: DatePipe;
 
   /*******Para paginador*******/
@@ -66,6 +70,7 @@ export class TitularComponent implements OnInit {
     , private tipoDocumentoService: TipoDocumentoService
     , private generoService: GeneroService
     , private personaService: PersonaService
+    , private personaBjaService: PersonaBJAService
     , private activateRoute: ActivatedRoute) {
     this.modalOptions = {
       backdrop: 'static',
@@ -95,6 +100,7 @@ export class TitularComponent implements OnInit {
     this.personaBusqueda = new PersonaBusqueda();
     this.personaBusqueda.nroDocumento = '';
     this.personaBusqueda.fechaNacimiento = '';
+    this.personaBusqueda.complemento = '';
 
     this.getAllTipoDocumentos();
     this.getAllGenero();
@@ -107,8 +113,16 @@ export class TitularComponent implements OnInit {
   buscaPersona(){
     if(this.personaBusqueda.nroDocumento.length > 0 && this.personaBusqueda.fechaNacimiento.length > 0){
       var nacimientoFormato = this.pipe.transform(this.personaBusqueda.fechaNacimiento, 'yyyy-MM-dd');
+      var complemento = '';
+      if(this.personaBusqueda.complemento == ""){
+        complemento = '*';
+      }
+      else{
+        complemento = this.personaBusqueda.complemento
+      }
+      //verifica en postgres
       this.personaService.getBuscarPersonaPorParametros(
-        this.personaBusqueda.nroDocumento, nacimientoFormato, this.personaBusqueda.complemento)
+        this.personaBusqueda.nroDocumento, nacimientoFormato, complemento)
         .subscribe(response => {
           this.personas = response as Persona[];
           this.total = this.personas.length;
@@ -117,10 +131,49 @@ export class TitularComponent implements OnInit {
             //existe
           }
           else{
+            //verifica en sql server
+            var nroDoc = this.personaBusqueda.nroDocumento;
+            if(this.personaBusqueda.complemento != ""){
+              nroDoc = this.personaBusqueda.nroDocumento + '-' + this.personaBusqueda.complemento;
+            }
+            this.personaBjaService.getBuscarPersonaPorParametros(nroDoc, nacimientoFormato)
+              .subscribe(response => {
+                this.personasBJA = response as PersonaBJA[];
+                this.total = this.personasBJA.length;
+        
+                if(response.length > 0){
+                  var i = 0;
+                  this.personasBJA.forEach(element => {
+                    
+                    var aux = new Persona();
+                    aux.primerApellido = element.primerApellido;
+                    aux.segundoApellido = element.segundoApellido;
+                    // = element.tercerApellido;
+                    aux.nombres = element.primerNombre + ' ' + element.segundoNombre + ' ' + element.tercerNombre;
+                    aux.nroDocumento = element.documentoIdentidad;
+                    aux.complemento = element.complemento;
+                    // = element.tipoDocumentoIdentidad;
+                    aux.extension = element.expedido;
+                    aux.fechaNacimiento = element.fechaNacimiento;
+                    // = element.defuncion;
+                    aux.correoElectronico = element.email;
+                    aux.celular = Number.parseInt(element.celular);
+                    // = element.codigoUnico;
+                    this.generos.forEach(sexo =>{
+                      if(sexo.abreviatura == element.sexo){
+                        aux.genero = sexo;
+                      }
+                    });
 
-            
-            swal.fire('Fin Búsqueda', `no se encontró a la <b>Persona</b>`, 'warning');
-            //this.estadoBoton = true;
+                    this.personas[i] = aux;
+                    i++;
+                  });
+                  //console.log(this.personas);
+                }
+                else{
+                  swal.fire('Fin Búsqueda', `no se encontró a la <b>Persona</b>`, 'warning');
+                }
+              });
           }
         });
     }

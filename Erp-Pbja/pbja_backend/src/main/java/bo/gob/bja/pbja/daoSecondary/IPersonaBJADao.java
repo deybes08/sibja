@@ -11,7 +11,7 @@ import bo.gob.bja.pbja.entitiesSecondary.PersonaBJA;
 public interface IPersonaBJADao extends JpaRepository<PersonaBJA, Long>{
     
     @Query(value = "select distinct top 1 tb.id,tb.PrimerApellido,tb.SegundoApellido,tb.TercerApellido,tb.PrimerNombre, \n" 
-		+ "tb.SegundoNombre,tb.TercerNombre,tb.DocumentoIdentidad,tb.Complemento,tb.TipoDocumentoIdentidad,  \n" 
+		+ "tb.SegundoNombre,tb.TercerNombre,tb.Documento as DocumentoIdentidad,tb.Complemento,tb.TipoDocumentoIdentidad,  \n" 
 		+ "case dep.Codigo \n" 
 		+ "when '01' then 'CH' when '02' then 'LP' when '03' then 'CB' when '04' then 'OR' \n"
 		+ "when '05' then 'PT' when '06' then 'TJ' when '07' then 'SC' when '08' then 'BE' \n"

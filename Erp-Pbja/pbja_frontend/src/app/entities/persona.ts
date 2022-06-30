@@ -5,7 +5,7 @@ import { Usuario } from './usuario';
 export class Persona {
 
     idpersona: number;
-    nroDocumento: number;
+    nroDocumento: string;
     complemento: string;
     nombres: string;
     primerApellido: string;

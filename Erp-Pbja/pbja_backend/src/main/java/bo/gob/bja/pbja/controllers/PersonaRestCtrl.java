@@ -134,6 +134,9 @@ public class PersonaRestCtrl {
     @GetMapping("/persona/busca/{documento}/{nacimiento}/{complemento}")
     public List<Persona> busca(@PathVariable String documento,@PathVariable String nacimiento
     , @PathVariable String complemento) throws ParseException {
+        if(complemento.isEmpty()){
+            complemento="";
+        }
         Date fechaNacimiento = new SimpleDateFormat("yyyy-MM-dd").parse(nacimiento);
         return personaService.findPersonaBusqueda(documento, complemento, fechaNacimiento);
     }

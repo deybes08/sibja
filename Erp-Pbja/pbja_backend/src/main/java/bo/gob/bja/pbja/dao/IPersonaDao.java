@@ -13,7 +13,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     @Query(
     value = "SELECT persona.* FROM nucleo.persona  \n" 
     + "WHERE nro_documento = :nroDocumento and fecha_nacimiento = :fechaNacimiento \n"    
-    + "and complemento = :complemento", nativeQuery = true)
+    + "and complemento like '%' || replace(:complemento, '*', '%') || '%'", nativeQuery = true)
     List<Persona> findPersonaBusqueda(String nroDocumento, String complemento, Date fechaNacimiento);
 
 }
