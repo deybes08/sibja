@@ -12,16 +12,5 @@ export class PersonaBJAService {
   
     constructor(private http: HttpClient) { }
   
-    getPersonasSinAbonoCuentaDepartamento(page:number,buscar:string,estado:string,departamento:string): Observable<any> {
-      return this.http.get<any>(`${this.host}/PersonasSinAbonoCuentaDepartamento/${page}/${buscar}/${estado}/${departamento}`);
-    }
-
-    getPersonasSinAbonoCuentaEstado(page:number,buscar:string,estado:string): Observable<any> {
-      return this.http.get<any>(`${this.host}/PersonasSinAbonoCuentaEstado/${page}/${buscar}/${estado}`);
-    }
-
-      getPersonasObservaciones(carnet:string,codigoUnico:number): Observable<any> {
-      return this.http.get<any>(`${this.host}/PersonasObservaciones/${carnet}/${codigoUnico}`);
-    }
-
+    
 }

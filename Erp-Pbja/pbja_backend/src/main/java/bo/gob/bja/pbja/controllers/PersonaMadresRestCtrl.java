@@ -24,7 +24,7 @@ public class PersonaMadresRestCtrl {
     @GetMapping("/personaMadres/PersonasSinAbonoCuentaDepartamento/{page}/{busqueda}/{estado}/{departamento}")
     public Page<PersonaMadres> findAllPersonasSinAbonoCuentaDepartamento(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable String estado, @PathVariable String departamento){
         if(busqueda.isEmpty()){
-        	busqueda="";
+            busqueda="";
         }
 
         return personaService.findAllPersonasSinAbonoCuentaDepartamento(PageRequest.of(page, 10),busqueda, estado, departamento);     
@@ -34,7 +34,7 @@ public class PersonaMadresRestCtrl {
     @GetMapping("/personaMadres/PersonasSinAbonoCuentaEstado/{page}/{busqueda}/{estado}")
     public Page<PersonaMadres> PersonasSinAbonoCuentaEstado(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable String estado){
         if(busqueda.isEmpty()){
-        	busqueda="";
+            busqueda="";
         }
         
         return personaService.findAllPersonasSinAbonoCuenta(PageRequest.of(page, 10),busqueda, estado);   

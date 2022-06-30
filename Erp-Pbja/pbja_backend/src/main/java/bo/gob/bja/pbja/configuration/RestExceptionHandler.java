@@ -17,7 +17,8 @@ public class RestExceptionHandler extends ResponseEntityExceptionHandler{
 
 	RestErrorMessage error =new RestErrorMessage(e.getCodigo(),
 	e.getMensaje(),
-	e.getResultado()+"Status: "+HttpStatus.valueOf(request.getResponse().getStatus()));
+	//e.getResultado()+"Status: "+HttpStatus.valueOf(request.getResponse().getStatus()));
+	e.getResultado());
 	HttpHeaders headers = new HttpHeaders();
 	headers.setContentType(MediaType.APPLICATION_JSON);
 	return handleExceptionInternal(e, error, headers, HttpStatus.OK, request);

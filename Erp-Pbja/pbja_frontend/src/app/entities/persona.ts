@@ -1,4 +1,4 @@
-import { Genero } from './Genero';
+import { Genero } from './genero';
 import { TipoDocumento } from './tipodocumento';
 import { Usuario } from './usuario';
 

@@ -23,7 +23,6 @@
     "@angular/platform-browser": "^8.2.0",
     "@angular/platform-browser-dynamic": "^8.2.0",
     "@angular/router": "^8.2.0",
-    "@angular/material-moment-adapter": "^10.2.3",
     "@ng-bootstrap/ng-bootstrap": "^5.1.4",
     "@ngx-loading-bar/core": "^4.2.0",
     "@ngx-loading-bar/router": "^4.2.0",
