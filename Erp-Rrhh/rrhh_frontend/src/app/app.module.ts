@@ -74,6 +74,7 @@ import { RequisitoComponent } from './pages/views/requisito/requisito.component'
 import { OficinaComponent } from './pages/views/oficina/oficina.component';
 import { PaginadorComponent } from './components/paginador/paginador.component';
 import { DetalleRequisitoComponent } from './pages/views/detalle-requisito/detalle-requisito.component';
+import { TipoDocumentoSegipComponent } from './pages/views/tipo-documento-segip/tipo-documento-segip.component';
 
 @NgModule({
   declarations: [
@@ -115,7 +116,8 @@ import { DetalleRequisitoComponent } from './pages/views/detalle-requisito/detal
     DocumentoComponent,
     RequisitoComponent,
     OficinaComponent,
-    DetalleRequisitoComponent
+    DetalleRequisitoComponent,
+    TipoDocumentoSegipComponent
   ],
   imports: [
     AppRoutingModule,
