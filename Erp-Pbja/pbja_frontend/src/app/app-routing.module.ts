@@ -18,6 +18,7 @@ import { ParentescoComponent } from './pages/views/parentesco/parentesco.compone
 import { TitularComponent } from './pages/views/titular/titular.component';
 import { PuntoDistribucionComponent } from './pages/views/punto-distribucion/punto-distribucion.component';
 import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.component';
+import { TipoBeneficiarioComponent } from './pages/views/tipo-beneficiario/tipo-beneficiario.component';
 
 
 const routes: Routes = [
@@ -37,7 +38,8 @@ const routes: Routes = [
   { path: 'titular', component: TitularComponent, canActivate: [AuthGuard], data: { title: 'titular' } },
   { path: 'tipoPuntoDistribucion', component: TipoPuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Tipo Punto Distribucion' } },
   { path: 'puntoDistribucion', component: PuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Punto Distribucion' } },
-  { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } }
+  { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
+  { path: 'tipoBeneficiario', component: TipoBeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Tipo Beneficiario' } }
 
 ];
 
