@@ -7,21 +7,21 @@
                 <div class="input-group">
                     <input
                     type="text" 
-                    [(ngModel)]="nroDocumento"
+                    [(ngModel)]="buscarBeneficiario.nroDocumento"
                     name="nroDocumento" 
                     class="form-control"
                     placeholder="Documento Identidad"
                     >
                     <input
                     type="text" 
-                    [(ngModel)]="complemento"
+                    [(ngModel)]="buscarBeneficiario.complemento"
                     name="complemento" 
                     class="form-control"
                     placeholder="Complemento"
                     >
                     <input
                     type="text" 
-                    [(ngModel)]="fechaNacimiento"
+                    [(ngModel)]="buscarBeneficiario.fechaNacimiento"
                     name="fechaNacimiento" 
                     class="form-control"                
                     placeholder="Fecha Nacimiento"
@@ -32,13 +32,13 @@
                         type="button" 
                         title="Calendario"
                         (click)="calendarioModal(calendario)">
-                            <i class="fa fa-calendar-check"></i>
+                            <i class="fa fa-calendar-day"></i>
                         </button>
                     </span>
     
                     <span class="input-group-append">
                         <button class="btn btn-info" type="button" title="BUSCAR"
-                        (click)="buscaPersona()"><i class="fa fa-search"></i></button>
+                        (click)="getBuscarBeneficiario()"><i class="fa fa-search"></i></button>
                     </span>
                 </div>
             </div>

@@ -1,11 +1,11 @@
 package bo.gob.bja.pbja.controllers;
 
+import java.sql.Date;
 import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.HashMap;
-import java.sql.Date;
 import java.util.List;
 import java.util.Map;
 
@@ -14,11 +14,14 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.pbja.configuration.RestException;
 import bo.gob.bja.pbja.entitiesSecondary.PersonaBJA;
+import bo.gob.bja.pbja.parametros.BuscarBeneficiario;
 import bo.gob.bja.pbja.services.IPersonaBJAService;
 
 @RestController
@@ -28,9 +31,13 @@ public class PersonaBJARestCtrl {
     @Autowired
     private IPersonaBJAService personaBJAService;
 
-    @GetMapping("/personaBja/buscar/{documento}/{nacimiento}")
-    public List<PersonaBJA> buscaPersonaBja(@PathVariable String documento, @PathVariable String nacimiento){
-        return personaBJAService.buscaPersonaBja(documento, Date.valueOf(nacimiento));
+    @PostMapping("/personaBja/buscar")
+    public List<PersonaBJA> buscaPersonaBja(@RequestBody BuscarBeneficiario parametro){
+
+        if( parametro.getComplemento() != null) {
+            parametro.setNroDocumento((parametro.getNroDocumento() + "-" + parametro.getComplemento())); 
+        }
+        return personaBJAService.buscaPersonaBja(parametro.getNroDocumento(), Date.valueOf(parametro.getFechaNacimiento()));
     }
 
     @GetMapping("/personaBja/consultar/{documento}/{nacimiento}")
