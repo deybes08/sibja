@@ -9,7 +9,6 @@ export class PersonaBJA {
     tercerNombre: string;
     documentoIdentidad: string;
     complemento: string;
-    tipoDocumentoIdentidad: number;
     expedido: string;
     fechaNacimiento: Date;
     defuncion: boolean;
@@ -17,6 +16,7 @@ export class PersonaBJA {
     celular: string;
     codigoUnico: string;
     sexo: string;
+    tipo: string;
 
     nombreCompleto: string;
     cuentaBancaria: number;

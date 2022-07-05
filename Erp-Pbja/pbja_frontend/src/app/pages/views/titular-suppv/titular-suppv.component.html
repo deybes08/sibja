@@ -11,6 +11,7 @@
                 [ngClass]="{'is-invalid': documentoB?.errors && (documentoB?.touched || documentoB?.dirty),
                 'is-valid':documentoB?.valid}" 
                 (ngModelChange)="personaBusqueda.nroDocumento = $event.toUpperCase()">
+              <h2> - </h2>
               <input
                 type="text" [(ngModel)]="personaBusqueda.complemento"
                 name="complemento" class="form-control"
@@ -26,7 +27,6 @@
                   <button class="btn btn-warning" type="button" title="Calendario"
                   (click)="calendarioModal(calendario)"><i class="fa fa-edit"></i></button>
               </span>
-
               <span class="input-group-append">
                 <button class="btn btn-info" type="button" title="BUSCAR"
                 (click)="buscaPersona(am)"><i class="fa fa-search"></i></button>
@@ -254,9 +254,6 @@
     <p class="text text-danger">(*) Campos Obligatorios</p>
   </div>
   <div class="modal-body">
-    <!-- <div class="row">
-      <p class="text text-danger">(*) Campos Obligatorios</p>
-    </div> -->
     <form #myForm="ngForm">
       <div class="row">
 
@@ -296,10 +293,9 @@
                   <label for="complemento">Complemento</label>
                   <input
                   type="text" [(ngModel)]="titular.persona.complemento"
-                  name="complemento" class="form-control"
-                  placeholder="Complemento" #complemento="ngModel"
+                  name="complemento" class="form-control" #complemento="ngModel"
                   [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
-                  'is-valid':complemento?.valid}"
+                  'is-valid':complemento?.valid}" readonly
                   (ngModelChange)="titular.persona.complemento = $event.toUpperCase()">
                 </div>
 
@@ -357,9 +353,9 @@
                 <div class="col-md-6">
                   <b class="text-danger">*</b><label for="primerApellido">Primer Apellido</label>
                   <input
+                  [disabled]="!bloquearDatosPrioritarios"
                   type="text" [(ngModel)]="titular.persona.primerApellido"
-                  name="primerApellido" class="form-control"
-                  placeholder="PrimerApellido" #primerApellido="ngModel"
+                  name="primerApellido" class="form-control" #primerApellido="ngModel"
                   [ngClass]="{'is-invalid': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty),
                   'is-valid':primerApellido?.valid}"
                   (ngModelChange)="titular.persona.primerApellido = $event.toUpperCase()"  required>
@@ -368,24 +364,21 @@
                   </div>
                 </div>
                 <div class="col-md-6">
-                  <b class="text-danger">*</b><label for="segundoApellido">Segundo Apellido</label>
+                  <label for="segundoApellido">Segundo Apellido</label>
                   <input
+                  [disabled]="!bloquearDatosPrioritarios"
                   type="text" [(ngModel)]="titular.persona.segundoApellido"
-                  name="segundoApellido" class="form-control"
-                  placeholder="SegundoApellido" #segundoApellido="ngModel"
+                  name="segundoApellido" class="form-control" #segundoApellido="ngModel"
                   [ngClass]="{'is-invalid': segundoApellido?.errors && (segundoApellido?.touched || segundoApellido?.dirty),
                   'is-valid':segundoApellido?.valid}"
-                  (ngModelChange)="titular.persona.segundoApellido = $event.toUpperCase()"  required>
-                  <div class="invalid-feedback">
-                    <strong *ngIf="segundoApellido?.errors?.required">Campo requerido</strong>
-                  </div>
+                  (ngModelChange)="titular.persona.segundoApellido = $event.toUpperCase()">
                 </div>
                 <div class="col-md-6">
                   <b class="text-danger">*</b><label for="nombres">Nombres</label>
                   <input
+                  [disabled]="!bloquearDatosPrioritarios"
                   type="text" [(ngModel)]="titular.persona.nombres"
-                  name="nombres" class="form-control"
-                  placeholder="Nombres" #nombres="ngModel"
+                  name="nombres" class="form-control" #nombres="ngModel"
                   [ngClass]="{'is-invalid': nombres?.errors && (nombres?.touched || nombres?.dirty),
                   'is-valid':nombres?.valid}"
                   (ngModelChange)="titular.persona.nombres = $event.toUpperCase()"  required>
@@ -396,6 +389,7 @@
                 <div class="col-md-6">
                   <b class="text-danger">*</b><label for="genero">Genero</label>
                   <select
+                  [disabled]="!bloquearDatosPrioritarios"
                   [compareWith]="compararGenero" class="form-control small p-l-5 p-r-5"
                   name="genero" [(ngModel)]="titular.persona.genero"
                   #sexo="ngModel"
@@ -414,29 +408,16 @@
                   <b class="text-danger">*</b><label for="nombres">Fecha Nacimiento</label>
                   <input
                   type="text" [(ngModel)]="personaBusqueda.fechaNacimiento"
-                  name="fechaNacimiento" class="form-control"
-                  placeholder="fechaNacimiento" #fechaNacimiento="ngModel"
+                  name="fechaNacimiento" class="form-control" #fechaNacimiento="ngModel"
                   [ngClass]="{'is-invalid': fechaNacimiento?.errors && (fechaNacimiento?.touched || fechaNacimiento?.dirty),
                   'is-valid':fechaNacimiento?.valid}" readonly
                   (ngModelChange)="personaBusqueda.fechaNacimiento = $event.toUpperCase()">
-
-                    <!-- <mat-form-field appearance="standard">
-                      <mat-label><b>Fecha Nacimiento</b></mat-label>
-                      <input
-                      matInput [matDatepicker]="picker1"
-                      [(ngModel)]="titular.persona.fechaNacimiento"
-                      name="fechaNacimiento" [max]="maxDate" readonly required
-                      class="form-control">
-                      <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-                      <mat-datepicker #picker1></mat-datepicker>
-                    </mat-form-field> -->
                 </div>
                 <div class="col-md-6">
                   <label for="edad">Edad</label>
                   <input
                   type="text" [(ngModel)]="edadPersona"
-                  name="edad" class="form-control"
-                  placeholder="Edad" #edad="ngModel"
+                  name="edad" class="form-control" #edad="ngModel"
                   [ngClass]="{'is-invalid': edad?.errors && (edad?.touched || edad?.dirty),
                   'is-valid':edad?.valid}" readonly
                   (ngModelChange)="edadPersona = $event.toUpperCase()">
@@ -498,8 +479,7 @@
                   <label for="telefono">Teléfono</label>
                   <input
                   type="text" [(ngModel)]="titular.persona.telefono"
-                  name="telefono" class="form-control"
-                  placeholder="Teléfono" #telefono="ngModel"
+                  name="telefono" class="form-control" #telefono="ngModel"
                   [ngClass]="{'is-invalid': telefono?.errors && (telefono?.touched || telefono?.dirty),
                   'is-valid':telefono?.valid}"
                   (ngModelChange)="titular.persona.telefono = $event.toUpperCase()">
@@ -508,8 +488,7 @@
                   <label for="celular">Celular</label>
                   <input
                   type="text" [(ngModel)]="titular.persona.celular"
-                  name="celular" class="form-control"
-                  placeholder="Celular" #celular="ngModel"
+                  name="celular" class="form-control" #celular="ngModel"
                   [ngClass]="{'is-invalid': celular?.errors && (celular?.touched || celular?.dirty),
                   'is-valid':celular?.valid}"
                   (ngModelChange)="titular.persona.celular = $event.toUpperCase()">
@@ -519,8 +498,7 @@
                   <label for="direccion">Dirección</label>
                   <input
                   type="text" [(ngModel)]="titular.persona.direccion"
-                  name="direccion" class="form-control"
-                  placeholder="Dirección" #direccion="ngModel"
+                  name="direccion" class="form-control" #direccion="ngModel"
                   [ngClass]="{'is-invalid': direccion?.errors && (direccion?.touched || direccion?.dirty),
                   'is-valid':direccion?.valid}"
                   (ngModelChange)="titular.persona.direccion = $event.toUpperCase()">
@@ -530,9 +508,6 @@
             </div>
           </div>
         </div>
-
-      </div>
-      <div class="row">
 
       </div>
     </form>

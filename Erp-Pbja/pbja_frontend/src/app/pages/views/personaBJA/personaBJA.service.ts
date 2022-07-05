@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { PersonaBJA } from '../../../entitiesSecondary/personaBJA';
 
@@ -14,6 +16,12 @@ export class PersonaBJAService {
     constructor(private http: HttpClient) { }
   
     getBuscarPersonaPorParametros(documento: string, nacimiento: string): Observable<PersonaBJA[]> {
-      return this.http.get<PersonaBJA[]>(`${this.host}/buscar/${documento}/${nacimiento}`);
+      return this.http.get<PersonaBJA[]>(`${this.host}/buscar/${documento}/${nacimiento}`).pipe(
+        catchError(e => {
+          console.log(e.error.mensaje);
+          swal.fire('Cuidado', e.error.mensaje, 'warning');
+          return throwError(e);
+        })
+      );
     }
 }

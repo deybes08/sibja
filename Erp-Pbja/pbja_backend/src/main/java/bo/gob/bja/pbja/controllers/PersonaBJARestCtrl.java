@@ -4,12 +4,16 @@ import java.text.SimpleDateFormat;
 import java.time.Instant;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.sql.Date;
 import java.util.List;
 import java.util.Map;
 
+import javax.persistence.criteria.CriteriaBuilder.Case;
+
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -29,8 +33,50 @@ public class PersonaBJARestCtrl {
     private IPersonaBJAService personaBJAService;
 
     @GetMapping("/personaBja/buscar/{documento}/{nacimiento}")
-    public List<PersonaBJA> buscaPersonaBja(@PathVariable String documento, @PathVariable String nacimiento){
-        return personaBJAService.buscaPersonaBja(documento, Date.valueOf(nacimiento));
+    public ResponseEntity<?> buscaPersonaBja(@PathVariable String documento, @PathVariable String nacimiento){
+
+        List<PersonaBJA> ltPersona = new ArrayList<PersonaBJA>();
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            ltPersona = personaBJAService.buscaPersonaBja(documento, Date.valueOf(nacimiento));
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        if (ltPersona.size() > 2) {
+            response.put("mensaje", "Existe más de un registro del Documento "
+            .concat(documento).concat(" en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }
+        if(ltPersona.size() == 2){
+            Integer x = 0;
+            Integer y = 0;
+            for (PersonaBJA personaBJA : ltPersona) {
+                switch (personaBJA.getTipo()) {
+                    case "GESTANTE":
+                        y++;
+                        break;
+                    case "TITULAR":
+                        x++;
+                        break;
+                }
+            }
+            if(x == 2){
+                response.put("mensaje", "Existe más de un registro del Documento ".concat(documento)
+                .concat(": como TITULAR en la Base de Datos"));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+            }
+            if(y == 2){
+                response.put("mensaje", "Existe más de un registro del Documento ".concat(documento)
+                .concat(" como GESTANTE en la Base de Datos"));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+            }
+        }
+        
+        return new ResponseEntity<List<PersonaBJA>>(ltPersona, HttpStatus.OK);
     }
 
     @GetMapping("/personaBja/consultar/{documento}/{nacimiento}")

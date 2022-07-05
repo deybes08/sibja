@@ -61,7 +61,7 @@ import { PaqueteDepartamentoComponent } from './pages/views/paquete-departamento
 import { TipoPuntoDistribucionComponent } from './pages/views/tipo-punto-distribucion/tipo-punto-distribucion.component';
 import { ParentescoComponent } from './pages/views/parentesco/parentesco.component';
 import { PuntoDistribucionComponent } from './pages/views/punto-distribucion/punto-distribucion.component';
-import { TitularComponent } from './pages/views/titular/titular.component';
+import { TitularSuppvComponent } from './pages/views/titular-suppv/titular-suppv.component';
 import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.component';
 
 
@@ -89,7 +89,7 @@ import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.c
     TipoPuntoDistribucionComponent,
     ParentescoComponent,
     PuntoDistribucionComponent,
-    TitularComponent,
+    TitularSuppvComponent,
     BeneficiarioComponent
 
   ],

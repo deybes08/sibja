@@ -66,7 +66,7 @@ public class TipoDocumentoSegipRestCtrl {
             return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-        response.put("genero", tipoDocumentoSegipNew);
+        response.put("tipoDocumentoSegip", tipoDocumentoSegipNew);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 

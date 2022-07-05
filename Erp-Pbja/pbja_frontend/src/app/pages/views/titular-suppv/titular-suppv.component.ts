@@ -16,14 +16,14 @@ import { PersonaService } from '../persona/persona.service';
 import { PersonaBJAService } from '../personaBJA/personaBJA.service';
 import { TipoDocumentoSegipService } from '../tipo-documento-segip/tipo-documento-segip.service';
 import { TipoDocumentoService } from '../tipo-documento/tipo-documento.service';
-import { TitularService } from './titular.service';
+import { TitularSuppvService } from './titular-suppv.service';
 
 @Component({
-  selector: 'app-titular',
-  templateUrl: './titular.component.html',
+  selector: 'app-titular-suppv',
+  templateUrl: './titular-suppv.component.html',
   styles: []
 })
-export class TitularComponent implements OnInit {
+export class TitularSuppvComponent implements OnInit {
 
   tituloPanel: string;
   total: number = 0;
@@ -44,6 +44,7 @@ export class TitularComponent implements OnInit {
   bloquearTipoDocumentoSegip: boolean;
   mostrarTipoDocumentoSegip: boolean;
   mostrarExtension: boolean;
+  bloquearDatosPrioritarios: boolean;
 
   personaBusqueda: PersonaBusqueda;
   personas: Persona[];
@@ -75,7 +76,7 @@ export class TitularComponent implements OnInit {
       this.date.getDay()
   );
 
-  constructor(private titularService: TitularService, private ngModal: NgbModal
+  constructor(private titularService: TitularSuppvService, private ngModal: NgbModal
     , private tipoDocumentoService: TipoDocumentoService
     , private tipoDocumentoSegipService: TipoDocumentoSegipService
     , private generoService: GeneroService
@@ -103,7 +104,7 @@ export class TitularComponent implements OnInit {
 
   ngOnInit() {
     this.pipe = new DatePipe('en-US');
-    this.tituloPanel = 'pagina titular';
+    this.tituloPanel = 'pagina titular SUPPV';
     this.buscar = '';
     this.estadoBoton = false;
 
@@ -122,6 +123,7 @@ export class TitularComponent implements OnInit {
     this.personaBusqueda = new PersonaBusqueda();
   }
   buscaPersona(am){
+    this.titulares = new Array<Titular>();
     if(this.personaBusqueda.nroDocumento.length > 0 && this.personaBusqueda.fechaNacimiento.length > 0){
       var nacimientoFormato = this.pipe.transform(this.personaBusqueda.fechaNacimiento, 'yyyy-MM-dd');
       //verifico para las dos consultas
@@ -145,53 +147,56 @@ export class TitularComponent implements OnInit {
             this.personaBjaService.getBuscarPersonaPorParametros(documento, nacimientoFormato)
               .subscribe(response => {
                 this.personasBJA = response as PersonaBJA[];
-                this.total = this.personasBJA.length;
-                console.log(this.personasBJA);
+                
                 if(response.length > 0){
-                  var i = 0;
-                  this.personasBJA.forEach(element => {
+                  var ltPersona = this.personasBJA.filter(persona => persona.tipo == 'GESTANTE');
+                  if(ltPersona.length == 0){
+                    ltPersona = this.personasBJA.filter(persona => persona.tipo == 'TITULAR');
+                  }
+                  this.total = ltPersona.length;
 
+                  var i = 0;
+                  ltPersona.forEach(element => {
                     var aux = new Titular();
-                    aux.idTitular = i + 1;
                     aux.persona = new Persona();
-                    aux.persona.idpersona = i + 1;
                     aux.persona.primerApellido = element.primerApellido;
                     aux.persona.segundoApellido = element.segundoApellido;
                     // = element.tercerApellido;
                     aux.persona.nombres = element.primerNombre + ' ' + element.segundoNombre + ' ' + element.tercerNombre;
                     aux.persona.nroDocumento = element.documentoIdentidad;
                     aux.persona.complemento = element.complemento;
-                    // = element.tipoDocumentoIdentidad;
+                    aux.persona.tipoDocumento = this.tipoDocumento;         
                     aux.persona.extension = element.expedido;
                     aux.persona.fechaNacimiento = element.fechaNacimiento;
                     // = element.defuncion;
+                    aux.persona.correoElectronico = '';
                     if(element.email != null){
                       aux.persona.correoElectronico = element.email;
                     }
-                    else{
-                      aux.persona.correoElectronico = '';
-                    }
+                    aux.persona.celular = 0;
                     if(element.celular != '' && element.celular != null){
                       aux.persona.celular = Number.parseInt(element.celular);
                     }
-                    else{
-                      aux.persona.celular = 0;
-                    }
                     // = element.codigoUnico;
-                    this.generos.forEach(sexo =>{
-                      if(sexo.abreviatura == element.sexo){
-                        aux.persona.genero = sexo;
-                      }
-                    });
-                    console.log('----------');
-                    console.log(aux);
-                    ////////////////
+                    aux.persona.genero = this.generos.filter(sexo => sexo.abreviatura == element.sexo)[0];
+                    switch (element.expedido) {
+                      case 'QR':
+                        aux.persona.tipoDocumentoSegip = this.tipoDocumentoSegips.filter(tipo => tipo.descripcion == 'QR')[0];
+                        break;
+                      case 'EXT':
+                        aux.persona.tipoDocumentoSegip = this.tipoDocumentoSegips.filter(tipo => tipo.descripcion == 'NORMAL')[0];
+                        break;
+                      default:
+                        aux.persona.tipoDocumentoSegip = this.tipoDocumentoSegips.filter(tipo => tipo.descripcion == 'NORMAL')[0];
+                        aux.persona.extension = element.expedido;
+                        break;
+                    }
+
                     this.titulares.push(aux);
-                    console.log('----57------');
                     i++;
                   });
 
-                
+                  console.log(this.titulares);
                 }
                 else{
                   //no existe en ningun lado
@@ -244,12 +249,11 @@ export class TitularComponent implements OnInit {
       this.titulomodal = 'Edición De Registro';
       this.titular = titular;
 
-      const timeDiff = Math.abs(Date.now() - this.titular.persona.fechaNacimiento.getTime());
-      var edadNum = Math.floor((timeDiff / (1000 * 3600 * 24))/365);
-      this.edadPersona = edadNum.toString() + ' años';
-
+      var pEdad = this.calculoEdad(this.titular.persona.fechaNacimiento);
+      this.edadPersona = pEdad;
       this.validarCamposTipoDocumento(this.titular.persona.tipoDocumento);
 
+      this.bloquearDatosPrioritarios = false;
       this.nuevo = false;
     } else {
       this.titulomodal = 'Nuevo Registro';
@@ -258,15 +262,14 @@ export class TitularComponent implements OnInit {
       this.titular.persona.nroDocumento = this.personaBusqueda.nroDocumento;
       this.titular.persona.complemento = this.personaBusqueda.complemento;
       this.titular.persona.fechaNacimiento = new Date(this.personaBusqueda.fechaNacimiento);
-
-      const timeDiff = Math.abs(Date.now() - this.titular.persona.fechaNacimiento.getTime());
-      var edadNum = Math.floor((timeDiff / (1000 * 3600 * 24))/365);
-      this.edadPersona = edadNum.toString() + ' años';
-
       this.titular.persona.tipoDocumento = this.tipoDocumento;
-      this.validarCamposTipoDocumento(this.titular.persona.tipoDocumento);      
       this.titular.persona.genero = new Genero();
 
+      this.validarCamposTipoDocumento(this.titular.persona.tipoDocumento);
+      var pEdad = this.calculoEdad(this.titular.persona.fechaNacimiento);
+      this.edadPersona = pEdad;
+
+      this.bloquearDatosPrioritarios = true;
       this.nuevo = true;
     }
   }
@@ -280,24 +283,31 @@ export class TitularComponent implements OnInit {
         this.titular.persona.extension == undefined) {
         this.titular.persona.extension = "";
       }
-      this.titularService.createTitular(this.titular)
-      .subscribe((response) => {
-        this.getAllTitular();
-        this.close();
 
-        swal.fire({
-          title: 'Nuevo Registro',
-          html:
-          `<b>${response.causa.descripcionCausa}</b> : ${response.mensaje}`,
-          icon: 'success',
-          confirmButtonColor: '#3085d6',
-          confirmButtonText: 'Si'
-        })
-        .then((result) => {
-          if (result.value) {
-            this.estadoBoton = true;
-          }
+      this.personaService.createPersona(this.titular.persona)
+      .subscribe((response) => {
+        console.log(response);
+        this.titular.persona = response;
+        this.titularService.createTitular(this.titular)
+        .subscribe((response) => {
+          this.getAllTitular();
+          this.close();
+  
+          swal.fire({
+            title: 'Nuevo Registro',
+            html:
+            `<b>${response.titular.persona.nroDocumentoIdentidad}</b> : ${response.mensaje}`,
+            icon: 'success',
+            confirmButtonColor: '#3085d6',
+            confirmButtonText: 'Si'
+          })
+          .then((result) => {
+            if (result.value) {
+              this.estadoBoton = true;
+            }
+          });
         });
+        
       });
     }
   }
@@ -372,11 +382,8 @@ export class TitularComponent implements OnInit {
     if (tipoDocumento.idTipoDocumento == 1) {
       if(this.titular.persona.nroDocumento.indexOf("e-") != -1 
         || this.titular.persona.nroDocumento.indexOf("E-") != -1){
-        this.tipoDocumentoSegips.forEach(element => {
-          if(element.descripcion == "NORMAL"){
-            this.titular.persona.tipoDocumentoSegip = element;
-          }
-        });
+
+        this.titular.persona.tipoDocumentoSegip = this.tipoDocumentoSegips.filter(tipo => tipo.descripcion == 'NORMAL')[0];
         //ocultar
         this.mostrarComplemento = false;
         this.mostrarExtension = false;
@@ -388,10 +395,19 @@ export class TitularComponent implements OnInit {
       else {
         this.mostrarComplemento = true;
         this.bloquearTipoDocumentoSegip = true;
-        //ocultar
-        this.mostrarExtension = false;
-        this.titular.persona.tipoDocumentoSegip = null;
-        this.titular.persona.extension = null;
+        if(this.titular.persona.tipoDocumentoSegip != null){
+          if(this.titular.persona.tipoDocumentoSegip.descripcion != 'QR'){
+            this.mostrarExtension = true;
+          }
+          else{
+            this.mostrarExtension = false;
+          }
+        }
+        else{
+          this.mostrarExtension = false;
+          this.titular.persona.tipoDocumentoSegip = null;
+          this.titular.persona.extension = null;
+        }
       }
     } else {
       this.mostrarComplemento = false;
@@ -406,6 +422,26 @@ export class TitularComponent implements OnInit {
     } else {
       this.mostrarExtension = true;
     }
+  }
+  calculoEdad(nacimiento) {
+    var fechaNace = new Date(nacimiento);
+    var fechaActual = new Date();
+ 
+    var dias_tranascurridos = Math.floor(
+      ((fechaActual.getTime() - fechaNace.getTime()) / (1000 * 60 * 60 * 24) )); 
+	  var anios = Math.floor(dias_tranascurridos/365);
+    var meses_1 = dias_tranascurridos % 365;
+    var meses = Math.floor(meses_1/30);
+    //var dias = meses_1 % 30; 
+    
+    var edadCadena = anios.toString() + ' años';
+    if(meses > 1){
+      edadCadena = edadCadena + ' y ' + meses.toString() + ' meses';
+    }    
+    if(meses == 1){
+      edadCadena = edadCadena + ' y ' + meses.toString() + ' mes';
+    }
+    return edadCadena;
   }
 
   compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {
@@ -446,7 +482,7 @@ export class TitularComponent implements OnInit {
     this.ngModal.dismissAll();
   }
   closeCalendario() {
-    this.personaBusqueda.fechaNacimiento = null;
+    this.personaBusqueda.fechaNacimiento = '';
     this.ngModal.dismissAll();
-  }
+  }  
 }
