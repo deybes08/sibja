@@ -1,18 +1,29 @@
+import { Genero } from './genero';
 import { TipoDocumento } from './tipodocumento';
+import { TipoDocumentoSegip } from './TipoDocumentoSegip';
 import { Usuario } from './usuario';
 
 export class Persona {
 
     idpersona: number;
-    nroDocumento: number;
+    nroDocumento: string;
     complemento: string;
     nombres: string;
     primerApellido: string;
     segundoApellido: string;
-    genero: number;
     correoElectronico: string;
     foto: string;
 
+    telefono: number;
+    celular: number;
+    direccion: string;
+    fechaNacimiento: Date;
+    tipoSangre: string;
+    extension: string;
+
+    genero: Genero;
     tipoDocumento: TipoDocumento;
+    tipoDocumentoSegip: TipoDocumentoSegip;
+
     usuario: Usuario;
 }

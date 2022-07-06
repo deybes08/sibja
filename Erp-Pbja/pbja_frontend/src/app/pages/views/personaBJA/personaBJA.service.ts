@@ -1,27 +1,32 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
+import { PersonaBJA } from '../../../entitiesSecondary/personaBJA';
+import { BuscarBeneficiario } from '../../../parametros/BuscarBeneficiario';
 
 @Injectable({
     providedIn: 'root'
   })
 export class PersonaBJAService {
 
-    private host = `${environment.host}/api/persona`;
-  
+    private host = `${environment.host}/api/personaBja`;
+
     constructor(private http: HttpClient) { }
-  
-    getPersonasSinAbonoCuentaDepartamento(page:number,buscar:string,estado:string,departamento:string): Observable<any> {
-      return this.http.get<any>(`${this.host}/PersonasSinAbonoCuentaDepartamento/${page}/${buscar}/${estado}/${departamento}`);
+
+    getBuscarPersonaBja(buscarBeneficiario: BuscarBeneficiario): Observable<PersonaBJA[]> {
+      return this.http.post<PersonaBJA[]>(`${this.host}/buscar`, buscarBeneficiario);
     }
 
-    getPersonasSinAbonoCuentaEstado(page:number,buscar:string,estado:string): Observable<any> {
-      return this.http.get<any>(`${this.host}/PersonasSinAbonoCuentaEstado/${page}/${buscar}/${estado}`);
+    getBuscarPersonaPorParametros(documento: string, nacimiento: string): Observable<PersonaBJA[]> {
+      return this.http.get<PersonaBJA[]>(`${this.host}/buscar/${documento}/${nacimiento}`).pipe(
+        catchError(e => {
+          console.log(e.error.mensaje);
+          swal.fire('Cuidado', e.error.mensaje, 'warning');
+          return throwError(e);
+        })
+      );
     }
-
-      getPersonasObservaciones(carnet:string,codigoUnico:number): Observable<any> {
-      return this.http.get<any>(`${this.host}/PersonasObservaciones/${carnet}/${codigoUnico}`);
-    }
-
 }

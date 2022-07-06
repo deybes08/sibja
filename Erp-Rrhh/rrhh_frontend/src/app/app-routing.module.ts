@@ -30,6 +30,7 @@ import { DocumentoComponent } from './pages/views/documento/documento.component'
 import { RequisitoComponent } from './pages/views/requisito/requisito.component';
 import { OficinaComponent } from './pages/views/oficina/oficina.component';
 import { DetalleRequisitoComponent } from './pages/views/detalle-requisito/detalle-requisito.component';
+import { TipoDocumentoSegipComponent } from './pages/views/tipo-documento-segip/tipo-documento-segip.component';
 
 // Home
 
@@ -66,6 +67,7 @@ const routes: Routes = [
   { path: 'requisito', component: RequisitoComponent, canActivate: [AuthGuard], data: { title: 'Requisito' } },
   { path: 'oficina', component: OficinaComponent, canActivate: [AuthGuard], data: { title: 'Oficina' } },
   { path: 'detalleRequisitos', component: DetalleRequisitoComponent, canActivate: [AuthGuard], data: { title: 'Detalle Requisitos' } },
+  { path: 'tipoDocumentoSegip', component: TipoDocumentoSegipComponent, canActivate: [AuthGuard], data: { title: 'Tipo Documento Segip' } }
 ];
 
 @NgModule({

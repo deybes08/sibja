@@ -1,0 +1,70 @@
+<panel title="{{tituloPanel}}" >
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4 text-left">Total: {{total}}</div>
+
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input
+                    type="text" 
+                    [(ngModel)]="buscarBeneficiario.nroDocumento"
+                    name="nroDocumento" 
+                    class="form-control"
+                    placeholder="Documento Identidad"
+                    >
+                    <input
+                    type="text" 
+                    [(ngModel)]="buscarBeneficiario.complemento"
+                    name="complemento" 
+                    class="form-control"
+                    placeholder="Complemento"
+                    >
+                    <input
+                    type="text" 
+                    [(ngModel)]="buscarBeneficiario.fechaNacimiento"
+                    name="fechaNacimiento" 
+                    class="form-control"                
+                    placeholder="Fecha Nacimiento"
+                    readonly >
+                    <span class="input-group-append">
+                        <button 
+                        class="btn btn-primary" 
+                        type="button" 
+                        title="Calendario"
+                        (click)="calendarioModal(calendario)">
+                            <i class="fa fa-calendar-day"></i>
+                        </button>
+                    </span>
+    
+                    <span class="input-group-append">
+                        <button class="btn btn-info" type="button" title="BUSCAR"
+                        (click)="getBuscarBeneficiario()"><i class="fa fa-search"></i></button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</panel>
+
+<!-- begin modal Calendario -->
+<ng-template #calendario let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+        <div class="col-md-10 text-left"><h4 class="modal-title">Fecha Nacimiento</h4></div>
+        <div class="col-md-2 text-right">
+            <button 
+            type="button" 
+            class="btn btn-danger" 
+            title="Cerrar y Limpiar" 
+            (click)="closeCalendario()">
+                <i class="fa fa-times"></i>
+            </button>
+        </div>
+    </div>
+    <div class="modal-body">
+        <form #myForm="ngForm">
+            <mat-calendar (selectedChange)="cambioFecha($event)">
+            </mat-calendar>
+        </form>
+    </div>
+</ng-template>
+<!-- end modal Calendario-->

@@ -1,5 +1,8 @@
 package bo.gob.bja.pbja.controllers;
 
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,84 +20,90 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.pbja.entities.Gestante;
-import bo.gob.bja.pbja.services.IGestanteService;
+import bo.gob.bja.pbja.entities.Persona;
+import bo.gob.bja.pbja.services.IPersonaService;
 
 @RestController
 @RequestMapping("/api")
-public class GestanteRestCtrl {
-
-    @Autowired
-    private IGestanteService gestanteService;
+public class PersonaRestCtrl {
     
-    @GetMapping("/gestante")
-    public List<Gestante> index(){
-        return gestanteService.findAll();
+    @Autowired
+    private IPersonaService personaService;
+    
+    @GetMapping("/persona")
+    public List<Persona> index(){
+        return personaService.findAll();
     }
 
-    @GetMapping("/gestante/{id}")
+    @GetMapping("/persona/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){
         
-        Gestante gestante = null;
+        Persona persona = null;
         Map<String, Object> response = new HashMap<>();
 
         try {
-            gestante = gestanteService.findById(id);
+            persona = personaService.findById(id);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        if (gestante == null) {
+        if (persona == null) {
             response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
         } 
 
-        return new ResponseEntity<Gestante>(gestante, HttpStatus.OK);
+        return new ResponseEntity<Persona>(persona, HttpStatus.OK);
     }
 
-    @PostMapping("/gestante")
-    public ResponseEntity<?> create(@RequestBody Gestante gestante) {
+    @PostMapping("/persona")
+    public ResponseEntity<?> create(@RequestBody Persona persona) {
 
-        Gestante gestanteNew = null;
+        Persona personaNew = null;
         Map<String, Object> response = new HashMap<>();
-
-        try {
-            gestanteNew = gestanteService.save(gestante);
+        
+        try {            
+            personaNew = personaService.save(persona);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-        response.put("gestante", gestanteNew);
+        response.put("persona", personaNew);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
-    @PutMapping("/gestante/{id}")
-    public ResponseEntity<?> update(@RequestBody Gestante gestante, @PathVariable Long id) {
+    @PutMapping("/persona/{id}")
+    public ResponseEntity<?> update(@RequestBody Persona persona, @PathVariable Long id) {
         
-        Gestante gestanteActual = gestanteService.findById(id);
-        Gestante gestanteUpdate = null;
-
+        Persona personaActual = personaService.findById(id);
+        Persona personaUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
-        if (gestanteActual == null) {
+        if (personaActual == null) {
             response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
         } 
 
         try {
-            gestanteActual.setDefuncion(gestante.getDefuncion());
-            gestanteActual.setCorreoElectronico(gestante.getCorreoElectronico());
-            gestanteActual.setComplemento(gestante.getComplemento());
-            gestanteActual.setNombres(gestante.getNombres());
-            gestanteActual.setNroDocumento(gestante.getNroDocumento());
-            gestanteActual.setPais(gestante.getPais());
-            gestanteActual.setPrimerApellido(gestante.getPrimerApellido());
-            gestanteActual.setSegundoApellido(gestante.getSegundoApellido());
+            personaActual.setNroDocumento(persona.getNroDocumento());
+            personaActual.setComplemento(persona.getComplemento());
+            personaActual.setNombres(persona.getNombres());
+            personaActual.setPrimerApellido(persona.getPrimerApellido());
+            personaActual.setSegundoApellido(persona.getSegundoApellido());
+            personaActual.setCorreoElectronico(persona.getCorreoElectronico());
+            personaActual.setFoto(persona.getFoto());
+            personaActual.setTelefono(persona.getTelefono());
+            personaActual.setCelular(persona.getCelular());
+            personaActual.setDireccion(persona.getDireccion());
+            personaActual.setFechaNacimiento(persona.getFechaNacimiento());
+            personaActual.setTipoSangre(persona.getTipoSangre());
+            personaActual.setExtension(persona.getExtension());
+            personaActual.setGenero(persona.getGenero());
+            personaActual.setTipoDocumento(persona.getTipoDocumento());
 
-            gestanteUpdate = gestanteService.save(gestanteActual);
+            personaUpdate = personaService.save(personaActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
@@ -102,15 +111,15 @@ public class GestanteRestCtrl {
         }
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
-        response.put("gestante", gestanteUpdate);
+        response.put("persona", personaUpdate);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
-    @DeleteMapping("/gestante/{id}")
+    @DeleteMapping("/persona/{id}")
     public ResponseEntity<?> delete(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();
         try {
-            gestanteService.delete(id);
+            personaService.delete(id);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al eliminar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
@@ -120,5 +129,15 @@ public class GestanteRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
+    }
+    
+    @GetMapping("/persona/busca/{documento}/{nacimiento}/{complemento}")
+    public List<Persona> busca(@PathVariable String documento,@PathVariable String nacimiento
+    , @PathVariable String complemento) throws ParseException {
+        if(complemento.isEmpty()){
+            complemento="";
+        }
+        Date fechaNacimiento = new SimpleDateFormat("yyyy-MM-dd").parse(nacimiento);
+        return personaService.findPersonaBusqueda(documento, complemento, fechaNacimiento);
     }
 }
