@@ -42,8 +42,6 @@ public class PersonaBJA implements Serializable{
 
     @Column(name = "Complemento")
     private String complemento;
-    @Column(name = "TipoDocumentoIdentidad")
-    private Integer tipoDocumentoIdentidad;
     @Column(name = "Expedido")
     private String expedido;
     @Column(name = "Defuncion")
@@ -54,4 +52,7 @@ public class PersonaBJA implements Serializable{
     private String celular;
     @Column(name = "Sexo")
     private String sexo;
+
+    @Column(name = "Tipo")
+    private String tipo;  
 }

@@ -1,11 +1,12 @@
 import { Genero } from './genero';
 import { TipoDocumento } from './tipodocumento';
+import { TipoDocumentoSegip } from './TipoDocumentoSegip';
 import { Usuario } from './usuario';
 
 export class Persona {
 
     idpersona: number;
-    nroDocumento: number;
+    nroDocumento: string;
     complemento: string;
     nombres: string;
     primerApellido: string;
@@ -22,6 +23,7 @@ export class Persona {
 
     genero: Genero;
     tipoDocumento: TipoDocumento;
+    tipoDocumentoSegip: TipoDocumentoSegip;
 
     usuario: Usuario;
 }

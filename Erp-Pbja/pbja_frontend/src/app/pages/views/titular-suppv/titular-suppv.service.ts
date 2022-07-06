@@ -9,7 +9,7 @@ import { Titular } from '../../../entities/titular';
 @Injectable({
   providedIn: 'root'
 })
-export class TitularService {
+export class TitularSuppvService {
 
   private host = `${environment.host}/api/titular`;
 
