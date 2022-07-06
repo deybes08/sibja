@@ -33,48 +33,61 @@ public class PersonaBJARestCtrl {
     @GetMapping("/personaBja/buscar/{documento}/{nacimiento}")
     public ResponseEntity<?> buscaPersonaBja(@PathVariable String documento, @PathVariable String nacimiento){
 
-        List<PersonaBJA> ltPersona = new ArrayList<PersonaBJA>();
+        List<PersonaBJA> personas = new ArrayList<PersonaBJA>();
         Map<String, Object> response = new HashMap<>();
 
         try {
-            ltPersona = personaBJAService.buscaPersonaBja(documento, Date.valueOf(nacimiento));
+            personas = personaBJAService.buscaPersonaBja(documento, Date.valueOf(nacimiento));
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
         }
+        
+        response.put("personaBja", personas);
 
-        if (ltPersona.size() > 2) {
+        if (personas.size() > 2) {
             response.put("mensaje", "Existe más de un registro del Documento "
             .concat(documento).concat(" en la Base de Datos"));
+            response.put("repetido", "si");
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
         }
-        if(ltPersona.size() == 2){
-            Integer x = 0;
-            Integer y = 0;
-            for (PersonaBJA personaBJA : ltPersona) {
+
+        if(personas.size() == 2){
+            Integer contadorTitular = 0;
+            Integer contadorGestante = 0;
+            for (PersonaBJA personaBJA : personas) {
                 switch (personaBJA.getTipo()) {
                     case "GESTANTE":
-                        y++;
+                        contadorGestante++;
                         break;
                     case "TITULAR":
-                        x++;
+                        contadorTitular++;
                         break;
                 }
             }
-            if(x == 2){
+
+            if(contadorTitular == 2){
                 response.put("mensaje", "Existe más de un registro del Documento ".concat(documento)
                 .concat(": como TITULAR en la Base de Datos"));
+                response.put("repetido", "si");
                 return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
             }
-            if(y == 2){
+
+            if(contadorGestante == 2){
                 response.put("mensaje", "Existe más de un registro del Documento ".concat(documento)
                 .concat(" como GESTANTE en la Base de Datos"));
+                response.put("repetido", "si");
                 return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+            }
+
+            if( (personas.size() == 2) && (contadorTitular == 1 || contadorGestante == 1) ) {
+                personas.remove(1);
+                return new ResponseEntity<List<PersonaBJA>>(personas, HttpStatus.OK);
             }
         }
         
-        return new ResponseEntity<List<PersonaBJA>>(ltPersona, HttpStatus.OK);
+        return new ResponseEntity<List<PersonaBJA>>(personas, HttpStatus.OK);
     }
 
     @GetMapping("/personaBja/consultar/{documento}/{nacimiento}")
