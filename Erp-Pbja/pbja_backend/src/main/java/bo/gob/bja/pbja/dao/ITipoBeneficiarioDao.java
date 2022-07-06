@@ -12,9 +12,9 @@ public interface ITipoBeneficiarioDao extends JpaRepository<TipoBeneficiario, Lo
     @Query(value = "select * \n"
             + "from nucleo_bono.tipo_beneficiario tb \n"
             + "inner join rrhh.parametricas p on tb.id_parametrica = p.id_parametrica \n"
-            + "where p.descripcion like concat('%', replace(:descripcion, '*', '%'), '%')", countQuery = "select count(*) \n"
+            + "where p.descripcion like concat('%', :descripcion, '%')", countQuery = "select count(*) \n"
                     + "from nucleo_bono.tipo_beneficiario tb \n"
                     + "inner join rrhh.parametricas p on tb.id_parametrica = p.id_parametrica \n"
-                    + "where p.descripcion like concat('%', replace(:descripcion, '*', '%'), '%') \n", nativeQuery = true)
+                    + "where p.descripcion like concat('%', :descripcion, '%') \n", nativeQuery = true)
     Page<TipoBeneficiario> findTipoBeneficiarioByDescripcion(String descripcion, Pageable pageable);
 }

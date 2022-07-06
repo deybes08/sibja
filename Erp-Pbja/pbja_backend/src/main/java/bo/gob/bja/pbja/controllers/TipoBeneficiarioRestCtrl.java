@@ -35,11 +35,11 @@ public class TipoBeneficiarioRestCtrl {
     }
 
     @GetMapping("tipoBeneficiario/page/{page}/{descripcion}")
-    public Page<TipoBeneficiario> index(@PathVariable Integer page, @PathVariable String descripcion){  
-        if(descripcion.isEmpty()){
-            descripcion="";
-        }      
-        return tipoBeneficiarioService.findTipoBeneficiarioByDescripcion(descripcion, PageRequest.of(page, 10));
+    public Page<TipoBeneficiario> index(@PathVariable Integer page, @PathVariable String descripcion){
+        if( descripcion.equals("*")) {
+            descripcion = "%";
+        }
+        return tipoBeneficiarioService.findTipoBeneficiarioByDescripcion(descripcion.toUpperCase(), PageRequest.of(page, 10));
     }
 
     @GetMapping("/tipoBeneficiario/{id}")

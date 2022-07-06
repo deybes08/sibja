@@ -3,6 +3,29 @@
         <div class="row p-b-5">
             <div class="col-md-4 text-left">Total {{total}}</div>
             <div class="col-md-4">
+                <div class="input-group">
+                    <input type="text" class="form-control" name="buscar"
+                    (keyup.enter)="getAllCausa()" [(ngModel)]="buscar"
+                    (ngModelChange)="buscar = $event.toUpperCase()">
+                    <span class="input-group-append">
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        title="BUSCAR"
+                        (click)="getAllCausa()">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </span>
+                </div>
+            </div>
+            <div class="col-md-4 text-right">
+                <button
+                [disabled]="estadoBoton == false"
+                href="javascript:void(0)"
+                class="btn btn-md btn-primary"
+                (click)="amTipoBeneficiario(undefined,am)">
+                    <i class="fa fa-plus"></i>
+                </button>
             </div>
         </div>
     </div>
