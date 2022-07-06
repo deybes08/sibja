@@ -11,6 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.pbjaGerencial.entitiesSecondary.ActivacionPagosDTO;
 import bo.gob.bja.pbjaGerencial.entitiesSecondary.ActivacionPagosDTOMes;
+import bo.gob.bja.pbjaGerencial.entitiesSecondary.ActivacionPagosMontosDTO;
 import bo.gob.bja.pbjaGerencial.services.IActivacionPagosDTOService;
 
 @RestController
@@ -33,6 +34,11 @@ public class ActivacionPagosDTORestCtrl {
     @GetMapping("/activacionpagos/acivacionSintesisxMes/{fechaInicio}/{fechaFin}")
     public List<ActivacionPagosDTOMes> acivacionSintesisxMes(@PathVariable String fechaInicio, @PathVariable String fechaFin){
         return activacionPagosDTOService.listActivacionMesSintesis(Date.valueOf(fechaInicio), Date.valueOf(fechaFin));
+    }
+    
+    @GetMapping("/activacionpagos/activacionPagosMontos/{fechaInicio}/{fechaFin}")
+    public List<ActivacionPagosMontosDTO> activacionPagosMontos(@PathVariable String fechaInicio, @PathVariable String fechaFin){
+        return activacionPagosDTOService.listActivacionPagosMontos(Date.valueOf(fechaInicio), Date.valueOf(fechaFin));
     }
 
 }
