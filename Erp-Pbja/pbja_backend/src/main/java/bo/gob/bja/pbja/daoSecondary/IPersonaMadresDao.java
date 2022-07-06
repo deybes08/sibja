@@ -10,9 +10,9 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.bja.pbja.entitiesSecondary.Persona;
+import bo.gob.bja.pbja.entitiesSecondary.PersonaMadres;
 
-public interface IPersonaDao extends JpaRepository<Persona, Long>{
+public interface IPersonaMadresDao extends JpaRepository<PersonaMadres, Long>{
 	
     @Query(value = "select cast(coalesce(Id,null,0) as bigint) as Id, cast(coalesce(NombreCompleto,null,'') as text) as NombreCompleto, cast(coalesce(DocumentoIdentidad,null,'') as text) as DocumentoIdentidad, \n"
     		+ "coalesce(cast(REPLACE(CuentaBancaria,'-','') as bigint),null,0) as CuentaBancaria, cast(coalesce(CodigoUnico,null,0) as bigint) CodigoUnico, cast(coalesce(PrimerNombre,null,'') as text) as PrimerNombre, \n"
@@ -60,7 +60,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     				+ "and t.EstadoRegistro !=2 and t.AbonoCuenta = :estado and not t.CodigoUnico is null and t.CodigoUnico > 0 and t.Sexo = 'F'"
     				+ ") mt",
     		nativeQuery = true)
-    Page<Persona> findAllPersonasSinAbonoCuenta(Pageable pageable, String busqueda, String estado);
+    Page<PersonaMadres> findAllPersonasSinAbonoCuenta(Pageable pageable, String busqueda, String estado);
     
     @Query(value = "select cast(coalesce(Id,null,0) as bigint) as Id, cast(coalesce(NombreCompleto,null,'') as text) as NombreCompleto, cast(coalesce(DocumentoIdentidad,null,'') as text) as DocumentoIdentidad, \n"
     		+ "coalesce(cast(REPLACE(CuentaBancaria,'-','') as bigint),null,0) as CuentaBancaria, cast(coalesce(CodigoUnico,null,0) as bigint) CodigoUnico, cast(coalesce(PrimerNombre,null,'') as text) as PrimerNombre, \n"
@@ -108,7 +108,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     				+ "and t.EstadoRegistro !=2 and t.AbonoCuenta = :estado and not t.CodigoUnico is null and t.CodigoUnico > 0 and t.Sexo = 'F' and t.DepartamentoBancarizacion=:departamento"
     				+ ") mt",
     		nativeQuery = true)
-    Page<Persona> findAllPersonasSinAbonoCuentaDepartamento(Pageable pageable, String busqueda, String estado, String departamento);
+    Page<PersonaMadres> findAllPersonasSinAbonoCuentaDepartamento(Pageable pageable, String busqueda, String estado, String departamento);
     
     @Modifying
     @Transactional
@@ -128,7 +128,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
 		+ "from  BJAEnlaceSintesis.dbo.ActivacionBeneficios ab \n"
 		+ "inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on  at.CodigoUnico=ab.CodigoUnico \n"
 		+ "where  at.DocumentoIdentidad=:carnet and at.activar='si' and at.CodigoUnico = :codigoUnico and at.observacion!='000')", nativeQuery = true)
-     List<Persona> observacionPersona(String carnet, Long codigoUnico);
+     List<PersonaMadres> observacionPersona(String carnet, Long codigoUnico);
     
     @Modifying
     @Transactional

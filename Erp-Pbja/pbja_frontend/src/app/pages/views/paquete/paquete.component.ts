@@ -127,7 +127,7 @@ export class PaqueteComponent implements OnInit {
       this.nuevo = true;
     }
   }
-  amDetallePaquete (paquete, paqueteventana) {
+  paqueteventanaDetallePaquete (paquete, paqueteventana) {
     this.paqueteventana = paqueteventana;
     this.ngModal.open(paqueteventana, this.modalOptions);
     this.getAllProductos();
@@ -174,7 +174,7 @@ export class PaqueteComponent implements OnInit {
     this.detallePaqueteService.createDetallePaquete(this.detallePaquete)
     .subscribe((response) => {
       this.close();
-      this.amDetallePaquete(this.detallePaquete.paquete, this.paqueteventana);
+      this.paqueteventanaDetallePaquete(this.detallePaquete.paquete, this.paqueteventana);
 
       swal.fire({
         title: 'Nuevo Registro',
@@ -196,7 +196,7 @@ updateDetallePaquete(): void {
   this.detallePaqueteService.updateDetallePaquete(this.detallePaquete)
   .subscribe((response) => {
     this.close();
-    this.amDetallePaquete(this.detallePaquete.paquete, this.paqueteventana);
+    this.paqueteventanaDetallePaquete(this.detallePaquete.paquete, this.paqueteventana);
     swal.fire('Actualizacion', `<b>Paquete</b> : ${response.mensaje}`, 'success');
   });
 }
@@ -217,7 +217,7 @@ deshabilitarDetallePaquete(detallePaquete) {
       .subscribe((response) => {
         swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');
         this.close();
-        this.amDetallePaquete(this.paquete, this.paqueteventana);
+        this.paqueteventanaDetallePaquete(this.paquete, this.paqueteventana);
       });
     }
   });
@@ -239,7 +239,7 @@ habilitarDetallePaquete(detallePaquete) {
       .subscribe((response) => {
         swal.fire('Habilitado!', `${response.mensaje}`, 'success')
         this.close();
-        this.amDetallePaquete(this.paquete, this.paqueteventana);
+        this.paqueteventanaDetallePaquete(this.paquete, this.paqueteventana);
       })
     }
   });
@@ -421,6 +421,6 @@ habilitarDetallePaquete(detallePaquete) {
   }
   closeCantidad() {
     this.ngModal.dismissAll();
-    this.amDetallePaquete(this.detallePaquete.paquete, this.paqueteventana);
+    this.paqueteventanaDetallePaquete(this.detallePaquete.paquete, this.paqueteventana);
   }
 }

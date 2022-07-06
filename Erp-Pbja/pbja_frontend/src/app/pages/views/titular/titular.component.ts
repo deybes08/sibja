@@ -1,11 +1,17 @@
+import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { Console } from 'console';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
+import { Genero } from '../../../entities/genero';
 import { Persona } from '../../../entities/persona';
+import { PersonaBusqueda } from '../../../entities/personaBusqueda';
+import { TipoDocumento } from '../../../entities/tipodocumento';
 import { Titular } from '../../../entities/titular';
+import { GeneroService } from '../genero/genero.service';
+import { PersonaService } from '../persona/persona.service';
+import { TipoDocumentoService } from '../tipo-documento/tipo-documento.service';
 import { TitularService } from './titular.service';
 
 @Component({
@@ -22,7 +28,16 @@ export class TitularComponent implements OnInit {
   nuevo: boolean;
   titulomodal: string;
   modalOptions: NgbModalOptions;
+  modalOptionsBuscaPersona: NgbModalOptions;
+  modalOptionsCalendario: NgbModalOptions;
   estadoBoton: boolean = true;
+  tipoDocumentos: TipoDocumento[];
+  generos: Genero[];
+  mostrarCampos: boolean;
+
+  personaBusqueda: PersonaBusqueda;
+  personas: Persona[];
+  pipe: DatePipe;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -36,20 +51,84 @@ export class TitularComponent implements OnInit {
   pageSize:number;
   /*****************************/
 
+  filtroNumeros: RegExp = /^[0-9]/;
+  date = new Date();
+  maxDate = new Date(
+    this.date.getFullYear() -
+      16 +
+      "/" +
+      (this.date.getMonth() + 1) +
+      "/" +
+      this.date.getDay()
+  );
+
   constructor(private titularService: TitularService, private ngModal: NgbModal
+    , private tipoDocumentoService: TipoDocumentoService
+    , private generoService: GeneroService
+    , private personaService: PersonaService
     , private activateRoute: ActivatedRoute) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: "xl",
+    };
+    this.modalOptionsBuscaPersona = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
       keyboard: false
+    };
+    this.modalOptionsCalendario = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: "sm",
     };
   }
 
   ngOnInit() {
+    this.pipe = new DatePipe('en-US');
     this.tituloPanel = 'pagina titular';
     this.buscar = '';
-    this.getAllTitular();
+    this.estadoBoton = false;
+
+    this.personaBusqueda = new PersonaBusqueda();
+    this.personaBusqueda.nroDocumento = '';
+    this.personaBusqueda.fechaNacimiento = '';
+
+    this.getAllTipoDocumentos();
+    this.getAllGenero();
   }
+
+  busquedaVentanaPersona (busquedaVentana) {
+    this.ngModal.open(busquedaVentana, this.modalOptionsBuscaPersona);
+    this.personaBusqueda = new PersonaBusqueda();
+  }
+  buscaPersona(){
+    if(this.personaBusqueda.nroDocumento.length > 0 && this.personaBusqueda.fechaNacimiento.length > 0){
+      var nacimientoFormato = this.pipe.transform(this.personaBusqueda.fechaNacimiento, 'yyyy-MM-dd');
+      this.personaService.getBuscarPersonaPorParametros(
+        this.personaBusqueda.nroDocumento, nacimientoFormato, this.personaBusqueda.complemento)
+        .subscribe(response => {
+          this.personas = response as Persona[];
+          this.total = this.personas.length;
+  
+          if(response.length > 0){
+            //existe
+          }
+          else{
+
+            
+            swal.fire('Fin Búsqueda', `no se encontró a la <b>Persona</b>`, 'warning');
+            //this.estadoBoton = true;
+          }
+        });
+    }
+    else{
+      swal.fire('Datos invalidos', `Debe de proporcionar <b>Documento de Identidad</b> y <b>Fecha Nacimiento</b>`, 'warning');
+    }
+  }
+
   getAllTitular() {
       this.titularService.getAllTitulares(this.pagina,this.buscar == '' ? '*' : this.buscar)
       .pipe(
@@ -71,11 +150,14 @@ export class TitularComponent implements OnInit {
     if (titular !== undefined) {
       this.titulomodal = 'Edición De Registro';
       this.titular = titular;
+      this.validarCampos(this.titular.persona.tipoDocumento);
+
       this.nuevo = false;
     } else {
       this.titulomodal = 'Nuevo Registro';
       this.titular = new Titular();
       this.titular.persona = new Persona();
+      this.mostrarCampos = false;
       this.nuevo = true;
     }
   }
@@ -84,9 +166,11 @@ export class TitularComponent implements OnInit {
   create(): void {
     if ( this.estadoBoton ) {
       this.estadoBoton = false;
-      console.log('entro.............');
-      console.log(this.titular);
-      //this.titular.estado = true;
+
+      if (this.titular.persona.extension == null ||
+        this.titular.persona.extension == undefined) {
+        this.titular.persona.extension = "";
+      }
       this.titularService.createTitular(this.titular)
       .subscribe((response) => {
         this.getAllTitular();
@@ -159,6 +243,37 @@ export class TitularComponent implements OnInit {
     });
   }
 
+  getAllTipoDocumentos() {
+    this.tipoDocumentoService.getAllTipoDocumentos().subscribe((response) => {
+      this.tipoDocumentos = response;
+    });
+  }
+  getAllGenero() {
+    this.generoService.getAllGenero().subscribe((response) => {
+      this.generos = response;
+    });
+  }
+  validarCampos(tipoDocumento) {
+    if (tipoDocumento.idTipoDocumento == 1) {
+      this.mostrarCampos = true;
+    } else {
+      this.mostrarCampos = false;
+      this.titular.persona.complemento = "";
+      this.titular.persona.extension = null;
+    }
+  }
+
+  compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idTipoDocumento === o2.idTipoDocumento;
+  }
+
+  compararGenero(o1: Genero, o2: Genero): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
+  }
 
   cambioPagina(event) {
     this.pagina = event-1;
@@ -166,6 +281,23 @@ export class TitularComponent implements OnInit {
   }
   close() {
     this.getAllTitular();
+    this.ngModal.dismissAll();
+  }
+
+  closeBusqueda() {
+    this.getAllTitular();
+    this.ngModal.dismissAll();
+  }
+
+  calendarioModal (calendario) {
+    this.ngModal.open(calendario, this.modalOptionsCalendario);    
+  }
+  cambioFecha(date){
+    this.personaBusqueda.fechaNacimiento = this.pipe.transform(date, 'yyyy-MM-dd');
+    this.ngModal.dismissAll();
+  }
+  closeCalendario() {
+    this.personaBusqueda.fechaNacimiento = null;
     this.ngModal.dismissAll();
   }
 }

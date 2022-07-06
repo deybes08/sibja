@@ -33,7 +33,7 @@
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
               </div-->
             </div>
-    
+
             <div class="widget widget-stats bg-gradient-cyan-blue-to-right m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
               <div class="stats-content">
@@ -58,13 +58,13 @@
               </div>
             </div>
 
-          </div>  
+          </div>
         </div>
 
-      </panel>  
+      </panel>
     </div>
-  
-    <div class="col-md-4 p-l-5 p-r-5">  
+
+    <div class="col-md-4 p-l-5 p-r-5">
       <panel title="ACTIVACION Y PAGOS" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
           <div class="widget widget-stats bg-gradient-teal-green-to-top m-b-5">
@@ -92,7 +92,7 @@
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
               </div-->
             </div>
-    
+
             <div class="widget widget-stats bg-gradient-teal-green-to-right m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
@@ -117,21 +117,21 @@
               </div>
             </div>
 
-          </div>  
+          </div>
         </div>
-  
+
       </panel>
-  
+
     </div>
-  
-    <div class="col-md-4 p-l-5">  
+
+    <div class="col-md-4 p-l-5">
       <panel title="PRESUPUESTO EJECUTADO" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
           <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
             <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
             <div class="stats-content">
               <div class="stats-title text-white-lighter"><b>PRESUPUESTO INSCRITO</b></div>
-              <div class="stats-number m-b-5">{{dpresupuesto | number}} Bs.</div>
+              <div class="stats-number m-b-5">{{presupuestoInsc | number}}</div>
               <div class="stats-progress progress m-b-10">
                 <div class="progress-bar" style="width: 100%;"></div>
               </div>
@@ -156,7 +156,7 @@
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
               </div-->
               </div>
-      
+
               <div class="widget widget-stats bg-gradient-orange-red-to-right m-b-5">
                 <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
                 <div class="stats-content">
@@ -174,17 +174,17 @@
 
             </div>
             <div class="col-md-5 p-l-5">
-  
+
               <div class="bg-gradient-dark" style="border-radius: 4px !important;">
                 <div class="nvd3-inverse-mode">
                   <nvd3 [options]="donutChartOptions" [data]="donutChartDataPresupuesto"></nvd3>
                 </div>
               </div>
-  
-            </div>  
-          </div>              
 
-      </panel>  
+            </div>
+          </div>
+
+      </panel>
     </div>
   </div>
 </panel>
@@ -194,7 +194,7 @@
 <panel title="DETALLE ACTIVACION - PAGOS" panelClass="m-0" bodyClass="p-5 bg-gradient-dark">
   <span header class="label label-success m-r-10 text-left"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h6"> VERIFICADO</strong> </span>
   <div class="row">
-    
+
     <div class="col-md-6 p-r-5">
       <!-- begin nav-tabs -->
       <ngb-tabset type="pills">
@@ -271,7 +271,7 @@
           </ngb-tab>
         </ngb-tabset>
         <!-- end nav-tabs -->
-      </div>  
+      </div>
 
 
   </div>
@@ -298,8 +298,8 @@
         </div>
       </div>
     </div>
-  
-    <div class="col-md-4 p-l-5 p-r-5">  
+
+    <div class="col-md-4 p-l-5 p-r-5">
       <div class="widget widget-stats bg-gradient-yellow-orange-to-left m-b-5">
         <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
         <div class="stats-content">
@@ -313,10 +313,10 @@
         <div class="stats-link" style="position: relative !important;">
           <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle</b> <i class="fa fa-arrow-alt-circle-right"></i></a>
         </div>
-      </div>  
+      </div>
     </div>
-  
-    <div class="col-md-4 p-l-5">  
+
+    <div class="col-md-4 p-l-5">
       <div class="widget widget-stats bg-gradient-yellow-orange-diagonal-down m-b-5">
         <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
         <div class="stats-content">
@@ -335,4 +335,4 @@
 
   </div>
 </panel>
-<!-- end panel --> 
+<!-- end panel -->

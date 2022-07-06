@@ -51,6 +51,7 @@ export class HomeComponent implements OnInit {
 
   fechaInicio = dfechainicio; 
   fechaFin = dfechafin; 
+  presupuestoInsc = 187398327;
 
   //chars
 

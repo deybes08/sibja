@@ -28,8 +28,8 @@ public class Embarazo extends Inscripcion{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idpersona")
-    private Gestante gestante;
+    @JoinColumn(name = "id_beneficiario_condicion")
+    private BeneficiarioCondicion beneficiarioCondicion;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

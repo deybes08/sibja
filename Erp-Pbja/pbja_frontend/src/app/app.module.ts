@@ -9,6 +9,9 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatSortModule, MatTableModule, MatNativeDateModule, MatInputModule, MAT_DATE_LOCALE } from '@angular/material';
 import * as global from './config/globals';
 
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatMomentDateModule } from '@angular/material-moment-adapter';
+
 // Main Component
 import { AppComponent } from './app.component';
 import { HeaderComponent } from './components/header/header.component';
@@ -29,9 +32,6 @@ import { HashLocationStrategy, LocationStrategy } from '@angular/common';
 const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
   suppressScrollX: true
 };
-
-import { MatDatepickerModule } from '@angular/material/datepicker';
-import { MatMomentDateModule } from '@angular/material-moment-adapter';
 
 // http
 import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
@@ -62,6 +62,8 @@ import { TipoPuntoDistribucionComponent } from './pages/views/tipo-punto-distrib
 import { ParentescoComponent } from './pages/views/parentesco/parentesco.component';
 import { PuntoDistribucionComponent } from './pages/views/punto-distribucion/punto-distribucion.component';
 import { TitularComponent } from './pages/views/titular/titular.component';
+import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.component';
+import { TipoBeneficiarioComponent } from './pages/views/tipo-beneficiario/tipo-beneficiario.component';
 
 
 @NgModule({
@@ -88,7 +90,9 @@ import { TitularComponent } from './pages/views/titular/titular.component';
     TipoPuntoDistribucionComponent,
     ParentescoComponent,
     PuntoDistribucionComponent,
-    TitularComponent
+    TitularComponent,
+    BeneficiarioComponent,
+    TipoBeneficiarioComponent
 
   ],
   imports: [
@@ -111,7 +115,7 @@ import { TitularComponent } from './pages/views/titular/titular.component';
     NvD3Module,
     //material componentes
     MatDatepickerModule,
-    MatNativeDateModule, 
+    MatNativeDateModule,
     MatMomentDateModule,
     MatInputModule,
   ],
@@ -121,7 +125,6 @@ import { TitularComponent } from './pages/views/titular/titular.component';
     {provide: PERFECT_SCROLLBAR_CONFIG,
     useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG},
     {provide: LocationStrategy, useClass: HashLocationStrategy},
-
     {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
     {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true},
     MatDatepickerModule,

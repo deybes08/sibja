@@ -15,8 +15,10 @@ import { PaqueteComponent } from './pages/views/paquete/paquete.component';
 import { PaqueteDepartamentoComponent } from './pages/views/paquete-departamento/paquete-departamento.component';
 import { TipoPuntoDistribucionComponent } from './pages/views/tipo-punto-distribucion/tipo-punto-distribucion.component';
 import { ParentescoComponent } from './pages/views/parentesco/parentesco.component';
-import { PuntoDistribucionComponent } from './pages/views/punto-distribucion/punto-distribucion.component';
 import { TitularComponent } from './pages/views/titular/titular.component';
+import { PuntoDistribucionComponent } from './pages/views/punto-distribucion/punto-distribucion.component';
+import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.component';
+import { TipoBeneficiarioComponent } from './pages/views/tipo-beneficiario/tipo-beneficiario.component';
 
 
 const routes: Routes = [
@@ -33,9 +35,12 @@ const routes: Routes = [
   { path: 'paqueteDepartamento', component: PaqueteDepartamentoComponent, canActivate: [AuthGuard], data: { title: 'Paquete Departamento' } },
   { path: 'tipoPuntoDistribucion', component: TipoPuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Tipo Punto Distribucion' } },
   { path: 'parentesco', component: ParentescoComponent, canActivate: [AuthGuard], data: { title: 'Parentesco' } },
+  { path: 'titular', component: TitularComponent, canActivate: [AuthGuard], data: { title: 'titular' } },
   { path: 'tipoPuntoDistribucion', component: TipoPuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Tipo Punto Distribucion' } },
   { path: 'puntoDistribucion', component: PuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Punto Distribucion' } },
-  { path: 'titular', component: TitularComponent, canActivate: [AuthGuard], data: { title: 'titular' } }
+  { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
+  { path: 'tipoBeneficiario', component: TipoBeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Tipo Beneficiario' } }
+
 ];
 
 @NgModule({

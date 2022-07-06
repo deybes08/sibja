@@ -1,22 +1,44 @@
 <panel title="{{tituloPanel}}" >
   <div class="panel-body">
-      <div class="row p-b-5">
-          <div class="col-md-4 text-left">Total {{total}}</div>
-          <div class="col-md-4">
+      <div class="row">
+          <div class="col-md-3 text-left">Total encontrados {{total}}</div>
+          <div class="col-md-6">
             <div class="input-group">
-              <input type="text" class="form-control" name="buscar"
-              (keyup.enter)="getAllTitular()" [(ngModel)]="buscar"
-              (ngModelChange)="buscar = $event.toUpperCase()">
+              <input
+                type="text" [(ngModel)]="personaBusqueda.nroDocumento"
+                name="documentoB" class="form-control"
+                placeholder="Documento Identidad" #documentoB="ngModel"
+                [ngClass]="{'is-invalid': documentoB?.errors && (documentoB?.touched || documentoB?.dirty),
+                'is-valid':documentoB?.valid}" 
+                (ngModelChange)="personaBusqueda.nroDocumento = $event.toUpperCase()">
+              <input
+                type="text" [(ngModel)]="personaBusqueda.complemento"
+                name="complemento" class="form-control"
+                placeholder="Complemento" #complemento="ngModel"
+                [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
+                'is-valid':complemento?.valid}"
+                (ngModelChange)="personaBusqueda.complemento = $event.toUpperCase()">
+              <input
+                type="text" [(ngModel)]="personaBusqueda.fechaNacimiento"
+                name="fechaNacimientoB" class="form-control"                
+                placeholder="Fecha Nacimiento" #fechaNacimientoB="ngModel" readonly >
               <span class="input-group-append">
-                  <button class="btn btn-info" type="button" title="BUSCAR"
-                  (click)="getAllTitular()"><i class="fa fa-search"></i></button>
+                  <button class="btn btn-warning" type="button" title="Calendario"
+                  (click)="calendarioModal(calendario)"><i class="fa fa-edit"></i></button>
+              </span>
+
+              <span class="input-group-append">
+                <button class="btn btn-info" type="button" title="BUSCAR"
+                (click)="buscaPersona()"><i class="fa fa-search"></i></button>
               </span>
             </div>
           </div>
-          <div class="col-md-4 text-right">
+          <!-- [disabled]="estadoBoton == false" -->
+          
+          <div class="col-md-3 text-right">
             <button
-            [disabled]="estadoBoton == false"
-            href="javascript:void(0)"
+            [hidden]="estadoBoton==false"
+            href="javascript:void(0)" title="Nuevo Registro"
             class="btn btn-md btn-primary mt-4"
             (click)="amTitular(undefined,am)">
               <i class="fa fa-plus"></i>
@@ -33,10 +55,11 @@
                 <thead>
                     <tr>
                         <th>Nro.</th>
-                        <th>nroDocumento</th>
-                        <th>primerApellido</th>
-                        <th>segundoApellido</th>
-                        <th>nombres</th>
+                        <th>Número Documento</th>
+                        <th>Primer Apellido</th>
+                        <th>Segundo Apellido</th>
+                        <th>Nombres</th>
+                        <th>Género</th>
                         <th>Opciones</th>
                     </tr>
                 </thead>
@@ -47,6 +70,7 @@
                         <td>{{titular.persona.primerApellido}}</td>
                         <td>{{titular.persona.segundoApellido}}</td>
                         <td>{{titular.persona.nombres}}</td>
+                        <td>{{titular.persona.genero.descripcion}}</td>
                         <td>
                             <a
                             href="javascript:void(0)" class="btn btn-sm btn-warning mr-1"
@@ -78,95 +102,360 @@
 
 </panel>
 
+<!-- begin modal CALENDARIO -->
+<ng-template #calendario let-c="close" let-d="dismiss" >
+  <div class="modal-header">
+      <div class="col-md-10 text-left"><h4 class="modal-title">Fecha Nacimiento</h4></div>
+      <div class="col-md-2 text-right">
+        <button type="button" class="btn btn-danger" title="Cerrar y Limpiar" 
+        (click)="closeCalendario()"><i class="fa fa-times"></i></button>
+      </div>
+  </div>
+  <div class="modal-body">
+    <form #myForm="ngForm">
+      <mat-calendar (selectedChange)="cambioFecha($event)">
+      </mat-calendar>
+    </form>
+  </div>
+  <!-- <div class="modal-footer">
+    <button class="btn btn-danger" (click)="closeCalendario()"> <i class="fas fa-times"></i> Cerrar y limpiar</button>
+  </div> -->
+</ng-template>
+<!-- end modal -->
 
+
+<!-- begin modal cantidadMod -->
+<!-- <ng-template #busquedaVentana let-c="close" let-d="dismiss" >
+  <div class="modal-header">
+    <h4 class="modal-title">Búsqueda de Persona</h4>
+  </div>
+  <div class="modal-body">
+    <form #myForm="ngForm">
+      <div class="form-row">
+        <div class="form-group col-md-8">
+          <label for="nombre">Número Documento</label>
+          <input
+            type="text" [(ngModel)]="personaBusqueda.nroDocumento"
+            name="documento" class="form-control"
+            placeholder="Documento" #documento="ngModel"
+            [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
+            'is-valid':documento?.valid}"
+            (ngModelChange)="personaBusqueda.nroDocumento = $event.toUpperCase()"  required>
+            <div class="invalid-feedback">
+              <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
+            </div>
+        </div>
+        <div class="form-group col-md-4">
+          <label for="unidad">Complemento</label>
+          <input
+            type="text" [(ngModel)]="personaBusqueda.complemento"
+            name="complemento" class="form-control"
+            placeholder="Complemento" #complemento="ngModel"
+            [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
+            'is-valid':complemento?.valid}"
+            (ngModelChange)="personaBusqueda.complemento = $event.toUpperCase()">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-6">
+          <mat-form-field appearance="standard">
+            <mat-label><b>Fecha Nacimiento</b></mat-label>
+            <input
+            matInput [matDatepicker]="picker1"
+            [(ngModel)]="personaBusqueda.fechaNacimiento"
+            name="fechaNacimiento" [max]="maxDate" readonly required
+            class="form-control">
+            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+            <mat-datepicker #picker1></mat-datepicker>
+          </mat-form-field>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button
+    class="btn btn-success"
+    (click)="buscaPersona()"
+    [hidden]="Buscar"
+    [disabled]="myForm.invalid">
+      <i class="fas fa-save"></i>
+      Buscar
+    </button>
+
+    <button
+    class="btn btn-danger"
+    (click)="closeBusqueda()">
+      <i class="fas fa-times"></i>
+      Cerrar
+    </button>
+  </div>
+</ng-template> -->
+<!-- end modal -->
+
+<!-- NUEVO - EDICIÓN -->
 <ng-template #am let-c="close" let-d="dismiss" >
   <div class="modal-header">
     <h4 class="modal-title">{{ titulomodal }}</h4>
+    <p class="text text-danger">(*) Campos Obligatorios</p>
   </div>
   <div class="modal-body">
-    <div class="row">
+    <!-- <div class="row">
       <p class="text text-danger">(*) Campos Obligatorios</p>
-    </div>
+    </div> -->
     <form #myForm="ngForm">
-      <div class="form-row">
-        <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label for="documento">Documento Identidad</label>
-          <input
-          type="text" [(ngModel)]="titular.persona.nroDocumento"
-          name="documento" class="form-control"
-          placeholder="Documento" #documento="ngModel"
-          [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
-          'is-valid':documento?.valid}"
-          (ngModelChange)="titular.persona.nroDocumento = $event.toUpperCase()"  required>
-          <div class="invalid-feedback">
-            <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
+      <div class="row">
+
+        <div class="col-md-5">
+          <div class="panel panel-primary">
+            <div class="panel-heading">Documento de Identidad</div>
+            <div class="panel-body">
+              <div class="row">
+
+                <div class="col-md-6">
+                  <b class="text-danger">*</b><label for="tipoDocumento">Tipo Documento</label>
+                  <select
+                  [compareWith]="compararTipoDocumento" class="form-control small p-l-5 p-r-5"
+                  name="tipoDocumento" [(ngModel)]="titular.persona.tipoDocumento"
+                  (ngModelChange)="(validarCampos(titular.persona.tipoDocumento))"
+                  #tipoDocumento="ngModel"
+                  [ngClass]="{'is-invalid animated shake': tipoDocumento?.errors && (tipoDocumento?.touched || tipoDocumento?.dirty), 'is-valid':tipoDocumento?.valid}"
+                  required>
+                    <option *ngFor="let tipoDocumento of tipoDocumentos" [ngValue]="tipoDocumento">
+                      {{tipoDocumento.tipoDocumento}}
+                    </option>
+                  </select>
+                  <div class="invalid-feedback">
+                    <strong *ngIf="tipoDocumento?.errors?.required">Campo requerido</strong>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <b class="text-danger">*</b><label for="documento">Documento</label>
+                  <input
+                  type="text" [(ngModel)]="titular.persona.nroDocumento"
+                  name="documento" class="form-control"
+                  placeholder="Documento" #documento="ngModel"
+                  [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
+                  'is-valid':documento?.valid}"
+                  (ngModelChange)="titular.persona.nroDocumento = $event.toUpperCase()"  required>
+                  <div class="invalid-feedback">
+                    <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
+                  </div>
+                </div>
+                <div class="col-md-12">
+                  <div class="row">
+                    <div class="col-md-6" *ngIf="mostrarCampos == true">
+                      <label for="complemento">Complemento</label>
+                      <input
+                      type="text" [(ngModel)]="titular.persona.complemento"
+                      name="complemento" class="form-control"
+                      placeholder="Complemento" #complemento="ngModel"
+                      [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
+                      'is-valid':complemento?.valid}"
+                      (ngModelChange)="titular.persona.complemento = $event.toUpperCase()">
+                    </div>
+                    <div class="col-md-6" *ngIf="mostrarCampos == true">
+                      <b class="text-danger">*</b><label for="extension">Extensión</label>
+                      <select
+                      name="extension" class="form-control"
+                      [(ngModel)]="titular.persona.extension" #extension="ngModel"
+                      [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
+                      required>
+                        <option value="CH">CH</option>
+                        <option value="LP">LP</option>
+                        <option value="CB">CB</option>
+                        <option value="PT">PT</option>
+                        <option value="TJ">TJ</option>
+                        <option value="SC">SC</option>
+                        <option value="BE">BE</option>
+                        <option value="PD">PD</option>
+                        <option value="OR">OR</option>
+                      </select>
+                      <div class="invalid-feedback">
+                        <strong *ngIf="extension?.errors?.required">Campo requerido</strong>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
           </div>
         </div>
-        <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label for="complemento">Complemento</label>
-          <input
-          type="text" [(ngModel)]="titular.persona.complemento"
-          name="complemento" class="form-control"
-          placeholder="Complemento" #complemento="ngModel"
-          [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
-          'is-valid':complemento?.valid}"
-          (ngModelChange)="titular.persona.complemento = $event.toUpperCase()"  required>
-          <div class="invalid-feedback">
-            <strong *ngIf="complemento?.errors?.required">Campo requerido</strong>
+
+        <div class="col-md-7">
+          <div class="panel panel-success">
+            <div class="panel-heading">Datos Personales</div>
+            <div class="panel-body">
+              <div class="row">
+
+                <div class="col-md-6">
+                  <b class="text-danger">*</b><label for="primerApellido">Primer Apellido</label>
+                  <input
+                  type="text" [(ngModel)]="titular.persona.primerApellido"
+                  name="primerApellido" class="form-control"
+                  placeholder="PrimerApellido" #primerApellido="ngModel"
+                  [ngClass]="{'is-invalid': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty),
+                  'is-valid':primerApellido?.valid}"
+                  (ngModelChange)="titular.persona.primerApellido = $event.toUpperCase()"  required>
+                  <div class="invalid-feedback">
+                    <strong *ngIf="primerApellido?.errors?.required">Campo requerido</strong>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <b class="text-danger">*</b><label for="segundoApellido">Segundo Apellido</label>
+                  <input
+                  type="text" [(ngModel)]="titular.persona.segundoApellido"
+                  name="segundoApellido" class="form-control"
+                  placeholder="SegundoApellido" #segundoApellido="ngModel"
+                  [ngClass]="{'is-invalid': segundoApellido?.errors && (segundoApellido?.touched || segundoApellido?.dirty),
+                  'is-valid':segundoApellido?.valid}"
+                  (ngModelChange)="titular.persona.segundoApellido = $event.toUpperCase()"  required>
+                  <div class="invalid-feedback">
+                    <strong *ngIf="segundoApellido?.errors?.required">Campo requerido</strong>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <b class="text-danger">*</b><label for="nombres">Nombres</label>
+                  <input
+                  type="text" [(ngModel)]="titular.persona.nombres"
+                  name="nombres" class="form-control"
+                  placeholder="Nombres" #nombres="ngModel"
+                  [ngClass]="{'is-invalid': nombres?.errors && (nombres?.touched || nombres?.dirty),
+                  'is-valid':nombres?.valid}"
+                  (ngModelChange)="titular.persona.nombres = $event.toUpperCase()"  required>
+                  <div class="invalid-feedback">
+                    <strong *ngIf="nombres?.errors?.required">Campo requerido</strong>
+                  </div>
+                </div>
+                <div class="col-md-6">
+                  <b class="text-danger">*</b><label for="genero">Genero</label>
+                  <select
+                  [compareWith]="compararGenero" class="form-control small p-l-5 p-r-5"
+                  name="genero" [(ngModel)]="titular.persona.genero"
+                  #sexo="ngModel"
+                  [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
+                  required>
+                    <option *ngFor="let genero of generos" [ngValue]="genero">
+                      {{genero.descripcion}}
+                    </option>
+                  </select>
+                  <div class="invalid-feedback">
+                    <strong *ngIf="genero?.errors?.required">Campo requerido</strong>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <!-- <b class="text-danger">*</b><label for="nombres">Fecha Nacimiento</label> -->
+                    <mat-form-field appearance="standard">
+                      <mat-label><b>Fecha Nacimiento</b></mat-label>
+                      <input
+                      matInput [matDatepicker]="picker1"
+                      [(ngModel)]="titular.persona.fechaNacimiento"
+                      name="fechaNacimiento" [max]="maxDate" readonly required
+                      class="form-control">
+                      <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                      <mat-datepicker #picker1></mat-datepicker>
+                    </mat-form-field>
+                </div>
+                <div class="col-md-6">
+                  <label for="edad">Edad</label>
+                  <input
+                  type="text" name="edad" class="form-control"
+                  placeholder="Edad" readonly>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label for="primerApellido">Primer Apellido</label>
-          <input
-          type="text" [(ngModel)]="titular.persona.primerApellido"
-          name="primerApellido" class="form-control"
-          placeholder="PrimerApellido" #primerApellido="ngModel"
-          [ngClass]="{'is-invalid': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty),
-          'is-valid':primerApellido?.valid}"
-          (ngModelChange)="titular.persona.primerApellido = $event.toUpperCase()"  required>
-          <div class="invalid-feedback">
-            <strong *ngIf="primerApellido?.errors?.required">Campo requerido</strong>
+
+      </div>
+
+      <div class="row">
+        <div class="col-md-12">
+          <div class="panel panel-default">
+            <div class="panel-heading">Datos Complementários</div>
+            <div class="panel-body">
+              <div class="row">
+
+                <div class="col-md-3">
+                  <label for="tipoSangre">Tipo de Sangre</label>
+                  <select
+                  class="form-control small p-l-5 p-r-5" name="tipoSangre"
+                  [(ngModel)]="titular.persona.tipoSangre"
+                  #tipoSangre="ngModel"
+                  [ngClass]="{'is-invalid animated shake': tipoSangre?.errors && (tipoSangre?.touched || tipoSangre?.dirty), 'is-valid':tipoSangre?.valid}"
+                  >
+                    <option [ngValue]="'ORH(+)'">ORH(+)</option>
+                    <option [ngValue]="'O(-)'">O(-)</option>
+                    <option [ngValue]="'A(+)'">A(+)</option>
+                    <option [ngValue]="'A(-)'">A(-)</option>
+                    <option [ngValue]="'ARH(+)'">ARH(+)</option>
+                    <option [ngValue]="'B(+)'">B(+)</option>
+                    <option [ngValue]="'B(-)'">B(-)</option>
+                    <option [ngValue]="'BRH(+)'">BRH(+)</option>
+                    <option [ngValue]="'AB(+)'">AB(+)</option>
+                    <option [ngValue]="'AB(-)'">AB(-)</option>
+                  </select>
+                </div>
+                <div class="col-md-3">
+                  <label for="correoElectronico">Correo Electronico</label>
+                  <input
+                  type="email" [(ngModel)]="titular.persona.correoElectronico"
+                  name="correoElectronico" class="form-control"
+                  placeholder="Ej. xx@presidencia.gob.bo" #correoElectronico="ngModel"
+                  minlength="9"
+                  pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$"
+                  [ngClass]="{'is-invalid': correoElectronico?.errors && (correoElectronico?.touched || correoElectronico?.dirty),
+                  'is-valid':correoElectronico?.valid}">
+                  <div class="invalid-feedback">
+                    <strong *ngIf="correoElectronico?.errors?.minlength">
+                      Se requiere {{correoElectronico?.errors?.minlength.requiredLength}} caracteres.
+                    </strong>
+                    <strong *ngIf="correoElectronico?.errors?.pattern">
+                      Ingrese un correo valido.
+                    </strong>
+                  </div>
+                </div>
+                <div class="col-md-3">
+                  <label for="telefono">Teléfono</label>
+                  <input
+                  type="text" [(ngModel)]="titular.persona.telefono"
+                  name="telefono" class="form-control"
+                  placeholder="Teléfono" #telefono="ngModel"
+                  [ngClass]="{'is-invalid': telefono?.errors && (telefono?.touched || telefono?.dirty),
+                  'is-valid':telefono?.valid}"
+                  (ngModelChange)="titular.persona.telefono = $event.toUpperCase()">
+                </div>
+                <div class="col-md-3">
+                  <label for="celular">Celular</label>
+                  <input
+                  type="text" [(ngModel)]="titular.persona.celular"
+                  name="celular" class="form-control"
+                  placeholder="Celular" #celular="ngModel"
+                  [ngClass]="{'is-invalid': celular?.errors && (celular?.touched || celular?.dirty),
+                  'is-valid':celular?.valid}"
+                  (ngModelChange)="titular.persona.celular = $event.toUpperCase()">
+                </div>
+
+                <div class="col-md-12">
+                  <label for="direccion">Dirección</label>
+                  <input
+                  type="text" [(ngModel)]="titular.persona.direccion"
+                  name="direccion" class="form-control"
+                  placeholder="Dirección" #direccion="ngModel"
+                  [ngClass]="{'is-invalid': direccion?.errors && (direccion?.touched || direccion?.dirty),
+                  'is-valid':direccion?.valid}"
+                  (ngModelChange)="titular.persona.direccion = $event.toUpperCase()">
+                </div>
+
+              </div>
+            </div>
           </div>
         </div>
-        <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label for="segundoApellido">Segundo Apellido</label>
-          <input
-          type="text" [(ngModel)]="titular.persona.segundoApellido"
-          name="segundoApellido" class="form-control"
-          placeholder="SegundoApellido" #segundoApellido="ngModel"
-          [ngClass]="{'is-invalid': segundoApellido?.errors && (segundoApellido?.touched || segundoApellido?.dirty),
-          'is-valid':segundoApellido?.valid}"
-          (ngModelChange)="titular.persona.segundoApellido = $event.toUpperCase()"  required>
-          <div class="invalid-feedback">
-            <strong *ngIf="segundoApellido?.errors?.required">Campo requerido</strong>
-          </div>
-        </div>
-        <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label for="nombres">Nombres</label>
-          <input
-          type="text" [(ngModel)]="titular.persona.nombres"
-          name="nombres" class="form-control"
-          placeholder="Nombres" #nombres="ngModel"
-          [ngClass]="{'is-invalid': nombres?.errors && (nombres?.touched || nombres?.dirty),
-          'is-valid':nombres?.valid}"
-          (ngModelChange)="titular.persona.nombres = $event.toUpperCase()"  required>
-          <div class="invalid-feedback">
-            <strong *ngIf="nombres?.errors?.required">Campo requerido</strong>
-          </div>
-        </div>
-        <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label for="correoElectronico">Correo Electronico</label>
-          <input
-          type="text" [(ngModel)]="titular.persona.correoElectronico"
-          name="correoElectronico" class="form-control"
-          placeholder="CorreoElectronico" #correoElectronico="ngModel"
-          [ngClass]="{'is-invalid': correoElectronico?.errors && (correoElectronico?.touched || correoElectronico?.dirty),
-          'is-valid':correoElectronico?.valid}"
-          (ngModelChange)="titular.persona.correoElectronico = $event.toUpperCase()"  required>
-          <div class="invalid-feedback">
-            <strong *ngIf="correoElectronico?.errors?.required">Campo requerido</strong>
-          </div>
-        </div>
+
+      </div>
+      <div class="row">
+
       </div>
     </form>
   </div>
@@ -197,3 +486,4 @@
     </button>
   </div>
 </ng-template>
+<!-- end modal -->

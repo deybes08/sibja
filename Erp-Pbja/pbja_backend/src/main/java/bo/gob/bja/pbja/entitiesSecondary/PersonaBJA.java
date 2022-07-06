@@ -2,6 +2,7 @@ package bo.gob.bja.pbja.entitiesSecondary;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -12,20 +13,16 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name ="Madres", schema = "dbo")
-public class Persona implements Serializable{
+@Table(name ="Tutores", schema = "dbo")
+public class PersonaBJA implements Serializable{
+    
+    private static final long serialVersionUID = 1L;
 
-	private static final long serialVersionUID = 1L;
-	
-	@Id
+    @Id
     @Column(name = "Id")
     private Long id;
-    @Column(name = "NombreCompleto")
-    private String nombreCompleto; 
     @Column(name = "DocumentoIdentidad")
     private String documentoIdentidad;
-    @Column(name = "CuentaBancaria")
-    private Long cuentaBancaria;
     @Column(name = "CodigoUnico")
     private Long codigoUnico;    
     @Column(name = "PrimerNombre")
@@ -37,17 +34,24 @@ public class Persona implements Serializable{
     @Column(name = "PrimerApellido")
     private String primerApellido;    
     @Column(name = "SegundoApellido")
-    private String segundoApellido;    
+    private String segundoApellido;   
     @Column(name = "TercerApellido")
-    private String tercerApellido;    
+    private String tercerApellido;
     @Column(name = "FechaNacimiento")
-    private LocalDate fechaNacimiento;    
+    private LocalDateTime fechaNacimiento;
+
+    @Column(name = "Complemento")
+    private String complemento;
+    @Column(name = "TipoDocumentoIdentidad")
+    private Integer tipoDocumentoIdentidad;
+    @Column(name = "Expedido")
+    private String expedido;
+    @Column(name = "Defuncion")
+    private boolean defuncion;
+    @Column(name = "Email")
+    private String email;
     @Column(name = "Celular")
-    private Integer celular;
-    @Column(name = "AbonoCuenta")
-    private String abonoCuenta;
-    @Column(name = "FechaBancarizacion")
-    private LocalDate fechaBancarizacion;
-    @Column(name = "DepartamentoBancarizacion")
-    private String departamentoBancarizacion;
+    private String celular;
+    @Column(name = "Sexo")
+    private String sexo;
 }
