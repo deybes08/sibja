@@ -47,6 +47,7 @@ export class CausaComponent implements OnInit {
     this.buscar = '';
     this.getAllCausa();
   }
+  
   getAllCausa() {
       this.causaService.getAllCausas(this.pagina,this.buscar == '' ? '*' : this.buscar)
       .pipe(
@@ -63,6 +64,7 @@ export class CausaComponent implements OnInit {
         this.totalPages = response.totalPages;
       });
   }
+
   amCausa (causa, am) {
     this.ngModal.open(am, this.modalOptions);
     if (causa !== undefined) {
@@ -75,7 +77,6 @@ export class CausaComponent implements OnInit {
       this.nuevo = true;
     }
   }
-
 
   create(): void {
     if ( this.estadoBoton ) {
@@ -103,6 +104,7 @@ export class CausaComponent implements OnInit {
       });
     }
   }
+
   update(): void {
     this.causaService.updateCausa(this.causa)
     .subscribe((response) => {
@@ -111,6 +113,7 @@ export class CausaComponent implements OnInit {
       swal.fire('Actualizacion', `<b>Causa</b> : ${response.mensaje}`, 'success');
     });
   }
+
   deshabilitar(causa) {
     swal.fire({
       title: 'Estás seguro?',
@@ -132,6 +135,7 @@ export class CausaComponent implements OnInit {
       }
     });
   }
+
   habilitar(causa) {
     swal.fire({
       title: 'Estás seguro?',
@@ -154,11 +158,11 @@ export class CausaComponent implements OnInit {
     });
   }
 
-
   cambioPagina(event) {
     this.pagina = event-1;
     this.getAllCausa();
   }
+
   close() {
     this.getAllCausa();
     this.ngModal.dismissAll();

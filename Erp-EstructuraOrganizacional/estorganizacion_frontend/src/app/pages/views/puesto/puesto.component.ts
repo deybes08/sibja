@@ -1,10 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
 import Swal from 'sweetalert2';
-import { PaginadorService } from '../../../components/paginador/paginador.service';
 import { Puesto } from '../../../entities/puesto';
 import { PuestoService } from './puesto.service';
 
