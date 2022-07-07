@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { TipoBeneficiario } from '../../../entities/TipoBeneficiario';
 import { TipoBeneficiarioService } from './tipo-beneficiario.service';
+import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 
 @Component({
@@ -21,6 +22,18 @@ export class TipoBeneficiarioComponent implements OnInit {
 
   modalOptions: NgbModalOptions;
 
+  /*******Para paginador*******/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
+
   constructor(
     private tipoBeneficiarioService: TipoBeneficiarioService, 
     private ngModal:NgbModal
@@ -33,14 +46,29 @@ export class TipoBeneficiarioComponent implements OnInit {
       keyboard: false
     };
 
+    this.buscar = '';
+    this.estadoBoton = true;
+    this.getBuscarTipoBeneficiario();
   }
 
-  getAllTipoBeneficiarios() {
-    this.tipoBeneficiarioService.getAllTipoBeneficiario()
-    .subscribe((response) => {
-      this.tiposBeneficiario = response;
-      this.total = this.tiposBeneficiario.length;
-    });
+  getBuscarTipoBeneficiario() {
+
+    this.tipoBeneficiarioService.getTipoBeneficiario(
+    this.buscar == '' ? '*' : this.buscar, 
+    this.pagina)
+    .pipe(
+      tap(response => {
+        (response.content as TipoBeneficiario[]).forEach(tipoBeneficiario => {});
+      })
+    ).subscribe(response => {
+      this.tiposBeneficiario = response.content as TipoBeneficiario[];
+      this.total = response.totalElements;
+
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    }); 
   }
 
   amTipoBeneficiario(tipoBeneficiario, am){
@@ -57,12 +85,13 @@ export class TipoBeneficiarioComponent implements OnInit {
   }
 
   create(): void {
-    if ( this.estadoBoton == true){
+    if ( this.estadoBoton == true ){
       this.estadoBoton = false;
+      this.tipoBeneficiario.estado = true;
       this.tipoBeneficiarioService.createTipoBeneficiario(this.tipoBeneficiario)
       .subscribe((response) => {
         this.close();
-        this.getAllTipoBeneficiarios();
+        this.getBuscarTipoBeneficiario();
         
         swal.fire({
           title: 'Nuevo Registro',
@@ -86,10 +115,59 @@ export class TipoBeneficiarioComponent implements OnInit {
     this.tipoBeneficiarioService.updateTipoBeneficiario(this.tipoBeneficiario)
     .subscribe((response) => {
       this.close();
-      this.getAllTipoBeneficiarios();
-      swal.fire('Actualizacion', `<b>${response.gestion.gestion}</b> : ${response.mensaje}`, 'success');
+      this.getBuscarTipoBeneficiario();
+      swal.fire('Actualizacion', `<b>${response.tipoBeneficiario.descripcion}</b> : ${response.mensaje}`, 'success');
     });
   }
+
+  deshabilitar(tipoBeneficiario) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: '¡De dar de Baja!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, dar de baja!'
+    })
+    .then((result) => {
+      if (result.value) {
+        tipoBeneficiario.estado = false;
+        this.tipoBeneficiarioService.updateTipoBeneficiario(tipoBeneficiario)
+        .subscribe((response) => {
+          this.getBuscarTipoBeneficiario();
+          swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');
+        });
+      }
+    });
+  }
+
+  habilitar(tipoBeneficiario) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: '¡Dar de alta!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, dar de Alta!'
+    })
+    .then((result) => {
+      if (result.value) {
+        tipoBeneficiario.estado = true;
+        this.tipoBeneficiarioService.updateTipoBeneficiario(tipoBeneficiario)
+        .subscribe((response) => {
+          swal.fire('Habilitado!', `${response.mensaje}`, 'success')
+          this.getBuscarTipoBeneficiario();
+        })
+      }
+    });
+  }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarTipoBeneficiario();
+  };
 
   close(): void {
     this.ngModal.dismissAll();

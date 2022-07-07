@@ -1,10 +1,11 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import { catchError, map, tap } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 import { TipoBeneficiario } from '../../../entities/TipoBeneficiario';
 import swal from 'sweetalert2';
+import { PersonaBJA } from '../../../entitiesSecondary/personaBJA';
 
 @Injectable({
   providedIn: 'root'
@@ -17,6 +18,24 @@ export class TipoBeneficiarioService {
 
   getAllTipoBeneficiario(): Observable<TipoBeneficiario[]> {
     return this.http.get<TipoBeneficiario[]>(this.host);
+  }
+
+  getTipoBeneficiario(buscar: string, page: number): Observable<any> {
+
+    return this.http.get<any>(`${this.host}/page/${page}/${buscar}`).pipe(
+      tap((response: any) => {
+        (response.content as PersonaBJA[]).forEach(personaBja => {});
+      }),
+      map((response: any) => {
+        (response.content as PersonaBJA[]).map(personaBja => {
+          return personaBja;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as PersonaBJA[]).forEach(personaBja => {});
+      })
+    );
   }
 
   createTipoBeneficiario(TipoBeneficiario: TipoBeneficiario): Observable<any> {
