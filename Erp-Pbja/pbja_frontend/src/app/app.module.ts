@@ -90,7 +90,7 @@ import { TipoBeneficiarioComponent } from './pages/views/tipo-beneficiario/tipo-
     TipoPuntoDistribucionComponent,
     ParentescoComponent,
     PuntoDistribucionComponent,
-    TitularComponent,
+    TitularSuppvComponent,
     BeneficiarioComponent,
     TipoBeneficiarioComponent
 

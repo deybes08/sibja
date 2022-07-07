@@ -17,4 +17,6 @@ export class PersonaBJA {
     email: string;
     celular: string;
     sexo: string;
+
+    tipo: string;
 }

@@ -35,15 +35,6 @@ public class PersonaBJARestCtrl {
     @Autowired
     private IPersonaBJAService personaBJAService;
 
-<<<<<<< HEAD
-    @PostMapping("/personaBja/buscar")
-    public List<PersonaBJA> buscaPersonaBja(@RequestBody BuscarBeneficiario parametro){
-
-        if( parametro.getComplemento() != null) {
-            parametro.setNroDocumento((parametro.getNroDocumento() + "-" + parametro.getComplemento())); 
-        }
-        return personaBJAService.buscaPersonaBja(parametro.getNroDocumento(), Date.valueOf(parametro.getFechaNacimiento()));
-=======
     @GetMapping("/personaBja/buscar/{documento}/{nacimiento}")
     public ResponseEntity<?> buscaPersonaBja(@PathVariable String documento, @PathVariable String nacimiento){
 
@@ -89,7 +80,6 @@ public class PersonaBJARestCtrl {
         }
         
         return new ResponseEntity<List<PersonaBJA>>(ltPersona, HttpStatus.OK);
->>>>>>> richard.mayta
     }
 
     @GetMapping("/personaBja/consultar/{documento}/{nacimiento}")
