@@ -35,17 +35,17 @@ export class HomeComponent implements OnInit {
   dpresupuesto : number = 187398327;
   dmontoActivado : number;
   dmontoPagado : number;
-  dporcentajeActivadoPresupuesto : number;  
-  dporcentajePagadoPresupuesto : number;  
+  dporcentajeActivadoPresupuesto;  
+  dporcentajePagadoPresupuesto;  
   dmontoPorCobrar : number;
-  dporcentajemontoPorCobrar : number;
-  dporcentajeAvance : number;
+  dporcentajemontoPorCobrar;
+  dporcentajeAvance;
 
   dtotalinscritos : number;
   dmadresInscritas : number;
-  dporcentajeMadresInscritas: number;
+  dporcentajeMadresInscritas;
   dmenoresInscritos : number;
-  dporcentajemenoresInscritos : number;
+  dporcentajemenoresInscritos;
 
   url: String = "localhost:4400";
 
@@ -110,8 +110,12 @@ export class HomeComponent implements OnInit {
         donut: true,
         growOnHover: true,
         duration: 3000,
-        donutRatio: 0.3
-      }
+        donutRatio: 0.3,
+        valueFormat: function(d) {
+          return d3.format(',.0f')(d);
+        }
+      },
+
     }
 
 
@@ -182,19 +186,19 @@ export class HomeComponent implements OnInit {
 
       this.dmontoActivado = this.dactivacionPagos[0].totalActivado;
       this.dmontoPagado = this.dactivacionPagos[0].totalPagado;
-      this.dporcentajeActivadoPresupuesto = Math.round((this.dmontoActivado / this.dpresupuesto) * 100);  
-      this.dporcentajePagadoPresupuesto = Math.round((this.dmontoPagado / this.dpresupuesto) * 100);  
-      let dporcentajePresuouestoFaltante = 100 - this.dporcentajePagadoPresupuesto; 
+      this.dporcentajeActivadoPresupuesto = ((this.dmontoActivado / this.dpresupuesto) * 100).toFixed(2); 
+      this.dporcentajePagadoPresupuesto = ((this.dmontoPagado / this.dpresupuesto) * 100).toFixed(2);  
+      let dporcentajePresuouestoFaltante = (100 - this.dporcentajePagadoPresupuesto).toFixed(2); 
 
       this.dmontoPorCobrar = (this.dmontoActivado - this.dmontoPagado)-this.dactivacionPagos[0].montoRevertidoAbono;  
-      this.dporcentajemontoPorCobrar = Math.round((this.dmontoPorCobrar / this.dmontoActivado) * 100);  
-      this.dporcentajeAvance = Math.round((this.dmontoPagado / this.dmontoActivado) * 100);  
+      this.dporcentajemontoPorCobrar = ((this.dmontoPorCobrar / this.dmontoActivado) * 100).toFixed(2);  
+      this.dporcentajeAvance = ((this.dmontoPagado / this.dmontoActivado) * 100).toFixed(2);  
 
       this.donutChartDataActivacionPago = [
         { key: 'Total Activado', y : this.dactivacionPagos[0].totalActivado, 'color': '#00acac'},
         { key: 'Total Pagado', y : this.dactivacionPagos[0].totalPagado, 'color': '#32a932'}
       ];
-
+      
       this.donutChartDataPresupuesto = [
         { key: 'Ejecutado ' + this.dporcentajePagadoPresupuesto + ' %', y : this.dactivacionPagos[0].totalPagado, 'color': '#f59c1a'},
         { key: 'Por Ejecutar ' + dporcentajePresuouestoFaltante +  ' %', y : this.dpresupuesto, 'color': '#ff5b57'}
@@ -218,9 +222,9 @@ export class HomeComponent implements OnInit {
 
       this.dtotalinscritos = this.dmadresMenoresInsc[0].madresinscritas + this.dmadresMenoresInsc[0].menoresinscritos;
       this.dmadresInscritas = this.dmadresMenoresInsc[0].madresinscritas;
-      this.dporcentajeMadresInscritas= Math.round((this.dmadresInscritas  / this.dtotalinscritos) * 100);
+      this.dporcentajeMadresInscritas= ((this.dmadresInscritas  / this.dtotalinscritos) * 100).toFixed(2);
       this.dmenoresInscritos = this.dmadresMenoresInsc[0].menoresinscritos;
-      this.dporcentajemenoresInscritos = Math.round((this.dmenoresInscritos  / this.dtotalinscritos) * 100);
+      this.dporcentajemenoresInscritos = ((this.dmenoresInscritos  / this.dtotalinscritos) * 100).toFixed(2);
 
     });
   }
