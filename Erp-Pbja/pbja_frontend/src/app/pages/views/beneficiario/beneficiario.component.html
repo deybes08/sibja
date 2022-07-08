@@ -37,8 +37,13 @@
                     </span>
     
                     <span class="input-group-append">
-                        <button class="btn btn-info" type="button" title="BUSCAR"
-                        (click)="getBuscarBeneficiario()"><i class="fa fa-search"></i></button>
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        title="BUSCAR"
+                        (click)="getBuscarBeneficiario()">
+                            <i class="fa fa-search"></i>
+                        </button>
                     </span>
                 </div>
             </div>
@@ -68,3 +73,47 @@
     </div>
 </ng-template>
 <!-- end modal Calendario-->
+
+<!-- Modal Nuevo Beneficiario -->
+<ng-template #am let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+        <h4 class="modal-title">{{ tituloModal }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+        <form #myForm="ngForm">
+            <div class="form-row">
+                
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button
+        class="btn btn-success"
+        (click)="create()"
+        [hidden]="!nuevo"
+        [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i>
+            Guardar
+        </button>
+    
+        <button
+        class="btn btn-warning"
+        (click)="update()"
+        [hidden]="nuevo"
+        [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i>
+            Guardar Cambios
+        </button>
+    
+        <button
+        class="btn btn-danger"
+        (click)="close()">
+            <i class="fas fa-times"></i>
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Modal Nuevo Beneficiario -->
