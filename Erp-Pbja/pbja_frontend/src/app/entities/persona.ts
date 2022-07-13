@@ -20,6 +20,7 @@ export class Persona {
     fechaNacimiento: Date;
     tipoSangre: string;
     extension: string;
+    tercerApellido: string;
 
     genero: Genero;
     tipoDocumento: TipoDocumento;
