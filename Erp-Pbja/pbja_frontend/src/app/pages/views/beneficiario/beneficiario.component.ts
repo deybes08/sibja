@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { PersonaBJA } from '../../../entitiesSecondary/personaBJA';
+import { GestanteSuppv } from '../../../entitiesSecondary/GestanteSuppv';
 import { PersonaBJAService } from '../personaBJA/personaBJA.service';
 import swal from 'sweetalert2';
 import { BuscarBeneficiario } from '../../../parametros/BuscarBeneficiario';
@@ -12,6 +13,7 @@ import { BuscarBeneficiario } from '../../../parametros/BuscarBeneficiario';
 export class BeneficiarioComponent implements OnInit {
 
   personasBja: PersonaBJA[];
+  gestantesSuppv: GestanteSuppv[];
   buscarBeneficiario: BuscarBeneficiario = new BuscarBeneficiario();
   
   tituloPanel: string = 'BENEFICIARIOS';
@@ -19,6 +21,7 @@ export class BeneficiarioComponent implements OnInit {
   complemento: string = '';
   total: number = 0;
   fechaNacimiento: string = '';
+  tituloModal: string;
 
   modalOptionsCalendario: NgbModalOptions;
   pipe: DatePipe;
@@ -37,6 +40,34 @@ export class BeneficiarioComponent implements OnInit {
 
   ngOnInit() {
     this.pipe = new DatePipe('en-US');
+
+    this.gestantesSuppv = [
+      {
+        "id": 1, 
+        "documentoIdentidad": "8643549",
+        "primerNombre": "Gabriela",
+        "segundoNombre": "Karen",
+        "tercerNombre": "",
+        "primerApellido": "Gutierrez",
+        "segundoApellido": "Alfaro",
+        "tercerApellido": "",
+        "fechaNacimiento": "1994-03-26T00:00:00",
+        "complemento": "",
+        "expedido": "PT",
+        "defuncion": false,
+        "email": "gabriela@bja.gob.bo",
+        "celular": "72359982",
+        "idCorresponsabilidadMadre": 50,
+        "numeroEmbarazo": "2",
+        "fechaInscripcion": "2022-01-22",
+        "fechaUltimaMenstruacion": "2022-01-15",
+        "ultimoControl": "control",
+        "fechaUltimoControl": "2022-01-16",
+        "tipo": "GESTANTE" 
+      }
+    ];
+
+    console.log("Gestante:", this.getBuscarBeneficiario);
   }
 
   getBuscarBeneficiario() {
