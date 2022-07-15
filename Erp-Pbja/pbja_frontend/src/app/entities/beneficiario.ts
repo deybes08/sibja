@@ -1,3 +1,4 @@
+import { Pais } from "./Pais";
 import { Persona } from "./persona";
 
 export class Beneficiario extends Persona{
@@ -5,7 +6,8 @@ export class Beneficiario extends Persona{
     codigoBeneficiario: string;
     
     defuncion: boolean;
-    pais: string;  
     tipo: string;
-    idAnterior: number;  
+    idAnterior: number;
+    
+    pais: Pais;
 }

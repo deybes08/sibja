@@ -9,6 +9,13 @@ import { BuscarBeneficiario } from "../../../parametros/BuscarBeneficiario";
 import { Beneficiario } from "../../../entities/beneficiario";
 import { TipoDocumentoSegip } from "../../../entities/TipoDocumentoSegip";
 import { TipoDocumentoSegipService } from "../tipo-documento-segip/tipo-documento-segip.service";
+import { BeneficiarioService } from "./beneficiario.service";
+import { TipoDocumentoService } from "../tipo-documento/tipo-documento.service";
+import { TipoDocumento } from "../../../entities/tipodocumento";
+import { Genero } from "../../../entities/genero";
+import { GeneroService } from "../genero/genero.service";
+import { PaisService } from "../pais/pais.service";
+import { Pais } from "../../../entities/Pais";
 @Component({
   selector: "app-beneficiario",
   templateUrl: "./beneficiario.component.html",
@@ -21,6 +28,10 @@ export class BeneficiarioComponent implements OnInit {
   buscarBeneficiario: BuscarBeneficiario = new BuscarBeneficiario();
   beneficiario: Beneficiario = new Beneficiario();
   tiposDocumentosSegip: TipoDocumentoSegip[];
+  tipoDocumentos: TipoDocumento[];
+  generos: Genero[];
+  paises: Pais[];
+  pais: Pais;
 
   tituloPanel: string = "BENEFICIARIOS";
   nroDocumento: string = "";
@@ -29,6 +40,7 @@ export class BeneficiarioComponent implements OnInit {
   fechaNacimiento: string = "";
   tituloModal: string;
   nuevo: boolean;
+  estadoBoton: boolean;
 
   modalOptionsCalendario: NgbModalOptions;
   modalOptions: NgbModalOptions;
@@ -37,7 +49,11 @@ export class BeneficiarioComponent implements OnInit {
   constructor(
     private ngModal: NgbModal,
     private personaBjaService: PersonaBJAService,
-    private tipoDocumentoSegipService: TipoDocumentoSegipService
+    private tipoDocumentoSegipService: TipoDocumentoSegipService,
+    private beneficiarioService: BeneficiarioService,
+    private tipoDocumentoService: TipoDocumentoService,
+    private generoService: GeneroService,
+    private paisService: PaisService
   ) {
     this.modalOptionsCalendario = {
       backdrop: "static",
@@ -56,6 +72,7 @@ export class BeneficiarioComponent implements OnInit {
 
   ngOnInit() {
     this.pipe = new DatePipe("en-US");
+    this.estadoBoton = true;
 
     this.gestantesSuppv = [
       {
@@ -83,7 +100,9 @@ export class BeneficiarioComponent implements OnInit {
       },
     ];
 
-    this.getAllTipoDocumentoSegips();
+    this.getAllTipoDocumentos();
+    this.getAllGenero();
+    this.getAllPais();
     this.gestanteSuppv = this.gestantesSuppv[0];
     console.log('Gestante:', this.gestanteSuppv);
   }
@@ -148,16 +167,73 @@ export class BeneficiarioComponent implements OnInit {
     this.beneficiario.idAnterior = this.gestanteSuppv.id;
   }
 
+  createBeneficiario(): void {
+    if ( this.estadoBoton ) {
+      this.estadoBoton = false;
+
+      this.beneficiarioService.createBeneficiario(this.beneficiario)
+      .subscribe((response) => {
+        this.close();
+
+        swal.fire({
+          title: 'Nuevo Registro',
+          html:
+          `<b>${response.beneficiario.nombres}</b> : ${response.mensaje}`,
+          icon: 'success',
+          confirmButtonColor: '#3085d6',
+          confirmButtonText: 'Si'
+        })
+        .then((result) => {
+          if (result.value) {
+            this.estadoBoton = true;
+          }
+        });
+      });
+    }
+  }
+
   getAllTipoDocumentoSegips() {
     this.tipoDocumentoSegipService.getAllTipoDocumentoSegip().subscribe((response) => {
       this.tiposDocumentosSegip = response;
     });
   }
 
-  compararTipoDocumento(o1: TipoDocumentoSegip, o2: TipoDocumentoSegip): boolean {
+  getAllTipoDocumentos() {
+    this.tipoDocumentoService.getAllTipoDocumentos().subscribe((response) => {
+      this.tipoDocumentos = response;
+      console.log('tipoDocumentos:', this.tipoDocumentos);
+    });
+  }
+
+  getAllGenero() {
+    this.generoService.getAllGenero().subscribe((response) => {
+      this.generos = response;
+    });
+  }
+
+  getAllPais() {
+    this.paisService.getAllPais()
+    .subscribe((response) => {
+      this.paises = response;
+    });
+  }
+
+  compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idTipoDocumento === o2.idTipoDocumento;
+  }
+
+  compararGenero(o1: Genero, o2: Genero): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
       : o1.idParametrica === o2.idParametrica;
+  }
+
+  compararPais(o1: Pais, o2: Pais): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idPais === o2.idPais;
   }
 
   calendarioModal(calendario) {

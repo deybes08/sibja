@@ -148,25 +148,26 @@
                 </div>
 
                 <div class="form-group col-md-3">
+                    <b class="text-danger">*</b>
                     <label for="tipoDocumento">Tipo Documento</label>
                     <select 
                     [compareWith]="compararTipoDocumento" 
                     class="form-control small p-l-5 p-r-5" 
-                    name="tipoDocumentoSegip"
-                    [(ngModel)]="beneficiario.tipoDocumentoSegip" 
-                    (ngModelChange)="(validarCampos(administrativo.tipoDocumentoSegip))"
+                    name="tipoDocumento"
+                    [(ngModel)]="beneficiario.tipoDocumento" 
                     #tDocumento="ngModel"
                     [ngClass]="{'is-invalid animated shake': tDocumento?.errors && (tDocumento?.touched || tDocumento?.dirty), 'is-valid':tDocumento?.valid}"
                     required>
                         <option 
-                        *ngFor="let tipoDocumentoSegip of tiposDocumentosSegip" 
-                        [ngValue]="tipoDocumentoSegip">
-                            {{tipoDocumentoSegip.descripcion}}
+                        *ngFor="let tipoDocumento of tipoDocumentos" 
+                        [ngValue]="tipoDocumento">
+                            {{tipoDocumento.tipoDocumento}}
                         </option>
                     </select>
+
                     <div class="invalid-feedback">
                         <strong *ngIf="tDocumento?.errors?.required">
-                            Campo requerido
+                        Campo requerido
                         </strong>
                     </div>
                 </div>
@@ -370,6 +371,58 @@
                     </div>
                 </div>
             </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-3">
+                    <b class="text-danger">*</b>
+                    <label for="genero">Genero</label>
+                    <select 
+                    [compareWith]="compararGenero" 
+                    class="form-control small p-l-5 p-r-5" 
+                    name="genero"
+                    [(ngModel)]="beneficiario.genero" 
+                    #sexo="ngModel" 
+                    [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
+                    required>
+                        <option 
+                        *ngFor="let genero of generos" 
+                        [ngValue]="genero">
+                            {{genero.descripcion}}
+                        </option>
+                    </select>
+            
+                    <div class="invalid-feedback">
+                        <strong *ngIf="sexo?.errors?.required">
+                        Campo requerido
+                        </strong>
+                    </div>
+                </div> 
+
+                <div class="from-group col-md-3">
+                    <b class="text-danger">*</b>
+                    <label for="tipoDocumento">Pais</label>
+                    <select 
+                    [compareWith]="compararPais" 
+                    class="form-control small p-l-5 p-r-5" 
+                    name="pais"
+                    [(ngModel)]="beneficiario.pais" 
+                    #pais="ngModel"
+                    [ngClass]="{'is-invalid animated shake': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
+                    required>
+                        <option 
+                        *ngFor="let pais of paises" 
+                        [ngValue]="pais">
+                            {{pais.descripcionPais}}
+                        </option>
+                    </select>
+
+                    <div class="invalid-feedback">
+                        <strong *ngIf="pais?.errors?.required">
+                        Campo requerido
+                        </strong>
+                    </div>
+                </div>   
+            </div>
         </form>
     </div>
     <div class="modal-footer">
@@ -384,7 +437,7 @@
     
         <button
         class="btn btn-warning"
-        (click)="update()"
+        (click)="createBeneficiario()"
         [hidden]="nuevo"
         [disabled]="myForm.invalid">
             <i class="fas fa-save"></i>
