@@ -318,14 +318,18 @@ export class BeneficiarioComponent implements OnInit {
       icon: "warning",
       showCancelButton: true,
       confirmButtonColor: "#00acac",
-      confirmButtonText: `Si, Asignar!!`,
+      confirmButtonText: `Si, Asignar!`,
       cancelButtonColor: "#d33",
-      cancelButtonText: "No, Buscar titular"
+      cancelButtonText: "No!"
     }).then((result) => {
-      if (result.value) {
+      console.log(result)
+      console.log(result.isConfirmed);
+      if (result.isConfirmed) {
         Swal.fire("Asignado!", `correctamente`, "success");
-      } else {
-        Swal.fire("Buscar!", `debe buscar`, "warning");
+      } 
+
+      if(result.isConfirmed==false) {
+        Swal.fire("Buscar!", `correctamente`, "warning");
       }
     });
   }
