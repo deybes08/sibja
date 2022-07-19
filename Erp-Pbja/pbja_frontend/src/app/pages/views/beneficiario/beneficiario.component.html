@@ -41,7 +41,7 @@
                         class="btn btn-info" 
                         type="button" 
                         title="BUSCAR"
-                        (click)="getBuscarBeneficiario()">
+                        (click)="getBeneficiario()">
                             <i class="fa fa-search"></i>
                         </button>
                     </span>
@@ -58,25 +58,43 @@
                     <thead>
                         <tr>
                             <th>Nro.</th>
-                            <th>Documento Identidad</th>
-                            <th>Nombre</th>
+                            <th>Fecha nacimiento</th>
+                            <th>Nro. Documento</th>
+                            <th>Nombre completo</th>
+                            <th>Celular</th>
+                            <th>Correo</th>
                             <th>Opciones</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let gestante of gestantesSuppv; let i = index " >
                             <td>{{i + 1}}</td>
+                            <td>{{ gestante.fechaNacimiento }}</td>
                             <td>{{gestante.documentoIdentidad}}</td>
                             <td>
                                 {{gestante.primerNombre + ' ' + gestante.segundoNombre + ' ' + gestante.primerApellido + ' ' + gestante.segundoApellido}}
                             </td>
                             <td>
+                                {{gestante.celular}}
+                            </td>
+                            <td>
+                                {{gestante.email}}
+                            </td>
+                            <td>
                                 <a
                                 href="javascript:void(0)" 
-                                class="btn btn-sm btn-info" 
+                                class="btn btn-sm btn-info mr-1" 
                                 title="VERIFICAR REGISTRO"
                                 (click)="verificarGestante(gestante,verificar)">
                                     <i class="fa fa-eye"></i>
+                                </a>
+
+                                <a
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-dark" 
+                                title="TITULAR"
+                                (click)="asignarTitular(gestante)">
+                                    <i class="fa fa-user"></i>
                                 </a>
                             </td>
                         </tr>

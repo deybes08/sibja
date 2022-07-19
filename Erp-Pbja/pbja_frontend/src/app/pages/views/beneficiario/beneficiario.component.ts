@@ -16,6 +16,7 @@ import { Genero } from "../../../entities/genero";
 import { GeneroService } from "../genero/genero.service";
 import { PaisService } from "../pais/pais.service";
 import { Pais } from "../../../entities/Pais";
+import Swal from 'sweetalert2';
 @Component({
   selector: "app-beneficiario",
   templateUrl: "./beneficiario.component.html",
@@ -32,6 +33,7 @@ export class BeneficiarioComponent implements OnInit {
   generos: Genero[];
   paises: Pais[];
   pais: Pais;
+  beneficiarios: Beneficiario[];
 
   tituloPanel: string = "BENEFICIARIOS";
   nroDocumento: string = "";
@@ -192,6 +194,68 @@ export class BeneficiarioComponent implements OnInit {
     }
   }
 
+  getBeneficiario() {
+    this.beneficiarioService.getBeneficiario(this.buscarBeneficiario).subscribe((response) => {
+      this.beneficiarios = response;
+      console.log('Beneficiario:', this.beneficiarios);
+      this.compararObjetos();
+    });
+  }
+
+  compararObjetos() {
+
+    let beneficiarioComparar = { 
+      "celular": "",
+      "nroDocumento": "",
+      "defuncion": false,
+      "correo": "",
+      "expedido": "",
+      "fechaNacimiento": "",
+      "apellidos": "",
+      "nombres": ""
+    };
+
+    let gestanteComparar = { 
+      "celular": "",
+      "nroDocumento": "",
+      "defuncion": false,
+      "correo": "",
+      "expedido": "",
+      "fechaNacimiento": "",
+      "apellidos": "",
+      "nombres": ""
+    };
+
+    beneficiarioComparar.celular = String(this.beneficiarios[0].celular);
+    beneficiarioComparar.nroDocumento = this.beneficiarios[0].nroDocumento + this.beneficiarios[0].complemento;
+    beneficiarioComparar.defuncion = this.beneficiarios[0].defuncion;
+    beneficiarioComparar.correo = this.beneficiarios[0].correoElectronico;
+    beneficiarioComparar.expedido = this.beneficiarios[0].extension;
+    beneficiarioComparar.fechaNacimiento = String(this.beneficiarios[0].fechaNacimiento);
+    beneficiarioComparar.apellidos = this.beneficiarios[0].primerApellido + this.beneficiarios[0].segundoApellido;
+    beneficiarioComparar.nombres = this.beneficiarios[0].nombres.replace(/ /g, "");
+
+    gestanteComparar.celular = this.gestantesSuppv[0].celular;
+    gestanteComparar.nroDocumento = this.gestantesSuppv[0].documentoIdentidad + this.gestantesSuppv[0].complemento;
+    gestanteComparar.defuncion = this.gestantesSuppv[0].defuncion;
+    gestanteComparar.correo = this.gestantesSuppv[0].email;
+    gestanteComparar.expedido = this.gestantesSuppv[0].expedido;
+    gestanteComparar.fechaNacimiento = String(this.gestantesSuppv[0].fechaNacimiento);
+    gestanteComparar.apellidos = this.gestantesSuppv[0].primerApellido + this.gestantesSuppv[0].segundoApellido + this.gestantesSuppv[0].tercerApellido;
+    gestanteComparar.nombres = this.gestantesSuppv[0].primerNombre + this.gestantesSuppv[0].segundoNombre + this.gestantesSuppv[0].tercerNombre;
+    
+    console.log('BeneficiarioComparar:', beneficiarioComparar);
+
+    console.log('GestanteComparar:', gestanteComparar);
+
+
+    if(JSON.stringify(beneficiarioComparar) === JSON.stringify(gestanteComparar)) {
+      console.log('coinciden');
+    } else {
+      console.log('no coinciden');
+    }
+  }
+
   getAllTipoDocumentoSegips() {
     this.tipoDocumentoSegipService.getAllTipoDocumentoSegip().subscribe((response) => {
       this.tiposDocumentosSegip = response;
@@ -201,7 +265,6 @@ export class BeneficiarioComponent implements OnInit {
   getAllTipoDocumentos() {
     this.tipoDocumentoService.getAllTipoDocumentos().subscribe((response) => {
       this.tipoDocumentos = response;
-      console.log('tipoDocumentos:', this.tipoDocumentos);
     });
   }
 
@@ -246,6 +309,25 @@ export class BeneficiarioComponent implements OnInit {
       "yyyy-MM-dd"
     );
     this.ngModal.dismissAll();
+  }
+
+  asignarTitular(gestante) {
+    Swal.fire({
+      title: "Estás seguro?",
+      text: `Asignar como TITULAR a la beneficiaria: ${gestante.primerNombre}??`,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#00acac",
+      confirmButtonText: `Si, Asignar!!`,
+      cancelButtonColor: "#d33",
+      cancelButtonText: "No, Buscar titular"
+    }).then((result) => {
+      if (result.value) {
+        Swal.fire("Asignado!", `correctamente`, "success");
+      } else {
+        Swal.fire("Buscar!", `debe buscar`, "warning");
+      }
+    });
   }
 
   closeCalendario() {
