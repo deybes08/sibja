@@ -36,6 +36,7 @@ export class BeneficiarioComponent implements OnInit {
   beneficiarios: Beneficiario[];
 
   tituloPanel: string = "BENEFICIARIOS";
+  tituloModalTitular: string = "ASIGNAR TITULAR";
   nroDocumento: string = "";
   complemento: string = "";
   total: number = 0;
@@ -46,6 +47,7 @@ export class BeneficiarioComponent implements OnInit {
 
   modalOptionsCalendario: NgbModalOptions;
   modalOptions: NgbModalOptions;
+  modalOptionsTitular: NgbModalOptions;
   pipe: DatePipe;
 
   constructor(
@@ -69,6 +71,12 @@ export class BeneficiarioComponent implements OnInit {
       backdropClass: "customBackdrop",
       keyboard: false,
       size: "xl",
+    };
+
+    this.modalOptionsTitular = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
     };
   }
 
@@ -138,6 +146,21 @@ export class BeneficiarioComponent implements OnInit {
         "warning"
       );
     }
+  }
+
+  asignarTitularModal(addTitular, beneficiario) {
+    this.gestanteSuppv = beneficiario;
+    this.ngModal.open(addTitular, this.modalOptionsTitular);
+  }
+
+  asignarTitular() {
+    this.close();
+    swal.fire('Asigando!', `correctamente`, 'success')
+  }
+
+  buscarTitular(amTitular) {
+    this.close();
+    this.ngModal.open(amTitular, this.modalOptions);
   }
 
   verificarGestante(gestante, verificar) {
@@ -309,29 +332,6 @@ export class BeneficiarioComponent implements OnInit {
       "yyyy-MM-dd"
     );
     this.ngModal.dismissAll();
-  }
-
-  asignarTitular(gestante) {
-    Swal.fire({
-      title: "Estás seguro?",
-      text: `Asignar como TITULAR a la beneficiaria: ${gestante.primerNombre}??`,
-      icon: "warning",
-      showCancelButton: true,
-      confirmButtonColor: "#00acac",
-      confirmButtonText: `Si, Asignar!`,
-      cancelButtonColor: "#d33",
-      cancelButtonText: "No!"
-    }).then((result) => {
-      console.log(result)
-      console.log(result.isConfirmed);
-      if (result.isConfirmed) {
-        Swal.fire("Asignado!", `correctamente`, "success");
-      } 
-
-      if(result.isConfirmed==false) {
-        Swal.fire("Buscar!", `correctamente`, "warning");
-      }
-    });
   }
 
   closeCalendario() {

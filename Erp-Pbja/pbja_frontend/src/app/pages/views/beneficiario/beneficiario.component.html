@@ -93,7 +93,7 @@
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-dark" 
                                 title="TITULAR"
-                                (click)="asignarTitular(gestante)">
+                                (click)="asignarTitularModal(addTitular, gestante)">
                                     <i class="fa fa-user"></i>
                                 </a>
                             </td>
@@ -471,3 +471,142 @@
     </div>
 </ng-template>
 <!-- Modal Nuevo Beneficiario -->
+
+<!-- Modal Asignar Titular -->
+<ng-template #addTitular let-c="close" let-d="dismiss" >
+    <div class="modal-body">
+        <div class="row justify-content-center">
+            <h1 class="text-warning">ALERTA!!!</h1>
+        </div>
+
+        <div class="row justify-content-center mb-3">
+            <i class="fas fa-user-plus fa-10x"></i>
+        </div>
+
+        <div class="row justify-content-center mb-2">
+            <h4>Asignar como TITULAR a la beneficiaria: {{gestanteSuppv.primerNombre}}??</h4>
+        </div>
+
+        <div class="row justify-content-center">
+            <button 
+            class="btn btn-success mr-1"
+            (click)="asignarTitular()">
+                <i class="fas fa-check"></i>
+                Si, Asignar !
+            </button>
+                    
+            <button
+            class="btn btn-primary mr-1"
+            (click)="buscarTitular(amTitular)">
+                <i class="fas fa-search"></i>
+                No, Buscar titular !
+            </button>
+
+            <button
+            class="btn btn-danger"
+            (click)="close()">
+                <i class="fas fa-ban"></i>
+                Cerrar
+            </button>
+        </div>
+    </div>
+</ng-template>
+<!-- Fin Modal Asignar Titular  -->
+
+
+<!-- Modal Asignar Titular -->
+<ng-template #amTitular let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+        <h4 class="modal-title">{{ tituloModalTitular }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-3 text-left">Total encontrados {{total}}</div>
+            <div class="col-md-6">
+                <div class="input-group">
+                    <input
+                    type="text" 
+                    [(ngModel)]="buscarBeneficiario.nroDocumento"
+                    name="documentoB" 
+                    class="form-control"
+                    placeholder="Documento Identidad" 
+                    #documentoB="ngModel"
+                    [ngClass]="{'is-invalid': documentoB?.errors && (documentoB?.touched || documentoB?.dirty), 'is-valid':documentoB?.valid}" 
+                    (ngModelChange)="personaBusqueda.nroDocumento = $event.toUpperCase()">
+
+                    <input
+                    type="text" 
+                    [(ngModel)]="buscarBeneficiario.complemento"
+                    name="complemento" 
+                    class="form-control"
+                    placeholder="Complemento" 
+                    #complemento="ngModel"
+                    [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty), 'is-valid':complemento?.valid}"
+                    (ngModelChange)="personaBusqueda.complemento = $event.toUpperCase()">
+                    <input
+                    type="text" 
+                    [(ngModel)]="buscarBeneficiario.fechaNacimiento"
+                    name="fechaNacimientoB" 
+                    class="form-control"                
+                    placeholder="Fecha Nacimiento" 
+                    #fechaNacimientoB="ngModel" 
+                    readonly >
+
+                    <span class="input-group-append">
+                        <button 
+                        class="btn btn-primary" 
+                        type="button" 
+                        title="Calendario"
+                        (click)="calendarioModal(calendario)">
+                            <i class="fa fa-calendar-day"></i>
+                        </button>
+                    </span>
+
+                    <span class="input-group-append">
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        title="BUSCAR"
+                        (click)="buscaPersona(am)">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </span>
+                </div>
+            </div>
+            
+            <div class="col-md-3 text-right">
+                <button
+                [hidden]="estadoBoton==false"
+                href="javascript:void(0)" 
+                title="Nuevo Registro"
+                class="btn btn-md btn-primary"
+                (click)="amTitular(undefined,am)">
+                    <i class="fa fa-plus"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button
+        class="btn btn-success"
+        (click)="create()">
+            <i class="fas fa-save"></i>
+            Guardar
+        </button>
+    
+        <button
+        class="btn btn-warning"
+        (click)="update()">
+            <i class="fas fa-save"></i>
+            Guardar Cambios
+        </button>
+    
+        <button
+        class="btn btn-danger"
+        (click)="close()">
+            <i class="fas fa-times"></i>
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin Modal Asignar Titular  -->
