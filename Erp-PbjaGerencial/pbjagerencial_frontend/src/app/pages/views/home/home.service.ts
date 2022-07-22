@@ -17,16 +17,16 @@ export class HomeService {
   
   constructor(private http: HttpClient) { }
 
-  getpagosSintesis(fechaInicio:string,fechaFin:string): Observable<ActivacionPagosDTO[]> {
-    return this.http.get<ActivacionPagosDTO[]>(`${this.host}/pagosSintesis/${fechaInicio}/${fechaFin}`);
+  getpagosSintesis(fechaInicio:string,fechaFin:string,depto:string): Observable<ActivacionPagosDTO[]> {
+    return this.http.get<ActivacionPagosDTO[]>(`${this.host}/pagosSintesis/${fechaInicio}/${fechaFin}/${depto}`);
   }
 
   getacivacionSintesis(fechaInicio:string,fechaFin:string): Observable<ActivacionPagosDTO[]> {
     return this.http.get<ActivacionPagosDTO[]>(`${this.host}/acivacionSintesis/${fechaInicio}/${fechaFin}`);
   }
 
-  getacivacionSintesisxMes(fechaInicio:string,fechaFin:string): Observable<ActivacionPagosDTOMes[]> {
-    return this.http.get<ActivacionPagosDTOMes[]>(`${this.host}/acivacionSintesisxMes/${fechaInicio}/${fechaFin}`);
+  getacivacionSintesisxMes(fechaInicio:string,fechaFin:string,depto:string): Observable<ActivacionPagosDTOMes[]> {
+    return this.http.get<ActivacionPagosDTOMes[]>(`${this.host}/acivacionSintesisxMes/${fechaInicio}/${fechaFin}/${depto}`);
   }
 
   getactivacionPagosMontos(fechaInicio:string,fechaFin:string): Observable<ActivacionPagosMontosDTO[]> {

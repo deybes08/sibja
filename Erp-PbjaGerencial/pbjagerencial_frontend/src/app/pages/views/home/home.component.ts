@@ -2,13 +2,15 @@ import { calcPossibleSecurityContexts } from '@angular/compiler/src/template_par
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { stackedCharOptionsMultiBarChartCantidad, stackedChartOptionsAreaChartCantidad, stackedChartOptionsAreaChartMonto, stackedChartOptionsMultiBarChartMonto } from '../../../config/configuracionChars';
+import { donutChartOptions, stackedCharOptionsMultiBarChartCantidad, stackedChartOptionsAreaChartCantidad, stackedChartOptionsAreaChartMonto, stackedChartOptionsMultiBarChartMonto } from '../../../config/configuracionChars';
 import { dfechafin, dfechainicio, nombremes } from '../../../config/constantes';
 import { ActivacionPagosDTO } from '../../../entities/activacionPagosDTO';
 import { ActivacionPagosDTOMes } from '../../../entities/activacionPagosDTOMes';
 import { ActivacionPagosMontosDTO } from '../../../entities/activacionPagosMontosDTO';
+import { Departamento } from '../../../entities/departamento';
 import { MadresMenoresInscDTO } from '../../../entities/madresMenoresInscDTO';
 import { LoginService } from '../login/login.service';
+import { DepartamentoService } from '../services/departamento/departamento.service';
 import { HomeService } from './home.service';
 
 declare let d3: any;
@@ -73,22 +75,25 @@ export class HomeComponent implements OnInit {
   donutChartDataActivacionPago;
   donutChartDataPresupuesto;
 
-  constructor(private loginService: LoginService,private router: Router,private homeService: HomeService, private sanitizer:DomSanitizer) { 
+  /*filtros dashboard*/
+  ddepartamentos: Departamento[];
+  ddepartamento: Departamento;
+
+  constructor(private loginService: LoginService,private router: Router,private homeService: HomeService, private sanitizer:DomSanitizer,
+    private departamentoService: DepartamentoService) { 
   }
 
   ngOnInit() {
-
-    this.getpagosSintesis();
-    this.getacivacionSintesisxMes();
+    this.getpagosSintesis('0');
+    this.getacivacionSintesisxMes('0');
     this.initializeChart();
     this.getactivacionPagosMontos();
     this.getmadresMenoresInscritos();
-
+    this.getAllDepartamentos();
   }
  
   //graficos chart
   initializeChart(){
-
     //chars 
     this.stackedChartOptionsPagosMonto = stackedChartOptionsAreaChartMonto;
 
@@ -98,32 +103,23 @@ export class HomeComponent implements OnInit {
 
     this.stackedCharOptionsActivacionCantidad = stackedCharOptionsMultiBarChartCantidad;
 
-    this.donutChartOptions = {
-      chart: {
-        type: 'pieChart',
-        height: 270,
-        x: function(d){return d.key;},
-        y: function(d){return d.y;},
-        margin : { top: 10, right: 10, bottom: 10, left: 10 },
-        showLegend: true,
-        showControls:true,
-        donut: true,
-        growOnHover: true,
-        duration: 3000,
-        donutRatio: 0.3,
-        valueFormat: function(d) {
-          return d3.format(',.0f')(d);
-        }
-      },
+    this.donutChartOptions = donutChartOptions;
+  }
 
-    }
+  getAllDepartamentos() {
+    this.departamentoService.getAllDepartamentos()
+    .subscribe((response) => {
+      this.ddepartamentos = response;
+    });
+  }
 
+  getFiltroDepto(){
 
   }
 
-  getpagosSintesis(){
+  getpagosSintesis(depto){
 
-    this.homeService.getpagosSintesis(this.fechaInicio,this.fechaFin).subscribe((response) => {
+    this.homeService.getpagosSintesis(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
       this.dPagos = response;
 
       this.stackedChartDataPagosMonto = [];
@@ -150,8 +146,8 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  getacivacionSintesisxMes(){
-    this.homeService.getacivacionSintesisxMes(this.fechaInicio,this.fechaFin).subscribe((response) => {
+  getacivacionSintesisxMes(depto){
+    this.homeService.getacivacionSintesisxMes(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
      
       this.dActivacions = response;
 
@@ -178,7 +174,6 @@ export class HomeComponent implements OnInit {
       {"key":"CPP","color": "#00ACAC","values":cpp_C});
     });
   }
-
 
   getactivacionPagosMontos(){
     this.homeService.getactivacionPagosMontos(this.fechaInicio,this.fechaFin).subscribe((response) => {

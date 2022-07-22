@@ -24,7 +24,12 @@ public interface IActivacionPagosDTODao extends JpaRepository<ActivacionPagosDTO
 			+ "				count(*) as Cantidad\n" + "	from BDRetornoSintesis..BDBJAPagos bp\n"
 			+ "	inner join [BJAEnlaceSintesis]..[vActivaciones] a on a.CodigoTransferencia=bp.[Codigo Transferencia]\n"
 			+ "	inner join BJACENTRAL..ControlMadres cm on cm.id= a.IdControl\n"
+			+ "/*p*/ \n"
+			+ "inner join BJACENTRAL.dbo.EstablecimientosSalud es on es.id = cm.IdEstablecimientoSalud \n"
+			+ "inner join BJACENTRAL.dbo.RedesSalud rs on rs.id = es.IdRedSalud	\n"
+			+ "/*p*/ \n"
 			+ "	where bp.[Fecha de Pago] between :fechaInicio  and :fechaFin \n" + "		 and a.Tipo='madre'\n"
+			+ "and cast(rs.IdDepartamento as varchar)  like concat('%',:depto,'%')"
 			+ "	group by bp.[Fecha de Pago],bp.[Codigo de Control]\n" + "\n" + "	UNION ALL \n"
 			+ "	select  CAST(Datediff(s, '1970-01-01', bp.[Fecha de Pago]) AS BIGINT) as Fecha, \n"
 			+ "				case when SUBSTRING(bp.[Codigo de Control],1,3)='CIS' then sum(bp.Monto) else 0 end as [CIS_M],\n"
@@ -37,10 +42,15 @@ public interface IActivacionPagosDTODao extends JpaRepository<ActivacionPagosDTO
 			+ "				count(*) as Cantidad\n" + "	from BDRetornoSintesis..BDBJAPagos bp\n"
 			+ "	inner join [BJAEnlaceSintesis]..[vActivaciones] a on a.CodigoTransferencia=bp.[Codigo Transferencia]\n"
 			+ "	inner join BJACENTRAL..ControlMenores cm on cm.id= a.IdControl\n"
+			+ "/*p*/ \n"
+			+ "inner join BJACENTRAL.dbo.EstablecimientosSalud es on es.id = cm.IdEstablecimientoSalud \n"
+			+ "inner join BJACENTRAL.dbo.RedesSalud rs on rs.id = es.IdRedSalud	\n"
+			+ "/*p*/ \n"
 			+ "	where bp.[Fecha de Pago] between :fechaInicio  and :fechaFin \n" + "		and a.Tipo='menor'\n"
+			+ "and cast(rs.IdDepartamento as varchar) like concat('%',:depto,'%') \n"
 			+ "	group by bp.[Fecha de Pago],bp.[Codigo de Control]\n" + " ) pago\n"
 			+ " GROUP BY Fecha", nativeQuery = true)
-	List<ActivacionPagosDTO> listPagosSintesis(Date fechaInicio, Date fechaFin);
+	List<ActivacionPagosDTO> listPagosSintesis(Date fechaInicio, Date fechaFin, String depto);
 
 	@Query(value = "select Fecha,\n"
 			+ "          sum(coalesce(acti.CIS_M,0)) as CIS_M, sum(coalesce(acti.CPN_M,0)) as CPN_M,sum(coalesce(acti.CPP_M,0)) as CPP_M,sum(coalesce(acti.Monto,0)) as Monto,\n"

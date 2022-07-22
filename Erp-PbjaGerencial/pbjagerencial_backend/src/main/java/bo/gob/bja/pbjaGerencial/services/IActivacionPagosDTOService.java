@@ -9,11 +9,11 @@ import bo.gob.bja.pbjaGerencial.entitiesSecondary.ActivacionPagosMontosDTO;
 
 public interface IActivacionPagosDTOService {
 	
-	public List<ActivacionPagosDTO> listPagosSintesis(Date fechaInicio, Date fechaFin);
+	public List<ActivacionPagosDTO> listPagosSintesis(Date fechaInicio, Date fechaFin, String depto);
     
 	public List<ActivacionPagosDTO> listActivacionSintesis(Date fechaInicio, Date fechaFin);
 	
-	public List<ActivacionPagosDTOMes> listActivacionMesSintesis(Date fechaInicio, Date fechaFin);
+	public List<ActivacionPagosDTOMes> listActivacionMesSintesis(Date fechaInicio, Date fechaFin, String depto);
 	
 	public List<ActivacionPagosMontosDTO> listActivacionPagosMontos(Date fechaInicio, Date fechaFin);
 	

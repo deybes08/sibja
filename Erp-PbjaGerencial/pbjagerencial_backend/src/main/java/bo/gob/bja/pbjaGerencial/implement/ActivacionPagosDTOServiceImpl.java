@@ -29,8 +29,8 @@ public class ActivacionPagosDTOServiceImpl implements IActivacionPagosDTOService
 
     @Override
     @Transactional(readOnly = true)
-	public List<ActivacionPagosDTO> listPagosSintesis(Date fechaInicio, Date fechaFin) {
-		return (List<ActivacionPagosDTO>) activacionPagosDTODao.listPagosSintesis(fechaInicio, fechaFin);
+	public List<ActivacionPagosDTO> listPagosSintesis(Date fechaInicio, Date fechaFin, String depto) {
+		return (List<ActivacionPagosDTO>) activacionPagosDTODao.listPagosSintesis(fechaInicio, fechaFin, depto);
 	}
 
     @Override
@@ -41,8 +41,8 @@ public class ActivacionPagosDTOServiceImpl implements IActivacionPagosDTOService
 
     @Override
     @Transactional(readOnly = true)
-	public List<ActivacionPagosDTOMes> listActivacionMesSintesis(Date fechaInicio, Date fechaFin) {
-		return (List<ActivacionPagosDTOMes>) activacionPagosDTOMesDao.listActivacionMesSintesis(fechaInicio, fechaFin);
+	public List<ActivacionPagosDTOMes> listActivacionMesSintesis(Date fechaInicio, Date fechaFin, String depto) {
+		return (List<ActivacionPagosDTOMes>) activacionPagosDTOMesDao.listActivacionMesSintesis(fechaInicio, fechaFin, depto);
 	}
 
     @Override
