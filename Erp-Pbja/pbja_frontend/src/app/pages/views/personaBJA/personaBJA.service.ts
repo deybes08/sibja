@@ -20,8 +20,13 @@ export class PersonaBJAService {
       return this.http.post<PersonaBJA[]>(`${this.host}/buscar`, buscarBeneficiario);
     }
 
-    getBuscarPersonaPorParametros(documento: string, nacimiento: string): Observable<PersonaBJA[]> {
-      return this.http.get<PersonaBJA[]>(`${this.host}/buscar/${documento}/${nacimiento}`).pipe(
+    getBuscarPersonaPorParametros(buscarBeneficiario: BuscarBeneficiario): Observable<any> {
+
+      if(buscarBeneficiario.complemento != undefined) {
+        buscarBeneficiario.nroDocumento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
+      }
+
+      return this.http.get<any>(`${this.host}/buscar/${buscarBeneficiario.nroDocumento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
         catchError(e => {
           console.log(e.error.mensaje);
           swal.fire('Cuidado', e.error.mensaje, 'warning');

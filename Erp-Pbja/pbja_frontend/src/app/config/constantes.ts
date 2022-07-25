@@ -46,3 +46,22 @@ export const formatohora = function(fecha) {
     var horaFormateada = hora +':'+minuto +':'+segundo;
     return horaFormateada;
 }
+
+export const formatdatepicker = function(fecha) {
+
+    var anio = fecha.year;
+    var mes=fecha.month;
+    var dia=fecha.day;
+
+    var str_mes=new String(mes);
+    var str_dia=new String(dia);
+
+    if(str_mes.length===1){mes="0"+mes;}
+    if(str_dia.length===1){dia="0"+dia;}
+
+    var resultado = anio +'-'+mes +'-'+ dia;
+
+    return resultado;
+};
+
+
