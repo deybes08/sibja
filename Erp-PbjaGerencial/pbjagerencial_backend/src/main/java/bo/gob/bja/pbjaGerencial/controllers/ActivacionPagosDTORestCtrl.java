@@ -36,9 +36,9 @@ public class ActivacionPagosDTORestCtrl {
         return activacionPagosDTOService.listActivacionMesSintesis(Date.valueOf(fechaInicio), Date.valueOf(fechaFin), depto);
     }
     
-    @GetMapping("/activacionpagos/activacionPagosMontos/{fechaInicio}/{fechaFin}")
-    public List<ActivacionPagosMontosDTO> activacionPagosMontos(@PathVariable String fechaInicio, @PathVariable String fechaFin){
-        return activacionPagosDTOService.listActivacionPagosMontos(Date.valueOf(fechaInicio), Date.valueOf(fechaFin));
+    @GetMapping("/activacionpagos/activacionPagosMontos/{fechaInicio}/{fechaFin}/{depto}")
+    public List<ActivacionPagosMontosDTO> activacionPagosMontos(@PathVariable String fechaInicio, @PathVariable String fechaFin, @PathVariable String depto){
+        return activacionPagosDTOService.listActivacionPagosMontos(Date.valueOf(fechaInicio), Date.valueOf(fechaFin), depto);
     }
 
 }

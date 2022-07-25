@@ -19,8 +19,8 @@ public class MadresMenoresInscDTORestCtrl {
     @Autowired
     private IMadresMenoresInscDTOService madresMenoresInscDTOService;
     
-    @GetMapping("/madresMenores/madresMenoresInscritos/{fechaInicio}/{fechaFin}")
-    public List<MadresMenoresInscDTO> madresMenoresInscritos(@PathVariable String fechaInicio, @PathVariable String fechaFin){
-        return madresMenoresInscDTOService.listMadresMenoresInscritos(Date.valueOf(fechaInicio), Date.valueOf(fechaFin));
+    @GetMapping("/madresMenores/madresMenoresInscritos/{fechaInicio}/{fechaFin}/{depto}")
+    public List<MadresMenoresInscDTO> madresMenoresInscritos(@PathVariable String fechaInicio, @PathVariable String fechaFin, @PathVariable String depto){
+        return madresMenoresInscDTOService.listMadresMenoresInscritos(Date.valueOf(fechaInicio), Date.valueOf(fechaFin), depto);
     }
 }

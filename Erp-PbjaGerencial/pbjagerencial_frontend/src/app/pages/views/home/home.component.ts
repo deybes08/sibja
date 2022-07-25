@@ -87,8 +87,8 @@ export class HomeComponent implements OnInit {
     this.getpagosSintesis('0');
     this.getacivacionSintesisxMes('0');
     this.initializeChart();
-    this.getactivacionPagosMontos();
-    this.getmadresMenoresInscritos();
+    this.getactivacionPagosMontos('0');
+    this.getmadresMenoresInscritos('0');
     this.getAllDepartamentos();
   }
  
@@ -175,8 +175,8 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  getactivacionPagosMontos(){
-    this.homeService.getactivacionPagosMontos(this.fechaInicio,this.fechaFin).subscribe((response) => {
+  getactivacionPagosMontos(depto){
+    this.homeService.getactivacionPagosMontos(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
       this.dactivacionPagos = response;
 
       this.dmontoActivado = this.dactivacionPagos[0].totalActivado;
@@ -196,7 +196,7 @@ export class HomeComponent implements OnInit {
       
       this.donutChartDataPresupuesto = [
         { key: 'Ejecutado ' + this.dporcentajePagadoPresupuesto + ' %', y : this.dactivacionPagos[0].totalPagado, 'color': '#f59c1a'},
-        { key: 'Por Ejecutar ' + dporcentajePresuouestoFaltante +  ' %', y : this.dpresupuesto, 'color': '#ff5b57'}
+        { key: 'Por Ejecutar ' + dporcentajePresuouestoFaltante +  ' %', y : (this.dpresupuesto - this.dactivacionPagos[0].totalPagado), 'color': '#ff5b57'}
       ];
 
    /*   { key: 'Ejecutado ' + this.dactivacionPagos[0].totalPagado + 'Bs', y : this.dporcentajePagadoPresupuesto, 'color': '#f59c1a', porcentaje:this.dporcentajePagadoPresupuesto},
@@ -206,8 +206,8 @@ export class HomeComponent implements OnInit {
     });
   } 
 
-  getmadresMenoresInscritos(){
-    this.homeService.getmadresMenoresInscritos(this.fechaInicio,this.fechaFin).subscribe((response) => {
+  getmadresMenoresInscritos(depto){
+    this.homeService.getmadresMenoresInscritos(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
       this.dmadresMenoresInsc = response;
 
       this.donutChartDataInscritos = [

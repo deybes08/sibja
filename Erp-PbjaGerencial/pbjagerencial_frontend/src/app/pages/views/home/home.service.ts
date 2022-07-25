@@ -29,13 +29,12 @@ export class HomeService {
     return this.http.get<ActivacionPagosDTOMes[]>(`${this.host}/acivacionSintesisxMes/${fechaInicio}/${fechaFin}/${depto}`);
   }
 
-  getactivacionPagosMontos(fechaInicio:string,fechaFin:string): Observable<ActivacionPagosMontosDTO[]> {
-    return this.http.get<ActivacionPagosMontosDTO[]>(`${this.host}/activacionPagosMontos/${fechaInicio}/${fechaFin}`);
+  getactivacionPagosMontos(fechaInicio:string,fechaFin:string,depto:string): Observable<ActivacionPagosMontosDTO[]> {
+    return this.http.get<ActivacionPagosMontosDTO[]>(`${this.host}/activacionPagosMontos/${fechaInicio}/${fechaFin}/${depto}`);
   }
 
-
-  getmadresMenoresInscritos(fechaInicio:string,fechaFin:string): Observable<MadresMenoresInscDTO[]> {
-    return this.http.get<MadresMenoresInscDTO[]>(`${this.hostMadresMenores}/madresMenoresInscritos/${fechaInicio}/${fechaFin}`);
+  getmadresMenoresInscritos(fechaInicio:string,fechaFin:string,depto:string): Observable<MadresMenoresInscDTO[]> {
+    return this.http.get<MadresMenoresInscDTO[]>(`${this.hostMadresMenores}/madresMenoresInscritos/${fechaInicio}/${fechaFin}/${depto}`);
   }
 
 }

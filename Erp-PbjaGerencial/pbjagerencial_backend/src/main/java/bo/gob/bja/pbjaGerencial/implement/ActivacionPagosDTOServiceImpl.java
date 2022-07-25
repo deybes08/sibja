@@ -47,8 +47,8 @@ public class ActivacionPagosDTOServiceImpl implements IActivacionPagosDTOService
 
     @Override
     @Transactional(readOnly = true)
-	public List<ActivacionPagosMontosDTO> listActivacionPagosMontos(Date fechaInicio, Date fechaFin) {
-		return (List<ActivacionPagosMontosDTO>) activacionPagosMontosDTODao.listActivacionPagosMontos(fechaInicio, fechaFin); 
+	public List<ActivacionPagosMontosDTO> listActivacionPagosMontos(Date fechaInicio, Date fechaFin, String depto) {
+		return (List<ActivacionPagosMontosDTO>) activacionPagosMontosDTODao.listActivacionPagosMontos(fechaInicio, fechaFin, depto); 
 	}
 
 }

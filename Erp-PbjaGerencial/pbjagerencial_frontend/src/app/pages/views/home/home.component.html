@@ -2,7 +2,7 @@
 <panel title="PROGRAMA BONO JUANA AZURDUY" panelClass="m-0" bodyClass="p-5 bg-gradient-dark">
 
   <select header class="col-md-2 p-l-5 p-r-5 p-0 m-r-5" style="position: absolute !important; margin-left: 220px !important;" [(ngModel)]="ddepartamento" name="departamento" 
-  (ngModelChange)="getpagosSintesis(ddepartamento.id); getacivacionSintesisxMes(ddepartamento.id);">
+  (ngModelChange)="getpagosSintesis(ddepartamento.id); getacivacionSintesisxMes(ddepartamento.id); getactivacionPagosMontos(ddepartamento.id); getmadresMenoresInscritos(ddepartamento.id); ">
   <option value="0" selected>Todos</option>
   <option *ngFor="let dato of ddepartamentos" [ngValue]="dato">{{dato.descripcion}}</option>
   </select>
