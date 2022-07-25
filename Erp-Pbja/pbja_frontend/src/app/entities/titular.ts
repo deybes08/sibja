@@ -1,6 +1,5 @@
-import { Persona } from "./persona";
-
+import { Beneficiario } from "./beneficiario";
 export class Titular {
   idTitular: number;
-  persona: Persona;
+  beneficiario: Beneficiario;
 }

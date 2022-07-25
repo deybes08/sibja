@@ -68,13 +68,13 @@
                 <tbody>
                     <tr *ngFor="let titular of titulares; let i = index " >
                         <td>{{i + 1}}</td>
-                        <td>{{titular.persona.nroDocumento}}</td>
-                        <td>{{titular.persona.complemento}}</td>
-                        <td>{{titular.persona.primerApellido}}</td>
-                        <td>{{titular.persona.segundoApellido}}</td>
-                        <td>{{titular.persona.nombres}}</td>
-                        <td>{{titular.persona.fechaNacimiento}}</td>
-                        <td>{{titular.persona.genero.descripcion}}</td>
+                        <td>{{titular.beneficiario.nroDocumento}}</td>
+                        <td>{{titular.beneficiario.complemento}}</td>
+                        <td>{{titular.beneficiario.primerApellido}}</td>
+                        <td>{{titular.beneficiario.segundoApellido}}</td>
+                        <td>{{titular.beneficiario.nombres}}</td>
+                        <td>{{titular.beneficiario.fechaNacimiento}}</td>
+                        <td>{{titular.beneficiario.genero.descripcion}}</td>
                         <td>
                             <a
                             href="javascript:void(0)" class="btn btn-sm btn-warning mr-1"
@@ -267,8 +267,8 @@
                   <select readonly
                   [compareWith]="compararTipoDocumento" class="form-control small p-l-5 p-r-5"
                   [ngClass]="{'is-invalid animated shake': tipoDocumento?.errors && (tipoDocumento?.touched || tipoDocumento?.dirty), 'is-valid':tipoDocumento?.valid}"
-                  name="tipoDocumento" [(ngModel)]="titular.persona.tipoDocumento"
-                  (ngModelChange)="(validarCamposTipoDocumento(titular.persona.tipoDocumento))"
+                  name="tipoDocumento" [(ngModel)]="titular.beneficiario.tipoDocumento"
+                  (ngModelChange)="(validarCamposTipoDocumento(titular.beneficiario.tipoDocumento))"
                   #tipoDocumento="ngModel">
                     <option *ngFor="let tipoDocumento of tipoDocumentos" [ngValue]="tipoDocumento">
                       {{tipoDocumento.tipoDocumento}}
@@ -279,12 +279,12 @@
                 <div class="col-md-6">
                   <b class="text-danger">*</b><label for="documento">Documento</label>
                   <input
-                  type="text" [(ngModel)]="titular.persona.nroDocumento"
+                  type="text" [(ngModel)]="titular.beneficiario.nroDocumento"
                   name="documento" class="form-control"
                   placeholder="Documento" #documento="ngModel"
                   [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
                   'is-valid':documento?.valid}" readonly
-                  (ngModelChange)="titular.persona.nroDocumento = $event.toUpperCase()"  required>
+                  (ngModelChange)="titular.beneficiario.nroDocumento = $event.toUpperCase()"  required>
                   <div class="invalid-feedback">
                     <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
                   </div>
@@ -292,11 +292,11 @@
                 <div class="col-md-6" *ngIf="mostrarComplemento == true">
                   <label for="complemento">Complemento</label>
                   <input
-                  type="text" [(ngModel)]="titular.persona.complemento"
+                  type="text" [(ngModel)]="titular.beneficiario.complemento"
                   name="complemento" class="form-control" #complemento="ngModel"
                   [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
                   'is-valid':complemento?.valid}" readonly
-                  (ngModelChange)="titular.persona.complemento = $event.toUpperCase()">
+                  (ngModelChange)="titular.beneficiario.complemento = $event.toUpperCase()">
                 </div>
 
                 <div class="col-md-12">
@@ -307,8 +307,8 @@
                       [disabled]="!bloquearTipoDocumentoSegip"
                       [compareWith]="compararTipoDocumentoSegip" class="form-control small p-l-5 p-r-5"
                       [ngClass]="{'is-invalid animated shake': tipoDocumentoSegip?.errors && (tipoDocumentoSegip?.touched || tipoDocumentoSegip?.dirty), 'is-valid':tipoDocumentoSegip?.valid}"
-                      name="tipoDocumentoSegip" [(ngModel)]="titular.persona.tipoDocumentoSegip"
-                      (ngModelChange)="(validarCamposTipoDocumentoSegip(titular.persona.tipoDocumentoSegip))"
+                      name="tipoDocumentoSegip" [(ngModel)]="titular.beneficiario.tipoDocumentoSegip"
+                      (ngModelChange)="(validarCamposTipoDocumentoSegip(titular.beneficiario.tipoDocumentoSegip))"
                       #tipoDocumento="ngModel">
                         <option *ngFor="let tipoDocumentoSegip of tipoDocumentoSegips" [ngValue]="tipoDocumentoSegip">
                           {{tipoDocumentoSegip.descripcion}}
@@ -319,7 +319,7 @@
                       <b class="text-danger">*</b><label for="extension">Extensión</label>
                       <select
                       name="extension" class="form-control"
-                      [(ngModel)]="titular.persona.extension" #extension="ngModel"
+                      [(ngModel)]="titular.beneficiario.extension" #extension="ngModel"
                       [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
                       required>
                         <option value="CH">CH</option>
@@ -354,11 +354,11 @@
                   <b class="text-danger">*</b><label for="primerApellido">Primer Apellido</label>
                   <input
                   [disabled]="!bloquearDatosPrioritarios"
-                  type="text" [(ngModel)]="titular.persona.primerApellido"
+                  type="text" [(ngModel)]="titular.beneficiario.primerApellido"
                   name="primerApellido" class="form-control" #primerApellido="ngModel"
                   [ngClass]="{'is-invalid': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty),
                   'is-valid':primerApellido?.valid}"
-                  (ngModelChange)="titular.persona.primerApellido = $event.toUpperCase()"  required>
+                  (ngModelChange)="titular.beneficiario.primerApellido = $event.toUpperCase()"  required>
                   <div class="invalid-feedback">
                     <strong *ngIf="primerApellido?.errors?.required">Campo requerido</strong>
                   </div>
@@ -367,21 +367,21 @@
                   <label for="segundoApellido">Segundo Apellido</label>
                   <input
                   [disabled]="!bloquearDatosPrioritarios"
-                  type="text" [(ngModel)]="titular.persona.segundoApellido"
+                  type="text" [(ngModel)]="titular.beneficiario.segundoApellido"
                   name="segundoApellido" class="form-control" #segundoApellido="ngModel"
                   [ngClass]="{'is-invalid': segundoApellido?.errors && (segundoApellido?.touched || segundoApellido?.dirty),
                   'is-valid':segundoApellido?.valid}"
-                  (ngModelChange)="titular.persona.segundoApellido = $event.toUpperCase()">
+                  (ngModelChange)="titular.beneficiario.segundoApellido = $event.toUpperCase()">
                 </div>
                 <div class="col-md-6">
                   <b class="text-danger">*</b><label for="nombres">Nombres</label>
                   <input
                   [disabled]="!bloquearDatosPrioritarios"
-                  type="text" [(ngModel)]="titular.persona.nombres"
+                  type="text" [(ngModel)]="titular.beneficiario.nombres"
                   name="nombres" class="form-control" #nombres="ngModel"
                   [ngClass]="{'is-invalid': nombres?.errors && (nombres?.touched || nombres?.dirty),
                   'is-valid':nombres?.valid}"
-                  (ngModelChange)="titular.persona.nombres = $event.toUpperCase()"  required>
+                  (ngModelChange)="titular.beneficiario.nombres = $event.toUpperCase()"  required>
                   <div class="invalid-feedback">
                     <strong *ngIf="nombres?.errors?.required">Campo requerido</strong>
                   </div>
@@ -391,7 +391,7 @@
                   <select
                   [disabled]="!bloquearDatosPrioritarios"
                   [compareWith]="compararGenero" class="form-control small p-l-5 p-r-5"
-                  name="genero" [(ngModel)]="titular.persona.genero"
+                  name="genero" [(ngModel)]="titular.beneficiario.genero"
                   #sexo="ngModel"
                   [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
                   required>
@@ -440,7 +440,7 @@
                   <label for="tipoSangre">Tipo de Sangre</label>
                   <select
                   class="form-control small p-l-5 p-r-5" name="tipoSangre"
-                  [(ngModel)]="titular.persona.tipoSangre"
+                  [(ngModel)]="titular.beneficiario.tipoSangre"
                   #tipoSangre="ngModel"
                   [ngClass]="{'is-invalid animated shake': tipoSangre?.errors && (tipoSangre?.touched || tipoSangre?.dirty), 'is-valid':tipoSangre?.valid}"
                   >
@@ -459,7 +459,7 @@
                 <div class="col-md-3">
                   <label for="correoElectronico">Correo Electronico</label>
                   <input
-                  type="email" [(ngModel)]="titular.persona.correoElectronico"
+                  type="email" [(ngModel)]="titular.beneficiario.correoElectronico"
                   name="correoElectronico" class="form-control"
                   placeholder="Ej. xx@presidencia.gob.bo" #correoElectronico="ngModel"
                   minlength="9"
@@ -478,30 +478,30 @@
                 <div class="col-md-3">
                   <label for="telefono">Teléfono</label>
                   <input
-                  type="text" [(ngModel)]="titular.persona.telefono"
+                  type="text" [(ngModel)]="titular.beneficiario.telefono"
                   name="telefono" class="form-control" #telefono="ngModel"
                   [ngClass]="{'is-invalid': telefono?.errors && (telefono?.touched || telefono?.dirty),
                   'is-valid':telefono?.valid}"
-                  (ngModelChange)="titular.persona.telefono = $event.toUpperCase()">
+                  (ngModelChange)="titular.beneficiario.telefono = $event.toUpperCase()">
                 </div>
                 <div class="col-md-3">
                   <label for="celular">Celular</label>
                   <input
-                  type="text" [(ngModel)]="titular.persona.celular"
+                  type="text" [(ngModel)]="titular.beneficiario.celular"
                   name="celular" class="form-control" #celular="ngModel"
                   [ngClass]="{'is-invalid': celular?.errors && (celular?.touched || celular?.dirty),
                   'is-valid':celular?.valid}"
-                  (ngModelChange)="titular.persona.celular = $event.toUpperCase()">
+                  (ngModelChange)="titular.beneficiario.celular = $event.toUpperCase()">
                 </div>
 
                 <div class="col-md-12">
                   <label for="direccion">Dirección</label>
                   <input
-                  type="text" [(ngModel)]="titular.persona.direccion"
+                  type="text" [(ngModel)]="titular.beneficiario.direccion"
                   name="direccion" class="form-control" #direccion="ngModel"
                   [ngClass]="{'is-invalid': direccion?.errors && (direccion?.touched || direccion?.dirty),
                   'is-valid':direccion?.valid}"
-                  (ngModelChange)="titular.persona.direccion = $event.toUpperCase()">
+                  (ngModelChange)="titular.beneficiario.direccion = $event.toUpperCase()">
                 </div>
 
               </div>

@@ -19,9 +19,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.pbja.entities.Persona;
+import bo.gob.bja.pbja.entities.Beneficiario;
 import bo.gob.bja.pbja.entities.Titular;
-import bo.gob.bja.pbja.services.IPersonaService;
+import bo.gob.bja.pbja.services.IBeneficiarioService;
 import bo.gob.bja.pbja.services.ITitularService;
 
 @RestController
@@ -32,7 +32,7 @@ public class TitularRestCtrl {
     private ITitularService titularService;
 
     @Autowired
-    private IPersonaService personaService;
+    private IBeneficiarioService beneficiarioService;
     
     @GetMapping("/titular")
     public List<Titular> index(){
@@ -74,10 +74,10 @@ public class TitularRestCtrl {
         Titular titularNew = null;
         Map<String, Object> response = new HashMap<>();
         
-        Persona personaNew = null;
+        Beneficiario beneficiarioNew = null;
         try {            
-            personaNew = personaService.save(titular.getPersona());
-            titular.setPersona(personaNew);
+            beneficiarioNew = beneficiarioService.save(titular.getBeneficiario());
+            titular.setBeneficiario(beneficiarioNew);
 
             titularNew = titularService.save(titular);
         } catch (DataAccessException e) {
@@ -103,7 +103,7 @@ public class TitularRestCtrl {
         } 
 
         try {
-            titularActual.setPersona(titular.getPersona());
+            titularActual.setBeneficiario(titular.getBeneficiario());
             titularActual.setCuentaBancaria(titular.getCuentaBancaria());
 
             titularUpdate = titularService.save(titularActual);
