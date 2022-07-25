@@ -206,9 +206,9 @@ export class LocalidadComponent implements OnInit {
     this.pagina = event-1;
     this.getAllLocalidad(this.municipio);
   }
+
   close() {
     this.getAllLocalidad(this.municipio);
     this.ngModal.dismissAll();
   }
-
 }

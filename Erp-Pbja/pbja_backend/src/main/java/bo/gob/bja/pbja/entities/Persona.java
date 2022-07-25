@@ -68,9 +68,4 @@ public class Persona implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_tipo_documento")
     private TipoDocumento tipoDocumento;
-
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_TipoDocumentoSegip")
-    private TipoDocumentoSegip tipoDocumentoSegip;
 }

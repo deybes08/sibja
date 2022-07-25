@@ -1,5 +1,6 @@
 package bo.gob.bja.pbja.implement;
 
+import java.sql.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,15 +24,21 @@ public class BeneficiarioServiceImpl implements IBeneficiarioService{
     }
 
     @Override
-    @Transactional(readOnly = true)
-    public Beneficiario findById(Long id) {
-        return beneficiarioDao.findById(id).orElse(null);
+    @Transactional
+    public Beneficiario save(Beneficiario beneficario) {
+        return beneficiarioDao.save(beneficario);
     }
 
     @Override
     @Transactional
-    public Beneficiario save(Beneficiario beneficiario) {
-        return beneficiarioDao.save(beneficiario);
+    public List<Beneficiario> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimeinto) {
+        return beneficiarioDao.findByDocumentoAndFechaNacimiento(nroDocumento, fechaNacimeinto);
+    }
+
+    @Override
+    @Transactional
+    public Beneficiario findById(Long id) {
+        return beneficiarioDao.findById(id).orElse(null);
     }
 
     @Override

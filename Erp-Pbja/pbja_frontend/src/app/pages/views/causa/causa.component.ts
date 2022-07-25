@@ -33,8 +33,10 @@ export class CausaComponent implements OnInit {
   pageSize:number;
   /*****************************/
 
-  constructor(private causaService: CausaService, private ngModal: NgbModal
-    , private activateRoute: ActivatedRoute) {
+  constructor(
+    private causaService: CausaService, 
+    private ngModal: NgbModal
+    ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',

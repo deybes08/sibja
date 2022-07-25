@@ -59,6 +59,7 @@ import { RedSaludComponent } from './pages/views/red-salud/red-salud.component';
 import { PaginadorComponent } from './components/paginador/paginador.component';
 import { SafePipe } from './safe.pipe';
 import { LocalidadComponent } from './pages/views/localidad/localidad.component';
+import { PaisComponent } from './pages/views/pais/pais.component';
 
 
 @NgModule({
@@ -91,6 +92,7 @@ import { LocalidadComponent } from './pages/views/localidad/localidad.component'
     CentroSaludComponent,
     RedSaludComponent,
     LocalidadComponent,
+    PaisComponent,
     
   ],
   imports: [
