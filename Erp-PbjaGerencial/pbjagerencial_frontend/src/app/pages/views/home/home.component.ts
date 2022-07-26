@@ -78,6 +78,7 @@ export class HomeComponent implements OnInit {
   /*filtros dashboard*/
   ddepartamentos: Departamento[];
   ddepartamento: Departamento;
+  carga: boolean = true;
 
   constructor(private loginService: LoginService,private router: Router,private homeService: HomeService, private sanitizer:DomSanitizer,
     private departamentoService: DepartamentoService) { 
@@ -113,8 +114,17 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  getFiltroDepto(){
+  getFiltroDepto(depto){
 
+    this.carga = true;
+    if(depto === undefined || depto === "undefined"){
+      depto = '0';
+    }
+
+    this.getpagosSintesis(depto); 
+    this.getacivacionSintesisxMes(depto); 
+    this.getactivacionPagosMontos(depto); 
+    this.getmadresMenoresInscritos(depto);
   }
 
   getpagosSintesis(depto){
@@ -220,6 +230,7 @@ export class HomeComponent implements OnInit {
       this.dporcentajeMadresInscritas= ((this.dmadresInscritas  / this.dtotalinscritos) * 100).toFixed(2);
       this.dmenoresInscritos = this.dmadresMenoresInsc[0].menoresinscritos;
       this.dporcentajemenoresInscritos = ((this.dmenoresInscritos  / this.dtotalinscritos) * 100).toFixed(2);
+      this.carga = false;
 
     });
   }
