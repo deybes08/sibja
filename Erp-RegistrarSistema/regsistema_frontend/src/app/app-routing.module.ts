@@ -20,6 +20,7 @@ import { SubmenuComponent } from './pages/views/submenu/submenu.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { LocalidadComponent } from './pages/views/localidad/localidad.component';
+import { PaisComponent } from './pages/views/pais/pais.component';
 
 
 
@@ -45,6 +46,7 @@ const routes: Routes = [
   { path: 'centro_salud', component: CentroSaludComponent, canActivate: [AuthGuard], data: { title: 'Centro Salud' } },
   { path: 'red_salud', component: RedSaludComponent, canActivate: [AuthGuard], data: { title: 'Red de Salud' } },
   { path: 'localidad', component: LocalidadComponent, canActivate: [AuthGuard], data: { title: 'Localidad' } },
+  { path: 'pais', component: PaisComponent, canActivate: [AuthGuard], data: { title: 'Pais' } },
 ];
 
 @NgModule({
