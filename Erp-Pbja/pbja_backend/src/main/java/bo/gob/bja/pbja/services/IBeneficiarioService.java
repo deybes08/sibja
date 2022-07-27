@@ -9,7 +9,7 @@ public interface IBeneficiarioService {
 
 	public Beneficiario save(Beneficiario beneficario);
 
-	public List<Beneficiario> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimeinto);
+	public List<Beneficiario> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimiento);
 
     public Beneficiario findById(Long id);
 
