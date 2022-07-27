@@ -32,7 +32,7 @@ public class Titular implements Serializable{
 	@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "idpersona")
-    private Persona persona;
+    private Beneficiario beneficiario;
 	
     @JsonIgnoreProperties(value = {"titular","hibernateLazyInitializer", "handler"},allowSetters = true)
     @OneToOne(mappedBy = "titular", cascade = CascadeType.ALL)

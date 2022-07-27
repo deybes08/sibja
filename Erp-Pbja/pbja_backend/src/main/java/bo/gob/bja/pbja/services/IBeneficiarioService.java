@@ -11,4 +11,9 @@ public interface IBeneficiarioService {
 
 	public List<Beneficiario> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimeinto);
 
+    public Beneficiario findById(Long id);
+
+    public void delete(Long id);
+
+    public List<Beneficiario> findAll();
 }

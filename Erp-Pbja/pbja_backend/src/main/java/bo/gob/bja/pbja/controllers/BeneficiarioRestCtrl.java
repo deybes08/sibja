@@ -23,7 +23,7 @@ import bo.gob.bja.pbja.services.IBeneficiarioService;
 @RestController
 @RequestMapping("/api")
 public class BeneficiarioRestCtrl {
-
+    
     @Autowired
     private IBeneficiarioService beneficiarioService;
     
