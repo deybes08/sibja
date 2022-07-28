@@ -11,12 +11,12 @@ import { BuscarBeneficiario } from '../../../parametros/BuscarBeneficiario';
 })
 export class BeneficiarioService {
 
-  private host = `${environment.host}/api/beneficiario`;
+  private host = `${environment.host}/api`;
 
   constructor(private http: HttpClient) { }
 
   createBeneficiario(beneficiario: Beneficiario): Observable<any> {
-    return this.http.post<any>(this.host, beneficiario).pipe(
+    return this.http.post<any>(`${this.host}/beneficiario`, beneficiario).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');
@@ -26,7 +26,7 @@ export class BeneficiarioService {
   }
 
   getBeneficiario(buscarBeneficiario: BuscarBeneficiario): Observable<any> {
-    return this.http.get<any>(`${this.host}/${buscarBeneficiario.nroDocumento+buscarBeneficiario.complemento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
+    return this.http.get<any>(`${this.host}/beneficiario/${buscarBeneficiario.nroDocumento+buscarBeneficiario.complemento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');

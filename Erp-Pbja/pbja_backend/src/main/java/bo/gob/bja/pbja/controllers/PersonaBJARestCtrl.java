@@ -33,7 +33,7 @@ public class PersonaBJARestCtrl {
     @GetMapping("/personaBja/buscar/{documento}/{nacimiento}")
     public ResponseEntity<?> buscaPersonaBja(@PathVariable String documento, @PathVariable String nacimiento){
 
-        List<PersonaBJA> personas = new ArrayList<PersonaBJA>();
+        List<PersonaBJA> personas;
         Map<String, Object> response = new HashMap<>();
 
         try {
@@ -50,7 +50,7 @@ public class PersonaBJARestCtrl {
             response.put("mensaje", "Existe más de un registro del Documento "
             .concat(documento).concat(" en la Base de Datos"));
             response.put("repetido", "si");
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         }
 
         if(personas.size() == 2){
@@ -71,23 +71,25 @@ public class PersonaBJARestCtrl {
                 response.put("mensaje", "Existe más de un registro del Documento ".concat(documento)
                 .concat(": como TITULAR en la Base de Datos"));
                 response.put("repetido", "si");
-                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
             }
 
             if(contadorGestante == 2){
                 response.put("mensaje", "Existe más de un registro del Documento ".concat(documento)
                 .concat(" como GESTANTE en la Base de Datos"));
                 response.put("repetido", "si");
-                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
             }
 
             if( (personas.size() == 2) && (contadorTitular == 1 || contadorGestante == 1) ) {
                 personas.remove(1);
-                return new ResponseEntity<List<PersonaBJA>>(personas, HttpStatus.OK);
+                response.put("repetido", "no");
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
             }
         }
         
-        return new ResponseEntity<List<PersonaBJA>>(personas, HttpStatus.OK);
+        response.put("repetido", "no");
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
 
     @GetMapping("/personaBja/consultar/{documento}/{nacimiento}")

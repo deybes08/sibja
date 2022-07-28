@@ -14,7 +14,8 @@ import { Genero } from "../../../entities/genero";
 import { GeneroService } from "../genero/genero.service";
 import { PaisService } from "../pais/pais.service";
 import { Pais } from "../../../entities/Pais";
-
+import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
+import { formatdatepicker } from '../../../config/constantes';
 @Component({
   selector: "app-beneficiario",
   templateUrl: "./beneficiario.component.html",
@@ -41,14 +42,18 @@ export class BeneficiarioComponent implements OnInit {
   tituloModal: string;
   nuevo: boolean;
   estadoBoton: boolean;
+  fechaLimitInicio: NgbDateStruct;
+  fechaLimitFin: NgbDateStruct;
 
   modalOptionsCalendario: NgbModalOptions;
   modalOptions: NgbModalOptions;
   modalOptionsTitular: NgbModalOptions;
   pipe: DatePipe;
+  formatdatepicker = formatdatepicker;
 
   constructor(
     private ngModal: NgbModal,
+    private ngModalTitular: NgbModal,
     private personaBjaService: PersonaBJAService,
     private beneficiarioService: BeneficiarioService,
     private tipoDocumentoService: TipoDocumentoService,
@@ -79,7 +84,11 @@ export class BeneficiarioComponent implements OnInit {
   ngOnInit() {
     this.pipe = new DatePipe("en-US");
     this.estadoBoton = true;
-    
+
+    let fechaActual = new Date();
+    this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1 };
+    this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) - 10, month: 12, day: 31 };
+
     this.gestantesSuppv = [
       {
         id: 1,
@@ -121,19 +130,20 @@ export class BeneficiarioComponent implements OnInit {
       this.buscarBeneficiario.nroDocumento != "" &&
       this.buscarBeneficiario.fechaNacimiento != ""
     ) {
-      if (this.buscarBeneficiario.complemento != "") {
-        documento =
-          this.buscarBeneficiario.nroDocumento +
-          "-" +
-          this.buscarBeneficiario.complemento;
-      }
       console.log("Parametros:", this.buscarBeneficiario);
 
       this.personaBjaService
-        .getBuscarPersonaBja(this.buscarBeneficiario)
+        .getBuscarPersonaPorParametros(this.buscarBeneficiario)
         .subscribe((response) => {
-          this.personasBja = response;
-          console.log("Personas:", this.personasBja);
+
+          if(response.repetido == "si"){
+            this.estadoBoton = false;
+            swal.fire('Alerta', response.mensaje, 'warning');
+          } else {
+            this.estadoBoton = true;
+          }
+
+          this.personasBja = response.personaBja;
           this.total = this.personasBja.length;
         });
     } else {
@@ -317,12 +327,24 @@ export class BeneficiarioComponent implements OnInit {
     this.ngModal.open(calendario, this.modalOptionsCalendario);
   }
 
+  calendarioModalTitular(calendarioTitular) {
+    this.ngModalTitular.open(calendarioTitular, this.modalOptionsCalendario);
+  }
+
   cambioFecha(date) {
     this.buscarBeneficiario.fechaNacimiento = this.pipe.transform(
       date,
       "yyyy-MM-dd"
     );
     this.ngModal.dismissAll();
+  }
+
+  cambioFechaTitular(date) {
+    this.buscarBeneficiario.fechaNacimiento = this.pipe.transform(
+      date,
+      "yyyy-MM-dd"
+    );
+    this.ngModalTitular.dismissAll;
   }
 
   closeCalendario() {
@@ -333,4 +355,9 @@ export class BeneficiarioComponent implements OnInit {
   close() {
     this.ngModal.dismissAll();
   }
+
+  closeTitular() {
+    this.ngModalTitular.dismissAll();
+  }
+
 }
