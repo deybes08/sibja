@@ -7,13 +7,12 @@ import swal from 'sweetalert2';
 import { Beneficiario } from '../../../entities/beneficiario';
 import { Genero } from '../../../entities/genero';
 import { Persona } from '../../../entities/persona';
-import { PersonaBusqueda } from '../../../entities/personaBusqueda';
 import { TipoDocumento } from '../../../entities/tipodocumento';
 import { Titular } from '../../../entities/titular';
 import { PersonaBJA } from '../../../entitiesSecondary/personaBJA';
+import { BuscarBeneficiario } from '../../../parametros/BuscarBeneficiario';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { GeneroService } from '../genero/genero.service';
-import { PersonaService } from '../persona/persona.service';
 import { PersonaBJAService } from '../personaBJA/personaBJA.service';
 import { TipoDocumentoService } from '../tipo-documento/tipo-documento.service';
 import { TitularSuppvService } from './titular-suppv.service';
@@ -46,7 +45,7 @@ export class TitularSuppvComponent implements OnInit {
   bloquearDatosPrioritarios: boolean;
   bloquearDatosPrioritariosTipoDocumento: boolean;
 
-  personaBusqueda: PersonaBusqueda;
+  buscarBeneficiario: BuscarBeneficiario;
   personas: Persona[];
   persona: Persona;
   personasBJA: PersonaBJA[];
@@ -79,7 +78,6 @@ export class TitularSuppvComponent implements OnInit {
   constructor(private titularService: TitularSuppvService, private ngModal: NgbModal
     , private tipoDocumentoService: TipoDocumentoService
     , private generoService: GeneroService
-    , private personaService: PersonaService
     , private beneficiarioService: BeneficiarioService
     , private personaBjaService: PersonaBJAService
     , private activateRoute: ActivatedRoute) {
@@ -107,10 +105,10 @@ export class TitularSuppvComponent implements OnInit {
     this.tituloPanel = 'pagina titular SUPPV';
     this.buscar = '';
 
-    this.personaBusqueda = new PersonaBusqueda();
-    this.personaBusqueda.nroDocumento = '';
-    this.personaBusqueda.fechaNacimiento = '';
-    this.personaBusqueda.complemento = '';
+    this.buscarBeneficiario = new BuscarBeneficiario();
+    this.buscarBeneficiario.nroDocumento = '';
+    this.buscarBeneficiario.fechaNacimiento = '';
+    this.buscarBeneficiario.complemento = '';
 
     this.getAllTipoDocumentos();
     this.getAllGenero();
@@ -118,21 +116,14 @@ export class TitularSuppvComponent implements OnInit {
 
   busquedaVentanaPersona (busquedaVentana) {
     this.ngModal.open(busquedaVentana, this.modalOptionsBuscaPersona);
-    this.personaBusqueda = new PersonaBusqueda();
+    this.buscarBeneficiario = new BuscarBeneficiario();
   }
   buscaPersona(am){
     this.titulares = new Array<Titular>();
-    if(this.personaBusqueda.nroDocumento.length > 0 && this.personaBusqueda.fechaNacimiento.length > 0){
-      var nacimientoFormato = this.pipe.transform(this.personaBusqueda.fechaNacimiento, 'yyyy-MM-dd');
-      //verifico para las dos consultas
-      var documento = this.personaBusqueda.nroDocumento;
-      var complemento = '*';
-      if(this.personaBusqueda.complemento != ""){
-        complemento = this.personaBusqueda.complemento
-        documento = this.personaBusqueda.nroDocumento + '-' + this.personaBusqueda.complemento;
-      }
+    if(this.buscarBeneficiario.nroDocumento.length > 0 && this.buscarBeneficiario.fechaNacimiento.length > 0){
+      //verifico para las dos consultas      
       //verifica en postgres
-      this.titularService.getTitular(this.personaBusqueda.nroDocumento, nacimientoFormato, complemento)
+      this.titularService.getTitular(this.buscarBeneficiario)
       .subscribe(response => {
           if(response.length > 0){
             //existe titular
@@ -140,7 +131,7 @@ export class TitularSuppvComponent implements OnInit {
             this.total = this.titulares.length;   
           }
           else{
-            this.beneficiarioService.getBeneficiario(this.personaBusqueda)
+            this.beneficiarioService.getBeneficiario(this.buscarBeneficiario)
             .subscribe(response => {
                 if(response.length > 0){
                   //existe beneficiario
@@ -154,11 +145,11 @@ export class TitularSuppvComponent implements OnInit {
                 }
                 else{
                   //verifica en sql server
-                  this.personaBjaService.getBuscarPersonaPorParametros(documento, nacimientoFormato)
+                  this.personaBjaService.getBuscarPersonaPorParametros(this.buscarBeneficiario)
                     .subscribe(response => {
-                      this.personasBJA = response as PersonaBJA[];
+                      this.personasBJA = response.personaBja as PersonaBJA[];
                       
-                      if(response.length > 0){
+                      if(this.personasBJA.length > 0){
                         var ltPersona = this.personasBJA.filter(persona => persona.tipo == 'GESTANTE');
                         if(ltPersona.length == 0){
                           ltPersona = this.personasBJA.filter(persona => persona.tipo == 'TITULAR');
@@ -168,6 +159,7 @@ export class TitularSuppvComponent implements OnInit {
                         var i = 0;
                         ltPersona.forEach(element => {
                           var aux = new Titular();
+                          aux.idTitular = 0;
                           aux.beneficiario = new Beneficiario();
                           aux.beneficiario.primerApellido = element.primerApellido;
                           aux.beneficiario.segundoApellido = element.segundoApellido;
@@ -177,7 +169,7 @@ export class TitularSuppvComponent implements OnInit {
                           aux.beneficiario.complemento = element.complemento;        
                           aux.beneficiario.extension = element.expedido;
                           aux.beneficiario.fechaNacimiento = element.fechaNacimiento;
-                          // = element.defuncion;
+                          aux.beneficiario.defuncion = element.defuncion;
                           aux.beneficiario.correoElectronico = '';
                           if(element.email != null){
                             aux.beneficiario.correoElectronico = element.email;
@@ -185,8 +177,7 @@ export class TitularSuppvComponent implements OnInit {
                           aux.beneficiario.celular = 0;
                           if(element.celular != '' && element.celular != null){
                             aux.beneficiario.celular = Number.parseInt(element.celular);
-                          }
-                          // = element.codigoUnico;
+                          }                          
                           aux.beneficiario.genero = this.generos.filter(sexo => sexo.abreviatura == element.sexo)[0];
                           switch (element.expedido) {
                             case 'QR':
@@ -200,6 +191,9 @@ export class TitularSuppvComponent implements OnInit {
                               aux.beneficiario.extension = element.expedido;
                               break;
                           }
+                          aux.beneficiario.codigoUnicoMigrado = element.codigoUnico;
+                          aux.beneficiario.idBeneficiarioMigrado = element.id;
+                          aux.beneficiario.tipoMigrado = element.tipo;
       
                           this.titulares.push(aux);
                           i++;
@@ -218,7 +212,7 @@ export class TitularSuppvComponent implements OnInit {
                         })
                         .then((result) => {
                           if (result.value) {
-                            this.amTitular (undefined,'Nuevo', am);
+                            this.amTitular (undefined, am);
                             //swal.fire('nuevo', `nuevo titutlar suppv`, 'success');
                           }
                         });
@@ -236,26 +230,27 @@ export class TitularSuppvComponent implements OnInit {
     }
   }
 
-  getAllTitular() {
-      this.titularService.getAllTitulares(this.pagina,this.buscar == '' ? '*' : this.buscar)
-      .pipe(
-        tap(response => {
-          (response.content as Titular[]).forEach(titular => {});
-        })
-      ).subscribe(response => {
-        this.titulares = response.content as Titular[];
-        this.total = response.totalElements;
+  // getAllTitular() {
+  //     this.titularService.getAllTitulares(this.pagina,this.buscar == '' ? '*' : this.buscar)
+  //     .pipe(
+  //       tap(response => {
+  //         (response.content as Titular[]).forEach(titular => {});
+  //       })
+  //     ).subscribe(response => {
+  //       this.titulares = response.content as Titular[];
+  //       this.total = response.totalElements;
 
-        this.itemsPage = response.pageable.pageSize;
-        this.currenPage = response.pageable.pageNumber+1;
-        this.totalElements = response.totalElements;
-        this.totalPages = response.totalPages;
-      });
-  }
-  amTitular (titular,estado, am) {
+  //       this.itemsPage = response.pageable.pageSize;
+  //       this.currenPage = response.pageable.pageNumber+1;
+  //       this.totalElements = response.totalElements;
+  //       this.totalPages = response.totalPages;
+  //     });
+  // }
+  amTitular (titular, am) {
     this.ngModal.open(am, this.modalOptions);
+    console.log(titular);
     if (titular !== undefined) {
-      if(estado == 'Nuevo'){
+      if(titular.idTitular == 0){
         this.titulomodal = 'Nuevo Registro';
         this.titular = titular;
 
@@ -283,9 +278,9 @@ export class TitularSuppvComponent implements OnInit {
       this.titulomodal = 'Nuevo Registro';
       this.titular = new Titular();
       this.titular.beneficiario = new Beneficiario();
-      this.titular.beneficiario.nroDocumento = this.personaBusqueda.nroDocumento;
-      this.titular.beneficiario.complemento = this.personaBusqueda.complemento;
-      this.titular.beneficiario.fechaNacimiento = new Date(this.personaBusqueda.fechaNacimiento);
+      this.titular.beneficiario.nroDocumento = this.buscarBeneficiario.nroDocumento;
+      this.titular.beneficiario.complemento = this.buscarBeneficiario.complemento;
+      this.titular.beneficiario.fechaNacimiento = new Date(this.buscarBeneficiario.fechaNacimiento);
       this.titular.beneficiario.genero = new Genero();
 
       var pEdad = this.calculoEdad(this.titular.beneficiario.fechaNacimiento);
@@ -308,9 +303,9 @@ export class TitularSuppvComponent implements OnInit {
       }
       
       this.titularService.createTitular(this.titular)
-      .subscribe((response) => {
-        this.getAllTitular();
+      .subscribe((response) => {        
         this.close();
+        this.buscaPersona(undefined);
 
         swal.fire({
           title: 'Nuevo Registro',
@@ -332,7 +327,7 @@ export class TitularSuppvComponent implements OnInit {
     this.titularService.updateTitular(this.titular)
     .subscribe((response) => {
       this.close();
-      this.getAllTitular();
+      this.buscaPersona(undefined);
       swal.fire('Actualizacion', `<b>Titular</b> : ${response.mensaje}`, 'success');
     });
   }
@@ -351,7 +346,7 @@ export class TitularSuppvComponent implements OnInit {
         titular.estado = false;
         this.titularService.updateTitular(titular)
         .subscribe((response) => {
-          this.getAllTitular();
+          this.buscaPersona(undefined);
           swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');
         });
       }
@@ -373,7 +368,7 @@ export class TitularSuppvComponent implements OnInit {
         this.titularService.updateTitular(titular)
         .subscribe((response) => {
           swal.fire('Habilitado!', `${response.mensaje}`, 'success')
-          this.getAllTitular();
+          this.buscaPersona(undefined);
         })
       }
     });
@@ -454,15 +449,15 @@ export class TitularSuppvComponent implements OnInit {
 
   cambioPagina(event) {
     this.pagina = event-1;
-    this.getAllTitular();
+    this.buscaPersona(undefined);
   }
   close() {
-    this.getAllTitular();
+    this.buscaPersona(undefined);
     this.ngModal.dismissAll();
   }
 
   closeBusqueda() {
-    this.getAllTitular();
+    this.buscaPersona(undefined);
     this.ngModal.dismissAll();
   }
 
@@ -470,11 +465,11 @@ export class TitularSuppvComponent implements OnInit {
     this.ngModal.open(calendario, this.modalOptionsCalendario);    
   }
   cambioFecha(date){
-    this.personaBusqueda.fechaNacimiento = this.pipe.transform(date, 'yyyy-MM-dd');
+    this.buscarBeneficiario.fechaNacimiento = this.pipe.transform(date, 'yyyy-MM-dd');
     this.ngModal.dismissAll();
   }
   closeCalendario() {
-    this.personaBusqueda.fechaNacimiento = '';
+    this.buscarBeneficiario.fechaNacimiento = '';
     this.ngModal.dismissAll();
   }  
 }

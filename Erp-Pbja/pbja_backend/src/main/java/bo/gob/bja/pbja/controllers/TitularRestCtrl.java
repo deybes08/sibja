@@ -96,16 +96,17 @@ public class TitularRestCtrl {
         
         Titular titularActual = titularService.findById(id);
         Titular titularUpdate = null;
+        Beneficiario beneficiarioUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
         if (titularActual == null) {
             response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
         } 
-
+        
         try {
-            titularActual.setBeneficiario(titular.getBeneficiario());
-            titularActual.setCuentaBancaria(titular.getCuentaBancaria());
+            beneficiarioUpdate = beneficiarioService.save(titular.getBeneficiario());
+            titular.setBeneficiario(beneficiarioUpdate);
 
             titularUpdate = titularService.save(titularActual);
         } catch (DataAccessException e) {
