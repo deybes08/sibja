@@ -17,7 +17,6 @@ import { GeneroService } from "../genero/genero.service";
 import { PaisService } from "../pais/pais.service";
 import { Pais } from "../../../entities/Pais";
 import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
-import { formatdatepicker } from '../../../config/constantes';
 import Swal from 'sweetalert2';
 @Component({
   selector: "app-beneficiario",
@@ -53,7 +52,6 @@ export class BeneficiarioComponent implements OnInit {
   modalOptions: NgbModalOptions;
   modalOptionsTitular: NgbModalOptions;
   pipe: DatePipe;
-  formatdatepicker = formatdatepicker;
 
   constructor(
     private ngModal: NgbModal,
@@ -104,7 +102,7 @@ export class BeneficiarioComponent implements OnInit {
         primerApellido: "Gutierrez",
         segundoApellido: "Alfaro",
         tercerApellido: "",
-        fechaNacimiento: "2012-04-21",
+        fechaNacimiento:  "2012-04-21",
         complemento: "1M",
         expedido: "PT",
         defuncion: false,
@@ -189,7 +187,7 @@ export class BeneficiarioComponent implements OnInit {
     this.beneficiario.nroDocumento = this.gestanteSuppv.documentoIdentidad;
     this.beneficiario.correoElectronico = this.gestanteSuppv.email;
     this.beneficiario.extension = this.gestanteSuppv.expedido;
-    this.beneficiario.fechaNacimiento = this.gestanteSuppv.fechaNacimiento;
+    this.beneficiario.fechaNacimiento = new Date(this.gestanteSuppv.fechaNacimiento);
     this.beneficiario.primerApellido = this.gestanteSuppv.primerApellido;
     this.beneficiario.segundoApellido = this.gestanteSuppv.segundoApellido;
     this.beneficiario.tercerApellido = this.gestanteSuppv.tercerApellido;
