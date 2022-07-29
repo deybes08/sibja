@@ -3,6 +3,7 @@ package bo.gob.bja.pbja.controllers;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.sql.Date;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
@@ -95,16 +96,17 @@ public class TitularRestCtrl {
         
         Titular titularActual = titularService.findById(id);
         Titular titularUpdate = null;
+        Beneficiario beneficiarioUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
         if (titularActual == null) {
             response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
         } 
-
+        
         try {
-            titularActual.setBeneficiario(titular.getBeneficiario());
-            titularActual.setCuentaBancaria(titular.getCuentaBancaria());
+            beneficiarioUpdate = beneficiarioService.save(titular.getBeneficiario());
+            titular.setBeneficiario(beneficiarioUpdate);
 
             titularUpdate = titularService.save(titularActual);
         } catch (DataAccessException e) {
@@ -132,5 +134,10 @@ public class TitularRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
+    }
+
+    @GetMapping("/titular/{nroDocumento}/{fechaNacimiento}")
+    public List<Titular> index(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento){
+        return titularService.findByDocumentoAndFechaNacimiento(nroDocumento, Date.valueOf(fechaNacimiento));
     }
 }

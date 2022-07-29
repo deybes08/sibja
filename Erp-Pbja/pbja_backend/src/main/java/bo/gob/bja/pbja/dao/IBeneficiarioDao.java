@@ -14,6 +14,6 @@ public interface IBeneficiarioDao extends JpaRepository<Beneficiario, Long> {
             + "from nucleo.persona p \n"
             + "inner join nucleo_bono.beneficiario b on p.idpersona = b.idpersona \n"
             + "where concat(p.nro_documento, p.complemento) = :nroDocumento \n"
-            + "and fecha_nacimiento = :fechaNacimeinto", nativeQuery = true)
-    List<Beneficiario> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimeinto);
+            + "and fecha_nacimiento = :fechaNacimiento", nativeQuery = true)
+    List<Beneficiario> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimiento);
 }

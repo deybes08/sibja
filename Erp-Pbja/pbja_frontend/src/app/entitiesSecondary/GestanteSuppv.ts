@@ -8,7 +8,7 @@ export class GestanteSuppv {
     primerApellido: string;    
     segundoApellido: string;   
     tercerApellido: string;
-    fechaNacimiento: string;
+    fechaNacimiento: Date;
     complemento: string;
     expedido: string;
     defuncion: boolean;

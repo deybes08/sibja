@@ -5,22 +5,22 @@
           <div class="col-md-6">
             <div class="input-group">
               <input
-                type="text" [(ngModel)]="personaBusqueda.nroDocumento"
+                type="text" [(ngModel)]="buscarBeneficiario.nroDocumento"
                 name="documentoB" class="form-control"
                 placeholder="Documento Identidad" #documentoB="ngModel"
                 [ngClass]="{'is-invalid': documentoB?.errors && (documentoB?.touched || documentoB?.dirty),
                 'is-valid':documentoB?.valid}" 
-                (ngModelChange)="personaBusqueda.nroDocumento = $event.toUpperCase()">
+                (ngModelChange)="buscarBeneficiario.nroDocumento = $event.toUpperCase()">
               <h2> - </h2>
               <input
-                type="text" [(ngModel)]="personaBusqueda.complemento"
+                type="text" [(ngModel)]="buscarBeneficiario.complemento"
                 name="complemento" class="form-control"
                 placeholder="Complemento" #complemento="ngModel"
                 [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
                 'is-valid':complemento?.valid}"
-                (ngModelChange)="personaBusqueda.complemento = $event.toUpperCase()">
+                (ngModelChange)="buscarBeneficiario.complemento = $event.toUpperCase()">
               <input
-                type="text" [(ngModel)]="personaBusqueda.fechaNacimiento"
+                type="text" [(ngModel)]="buscarBeneficiario.fechaNacimiento"
                 name="fechaNacimientoB" class="form-control"                
                 placeholder="Fecha Nacimiento" #fechaNacimientoB="ngModel" readonly >
               <span class="input-group-append">
@@ -33,17 +33,7 @@
               </span>
             </div>
           </div>
-          <!-- [disabled]="estadoBoton == false" -->
-          
-          <div class="col-md-3 text-right">
-            <button
-            [hidden]="estadoBoton==false"
-            href="javascript:void(0)" title="Nuevo Registro"
-            class="btn btn-md btn-primary mt-4"
-            (click)="amTitular(undefined,am)">
-              <i class="fa fa-plus"></i>
-            </button>
-          </div>
+          <div class="col-md-3 text-right"></div>
       </div>
 <!-- tabla persona -->
       <div data-scrollbar="true" data-height="280px">
@@ -178,75 +168,6 @@
 </ng-template>
 <!-- end modal -->
 
-
-<!-- begin modal cantidadMod -->
-<!-- <ng-template #busquedaVentana let-c="close" let-d="dismiss" >
-  <div class="modal-header">
-    <h4 class="modal-title">Búsqueda de Persona</h4>
-  </div>
-  <div class="modal-body">
-    <form #myForm="ngForm">
-      <div class="form-row">
-        <div class="form-group col-md-8">
-          <label for="nombre">Número Documento</label>
-          <input
-            type="text" [(ngModel)]="personaBusqueda.nroDocumento"
-            name="documento" class="form-control"
-            placeholder="Documento" #documento="ngModel"
-            [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
-            'is-valid':documento?.valid}"
-            (ngModelChange)="personaBusqueda.nroDocumento = $event.toUpperCase()"  required>
-            <div class="invalid-feedback">
-              <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
-            </div>
-        </div>
-        <div class="form-group col-md-4">
-          <label for="unidad">Complemento</label>
-          <input
-            type="text" [(ngModel)]="personaBusqueda.complemento"
-            name="complemento" class="form-control"
-            placeholder="Complemento" #complemento="ngModel"
-            [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
-            'is-valid':complemento?.valid}"
-            (ngModelChange)="personaBusqueda.complemento = $event.toUpperCase()">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group col-md-6">
-          <mat-form-field appearance="standard">
-            <mat-label><b>Fecha Nacimiento</b></mat-label>
-            <input
-            matInput [matDatepicker]="picker1"
-            [(ngModel)]="personaBusqueda.fechaNacimiento"
-            name="fechaNacimiento" [max]="maxDate" readonly required
-            class="form-control">
-            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-            <mat-datepicker #picker1></mat-datepicker>
-          </mat-form-field>
-        </div>
-      </div>
-    </form>
-  </div>
-  <div class="modal-footer">
-    <button
-    class="btn btn-success"
-    (click)="buscaPersona()"
-    [hidden]="Buscar"
-    [disabled]="myForm.invalid">
-      <i class="fas fa-save"></i>
-      Buscar
-    </button>
-
-    <button
-    class="btn btn-danger"
-    (click)="closeBusqueda()">
-      <i class="fas fa-times"></i>
-      Cerrar
-    </button>
-  </div>
-</ng-template> -->
-<!-- end modal -->
-
 <!-- NUEVO - EDICIÓN -->
 <ng-template #am let-c="close" let-d="dismiss" >
   <div class="modal-header">
@@ -263,8 +184,10 @@
             <div class="panel-body">
               <div class="row">
 
-                <div class="col-md-6" hidden>
-                  <select readonly
+                <div class="col-md-12">
+                  <b class="text-danger">*</b><label for="tipoDocumento">Tipo Documento</label>
+                  <select
+                  [disabled]="!bloquearDatosPrioritariosTipoDocumento"
                   [compareWith]="compararTipoDocumento" class="form-control small p-l-5 p-r-5"
                   [ngClass]="{'is-invalid animated shake': tipoDocumento?.errors && (tipoDocumento?.touched || tipoDocumento?.dirty), 'is-valid':tipoDocumento?.valid}"
                   name="tipoDocumento" [(ngModel)]="titular.beneficiario.tipoDocumento"
@@ -276,7 +199,7 @@
                   </select>
                 </div>
                 
-                <div class="col-md-6">
+                <div class="col-md-5">
                   <b class="text-danger">*</b><label for="documento">Documento</label>
                   <input
                   type="text" [(ngModel)]="titular.beneficiario.nroDocumento"
@@ -289,7 +212,7 @@
                     <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
                   </div>
                 </div>
-                <div class="col-md-6" *ngIf="mostrarComplemento == true">
+                <div class="col-md-3" *ngIf="mostrarComplemento == true">
                   <label for="complemento">Complemento</label>
                   <input
                   type="text" [(ngModel)]="titular.beneficiario.complemento"
@@ -299,43 +222,25 @@
                   (ngModelChange)="titular.beneficiario.complemento = $event.toUpperCase()">
                 </div>
 
-                <div class="col-md-12">
-                  <div class="row">
-                    <div class="col-md-6">
-                      <b class="text-danger">*</b><label for="extension">Tipo Documento Segip</label>
-                      <select
-                      [disabled]="!bloquearTipoDocumentoSegip"
-                      [compareWith]="compararTipoDocumentoSegip" class="form-control small p-l-5 p-r-5"
-                      [ngClass]="{'is-invalid animated shake': tipoDocumentoSegip?.errors && (tipoDocumentoSegip?.touched || tipoDocumentoSegip?.dirty), 'is-valid':tipoDocumentoSegip?.valid}"
-                      name="tipoDocumentoSegip" [(ngModel)]="titular.beneficiario.tipoDocumentoSegip"
-                      (ngModelChange)="(validarCamposTipoDocumentoSegip(titular.beneficiario.tipoDocumentoSegip))"
-                      #tipoDocumento="ngModel">
-                        <option *ngFor="let tipoDocumentoSegip of tipoDocumentoSegips" [ngValue]="tipoDocumentoSegip">
-                          {{tipoDocumentoSegip.descripcion}}
-                        </option>
-                      </select>
-                    </div>
-                    <div class="col-md-6" *ngIf="mostrarExtension == true">
-                      <b class="text-danger">*</b><label for="extension">Extensión</label>
-                      <select
-                      name="extension" class="form-control"
-                      [(ngModel)]="titular.beneficiario.extension" #extension="ngModel"
-                      [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
-                      required>
-                        <option value="CH">CH</option>
-                        <option value="LP">LP</option>
-                        <option value="CB">CB</option>
-                        <option value="PT">PT</option>
-                        <option value="TJ">TJ</option>
-                        <option value="SC">SC</option>
-                        <option value="BE">BE</option>
-                        <option value="PD">PD</option>
-                        <option value="OR">OR</option>
-                      </select>
-                      <div class="invalid-feedback">
-                        <strong *ngIf="extension?.errors?.required">Campo requerido</strong>
-                      </div>
-                    </div>
+                <div class="col-md-4" *ngIf="mostrarExtension == true">
+                  <b class="text-danger">*</b><label for="extension">Extensión</label>
+                  <select
+                  name="extension" class="form-control"
+                  [(ngModel)]="titular.beneficiario.extension" #extension="ngModel"
+                  [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
+                  required>
+                    <option value="CH">CH</option>
+                    <option value="LP">LP</option>
+                    <option value="CB">CB</option>
+                    <option value="PT">PT</option>
+                    <option value="TJ">TJ</option>
+                    <option value="SC">SC</option>
+                    <option value="BE">BE</option>
+                    <option value="PD">PD</option>
+                    <option value="OR">OR</option>
+                  </select>
+                  <div class="invalid-feedback">
+                    <strong *ngIf="extension?.errors?.required">Campo requerido</strong>
                   </div>
                 </div>
 
@@ -407,11 +312,11 @@
                 <div class="col-md-6">
                   <b class="text-danger">*</b><label for="nombres">Fecha Nacimiento</label>
                   <input
-                  type="text" [(ngModel)]="personaBusqueda.fechaNacimiento"
+                  type="text" [(ngModel)]="titular.beneficiario.fechaNacimiento"
                   name="fechaNacimiento" class="form-control" #fechaNacimiento="ngModel"
                   [ngClass]="{'is-invalid': fechaNacimiento?.errors && (fechaNacimiento?.touched || fechaNacimiento?.dirty),
                   'is-valid':fechaNacimiento?.valid}" readonly
-                  (ngModelChange)="personaBusqueda.fechaNacimiento = $event.toUpperCase()">
+                  (ngModelChange)="titular.beneficiario.fechaNacimiento = $event.toUpperCase()">
                 </div>
                 <div class="col-md-6">
                   <label for="edad">Edad</label>

@@ -1,6 +1,7 @@
 package bo.gob.bja.pbja.implement;
 
 import java.util.List;
+import java.sql.Date;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -46,5 +47,11 @@ public class TitularServiceImpl implements ITitularService{
     @Transactional(readOnly = true)
     public Page<Titular> findAllTitularesWithPagination(String descripcion,Pageable pageable) {
         return titularDao.findAllTitularesWithPagination(descripcion,pageable);
+    }
+
+    @Override
+    @Transactional
+    public List<Titular> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimiento) {
+        return titularDao.findByDocumentoAndFechaNacimiento(nroDocumento, fechaNacimiento);
     }
 }

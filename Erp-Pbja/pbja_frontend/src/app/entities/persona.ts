@@ -1,6 +1,5 @@
 import { Genero } from './genero';
 import { TipoDocumento } from './tipodocumento';
-import { TipoDocumentoSegip } from './TipoDocumentoSegip';
 import { Usuario } from './usuario';
 
 export class Persona {
@@ -24,7 +23,6 @@ export class Persona {
 
     genero: Genero;
     tipoDocumento: TipoDocumento;
-    tipoDocumentoSegip: TipoDocumentoSegip;
 
     usuario: Usuario;
 }

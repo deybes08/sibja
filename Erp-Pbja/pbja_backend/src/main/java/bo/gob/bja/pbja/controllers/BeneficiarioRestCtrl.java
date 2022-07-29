@@ -10,9 +10,11 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -30,7 +32,33 @@ public class BeneficiarioRestCtrl {
     @Value("${ruta.archivos}")
     private String rutaarchivos;
 
-	@PostMapping("/beneficiario")
+    @GetMapping("/beneficiario")
+    public List<Beneficiario> index(){
+        return beneficiarioService.findAll();
+    }
+
+    @GetMapping("/beneficiario/{id}")
+    public ResponseEntity<?> show(@PathVariable Long id){
+        
+        Beneficiario beneficiario = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            beneficiario = beneficiarioService.findById(id);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        if (beneficiario == null) {
+            response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        return new ResponseEntity<Beneficiario>(beneficiario, HttpStatus.OK);
+    }
+
+    @PostMapping("/beneficiario")
     public ResponseEntity<?> create(@RequestBody Beneficiario beneficiario) {
 
         Beneficiario beneficiarioNew = null;
@@ -46,6 +74,55 @@ public class BeneficiarioRestCtrl {
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("beneficiario", beneficiarioNew);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/beneficiario/{id}")
+    public ResponseEntity<?> update(@RequestBody Beneficiario beneficiario, @PathVariable Long id) {
+        
+        Beneficiario beneficiarioActual = beneficiarioService.findById(id);
+        Beneficiario beneficiarioUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (beneficiarioActual == null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        try {
+            beneficiarioActual.setCodigoBeneficiario(beneficiario.getCodigoBeneficiario());
+            beneficiarioActual.setDefuncion(beneficiario.getDefuncion());
+            beneficiarioActual.setTipo(beneficiario.getTipo());
+            beneficiarioActual.setPais(beneficiario.getPais());
+            beneficiarioActual.setTipoMigrado(beneficiario.getTipoMigrado());
+            beneficiarioActual.setIdBeneficiarioMigrado(beneficiario.getIdBeneficiarioMigrado());
+            beneficiarioActual.setCodigoUnicoMigrado(beneficiario.getCodigoUnicoMigrado());
+
+            beneficiarioUpdate = beneficiarioService.save(beneficiarioActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("beneficiario", beneficiarioUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @DeleteMapping("/beneficiario/{id}")
+    public ResponseEntity<?> delete(@PathVariable Long id) {
+        Map<String, Object> response = new HashMap<>();
+        try {
+            beneficiarioService.delete(id);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al eliminar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+        
     }
 
 	@GetMapping("/beneficiario/{nroDocumento}/{fechaNacimiento}")

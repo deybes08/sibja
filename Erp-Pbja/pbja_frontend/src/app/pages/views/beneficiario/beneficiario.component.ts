@@ -7,8 +7,6 @@ import { PersonaBJAService } from "../personaBJA/personaBJA.service";
 import swal from "sweetalert2";
 import { BuscarBeneficiario } from "../../../parametros/BuscarBeneficiario";
 import { Beneficiario } from "../../../entities/beneficiario";
-import { TipoDocumentoSegip } from "../../../entities/TipoDocumentoSegip";
-import { TipoDocumentoSegipService } from "../tipo-documento-segip/tipo-documento-segip.service";
 import { BeneficiarioService } from "./beneficiario.service";
 import { TipoDocumentoService } from "../tipo-documento/tipo-documento.service";
 import { TipoDocumento } from "../../../entities/tipodocumento";
@@ -17,7 +15,8 @@ import { GeneroService } from "../genero/genero.service";
 import { PaisService } from "../pais/pais.service";
 import { Pais } from "../../../entities/Pais";
 import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
-import Swal from 'sweetalert2';
+import { formatdatepicker } from '../../../config/constantes';
+
 @Component({
   selector: "app-beneficiario",
   templateUrl: "./beneficiario.component.html",
@@ -29,7 +28,6 @@ export class BeneficiarioComponent implements OnInit {
   gestanteSuppv: GestanteSuppv;
   buscarBeneficiario: BuscarBeneficiario = new BuscarBeneficiario();
   beneficiario: Beneficiario = new Beneficiario();
-  tiposDocumentosSegip: TipoDocumentoSegip[];
   tipoDocumentos: TipoDocumento[];
   generos: Genero[];
   paises: Pais[];
@@ -57,7 +55,6 @@ export class BeneficiarioComponent implements OnInit {
     private ngModal: NgbModal,
     private ngModalTitular: NgbModal,
     private personaBjaService: PersonaBJAService,
-    private tipoDocumentoSegipService: TipoDocumentoSegipService,
     private beneficiarioService: BeneficiarioService,
     private tipoDocumentoService: TipoDocumentoService,
     private generoService: GeneroService,
@@ -102,7 +99,9 @@ export class BeneficiarioComponent implements OnInit {
         primerApellido: "Gutierrez",
         segundoApellido: "Alfaro",
         tercerApellido: "",
-        fechaNacimiento:  "2012-04-21",
+        //fechaNacimiento: "2012-04-21",
+        fechaNacimiento: new Date("2012/04/21"),
+        //fechaNacimiento:  "2012-04-21",
         complemento: "1M",
         expedido: "PT",
         defuncion: false,
@@ -286,12 +285,6 @@ export class BeneficiarioComponent implements OnInit {
     } else {
       console.log('no coinciden');
     }
-  }
-
-  getAllTipoDocumentoSegips() {
-    this.tipoDocumentoSegipService.getAllTipoDocumentoSegip().subscribe((response) => {
-      this.tiposDocumentosSegip = response;
-    });
   }
 
   getAllTipoDocumentos() {

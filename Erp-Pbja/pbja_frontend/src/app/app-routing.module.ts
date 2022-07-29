@@ -36,7 +36,6 @@ const routes: Routes = [
   { path: 'tipoPuntoDistribucion', component: TipoPuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Tipo Punto Distribucion' } },
   { path: 'parentesco', component: ParentescoComponent, canActivate: [AuthGuard], data: { title: 'Parentesco' } },
   { path: 'titularSuppv', component: TitularSuppvComponent, canActivate: [AuthGuard], data: { title: 'Titular SUPPV' } },
-  { path: 'tipoPuntoDistribucion', component: TipoPuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Tipo Punto Distribucion' } },
   { path: 'puntoDistribucion', component: PuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Punto Distribucion' } },
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
   { path: 'tipoBeneficiario', component: TipoBeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Tipo Beneficiario' } }

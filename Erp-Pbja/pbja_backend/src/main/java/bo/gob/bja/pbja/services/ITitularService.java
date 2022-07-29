@@ -1,6 +1,7 @@
 package bo.gob.bja.pbja.services;
 
 import java.util.List;
+import java.sql.Date;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -17,5 +18,7 @@ public interface ITitularService {
 
     public void delete(Long id);
     
-    public Page<Titular> findAllTitularesWithPagination(String descripcion,Pageable pageable); 
+    public Page<Titular> findAllTitularesWithPagination(String descripcion,Pageable pageable);
+
+    public List<Titular> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimiento);
 }
