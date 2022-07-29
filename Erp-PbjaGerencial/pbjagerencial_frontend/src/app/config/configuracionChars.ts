@@ -132,7 +132,7 @@ import { nombremes } from "./constantes";
       showLegend: true,
       showControls:true,
       donut: true,
-      growOnHover: true,
+      growOnHover: false,
       duration: 3000,
       donutRatio: 0.3,
       valueFormat: function(d) {

@@ -182,6 +182,8 @@ export class HomeComponent implements OnInit {
       this.stackedChartDataActivacionCantidad.push({"key":"CIS" ,"color":"#5AC8FA","values":cis_C},
       {"key":"CPN","color": "#348fe2","values":cpn_C},
       {"key":"CPP","color": "#00ACAC","values":cpp_C});
+
+ 
     });
   }
 
@@ -211,7 +213,6 @@ export class HomeComponent implements OnInit {
 
    /*   { key: 'Ejecutado ' + this.dactivacionPagos[0].totalPagado + 'Bs', y : this.dporcentajePagadoPresupuesto, 'color': '#f59c1a', porcentaje:this.dporcentajePagadoPresupuesto},
       { key: 'Por Ejecutar ' + this.dpresupuesto +  ' Bs' , y : dporcentajePresuouestoFaltante, 'color': '#ff5b57', porcentaje:dporcentajePresuouestoFaltante}*/
-      this.carga = false;
 
     });
   } 
@@ -230,7 +231,7 @@ export class HomeComponent implements OnInit {
       this.dporcentajeMadresInscritas= ((this.dmadresInscritas  / this.dtotalinscritos) * 100).toFixed(2);
       this.dmenoresInscritos = this.dmadresMenoresInsc[0].menoresinscritos;
       this.dporcentajemenoresInscritos = ((this.dmenoresInscritos  / this.dtotalinscritos) * 100).toFixed(2);
-
+      this.carga = false;
     });
   }
 
