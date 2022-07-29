@@ -528,7 +528,6 @@
                     [minDate]="fechaLimitInicio"
                     [maxDate]="fechaLimitFin"
                     [(ngModel)]="buscarBeneficiario.fechaNacimiento"
-                    (dateSelect)="buscarBeneficiario.fechaNacimiento = formatdatepicker($event)" 
                     (click)="fechaNa.toggle()"  
                     [disabled]="false"
                     readonly>
@@ -544,7 +543,8 @@
                         class="btn btn-info" 
                         type="button" 
                         title="BUSCAR"
-                        (click)="getBuscarBeneficiario()">
+                        (click)="getBuscarBeneficiario()"
+                        >
                             <i class="fa fa-search"></i>
                         </button>
                     </span>
@@ -575,24 +575,24 @@
                             <th>Fecha nacimiento</th>
                             <th>Nro. Documento</th>
                             <th>Nombre completo</th>
-                            <th>Celular</th>
                             <th>Correo</th>
+                            <th>Celular</th>
                             <th>Opciones</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let personaBja of personasBja; let i = index " >
                             <td>{{i + 1}}</td>
-                            <td>{{ personaBja.fechaNacimiento }}</td>
+                            <td>{{ personaBja.fechaNacimiento | date: 'yyyy-MM-dd'}}</td>
                             <td>{{personaBja.documentoIdentidad}}</td>
                             <td>
                                 {{personaBja.primerNombre + ' ' + personaBja.segundoNombre + ' ' + personaBja.primerApellido + ' ' + personaBja.segundoApellido}}
                             </td>
                             <td>
-                                {{personaBja.celular}}
+                                {{personaBja.email}}
                             </td>
                             <td>
-                                {{personaBja.email}}
+                                {{personaBja.celular}}
                             </td>
                             <td>
                                 <a

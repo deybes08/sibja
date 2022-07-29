@@ -10,6 +10,43 @@ import bo.gob.bja.pbja.entitiesSecondary.GestanteSuppv;
 
 public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
 
+    @Query(value = "declare @Documento varchar(20) declare @Nacimiento datetime \n"
+        + "set @Documento = :documentoDos \n"
+        + "set @Nacimiento = :nacimientoDos \n"
+		+ "select 'GESTANTE BJA' as tipo,ma.Id,ma.PrimerApellido,ma.SegundoApellido,ma.TercerApellido,ma.PrimerNombre,ma.SegundoNombre,ma.TercerNombre \n" 
+		+ "when 0 then \n" 
+		+ "case patindex('%-%',ma.[DocumentoIdentidad]) when 0 then ma.[DocumentoIdentidad] \n"
+		+ "else left(ma.[DocumentoIdentidad],patindex('%-%',ma.[DocumentoIdentidad]) - 1) end \n"
+		+ "when 1 then ma.[DocumentoIdentidad] end as DocumentoIdentidad \n"
+        + ",case patindex('e-%',ma.[DocumentoIdentidad]) \n"
+        + "when 0 then \n"
+        + "case patindex('%-%',ma.[DocumentoIdentidad]) when 0 then '' \n"
+        + "else substring(ma.[DocumentoIdentidad], patindex('%-%',ma.[DocumentoIdentidad]) + 1,2) end \n"
+        + "when 1 then '' end as Complemento ,case dep.Codigo \n"
+        + "when '01' then 'CH' when '02' then 'LP' when '03' then 'CB' when '04' then 'OR' \n"
+		+ "when '05' then 'PT' when '06' then 'TJ' when '07' then 'SC' when '08' then 'BE' "
+        + "when '09' then 'PD' when '10' then 'EXT'  when '99' then 'QR' else '' end as Expedido "
+        + ",cast(ma.FechaNacimiento as date) as FechaNacimiento,ma.Defuncion,ma.Email,ma.Celular "
+        + ",case patindex('e-%',[DocumentoIdentidad]) when 0 then [IdLugarExpedido] when 1 then 2 end as IdLugarExpedido "
+        + "from BJACENTRAL.dbo.Familias fa inner join BJACENTRAL.dbo.GruposFamiliares gf "
+        + "on fa.Id = gf.IdFamilia inner join BJACENTRAL.dbo.Madres ma "
+        + "on gf.IdMadre = ma.Id inner join BJACENTRAL.dbo.CorresponsabilidadMadres cr "
+        + "on ma.Id = cr.IdMadre inner join BJACENTRAL.dbo.ControlMadres cm "
+        + "on cr.Id = cm.IdCorresponsabilidadMadre left join [BJACENTRAL].[dbo].Departamentos dep "
+        + "on (case patindex('e-%',ma.[DocumentoIdentidad]) when 0 then ma.[IdLugarExpedido] when 1 then 2 end) = dep.Id "
+        + "where fa.EstadoRegistro != 2 and gf.EstadoRegistro != 2 and ma.EstadoRegistro != 2 "
+        + "and cr.IdTipoSalidaMadre = 1 and cm.PesoKg != 0 and cm.TallaCm != 0 "
+        + "and exists (select 1 from BJACENTRAL..GruposFamiliares g where IdFamilia=gf.IdFamilia and EstadoRegistro!=2	and TitularPagoVigente = 1) "
+        + "and convert(date,(select distinct max(co.fechacontrolreal) "
+        + "from BJACENTRAL..CorresponsabilidadMadres cm inner join BJACENTRAL..ControlMadres co "
+        + "on cm.id = co.IdCorresponsabilidadMadre "
+        + "where cm.Id = cr.Id and (co.PesoKg != 0 and co.TallaCm != 0) "
+        + "and co.NumeroControl != 6)) = convert(date,cm.FechaControlReal) "
+        + "and DateDiff(Month, cr.FechaUltimaMenstruacion, GETDATE() + 1) between 5 and 9 "
+        + "and ma.DocumentoIdentidad = @Documento and ma.FechaNacimiento = @Nacimiento"
+        , nativeQuery = true)
+    List<GestanteSuppv> buscaGestanteSuppvDatosPersonales(String documento, Date nacimiento);
+
     @Query(value = "exec BJACENTRAL.dbo.paDev_Nueva_BeneficiariaSuppv :documento, :nacimiento"
         , nativeQuery = true)
     List<GestanteSuppv> buscaGestanteSuppv(String documento, Date nacimiento);

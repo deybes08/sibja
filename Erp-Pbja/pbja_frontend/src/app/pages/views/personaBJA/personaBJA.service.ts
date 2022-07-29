@@ -4,6 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
+import { formatdatepicker } from '../../../config/constantes';
 import { PersonaBJA } from '../../../entitiesSecondary/personaBJA';
 import { BuscarBeneficiario } from '../../../parametros/BuscarBeneficiario';
 
@@ -15,6 +16,8 @@ export class PersonaBJAService {
     private host = `${environment.host}/api/personaBja`;
 
     constructor(private http: HttpClient) { }
+
+    formatdatepicker = formatdatepicker;
 
     getBuscarPersonaBja(buscarBeneficiario: BuscarBeneficiario): Observable<PersonaBJA[]> {
       return this.http.post<PersonaBJA[]>(`${this.host}/buscar`, buscarBeneficiario);
