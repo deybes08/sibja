@@ -4,6 +4,7 @@ import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
+import { formatdatepicker } from '../../../config/constantes';
 import { PersonaBJA } from '../../../entitiesSecondary/personaBJA';
 import { BuscarBeneficiario } from '../../../parametros/BuscarBeneficiario';
 
@@ -16,12 +17,19 @@ export class PersonaBJAService {
 
     constructor(private http: HttpClient) { }
 
+    formatdatepicker = formatdatepicker;
+
     getBuscarPersonaBja(buscarBeneficiario: BuscarBeneficiario): Observable<PersonaBJA[]> {
       return this.http.post<PersonaBJA[]>(`${this.host}/buscar`, buscarBeneficiario);
     }
 
-    getBuscarPersonaPorParametros(documento: string, nacimiento: string): Observable<PersonaBJA[]> {
-      return this.http.get<PersonaBJA[]>(`${this.host}/buscar/${documento}/${nacimiento}`).pipe(
+    getBuscarPersonaPorParametros(buscarBeneficiario: BuscarBeneficiario): Observable<any> {
+
+      if(buscarBeneficiario.complemento != undefined) {
+        buscarBeneficiario.nroDocumento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
+      }
+
+      return this.http.get<any>(`${this.host}/buscar/${buscarBeneficiario.nroDocumento}/${formatdatepicker(buscarBeneficiario.fechaNacimiento)}`).pipe(
         catchError(e => {
           console.log(e.error.mensaje);
           swal.fire('Cuidado', e.error.mensaje, 'warning');

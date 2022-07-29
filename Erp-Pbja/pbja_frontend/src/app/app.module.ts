@@ -90,10 +90,9 @@ import { TipoBeneficiarioComponent } from './pages/views/tipo-beneficiario/tipo-
     TipoPuntoDistribucionComponent,
     ParentescoComponent,
     PuntoDistribucionComponent,
+    TitularSuppvComponent,
     BeneficiarioComponent,
-    TipoBeneficiarioComponent,
-    TitularSuppvComponent
-
+    TipoBeneficiarioComponent
   ],
   imports: [
     AppRoutingModule,

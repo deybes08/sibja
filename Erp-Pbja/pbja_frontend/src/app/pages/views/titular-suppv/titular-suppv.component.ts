@@ -4,6 +4,7 @@ import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
+import { Beneficiario } from '../../../entities/beneficiario';
 import { Genero } from '../../../entities/genero';
 import { Persona } from '../../../entities/persona';
 import { PersonaBusqueda } from '../../../entities/personaBusqueda';
@@ -158,37 +159,37 @@ export class TitularSuppvComponent implements OnInit {
                   var i = 0;
                   ltPersona.forEach(element => {
                     var aux = new Titular();
-                    aux.persona = new Persona();
-                    aux.persona.primerApellido = element.primerApellido;
-                    aux.persona.segundoApellido = element.segundoApellido;
+                    aux.beneficiario = new Beneficiario();
+                    aux.beneficiario.primerApellido = element.primerApellido;
+                    aux.beneficiario.segundoApellido = element.segundoApellido;
                     // = element.tercerApellido;
-                    aux.persona.nombres = element.primerNombre + ' ' + element.segundoNombre + ' ' + element.tercerNombre;
-                    aux.persona.nroDocumento = element.documentoIdentidad;
-                    aux.persona.complemento = element.complemento;
-                    aux.persona.tipoDocumento = this.tipoDocumento;         
-                    aux.persona.extension = element.expedido;
-                    aux.persona.fechaNacimiento = element.fechaNacimiento;
+                    aux.beneficiario.nombres = element.primerNombre + ' ' + element.segundoNombre + ' ' + element.tercerNombre;
+                    aux.beneficiario.nroDocumento = element.documentoIdentidad;
+                    aux.beneficiario.complemento = element.complemento;
+                    aux.beneficiario.tipoDocumento = this.tipoDocumento;         
+                    aux.beneficiario.extension = element.expedido;
+                    aux.beneficiario.fechaNacimiento = element.fechaNacimiento;
                     // = element.defuncion;
-                    aux.persona.correoElectronico = '';
+                    aux.beneficiario.correoElectronico = '';
                     if(element.email != null){
-                      aux.persona.correoElectronico = element.email;
+                      aux.beneficiario.correoElectronico = element.email;
                     }
-                    aux.persona.celular = 0;
+                    aux.beneficiario.celular = 0;
                     if(element.celular != '' && element.celular != null){
-                      aux.persona.celular = Number.parseInt(element.celular);
+                      aux.beneficiario.celular = Number.parseInt(element.celular);
                     }
                     // = element.codigoUnico;
-                    aux.persona.genero = this.generos.filter(sexo => sexo.abreviatura == element.sexo)[0];
+                    aux.beneficiario.genero = this.generos.filter(sexo => sexo.abreviatura == element.sexo)[0];
                     switch (element.expedido) {
                       case 'QR':
-                        aux.persona.tipoDocumentoSegip = this.tipoDocumentoSegips.filter(tipo => tipo.descripcion == 'QR')[0];
+                        aux.beneficiario.tipoDocumentoSegip = this.tipoDocumentoSegips.filter(tipo => tipo.descripcion == 'QR')[0];
                         break;
                       case 'EXT':
-                        aux.persona.tipoDocumentoSegip = this.tipoDocumentoSegips.filter(tipo => tipo.descripcion == 'NORMAL')[0];
+                        aux.beneficiario.tipoDocumentoSegip = this.tipoDocumentoSegips.filter(tipo => tipo.descripcion == 'NORMAL')[0];
                         break;
                       default:
-                        aux.persona.tipoDocumentoSegip = this.tipoDocumentoSegips.filter(tipo => tipo.descripcion == 'NORMAL')[0];
-                        aux.persona.extension = element.expedido;
+                        aux.beneficiario.tipoDocumentoSegip = this.tipoDocumentoSegips.filter(tipo => tipo.descripcion == 'NORMAL')[0];
+                        aux.beneficiario.extension = element.expedido;
                         break;
                     }
 
@@ -249,24 +250,24 @@ export class TitularSuppvComponent implements OnInit {
       this.titulomodal = 'Edición De Registro';
       this.titular = titular;
 
-      var pEdad = this.calculoEdad(this.titular.persona.fechaNacimiento);
+      var pEdad = this.calculoEdad(this.titular.beneficiario.fechaNacimiento);
       this.edadPersona = pEdad;
-      this.validarCamposTipoDocumento(this.titular.persona.tipoDocumento);
+      this.validarCamposTipoDocumento(this.titular.beneficiario.tipoDocumento);
 
       this.bloquearDatosPrioritarios = false;
       this.nuevo = false;
     } else {
       this.titulomodal = 'Nuevo Registro';
       this.titular = new Titular();
-      this.titular.persona = new Persona();
-      this.titular.persona.nroDocumento = this.personaBusqueda.nroDocumento;
-      this.titular.persona.complemento = this.personaBusqueda.complemento;
-      this.titular.persona.fechaNacimiento = new Date(this.personaBusqueda.fechaNacimiento);
-      this.titular.persona.tipoDocumento = this.tipoDocumento;
-      this.titular.persona.genero = new Genero();
+      this.titular.beneficiario = new Beneficiario();
+      this.titular.beneficiario.nroDocumento = this.personaBusqueda.nroDocumento;
+      this.titular.beneficiario.complemento = this.personaBusqueda.complemento;
+      this.titular.beneficiario.fechaNacimiento = new Date(this.personaBusqueda.fechaNacimiento);
+      this.titular.beneficiario.tipoDocumento = this.tipoDocumento;
+      this.titular.beneficiario.genero = new Genero();
 
-      this.validarCamposTipoDocumento(this.titular.persona.tipoDocumento);
-      var pEdad = this.calculoEdad(this.titular.persona.fechaNacimiento);
+      this.validarCamposTipoDocumento(this.titular.beneficiario.tipoDocumento);
+      var pEdad = this.calculoEdad(this.titular.beneficiario.fechaNacimiento);
       this.edadPersona = pEdad;
 
       this.bloquearDatosPrioritarios = true;
@@ -279,15 +280,15 @@ export class TitularSuppvComponent implements OnInit {
     if ( this.estadoBoton ) {
       this.estadoBoton = false;
 
-      if (this.titular.persona.extension == null ||
-        this.titular.persona.extension == undefined) {
-        this.titular.persona.extension = "";
+      if (this.titular.beneficiario.extension == null ||
+        this.titular.beneficiario.extension == undefined) {
+        this.titular.beneficiario.extension = "";
       }
-
-      this.personaService.createPersona(this.titular.persona)
+//revisar bien
+      this.personaService.createPersona(this.titular.beneficiario)
       .subscribe((response) => {
         console.log(response);
-        this.titular.persona = response;
+        this.titular.beneficiario = response;
         this.titularService.createTitular(this.titular)
         .subscribe((response) => {
           this.getAllTitular();
@@ -296,7 +297,7 @@ export class TitularSuppvComponent implements OnInit {
           swal.fire({
             title: 'Nuevo Registro',
             html:
-            `<b>${response.titular.persona.nroDocumentoIdentidad}</b> : ${response.mensaje}`,
+            `<b>${response.titular.beneficiario.nroDocumentoIdentidad}</b> : ${response.mensaje}`,
             icon: 'success',
             confirmButtonColor: '#3085d6',
             confirmButtonText: 'Si'
@@ -380,23 +381,23 @@ export class TitularSuppvComponent implements OnInit {
   }
   validarCamposTipoDocumento(tipoDocumento) {
     if (tipoDocumento.idTipoDocumento == 1) {
-      if(this.titular.persona.nroDocumento.indexOf("e-") != -1 
-        || this.titular.persona.nroDocumento.indexOf("E-") != -1){
+      if(this.titular.beneficiario.nroDocumento.indexOf("e-") != -1 
+        || this.titular.beneficiario.nroDocumento.indexOf("E-") != -1){
 
-        this.titular.persona.tipoDocumentoSegip = this.tipoDocumentoSegips.filter(tipo => tipo.descripcion == 'NORMAL')[0];
+        this.titular.beneficiario.tipoDocumentoSegip = this.tipoDocumentoSegips.filter(tipo => tipo.descripcion == 'NORMAL')[0];
         //ocultar
         this.mostrarComplemento = false;
         this.mostrarExtension = false;
-        this.titular.persona.complemento = "";
-        this.titular.persona.extension = null;
+        this.titular.beneficiario.complemento = "";
+        this.titular.beneficiario.extension = null;
         //bloquear
         this.bloquearTipoDocumentoSegip = false;
       }
       else {
         this.mostrarComplemento = true;
         this.bloquearTipoDocumentoSegip = true;
-        if(this.titular.persona.tipoDocumentoSegip != null){
-          if(this.titular.persona.tipoDocumentoSegip.descripcion != 'QR'){
+        if(this.titular.beneficiario.tipoDocumentoSegip != null){
+          if(this.titular.beneficiario.tipoDocumentoSegip.descripcion != 'QR'){
             this.mostrarExtension = true;
           }
           else{
@@ -405,8 +406,8 @@ export class TitularSuppvComponent implements OnInit {
         }
         else{
           this.mostrarExtension = false;
-          this.titular.persona.tipoDocumentoSegip = null;
-          this.titular.persona.extension = null;
+          this.titular.beneficiario.tipoDocumentoSegip = null;
+          this.titular.beneficiario.extension = null;
         }
       }
     } else {
@@ -416,7 +417,7 @@ export class TitularSuppvComponent implements OnInit {
     }
   }
   validarCamposTipoDocumentoSegip(tipoDocumentoSegip) {
-    this.titular.persona.extension = null;
+    this.titular.beneficiario.extension = null;
     if (tipoDocumentoSegip.descripcion == "QR") {
       this.mostrarExtension = false;      
     } else {

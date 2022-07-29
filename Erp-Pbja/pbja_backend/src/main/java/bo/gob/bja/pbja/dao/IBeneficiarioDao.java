@@ -1,23 +1,19 @@
 package bo.gob.bja.pbja.dao;
 
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import java.sql.Date;
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-import bo.gob.bja.pbja.entities.BeneficiarioBancarizacion;
+import bo.gob.bja.pbja.entities.Beneficiario;
 
-public interface IBeneficiarioDao  extends JpaRepository<BeneficiarioBancarizacion, Long>{
+public interface IBeneficiarioDao extends JpaRepository<Beneficiario, Long> {
 
     @Query(value = "select * \n"
-    		+ "from bancarizacion.beneficiario \n"
-    		+ "where verificado  = :verificado and observado=false and departamento like CONCAT('%',replace(:departamento, '*', '%'),'%') and concat(nombrecompleto ,'%', documentoidentidad) like CONCAT('%',replace(:busqueda, '*', '%'),'%')  ", nativeQuery = true)
-    Page<BeneficiarioBancarizacion> findAllBeneficiarios(Pageable pageable, String busqueda, Boolean verificado, String departamento);
-    
-    BeneficiarioBancarizacion findByIdAndCodigoUnico(Long id,Long codigoUnico);
-    
-    @Query(value = "select * \n"
-    		+ "from bancarizacion.beneficiario \n"
-    		+ "where observacion is not null and concat(nombrecompleto ,'%', documentoidentidad) like CONCAT('%',replace(:busqueda, '*', '%'),'%')  ", nativeQuery = true)
-    Page<BeneficiarioBancarizacion> findAllBeneficiariosObservados(Pageable pageable, String busqueda);
+            + "from nucleo.persona p \n"
+            + "inner join nucleo_bono.beneficiario b on p.idpersona = b.idpersona \n"
+            + "where concat(p.nro_documento, p.complemento) = :nroDocumento \n"
+            + "and fecha_nacimiento = :fechaNacimeinto", nativeQuery = true)
+    List<Beneficiario> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimeinto);
 }
