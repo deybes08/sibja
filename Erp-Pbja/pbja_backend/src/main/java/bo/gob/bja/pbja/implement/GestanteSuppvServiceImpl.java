@@ -8,7 +8,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.pbja.daoSecondary.IGestanteSuppvDao;
-import bo.gob.bja.pbja.entitiesSecondary.CorresponsabilidadSuppv;
 import bo.gob.bja.pbja.entitiesSecondary.GestanteSuppv;
 import bo.gob.bja.pbja.services.IGestanteSuppvService;
 
@@ -40,12 +39,6 @@ public class GestanteSuppvServiceImpl implements IGestanteSuppvService{
     @Transactional(readOnly = true)
 	public List<GestanteSuppv> buscaDatosPersonaElegible(String documento, Date nacimiento) {
     	return gestanteSuppvDao.buscaDatosPersonaElegible(documento, nacimiento);
-	}
-
-	@Override
-    @Transactional(readOnly = true)
-	public List<CorresponsabilidadSuppv> buscaGestanteSuppvCorresponsabilidad(Long idGestante) {
-    	return gestanteSuppvDao.buscaGestanteSuppvCorresponsabilidad(idGestante);
 	}
 
     @Override
