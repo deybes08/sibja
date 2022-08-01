@@ -2,6 +2,7 @@ import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { Console } from 'console';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { Beneficiario } from '../../../entities/beneficiario';
@@ -51,6 +52,7 @@ export class TitularSuppvComponent implements OnInit {
   personasBJA: PersonaBJA[];
   edadPersona: string;
   pipe: DatePipe;
+  titularRepetido: boolean;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -128,7 +130,8 @@ export class TitularSuppvComponent implements OnInit {
           if(response.length > 0){
             //existe titular
             this.titulares = response as Titular[];
-            this.total = this.titulares.length;   
+            this.total = this.titulares.length;
+            this.titularRepetido = true;
           }
           else{
             this.beneficiarioService.getBeneficiario(this.buscarBeneficiario)
@@ -142,6 +145,7 @@ export class TitularSuppvComponent implements OnInit {
                   aux.idTitular = 0;
                   aux.beneficiario = this.beneficiarios[0];
                   this.titulares.push(aux);
+                  this.titularRepetido = true;
                 }
                 else{
                   //verifica en sql server
@@ -150,6 +154,14 @@ export class TitularSuppvComponent implements OnInit {
                       this.personasBJA = response.personaBja as PersonaBJA[];
                       
                       if(this.personasBJA.length > 0){
+
+                        if(response.repetido == 'no')
+                          this.titularRepetido = true;
+                        else{
+                          this.titularRepetido = false;
+                          swal.fire('Cuidado', `<b>Mensaje</b> : ${response.mensaje}`, 'warning');
+                        }
+                        
                         var ltPersona = this.personasBJA.filter(persona => persona.tipo == 'GESTANTE');
                         if(ltPersona.length == 0){
                           ltPersona = this.personasBJA.filter(persona => persona.tipo == 'TITULAR');
