@@ -160,7 +160,7 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
     , nativeQuery = true)
     List<GestanteSuppv> buscaDatosPersonaElegible(String documento, Date nacimiento);
 
-    @Query(value = "select cm.IdCorresponsabilidadMadre,cr.NumeroEmbarazo,cast(cr.FechaInscripcion as date) as FechaInscripcion \n" 
+    @Query(value = "select cm.IdCorresponsabilidadMadre,cast(cr.NumeroEmbarazo as int) as NumeroEmbarazo,cast(cr.FechaInscripcion as date) as FechaInscripcion \n" 
 		+ ",cast(cr.FechaUltimaMenstruacion as date) as FechaUltimaMenstruacion \n" 
 		+ ",case cm.NumeroControl when 5 then 'CP'	else 'CPN0' + convert(varchar,cm.NumeroControl) \n"
 		+ "end as UltimoControl,cast(cm.FechaControlReal as date) as FechaUltimoControl \n"

@@ -12,7 +12,7 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name ="CorresponsabilidadMadres", schema = "dbo")
+//@Table(name ="CorresponsabilidadMadres", schema = "dbo")
 public class CorresponsabilidadSuppv implements Serializable{
     
     private static final long serialVersionUID = 1L;
