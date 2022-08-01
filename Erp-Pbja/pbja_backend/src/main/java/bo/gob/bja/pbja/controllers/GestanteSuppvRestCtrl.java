@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import bo.gob.bja.pbja.entitiesSecondary.CorresponsabilidadSuppv;
 import bo.gob.bja.pbja.entitiesSecondary.GestanteSuppv;
 import bo.gob.bja.pbja.services.IGestanteSuppvService;
 
@@ -38,14 +39,23 @@ public class GestanteSuppvRestCtrl {
         Map<String, Object> response = new HashMap<>();
 
         try {
-            gestantes = gestanteSuppvService.buscaGestanteSuppvDos(documentoDos, fechaNacimiento);
+            gestantes = gestanteSuppvService.buscaDatosPersonaGestanteBja(documentoDos, fechaNacimiento);
+            if(gestantes.size() == 0){
+                gestantes = gestanteSuppvService.buscaDatosPersonaGestanteBjaPic(documentoDos, fechaNacimiento);
+                if(gestantes.size() == 0){
+                    gestantes = gestanteSuppvService.buscaDatosPersonaTitularGestantePic(documentoDos, fechaNacimiento);
+                    if(gestantes.size() == 0){
+                        gestantes = gestanteSuppvService.buscaDatosPersonaElegible(documentoDos, fechaNacimiento);
+                    }
+                }
+            }
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
-        response.put("personaBja", gestantes);
+        response.put("gestanteSuppv", gestantes);
 
         if (gestantes.size() > 2) {
             response.put("mensaje", "Existe más de un registro del Documento "
@@ -57,22 +67,17 @@ public class GestanteSuppvRestCtrl {
         if(gestantes.size() == 2){
             Integer contadorTitular = 0;
             Integer contadorGestante = 0;
+            GestanteSuppv gestanteBJA_aux = null;
             for (GestanteSuppv gestanteBJA : gestantes) {
                 switch (gestanteBJA.getTipo()) {
-                    case "GESTANTE":
+                    case "GESTANTE ELEGIBLE":
                         contadorGestante++;
+                        gestanteBJA_aux = gestanteBJA;
                         break;
-                    case "TITULAR":
+                    case "TITULAR ELEGIBLE":
                         contadorTitular++;
                         break;
                 }
-            }
-
-            if(contadorTitular == 2){
-                response.put("mensaje", "Existe más de un registro del Documento ".concat(documentoDos)
-                .concat(": como TITULAR en la Base de Datos"));
-                response.put("repetido", "si");
-                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
             }
 
             if(contadorGestante == 2){
@@ -80,10 +85,17 @@ public class GestanteSuppvRestCtrl {
                 .concat(" como GESTANTE en la Base de Datos"));
                 response.put("repetido", "si");
                 return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+            }            
+            if(contadorTitular == 2){
+                response.put("mensaje", "Existe más de un registro del Documento ".concat(documentoDos)
+                .concat(": como TITULAR en la Base de Datos"));
+                response.put("repetido", "si");
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
             }
 
-            if( (gestantes.size() == 2) && (contadorTitular == 1 || contadorGestante == 1) ) {
-                gestantes.remove(1);
+            if((gestantes.size() == 2) && (contadorTitular == 1 || contadorGestante == 1)) {
+                gestantes.remove(2);
+                gestantes.add(gestanteBJA_aux);
                 response.put("repetido", "no");
                 return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
             }
@@ -91,5 +103,10 @@ public class GestanteSuppvRestCtrl {
         
         response.put("repetido", "no");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/gestanteSuppv/buscarCorresponsabilidad/{idGestante}")
+    public List<CorresponsabilidadSuppv> buscaGestanteSuppvCorresponsabilidad(@PathVariable Long idGestante) {
+        return gestanteSuppvService.buscaGestanteSuppvCorresponsabilidad(idGestante);
     }
 }

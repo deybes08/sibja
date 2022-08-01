@@ -48,19 +48,6 @@ public class GestanteSuppv implements Serializable{
     @Column(name = "Celular")
     private String celular;
 
-    @Column(name = "IdCorresponsabilidadMadre")
-    private Long idCorresponsabilidadMadre;
-    @Column(name = "NumeroEmbarazo")
-    private String numeroEmbarazo;
-    @Column(name = "FechaInscripcion")
-    private String fechaInscripcion;
-    @Column(name = "FechaUltimaMenstruacion")
-    private String fechaUltimaMenstruacion;
-    @Column(name = "UltimoControl")
-    private String ultimoControl;
-    @Column(name = "FechaUltimoControl")
-    private String fechaUltimoControl;
-
     @Column(name = "Tipo")
     private String tipo;  
 }

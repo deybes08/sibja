@@ -31,8 +31,8 @@ public class BeneficiarioServiceImpl implements IBeneficiarioService{
 
     @Override
     @Transactional
-    public List<Beneficiario> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimeinto) {
-        return beneficiarioDao.findByDocumentoAndFechaNacimiento(nroDocumento, fechaNacimeinto);
+    public List<Beneficiario> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimiento) {
+        return beneficiarioDao.findByDocumentoAndFechaNacimiento(nroDocumento, fechaNacimiento);
     }
 
     @Override

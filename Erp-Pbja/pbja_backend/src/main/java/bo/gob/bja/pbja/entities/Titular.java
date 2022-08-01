@@ -26,7 +26,7 @@ public class Titular implements Serializable{
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_titular")
+    @Column(name = "idtitular")
     private Long idTitular;
     
 	@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })

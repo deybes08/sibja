@@ -5,6 +5,7 @@ import swal from 'sweetalert2';
 import { catchError, map, tap } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 import { Titular } from '../../../entities/titular';
+import { BuscarBeneficiario } from '../../../parametros/BuscarBeneficiario';
 
 @Injectable({
   providedIn: 'root'
@@ -61,6 +62,16 @@ export class TitularSuppvService {
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Eliminar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  getTitular(buscarBeneficiario: BuscarBeneficiario): Observable<any> {
+    return this.http.get<any>(`${this.host}/${buscarBeneficiario.nroDocumento+buscarBeneficiario.complemento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
         return throwError(e);
       })
     );

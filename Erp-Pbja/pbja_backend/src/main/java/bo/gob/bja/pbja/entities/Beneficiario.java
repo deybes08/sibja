@@ -28,4 +28,11 @@ public class Beneficiario extends Persona{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_pais")
     private Pais pais;
+
+    @Column(name = "tipo_migrado", nullable = false, length = 15)
+    private String tipoMigrado;
+    @Column(name = "id_beneficiario_migrado", nullable = false)
+    private Long idBeneficiarioMigrado;
+    @Column(name = "codigo_unico_migrado", nullable = false)
+    private Long codigoUnicoMigrado;
 }

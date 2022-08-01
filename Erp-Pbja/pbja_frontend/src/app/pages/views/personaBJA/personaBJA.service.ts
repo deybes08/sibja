@@ -24,12 +24,11 @@ export class PersonaBJAService {
     }
 
     getBuscarPersonaPorParametros(buscarBeneficiario: BuscarBeneficiario): Observable<any> {
-
-      if(buscarBeneficiario.complemento != undefined) {
-        buscarBeneficiario.nroDocumento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
+      var documento = buscarBeneficiario.nroDocumento;
+      if(buscarBeneficiario.complemento != undefined && buscarBeneficiario.complemento != '') {
+        documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
       }
-
-      return this.http.get<any>(`${this.host}/buscar/${buscarBeneficiario.nroDocumento}/${formatdatepicker(buscarBeneficiario.fechaNacimiento)}`).pipe(
+      return this.http.get<any>(`${this.host}/buscar/${documento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
         catchError(e => {
           console.log(e.error.mensaje);
           swal.fire('Cuidado', e.error.mensaje, 'warning');

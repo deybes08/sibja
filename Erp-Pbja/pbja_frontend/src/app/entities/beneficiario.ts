@@ -8,6 +8,10 @@ export class Beneficiario extends Persona{
     defuncion: boolean;
     tipo: string;
     idAnterior: number;
+
+    tipoMigrado: string;
+    idBeneficiarioMigrado: number;
+    codigoUnicoMigrado: number;
     
     pais: Pais;
 }
