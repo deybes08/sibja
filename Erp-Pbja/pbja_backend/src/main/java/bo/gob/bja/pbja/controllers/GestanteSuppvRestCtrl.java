@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.pbja.entitiesSecondary.CorresponsabilidadSuppv;
 import bo.gob.bja.pbja.entitiesSecondary.GestanteSuppv;
+import bo.gob.bja.pbja.services.ICorresponsabilidadSuppvService;
 import bo.gob.bja.pbja.services.IGestanteSuppvService;
 
 @RestController
@@ -24,6 +25,9 @@ public class GestanteSuppvRestCtrl {
     
     @Autowired
     private IGestanteSuppvService gestanteSuppvService;
+
+    @Autowired
+    private ICorresponsabilidadSuppvService corresponsabilidadSuppvService;
 
     @GetMapping("/gestanteSuppv/buscar/{documento}/{nacimiento}")
     public List<GestanteSuppv> buscaGestanteSuppv(@PathVariable String documento,@PathVariable String nacimiento) {
@@ -107,6 +111,6 @@ public class GestanteSuppvRestCtrl {
 
     @GetMapping("/gestanteSuppv/buscarCorresponsabilidad/{idGestante}")
     public List<CorresponsabilidadSuppv> buscaGestanteSuppvCorresponsabilidad(@PathVariable Long idGestante) {
-        return gestanteSuppvService.buscaGestanteSuppvCorresponsabilidad(idGestante);
+        return corresponsabilidadSuppvService.buscaGestanteSuppvCorresponsabilidad(idGestante);
     }
 }

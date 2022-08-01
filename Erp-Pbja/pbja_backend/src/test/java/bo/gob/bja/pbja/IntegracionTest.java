@@ -65,170 +65,176 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 
 	/*******************************DetalleCausa****************************/
 	
-	// @Test
-	// public void indexDetalleCausa() throws Exception {
-	// 	Causa c=new Causa();
-	// 	c.setDescripcion("OTROS");
-	// 	c.setEstado(true);
-	// 	causaService.save(c);
+	@Test
+	public void indexDetalleCausa() throws Exception {
+		Causa c=new Causa();
+		c.setDescripcion("OTROS");
+		c.setEstado(true);
+		c.setAbreviatura("O");
+		causaService.save(c);
 
-	// 	Subsidio s=new Subsidio();s=null;
-	// 	SuspencionSubsidio ss=new SuspencionSubsidio();
-	// 	ss.setComprobanteCausal("comprobante");
-	// 	LocalDate fecha = LocalDate.now();
-	// 	ss.setFechaSuspencion(fecha);
-	// 	ss.setSubsidio(s);
-	// 	suspencionSubsidioService.save(ss);
+		Subsidio s=new Subsidio();s=null;
+		SuspencionSubsidio ss=new SuspencionSubsidio();
+		ss.setComprobanteCausal("comprobante");
+		LocalDate fecha = LocalDate.now();
+		ss.setFechaSuspencion(fecha);
+		ss.setSubsidio(s);
+		suspencionSubsidioService.save(ss);
 		
-	// 	DetalleCausa dc=new DetalleCausa();
-	// 	dc.setCausa(c);
-	// 	dc.setSuspencionSubsidio(ss);
-	// 	detalleCausaService.save(dc);
+		DetalleCausa dc=new DetalleCausa();
+		dc.setCausa(c);
+		dc.setSuspencionSubsidio(ss);
+		detalleCausaService.save(dc);
 
-	// 	mockMvc.perform(get("/api/detalleCausa")).andExpect(status().isOk())
-	// 	.andExpect(jsonPath("$.size()", greaterThan(0)));
+		mockMvc.perform(get("/api/detalleCausa")).andExpect(status().isOk())
+		.andExpect(jsonPath("$.size()", greaterThan(0)));
 
-	// }
+	}
 
-	// @Test
-	// public void showDetalleCausa() throws Exception {
+	@Test
+	public void showDetalleCausa() throws Exception {
 			
-	// Causa c=new Causa();
-	// c.setDescripcion("OTROS");
-	// c.setEstado(true);
-	// causaService.save(c);
+	Causa c=new Causa();
+	c.setDescripcion("OTROS");
+	c.setEstado(true);
+	c.setAbreviatura("O");
+	causaService.save(c);
 	
-	// Subsidio s=new Subsidio();s=null;
-	// SuspencionSubsidio ss=new SuspencionSubsidio();
-	// ss.setComprobanteCausal("comprobante");
-	// LocalDate fecha = LocalDate.now();
-	// ss.setFechaSuspencion(fecha);
-	// ss.setSubsidio(s);
-	// suspencionSubsidioService.save(ss);
+	Subsidio s=new Subsidio();s=null;
+	SuspencionSubsidio ss=new SuspencionSubsidio();
+	ss.setComprobanteCausal("comprobante");
+	LocalDate fecha = LocalDate.now();
+	ss.setFechaSuspencion(fecha);
+	ss.setSubsidio(s);
+	suspencionSubsidioService.save(ss);
 
-	// DetalleCausa dc=new DetalleCausa();
-	// dc.setCausa(c);
-	// dc.setSuspencionSubsidio(ss);
-	// detalleCausaService.save(dc);
+	DetalleCausa dc=new DetalleCausa();
+	dc.setCausa(c);
+	dc.setSuspencionSubsidio(ss);
+	detalleCausaService.save(dc);
 
-	// Long id=dc.getIdDetalleCausa();	
+	Long id=dc.getIdDetalleCausa();	
 	
-	// mockMvc.perform(get("/api/detalleCausa/"+id)).andExpect(status().isOk())
-	// .andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
-	// .andDo(MockMvcResultHandlers.print());
+	mockMvc.perform(get("/api/detalleCausa/"+id)).andExpect(status().isOk())
+	.andExpect(content().contentType(MediaType.APPLICATION_JSON_VALUE))
+	.andDo(MockMvcResultHandlers.print());
 
-	// }
+	}
 
-	// @Test
-	// public void createDetalleCausa() throws Exception {
-	// Causa c=new Causa();
-	// c.setDescripcion("OTROS");
-	// c.setEstado(true);
-	// causaService.save(c);
+	@Test
+	public void createDetalleCausa() throws Exception {
+	Causa c=new Causa();
+	c.setDescripcion("OTROS");
+	c.setEstado(true);
+	c.setAbreviatura("O");
+	causaService.save(c);
 		
-	// Subsidio s=new Subsidio();s=null;
-	// SuspencionSubsidio ss=new SuspencionSubsidio();
-	// ss.setComprobanteCausal("comprobante");
-	// LocalDate fecha = LocalDate.now();
-	// ss.setFechaSuspencion(fecha);
-	// ss.setSubsidio(s);
-	// suspencionSubsidioService.save(ss);
+	Subsidio s=new Subsidio();s=null;
+	SuspencionSubsidio ss=new SuspencionSubsidio();
+	ss.setComprobanteCausal("comprobante");
+	LocalDate fecha = LocalDate.now();
+	ss.setFechaSuspencion(fecha);
+	ss.setSubsidio(s);
+	suspencionSubsidioService.save(ss);
 		
-	// DetalleCausa dc=new DetalleCausa();
-	// dc.setCausa(c);
-	// dc.setSuspencionSubsidio(ss);
+	DetalleCausa dc=new DetalleCausa();
+	dc.setCausa(c);
+	dc.setSuspencionSubsidio(ss);
 	
-	// ObjectMapper om=new ObjectMapper();
-	// om.registerModule(new JavaTimeModule());	
+	ObjectMapper om=new ObjectMapper();
+	om.registerModule(new JavaTimeModule());	
 
-	// mockMvc.perform(
-	// 				post("/api/detalleCausa")
-	// 				.contentType(MediaType.APPLICATION_JSON)
-	// 				.accept(MediaType.APPLICATION_JSON)
-	// 				.content(om.writeValueAsString(dc))
-	// 				)
-	// 				//.andExpect(status().isOk())
-	// 				//.andExpect(jsonPath("$.causa*", isEmptyOrNullString()))
-	// 				.andExpect(MockMvcResultMatchers.status().isCreated())
-	// 				.andDo(MockMvcResultHandlers.print());
-	// }
+	mockMvc.perform(
+					post("/api/detalleCausa")
+					.contentType(MediaType.APPLICATION_JSON)
+					.accept(MediaType.APPLICATION_JSON)
+					.content(om.writeValueAsString(dc))
+					)
+					//.andExpect(status().isOk())
+					//.andExpect(jsonPath("$.causa*", isEmptyOrNullString()))
+					.andExpect(MockMvcResultMatchers.status().isCreated())
+					.andDo(MockMvcResultHandlers.print());
+	}
 
-	// @Test
-	// public void updateDetalleCausa() throws Exception {
-	// Causa c=new Causa();
-	// c.setDescripcion("OTROS");
-	// c.setEstado(true);
-	// causaService.save(c);
+	@Test
+	public void updateDetalleCausa() throws Exception {
+	Causa c=new Causa();
+	c.setDescripcion("OTROS");
+	c.setEstado(true);
+	c.setAbreviatura("O");
+	causaService.save(c);
 
-	// Subsidio s=new Subsidio();s=null;
-	// SuspencionSubsidio ss=new SuspencionSubsidio();
-	// ss.setComprobanteCausal("comprobante");
-	// LocalDate fecha = LocalDate.now();
-	// ss.setFechaSuspencion(fecha);
-	// ss.setSubsidio(s);
-	// suspencionSubsidioService.save(ss);
+	Subsidio s=new Subsidio();s=null;
+	SuspencionSubsidio ss=new SuspencionSubsidio();
+	ss.setComprobanteCausal("comprobante");
+	LocalDate fecha = LocalDate.now();
+	ss.setFechaSuspencion(fecha);
+	ss.setSubsidio(s);
+	suspencionSubsidioService.save(ss);
 		
-	// DetalleCausa dc=new DetalleCausa();
-	// dc.setCausa(c);
-	// dc.setSuspencionSubsidio(ss);
-	// detalleCausaService.save(dc);
-	// Long id=dc.getIdDetalleCausa();
+	DetalleCausa dc=new DetalleCausa();
+	dc.setCausa(c);
+	dc.setSuspencionSubsidio(ss);
+	detalleCausaService.save(dc);
+	Long id=dc.getIdDetalleCausa();
 
-	// ObjectMapper om=new ObjectMapper();
-	// om.registerModule(new JavaTimeModule());	
+	ObjectMapper om=new ObjectMapper();
+	om.registerModule(new JavaTimeModule());	
 	
-	// Causa c1=new Causa();
-	// c1.setDescripcion("OTROS");
-	// c1.setEstado(true);
-	// causaService.save(c1);
+	Causa c1=new Causa();
+	c1.setDescripcion("OTROS");
+	c1.setEstado(true);
+	c1.setAbreviatura("O");
+	causaService.save(c1);
 
-	// dc.setCausa(c1);	
+	dc.setCausa(c1);	
 	
-	// mockMvc.perform(
-	// 				put("/api/detalleCausa/"+id)
-	// 				.contentType(MediaType.APPLICATION_JSON)
-	// 				.accept(MediaType.APPLICATION_JSON)
-	// 				.content(om.writeValueAsString(dc))
-	// 				)
-	// 				.andExpect(MockMvcResultMatchers.status().isCreated()) //201 400
-	// 				.andDo(MockMvcResultHandlers.print());
-	// }
+	mockMvc.perform(
+					put("/api/detalleCausa/"+id)
+					.contentType(MediaType.APPLICATION_JSON)
+					.accept(MediaType.APPLICATION_JSON)
+					.content(om.writeValueAsString(dc))
+					)
+					.andExpect(MockMvcResultMatchers.status().isCreated()) //201 400
+					.andDo(MockMvcResultHandlers.print());
+	}
 
-	// @Test
-	// public void deleteDetalleCausa() throws Exception {
+	@Test
+	public void deleteDetalleCausa() throws Exception {
 	
 
-	// ObjectMapper om=new ObjectMapper();
-	// om.registerModule(new JavaTimeModule());	
+	ObjectMapper om=new ObjectMapper();
+	om.registerModule(new JavaTimeModule());	
 	
-	// Causa c=new Causa();
-	// c.setDescripcion("OTROS");
-	// c.setEstado(true);
-	// causaService.save(c);
+	Causa c=new Causa();
+	c.setDescripcion("OTROS");
+	c.setEstado(true);
+	c.setAbreviatura("O");
+	causaService.save(c);
 
-	// Subsidio s=new Subsidio();s=null;
-	// SuspencionSubsidio ss=new SuspencionSubsidio();
-	// ss.setComprobanteCausal("comprobante");
-	// LocalDate fecha = LocalDate.now();
-	// ss.setFechaSuspencion(fecha);
-	// ss.setSubsidio(s);
-	// suspencionSubsidioService.save(ss);
+	Subsidio s=new Subsidio();s=null;
+	SuspencionSubsidio ss=new SuspencionSubsidio();
+	ss.setComprobanteCausal("comprobante");
+	LocalDate fecha = LocalDate.now();
+	ss.setFechaSuspencion(fecha);
+	ss.setSubsidio(s);
+	suspencionSubsidioService.save(ss);
 		
-	// DetalleCausa dc=new DetalleCausa();
-	// dc.setCausa(c);
-	// dc.setSuspencionSubsidio(ss);
-	// detalleCausaService.save(dc);
+	DetalleCausa dc=new DetalleCausa();
+	dc.setCausa(c);
+	dc.setSuspencionSubsidio(ss);
+	detalleCausaService.save(dc);
 
-	// Long id=dc.getIdDetalleCausa();
+	Long id=dc.getIdDetalleCausa();
 	
-	// mockMvc.perform(
-	// 				delete("/api/detalleCausa/"+id)
-	// 				.contentType(MediaType.APPLICATION_JSON)
-	// 				.accept(MediaType.APPLICATION_JSON)
-	// 				)
-	// 				.andExpect(status().isOk())
-	// 				.andDo(MockMvcResultHandlers.print());
-	// }
+	mockMvc.perform(
+					delete("/api/detalleCausa/"+id)
+					.contentType(MediaType.APPLICATION_JSON)
+					.accept(MediaType.APPLICATION_JSON)
+					)
+					.andExpect(status().isOk())
+					.andDo(MockMvcResultHandlers.print());
+	}
 
 	/*********************SuspencionSubsidio*************************/
 
