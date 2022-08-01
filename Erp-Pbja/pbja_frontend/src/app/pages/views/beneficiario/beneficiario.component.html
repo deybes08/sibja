@@ -26,8 +26,7 @@
                     #fechaN="ngbDatepicker" 
                     [minDate]="fechaLimitInicio"
                     [maxDate]="fechaLimitFin"
-                    [(ngModel)]="buscarBeneficiario.fechaNacimiento"
-                    (dateSelect)="buscarBeneficiario.fechaNacimiento = formatdatepicker($event)" 
+                    [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
                     (click)="fechaN.toggle()"  
                     [disabled]="false"
                     readonly>

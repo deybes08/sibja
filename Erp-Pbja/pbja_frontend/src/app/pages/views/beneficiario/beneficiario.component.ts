@@ -47,6 +47,7 @@ export class BeneficiarioComponent implements OnInit {
   estadoBoton: boolean;
   fechaLimitInicio: NgbDateStruct;
   fechaLimitFin: NgbDateStruct;
+  deshabilitar: boolean = true;
 
   modalOptionsCalendario: NgbModalOptions;
   modalOptions: NgbModalOptions;
