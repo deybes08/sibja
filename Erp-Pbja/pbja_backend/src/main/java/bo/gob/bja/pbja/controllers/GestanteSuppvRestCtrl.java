@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.pbja.entitiesSecondary.CorresponsabilidadSuppv;
 import bo.gob.bja.pbja.entitiesSecondary.GestanteSuppv;
 import bo.gob.bja.pbja.services.IGestanteSuppvService;
 
@@ -24,7 +23,7 @@ public class GestanteSuppvRestCtrl {
     
     @Autowired
     private IGestanteSuppvService gestanteSuppvService;
-
+    
     @GetMapping("/gestanteSuppv/buscar/{documento}/{nacimiento}")
     public List<GestanteSuppv> buscaGestanteSuppv(@PathVariable String documento,@PathVariable String nacimiento) {
         Date fechaNacimiento = Date.valueOf(nacimiento);
@@ -105,8 +104,4 @@ public class GestanteSuppvRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
 
-    @GetMapping("/gestanteSuppv/buscarCorresponsabilidad/{idGestante}")
-    public List<CorresponsabilidadSuppv> buscaGestanteSuppvCorresponsabilidad(@PathVariable Long idGestante) {
-        return gestanteSuppvService.buscaGestanteSuppvCorresponsabilidad(idGestante);
-    }
 }
