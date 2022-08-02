@@ -43,6 +43,8 @@ export class BeneficiarioComponent implements OnInit {
   fechaLimitInicio: NgbDateStruct;
   fechaLimitFin: NgbDateStruct;
   deshabilitar: boolean = true;
+  verTablaBeneficiarios: boolean = false;
+  verTablaGestantes: boolean = false;
 
   modalOptions: NgbModalOptions;
   pipe: DatePipe;
@@ -106,6 +108,23 @@ export class BeneficiarioComponent implements OnInit {
     }
   }
 
+  getBeneficiario() {
+    this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario).subscribe((response) => {
+      
+      if(response.length > 0){
+        this.beneficiarios = response;
+        this.verTablaBeneficiarios = true;
+        this.verTablaGestantes = false;
+        console.log('Beneficiario:', this.beneficiarios);
+      } else {
+        this.getBuscarBeneficiario();
+        this.verTablaBeneficiarios = false;
+        this.verTablaGestantes = true;
+      }
+      
+    });
+  }
+
   verificarGestante(gestante, verificar) {
     this.gestanteSuppv = gestante;
     this.asignarValor();
@@ -132,9 +151,9 @@ export class BeneficiarioComponent implements OnInit {
       this.gestanteSuppv.segundoNombre +
       " " +
       this.gestanteSuppv.tercerNombre;
-    this.beneficiario.tipo = this.gestanteSuppv.tipo;
-    this.beneficiario.idAnterior = this.gestanteSuppv.id;
-    this.beneficiario.codigoUnicoMigrado = this.gestanteSuppv.id;
+    this.beneficiario.tipoMigrado = this.gestanteSuppv.tipo;
+    this.beneficiario.codigoUnicoMigrado = this.gestanteSuppv.codigoUnico;
+    this.beneficiario.idBeneficiarioMigrado = this.gestanteSuppv.id;
   }
 
 
@@ -161,13 +180,6 @@ export class BeneficiarioComponent implements OnInit {
         });
       });
     }
-  }
-
-  getBeneficiario() {
-    this.beneficiarioService.getBeneficiario(this.buscarBeneficiario).subscribe((response) => {
-      this.beneficiarios = response;
-      console.log('Beneficiario:', this.beneficiarios);
-    });
   }
 
   getAllTipoDocumentos() {

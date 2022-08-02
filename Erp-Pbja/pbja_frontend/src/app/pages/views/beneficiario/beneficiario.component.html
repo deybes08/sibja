@@ -41,7 +41,7 @@
                         class="btn btn-info" 
                         type="button" 
                         title="BUSCAR"
-                        (click)="getBuscarBeneficiario()">
+                        (click)="getBeneficiario()">
                             <i class="fa fa-search"></i>
                         </button>
                     </span>
@@ -49,7 +49,7 @@
             </div>
         </div>
 
-        <div data-scrollbar="true" data-height="280px">
+        <div data-scrollbar="true" data-height="280px" [hidden]="!verTablaGestantes">
             <div class="table-responsive">
                 <div class="alert alert-info" *ngIf="gestantesSuppv?.length == 0">
                     <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
@@ -85,11 +85,60 @@
                             <td>
                                 <a
                                 href="javascript:void(0)" 
-                                class="btn btn-sm btn-info mr-1" 
+                                class="btn btn-sm btn-info" 
                                 title="VERIFICAR REGISTRO"
                                 (click)="verificarGestante(gestante,verificar)"
                                 [hidden]="!estadoBoton">
                                     <i class="fa fa-eye"></i>
+                                </a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px" [hidden]="!verTablaBeneficiarios">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="beneficiarios?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet" *ngIf="beneficiarios?.length>0">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Fecha nacimiento</th>
+                            <th>Nro. Documento</th>
+                            <th>Expedido</th>
+                            <th>Nombre completo</th>
+                            <th>Celular</th>
+                            <th>Correo</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let beneficiario of beneficiarios; let i = index " >
+                            <td>{{i + 1}}</td>
+                            <td>{{ beneficiario.fechaNacimiento }}</td>
+                            <td>{{ beneficiario.nroDocumento }}</td>
+                            <td>{{ beneficiario.expedido}}</td>
+                            <td>
+                                {{ beneficiario.nombres + ' ' + beneficiario.primerApellido + ' ' + beneficiario.segundoApellido }}
+                            </td>
+                            <td>
+                                {{ beneficiario.celular }}
+                            </td>
+                            <td>
+                                {{ beneficiario.correoElectronico }}
+                            </td>
+                            <td>
+                                <a
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-info" 
+                                title="VERIFICAR REGISTRO"
+                                (click)="buscarCorresponsabilidad(beneficiario)"
+                                [hidden]="!estadoBoton">
+                                    <i class="fa fa-book"></i>
                                 </a>
                             </td>
                         </tr>

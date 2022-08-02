@@ -18,18 +18,14 @@ import lombok.Data;
 @DiscriminatorValue("BENEFICIARIO")
 public class Beneficiario extends Persona{
 
-    @Column(name="codigo_beneficiario", length = 15)
-    private String codigoBeneficiario;
     private Boolean defuncion;
-    @Column(length = 15) 
-    private String tipo;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_pais")
     private Pais pais;
 
-    @Column(name = "tipo_migrado", nullable = false, length = 15)
+    @Column(name = "tipo_migrado", nullable = false, length = 20)
     private String tipoMigrado;
     @Column(name = "id_beneficiario_migrado", nullable = false)
     private Long idBeneficiarioMigrado;
