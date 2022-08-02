@@ -7,9 +7,9 @@
           <div class="col-md-3 "> 
             <div class="input-group">
               <label class="col-form-label text-right p-r-5">DEPARTAMENTO : </label>
-              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0">
-                <option value=" " selected>Seleccione...</option>
-                <option *ngFor="let dato of ddepartamentos" [value]="dato.id">{{dato.desc}}</option>
+              <select class="form-control" [(ngModel)]="departamento" name="departamento" (ngModelChange)="pagina = 0;">
+                <option value="undefined" selected>Todos</option>
+                <option *ngFor="let dato of ddepartamentos" [value]="dato.descripcion">{{dato.descripcion}}</option>
               </select>
             </div>
           </div>
