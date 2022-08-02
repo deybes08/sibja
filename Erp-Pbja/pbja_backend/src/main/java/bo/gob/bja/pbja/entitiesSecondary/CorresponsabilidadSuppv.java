@@ -18,8 +18,8 @@ public class CorresponsabilidadSuppv implements Serializable{
     private static final long serialVersionUID = 1L;
 
     @Id
-    @Column(name = "IdCorresponsabilidadMadre")
-    private Long idCorresponsabilidadMadre;
+    @Column(name = "Id")
+    private Long id;
     @Column(name = "NumeroEmbarazo")
     private Integer numeroEmbarazo;
     @Column(name = "FechaInscripcion")

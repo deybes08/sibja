@@ -89,9 +89,8 @@ public class BeneficiarioRestCtrl {
         } 
 
         try {
-            beneficiarioActual.setCodigoBeneficiario(beneficiario.getCodigoBeneficiario());
             beneficiarioActual.setDefuncion(beneficiario.getDefuncion());
-            beneficiarioActual.setTipo(beneficiario.getTipo());
+            beneficiarioActual.setTipoMigrado(beneficiario.getTipoMigrado());
             beneficiarioActual.setPais(beneficiario.getPais());
             beneficiarioActual.setTipoMigrado(beneficiario.getTipoMigrado());
             beneficiarioActual.setIdBeneficiarioMigrado(beneficiario.getIdBeneficiarioMigrado());

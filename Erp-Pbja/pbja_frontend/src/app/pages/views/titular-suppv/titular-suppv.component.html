@@ -19,14 +19,15 @@
                 [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
                 'is-valid':complemento?.valid}"
                 (ngModelChange)="buscarBeneficiario.complemento = $event.toUpperCase()">
-              <input
-                type="text" [(ngModel)]="buscarBeneficiario.fechaNacimiento"
-                name="fechaNacimientoB" class="form-control"                
-                placeholder="Fecha Nacimiento" #fechaNacimientoB="ngModel" readonly >
-              <span class="input-group-append">
-                  <button class="btn btn-warning" type="button" title="Calendario"
-                  (click)="calendarioModal(calendario)"><i class="fa fa-edit"></i></button>
-              </span>
+              <input 
+                class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker 
+                #fechaN="ngbDatepicker" [minDate]="fechaLimitInicio" [maxDate]="fechaLimitFin"
+                [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
+                (click)="fechaN.toggle()" [disabled]="false" readonly>
+                <button 
+                class="btn btn-primary fa fa-calendar" (click)="fechaN.toggle()" type="button">
+                </button>
+
               <span class="input-group-append">
                 <button class="btn btn-info" type="button" title="BUSCAR"
                 (click)="buscaPersona(am)"><i class="fa fa-search"></i></button>
@@ -68,7 +69,7 @@
                         <td>
                             <a
                             href="javascript:void(0)" class="btn btn-sm btn-warning mr-1"
-                            title="VER DATOS"
+                            title="VER DATOS" [hidden]="titularRepetido==false"
                             (click)="amTitular(titular,am)"><i class="fa fa-edit"></i></a>
                         </td>
                     </tr>
@@ -91,58 +92,6 @@
             </ngb-pagination>
         </div>
       </div>
-<!-- tabla titulares -->
-      <!-- <div data-scrollbar="true" data-height="280px">
-        <div class="table-responsive">
-            <div class="alert alert-info" *ngIf="titulares?.length == 0">
-                <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
-            </div>
-            <table class="table table-hover table-stripet" *ngIf="titulares?.length>0">
-                <thead>
-                    <tr>
-                        <th>Nro.</th>
-                        <th>Número Documento</th>
-                        <th>Primer Apellido</th>
-                        <th>Segundo Apellido</th>
-                        <th>Nombres</th>
-                        <th>Género</th>
-                        <th>Opciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let titular of titulares; let i = index " >
-                        <td>{{i + 1}}</td>
-                        <td>{{titular.persona.nroDocumento}}</td>
-                        <td>{{titular.persona.primerApellido}}</td>
-                        <td>{{titular.persona.segundoApellido}}</td>
-                        <td>{{titular.persona.nombres}}</td>
-                        <td>{{titular.persona.genero.descripcion}}</td>
-                        <td>
-                            <a
-                            href="javascript:void(0)" class="btn btn-sm btn-warning mr-1"
-                            title="EDITAR TITULAR"
-                            (click)="amTitular(titular,am)"><i class="fa fa-edit"></i></a>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-
-            <ngb-pagination
-            class="d-flex justify-content-center table-responsive"
-            *ngIf="titulares?.length>0"
-            (pageChange)="cambioPagina($event)"
-            [collectionSize]="totalElements"
-            [(page)]="currenPage"
-            [pageSize]="itemsPage"
-            [maxSize]="10"
-            [rotate]="true"
-            [boundaryLinks]="true"
-            >
-                <ng-template ngbPaginationPrevious>Anterior</ng-template>
-                <ng-template ngbPaginationNext>Siguiente</ng-template>
-            </ngb-pagination>
-        </div>
-      </div> -->
   </div>
 
 </panel>
