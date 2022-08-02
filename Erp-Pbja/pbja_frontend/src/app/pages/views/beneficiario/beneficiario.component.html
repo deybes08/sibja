@@ -542,7 +542,7 @@
                         <button 
                         class="btn btn-info" 
                         type="button" 
-                        title="BUSCAR"
+                        untitle="BUSCAR"
                         (click)="getBuscarBeneficiario()"
                         >
                             <i class="fa fa-search"></i>
@@ -614,21 +614,6 @@
                         </tr>
                     </tbody>
                 </table>
-    
-                <!-- <ngb-pagination
-                class="d-flex justify-content-center table-responsive"
-                *ngIf="causas?.length>0"
-                (pageChange)="cambioPagina($event)"
-                [collectionSize]="totalElements"
-                [(page)]="currenPage"
-                [pageSize]="itemsPage"
-                [maxSize]="10"
-                [rotate]="true"
-                [boundaryLinks]="true"
-                >
-                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
-                    <ng-template ngbPaginationNext>Siguiente</ng-template>
-                </ngb-pagination> -->
             </div>
         </div>
     </div>
