@@ -120,3 +120,23 @@ import { nombremes } from "./constantes";
       }
     }
   }
+
+
+  export const donutChartOptions = {
+    chart: {
+      type: 'pieChart',
+      height: 270,
+      x: function(d){return d.key;},
+      y: function(d){return d.y;},
+      margin : { top: 10, right: 10, bottom: 10, left: 10 },
+      showLegend: true,
+      showControls:true,
+      donut: true,
+      growOnHover: false,
+      duration: 3000,
+      donutRatio: 0.3,
+      valueFormat: function(d) {
+        return d3.format(',.0f')(d);
+      }
+    }
+  }

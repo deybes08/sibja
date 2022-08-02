@@ -2,13 +2,15 @@ import { calcPossibleSecurityContexts } from '@angular/compiler/src/template_par
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { stackedCharOptionsMultiBarChartCantidad, stackedChartOptionsAreaChartCantidad, stackedChartOptionsAreaChartMonto, stackedChartOptionsMultiBarChartMonto } from '../../../config/configuracionChars';
+import { donutChartOptions, stackedCharOptionsMultiBarChartCantidad, stackedChartOptionsAreaChartCantidad, stackedChartOptionsAreaChartMonto, stackedChartOptionsMultiBarChartMonto } from '../../../config/configuracionChars';
 import { dfechafin, dfechainicio, nombremes } from '../../../config/constantes';
 import { ActivacionPagosDTO } from '../../../entities/activacionPagosDTO';
 import { ActivacionPagosDTOMes } from '../../../entities/activacionPagosDTOMes';
 import { ActivacionPagosMontosDTO } from '../../../entities/activacionPagosMontosDTO';
+import { Departamento } from '../../../entities/departamento';
 import { MadresMenoresInscDTO } from '../../../entities/madresMenoresInscDTO';
 import { LoginService } from '../login/login.service';
+import { DepartamentoService } from '../services/departamento/departamento.service';
 import { HomeService } from './home.service';
 
 declare let d3: any;
@@ -73,22 +75,26 @@ export class HomeComponent implements OnInit {
   donutChartDataActivacionPago;
   donutChartDataPresupuesto;
 
-  constructor(private loginService: LoginService,private router: Router,private homeService: HomeService, private sanitizer:DomSanitizer) { 
+  /*filtros dashboard*/
+  ddepartamentos: Departamento[];
+  ddepartamento: Departamento;
+  carga: boolean = true;
+
+  constructor(private loginService: LoginService,private router: Router,private homeService: HomeService, private sanitizer:DomSanitizer,
+    private departamentoService: DepartamentoService) { 
   }
 
   ngOnInit() {
-
-    this.getpagosSintesis();
-    this.getacivacionSintesisxMes();
+    this.getpagosSintesis('0');
+    this.getacivacionSintesisxMes('0');
     this.initializeChart();
-    this.getactivacionPagosMontos();
-    this.getmadresMenoresInscritos();
-
+    this.getactivacionPagosMontos('0');
+    this.getmadresMenoresInscritos('0');
+    this.getAllDepartamentos();
   }
  
   //graficos chart
   initializeChart(){
-
     //chars 
     this.stackedChartOptionsPagosMonto = stackedChartOptionsAreaChartMonto;
 
@@ -98,32 +104,32 @@ export class HomeComponent implements OnInit {
 
     this.stackedCharOptionsActivacionCantidad = stackedCharOptionsMultiBarChartCantidad;
 
-    this.donutChartOptions = {
-      chart: {
-        type: 'pieChart',
-        height: 270,
-        x: function(d){return d.key;},
-        y: function(d){return d.y;},
-        margin : { top: 10, right: 10, bottom: 10, left: 10 },
-        showLegend: true,
-        showControls:true,
-        donut: true,
-        growOnHover: true,
-        duration: 3000,
-        donutRatio: 0.3,
-        valueFormat: function(d) {
-          return d3.format(',.0f')(d);
-        }
-      },
-
-    }
-
-
+    this.donutChartOptions = donutChartOptions;
   }
 
-  getpagosSintesis(){
+  getAllDepartamentos() {
+    this.departamentoService.getAllDepartamentos()
+    .subscribe((response) => {
+      this.ddepartamentos = response;
+    });
+  }
 
-    this.homeService.getpagosSintesis(this.fechaInicio,this.fechaFin).subscribe((response) => {
+  getFiltroDepto(depto){
+
+    this.carga = true;
+    if(depto === undefined || depto === "undefined"){
+      depto = '0';
+    }
+
+    this.getpagosSintesis(depto); 
+    this.getacivacionSintesisxMes(depto); 
+    this.getactivacionPagosMontos(depto); 
+    this.getmadresMenoresInscritos(depto);
+  }
+
+  getpagosSintesis(depto){
+
+    this.homeService.getpagosSintesis(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
       this.dPagos = response;
 
       this.stackedChartDataPagosMonto = [];
@@ -150,8 +156,8 @@ export class HomeComponent implements OnInit {
     });
   }
 
-  getacivacionSintesisxMes(){
-    this.homeService.getacivacionSintesisxMes(this.fechaInicio,this.fechaFin).subscribe((response) => {
+  getacivacionSintesisxMes(depto){
+    this.homeService.getacivacionSintesisxMes(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
      
       this.dActivacions = response;
 
@@ -176,12 +182,13 @@ export class HomeComponent implements OnInit {
       this.stackedChartDataActivacionCantidad.push({"key":"CIS" ,"color":"#5AC8FA","values":cis_C},
       {"key":"CPN","color": "#348fe2","values":cpn_C},
       {"key":"CPP","color": "#00ACAC","values":cpp_C});
+
+ 
     });
   }
 
-
-  getactivacionPagosMontos(){
-    this.homeService.getactivacionPagosMontos(this.fechaInicio,this.fechaFin).subscribe((response) => {
+  getactivacionPagosMontos(depto){
+    this.homeService.getactivacionPagosMontos(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
       this.dactivacionPagos = response;
 
       this.dmontoActivado = this.dactivacionPagos[0].totalActivado;
@@ -201,18 +208,17 @@ export class HomeComponent implements OnInit {
       
       this.donutChartDataPresupuesto = [
         { key: 'Ejecutado ' + this.dporcentajePagadoPresupuesto + ' %', y : this.dactivacionPagos[0].totalPagado, 'color': '#f59c1a'},
-        { key: 'Por Ejecutar ' + dporcentajePresuouestoFaltante +  ' %', y : this.dpresupuesto, 'color': '#ff5b57'}
+        { key: 'Por Ejecutar ' + dporcentajePresuouestoFaltante +  ' %', y : (this.dpresupuesto - this.dactivacionPagos[0].totalPagado), 'color': '#ff5b57'}
       ];
 
    /*   { key: 'Ejecutado ' + this.dactivacionPagos[0].totalPagado + 'Bs', y : this.dporcentajePagadoPresupuesto, 'color': '#f59c1a', porcentaje:this.dporcentajePagadoPresupuesto},
       { key: 'Por Ejecutar ' + this.dpresupuesto +  ' Bs' , y : dporcentajePresuouestoFaltante, 'color': '#ff5b57', porcentaje:dporcentajePresuouestoFaltante}*/
 
-
     });
   } 
 
-  getmadresMenoresInscritos(){
-    this.homeService.getmadresMenoresInscritos(this.fechaInicio,this.fechaFin).subscribe((response) => {
+  getmadresMenoresInscritos(depto){
+    this.homeService.getmadresMenoresInscritos(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
       this.dmadresMenoresInsc = response;
 
       this.donutChartDataInscritos = [
@@ -225,7 +231,7 @@ export class HomeComponent implements OnInit {
       this.dporcentajeMadresInscritas= ((this.dmadresInscritas  / this.dtotalinscritos) * 100).toFixed(2);
       this.dmenoresInscritos = this.dmadresMenoresInsc[0].menoresinscritos;
       this.dporcentajemenoresInscritos = ((this.dmenoresInscritos  / this.dtotalinscritos) * 100).toFixed(2);
-
+      this.carga = false;
     });
   }
 

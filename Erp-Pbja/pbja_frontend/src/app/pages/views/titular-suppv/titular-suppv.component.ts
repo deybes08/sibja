@@ -1,7 +1,7 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { Beneficiario } from '../../../entities/beneficiario';
@@ -16,6 +16,7 @@ import { GeneroService } from '../genero/genero.service';
 import { PersonaBJAService } from '../personaBJA/personaBJA.service';
 import { TipoDocumentoService } from '../tipo-documento/tipo-documento.service';
 import { TitularSuppvService } from './titular-suppv.service';
+import { formatdatepicker } from '../../../config/constantes';
 
 @Component({
   selector: 'app-titular-suppv',
@@ -51,6 +52,9 @@ export class TitularSuppvComponent implements OnInit {
   personasBJA: PersonaBJA[];
   edadPersona: string;
   pipe: DatePipe;
+  titularRepetido: boolean;
+  fechaLimitInicio: NgbDateStruct;
+  fechaLimitFin: NgbDateStruct;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -63,6 +67,8 @@ export class TitularSuppvComponent implements OnInit {
   estado:string;
   pageSize:number;
   /*****************************/
+
+  formatdatepicker = formatdatepicker;
 
   filtroNumeros: RegExp = /^[0-9]/;
   date = new Date();
@@ -104,6 +110,9 @@ export class TitularSuppvComponent implements OnInit {
     this.pipe = new DatePipe('en-US');
     this.tituloPanel = 'pagina titular SUPPV';
     this.buscar = '';
+    let fechaActual = new Date();
+    this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1 };
+    this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) - 10, month: 12, day: 31 };
 
     this.buscarBeneficiario = new BuscarBeneficiario();
     this.buscarBeneficiario.nroDocumento = '';
@@ -120,7 +129,7 @@ export class TitularSuppvComponent implements OnInit {
   }
   buscaPersona(am){
     this.titulares = new Array<Titular>();
-    if(this.buscarBeneficiario.nroDocumento.length > 0 && this.buscarBeneficiario.fechaNacimiento.length > 0){
+    if(this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != ""){
       //verifico para las dos consultas      
       //verifica en postgres
       this.titularService.getTitular(this.buscarBeneficiario)
@@ -128,7 +137,8 @@ export class TitularSuppvComponent implements OnInit {
           if(response.length > 0){
             //existe titular
             this.titulares = response as Titular[];
-            this.total = this.titulares.length;   
+            this.total = this.titulares.length;
+            this.titularRepetido = true;
           }
           else{
             this.beneficiarioService.getBeneficiario(this.buscarBeneficiario)
@@ -142,6 +152,7 @@ export class TitularSuppvComponent implements OnInit {
                   aux.idTitular = 0;
                   aux.beneficiario = this.beneficiarios[0];
                   this.titulares.push(aux);
+                  this.titularRepetido = true;
                 }
                 else{
                   //verifica en sql server
@@ -150,6 +161,14 @@ export class TitularSuppvComponent implements OnInit {
                       this.personasBJA = response.personaBja as PersonaBJA[];
                       
                       if(this.personasBJA.length > 0){
+
+                        if(response.repetido == 'no')
+                          this.titularRepetido = true;
+                        else{
+                          this.titularRepetido = false;
+                          swal.fire('Cuidado', `<b>Mensaje</b> : ${response.mensaje}`, 'warning');
+                        }
+                        
                         var ltPersona = this.personasBJA.filter(persona => persona.tipo == 'GESTANTE');
                         if(ltPersona.length == 0){
                           ltPersona = this.personasBJA.filter(persona => persona.tipo == 'TITULAR');
@@ -230,22 +249,6 @@ export class TitularSuppvComponent implements OnInit {
     }
   }
 
-  // getAllTitular() {
-  //     this.titularService.getAllTitulares(this.pagina,this.buscar == '' ? '*' : this.buscar)
-  //     .pipe(
-  //       tap(response => {
-  //         (response.content as Titular[]).forEach(titular => {});
-  //       })
-  //     ).subscribe(response => {
-  //       this.titulares = response.content as Titular[];
-  //       this.total = response.totalElements;
-
-  //       this.itemsPage = response.pageable.pageSize;
-  //       this.currenPage = response.pageable.pageNumber+1;
-  //       this.totalElements = response.totalElements;
-  //       this.totalPages = response.totalPages;
-  //     });
-  // }
   amTitular (titular, am) {
     this.ngModal.open(am, this.modalOptions);
     console.log(titular);
@@ -280,7 +283,11 @@ export class TitularSuppvComponent implements OnInit {
       this.titular.beneficiario = new Beneficiario();
       this.titular.beneficiario.nroDocumento = this.buscarBeneficiario.nroDocumento;
       this.titular.beneficiario.complemento = this.buscarBeneficiario.complemento;
-      this.titular.beneficiario.fechaNacimiento = new Date(this.buscarBeneficiario.fechaNacimiento);
+      console.log(this.buscarBeneficiario.fechaNacimiento);
+      // this.titular.beneficiario.fechaNacimiento = 
+      //     new Date(this.pipe.transform(formatdatepicker(this.buscarBeneficiario.fechaNacimiento), 'yyyy-MM-dd'));
+      this.titular.beneficiario.fechaNacimiento = new Date(formatdatepicker(this.buscarBeneficiario.fechaNacimiento));
+      //this.titular.beneficiario.fechaNacimiento = new Date(this.buscarBeneficiario.fechaNacimiento);
       this.titular.beneficiario.genero = new Genero();
 
       var pEdad = this.calculoEdad(this.titular.beneficiario.fechaNacimiento);
@@ -291,7 +298,6 @@ export class TitularSuppvComponent implements OnInit {
       this.nuevo = true;
     }
   }
-
 
   create(): void {
     if (this.estadoBoton) {
@@ -452,7 +458,7 @@ export class TitularSuppvComponent implements OnInit {
     this.buscaPersona(undefined);
   }
   close() {
-    this.buscaPersona(undefined);
+    //this.buscaPersona(undefined);
     this.ngModal.dismissAll();
   }
 

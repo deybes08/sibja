@@ -18,6 +18,8 @@ export class BeneficiarioService {
 
   constructor(private http: HttpClient) { }
 
+  formatdatepicker = formatdatepicker;
+
   createBeneficiario(beneficiario: Beneficiario): Observable<any> {
     return this.http.post<any>(`${this.host}/beneficiario`, beneficiario).pipe(
       catchError(e => {
@@ -29,7 +31,7 @@ export class BeneficiarioService {
   }
 
   getBeneficiario(buscarBeneficiario: BuscarBeneficiario): Observable<any> {
-    return this.http.get<any>(`${this.host}/beneficiario/${buscarBeneficiario.nroDocumento+buscarBeneficiario.complemento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
+    return this.http.get<any>(`${this.host}/beneficiario/${buscarBeneficiario.nroDocumento+buscarBeneficiario.complemento}/${formatdatepicker(buscarBeneficiario.fechaNacimiento)}`).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');

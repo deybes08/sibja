@@ -19,7 +19,7 @@ public class MadresMenoresInscDTOServiceImpl implements IMadresMenoresInscDTOSer
 
     @Override
     @Transactional(readOnly = true)
-	public List<MadresMenoresInscDTO> listMadresMenoresInscritos(Date fechaInicio, Date fechaFin) {
-		return (List<MadresMenoresInscDTO>)  madresMenoresInscDTODao.listMadresMenoresInscritos(fechaInicio, fechaFin);
+	public List<MadresMenoresInscDTO> listMadresMenoresInscritos(Date fechaInicio, Date fechaFin, String depto) {
+		return (List<MadresMenoresInscDTO>)  madresMenoresInscDTODao.listMadresMenoresInscritos(fechaInicio, fechaFin, depto);
 	}
 }
