@@ -17,6 +17,10 @@ import { PersonaBJAService } from '../personaBJA/personaBJA.service';
 import { TipoDocumentoService } from '../tipo-documento/tipo-documento.service';
 import { TitularSuppvService } from './titular-suppv.service';
 import { formatdatepicker } from '../../../config/constantes';
+import { TipoBeneficiarioService } from '../tipo-beneficiario/tipo-beneficiario.service';
+import { TipoBeneficiario } from '../../../entities/TipoBeneficiario';
+import { BeneficiarioCondicionService } from '../beneficiario-condicion/beneficiario-condicion.service';
+import { BeneficiarioCondicion } from '../../../entities/BeneficiarioCondicion';
 
 @Component({
   selector: 'app-titular-suppv',
@@ -31,6 +35,8 @@ export class TitularSuppvComponent implements OnInit {
   titular: Titular;
   beneficiarios: Beneficiario[];
   beneficiario: Beneficiario;
+  tipoBeneficiario: TipoBeneficiario;
+  beneficiarioCondicion: BeneficiarioCondicion;
   nuevo: boolean;
   titulomodal: string;
   modalOptions: NgbModalOptions;
@@ -86,6 +92,8 @@ export class TitularSuppvComponent implements OnInit {
     , private generoService: GeneroService
     , private beneficiarioService: BeneficiarioService
     , private personaBjaService: PersonaBJAService
+    , private tipoBeneficiarioService: TipoBeneficiarioService
+    , private beneficiarioCondicionService: BeneficiarioCondicionService
     , private activateRoute: ActivatedRoute) {
     this.modalOptions = {
       backdrop: 'static',
@@ -121,6 +129,7 @@ export class TitularSuppvComponent implements OnInit {
 
     this.getAllTipoDocumentos();
     this.getAllGenero();
+    this.getAllTipoBeneficiarios();
   }
 
   busquedaVentanaPersona (busquedaVentana) {
@@ -251,7 +260,6 @@ export class TitularSuppvComponent implements OnInit {
 
   amTitular (titular, am) {
     this.ngModal.open(am, this.modalOptions);
-    console.log(titular);
     if (titular !== undefined) {
       if(titular.idTitular == 0){
         this.titulomodal = 'Nuevo Registro';
@@ -283,11 +291,7 @@ export class TitularSuppvComponent implements OnInit {
       this.titular.beneficiario = new Beneficiario();
       this.titular.beneficiario.nroDocumento = this.buscarBeneficiario.nroDocumento;
       this.titular.beneficiario.complemento = this.buscarBeneficiario.complemento;
-      console.log(this.buscarBeneficiario.fechaNacimiento);
-      // this.titular.beneficiario.fechaNacimiento = 
-      //     new Date(this.pipe.transform(formatdatepicker(this.buscarBeneficiario.fechaNacimiento), 'yyyy-MM-dd'));
       this.titular.beneficiario.fechaNacimiento = new Date(formatdatepicker(this.buscarBeneficiario.fechaNacimiento));
-      //this.titular.beneficiario.fechaNacimiento = new Date(this.buscarBeneficiario.fechaNacimiento);
       this.titular.beneficiario.genero = new Genero();
 
       var pEdad = this.calculoEdad(this.titular.beneficiario.fechaNacimiento);
@@ -309,22 +313,32 @@ export class TitularSuppvComponent implements OnInit {
       }
       
       this.titularService.createTitular(this.titular)
-      .subscribe((response) => {        
-        this.close();
-        this.buscaPersona(undefined);
+      .subscribe((response) => {
 
-        swal.fire({
-          title: 'Nuevo Registro',
-          html:
-          `<b>${response.titular.beneficiario.nroDocumentoIdentidad}</b> : ${response.mensaje}`,
-          icon: 'success',
-          confirmButtonColor: '#3085d6',
-          confirmButtonText: 'Si'
-        })
-        .then((result) => {
-          if (result.value) {
-            this.estadoBoton = true;
-          }
+        this.titular = response.titular;
+        this.beneficiarioCondicion = new BeneficiarioCondicion();
+        this.beneficiarioCondicion.beneficiario = this.titular.beneficiario;
+        this.beneficiarioCondicion.estado = true;
+        this.beneficiarioCondicion.tipoBeneficiario = this.tipoBeneficiario;
+        
+        this.beneficiarioCondicionService.createBeneficiarioCondicion(this.beneficiarioCondicion)
+        .subscribe((response) => {
+          this.close();
+          this.buscaPersona(undefined);
+  
+          swal.fire({
+            title: 'Nuevo Registro',
+            html:
+            `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
+            icon: 'success',
+            confirmButtonColor: '#3085d6',
+            confirmButtonText: 'Si'
+          })
+          .then((result) => {
+            if (result.value) {
+              this.estadoBoton = true;
+            }
+          });
         });
       });
     }
@@ -383,6 +397,11 @@ export class TitularSuppvComponent implements OnInit {
   getAllTipoDocumentos() {
     this.tipoDocumentoService.getAllTipoDocumentos().subscribe((response) => {
       this.tipoDocumentos = response.filter(persona => persona.tipoDocumento != 'PASAPORTE');
+    });
+  }
+  getAllTipoBeneficiarios() {
+    this.tipoBeneficiarioService.getAllTipoBeneficiario().subscribe((response) => {
+      this.tipoBeneficiario = response.filter(tipo => tipo.descripcion != 'TITULAR')[0];
     });
   }
   getAllGenero() {
@@ -458,7 +477,6 @@ export class TitularSuppvComponent implements OnInit {
     this.buscaPersona(undefined);
   }
   close() {
-    //this.buscaPersona(undefined);
     this.ngModal.dismissAll();
   }
 
