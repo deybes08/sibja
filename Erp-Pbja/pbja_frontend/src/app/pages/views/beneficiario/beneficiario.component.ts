@@ -1,21 +1,18 @@
 import { DatePipe } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
-import { NgbModal, NgbModalOptions } from "@ng-bootstrap/ng-bootstrap";
-import { PersonaBJA } from "../../../entitiesSecondary/personaBJA";
-import { GestanteSuppv } from "../../../entitiesSecondary/GestanteSuppv";
-import { PersonaBJAService } from "../personaBJA/personaBJA.service";
+import { NgbDateStruct, NgbModal, NgbModalOptions } from "@ng-bootstrap/ng-bootstrap";
 import swal from "sweetalert2";
-import { BuscarBeneficiario } from "../../../parametros/BuscarBeneficiario";
 import { Beneficiario } from "../../../entities/beneficiario";
-import { BeneficiarioService } from "./beneficiario.service";
-import { TipoDocumentoService } from "../tipo-documento/tipo-documento.service";
-import { TipoDocumento } from "../../../entities/tipodocumento";
 import { Genero } from "../../../entities/genero";
+import { Pais } from "../../../entities/Pais";
+import { TipoDocumento } from "../../../entities/tipodocumento";
+import { GestanteSuppv } from "../../../entitiesSecondary/GestanteSuppv";
+import { PersonaBJA } from "../../../entitiesSecondary/personaBJA";
+import { BuscarBeneficiario } from "../../../parametros/BuscarBeneficiario";
 import { GeneroService } from "../genero/genero.service";
 import { PaisService } from "../pais/pais.service";
-import { Pais } from "../../../entities/Pais";
-import { NgbDateStruct } from '@ng-bootstrap/ng-bootstrap';
-import { formatdatepicker } from '../../../config/constantes';
+import { TipoDocumentoService } from "../tipo-documento/tipo-documento.service";
+import { BeneficiarioService } from "./beneficiario.service";
 
 @Component({
   selector: "app-beneficiario",
@@ -47,26 +44,16 @@ export class BeneficiarioComponent implements OnInit {
   fechaLimitFin: NgbDateStruct;
   deshabilitar: boolean = true;
 
-  modalOptionsCalendario: NgbModalOptions;
   modalOptions: NgbModalOptions;
-  modalOptionsTitular: NgbModalOptions;
   pipe: DatePipe;
 
   constructor(
     private ngModal: NgbModal,
-    private ngModalTitular: NgbModal,
-    private personaBjaService: PersonaBJAService,
     private beneficiarioService: BeneficiarioService,
     private tipoDocumentoService: TipoDocumentoService,
     private generoService: GeneroService,
     private paisService: PaisService
   ) {
-    this.modalOptionsCalendario = {
-      backdrop: "static",
-      backdropClass: "customBackdrop",
-      keyboard: false,
-      size: "sm",
-    };
 
     this.modalOptions = {
       backdrop: "static",
@@ -74,15 +61,10 @@ export class BeneficiarioComponent implements OnInit {
       keyboard: false,
       size: "xl",
     };
-
-    this.modalOptionsTitular = {
-      backdrop: "static",
-      backdropClass: "customBackdrop",
-      keyboard: false,
-    };
   }
 
   ngOnInit() {
+    this.buscarBeneficiario.complemento = '';
     this.pipe = new DatePipe("en-US");
     this.estadoBoton = true;
 
@@ -90,52 +72,19 @@ export class BeneficiarioComponent implements OnInit {
     this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1 };
     this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) - 10, month: 12, day: 31 };
 
-    this.gestantesSuppv = [
-      {
-        id: 1,
-        documentoIdentidad: "8643549",
-        primerNombre: "Gabriela",
-        segundoNombre: "Karen",
-        tercerNombre: "",
-        primerApellido: "Gutierrez",
-        segundoApellido: "Alfaro",
-        tercerApellido: "",
-        //fechaNacimiento: "2012-04-21",
-        fechaNacimiento: new Date("2012/04/21"),
-        //fechaNacimiento:  "2012-04-21",
-        complemento: "1M",
-        expedido: "PT",
-        defuncion: false,
-        email: "gabriela@bja.gob.bo",
-        celular: "72359982",
-        idCorresponsabilidadMadre: 50,
-        numeroEmbarazo: "2",
-        fechaInscripcion: "2022-01-22",
-        fechaUltimaMenstruacion: "2022-01-15",
-        ultimoControl: "control",
-        fechaUltimoControl: "2022-01-16",
-        tipo: "GESTANTE",
-      },
-    ];
-
     this.getAllTipoDocumentos();
     this.getAllGenero();
     this.getAllPais();
-    this.gestanteSuppv = this.gestantesSuppv[0];
-    console.log('Gestante:', this.gestanteSuppv);
   }
 
   getBuscarBeneficiario() {
-    let documento;
-
     if (
       this.buscarBeneficiario.nroDocumento != "" &&
       this.buscarBeneficiario.fechaNacimiento != ""
     ) {
-      console.log("Parametros:", this.buscarBeneficiario);
 
-      this.personaBjaService
-        .getBuscarPersonaPorParametros(this.buscarBeneficiario)
+      this.beneficiarioService
+        .getGestanteSqlServer(this.buscarBeneficiario)
         .subscribe((response) => {
 
           if(response.repetido == "si"){
@@ -145,8 +94,8 @@ export class BeneficiarioComponent implements OnInit {
             this.estadoBoton = true;
           }
 
-          this.personasBja = response.personaBja;
-          this.total = this.personasBja.length;
+          this.gestantesSuppv = response.gestanteSuppv;
+          console.log('Personas:', this.gestantesSuppv);
         });
     } else {
       swal.fire(
@@ -157,37 +106,23 @@ export class BeneficiarioComponent implements OnInit {
     }
   }
 
-  asignarTitularModal(addTitular, beneficiario) {
-    this.gestanteSuppv = beneficiario;
-    this.ngModal.open(addTitular, this.modalOptionsTitular);
-  }
-
-  asignarTitular() {
-    this.close();
-    swal.fire('Asigando!', `correctamente`, 'success')
-  }
-
-  buscarTitular(amTitular) {
-    this.close();
-    this.ngModal.open(amTitular, this.modalOptions);
-  }
-
   verificarGestante(gestante, verificar) {
+    this.gestanteSuppv = gestante;
     this.asignarValor();
     this.ngModal.open(verificar, this.modalOptions);
     this.tituloModal = "Verificar Datos de Gestante";
-    this.gestanteSuppv = gestante;
     this.nuevo = false;
   }
 
   asignarValor() {
-    this.beneficiario.celular = Number(this.gestanteSuppv.celular);
+    console.log('GestanteAsignar:', this.gestanteSuppv);
+    this.beneficiario.celular = this.gestanteSuppv.celular!=''?Number(this.gestanteSuppv.celular):0;
     this.beneficiario.complemento = this.gestanteSuppv.complemento;
     this.beneficiario.defuncion = this.gestanteSuppv.defuncion;
     this.beneficiario.nroDocumento = this.gestanteSuppv.documentoIdentidad;
     this.beneficiario.correoElectronico = this.gestanteSuppv.email;
     this.beneficiario.extension = this.gestanteSuppv.expedido;
-    this.beneficiario.fechaNacimiento = new Date(this.gestanteSuppv.fechaNacimiento);
+    this.beneficiario.fechaNacimiento = this.gestanteSuppv.fechaNacimiento;
     this.beneficiario.primerApellido = this.gestanteSuppv.primerApellido;
     this.beneficiario.segundoApellido = this.gestanteSuppv.segundoApellido;
     this.beneficiario.tercerApellido = this.gestanteSuppv.tercerApellido;
@@ -199,7 +134,9 @@ export class BeneficiarioComponent implements OnInit {
       this.gestanteSuppv.tercerNombre;
     this.beneficiario.tipo = this.gestanteSuppv.tipo;
     this.beneficiario.idAnterior = this.gestanteSuppv.id;
+    this.beneficiario.codigoUnicoMigrado = this.gestanteSuppv.id;
   }
+
 
   createBeneficiario(): void {
     if ( this.estadoBoton ) {
@@ -230,62 +167,7 @@ export class BeneficiarioComponent implements OnInit {
     this.beneficiarioService.getBeneficiario(this.buscarBeneficiario).subscribe((response) => {
       this.beneficiarios = response;
       console.log('Beneficiario:', this.beneficiarios);
-      this.compararObjetos();
     });
-  }
-
-  compararObjetos() {
-
-    let beneficiarioComparar = { 
-      "celular": "",
-      "nroDocumento": "",
-      "defuncion": false,
-      "correo": "",
-      "expedido": "",
-      "fechaNacimiento": "",
-      "apellidos": "",
-      "nombres": ""
-    };
-
-    let gestanteComparar = { 
-      "celular": "",
-      "nroDocumento": "",
-      "defuncion": false,
-      "correo": "",
-      "expedido": "",
-      "fechaNacimiento": "",
-      "apellidos": "",
-      "nombres": ""
-    };
-
-    beneficiarioComparar.celular = String(this.beneficiarios[0].celular);
-    beneficiarioComparar.nroDocumento = this.beneficiarios[0].nroDocumento + this.beneficiarios[0].complemento;
-    beneficiarioComparar.defuncion = this.beneficiarios[0].defuncion;
-    beneficiarioComparar.correo = this.beneficiarios[0].correoElectronico;
-    beneficiarioComparar.expedido = this.beneficiarios[0].extension;
-    beneficiarioComparar.fechaNacimiento = String(this.beneficiarios[0].fechaNacimiento);
-    beneficiarioComparar.apellidos = this.beneficiarios[0].primerApellido + this.beneficiarios[0].segundoApellido;
-    beneficiarioComparar.nombres = this.beneficiarios[0].nombres.replace(/ /g, "");
-
-    gestanteComparar.celular = this.gestantesSuppv[0].celular;
-    gestanteComparar.nroDocumento = this.gestantesSuppv[0].documentoIdentidad + this.gestantesSuppv[0].complemento;
-    gestanteComparar.defuncion = this.gestantesSuppv[0].defuncion;
-    gestanteComparar.correo = this.gestantesSuppv[0].email;
-    gestanteComparar.expedido = this.gestantesSuppv[0].expedido;
-    gestanteComparar.fechaNacimiento = String(this.gestantesSuppv[0].fechaNacimiento);
-    gestanteComparar.apellidos = this.gestantesSuppv[0].primerApellido + this.gestantesSuppv[0].segundoApellido + this.gestantesSuppv[0].tercerApellido;
-    gestanteComparar.nombres = this.gestantesSuppv[0].primerNombre + this.gestantesSuppv[0].segundoNombre + this.gestantesSuppv[0].tercerNombre;
-    
-    console.log('BeneficiarioComparar:', beneficiarioComparar);
-
-    console.log('GestanteComparar:', gestanteComparar);
-
-
-    if(JSON.stringify(beneficiarioComparar) === JSON.stringify(gestanteComparar)) {
-      console.log('coinciden');
-    } else {
-      console.log('no coinciden');
-    }
   }
 
   getAllTipoDocumentos() {
@@ -325,41 +207,8 @@ export class BeneficiarioComponent implements OnInit {
       : o1.idPais === o2.idPais;
   }
 
-  calendarioModal(calendario) {
-    this.ngModal.open(calendario, this.modalOptionsCalendario);
-  }
-
-  calendarioModalTitular(calendarioTitular) {
-    this.ngModalTitular.open(calendarioTitular, this.modalOptionsCalendario);
-  }
-
-  cambioFecha(date) {
-    this.buscarBeneficiario.fechaNacimiento = this.pipe.transform(
-      date,
-      "yyyy-MM-dd"
-    );
-    this.ngModal.dismissAll();
-  }
-
-  cambioFechaTitular(date) {
-    this.buscarBeneficiario.fechaNacimiento = this.pipe.transform(
-      date,
-      "yyyy-MM-dd"
-    );
-    this.ngModalTitular.dismissAll;
-  }
-
-  closeCalendario() {
-    this.fechaNacimiento = null;
-    this.ngModal.dismissAll();
-  }
-
   close() {
     this.ngModal.dismissAll();
-  }
-
-  closeTitular() {
-    this.ngModalTitular.dismissAll();
   }
 
 }

@@ -21,4 +21,5 @@ export class GestanteSuppv {
     ultimoControl: string;
     fechaUltimoControl: string;
     tipo: string;  
+    codigoUnico: string;
 }
