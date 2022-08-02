@@ -96,11 +96,11 @@ export class BeneficiarioComponent implements OnInit {
     });
   }
 
-  mBeneficiario(personabja, am) {
+  /*mBeneficiario(personabja, am) {
     this.getBeneficiarioDocumentoIdentidad(personabja,am);
     this.dpersonaBJA = personabja;  
     this.nuevo = false;
-  }
+  }*/
 
   amDocumentos(personabja, amdocumentos) {
     this.getBeneficiarioDocumentoIdentidad(personabja,amdocumentos);

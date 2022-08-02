@@ -11,8 +11,8 @@ public interface IBeneficiarioDao  extends JpaRepository<Beneficiario, Long>{
 
     @Query(value = "select * \n"
     		+ "from bancarizacion.beneficiario \n"
-    		+ "where verificado  = :verificado and observado=false and departamento like CONCAT('%',replace(:departamento, '*', '%'),'%') and concat(nombrecompleto ,'%', documentoidentidad) like CONCAT('%',replace(:busqueda, '*', '%'),'%')  ", nativeQuery = true)
-    Page<Beneficiario> findAllBeneficiarios(Pageable pageable, String busqueda, Boolean verificado, String departamento);
+    		+ "where verificado  = :verificado and observado=false and departamento like CONCAT('%',replace(:departamento, '*', '%'),'%') and concat(nombrecompleto ,'%', documentoidentidad) like CONCAT('%',replace(:busqueda, '*', '%'),'%') and departamento in (select d.descripcion from seguridad.usuariodepartamento  ud join nucleo.departamento d using(id_departamento) where ud.idusuario = :idusuario) ", nativeQuery = true)
+    Page<Beneficiario> findAllBeneficiarios(Pageable pageable, String busqueda, Boolean verificado, String departamento, Long idusuario);
     
     Beneficiario findByIdAndCodigoUnico(Long id,Long codigoUnico);
     

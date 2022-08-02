@@ -56,12 +56,12 @@ public class BeneficiarioRestCtrl {
     
     final static Logger logger = LoggerFactory.getLogger(BeneficiarioRestCtrl.class);
 
-    @GetMapping("/beneficiario/findAllBeneficiarios/{page}/{busqueda}/{verificado}/{departamento}")
-    public Page<Beneficiario> findAllBeneficiarios(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable Boolean verificado, @PathVariable String departamento){
+    @GetMapping("/beneficiario/findAllBeneficiarios/{page}/{busqueda}/{verificado}/{departamento}/{idusuario}")
+    public Page<Beneficiario> findAllBeneficiarios(@PathVariable Integer page, @PathVariable String busqueda, @PathVariable Boolean verificado, @PathVariable String departamento,@PathVariable String idusuario){
         if(busqueda.isEmpty()){
         	busqueda="";
         }
-        return beneficiarioService.findAllBeneficiarios(PageRequest.of(page, 10),busqueda,verificado,departamento);
+        return beneficiarioService.findAllBeneficiarios(PageRequest.of(page, 10),busqueda,verificado,departamento,Long.valueOf(idusuario));
     }
     
     @GetMapping("/beneficiario/findAllBeneficiariosObservados/{page}/{busqueda}")

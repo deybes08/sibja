@@ -4,10 +4,13 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from "sweetalert2";
 import { environment } from '../../../../../environments/environment';
 import { Beneficiario } from '../../../../entities/beneficiario';
+import { Departamento } from '../../../../entities/departamento';
 import { PersonaBJA } from '../../../../entities/personaBJA';
 import { Seguimiento } from '../../../../entities/seguimiento';
+import { Usuario } from '../../../../entities/usuario';
 import { LoginService } from '../../login/login.service';
 import { PersonaBJAService } from '../../personaBJA/personaBJA.service';
+import { UsuarioService } from '../../usuario/usuario.service';
 import { BeneficiarioService } from '../beneficiario.service';
 
 @Component({
@@ -59,7 +62,12 @@ export class RegistrobeneficiarioComponent implements OnInit {
     imagen1 : boolean;
     imagen2 : boolean;
 
-  constructor(private beneficiarioService: BeneficiarioService,private personaBJAService: PersonaBJAService, private ngModal:NgbModal, private loginService: LoginService) { 
+  /*Usuario*/
+  dusuario: Usuario = new Usuario();
+  ddepartamentoUsuario: Departamento = new Departamento();
+
+  constructor(private beneficiarioService: BeneficiarioService,private personaBJAService: PersonaBJAService, private ngModal:NgbModal, private loginService: LoginService,
+    private usuarioService: UsuarioService ){ 
     this.modalOptions = {
       backdrop: 'static',
       size:'xl',
@@ -84,7 +92,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
     this.buscar = '*'
     this.imagen1 = false;
     this.imagen2 = false;
-
+/*
     this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara'));
     if(this.usuarioWara == null){
       swal
@@ -107,7 +115,17 @@ export class RegistrobeneficiarioComponent implements OnInit {
           window.location.href= this.host_wara,true;
         }
       });
-    }
+    }*/
+
+    this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
+    this.getDepartamentosUsuario(this.dusuario);
+  }
+
+  getDepartamentosUsuario(dusuario) {
+    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+    .subscribe((response) => {
+      this.ddepartamentoUsuario = response.departamento;
+    });
   }
 
   getPersonasSinCuentaPaginado(buscar:string,estado:string) {
@@ -128,7 +146,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
     }
 
     if((estado == 'EP' || estado == 'SI' || estado == 'OBS')){
-      this.personaBJAService.getPersonasSinAbonoCuentaDepartamento(this.pagina,buscar.toUpperCase(),estado,this.usuarioWara.departamento) 
+      this.personaBJAService.getPersonasSinAbonoCuentaDepartamento(this.pagina,buscar.toUpperCase(),estado,this.ddepartamentoUsuario.descripcion)  //this.usuarioWara.departamento 
       .subscribe((response) => {
         this.dpersonasBJA = response.content;
         this.carga = false;
@@ -184,8 +202,8 @@ export class RegistrobeneficiarioComponent implements OnInit {
     this.titulo = "Nuevo de Registro Beneficiario";
     this.dbeneficiario = new Beneficiario();
 
-    this.dbeneficiario.usuarioInformatico = this.usuarioWara.usuario;
-    this.dbeneficiario.departamento = this.usuarioWara.departamento;
+    this.dbeneficiario.usuarioInformatico = this.dusuario.usuario; //this.usuarioWara.usuario 
+    this.dbeneficiario.departamento = this.ddepartamentoUsuario.descripcion //this.usuarioWara.departamento ;
 
     this.dpersonaBJA = personabja;  
     this.dbeneficiario.primerNombre = this.dpersonaBJA.primerNombre;
@@ -211,50 +229,67 @@ export class RegistrobeneficiarioComponent implements OnInit {
     this.nuevo = false;
   }
 
-  create(form,amdocumentos): void {
+  create(form,amdocumentos): void {  
     if (form.form.valid) {
 
       this.dseguimiento = new Seguimiento();
       this.dbeneficiario.seguimientos = [];
-      this.dseguimiento.usuario = this.usuarioWara.usuario;
+      this.dseguimiento.usuario =  this.dusuario.usuario  //this.usuarioWara.usuario;
       this.dseguimiento.observacion = 'Creacion del Beneficiario en estado Espera';
       this.dseguimiento.fechaRegistro = new Date();
       this.dbeneficiario.seguimientos.push(this.dseguimiento);
 
       if(this.dpersonaBJA.cuentaBancaria !== 0){
-        console.log("beneficiario con cuenta ")
-        if(this.dbeneficiario.cuentaBanco === this.dbeneficiario.cuentaBancoInformatico){
-          this.dbeneficiario.id = this.dpersonaBJA.id;
-          this.dbeneficiario.codigoUnico = this.dpersonaBJA.codigoUnico; 
-   
-          this.beneficiarioService.createBeneficiario(this.dbeneficiario).subscribe((response) => {
-            this.dbeneficiario = response.Beneficiario;
-            this.ngModal.dismissAll();  
-          
-            this.ngModal.open(amdocumentos, this.modalOptions);    
-            this.titulo = "Subir Documento Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
-          });
+        if(this.dbeneficiario.cuentaBanco.toString().length == 14)
+        {
+          if(this.dbeneficiario.cuentaBanco === this.dbeneficiario.cuentaBancoInformatico){
+            this.dbeneficiario.id = this.dpersonaBJA.id;
+            this.dbeneficiario.codigoUnico = this.dpersonaBJA.codigoUnico; 
+     
+            this.beneficiarioService.createBeneficiario(this.dbeneficiario).subscribe((response) => {
+              this.dbeneficiario = response.Beneficiario;
+              this.ngModal.dismissAll();  
+            
+              this.ngModal.open(amdocumentos, this.modalOptions);    
+              this.titulo = "Subir Documento Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
+            });
+          }else{
+            swal.fire(
+              "Atencion!",
+              "La Cuenta de Banco Registrada por el Medico no Coincide con la Cuenta de Banco Ingresada",
+              "error"
+            );
+          }
         }else{
           swal.fire(
-            "Atencion!",
-            "La Cuenta de Banco Registrada por el Medico no Coincide con la Cuenta de Banco Ingresada",
+            "Cuenta de Banco no Valida!",
+            "La Cuenta de Banco debe tener 14 Caracteres",
             "error"
           );
         }
       }else {
-        console.log("beneficiario sin cuenta ");
-        this.dbeneficiario.cuentaBanco = this.dbeneficiario.cuentaBancoInformatico;
 
-        this.dbeneficiario.id = this.dpersonaBJA.id;
-        this.dbeneficiario.codigoUnico = this.dpersonaBJA.codigoUnico; 
-  
-        this.beneficiarioService.createBeneficiario(this.dbeneficiario).subscribe((response) => {
-          this.dbeneficiario = response.Beneficiario;
-          this.ngModal.dismissAll();
+        if(this.dbeneficiario.cuentaBancoInformatico.toString().length == 14)
+        {
+          this.dbeneficiario.cuentaBanco = this.dbeneficiario.cuentaBancoInformatico;
 
-          this.ngModal.open(amdocumentos, this.modalOptions);   
-          this.titulo = "Subir Documento Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
-        });
+          this.dbeneficiario.id = this.dpersonaBJA.id;
+          this.dbeneficiario.codigoUnico = this.dpersonaBJA.codigoUnico; 
+    
+          this.beneficiarioService.createBeneficiario(this.dbeneficiario).subscribe((response) => {
+            this.dbeneficiario = response.Beneficiario;
+            this.ngModal.dismissAll();
+
+            this.ngModal.open(amdocumentos, this.modalOptions);   
+            this.titulo = "Subir Documento Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
+          });
+        }else{
+          swal.fire(
+            "Cuenta de Banco no Valida!",
+            "La Cuenta de Banco debe tener 14 Caracteres",
+            "error"
+          );
+        }
       }
 
     } else {
@@ -273,10 +308,10 @@ export class RegistrobeneficiarioComponent implements OnInit {
         this.dbeneficiario.cuentaBanco = this.dbeneficiario.cuentaBancoInformatico
       }
 
-      this.dbeneficiario.usuarioUpdate = this.usuarioWara.usuario;
+      this.dbeneficiario.usuarioUpdate = this.dusuario.usuario //this.usuarioWara.usuario;
 
       this.dseguimiento = new Seguimiento();
-      this.dseguimiento.usuario = this.usuarioWara.usuario;
+      this.dseguimiento.usuario = this.dusuario.usuario //this.usuarioWara.usuario;
       this.dseguimiento.observacion = 'Modificacion de datos del beneficiario';
       this.dseguimiento.fechaRegistro = new Date();
       this.dbeneficiario.seguimientos.push(this.dseguimiento);
@@ -412,9 +447,9 @@ export class RegistrobeneficiarioComponent implements OnInit {
 
       this.dbeneficiario.observado = false;
       this.dbeneficiario.cuentaBanco = this.dbeneficiario.cuentaBancoInformatico;
-      this.dbeneficiario.usuarioUpdate = this.usuarioWara.usuario;
+      this.dbeneficiario.usuarioUpdate = this.dusuario.usuario //this.usuarioWara.usuario;
 
-      this.dseguimiento.usuario = this.usuarioWara.usuario;
+      this.dseguimiento.usuario = this.dusuario.usuario //this.usuarioWara.usuario;
       this.dseguimiento.observacion = 'Correccion de observaciones';
       this.dseguimiento.fechaRegistro = new Date();
       this.dbeneficiario.seguimientos.push(this.dseguimiento);
@@ -441,9 +476,9 @@ export class RegistrobeneficiarioComponent implements OnInit {
 
       this.dbeneficiario.observado = false;
       this.dbeneficiario.cuentaBanco = this.dbeneficiario.cuentaBancoInformatico;
-      this.dbeneficiario.usuarioUpdate = this.usuarioWara.usuario;
+      this.dbeneficiario.usuarioUpdate = this.dusuario.usuario //this.usuarioWara.usuario;
 
-      this.dseguimiento.usuario = this.usuarioWara.usuario;
+      this.dseguimiento.usuario = this.dusuario.usuario //this.usuarioWara.usuario;
       this.dseguimiento.observacion = 'Correccion de observaciones Documentos';
       this.dseguimiento.fechaRegistro = new Date();
       this.dbeneficiario.seguimientos.push(this.dseguimiento);

@@ -6,4 +6,5 @@ export class Departamento {
     latitud: string;
     longitud: string;
     zoom: number;
+    id_antiguo: number;
 }
