@@ -70,6 +70,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 		Causa c=new Causa();
 		c.setDescripcion("OTROS");
 		c.setEstado(true);
+		c.setAbreviatura("O");
 		causaService.save(c);
 
 		Subsidio s=new Subsidio();s=null;
@@ -96,6 +97,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	Causa c=new Causa();
 	c.setDescripcion("OTROS");
 	c.setEstado(true);
+	c.setAbreviatura("O");
 	causaService.save(c);
 	
 	Subsidio s=new Subsidio();s=null;
@@ -124,6 +126,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	Causa c=new Causa();
 	c.setDescripcion("OTROS");
 	c.setEstado(true);
+	c.setAbreviatura("O");
 	causaService.save(c);
 		
 	Subsidio s=new Subsidio();s=null;
@@ -158,6 +161,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	Causa c=new Causa();
 	c.setDescripcion("OTROS");
 	c.setEstado(true);
+	c.setAbreviatura("O");
 	causaService.save(c);
 
 	Subsidio s=new Subsidio();s=null;
@@ -180,6 +184,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	Causa c1=new Causa();
 	c1.setDescripcion("OTROS");
 	c1.setEstado(true);
+	c1.setAbreviatura("O");
 	causaService.save(c1);
 
 	dc.setCausa(c1);	
@@ -204,6 +209,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	Causa c=new Causa();
 	c.setDescripcion("OTROS");
 	c.setEstado(true);
+	c.setAbreviatura("O");
 	causaService.save(c);
 
 	Subsidio s=new Subsidio();s=null;

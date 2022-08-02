@@ -6,6 +6,7 @@ import { environment } from '../../../../environments/environment';
 import { Beneficiario } from '../../../entities/beneficiario';
 import swal from 'sweetalert2';
 import { BuscarBeneficiario } from '../../../parametros/BuscarBeneficiario';
+import { formatdatepicker } from '../../../config/constantes';
 @Injectable({
   providedIn: 'root'
 })
@@ -14,6 +15,8 @@ export class BeneficiarioService {
   private host = `${environment.host}/api`;
 
   constructor(private http: HttpClient) { }
+
+  formatdatepicker = formatdatepicker;
 
   createBeneficiario(beneficiario: Beneficiario): Observable<any> {
     return this.http.post<any>(`${this.host}/beneficiario`, beneficiario).pipe(
@@ -26,7 +29,7 @@ export class BeneficiarioService {
   }
 
   getBeneficiario(buscarBeneficiario: BuscarBeneficiario): Observable<any> {
-    return this.http.get<any>(`${this.host}/beneficiario/${buscarBeneficiario.nroDocumento+buscarBeneficiario.complemento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
+    return this.http.get<any>(`${this.host}/beneficiario/${buscarBeneficiario.nroDocumento+buscarBeneficiario.complemento}/${formatdatepicker(buscarBeneficiario.fechaNacimiento)}`).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');
