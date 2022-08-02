@@ -141,7 +141,7 @@ export class TitularSuppvComponent implements OnInit {
             this.titularRepetido = true;
           }
           else{
-            this.beneficiarioService.getBeneficiario(this.buscarBeneficiario)
+            this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario)
             .subscribe(response => {
                 if(response.length > 0){
                   //existe beneficiario
