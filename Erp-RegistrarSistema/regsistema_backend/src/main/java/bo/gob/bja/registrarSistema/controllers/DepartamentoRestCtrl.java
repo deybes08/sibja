@@ -128,5 +128,34 @@ public class DepartamentoRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
     }
+        
+    @GetMapping("/departamento/departamentosUsuario/{idusuario}")
+    public ResponseEntity<?> departamentosUsuario(@PathVariable Long idusuario){
+    	
+        List<Departamento> departamentos = null;
+        Departamento departamentoBase = null;
+        
+        Map<String, Object> response = new HashMap<>();    
+        
+        try {           
+            departamentos = departamentoService.departamentosAsignados(idusuario);
+            departamentoBase = departamentoService.departamentosBaseTrabajo(idusuario);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        
+        if (departamentoBase == null) {
+            response.put("mensaje", "El ID: ".concat(idusuario.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }        
+        
+        response.put("mensaje", "Se ha obtenido correctamente los datos");
+        response.put("departamentos", departamentos);        
+        response.put("departamento", departamentoBase);
+    	
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+    }
 
 }

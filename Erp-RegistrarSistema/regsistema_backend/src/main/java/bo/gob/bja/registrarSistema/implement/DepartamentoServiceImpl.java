@@ -50,4 +50,16 @@ public class DepartamentoServiceImpl implements IDepartamentoService{
     public List<Departamento> findByEstadoTrue() {
         return departamentoDao.findByEstadoTrue();
     }
+
+	@Override
+    @Transactional(readOnly = true)
+	public List<Departamento> departamentosAsignados(Long idusuario) {
+        return (List<Departamento>) departamentoDao.departamentosAsignados(idusuario);
+	}
+
+	@Override
+    @Transactional(readOnly = true)
+	public Departamento departamentosBaseTrabajo(Long idusuario) {
+        return departamentoDao.departamentosBaseTrabajo(idusuario);
+	}
 }

@@ -13,6 +13,7 @@ import { MadresMenoresInscDTO } from '../../../entities/madresMenoresInscDTO';
 export class HomeService {
 
   private host = `${environment.host}/api/activacionpagos`;
+  
   private hostMadresMenores = `${environment.host}/api/madresMenores`;
   
   constructor(private http: HttpClient) { }
