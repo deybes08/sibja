@@ -18,7 +18,7 @@ public interface IBeneficiarioService {
 
 	public void delete(Long id);
 
-	public Page<Beneficiario> findAllBeneficiarios(Pageable pageable, String busqueda, Boolean verificado, String departamento);
+	public Page<Beneficiario> findAllBeneficiarios(Pageable pageable, String busqueda, Boolean verificado, String departamento, Long idusuario);
 		
     public Beneficiario findByIdAndCodigoUnico(Long id,Long codigoUnico);
     

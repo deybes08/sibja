@@ -15,8 +15,8 @@ export class BeneficiarioService {
   
   constructor(private http: HttpClient) { }
 
-  getBeneficiarioPaginado(page:number,busqueda:string, verificado:Boolean, departamento:string): Observable<any> {
-    return this.http.get<any>(`${this.host}/findAllBeneficiarios/${page}/${busqueda}/${verificado}/${departamento}`);
+  getBeneficiarioPaginado(page:number,busqueda:string, verificado:Boolean, departamento:string, idusuario:string): Observable<any> {
+    return this.http.get<any>(`${this.host}/findAllBeneficiarios/${page}/${busqueda}/${verificado}/${departamento}/${idusuario}`);
   }
 
   getBeneficiarioObservadoPaginado(page:number,busqueda:string): Observable<any> {
@@ -28,7 +28,13 @@ export class BeneficiarioService {
   }
 
   getBeneficiarioIdCodigoUnico(id: number, codigoUnico: number):Observable<any>{
-    return this.http.get<any>(`${this.host}/CodigoUnico/${id}/${codigoUnico}`);
+    return this.http.get<any>(`${this.host}/CodigoUnico/${id}/${codigoUnico}`).pipe(
+      catchError((e) => {
+        console.error(e.error.mensaje);
+        Swal.fire("Los Datos de la persona no Coinciden!","Verifique la informacion en la BD","warning");
+        return throwError(e);
+      })
+      );
   }
   
   createBeneficiario(beneficiario: Beneficiario): Observable<any>{    

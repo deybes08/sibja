@@ -59,12 +59,12 @@ export class LoginComponent implements OnInit {
 
     this.bucleChangeBg(this.bgList);
     
-    this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara'));
+    /*this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara'));
     if(this.usuarioWara != null ){
       this.usuario.usuario = this.usuarioWara.usuario;
       this.usuario.clave = this.usuarioWara.clave;
       this.login();
-    }
+    }*/
 
   }
 
