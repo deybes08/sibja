@@ -14,9 +14,9 @@ export class BeneficiarioService {
 
   private host = `${environment.host}/api`;
 
-  constructor(private http: HttpClient) { }
-
   formatdatepicker = formatdatepicker;
+
+  constructor(private http: HttpClient) { }
 
   createBeneficiario(beneficiario: Beneficiario): Observable<any> {
     return this.http.post<any>(`${this.host}/beneficiario`, beneficiario).pipe(
@@ -28,8 +28,24 @@ export class BeneficiarioService {
     );
   }
 
-  getBeneficiario(buscarBeneficiario: BuscarBeneficiario): Observable<any> {
+  getBeneficiarioPostgres(buscarBeneficiario: BuscarBeneficiario): Observable<any> {
     return this.http.get<any>(`${this.host}/beneficiario/${buscarBeneficiario.nroDocumento+buscarBeneficiario.complemento}/${formatdatepicker(buscarBeneficiario.fechaNacimiento)}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  getGestanteSqlServer(buscarBeneficiario: BuscarBeneficiario): Observable<any> {
+
+    var documento = buscarBeneficiario.nroDocumento;
+    if(buscarBeneficiario.complemento != '') {
+      documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
+    }
+
+    return this.http.get<any>(`${this.host}/gestanteSuppv/buscarDos/${documento}/${formatdatepicker(buscarBeneficiario.fechaNacimiento)}`).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');

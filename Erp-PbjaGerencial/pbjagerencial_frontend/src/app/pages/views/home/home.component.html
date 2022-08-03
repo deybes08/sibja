@@ -9,12 +9,12 @@
 
   <span header class="label label-success m-r-10 text-left"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h6"> VERIFICADO</strong> </span>
 
-  <div class="alert alert-info  m-b-0" [hidden]="!carga">
+  <!--div class="alert alert-info  m-b-0" [hidden]="!carga">
     <span class="spinner align-bottom"></span>
     <p class="text text-center text-blue m-b-0 m-t-40"><b>CARGANDO INFORMACION ...</b></p>        
-  </div> 
+  </div--> 
 
-  <div class="row" [hidden]="carga">
+  <div class="row" > <!-- [hidden]="carga"-->
     <div class="col-md-4 p-r-5">
       <panel title="BENEFICIARIOS INSCRITOS" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
@@ -143,7 +143,7 @@
           <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
             <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
             <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>PRESUPUESTO INSCRITO</b></div>
+              <div class="stats-title text-white-lighter"><b>PRESUPUESTO INSCRITO PARA ACTIVACION</b></div>
               <div class="stats-number m-b-5">{{dpresupuesto | number}} Bs.</div>
               <div class="stats-progress progress m-b-10">
                 <div class="progress-bar" style="width: 100%;"></div>
@@ -207,12 +207,12 @@
 <panel title="DETALLE ACTIVACION - PAGOS" panelClass="m-0" bodyClass="p-5 bg-gradient-dark">
   <span header class="label label-success m-r-10 text-left"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h6"> VERIFICADO</strong> </span>
 
-  <div class="alert alert-info  m-b-0" [hidden]="!carga">
+  <!--div class="alert alert-info  m-b-0" [hidden]="!carga">
     <span class="spinner align-bottom"></span>
     <p class="text text-center text-blue m-b-0 m-t-40"><b>CARGANDO INFORMACION ...</b></p>        
-  </div> 
+  </div--> 
 
-  <div class="row" [hidden]="carga">    
+  <div class="row"> <!-- [hidden]="carga"-->    
     <div class="col-md-6 p-r-5">
       <!-- begin nav-tabs -->
       <ngb-tabset type="pills">

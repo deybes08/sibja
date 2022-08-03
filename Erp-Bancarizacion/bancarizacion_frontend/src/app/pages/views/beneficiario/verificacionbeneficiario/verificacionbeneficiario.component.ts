@@ -3,8 +3,11 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from "sweetalert2";
 import { environment } from '../../../../../environments/environment';
 import { Beneficiario } from '../../../../entities/beneficiario';
+import { Departamento } from '../../../../entities/departamento';
 import { Seguimiento } from '../../../../entities/seguimiento';
+import { Usuario } from '../../../../entities/usuario';
 import { LoginService } from '../../login/login.service';
+import { UsuarioService } from '../../usuario/usuario.service';
 import { BeneficiarioService } from '../beneficiario.service';
 
 @Component({
@@ -55,7 +58,13 @@ export class VerificacionbeneficiarioComponent implements OnInit {
   imagen1 : boolean;
   imagen2 : boolean;
 
-  constructor(private beneficiarioService: BeneficiarioService, private ngModal:NgbModal, private loginService: LoginService) { 
+  /*Usuario*/
+  dusuario: Usuario = new Usuario();
+  ddepartamentoUsuario: Departamento = new Departamento();
+
+  constructor(private beneficiarioService: BeneficiarioService, private ngModal:NgbModal, private loginService: LoginService,
+    private usuarioService: UsuarioService) { 
+
     this.modalOptions = {
       backdrop: 'static',
       size:'xl',
@@ -72,12 +81,12 @@ export class VerificacionbeneficiarioComponent implements OnInit {
 
   ngOnInit() {
     this.estado = false;
-    this.departamento = '*';
     this.buscar = '*'
     this.dabonoCuentas = [{id:false,desc:'PENDIENTE'},{id:true,desc:'VERIFICADO'}];
-    this.ddepartamentos = [{id:'*',desc:'TODOS'},{id:'CHUQUISACA',desc:'CHUQUISACA'},{id:'LA PAZ',desc:'LA PAZ'},{id:'COCHABAMBA',desc:'COCHABAMBA'},
-    {id:'ORURO',desc:'ORURO'},{id:'POTOSI',desc:'POTOSI'},{id:'TARIJA',desc:'TARIJA'},{id:'SANTA CRUZ',desc:'SANTA CRUZ'},{id:'BENI',desc:'BENI'},{id:'PANDO',desc:'PANDO'}];
+    //this.ddepartamentos = [{id:'*',desc:'TODOS'},{id:'CHUQUISACA',desc:'CHUQUISACA'},{id:'LA PAZ',desc:'LA PAZ'},{id:'COCHABAMBA',desc:'COCHABAMBA'},
+   // {id:'ORURO',desc:'ORURO'},{id:'POTOSI',desc:'POTOSI'},{id:'TARIJA',desc:'TARIJA'},{id:'SANTA CRUZ',desc:'SANTA CRUZ'},{id:'BENI',desc:'BENI'},{id:'PANDO',desc:'PANDO'}];
 
+    /*
     this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara')); 
     if(this.usuarioWara == null){
       swal
@@ -100,11 +109,34 @@ export class VerificacionbeneficiarioComponent implements OnInit {
           window.location.href= this.host_wara,true;
         }
       });
+    }*/
+
+    this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
+
+    this.getDepartamentosUsuario(this.dusuario);
+  }
+
+  getDepartamentosUsuario(dusuario) {
+    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+    .subscribe((response) => {
+      this.ddepartamentos = response.departamentos;
+      this.ddepartamentoUsuario = response.departamento;
+    });
+  }
+
+  verificarDepto(depto){
+    if(depto === undefined || depto === "undefined"){
+      this.departamento = '*';
+    }else
+    {
+      this.departamento = depto;
     }
   }
 
   getBeneficiarioPaginado(buscar:string,estado:boolean,departamento:string) {
-    this.beneficiarioService.getBeneficiarioPaginado(this.pagina,buscar.toUpperCase(),estado,departamento)
+    this.verificarDepto(departamento);
+
+    this.beneficiarioService.getBeneficiarioPaginado(this.pagina,buscar.toUpperCase(),estado,this.departamento,this.dusuario.idusuario.toString())
     .subscribe((response) => {
       this.dbeneficiarios = response.content;
 
@@ -112,6 +144,10 @@ export class VerificacionbeneficiarioComponent implements OnInit {
       this.currenPage = response.pageable.pageNumber+1;
       this.totalElements = response.totalElements;
       this.totalPages = response.totalPages;
+
+      if(this.departamento === "*"){
+        this.departamento = undefined;
+      }
     });
   }
 
@@ -201,11 +237,11 @@ export class VerificacionbeneficiarioComponent implements OnInit {
     .then((result) => {
       if (result.value) {  
 
-        this.dbeneficiario.usuarioEstadistico = this.usuarioWara.usuario;
+        this.dbeneficiario.usuarioEstadistico = this.dusuario.usuario //this.usuarioWara.usuario;
         this.dbeneficiario.verificado = true;       
 
         this.dseguimiento = new Seguimiento();
-        this.dseguimiento.usuario = this.usuarioWara.usuario;
+        this.dseguimiento.usuario = this.dusuario.usuario //this.usuarioWara.usuario;
         this.dseguimiento.observacion = 'Datos Beneficiario Verificado';
         this.dseguimiento.fechaRegistro = new Date();
         this.dbeneficiario.seguimientos.push(this.dseguimiento);
@@ -234,7 +270,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
   createObservacion(form): void {
     if (form.form.valid) {
 
-      this.dbeneficiario.usuarioEstadistico = this.usuarioWara.usuario;
+      this.dbeneficiario.usuarioEstadistico = this.dusuario.usuario //this.usuarioWara.usuario;
       this.dbeneficiario.observado = true;
 
       this.dseguimiento.usuario = this.dbeneficiario.usuarioEstadistico;

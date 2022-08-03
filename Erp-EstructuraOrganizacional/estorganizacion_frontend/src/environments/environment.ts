@@ -7,7 +7,7 @@ let serverHost = 'http://localhost'
 export const environment = {
   production: false,
   host_login: `${serverHost}:4200`,
-  host_rrhh: `${serverHost}:8788/app-rrhh`,
+  host_rrhh: `${serverHost}:8784/app-rrhh`,
   host_local: `${serverHost}:8782/app-estorganizacion`,
   host: `${serverHost}:8781/app-registrarSistema`,
   recurso: '../../../../assets/'

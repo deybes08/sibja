@@ -17,4 +17,8 @@ public interface IDepartamentoService {
     public List<Departamento> findByDepartamentos(String buscarDepartamento);
 
     public List<Departamento> findByEstadoTrue();
+    
+    public List<Departamento> departamentosAsignados(Long idusuario);
+    
+    public Departamento departamentosBaseTrabajo(Long idusuario);
 }

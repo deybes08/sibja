@@ -24,7 +24,7 @@ export class HomeComponent implements OnInit {
   dsistemas :Sistema[];
   dsistema :Sistema;
   tituloPanel :String = "BIENVENIDO - 'Programa Bono Juana Azurduy'";
-  url: String = "localhost:4400";
+  url: String = "localhost:4207";
 
   constructor(private loginService: LoginService,private router: Router,private sistemaService: SistemaService, private sanitizer:DomSanitizer) { 
   }

@@ -1,5 +1,7 @@
 import { Persona } from './persona';
 import { Permiso } from './permiso';
+import { Departamento } from './deparatmento';
+import { UsuarioDepartamento } from './usuarioDepartamento';
 
 export class Usuario{
 
@@ -11,4 +13,6 @@ export class Usuario{
     fecharegistro:Date
 
     permisos:Permiso[] = [];
+
+    usuarioDepartamentos: UsuarioDepartamento[] = [];
 }
