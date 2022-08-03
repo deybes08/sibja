@@ -2,9 +2,9 @@ let serverHost = 'https://sibja.bja.gob.bo'
 export const environment = {
   production: true,
   host_login: `${serverHost}/app-seguridad`,
-  host_rrhh: `${serverHost}:8788/app-rrhh`,
+  host_rrhh: `${serverHost}:8784/app-rrhh`,
   host_registrarSistema: `${serverHost}:8781/app-registrarSistema`,
-  host: `${serverHost}:8791/app-pbja`,
+  host: `${serverHost}:8787/app-pbja`,
   host_wara: `http://wara.bja.gob.bo/menuPrincipal`,
   recurso: 'assets/'
 };

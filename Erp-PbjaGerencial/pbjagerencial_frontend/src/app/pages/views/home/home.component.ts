@@ -10,9 +10,11 @@ import { ActivacionPagosMontosDTO } from '../../../entities/activacionPagosMonto
 import { Departamento } from '../../../entities/departamento';
 import { MadresMenoresInscDTO } from '../../../entities/madresMenoresInscDTO';
 import { PresupuestoActivacion } from '../../../entities/presupuestoActivacion';
+import { Usuario } from '../../../entities/usuario';
 import { LoginService } from '../login/login.service';
 import { DepartamentoService } from '../services/departamento/departamento.service';
 import { PresupuestoActivacionService } from '../services/presupuestoActivacion/presupuestoActivacion.service';
+import { UsuarioService } from '../usuario/usuario.service';
 import { HomeService } from './home.service';
 
 declare let d3: any;
@@ -51,7 +53,7 @@ export class HomeComponent implements OnInit {
   dmenoresInscritos : number;
   dporcentajemenoresInscritos;
 
-  url: String = "localhost:4400";
+  url: String = "localhost:4206";
 
   fechaInicio = dfechainicio; 
   fechaFin = dfechafin;
@@ -79,12 +81,15 @@ export class HomeComponent implements OnInit {
   /*filtros dashboard*/
   ddepartamentos: Departamento[];
   ddepartamento: Departamento;
-  carga: boolean = true;
+  //carga: boolean = true;
   dpreupuestoActivacion: PresupuestoActivacion;
 
+  /*Usuario*/
+  dusuario: Usuario = new Usuario();
+  ddepartamentoUsuario: Departamento = new Departamento();
 
   constructor(private loginService: LoginService,private router: Router,private homeService: HomeService, private sanitizer:DomSanitizer,
-    private departamentoService: DepartamentoService, private presupuestoActivacionService: PresupuestoActivacionService) { 
+    private presupuestoActivacionService: PresupuestoActivacionService,private usuarioService: UsuarioService) { 
   }
 
   ngOnInit() {
@@ -93,8 +98,10 @@ export class HomeComponent implements OnInit {
     this.initializeChart();
     this.getactivacionPagosMontos('0');
     this.getmadresMenoresInscritos('0');
-    this.getAllDepartamentos();
     this.getAllPresupuestoActivacion('0');
+
+    this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
+    this.getDepartamentosUsuario(this.dusuario);
   }
  
   //graficos chart
@@ -111,16 +118,17 @@ export class HomeComponent implements OnInit {
     this.donutChartOptions = donutChartOptions;
   }
 
-  getAllDepartamentos() {
-    this.departamentoService.getAllDepartamentos()
+  getDepartamentosUsuario(dusuario) {
+    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
     .subscribe((response) => {
-      this.ddepartamentos = response;
+      this.ddepartamentos = response.departamentos;
+      this.ddepartamentoUsuario = response.departamento;
     });
   }
 
   getFiltroDepto(depto){
 
-    this.carga = true;
+    //this.carga = true;
     if(depto === undefined || depto === "undefined"){
       depto = '0';
     }
@@ -225,7 +233,7 @@ export class HomeComponent implements OnInit {
    /*   { key: 'Ejecutado ' + this.dactivacionPagos[0].totalPagado + 'Bs', y : this.dporcentajePagadoPresupuesto, 'color': '#f59c1a', porcentaje:this.dporcentajePagadoPresupuesto},
       { key: 'Por Ejecutar ' + this.dpresupuesto +  ' Bs' , y : dporcentajePresuouestoFaltante, 'color': '#ff5b57', porcentaje:dporcentajePresuouestoFaltante}*/
 
-      this.carga = false;
+      //this.carga = false;
 
     });
   } 
