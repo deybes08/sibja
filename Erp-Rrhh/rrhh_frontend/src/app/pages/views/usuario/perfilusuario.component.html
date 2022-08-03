@@ -16,16 +16,16 @@
                 <div class="col-md-12 input-group mb-3 text-center">
                     <div class="custom-file">
                         <input type="file" (change)="seleccionarFoto($event)" class="custom-file-input" id="inputGroupFile04"
-                          aria-describedby="inputGroupFileAddon04">
+                            aria-describedby="inputGroupFileAddon04">
                         <label class="custom-file-label" for="inputGroupFile04">Seleccione Nueva Foto</label>
                     </div>
-                     <div class="input-group-append">
+                    <div class="input-group-append">
                         <button (click)="subirFoto()" [disabled]="!fotoSeleccionada" class="btn btn-outline-secondary" type="button" id="inputGroupFileAddon04">Subir</button>
                     </div>
                 </div>
                 <div *ngIf="progreso > 0" class="progress" style="height: 40px;">
                     <div class="progress-bar progress-bar-striped" role="progressbar" [ngStyle]="{width: progreso + '%'}" attr.aria-valuenow="{{progreso}}" aria-valuemax="100">
-                      {{progreso}}%
+                        {{progreso}}%
                     </div>
                 </div>
             </div>
