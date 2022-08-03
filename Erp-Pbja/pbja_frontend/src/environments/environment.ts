@@ -7,9 +7,9 @@ let serverHost = 'http://localhost'
 export const environment = {
   production: false,
   host_login: `${serverHost}:4200`,
-  host_rrhh: `${serverHost}:8788/app-rrhh`,
+  host_rrhh: `${serverHost}:8784/app-rrhh`,
   host_registrarSistema: `${serverHost}:8781/app-registrarSistema`,
-  host: `${serverHost}:8791/app-pbja`,
+  host: `${serverHost}:8787/app-pbja`,
   host_wara: `http://wara_dev.bja.gob.bo/menuPrincipal`,
   recurso: '../../../../assets/'
 };

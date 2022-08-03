@@ -8,7 +8,7 @@ export const environment = {
   production: false,
   host_login: `${serverHost}:4200`,
   host_registrarSistema: `${serverHost}:8781/app-registrarSistema`,
-  host: `${serverHost}:8788/app-rrhh`,
+  host: `${serverHost}:8784/app-rrhh`,
   host_eo: `${serverHost}:8782/app-estorganizacion`,
   recurso: '../../../../assets/'
 };

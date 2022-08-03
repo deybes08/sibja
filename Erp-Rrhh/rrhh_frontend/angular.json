@@ -70,7 +70,7 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
             "browserTarget": "color-admin:build",
-            "port": 4800
+            "port": 4204
           },
           "configurations": {
             "prod": {

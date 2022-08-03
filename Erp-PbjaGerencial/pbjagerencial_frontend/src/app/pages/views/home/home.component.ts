@@ -53,7 +53,7 @@ export class HomeComponent implements OnInit {
   dmenoresInscritos : number;
   dporcentajemenoresInscritos;
 
-  url: String = "localhost:4400";
+  url: String = "localhost:4206";
 
   fechaInicio = dfechainicio; 
   fechaFin = dfechafin;

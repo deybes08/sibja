@@ -19,7 +19,7 @@ export class HomeComponent implements OnInit {
   dsistemas :Sistema[];
   dsistema :Sistema;
   tituloPanel :String = "INICIO";
-  url: String = "localhost:4800";
+  url: String = "localhost:4201";
 
   constructor(private loginService: LoginService,private router: Router,private sistemaService: SistemaService, private sanitizer:DomSanitizer) { 
   }
