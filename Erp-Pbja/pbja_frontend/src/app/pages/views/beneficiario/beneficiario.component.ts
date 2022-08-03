@@ -123,6 +123,11 @@ export class BeneficiarioComponent implements OnInit {
     this.getAllPais();
     this.gestanteSuppv = this.gestantesSuppv[0];
     console.log('Gestante:', this.gestanteSuppv);
+
+    this.buscarBeneficiario = new BuscarBeneficiario();
+    this.buscarBeneficiario.nroDocumento = '';
+    this.buscarBeneficiario.fechaNacimiento = '';
+    this.buscarBeneficiario.complemento = '';
   }
 
   getBuscarBeneficiario() {
@@ -227,8 +232,9 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   getBeneficiario() {
-    this.beneficiarioService.getBeneficiario(this.buscarBeneficiario).subscribe((response) => {
-      this.beneficiarios = response;
+    this.beneficiarioService.getBeneficiario(this.buscarBeneficiario)
+    .subscribe((response) => {
+      this.beneficiarios = response as Beneficiario[];
       console.log('Beneficiario:', this.beneficiarios);
       this.compararObjetos();
     });
@@ -257,7 +263,7 @@ export class BeneficiarioComponent implements OnInit {
       "apellidos": "",
       "nombres": ""
     };
-
+    
     beneficiarioComparar.celular = String(this.beneficiarios[0].celular);
     beneficiarioComparar.nroDocumento = this.beneficiarios[0].nroDocumento + this.beneficiarios[0].complemento;
     beneficiarioComparar.defuncion = this.beneficiarios[0].defuncion;
