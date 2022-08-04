@@ -75,38 +75,38 @@ export class AdministradorBeneficiarioComponent implements OnInit {
   }
 
   buscaPersona(){
-    if(this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != ""){
-      this.beneficiarioService.getBeneficiario(this.buscarBeneficiario)
-        .subscribe(response => {
-            if(response.length > 0){
-              //existe beneficiario
-              this.beneficiarios = response as Beneficiario[];
-              this.total = this.beneficiarios.length;
-            }
-            else{
-              //no existe en ningun lado
-              swal.fire({
-                title: 'Fin Búsqueda',
-                text: '¡no se encontró a la Persona!',
-                icon: 'warning',
-                showCancelButton: true,
-                confirmButtonColor: '#00acac',
-                cancelButtonColor: '#d33',
-                confirmButtonText: 'Registrar nuevo'
-              })
-              .then((result) => {
-                if (result.value) {
-                  //this.amTitular (undefined, am);
-                  //swal.fire('nuevo', `nuevo titutlar suppv`, 'success');
-                }
-              });
-            }
-        });
-    }
-    else{
-      swal.fire('Datos invalidos', `Debe de proporcionar <b>Documento de Identidad</b> y <b>Fecha Nacimiento</b>`
-      , 'warning');
-    }
+    // if(this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != ""){
+    //   this.beneficiarioService.getBeneficiario(this.buscarBeneficiario)
+    //     .subscribe(response => {
+    //         if(response.length > 0){
+    //           //existe beneficiario
+    //           this.beneficiarios = response as Beneficiario[];
+    //           this.total = this.beneficiarios.length;
+    //         }
+    //         else{
+    //           //no existe en ningun lado
+    //           swal.fire({
+    //             title: 'Fin Búsqueda',
+    //             text: '¡no se encontró a la Persona!',
+    //             icon: 'warning',
+    //             showCancelButton: true,
+    //             confirmButtonColor: '#00acac',
+    //             cancelButtonColor: '#d33',
+    //             confirmButtonText: 'Registrar nuevo'
+    //           })
+    //           .then((result) => {
+    //             if (result.value) {
+    //               //this.amTitular (undefined, am);
+    //               //swal.fire('nuevo', `nuevo titutlar suppv`, 'success');
+    //             }
+    //           });
+    //         }
+    //     });
+    // }
+    // else{
+    //   swal.fire('Datos invalidos', `Debe de proporcionar <b>Documento de Identidad</b> y <b>Fecha Nacimiento</b>`
+    //   , 'warning');
+    // }
   }
 
 }
