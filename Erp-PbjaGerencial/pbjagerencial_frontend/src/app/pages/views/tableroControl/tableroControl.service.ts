@@ -10,7 +10,7 @@ import { MadresMenoresInscDTO } from '../../../entities/madresMenoresInscDTO';
 @Injectable({
   providedIn: 'root'
 })
-export class HomeService {
+export class TableroControlService {
 
   private host = `${environment.host}/api/activacionpagos`;
   
@@ -37,5 +37,6 @@ export class HomeService {
   getmadresMenoresInscritos(fechaInicio:string,fechaFin:string,depto:string): Observable<MadresMenoresInscDTO[]> {
     return this.http.get<MadresMenoresInscDTO[]>(`${this.hostMadresMenores}/madresMenoresInscritos/${fechaInicio}/${fechaFin}/${depto}`);
   }
+
 
 }
