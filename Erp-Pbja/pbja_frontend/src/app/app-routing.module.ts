@@ -20,7 +20,7 @@ import { PuntoDistribucionComponent } from './pages/views/punto-distribucion/pun
 import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.component';
 import { TipoBeneficiarioComponent } from './pages/views/tipo-beneficiario/tipo-beneficiario.component';
 import { AdministradorBeneficiarioComponent } from './pages/views/administrador-beneficiario/administrador-beneficiario.component';
-
+import { AdministradorSuppvComponent } from './pages/views/administrador-suppv/administrador-suppv.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -40,7 +40,8 @@ const routes: Routes = [
   { path: 'puntoDistribucion', component: PuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Punto Distribucion' } },
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
   { path: 'tipoBeneficiario', component: TipoBeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Tipo Beneficiario' } },
-  { path: 'administradorBeneficiario', component: AdministradorBeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Administrador Beneficiario' } }
+  { path: 'administradorBeneficiario', component: AdministradorBeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Administrador Beneficiario' } },
+  { path: 'administradorSuppv', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador Suppv' } }
 ];
 
 @NgModule({

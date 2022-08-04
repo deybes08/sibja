@@ -63,7 +63,7 @@ public class BeneficiarioRestCtrl {
 
         Beneficiario beneficiarioNew = null;
         Map<String, Object> response = new HashMap<>();
-
+        
         try {
             beneficiarioNew = beneficiarioService.save(beneficiario);
         } catch (DataAccessException e) {

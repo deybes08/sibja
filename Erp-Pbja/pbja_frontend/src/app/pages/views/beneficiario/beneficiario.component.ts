@@ -6,9 +6,11 @@ import { Beneficiario } from "../../../entities/beneficiario";
 import { Genero } from "../../../entities/genero";
 import { Pais } from "../../../entities/Pais";
 import { TipoDocumento } from "../../../entities/tipodocumento";
+import { CorresponsabilidadSuppv } from "../../../entitiesSecondary/CorresponsabilidadSuppv";
 import { GestanteSuppv } from "../../../entitiesSecondary/GestanteSuppv";
 import { PersonaBJA } from "../../../entitiesSecondary/personaBJA";
 import { BuscarBeneficiario } from "../../../parametros/BuscarBeneficiario";
+import { CorresponsabilidadSuppvService } from "../corresponsabilidad-suppv/corresponsabilidad-suppv.service";
 import { GeneroService } from "../genero/genero.service";
 import { PaisService } from "../pais/pais.service";
 import { TipoDocumentoService } from "../tipo-documento/tipo-documento.service";
@@ -30,6 +32,7 @@ export class BeneficiarioComponent implements OnInit {
   paises: Pais[];
   pais: Pais;
   beneficiarios: Beneficiario[];
+  corresponsabilidadesSuppv: CorresponsabilidadSuppv[];
 
   tituloPanel: string = "BENEFICIARIOS";
   tituloModalTitular: string = "ASIGNAR TITULAR";
@@ -44,7 +47,10 @@ export class BeneficiarioComponent implements OnInit {
   fechaLimitFin: NgbDateStruct;
   deshabilitar: boolean = true;
   verTablaBeneficiarios: boolean = false;
+  verTablaCorresponsabilidadSuppv: boolean = false;
   verTablaGestantes: boolean = false;
+
+  rutaAdministradorSuppv: any;
 
   modalOptions: NgbModalOptions;
   pipe: DatePipe;
@@ -52,6 +58,7 @@ export class BeneficiarioComponent implements OnInit {
   constructor(
     private ngModal: NgbModal,
     private beneficiarioService: BeneficiarioService,
+    private corresponsabilidadSuppvService: CorresponsabilidadSuppvService,
     private tipoDocumentoService: TipoDocumentoService,
     private generoService: GeneroService,
     private paisService: PaisService
@@ -69,6 +76,8 @@ export class BeneficiarioComponent implements OnInit {
     this.buscarBeneficiario.complemento = '';
     this.pipe = new DatePipe("en-US");
     this.estadoBoton = true;
+
+    this.rutaAdministradorSuppv = '/administradorSuppv';
 
     let fechaActual = new Date();
     this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1 };
@@ -97,7 +106,6 @@ export class BeneficiarioComponent implements OnInit {
           }
 
           this.gestantesSuppv = response.gestanteSuppv;
-          console.log('Personas:', this.gestantesSuppv);
         });
     } else {
       swal.fire(
@@ -115,7 +123,6 @@ export class BeneficiarioComponent implements OnInit {
         this.beneficiarios = response;
         this.verTablaBeneficiarios = true;
         this.verTablaGestantes = false;
-        console.log('Beneficiario:', this.beneficiarios);
       } else {
         this.getBuscarBeneficiario();
         this.verTablaBeneficiarios = false;
@@ -156,14 +163,36 @@ export class BeneficiarioComponent implements OnInit {
     this.beneficiario.idBeneficiarioMigrado = this.gestanteSuppv.id;
   }
 
+  buscarCorresponsabilidad(beneficiario){
+    if(beneficiario != undefined){
+      this.corresponsabilidadSuppvService.getbuscaGestanteSuppvCorresponsabilidad(beneficiario.idBeneficiarioMigrado)
+      .subscribe((response) => {
+
+        this.corresponsabilidadesSuppv = response;
+        this.verTablaCorresponsabilidadSuppv = true;
+
+        // if(response.repetido == "si"){
+        //   this.estadoBoton = false;
+        //   swal.fire('Alerta', response.mensaje, 'warning');
+        // } else {
+        //   this.estadoBoton = true;
+        // }
+
+        // this.gestantesSuppv = response.gestanteSuppv;
+      });
+    }
+  }
 
   createBeneficiario(): void {
     if ( this.estadoBoton ) {
       this.estadoBoton = false;
 
+      this.beneficiario.correoElectronico = '';
+      
       this.beneficiarioService.createBeneficiario(this.beneficiario)
       .subscribe((response) => {
         this.close();
+        this.getBeneficiario();
 
         swal.fire({
           title: 'Nuevo Registro',

@@ -1,0 +1,116 @@
+<panel title="{{tituloPanel}}" >
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-3 text-center">
+                <img 
+                *ngIf="empleado?.foto" 
+                src="{{rutaImagen+empleado.foto}}"
+                alt="{{empleado.foto}}" 
+                class="img-thumbnail rounded mx-auto" 
+                style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
+    
+                <img  
+                *ngIf="!empleado?.foto" 
+                src="{{rutaImagenDefault}}"
+                class="img-thumbnail rounded" 
+                style="width: 150px;">
+            </div>
+            <div class="col-md-4 text-left">
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                        <label>
+                            <!-- {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}} -->
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">FECHA NACIMEINTO:</label>
+                        <label>
+                            <!-- {{empleado.fechaNacimiento}} -->
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">NRO. DOCUMENTO:</label>
+                        <label>
+                            <!-- {{empleado.nroDocumento}} -->
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">TIPO SANGRE:</label>
+                        <label>
+                            <!-- {{empleado.tipoSangre}} -->
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">CORREO:</label>
+                        <label>
+                            <!-- {{empleado.correoElectronico}} -->
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">CELULAR:</label>
+                        <label>
+                            <!-- {{empleado.celular}} -->
+                        </label>
+                    </b>
+                </div>
+            </div>
+            <div class="col-md-4">
+                
+            </div>
+        </div>
+        <div data-scrollbar="true" data-height="280px">
+            <div class="panel panel-primary">
+                <div class="panel-heading">Corresponsabilidades resistradas en el BJA</div>
+                <div class="panel-body">
+                  <div class="row">
+                    <div class="table-responsive">
+                        <div class="alert alert-info" *ngIf="corresponsabilidadesSuppv?.length == 0">
+                            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                        </div>
+                    </div>
+                    <table class="table table-hover table-stripet" *ngIf="corresponsabilidadesSuppv?.length>0">
+                        <thead>
+                            <tr>
+                                <th>Nro.</th>
+                                <th>Número Embarazo</th>
+                                <th>Fecha Inscripción</th>
+                                <th>Fecha Última Menstruación</th>
+                                <th>Último Control</th>
+                                <th>Fecha Último Control</th>
+                                <th>Opciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let corresponsabilidadSuppv of corresponsabilidadesSuppv; let i = index " >
+                                <td>{{i + 1}}</td>
+                                <td>{{ corresponsabilidadSuppv.numeroEmbarazo }}</td>
+                                <td>{{ corresponsabilidadSuppv.fechaInscripcion }}</td>
+                                <td>{{ corresponsabilidadSuppv.fechaUltimaMenstruacion }}</td>
+                                <td>{{ corresponsabilidadSuppv.ultimoControl }}</td>
+                                <td>{{ corresponsabilidadSuppv.fechaUltimoControl }}</td>
+                                <td>
+                                    
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+    
+                  </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</panel>
+

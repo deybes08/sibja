@@ -145,7 +145,62 @@
                     </tbody>
                 </table>
             </div>
+            
         </div>
+
+        <div data-scrollbar="true" data-height="280px" [hidden]="!verTablaCorresponsabilidadSuppv">
+            <div class="panel panel-primary">
+                <div class="panel-heading">Corresponsabilidades resistradas en el BJA</div>
+                <div class="panel-body">
+                  <div class="row">
+                    <div class="table-responsive">
+                        <div class="alert alert-info" *ngIf="corresponsabilidadesSuppv?.length == 0">
+                            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                        </div>
+                    </div>
+                    <table class="table table-hover table-stripet" *ngIf="corresponsabilidadesSuppv?.length>0">
+                        <thead>
+                            <tr>
+                                <th>Nro.</th>
+                                <th>Número Embarazo</th>
+                                <th>Fecha Inscripción</th>
+                                <th>Fecha Última Menstruación</th>
+                                <th>Último Control</th>
+                                <th>Fecha Último Control</th>
+                                <th>Opciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let corresponsabilidadSuppv of corresponsabilidadesSuppv; let i = index " >
+                                <td>{{i + 1}}</td>
+                                <td>{{ corresponsabilidadSuppv.numeroEmbarazo }}</td>
+                                <td>{{ corresponsabilidadSuppv.fechaInscripcion }}</td>
+                                <td>{{ corresponsabilidadSuppv.fechaUltimaMenstruacion }}</td>
+                                <td>{{ corresponsabilidadSuppv.ultimoControl }}</td>
+                                <td>{{ corresponsabilidadSuppv.fechaUltimoControl }}</td>
+                                <td>
+                                    <a 
+                                        class="btn btn-info btn-sm mr-1" 
+                                        [routerLink]="[rutaAdministradorSuppv, corresponsabilidadSuppv]">
+                                            Recuperar Registro
+                                    </a>
+                                    <a
+                                    href="javascript:void(0)" 
+                                    class="btn btn-sm btn-info" 
+                                    title="NUEVO REGISTRO"
+                                    (click)="buscarCorresponsabilidad(beneficiario)">
+                                        <i class="fa fa-book"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+    
+                  </div>
+                </div>
+            </div>
+        </div>
+
     </div>
 </panel>
 
