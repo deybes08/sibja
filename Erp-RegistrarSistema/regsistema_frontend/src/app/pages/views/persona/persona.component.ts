@@ -1,14 +1,17 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
+import { Departamento } from '../../../entities/deparatmento';
 import { Permiso } from '../../../entities/permiso';
 import { Persona } from '../../../entities/persona';
 import { Rol } from '../../../entities/rol';
 import { Usuario } from '../../../entities/usuario';
+import { UsuarioDepartamento } from '../../../entities/usuarioDepartamento';
+import { DepartamentoService } from '../departamento/departamento.service';
 import { PermisoService } from '../permiso/permiso.service';
-import { RolService } from '../rol/rol.service';
+import { UsuarioDepartamentoService } from '../usuario-departamento/usuario-departamento.service';
 import { PersonaService } from './persona.service';
 
 @Component({
@@ -19,31 +22,43 @@ export class PersonaComponent implements OnInit  {
 
   datos: Persona[];
   dato: Persona = new Persona();
+  dpermisoAsignados: Permiso[];
+  dpermisoNoAsignados: Permiso[];
+  departamentosAsignados: UsuarioDepartamento[];
+  departamentosNoAsignados: Departamento[];
+  usuarioDepartamento: UsuarioDepartamento = new UsuarioDepartamento();
+
   total: number;
   modalOptions: NgbModalOptions;
   modalOptionsUsuario: NgbModalOptions;
   titulo: String;
   nuevo: Boolean;
   us: Usuario = new Usuario();
-  roles: Rol[];
-  tituloPanel: String = "PERSONAS";
+  tituloPanel: String = "USUARIOS";
   existe: boolean = true;
   confirmar: string;
 
-  dpermisoAsignados: Permiso[];
-  dpermisoNoAsignados: Permiso[];
+  /*******Para paginador*******/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
 
-  paginador: any;
-  progreso: number = 0;
-  b: any;
-  ruta: any;
-
+  buscar:string;
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   generos: Object[];
   extension: Object[];
-  buscar;
-  constructor(private personaService: PersonaService, private ngModal: NgbModal, private rolService: RolService,
-    private permisoService: PermisoService, private activateRoute: ActivatedRoute) {
+
+  constructor(
+    private personaService: PersonaService, 
+    private ngModal: NgbModal, 
+    private permisoService: PermisoService, 
+    private usuarioDepartamentoService: UsuarioDepartamentoService,
+    private departamentoService: DepartamentoService) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
@@ -60,60 +75,31 @@ export class PersonaComponent implements OnInit  {
   }
 
   ngOnInit() {
-    this.ruta = '/persona/page';
-    this.getBuscarPersona(this.b);
+    this.buscar = '';
+    this.getBuscarPersona();
   }
 
-  getAllPersona() {
-    this.activateRoute.paramMap.subscribe ( params => {
-      let page = +params.get('page');
+  getBuscarPersona() {
 
-      if (this.b != null && this.b != '' ){
-        page = 0;
-      }
-      let nombre = '*';
-      this.b = nombre;
+    this.personaService.getAllPersonas(
+    this.buscar == '' ? '*' : this.buscar, 
+    this.pagina)
+    .pipe(
+      tap(response => {
+        (response.content as Persona[]).forEach(personas => {});
+      })
+    ).subscribe(response => {
+      this.datos = response.content as Persona[];
+      this.total = response.totalElements;
 
-      this.personaService.getAllPersonas(page, nombre)
-      .pipe(
-        tap(response => {
-          (response.content as Persona[]).forEach(persona => {});
-        })
-      ).subscribe(response => {
-        this.datos = response.content as Persona[];
-        this.total = this.datos.length;
-        this.paginador = response;
-      });
-    });
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    }); 
   }
 
-  getBuscarPersona(nombre) {
-
-    this.activateRoute.paramMap.subscribe ( params => {
-      let page = +params.get('page');
-      if (nombre!='*'&& this.b!=nombre) {
-        page = 0;
-      }
-
-      if (nombre == null || nombre === '' || nombre === undefined) {
-        nombre = '*';
-      }
-      this.b = nombre;
-      this.personaService.getAllPersonas(page, nombre)
-      .pipe(
-        tap(response => {
-          (response.content as Persona[]).forEach(persona => {});
-        })
-      ).subscribe(response => {
-        this.datos = response.content as Persona[];
-        this.total = this.datos.length;
-        this.paginador = response;
-
-      });
-    });
-  }
-
-   amPersona(persona, am) {
+  amPersona(persona, am) {
     this.ngModal.open(am, this.modalOptions);
     this.generos = [{id: 'M', desc: 'Masculino'}, {id: 'F', desc: 'Femenino'}];
     this.extension = [{id: 'OR', desc: 'Oruro'}, {id: 'LP', desc: 'La Paz'}, {id: 'CBBA', desc: 'Cochabamba'},
@@ -131,27 +117,6 @@ export class PersonaComponent implements OnInit  {
       this.nuevo = true;
     }
   }
-
-  create(form): void {
-    this.personaService.createPersona(this.dato)
-    .subscribe((response) => {
-        this.getAllPersona();
-        this.ngModal.dismissAll();
-        swal.fire('Creado', `<b>${response.persona.nombres}</b> : ${response.mensaje}`, 'success');
-    });
-
-  }
-
-  update(): void {
-    this.personaService.updatePersona(this.dato)
-    .subscribe((response) => {
-        this.getAllPersona();
-        this.ngModal.dismissAll();
-        swal.fire('Actualización', `<b>${response.persona.nombres}</b> : ${response.mensaje}`, 'success');
-    });
-  }
-
-  /*creacion de usuarios*/
 
   amUsuario (persona, amusuario) {
     this.ngModal.open(amusuario, this.modalOptionsUsuario);
@@ -172,9 +137,36 @@ export class PersonaComponent implements OnInit  {
     }
   }
 
+  asignacionDepartamento (persona, mDepartamento) {
+    this.ngModal.open(mDepartamento, this.modalOptionsUsuario);
+    
+    this.us = persona.usuario;
+    this.titulo = persona.nombres + ' ' + persona.primerApellido;
+    this.cargarDepartamentos();
+  }
+
+  cargarDepartamentos() {
+    this.getDepartamentosAsignados();
+    this.getDepartamentosSinAsignar();
+  }
+
   cargarPermisos() {
     this.getPermisosSinAsignar();
     this.getPermisosAsignados();
+  }
+
+  getDepartamentosSinAsignar() {
+    this.departamentoService.getDepartamentosNoAsignados(this.us.idusuario)
+    .subscribe((response) => {
+      this.departamentosNoAsignados = response;
+    });
+  }
+
+  getDepartamentosAsignados() {
+    this.usuarioDepartamentoService.getDepartamentosAsignados(this.us.idusuario)
+    .subscribe((response) => {
+      this.departamentosAsignados = response;
+    });
   }
 
   getPermisosSinAsignar() {
@@ -203,16 +195,37 @@ export class PersonaComponent implements OnInit  {
     this.updateUsuarioPermiso();
   }
 
+  asignarUsuarioDepartamento(departamento):void{
+
+    this.usuarioDepartamento.departamento = departamento;
+    this.usuarioDepartamento.usuario = this.us;
+    this.usuarioDepartamento.baseTrabajo = false;
+
+    this.usuarioDepartamentoService.createUsuarioDepartamento(this.usuarioDepartamento)
+    .subscribe((response) => {
+      swal.fire('Asignación', `<b>${departamento.descripcion}</b> : ${response.mensaje}`, 'success');
+      this.cargarDepartamentos();
+    });
+  }
+
+  eliminarUsuarioDepartamento(usuarioDepartamento):void{
+    this.usuarioDepartamentoService.deleteUsuarioDepartamento(usuarioDepartamento.idUsuarioDepartamento)
+    .subscribe((response) => {
+      swal.fire('Se quito las asignación', `<b>${usuarioDepartamento.departamento.descripcion}</b> : ${response.mensaje}`, 'success');
+      this.cargarDepartamentos();
+    });
+  }
+
 createUsuario(): void {
   this.us.persona = this.dato;
   this.us.activo = true;
   this.personaService.createUsuario(this.us)
   .subscribe((response) => {
-    //this.ngModal.dismissAll();
     this.us = response.usuario;
     this.nuevo = false;
     swal.fire('Usuario Creado', `<b>${response.usuario.usuario}</b> : <b> Proceda a Asignar premisos al usuario</b>`, 'success');
     this.cargarPermisos();
+  this.getBuscarPersona();
   });
     
 }
@@ -220,7 +233,6 @@ createUsuario(): void {
   updateUsuarioPermiso(): void {
     this.personaService.updateUsuarioPermiso(this.us)
     .subscribe((response) => {
-      //this.ngModal.dismissAll();
       swal.fire('Actualizacion', `<b>${response.usuario.usuario}</b> : ${response.mensaje}`, 'success');
       this.cargarPermisos();
     });
@@ -249,7 +261,6 @@ createUsuario(): void {
         if (result.value) {
           this.personaService.updateUsuarioActivo(this.us)
         .subscribe((response) => {
-          //this.ngModal.dismissAll();
           swal.fire('Usuario', `<b>${this.us.usuario}</b> : ${mensaje1}`, 'warning');
           this.cargarPermisos();
         });
@@ -262,6 +273,37 @@ createUsuario(): void {
       }
     });
   }
+
+  asignarDepartamentoTrabajo(usuarioDepartamento) {
+    this.usuarioDepartamentoService.getUsuarioDepartamentoBaseTrabajoTrue(this.us.idusuario)
+    .subscribe((response) => {
+      if( response ) {
+        swal.fire('Alerta!!', `Ya existe un registro activo del lugar de trabajo.`, 'warning');
+      } else {
+        usuarioDepartamento.baseTrabajo = true;
+        this.usuarioDepartamentoService.updateUsuarioDepartamento(usuarioDepartamento)
+        .subscribe((response) => {
+          swal.fire('Exito!!', `Se asigno correctamente`, 'success');
+          this.cargarDepartamentos();
+        });
+      }
+    });
+    
+  }
+
+  desasiginarDepartamentoTrabajo(usuarioDepartamento) {
+    usuarioDepartamento.baseTrabajo = false;
+    this.usuarioDepartamentoService.updateUsuarioDepartamento(usuarioDepartamento)
+    .subscribe((response) => {
+      swal.fire('Exito!!', `Se desasigno correctamente`, 'success');
+      this.cargarDepartamentos();
+    });
+  }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarPersona();
+  };
 
   close(): void {
     this.ngModal.dismissAll();

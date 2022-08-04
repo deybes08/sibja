@@ -56,4 +56,8 @@ export class DepartamentoService {
   getAllDepartamentosActivos(): Observable<Departamento[]> {
     return this.http.get<Departamento[]>(`${this.host}/activos`);
   }
+
+  getDepartamentosNoAsignados(idusuario: number): Observable<Departamento[]> {
+    return this.http.get<Departamento[]>(`${this.host}/noasignados/${idusuario}`);
+  }
 }

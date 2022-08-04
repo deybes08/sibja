@@ -62,4 +62,9 @@ public class DepartamentoServiceImpl implements IDepartamentoService{
 	public Departamento departamentosBaseTrabajo(Long idusuario) {
         return departamentoDao.departamentosBaseTrabajo(idusuario);
 	}
+
+    @Override
+    public List<Departamento> departamentoSinAsignar(Long idusuario) {
+        return departamentoDao.departamentoSinAsignar(idusuario);
+    }
 }
