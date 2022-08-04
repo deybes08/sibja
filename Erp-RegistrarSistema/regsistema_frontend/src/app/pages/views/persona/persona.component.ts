@@ -1,17 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { Departamento } from '../../../entities/deparatmento';
 import { Permiso } from '../../../entities/permiso';
 import { Persona } from '../../../entities/persona';
-import { Rol } from '../../../entities/rol';
 import { Usuario } from '../../../entities/usuario';
 import { UsuarioDepartamento } from '../../../entities/usuarioDepartamento';
 import { DepartamentoService } from '../departamento/departamento.service';
 import { PermisoService } from '../permiso/permiso.service';
 import { UsuarioDepartamentoService } from '../usuario-departamento/usuario-departamento.service';
+import { UsuarioService } from '../usuario/usuario.service';
 import { PersonaService } from './persona.service';
 
 @Component({
@@ -27,13 +26,14 @@ export class PersonaComponent implements OnInit  {
   departamentosAsignados: UsuarioDepartamento[];
   departamentosNoAsignados: Departamento[];
   usuarioDepartamento: UsuarioDepartamento = new UsuarioDepartamento();
+  us: Usuario = new Usuario();
+  usuario: Usuario = new Usuario();
 
   total: number;
   modalOptions: NgbModalOptions;
   modalOptionsUsuario: NgbModalOptions;
   titulo: String;
   nuevo: Boolean;
-  us: Usuario = new Usuario();
   tituloPanel: String = "USUARIOS";
   existe: boolean = true;
   confirmar: string;
@@ -58,7 +58,9 @@ export class PersonaComponent implements OnInit  {
     private ngModal: NgbModal, 
     private permisoService: PermisoService, 
     private usuarioDepartamentoService: UsuarioDepartamentoService,
-    private departamentoService: DepartamentoService) {
+    private departamentoService: DepartamentoService,
+    private usuarioService: UsuarioService
+    ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
@@ -226,8 +228,7 @@ createUsuario(): void {
     swal.fire('Usuario Creado', `<b>${response.usuario.usuario}</b> : <b> Proceda a Asignar premisos al usuario</b>`, 'success');
     this.cargarPermisos();
   this.getBuscarPersona();
-  });
-    
+  }); 
 }
 
   updateUsuarioPermiso(): void {
@@ -309,14 +310,34 @@ createUsuario(): void {
     this.ngModal.dismissAll();
   }
 
-  reporteRelojesBiometricos(){
-    this.personaService.reporteRelojesBiometricos("pdf")
-      .subscribe((response)=> {
-        const file = new Blob([response],{type:'application/pdf'});
-        const fileUrl = URL.createObjectURL(file);
-        console.log(fileUrl);
-        window.open(fileUrl);
-      })
+  restablecerPasswordUsuario(persona): void {
+    this.usuario = persona.usuario;
+    swal.fire({
+      title: "Estás seguro?",
+      text: `¡Desea restablecer el password del usuario: ${this.usuario.usuario}!`,
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#00acac",
+      cancelButtonColor: "#d33",
+      confirmButtonText: `Si!`,
+    }).then((result) => {
+      if (result.value) {
+        this.usuarioService.restablecerPasswordUsuario(this.usuario)
+        .subscribe((response) => {
+          this.us = response.usuario;
+          swal.fire('Password restablecido:', `<b>Su password es ${this.usuario.usuario}</b>`, 'success');
+        });
+      }
+    });      
   }
 
+  reporteRelojesBiometricos(){
+    this.personaService.reporteRelojesBiometricos("pdf")
+    .subscribe((response)=> {
+      const file = new Blob([response],{type:'application/pdf'});
+      const fileUrl = URL.createObjectURL(file);
+      console.log(fileUrl);
+      window.open(fileUrl);
+    })
+  }
 }
