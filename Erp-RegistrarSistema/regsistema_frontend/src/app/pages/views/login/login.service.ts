@@ -13,7 +13,6 @@ export class LoginService {
 
   _usuario:Usuario;
   private _token:string;
-  private _autenticado:Boolean;
 
   private host=`${environment.host_login}`;
   private sigla = `${siglaSistema}`;

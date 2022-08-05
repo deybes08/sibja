@@ -157,5 +157,10 @@ public class DepartamentoRestCtrl {
     	
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
+    
+    @GetMapping("/departamento/noasignados/{idusuario}")
+    public List<Departamento> departamentosSinAsignar(@PathVariable Long idusuario){
+        return departamentoService.departamentoSinAsignar(idusuario);
+    }
 
 }

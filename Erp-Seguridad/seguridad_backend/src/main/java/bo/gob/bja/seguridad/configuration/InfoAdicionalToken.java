@@ -22,9 +22,18 @@ public class InfoAdicionalToken implements TokenEnhancer {
     @Override
     public OAuth2AccessToken enhance(OAuth2AccessToken accessToken, OAuth2Authentication authentication){
        Usuario usuario = usuarioService.findByUsuario(authentication.getName());
+
+       String apellidos = "";
+
+       if(usuario.getPersona().getSegundoApellido() == null) {
+        apellidos = usuario.getPersona().getPrimerApellido();
+       } else {
+        apellidos = usuario.getPersona().getPrimerApellido() + " " + usuario.getPersona().getSegundoApellido();
+       }
+
        Map<String, Object> info = new HashMap<>();
        info.put("Nombres", usuario.getPersona().getNombres());
-       info.put("Apellido", usuario.getPersona().getPrimerApellido() +" "+ usuario.getPersona().getSegundoApellido());
+       info.put("Apellido", apellidos);
        info.put("Email", usuario.getPersona().getCorreoElectronico());
        info.put("idu", usuario.getIdusuario());
        info.put("idp", usuario.getPersona().getIdpersona());   

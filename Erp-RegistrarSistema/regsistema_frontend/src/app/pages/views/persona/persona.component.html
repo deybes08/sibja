@@ -1,133 +1,331 @@
 <!-- begin panel -->
 <panel title="{{tituloPanel}}">
   <div class="panel-body">
-      <div class="row p-b-5">
-        <div class="col-md-4 text-left">Total {{total}}</div>
-        <div class="col-md-4">
-            <div class="input-group">
-                <input type="text" class="form-control" name="buscar" (keyup.enter)="getBuscarPersona(buscar)" [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
-                <span class="input-group-append">
-                    <button class="btn btn-info" type="button" title="BUSCAR" (click)="getBuscarPersona(buscar)"><i class="fa fa-search"></i></button>
+    <div class="row p-b-5">
+      <div class="col-md-4">
+          <b>Total: {{total}}</b>
+      </div>
+      <div class="col-md-4">
+        <div class="input-group">
+          <input 
+          type="text" 
+          class="form-control" 
+          name="buscar" 
+          placeholder="Buscar . . ."
+          (keyup.enter)="getBuscarPersona()" 
+          [(ngModel)]="buscar" 
+          (ngModelChange)="buscar = $event.toUpperCase()">
+          <span class="input-group-append">
+              <button 
+              class="btn btn-info" 
+              type="button" 
+              title="BUSCAR" 
+              (click)="getBuscarPersona()">
+                <i class="fa fa-search"></i>
+              </button>
+          </span>
+        </div>
+      </div>
+      <div class="col-md-4 text-right">
+        <a 
+        href="javascript:void(0)" 
+        class="btn btn-md btn-info" 
+        title="Listado de Personas" 
+        (click)="reporteRelojesBiometricos()">
+          <i class="fa fa-file-pdf"></i>
+        </a>
+      </div>
+    </div>
 
-                </span>
-            </div>
-        </div>
-        <div class="col-md-4 text-right">
-            <a href="javascript:void(0)" class="btn btn-md btn-info" title="Listado de Personas" (click)="reporteRelojesBiometricos()"><i class="fa fa-file-pdf"></i></a>
-            <!-- <a href="javascript:void(0)" title="NUEVO REGISTRO" class="btn btn-md btn-primary" (click)="amPersona(undefined,am)"><i class="fa fa-plus"></i></a> -->
-        </div>
+    <div data-scrollbar="true" data-height="280px">
+      <div class="table-responsive">
+        <table class="table table-hover table-stripet">
+          <thead>
+            <tr>
+                <th class="text-right">Nro.</th>
+                <th class="text-center">USUARIO</th>
+                <th class="text-right">NRO. DOCUMENTO</th>
+                <th>FUNCIONARIO</th>
+                <th>DIRECCION</th>
+                <th>EMAIL</th>
+                <th>OPCIONES</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let persona of datos; let i = index">
+              <td class="text-right">{{i + 1}}</td>
+              <td class="text-center">
+                <label class="label label-muted" *ngIf="!persona.usuario">SIN USUARIO</label>
+                <label class="label label-success" *ngIf="persona.usuario">{{ persona.usuario.usuario}}</label>
+              </td>
+              <td class="text-right">
+                <b>
+                  {{ persona.nroDocumento != -1?persona.nroDocumento:'' + ' '}}
+                </b>
+                <b class="text-info">
+                  {{ persona.nroDocumento != -1?persona.extension:'' }}
+                </b>
+              </td>
+              <td>
+                {{ persona.nombres + ' ' + persona.primerApellido + ' ' + (persona.segundoApellido != null?persona.segundoApellido:'') }}
+              </td>
+              <td>{{ persona.nroDocumento != -1?persona.direccion:'' }}</td>
+              <td>{{ persona.nroDocumento != -1?persona.correoElectronico:'' }}</td>
+              <td class="text-center">
+                  <button 
+                  class="btn btn-sm btn-primary mr-1" 
+                  title="ASIGNAR USUARIO" 
+                  (click)="amUsuario(persona,amusuario)"
+                  *ngIf="persona.nroDocumento!=-1">
+                    <i class="fa fa-user"></i>
+                  </button>
+
+                  <button 
+                  class="btn btn-sm btn-info mr-1" 
+                  title="DEPARTAMENTOS DE TRABAJO" 
+                  (click)="asignacionDepartamento(persona,mDepartamento)"
+                  *ngIf="persona.usuario && persona.nroDocumento!=-1">
+                    <i class="fa fa-building"></i>
+                  </button>
+
+                  <button 
+                  class="btn btn-sm btn-warning" 
+                  title="RESTAURAR PASSWORD" 
+                  (click)="restablecerPasswordUsuario(persona)"
+                  *ngIf="persona.usuario && persona.nroDocumento!=-1">
+                    <i class="fa fa-user-lock"></i>
+                  </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <ngb-pagination 
+        class="d-flex justify-content-center table-responsive" 
+        *ngIf="datos?.length>0" 
+        (pageChange)="cambioPagina($event)" 
+        [collectionSize]="totalElements" 
+        [(page)]="currenPage"
+        [pageSize]="itemsPage" 
+        [maxSize]="10" 
+        [rotate]="true" 
+        [boundaryLinks]="true"
+        >
+          <ng-template ngbPaginationPrevious>Anterior</ng-template>
+          <ng-template ngbPaginationNext>Siguiente</ng-template>
+        </ngb-pagination>
       </div>
-      <div data-scrollbar="true" data-height="280px">
-          <div class="table-responsive">
-            <table class="table table-hover table-stripet">
-              <thead>
-                  <tr>
-                      <th>Nro.</th>
-                      <th>Funcionario</th>
-                      <th>Nro Documento</th>
-                      <th>Direccion</th>
-                      <th>Correo</th>
-                      <th>Opciones</th>
-                  </tr>
-              </thead>
-              <tbody>
-                  <tr *ngFor="let persona of datos; let i = index">
-                      <td>{{i + 1}}</td>
-                      <td>{{persona.nombres}} {{persona.primerApellido}} {{persona.segundoApellido}}</td>
-                      <td>{{persona.nroDocumento}}-{{persona.expedido}}</td>
-                      <td>{{persona.direccion}}</td>
-                      <td>{{persona.correoElectronico}}</td>
-                      <td>
-                          <a href="javascript:void(0)" class="btn btn-sm btn-primary" title="ASIGNAR USUARIO" (click)="amUsuario(persona,amusuario)"><i class="fa fa-user"></i></a>
-                      </td>
-                  </tr>
-              </tbody>
-            </table>
-            <paginator-nav *ngIf="paginador" [paginador] = "paginador" [ruta]="ruta" [buscar]="b"></paginator-nav>
-          </div>
-      </div>
+    </div>
   </div>
 </panel>
 <!-- end panel -->
 
-<!-- begin modal -->
+<!-- Begin Modal Usuario-->
 <ng-template #amusuario let-c="close" let-d="dismiss" >
-    <div class="modal-header">
-      <h4 class="modal-title">{{ titulo }}</h4>
-    </div>
-    <div class="modal-body">
-      <form #myForm="ngForm">
-        <div class="form-row">
-          <div class="form-group col-md-12">
-            <label for="user">Usuario y Password</label>
-            <input type="text" [(ngModel)]="us.usuario" name="usuario" class="form-control" readonly>
-          </div>
+  <div class="modal-header">
+    <h4 class="modal-title">{{ titulo }}</h4>
+  </div>
+  <div class="modal-body">
+    <form #myForm="ngForm">
+      <div class="form-row">
+        <div class="form-group col-md-12">
+          <label for="user">Usuario y Password</label>
+          <input 
+          type="text" 
+          [(ngModel)]="us.usuario" 
+          name="usuario" 
+          class="form-control" 
+          readonly>
         </div>
-        <div class="form-row" [hidden]="!existe">
-          <div class="form-group col-md-12">
-            <div>
-                <label>Habilitar/Deshabilitar "Usuario"</label>
-            </div>
-            <div class="switcher">
-                <input type="checkbox" name="activo" id="estado" [(ngModel)]="us.activo" (ngModelChange)="updateUsuarioActivo()">
-                <label for="estado"></label>
-            </div>
-          </div>
-        </div>
-        <div class="form-group row" *ngIf="!nuevo">
-          <div class="col-md-6 table-responsive p-5">
-              <table  class="table  table-bordered table-hover table-condensed">
-                  <thead>
-                      <tr class="success">
-                          <th class="text-center" colspan="2">
-                            <h4 class="m-0"><b class="p-0">Disponibles</b></h4>
-                          </th>
-                      </tr>
-                  </thead>
-                  <tbody>
-                      <tr  *ngFor="let permiso of dpermisoNoAsignados">
-                          <td class="text-center p-5">
-                              <p class="m-0"><b>{{permiso.nombre}}</b></p>
-                          </td>
-                          <td class="text-center p-5">
-                            <a class="btn btn-success btn-icon btn-circle btn-sm" (click)="asignarUsuarioPermiso(permiso)">
-                              <i class="fa fa-check"></i>
-                            </a>
-                          </td>
-                      </tr>
-                  </tbody>
-              </table>
-          </div>
+      </div>
 
-          <div class="col-md-6 table-responsive p-5">
-              <table  class="table  table-bordered table-hover table-condensed">
-                  <thead>
-                      <tr class="info">
-                          <th class="text-center" colspan="2">
-                            <h4 class="m-0"><b class="p-0">Asignados</b></h4>
-                          </th>
-                      </tr>
-                  </thead>
-                  <tbody>
-                      <tr *ngFor="let permiso of dpermisoAsignados">
-                          <td class="text-center p-5 form-group-lg">
-                            <p class="m-0"><b>{{permiso.nombre}}</b></p>
-                          </td>
-                          <td class="text-center p-5">
-                            <a class="btn btn-danger btn-icon btn-circle btn-sm" (click)="eliminarUsuarioPermiso(permiso)">
-                              <i class="fa fa-trash"></i>
-                            </a>
-                          </td>
-                      </tr>
-                  </tbody>
-              </table>
+      <div class="form-row" [hidden]="!existe">
+        <div class="form-group col-md-12">
+          <div>
+              <label>Habilitar/Deshabilitar "Usuario"</label>
+          </div>
+          <div class="switcher">
+              <input 
+              type="checkbox" 
+              name="activo" 
+              id="estado" 
+              [(ngModel)]="us.activo" 
+              (ngModelChange)="updateUsuarioActivo()">
+              <label for="estado"></label>
           </div>
         </div>
-      </form>
-    </div>
-    <div class="modal-footer">
-      <button class="btn btn-success" (click)="createUsuario()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
-      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
-    </div>
-  </ng-template>
-<!-- end modal -->
+      </div>
+
+      <div class="form-group row" *ngIf="!nuevo">
+        <div class="col-md-6 table-responsive p-5">
+          <table  class="table  table-bordered table-hover table-condensed">
+            <thead>
+              <tr class="success">
+                <th class="text-center" colspan="2">
+                  <h4 class="m-0"><b class="p-0">Disponibles</b></h4>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr  *ngFor="let permiso of dpermisoNoAsignados">
+                <td class="text-center p-5">
+                  <p class="m-0"><b>{{permiso.nombre}}</b></p>
+                </td>
+                <td class="text-center p-5">
+                  <a class="btn btn-success btn-icon btn-circle btn-sm" (click)="asignarUsuarioPermiso(permiso)">
+                    <i class="fa fa-check"></i>
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="col-md-6 table-responsive p-5">
+          <table  class="table  table-bordered table-hover table-condensed">
+            <thead>
+              <tr class="info">
+                <th class="text-center" colspan="2">
+                  <h4 class="m-0">
+                    <b class="p-0">Asignados</b>
+                  </h4>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let permiso of dpermisoAsignados">
+                <td class="text-center p-5 form-group-lg">
+                  <p class="m-0"><b>{{permiso.nombre}}</b></p>
+                </td>
+                <td class="text-center p-5">
+                  <a 
+                  class="btn btn-danger btn-icon btn-circle btn-sm" 
+                  (click)="eliminarUsuarioPermiso(permiso)">
+                    <i class="fa fa-trash"></i>
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button 
+    class="btn btn-success" 
+    (click)="createUsuario()" 
+    [hidden]="!nuevo" 
+    [disabled]="myForm.invalid">
+      <i class="fas fa-check"></i> 
+      Guardar
+    </button>
+    <button 
+    class="btn btn-danger" 
+    (click)="close()">
+      <i class="fas fa-times"></i> 
+      Cerrar
+    </button>
+  </div>
+</ng-template>
+<!-- End Modal Usuario-->
+
+<!-- Begin Modal Departamentos-->
+<ng-template #mDepartamento let-c="close" let-d="dismiss" >
+  <div class="modal-header">
+    <h4 class="modal-title">{{ titulo }}</h4>
+  </div>
+  <div class="modal-body">
+    <form #myForm="ngForm">
+      <div class="form-group row" *ngIf="!nuevo">
+        <div class="col-md-6 table-responsive p-5">
+          <table  class="table  table-bordered table-hover table-condensed">
+            <thead>
+              <tr class="success">
+                <th class="text-center" colspan="2">
+                  <h4 class="m-0"><b class="p-0">Departamentos disponibles</b></h4>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr  *ngFor="let departamento of departamentosNoAsignados">
+                <td class="text-center p-5">
+                  <p class="m-0">
+                    <b>{{ departamento.descripcion }}</b>
+                  </p>
+                </td>
+                <td class="text-center p-5">
+                  <a 
+                  class="btn btn-success btn-icon btn-circle btn-sm" 
+                  (click)="asignarUsuarioDepartamento(departamento)"
+                  title="ASIGNAR DEPARTAMENTO">
+                    <i class="fa fa-check"></i>
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="col-md-6 table-responsive p-5">
+          <table  class="table  table-bordered table-hover table-condensed">
+            <thead>
+              <tr class="info">
+                <th class="text-center" colspan="2">
+                  <h4 class="m-0">
+                    <b class="p-0">Departamentos asignados</b>
+                  </h4>
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let usuarioDepartamento of departamentosAsignados">
+                <td class="text-center p-5 form-group-lg">
+                  <p class="m-0">
+                    <b>{{ usuarioDepartamento.departamento.descripcion }}</b><br>
+                    <b *ngIf="usuarioDepartamento.baseTrabajo" class="text-success">
+                      PUESTO DE TRABAJO ASIGNADO
+                    </b>
+                  </p>
+                </td>
+                <td class="text-center p-5">
+                  <a 
+                  class="btn btn-danger btn-icon btn-circle btn-sm mr-1" 
+                  (click)="eliminarUsuarioDepartamento(usuarioDepartamento)"
+                  title="DESASIGNAR DEPARTAMENTO">
+                    <i class="fa fa-trash"></i>
+                  </a>
+
+                  <a 
+                  class="btn btn-success btn-icon btn-circle btn-sm mr-1" 
+                  (click)="asignarDepartamentoTrabajo(usuarioDepartamento)"
+                  title="ASIGNAR DEPARTAMENTO DE TRABAJO"
+                  *ngIf="!usuarioDepartamento.baseTrabajo">
+                    <i class="fa fa-thumbs-up"></i>
+                  </a>
+
+                  <a 
+                  class="btn btn-warning btn-icon btn-circle btn-sm" 
+                  (click)="desasiginarDepartamentoTrabajo(usuarioDepartamento)"
+                  title="DESASIGNAR DEPARTAMENTO DE TRABAJO"
+                  *ngIf="usuarioDepartamento.baseTrabajo">
+                    <i class="fa fa-thumbs-down"></i>
+                  </a>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button 
+    class="btn btn-danger" 
+    (click)="close()">
+      <i class="fas fa-times"></i> 
+      Cerrar
+    </button>
+  </div>
+</ng-template>
+<!-- End Modal Departamentos-->

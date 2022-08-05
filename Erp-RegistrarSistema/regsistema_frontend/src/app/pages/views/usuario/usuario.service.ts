@@ -65,4 +65,14 @@ export class UsuarioService {
     );
   }
 
+  restablecerPasswordUsuario(usuario: Usuario):Observable<any>{
+    return this.http.put<any>(`${this.host}/restablecerPassword/${usuario.idusuario}`, usuario).pipe(
+      catchError(e=>{
+        console.log(e.error.mensaje);
+        swall.fire('Error al Editar',e.error.mensaje,'error');
+        return throwError(e);
+      })
+    );
+  }
+
 }
