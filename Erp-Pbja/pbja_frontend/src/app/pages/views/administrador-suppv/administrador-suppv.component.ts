@@ -13,6 +13,11 @@ import { TipoBeneficiarioService } from '../tipo-beneficiario/tipo-beneficiario.
 
 import { environment } from '../../../../environments/environment';
 import { CorresponsabilidadSuppv } from '../../../entitiesSecondary/CorresponsabilidadSuppv';
+import { PaqueteHabilitado } from '../../../entities/PaqueteHabilitado';
+import { ControlSubsidio } from '../../../entities/ControlSubsidio';
+import { Paquete } from '../../../entities/paquete';
+import { Subsidio } from '../../../entities/Subsidio';
+import { Embarazo } from '../../../entities/Embarazo';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -28,6 +33,7 @@ export class AdministradorSuppvComponent implements OnInit {
   nuevo: boolean;
   titulomodal: string;
   estadoBoton: boolean = true;
+  modalOptions: NgbModalOptions;
   
   buscarBeneficiario: BuscarBeneficiario;
   pipe: DatePipe;
@@ -36,6 +42,7 @@ export class AdministradorSuppvComponent implements OnInit {
 
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
   corresponsabilidadesSuppv: CorresponsabilidadSuppv[];
+  paqueteHabilitado: PaqueteHabilitado;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -58,6 +65,11 @@ export class AdministradorSuppvComponent implements OnInit {
     , private tipoBeneficiarioService: TipoBeneficiarioService
     , private activateRoute: ActivatedRoute) {
     
+      this.modalOptions = {
+        backdrop: 'static',
+        backdropClass: 'customBackdrop',
+        keyboard: false
+      };
   }
 
   ngOnInit() {
@@ -65,6 +77,9 @@ export class AdministradorSuppvComponent implements OnInit {
     this.pipe = new DatePipe('en-US');
     this.tituloPanel = 'pagina Administrador Beneficiario SUPPV';
     
+    let fechaActual = new Date();
+    this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1 };
+    this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) - 10, month: 12, day: 31 };
     
     this.activateRoute.params.subscribe(
       (params: Params) => {
@@ -74,6 +89,41 @@ export class AdministradorSuppvComponent implements OnInit {
         //this.getEmpleado(params.idempleado);
       }
     );
+  }
+
+  crearHabilitacion(am, corresponsabilidadSuppv){
+    this.ngModal.open(am, this.modalOptions);
+    this.paqueteHabilitado = new PaqueteHabilitado();
+    this.paqueteHabilitado.controSubsidio = new ControlSubsidio();
+    this.paqueteHabilitado.controSubsidio.subsidio = new Subsidio();
+    this.paqueteHabilitado.controSubsidio.subsidio.embarazo = new Embarazo(); 
+    this.paqueteHabilitado.paquete = new Paquete();
+
+    if (corresponsabilidadSuppv !== undefined) {
+      this.titulomodal = 'Nuevo Registro Obtenido del BJA';
+      this.paqueteHabilitado.controSubsidio.subsidio.embarazo.numeroEmbarazo = corresponsabilidadSuppv.numeroEmbarazo;
+      this.paqueteHabilitado.controSubsidio.subsidio.embarazo.fechaUltimaMenstruacion = corresponsabilidadSuppv.fechaUltimaMenstruacion;
+      this.paqueteHabilitado.controSubsidio.subsidio.embarazo.fechaUltimoParto = corresponsabilidadSuppv.fechaUltimoParto;
+
+      this.paqueteHabilitado.controSubsidio.fechaControl = corresponsabilidadSuppv.fechaUltimoControl;
+      // this.beneficiarioService.getCalculaRangoFechasHabilitacion(corresponsabilidadSuppv.fechaUltimoControl)
+      // .subscribe((response) => {
+      //   response.fechaDesde
+      //   response.fechaHasta
+      // });
+
+      this.nuevo = true;
+    } else {
+      this.titulomodal = 'Nuevo Registro';
+      //this.causa = new Causa();
+      this.nuevo = true;
+    }
+
+  }
+
+
+  close() {
+    this.ngModal.dismissAll();
   }
 
 }
