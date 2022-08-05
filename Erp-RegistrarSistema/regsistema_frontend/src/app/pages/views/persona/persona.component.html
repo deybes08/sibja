@@ -42,31 +42,41 @@
         <table class="table table-hover table-stripet">
           <thead>
             <tr>
-                <th>Nro.</th>
-                <th>Usuario</th>
-                <th>Funcionario</th>
-                <th>Nro Documento</th>
-                <th>Direccion</th>
-                <th>Correo</th>
-                <th>Opciones</th>
+                <th class="text-right">Nro.</th>
+                <th class="text-center">USUARIO</th>
+                <th class="text-right">NRO. DOCUMENTO</th>
+                <th>FUNCIONARIO</th>
+                <th>DIRECCION</th>
+                <th>EMAIL</th>
+                <th>OPCIONES</th>
             </tr>
           </thead>
           <tbody>
             <tr *ngFor="let persona of datos; let i = index">
-              <td>{{i + 1}}</td>
-              <td>
+              <td class="text-right">{{i + 1}}</td>
+              <td class="text-center">
                 <label class="label label-muted" *ngIf="!persona.usuario">SIN USUARIO</label>
                 <label class="label label-success" *ngIf="persona.usuario">{{ persona.usuario.usuario}}</label>
               </td>
-              <td>{{persona.nombres}} {{persona.primerApellido}} {{persona.segundoApellido}}</td>
-              <td>{{persona.nroDocumento}}-{{persona.expedido}}</td>
-              <td>{{persona.direccion}}</td>
-              <td>{{persona.correoElectronico}}</td>
+              <td class="text-right">
+                <b>
+                  {{ persona.nroDocumento != -1?persona.nroDocumento:'' + ' '}}
+                </b>
+                <b class="text-info">
+                  {{ persona.nroDocumento != -1?persona.extension:'' }}
+                </b>
+              </td>
+              <td>
+                {{ persona.nombres + ' ' + persona.primerApellido + ' ' + (persona.segundoApellido != null?persona.segundoApellido:'') }}
+              </td>
+              <td>{{ persona.nroDocumento != -1?persona.direccion:'' }}</td>
+              <td>{{ persona.nroDocumento != -1?persona.correoElectronico:'' }}</td>
               <td class="text-center">
                   <button 
                   class="btn btn-sm btn-primary mr-1" 
                   title="ASIGNAR USUARIO" 
-                  (click)="amUsuario(persona,amusuario)">
+                  (click)="amUsuario(persona,amusuario)"
+                  *ngIf="persona.nroDocumento!=-1">
                     <i class="fa fa-user"></i>
                   </button>
 
@@ -74,7 +84,7 @@
                   class="btn btn-sm btn-info mr-1" 
                   title="DEPARTAMENTOS DE TRABAJO" 
                   (click)="asignacionDepartamento(persona,mDepartamento)"
-                  *ngIf="persona.usuario">
+                  *ngIf="persona.usuario && persona.nroDocumento!=-1">
                     <i class="fa fa-building"></i>
                   </button>
 
@@ -82,7 +92,7 @@
                   class="btn btn-sm btn-warning" 
                   title="RESTAURAR PASSWORD" 
                   (click)="restablecerPasswordUsuario(persona)"
-                  *ngIf="persona.usuario">
+                  *ngIf="persona.usuario && persona.nroDocumento!=-1">
                     <i class="fa fa-user-lock"></i>
                   </button>
               </td>
