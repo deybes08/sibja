@@ -7,6 +7,7 @@ export class Embarazo extends Inscripcion{
     fechaUltimaMenstruacion: Date;
     fechaUltimoParto: Date;
     aro: Date;
+    talla: number;
 
     gestante: Gestante;
     tipoEmbarazo: TipoEmbarazo;

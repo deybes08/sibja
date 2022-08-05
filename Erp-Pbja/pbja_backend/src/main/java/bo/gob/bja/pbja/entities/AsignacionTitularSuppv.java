@@ -18,7 +18,7 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name ="asignacion_titular_suppv", schema = "nucleo_bono")
+@Table(name ="asignacion_titular_suppv", schema = "subsidio")
 public class AsignacionTitularSuppv implements Serializable{
     
     private static final long serialVersionUID = 1L;

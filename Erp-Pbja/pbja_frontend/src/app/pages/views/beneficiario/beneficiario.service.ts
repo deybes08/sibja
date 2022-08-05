@@ -53,4 +53,9 @@ export class BeneficiarioService {
       })
     );
   }
+
+
+  getCalculaRangoFechasHabilitacion(fum: Date): Observable<any> {
+    return this.http.get<any>(`${this.host}/beneficiario/calculaRango/${fum}`);
+  }
 }

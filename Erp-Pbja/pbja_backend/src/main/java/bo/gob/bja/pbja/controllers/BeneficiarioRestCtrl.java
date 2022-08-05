@@ -1,7 +1,10 @@
 package bo.gob.bja.pbja.controllers;
 
 import java.sql.Date;
+import java.time.LocalDate;
+import java.time.Month;
 import java.util.HashMap;
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
@@ -63,7 +66,7 @@ public class BeneficiarioRestCtrl {
 
         Beneficiario beneficiarioNew = null;
         Map<String, Object> response = new HashMap<>();
-
+        
         try {
             beneficiarioNew = beneficiarioService.save(beneficiario);
         } catch (DataAccessException e) {
@@ -127,5 +130,17 @@ public class BeneficiarioRestCtrl {
 	@GetMapping("/beneficiario/{nroDocumento}/{fechaNacimiento}")
     public List<Beneficiario> index(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento){
         return beneficiarioService.findByDocumentoAndFechaNacimiento(nroDocumento, Date.valueOf(fechaNacimiento));
+    }
+
+    @GetMapping("/beneficiario/calculaRango/{fum}")
+    public ResponseEntity<?> calculaRangoFechasHabilitacion(@PathVariable Date fum){
+
+        LocalDate pFecha = fum.toLocalDate();
+        Map<String, Object> response = new HashMap<>();
+        response.put("fechaDesde", pFecha.plusMonths(5).toString());
+        pFecha = pFecha.plusMonths(6);
+        response.put("fechaHasta", pFecha.minusDays(1).toString());
+
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
 }
