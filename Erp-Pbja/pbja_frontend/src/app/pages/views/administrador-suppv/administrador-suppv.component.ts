@@ -18,6 +18,7 @@ import { ControlSubsidio } from '../../../entities/ControlSubsidio';
 import { Paquete } from '../../../entities/paquete';
 import { Subsidio } from '../../../entities/Subsidio';
 import { Embarazo } from '../../../entities/Embarazo';
+import { ControlSubsidioService } from '../control-subsidio/control-subsidio.service';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -43,6 +44,8 @@ export class AdministradorSuppvComponent implements OnInit {
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
   corresponsabilidadesSuppv: CorresponsabilidadSuppv[];
   paqueteHabilitado: PaqueteHabilitado;
+  fechaDesde: string;
+  fechaHasta: string;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -63,6 +66,7 @@ export class AdministradorSuppvComponent implements OnInit {
     , private generoService: GeneroService
     , private beneficiarioService: BeneficiarioService
     , private tipoBeneficiarioService: TipoBeneficiarioService
+    , private controlSubsidioService: ControlSubsidioService
     , private activateRoute: ActivatedRoute) {
     
       this.modalOptions = {
@@ -104,13 +108,23 @@ export class AdministradorSuppvComponent implements OnInit {
       this.paqueteHabilitado.controSubsidio.subsidio.embarazo.numeroEmbarazo = corresponsabilidadSuppv.numeroEmbarazo;
       this.paqueteHabilitado.controSubsidio.subsidio.embarazo.fechaUltimaMenstruacion = corresponsabilidadSuppv.fechaUltimaMenstruacion;
       this.paqueteHabilitado.controSubsidio.subsidio.embarazo.fechaUltimoParto = corresponsabilidadSuppv.fechaUltimoParto;
-
+      
       this.paqueteHabilitado.controSubsidio.fechaControl = corresponsabilidadSuppv.fechaUltimoControl;
-      // this.beneficiarioService.getCalculaRangoFechasHabilitacion(corresponsabilidadSuppv.fechaUltimoControl)
-      // .subscribe((response) => {
-      //   response.fechaDesde
-      //   response.fechaHasta
-      // });
+      this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
+        corresponsabilidadSuppv.fechaUltimaMenstruacion,corresponsabilidadSuppv.fechaUltimoControl)
+      .subscribe((response) => {
+        if(response.mensaje == ''){
+          this.fechaDesde = response.fechaDesde;
+          this.fechaHasta = response.fechaHasta;
+        }
+        else{
+          swal.fire(
+            "Alerta!!",
+            `<b>Mensaje:</b> : ${response.mensaje}`,
+            "warning"
+          );
+        }
+      });
 
       this.nuevo = true;
     } else {

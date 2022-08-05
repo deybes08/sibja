@@ -217,37 +217,33 @@
                     <div class="row">
 
                         <div class="col-md-12">
-                            <b class="text-danger">*</b><label for="numeroEmbarazo">Nro Formulario</label>
+                            <b class="text-danger">*</b><label for="numeroFormularioSuppv">Nro Formulario</label>
                             <input
-                            type="text" [(ngModel)]="paqueteHabilitado.controSubsidio.subsidio.embarazo.numeroEmbarazo"
-                            name="numeroEmbarazo" class="form-control" #numeroEmbarazo="ngModel"
-                            [ngClass]="{'is-invalid': numeroEmbarazo?.errors && (numeroEmbarazo?.touched || numeroEmbarazo?.dirty),
-                            'is-valid':numeroEmbarazo?.valid}"
-                            (ngModelChange)="paqueteHabilitado.controSubsidio.subsidio.embarazo.numeroEmbarazo = $event.toUpperCase()"  required>
+                            type="text" [(ngModel)]="paqueteHabilitado.numeroFormularioSuppv"
+                            name="numeroFormularioSuppv" class="form-control" #numeroFormularioSuppv="ngModel"
+                            [ngClass]="{'is-invalid': numeroFormularioSuppv?.errors && (numeroFormularioSuppv?.touched || numeroFormularioSuppv?.dirty),
+                            'is-valid':numeroFormularioSuppv?.valid}"
+                            (ngModelChange)="paqueteHabilitado.numeroFormularioSuppv = $event.toUpperCase()"  required>
                             <div class="invalid-feedback">
-                                <strong *ngIf="numeroEmbarazo?.errors?.required">Campo requerido</strong>
+                                <strong *ngIf="numeroFormularioSuppv?.errors?.required">Campo requerido</strong>
                             </div>
                         </div>
                         <div class="col-md-12">
                             <div class="row">
                                 <div class="col-md-12">
-                                    <label for="mensaje1">Rango de Habilitación del Paquete</label>
+                                    <label for="mensaje1"><b>Rango de Habilitación del Paquete</b></label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="delFecha">DEL</label>
-                                    <input
-                                    type="text" [(ngModel)]="paqueteHabilitado.controSubsidio.subsidio.embarazo.numeroEmbarazo"
-                                    name="delFecha" class="form-control" #delFecha="ngModel" [disabled]="true"
-                                    (ngModelChange)="paqueteHabilitado.controSubsidio.subsidio.embarazo.numeroEmbarazo = $event.toUpperCase()">
+                                    <input type="text" [(ngModel)]="fechaDesde"
+                                    name="delFecha" class="form-control" #delFecha="ngModel" [disabled]="true">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="alFecha">AL</label>
-                                    <input
-                                    type="text" [(ngModel)]="paqueteHabilitado.controSubsidio.subsidio.embarazo.numeroEmbarazo"
-                                    name="alFecha" class="form-control" #alFecha="ngModel" [disabled]="true"
-                                    (ngModelChange)="paqueteHabilitado.controSubsidio.subsidio.embarazo.numeroEmbarazo = $event.toUpperCase()">
+                                    <input type="text" [(ngModel)]="fechaHasta"
+                                    name="alFecha" class="form-control" #alFecha="ngModel" [disabled]="true">
                                 </div>
                             </div>
                             

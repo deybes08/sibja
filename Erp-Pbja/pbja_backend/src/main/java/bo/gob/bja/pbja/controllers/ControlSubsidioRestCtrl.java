@@ -1,5 +1,7 @@
 package bo.gob.bja.pbja.controllers;
 
+import java.sql.Date;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,6 +22,7 @@ import org.springframework.web.bind.annotation.RestController;
 import bo.gob.bja.pbja.entities.Subsidio;
 import bo.gob.bja.pbja.entities.ControlSubsidio;
 import bo.gob.bja.pbja.services.IControlSubsidioService;
+import ch.qos.logback.core.joran.conditional.ElseAction;
 
 @RestController
 @RequestMapping("/api")
@@ -119,4 +122,79 @@ public class ControlSubsidioRestCtrl {
         return controlSubsidioService.findBySubsidio(subsidio);
     }
 
+    @GetMapping("/controlSubsidio/calculaRango/{fum}/{control}")
+    public ResponseEntity<?> calculaRangoFechasHabilitacion(@PathVariable Date fum, @PathVariable Date control){
+        Map<String, Object> response = new HashMap<>();
+        LocalDate pFechaFum = fum.toLocalDate();
+        LocalDate pFechaControl = control.toLocalDate();
+        
+        Integer nroPaquete = 0;
+        LocalDate pFechaDesde = LocalDate.now();
+        LocalDate pFechaHasta = LocalDate.now();
+
+        System.out.println("paquete 1");
+        if((pFechaFum.plusMonths(5).isBefore(pFechaControl) || pFechaFum.plusMonths(5).isEqual(pFechaControl))
+        && (pFechaFum.plusMonths(6).isAfter(pFechaControl))){
+            System.out.println("paquete 1");
+            nroPaquete = 1;
+            pFechaDesde = pFechaFum.plusMonths(5);
+            pFechaHasta = pFechaFum.plusMonths(6);
+            pFechaHasta = pFechaHasta.minusDays(1);
+        }
+        else if((pFechaFum.plusMonths(6).isBefore(pFechaControl) || pFechaFum.plusMonths(6).isEqual(pFechaControl))
+                && (pFechaFum.plusMonths(7).isAfter(pFechaControl))){
+                    System.out.println("paquete 2");
+                    nroPaquete = 2;
+                    pFechaDesde = pFechaFum.plusMonths(6);
+                    pFechaHasta = pFechaFum.plusMonths(7);
+                    pFechaHasta = pFechaHasta.minusDays(1);
+        }
+        else if((pFechaFum.plusMonths(7).isBefore(pFechaControl) || pFechaFum.plusMonths(7).isEqual(pFechaControl))
+                && (pFechaFum.plusMonths(8).isAfter(pFechaControl))){
+                    System.out.println("paquete 3");
+                    nroPaquete = 3;
+                    pFechaDesde = pFechaFum.plusMonths(7);
+                    pFechaHasta = pFechaFum.plusMonths(8);
+                    pFechaHasta = pFechaHasta.minusDays(1);
+        }
+        else if((pFechaFum.plusMonths(8).isBefore(pFechaControl) || pFechaFum.plusMonths(8).isEqual(pFechaControl))
+                && (pFechaFum.plusMonths(9).isAfter(pFechaControl))){
+                    System.out.println("paquete 4");
+                    nroPaquete = 4;
+                    pFechaDesde = pFechaFum.plusMonths(8);
+                    pFechaHasta = pFechaFum.plusMonths(9);
+                    pFechaHasta = pFechaHasta.minusDays(1);
+        }
+        else if((pFechaFum.plusMonths(9).isBefore(pFechaControl) || pFechaFum.plusMonths(9).isEqual(pFechaControl))
+                && (pFechaFum.plusMonths(10).isAfter(pFechaControl))){
+                    System.out.println("paquete 4.1");
+                    nroPaquete = 11;
+                    pFechaDesde = pFechaFum.plusMonths(9);
+                    pFechaHasta = pFechaFum.plusMonths(10);
+                    pFechaHasta = pFechaHasta.minusDays(1);
+        }
+        else if(pFechaFum.plusMonths(10).isBefore(pFechaControl) || pFechaFum.plusMonths(10).isEqual(pFechaControl)){
+            System.out.println("paquete 4.2");
+                    nroPaquete = 12;
+                    pFechaDesde = pFechaFum.plusMonths(10);
+                    pFechaHasta = pFechaFum.plusMonths(11);
+                    pFechaHasta = pFechaHasta.minusDays(1);
+        }
+        else{
+            System.out.println("paquete 0");
+            nroPaquete = 0;
+            pFechaDesde = LocalDate.now();
+            pFechaHasta = LocalDate.now();
+
+            response.put("mensaje", "No está en su Quinto mes de Gestación");
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.OK);
+        }
+
+        response.put("mensaje", "OK");
+        response.put("nroPaquete", nroPaquete);
+        response.put("fechaDesde", pFechaDesde.toString());
+        response.put("fechaHasta", pFechaHasta.toString());
+
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+    }
 }
