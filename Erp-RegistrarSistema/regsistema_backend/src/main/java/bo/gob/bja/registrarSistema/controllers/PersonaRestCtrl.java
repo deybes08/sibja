@@ -112,6 +112,32 @@ public class PersonaRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
+    @PutMapping("/persona/restablecerPassword/{id}")
+    public ResponseEntity<?> restablecierPasswordUsuario(@RequestBody Usuario usuario, @PathVariable Long id) {
+        
+        Usuario usuarioActual = usuarioService.findById(id);
+        Usuario usuarioUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (usuarioActual==null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        try {
+            usuarioActual.setClave(passwordEncoder.encode(usuario.getUsuario()));
+            usuarioUpdate = usuarioService.save(usuarioActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("usuario", usuarioUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
     @PutMapping("/persona/usuariopermiso/{id}")
     public ResponseEntity<?> updateUsuarioPermiso(@RequestBody Usuario usuario, @PathVariable Long id) {
         

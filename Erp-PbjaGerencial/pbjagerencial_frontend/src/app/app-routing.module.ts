@@ -20,6 +20,7 @@ import { SeguimientoActPagProvinciaComponent } from './pages/views/seguimientoAc
 import { SeguimientoActPagMunicipioComponent } from './pages/views/seguimientoActPag/seguimientoActPagMunicipio/seguimientoActPagMunicipio.component';
 import { SeguimientoActPagRedSaludComponent } from './pages/views/seguimientoActPag/seguimientoActPagRedSalud/seguimientoActPagRedSalud.component';
 import { SeguimientoActPagEstablecimientoComponent } from './pages/views/seguimientoActPag/seguimientoActPagEstablecimiento/seguimientoActPagEstablecimiento.component';
+import { TableroControlComponent } from './pages/views/tableroControl/tableroControl.component';
 
 
 
@@ -28,7 +29,8 @@ const routes: Routes = [
   { path: 'usuario', component: UsuarioComponent, canActivate:[AuthGuard], data: { title: 'Usuario' } },
   { path: 'perfil', component: PerfilusuarioComponent, canActivate:[AuthGuard], data: { title: 'Perfil Usuario' } },
   { path: 'home', component: HomeComponent, canActivate:[AuthGuard], data: {title: 'Home' } },  
-  { path: 'planificacionDepartamento', component: PlanificacionComponent, canActivate:[AuthGuard], data: { title: 'Planificacion por Departamento ' } },
+  ///tablero de control
+  { path: 'tableroControl', component : TableroControlComponent, canActivate:[AuthGuard], data: { title: 'Tablero Control' } },
   //monitoreo de pagos disgragado//
   { path: 'monitoreoPagoNacional', component: MonitoreoPagoNacionalComponent, canActivate:[AuthGuard], data: { title: 'Monitoreo Pago Nacional' } },
   { path: 'monitoreoPagoDepartamento', component: MonitoreoPagoDepartamentoComponent, canActivate:[AuthGuard], data: { title: 'Monitoreo Pago por Departamentos' } },
@@ -43,8 +45,9 @@ const routes: Routes = [
   { path: 'seguimientoActPagProvincia', component: SeguimientoActPagProvinciaComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Activacion Pago Provincia' } },
   { path: 'seguimientoActPagMunicipio', component: SeguimientoActPagMunicipioComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Activacion Pago Municipio' } },
   { path: 'seguimientoActPagRedSalud', component: SeguimientoActPagRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Activacion Pago Red Salud' } },
-  { path: 'seguimientoActPagEstablecimiento', component: SeguimientoActPagEstablecimientoComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Ativacion Pago Establecimiento' } }
-
+  { path: 'seguimientoActPagEstablecimiento', component: SeguimientoActPagEstablecimientoComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Ativacion Pago Establecimiento' } },
+  //planificacion
+  { path: 'planificacionDepartamento', component: PlanificacionComponent, canActivate:[AuthGuard], data: { title: 'Planificacion por Departamento ' } }
 ];
 
 @NgModule({

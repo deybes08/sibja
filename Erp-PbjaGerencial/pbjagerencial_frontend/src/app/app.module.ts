@@ -63,6 +63,7 @@ import { SeguimientoActPagProvinciaComponent } from './pages/views/seguimientoAc
 import { SeguimientoActPagMunicipioComponent } from './pages/views/seguimientoActPag/seguimientoActPagMunicipio/seguimientoActPagMunicipio.component';
 import { SeguimientoActPagRedSaludComponent } from './pages/views/seguimientoActPag/seguimientoActPagRedSalud/seguimientoActPagRedSalud.component';
 import { SeguimientoActPagEstablecimientoComponent } from './pages/views/seguimientoActPag/seguimientoActPagEstablecimiento/seguimientoActPagEstablecimiento.component';
+import { TableroControlComponent } from './pages/views/tableroControl/tableroControl.component';
 
 
 @NgModule({
@@ -78,6 +79,7 @@ import { SeguimientoActPagEstablecimientoComponent } from './pages/views/seguimi
     SafePipe,
 
     HomeComponent,   
+    TableroControlComponent,
     UsuarioComponent,
     PerfilusuarioComponent,
     PlanificacionComponent,

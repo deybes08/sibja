@@ -26,4 +26,12 @@ public interface IDepartamentoDao extends JpaRepository<Departamento, Long>{
 	+ "from seguridad.usuariodepartamento ud join nucleo.departamento d using(id_departamento)\n"
 	+ "where ud.idusuario = :idusuario and base_trabajo = true", nativeQuery = true)
     Departamento departamentosBaseTrabajo(Long idusuario);
+
+    @Query(value = "select d.* \n"
+            + "from nucleo.departamento d \n"
+            + "where d.id_departamento not in (select u.id_departamento \n"
+            + "                                from seguridad.usuariodepartamento u \n"
+            + "                                where u.idusuario = :idusuario) \n"
+            + "order by d.id_departamento", nativeQuery = true)
+    List<Departamento> departamentoSinAsignar(Long idusuario);
 }

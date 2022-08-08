@@ -1,4 +1,4 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
@@ -15,7 +15,6 @@ import { LoginService } from '../login/login.service';
 export class PersonaService {
 
   private host = `${environment.host}/api/persona`;
-  private httpHeaders = new HttpHeaders({'Content-Type': 'application/json'});
 
   constructor(private http: HttpClient , private loginService: LoginService) { }
 
@@ -31,19 +30,20 @@ export class PersonaService {
     return this.http.get<any>(`${this.host}/${idpersona}`);
   }
 
-  getAllPersonas(page: number, nombre: string): Observable<any> {
-    return this.http.get(this.host + '/page/' + page  + '/' + nombre).pipe(
+  getAllPersonas(buscar: string, page: number): Observable<any> {
+
+    return this.http.get<any>(`${this.host}/page/${page}/${buscar}`).pipe(
       tap((response: any) => {
-        (response.content as Persona[]).forEach(persona => {});
+        (response.content as Persona[]).forEach(personas => {});
       }),
       map((response: any) => {
-        (response.content as Persona[]).map(persona => {
-          return persona;
+        (response.content as Persona[]).map(personas => {
+          return personas;
         });
         return response;
       }),
       tap(response => {
-        (response.content as Persona[]).forEach(persona => {});
+        (response.content as Persona[]).forEach(personas => {});
       })
     );
   }
@@ -77,8 +77,6 @@ export class PersonaService {
       })
     );
   }
-
- /*creacion de usuarios*/
 
   createUsuario(usuario: Usuario): Observable<any> {
     return this.http.post<any>(`${this.host}/usuario`, usuario).pipe(

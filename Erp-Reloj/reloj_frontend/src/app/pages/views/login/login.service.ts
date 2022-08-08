@@ -11,7 +11,7 @@ import { Usuario } from '../../../entities/usuario';
 })
 export class LoginService {
 
-  private _usuario:Usuario;
+  _usuario:Usuario;
   private _token:string;
   private _autenticado:Boolean;
 

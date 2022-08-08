@@ -18,6 +18,14 @@ export class SistemaService {
     return this.http.get<Sistema[]>(`${this.host}`) 
   }
 
+  getAllSistemaActivos():Observable<Sistema[]>{
+    return this.http.get<Sistema[]>(`${this.host}/activo`) 
+  }
+ 
+  getAllSistemaByUsuario(idusuario:number):Observable<Sistema[]>{
+    return this.http.get<Sistema[]>(`${this.host}/usuario/${idusuario}`)
+  }
+
   getSistema(idsistema:number):Observable<any>{
     return this.http.get<any>(`${this.host}/${idsistema}`);  
   }
