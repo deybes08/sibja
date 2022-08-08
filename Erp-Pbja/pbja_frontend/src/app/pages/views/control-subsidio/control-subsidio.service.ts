@@ -51,6 +51,10 @@ export class ControlSubsidioService {
   }
 
   getCalculaRangoFechasHabilitacion(fum: Date, control: Date): Observable<any> {
-    return this.http.get<any>(`${this.host}/calculaRango/${fum}/${control}`);
+    return this.http.get<any>(`${this.host}/calculaHabilitacion/${fum}/${control}`);
+  }
+
+  getcalculaFechaVigencia(tipoPaquete: Number, control: Date): Observable<any> {
+    return this.http.get<any>(`${this.host}/calculaVigencia/${tipoPaquete}/${control}`);
   }
 }

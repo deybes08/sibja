@@ -5,11 +5,7 @@ import { NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-boots
 import swal from 'sweetalert2';
 import { Beneficiario } from '../../../entities/beneficiario';
 import { BuscarBeneficiario } from '../../../parametros/BuscarBeneficiario';
-import { BeneficiarioService } from '../beneficiario/beneficiario.service';
-import { GeneroService } from '../genero/genero.service';
-import { TipoDocumentoService } from '../tipo-documento/tipo-documento.service';
 import { formatdatepicker } from '../../../config/constantes';
-import { TipoBeneficiarioService } from '../tipo-beneficiario/tipo-beneficiario.service';
 
 import { environment } from '../../../../environments/environment';
 import { CorresponsabilidadSuppv } from '../../../entitiesSecondary/CorresponsabilidadSuppv';
@@ -19,6 +15,14 @@ import { Paquete } from '../../../entities/paquete';
 import { Subsidio } from '../../../entities/Subsidio';
 import { Embarazo } from '../../../entities/Embarazo';
 import { ControlSubsidioService } from '../control-subsidio/control-subsidio.service';
+import { Departamento } from '../../../entities/departamento';
+import { DepartamentoService } from '../departamento/departamento.service';
+import { PaqueteDepartamentoService } from '../paquete-departamento/paquete-departamento.service';
+import { PaqueteDepartamento } from '../../../entities/paqueteDepartamento';
+import { DetallePaqueteService } from '../detalle-paquete/detalle-paquete.service';
+import { DetallePaquete } from '../../../entities/detallePaquete';
+import { PaqueteService } from '../paquete/paquete.service';
+import { Variable } from '@angular/compiler/src/render3/r3_ast';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -33,8 +37,17 @@ export class AdministradorSuppvComponent implements OnInit {
   beneficiario: Beneficiario;
   nuevo: boolean;
   titulomodal: string;
+  titulomodalDetalle: string;
   estadoBoton: boolean = true;
   modalOptions: NgbModalOptions;
+  modalOptionsGrande: NgbModalOptions;
+  departamentos: Departamento[];
+  departamento: Departamento;
+  paqueteDepartamentos: PaqueteDepartamento[];
+  paqueteDepartamento: PaqueteDepartamento;
+  detallePaquetes: DetallePaquete[];
+  paquetes: Paquete[];
+  paquete: Paquete[];
   
   buscarBeneficiario: BuscarBeneficiario;
   pipe: DatePipe;
@@ -46,6 +59,10 @@ export class AdministradorSuppvComponent implements OnInit {
   paqueteHabilitado: PaqueteHabilitado;
   fechaDesde: string;
   fechaHasta: string;
+  numeroPaqueteHabilitado: number;
+  verControlFechaMedico: boolean = false;
+  fechaDesdeVigencia: string;
+  fechaHastaVigencia: string;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -60,12 +77,13 @@ export class AdministradorSuppvComponent implements OnInit {
   /*****************************/
 
   formatdatepicker = formatdatepicker;
+  paqueteventana: Variable;
 
   constructor(private ngModal: NgbModal
-    , private tipoDocumentoService: TipoDocumentoService
-    , private generoService: GeneroService
-    , private beneficiarioService: BeneficiarioService
-    , private tipoBeneficiarioService: TipoBeneficiarioService
+    , private departamentoService: DepartamentoService
+    , private paqueteDepartamentoService: PaqueteDepartamentoService
+    , private detallePaqueteService: DetallePaqueteService
+    , private paqueteService: PaqueteService
     , private controlSubsidioService: ControlSubsidioService
     , private activateRoute: ActivatedRoute) {
     
@@ -74,10 +92,15 @@ export class AdministradorSuppvComponent implements OnInit {
         backdropClass: 'customBackdrop',
         keyboard: false
       };
+      this.modalOptionsGrande = {
+        backdrop: 'static',
+        backdropClass: 'customBackdrop',
+        keyboard: false,
+        size: 'xl'
+      };
   }
 
   ngOnInit() {
-
     this.pipe = new DatePipe('en-US');
     this.tituloPanel = 'pagina Administrador Beneficiario SUPPV';
     
@@ -89,13 +112,14 @@ export class AdministradorSuppvComponent implements OnInit {
       (params: Params) => {
         this.corresponsabilidadesSuppv= new Array();
         this.corresponsabilidadesSuppv.push(params as CorresponsabilidadSuppv);
-
-        //this.getEmpleado(params.idempleado);
       }
     );
+
+    this.getAllDepartamentosActivos();
   }
 
   crearHabilitacion(am, corresponsabilidadSuppv){
+    this.paqueteventana = am;
     this.ngModal.open(am, this.modalOptions);
     this.paqueteHabilitado = new PaqueteHabilitado();
     this.paqueteHabilitado.controSubsidio = new ControlSubsidio();
@@ -108,23 +132,7 @@ export class AdministradorSuppvComponent implements OnInit {
       this.paqueteHabilitado.controSubsidio.subsidio.embarazo.numeroEmbarazo = corresponsabilidadSuppv.numeroEmbarazo;
       this.paqueteHabilitado.controSubsidio.subsidio.embarazo.fechaUltimaMenstruacion = corresponsabilidadSuppv.fechaUltimaMenstruacion;
       this.paqueteHabilitado.controSubsidio.subsidio.embarazo.fechaUltimoParto = corresponsabilidadSuppv.fechaUltimoParto;
-      
       this.paqueteHabilitado.controSubsidio.fechaControl = corresponsabilidadSuppv.fechaUltimoControl;
-      this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
-        corresponsabilidadSuppv.fechaUltimaMenstruacion,corresponsabilidadSuppv.fechaUltimoControl)
-      .subscribe((response) => {
-        if(response.mensaje == ''){
-          this.fechaDesde = response.fechaDesde;
-          this.fechaHasta = response.fechaHasta;
-        }
-        else{
-          swal.fire(
-            "Alerta!!",
-            `<b>Mensaje:</b> : ${response.mensaje}`,
-            "warning"
-          );
-        }
-      });
 
       this.nuevo = true;
     } else {
@@ -135,9 +143,97 @@ export class AdministradorSuppvComponent implements OnInit {
 
   }
 
+  verificarFechaControl(){
+    if(this.paqueteHabilitado.controSubsidio.subsidio.embarazo.fechaUltimaMenstruacion != null
+      && this.paqueteHabilitado.controSubsidio.fechaControl != null){
+        this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
+          this.paqueteHabilitado.controSubsidio.subsidio.embarazo.fechaUltimaMenstruacion
+          ,this.paqueteHabilitado.controSubsidio.fechaControl)
+        .subscribe((response) => {
+          if(response.mensaje == 'OK'){
+            this.numeroPaqueteHabilitado = response.nroPaquete;
+            this.fechaDesde = response.fechaDesde;
+            this.fechaHasta = response.fechaHasta;
+            this.verControlFechaMedico = true;
+          }
+          else{
+            swal.fire(
+              "Alerta!!",
+              `<b>Mensaje:</b> : ${response.mensaje}`,
+              "warning"
+            );
+          }
+        });
+    }
+  }
+
+  getAllDepartamentosActivos() {
+    this.departamentoService.getAllDepartamentosActivos()
+    .subscribe((response) => {
+      this.departamentos = response;
+    });
+  }
+  getAllListaPorDepartamentos(departamento) {
+    this.paqueteDepartamentos = new Array();
+    this.paquetes = new Array();
+    this.paquete = null;
+    this.paqueteDepartamentoService.getAllListaPorDepartamento(departamento.idDepartamento)
+    .subscribe((response) => {
+      this.paqueteDepartamentos = response.filter(paqueteDepartamentoItem => paqueteDepartamentoItem.estado == true);
+      this.paqueteDepartamentos.forEach(element => {
+        this.paquetes.push(element.paquete);
+      });
+    });
+  }
+  getAlldetallePaquete(paquete){
+    this.detallePaqueteService.getAllDetallePaquetes(paquete)
+    .subscribe((response) => {
+      this.detallePaquetes = response.filter(detallePaqueteItem => detallePaqueteItem.estado == true);
+      this.paqueteDepartamento = this.paqueteDepartamentos
+        .filter(paqueteDepartamento => paqueteDepartamento.paquete.idPaquete == paquete.idPaquete 
+          && paqueteDepartamento.departamento.idDepartamento == this.departamento.idDepartamento)[0];
+
+          var tipo = 0;
+          if(this.paqueteDepartamento.paquete.tipoPaquete.descripcionTipoPaquete == "URBANO"){
+            tipo = 0;
+          }
+          if(this.paqueteDepartamento.paquete.tipoPaquete.descripcionTipoPaquete == "RURAL"){
+            tipo = 1;
+          }
+      
+          this.controlSubsidioService.getcalculaFechaVigencia(tipo, this.paqueteHabilitado.controSubsidio.fechaControl)
+            .subscribe((response) => {
+              if(response.mensaje == 'OK'){
+                this.fechaDesdeVigencia = this.paqueteHabilitado.controSubsidio.fechaControl.toString();
+                this.fechaHastaVigencia = response.fechaHasta;
+              }
+              else{
+                swal.fire(
+                  "Alerta!!",
+                  `<b>Mensaje:</b> : ${response.mensaje}`,
+                  "warning"
+                );
+              }
+            });
+    });
+  }
+  detalleModalPaqueteElegido(paquete, detalleModal){
+    this.ngModal.open(detalleModal, this.modalOptionsGrande);
+    this.titulomodalDetalle = 'Lista de Productos';
+  }
+
+  compararpaquete(o1: Paquete, o2: Paquete): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idPaquete === o2.idPaquete;
+  }
 
   close() {
     this.ngModal.dismissAll();
+    this.verControlFechaMedico = false;
   }
-
+  closeDetalle(){
+    this.ngModal.dismissAll();
+    this.ngModal.open(this.paqueteventana, this.modalOptions);
+  }
 }
