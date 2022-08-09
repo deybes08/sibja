@@ -3,16 +3,20 @@ import { Component, OnInit } from "@angular/core";
 import { NgbDateStruct, NgbModal, NgbModalOptions } from "@ng-bootstrap/ng-bootstrap";
 import swal from "sweetalert2";
 import { Beneficiario } from "../../../entities/beneficiario";
+import { BeneficiarioCondicion } from "../../../entities/BeneficiarioCondicion";
 import { Genero } from "../../../entities/genero";
 import { Pais } from "../../../entities/Pais";
+import { TipoBeneficiario } from "../../../entities/TipoBeneficiario";
 import { TipoDocumento } from "../../../entities/tipodocumento";
 import { CorresponsabilidadSuppv } from "../../../entitiesSecondary/CorresponsabilidadSuppv";
 import { GestanteSuppv } from "../../../entitiesSecondary/GestanteSuppv";
 import { PersonaBJA } from "../../../entitiesSecondary/personaBJA";
 import { BuscarBeneficiario } from "../../../parametros/BuscarBeneficiario";
+import { BeneficiarioCondicionService } from "../beneficiario-condicion/beneficiario-condicion.service";
 import { CorresponsabilidadSuppvService } from "../corresponsabilidad-suppv/corresponsabilidad-suppv.service";
 import { GeneroService } from "../genero/genero.service";
 import { PaisService } from "../pais/pais.service";
+import { TipoBeneficiarioService } from "../tipo-beneficiario/tipo-beneficiario.service";
 import { TipoDocumentoService } from "../tipo-documento/tipo-documento.service";
 import { BeneficiarioService } from "./beneficiario.service";
 
@@ -50,7 +54,9 @@ export class BeneficiarioComponent implements OnInit {
   verTablaCorresponsabilidadSuppv: boolean = false;
   verTablaGestantes: boolean = false;
 
-  rutaAdministradorSuppv: any;
+  rutaAdministradorSuppv: any;  
+  beneficiarioCondicion: BeneficiarioCondicion;  
+  tipoBeneficiario: TipoBeneficiario;
 
   modalOptions: NgbModalOptions;
   pipe: DatePipe;
@@ -60,6 +66,8 @@ export class BeneficiarioComponent implements OnInit {
     private beneficiarioService: BeneficiarioService,
     private corresponsabilidadSuppvService: CorresponsabilidadSuppvService,
     private tipoDocumentoService: TipoDocumentoService,
+    private tipoBeneficiarioService: TipoBeneficiarioService,
+    private beneficiarioCondicionService: BeneficiarioCondicionService,
     private generoService: GeneroService,
     private paisService: PaisService
   ) {
@@ -86,6 +94,7 @@ export class BeneficiarioComponent implements OnInit {
     this.getAllTipoDocumentos();
     this.getAllGenero();
     this.getAllPais();
+    this.getAllTipoBeneficiarios();
   }
 
   getBuscarBeneficiario() {
@@ -191,22 +200,31 @@ export class BeneficiarioComponent implements OnInit {
       
       this.beneficiarioService.createBeneficiario(this.beneficiario)
       .subscribe((response) => {
-        this.close();
-        this.getBeneficiario();
-
-        swal.fire({
-          title: 'Nuevo Registro',
-          html:
-          `<b>${response.beneficiario.nombres}</b> : ${response.mensaje}`,
-          icon: 'success',
-          confirmButtonColor: '#3085d6',
-          confirmButtonText: 'Si'
-        })
-        .then((result) => {
-          if (result.value) {
-            this.estadoBoton = true;
-          }
-        });
+        this.beneficiario = response.beneficiario;
+        this.beneficiarioCondicion = new BeneficiarioCondicion();
+        this.beneficiarioCondicion.beneficiario = this.beneficiario;
+        this.beneficiarioCondicion.estado = true;
+        this.beneficiarioCondicion.tipoBeneficiario = this.tipoBeneficiario;
+        
+        this.beneficiarioCondicionService.createBeneficiarioCondicion(this.beneficiarioCondicion)
+        .subscribe((response) => {
+          this.close();
+          this.getBeneficiario();
+  
+          swal.fire({
+            title: 'Nuevo Registro',
+            html:
+            `<b>${this.beneficiario.nombres}</b> : ${response.mensaje}`,
+            icon: 'success',
+            confirmButtonColor: '#3085d6',
+            confirmButtonText: 'Si'
+          })
+          .then((result) => {
+            if (result.value) {
+              this.estadoBoton = true;
+            }
+          });
+        });        
       });
     }
   }
@@ -214,6 +232,11 @@ export class BeneficiarioComponent implements OnInit {
   getAllTipoDocumentos() {
     this.tipoDocumentoService.getAllTipoDocumentos().subscribe((response) => {
       this.tipoDocumentos = response;
+    });
+  }
+  getAllTipoBeneficiarios() {
+    this.tipoBeneficiarioService.getAllTipoBeneficiario().subscribe((response) => {
+      this.tipoBeneficiario = response.filter(tipo => tipo.descripcion == 'GESTANTE')[0];
     });
   }
 

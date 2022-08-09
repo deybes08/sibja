@@ -21,6 +21,7 @@ import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.c
 import { TipoBeneficiarioComponent } from './pages/views/tipo-beneficiario/tipo-beneficiario.component';
 import { AdministradorBeneficiarioComponent } from './pages/views/administrador-beneficiario/administrador-beneficiario.component';
 import { AdministradorSuppvComponent } from './pages/views/administrador-suppv/administrador-suppv.component';
+import { TipoEmbarazoComponent } from './pages/views/tipo-embarazo/tipo-embarazo.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -41,7 +42,8 @@ const routes: Routes = [
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
   { path: 'tipoBeneficiario', component: TipoBeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Tipo Beneficiario' } },
   { path: 'administradorBeneficiario', component: AdministradorBeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Administrador Beneficiario' } },
-  { path: 'administradorSuppv', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador Suppv' } }
+  { path: 'administradorSuppv', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador Suppv' } },
+  { path: 'tipoEmbarazo', component: TipoEmbarazoComponent, canActivate: [AuthGuard], data: { title: 'Tipo Embarazo' } }
 ];
 
 @NgModule({

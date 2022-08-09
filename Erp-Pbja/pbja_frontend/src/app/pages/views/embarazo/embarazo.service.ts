@@ -1,0 +1,51 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable, throwError } from 'rxjs';
+import { catchError, map, tap } from 'rxjs/operators';
+import swal from 'sweetalert2';
+import { environment } from '../../../../environments/environment';
+import { Embarazo } from '../../../entities/Embarazo';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class EmbarazoService {
+
+  private host = `${environment.host}/api/embarazo`;
+
+  constructor(private http: HttpClient) { }
+
+  getAllEmbarazo(): Observable<Embarazo[]> {
+    return this.http.get<Embarazo[]>(this.host);
+  }
+
+  createEmbarazo(embarazo: Embarazo): Observable<any> {
+    return this.http.post<any>(this.host, embarazo).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  updateEmbarazo(embarazo: Embarazo): Observable<any> {
+    return this.http.put<any>(`${this.host}/${embarazo.idInscripcion}`, embarazo).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  deleteEmbarazo(embarazo: Embarazo): Observable<any> {
+    return this.http.delete<any>(`${this.host}/${embarazo.idInscripcion}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Eliminar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+}

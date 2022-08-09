@@ -58,7 +58,7 @@ export class TipoBeneficiarioService {
     );
   }
 
-  deleteCausa(tipoBeneficiario: TipoBeneficiario): Observable<any> {
+  deleteTipoEmbarazo(tipoBeneficiario: TipoBeneficiario): Observable<any> {
     return this.http.delete<any>(`${this.host}/${tipoBeneficiario.idParametrica}`).pipe(
       catchError(e => {
         console.log(e.error.mensaje);

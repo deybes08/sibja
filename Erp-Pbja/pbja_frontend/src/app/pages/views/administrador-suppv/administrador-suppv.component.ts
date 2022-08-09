@@ -6,7 +6,6 @@ import swal from 'sweetalert2';
 import { Beneficiario } from '../../../entities/beneficiario';
 import { BuscarBeneficiario } from '../../../parametros/BuscarBeneficiario';
 import { formatdatepicker } from '../../../config/constantes';
-
 import { environment } from '../../../../environments/environment';
 import { CorresponsabilidadSuppv } from '../../../entitiesSecondary/CorresponsabilidadSuppv';
 import { PaqueteHabilitado } from '../../../entities/PaqueteHabilitado';
@@ -23,6 +22,11 @@ import { DetallePaqueteService } from '../detalle-paquete/detalle-paquete.servic
 import { DetallePaquete } from '../../../entities/detallePaquete';
 import { PaqueteService } from '../paquete/paquete.service';
 import { Variable } from '@angular/compiler/src/render3/r3_ast';
+import { TipoEmbarazo } from '../../../entities/TipoEmbarazo';
+import { TipoEmbarazoService } from '../tipo-embarazo/tipo-embarazo.service';
+import { EmbarazoService } from '../embarazo/embarazo.service';
+import { SubsidioService } from '../subsidio/subsidio.service';
+import { PaqueteHabilitadoService } from '../paquete-habilitado/paquete-habilitado.service';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -43,6 +47,8 @@ export class AdministradorSuppvComponent implements OnInit {
   modalOptionsGrande: NgbModalOptions;
   departamentos: Departamento[];
   departamento: Departamento;
+  tiposEmbarazo: TipoEmbarazo[];
+  tipoEmbarazo: TipoEmbarazo;
   paqueteDepartamentos: PaqueteDepartamento[];
   paqueteDepartamento: PaqueteDepartamento;
   detallePaquetes: DetallePaquete[];
@@ -60,6 +66,7 @@ export class AdministradorSuppvComponent implements OnInit {
   fechaDesde: string;
   fechaHasta: string;
   numeroPaqueteHabilitado: number;
+  mesGestacionActual: number;
   verControlFechaMedico: boolean = false;
   fechaDesdeVigencia: string;
   fechaHastaVigencia: string;
@@ -83,6 +90,10 @@ export class AdministradorSuppvComponent implements OnInit {
     , private departamentoService: DepartamentoService
     , private paqueteDepartamentoService: PaqueteDepartamentoService
     , private detallePaqueteService: DetallePaqueteService
+    , private tipoEmbarazoService: TipoEmbarazoService
+    , private embarazoService: EmbarazoService
+    , private subsidioService: SubsidioService
+    , private paqueteHabilitadoService: PaqueteHabilitadoService
     , private paqueteService: PaqueteService
     , private controlSubsidioService: ControlSubsidioService
     , private activateRoute: ActivatedRoute) {
@@ -116,23 +127,74 @@ export class AdministradorSuppvComponent implements OnInit {
     );
 
     this.getAllDepartamentosActivos();
+    this.getAllTipoEmbarazo();
+  }
+
+  create(): void {
+    if ( this.estadoBoton ) {
+      this.estadoBoton = false;
+
+      this.embarazoService.createEmbarazo(this.paqueteHabilitado.controlSubsidio.subsidio.embarazo)
+      .subscribe((response) => {
+        this.paqueteHabilitado.controlSubsidio.subsidio.embarazo = response.embarazo;
+
+        this.subsidioService.createSubsidio(this.paqueteHabilitado.controlSubsidio.subsidio)
+        .subscribe((response) => {
+          this.paqueteHabilitado.controlSubsidio.subsidio = response.subsidio;
+          
+          this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitado.controlSubsidio)
+          .subscribe((response) => {
+            this.paqueteHabilitado.controlSubsidio = response.controlSubsidio;
+            
+            this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitado)
+            .subscribe((response) => {
+              console.log('paqueteHabilitado');
+              console.log(response.paqueteHabilitado);
+              this.paqueteHabilitado = response.paqueteHabilitado;
+              
+              this.close();
+              swal.fire({
+                title: 'Nuevo Registro',
+                html:
+                `<b> Formulario ${response.paqueteHabilitado.numeroFormularioSuppv}</b> : ${response.mensaje}`,
+                icon: 'success',
+                confirmButtonColor: '#3085d6',
+                confirmButtonText: 'Si'
+              })
+              .then((result) => {
+                if (result.value) {
+                  this.estadoBoton = true;
+                }
+              });
+
+            });
+          });
+        });
+      });
+
+    }
   }
 
   crearHabilitacion(am, corresponsabilidadSuppv){
     this.paqueteventana = am;
     this.ngModal.open(am, this.modalOptions);
     this.paqueteHabilitado = new PaqueteHabilitado();
-    this.paqueteHabilitado.controSubsidio = new ControlSubsidio();
-    this.paqueteHabilitado.controSubsidio.subsidio = new Subsidio();
-    this.paqueteHabilitado.controSubsidio.subsidio.embarazo = new Embarazo(); 
+    this.paqueteHabilitado.controlSubsidio = new ControlSubsidio();
+    this.paqueteHabilitado.controlSubsidio.subsidio = new Subsidio();
+    this.paqueteHabilitado.controlSubsidio.subsidio.embarazo = new Embarazo(); 
     this.paqueteHabilitado.paquete = new Paquete();
 
     if (corresponsabilidadSuppv !== undefined) {
       this.titulomodal = 'Nuevo Registro Obtenido del BJA';
-      this.paqueteHabilitado.controSubsidio.subsidio.embarazo.numeroEmbarazo = corresponsabilidadSuppv.numeroEmbarazo;
-      this.paqueteHabilitado.controSubsidio.subsidio.embarazo.fechaUltimaMenstruacion = corresponsabilidadSuppv.fechaUltimaMenstruacion;
-      this.paqueteHabilitado.controSubsidio.subsidio.embarazo.fechaUltimoParto = corresponsabilidadSuppv.fechaUltimoParto;
-      this.paqueteHabilitado.controSubsidio.fechaControl = corresponsabilidadSuppv.fechaUltimoControl;
+      this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.estado = '';
+      this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.numeroEmbarazo = corresponsabilidadSuppv.numeroEmbarazo;
+      this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion = corresponsabilidadSuppv.fechaUltimaMenstruacion;
+      this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimoParto = corresponsabilidadSuppv.fechaUltimoParto;
+      this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.aro = corresponsabilidadSuppv.aro;
+      this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.talla = corresponsabilidadSuppv.tallaCm;
+      this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.tipoEmbarazo = 
+          this.tiposEmbarazo.filter(tipoEmbarazo => tipoEmbarazo.descripcion == corresponsabilidadSuppv.tipoEmbarazo)[0];
+      this.paqueteHabilitado.controlSubsidio.fechaControl = corresponsabilidadSuppv.fechaUltimoControl;
 
       this.nuevo = true;
     } else {
@@ -144,16 +206,23 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   verificarFechaControl(){
-    if(this.paqueteHabilitado.controSubsidio.subsidio.embarazo.fechaUltimaMenstruacion != null
-      && this.paqueteHabilitado.controSubsidio.fechaControl != null){
+    if(this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion != null
+      && this.paqueteHabilitado.controlSubsidio.fechaControl != null){
+
         this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
-          this.paqueteHabilitado.controSubsidio.subsidio.embarazo.fechaUltimaMenstruacion
-          ,this.paqueteHabilitado.controSubsidio.fechaControl)
+          this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion
+          ,this.paqueteHabilitado.controlSubsidio.fechaControl)
         .subscribe((response) => {
           if(response.mensaje == 'OK'){
             this.numeroPaqueteHabilitado = response.nroPaquete;
+            this.mesGestacionActual = response.mesGestacion;
             this.fechaDesde = response.fechaDesde;
             this.fechaHasta = response.fechaHasta;
+
+            this.paqueteHabilitado.numeroPaquete = response.mesGestacion;
+            this.paqueteHabilitado.controlSubsidio.subsidio.fechaHabilitacion = this.paqueteHabilitado.controlSubsidio.fechaControl;
+            this.paqueteHabilitado.controlSubsidio.subsidio.estado = true;
+
             this.verControlFechaMedico = true;
           }
           else{
@@ -167,6 +236,12 @@ export class AdministradorSuppvComponent implements OnInit {
     }
   }
 
+  getAllTipoEmbarazo() {
+    this.tipoEmbarazoService.getAllTipoEmbarazo()
+    .subscribe((response) => {
+      this.tiposEmbarazo = response;
+    });
+  }
   getAllDepartamentosActivos() {
     this.departamentoService.getAllDepartamentosActivos()
     .subscribe((response) => {
@@ -193,6 +268,7 @@ export class AdministradorSuppvComponent implements OnInit {
         .filter(paqueteDepartamento => paqueteDepartamento.paquete.idPaquete == paquete.idPaquete 
           && paqueteDepartamento.departamento.idDepartamento == this.departamento.idDepartamento)[0];
 
+          this.paqueteHabilitado.paquete = this.paqueteDepartamento.paquete;
           var tipo = 0;
           if(this.paqueteDepartamento.paquete.tipoPaquete.descripcionTipoPaquete == "URBANO"){
             tipo = 0;
@@ -201,10 +277,10 @@ export class AdministradorSuppvComponent implements OnInit {
             tipo = 1;
           }
       
-          this.controlSubsidioService.getcalculaFechaVigencia(tipo, this.paqueteHabilitado.controSubsidio.fechaControl)
+          this.controlSubsidioService.getcalculaFechaVigencia(tipo, this.paqueteHabilitado.controlSubsidio.fechaControl)
             .subscribe((response) => {
               if(response.mensaje == 'OK'){
-                this.fechaDesdeVigencia = this.paqueteHabilitado.controSubsidio.fechaControl.toString();
+                this.fechaDesdeVigencia = this.paqueteHabilitado.controlSubsidio.fechaControl.toString();
                 this.fechaHastaVigencia = response.fechaHasta;
               }
               else{
@@ -226,6 +302,11 @@ export class AdministradorSuppvComponent implements OnInit {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
       : o1.idPaquete === o2.idPaquete;
+  }
+  compararTipoEmbarazo(o1: TipoEmbarazo, o2: TipoEmbarazo): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
   }
 
   close() {

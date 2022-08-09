@@ -129,12 +129,14 @@ public class ControlSubsidioRestCtrl {
         LocalDate pFechaControl = control.toLocalDate();
         
         Integer nroPaquete = 0;
+        Integer mesGestacion = 0;
         LocalDate pFechaDesde = LocalDate.now();
         LocalDate pFechaHasta = LocalDate.now();
 
         if((pFechaFum.plusMonths(5).isBefore(pFechaControl) || pFechaFum.plusMonths(5).isEqual(pFechaControl))
         && (pFechaFum.plusMonths(6).isAfter(pFechaControl))){
             nroPaquete = 1;
+            mesGestacion = 5;
             pFechaDesde = pFechaFum.plusMonths(5);
             pFechaHasta = pFechaFum.plusMonths(6);
             pFechaHasta = pFechaHasta.minusDays(1);
@@ -142,6 +144,7 @@ public class ControlSubsidioRestCtrl {
         else if((pFechaFum.plusMonths(6).isBefore(pFechaControl) || pFechaFum.plusMonths(6).isEqual(pFechaControl))
                 && (pFechaFum.plusMonths(7).isAfter(pFechaControl))){
                     nroPaquete = 2;
+                    mesGestacion = 6;
                     pFechaDesde = pFechaFum.plusMonths(6);
                     pFechaHasta = pFechaFum.plusMonths(7);
                     pFechaHasta = pFechaHasta.minusDays(1);
@@ -149,6 +152,7 @@ public class ControlSubsidioRestCtrl {
         else if((pFechaFum.plusMonths(7).isBefore(pFechaControl) || pFechaFum.plusMonths(7).isEqual(pFechaControl))
                 && (pFechaFum.plusMonths(8).isAfter(pFechaControl))){
                     nroPaquete = 3;
+                    mesGestacion = 7;
                     pFechaDesde = pFechaFum.plusMonths(7);
                     pFechaHasta = pFechaFum.plusMonths(8);
                     pFechaHasta = pFechaHasta.minusDays(1);
@@ -156,25 +160,36 @@ public class ControlSubsidioRestCtrl {
         else if((pFechaFum.plusMonths(8).isBefore(pFechaControl) || pFechaFum.plusMonths(8).isEqual(pFechaControl))
                 && (pFechaFum.plusMonths(9).isAfter(pFechaControl))){
                     nroPaquete = 4;
+                    mesGestacion = 8;
                     pFechaDesde = pFechaFum.plusMonths(8);
                     pFechaHasta = pFechaFum.plusMonths(9);
                     pFechaHasta = pFechaHasta.minusDays(1);
         }
         else if((pFechaFum.plusMonths(9).isBefore(pFechaControl) || pFechaFum.plusMonths(9).isEqual(pFechaControl))
                 && (pFechaFum.plusMonths(10).isAfter(pFechaControl))){
-                    nroPaquete = 11;
+                    nroPaquete = 4;
+                    mesGestacion = 9;
                     pFechaDesde = pFechaFum.plusMonths(9);
                     pFechaHasta = pFechaFum.plusMonths(10);
                     pFechaHasta = pFechaHasta.minusDays(1);
         }
         else if(pFechaFum.plusMonths(10).isBefore(pFechaControl) || pFechaFum.plusMonths(10).isEqual(pFechaControl)){
-                    nroPaquete = 12;
+                    nroPaquete = 4;
                     pFechaDesde = pFechaFum.plusMonths(10);
                     pFechaHasta = pFechaFum.plusMonths(11);
                     pFechaHasta = pFechaHasta.minusDays(1);
+
+                    Integer xMeses = 10;
+                    while(!((pFechaFum.plusMonths(xMeses).isBefore(pFechaControl) || pFechaFum.plusMonths(xMeses).isEqual(pFechaControl))
+                            && (pFechaFum.plusMonths(xMeses+1).isAfter(pFechaControl)))){
+                                xMeses++;
+                    }
+                    xMeses--;
+                    mesGestacion = xMeses;
         }
         else{
             nroPaquete = 0;
+            mesGestacion = 0;
             pFechaDesde = LocalDate.now();
             pFechaHasta = LocalDate.now();
 
@@ -184,6 +199,7 @@ public class ControlSubsidioRestCtrl {
 
         response.put("mensaje", "OK");
         response.put("nroPaquete", nroPaquete);
+        response.put("mesGestacion", mesGestacion);
         response.put("fechaDesde", pFechaDesde.toString());
         response.put("fechaHasta", pFechaHasta.toString());
 
