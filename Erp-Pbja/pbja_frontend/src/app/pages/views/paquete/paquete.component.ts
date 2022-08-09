@@ -18,7 +18,7 @@ import { PaqueteService } from './paquete.service';
 @Component({
   selector: 'app-paquete',
   templateUrl: './paquete.component.html',
-  styles: []
+  styleUrls: ["./paquete.component.css"]
 })
 export class PaqueteComponent implements OnInit {
 

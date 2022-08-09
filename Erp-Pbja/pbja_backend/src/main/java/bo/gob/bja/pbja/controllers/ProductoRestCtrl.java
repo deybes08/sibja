@@ -97,6 +97,7 @@ public class ProductoRestCtrl {
             productoActual.setEstado(producto.getEstado());
             productoActual.setDescripcionProducto(producto.getDescripcionProducto());
             productoActual.setUnidad(producto.getUnidad());
+            productoActual.setPrecioUnitario(producto.getPrecioUnitario());
 
             productoUpdate = productoService.save(productoActual);
         } catch (DataAccessException e) {
