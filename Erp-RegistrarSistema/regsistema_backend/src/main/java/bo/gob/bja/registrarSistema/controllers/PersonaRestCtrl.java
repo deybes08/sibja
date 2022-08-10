@@ -97,7 +97,6 @@ public class PersonaRestCtrl {
         } 
 
         try {
-            usuarioActual.setUsuario(usuario.getUsuario());
             usuarioActual.setClave(passwordEncoder.encode(usuario.getClave()));
             usuarioActual.setActivo(usuario.getActivo());
             usuarioUpdate = usuarioService.save(usuarioActual);

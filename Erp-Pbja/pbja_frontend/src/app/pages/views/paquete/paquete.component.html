@@ -190,24 +190,18 @@
   </div>
   <div class="modal-body">
     <div class="form-group row">
-      <div class="form-group col-md-1"><label>Convenio SEDEM</label></div>
-      <div class="form-group col-md-4">
-        <input
-        type="text" [(ngModel)]="paquete.convenioSedem.descripcionConvenio" readonly
-        name="convenioSedem" class="form-control" #nombre="ngModel" required>
+      <div class="row col-md-12 mb-4">
+        <div class="col-md-6 text-center">
+          <label><b class="mr-2">CONVENIO SEDEM:</b></label>
+          <label class="text-info">{{ paquete.convenioSedem.descripcionConvenio }}</label>
+        </div>
+
+        <div class="col-md-6 text-center">
+          <label><b class="mr-2">TIPO PAQUETE:</b></label>
+          <label class="text-info">{{ paquete.tipoPaquete.descripcionTipoPaquete }}</label>
+        </div>
       </div>
-      <div class="form-group col-md-1"><label>Tipo Paquete</label></div>
-      <div class="form-group col-md-2">
-        <input
-        type="text" [(ngModel)]="paquete.tipoPaquete.descripcionTipoPaquete" readonly
-        name="tipoPaquete" class="form-control" #nombre="ngModel" required>
-      </div>
-      <div class="form-group col-md-1"><label>Nombre Paquete</label></div>
-      <div class="form-group col-md-3">
-        <input
-        type="text" [(ngModel)]="paquete.descripcionPaquete" readonly
-        name="nombre" class="form-control" #nombre="ngModel" required>
-      </div>
+      
       <div class="input-group">
         <input type="text" class="form-control" name="buscarPro" placeholder="BUSCAR PRODUCTO DISPONIBLE"
         (keyup.enter)="getAllProductos()" [(ngModel)]="buscarPro"
