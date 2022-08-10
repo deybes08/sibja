@@ -135,10 +135,16 @@
                                 <a
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-info" 
-                                title="VERIFICAR REGISTRO"
-                                (click)="buscarCorresponsabilidad(beneficiario)"
+                                title="Datos del Beneficiario"
+                                (click)="datosGestante(beneficiario,verificar)"
                                 [hidden]="!estadoBoton">
-                                    <i class="fa fa-book"></i>
+                                    <i class="fa fa-eye"></i>
+                                </a>
+
+                                <a 
+                                    class="btn btn-info btn-sm mr-1" 
+                                    [routerLink]="[rutaAdministradorSuppv, beneficiario.idpersona]">
+                                        Recuperar Registro
                                 </a>
                             </td>
                         </tr>
@@ -240,7 +246,7 @@
                     <select 
                     [compareWith]="compararTipoDocumento" 
                     class="form-control small p-l-5 p-r-5" 
-                    name="tipoDocumento"
+                    name="tipoDocumento" [disabled]="bloquearDatos"
                     [(ngModel)]="beneficiario.tipoDocumento" 
                     #tDocumento="ngModel"
                     [ngClass]="{'is-invalid animated shake': tDocumento?.errors && (tDocumento?.touched || tDocumento?.dirty), 'is-valid':tDocumento?.valid}"
@@ -316,7 +322,7 @@
                     <b class="text-danger">*</b>
                     <label for="celular">Nombres</label>
                     <input 
-                    type="text" 
+                    type="text" disabled="true"
                     [(ngModel)]="beneficiario.nombres" 
                     name="nombres" 
                     class="form-control"
@@ -336,7 +342,7 @@
                     <b class="text-danger">*</b>
                     <label for="celular">Primer Apellido</label>
                     <input 
-                    type="text" 
+                    type="text" disabled="true"
                     [(ngModel)]="beneficiario.primerApellido" 
                     name="primerApellido" 
                     class="form-control"
@@ -355,7 +361,7 @@
                 <div class="form-group col-md-3">
                     <label for="celular">Segundo Apellido</label>
                     <input 
-                    type="text" 
+                    type="text" disabled="true"
                     [(ngModel)]="beneficiario.segundoApellido" 
                     name="segundoApellido" 
                     class="form-control"
@@ -366,7 +372,7 @@
                 <div class="form-group col-md-3">
                     <label for="celular">Tercer Apellido</label>
                     <input 
-                    type="text" 
+                    type="text" [disabled]="bloquearDatos"
                     [(ngModel)]="beneficiario.tercerApellido" 
                     name="tercerApellido" 
                     class="form-control"
@@ -381,7 +387,7 @@
                     <label for="tipoS">Tipo Sangre</label>
                     <select 
                     class="form-control small p-l-5 p-r-5" 
-                    name="tipoS" 
+                    name="tipoS" [disabled]="bloquearDatos"
                     [(ngModel)]="beneficiario.tipoSangre"
                     #tipoS="ngModel" 
                     [ngClass]="{'is-invalid animated shake': tipoS?.errors && (tipoS?.touched || tipoS?.dirty), 'is-valid':tipoS?.valid}"
@@ -409,7 +415,7 @@
                     <b class="text-danger">*</b>
                     <label for="celular">Dirección</label>
                     <input 
-                    type="text" 
+                    type="text" [disabled]="bloquearDatos"
                     [(ngModel)]="beneficiario.direccion" 
                     name="direccion" 
                     class="form-control"
@@ -429,7 +435,7 @@
                 <div class="form-group col-md-3">
                     <label for="celular">Telefono</label>
                     <input 
-                    type="number" 
+                    type="number" [disabled]="bloquearDatos"
                     [(ngModel)]="beneficiario.telefono" 
                     name="telefono" 
                     class="form-control"
@@ -441,7 +447,7 @@
                     <b class="text-danger">*</b>
                     <label for="celular">Celular</label>
                     <input 
-                    type="number" 
+                    type="number" [disabled]="bloquearDatos"
                     [(ngModel)]="beneficiario.celular" 
                     name="celular" 
                     class="form-control"
@@ -466,7 +472,7 @@
                     <select 
                     [compareWith]="compararGenero" 
                     class="form-control small p-l-5 p-r-5" 
-                    name="genero"
+                    name="genero" disabled="true"
                     [(ngModel)]="beneficiario.genero" 
                     #sexo="ngModel" 
                     [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
@@ -491,7 +497,7 @@
                     <select 
                     [compareWith]="compararPais" 
                     class="form-control small p-l-5 p-r-5" 
-                    name="pais"
+                    name="pais" [disabled]="bloquearDatos"
                     [(ngModel)]="beneficiario.pais" 
                     #pais="ngModel"
                     [ngClass]="{'is-invalid animated shake': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
@@ -513,15 +519,7 @@
         </form>
     </div>
     <div class="modal-footer">
-        <button
-        class="btn btn-success"
-        (click)="create()"
-        [hidden]="!nuevo"
-        [disabled]="myForm.invalid">
-            <i class="fas fa-save"></i>
-            Guardar
-        </button>
-    
+
         <button
         class="btn btn-warning"
         (click)="createBeneficiario()"

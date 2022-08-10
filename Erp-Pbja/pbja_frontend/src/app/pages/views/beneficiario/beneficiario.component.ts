@@ -53,6 +53,7 @@ export class BeneficiarioComponent implements OnInit {
   verTablaBeneficiarios: boolean = false;
   verTablaCorresponsabilidadSuppv: boolean = false;
   verTablaGestantes: boolean = false;
+  bloquearDatos: boolean = false;
 
   rutaAdministradorSuppv: any;  
   beneficiarioCondicion: BeneficiarioCondicion;  
@@ -98,47 +99,40 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   getBuscarBeneficiario() {
-    if (
-      this.buscarBeneficiario.nroDocumento != "" &&
-      this.buscarBeneficiario.fechaNacimiento != ""
-    ) {
+    this.beneficiarioService.getGestanteSqlServer(this.buscarBeneficiario)
+      .subscribe((response) => {
+        if(response.repetido == "si"){
+          this.estadoBoton = false;
+          swal.fire('Alerta', response.mensaje, 'warning');
+        } else {
+          this.estadoBoton = true;
+        }
+        this.gestantesSuppv = response.gestanteSuppv;
+      });
+  }
 
-      this.beneficiarioService
-        .getGestanteSqlServer(this.buscarBeneficiario)
-        .subscribe((response) => {
-
-          if(response.repetido == "si"){
-            this.estadoBoton = false;
-            swal.fire('Alerta', response.mensaje, 'warning');
+  getBeneficiario() {
+    if (this.buscarBeneficiario.nroDocumento != "" &&
+      this.buscarBeneficiario.fechaNacimiento != "") {
+        this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario).subscribe((response) => {      
+          if(response.length > 0){
+            this.beneficiarios = response;
+            this.verTablaBeneficiarios = true;
+            this.verTablaGestantes = false;
           } else {
-            this.estadoBoton = true;
-          }
-
-          this.gestantesSuppv = response.gestanteSuppv;
+            this.getBuscarBeneficiario();
+            this.verTablaBeneficiarios = false;
+            this.verTablaGestantes = true;
+          }          
         });
-    } else {
+    }
+    else {
       swal.fire(
         "Alerta!!",
         `<b>Los campos</b> : Número de documento y Fecha de nacimiento no deben estar vacios`,
         "warning"
       );
-    }
-  }
-
-  getBeneficiario() {
-    this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario).subscribe((response) => {
-      
-      if(response.length > 0){
-        this.beneficiarios = response;
-        this.verTablaBeneficiarios = true;
-        this.verTablaGestantes = false;
-      } else {
-        this.getBuscarBeneficiario();
-        this.verTablaBeneficiarios = false;
-        this.verTablaGestantes = true;
-      }
-      
-    });
+    }    
   }
 
   verificarGestante(gestante, verificar) {
@@ -147,6 +141,13 @@ export class BeneficiarioComponent implements OnInit {
     this.ngModal.open(verificar, this.modalOptions);
     this.tituloModal = "Verificar Datos de Gestante";
     this.nuevo = false;
+  }
+  datosGestante(beneficiario, verificar) {
+    this.beneficiario = beneficiario;
+    this.bloquearDatos = true;
+    this.ngModal.open(verificar, this.modalOptions);
+    this.tituloModal = "Datos Gestante";
+    this.nuevo = true;
   }
 
   asignarValor() {
@@ -170,6 +171,8 @@ export class BeneficiarioComponent implements OnInit {
     this.beneficiario.tipoMigrado = this.gestanteSuppv.tipo;
     this.beneficiario.codigoUnicoMigrado = this.gestanteSuppv.codigoUnico;
     this.beneficiario.idBeneficiarioMigrado = this.gestanteSuppv.id;
+    this.beneficiario.genero = this.generos.filter(genero => genero.descripcion == "FEMENINO")[0];
+    this.beneficiario.pais = this.paises.filter(pais => pais.descripcionPais == "BOLIVIA")[0];
   }
 
   buscarCorresponsabilidad(beneficiario){

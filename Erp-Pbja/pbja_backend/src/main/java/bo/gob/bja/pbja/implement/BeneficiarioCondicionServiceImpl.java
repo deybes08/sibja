@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.pbja.dao.IBeneficiarioCondicionDao;
+import bo.gob.bja.pbja.entities.Beneficiario;
 import bo.gob.bja.pbja.entities.BeneficiarioCondicion;
 import bo.gob.bja.pbja.services.IBeneficiarioCondicionService;
 
@@ -38,5 +39,11 @@ public class BeneficiarioCondicionServiceImpl implements IBeneficiarioCondicionS
     @Transactional
     public void delete(Long id) {
         beneficiarioCondicionDao.deleteById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public BeneficiarioCondicion devBeneficiarioCondicionIdpersona(Long idpersona){
+        return beneficiarioCondicionDao.devBeneficiarioCondicionIdpersona(idpersona);
     }
 }

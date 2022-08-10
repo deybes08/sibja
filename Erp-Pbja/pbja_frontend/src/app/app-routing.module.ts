@@ -40,7 +40,8 @@ const routes: Routes = [
   { path: 'puntoDistribucion', component: PuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Punto Distribucion' } },
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
   { path: 'tipoBeneficiario', component: TipoBeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Tipo Beneficiario' } },
-  { path: 'administradorSuppv', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador Suppv' } },
+  //{ path: 'administradorSuppv', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador Suppv' } },
+  { path: 'administradorSuppv/:ipdersona', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador Suppv' } },
   { path: 'tipoEmbarazo', component: TipoEmbarazoComponent, canActivate: [AuthGuard], data: { title: 'Tipo Embarazo' } }
 ];
 

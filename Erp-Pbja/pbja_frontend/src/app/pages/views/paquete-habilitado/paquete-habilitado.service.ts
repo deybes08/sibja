@@ -19,6 +19,17 @@ export class PaqueteHabilitadoService {
     return this.http.get<PaqueteHabilitado[]>(this.host);
   }
 
+  getPaqueteHabilitado(idPaqueteHabilitado: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/${idPaqueteHabilitado}`).pipe(
+      catchError(e => {
+        //console.log(e.error.mensaje);
+        //swal.fire('Error al Crear', e.error.mensaje, 'error');
+        //return throwError(e);
+        return [];
+      })
+    );
+  }
+
   createPaqueteHabilitado(paqueteHabilitado: PaqueteHabilitado): Observable<any> {
     return this.http.post<any>(this.host, paqueteHabilitado).pipe(
       catchError(e => {
@@ -47,5 +58,9 @@ export class PaqueteHabilitadoService {
         return throwError(e);
       })
     );
+  }
+
+  getPaqueteHabilitadoBeneficiario(idPersona: number): Observable<PaqueteHabilitado[]> {
+    return this.http.get<PaqueteHabilitado[]>(`${this.host}/beneficiario/${idPersona}`);
   }
 }

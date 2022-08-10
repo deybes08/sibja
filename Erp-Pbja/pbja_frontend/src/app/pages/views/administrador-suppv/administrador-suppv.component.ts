@@ -27,7 +27,10 @@ import { TipoEmbarazoService } from '../tipo-embarazo/tipo-embarazo.service';
 import { EmbarazoService } from '../embarazo/embarazo.service';
 import { SubsidioService } from '../subsidio/subsidio.service';
 import { PaqueteHabilitadoService } from '../paquete-habilitado/paquete-habilitado.service';
-import * as moment from 'moment';
+import { CorresponsabilidadSuppvService } from '../corresponsabilidad-suppv/corresponsabilidad-suppv.service';
+import { BeneficiarioService } from '../beneficiario/beneficiario.service';
+import { BeneficiarioCondicionService } from '../beneficiario-condicion/beneficiario-condicion.service';
+import { BeneficiarioCondicion } from '../../../entities/BeneficiarioCondicion';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -40,6 +43,7 @@ export class AdministradorSuppvComponent implements OnInit {
   total: number = 0;
   beneficiarios: Beneficiario[];
   beneficiario: Beneficiario;
+  beneficiarioCondicion: BeneficiarioCondicion;
   nuevo: boolean;
   titulomodal: string;
   titulomodalDetalle: string;
@@ -63,6 +67,7 @@ export class AdministradorSuppvComponent implements OnInit {
 
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
   corresponsabilidadesSuppv: CorresponsabilidadSuppv[];
+  paqueteHabilitados: PaqueteHabilitado[];
   paqueteHabilitado: PaqueteHabilitado;
   fechaDesde: string;
   fechaHasta: string;
@@ -102,7 +107,10 @@ export class AdministradorSuppvComponent implements OnInit {
     , private subsidioService: SubsidioService
     , private paqueteHabilitadoService: PaqueteHabilitadoService
     , private paqueteService: PaqueteService
-    , private controlSubsidioService: ControlSubsidioService
+    , private controlSubsidioService: ControlSubsidioService    
+    , private corresponsabilidadSuppvService: CorresponsabilidadSuppvService
+    , private beneficiarioService: BeneficiarioService
+    , private beneficiarioCondicionService: BeneficiarioCondicionService
     , private activateRoute: ActivatedRoute) {
     
       this.modalOptions = {
@@ -126,11 +134,27 @@ export class AdministradorSuppvComponent implements OnInit {
     this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 10, month: 1, day: 1 };
     this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) 
       , month: Number(fechaActual.getMonth())+1, day: Number(fechaActual.getDate()) };
-    
+        
     this.activateRoute.params.subscribe(
       (params: Params) => {
-        this.corresponsabilidadesSuppv= new Array();
-        this.corresponsabilidadesSuppv.push(params as CorresponsabilidadSuppv);
+        console.log(params.ipdersona);
+        this.beneficiarioCondicionService.getBeneficiarioCondicion(params.ipdersona)
+        .subscribe((response) => {
+          this.beneficiarioCondicion = response;
+
+        this.paqueteHabilitadoService.getPaqueteHabilitadoBeneficiario(this.beneficiarioCondicion.beneficiario.idpersona)
+            .subscribe((response) => {
+              this.paqueteHabilitados = response;
+              if(response.length == 0){
+                this.verControlesSUPPV = true;
+
+                this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+              }
+              else{
+
+              }
+            });
+        });
       }
     );
 
@@ -184,9 +208,10 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   getAllPaqueteHabilitado(){
-    this.paqueteHabilitadoService.getAllPaqueteHabilitado()
+    //this.paqueteHabilitadoService.getPaqueteHabilitado(this.paqueteHabilitado.idPaqueteHabilitado)
+    this.paqueteHabilitadoService.getPaqueteHabilitado(6)
     .subscribe((response) => {
-      
+        console.log(response);
     });
   }
 
@@ -202,6 +227,7 @@ export class AdministradorSuppvComponent implements OnInit {
     if (corresponsabilidadSuppv !== undefined) {
       this.titulomodal = 'Nuevo Registro Obtenido del BJA';
       this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.estado = '';
+      this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.beneficiarioCondicion = this.beneficiarioCondicion;
       this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.numeroEmbarazo = corresponsabilidadSuppv.numeroEmbarazo;
       this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion = corresponsabilidadSuppv.fechaUltimaMenstruacion;
       this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimoParto = corresponsabilidadSuppv.fechaUltimoParto;
@@ -262,6 +288,14 @@ export class AdministradorSuppvComponent implements OnInit {
     }
   }
 
+  buscarCorresponsabilidad(beneficiario){
+    if(beneficiario != undefined){
+      this.corresponsabilidadSuppvService.getbuscaGestanteSuppvCorresponsabilidad(beneficiario.idBeneficiarioMigrado)
+      .subscribe((response) => {
+        this.corresponsabilidadesSuppv = response;
+      });
+    }
+  }
   getAllTipoEmbarazo() {
     this.tipoEmbarazoService.getAllTipoEmbarazo()
     .subscribe((response) => {

@@ -7,6 +7,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.pbja.dao.IPaqueteHabilitadoDao;
+import bo.gob.bja.pbja.entities.Beneficiario;
 import bo.gob.bja.pbja.entities.ControlSubsidio;
 import bo.gob.bja.pbja.entities.Paquete;
 import bo.gob.bja.pbja.entities.PaqueteHabilitado;
@@ -50,6 +51,11 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService{
     @Override
     public List<ControlSubsidio> findByControlSubsidio(ControlSubsidio controlSubsidio) {
         return paqueteHabilitadoDao.findByControlSubsidio(controlSubsidio);
+    }
+
+    @Override
+    public List<PaqueteHabilitado> devPaqueteHabilitado(Long idBeneficiario) {
+        return paqueteHabilitadoDao.devPaqueteHabilitado(idBeneficiario);
     }
     
 }

@@ -1,3 +1,4 @@
+import { BeneficiarioCondicion } from "./BeneficiarioCondicion";
 import { Gestante } from "./Gestante";
 import { Inscripcion } from "./Inscripcion";
 import { TipoEmbarazo } from "./TipoEmbarazo";
@@ -11,4 +12,5 @@ export class Embarazo extends Inscripcion{
 
     gestante: Gestante;
     tipoEmbarazo: TipoEmbarazo;
+    beneficiarioCondicion: BeneficiarioCondicion;
 }
