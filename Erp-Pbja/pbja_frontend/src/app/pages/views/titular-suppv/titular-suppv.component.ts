@@ -311,7 +311,7 @@ export class TitularSuppvComponent implements OnInit {
         this.titular.beneficiario.extension == undefined) {
         this.titular.beneficiario.extension = "";
       }
-      
+      console.log(this.titular);
       this.titularService.createTitular(this.titular)
       .subscribe((response) => {
 

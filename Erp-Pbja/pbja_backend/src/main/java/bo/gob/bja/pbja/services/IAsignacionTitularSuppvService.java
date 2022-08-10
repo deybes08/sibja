@@ -1,0 +1,16 @@
+package bo.gob.bja.pbja.services;
+
+import java.util.List;
+
+import bo.gob.bja.pbja.entities.AsignacionTitularSuppv;
+
+public interface IAsignacionTitularSuppvService {
+    
+    public List<AsignacionTitularSuppv> findAll();
+
+    public AsignacionTitularSuppv findById(Long id);
+
+    public AsignacionTitularSuppv save(AsignacionTitularSuppv ssignacionTitularSuppv);
+
+    public void delete(Long id);
+}
