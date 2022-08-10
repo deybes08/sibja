@@ -4,8 +4,8 @@ import { TipoEmbarazo } from "./TipoEmbarazo";
 
 export class Embarazo extends Inscripcion{
     numeroEmbarazo: number;
-    fechaUltimaMenstruacion: Date;
-    fechaUltimoParto: Date;
+    fechaUltimaMenstruacion: string;
+    fechaUltimoParto: string;
     aro: boolean;
     talla: number;
 

@@ -27,6 +27,7 @@ import { TipoEmbarazoService } from '../tipo-embarazo/tipo-embarazo.service';
 import { EmbarazoService } from '../embarazo/embarazo.service';
 import { SubsidioService } from '../subsidio/subsidio.service';
 import { PaqueteHabilitadoService } from '../paquete-habilitado/paquete-habilitado.service';
+import * as moment from 'moment';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -70,6 +71,12 @@ export class AdministradorSuppvComponent implements OnInit {
   verControlFechaMedico: boolean = false;
   fechaDesdeVigencia: string;
   fechaHastaVigencia: string;
+  verControlesModal: boolean = true;
+  verControlesSUPPV: boolean = true;
+
+  fechaFUM: NgbDateStruct;
+  fechaFUP: NgbDateStruct;
+  fechaControlMedico: NgbDateStruct;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -116,8 +123,9 @@ export class AdministradorSuppvComponent implements OnInit {
     this.tituloPanel = 'pagina Administrador Beneficiario SUPPV';
     
     let fechaActual = new Date();
-    this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1 };
-    this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) - 10, month: 12, day: 31 };
+    this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 10, month: 1, day: 1 };
+    this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) 
+      , month: Number(fechaActual.getMonth())+1, day: Number(fechaActual.getDate()) };
     
     this.activateRoute.params.subscribe(
       (params: Params) => {
@@ -128,6 +136,7 @@ export class AdministradorSuppvComponent implements OnInit {
 
     this.getAllDepartamentosActivos();
     this.getAllTipoEmbarazo();
+    this.getAllPaqueteHabilitado();
   }
 
   create(): void {
@@ -148,9 +157,8 @@ export class AdministradorSuppvComponent implements OnInit {
             
             this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitado)
             .subscribe((response) => {
-              console.log('paqueteHabilitado');
-              console.log(response.paqueteHabilitado);
               this.paqueteHabilitado = response.paqueteHabilitado;
+
               
               this.close();
               swal.fire({
@@ -175,6 +183,13 @@ export class AdministradorSuppvComponent implements OnInit {
     }
   }
 
+  getAllPaqueteHabilitado(){
+    this.paqueteHabilitadoService.getAllPaqueteHabilitado()
+    .subscribe((response) => {
+      
+    });
+  }
+
   crearHabilitacion(am, corresponsabilidadSuppv){
     this.paqueteventana = am;
     this.ngModal.open(am, this.modalOptions);
@@ -195,7 +210,14 @@ export class AdministradorSuppvComponent implements OnInit {
       this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.tipoEmbarazo = 
           this.tiposEmbarazo.filter(tipoEmbarazo => tipoEmbarazo.descripcion == corresponsabilidadSuppv.tipoEmbarazo)[0];
       this.paqueteHabilitado.controlSubsidio.fechaControl = corresponsabilidadSuppv.fechaUltimoControl;
-
+      
+      var fechaAux = new Date(corresponsabilidadSuppv.fechaUltimoControl + ' 00:00:00');
+      this.fechaControlMedico = { year: Number(fechaAux.getFullYear()), month: Number(fechaAux.getMonth()) + 1, day: Number(fechaAux.getDate()) };
+      var fechaAux = new Date(corresponsabilidadSuppv.fechaUltimaMenstruacion + ' 00:00:00');
+      this.fechaFUM = { year: Number(fechaAux.getFullYear()), month: Number(fechaAux.getMonth()) + 1, day: Number(fechaAux.getDate()) };
+      var fechaAux = new Date(corresponsabilidadSuppv.fechaUltimoParto + ' 00:00:00');
+      this.fechaFUP = { year: Number(fechaAux.getFullYear()), month: Number(fechaAux.getMonth()) + 1, day: Number(fechaAux.getDate()) };
+      
       this.nuevo = true;
     } else {
       this.titulomodal = 'Nuevo Registro';
@@ -206,8 +228,12 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   verificarFechaControl(){
+    this.paqueteHabilitado.controlSubsidio.fechaControl = formatdatepicker(this.fechaControlMedico);
+
     if(this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion != null
       && this.paqueteHabilitado.controlSubsidio.fechaControl != null){
+        console.log(this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion);
+        console.log(this.paqueteHabilitado.controlSubsidio.fechaControl);
 
         this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
           this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion

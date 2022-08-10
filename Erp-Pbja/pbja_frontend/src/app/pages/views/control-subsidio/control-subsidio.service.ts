@@ -5,7 +5,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { ControlSubsidio } from '../../../entities/ControlSubsidio';
-
+import { formatdatepicker } from '../../../config/constantes';
 @Injectable({
   providedIn: 'root'
 })
@@ -16,12 +16,14 @@ export class ControlSubsidioService {
 
   constructor(private http: HttpClient) { }
 
+  formatdatepicker = formatdatepicker;
+
   getAllControlSubsidio(): Observable<ControlSubsidio[]> {
     return this.http.get<ControlSubsidio[]>(this.host);
   }
 
-  createControlSubsidio(controlSupsidio: ControlSubsidio): Observable<any> {
-    return this.http.post<any>(this.host, controlSupsidio).pipe(
+  createControlSubsidio(controlSubsidio: ControlSubsidio): Observable<any> {
+    return this.http.post<any>(this.host, controlSubsidio).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');
@@ -50,11 +52,11 @@ export class ControlSubsidioService {
     );
   }
 
-  getCalculaRangoFechasHabilitacion(fum: Date, control: Date): Observable<any> {
+  getCalculaRangoFechasHabilitacion(fum: string, control: string): Observable<any> {
     return this.http.get<any>(`${this.host}/calculaHabilitacion/${fum}/${control}`);
   }
 
-  getcalculaFechaVigencia(tipoPaquete: Number, control: Date): Observable<any> {
+  getcalculaFechaVigencia(tipoPaquete: Number, control: string): Observable<any> {
     return this.http.get<any>(`${this.host}/calculaVigencia/${tipoPaquete}/${control}`);
   }
 }
