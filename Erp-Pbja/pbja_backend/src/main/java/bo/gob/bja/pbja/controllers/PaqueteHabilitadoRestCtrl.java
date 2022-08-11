@@ -17,6 +17,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import bo.gob.bja.pbja.entities.Beneficiario;
 import bo.gob.bja.pbja.entities.ControlSubsidio;
 import bo.gob.bja.pbja.entities.Paquete;
 import bo.gob.bja.pbja.entities.PaqueteHabilitado;
@@ -116,14 +117,19 @@ public class PaqueteHabilitadoRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
     
-    @GetMapping("/controlSubsidio/paquete/{Paquete}")
+    @GetMapping("/paqueteHabilitado/paquete/{Paquete}")
     public List<Paquete> listaPaquete(@PathVariable Paquete paquete){
         return paqueteHabilitadoService.findByPaquete(paquete);
     }
 
-    @GetMapping("/controlSubsidio/controlSubsidio/{ControlSubsidio}")
+    @GetMapping("/paqueteHabilitado/controlSubsidio/{ControlSubsidio}")
     public List<ControlSubsidio> listaControlSubsidio(@PathVariable ControlSubsidio controlSubsidio){
         return paqueteHabilitadoService.findByControlSubsidio(controlSubsidio);
+    }
+
+    @GetMapping("/paqueteHabilitado/beneficiario/{idBeneficiario}")
+    public List<PaqueteHabilitado> devPaqueteHabilitado(@PathVariable Long idBeneficiario){
+        return paqueteHabilitadoService.devPaqueteHabilitado(idBeneficiario);
     }
 
 }

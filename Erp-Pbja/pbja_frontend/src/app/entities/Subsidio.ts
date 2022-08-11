@@ -2,7 +2,7 @@ import { Embarazo } from "./Embarazo";
 
 export class Subsidio{
     idSubsidio: number;
-    fechaHabilitacion: Date;
+    fechaHabilitacion: string;
     fechaConclusion: Date;
     estado: boolean;
     

@@ -28,6 +28,14 @@ public class CorresponsabilidadSuppv implements Serializable{
     private LocalDate fechaUltimaMenstruacion;
     @Column(name = "FechaUltimoParto")
     private LocalDate fechaUltimoParto;
+
+    @Column(name = "TallaCm")
+    private Double tallaCm;
+    @Column(name = "TipoEmbarazo")
+    private String tipoEmbarazo;
+    @Column(name = "ARO")
+    private boolean aro;
+
     @Column(name = "UltimoControl")
     private String ultimoControl;
     @Column(name = "FechaUltimoControl")

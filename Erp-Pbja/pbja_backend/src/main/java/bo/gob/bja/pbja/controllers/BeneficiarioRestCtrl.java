@@ -132,15 +132,4 @@ public class BeneficiarioRestCtrl {
         return beneficiarioService.findByDocumentoAndFechaNacimiento(nroDocumento, Date.valueOf(fechaNacimiento));
     }
 
-    @GetMapping("/beneficiario/calculaRango/{fum}")
-    public ResponseEntity<?> calculaRangoFechasHabilitacion(@PathVariable Date fum){
-
-        LocalDate pFecha = fum.toLocalDate();
-        Map<String, Object> response = new HashMap<>();
-        response.put("fechaDesde", pFecha.plusMonths(5).toString());
-        pFecha = pFecha.plusMonths(6);
-        response.put("fechaHasta", pFecha.minusDays(1).toString());
-
-        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
-    }
 }

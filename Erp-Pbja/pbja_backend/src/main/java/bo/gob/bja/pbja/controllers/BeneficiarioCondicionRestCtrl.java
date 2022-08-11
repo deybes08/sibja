@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import bo.gob.bja.pbja.entities.Beneficiario;
 import bo.gob.bja.pbja.entities.BeneficiarioCondicion;
 import bo.gob.bja.pbja.services.IBeneficiarioCondicionService;
 
@@ -116,5 +117,26 @@ public class BeneficiarioCondicionRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
+    }
+
+    @GetMapping("/beneficiarioCondicion/beneficiario/{idpersona}")
+    public ResponseEntity<?> devBeneficiarioCondicionIdpersona(@PathVariable Long idpersona){
+        
+        BeneficiarioCondicion beneficiarioCondicion = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            beneficiarioCondicion = beneficiarioCondicionService.devBeneficiarioCondicionIdpersona(idpersona);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        if (beneficiarioCondicion == null) {
+            response.put("mensaje", "El ID: ".concat(idpersona.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        return new ResponseEntity<BeneficiarioCondicion>(beneficiarioCondicion, HttpStatus.OK);
     }
 }
