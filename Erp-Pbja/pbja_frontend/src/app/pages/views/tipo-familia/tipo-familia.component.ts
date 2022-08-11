@@ -67,7 +67,7 @@ export class TipoFamiliaComponent implements OnInit {
       this.tipoFamiliaService.createTipoFamilia(this.tipoFamilia)
       .subscribe((response) => {
         this.close();
-        //this.getAllGestion();
+        this.getTipoFamiliasByDescripcion();
 
         swal.fire({
           title: 'Nuevo Registro',
@@ -91,7 +91,7 @@ export class TipoFamiliaComponent implements OnInit {
     this.tipoFamiliaService.updateTipoFamilia(this.tipoFamilia)
     .subscribe((response) => {
       this.close();
-      //this.getAllGestion();
+      this.getTipoFamiliasByDescripcion();
       swal.fire('Actualizacion', `<b>${response.tipoFamilia.descripcionTipoFamilia}</b> : ${response.mensaje}`, 'success');
     });
   }
