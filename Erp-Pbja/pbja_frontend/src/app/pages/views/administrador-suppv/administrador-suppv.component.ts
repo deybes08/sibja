@@ -31,6 +31,7 @@ import { CorresponsabilidadSuppvService } from '../corresponsabilidad-suppv/corr
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { BeneficiarioCondicionService } from '../beneficiario-condicion/beneficiario-condicion.service';
 import { BeneficiarioCondicion } from '../../../entities/BeneficiarioCondicion';
+import { Console } from 'console';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -134,33 +135,19 @@ export class AdministradorSuppvComponent implements OnInit {
     this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 10, month: 1, day: 1 };
     this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) 
       , month: Number(fechaActual.getMonth())+1, day: Number(fechaActual.getDate()) };
-        
+    this.getAllDepartamentosActivos();
+    this.getAllTipoEmbarazo();
+
     this.activateRoute.params.subscribe(
       (params: Params) => {
-        console.log(params.ipdersona);
         this.beneficiarioCondicionService.getBeneficiarioCondicion(params.ipdersona)
         .subscribe((response) => {
           this.beneficiarioCondicion = response;
 
-        this.paqueteHabilitadoService.getPaqueteHabilitadoBeneficiario(this.beneficiarioCondicion.beneficiario.idpersona)
-            .subscribe((response) => {
-              this.paqueteHabilitados = response;
-              if(response.length == 0){
-                this.verControlesSUPPV = true;
-
-                this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
-              }
-              else{
-
-              }
-            });
+          this.getAllPaqueteHabilitado();
         });
       }
-    );
-
-    this.getAllDepartamentosActivos();
-    this.getAllTipoEmbarazo();
-    this.getAllPaqueteHabilitado();
+    );    
   }
 
   create(): void {
@@ -208,10 +195,18 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   getAllPaqueteHabilitado(){
-    //this.paqueteHabilitadoService.getPaqueteHabilitado(this.paqueteHabilitado.idPaqueteHabilitado)
-    this.paqueteHabilitadoService.getPaqueteHabilitado(6)
-    .subscribe((response) => {
-        console.log(response);
+    this.paqueteHabilitadoService.getPaqueteHabilitadoBeneficiario(this.beneficiarioCondicion.beneficiario.idpersona)
+    .subscribe((response) => {                            
+      this.paqueteHabilitados = response;
+      if(response.length == 0){
+        this.verControlesSUPPV = true;
+
+        this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+      }
+      else{
+        this.verControlesSUPPV = false;
+        
+      }
     });
   }
 
@@ -372,6 +367,7 @@ export class AdministradorSuppvComponent implements OnInit {
   close() {
     this.ngModal.dismissAll();
     this.verControlFechaMedico = false;
+    this.getAllPaqueteHabilitado();
   }
   closeDetalle(){
     this.ngModal.dismissAll();
