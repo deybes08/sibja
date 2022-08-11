@@ -1,4 +1,4 @@
-package bo.gob.pbja.bancarizacion.daoSecondary;
+package bo.gob.bja.bancarizacion.daoSecondary;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -10,7 +10,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.pbja.bancarizacion.entitiesSecondary.Persona;
+import bo.gob.bja.bancarizacion.entitiesSecondary.Persona;
 
 public interface IPersonaDao extends JpaRepository<Persona, Long>{
 	
@@ -123,11 +123,11 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "0 as Celular, '' as AbonoCuenta,'1970-01-01' as FechaBancarizacion, '' as DepartamentoBancarizacion \n"
     		+ "from  BJAEnlaceSintesis.dbo.ActivacionBeneficios ab \n"
     		+ "inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on  at.CodigoUnico=ab.CodigoUnico\n"
-    		+ "where  at.DocumentoIdentidad=:carnet and at.activar='no' and at.CodigoUnico = :codigoUnico\n"
-    		+ "and at.IdActivacion >= (select max(at.idActivacion) \n"
+    		+ "where  at.DocumentoIdentidad=:carnet and at.activar='no' and at.CodigoUnico = :codigoUnico \n"
+    		+ "and at.IdActivacion = (select max(at.idActivacion) \n"
     		+ "from  BJAEnlaceSintesis.dbo.ActivacionBeneficios ab \n"
     		+ "inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on  at.CodigoUnico=ab.CodigoUnico\n"
-    		+ "where  at.DocumentoIdentidad=:carnet and at.activar='no' and at.CodigoUnico = :codigoUnico and at.observacion!='000') ", nativeQuery = true)
+    		+ "where  at.DocumentoIdentidad=:carnet and at.activar='si' and at.CodigoUnico = :codigoUnico and at.observacion='000') ", nativeQuery = true)
      List<Persona> observacionPersona(String carnet, Long codigoUnico);
     
     @Modifying

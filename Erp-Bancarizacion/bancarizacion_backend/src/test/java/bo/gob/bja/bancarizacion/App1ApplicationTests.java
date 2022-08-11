@@ -1,4 +1,4 @@
-package bo.gob.pbja.bancarizacion;
+package bo.gob.bja.bancarizacion;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;

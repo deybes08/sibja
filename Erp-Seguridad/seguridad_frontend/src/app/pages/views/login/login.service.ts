@@ -123,8 +123,13 @@ export class LoginService {
     this._usuario = null;
     sessionStorage.clear();
     document.cookie.split(";").forEach(function(c) {
-      document.cookie
+      if(c.substr(0,7) != 'cliente'){
+        document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");    
+      }
       });
+
+      window.location.href= this.host +"/",true;
+      swal.fire('Login', 'Se ha cerrado la sesion', 'info');
   }
 
   hasrole(rol:string): boolean{

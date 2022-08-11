@@ -1,4 +1,4 @@
-package bo.gob.pbja.bancarizacion.configuration;
+package bo.gob.bja.bancarizacion.configuration;
 
 import java.util.Arrays;
 

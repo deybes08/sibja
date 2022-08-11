@@ -7,4 +7,5 @@ export const environment = {
   production: false,
   host: `${serverHost}:8780/app-seguridad`,
   recurso: '../../../../assets/',
+  entorno: 'dev'
 };

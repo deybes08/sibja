@@ -1,4 +1,5 @@
 import { Component, ViewChild, AfterViewInit } 		 from '@angular/core';
+import { fecha } from '../../config/constantes';
 
 @Component({
   selector: 'panel',
@@ -13,6 +14,7 @@ export class PanelComponent implements AfterViewInit {
   collapse = false;
   remove = false;
   showFooter = false;
+  dfechaactual = fecha(new Date());
 
   ngAfterViewInit() {
     setTimeout(() => {

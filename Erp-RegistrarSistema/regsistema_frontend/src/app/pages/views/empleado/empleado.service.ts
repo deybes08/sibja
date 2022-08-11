@@ -27,8 +27,7 @@ export class EmpleadoService {
     return this._notificarUpload;
   }  
 
-
-  getEmpleado(idpersona: number): Observable<Empleado> {
+  getEmpleado(idpersona: number): Observable<any> {
     return this.http.get<any>(`${this.host}/${idpersona}`).pipe(
       catchError(e => {
         console.log(e.error.mensaje);

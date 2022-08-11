@@ -9,5 +9,6 @@ export const environment = {
   host_login: `${serverHost}:4200`,
   host_rrhh: `${serverHost}:8784/app-rrhh`,
   host: `${serverHost}:8781/app-registrarSistema`,
-  recurso: '../../../../assets/'
+  recurso: '../../../../assets/',
+  entorno: 'dev'
 };

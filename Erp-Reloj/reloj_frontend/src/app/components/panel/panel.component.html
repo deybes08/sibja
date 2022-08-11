@@ -3,6 +3,10 @@
   <!-- begin panel-heading -->
   <div class="panel-heading" id="barra_cabecera">
     <h4 class="panel-title" *ngIf="this.title">{{ title }}</h4>
+    <label class="col-xs-4 col-sm-3 col-md-2 col-lg-2 col-xl-1 panel-title text-right">
+      <h5 class="m-0">{{ dfechaactual }}</h5>
+    </label>
+
     <ng-content select="[header]"></ng-content>
     <div class="panel-heading-btn" *ngIf="!this.noButton">
       <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-default" (click)="panelExpand()"><i class="fa fa-expand"></i></a>

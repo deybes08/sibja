@@ -1,4 +1,4 @@
-package bo.gob.pbja.bancarizacion.implement;
+package bo.gob.bja.bancarizacion.implement;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -9,9 +9,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.pbja.bancarizacion.daoSecondary.IPersonaDao;
-import bo.gob.pbja.bancarizacion.entitiesSecondary.Persona;
-import bo.gob.pbja.bancarizacion.services.IPersonaService;
+import bo.gob.bja.bancarizacion.daoSecondary.IPersonaDao;
+import bo.gob.bja.bancarizacion.entitiesSecondary.Persona;
+import bo.gob.bja.bancarizacion.services.IPersonaService;
 
 @Service
 public class PersonaServiceImpl implements IPersonaService{
