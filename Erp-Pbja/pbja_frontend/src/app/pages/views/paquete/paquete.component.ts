@@ -18,7 +18,7 @@ import { PaqueteService } from './paquete.service';
 @Component({
   selector: 'app-paquete',
   templateUrl: './paquete.component.html',
-  styles: []
+  styleUrls: ["./paquete.component.css"]
 })
 export class PaqueteComponent implements OnInit {
 
@@ -133,7 +133,7 @@ export class PaqueteComponent implements OnInit {
     this.getAllProductos();
     if (paquete !== undefined) {
       this.getAllDetallePaquete(paquete);
-      this.titulomodal = 'Detalle Paquete';
+      this.titulomodal = paquete.descripcionPaquete;
       this.paquete = paquete;
       this.nuevo = false;
     }

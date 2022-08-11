@@ -26,4 +26,6 @@ public class Producto implements Serializable{
     private String descripcionProducto;
     private String unidad;
     private Boolean estado;
+    @Column(name = "precio_unitario", columnDefinition = "DECIMAL(6,2)")
+    private Double precioUnitario;
 }

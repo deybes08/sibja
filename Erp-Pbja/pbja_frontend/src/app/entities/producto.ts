@@ -3,4 +3,5 @@ export class Producto {
   descripcionProducto:  string;
   unidad:               number;
   estado:               boolean;
+  precioUnitario:       number;
 }
