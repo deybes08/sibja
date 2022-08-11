@@ -142,7 +142,7 @@ export class PaqueteComponent implements OnInit {
     this.ngModal.open(paqueteventanalectura, this.modalOptions);
     if (paquete !== undefined) {
       this.getAllDetallePaquete(paquete);
-      this.titulomodal = 'Detalle Paquete';
+      this.titulomodal = paquete.descripcionPaquete;
       this.paquete = paquete;
       this.nuevo = false;
     }

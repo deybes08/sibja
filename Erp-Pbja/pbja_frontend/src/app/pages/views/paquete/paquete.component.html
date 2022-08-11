@@ -4,12 +4,22 @@
           <div class="col-md-4 text-left">Total {{total}}</div>
           <div class="col-md-4">
             <div class="input-group">
-              <input type="text" class="form-control" name="buscar"
-              (keyup.enter)="getAllPaquete()" [(ngModel)]="buscar" placeholder="busca por Nombre Paquete"
+              <input 
+              type="text" 
+              class="form-control" 
+              name="buscar"
+              (keyup.enter)="getAllPaquete()" 
+              [(ngModel)]="buscar" 
+              placeholder="busca por Nombre Paquete"
               (ngModelChange)="buscar = $event.toUpperCase()">
               <span class="input-group-append">
-                  <button class="btn btn-info" type="button" title="BUSCAR"
-                  (click)="getAllPaquete()"><i class="fa fa-search"></i></button>
+                  <button 
+                  class="btn btn-info" 
+                  type="button" t
+                  itle="BUSCAR"
+                  (click)="getAllPaquete()">
+                    <i class="fa fa-search"></i>
+                  </button>
               </span>
             </div>
           </div>
@@ -43,47 +53,85 @@
                 <tbody>
                     <tr *ngFor="let paquete of paquetes; let i = index " >
                         <td>{{i + 1}}</td>
-                        <td><b>{{paquete.descripcionPaquete}}</b></td>
+                        <td>
+                          <b>{{paquete.descripcionPaquete}}</b>
+                        </td>
                         <td>{{paquete.convenioSedem.descripcionConvenio}}</td>
                         <td>{{paquete.tipoPaquete.descripcionTipoPaquete}}</td>
                         <td>
-                          <label class="label label-warning"
-                              *ngIf="paquete.estadoPaquete=='APROBADO'">{{paquete.estadoPaquete}}</label>
-                          <label class="label label-default"
-                              *ngIf="paquete.estadoPaquete=='BORRADOR'">{{paquete.estadoPaquete}}</label>
-                          <label class="label label-success"
-                              *ngIf="paquete.estadoPaquete=='VIGENTE'">{{paquete.estadoPaquete}}</label>
+                          <label 
+                          class="label label-warning"
+                          *ngIf="paquete.estadoPaquete=='APROBADO'">
+                            {{paquete.estadoPaquete}}
+                          </label>
+                          <label 
+                          class="label label-default"
+                          *ngIf="paquete.estadoPaquete=='BORRADOR'">
+                            {{paquete.estadoPaquete}}
+                          </label>
+                          <label 
+                          class="label label-success"
+                          *ngIf="paquete.estadoPaquete=='VIGENTE'">
+                            {{paquete.estadoPaquete}}
+                          </label>
                         </td>
                         <td>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" [hidden]="paquete.estadoPaquete!=='BORRADOR'"
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-warning mr-1" 
+                            [hidden]="paquete.estadoPaquete!=='BORRADOR'"
                             title="EDITAR PAQUETE"
-                            (click)="amPaquete(paquete,am)"><i class="fa fa-edit"></i></a>
+                            (click)="amPaquete(paquete,am)">
+                              <i class="fa fa-edit"></i>
+                            </a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-inverse mr-1" [hidden]="paquete.estadoPaquete!=='BORRADOR'"
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-inverse mr-1" 
+                            [hidden]="paquete.estadoPaquete!=='BORRADOR'"
                             title="ASIGNACIÓN DE PRODUCTOS"
-                            (click)="paqueteventanaDetallePaquete(paquete,paqueteventana)"><i class="fa fa-user"></i></a>
+                            (click)="paqueteventanaDetallePaquete(paquete,paqueteventana)">
+                              <i class="fa fa-user"></i>
+                            </a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="paquete.estadoPaquete!=='BORRADOR'"
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-danger mr-1" 
+                            [hidden]="paquete.estadoPaquete!=='BORRADOR'"
                             title="DAR DE BAJA"
-                            (click)="deshabilitar(paquete)"><i class="fa fa-trash"></i></a>
+                            (click)="deshabilitar(paquete)">
+                              <i class="fa fa-trash"></i>
+                            </a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-success mr-1" title="Aprobar"
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-success mr-1" 
+                            title="Aprobar"
                             (click)="putEstadoPaquete(paquete,'APROBADO')"
-                            [hidden]="paquete.estadoPaquete !=='BORRADOR'"><i class="fa fa-check-circle"></i></a>
+                            [hidden]="paquete.estadoPaquete !=='BORRADOR'">
+                              <i class="fa fa-check-circle"></i>
+                            </a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-secondary mr-1" title="Desaprobar"
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-secondary mr-1" 
+                            title="Desaprobar"
                             (click)="putEstadoPaquete(paquete,'BORRADOR')"
-                            [hidden]="paquete.estadoPaquete !=='APROBADO'"><i class="fa fa-thumbs-down"></i></a>
+                            [hidden]="paquete.estadoPaquete !=='APROBADO'">
+                              <i class="fa fa-thumbs-down"></i>
+                            </a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-primary mr-1" title="Poner en Vigencia"
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-primary mr-1" 
+                            title="Poner en Vigencia"
                             (click)="putEstadoPaquete(paquete,'VIGENTE')"
-                            [hidden]="paquete.estadoPaquete !=='APROBADO'"><i class="fa fa-thumbs-up"></i></a>
+                            [hidden]="paquete.estadoPaquete !=='APROBADO'">
+                              <i class="fa fa-thumbs-up"></i>
+                            </a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-info mr-1"
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-info mr-1"
                             [hidden]="paquete.estadoPaquete!=='VIGENTE' && paquete.estadoPaquete!=='APROBADO'"
                             title="LISTA DE PRODUCTOS"
-                            (click)="listDetallePaquete(paquete,paqueteventanalectura)"><i class="fa fa-search"></i></a>
+                            (click)="listDetallePaquete(paquete,paqueteventanalectura)">
+                              <i class="fa fa-search"></i>
+                            </a>
                         </td>
                     </tr>
                 </tbody>
@@ -122,33 +170,59 @@
     <form #myForm="ngForm">
       <div class="form-row">
         <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label for="nombre">Nombre</label>
+          <b class="text-danger">*</b>
+          <label for="nombre">Nombre</label>
           <input
-          type="text" [(ngModel)]="paquete.descripcionPaquete"
-          name="nombre" class="form-control" placeholder="Paquete" #nombre="ngModel"
+          type="text" 
+          [(ngModel)]="paquete.descripcionPaquete"
+          name="nombre" 
+          class="form-control" 
+          placeholder="Paquete" 
+          #nombre="ngModel"
           [ngClass]="{'is-invalid': nombre?.errors && (nombre?.touched || nombre?.dirty),
           'is-valid':nombre?.valid}"
-          (ngModelChange)="paquete.descripcionPaquete = $event.toUpperCase()"  required>
+          (ngModelChange)="paquete.descripcionPaquete = $event.toUpperCase()"  
+          required>
           <div class="invalid-feedback">
-            <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
+            <strong *ngIf="nombre?.errors?.required">
+              Campo requerido
+            </strong>
           </div>
         </div>
         <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label>Convenio SEDEM</label>
-          <select class="form-control small p-l-5 p-r-5" name="convenioSedem" [(ngModel)]="paquete.convenioSedem"
-          (ngModelChange)="(getAllPaqueteConvenioSedem(paquete.convenioSedem))" [compareWith]="compararConvenioSedem"
-          [ngClass]="{'is-invalid': convenioSedem?.errors && (convenioSedem?.touched || convenioSedem?.dirty), 'is-valid':convenioSedem?.valid}" required>
-              <option *ngFor="let _item of conveniosSedem" [ngValue]="_item">
-                {{_item.descripcionConvenio}}</option>
+          <b class="text-danger">*</b>
+          <label>Convenio SEDEM</label>
+          <select 
+          class="form-control small p-l-5 p-r-5" 
+          name="convenioSedem" 
+          [(ngModel)]="paquete.convenioSedem"
+          (ngModelChange)="(getAllPaqueteConvenioSedem(paquete.convenioSedem))" 
+          [compareWith]="compararConvenioSedem"
+          [ngClass]="{'is-invalid': convenioSedem?.errors && (convenioSedem?.touched || convenioSedem?.dirty), 'is-valid':convenioSedem?.valid}" 
+          required>
+              <option 
+              *ngFor="let _item of conveniosSedem" 
+              [ngValue]="_item">
+                {{_item.descripcionConvenio}}
+              </option>
           </select>
         </div>
         <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label>Tipo Paquete</label>
-          <select class="form-control small p-l-5 p-r-5" name="tipoPaquete" [(ngModel)]="paquete.tipoPaquete"
-          (ngModelChange)="(getAllPaqueteTipoPaquete(paquete.tipoPaquete))" [compareWith]="compararTipoPaquete"
-          [ngClass]="{'is-invalid': tipoPaquete?.errors && (tipoPaquete?.touched || tipoPaquete?.dirty), 'is-valid':tipoPaquete?.valid}" required>
-              <option *ngFor="let _item of tipoPaquetes" [ngValue]="_item">
-                {{_item.descripcionTipoPaquete}}</option>
+          <b class="text-danger">*</b>
+          <label>Tipo Paquete</label>
+          <select 
+          class="form-control small p-l-5 p-r-5" 
+          name="tipoPaquete" 
+          [(ngModel)]="paquete.tipoPaquete"
+          (ngModelChange)="(getAllPaqueteTipoPaquete(paquete.tipoPaquete))" 
+          [compareWith]="compararTipoPaquete"
+          [ngClass]="{'is-invalid': tipoPaquete?.errors && (tipoPaquete?.touched || tipoPaquete?.dirty), 'is-valid':tipoPaquete?.valid}" 
+          required>
+              <option 
+              *ngFor="let _item of tipoPaquetes" 
+              [ngValue]="_item">
+                {{_item.descripcionTipoPaquete}}
+              </option>
           </select>
         </div>
       </div>
@@ -192,23 +266,40 @@
     <div class="form-group row">
       <div class="row col-md-12 mb-4">
         <div class="col-md-6 text-center">
-          <label><b class="mr-2">CONVENIO SEDEM:</b></label>
-          <label class="text-info">{{ paquete.convenioSedem.descripcionConvenio }}</label>
+          <label>
+            <b class="mr-2">CONVENIO SEDEM:</b>
+          </label>
+          <label class="text-info">
+            {{ paquete.convenioSedem.descripcionConvenio }}
+          </label>
         </div>
 
         <div class="col-md-6 text-center">
-          <label><b class="mr-2">TIPO PAQUETE:</b></label>
-          <label class="text-info">{{ paquete.tipoPaquete.descripcionTipoPaquete }}</label>
+          <label>
+            <b class="mr-2">TIPO PAQUETE:</b></label>
+          <label class="text-info">
+            {{ paquete.tipoPaquete.descripcionTipoPaquete }}
+          </label>
         </div>
       </div>
       
       <div class="input-group">
-        <input type="text" class="form-control" name="buscarPro" placeholder="BUSCAR PRODUCTO DISPONIBLE"
-        (keyup.enter)="getAllProductos()" [(ngModel)]="buscarPro"
+        <input 
+        type="text" 
+        class="form-control" 
+        name="buscarPro" 
+        placeholder="BUSCAR PRODUCTO DISPONIBLE"
+        (keyup.enter)="getAllProductos()" 
+        [(ngModel)]="buscarPro"
         (ngModelChange)="buscarPro = $event.toUpperCase()">
         <span class="input-group-append">
-            <button class="btn btn-info" type="button" title="BUSCAR PRODUCTO DISPONIBLE"
-            (click)="getAllProductos()"><i class="fa fa-search"></i></button>
+            <button 
+            class="btn btn-info" 
+            type="button" 
+            title="BUSCAR PRODUCTO DISPONIBLE"
+            (click)="getAllProductos()">
+              <i class="fa fa-search"></i>
+            </button>
         </span>
       </div>
       <div class="col-md-5 table-responsive p-5">
@@ -216,7 +307,9 @@
               <thead class="paquete-thead">
                   <tr class="success">
                       <th class="text-center" colspan="4">
-                        <h4 class="m-0"><b class="p-0">Productos Disponibles</b></h4>
+                        <h4 class="m-0">
+                          <b class="p-0">Productos Disponibles</b>
+                        </h4>
                       </th>
                   </tr>
                   <tr class="info">
@@ -273,8 +366,8 @@
           [rotate]="true"
           [boundaryLinks]="true"
           >
-              <ng-template ngbPaginationPrevious>Ant.</ng-template>
-              <ng-template ngbPaginationNext>Sig.</ng-template>
+            <ng-template ngbPaginationPrevious>Ant.</ng-template>
+            <ng-template ngbPaginationNext>Sig.</ng-template>
           </ngb-pagination>
       </div>
 
@@ -283,7 +376,9 @@
               <thead class="paquete-thead">
                   <tr class="info">
                       <th class="text-center" colspan="6">
-                        <h4 class="m-0"><b class="p-0">{{totalProductosAsignados}} Productos Asignados</b></h4>
+                        <h4 class="m-0">
+                          <b class="p-0">{{totalProductosAsignados}} Productos Asignados</b>
+                        </h4>
                       </th>
                   </tr>
                   <tr class="info">
@@ -317,18 +412,27 @@
                         <p class="m-0"><b>{{detallePaquete.cantidad}}</b></p>
                       </td>
                       <td class="text-center p-5">
-                        <a class="btn btn-warning btn-icon btn-circle btn-sm mr-1" [hidden]="detallePaquete.estado==false"
-                          title="EDITAR CANTIDAD"
-                          (click)="asignarProductoAlPaquete(detallePaquete,undefined,cantidadMod)">
-                          <i class="fa fa-edit"></i></a>
-                        <a class="btn btn-danger btn-icon btn-circle btn-sm mr-1" [hidden]="detallePaquete.estado==false"
-                          title="DESHABILITAR PRODUCTO"
-                          (click)="deshabilitarDetallePaquete(detallePaquete)">
-                          <i class="fa fa-trash"></i></a>
-                        <a class="btn btn-success btn-icon btn-circle btn-sm" [hidden]="detallePaquete.estado==true"
-                          title="HABILITAR PRODUCTO"
-                          (click)="habilitarDetallePaquete(detallePaquete)">
-                          <i class="fa fa-check"></i></a>
+                        <a 
+                        class="btn btn-warning btn-icon btn-circle btn-sm mr-1" 
+                        [hidden]="detallePaquete.estado==false"
+                        title="EDITAR CANTIDAD"
+                        (click)="asignarProductoAlPaquete(detallePaquete,undefined,cantidadMod)">
+                          <i class="fa fa-edit"></i>
+                        </a>
+                        <a 
+                        class="btn btn-danger btn-icon btn-circle btn-sm mr-1" 
+                        [hidden]="detallePaquete.estado==false"
+                        title="DESHABILITAR PRODUCTO"
+                        (click)="deshabilitarDetallePaquete(detallePaquete)">
+                          <i class="fa fa-trash"></i>
+                        </a>
+                        <a 
+                        class="btn btn-success btn-icon btn-circle btn-sm" 
+                        [hidden]="detallePaquete.estado==true"
+                        title="HABILITAR PRODUCTO"
+                        (click)="habilitarDetallePaquete(detallePaquete)">
+                          <i class="fa fa-check"></i>
+                        </a>
                       </td>
                   </tr>
               </tbody>
@@ -337,7 +441,12 @@
     </div>
   </div>
   <div class="modal-footer">
-    <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    <button 
+    class="btn btn-danger" 
+    (click)="close()">
+      <i class="fas fa-times"></i> 
+      Cerrar
+    </button>
   </div>
 </ng-template>
 <!-- end modal -->
@@ -355,21 +464,38 @@
       <div class="form-row">
         <div class="form-group col-md-12">
           <label for="nombre">Nombre Producto</label>
-          <input type="text" [(ngModel)]="producto.descripcionProducto" name="nombreProducto" readonly
-          class="form-control" #nombre="ngModel" required>
+          <input 
+          type="text" 
+          [(ngModel)]="producto.descripcionProducto" 
+          name="nombreProducto" 
+          readonly
+          class="form-control" 
+          #nombre="ngModel" 
+          required>
         </div>
         <div class="form-group col-md-12">
           <label for="unidad">Unidad</label>
-          <input type="text" [(ngModel)]="producto.unidad" class="form-control" readonly
-          name="unidad" #nombre="ngModel" required>
+          <input 
+          type="text" 
+          [(ngModel)]="producto.unidad" 
+          class="form-control" 
+          readonly
+          name="unidad" 
+          #nombre="ngModel" 
+          required>
         </div>
         <div class="form-group col-md-12">
           <b class="text-danger">*</b><label for="nombre">Cantidad</label>
           <input
-          type="text" [(ngModel)]="detallePaquete.cantidad"
-          name="cantidad" class="form-control" placeholder="Cantidad" #cantidad="ngModel"
+          type="text" 
+          [(ngModel)]="detallePaquete.cantidad"
+          name="cantidad" 
+          class="form-control" 
+          placeholder="Cantidad" 
+          #cantidad="ngModel"
           [ngClass]="{'is-invalid': cantidad?.errors && (cantidad?.touched || cantidad?.dirty),
-          'is-valid':cantidad?.valid}" required>
+          'is-valid':cantidad?.valid}" 
+          required>
           <div class="invalid-feedback">
             <strong *ngIf="cantidad?.errors?.required">Campo requerido</strong>
           </div>
@@ -413,50 +539,64 @@
   </div>
   <div class="modal-body">
     <div class="form-group row">
-      <div class="form-group col-md-1"><label>Convenio SEDEM</label></div>
-      <div class="form-group col-md-4">
-        <input
-        type="text" [(ngModel)]="paquete.convenioSedem.descripcionConvenio" readonly
-        name="convenioSedem" class="form-control" #nombre="ngModel" required>
+      <div class="row col-md-12 mb-4">
+        <div class="col-md-6 text-center">
+          <label>
+            <b class="mr-2">CONVENIO SEDEM:</b>
+          </label>
+          <label class="text-info">
+            {{ paquete.convenioSedem.descripcionConvenio }}
+          </label>
+        </div>
+
+        <div class="col-md-6 text-center">
+          <label>
+            <b class="mr-2">TIPO PAQUETE:</b></label>
+          <label class="text-info">
+            {{ paquete.tipoPaquete.descripcionTipoPaquete }}
+          </label>
+        </div>
       </div>
-      <div class="form-group col-md-1"><label>Tipo Paquete</label></div>
-      <div class="form-group col-md-2">
-        <input
-        type="text" [(ngModel)]="paquete.tipoPaquete.descripcionTipoPaquete" readonly
-        name="tipoPaquete" class="form-control" #nombre="ngModel" required>
-      </div>
-      <div class="form-group col-md-1"><label>Nombre Paquete</label></div>
-      <div class="form-group col-md-3">
-        <input
-        type="text" [(ngModel)]="paquete.descripcionPaquete" readonly
-        name="nombre" class="form-control" #nombre="ngModel" required>
-      </div>
-      <div class="col-md-12 table-responsive p-5">
-          <table  class="table  table-bordered table-hover table-condensed">
-              <thead>
+      <div class="col-md-12 table-responsive p-5 table-wrapper-scroll-y my-custom-scrollbar paquete-div">
+          <table  class="table  table-bordered table-hover table-condensed paquete-table">
+              <thead class="paquete-thead">
                   <tr class="info">
-                      <th class="text-center" colspan="4">
-                        <h4 class="m-0"><b class="p-0">{{totalProductosAsignados}} Productos Asignados</b></h4>
+                      <th class="text-center" colspan="5">
+                        <h4 class="m-0">
+                          <b class="p-0">{{totalProductosAsignados}} Productos Asignados</b>
+                        </h4>
                       </th>
                   </tr>
                   <tr class="info">
                     <th class="text-center p-5 form-group-lg"><b class="p-0">Nro.</b></th>
                     <th class="text-center p-5 form-group-lg"><b class="p-0">Producto</b></th>
-                    <th class="text-center p-5 form-group-lg"><b class="p-0">Unidad</b></th>
-                    <th class="text-center p-5 form-group-lg"><b class="p-0">Cantidad</b></th>
+                    <th class="text-right p-5 form-group-lg"><b class="p-0">Unidad</b></th>
+                    <th class="text-right p-5 form-group-lg"><b class="p-0">Cantidad</b></th>
+                    <th class="text-right p-5 form-group-lg"><b class="p-0">Precio</b></th>
                 </tr>
               </thead>
-              <tbody>
+              <tbody class="paquete-body">
                   <tr *ngFor="let detallePaquete of detallePaquetes; let i = index">
                       <td class="text-center p-5 form-group-lg"><b>{{i + 1}}</b></td>
                       <td class="text-center p-5 form-group-lg">
-                        <p class="m-0"><b>{{detallePaquete.producto.descripcionProducto}}</b></p>
+                        <p class="m-0">
+                          <b>{{detallePaquete.producto.descripcionProducto}}</b>
+                        </p>
                       </td>
-                      <td class="text-center p-5 form-group-lg">
-                        <p class="m-0"><b>{{detallePaquete.producto.unidad}}</b></p>
+                      <td class="text-right p-5 form-group-lg">
+                        <p class="m-0">
+                          <b>{{detallePaquete.producto.unidad}}</b>
+                        </p>
                       </td>
-                      <td class="text-center p-5 form-group-lg">
-                        <p class="m-0"><b>{{detallePaquete.cantidad}}</b></p>
+                      <td class="text-right p-5 form-group-lg">
+                        <p class="m-0">
+                          <b>{{detallePaquete.cantidad}}</b>
+                        </p>
+                      </td>
+                      <td class="text-right p-5 form-group-lg">
+                        <p class="m-0">
+                          <b>{{detallePaquete.producto.precioUnitario + " Bs."}}</b>
+                        </p>
                       </td>
                   </tr>
               </tbody>
@@ -465,7 +605,12 @@
     </div>
   </div>
   <div class="modal-footer">
-    <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    <button 
+    class="btn btn-danger" 
+    (click)="close()">
+      <i class="fas fa-times"></i> 
+      Cerrar
+    </button>
   </div>
 </ng-template>
 <!-- end modal -->
