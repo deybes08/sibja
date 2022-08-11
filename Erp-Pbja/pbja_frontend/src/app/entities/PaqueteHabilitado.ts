@@ -7,5 +7,5 @@ export class PaqueteHabilitado {
     numeroPaquete: number;
     
     paquete: Paquete;
-    controSubsidio: ControlSubsidio;
+    controlSubsidio: ControlSubsidio;
 }

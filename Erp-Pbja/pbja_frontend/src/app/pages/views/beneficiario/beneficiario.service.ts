@@ -12,14 +12,49 @@ import { formatdatepicker } from '../../../config/constantes';
 })
 export class BeneficiarioService {
 
-  private host = `${environment.host}/api`;
+  private host = `${environment.host}/api/beneficiario`;
+  private host2 = `${environment.host}/api`;
 
   formatdatepicker = formatdatepicker;
 
   constructor(private http: HttpClient) { }
 
+  getAllBeneficiario(): Observable<Beneficiario[]> {
+    return this.http.get<Beneficiario[]>(this.host);
+  }
+
+  getBeneficiario(beneficiario: Beneficiario): Observable<any> {
+    return this.http.get<any>(`${this.host}/${beneficiario}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al retornar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  updateBeneficiario(beneficiario: Beneficiario): Observable<any> {
+    return this.http.put<any>(`${this.host}/${beneficiario.idpersona}`, beneficiario).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  deleteBeneficiario(beneficiario: Beneficiario): Observable<any> {
+    return this.http.delete<any>(`${this.host}/${beneficiario.idpersona}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Eliminar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   createBeneficiario(beneficiario: Beneficiario): Observable<any> {
-    return this.http.post<any>(`${this.host}/beneficiario`, beneficiario).pipe(
+    return this.http.post<any>(`${this.host}`, beneficiario).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');
@@ -29,7 +64,7 @@ export class BeneficiarioService {
   }
 
   getBeneficiarioPostgres(buscarBeneficiario: BuscarBeneficiario): Observable<any> {
-    return this.http.get<any>(`${this.host}/beneficiario/${buscarBeneficiario.nroDocumento+buscarBeneficiario.complemento}/${formatdatepicker(buscarBeneficiario.fechaNacimiento)}`).pipe(
+    return this.http.get<any>(`${this.host}/${buscarBeneficiario.nroDocumento+buscarBeneficiario.complemento}/${formatdatepicker(buscarBeneficiario.fechaNacimiento)}`).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');
@@ -45,17 +80,12 @@ export class BeneficiarioService {
       documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
     }
 
-    return this.http.get<any>(`${this.host}/gestanteSuppv/buscarDos/${documento}/${formatdatepicker(buscarBeneficiario.fechaNacimiento)}`).pipe(
+    return this.http.get<any>(`${this.host2}/gestanteSuppv/buscarDos/${documento}/${formatdatepicker(buscarBeneficiario.fechaNacimiento)}`).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');
         return throwError(e);
       })
     );
-  }
-
-
-  getCalculaRangoFechasHabilitacion(fum: Date): Observable<any> {
-    return this.http.get<any>(`${this.host}/beneficiario/calculaRango/${fum}`);
   }
 }

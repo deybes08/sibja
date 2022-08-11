@@ -64,8 +64,8 @@ import { PuntoDistribucionComponent } from './pages/views/punto-distribucion/pun
 import { TitularSuppvComponent } from './pages/views/titular-suppv/titular-suppv.component';
 import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.component';
 import { TipoBeneficiarioComponent } from './pages/views/tipo-beneficiario/tipo-beneficiario.component';
-import { AdministradorBeneficiarioComponent } from './pages/views/administrador-beneficiario/administrador-beneficiario.component';
 import { AdministradorSuppvComponent } from './pages/views/administrador-suppv/administrador-suppv.component';
+import { TipoEmbarazoComponent } from './pages/views/tipo-embarazo/tipo-embarazo.component';
 
 
 @NgModule({
@@ -95,8 +95,8 @@ import { AdministradorSuppvComponent } from './pages/views/administrador-suppv/a
     TitularSuppvComponent,
     BeneficiarioComponent,
     TipoBeneficiarioComponent,
-    AdministradorBeneficiarioComponent,
-    AdministradorSuppvComponent
+    AdministradorSuppvComponent,
+    TipoEmbarazoComponent
   ],
   imports: [
     AppRoutingModule,

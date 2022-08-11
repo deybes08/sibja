@@ -1,0 +1,51 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable, throwError } from 'rxjs';
+import { catchError, map, tap } from 'rxjs/operators';
+import swal from 'sweetalert2';
+import { environment } from '../../../../environments/environment';
+import { Subsidio } from '../../../entities/Subsidio';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class SubsidioService {
+
+  private host = `${environment.host}/api/subsidio`;
+
+  constructor(private http: HttpClient) { }
+
+  getAllSubsidio(): Observable<Subsidio[]> {
+    return this.http.get<Subsidio[]>(this.host);
+  }
+
+  createSubsidio(subsidio: Subsidio): Observable<any> {
+    return this.http.post<any>(this.host, subsidio).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  updateSubsidio(subsidio: Subsidio): Observable<any> {
+    return this.http.put<any>(`${this.host}/${subsidio.idSubsidio}`, subsidio).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  deleteSubsidio(subsidio: Subsidio): Observable<any> {
+    return this.http.delete<any>(`${this.host}/${subsidio.idSubsidio}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Eliminar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+}
