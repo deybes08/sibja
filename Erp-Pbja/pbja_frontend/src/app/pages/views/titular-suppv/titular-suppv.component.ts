@@ -1,6 +1,6 @@
 import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
@@ -21,6 +21,11 @@ import { TipoBeneficiarioService } from '../tipo-beneficiario/tipo-beneficiario.
 import { TipoBeneficiario } from '../../../entities/TipoBeneficiario';
 import { BeneficiarioCondicionService } from '../beneficiario-condicion/beneficiario-condicion.service';
 import { BeneficiarioCondicion } from '../../../entities/BeneficiarioCondicion';
+import { SubsidioService } from '../subsidio/subsidio.service';
+import { Subsidio } from '../../../entities/Subsidio';
+import { Embarazo } from '../../../entities/Embarazo';
+import { AsignacionTitularSuppv } from '../../../entities/AsignacionTitularSuppv';
+import { AsignacionTitularSuppvService } from '../asignacion-titular-suppv/asignacion-titular-suppv.service';
 
 @Component({
   selector: 'app-titular-suppv',
@@ -61,6 +66,9 @@ export class TitularSuppvComponent implements OnInit {
   titularRepetido: boolean;
   fechaLimitInicio: NgbDateStruct;
   fechaLimitFin: NgbDateStruct;
+  subsidio: Subsidio;
+  ruta: string;
+  asignacionTitularSuppv: AsignacionTitularSuppv;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -94,6 +102,9 @@ export class TitularSuppvComponent implements OnInit {
     , private personaBjaService: PersonaBJAService
     , private tipoBeneficiarioService: TipoBeneficiarioService
     , private beneficiarioCondicionService: BeneficiarioCondicionService
+    , private subsidioService: SubsidioService
+    , private asignacionTitularSuppvService: AsignacionTitularSuppvService
+    , private router: Router
     , private activateRoute: ActivatedRoute) {
     this.modalOptions = {
       backdrop: 'static',
@@ -122,11 +133,28 @@ export class TitularSuppvComponent implements OnInit {
     this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1 };
     this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) - 10, month: 12, day: 31 };
 
+    this.ruta = '/administradorSuppv';
+    
     this.buscarBeneficiario = new BuscarBeneficiario();
     this.buscarBeneficiario.nroDocumento = '';
     this.buscarBeneficiario.fechaNacimiento = '';
     this.buscarBeneficiario.complemento = '';
+    this.subsidio = new Subsidio();
+    this.subsidio.embarazo = new Embarazo();
+    this.subsidio.embarazo.beneficiarioCondicion = new BeneficiarioCondicion();
+    this.subsidio.embarazo.beneficiarioCondicion.beneficiario = new Beneficiario();
 
+    this.activateRoute.params.subscribe(
+      (params: Params) => {
+        console.log(params);
+        this.subsidioService.getSubsidio(params.idsubsidio)
+        .subscribe((response) => {
+          console.log(response);
+          this.subsidio = response;
+        });
+      }
+    );
+    
     this.getAllTipoDocumentos();
     this.getAllGenero();
     this.getAllTipoBeneficiarios();
@@ -323,22 +351,33 @@ export class TitularSuppvComponent implements OnInit {
         
         this.beneficiarioCondicionService.createBeneficiarioCondicion(this.beneficiarioCondicion)
         .subscribe((response) => {
-          this.close();
-          this.buscaPersona(undefined);
-  
-          swal.fire({
-            title: 'Nuevo Registro',
-            html:
-            `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
-            icon: 'success',
-            confirmButtonColor: '#3085d6',
-            confirmButtonText: 'Si'
-          })
-          .then((result) => {
-            if (result.value) {
-              this.estadoBoton = true;
-            }
+          this.beneficiarioCondicion = response;
+
+          this.asignacionTitularSuppv = new AsignacionTitularSuppv();
+          this.asignacionTitularSuppv.titular = this.titular;
+          this.asignacionTitularSuppv.subsidio = this.subsidio;
+          
+          this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
+          .subscribe((response) => {
+            // this.close();
+            // this.buscaPersona(undefined);
+            swal.fire({
+              title: 'Nuevo Registro',
+              html:
+              `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
+              icon: 'success',
+              confirmButtonColor: '#3085d6',
+              confirmButtonText: 'Si'
+            })
+            .then((result) => {
+              if (result.value) {
+                this.close();
+                this.router.navigate([this.ruta, this.subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]);
+              }
+            });
+
           });
+          
         });
       });
     }

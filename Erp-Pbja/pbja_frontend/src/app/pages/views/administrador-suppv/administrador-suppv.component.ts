@@ -1,6 +1,6 @@
 import { DatePipe, NgForOf } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Params } from '@angular/router';
+import { ActivatedRoute, Params, Router } from '@angular/router';
 import { NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from 'sweetalert2';
 import { Beneficiario } from '../../../entities/beneficiario';
@@ -31,6 +31,8 @@ import { CorresponsabilidadSuppvService } from '../corresponsabilidad-suppv/corr
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { BeneficiarioCondicionService } from '../beneficiario-condicion/beneficiario-condicion.service';
 import { BeneficiarioCondicion } from '../../../entities/BeneficiarioCondicion';
+import { AsignacionTitularSuppvService } from '../asignacion-titular-suppv/asignacion-titular-suppv.service';
+import { Titular } from '../../../entities/titular';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -65,7 +67,7 @@ export class AdministradorSuppvComponent implements OnInit {
   fechaLimitInicio: NgbDateStruct;
   fechaLimitFin: NgbDateStruct;
 
-  rutaImagenDefault: string = `${environment.host}/image/user.png`;
+  rutaImagenDefault: string = `${environment.host_rrhh}/image/user.png`;
   corresponsabilidadesSuppv: CorresponsabilidadSuppv[];
   paqueteHabilitados: PaqueteHabilitado[];
 
@@ -100,6 +102,7 @@ export class AdministradorSuppvComponent implements OnInit {
   verControlesModal: boolean = true;
   verControlesSUPPV: boolean = true;
   verControlesHabilitados: boolean = false;
+  verTitularSuppv: boolean = false;
 
   fechaFUM: NgbDateStruct;
   fechaFUP: NgbDateStruct;
@@ -111,6 +114,8 @@ export class AdministradorSuppvComponent implements OnInit {
   vistaHabilitacion: string;
   totalEmbarazo: number;
   ruta: string;
+  rutaTitular: string;
+  titular: Titular;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -140,6 +145,8 @@ export class AdministradorSuppvComponent implements OnInit {
     , private corresponsabilidadSuppvService: CorresponsabilidadSuppvService
     , private beneficiarioService: BeneficiarioService
     , private beneficiarioCondicionService: BeneficiarioCondicionService
+    , private router: Router
+    , private asignacionTitularSuppvService: AsignacionTitularSuppvService
     , private activateRoute: ActivatedRoute) {
     
       this.modalOptions = {
@@ -161,9 +168,12 @@ export class AdministradorSuppvComponent implements OnInit {
     
     this.nroEmbarasosLista = [];
     this.ruta = '/beneficiario';
+    this.rutaTitular = "/titularSuppv";
 
     this.beneficiarioCondicion = new BeneficiarioCondicion();
     this.beneficiarioCondicion.beneficiario = new Beneficiario();
+    this.titular = new Titular();
+    this.titular.beneficiario = new Beneficiario();
 
     let fechaActual = new Date();
     this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 10, month: 1, day: 1 };
@@ -249,13 +259,26 @@ export class AdministradorSuppvComponent implements OnInit {
       }
       else{
         this.verControlesSUPPV = false;
-        this.totalEmbarazo = this.paqueteHabilitados.length;
+        this.verTitularSuppv = true;
 
+        this.totalEmbarazo = this.paqueteHabilitados.length;
+        
         this.nroEmbarasosLista.push('');
+        var mayorEmbarazo = this.paqueteHabilitados[0].controlSubsidio.subsidio.embarazo.numeroEmbarazo;
         this.paqueteHabilitados.forEach(element => {
           this.nroEmbarasosLista.push(element.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString());
+          if(element.controlSubsidio.subsidio.embarazo.numeroEmbarazo > mayorEmbarazo)
+          mayorEmbarazo = element.controlSubsidio.subsidio.embarazo.numeroEmbarazo;
         });
 
+        var idSubsidio = this.paqueteHabilitados
+          .filter(c => c.controlSubsidio.subsidio.embarazo.numeroEmbarazo == mayorEmbarazo)[0].controlSubsidio.subsidio.idSubsidio;
+
+        this.asignacionTitularSuppvService.getAsignacionTitularSuppvIdsubsidio(idSubsidio)
+        .subscribe((response) => {
+          this.titular = response.titular;
+console.log(this.titular);
+        });
       }
     });
   }
@@ -551,6 +574,38 @@ export class AdministradorSuppvComponent implements OnInit {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
       : o1.idParametrica === o2.idParametrica;
+  }
+
+  asignarTitular(){
+
+    var lt = this.nroEmbarasosLista.filter(c => c != '');
+    var may = lt[0];
+    lt.forEach(element => {
+      if(element > may)
+        may = element;
+    });
+    var paqueteHabilitadoAux = this.paqueteHabilitados
+      .filter(c => c.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString() == may)[0];
+
+    swal.fire({
+      title: '¿Desea asignar, como titular al mismo beneficiario?',
+      text: '¿Desea asignar, como titular al mismo beneficiario?',
+      icon: 'question',
+      showCancelButton: true,
+      cancelButtonColor: '#00acac',
+      cancelButtonText: 'No, nuevo titular',
+      confirmButtonColor: '#3085d6',
+      confirmButtonText: 'Si, el mismo beneficiario'
+    })
+    .then((result) => {
+      if (result.isConfirmed) {
+
+      }
+      else{
+        this.router.navigate([this.rutaTitular,paqueteHabilitadoAux.controlSubsidio.subsidio.idSubsidio]);
+      }
+    });
+
   }
 
   close() {

@@ -19,6 +19,16 @@ export class SubsidioService {
     return this.http.get<Subsidio[]>(this.host);
   }
 
+  getSubsidio(idSubsidio: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/${idSubsidio}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al retornar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   createSubsidio(subsidio: Subsidio): Observable<any> {
     return this.http.post<any>(this.host, subsidio).pipe(
       catchError(e => {

@@ -1,101 +1,132 @@
 <panel title="{{tituloPanel}}" >
     <div class="panel-body">
         <div class="row">
-            <div class="col-md-3 text-center">
+            <div class="col-md-6">
+                <div class="row">
+                    <div class="col-md-2 text-center">
+                        <img  
+                        src="{{rutaImagenDefault}}"
+                        class="img-thumbnail rounded" 
+                        style="width: 150px;">
+                        <label for="menX">Beneficiaria del SUPPV</label>
+                    </div>
+                    <div class="col-md-10 text-left">
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                                <label>
+                                    {{beneficiarioCondicion.beneficiario.primerApellido + " " + beneficiarioCondicion.beneficiario.segundoApellido + " " + beneficiarioCondicion.beneficiario.nombres}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">FECHA NACIMEINTO:</label>
+                                <label>
+                                    {{beneficiarioCondicion.beneficiario.fechaNacimiento}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">NRO. DOCUMENTO:</label>
+                                <label>
+                                    {{beneficiarioCondicion.beneficiario.nroDocumento}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">TIPO SANGRE:</label>
+                                <label>
+                                    {{beneficiarioCondicion.beneficiario.tipoSangre}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">CELULAR:</label>
+                                <label>
+                                    {{beneficiarioCondicion.beneficiario.celular}}
+                                </label>
+                            </b>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
 
-            </div>
-            <div class="col-md-4 text-left">
+            <div class="col-md-6">
                 <div class="row">
-                    <b>
-                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                        <label>
-                            <!-- {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}} -->
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">FECHA NACIMEINTO:</label>
-                        <label>
-                            <!-- {{empleado.fechaNacimiento}} -->
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                        <label>
-                            <!-- {{empleado.nroDocumento}} -->
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">TIPO SANGRE:</label>
-                        <label>
-                            <!-- {{empleado.tipoSangre}} -->
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">CORREO:</label>
-                        <label>
-                            <!-- {{empleado.correoElectronico}} -->
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">CELULAR:</label>
-                        <label>
-                            <!-- {{empleado.celular}} -->
-                        </label>
-                    </b>
-                </div>
-            </div>
-            <div class="col-md-4 text-left">
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                        <label>
-                            {{beneficiarioCondicion.beneficiario.primerApellido + " " + beneficiarioCondicion.beneficiario.segundoApellido + " " + beneficiarioCondicion.beneficiario.nombres}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">FECHA NACIMEINTO:</label>
-                        <label>
-                            {{beneficiarioCondicion.beneficiario.fechaNacimiento}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                        <label>
-                            {{beneficiarioCondicion.beneficiario.nroDocumento}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">TIPO SANGRE:</label>
-                        <label>
-                            {{beneficiarioCondicion.beneficiario.tipoSangre}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">CELULAR:</label>
-                        <label>
-                            {{beneficiarioCondicion.beneficiario.celular}}
-                        </label>
-                    </b>
+                    <div class="col-md-2 text-center">
+                        <img  
+                        src="{{rutaImagenDefault}}"
+                        class="img-thumbnail rounded" 
+                        style="width: 150px;">
+                        <label for="menX">Titular de SUPPV</label>
+                    </div>
+                    <div class="col-md-10" [hidden]="verTitularSuppv">
+                        <label for="menX"></label>
+                        <p>
+                        <label for="menX">No existe un Titular asignado al beneficiario</label>
+                        <p>
+                        <button class="btn btn-success" (click)="asignarTitular()">
+                            Asignar Titular
+                        </button>
+                    </div>
+                    <div class="col-md-10 text-left" [hidden]="!verTitularSuppv">
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                                <label>
+                                    {{titular.beneficiario.primerApellido + " " + titular.beneficiario.segundoApellido + " " + titular.beneficiario.nombres}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">FECHA NACIMEINTO:</label>
+                                <label>
+                                    {{titular.beneficiario.fechaNacimiento}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">NRO. DOCUMENTO:</label>
+                                <label>
+                                    {{titular.beneficiario.nroDocumento}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">TIPO SANGRE:</label>
+                                <label>
+                                    {{titular.beneficiario.tipoSangre}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">CORREO:</label>
+                                <label>
+                                    {{titular.beneficiario.correoElectronico}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">CELULAR:</label>
+                                <label>
+                                    {{titular.beneficiario.celular}}
+                                </label>
+                            </b>
+                        </div>
+                    </div>
                 </div>
             </div>
+            
         </div>
 <!-- NUEVO Y SU EMBARAZO ESTA REGISTRADO EN EL ISALLAVI II -->
         <div data-scrollbar="true" data-height="280px" [hidden]="!verControlesSUPPV">

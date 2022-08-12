@@ -1,0 +1,71 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { environment } from '../../../../environments/environment';
+import swal from 'sweetalert2';
+import { AsignacionTitularSuppv } from '../../../entities/AsignacionTitularSuppv';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AsignacionTitularSuppvService {
+
+  private host = `${environment.host}/api/asignacionTitularSuppv`;
+
+  constructor(private http: HttpClient) { }
+
+  getAllAsignacionTitularSuppv(): Observable<AsignacionTitularSuppv[]> {
+    return this.http.get<AsignacionTitularSuppv[]>(this.host);
+  }
+
+  getAsignacionTitularSuppv(asignacionTitularSuppv: AsignacionTitularSuppv): Observable<any> {
+    return this.http.get<any>(`${this.host}/${asignacionTitularSuppv}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al retornar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  updateAsignacionTitularSuppv(asignacionTitularSuppv: AsignacionTitularSuppv): Observable<any> {
+    return this.http.put<any>(`${this.host}/${asignacionTitularSuppv.idAsignacionTitularSuppv}`, asignacionTitularSuppv).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  deleteAsignacionTitularSuppv(asignacionTitularSuppv: AsignacionTitularSuppv): Observable<any> {
+    return this.http.delete<any>(`${this.host}/${asignacionTitularSuppv.idAsignacionTitularSuppv}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Eliminar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  createAsignacionTitularSuppv(asignacionTitularSuppv: AsignacionTitularSuppv): Observable<any> {
+    return this.http.post<any>(`${this.host}`, asignacionTitularSuppv).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  getAsignacionTitularSuppvIdsubsidio(idsubsidio: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/subsidio/${idsubsidio}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al retornar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+}

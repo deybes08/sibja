@@ -13,4 +13,6 @@ public interface IAsignacionTitularSuppvService {
     public AsignacionTitularSuppv save(AsignacionTitularSuppv ssignacionTitularSuppv);
 
     public void delete(Long id);
+
+    public AsignacionTitularSuppv devAsignacionTitularSuppvIdsubsidio(Long idsubsidio);
 }
