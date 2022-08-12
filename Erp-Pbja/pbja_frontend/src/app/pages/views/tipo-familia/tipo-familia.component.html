@@ -126,7 +126,8 @@
             placeholder="Ej. Casa Hogar" 
             #descripcionTipoFamilia="ngModel"
             [ngClass]="{'is-invalid': descripcionTipoFamilia?.errors && (descripcionTipoFamilia?.touched || descripcionTipoFamilia?.dirty), 'is-valid':descripcionTipoFamilia?.valid}" 
-            (ngModelChange)="tipoFamilia.descripcionTipoFamilia = $event.toUpperCase()"  required>
+            (ngModelChange)="tipoFamilia.descripcionTipoFamilia = $event.toUpperCase()"  
+            required>
             <div class="invalid-feedback">
               <strong *ngIf="descripcionTipoFamilia?.errors?.required">Campo requerido</strong>
             </div>
