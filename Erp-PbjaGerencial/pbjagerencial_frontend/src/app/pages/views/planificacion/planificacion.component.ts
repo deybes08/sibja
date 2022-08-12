@@ -1,19 +1,20 @@
-import { Component, OnInit, Pipe, PipeTransform } from '@angular/core';
-import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { gestiones, meses, formatdatepicker, verificadorFiltroReporte } from '../../../config/constantes';
+import { Component, OnInit } from '@angular/core';
+import { NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { formatdatepicker, gestiones, meses, verificadorFiltroReporte } from '../../../config/constantes';
 import { CentroSalud } from '../../../entities/centroSalud';
 import { Departamento } from '../../../entities/departamento';
 import { Municipio } from '../../../entities/municipio';
 import { ParametrosReporte } from '../../../entities/parametrosReporte';
 import { Provincia } from '../../../entities/provincia';
 import { RedSalud } from '../../../entities/redSalud';
-import { CentroSaludService } from '../services/centroSalud/centroSalud.service'; 
-import { DepartamentoService } from '../services/departamento/departamento.service';
+import { Usuario } from '../../../entities/usuario';
+import { LoginService } from '../login/login.service';
+import { CentroSaludService } from '../services/centroSalud/centroSalud.service';
 import { MunicipioService } from '../services/municipio/municipio.service';
 import { ProvinciaService } from '../services/provincia/provincia.service';
 import { RedSaludService } from '../services/redSalud/redSalud.service';
+import { UsuarioService } from '../usuario/usuario.service';
 import { PlanificacionService } from './planificacion.service';
-import {NgbDateStruct} from '@ng-bootstrap/ng-bootstrap';
 @Component({
   selector: 'app-planificacion',
   templateUrl: './planificacion.component.html'
@@ -43,10 +44,12 @@ export class PlanificacionComponent implements OnInit {
   dmunicipio: Municipio;
   dredSalud: RedSalud;
   dcentroSalud: CentroSalud;
+  /*Usuario*/
+  dusuario: Usuario = new Usuario();
 
-  constructor(private planificacionService: PlanificacionService,private departamentoService: DepartamentoService,
+  constructor(private planificacionService: PlanificacionService, private loginService : LoginService, 
     private provinciaService: ProvinciaService,private municipioService: MunicipioService,private redSaludService: RedSaludService,
-    private centroSaludService: CentroSaludService, private ngModal:NgbModal) {
+    private centroSaludService: CentroSaludService, private ngModal:NgbModal,private usuarioService: UsuarioService) {
       this.modalOptions = {
         backdrop: 'static',
         size:'xl',
@@ -60,18 +63,19 @@ export class PlanificacionComponent implements OnInit {
     this.dgestions = JSON.parse(gestiones);
     this.dmeses = JSON.parse(meses);
 
-    this.getAllDepartamentos();
+    this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
+    this.getDepartamentosUsuario(this.dusuario);
   }
 
-  getAllDepartamentos() {
-    this.departamentoService.getAllDepartamentos()
+  getDepartamentosUsuario(dusuario) { 
+    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
     .subscribe((response) => {
-      this.ddepartamentos = response;
+      this.ddepartamentos = response.departamentos;
     });
   }
 
   getAllProvincias(departamento) {
-    this.provinciaService.getAllProvincias(departamento.id)
+    this.provinciaService.getAllProvincias(departamento.id_antiguo)
     .subscribe((response) => {
       this.dprovincias = response;
     });
@@ -85,7 +89,7 @@ export class PlanificacionComponent implements OnInit {
   }
 
   getAllRedSaluds(departamento) {
-    this.redSaludService.getAllRedSaluds(departamento.id)
+    this.redSaludService.getAllRedSaluds(departamento.id_antiguo)
     .subscribe((response) => {
       this.dredSaluds = response;
     });

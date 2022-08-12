@@ -1,17 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbCalendar, NgbDatepickerI18n, NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,verificadorFiltroReporte } from '../../../../config/constantes';
+import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker, verificadorFiltroReporte } from '../../../../config/constantes';
 import { CentroSalud } from '../../../../entities/centroSalud';
 import { Departamento } from '../../../../entities/departamento';
 import { Medico } from '../../../../entities/medico';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
 import { RedSalud } from '../../../../entities/redSalud';
+import { Usuario } from '../../../../entities/usuario';
 import { LoginService } from '../../login/login.service';
 import { CentroSaludService } from '../../services/centroSalud/centroSalud.service';
 import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18n.module';
-import { DepartamentoService } from '../../services/departamento/departamento.service';
 import { MedicoService } from '../../services/medico/medico.service';
 import { RedSaludService } from '../../services/redSalud/redSalud.service';
+import { UsuarioService } from '../../usuario/usuario.service';
 import { MonitoreoPagoService } from '../monitoreoPago.service';
 
 @Component({
@@ -42,10 +43,12 @@ export class MonitoreoPagoMedicoComponent implements OnInit {
   dredSalud: RedSalud;
   dcentroSalud: CentroSalud;
   dmedico: Medico;
+  /*Usuario*/
+  dusuario: Usuario = new Usuario();
   
-  constructor(private monitoreoPagoService: MonitoreoPagoService, private loginService : LoginService, private departamentoService: DepartamentoService,
+  constructor(private monitoreoPagoService: MonitoreoPagoService, private loginService : LoginService,
     private redSaludService: RedSaludService, private centroSaludService: CentroSaludService, private medicoService: MedicoService, private calendar: NgbCalendar,
-     ngModal:NgbModal) {
+     ngModal:NgbModal,private usuarioService: UsuarioService) {
       this.modalOptions = {
         backdrop: 'static',
         size:'xl',
@@ -60,13 +63,14 @@ export class MonitoreoPagoMedicoComponent implements OnInit {
   ngOnInit() {   
     this.dparametrosReporte.fechaInicio =  dfechainicio;
     this.dparametrosReporte.fechaFin = dfechafin;
-    this.getAllDepartamentos();
+    this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
+    this.getDepartamentosUsuario(this.dusuario);
   }
 
-  getAllDepartamentos() {
-    this.departamentoService.getAllDepartamentos()
+  getDepartamentosUsuario(dusuario) { 
+    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
     .subscribe((response) => {
-      this.ddepartamentos = response;
+      this.ddepartamentos = response.departamentos;
     });
   }
 
@@ -79,7 +83,7 @@ export class MonitoreoPagoMedicoComponent implements OnInit {
       this.dcentroSaluds = [];
       this.dmedicos = [];
     }else{
-      this.redSaludService.getAllRedSaluds(departamento.id)
+      this.redSaludService.getAllRedSaluds(departamento.id_antiguo)
       .subscribe((response) => {
         this.dredSaluds = response;
       });
