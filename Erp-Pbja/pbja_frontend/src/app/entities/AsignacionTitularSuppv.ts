@@ -5,4 +5,5 @@ export class AsignacionTitularSuppv {
     idAsignacionTitularSuppv: number;
     subsidio: Subsidio;
     titular: Titular;
+    estado: boolean;
 }

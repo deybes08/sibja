@@ -146,10 +146,8 @@ export class TitularSuppvComponent implements OnInit {
 
     this.activateRoute.params.subscribe(
       (params: Params) => {
-        console.log(params);
         this.subsidioService.getSubsidio(params.idsubsidio)
         .subscribe((response) => {
-          console.log(response);
           this.subsidio = response;
         });
       }
@@ -339,7 +337,6 @@ export class TitularSuppvComponent implements OnInit {
         this.titular.beneficiario.extension == undefined) {
         this.titular.beneficiario.extension = "";
       }
-      console.log(this.titular);
       this.titularService.createTitular(this.titular)
       .subscribe((response) => {
 
@@ -356,6 +353,7 @@ export class TitularSuppvComponent implements OnInit {
           this.asignacionTitularSuppv = new AsignacionTitularSuppv();
           this.asignacionTitularSuppv.titular = this.titular;
           this.asignacionTitularSuppv.subsidio = this.subsidio;
+          this.asignacionTitularSuppv.estado = true;
           
           this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
           .subscribe((response) => {
@@ -385,9 +383,29 @@ export class TitularSuppvComponent implements OnInit {
   update(): void {
     this.titularService.updateTitular(this.titular)
     .subscribe((response) => {
-      this.close();
-      this.buscaPersona(undefined);
-      swal.fire('Actualizacion', `<b>Titular</b> : ${response.mensaje}`, 'success');
+      this.asignacionTitularSuppv = new AsignacionTitularSuppv();
+      this.asignacionTitularSuppv.titular = this.titular;
+      this.asignacionTitularSuppv.subsidio = this.subsidio;
+      this.asignacionTitularSuppv.estado = true;
+      
+      this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
+      .subscribe((response) => {
+        swal.fire({
+          title: 'Actualización',
+          html:
+          `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
+          icon: 'success',
+          confirmButtonColor: '#3085d6',
+          confirmButtonText: 'Si'
+        })
+        .then((result) => {
+          if (result.value) {
+            this.close();
+            this.router.navigate([this.ruta, this.subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]);
+          }
+        });
+
+      });
     });
   }
   deshabilitar(titular) {

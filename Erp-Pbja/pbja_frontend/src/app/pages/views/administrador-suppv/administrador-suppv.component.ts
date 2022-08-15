@@ -33,6 +33,10 @@ import { BeneficiarioCondicionService } from '../beneficiario-condicion/benefici
 import { BeneficiarioCondicion } from '../../../entities/BeneficiarioCondicion';
 import { AsignacionTitularSuppvService } from '../asignacion-titular-suppv/asignacion-titular-suppv.service';
 import { Titular } from '../../../entities/titular';
+import { TitularSuppvService } from '../titular-suppv/titular-suppv.service';
+import { TipoBeneficiarioService } from '../tipo-beneficiario/tipo-beneficiario.service';
+import { TipoBeneficiario } from '../../../entities/TipoBeneficiario';
+import { AsignacionTitularSuppv } from '../../../entities/AsignacionTitularSuppv';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -61,6 +65,8 @@ export class AdministradorSuppvComponent implements OnInit {
   detallePaquetes: DetallePaquete[];
   paquetes: Paquete[];
   paquete: Paquete[];
+  tipoBeneficiario: TipoBeneficiario;
+  asignacionTitularSuppv: AsignacionTitularSuppv;
   
   buscarBeneficiario: BuscarBeneficiario;
   pipe: DatePipe;
@@ -103,6 +109,7 @@ export class AdministradorSuppvComponent implements OnInit {
   verControlesSUPPV: boolean = true;
   verControlesHabilitados: boolean = false;
   verTitularSuppv: boolean = false;
+  verBotonTitularSuppv: boolean = true;
 
   fechaFUM: NgbDateStruct;
   fechaFUP: NgbDateStruct;
@@ -144,7 +151,9 @@ export class AdministradorSuppvComponent implements OnInit {
     , private controlSubsidioService: ControlSubsidioService    
     , private corresponsabilidadSuppvService: CorresponsabilidadSuppvService
     , private beneficiarioService: BeneficiarioService
+    , private tipoBeneficiarioService: TipoBeneficiarioService
     , private beneficiarioCondicionService: BeneficiarioCondicionService
+    , private titularService: TitularSuppvService
     , private router: Router
     , private asignacionTitularSuppvService: AsignacionTitularSuppvService
     , private activateRoute: ActivatedRoute) {
@@ -191,10 +200,11 @@ export class AdministradorSuppvComponent implements OnInit {
       
     this.getAllDepartamentosActivos();
     this.getAllTipoEmbarazo();
+    this.getAllTipoBeneficiarios();
 
     this.activateRoute.params.subscribe(
       (params: Params) => {
-        this.beneficiarioCondicionService.getBeneficiarioCondicion(params.ipdersona)
+        this.beneficiarioCondicionService.getBeneficiarioCondicion(params.ipdersona, 'GESTANTE')
         .subscribe((response) => {
           this.beneficiarioCondicion = response;
 
@@ -259,7 +269,7 @@ export class AdministradorSuppvComponent implements OnInit {
       }
       else{
         this.verControlesSUPPV = false;
-        this.verTitularSuppv = true;
+        this.verBotonTitularSuppv= false;
 
         this.totalEmbarazo = this.paqueteHabilitados.length;
         
@@ -276,8 +286,13 @@ export class AdministradorSuppvComponent implements OnInit {
 
         this.asignacionTitularSuppvService.getAsignacionTitularSuppvIdsubsidio(idSubsidio)
         .subscribe((response) => {
-          this.titular = response.titular;
-console.log(this.titular);
+          if(response.mensaje == 'OK'){
+            this.titular = response.asignacionTitularSuppv.titular;
+
+            this.verTitularSuppv = true;
+            this.verBotonTitularSuppv= true;
+          }
+          
         });
       }
     });
@@ -465,8 +480,6 @@ console.log(this.titular);
 
     if(this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion != null
       && this.paqueteHabilitado.controlSubsidio.fechaControl != null){
-        console.log(this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion);
-        console.log(this.paqueteHabilitado.controlSubsidio.fechaControl);
 
         this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
           this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion
@@ -588,8 +601,8 @@ console.log(this.titular);
       .filter(c => c.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString() == may)[0];
 
     swal.fire({
-      title: '¿Desea asignar, como titular al mismo beneficiario?',
-      text: '¿Desea asignar, como titular al mismo beneficiario?',
+      title: 'Pregunta',
+      text: '¿Desea asignar como titular al mismo beneficiario?',
       icon: 'question',
       showCancelButton: true,
       cancelButtonColor: '#00acac',
@@ -600,12 +613,57 @@ console.log(this.titular);
     .then((result) => {
       if (result.isConfirmed) {
 
+        this.titular.beneficiario = paqueteHabilitadoAux.controlSubsidio.subsidio.embarazo.beneficiarioCondicion.beneficiario;
+        this.titularService.createTitular(this.titular)
+        .subscribe((response) => {
+          this.titular = response.titular;
+          this.beneficiarioCondicion = new BeneficiarioCondicion();
+          this.beneficiarioCondicion.beneficiario = this.titular.beneficiario;
+          this.beneficiarioCondicion.estado = true;
+          this.beneficiarioCondicion.tipoBeneficiario = this.tipoBeneficiario;
+
+          this.beneficiarioCondicionService.createBeneficiarioCondicion(this.beneficiarioCondicion)
+          .subscribe((response) => {
+            this.beneficiarioCondicion = response;
+
+            this.asignacionTitularSuppv = new AsignacionTitularSuppv();
+            this.asignacionTitularSuppv.titular = this.titular;
+            this.asignacionTitularSuppv.subsidio = paqueteHabilitadoAux.controlSubsidio.subsidio;
+
+            this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
+            .subscribe((response) => {
+
+              this.verTitularSuppv = true;
+              this.verBotonTitularSuppv= true;
+
+              swal.fire({
+                title: 'Nuevo Registro',
+                html:
+                `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
+                icon: 'success',
+                confirmButtonColor: '#3085d6',
+                confirmButtonText: 'Si'
+              })
+              .then((result) => {
+                if (result.value) {
+                  
+                }
+              });
+            });
+          });
+        });
       }
       else{
         this.router.navigate([this.rutaTitular,paqueteHabilitadoAux.controlSubsidio.subsidio.idSubsidio]);
       }
     });
 
+  }
+
+  getAllTipoBeneficiarios() {
+    this.tipoBeneficiarioService.getAllTipoBeneficiario().subscribe((response) => {
+      this.tipoBeneficiario = response.filter(tipo => tipo.descripcion != 'GESTANTE')[0];
+    });
   }
 
   close() {

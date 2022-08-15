@@ -88,6 +88,7 @@ public class AsignacionTitularSuppvRestCtrl {
         try {
             asignacionTitularSuppvActual.setSubsidio(asignacionTitularSuppv.getSubsidio());
             asignacionTitularSuppvActual.setTitular(asignacionTitularSuppv.getTitular());
+            asignacionTitularSuppvActual.setEstado(asignacionTitularSuppv.getEstado());
 
             asignacionTitularSuppvUpdate = asignacionTitularSuppvService.save(asignacionTitularSuppvActual);
         } catch (DataAccessException e) {
@@ -132,9 +133,11 @@ public class AsignacionTitularSuppvRestCtrl {
         }
         if (asignacionTitularSuppv == null) {
             response.put("mensaje", "El ID: ".concat(idsubsidio.toString()).concat(" no existe en la Base de Datos"));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         } 
 
-        return new ResponseEntity<AsignacionTitularSuppv>(asignacionTitularSuppv, HttpStatus.OK);
+        response.put("mensaje", "OK");
+        response.put("asignacionTitularSuppv", asignacionTitularSuppv);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
 }

@@ -43,7 +43,7 @@ public class BeneficiarioCondicionServiceImpl implements IBeneficiarioCondicionS
 
     @Override
     @Transactional(readOnly = true)
-    public BeneficiarioCondicion devBeneficiarioCondicionIdpersona(Long idpersona){
-        return beneficiarioCondicionDao.devBeneficiarioCondicionIdpersona(idpersona);
+    public BeneficiarioCondicion devBeneficiarioCondicionIdpersona(Long idpersona, String tipo){
+        return beneficiarioCondicionDao.devBeneficiarioCondicionIdpersona(idpersona, tipo);
     }
 }

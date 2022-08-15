@@ -70,7 +70,7 @@
                         <p>
                         <label for="menX">No existe un Titular asignado al beneficiario</label>
                         <p>
-                        <button class="btn btn-success" (click)="asignarTitular()">
+                        <button class="btn btn-success" (click)="asignarTitular()" [hidden]="verBotonTitularSuppv">
                             Asignar Titular
                         </button>
                     </div>
@@ -104,14 +104,6 @@
                                 <label class="text-info mr-2">TIPO SANGRE:</label>
                                 <label>
                                     {{titular.beneficiario.tipoSangre}}
-                                </label>
-                            </b>
-                        </div>
-                        <div class="row">
-                            <b>
-                                <label class="text-info mr-2">CORREO:</label>
-                                <label>
-                                    {{titular.beneficiario.correoElectronico}}
                                 </label>
                             </b>
                         </div>

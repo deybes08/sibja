@@ -19,8 +19,8 @@ export class BeneficiarioCondicionService {
     return this.http.get<BeneficiarioCondicion[]>(this.host);
   }
 
-  getBeneficiarioCondicion(idpersona: number): Observable<any> {
-    return this.http.get<any>(`${this.host}/beneficiario/${idpersona}`).pipe(
+  getBeneficiarioCondicion(idpersona: number, tipo: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/beneficiario/${idpersona}/${tipo}`).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al retornar', e.error.mensaje, 'error');
