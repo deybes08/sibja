@@ -26,7 +26,7 @@ export class TipoFamiliaService {
   }
 
   updateTipoFamilia(tipoFamilia: TipoFamilia):Observable<any>{
-    return this.http.put<any>(`${this.host}/${tipoFamilia.IdTipoFamilia}`, tipoFamilia).pipe(
+    return this.http.put<any>(`${this.host}/${tipoFamilia.idTipoFamilia}`, tipoFamilia).pipe(
       catchError(e=>{
         console.log(e.error.mensaje);
         swal.fire('Error al Editar',e.error.mensaje,'error');

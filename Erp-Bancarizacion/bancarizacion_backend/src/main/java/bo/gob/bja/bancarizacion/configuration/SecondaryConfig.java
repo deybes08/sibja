@@ -1,4 +1,4 @@
-package bo.gob.pbja.bancarizacion.configuration;
+package bo.gob.bja.bancarizacion.configuration;
 
 import org.hibernate.cfg.AvailableSettings;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +21,7 @@ import java.util.Map;
 @EnableJpaRepositories(
         entityManagerFactoryRef = "entityManagerFactorySecondary",
         transactionManagerRef = "transactionManagerSecondary",
-        basePackages = {"bo.gob.pbja.bancarizacion.daoSecondary"}
+        basePackages = {"bo.gob.bja.bancarizacion.daoSecondary"}
 )
 public class SecondaryConfig {
 	 @Autowired
@@ -38,7 +38,7 @@ public class SecondaryConfig {
 	    	return builder
 	                .dataSource(secondaryDataSource)
 	                .properties(vendorProperties)
-	                .packages("bo.gob.pbja.bancarizacion.entitiesSecondary")
+	                .packages("bo.gob.bja.bancarizacion.entitiesSecondary")
 	                .persistenceUnit("secondaryPersistenceUnit")
 	                .build();
 	    }

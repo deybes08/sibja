@@ -1,4 +1,4 @@
-package bo.gob.pbja.bancarizacion.controllers;
+package bo.gob.bja.bancarizacion.controllers;
 
 import java.util.List;
 
@@ -10,8 +10,8 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.pbja.bancarizacion.entitiesSecondary.Persona;
-import bo.gob.pbja.bancarizacion.services.IPersonaService;
+import bo.gob.bja.bancarizacion.entitiesSecondary.Persona;
+import bo.gob.bja.bancarizacion.services.IPersonaService;
 
 @RestController
 @RequestMapping("/api")

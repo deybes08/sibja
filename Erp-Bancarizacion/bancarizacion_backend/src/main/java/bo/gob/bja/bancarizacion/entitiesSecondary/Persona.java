@@ -1,4 +1,4 @@
-package bo.gob.pbja.bancarizacion.entitiesSecondary;
+package bo.gob.bja.bancarizacion.entitiesSecondary;
 
 import java.io.Serializable;
 import java.time.LocalDate;

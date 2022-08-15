@@ -47,7 +47,7 @@ export class HeaderComponent implements OnDestroy {
 
 	logout(): void {
 		this.loginService.logout();
-		swal.fire('Login', 'Se ha cerrado la sesion', 'info');
+		///swal.fire('Login', 'Se ha cerrado la sesion', 'info');
 		this.router.navigate(['login']);
 	}
 }

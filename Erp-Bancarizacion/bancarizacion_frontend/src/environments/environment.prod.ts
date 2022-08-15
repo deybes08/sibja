@@ -6,5 +6,6 @@ export const environment = {
   host_registrarSistema: `${serverHost}:8781/app-registrarSistema`,
   host: `${serverHost}:8785/app-bancarizacion`,
   host_wara: `http://wara.bja.gob.bo/menuPrincipal`,
-  recurso: 'assets/'
+  recurso: 'assets/',
+  entorno: 'prod'
 };

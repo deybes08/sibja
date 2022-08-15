@@ -1,11 +1,12 @@
-import { group, animate, query, style, trigger, transition, state } from '@angular/animations';
-import { Component, Input, Output, EventEmitter, ElementRef, HostListener, ViewChild, OnInit, AfterViewChecked } 		 from '@angular/core';
-import * as global 	from '../../config/globals';
-import pageMenus from '../../config/page-menus';
+import { animate, state, style, transition, trigger } from '@angular/animations';
+import { AfterViewChecked, Component, ElementRef, EventEmitter, HostListener, Input, Output, ViewChild } from '@angular/core';
 import pageSettings from '../../config/page-settings';
 
-import { MenuService } from '../../pages/views/services/menu/menu.service'; 
 import { Menu } from '../../entities/menu';
+import { Usuario } from '../../entities/usuario';
+import { EmpleadoService } from '../../pages/views/services/empleado/empleado.service'; 
+import { LoginService } from '../../pages/views/login/login.service';
+import { MenuService } from '../../pages/views/services/menu/menu.service'; 
 
 @Component({
   selector: 'sidebar',
@@ -25,21 +26,21 @@ import { Menu } from '../../entities/menu';
 export class SidebarComponent implements AfterViewChecked {
   navProfileState = 'collapse';
   @ViewChild('sidebarScrollbar', { static: false }) private sidebarScrollbar: ElementRef;
-	@Output() toggleSidebarMinified = new EventEmitter<boolean>();
-	@Output() hideMobileSidebar = new EventEmitter<boolean>();
-	@Output() setPageFloatSubMenu = new EventEmitter();
-	@Input() pageSidebarTransparent;
-	@Input() pageSidebarMinified;
+  @Output() toggleSidebarMinified = new EventEmitter<boolean>();
+  @Output() hideMobileSidebar = new EventEmitter<boolean>();
+  @Output() setPageFloatSubMenu = new EventEmitter();
+  @Input() pageSidebarTransparent;
+  @Input() pageSidebarMinified;
 
   //menus = pageMenus;
   menus: Menu[];
-	pageSettings = pageSettings;
-	pageFloatSubMenu;
-	pageFloatSubMenuHide;
-	pageFloatSubMenuHideTime = 250;
-	pageFloatSubMenuTop;
-	pageFloatSubMenuLeft = '60px';
-	pageFloatSubMenuRight;
+  pageSettings = pageSettings;
+  pageFloatSubMenu;
+  pageFloatSubMenuHide;
+  pageFloatSubMenuHideTime = 250;
+  pageFloatSubMenuTop;
+  pageFloatSubMenuLeft = '60px';
+  pageFloatSubMenuRight;
   pageFloatSubMenuBottom;
   pageFloatSubMenuArrowTop;
   pageFloatSubMenuArrowBottom;
@@ -47,9 +48,13 @@ export class SidebarComponent implements AfterViewChecked {
   pageFloatSubMenuLineBottom;
   pageFloatSubMenuOffset;
 
-	mobileMode;
-	desktopMode;
-	scrollTop;
+  mobileMode;
+  desktopMode;
+  scrollTop;
+  /*datos usuario*/
+  doficina: String;
+  dinfraestructura: String;
+  dusuario: Usuario = new Usuario();
 
   toggleNavProfile() {
     if (this.navProfileState == 'collapse') {
@@ -59,20 +64,20 @@ export class SidebarComponent implements AfterViewChecked {
     }
   }
 
-	toggleMinified() {
-		this.toggleSidebarMinified.emit(true);
-		this.navProfileState = 'collapse';
-		this.scrollTop = 40;
-	}
+  toggleMinified() {
+    this.toggleSidebarMinified.emit(true);
+    this.navProfileState = 'collapse';
+    this.scrollTop = 40;
+  }
 
-	calculateFloatSubMenuPosition() {
-		var targetTop = this.pageFloatSubMenuOffset.top;
+  calculateFloatSubMenuPosition() {
+    var targetTop = this.pageFloatSubMenuOffset.top;
     var direction = document.body.style.direction;
     var windowHeight = window.innerHeight;
 
     setTimeout(() => {
-      let targetElm = <HTMLElement> document.querySelector('.float-sub-menu-container');
-      let targetSidebar = <HTMLElement> document.getElementById('sidebar');
+      let targetElm = <HTMLElement>document.querySelector('.float-sub-menu-container');
+      let targetSidebar = <HTMLElement>document.getElementById('sidebar');
       var targetHeight = targetElm.offsetHeight;
       this.pageFloatSubMenuRight = 'auto';
       this.pageFloatSubMenuLeft = (this.pageFloatSubMenuOffset.width + targetSidebar.offsetLeft) + 'px';
@@ -95,52 +100,52 @@ export class SidebarComponent implements AfterViewChecked {
         this.pageFloatSubMenuLineBottom = arrowBottom + 'px';
       }
     }, 0);
-	}
+  }
 
-	showPageFloatSubMenu(menu, e) {
-	  if (this.pageSettings.pageSidebarMinified) {
+  showPageFloatSubMenu(menu, e) {
+    if (this.pageSettings.pageSidebarMinified) {
       clearTimeout(this.pageFloatSubMenuHide);
 
       this.pageFloatSubMenu = menu;
       this.pageFloatSubMenuOffset = e.target.getBoundingClientRect();
       this.calculateFloatSubMenuPosition();
     }
-	}
+  }
 
-	hidePageFloatSubMenu() {
-	  this.pageFloatSubMenuHide = setTimeout(() => {
-	    this.pageFloatSubMenu = '';
-	  }, this.pageFloatSubMenuHideTime);
-	}
+  hidePageFloatSubMenu() {
+    this.pageFloatSubMenuHide = setTimeout(() => {
+      this.pageFloatSubMenu = '';
+    }, this.pageFloatSubMenuHideTime);
+  }
 
-	remainPageFloatSubMenu() {
-	  clearTimeout(this.pageFloatSubMenuHide);
-	}
+  remainPageFloatSubMenu() {
+    clearTimeout(this.pageFloatSubMenuHide);
+  }
 
-	expandCollapseSubmenu(currentMenu, allMenu, active) {
-		for (let menu of allMenu) {
-			if (menu != currentMenu) {
-				menu.state = 'collapse';
-			}
-		}
-		if (active.isActive) {
-		  currentMenu.state = (currentMenu.state && currentMenu.state == 'collapse') ? 'expand' : 'collapse';
-		} else {
-		  currentMenu.state = (currentMenu.state && currentMenu.state == 'expand') ? 'collapse' : 'expand';
-		}
-	}
+  expandCollapseSubmenu(currentMenu, allMenu, active) {
+    for (let menu of allMenu) {
+      if (menu != currentMenu) {
+        menu.state = 'collapse';
+      }
+    }
+    if (active.isActive) {
+      currentMenu.state = (currentMenu.state && currentMenu.state == 'collapse') ? 'expand' : 'collapse';
+    } else {
+      currentMenu.state = (currentMenu.state && currentMenu.state == 'expand') ? 'collapse' : 'expand';
+    }
+  }
 
-	@HostListener('document:click', ['$event'])
+  @HostListener('document:click', ['$event'])
   clickout(event) {
-    if(!this.eRef.nativeElement.contains(event.target)) {
-		  this.hideMobileSidebar.emit(true);
+    if (!this.eRef.nativeElement.contains(event.target)) {
+      this.hideMobileSidebar.emit(true);
     }
   }
 
   @HostListener('scroll', ['$event'])
   onScroll(event) {
     this.scrollTop = (this.pageSettings.pageSidebarMinified) ? event.srcElement.scrollTop + 40 : 0;
-    if (typeof(Storage) !== 'undefined') {
+    if (typeof (Storage) !== 'undefined') {
       localStorage.setItem('sidebarScroll', event.srcElement.scrollTop);
     }
   }
@@ -157,14 +162,14 @@ export class SidebarComponent implements AfterViewChecked {
   }
 
   ngAfterViewChecked() {
-    if (typeof(Storage) !== 'undefined' && localStorage.sidebarScroll) {
+    if (typeof (Storage) !== 'undefined' && localStorage.sidebarScroll) {
       if (this.sidebarScrollbar && this.sidebarScrollbar.nativeElement) {
         this.sidebarScrollbar.nativeElement.scrollTop = localStorage.sidebarScroll;
       }
     }
   }
 
-  constructor(private eRef: ElementRef,private menuService: MenuService) {
+  constructor(private eRef: ElementRef, private menuService: MenuService, private loginService: LoginService, private empleadoService: EmpleadoService) {
     if (window.innerWidth <= 767) {
       this.mobileMode = true;
       this.desktopMode = false;
@@ -176,12 +181,21 @@ export class SidebarComponent implements AfterViewChecked {
 
   ngOnInit(): void {
     this.getDetalleMenu();
+    this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
+    this.getEmpleado();
   }
 
   getDetalleMenu() {
     this.menuService.getDetalleMenu()
-    .subscribe((response) => {
-      this.menus = response;
-    });
+      .subscribe((response) => {
+        this.menus = response;
+      });
+  }
+
+  getEmpleado() {
+    this.empleadoService.getEmpleado(this.dusuario.persona.idpersona).subscribe((response) => {
+      this.doficina = response.oficina.descripcion;
+      this.dinfraestructura = response.oficina.piso.infraestructura.descripcion;
+    })
   }
 }

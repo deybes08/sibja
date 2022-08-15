@@ -41,6 +41,7 @@ export class BeneficiarioService {
     return this.http.post<any>(`${this.host}`,beneficiario).pipe(
       catchError((e) => {
         console.error(e.error.mensaje);
+        Swal.fire("No se pudo Registrar","No se pudo registrar al Beneficiario","warning");
         return throwError(e);
       })
     );
@@ -50,6 +51,7 @@ export class BeneficiarioService {
     return this.http.put<any>(`${this.host}/${beneficiario.idbeneficiario}`, beneficiario).pipe(
       catchError((e)=>{
         console.error(e.error.mensaje);
+        Swal.fire("No se pudo Modificar","No se pudo Modificar los datos del Beneficiario","warning");
         return throwError(e);
       })
     );

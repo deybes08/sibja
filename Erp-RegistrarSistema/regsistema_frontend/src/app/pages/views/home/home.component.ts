@@ -1,11 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import swal from 'sweetalert2';
-import { LoginService } from '../login/login.service';
-import { Router } from '@angular/router';
-import { SistemaService } from '../sistema/sistema.service';
-import { Sistema } from '../../../entities/sistema';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { Router } from '@angular/router';
+import { Sistema } from '../../../entities/sistema';
+import { LoginService } from '../login/login.service';
+import { SistemaService } from '../sistema/sistema.service';
 
 @Component({
   selector: 'app-home',
@@ -18,7 +16,7 @@ export class HomeComponent implements OnInit {
   total:number;
   dsistemas :Sistema[];
   dsistema :Sistema;
-  tituloPanel :String = "INICIO";
+  tituloPanel :String = "INICIO ";
   url: String = "localhost:4201";
 
   constructor(private loginService: LoginService,private router: Router,private sistemaService: SistemaService, private sanitizer:DomSanitizer) { 

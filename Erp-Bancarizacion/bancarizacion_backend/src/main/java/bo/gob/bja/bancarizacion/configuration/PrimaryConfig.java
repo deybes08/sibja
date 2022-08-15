@@ -1,4 +1,4 @@
-package bo.gob.pbja.bancarizacion.configuration;
+package bo.gob.bja.bancarizacion.configuration;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.orm.jpa.EntityManagerFactoryBuilder;
@@ -20,7 +20,7 @@ import java.util.Map;
 @EnableJpaRepositories(
         entityManagerFactoryRef = "entityManagerFactoryPrimary",
         transactionManagerRef = "transactionManagerPrimary",
-        basePackages = {"bo.gob.pbja.bancarizacion.dao"}// La posición de la capa Dao
+        basePackages = {"bo.gob.bja.bancarizacion.dao"}// La posición de la capa Dao
 )
 
 public class PrimaryConfig {
@@ -39,7 +39,7 @@ public class PrimaryConfig {
         return builder
                 .dataSource(primaryDataSource)
                 .properties(vendorProperties)
-                .packages("bo.gob.pbja.bancarizacion.entities")// La ubicación de la clase de entidad
+                .packages("bo.gob.bja.bancarizacion.entities")// La ubicación de la clase de entidad
                 .persistenceUnit("primaryPersistenceUnit")
                 .build();
     }

@@ -7,7 +7,9 @@
       <span class="icon-bar"></span>
       <span class="icon-bar"></span>
     </button>
-    <a href="/" class="navbar-brand"><span class="navbar-logo"></span> <b></b>Ministerio de Salud y Deportes</a>
+    <a href="/" class="navbar-brand"><img [src]="this.recurso + '/img/logo/logo-2.png'"> 
+    <b>Programa Bono Juana Azurduy</b> </a>
+
     <button type="button" class="navbar-toggle pt-0 pb-0 mr-0" (click)="mobileTopMenuToggle()" *ngIf="this.pageSettings.pageTopMenu && !this.pageSettings.pageWithoutSidebar">
       <span class="fa-stack fa-lg text-inverse">
         <i class="far fa-square fa-stack-2x"></i>
@@ -131,6 +133,13 @@
           <button type="submit" class="btn btn-search"><i class="fa fa-search"></i></button>
         </div>
       </form>-->
+      <label class="badge bg-warning m-t-10" *ngIf="entorno == 'pre'">      
+        <h5 class="m-b-0" > <i class="fas fa-lg fa-fw fa-code-branch"></i><b>Servidor Desarrollo</b></h5> 
+      </label>
+      
+      <label class="badge bg-warning m-t-10" *ngIf="entorno == 'dev'">      
+        <h5 class="m-b-0" > <i class="fas fa-lg fa-fw fa-bug"></i><b>Servidor Local</b></h5> 
+      </label>
     </li>
     <li class="dropdown" ngbDropdown>
       <a href="javascript:;" ngbDropdownToggle class="dropdown-toggle f-s-14">
@@ -164,7 +173,7 @@
           <i class="fa fa-user" style="width: auto; height: auto;max-width: auto;max-height: 45px; cursor: pointer; display:block; margin:auto;"></i>
         </div>
         <div class="image image-icon text-grey-darker" *ngIf="loginService.usuario.persona.foto">
-          <img  [src]="host" 
+          <img  [src]="host_rrhh" 
           alt="{{loginService.usuario.persona.foto}}" onerror="this.src = 'assets/img/user/error.jpg';" 
           style="width: auto; height: auto;max-width: auto;max-height: 45px; cursor: pointer; display:block; margin:auto;">
         </div>
