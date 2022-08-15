@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbCalendar, NgbDatepickerI18n, NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker,verificadorFiltroReporte } from '../../../../config/constantes';
+import { danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker, verificadorFiltroReporte } from '../../../../config/constantes';
 import { Departamento } from '../../../../entities/departamento';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
+import { Usuario } from '../../../../entities/usuario';
 import { LoginService } from '../../login/login.service';
 import { CustomDatepickerI18nService, I18n } from '../../services/datepicker-i18n.module';
-import { DepartamentoService } from '../../services/departamento/departamento.service';
+import { UsuarioService } from '../../usuario/usuario.service';
 import { MonitoreoPagoService } from '../monitoreoPago.service';
 
 @Component({
@@ -30,9 +31,11 @@ export class MonitoreoPagoDepartamentoComponent implements OnInit {
 
   ddepartamentos: Departamento[];
   ddepartamento: Departamento;
+  /*Usuario*/
+  dusuario: Usuario = new Usuario();
   
   constructor(private monitoreoPagoService: MonitoreoPagoService, private loginService : LoginService, 
-    private departamentoService: DepartamentoService, private calendar: NgbCalendar, private ngModal:NgbModal) {
+    private calendar: NgbCalendar, private ngModal:NgbModal,private usuarioService: UsuarioService) {
       this.modalOptions = {
         backdrop: 'static',
         size:'xl',
@@ -47,13 +50,14 @@ export class MonitoreoPagoDepartamentoComponent implements OnInit {
   ngOnInit() {   
     this.dparametrosReporte.fechaInicio =  dfechainicio;
     this.dparametrosReporte.fechaFin = dfechafin;
-    this.getAllDepartamentos();
+    this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
+    this.getDepartamentosUsuario(this.dusuario);
   }
 
-  getAllDepartamentos() {
-    this.departamentoService.getAllDepartamentos()
+  getDepartamentosUsuario(dusuario) { 
+    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
     .subscribe((response) => {
-      this.ddepartamentos = response;
+      this.ddepartamentos = response.departamentos;
     });
   }
 

@@ -1,4 +1,4 @@
-package bo.gob.pbja.bancarizacion.services;
+package bo.gob.bja.bancarizacion.services;
 
 import java.awt.image.BufferedImage;
 import java.util.List;
@@ -6,7 +6,7 @@ import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import bo.gob.pbja.bancarizacion.entities.Beneficiario;
+import bo.gob.bja.bancarizacion.entities.Beneficiario;
 
 public interface IBeneficiarioService {
 

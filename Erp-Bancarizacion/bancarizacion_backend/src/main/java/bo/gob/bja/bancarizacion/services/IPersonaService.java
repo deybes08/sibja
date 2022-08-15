@@ -1,4 +1,4 @@
-package bo.gob.pbja.bancarizacion.services;
+package bo.gob.bja.bancarizacion.services;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -6,7 +6,7 @@ import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
-import bo.gob.pbja.bancarizacion.entitiesSecondary.Persona;
+import bo.gob.bja.bancarizacion.entitiesSecondary.Persona;
 
 public interface IPersonaService {
 

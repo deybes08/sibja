@@ -1,4 +1,4 @@
-package bo.gob.pbja.bancarizacion.controllers;
+package bo.gob.bja.bancarizacion.controllers;
 
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -37,9 +37,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
-import bo.gob.pbja.bancarizacion.entities.Beneficiario;
-import bo.gob.pbja.bancarizacion.services.IBeneficiarioService;
-import bo.gob.pbja.bancarizacion.services.IPersonaService;
+import bo.gob.bja.bancarizacion.entities.Beneficiario;
+import bo.gob.bja.bancarizacion.services.IBeneficiarioService;
+import bo.gob.bja.bancarizacion.services.IPersonaService;
 
 @RestController
 @RequestMapping("/api")

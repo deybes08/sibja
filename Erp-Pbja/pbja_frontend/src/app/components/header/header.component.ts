@@ -38,7 +38,9 @@ export class HeaderComponent implements OnDestroy {
 		this.pageSettings.pageMobileMegaMenuToggled = false;
 	}
 
-	host_rrhh=`${environment.host_rrhh}/api/uploads/img/${this.loginService.usuario.persona.foto}`;
+	host_rrhh = `${environment.host_rrhh}/api/uploads/img/${this.loginService.usuario.persona.foto}`;
+	entorno = environment.entorno;
+	recurso = environment.recurso;
 		
 	constructor(private renderer: Renderer2, public loginService: LoginService, private router: Router) {
 

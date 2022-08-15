@@ -1,4 +1,4 @@
-package bo.gob.pbja.bancarizacion.implement;
+package bo.gob.bja.bancarizacion.implement;
 
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
@@ -11,9 +11,9 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.pbja.bancarizacion.dao.IBeneficiarioDao;
-import bo.gob.pbja.bancarizacion.entities.Beneficiario;
-import bo.gob.pbja.bancarizacion.services.IBeneficiarioService;
+import bo.gob.bja.bancarizacion.dao.IBeneficiarioDao;
+import bo.gob.bja.bancarizacion.entities.Beneficiario;
+import bo.gob.bja.bancarizacion.services.IBeneficiarioService;
 
 @Service
 public class BeneficiarioServiceImpl  implements IBeneficiarioService{

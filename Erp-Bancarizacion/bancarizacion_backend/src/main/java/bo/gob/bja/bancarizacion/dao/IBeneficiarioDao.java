@@ -1,11 +1,11 @@
-package bo.gob.pbja.bancarizacion.dao;
+package bo.gob.bja.bancarizacion.dao;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-import bo.gob.pbja.bancarizacion.entities.Beneficiario;
+import bo.gob.bja.bancarizacion.entities.Beneficiario;
 
 public interface IBeneficiarioDao  extends JpaRepository<Beneficiario, Long>{
 

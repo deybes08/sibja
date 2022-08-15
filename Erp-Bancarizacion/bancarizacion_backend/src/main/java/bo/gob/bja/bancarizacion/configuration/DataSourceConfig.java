@@ -1,4 +1,4 @@
-package bo.gob.pbja.bancarizacion.configuration;
+package bo.gob.bja.bancarizacion.configuration;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.autoconfigure.orm.jpa.HibernateProperties;
