@@ -59,9 +59,29 @@
                               <label class="label label-danger" *ngIf="!tipoFamilia.estado" >INACTIVO</label>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="!tipoFamilia.estado" (click)="amTipoFamilia(tipoFamilia,am)"><i class="fa fa-edit"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-info" [hidden]="tipoFamilia.estado" title="Activar" (click)="activarTipoFamilia(tipoFamilia)"><i class="fa fa-thumbs-up"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="tipoFamiliaestado!='APROBADO'" title="Inactivar" (click)="inactivarTipoFamilia(tipoFamilia)"><i class="fa fa-thumbs-down"></i></a>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-warning" 
+                                [hidden]="!tipoFamilia.estado" 
+                                (click)="amTipoFamilia(tipoFamilia,am)">
+                                  <i class="fa fa-edit"></i>
+                                </a>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-info" 
+                                [hidden]="tipoFamilia.estado" 
+                                title="Activar" 
+                                (click)="activarTipoFamilia(tipoFamilia)">
+                                  <i class="fa fa-thumbs-up"></i>
+                                </a>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-success" 
+                                [hidden]="tipoFamiliaestado!='APROBADO'" 
+                                title="Inactivar" 
+                                (click)="inactivarTipoFamilia(tipoFamilia)">
+                                  <i class="fa fa-thumbs-down"></i>
+                                </a>
                             </td>
                         </tr>
                     </tbody>
@@ -106,7 +126,8 @@
             placeholder="Ej. Casa Hogar" 
             #descripcionTipoFamilia="ngModel"
             [ngClass]="{'is-invalid': descripcionTipoFamilia?.errors && (descripcionTipoFamilia?.touched || descripcionTipoFamilia?.dirty), 'is-valid':descripcionTipoFamilia?.valid}" 
-            (ngModelChange)="tipoFamilia.descripcionTipoFamilia = $event.toUpperCase()"  required>
+            (ngModelChange)="tipoFamilia.descripcionTipoFamilia = $event.toUpperCase()"  
+            required>
             <div class="invalid-feedback">
               <strong *ngIf="descripcionTipoFamilia?.errors?.required">Campo requerido</strong>
             </div>
@@ -115,8 +136,27 @@
       </form>
     </div>
     <div class="modal-footer">
-      <button class="btn btn-success mr-1" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
-      <button class="btn btn-warning mr-1" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
-      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+      <button 
+      class="btn btn-success mr-1" 
+      (click)="create()" 
+      [hidden]="!nuevo" 
+      [disabled]="myForm.invalid">
+        <i class="fas fa-check"></i> 
+        Guardar
+      </button>
+      <button 
+      class="btn btn-warning mr-1" 
+      (click)="update()" 
+      [hidden]="nuevo" 
+      [disabled]="myForm.invalid">
+        <i class="fas fa-save"></i>
+        Guardar Cambios
+      </button>
+      <button 
+      class="btn btn-danger" 
+      (click)="close()">
+        <i class="fas fa-times"></i> 
+        Cerrar
+      </button>
     </div>
   </ng-template>

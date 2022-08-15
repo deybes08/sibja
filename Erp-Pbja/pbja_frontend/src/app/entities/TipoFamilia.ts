@@ -1,6 +1,6 @@
 export class TipoFamilia {
 
-    IdTipoFamilia: number;
+    idTipoFamilia: number;
     descripcionTipoFamilia: string;
     estado: boolean;
 }
