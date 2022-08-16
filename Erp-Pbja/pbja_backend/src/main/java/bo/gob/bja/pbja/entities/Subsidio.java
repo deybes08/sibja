@@ -41,4 +41,7 @@ public class Subsidio implements Serializable{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idInscripcion")
     private Embarazo embarazo;
+
+    @Column(name = "id_corresponsabilidad_migrado")
+    private Long idCorresponsabilidadMigrado;
 }

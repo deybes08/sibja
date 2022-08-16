@@ -143,7 +143,6 @@ export class PaqueteDepartamentoComponent implements OnInit {
     }
   }
   update(): void {
-    console.log(this.paqueteDepartamento);
     this.paqueteDepartamentoService.updatePaqueteDepartamento(this.paqueteDepartamento)
     .subscribe((response) => {
       this.close();
