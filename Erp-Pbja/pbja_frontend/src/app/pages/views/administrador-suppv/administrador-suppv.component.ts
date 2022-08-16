@@ -37,6 +37,7 @@ import { TitularSuppvService } from '../titular-suppv/titular-suppv.service';
 import { TipoBeneficiarioService } from '../tipo-beneficiario/tipo-beneficiario.service';
 import { TipoBeneficiario } from '../../../entities/TipoBeneficiario';
 import { AsignacionTitularSuppv } from '../../../entities/AsignacionTitularSuppv';
+import { RangoFechaPaquete } from '../../../parametros/RangoFechaPaquete';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -79,18 +80,19 @@ export class AdministradorSuppvComponent implements OnInit {
 
   /*******Para control de los 4 controles*******/
   paqueteHabilitadoNuevoEdicion: PaqueteHabilitado;
+  rangoFechaPaquetes: RangoFechaPaquete[];
   paqueteHabilitado: PaqueteHabilitado;
   paqueteHabilitado2: PaqueteHabilitado;
   paqueteHabilitado3: PaqueteHabilitado;
   paqueteHabilitado4: PaqueteHabilitado;
-  fechaDesde: string;
-  fechaHasta: string;
-  fechaDesde2: string;
-  fechaHasta2: string;
-  fechaDesde3: string;
-  fechaHasta3: string;
-  fechaDesde4: string;
-  fechaHasta4: string;
+  fechaDesde: Date;
+  fechaHasta: Date;
+  fechaDesde2: Date;
+  fechaHasta2: Date;
+  fechaDesde3: Date;
+  fechaHasta3: Date;
+  fechaDesde4: Date;
+  fechaHasta4: Date;
 
   fechaDesdeVigencia: string;
   fechaHastaVigencia: string;
@@ -340,30 +342,37 @@ export class AdministradorSuppvComponent implements OnInit {
         this.vistaFUM = auxpaqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion.toString();
         this.vistaHabilitacion = auxpaqueteHabilitado.controlSubsidio.subsidio.fechaHabilitacion.toString();
 
-        // this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
-        //   auxpaqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion
-        //   ,auxpaqueteHabilitado.controlSubsidio.fechaControl)
-        // .subscribe((response) => {
-        //   if(response.mensaje == 'OK'){
-        //     this.fechaDesde = response.fechaDesde;
-        //     this.fechaHasta = response.fechaHasta;
-        //   }
-        // });
+        this.controlSubsidioService.getGeneraCronogramaSuppv(
+          auxpaqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion)
+        .subscribe((response) => {
+          this.rangoFechaPaquetes = response;
+          
+          this.rangoFechaPaquetes.forEach(element => {
+            if(element.numeroPaquete == 1){
+              console.log(element);
+              this.fechaDesde = element.fechaDesde;
+              this.fechaHasta = element.fechaHasta;              
+            }
+            if(element.numeroPaquete == 2){
+              this.fechaDesde2 = element.fechaDesde;
+              this.fechaHasta2 = element.fechaHasta;
+            }
+            if(element.numeroPaquete == 3){
+              this.fechaDesde3 = element.fechaDesde;
+              this.fechaHasta3 = element.fechaHasta;
+            }
+            if(element.numeroPaquete == 4){
+              this.fechaDesde4 = element.fechaDesde;
+              this.fechaHasta4 = element.fechaHasta;
+            }
+          });
+          
+        });
 
         ltControles.forEach(element => {
           switch (element.numeroPaquete) {
             case 1:
               this.paqueteHabilitado = element;
-
-              this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
-                this.paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion
-                ,this.paqueteHabilitado.controlSubsidio.fechaControl)
-              .subscribe((response) => {
-                if(response.mensaje == 'OK'){
-                  this.fechaDesde = response.fechaDesde;
-                  this.fechaHasta = response.fechaHasta;
-                }
-              });
 
               var auxTipoPaquete = 0 ;
               if(this.paqueteHabilitado.paquete.tipoPaquete.descripcionTipoPaquete == 'RURAL'){
@@ -380,16 +389,6 @@ export class AdministradorSuppvComponent implements OnInit {
             case 2:
               this.paqueteHabilitado2 = element;
 
-              this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
-                this.paqueteHabilitado2.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion
-                ,this.paqueteHabilitado2.controlSubsidio.fechaControl)
-              .subscribe((response) => {
-                if(response.mensaje == 'OK'){
-                  this.fechaDesde2 = response.fechaDesde;
-                  this.fechaHasta2 = response.fechaHasta;
-                }
-              });
-
               var auxTipoPaquete = 0 ;
               if(this.paqueteHabilitado2.paquete.tipoPaquete.descripcionTipoPaquete == 'RURAL'){
                 auxTipoPaquete = 1;
@@ -405,16 +404,6 @@ export class AdministradorSuppvComponent implements OnInit {
             case 3:
               this.paqueteHabilitado3 = element;
 
-              this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
-                this.paqueteHabilitado3.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion
-                ,this.paqueteHabilitado3.controlSubsidio.fechaControl)
-              .subscribe((response) => {
-                if(response.mensaje == 'OK'){
-                  this.fechaDesde3 = response.fechaDesde;
-                  this.fechaHasta3 = response.fechaHasta;
-                }
-              });
-
               var auxTipoPaquete = 0 ;
               if(this.paqueteHabilitado3.paquete.tipoPaquete.descripcionTipoPaquete == 'RURAL'){
                 auxTipoPaquete = 1;
@@ -429,16 +418,6 @@ export class AdministradorSuppvComponent implements OnInit {
               break;
             case 4:
               this.paqueteHabilitado4 = element;
-
-              this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
-                this.paqueteHabilitado4.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion
-                ,this.paqueteHabilitado4.controlSubsidio.fechaControl)
-              .subscribe((response) => {
-                if(response.mensaje == 'OK'){
-                  this.fechaDesde4 = response.fechaDesde;
-                  this.fechaHasta4 = response.fechaHasta;
-                }
-              });
 
               var auxTipoPaquete = 0 ;
               if(this.paqueteHabilitado4.paquete.tipoPaquete.descripcionTipoPaquete == 'RURAL'){
@@ -695,6 +674,13 @@ export class AdministradorSuppvComponent implements OnInit {
     switch (nro) {
       case 1:
         this.numeroPaqueteHabilitado = 1;
+        var auxFech = new Date(this.fechaDesde + ' 00:00:00');
+        this.fechaLimitInicio = { year: Number(auxFech.getFullYear())
+          , month: Number(auxFech.getMonth())+1, day: Number(auxFech.getDate())};
+        auxFech = new Date(this.fechaHasta + ' 00:00:00');
+        this.fechaLimitFin = { year: Number(auxFech.getFullYear()) 
+          , month: Number(auxFech.getMonth())+1, day: Number(auxFech.getDate()) };
+
         if(this.paqueteHabilitado != undefined){
           this.titulomodal = 'Edición De Registro';
           this.paqueteHabilitadoNuevoEdicion = this.paqueteHabilitado;
@@ -707,6 +693,13 @@ export class AdministradorSuppvComponent implements OnInit {
         break;
       case 2:
         this.numeroPaqueteHabilitado = 2;
+        var auxFech = new Date(this.fechaDesde2 + ' 00:00:00');
+        this.fechaLimitInicio = { year: Number(auxFech.getFullYear())
+          , month: Number(auxFech.getMonth())+1, day: Number(auxFech.getDate())};
+        auxFech = new Date(this.fechaHasta2 + ' 00:00:00');
+        this.fechaLimitFin = { year: Number(auxFech.getFullYear()) 
+          , month: Number(auxFech.getMonth())+1, day: Number(auxFech.getDate()) };
+
         if(this.paqueteHabilitado2 != undefined){
           this.titulomodal = 'Edición De Registro';
           this.paqueteHabilitadoNuevoEdicion = this.paqueteHabilitado2;
@@ -719,6 +712,13 @@ export class AdministradorSuppvComponent implements OnInit {
         break;
       case 3:
         this.numeroPaqueteHabilitado = 3;
+        var auxFech = new Date(this.fechaDesde3 + ' 00:00:00');
+        this.fechaLimitInicio = { year: Number(auxFech.getFullYear())
+          , month: Number(auxFech.getMonth())+1, day: Number(auxFech.getDate())};
+        auxFech = new Date(this.fechaHasta3 + ' 00:00:00');
+        this.fechaLimitFin = { year: Number(auxFech.getFullYear()) 
+          , month: Number(auxFech.getMonth())+1, day: Number(auxFech.getDate()) };
+
         if(this.paqueteHabilitado3 != undefined){
           this.titulomodal = 'Edición De Registro';
           this.paqueteHabilitadoNuevoEdicion = this.paqueteHabilitado3;
@@ -731,6 +731,13 @@ export class AdministradorSuppvComponent implements OnInit {
         break;
       case 4:
         this.numeroPaqueteHabilitado = 4;
+        var auxFech = new Date(this.fechaDesde4 + ' 00:00:00');
+        this.fechaLimitInicio = { year: Number(auxFech.getFullYear())
+          , month: Number(auxFech.getMonth())+1, day: Number(auxFech.getDate())};
+        auxFech = new Date(this.fechaHasta4 + ' 00:00:00');
+        this.fechaLimitFin = { year: Number(auxFech.getFullYear()) 
+          , month: Number(auxFech.getMonth())+1, day: Number(auxFech.getDate()) };
+
         if(this.paqueteHabilitado4 != undefined){
           this.titulomodal = 'Edición De Registro';
           this.paqueteHabilitadoNuevoEdicion = this.paqueteHabilitado4;
