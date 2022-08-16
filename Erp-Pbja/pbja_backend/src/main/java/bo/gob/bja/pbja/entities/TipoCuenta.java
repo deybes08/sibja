@@ -17,13 +17,14 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import lombok.Data;
 
-@Data
-@Entity
-@Table(name ="tipoCuenta", schema = "bancarizacion")
-public class TipoCuenta implements Serializable{
+//@Data
+//@Entity
+//@Table(name ="tipoCuenta", schema = "bancarizacion")
+public class TipoCuenta{/* implements Serializable{
     
 	private static final long serialVersionUID = 1L;
-    @Id
+
+	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name="id_tipo_cuenta")
     private Integer idTipoCuenta;
@@ -40,4 +41,5 @@ public class TipoCuenta implements Serializable{
     public void prePersist() {
     	this.estado = Boolean.TRUE;
     }
+*/
 }

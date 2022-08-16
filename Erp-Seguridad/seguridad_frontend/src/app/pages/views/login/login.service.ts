@@ -86,10 +86,14 @@ export class LoginService {
     let payload = this.obtenerDatosToken(accessToken)
     this._usuario = new Usuario();
     this._usuario.idusuario = payload.idu;
-    this._usuario.usuario = payload.Nombres +' '+ payload.Apellido;
+    this._usuario.usuario = payload.Usuario;
     this._usuario.persona = new Persona();
     this._usuario.persona.idpersona = payload.idp;
     this._usuario.persona.foto = payload.foto;
+    this._usuario.persona.nombres = payload.Nombres;
+    this._usuario.persona.primerApellido = payload.PrimerApellido;
+    this._usuario.persona.segundoApellido = payload.SegundoApellido;
+
 
     document.cookie = 'usuario' + "=" + JSON.stringify(this._usuario)+';path=/';
     //sessionStorage.setItem('usuario',JSON.stringify(this._usuario));

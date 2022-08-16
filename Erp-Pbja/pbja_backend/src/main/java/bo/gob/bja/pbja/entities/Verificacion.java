@@ -20,10 +20,10 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import lombok.Data;
 
-@Data
-@Entity
-@Table(name ="verificacion", schema = "bancarizacion")
-public class Verificacion implements Serializable{
+//@Data
+//@Entity
+//@Table(name ="verificacion", schema = "bancarizacion")
+public class Verificacion{/* implements Serializable{
 	
     private static final long serialVersionUID = 1L;
     
@@ -64,4 +64,5 @@ public class Verificacion implements Serializable{
 	@OneToMany(fetch = FetchType.LAZY, cascade = CascadeType.ALL)
 	@JoinColumn(name = "id_verificacion")
 	private List<Seguimiento> seguimientos;
+*/
  }
