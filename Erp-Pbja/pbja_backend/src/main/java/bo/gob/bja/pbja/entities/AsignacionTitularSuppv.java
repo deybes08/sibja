@@ -37,4 +37,6 @@ public class AsignacionTitularSuppv implements Serializable{
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "id_titular")
     private Titular titular;
+
+    private Boolean estado;
 }

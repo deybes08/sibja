@@ -119,14 +119,14 @@ public class BeneficiarioCondicionRestCtrl {
         
     }
 
-    @GetMapping("/beneficiarioCondicion/beneficiario/{idpersona}")
-    public ResponseEntity<?> devBeneficiarioCondicionIdpersona(@PathVariable Long idpersona){
+    @GetMapping("/beneficiarioCondicion/beneficiario/{idpersona}/{tipo}")
+    public ResponseEntity<?> devBeneficiarioCondicionIdpersona(@PathVariable Long idpersona, @PathVariable String tipo){
         
         BeneficiarioCondicion beneficiarioCondicion = null;
         Map<String, Object> response = new HashMap<>();
 
         try {
-            beneficiarioCondicion = beneficiarioCondicionService.devBeneficiarioCondicionIdpersona(idpersona);
+            beneficiarioCondicion = beneficiarioCondicionService.devBeneficiarioCondicionIdpersona(idpersona, tipo);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));

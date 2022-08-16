@@ -2,6 +2,7 @@ package bo.gob.bja.pbja.controllers;
 
 import java.sql.Date;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -20,6 +21,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.pbja.entities.Subsidio;
+import bo.gob.bja.pbja.parametros.RangoFechaPaquete;
 import bo.gob.bja.pbja.entities.ControlSubsidio;
 import bo.gob.bja.pbja.services.IControlSubsidioService;
 import ch.qos.logback.core.joran.conditional.ElseAction;
@@ -204,6 +206,31 @@ public class ControlSubsidioRestCtrl {
         response.put("fechaHasta", pFechaHasta.toString());
 
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+    }
+
+    @GetMapping("/controlSubsidio/cronogramaSuppv/{fum}")
+    public List<RangoFechaPaquete> generaCronogramaSuppv(@PathVariable Date fum){        
+        LocalDate pFechaFum = fum.toLocalDate();
+
+        List<RangoFechaPaquete> ltCronograma = new ArrayList<>();
+        RangoFechaPaquete auxRango;
+        LocalDate pFechaDesde = LocalDate.now();
+        LocalDate pFechaHasta = LocalDate.now();
+
+        for (int i = 5; i < 9; i++) {
+            pFechaDesde = pFechaFum.plusMonths(i);
+            pFechaHasta = pFechaFum.plusMonths(i+1);
+            pFechaHasta = pFechaHasta.minusDays(1);
+            
+            auxRango = new RangoFechaPaquete();
+            auxRango.setNumeroPaquete(i-4);
+
+            auxRango.setFechaDesde(pFechaDesde.toString());
+            auxRango.setFechaHasta(pFechaHasta.toString());
+            ltCronograma.add(auxRango);
+        }
+
+        return ltCronograma;
     }
 
     @GetMapping("/controlSubsidio/calculaVigencia/{tipoPaquete}/{control}")

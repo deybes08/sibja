@@ -5,6 +5,7 @@ export class Subsidio{
     fechaHabilitacion: string;
     fechaConclusion: Date;
     estado: boolean;
+    idCorresponsabilidadMigrado: number;
     
     embarazo: Embarazo;
 }

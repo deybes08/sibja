@@ -2,7 +2,6 @@ package bo.gob.bja.pbja.services;
 
 import java.util.List;
 
-import bo.gob.bja.pbja.entities.Beneficiario;
 import bo.gob.bja.pbja.entities.BeneficiarioCondicion;
 
 public interface IBeneficiarioCondicionService {
@@ -15,6 +14,6 @@ public interface IBeneficiarioCondicionService {
 
     public void delete(Long id);
 
-    public BeneficiarioCondicion devBeneficiarioCondicionIdpersona(Long idpersona);
+    public BeneficiarioCondicion devBeneficiarioCondicionIdpersona(Long idpersona, String tipo);
 
 }

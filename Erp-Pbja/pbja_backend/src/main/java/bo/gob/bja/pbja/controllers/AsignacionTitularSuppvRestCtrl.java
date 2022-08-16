@@ -88,6 +88,7 @@ public class AsignacionTitularSuppvRestCtrl {
         try {
             asignacionTitularSuppvActual.setSubsidio(asignacionTitularSuppv.getSubsidio());
             asignacionTitularSuppvActual.setTitular(asignacionTitularSuppv.getTitular());
+            asignacionTitularSuppvActual.setEstado(asignacionTitularSuppv.getEstado());
 
             asignacionTitularSuppvUpdate = asignacionTitularSuppvService.save(asignacionTitularSuppvActual);
         } catch (DataAccessException e) {
@@ -115,5 +116,28 @@ public class AsignacionTitularSuppvRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
+    }
+
+    @GetMapping("/asignacionTitularSuppv/subsidio/{idsubsidio}")
+    public ResponseEntity<?> devAsignacionTitularSuppvIdsubsidio(@PathVariable Long idsubsidio){
+        
+        AsignacionTitularSuppv asignacionTitularSuppv = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            asignacionTitularSuppv = asignacionTitularSuppvService.devAsignacionTitularSuppvIdsubsidio(idsubsidio);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        if (asignacionTitularSuppv == null) {
+            response.put("mensaje", "El ID: ".concat(idsubsidio.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+        } 
+
+        response.put("mensaje", "OK");
+        response.put("asignacionTitularSuppv", asignacionTitularSuppv);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
 }

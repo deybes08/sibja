@@ -1,101 +1,140 @@
 <panel title="{{tituloPanel}}" >
     <div class="panel-body">
         <div class="row">
-            <div class="col-md-3 text-center">
+            <div class="col-md-6">
+                <div class="row">
+                    <div class="col-md-2 text-center">
+                        <img  
+                        src="{{rutaImagenDefault}}"
+                        class="img-thumbnail rounded" 
+                        style="width: 150px;">
+                        <label for="menX">Beneficiaria del SUPPV</label>
+                    </div>
+                    <div class="col-md-10 text-left">
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                                <label>
+                                    {{beneficiarioCondicion.beneficiario.primerApellido + " " + beneficiarioCondicion.beneficiario.segundoApellido + " " + beneficiarioCondicion.beneficiario.nombres}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">FECHA NACIMEINTO:</label>
+                                <label>
+                                    {{beneficiarioCondicion.beneficiario.fechaNacimiento}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">NRO. DOCUMENTO:</label>
+                                <label>
+                                    {{beneficiarioCondicion.beneficiario.nroDocumento}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">TIPO SANGRE:</label>
+                                <label>
+                                    {{beneficiarioCondicion.beneficiario.tipoSangre}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">CELULAR:</label>
+                                <label>
+                                    {{beneficiarioCondicion.beneficiario.celular}}
+                                </label>
+                            </b>
+                        </div>
+                    </div>
+                </div>
+                
+            </div>
 
-            </div>
-            <div class="col-md-4 text-left">
+            <div class="col-md-6">
                 <div class="row">
-                    <b>
-                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                        <label>
-                            <!-- {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}} -->
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">FECHA NACIMEINTO:</label>
-                        <label>
-                            <!-- {{empleado.fechaNacimiento}} -->
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                        <label>
-                            <!-- {{empleado.nroDocumento}} -->
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">TIPO SANGRE:</label>
-                        <label>
-                            <!-- {{empleado.tipoSangre}} -->
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">CORREO:</label>
-                        <label>
-                            <!-- {{empleado.correoElectronico}} -->
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">CELULAR:</label>
-                        <label>
-                            <!-- {{empleado.celular}} -->
-                        </label>
-                    </b>
-                </div>
-            </div>
-            <div class="col-md-4 text-left">
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                        <label>
-                            {{beneficiarioCondicion.beneficiario.primerApellido + " " + beneficiarioCondicion.beneficiario.segundoApellido + " " + beneficiarioCondicion.beneficiario.nombres}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">FECHA NACIMEINTO:</label>
-                        <label>
-                            {{beneficiarioCondicion.beneficiario.fechaNacimiento}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                        <label>
-                            {{beneficiarioCondicion.beneficiario.nroDocumento}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">TIPO SANGRE:</label>
-                        <label>
-                            {{beneficiarioCondicion.beneficiario.tipoSangre}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">CELULAR:</label>
-                        <label>
-                            {{beneficiarioCondicion.beneficiario.celular}}
-                        </label>
-                    </b>
+                    <div class="col-md-2 text-center">
+                        <img  
+                        src="{{rutaImagenDefault}}"
+                        class="img-thumbnail rounded" 
+                        style="width: 150px;">
+                        <label for="menX">Titular de SUPPV</label>
+                    </div>
+                    <!-- NO EXISTE TITULAR -->
+                    <div class="col-md-10" [hidden]="verTitularSuppv">
+                        <label for="menX"></label>
+                        <p>
+                        <label for="menX">No existe un Titular asignado al beneficiario</label>
+                        <p>
+                        <button class="btn btn-success" (click)="asignarTitular()" [hidden]="verBotonTitularSuppv">
+                            Asignar Titular
+                        </button>
+                    </div>
+                    <!-- BENEFICIARIO TITULAR -->
+                    <div class="col-md-10 text-left" [hidden]="verBeneficiariaTitularSuppv">
+                        <div class="row">
+                            <b><label class="text-info mr-2">EL TITULAR ES LA MISMA BENEFICIARIA</label></b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                                <label>
+                                    {{beneficiarioCondicion.beneficiario.primerApellido + " " + beneficiarioCondicion.beneficiario.segundoApellido + " " + beneficiarioCondicion.beneficiario.nombres}}
+                                </label>
+                            </b>
+                        </div>
+                    </div>
+                    <!-- OTRO TITULAR QUE NO ES LA BENEFICIARIA -->
+                    <div class="col-md-10 text-left" [hidden]="verDatosTitularSuppv">
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                                <label>
+                                    {{titular.beneficiario.primerApellido + " " + titular.beneficiario.segundoApellido + " " + titular.beneficiario.nombres}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">FECHA NACIMEINTO:</label>
+                                <label>
+                                    {{titular.beneficiario.fechaNacimiento}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">NRO. DOCUMENTO:</label>
+                                <label>
+                                    {{titular.beneficiario.nroDocumento}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">TIPO SANGRE:</label>
+                                <label>
+                                    {{titular.beneficiario.tipoSangre}}
+                                </label>
+                            </b>
+                        </div>
+                        <div class="row">
+                            <b>
+                                <label class="text-info mr-2">CELULAR:</label>
+                                <label>
+                                    {{titular.beneficiario.celular}}
+                                </label>
+                            </b>
+                        </div>
+                    </div>
                 </div>
             </div>
+            
         </div>
 <!-- NUEVO Y SU EMBARAZO ESTA REGISTRADO EN EL ISALLAVI II -->
         <div data-scrollbar="true" data-height="280px" [hidden]="!verControlesSUPPV">
@@ -205,7 +244,28 @@
                         
                         <div class="col-md-3">
                             <div class="panel panel-primary">
-                                <div class="panel-heading">Primer Paquete</div>
+                                <div class="panel-heading">
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <b>Primer Paquete</b>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <a
+                                                href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" 
+                                                title="EDITAR PAQUETE"
+                                                (click)="amPaqueteEdicion(1,amPaquete)"><i class="fa fa-edit"></i></a>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <a
+                                                href="javascript:void(0)" class="btn btn-sm btn-danger" 
+                                                title="ELIMINAR PAQUETE"
+                                                (click)="eliminar(1)"><i class="fa fa-trash"></i></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
                                 <div class="panel-body">
                                 <div class="row">
                                     <div class="col-md-12">
@@ -266,7 +326,28 @@
 
                         <div class="col-md-3">
                             <div class="panel panel-warnig">
-                                <div class="panel-heading">Segundo Paquete</div>
+                                <div class="panel-heading">
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <b>Segundo Paquete</b>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <a
+                                                href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" 
+                                                title="EDITAR PAQUETE"
+                                                (click)="amPaqueteEdicion(2,amPaquete)"><i class="fa fa-edit"></i></a>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <a
+                                                href="javascript:void(0)" class="btn btn-sm btn-danger" 
+                                                title="ELIMINAR PAQUETE"
+                                                (click)="eliminar(2)"><i class="fa fa-trash"></i></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
                                 <div class="panel-body">
                                 <div class="row">
                                     <div class="col-md-12">
@@ -328,7 +409,28 @@
 
                         <div class="col-md-3">
                             <div class="panel panel-success">
-                                <div class="panel-heading">Tercer Paquete</div>
+                                <div class="panel-heading">
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <b>Tercer Paquete</b>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <a
+                                                href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" 
+                                                title="EDITAR PAQUETE"
+                                                (click)="amPaqueteEdicion(3,amPaquete)"><i class="fa fa-edit"></i></a>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <a
+                                                href="javascript:void(0)" class="btn btn-sm btn-danger" 
+                                                title="ELIMINAR PAQUETE"
+                                                (click)="eliminar(3)"><i class="fa fa-trash"></i></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
                                 <div class="panel-body">
                                 <div class="row">
                                     <div class="col-md-12">
@@ -390,7 +492,28 @@
 
                         <div class="col-md-3">
                             <div class="panel panel-danger">
-                                <div class="panel-heading">Cuarto Paquete</div>
+                                <div class="panel-heading">
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-8">
+                                                <b>Cuarto Paquete</b>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <a
+                                                href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" 
+                                                title="EDITAR PAQUETE"
+                                                (click)="amPaqueteEdicion(4,amPaquete)"><i class="fa fa-edit"></i></a>
+                                            </div>
+                                            <div class="col-md-2">
+                                                <a
+                                                href="javascript:void(0)" class="btn btn-sm btn-danger" 
+                                                title="ELIMINAR PAQUETE"
+                                                (click)="eliminar(4)"><i class="fa fa-trash"></i></a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
                                 <div class="panel-body">
                                 <div class="row">
                                     <div class="col-md-12">
@@ -457,7 +580,7 @@
     </div>
 </panel>
 
-<!-- NUEVO - EDICIÓN -->
+<!-- NUEVO PAQUETE -->
 <ng-template #am let-c="close" let-d="dismiss" >
     <div class="modal-header">
         <h4 class="modal-title">{{ titulomodal }}</h4>
@@ -729,7 +852,154 @@
   </ng-template>
   <!-- end modal -->
 
-<!-- begin modal detalleModal -->
+<!-- NUEVO - EDICIÓN PAQUETE-->
+<ng-template #amPaquete let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulomodal }}</h4>
+        <p class="text text-danger">(*) Campos Obligatorios</p>
+    </div>
+    <div class="modal-body">
+        <form #myForm="ngForm">
+        <div class="row">
+            
+            <div class="col-md-12">
+                <div class="panel panel-success">
+                    <div class="panel-heading">Paquete Habilitado</div>
+                    <div class="panel-body">
+                    <div class="row">
+                        <div class="col-md-12">
+                            <h1>Paquete {{numeroPaqueteHabilitado}}</h1>
+                        </div>
+                        <div class="col-md-12">
+                            <b class="text-danger">*</b><label for="numeroFormularioSuppv">Nro Formulario</label>
+                            <input
+                            type="text" [(ngModel)]="paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv"
+                            name="numeroFormularioSuppv" class="form-control" #numeroFormularioSuppv="ngModel"
+                            [ngClass]="{'is-invalid': numeroFormularioSuppv?.errors && (numeroFormularioSuppv?.touched || numeroFormularioSuppv?.dirty),
+                            'is-valid':numeroFormularioSuppv?.valid}"
+                            (ngModelChange)="paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv = $event.toUpperCase()"  required>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="numeroFormularioSuppv?.errors?.required">Campo requerido</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-12">
+                            <label for="fechaControl">Fecha Médico</label>
+                            <input
+                                class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker name="fechaN"
+                                #fechaN="ngbDatepicker" [minDate]="fechaLimitInicio" [maxDate]="fechaLimitFin"
+                                [(ngModel)]="fechaControlMedico"
+                                (click)="fechaN.toggle()" [disabled]="false" readonly>
+                            <button class="btn btn-primary fa fa-calendar" (click)="fechaN.toggle()" type="button">
+                            </button>
+                        </div>
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label for="mensaje1"><b>Rango de Habilitación del Paquete</b></label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="delFecha">DEL</label>
+                                    <input type="text" [(ngModel)]="fechaDesde"
+                                    name="delFecha" class="form-control" #delFecha="ngModel" [disabled]="true">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="alFecha">AL</label>
+                                    <input type="text" [(ngModel)]="fechaHasta"
+                                    name="alFecha" class="form-control" #alFecha="ngModel" [disabled]="true">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label for="mensaje1"><b>Paquete que le corresponde</b></label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <b class="text-danger">*</b><label for="departamentos">Departamentos</label>
+                                    <select class="form-control small p-l-5 p-r-5" name="nom" [(ngModel)]="departamento"
+                                    (ngModelChange)="(getAllListaPorDepartamentos(departamento))">
+                                        <option *ngFor="let _item of departamentos" [ngValue]="_item">
+                                        {{_item.descripcion}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-12">
+                                    <b class="text-danger">*</b><label for="departamentos">Paquete</label>
+                                    <select class="form-control small p-l-5 p-r-5" name="descripcionPaquete" [(ngModel)]="paquete"
+                                    (ngModelChange)="(getAlldetallePaquete(paquete))"
+                                    [compareWith]="compararpaquete"
+                                    [ngClass]="{'is-invalid': descripcionPaquete?.errors && (descripcionPaquete?.touched || descripcionPaquete?.dirty), 'is-valid':descripcionPaquete?.valid}">
+                                        <option *ngFor="let _item of paquetes" [ngValue]="_item">{{_item.descripcionPaquete}}</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-12">
+                                    <button class="btn btn-success" (click)="detalleModalPaqueteElegido(paquete,detalleModal)">
+                                        Ver Paquete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-12">
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label for="mensaje1"><b>Rango de Vigencia del Paquete</b></label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="delFechaVigencia">DEL</label>
+                                    <input type="text" [(ngModel)]="fechaDesdeVigencia"
+                                    name="delFechaVigencia" class="form-control" #delFechaVigencia="ngModel" [disabled]="true">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="alFechaVigencia">AL</label>
+                                    <input type="text" [(ngModel)]="fechaHastaVigencia"
+                                    name="alFechaVigencia" class="form-control" #alFechaVigencia="ngModel" [disabled]="true">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+    </div>
+    <div class="modal-footer">
+      <button
+      class="btn btn-success"
+      (click)="create()"
+      [hidden]="!nuevo"
+      [disabled]="myForm.invalid">
+        <i class="fas fa-save"></i>
+        Guardar
+      </button>
+
+      <button
+      class="btn btn-warning"
+      (click)="update()"
+      [hidden]="nuevo"
+      [disabled]="myForm.invalid">
+        <i class="fas fa-save"></i>
+        Guardar Cambios
+      </button>
+
+      <button
+      class="btn btn-danger"
+      (click)="close()">
+        <i class="fas fa-times"></i>
+        Cerrar
+      </button>
+    </div>
+  </ng-template>
+  <!-- end modal -->
+
+<!-- modal detalleModal -->
 <ng-template #detalleModal let-c="close" let-d="dismiss" >
     <div class="modal-header">
       <h4 class="modal-title">{{ titulomodalDetalle }} [Departamento - {{ paqueteDepartamento.departamento.descripcion}}]</h4>

@@ -41,4 +41,10 @@ public class AsignacionTitularSuppvServiceImpl implements IAsignacionTitularSupp
     public void delete(Long id) {
         asignacionTitularSuppvDao.deleteById(id);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public AsignacionTitularSuppv devAsignacionTitularSuppvIdsubsidio(Long idsubsidio) {
+        return asignacionTitularSuppvDao.devAsignacionTitularSuppvIdsubsidio(idsubsidio);
+    }
 }

@@ -89,6 +89,7 @@ public class SubsidioRestCtrl {
             subsidioActual.setFechaHabilitacion(subsidio.getFechaHabilitacion());
             subsidioActual.setEstado(subsidio.getEstado());
             subsidioActual.setEmbarazo(subsidio.getEmbarazo());
+            subsidioActual.setIdCorresponsabilidadMigrado(subsidio.getIdCorresponsabilidadMigrado());
 
             subsidioUpdate = subsidioService.save(subsidioActual);
 

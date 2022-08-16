@@ -34,7 +34,15 @@
               </span>
             </div>
           </div>
-          <div class="col-md-3 text-right"></div>
+          <div class="col-md-3 text-right">
+            <a 
+                href="javascript:void(0)" 
+                title="VOLVER AL ADMINISTRADOR DE BENEFICIARIOS" 
+                class="btn btn-md btn-black" 
+                [routerLink]="[ruta, subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]">
+                    <i class="fa fa-arrow-left"></i>
+                </a>
+          </div>
       </div>
 <!-- tabla persona -->
       <div data-scrollbar="true" data-height="280px">
@@ -373,7 +381,7 @@
     [hidden]="!nuevo"
     [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
-      Guardar
+      Asignar como titular
     </button>
 
     <button
@@ -382,7 +390,7 @@
     [hidden]="nuevo"
     [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
-      Guardar Cambios
+      Asignar como titular
     </button>
 
     <button

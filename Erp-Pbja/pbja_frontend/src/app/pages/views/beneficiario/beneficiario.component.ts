@@ -151,7 +151,6 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   asignarValor() {
-    console.log('GestanteAsignar:', this.gestanteSuppv);
     this.beneficiario.celular = this.gestanteSuppv.celular!=''?Number(this.gestanteSuppv.celular):0;
     this.beneficiario.complemento = this.gestanteSuppv.complemento;
     this.beneficiario.defuncion = this.gestanteSuppv.defuncion;
