@@ -45,6 +45,10 @@ export class BeneficiarioComponent implements OnInit {
   /****************************/ 
   carga: boolean = false;
 
+  /*******iamgen******/
+  imagen1 : boolean;
+  imagen2 : boolean;
+
   constructor(private beneficiarioService: BeneficiarioService,private personaBJAService: PersonaBJAService, private ngModal:NgbModal, private loginService: LoginService) { 
     this.modalOptions = {
       backdrop: 'static',
@@ -105,6 +109,19 @@ export class BeneficiarioComponent implements OnInit {
   amDocumentos(personabja, amdocumentos) {
     this.getBeneficiarioDocumentoIdentidad(personabja,amdocumentos);
   }  
+
+  normal(){
+    this.imagen1 = false;
+    this.imagen2 = false;
+  }
+
+  ampliar(imagen){
+    if(imagen == 'img1'){
+      this.imagen2 = true;
+    }else{
+      this.imagen1 = true;
+    }
+  }
 
   obsBeneficiario(personabja, obs) {
     this.getBeneficiarioDocumentoIdentidad(personabja,obs);

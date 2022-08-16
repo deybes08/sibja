@@ -44,7 +44,7 @@ import bo.gob.bja.pbja.services.IPersonaMadresService;
 @RestController
 @RequestMapping("/api")
 public class BeneficiarioBancarizacionRestCtrl {
-
+/*
     @Autowired
     private IBeneficiarioBancarizacionService beneficiarioService;
     
@@ -348,5 +348,5 @@ public class BeneficiarioBancarizacionRestCtrl {
         return new ResponseEntity(urlResource, (MultiValueMap) cabecera, HttpStatus.OK);
     }
 
-    
+    */
 }

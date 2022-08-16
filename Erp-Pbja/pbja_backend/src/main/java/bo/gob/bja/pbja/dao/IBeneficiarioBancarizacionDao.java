@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 
 import bo.gob.bja.pbja.entities.BeneficiarioBancarizacion;
 
-public interface IBeneficiarioBancarizacionDao  extends JpaRepository<BeneficiarioBancarizacion, Long>{
+public interface IBeneficiarioBancarizacionDao {/* extends JpaRepository<BeneficiarioBancarizacion, Long>{
 
     @Query(value = "select * \n"
     		+ "from bancarizacion.beneficiario \n"
@@ -20,4 +20,5 @@ public interface IBeneficiarioBancarizacionDao  extends JpaRepository<Beneficiar
     		+ "from bancarizacion.beneficiario \n"
     		+ "where observacion is not null and concat(nombrecompleto ,'%', documentoidentidad) like CONCAT('%',replace(:busqueda, '*', '%'),'%')  ", nativeQuery = true)
     Page<BeneficiarioBancarizacion> findAllBeneficiariosObservados(Pageable pageable, String busqueda);
+*/
 }

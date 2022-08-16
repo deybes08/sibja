@@ -177,7 +177,7 @@
           alt="{{loginService.usuario.persona.foto}}" onerror="this.src = 'assets/img/user/error.jpg';" 
           style="width: auto; height: auto;max-width: auto;max-height: 45px; cursor: pointer; display:block; margin:auto;">
         </div>
-        <span class="d-none d-md-inline">{{loginService.usuario.usuario}}</span>
+        <span class="d-none d-md-inline">{{loginService.usuario.persona.nombres}} {{loginService.usuario.persona.primerApellido}} {{loginService.usuario.persona.segundoApellido}}</span>
       </a>
       <div class="dropdown-menu dropdown-menu-right" ngbDropdownMenu>
         <a href="javascript:;" class="dropdown-item" [routerLink]="['/perfil']"> <i class="fas fa-user"></i> Editar Perfil</a>

@@ -34,8 +34,8 @@ public class Titular implements Serializable{
 	@JoinColumn(name = "idpersona")
     private Beneficiario beneficiario;
 	
-    @JsonIgnoreProperties(value = {"titular","hibernateLazyInitializer", "handler"},allowSetters = true)
+    /*@JsonIgnoreProperties(value = {"titular","hibernateLazyInitializer", "handler"},allowSetters = true)
     @OneToOne(mappedBy = "titular", cascade = CascadeType.ALL)
-    private CuentaBancaria cuentaBancaria;
+    private CuentaBancaria cuentaBancaria;*/
 	
 }

@@ -17,10 +17,10 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 import lombok.Data;
 
-@Data
-@Entity
-@Table(name ="cuentaBancaria", schema = "bancarizacion")
-public class CuentaBancaria implements Serializable{
+//@Data
+//@Entity
+//@Table(name ="cuentaBancaria", schema = "bancarizacion")
+public class CuentaBancaria{/* implements Serializable{
 	
     private static final long serialVersionUID = 1L;
     @Id
@@ -40,5 +40,5 @@ public class CuentaBancaria implements Serializable{
     @OneToOne(mappedBy = "cuentaBancaria", cascade = CascadeType.ALL)
     private Verificacion verificacion;
     
-
+*/
 }

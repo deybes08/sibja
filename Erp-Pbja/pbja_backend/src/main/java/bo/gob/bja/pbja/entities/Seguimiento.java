@@ -13,13 +13,14 @@ import javax.persistence.Table;
 
 import lombok.Data;
 
-@Data
-@Entity
-@Table(name ="seguimiento", schema = "bancarizacion")
-public class Seguimiento implements Serializable{
+//@Data
+//@Entity
+//@Table(name ="seguimiento", schema = "bancarizacion")
+public class Seguimiento{/* implements Serializable{
 	
 	 private static final long serialVersionUID = 1L;
-	    @Id
+
+	 @Id
 	    @GeneratedValue(strategy = GenerationType.IDENTITY)
 	    private Integer idSeguimiento;
 		private LocalDateTime fechaRegistro;
@@ -32,4 +33,5 @@ public class Seguimiento implements Serializable{
 	    public void prePersist() {
 	    	this.fechaRegistro = LocalDateTime.now();
 	    }
+*/
 }
