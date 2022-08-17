@@ -216,11 +216,11 @@
                     </div>
                     <div class="row">
                         <div class="col-md-2">
-                            <label for="nroEmbarasoLista">Número de embarazo</label>
-                            <select class="form-control small p-l-5 p-r-5" name="nroEmbarasoLista" 
-                            [(ngModel)]="nroEmbarasoLista"
-                            (ngModelChange)="(getEmabarazo(nroEmbarasoLista))">
-                                <option *ngFor="let _item of nroEmbarasosLista" [ngValue]="_item">
+                            <label for="nroEmbarazoLista">Número de embarazo</label>
+                            <select class="form-control small p-l-5 p-r-5" name="nroEmbarazoLista" 
+                            [(ngModel)]="nroEmbarazoLista"
+                            (ngModelChange)="(getEmabarazo(nroEmbarazoLista))">
+                                <option *ngFor="let _item of nroEmbarazosLista" [ngValue]="_item">
                                 {{_item}}</option>
                             </select>
                         </div>
@@ -599,7 +599,7 @@
                                 <b class="text-danger">*</b><label for="fechaUltimaMenstruacion">Fecha Ultima Menstruación</label>
                                 <input
                                 type="text" class="form-control" name="fechaUltimaMenstruacion" #fechaUltimaMenstruacion="ngModel"
-                                [(ngModel)]="paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion"
+                                [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion"
                                 [hidden]="!verControlesModal" [disabled]="true">
                                 <input
                                     class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker name="fechaNFUM"
@@ -616,7 +616,7 @@
                                 <b class="text-danger">*</b><label for="fechaUltimoParto">Fecha Ultimo Parto</label>
                                 <input
                                 type="text" class="form-control" name="fechaUltimoParto" #fechaUltimoParto="ngModel"
-                                [(ngModel)]="paqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimoParto"
+                                [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimoParto"
                                 [hidden]="!verControlesModal" [disabled]="true">
                                 <input
                                     class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker name="fechaNFUP"
@@ -636,11 +636,11 @@
                                     <div class="col-md-6">
                                         <b class="text-danger">*</b><label for="numeroEmbarazo">Embarazo</label>
                                         <input
-                                        type="text" [(ngModel)]="paqueteHabilitado.controlSubsidio.subsidio.embarazo.numeroEmbarazo"
+                                        type="text" [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo"
                                         name="numeroEmbarazo" class="form-control" #numeroEmbarazo="ngModel"
                                         [ngClass]="{'is-invalid': numeroEmbarazo?.errors && (numeroEmbarazo?.touched || numeroEmbarazo?.dirty),
                                         'is-valid':numeroEmbarazo?.valid}" [disabled]="verControlesModal"
-                                        (ngModelChange)="paqueteHabilitado.controlSubsidio.subsidio.embarazo.numeroEmbarazo = $event.toUpperCase()"  required>
+                                        (ngModelChange)="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo = $event.toUpperCase()"  required>
                                         <div class="invalid-feedback">
                                             <strong *ngIf="numeroEmbarazo?.errors?.required">Campo requerido</strong>
                                         </div>
@@ -648,11 +648,11 @@
                                     <div class="col-md-6">
                                         <b class="text-danger">*</b><label for="talla">Talla cm</label>
                                         <input
-                                        type="text" [(ngModel)]="paqueteHabilitado.controlSubsidio.subsidio.embarazo.talla"
+                                        type="text" [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla"
                                         name="talla" class="form-control" #talla="ngModel"
                                         [ngClass]="{'is-invalid': talla?.errors && (talla?.touched || talla?.dirty),
                                         'is-valid':talla?.valid}" [disabled]="verControlesModal"
-                                        (ngModelChange)="paqueteHabilitado.controlSubsidio.subsidio.embarazo.talla = $event.toUpperCase()"  required>
+                                        (ngModelChange)="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla = $event.toUpperCase()"  required>
                                         <div class="invalid-feedback">
                                             <strong *ngIf="talla?.errors?.required">Campo requerido</strong>
                                         </div>
@@ -663,7 +663,7 @@
                                 <b class="text-danger">*</b><label for="tipoEmbarazo">Tipo Embarazo</label>
                                 <select class="form-control small p-l-5 p-r-5" [compareWith]="compararTipoEmbarazo"
                                     name="tipoEmbarazo" #tipoEmbarazo="ngModel" [disabled]="verControlesModal"
-                                    [(ngModel)]="paqueteHabilitado.controlSubsidio.subsidio.embarazo.tipoEmbarazo">
+                                    [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.tipoEmbarazo">
                                     <option *ngFor="let _item of tiposEmbarazo" [ngValue]="_item">
                                     {{_item.descripcion}}</option>
                                 </select>
@@ -672,7 +672,7 @@
                                 <b class="text-danger">*</b><label for="aro">A.R.O.</label>
                                 <select
                                     name="aro" class="form-control"
-                                    [(ngModel)]="paqueteHabilitado.controlSubsidio.subsidio.embarazo.aro" #aro="ngModel">
+                                    [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.aro" #aro="ngModel">
                                         <option value="true">SI</option>
                                         <option value="false">NO</option>
                                 </select>
@@ -727,11 +727,11 @@
                         <div class="col-md-12">
                             <b class="text-danger">*</b><label for="numeroFormularioSuppv">Nro Formulario</label>
                             <input
-                            type="text" [(ngModel)]="paqueteHabilitado.numeroFormularioSuppv"
+                            type="text" [(ngModel)]="paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv"
                             name="numeroFormularioSuppv" class="form-control" #numeroFormularioSuppv="ngModel"
                             [ngClass]="{'is-invalid': numeroFormularioSuppv?.errors && (numeroFormularioSuppv?.touched || numeroFormularioSuppv?.dirty),
                             'is-valid':numeroFormularioSuppv?.valid}"
-                            (ngModelChange)="paqueteHabilitado.numeroFormularioSuppv = $event.toUpperCase()"  required>
+                            (ngModelChange)="paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv = $event.toUpperCase()"  required>
                             <div class="invalid-feedback">
                                 <strong *ngIf="numeroFormularioSuppv?.errors?.required">Campo requerido</strong>
                             </div>
@@ -751,11 +751,11 @@
                                 <div class="col-md-4">
                                     <label for="fechaControl">Fecha Médico</label>
                                     <input
-                                    type="text" [(ngModel)]="paqueteHabilitado.controlSubsidio.fechaControl"
+                                    type="text" [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl"
                                     name="fechaControl" class="form-control" #fechaControl="ngModel"
                                     [ngClass]="{'is-invalid': fechaControl?.errors && (fechaControl?.touched || fechaControl?.dirty),
                                     'is-valid':fechaControl?.valid}" [disabled]="true"
-                                    (ngModelChange)="paqueteHabilitado.controlSubsidio.fechaControl = $event.toUpperCase()">
+                                    (ngModelChange)="paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl = $event.toUpperCase()">
                                 </div>
                                 <div class="col-md-4">
                                     <label for="alFecha">AL</label>
@@ -773,24 +773,13 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <b class="text-danger">*</b><label for="departamentos">Departamentos</label>
-                                    <select class="form-control small p-l-5 p-r-5" name="nom" [(ngModel)]="departamento"
-                                    (ngModelChange)="(getAllListaPorDepartamentos(departamento))">
-                                        <option *ngFor="let _item of departamentos" [ngValue]="_item">
-                                        {{_item.descripcion}}</option>
-                                    </select>
+                                    <b class="text-danger">*</b><label for="paquetes">Paquete</label>
+                                    <input
+                                    type="text" class="form-control" name="descripcionPaquete" #descripcionPaquete="ngModel"
+                                    [(ngModel)]="paqueteHabilitadoNuevoEdicion.paquete.descripcionPaquete" [disabled]="true">
                                 </div>
                                 <div class="col-md-12">
-                                    <b class="text-danger">*</b><label for="departamentos">Paquete</label>
-                                    <select class="form-control small p-l-5 p-r-5" name="descripcionPaquete" [(ngModel)]="paquete"
-                                    (ngModelChange)="(getAlldetallePaquete(paquete))"
-                                    [compareWith]="compararpaquete"
-                                    [ngClass]="{'is-invalid': descripcionPaquete?.errors && (descripcionPaquete?.touched || descripcionPaquete?.dirty), 'is-valid':descripcionPaquete?.valid}">
-                                        <option *ngFor="let _item of paquetes" [ngValue]="_item">{{_item.descripcionPaquete}}</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-12">
-                                    <button class="btn btn-success" (click)="detalleModalPaqueteElegido(paquete,detalleModal)">
+                                    <button class="btn btn-success" (click)="detalleModalPaqueteElegido(detalleModal)">
                                         Ver Paquete
                                     </button>
                                 </div>
@@ -832,16 +821,6 @@
         <i class="fas fa-save"></i>
         Guardar
       </button>
-
-      <button
-      class="btn btn-warning"
-      (click)="update()"
-      [hidden]="nuevo"
-      [disabled]="myForm.invalid">
-        <i class="fas fa-save"></i>
-        Guardar Cambios
-      </button>
-
       <button
       class="btn btn-danger"
       (click)="close()">
@@ -920,24 +899,13 @@
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <b class="text-danger">*</b><label for="departamentos">Departamentos</label>
-                                    <select class="form-control small p-l-5 p-r-5" name="nom" [(ngModel)]="departamento"
-                                    (ngModelChange)="(getAllListaPorDepartamentos(departamento))">
-                                        <option *ngFor="let _item of departamentos" [ngValue]="_item">
-                                        {{_item.descripcion}}</option>
-                                    </select>
+                                    <b class="text-danger">*</b><label for="paquetes">Paquete</label>
+                                    <input
+                                    type="text" class="form-control" name="descripcionPaquete" #descripcionPaquete="ngModel"
+                                    [(ngModel)]="paqueteHabilitadoNuevoEdicion.paquete.descripcionPaquete" [disabled]="true">
                                 </div>
                                 <div class="col-md-12">
-                                    <b class="text-danger">*</b><label for="departamentos">Paquete</label>
-                                    <select class="form-control small p-l-5 p-r-5" name="descripcionPaquete" [(ngModel)]="paquete"
-                                    (ngModelChange)="(getAlldetallePaquete(paquete))"
-                                    [compareWith]="compararpaquete"
-                                    [ngClass]="{'is-invalid': descripcionPaquete?.errors && (descripcionPaquete?.touched || descripcionPaquete?.dirty), 'is-valid':descripcionPaquete?.valid}">
-                                        <option *ngFor="let _item of paquetes" [ngValue]="_item">{{_item.descripcionPaquete}}</option>
-                                    </select>
-                                </div>
-                                <div class="col-md-12">
-                                    <button class="btn btn-success" (click)="detalleModalPaqueteElegido(paquete,detalleModal)">
+                                    <button class="btn btn-success" (click)="detalleModalPaqueteElegido(detalleModal)">
                                         Ver Paquete
                                     </button>
                                 </div>
@@ -1002,7 +970,7 @@
 <!-- modal detalleModal -->
 <ng-template #detalleModal let-c="close" let-d="dismiss" >
     <div class="modal-header">
-      <h4 class="modal-title">{{ titulomodalDetalle }} [Departamento - {{ paqueteDepartamento.departamento.descripcion}}]</h4>
+      <h4 class="modal-title">{{ titulomodalDetalle }}</h4>
     </div>
     <div class="modal-body">
       <form #myForm="ngForm">
@@ -1010,22 +978,26 @@
 
           <div class="form-group col-md-1"><label>Paquete</label></div>
           <div class="form-group col-md-3">
-            <input
-            type="text" [(ngModel)]="paqueteDepartamento.paquete.descripcionPaquete" readonly
-            name="descripcionPaquete" class="form-control" #descripcionPaquete="ngModel">
+            <select class="form-control small p-l-5 p-r-5" name="descripcionPaquete" 
+            [(ngModel)]="paquete"
+            (ngModelChange)="(getAlldetallePaquete(paquete))"
+            [compareWith]="compararpaquete" #descripcionPaquete="ngModel"
+            [ngClass]="{'is-invalid': descripcionPaquete?.errors && (descripcionPaquete?.touched || descripcionPaquete?.dirty), 'is-valid':descripcionPaquete?.valid}">
+                <option *ngFor="let _item of paquetes" [ngValue]="_item">{{_item.descripcionPaquete}}</option>
+            </select>
           </div>
 
           <div class="form-group col-md-1"><label>Convenio SEDEM</label></div>
           <div class="form-group col-md-4">
             <input
-            type="text" [(ngModel)]="paqueteDepartamento.paquete.convenioSedem.descripcionConvenio" readonly
+            type="text" [(ngModel)]="paquete.convenioSedem.descripcionConvenio" readonly
             name="descripcionConvenio" class="form-control" #nombre="ngModel">
           </div>
 
           <div class="form-group col-md-1"><label>Tipo Paquete</label></div>
           <div class="form-group col-md-2">
             <input
-            type="text" [(ngModel)]="paqueteDepartamento.paquete.tipoPaquete.descripcionTipoPaquete" readonly
+            type="text" [(ngModel)]="paquete.tipoPaquete.descripcionTipoPaquete" readonly
             name="descripcionTipoPaquete" class="form-control" #nombre="ngModel">
           </div>
 
@@ -1065,6 +1037,14 @@
       </form>
     </div>
     <div class="modal-footer">
+        <button
+        class="btn btn-success"
+        (click)="elegirPaqueteDetalle(paquete)"
+        [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i>
+            Elegir Paquete
+        </button>
+
       <button
       class="btn btn-danger"
       (click)="closeDetalle()">
