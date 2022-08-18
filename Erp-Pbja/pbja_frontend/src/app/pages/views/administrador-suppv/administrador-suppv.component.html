@@ -251,13 +251,13 @@
                                                 <b>Primer Paquete</b>
                                             </div>
                                             <div class="col-md-2">
-                                                <a
+                                                <a [hidden]="!verBotonEditarPaquete1"
                                                 href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" 
                                                 title="EDITAR PAQUETE"
                                                 (click)="amPaqueteEdicion(1,amPaquete)"><i class="fa fa-edit"></i></a>
                                             </div>
                                             <div class="col-md-2">
-                                                <a
+                                                <a [hidden]="!verBotonEliminarPaquete1"
                                                 href="javascript:void(0)" class="btn btn-sm btn-danger" 
                                                 title="ELIMINAR PAQUETE"
                                                 (click)="eliminar(1)"><i class="fa fa-trash"></i></a>
@@ -333,13 +333,13 @@
                                                 <b>Segundo Paquete</b>
                                             </div>
                                             <div class="col-md-2">
-                                                <a
+                                                <a [hidden]="!verBotonEditarPaquete2"
                                                 href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" 
                                                 title="EDITAR PAQUETE"
                                                 (click)="amPaqueteEdicion(2,amPaquete)"><i class="fa fa-edit"></i></a>
                                             </div>
                                             <div class="col-md-2">
-                                                <a
+                                                <a [hidden]="!verBotonEliminarPaquete2"
                                                 href="javascript:void(0)" class="btn btn-sm btn-danger" 
                                                 title="ELIMINAR PAQUETE"
                                                 (click)="eliminar(2)"><i class="fa fa-trash"></i></a>
@@ -416,13 +416,13 @@
                                                 <b>Tercer Paquete</b>
                                             </div>
                                             <div class="col-md-2">
-                                                <a
+                                                <a [hidden]="!verBotonEditarPaquete3"
                                                 href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" 
                                                 title="EDITAR PAQUETE"
                                                 (click)="amPaqueteEdicion(3,amPaquete)"><i class="fa fa-edit"></i></a>
                                             </div>
                                             <div class="col-md-2">
-                                                <a
+                                                <a [hidden]="!verBotonEliminarPaquete3"
                                                 href="javascript:void(0)" class="btn btn-sm btn-danger" 
                                                 title="ELIMINAR PAQUETE"
                                                 (click)="eliminar(3)"><i class="fa fa-trash"></i></a>
@@ -499,13 +499,13 @@
                                                 <b>Cuarto Paquete</b>
                                             </div>
                                             <div class="col-md-2">
-                                                <a
+                                                <a [hidden]="!verBotonEditarPaquete4"
                                                 href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" 
                                                 title="EDITAR PAQUETE"
                                                 (click)="amPaqueteEdicion(4,amPaquete)"><i class="fa fa-edit"></i></a>
                                             </div>
                                             <div class="col-md-2">
-                                                <a
+                                                <a [hidden]="!verBotonEliminarPaquete4"
                                                 href="javascript:void(0)" class="btn btn-sm btn-danger" 
                                                 title="ELIMINAR PAQUETE"
                                                 (click)="eliminar(4)"><i class="fa fa-trash"></i></a>
@@ -795,12 +795,12 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="delFechaVigencia">DEL</label>
-                                    <input type="text" [(ngModel)]="fechaDesdeVigencia"
+                                    <input type="text" [(ngModel)]="fechaDesdeVigenciaNuevoEdicion"
                                     name="delFechaVigencia" class="form-control" #delFechaVigencia="ngModel" [disabled]="true">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="alFechaVigencia">AL</label>
-                                    <input type="text" [(ngModel)]="fechaHastaVigencia"
+                                    <input type="text" [(ngModel)]="fechaHastaVigenciaNuevoEdicion"
                                     name="alFechaVigencia" class="form-control" #alFechaVigencia="ngModel" [disabled]="true">
                                 </div>
                             </div>
@@ -880,12 +880,12 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="delFecha">DEL</label>
-                                    <input type="text" [(ngModel)]="fechaDesde"
+                                    <input type="text" [(ngModel)]="fechaDesdeNuevoEdicion"
                                     name="delFecha" class="form-control" #delFecha="ngModel" [disabled]="true">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="alFecha">AL</label>
-                                    <input type="text" [(ngModel)]="fechaHasta"
+                                    <input type="text" [(ngModel)]="fechaHastaNuevoEdicion"
                                     name="alFecha" class="form-control" #alFecha="ngModel" [disabled]="true">
                                 </div>
                             </div>
@@ -921,12 +921,12 @@
                             <div class="row">
                                 <div class="col-md-6">
                                     <label for="delFechaVigencia">DEL</label>
-                                    <input type="text" [(ngModel)]="fechaDesdeVigencia"
+                                    <input type="text" [(ngModel)]="fechaDesdeVigenciaNuevoEdicion"
                                     name="delFechaVigencia" class="form-control" #delFechaVigencia="ngModel" [disabled]="true">
                                 </div>
                                 <div class="col-md-6">
                                     <label for="alFechaVigencia">AL</label>
-                                    <input type="text" [(ngModel)]="fechaHastaVigencia"
+                                    <input type="text" [(ngModel)]="fechaHastaVigenciaNuevoEdicion"
                                     name="alFechaVigencia" class="form-control" #alFechaVigencia="ngModel" [disabled]="true">
                                 </div>
                             </div>
@@ -941,7 +941,7 @@
     <div class="modal-footer">
       <button
       class="btn btn-success"
-      (click)="create()"
+      (click)="createControl()"
       [hidden]="!nuevo"
       [disabled]="myForm.invalid">
         <i class="fas fa-save"></i>
