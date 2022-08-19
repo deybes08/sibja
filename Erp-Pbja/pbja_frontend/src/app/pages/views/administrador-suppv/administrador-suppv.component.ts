@@ -33,7 +33,12 @@ import { AsignacionTitularSuppv } from '../../../entities/AsignacionTitularSuppv
 import { RangoFechaPaquete } from '../../../parametros/RangoFechaPaquete';
 import { ConvenioSedem } from '../../../entities/convenioSedem';
 import { TipoPaquete } from '../../../entities/tipoPaquete';
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
+import { Causa } from '../../../entities/causa.';
+import { CausaService } from '../causa/causa.service';
+import { DetalleCausa } from '../../../entities/DetalleCausa';
+import { SuspencionSubsidio } from '../../../entities/SuspencionSubsidio';
+import { SuspencionSubsidioService } from '../suspencion-subsidio/suspencion-subsidio.service';
+import { DetalleCausaService } from '../detalle-causa/detalle-causa.service';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -69,16 +74,22 @@ export class AdministradorSuppvComponent implements OnInit {
   fechaLimitInicio: NgbDateStruct;
   fechaLimitFin: NgbDateStruct;
   fechaControlMedico: NgbDateStruct;
+  fechaSuspencion: NgbDateStruct;
 
   ruta: string;
   rutaTitular: string;
   rutaImagenDefault: string = `${environment.host_rrhh}/image/user.png`;
   numeroPaqueteHabilitado: number;
   mesGestacionActual: number;
+
   nroEmbarazosLista: string[];
   nroEmbarazoLista: string;
   vistaFUM: string;
+  vistaFUP: string;
+  vistaTalla: string;
+  vistaARO: string;
   vistaHabilitacion: string;
+  vistaConclusion: string;
 
   /*******Para control de los 4 controles*******/
   paqueteHabilitadoNuevoEdicion: PaqueteHabilitado;
@@ -122,11 +133,16 @@ export class AdministradorSuppvComponent implements OnInit {
   paquete: Paquete;
   tipoBeneficiario: TipoBeneficiario;
   asignacionTitularSuppv: AsignacionTitularSuppv;
+  causa: Causa;
+  detalleCausa: DetalleCausa;
+  suspencionSubsidio: SuspencionSubsidio;
   tiposEmbarazo: TipoEmbarazo[];
   detallePaquetes: DetallePaquete[];
   paquetes: Paquete[];
   corresponsabilidadesSuppv: CorresponsabilidadSuppv[];
   paqueteHabilitados: PaqueteHabilitado[];
+  causas: Causa[];
+  
 
   constructor(private ngModal: NgbModal
     , private detallePaqueteService: DetallePaqueteService
@@ -140,6 +156,9 @@ export class AdministradorSuppvComponent implements OnInit {
     , private tipoBeneficiarioService: TipoBeneficiarioService
     , private beneficiarioCondicionService: BeneficiarioCondicionService
     , private titularService: TitularSuppvService
+    , private causaService: CausaService
+    , private suspencionSubsidioService: SuspencionSubsidioService
+    , private detalleCausaService: DetalleCausaService
     , private router: Router
     , private asignacionTitularSuppvService: AsignacionTitularSuppvService
     , private activateRoute: ActivatedRoute) {
@@ -186,6 +205,7 @@ export class AdministradorSuppvComponent implements OnInit {
     this.getAllPaquete();
     this.getAllTipoEmbarazo();
     this.getAllTipoBeneficiarios();
+    this.getAllCausa();
 
     this.activateRoute.params.subscribe(
       (params: Params) => {
@@ -214,8 +234,7 @@ export class AdministradorSuppvComponent implements OnInit {
       }
       else{
         this.verControlesSUPPV = false;
-        this.totalEmbarazo = this.paqueteHabilitados.length;
-        
+
         var ltDuplicados = new Array();
         this.paqueteHabilitados.forEach(element => {
           ltDuplicados.push(element.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString());
@@ -225,8 +244,9 @@ export class AdministradorSuppvComponent implements OnInit {
         this.nroEmbarazosLista = ltDuplicados.filter((item,index)=>{
           return ltDuplicados.indexOf(item) === index;
         });
+        this.totalEmbarazo = this.nroEmbarazosLista.length;
         
-         var mayorEmbarazo = this.paqueteHabilitados[0].controlSubsidio.subsidio.embarazo.numeroEmbarazo;
+        var mayorEmbarazo = this.paqueteHabilitados[0].controlSubsidio.subsidio.embarazo.numeroEmbarazo;
         var idSubsidio = this.paqueteHabilitados
           .filter(c => c.controlSubsidio.subsidio.embarazo.numeroEmbarazo == mayorEmbarazo)[0].controlSubsidio.subsidio.idSubsidio;
 
@@ -298,6 +318,23 @@ export class AdministradorSuppvComponent implements OnInit {
       this.nuevo = true;
     } else {
       this.titulomodal = 'Nuevo Registro';
+      this.verControlesModal = false;
+
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.estado = '';
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.beneficiarioCondicion = this.beneficiarioCondicion;
+
+      if(this.corresponsabilidadesSuppv.length > 0){
+        var mayor = this.corresponsabilidadesSuppv[0];
+        this.corresponsabilidadesSuppv.forEach(element => {
+          if(element.numeroEmbarazo > mayor.numeroEmbarazo){
+            mayor = element;
+          }
+        });
+        this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla = mayor.tallaCm;
+        this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo = mayor.numeroEmbarazo;
+        this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.aro = mayor.aro;
+      }
+      
       this.nuevo = true;
     }
 
@@ -501,7 +538,20 @@ export class AdministradorSuppvComponent implements OnInit {
             .filter(c => c.controlSubsidio.subsidio.embarazo.numeroEmbarazo == nroEmbarazoLista)[0];
 
         this.vistaFUM = auxpaqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion.toString();
+        this.vistaFUP = '';
+        if(auxpaqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimoParto != undefined){
+          this.vistaFUP = auxpaqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimoParto.toString();
+        }
+        this.vistaTalla = auxpaqueteHabilitado.controlSubsidio.subsidio.embarazo.talla.toString();
+        this.vistaARO = 'NO';
+        if(auxpaqueteHabilitado.controlSubsidio.subsidio.embarazo.aro){
+          this.vistaARO = 'SI';
+        }
         this.vistaHabilitacion = auxpaqueteHabilitado.controlSubsidio.subsidio.fechaHabilitacion.toString();
+        this.vistaConclusion = '';
+        if(auxpaqueteHabilitado.controlSubsidio.subsidio.fechaConclusion != undefined){
+          this.vistaConclusion = auxpaqueteHabilitado.controlSubsidio.subsidio.fechaConclusion.toString();
+        }
 
         this.controlSubsidioService.getGeneraCronogramaSuppv(
           auxpaqueteHabilitado.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion)
@@ -655,7 +705,7 @@ export class AdministradorSuppvComponent implements OnInit {
 
     swal.fire({
       title: 'Pregunta',
-      text: '¿Desea asignar como titular al mismo beneficiario?',
+      html: `¿Desea asignar como titular al mismo beneficiario? <p><b>${this.beneficiarioCondicion.beneficiario.primerApellido} ${this.beneficiarioCondicion.beneficiario.segundoApellido} ${this.beneficiarioCondicion.beneficiario.nombres}</b>`,
       icon: 'question',
       showCancelButton: true,
       cancelButtonColor: '#00acac',
@@ -712,40 +762,52 @@ export class AdministradorSuppvComponent implements OnInit {
   //manejo de paquetes modal NUEVO PAQUETE//////////////////
 
   verificarFechaControl(){
-    this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl = formatdatepicker(this.fechaControlMedico);
+    if(this.fechaControlMedico != undefined && this.fechaFUM != undefined){
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl = formatdatepicker(this.fechaControlMedico);
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion = formatdatepicker(this.fechaFUM);
 
-    if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion != null
-      && this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl != null){
-
-        this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
-          this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion
-          ,this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl)
-        .subscribe((response) => {
-          if(response.mensaje == 'OK'){
-            this.numeroPaqueteHabilitado = response.nroPaquete;
-            this.mesGestacionActual = response.mesGestacion;
-            this.fechaDesde = response.fechaDesde;
-            this.fechaHasta = response.fechaHasta;
-
-            this.paqueteHabilitadoNuevoEdicion.numeroPaquete = response.nroPaquete;
-            this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.fechaHabilitacion = 
-                this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl;
-            this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.estado = true;
-            this.paqueteHabilitadoNuevoEdicion.controlSubsidio.primeraHabilitacion = true;
-            this.paqueteHabilitadoNuevoEdicion.controlSubsidio.estadoControlSubsidio = 'HABILITADO';
-            this.paqueteHabilitadoNuevoEdicion.controlSubsidio.estado = true;
-
-            this.verControlFechaMedico = true;
-          }
-          else{
-            swal.fire(
-              "Alerta!!",
-              `<b>Mensaje:</b> : ${response.mensaje}`,
-              "warning"
-            );
-          }
-        });
+      if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion != null
+        && this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl != null){
+  
+          this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
+            this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion
+            ,this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl)
+          .subscribe((response) => {
+            if(response.mensaje == 'OK'){
+              this.numeroPaqueteHabilitado = response.nroPaquete;
+              this.mesGestacionActual = response.mesGestacion;
+              this.fechaDesde = response.fechaDesde;
+              this.fechaHasta = response.fechaHasta;
+  
+              this.paqueteHabilitadoNuevoEdicion.numeroPaquete = response.nroPaquete;
+              this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.fechaHabilitacion = 
+                  this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl;
+              this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.estado = true;
+              this.paqueteHabilitadoNuevoEdicion.controlSubsidio.primeraHabilitacion = true;
+              this.paqueteHabilitadoNuevoEdicion.controlSubsidio.estadoControlSubsidio = 'HABILITADO';
+              this.paqueteHabilitadoNuevoEdicion.controlSubsidio.estado = true;
+  
+              this.verControlFechaMedico = true;
+            }
+            else{
+              swal.fire(
+                "Alerta!!",
+                `<b>Mensaje:</b> : ${response.mensaje}`,
+                "warning"
+              );
+            }
+          });
+      }
     }
+    else{
+      swal.fire(
+        "Alerta!!",
+        `<b>Mensaje:</b> : Debe de proporcionar fechas validas para la <b>Fecha Ultima Menstruación</b> y <b>Fecha Médico</b>`,
+        "warning"
+      );
+    }
+
+    
   }
   detalleModalPaqueteElegido(detalleModal){
     this.ngModal.open(detalleModal, this.modalOptionsGrande);
@@ -1136,6 +1198,85 @@ export class AdministradorSuppvComponent implements OnInit {
     this.ngModal.open(this.paqueteventana, this.modalOptions);
   }
 
+  //
+
+  registrarSuspencionSubsidio(suspencion, nroEmbarazoLista){
+    if(nroEmbarazoLista != undefined){
+
+      var aux = this.paqueteHabilitados.filter(paqueteHabilitado => 
+        paqueteHabilitado.controlSubsidio.primeraHabilitacion == true
+        && paqueteHabilitado.controlSubsidio.subsidio.embarazo.numeroEmbarazo == nroEmbarazoLista
+        )[0];
+
+      this.detalleCausa = new DetalleCausa();
+      this.detalleCausa.causa = new Causa();
+      this.detalleCausa.suspencionSubsidio = new SuspencionSubsidio();
+      this.detalleCausa.suspencionSubsidio.subsidio = aux.controlSubsidio.subsidio;
+
+      let fechaActual = new Date();
+      this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 10, month: 1, day: 1 };
+      this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) 
+      , month: Number(fechaActual.getMonth())+1, day: Number(fechaActual.getDate()) };
+
+      this.titulomodal = 'Causa de salida del Subsidio';
+      this.nuevo = true;
+
+      this.ngModal.open(suspencion, this.modalOptions);
+    }    
+  }
+
+  compararcausa(o1: Causa, o2: Causa): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+    ? false
+    : o1.idParametrica === o2.idParametrica;
+  }
+
+  createSuspencion(): void{
+    
+    swal.fire({
+      title: 'Pregunta',
+      text: '¿Está seguro de suspender el Subsidio?',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'SI'
+    })
+    .then((result) => {
+      if (result.value) {
+        this.detalleCausa.suspencionSubsidio.fechaSuspencion = formatdatepicker(this.fechaSuspencion);
+        
+        this.suspencionSubsidioService.createSuspencionSubsidio(this.detalleCausa.suspencionSubsidio)
+        .subscribe((response) => {
+          this.detalleCausa.suspencionSubsidio = response.suspencionSubsidio as SuspencionSubsidio;
+          
+          console.log(this.detalleCausa);
+
+          this.detalleCausaService.createDetalleCausa(this.detalleCausa)
+          .subscribe((response) => {
+            this.detalleCausa = response.detalleCausa;
+
+            swal.fire({
+              title: 'Nuevo Registro',
+              html:
+              `<b> Causa ${this.detalleCausa.causa.descripcion}</b> : ${response.mensaje}`,
+              icon: 'success',
+              confirmButtonColor: '#3085d6',
+              confirmButtonText: 'Si'
+            })
+            .then((result) => {
+              if (result.value) {
+                this.estadoBoton = true;
+              }
+            });
+          });
+
+        });
+      }
+    });
+    
+  }
+
   //LLENADO DE CONTROLES////////////////////////////////////
 
   buscarCorresponsabilidad(beneficiario){
@@ -1155,7 +1296,13 @@ export class AdministradorSuppvComponent implements OnInit {
   getAllPaquete() {
     this.paqueteService.getAllPaquete()
     .subscribe((response) => {
-      this.paquetes = response.filter(paquete => paquete.estado == true);
+      this.paquetes = response.filter(paquete => paquete.estado == true && paquete.estadoPaquete == 'VIGENTE');
+    });
+  }
+  getAllCausa() {
+    this.causaService.getAllCausa()
+    .subscribe((response) => {
+      this.causas = response.filter(causa => causa.estado == true);
     });
   }
   getAllTipoBeneficiarios() {

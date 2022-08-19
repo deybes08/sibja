@@ -25,6 +25,7 @@ public class Embarazo extends Inscripcion{
     @Column(name = "fecha_ultimo_parto")
     private LocalDate fechaUltimoParto;
     private Boolean aro;
+    private Integer talla;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

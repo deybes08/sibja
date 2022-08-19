@@ -10,7 +10,6 @@ export class Embarazo extends Inscripcion{
     aro: boolean;
     talla: number;
 
-    gestante: Gestante;
     tipoEmbarazo: TipoEmbarazo;
     beneficiarioCondicion: BeneficiarioCondicion;
 }

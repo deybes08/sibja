@@ -1,6 +1,17 @@
 <panel title="{{tituloPanel}}" >
     <div class="panel-body">
         <div class="row">
+            <div class="col-md-12 text-right">
+                <a 
+                href="javascript:void(0)" 
+                title="VOLVER AL ADMINISTRADOR DE BENEFICIARIOS" 
+                class="btn btn-md btn-black" 
+                [routerLink]="[ruta]">
+                    <i class="fa fa-arrow-left"></i>
+                </a>
+            </div>
+        </div>
+        <div class="row">
             <div class="col-md-6">
                 <div class="row">
                     <div class="col-md-2 text-center">
@@ -78,64 +89,98 @@
                     <!-- BENEFICIARIO TITULAR -->
                     <div class="col-md-10 text-left" [hidden]="verBeneficiariaTitularSuppv">
                         <div class="row">
-                            <b><label class="text-info mr-2">EL TITULAR ES LA MISMA BENEFICIARIA</label></b>
+                            <div class="col-md-8">
+                                <div class="row">
+                                    <b><label class="text-info mr-2">EL TITULAR ES LA MISMA BENEFICIARIA</label></b>
+                                </div>
+                                <div class="row">
+                                    <b>
+                                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                                        <label>
+                                            {{beneficiarioCondicion.beneficiario.primerApellido + " " + beneficiarioCondicion.beneficiario.segundoApellido + " " + beneficiarioCondicion.beneficiario.nombres}}
+                                        </label>
+                                    </b>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-success" (click)="asignarTitular()">
+                                    Cambiar Titular
+                                </button>
+                            </div>
                         </div>
-                        <div class="row">
-                            <b>
-                                <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                                <label>
-                                    {{beneficiarioCondicion.beneficiario.primerApellido + " " + beneficiarioCondicion.beneficiario.segundoApellido + " " + beneficiarioCondicion.beneficiario.nombres}}
-                                </label>
-                            </b>
-                        </div>
+
+                        
                     </div>
                     <!-- OTRO TITULAR QUE NO ES LA BENEFICIARIA -->
                     <div class="col-md-10 text-left" [hidden]="verDatosTitularSuppv">
                         <div class="row">
-                            <b>
-                                <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                                <label>
-                                    {{titular.beneficiario.primerApellido + " " + titular.beneficiario.segundoApellido + " " + titular.beneficiario.nombres}}
-                                </label>
-                            </b>
+                            <div class="col-md-8">
+                                <div class="row">
+                                    <b>
+                                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                                        <label>
+                                            {{titular.beneficiario.primerApellido + " " + titular.beneficiario.segundoApellido + " " + titular.beneficiario.nombres}}
+                                        </label>
+                                    </b>
+                                </div>
+                                <div class="row">
+                                    <b>
+                                        <label class="text-info mr-2">FECHA NACIMEINTO:</label>
+                                        <label>
+                                            {{titular.beneficiario.fechaNacimiento}}
+                                        </label>
+                                    </b>
+                                </div>
+                                <div class="row">
+                                    <b>
+                                        <label class="text-info mr-2">NRO. DOCUMENTO:</label>
+                                        <label>
+                                            {{titular.beneficiario.nroDocumento}}
+                                        </label>
+                                    </b>
+                                </div>
+                                <div class="row">
+                                    <b>
+                                        <label class="text-info mr-2">TIPO SANGRE:</label>
+                                        <label>
+                                            {{titular.beneficiario.tipoSangre}}
+                                        </label>
+                                    </b>
+                                </div>
+                                <div class="row">
+                                    <b>
+                                        <label class="text-info mr-2">CELULAR:</label>
+                                        <label>
+                                            {{titular.beneficiario.celular}}
+                                        </label>
+                                    </b>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <button class="btn btn-success" (click)="asignarTitular()">
+                                    Cambiar Titular
+                                </button>
+                            </div>
                         </div>
-                        <div class="row">
-                            <b>
-                                <label class="text-info mr-2">FECHA NACIMEINTO:</label>
-                                <label>
-                                    {{titular.beneficiario.fechaNacimiento}}
-                                </label>
-                            </b>
-                        </div>
-                        <div class="row">
-                            <b>
-                                <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                                <label>
-                                    {{titular.beneficiario.nroDocumento}}
-                                </label>
-                            </b>
-                        </div>
-                        <div class="row">
-                            <b>
-                                <label class="text-info mr-2">TIPO SANGRE:</label>
-                                <label>
-                                    {{titular.beneficiario.tipoSangre}}
-                                </label>
-                            </b>
-                        </div>
-                        <div class="row">
-                            <b>
-                                <label class="text-info mr-2">CELULAR:</label>
-                                <label>
-                                    {{titular.beneficiario.celular}}
-                                </label>
-                            </b>
-                        </div>
+                        
                     </div>
                 </div>
             </div>
             
         </div>
+
+        <div class="row">
+            <div class="col-md-12 text-right">
+                <a
+                href="javascript:void(0)"
+                class="btn btn-sm btn-success"
+                title="NUEVO REGISTRO SUBSIDIO"
+                (click)="crearHabilitacion(am,undefined)">
+                    <i class="fa fa-book"></i> Nuevo Registro Subsidio
+                </a>
+            </div>
+        </div>
+
 <!-- NUEVO Y SU EMBARAZO ESTA REGISTRADO EN EL ISALLAVI II -->
         <div data-scrollbar="true" data-height="280px" [hidden]="!verControlesSUPPV">
             <div class="panel panel-primary">
@@ -156,7 +201,6 @@
                                 <th>Fecha Último Parto</th>
                                 <th>Talla cm.</th>
                                 <th>Tipo Embarazo</th>
-                                <th>A.R.O.</th>
                                 <th>Último Control</th>
                                 <th>Fecha Último Control</th>
                                 <th>Opciones</th>
@@ -170,24 +214,16 @@
                                 <td>{{ corresponsabilidadSuppv.fechaUltimoParto }}</td>
                                 <td>{{ corresponsabilidadSuppv.tallaCm }}</td>
                                 <td>{{ corresponsabilidadSuppv.tipoEmbarazo }}</td>
-                                <td>{{ corresponsabilidadSuppv.aro }}</td>
                                 <td>{{ corresponsabilidadSuppv.ultimoControl }}</td>
                                 <td>{{ corresponsabilidadSuppv.fechaUltimoControl }}</td>
                                 <td>
                                     <a
                                     href="javascript:void(0)"
-                                    class="btn btn-sm btn-info"
+                                    class="btn btn-sm btn-warning"
                                     title="REGISTRAR PRIMER PAQUETE"
                                     (click)="crearHabilitacion(am,corresponsabilidadSuppv)">
-                                        <i class="fa fa-book"></i>
-                                    </a>
-                                    <a
-                                    href="javascript:void(0)"
-                                    class="btn btn-sm btn-info"
-                                    title="NUEVO REGISTRO SUPPV"
-                                    (click)="crearHabilitacion(am,undefined)">
-                                        <i class="fa fa-book"></i>
-                                    </a>
+                                        <i class="fa fa-book"></i> Seleccionar
+                                    </a> 
                                 </td>
                             </tr>
                         </tbody>
@@ -203,14 +239,21 @@
                 <div class="panel-heading">SUPPV</div>
                 <div class="panel-body">
                     <div class="row">
-                        <div class="col-md-4 text-left">Total {{totalEmbarazo}}</div>
-                        <div class="col-md-8 text-right">
-                            <a 
-                            href="javascript:void(0)" 
-                            title="VOLVER AL ADMINISTRADOR DE BENEFICIARIOS" 
-                            class="btn btn-md btn-black" 
-                            [routerLink]="[ruta]">
-                                <i class="fa fa-arrow-left"></i>
+                        <div class="col-md-6 text-left"><b>Embarazos registrados: {{totalEmbarazo}}</b></div>
+                        <div class="col-md-6 text-right">
+                            <a
+                            href="javascript:void(0)"
+                            class="btn btn-sm btn-success"
+                            title="Finalizar Subsidio por Cumplimiento"
+                            (click)="crearHabilitacion(am,undefined)">
+                                Subsidio Finalizado
+                            </a> 
+                            <a
+                            href="javascript:void(0)"
+                            class="btn btn-sm btn-danger"
+                            title="Registar la Suspención del Subsidio"
+                            (click)="registrarSuspencionSubsidio(suspencion,nroEmbarazoLista)">
+                                Suspención del Subsidio
                             </a>
                         </div>
                     </div>
@@ -225,17 +268,41 @@
                             </select>
                         </div>
                         <div class="col-md-2">
-                            <label for="vistaF">Fecha Última Menstruación</label>
+                            <label for="vistaF">F.U.M.</label>
                             <input
                             type="text" class="form-control" name="vistaF" #vistaF="ngModel"
                             [(ngModel)]="vistaFUM" [disabled]="true">
+                        </div>
+                        <div class="col-md-2">
+                            <label for="vistaHab">F.U.P.</label>
+                            <input
+                            type="text" class="form-control" name="vistaHab" #vistaHab="ngModel"
+                            [(ngModel)]="vistaFUP" [disabled]="true">
+                        </div>
+                        <div class="col-md-1">
+                            <label for="vistaHab">Talla [cm]</label>
+                            <input
+                            type="text" class="form-control" name="vistaHab" #vistaHab="ngModel"
+                            [(ngModel)]="vistaTalla" [disabled]="true">
+                        </div>
+                        <div class="col-md-1">
+                            <label for="vistaHab">A.R.O.</label>
+                            <input
+                            type="text" class="form-control" name="vistaHab" #vistaHab="ngModel"
+                            [(ngModel)]="vistaARO" [disabled]="true">
                         </div>
                         <div class="col-md-2">
                             <label for="vistaHab">Fecha Habilitación</label>
                             <input
                             type="text" class="form-control" name="vistaHab" #vistaHab="ngModel"
                             [(ngModel)]="vistaHabilitacion" [disabled]="true">
-                        </div>                    
+                        </div>
+                        <div class="col-md-2">
+                            <label for="vistaHab">Fecha Conclución</label>
+                            <input
+                            type="text" class="form-control" name="vistaHab" #vistaHab="ngModel"
+                            [(ngModel)]="vistaConclusion" [disabled]="true">
+                        </div>
                     </div>
                     <div class="row">
                         <p></p>
@@ -613,7 +680,7 @@
                                 </div>
                             </div>
                             <div class="col-md-12">
-                                <b class="text-danger">*</b><label for="fechaUltimoParto">Fecha Ultimo Parto</label>
+                                <label for="fechaUltimoParto">Fecha Ultimo Parto</label>
                                 <input
                                 type="text" class="form-control" name="fechaUltimoParto" #fechaUltimoParto="ngModel"
                                 [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimoParto"
@@ -622,12 +689,9 @@
                                     class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker name="fechaNFUP"
                                     #fechaNFUP="ngbDatepicker" [minDate]="fechaLimitInicio" [maxDate]="fechaLimitFin"
                                     [(ngModel)]="fechaFUP" [hidden]="verControlesModal"
-                                    (click)="fechaNFUP.toggle()" [disabled]="false" readonly required>
+                                    (click)="fechaNFUP.toggle()" [disabled]="false" readonly>
                                 <button class="btn btn-primary fa fa-calendar" (click)="fechaNFUP.toggle()" type="button" [hidden]="verControlesModal">
                                 </button>
-                                <div class="invalid-feedback">
-                                    <strong *ngIf="fechaNFUM?.errors?.required">Campo requerido</strong>
-                                </div>
                             </div>
                         </div>
                         <div class="col-md-6">
@@ -1048,6 +1112,87 @@
       <button
       class="btn btn-danger"
       (click)="closeDetalle()">
+        <i class="fas fa-times"></i>
+        Cerrar
+      </button>
+    </div>
+  </ng-template>
+
+<!-- modal SUSPENCION DE SUBSIDIO -->
+<ng-template #suspencion let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+      <h4 class="modal-title">{{ titulomodal }}</h4>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <p class="text text-danger">(*) Campos Obligatorios</p>
+      </div>
+      <form #myForm="ngForm">
+        <div class="form-row">
+          <div class="form-group col-md-12">
+            <b class="text-danger">*</b><label for="descripcion">Causa</label>
+            <select class="form-control small p-l-5 p-r-5" name="descripcion" 
+            [(ngModel)]="detalleCausa.causa" #descripcion="ngModel"
+            [compareWith]="compararcausa" #descripcion="ngModel" required
+            [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}">
+                <option *ngFor="let _item of causas" [ngValue]="_item">{{_item.descripcion}}</option>
+            </select>
+            <div class="invalid-feedback">
+                <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+              </div>
+          </div>
+          <div class="form-group col-md-12">
+            <b class="text-danger">*</b><label for="abreviatura">Fecha Suspención</label>
+            <input
+                class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker name="fechaN"
+                #fechaN="ngbDatepicker" [minDate]="fechaLimitInicio" [maxDate]="fechaLimitFin"
+                [(ngModel)]="fechaSuspencion"
+                (click)="fechaN.toggle()" [disabled]="false" readonly required>
+            <div class="invalid-feedback">
+                <strong *ngIf="fechaN?.errors?.required">Campo requerido</strong>
+            </div>
+            <button class="btn btn-primary fa fa-calendar" (click)="fechaN.toggle()" type="button">
+            </button>
+          </div>
+          <div class="form-group col-md-12">
+            <b class="text-danger">*</b><label for="abreviatura">Comprobante</label>
+            <input
+            type="text" [(ngModel)]="detalleCausa.suspencionSubsidio.comprobanteCausal"
+            name="comprobanteCausal" class="form-control"
+            placeholder="Comprobante Causal" #comprobanteCausal="ngModel"
+            [ngClass]="{'is-invalid': comprobanteCausal?.errors && (comprobanteCausal?.touched || comprobanteCausal?.dirty),
+            'is-valid':comprobanteCausal?.valid}"
+            (ngModelChange)="detalleCausa.suspencionSubsidio.comprobanteCausal = $event.toUpperCase()"  required>
+            <div class="invalid-feedback">
+              <strong *ngIf="comprobanteCausal?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button
+      class="btn btn-success"
+      (click)="createSuspencion()"
+      [hidden]="!nuevo"
+      [disabled]="myForm.invalid">
+        <i class="fas fa-save"></i>
+        Guardar
+      </button>
+  
+      <button
+      class="btn btn-warning"
+      (click)="update()"
+      [hidden]="nuevo"
+      [disabled]="myForm.invalid">
+        <i class="fas fa-save"></i>
+        Guardar Cambios
+      </button>
+  
+      <button
+      class="btn btn-danger"
+      (click)="close()">
         <i class="fas fa-times"></i>
         Cerrar
       </button>
