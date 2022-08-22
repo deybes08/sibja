@@ -59,7 +59,6 @@ public class SubsidioRestCtrl {
 
         Subsidio subsidioNew = null;
         Map<String, Object> response = new HashMap<>();
-
         try {
             subsidioNew = subsidioService.save(subsidio);
         } catch (DataAccessException e) {

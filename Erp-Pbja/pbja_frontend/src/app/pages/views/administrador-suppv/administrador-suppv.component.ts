@@ -43,8 +43,12 @@ import { Causa } from '../../../entities/causa.';
 
 @Component({
   selector: 'app-administrador-suppv',
+<<<<<<< HEAD
   templateUrl: './administrador-suppv.component.html',
   styleUrls: ["./administrador-suppv.component.css"]
+=======
+  templateUrl: './administrador-suppv.component.html'
+>>>>>>> ramaUnir
 })
 export class AdministradorSuppvComponent implements OnInit {
 

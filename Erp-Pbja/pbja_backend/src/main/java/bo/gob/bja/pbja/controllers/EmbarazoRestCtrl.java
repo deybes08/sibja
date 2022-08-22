@@ -60,7 +60,6 @@ public class EmbarazoRestCtrl {
 
         Embarazo embarazoNew = null;
         Map<String, Object> response = new HashMap<>();
-
         try {
             embarazoNew = embarazoService.save(embarazo);
         } catch (DataAccessException e) {

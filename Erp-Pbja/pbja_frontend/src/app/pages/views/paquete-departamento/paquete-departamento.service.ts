@@ -6,6 +6,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 import { PaqueteDepartamento } from '../../../entities/paqueteDepartamento';
 import { Departamento } from '../../../entities/departamento';
+import { Paquete } from '../../../entities/paquete';
 
 @Injectable({
   providedIn: 'root'
@@ -65,6 +66,10 @@ export class PaqueteDepartamentoService {
         return throwError(e);
       })
     );
+  }
+
+  getAlllistaPaquetes(paquete: Paquete): Observable<any> {
+    return this.http.get(this.host + '/listaPaquetes/' + paquete.idPaquete);
   }
 
   getAllListaPorDepartamento(idDepartamento: number): Observable<any> {

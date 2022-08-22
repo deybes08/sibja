@@ -2,7 +2,6 @@ import { DatePipe } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { Beneficiario } from '../../../entities/beneficiario';
 import { Genero } from '../../../entities/genero';
@@ -183,10 +182,13 @@ export class TitularSuppvComponent implements OnInit {
                   this.beneficiarios = response as Beneficiario[];
                   this.total = this.beneficiarios.length;
 
-                  var aux = new Titular();
-                  aux.idTitular = 0;
-                  aux.beneficiario = this.beneficiarios[0];
-                  this.titulares.push(aux);
+                  this.beneficiarios.forEach(element => {
+                    var aux = new Titular();
+                    aux.idTitular = 0;
+                    aux.beneficiario = element;
+                    this.titulares.push(aux);
+                  });
+                  
                   this.titularRepetido = true;
                 }
                 else{
@@ -286,7 +288,7 @@ export class TitularSuppvComponent implements OnInit {
 
   amTitular (titular, am) {
     this.ngModal.open(am, this.modalOptions);
-    if (titular !== undefined) {
+    if (titular != undefined) {
       if(titular.idTitular == 0){
         this.titulomodal = 'Nuevo Registro';
         this.titular = titular;
@@ -330,58 +332,81 @@ export class TitularSuppvComponent implements OnInit {
   }
 
   create(): void {
-    if (this.estadoBoton) {
-      this.estadoBoton = false;
-
-      if (this.titular.beneficiario.extension == null ||
-        this.titular.beneficiario.extension == undefined) {
-        this.titular.beneficiario.extension = "";
-      }
-      this.titularService.createTitular(this.titular)
-      .subscribe((response) => {
-
-        this.titular = response.titular;
-        this.beneficiarioCondicion = new BeneficiarioCondicion();
-        this.beneficiarioCondicion.beneficiario = this.titular.beneficiario;
-        this.beneficiarioCondicion.estado = true;
-        this.beneficiarioCondicion.tipoBeneficiario = this.tipoBeneficiario;
-        
-        this.beneficiarioCondicionService.createBeneficiarioCondicion(this.beneficiarioCondicion)
-        .subscribe((response) => {
-          this.beneficiarioCondicion = response;
-
-          this.asignacionTitularSuppv = new AsignacionTitularSuppv();
-          this.asignacionTitularSuppv.titular = this.titular;
-          this.asignacionTitularSuppv.subsidio = this.subsidio;
-          this.asignacionTitularSuppv.estado = true;
-          
-          this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
+    swal.fire({
+      title: 'Pregunta',
+      html:
+      `<b>¿Estás seguro crear?</b> : `,
+      icon: 'success',
+      confirmButtonColor: '#3085d6',
+      confirmButtonText: 'Si'
+    })
+    .then((result) => {
+      if (result.value) {
+        if (this.estadoBoton) {
+          this.estadoBoton = false;
+    
+          if (this.titular.beneficiario.extension == null ||
+            this.titular.beneficiario.extension == undefined) {
+            this.titular.beneficiario.extension = "";
+          }
+          this.titularService.createTitular(this.titular)
           .subscribe((response) => {
-            // this.close();
-            // this.buscaPersona(undefined);
-            swal.fire({
-              title: 'Nuevo Registro',
-              html:
-              `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
-              icon: 'success',
-              confirmButtonColor: '#3085d6',
-              confirmButtonText: 'Si'
-            })
-            .then((result) => {
-              if (result.value) {
-                this.close();
-                this.router.navigate([this.ruta, this.subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]);
-              }
+            this.titular = response.titular;
+            
+            this.beneficiarioCondicion = new BeneficiarioCondicion();
+            this.beneficiarioCondicion.beneficiario = this.titular.beneficiario;
+            this.beneficiarioCondicion.estado = true;
+            this.beneficiarioCondicion.tipoBeneficiario = this.tipoBeneficiario;
+            
+            this.beneficiarioCondicionService.createBeneficiarioCondicion(this.beneficiarioCondicion)
+            .subscribe((response) => {
+              this.beneficiarioCondicion = response;
+    
+              this.asignacionTitularSuppv = new AsignacionTitularSuppv();
+              this.asignacionTitularSuppv.titular = this.titular;
+              this.asignacionTitularSuppv.subsidio = this.subsidio;
+              this.asignacionTitularSuppv.estado = true;
+              
+              this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
+              .subscribe((response) => {
+                // this.close();
+                // this.buscaPersona(undefined);
+                swal.fire({
+                  title: 'Nuevo Registro',
+                  html:
+                  `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
+                  icon: 'success',
+                  confirmButtonColor: '#3085d6',
+                  confirmButtonText: 'Si'
+                })
+                .then((result) => {
+                  if (result.value) {
+                    this.close();
+                    this.router.navigate([this.ruta, this.subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]);
+                  }
+                });
+    
+              });
+              
             });
-
           });
-          
-        });
-      });
-    }
+        }
+
+      }
+    });
   }
   update(): void {
-    this.titularService.updateTitular(this.titular)
+    swal.fire({
+      title: 'Actualización',
+      html:
+      `<b>¿Estás seguro actualizar?</b> : `,
+      icon: 'success',
+      confirmButtonColor: '#3085d6',
+      confirmButtonText: 'Si'
+    })
+    .then((result) => {
+      if (result.value) {
+        this.titularService.updateTitular(this.titular)
     .subscribe((response) => {
       this.asignacionTitularSuppv = new AsignacionTitularSuppv();
       this.asignacionTitularSuppv.titular = this.titular;
@@ -407,6 +432,9 @@ export class TitularSuppvComponent implements OnInit {
 
       });
     });
+
+      }
+    });    
   }
   deshabilitar(titular) {
     swal.fire({

@@ -12,10 +12,10 @@ import javax.persistence.Table;
 
 import lombok.Data;
 
-@Data
-@Entity
-@Table(name ="entidadBancaria", schema = "bancarizacion")
-public class EntidadBancaria implements Serializable{
+//@Data
+//@Entity
+//@Table(name ="entidadBancaria", schema = "bancarizacion")
+public class EntidadBancaria{/* implements Serializable{
 	
 	private static final long serialVersionUID = 1L;
     @Id
@@ -32,4 +32,5 @@ public class EntidadBancaria implements Serializable{
     public void prePersist() {
     	this.estado = Boolean.TRUE;
     }
+*/
 }

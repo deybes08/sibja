@@ -160,13 +160,15 @@
     </li>
     <li *ngIf="loginService.isAuthenticated()" class="dropdown navbar-user" ngbDropdown>
       <a href="javascript:;" class="dropdown-toggle" ngbDropdownToggle>
-        <div class="image image-icon bg-black text-grey-darker">
-
-          <i *ngIf="loginService.usuario.persona.fotografia == null" class="fa fa-user"></i>
-          <img *ngIf="loginService.usuario.persona.fotografia !== null" [src]="host+loginService.usuario.persona.fotografia" 
-          alt="{{loginService.usuario.persona.fotografia}}" onerror="this.src = 'assets/img/user/error.jpg';" >
+        <div class="image image-icon text-grey-darker" *ngIf="loginService.usuario.persona.foto === '' || loginService.usuario.persona.foto === null">
+          <i class="fa fa-user" style="width: auto; height: auto;max-width: auto;max-height: 45px; cursor: pointer; display:block; margin:auto;"></i>
         </div>
-        <span class="d-none d-md-inline">{{loginService.usuario.usuario}}</span>
+        <div class="image image-icon text-grey-darker" *ngIf="loginService.usuario.persona.foto">
+          <img  [src]="host_rrhh" 
+          alt="{{loginService.usuario.persona.foto}}" onerror="this.src = 'assets/img/user/error.jpg';" 
+          style="width: auto; height: auto;max-width: auto;max-height: 45px; cursor: pointer; display:block; margin:auto;">
+        </div>
+        <span class="d-none d-md-inline">{{loginService.usuario.persona.nombres}} {{loginService.usuario.persona.primerApellido}} {{loginService.usuario.persona.segundoApellido}}</span>
       </a>
       <div class="dropdown-menu dropdown-menu-right" ngbDropdownMenu>
         <a href="javascript:;" class="dropdown-item" [routerLink]="['/perfil']"> <i class="fas fa-user"></i> Editar Perfil</a>

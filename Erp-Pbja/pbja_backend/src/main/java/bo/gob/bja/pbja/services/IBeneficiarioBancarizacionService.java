@@ -9,7 +9,7 @@ import org.springframework.data.domain.Pageable;
 import bo.gob.bja.pbja.entities.BeneficiarioBancarizacion;
 
 public interface IBeneficiarioBancarizacionService {
-
+/*
 	public List<BeneficiarioBancarizacion> findAll();
 
 	public BeneficiarioBancarizacion findById(Long id);
@@ -25,5 +25,5 @@ public interface IBeneficiarioBancarizacionService {
     public Page<BeneficiarioBancarizacion> findAllBeneficiariosObservados(Pageable pageable, String busqueda);
     
     public BufferedImage redimension(BufferedImage imagen, int width, int height);
-
+*/
 }

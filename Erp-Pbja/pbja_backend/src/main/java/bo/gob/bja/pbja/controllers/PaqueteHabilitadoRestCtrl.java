@@ -89,6 +89,8 @@ public class PaqueteHabilitadoRestCtrl {
         try {
             paqueteHabilitadoActual.setPaquete(paqueteHabilitado.getPaquete());
             paqueteHabilitadoActual.setControlSubsidio(paqueteHabilitado.getControlSubsidio());
+            paqueteHabilitadoActual.setNumeroFormularioSuppv(paqueteHabilitado.getNumeroFormularioSuppv());
+            paqueteHabilitadoActual.setNumeroPaquete(paqueteHabilitado.getNumeroPaquete());
 
             paqueteHabilitadoUpdate = paqueteHabilitadoService.save(paqueteHabilitadoActual);
         } catch (DataAccessException e) {

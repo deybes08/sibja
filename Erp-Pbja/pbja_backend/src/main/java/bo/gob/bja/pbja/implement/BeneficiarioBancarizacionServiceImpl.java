@@ -16,8 +16,8 @@ import bo.gob.bja.pbja.entities.BeneficiarioBancarizacion;
 import bo.gob.bja.pbja.services.IBeneficiarioBancarizacionService;
 
 @Service
-public class BeneficiarioBancarizacionServiceImpl  implements IBeneficiarioBancarizacionService{
-	
+public class BeneficiarioBancarizacionServiceImpl implements IBeneficiarioBancarizacionService{
+/*	
 	@Autowired
 	private IBeneficiarioBancarizacionDao beneficiarioDao;
 
@@ -74,4 +74,5 @@ public class BeneficiarioBancarizacionServiceImpl  implements IBeneficiarioBanca
         g.dispose();
         return imagenRedimensionada;
 	}
+*/
 }

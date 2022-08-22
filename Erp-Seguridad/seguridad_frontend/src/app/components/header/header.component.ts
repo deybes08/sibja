@@ -1,7 +1,7 @@
 import { Component, EventEmitter, Input, OnDestroy, Output, Renderer2 } from '@angular/core';
 import { Router } from '@angular/router';
 import swal from 'sweetalert2';
-//import { host } from '../../config/constantes';
+import { environment } from '../../../environments/environment';
 import pageSettings from '../../config/page-settings';
 import { LoginService } from '../../pages/views/login/login.service';
 
@@ -39,7 +39,7 @@ export class HeaderComponent implements OnDestroy {
 		this.pageSettings.pageMobileMegaMenuToggled = false;
 	}
 
-	//host=`${host}/api/upload/mostrarimagen/`;
+	host_rrhh = `${environment.host}/api/uploads/img/${this.loginService.usuario.persona.foto}`;
 	
 	constructor(private renderer: Renderer2, public loginService: LoginService, private router: Router) {
 

@@ -15,7 +15,7 @@ public interface ICausaDao extends JpaRepository<Causa, Long> {
     + "on parametricas.id_parametrica = causa.id_parametrica \n" 
     + "WHERE descripcion like '%' || replace(?1, '*', '%') || '%' \n"
     + "ORDER BY parametricas.id_parametrica", 
-    countQuery = "FROM rrhh.parametricas inner join subsidio.causa \n" 
+    countQuery = "SELECT count(*) FROM rrhh.parametricas inner join subsidio.causa \n" 
     + "on parametricas.id_parametrica = causa.id_parametrica \n" 
     + "WHERE descripcion like '%' || replace(?1, '*', '%') || '%'", 
     nativeQuery = true)

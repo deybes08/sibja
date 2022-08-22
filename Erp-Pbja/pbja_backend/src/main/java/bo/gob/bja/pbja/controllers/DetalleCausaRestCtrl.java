@@ -56,11 +56,12 @@ public class DetalleCausaRestCtrl {
 
     @PostMapping("/detalleCausa")
     public ResponseEntity<?> create(@RequestBody DetalleCausa detalleCausa) {
-
+        
         DetalleCausa detalleCausaNew = null;
         Map<String, Object> response = new HashMap<>();
 
         try {
+            
             detalleCausaNew = detalleCausaService.save(detalleCausa);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");

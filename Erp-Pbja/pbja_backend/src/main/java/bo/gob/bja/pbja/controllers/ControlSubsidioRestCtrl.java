@@ -91,6 +91,10 @@ public class ControlSubsidioRestCtrl {
 
         try {
             controlSubsidioActual.setSubsidio(controlSubsidio.getSubsidio());
+            controlSubsidioActual.setFechaControl(controlSubsidio.getFechaControl());
+            controlSubsidioActual.setPrimeraHabilitacion(controlSubsidio.getPrimeraHabilitacion());
+            controlSubsidioActual.setEstadoControlSubsidio(controlSubsidio.getEstadoControlSubsidio());
+            controlSubsidioActual.setEstado(controlSubsidio.getEstado());
 
             controlSubsidioUpdate = controlSubsidioService.save(controlSubsidioActual);
         } catch (DataAccessException e) {
@@ -100,7 +104,7 @@ public class ControlSubsidioRestCtrl {
         }
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
-        response.put("detalleCausa", controlSubsidioUpdate);
+        response.put("ControlSubsidio", controlSubsidioUpdate);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
@@ -124,6 +128,7 @@ public class ControlSubsidioRestCtrl {
         return controlSubsidioService.findBySubsidio(subsidio);
     }
 
+    
     @GetMapping("/controlSubsidio/calculaHabilitacion/{fum}/{control}")
     public ResponseEntity<?> calculaRangoFechasHabilitacion(@PathVariable Date fum, @PathVariable Date control){
         Map<String, Object> response = new HashMap<>();
