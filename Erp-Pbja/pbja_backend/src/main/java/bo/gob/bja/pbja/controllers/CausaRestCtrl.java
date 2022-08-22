@@ -34,6 +34,11 @@ public class CausaRestCtrl {
         return causaService.findAll();
     }
 
+    @GetMapping("/causa/activos")
+    public List<Causa> findCausaActivos(){
+        return causaService.findByEstadoTrue();
+    }
+
     @GetMapping("causa/page/{page}/{descripcion}")
     public Page<Causa> index(@PathVariable Integer page, @PathVariable String descripcion){  
         if(descripcion.isEmpty()){

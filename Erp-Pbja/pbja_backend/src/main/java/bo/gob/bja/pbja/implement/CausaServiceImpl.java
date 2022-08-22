@@ -47,4 +47,9 @@ public class CausaServiceImpl implements ICausaService{
     public Page<Causa> findAllCausasWithPagination(String descripcion,Pageable pageable) {
         return causaDao.findAllCausasWithPagination(descripcion,pageable);
     }
+
+    @Override
+    public List<Causa> findByEstadoTrue() {
+        return causaDao.findByEstadoTrue();
+    }
 }

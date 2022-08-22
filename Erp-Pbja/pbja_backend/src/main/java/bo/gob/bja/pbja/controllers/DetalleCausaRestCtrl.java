@@ -72,6 +72,26 @@ public class DetalleCausaRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
+    @PostMapping("/detalleCausa/lista")
+    public ResponseEntity<?> createDetalle(@RequestBody List<DetalleCausa> detalleCausas) {
+
+        DetalleCausa detalleCausaNew = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            for (DetalleCausa detalleCausa : detalleCausas) {
+                detalleCausaNew = detalleCausaService.save(detalleCausa);
+            }
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+        response.put("detalleCausa", detalleCausaNew);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
     @PutMapping("/detalleCausa/{id}")
     public ResponseEntity<?> update(@RequestBody DetalleCausa detalleCausa, @PathVariable Long id) {
         

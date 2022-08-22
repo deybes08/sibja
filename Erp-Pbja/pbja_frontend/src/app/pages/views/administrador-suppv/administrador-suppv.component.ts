@@ -38,11 +38,13 @@ import { TipoBeneficiarioService } from '../tipo-beneficiario/tipo-beneficiario.
 import { TipoBeneficiario } from '../../../entities/TipoBeneficiario';
 import { AsignacionTitularSuppv } from '../../../entities/AsignacionTitularSuppv';
 import { RangoFechaPaquete } from '../../../parametros/RangoFechaPaquete';
+import { CausaService } from '../causa/causa.service';
+import { Causa } from '../../../entities/causa.';
 
 @Component({
   selector: 'app-administrador-suppv',
   templateUrl: './administrador-suppv.component.html',
-  styles: []
+  styleUrls: ["./administrador-suppv.component.css"]
 })
 export class AdministradorSuppvComponent implements OnInit {
 
@@ -68,6 +70,11 @@ export class AdministradorSuppvComponent implements OnInit {
   paquete: Paquete[];
   tipoBeneficiario: TipoBeneficiario;
   asignacionTitularSuppv: AsignacionTitularSuppv;
+  causas: Causa[];
+  causa: Causa;
+  causasSeleccionadas: Causa[];
+  checkboxes= {};
+  animals = [];
   
   buscarBeneficiario: BuscarBeneficiario;
   pipe: DatePipe;
@@ -103,7 +110,7 @@ export class AdministradorSuppvComponent implements OnInit {
   fechaDesdeVigencia4: string;
   fechaHastaVigencia4: string;
 
-   /*****************************/
+  /*****************************/
 
   numeroPaqueteHabilitado: number;
   mesGestacionActual: number;
@@ -161,7 +168,8 @@ export class AdministradorSuppvComponent implements OnInit {
     , private titularService: TitularSuppvService
     , private router: Router
     , private asignacionTitularSuppvService: AsignacionTitularSuppvService
-    , private activateRoute: ActivatedRoute) {
+    , private activateRoute: ActivatedRoute
+    , private causaService: CausaService) {
     
       this.modalOptions = {
         backdrop: 'static',
@@ -585,6 +593,7 @@ export class AdministradorSuppvComponent implements OnInit {
             });
     });
   }
+
   detalleModalPaqueteElegido(paquete, detalleModal){
     this.ngModal.open(detalleModal, this.modalOptionsGrande);
     this.titulomodalDetalle = 'Lista de Productos';
@@ -768,8 +777,42 @@ export class AdministradorSuppvComponent implements OnInit {
     this.verControlFechaMedico = false;
     this.getAllPaqueteHabilitado();
   }
+
   closeDetalle(){
     this.ngModal.dismissAll();
     this.ngModal.open(this.paqueteventana, this.modalOptions);
+  }
+
+  suspencionSusidio(suspencionModal){
+    this.ngModal.open(suspencionModal, this.modalOptionsGrande);
+
+    this.getAllCausasActivos();
+  }
+
+  getAllCausasActivos() {
+    this.causaService.getAllCausaActivos()
+    .subscribe((response) => {
+      this.causas = response;
+      console.log('Causas:', this.causas);
+    });
+  }
+
+  closeSuspencion() {
+    this.ngModal.dismissAll();
+  }
+
+  agregarCausa(causa) {
+
+    const index = this.animals.findIndex(causaB => causaB.idParametrica === causa.idParametrica);
+    console.log(index);
+
+    if( index != -1 ) {
+      this.animals.splice(index, 1);
+      
+      console.log(this.animals);
+    } else {
+      this.animals.push(causa);
+      console.log(this.animals);
+    }
   }
 }
