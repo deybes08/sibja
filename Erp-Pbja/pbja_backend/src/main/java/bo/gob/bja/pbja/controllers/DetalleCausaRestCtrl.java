@@ -119,4 +119,22 @@ public class DetalleCausaRestCtrl {
     public List<DetalleCausa> listaProductoCausa(@PathVariable Causa causa){
         return detalleCausaService.findByCausa(causa);
     }
+
+    @GetMapping("/detalleCausa/subsidio/{idSubsidio}")
+    public ResponseEntity<?> devDetalleCausaPorSubsidio(@PathVariable Long idSubsidio){
+        
+        DetalleCausa detalleCausa = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            detalleCausa = detalleCausaService.devDetalleCausaPorSubsidio(idSubsidio);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "OK");
+        response.put("detalleCausa", detalleCausa);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+    }
 }

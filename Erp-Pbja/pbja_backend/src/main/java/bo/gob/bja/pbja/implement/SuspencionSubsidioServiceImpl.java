@@ -43,7 +43,7 @@ public class SuspencionSubsidioServiceImpl implements ISuspencionSubsidioService
     }
 
     @Override
-    public List<SuspencionSubsidio> findBySubsidio(Subsidio subsidio) {
+    public SuspencionSubsidio findBySubsidio(Subsidio subsidio) {
         return suspencionSubsidioDao.findBySubsidio(subsidio);
     }
 }

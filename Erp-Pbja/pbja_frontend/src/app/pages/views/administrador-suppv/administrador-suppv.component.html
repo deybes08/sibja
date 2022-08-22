@@ -173,17 +173,7 @@
             </div>
         </div>
 
-        <div class="row">
-            <div class="col-md-12 text-right">
-                <a
-                href="javascript:void(0)"
-                class="btn btn-sm btn-success"
-                title="NUEVO REGISTRO SUBSIDIO"
-                (click)="crearHabilitacion(am,undefined)">
-                    <i class="fa fa-book"></i> Nuevo Registro Subsidio
-                </a>
-            </div>
-        </div>
+        
 
 <!-- NUEVO Y SU EMBARAZO ESTA REGISTRADO EN EL ISALLAVI II -->
         <div data-scrollbar="true" data-height="280px" [hidden]="!verControlesSUPPV">
@@ -239,109 +229,152 @@
 
 <!-- SE MUESTRA LA LISTA DE SUPPV EN EL NUEVO SISTEMA -->
         <div data-scrollbar="true" data-height="280px" [hidden]="verControlesSUPPV">
-            <div class="panel panel-primary">
-                <div class="panel-heading">SUPPV</div>
-                <div class="panel-body">
+            <div class="row">
+                <div class="col-md-6">
+                    <b>Total de Embarazos registrados: {{totalEmbarazo}}</b>
+                </div>
+                <div class="col-md-6 text-right">
+                    <a
+                    href="javascript:void(0)"
+                    class="btn btn-sm btn-success"
+                    title="NUEVO REGISTRO SUBSIDIO"
+                    (click)="crearHabilitacion(am,undefined)">
+                        <i class="fa fa-book"></i> Nuevo Registro Subsidio
+                    </a>
+                </div>
+                <div class="col-md-2">
+                    <label for="nroEmbarazoLista">Número de embarazo</label>
+                    <select 
+                    class="form-control small p-l-5 p-r-5" 
+                    name="nroEmbarazoLista" 
+                    [(ngModel)]="nroEmbarazoLista"
+                    (ngModelChange)="(getEmabarazo(nroEmbarazoLista))">
+                        <option 
+                        *ngFor="let _item of nroEmbarazosLista" 
+                        [ngValue]="_item">
+                            {{_item}}
+                        </option>
+                    </select>
+                </div>
+            </div>
+            <p>
+            <div class="row" [hidden]="!verControlesHabilitados">
+
+                <div class="col-md-12">
                     <div class="row">
-                        <div class="col-md-6 text-left"><b>Embarazos registrados: {{totalEmbarazo}}</b></div>
-                        <div class="col-md-6 text-right">
-                            <a
-                            href="javascript:void(0)"
-                            class="btn btn-sm btn-success"
-                            title="Finalizar Subsidio por Cumplimiento"
-                            (click)="crearHabilitacion(am,undefined)">
-                                Subsidio Finalizado
-                            </a> 
-                            <a
-                            href="javascript:void(0)"
-                            class="btn btn-sm btn-danger"
-                            title="Registar la Suspención del Subsidio"
-                            (click)="registrarSuspencionSubsidio(suspencion,nroEmbarazoLista)">
-                                Suspención del Subsidio
-                            </a>
+                        <div class="col-md-6">
+                            <div class="panel panel-info">
+                                <div class="panel-heading">
+                                    <b>Datos del Embarazo</b>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <label for="vistaF">F.U.M.</label>
+                                            <input
+                                            type="text" 
+                                            class="form-control" 
+                                            name="vistaF" 
+                                            #vistaF="ngModel"
+                                            [(ngModel)]="vistaFUM" 
+                                            [disabled]="true">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="vistaHab">F.U.P.</label>
+                                            <input
+                                            type="text" 
+                                            class="form-control" 
+                                            name="vistaHab" 
+                                            #vistaHab="ngModel"
+                                            [(ngModel)]="vistaFUP" 
+                                            [disabled]="true">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="vistaHab">Talla [cm]</label>
+                                            <input
+                                            type="text" 
+                                            class="form-control" 
+                                            name="vistaHab" 
+                                            #vistaHab="ngModel"
+                                            [(ngModel)]="vistaTalla" 
+                                            [disabled]="true">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="vistaHab">A.R.O.</label>
+                                            <input
+                                            type="text" 
+                                            class="form-control" 
+                                            name="vistaHab" 
+                                            #vistaHab="ngModel"
+                                            [(ngModel)]="vistaARO" 
+                                            [disabled]="true">
+                                        </div>
+                                        
+                                    </div>
+                                </div>
+                            </div>
                         </div>
+
+                        <div class="col-md-6">
+                            <div class="panel panel-info">
+                                <div class="panel-heading">
+                                    <b>Datos de la Inscripción</b>
+                                </div>
+                                <div class="panel-body">
+                                    <div class="row">
+                                        <div class="col-md-3">
+                                            <label for="vistaHab">Fecha Habilitación</label>
+                                            <input
+                                            type="text" 
+                                            class="form-control" 
+                                            name="vistaHab" 
+                                            #vistaHab="ngModel"
+                                            [(ngModel)]="vistaHabilitacion" 
+                                            [disabled]="true">
+                                        </div>
+                                        <div class="col-md-3">
+                                            <label for="vistaHab">Fecha Conclución</label>
+                                            <input
+                                            type="text" 
+                                            class="form-control" 
+                                            name="vistaHab" 
+                                            #vistaHab="ngModel"
+                                            [(ngModel)]="vistaConclusion" 
+                                            [disabled]="true">
+                                        </div>
+                                        <div class="col-md-6" [hidden]="verSuspencionSubsidio">
+                                            <label>Causa de la Salida: </label>
+                                            <b><label class="text-danger mr-2"> {{detalleCausa.causa.descripcion}}</label></b>
+                                        </div>
+                                        <div class="col-md-3" [hidden]="!verSuspencionSubsidio">
+                                            <a
+                                            href="javascript:void(0)"
+                                            class="btn btn-sm btn-warning"
+                                            title="Finalizar Subsidio por Cumplimiento"
+                                            (click)="crearHabilitacion(am,undefined)">
+                                                Finalizar Subsidio
+                                            </a>
+                                        </div>
+                                        <div class="col-md-3" [hidden]="!verSuspencionSubsidio">
+                                            <a
+                                            href="javascript:void(0)"
+                                            class="btn btn-sm btn-danger"
+                                            title="Registar la Suspención del Subsidio"
+                                            (click)="registrarSuspencionSubsidio(suspencion,nroEmbarazoLista)">
+                                                Suspención del Subsidio
+                                            </a>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
                     </div>
+                </div>
+
+                <div class="col-md-12">
                     <div class="row">
-                        <div class="col-md-2">
-                            <label for="nroEmbarazoLista">Número de embarazo</label>
-                            <select 
-                            class="form-control small p-l-5 p-r-5" 
-                            name="nroEmbarazoLista" 
-                            [(ngModel)]="nroEmbarazoLista"
-                            (ngModelChange)="(getEmabarazo(nroEmbarazoLista))">
-                                <option 
-                                *ngFor="let _item of nroEmbarazosLista" 
-                                [ngValue]="_item">
-                                    {{_item}}
-                                </option>
-                            </select>
-                        </div>
-                        <div class="col-md-2">
-                            <label for="vistaF">F.U.M.</label>
-                            <input
-                            type="text" 
-                            class="form-control" 
-                            name="vistaF" 
-                            #vistaF="ngModel"
-                            [(ngModel)]="vistaFUM" 
-                            [disabled]="true">
-                        </div>
-                        <div class="col-md-2">
-                            <label for="vistaHab">F.U.P.</label>
-                            <input
-                            type="text" 
-                            class="form-control" 
-                            name="vistaHab" 
-                            #vistaHab="ngModel"
-                            [(ngModel)]="vistaFUP" 
-                            [disabled]="true">
-                        </div>
-                        <div class="col-md-1">
-                            <label for="vistaHab">Talla [cm]</label>
-                            <input
-                            type="text" 
-                            class="form-control" 
-                            name="vistaHab" 
-                            #vistaHab="ngModel"
-                            [(ngModel)]="vistaTalla" 
-                            [disabled]="true">
-                        </div>
-                        <div class="col-md-1">
-                            <label for="vistaHab">A.R.O.</label>
-                            <input
-                            type="text" 
-                            class="form-control" 
-                            name="vistaHab" 
-                            #vistaHab="ngModel"
-                            [(ngModel)]="vistaARO" 
-                            [disabled]="true">
-                        </div>
-                        <div class="col-md-2">
-                            <label for="vistaHab">Fecha Habilitación</label>
-                            <input
-                            type="text" 
-                            class="form-control" 
-                            name="vistaHab" 
-                            #vistaHab="ngModel"
-                            [(ngModel)]="vistaHabilitacion" 
-                            [disabled]="true">
-                        </div>
-                        <div class="col-md-2">
-                            <label for="vistaHab">Fecha Conclución</label>
-                            <input
-                            type="text" 
-                            class="form-control" 
-                            name="vistaHab" 
-                            #vistaHab="ngModel"
-                            [(ngModel)]="vistaConclusion" 
-                            [disabled]="true">
-                        </div>
-                    </div>
-                    <div class="row">
-                        <p></p>
-                    </div>
-                    <div class="row" [hidden]="!verControlesHabilitados">
-                        
                         <div class="col-md-3">
                             <div class="panel panel-primary">
                                 <div class="panel-heading">
@@ -805,10 +838,12 @@
                                 </div>
                             </div>
                         </div>
-                    </div>
 
+                    </div>
                 </div>
+                
             </div>
+
         </div>
     </div>
 </panel>

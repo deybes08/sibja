@@ -63,6 +63,7 @@ export class AdministradorSuppvComponent implements OnInit {
   verDatosTitularSuppv: boolean = true;
   verBeneficiariaTitularSuppv: boolean = true;
   verBotonTitularSuppv: boolean = true;
+  verSuspencionSubsidio: boolean = true;
   
   modalOptions: NgbModalOptions;
   modalOptionsGrande: NgbModalOptions;
@@ -142,7 +143,7 @@ export class AdministradorSuppvComponent implements OnInit {
   corresponsabilidadesSuppv: CorresponsabilidadSuppv[];
   paqueteHabilitados: PaqueteHabilitado[];
   causas: Causa[];
-  
+  asignacionTitularesSuppv: AsignacionTitularSuppv[];
 
   constructor(private ngModal: NgbModal
     , private detallePaqueteService: DetallePaqueteService
@@ -201,6 +202,8 @@ export class AdministradorSuppvComponent implements OnInit {
     this.paqueteHabilitado3.controlSubsidio = new ControlSubsidio();
     this.paqueteHabilitado4 = new PaqueteHabilitado();
     this.paqueteHabilitado4.controlSubsidio = new ControlSubsidio();
+    this.detalleCausa = new DetalleCausa();
+    this.detalleCausa.causa = new Causa();
     
     this.getAllPaquete();
     this.getAllTipoEmbarazo();
@@ -252,8 +255,13 @@ export class AdministradorSuppvComponent implements OnInit {
 
         this.asignacionTitularSuppvService.getAsignacionTitularSuppvIdsubsidio(idSubsidio)
         .subscribe((response) => {
-          if(response.mensaje == 'OK'){
-            this.titular = response.asignacionTitularSuppv.titular;
+          this.asignacionTitularesSuppv = response as AsignacionTitularSuppv[];
+
+          if(this.asignacionTitularesSuppv.length > 0){
+            this.asignacionTitularSuppv = this.asignacionTitularesSuppv.filter(
+              element => element.estado == true)[0];
+
+            this.titular = this.asignacionTitularSuppv.titular;
 
             this.verTitularSuppv = true;
             this.verBotonTitularSuppv= true;
@@ -266,7 +274,6 @@ export class AdministradorSuppvComponent implements OnInit {
               this.verBeneficiariaTitularSuppv = true;
               this.verDatosTitularSuppv = false;
             }
-            
           }
           else{
             this.verBeneficiariaTitularSuppv = true;
@@ -275,6 +282,7 @@ export class AdministradorSuppvComponent implements OnInit {
             this.verTitularSuppv = false;
             this.verBotonTitularSuppv= false;
           }
+
         });
       }
     });
@@ -548,9 +556,26 @@ export class AdministradorSuppvComponent implements OnInit {
           this.vistaARO = 'SI';
         }
         this.vistaHabilitacion = auxpaqueteHabilitado.controlSubsidio.subsidio.fechaHabilitacion.toString();
+        
         this.vistaConclusion = '';
         if(auxpaqueteHabilitado.controlSubsidio.subsidio.fechaConclusion != undefined){
           this.vistaConclusion = auxpaqueteHabilitado.controlSubsidio.subsidio.fechaConclusion.toString();
+
+          this.detalleCausaService.getDetalleCausaPorSubsidio(auxpaqueteHabilitado.controlSubsidio.subsidio.idSubsidio)
+          .subscribe((response) => {
+            this.detalleCausa = response.detalleCausa;
+
+            this.verSuspencionSubsidio = false;
+
+            this.verBotonEditarPaquete1 = false;
+            this.verBotonEditarPaquete2 = false;
+            this.verBotonEditarPaquete3 = false;
+            this.verBotonEditarPaquete4 = false;
+            this.verBotonEliminarPaquete1 = false;
+            this.verBotonEliminarPaquete2 = false;
+            this.verBotonEliminarPaquete3 = false;
+            this.verBotonEliminarPaquete4 = false;
+          });          
         }
 
         this.controlSubsidioService.getGeneraCronogramaSuppv(
@@ -1198,7 +1223,7 @@ export class AdministradorSuppvComponent implements OnInit {
     this.ngModal.open(this.paqueteventana, this.modalOptions);
   }
 
-  //
+  //manejo de Suspension Subsidio
 
   registrarSuspencionSubsidio(suspencion, nroEmbarazoLista){
     if(nroEmbarazoLista != undefined){
@@ -1224,13 +1249,11 @@ export class AdministradorSuppvComponent implements OnInit {
       this.ngModal.open(suspencion, this.modalOptions);
     }    
   }
-
   compararcausa(o1: Causa, o2: Causa): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
     ? false
     : o1.idParametrica === o2.idParametrica;
   }
-
   createSuspencion(): void{
     
     swal.fire({
@@ -1245,32 +1268,40 @@ export class AdministradorSuppvComponent implements OnInit {
     .then((result) => {
       if (result.value) {
         this.detalleCausa.suspencionSubsidio.fechaSuspencion = formatdatepicker(this.fechaSuspencion);
+        this.detalleCausa.suspencionSubsidio.subsidio.fechaConclusion = formatdatepicker(this.fechaSuspencion);
         
         this.suspencionSubsidioService.createSuspencionSubsidio(this.detalleCausa.suspencionSubsidio)
         .subscribe((response) => {
           this.detalleCausa.suspencionSubsidio = response.suspencionSubsidio as SuspencionSubsidio;
           
-          console.log(this.detalleCausa);
-
           this.detalleCausaService.createDetalleCausa(this.detalleCausa)
           .subscribe((response) => {
             this.detalleCausa = response.detalleCausa;
 
-            swal.fire({
-              title: 'Nuevo Registro',
-              html:
-              `<b> Causa ${this.detalleCausa.causa.descripcion}</b> : ${response.mensaje}`,
-              icon: 'success',
-              confirmButtonColor: '#3085d6',
-              confirmButtonText: 'Si'
-            })
-            .then((result) => {
-              if (result.value) {
-                this.estadoBoton = true;
-              }
-            });
-          });
+            this.subsidioService.updateSubsidio(this.detalleCausa.suspencionSubsidio.subsidio)
+            .subscribe((response) => {
+              this.detalleCausa.suspencionSubsidio.subsidio = response as Subsidio;
+              this.vistaConclusion = this.detalleCausa.suspencionSubsidio.subsidio.fechaConclusion;
 
+              this.close();
+
+              swal.fire({
+                title: 'Realizado',
+                html:
+                `<b> Causa ${this.detalleCausa.causa.descripcion}</b> : ${response.mensaje}`,
+                icon: 'success',
+                confirmButtonColor: '#3085d6',
+                confirmButtonText: 'Si'
+              })
+              .then((result) => {
+                if (result.value) {
+                  this.estadoBoton = true;
+                }
+              });
+
+            });
+            
+          });
         });
       }
     });

@@ -44,7 +44,7 @@ public class AsignacionTitularSuppvServiceImpl implements IAsignacionTitularSupp
 
     @Override
     @Transactional(readOnly = true)
-    public AsignacionTitularSuppv devAsignacionTitularSuppvIdsubsidio(Long idsubsidio) {
+    public List<AsignacionTitularSuppv> devAsignacionTitularSuppvIdsubsidio(Long idsubsidio) {
         return asignacionTitularSuppvDao.devAsignacionTitularSuppvIdsubsidio(idsubsidio);
     }
 }

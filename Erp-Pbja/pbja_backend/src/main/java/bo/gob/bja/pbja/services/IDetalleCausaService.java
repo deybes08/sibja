@@ -16,4 +16,6 @@ public interface IDetalleCausaService {
     public void delete(Long id);
     
     public List<DetalleCausa> findByCausa(Causa causa);
+
+    public DetalleCausa devDetalleCausaPorSubsidio(Long idSubsidio);
 }
