@@ -16,8 +16,6 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-
-import bo.gob.bja.pbja.entities.DetalleCausa;
 import bo.gob.bja.pbja.entities.SuspencionSubsidio;
 import bo.gob.bja.pbja.services.ISuspencionSubsidioService;
 
