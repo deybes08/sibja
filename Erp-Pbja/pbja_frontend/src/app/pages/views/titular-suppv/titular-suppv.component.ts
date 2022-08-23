@@ -68,7 +68,9 @@ export class TitularSuppvComponent implements OnInit {
   subsidio: Subsidio;
   ruta: string;
   asignacionTitularSuppv: AsignacionTitularSuppv;
+  asignacionTitularSuppvHistorial: AsignacionTitularSuppv;
   asignacionesTitularSuppv: AsignacionTitularSuppv[];
+  asignacionesTitularSuppvHistorial: AsignacionTitularSuppv[];
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -149,6 +151,8 @@ export class TitularSuppvComponent implements OnInit {
         this.subsidioService.getSubsidio(params.idsubsidio)
         .subscribe((response) => {
           this.subsidio = response;
+
+          this.getAllTitular();
         });
       }
     );
@@ -515,11 +519,15 @@ export class TitularSuppvComponent implements OnInit {
       }
     });
   }
-  update(): void {
+  update(titularAux): void {
+    var aux = this.titular;
+    if(titularAux != undefined){
+      aux = titularAux;
+    }
     swal.fire({
       title: 'Pregunta',
       html: `¿Está seguro de habilitar como Titular de Subsidio a <b>
-        ${this.titular.beneficiario.primerApellido} ${this.titular.beneficiario.segundoApellido} ${this.titular.beneficiario.nombres}</b> ?`,
+        ${aux.beneficiario.primerApellido} ${aux.beneficiario.segundoApellido} ${aux.beneficiario.nombres}</b> ?`,
       icon: 'question',
       showCancelButton: true,
       confirmButtonColor: '#00acac',
@@ -528,6 +536,10 @@ export class TitularSuppvComponent implements OnInit {
     })
     .then((result) => {
       if (result.value) {
+        if(titularAux != undefined){
+          this.titular = titularAux;
+        }
+
         this.titularService.updateTitular(this.titular)
         .subscribe((response) => {
 
@@ -687,6 +699,12 @@ export class TitularSuppvComponent implements OnInit {
     });
   }
 
+  getAllTitular() {
+    this.asignacionTitularSuppvService.getAsignacionTitularSuppvIdsubsidio(this.subsidio.idSubsidio)
+    .subscribe((response) => {
+      this.asignacionesTitularSuppvHistorial = response;
+    });
+  }
   getAllTipoDocumentos() {
     this.tipoDocumentoService.getAllTipoDocumentos().subscribe((response) => {
       this.tipoDocumentos = response.filter(persona => persona.tipoDocumento != 'PASAPORTE');

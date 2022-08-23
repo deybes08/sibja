@@ -11,7 +11,10 @@ public interface ICorresponsabilidadSuppvDao extends JpaRepository<Corresponsabi
     
     @Query(value = "select cr.Id,cr.NumeroEmbarazo,cast(cr.FechaInscripcion as date) as FechaInscripcion \n" 
 		+ ",cast(cr.FechaUltimaMenstruacion as date) as FechaUltimaMenstruacion \n" 
-        + ",cast(cr.FechaUltimoParto as date) as FechaUltimoParto, crd.TallaCm, upper(crd.Embarazo) as TipoEmbarazo, cmd.ARO \n" 
+        + ",case cr.FechaUltimoParto \n" 
+        + "when '' then '' when null then '' when '1900-01-01' then '' \n" 
+        + "else convert(varchar(10),cast(cr.FechaUltimoParto as date)) end FechaUltimoParto \n" 
+        + ", crd.TallaCm, upper(crd.Embarazo) as TipoEmbarazo, cmd.ARO \n" 
 		+ ",case cm.NumeroControl when 5 then 'CP'	else 'CPN0' + convert(varchar,cm.NumeroControl) \n"
 		+ "end as UltimoControl, cast(cm.FechaControlReal as date) as FechaUltimoControl \n"
 		+ "from BJACENTRAL.dbo.Familias fa inner join BJACENTRAL.dbo.GruposFamiliares gf \n"
