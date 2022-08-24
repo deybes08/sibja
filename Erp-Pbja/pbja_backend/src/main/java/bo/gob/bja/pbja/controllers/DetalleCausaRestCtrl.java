@@ -133,7 +133,12 @@ public class DetalleCausaRestCtrl {
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        response.put("mensaje", "OK");
+        if(detalleCausa != null){
+            response.put("mensaje", "OK");
+        }
+        else{
+            response.put("mensaje", "No existe");
+        }
         response.put("detalleCausa", detalleCausa);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }

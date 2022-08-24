@@ -15,11 +15,11 @@
             <div class="col-md-6">
                 <div class="row">
                     <div class="col-md-2 text-center">
+                        <b><label>GESTANTE</label></b><p>
                         <img  
                         src="{{rutaImagenDefault}}"
                         class="img-thumbnail rounded" 
                         style="width: 150px;">
-                        <label for="menX">Beneficiaria del SUPPV</label>
                     </div>
                     <div class="col-md-10 text-left">
                         <div class="row">
@@ -48,14 +48,6 @@
                         </div>
                         <div class="row">
                             <b>
-                                <label class="text-info mr-2">TIPO SANGRE:</label>
-                                <label>
-                                    {{beneficiarioCondicion.beneficiario.tipoSangre}}
-                                </label>
-                            </b>
-                        </div>
-                        <div class="row">
-                            <b>
                                 <label class="text-info mr-2">CELULAR:</label>
                                 <label>
                                     {{beneficiarioCondicion.beneficiario.celular}}
@@ -70,17 +62,17 @@
             <div class="col-md-6">
                 <div class="row">
                     <div class="col-md-2 text-center">
+                        <b><label>TITULAR</label></b><p>
                         <img  
                         src="{{rutaImagenDefault}}"
                         class="img-thumbnail rounded" 
                         style="width: 150px;">
-                        <label for="menX">Titular de SUPPV</label>
                     </div>
                     <!-- NO EXISTE TITULAR -->
                     <div class="col-md-10" [hidden]="verTitularSuppv">
-                        <label for="menX"></label>
+                        <label></label>
                         <p>
-                        <label for="menX">No existe un Titular asignado al beneficiario</label>
+                        <label>No existe un Titular asignado.</label>
                         <p>
                         <button 
                         class="btn btn-success" 
@@ -94,7 +86,7 @@
                         <div class="row">
                             <div class="col-md-8">
                                 <div class="row">
-                                    <b><label class="text-info mr-2">EL TITULAR ES LA MISMA BENEFICIARIA</label></b>
+                                    <b><label class="text-info mr-2">EL TITULAR ES LA MISMA GESTANTE</label></b>
                                 </div>
                                 <div class="row">
                                     <b>
@@ -108,13 +100,12 @@
                             <div class="col-md-4">
                                 <button 
                                 class="btn btn-success" 
+                                [hidden]="verBotonTitularSuppv"
                                 (click)="asignarTitular()">
                                     Cambiar Titular
                                 </button>
                             </div>
                         </div>
-
-                        
                     </div>
                     <!-- OTRO TITULAR QUE NO ES LA BENEFICIARIA -->
                     <div class="col-md-10 text-left" [hidden]="verDatosTitularSuppv">
@@ -146,14 +137,6 @@
                                 </div>
                                 <div class="row">
                                     <b>
-                                        <label class="text-info mr-2">TIPO SANGRE:</label>
-                                        <label>
-                                            {{titular.beneficiario.tipoSangre}}
-                                        </label>
-                                    </b>
-                                </div>
-                                <div class="row">
-                                    <b>
                                         <label class="text-info mr-2">CELULAR:</label>
                                         <label>
                                             {{titular.beneficiario.celular}}
@@ -162,7 +145,10 @@
                                 </div>
                             </div>
                             <div class="col-md-4">
-                                <button class="btn btn-success" (click)="asignarTitular()">
+                                <button 
+                                class="btn btn-success" 
+                                [hidden]="verBotonTitularSuppv"
+                                (click)="asignarTitular()">
                                     Cambiar Titular
                                 </button>
                             </div>
@@ -362,7 +348,8 @@
                                             [disabled]="true">
                                         </div>
                                         <div class="col-md-6" [hidden]="verSuspencionSubsidio">
-                                            <label>Causa de la Salida: </label>
+                                            <label>Estado:</label>
+                                            <p>
                                             <b><label class="text-danger mr-2"> {{detalleCausa.causa.descripcion}}</label></b>
                                         </div>
                                         <div class="col-md-3" [hidden]="!verSuspencionSubsidio">
@@ -370,7 +357,7 @@
                                             href="javascript:void(0)"
                                             class="btn btn-sm btn-warning"
                                             title="Finalizar Subsidio por Cumplimiento"
-                                            (click)="crearHabilitacion(am,undefined)">
+                                            (click)="registrarFinalizacionSubsidio(finalizado, nroEmbarazoLista)">
                                                 Finalizar Subsidio
                                             </a>
                                         </div>
@@ -1545,6 +1532,60 @@
             [disabled]="myForm.invalid">
                 <i class="fas fa-save"></i>
                 Guardar Cambios
+            </button>
+        
+            <button
+            class="btn btn-danger"
+            (click)="close()">
+                <i class="fas fa-times"></i>
+                Cerrar
+            </button>
+        </div>
+    </div>
+</ng-template>
+
+<!-- modal SUBSIDIO FINALIZADO-->
+<ng-template #finalizado let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulomodal }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+        <form #myForm="ngForm">
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b><label for="abreviatura">Fecha de Finalización del Subsidio</label>
+                    <input
+                        class="form-control" 
+                        placeholder="yyyy-mm-dd" 
+                        ngbDatepicker name="fechaN"
+                        #fechaN="ngbDatepicker" 
+                        [minDate]="fechaLimitInicio" 
+                        [maxDate]="fechaLimitFin"
+                        [(ngModel)]="fechaSuspencion"
+                        (click)="fechaN.toggle()" 
+                        [disabled]="false" 
+                        readonly 
+                        required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="fechaN?.errors?.required">Campo requerido</strong>
+                    </div>
+                    <button class="btn btn-primary fa fa-calendar" (click)="fechaN.toggle()" type="button">
+                    </button>
+                </div>
+
+            </div>
+        </form>
+        <div class="modal-footer">
+            <button
+            class="btn btn-success"
+            (click)="createFinalizacion()"
+            [hidden]="!nuevo"
+            [disabled]="myForm.invalid">
+                <i class="fas fa-save"></i>
+                Guardar
             </button>
         
             <button

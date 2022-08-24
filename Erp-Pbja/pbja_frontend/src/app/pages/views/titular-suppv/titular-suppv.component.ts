@@ -548,9 +548,12 @@ export class TitularSuppvComponent implements OnInit {
             this.asignacionesTitularSuppv = response as AsignacionTitularSuppv[];
 
             if(this.asignacionesTitularSuppv.length > 0){//tiene asignado por lo menos a 1 titular
-
+              
               var auxasignacionesTitular = this.asignacionesTitularSuppv.filter(
                 asignacionTitularSuppv => asignacionTitularSuppv.titular.idTitular == this.titular.idTitular)[0];
+                
+              console.log(auxasignacionesTitular);
+
               if(auxasignacionesTitular != undefined){//el titular ya fue asignado anteriormente
                 this.asignacionesTitularSuppv.forEach(element => {//todos los titulares se los da de baja
                   if(element.titular.idTitular != auxasignacionesTitular.titular.idTitular){
@@ -585,7 +588,7 @@ export class TitularSuppvComponent implements OnInit {
               }
               else{//no fue asignado como titular al SUPPV
                 this.asignacionesTitularSuppv.forEach(element => {//todos los titulares se los da de baja
-                  if(element.titular.idTitular != auxasignacionesTitular.titular.idTitular){
+                  if(element.titular.idTitular != this.titular.idTitular){
                     element.estado = false;
                     this.asignacionTitularSuppvService.updateAsignacionTitularSuppv(element)
                     .subscribe((response) => {
