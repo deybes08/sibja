@@ -15,7 +15,7 @@
             <div class="panel-heading">
               <b>Datos Generales del Subsidio</b>
             </div>
-            <div class="panel-body">
+            <div class="panel-body bg-purple-transparent-1">
               <div class="row">
                 <div class="col-md-4">
                   <b>
@@ -407,6 +407,23 @@
               <div class="row">
 
                 <div class="col-md-3">
+                  <label for="correoElectronico">Pais</label>
+                  <select 
+                  [compareWith]="compararPais" 
+                  class="form-control small p-l-5 p-r-5" 
+                  name="pais" [disabled]="bloquearDatos"
+                  [(ngModel)]="titular.beneficiario.pais" 
+                  #pais="ngModel"
+                  [ngClass]="{'is-invalid animated shake': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
+                  required>
+                      <option 
+                      *ngFor="let pais of paises" 
+                      [ngValue]="pais">
+                          {{pais.descripcionPais}}
+                      </option>
+                  </select>
+                </div>
+                <div class="col-md-3">
                   <label for="tipoSangre">Tipo de Sangre</label>
                   <select
                   class="form-control small p-l-5 p-r-5" name="tipoSangre"
@@ -425,25 +442,6 @@
                     <option [ngValue]="'AB(+)'">AB(+)</option>
                     <option [ngValue]="'AB(-)'">AB(-)</option>
                   </select>
-                </div>
-                <div class="col-md-3">
-                  <label for="correoElectronico">Correo Electronico</label>
-                  <input
-                  type="email" [(ngModel)]="titular.beneficiario.correoElectronico"
-                  name="correoElectronico" class="form-control"
-                  placeholder="Ej. xx@presidencia.gob.bo" #correoElectronico="ngModel"
-                  minlength="9"
-                  pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$"
-                  [ngClass]="{'is-invalid': correoElectronico?.errors && (correoElectronico?.touched || correoElectronico?.dirty),
-                  'is-valid':correoElectronico?.valid}">
-                  <div class="invalid-feedback">
-                    <strong *ngIf="correoElectronico?.errors?.minlength">
-                      Se requiere {{correoElectronico?.errors?.minlength.requiredLength}} caracteres.
-                    </strong>
-                    <strong *ngIf="correoElectronico?.errors?.pattern">
-                      Ingrese un correo valido.
-                    </strong>
-                  </div>
                 </div>
                 <div class="col-md-3">
                   <label for="telefono">Teléfono</label>

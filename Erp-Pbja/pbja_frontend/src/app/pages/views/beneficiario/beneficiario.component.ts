@@ -139,14 +139,14 @@ export class BeneficiarioComponent implements OnInit {
     this.gestanteSuppv = gestante;
     this.asignarValor();
     this.ngModal.open(verificar, this.modalOptions);
-    this.tituloModal = "Verificar Datos de Gestante";
+    this.tituloModal = "Verificar Datos de la Gestante";
     this.nuevo = false;
   }
   datosGestante(beneficiario, verificar) {
     this.beneficiario = beneficiario;
     this.bloquearDatos = true;
     this.ngModal.open(verificar, this.modalOptions);
-    this.tituloModal = "Datos Gestante";
+    this.tituloModal = "Datos de la Gestante";
     this.nuevo = true;
   }
 
