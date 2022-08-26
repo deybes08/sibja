@@ -61,6 +61,7 @@ export class BeneficiarioComponent implements OnInit {
 
   modalOptions: NgbModalOptions;
   pipe: DatePipe;
+  edadPersona: string;
 
   constructor(
     private ngModal: NgbModal,
@@ -139,6 +140,8 @@ export class BeneficiarioComponent implements OnInit {
   verificarGestante(gestante, verificar) {
     this.gestanteSuppv = gestante;
     this.asignarValor();
+    var pEdad = this.calculoEdad(this.gestanteSuppv.fechaNacimiento);
+    this.edadPersona = pEdad;
     this.ngModal.open(verificar, this.modalOptions);
     this.tituloModal = "Verificar Datos de la Gestante";
     this.nuevo = false;
@@ -146,6 +149,8 @@ export class BeneficiarioComponent implements OnInit {
   datosGestante(beneficiario, verificar) {
     this.beneficiario = beneficiario;
     this.bloquearDatos = true;
+    var pEdad = this.calculoEdad(this.beneficiario.fechaNacimiento);
+    this.edadPersona = pEdad;
     this.ngModal.open(verificar, this.modalOptions);
     this.tituloModal = "Datos de la Gestante";
     this.nuevo = true;
@@ -268,5 +273,24 @@ export class BeneficiarioComponent implements OnInit {
   close() {
     this.ngModal.dismissAll();
   }
-
+  calculoEdad(nacimiento) {
+    var fechaNace = new Date(nacimiento);
+    var fechaActual = new Date();
+ 
+    var dias_tranascurridos = Math.floor(
+      ((fechaActual.getTime() - fechaNace.getTime()) / (1000 * 60 * 60 * 24) )); 
+	  var anios = Math.floor(dias_tranascurridos/365);
+    var meses_1 = dias_tranascurridos % 365;
+    var meses = Math.floor(meses_1/30);
+    //var dias = meses_1 % 30; 
+    
+    var edadCadena = anios.toString() + ' años';
+    if(meses > 1){
+      edadCadena = edadCadena + ' y ' + meses.toString() + ' meses';
+    }    
+    if(meses == 1){
+      edadCadena = edadCadena + ' y ' + meses.toString() + ' mes';
+    }
+    return edadCadena;
+  }
 }

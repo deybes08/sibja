@@ -1600,326 +1600,6 @@
     </div>
 </ng-template>
 
-<!-- Modal Datos Beneficiaria -->
-<ng-template #mdVerGestante let-c="close" let-d="dismiss" >
-    <div class="modal-header">
-        <h4 class="modal-title">{{ titulomodal }}</h4>
-    </div>
-    <div class="modal-body">
-        <div class="row">
-            <p class="text text-danger">(*) Campos Obligatorios</p>
-        </div>
-        <form #myForm="ngForm">
-            <div class="form-row">
-                <div class="form-group col-md-3">
-                    <label for="celular">Fecha Nacimiento(yyyy-mm-dd)</label>
-                    <input 
-                    type="text" 
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.fechaNacimiento" 
-                    name="fechaNacimiento" 
-                    class="form-control"
-                    disabled="true" 
-                    >
-                </div>
-
-                <div class="form-group col-md-3">
-                    <b class="text-danger">*</b>
-                    <label for="tipoDocumento">Tipo Documento</label>
-                    <select 
-                    [compareWith]="compararTipoDocumento" 
-                    class="form-control small p-l-5 p-r-5" 
-                    name="tipoDocumento" [disabled]="bloquearDatos"
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.tipoDocumento" 
-                    #tDocumento="ngModel"
-                    [ngClass]="{'is-invalid animated shake': tDocumento?.errors && (tDocumento?.touched || tDocumento?.dirty), 'is-valid':tDocumento?.valid}"
-                    required>
-                        <option 
-                        *ngFor="let tipoDocumento of tipoDocumentos" 
-                        [ngValue]="tipoDocumento">
-                            {{tipoDocumento.tipoDocumento}}
-                        </option>
-                    </select>
-
-                    <div class="invalid-feedback">
-                        <strong *ngIf="tDocumento?.errors?.required">
-                        Campo requerido
-                        </strong>
-                    </div>
-                </div>
-
-                <div class="form-group col-md-3">
-                    <div>
-                        <label>Nro. Documento / Extensión</label>
-                    </div>
-                    <div class="input-group">
-                        <input 
-                        type="text" 
-                        [(ngModel)]="beneficiarioCondicion.beneficiario.nroDocumento" 
-                        name="nroDocumento" 
-                        class="form-control"
-                        disabled="false" 
-                        >    
-                        <input 
-                        type="text" 
-                        [(ngModel)]="beneficiarioCondicion.beneficiario.complemento" 
-                        name="complemento" 
-                        class="form-control"
-                        disabled="false"
-                        [hidden]="false"
-                        >             
-                    </div>
-                </div>
-
-                <div class="form-group col-md-3">
-                    <label for="expedido">Expedido en:</label>
-                    <select 
-                    name="extension" 
-                    class="form-control" 
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.extension" 
-                    #extension="ngModel"
-                    [disabled]="true"
-                    [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
-                    required>
-                        <option value="CH">CH</option>
-                        <option value="LP">LP</option>
-                        <option value="CB">CB</option>
-                        <option value="PT">PT</option>
-                        <option value="TJ">TJ</option>
-                        <option value="SC">SC</option>
-                        <option value="BE">BE</option>
-                        <option value="PD">PD</option>
-                        <option value="OR">OR</option>
-                    </select>
-
-                    <div class="invalid-feedback">
-                        <strong *ngIf="extension?.errors?.required">
-                            Campo requerido
-                        </strong>
-                    </div>
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group col-md-3">
-                    <b class="text-danger">*</b>
-                    <label for="celular">Nombres</label>
-                    <input 
-                    type="text" disabled="true"
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.nombres" 
-                    name="nombres" 
-                    class="form-control"
-                    placeholder="Ej.: Maria Gonzales de la Cruz" 
-                    #nombres="ngModel" 
-                    [ngClass]="{'is-invalid animated shake': nombres?.errors && (nombres?.touched || nombres?.dirty), 'is-valid':nombres?.valid}"
-                    required>
-
-                    <div class="invalid-feedback">
-                        <strong *ngIf="nombres?.errors?.required">
-                            Campo requerido
-                        </strong>
-                    </div>
-                </div>
-
-                <div class="form-group col-md-3">
-                    <b class="text-danger">*</b>
-                    <label for="celular">Primer Apellido</label>
-                    <input 
-                    type="text" disabled="true"
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.primerApellido" 
-                    name="primerApellido" 
-                    class="form-control"
-                    placeholder="Ej.: Mamani" 
-                    #primerApellido="ngModel" 
-                    [ngClass]="{'is-invalid animated shake': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
-                    required>
-
-                    <div class="invalid-feedback">
-                        <strong *ngIf="primerApellido?.errors?.required">
-                            Campo requerido
-                        </strong>
-                    </div>
-                </div>
-
-                <div class="form-group col-md-3">
-                    <label for="celular">Segundo Apellido</label>
-                    <input 
-                    type="text" disabled="true"
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.segundoApellido" 
-                    name="segundoApellido" 
-                    class="form-control"
-                    placeholder="Ej.: Gonzales" 
-                    >                
-                </div>
-
-                <div class="form-group col-md-3">
-                    <label for="celular">Tercer Apellido</label>
-                    <input 
-                    type="text" [disabled]="bloquearDatos"
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.tercerApellido" 
-                    name="tercerApellido" 
-                    class="form-control"
-                    placeholder="Ej.: de Delgado" 
-                    >                
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group col-md-3">
-                    <b class="text-danger">*</b>
-                    <label for="tipoS">Tipo Sangre</label>
-                    <select 
-                    class="form-control small p-l-5 p-r-5" 
-                    name="tipoS" [disabled]="bloquearDatos"
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.tipoSangre"
-                    #tipoS="ngModel" 
-                    [ngClass]="{'is-invalid animated shake': tipoS?.errors && (tipoS?.touched || tipoS?.dirty), 'is-valid':tipoS?.valid}"
-                    required>
-                        <option [ngValue]="'ORH(+)'">ORH(+)</option>
-                        <option [ngValue]="'O(-)'">O(-)</option>
-                        <option [ngValue]="'A(+)'">A(+)</option>
-                        <option [ngValue]="'A(-)'">A(-)</option>
-                        <option [ngValue]="'ARH(+)'">ARH(+)</option>
-                        <option [ngValue]="'B(+)'">B(+)</option>
-                        <option [ngValue]="'B(-)'">B(-)</option>
-                        <option [ngValue]="'BRH(+)'">BRH(+)</option>
-                        <option [ngValue]="'AB(+)'">AB(+)</option>
-                        <option [ngValue]="'AB(-)'">AB(-)</option>
-                    </select>
-
-                    <div class="invalid-feedback">
-                        <strong *ngIf="tipoS?.errors?.required">
-                        Campo requerido
-                        </strong>
-                    </div>
-                </div>
-
-                <div class="form-group col-md-3">
-                    <b class="text-danger">*</b>
-                    <label for="celular">Dirección</label>
-                    <input 
-                    type="text" [disabled]="bloquearDatos"
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.direccion" 
-                    name="direccion" 
-                    class="form-control"
-                    placeholder="Ej.: Av. ejercito entre bolivar" 
-                    #direccion="ngModel" 
-                    [ngClass]="{'is-invalid animated shake': direccion?.errors && (direccion?.touched || direccion?.dirty), 'is-valid':direccion?.valid}"
-                    autocomplete="off"
-                    required>
-
-                    <div class="invalid-feedback">
-                        <strong *ngIf="direccion?.errors?.required">
-                            Campo requerido
-                        </strong>
-                    </div>
-                </div>
-
-                <div class="form-group col-md-3">
-                    <label for="celular">Telefono</label>
-                    <input 
-                    type="number" [disabled]="bloquearDatos"
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.telefono" 
-                    name="telefono" 
-                    class="form-control"
-                    placeholder="Ej.: 5238974" 
-                    >
-                </div>
-
-                <div class="form-group col-md-3">
-                    <b class="text-danger">*</b>
-                    <label for="celular">Celular</label>
-                    <input 
-                    type="number" [disabled]="bloquearDatos"
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.celular" 
-                    name="celular" 
-                    class="form-control"
-                    placeholder="Ej.: 72359982" 
-                    #celular="ngModel" 
-                    [ngClass]="{'is-invalid animated shake': celular?.errors && (celular?.touched || celular?.dirty), 'is-valid':celular?.valid}"
-                    autocomplete="off"
-                    required>
-
-                    <div class="invalid-feedback">
-                        <strong *ngIf="celular?.errors?.required">
-                            Campo requerido
-                        </strong>
-                    </div>
-                </div>
-            </div>
-
-            <div class="form-row">
-                <div class="form-group col-md-3">
-                    <b class="text-danger">*</b>
-                    <label for="genero">Genero</label>
-                    <select 
-                    [compareWith]="compararGenero" 
-                    class="form-control small p-l-5 p-r-5" 
-                    name="genero" disabled="true"
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.genero" 
-                    #sexo="ngModel" 
-                    [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
-                    required>
-                        <option 
-                        *ngFor="let genero of generos" 
-                        [ngValue]="genero">
-                            {{genero.descripcion}}
-                        </option>
-                    </select>
-            
-                    <div class="invalid-feedback">
-                        <strong *ngIf="sexo?.errors?.required">
-                        Campo requerido
-                        </strong>
-                    </div>
-                </div> 
-
-                <div class="from-group col-md-3">
-                    <b class="text-danger">*</b>
-                    <label for="tipoDocumento">Pais</label>
-                    <select 
-                    [compareWith]="compararPais" 
-                    class="form-control small p-l-5 p-r-5" 
-                    name="pais" [disabled]="bloquearDatos"
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.pais" 
-                    #pais="ngModel"
-                    [ngClass]="{'is-invalid animated shake': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
-                    required>
-                        <option 
-                        *ngFor="let pais of paises" 
-                        [ngValue]="pais">
-                            {{pais.descripcionPais}}
-                        </option>
-                    </select>
-
-                    <div class="invalid-feedback">
-                        <strong *ngIf="pais?.errors?.required">
-                        Campo requerido
-                        </strong>
-                    </div>
-                </div>   
-            </div>
-        </form>
-    </div>
-    <div class="modal-footer">
-
-        <button
-        class="btn btn-warning"
-        (click)="createBeneficiario()"
-        [hidden]="nuevo"
-        [disabled]="myForm.invalid">
-            <i class="fas fa-save"></i>
-            Guardar Cambios
-        </button>
-    
-        <button
-        class="btn btn-danger"
-        (click)="close()">
-            <i class="fas fa-times"></i>
-            Cerrar
-        </button>
-    </div>
-</ng-template>
-
 <!-- Modal Datos Titular -->
 <ng-template #mdVerTitular let-c="close" let-d="dismiss" >
     <div class="modal-header">
@@ -2202,3 +1882,285 @@
     </div>
   </ng-template>
 
+  <!-- Modal Datos Beneficiaria -->
+<ng-template #mdVerGestante let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+      <h4 class="modal-title">{{ titulomodal }}</h4>
+      <p class="text text-danger">(*) Campos Obligatorios</p>
+    </div>
+    <div class="modal-body">
+      <form #myForm="ngForm">
+        <div class="row">
+  
+          <div class="col-md-5">
+            <div class="panel panel-primary">
+              <div class="panel-heading">Documento de Identidad</div>
+              <div class="panel-body">
+                <div class="row">
+  
+                  <div class="col-md-12">
+                    <b class="text-danger">*</b><label for="tipoDocumento">Tipo Documento</label>
+                    <select
+                    [disabled]="!bloquearDatosPrioritariosTipoDocumento"
+                    [compareWith]="compararTipoDocumento" 
+                    class="form-control small p-l-5 p-r-5"
+                    [ngClass]="{'is-invalid animated shake': tipoDocumento?.errors && (tipoDocumento?.touched || tipoDocumento?.dirty), 'is-valid':tipoDocumento?.valid}"
+                    name="tipoDocumento" 
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.tipoDocumento"
+                    (ngModelChange)="(validarCamposTipoDocumento(beneficiarioCondicion.beneficiario.tipoDocumento))"
+                    #tipoDocumento="ngModel">
+                      <option *ngFor="let tipoDocumento of tipoDocumentos" [ngValue]="tipoDocumento">
+                        {{tipoDocumento.tipoDocumento}}
+                      </option>
+                    </select>
+                  </div>
+                  
+                  <div class="col-md-5">
+                    <b class="text-danger">*</b><label for="documento">Documento</label>
+                    <input
+                    type="text" 
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.nroDocumento"
+                    name="documento" class="form-control"
+                    placeholder="Documento" #documento="ngModel"
+                    [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
+                    'is-valid':documento?.valid}" readonly
+                    (ngModelChange)="beneficiarioCondicion.beneficiario.nroDocumento = $event.toUpperCase()"  required>
+                    <div class="invalid-feedback">
+                      <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
+                    </div>
+                  </div>
+                  <div class="col-md-3" *ngIf="mostrarComplemento == true">
+                    <label for="complemento">Complemento</label>
+                    <input
+                    type="text" 
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.complemento"
+                    name="complemento" class="form-control" #complemento="ngModel"
+                    [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
+                    'is-valid':complemento?.valid}" readonly
+                    (ngModelChange)="beneficiarioCondicion.beneficiario.complemento = $event.toUpperCase()">
+                  </div>
+  
+                  <div class="col-md-4" *ngIf="mostrarExtension == true">
+                    <b class="text-danger">*</b><label for="extension">Extensión</label>
+                    <select
+                    name="extension" class="form-control"
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.extension" #extension="ngModel"
+                    [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
+                    required>
+                      <option value="CH">CH</option>
+                      <option value="LP">LP</option>
+                      <option value="CB">CB</option>
+                      <option value="PT">PT</option>
+                      <option value="TJ">TJ</option>
+                      <option value="SC">SC</option>
+                      <option value="BE">BE</option>
+                      <option value="PD">PD</option>
+                      <option value="OR">OR</option>
+                    </select>
+                    <div class="invalid-feedback">
+                      <strong *ngIf="extension?.errors?.required">Campo requerido</strong>
+                    </div>
+                  </div>
+  
+                </div>
+              </div>
+            </div>
+          </div>
+  
+          <div class="col-md-7">
+            <div class="panel panel-success">
+              <div class="panel-heading">Datos Personales</div>
+              <div class="panel-body">
+                <div class="row">
+  
+                  <div class="col-md-6">
+                    <b class="text-danger">*</b><label for="primerApellido">Primer Apellido</label>
+                    <input
+                    [disabled]="!bloquearDatosPrioritarios"
+                    type="text" 
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.primerApellido"
+                    name="primerApellido" class="form-control" #primerApellido="ngModel"
+                    [ngClass]="{'is-invalid': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty),
+                    'is-valid':primerApellido?.valid}"
+                    (ngModelChange)="beneficiarioCondicion.beneficiario.primerApellido = $event.toUpperCase()"  required>
+                    <div class="invalid-feedback">
+                      <strong *ngIf="primerApellido?.errors?.required">Campo requerido</strong>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <label for="segundoApellido">Segundo Apellido</label>
+                    <input
+                    [disabled]="!bloquearDatosPrioritarios"
+                    type="text" 
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.segundoApellido"
+                    name="segundoApellido" class="form-control" #segundoApellido="ngModel"
+                    [ngClass]="{'is-invalid': segundoApellido?.errors && (segundoApellido?.touched || segundoApellido?.dirty),
+                    'is-valid':segundoApellido?.valid}"
+                    (ngModelChange)="beneficiarioCondicion.beneficiario.segundoApellido = $event.toUpperCase()">
+                  </div>
+                  <div class="col-md-6">
+                    <b class="text-danger">*</b><label for="nombres">Nombres</label>
+                    <input
+                    [disabled]="!bloquearDatosPrioritarios"
+                    type="text" 
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.nombres"
+                    name="nombres" class="form-control" #nombres="ngModel"
+                    [ngClass]="{'is-invalid': nombres?.errors && (nombres?.touched || nombres?.dirty),
+                    'is-valid':nombres?.valid}"
+                    (ngModelChange)="beneficiarioCondicion.beneficiario.nombres = $event.toUpperCase()"  required>
+                    <div class="invalid-feedback">
+                      <strong *ngIf="nombres?.errors?.required">Campo requerido</strong>
+                    </div>
+                  </div>
+                  <div class="col-md-6">
+                    <b class="text-danger">*</b><label for="genero">Genero</label>
+                    <select
+                    [disabled]="!bloquearDatosPrioritarios"
+                    [compareWith]="compararGenero" class="form-control small p-l-5 p-r-5"
+                    name="genero" 
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.genero"
+                    #sexo="ngModel"
+                    [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
+                    required>
+                      <option *ngFor="let genero of generos" [ngValue]="genero">
+                        {{genero.descripcion}}
+                      </option>
+                    </select>
+                    <div class="invalid-feedback">
+                      <strong *ngIf="genero?.errors?.required">Campo requerido</strong>
+                    </div>
+                  </div>
+  
+                  <div class="col-md-6">
+                    <b class="text-danger">*</b><label for="nombres">Fecha Nacimiento</label>
+                    <input
+                    type="text" 
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.fechaNacimiento"
+                    name="fechaNacimiento" class="form-control" #fechaNacimiento="ngModel"
+                    [ngClass]="{'is-invalid': fechaNacimiento?.errors && (fechaNacimiento?.touched || fechaNacimiento?.dirty),
+                    'is-valid':fechaNacimiento?.valid}" readonly
+                    (ngModelChange)="beneficiarioCondicion.beneficiario.fechaNacimiento = $event.toUpperCase()">
+                  </div>
+                  <div class="col-md-6">
+                    <label for="edad">Edad</label>
+                    <input
+                    type="text" [(ngModel)]="edadPersona"
+                    name="edad" class="form-control" #edad="ngModel"
+                    [ngClass]="{'is-invalid': edad?.errors && (edad?.touched || edad?.dirty),
+                    'is-valid':edad?.valid}" readonly
+                    (ngModelChange)="edadPersona = $event.toUpperCase()">
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+  
+        </div>
+  
+        <div class="row">
+          <div class="col-md-12">
+            <div class="panel panel-default">
+              <div class="panel-heading">Datos Complementários</div>
+              <div class="panel-body">
+                <div class="row">
+  
+                  <div class="col-md-3">
+                    <label for="correoElectronico">Pais</label>
+                    <select 
+                    [compareWith]="compararPais" 
+                    class="form-control small p-l-5 p-r-5" 
+                    name="pais" [disabled]="bloquearDatos"
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.pais" 
+                    #pais="ngModel"
+                    [ngClass]="{'is-invalid animated shake': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
+                    required>
+                        <option 
+                        *ngFor="let pais of paises" 
+                        [ngValue]="pais">
+                            {{pais.descripcionPais}}
+                        </option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label for="tipoSangre">Tipo de Sangre</label>
+                    <select
+                    class="form-control small p-l-5 p-r-5" 
+                    name="tipoSangre"
+                    [disabled]="bloquearDatos"
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.tipoSangre"
+                    #tipoSangre="ngModel"
+                    [ngClass]="{'is-invalid animated shake': tipoSangre?.errors && (tipoSangre?.touched || tipoSangre?.dirty), 'is-valid':tipoSangre?.valid}"
+                    >
+                      <option [ngValue]="'ORH(+)'">ORH(+)</option>
+                      <option [ngValue]="'O(-)'">O(-)</option>
+                      <option [ngValue]="'A(+)'">A(+)</option>
+                      <option [ngValue]="'A(-)'">A(-)</option>
+                      <option [ngValue]="'ARH(+)'">ARH(+)</option>
+                      <option [ngValue]="'B(+)'">B(+)</option>
+                      <option [ngValue]="'B(-)'">B(-)</option>
+                      <option [ngValue]="'BRH(+)'">BRH(+)</option>
+                      <option [ngValue]="'AB(+)'">AB(+)</option>
+                      <option [ngValue]="'AB(-)'">AB(-)</option>
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label for="telefono">Teléfono</label>
+                    <input
+                    type="text" 
+                    [disabled]="bloquearDatos"
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.telefono"
+                    name="telefono" class="form-control" #telefono="ngModel"
+                    [ngClass]="{'is-invalid': telefono?.errors && (telefono?.touched || telefono?.dirty),
+                    'is-valid':telefono?.valid}"
+                    (ngModelChange)="beneficiarioCondicion.beneficiario.telefono = $event.toUpperCase()">
+                  </div>
+                  <div class="col-md-3">
+                    <label for="celular">Celular</label>
+                    <input
+                    type="text" 
+                    [disabled]="bloquearDatos"
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.celular"
+                    name="celular" class="form-control" #celular="ngModel"
+                    [ngClass]="{'is-invalid': celular?.errors && (celular?.touched || celular?.dirty),
+                    'is-valid':celular?.valid}"
+                    (ngModelChange)="beneficiarioCondicion.beneficiario.celular = $event.toUpperCase()">
+                  </div>
+  
+                  <div class="col-md-12">
+                    <label for="direccion">Dirección</label>
+                    <input
+                    type="text" 
+                    [disabled]="bloquearDatos"
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.direccion"
+                    name="direccion" class="form-control" #direccion="ngModel"
+                    [ngClass]="{'is-invalid': direccion?.errors && (direccion?.touched || direccion?.dirty),
+                    'is-valid':direccion?.valid}"
+                    (ngModelChange)="beneficiarioCondicion.beneficiario.direccion = $event.toUpperCase()">
+                  </div>
+  
+                </div>
+              </div>
+            </div>
+          </div>
+  
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+        <button
+        class="btn btn-warning"
+        (click)="createBeneficiario()"
+        [hidden]="nuevo"
+        [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i>
+            Guardar Cambios
+        </button>
+
+        <button
+        class="btn btn-danger"
+        (click)="close()">
+            <i class="fas fa-times"></i>
+            Cerrar
+        </button>
+    </div>
+  </ng-template>

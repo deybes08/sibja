@@ -1073,6 +1073,8 @@ export class AdministradorSuppvComponent implements OnInit {
   }
   verDatosGestante(mdVerGestante) {
     this.bloquearDatos = true;
+    var pEdad = this.calculoEdad(this.beneficiarioCondicion.beneficiario.fechaNacimiento);
+    this.edadPersona = pEdad;
     this.ngModal.open(mdVerGestante, this.modalOptionsGrande);
     this.titulomodal = "Datos de la Gestante";
     this.nuevo = true;
@@ -1105,41 +1107,65 @@ export class AdministradorSuppvComponent implements OnInit {
 
   verificarFechaControl(){
     if(this.fechaControlMedico != undefined && this.fechaFUM != undefined){
-      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl = formatdatepicker(this.fechaControlMedico);
-      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion = formatdatepicker(this.fechaFUM);
+      //parametro tentativo del número de embarazo
+      if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo > 0
+        && this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo < 15){
+        //parametro tentativo de la TALLA
+        if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla > 70
+          && this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla < 250){
 
-      if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion != null
-        && this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl != null){
-  
-          this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
-            this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion
-            ,this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl)
-          .subscribe((response) => {
-            if(response.mensaje == 'OK'){
-              this.numeroPaqueteHabilitado = response.nroPaquete;
-              this.mesGestacionActual = response.mesGestacion;
-              this.fechaDesde = response.fechaDesde;
-              this.fechaHasta = response.fechaHasta;
-  
-              this.paqueteHabilitadoNuevoEdicion.numeroPaquete = response.nroPaquete;
-              this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.fechaHabilitacion = 
-                  this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl;
-              this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.estado = true;
-              this.paqueteHabilitadoNuevoEdicion.controlSubsidio.primeraHabilitacion = true;
-              this.paqueteHabilitadoNuevoEdicion.controlSubsidio.estadoControlSubsidio = 'HABILITADO';
-              this.paqueteHabilitadoNuevoEdicion.controlSubsidio.estado = true;
-  
-              this.verControlFechaMedico = true;
+            this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl = formatdatepicker(this.fechaControlMedico);
+            this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion = formatdatepicker(this.fechaFUM);
+
+            if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion != null
+              && this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl != null){
+        
+                this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
+                  this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion
+                  ,this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl)
+                .subscribe((response) => {
+                  if(response.mensaje == 'OK'){
+                    this.numeroPaqueteHabilitado = response.nroPaquete;
+                    this.mesGestacionActual = response.mesGestacion;
+                    this.fechaDesde = response.fechaDesde;
+                    this.fechaHasta = response.fechaHasta;
+        
+                    this.paqueteHabilitadoNuevoEdicion.numeroPaquete = response.nroPaquete;
+                    this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.fechaHabilitacion = 
+                        this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl;
+                    this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.estado = true;
+                    this.paqueteHabilitadoNuevoEdicion.controlSubsidio.primeraHabilitacion = true;
+                    this.paqueteHabilitadoNuevoEdicion.controlSubsidio.estadoControlSubsidio = 'HABILITADO';
+                    this.paqueteHabilitadoNuevoEdicion.controlSubsidio.estado = true;
+        
+                    this.verControlFechaMedico = true;
+                  }
+                  else{
+                    swal.fire(
+                      "Alerta!!",
+                      `<b>Mensaje:</b> : ${response.mensaje}`,
+                      "warning"
+                    );
+                  }
+                });
             }
-            else{
-              swal.fire(
-                "Alerta!!",
-                `<b>Mensaje:</b> : ${response.mensaje}`,
-                "warning"
-              );
-            }
-          });
-      }
+
+          }
+          else{
+            swal.fire(
+              "Alerta!!",
+              `<b>Mensaje:</b> : <b>La Talla en centímetros<b> no es válido`,
+              "warning"
+            );
+          }
+        }
+        else{
+          swal.fire(
+            "Alerta!!",
+            `<b>Mensaje:</b> : El <b>Número de Embarazo</b> no es válido`,
+            "warning"
+          );
+        }
     }
     else{
       swal.fire(
@@ -1183,7 +1209,7 @@ export class AdministradorSuppvComponent implements OnInit {
           if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo > 0
             && this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo < 15){
             //parametro tentativo de la TALLA
-            if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla > 0
+            if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla > 70
               && this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla < 250){
 
                 var nroEmbarazoDuplicado = this.nroEmbarazosLista.filter(
