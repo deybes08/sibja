@@ -33,14 +33,14 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
         + "on cr.Id = cm.IdCorresponsabilidadMadre left join [BJACENTRAL].[dbo].Departamentos dep \n"
         + "on (case patindex('e-%',ma.[DocumentoIdentidad]) when 0 then ma.[IdLugarExpedido] when 1 then 2 end) = dep.Id \n"
         + "where fa.EstadoRegistro != 2 and gf.EstadoRegistro != 2 and ma.EstadoRegistro != 2 \n"
-        + "and cr.IdTipoSalidaMadre = 1 and cm.PesoKg != 0 and cm.TallaCm != 0 and cm.NumeroControl not in (5,6) \n"
+        + "and cm.PesoKg != 0 and cm.TallaCm != 0 and cm.NumeroControl not in (5,6) \n"
         + "and exists (select 1 from BJACENTRAL..GruposFamiliares g where IdFamilia=gf.IdFamilia and EstadoRegistro!=2	and TitularPagoVigente = 1) \n"
         + "and convert(date,(select distinct max(co.fechacontrolreal) \n"
         + "from BJACENTRAL..CorresponsabilidadMadres cm inner join BJACENTRAL..ControlMadres co \n"
         + "on cm.id = co.IdCorresponsabilidadMadre \n"
         + "where cm.Id = cr.Id and (co.PesoKg != 0 and co.TallaCm != 0) \n"
         + "and co.NumeroControl not in (5,6))) = convert(date,cm.FechaControlReal) \n"
-        + "and DateDiff(Month, cr.FechaUltimaMenstruacion, GETDATE() + 1) between 5 and 9 \n"
+        + "and DateDiff(Month, cr.FechaUltimaMenstruacion, GETDATE() + 1) > 5 \n"
         + "and ma.DocumentoIdentidad = :documento and ma.FechaNacimiento = :nacimiento"
         , nativeQuery = true)
         List<GestanteSuppv> buscaDatosPersonaGestanteBja(String documento, Date nacimiento);

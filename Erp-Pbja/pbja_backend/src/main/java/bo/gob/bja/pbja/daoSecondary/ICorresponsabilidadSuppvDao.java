@@ -25,14 +25,14 @@ public interface ICorresponsabilidadSuppvDao extends JpaRepository<Corresponsabi
         + "on cr.Id = cm.IdCorresponsabilidadMadre inner join BJACENTRAL.dbo.ControlMadres_Detalle cmd \n"
         + "on cm.Id = cmd.IdControlMadre and cm.IdMadre = cmd.IdMadre \n"
         + "where fa.EstadoRegistro != 2 and gf.EstadoRegistro != 2 and ma.EstadoRegistro != 2 and crd.EstadoRegistro != 2 and cmd.EstadoRegistro!=2 \n"
-        + "and cr.IdTipoSalidaMadre = 1 and cm.PesoKg != 0 and cm.TallaCm != 0 and cm.NumeroControl not in (5,6) \n"
+        + "and cm.PesoKg != 0 and cm.TallaCm != 0 and cm.NumeroControl not in (5,6) \n"
 		+ "and exists (select 1 from BJACENTRAL..GruposFamiliares g where IdFamilia=gf.IdFamilia and EstadoRegistro!=2	and TitularPagoVigente = 1) \n"
         + "and convert(date,(select distinct max(co.fechacontrolreal) \n"
         + "from BJACENTRAL..CorresponsabilidadMadres cm inner join BJACENTRAL..ControlMadres co \n"
         + "on cm.id = co.IdCorresponsabilidadMadre \n"
         + "where cm.Id = cr.Id and (co.PesoKg != 0 and co.TallaCm != 0) \n"
         + "and co.NumeroControl not in (5,6))) = convert(date,cm.FechaControlReal) \n"
-        + "and DateDiff(Month, cr.FechaUltimaMenstruacion, GETDATE() + 1) between 5 and 9 \n"
+        + "and DateDiff(Month, cr.FechaUltimaMenstruacion, GETDATE() + 1) > 5 \n"
         + "and ma.Id = :id"
         , nativeQuery = true)
         List<CorresponsabilidadSuppv> buscaGestanteSuppvCorresponsabilidad(Long id);
