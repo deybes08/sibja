@@ -129,8 +129,17 @@
                 href="javascript:void(0)" 
                 title="NUEVO REGISTRO DE MEMORANDUM" 
                 class="btn btn-md btn-primary" 
-                [hidden]="!tipoMemorandum" 
+                [hidden]="tipoMemorandum.idTipoMemorandum !== 1" 
                 (click)="amMemorandum(undefined,tipoMemorandum,am)">
+                    <i class="fa fa-plus"></i>
+                </a>
+
+                <a 
+                href="javascript:void(0)" 
+                title="NUEVO REGISTRO DE MEMORANDUM" 
+                class="btn btn-md btn-primary" 
+                [hidden]="tipoMemorandum.idTipoMemorandum === 1" 
+                (click)="amMemorandumDesignacion(undefined,tipoMemorandum,amDesignacion)">
                     <i class="fa fa-plus"></i>
                 </a>
 
@@ -165,13 +174,14 @@
                 name="buscar" 
                 placeholder="Nombre..."
                 [(ngModel)]="buscar"
-                (keyup.enter)="getMemorandums()"
+                (keyup.enter)="getTipoListaMemorandums()"
                 [disabled]="!tipoMemorandum">
                     <span class="input-group-append">
                         <button 
                         class="btn btn-info" 
                         type="button" 
                         title="BUSCAR"
+                        (click)="getTipoListaMemorandums()"
                         [disabled]="!tipoMemorandum">
                             <i class="fa fa-search"></i>
                         </button>
@@ -181,7 +191,7 @@
         <div class="alert alert-info" *ngIf="memorandums?.length == 0">
             <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
         </div>
-        <div data-scrollbar="true" data-height="280px">
+        <div data-scrollbar="true" data-height="280px" *ngIf="verMemorandums">
             <div class="table-responsive">
                 <table class="table table-hover xs" *ngIf="memorandums?.length > 0">
                     <thead>
@@ -218,9 +228,48 @@
                 </ngb-pagination>
             </div>
         </div>
+
+        <div data-scrollbar="true" data-height="280px" *ngIf="verMemorandumsDesignacion">
+            <div class="table-responsive">
+                <table class="table table-hover xs" *ngIf="memorandumsDesignacion?.length > 0">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Fecha Registro</th>
+                            <th>Nro. Memorandum</th>
+                            <th>Resumen</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let memorandumDesignacion of memorandumsDesignacion; let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{memorandumDesignacion.fechaRegistro}}</td>
+                            <td>{{memorandumDesignacion.nroMemorandum}}</td>
+                            <td>{{memorandumDesignacion.resumen}}</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <ngb-pagination 
+                class="d-flex justify-content-center table-responsive" 
+                *ngIf="memorandumsDesignacion?.length>0" 
+                (pageChange)="cambioPagina($event)" 
+                [collectionSize]="totalElements" 
+                [(page)]="currenPage"
+                [pageSize]="itemsPage" 
+                [maxSize]="10" 
+                [rotate]="true" 
+                [boundaryLinks]="true"
+                >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+                </ngb-pagination>
+            </div>
+        </div>
     </div>
 </panel> 
 
+<!-- Modal Memorandum -->
 <ng-template #am let-c="close" let-d="dismiss" >
     <div class="modal-header">
         <h4 class="modal-title">{{ titulo }}</h4>
@@ -288,3 +337,74 @@
         <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
     </div>
 </ng-template>
+<!-- Fin Modal Memorandum -->
+
+<!-- Modal Memorandum Designacion -->
+<ng-template #amDesignacion let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+        <form #myForm="ngForm">
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b><label for="nroMemroandum">Nro. Memorandum</label>
+                    <input 
+                    type="text" 
+                    [(ngModel)]="memorandum.nroMemorandum" 
+                    name="nroMemorandum" 
+                    class="form-control" 
+                    placeholder="Nro. Memorandum" 
+                    #nroMemorandum="ngModel"
+                    [ngClass]="{'is-invalid': nroMemorandum?.errors && (nroMemorandum?.touched || nroMemorandum?.dirty), 'is-valid':nroMemorandum?.valid}"  
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="nroMemorandum?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b><label for="resumen">Resumen</label>
+                    <textarea
+                    type="text" 
+                    [(ngModel)]="memorandum.resumen" 
+                    name="resumen" 
+                    class="form-control" 
+                    placeholder="resumen" 
+                    #resumen="ngModel"
+                    [ngClass]="{'is-invalid': resumen?.errors && (resumen?.touched || resumen?.dirty), 'is-valid':resumen?.valid}"  
+                    required></textarea>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="resumen?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12 p-l-5 p-r-5">
+                <mat-form-field appearance="standard">
+                <mat-label>Fecha de Recepcion</mat-label>
+                <input 
+                matInput [matDatepicker]="picker1" 
+                [(ngModel)]="memorandum.fechaRecepcion" 
+                name="fechaRecepcion" 
+                readonly 
+                required>
+                <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                <mat-datepicker #picker1></mat-datepicker>
+                </mat-form-field>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button class="btn btn-success" (click)="create()" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
+        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+</ng-template>
+<!-- Fin Modal Memorandum Designacion -->

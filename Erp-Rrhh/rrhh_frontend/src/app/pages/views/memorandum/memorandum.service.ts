@@ -5,6 +5,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { Memorandum } from '../../../entities/memorandum';
+import { MemorandumDesigancion } from '../../../entities/MemorandumDesigancion';
 
 @Injectable({
   providedIn: 'root'
@@ -62,6 +63,23 @@ export class MemorandumService {
       }),
       tap(response => {
         (response.content as Memorandum[]).forEach(Memorandum => {});
+      })
+    );
+  }
+
+  getMemorandumDesignacionByTipoMemorandum(page: number, idTipoMemorandum: number, idFilePersonal: number, buscar: string): Observable<any> {
+    return this.http.get(`${this.host}/designacion/page/${page}/${idTipoMemorandum}/${idFilePersonal}/${buscar}`).pipe(
+      tap((response: any) => {
+        (response.content as MemorandumDesigancion[]).forEach(memorandumDesignacion => {});
+      }),
+      map((response: any) => {
+        (response.content as MemorandumDesigancion[]).map(memorandumDesignacion => {
+          return memorandumDesignacion;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as MemorandumDesigancion[]).forEach(MemorandumDesigancion => {});
       })
     );
   }

@@ -9,7 +9,7 @@ import bo.gob.bja.rrhhbackend.entities.Memorandum;
 
 public interface IMemorandumDao extends JpaRepository<Memorandum, Long> {
 
-    @Query(value = "select memorandum.* \n"
+    @Query(value = "select memorandum.*, 0 as clazz_ \n"
     + "from rrhh.memorandum join rrhh.condicion_laboral using(id_condicion_laboral) \n"
     + "join rrhh.file_personal using(id_file_personal) \n"
     + "join rrhh.tipo_memorandum using(id_tipo_memorandum) \n" 

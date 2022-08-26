@@ -33,6 +33,11 @@ public class Contrato extends CondicionLaboral {
     @JoinColumn(name = "idTipoContrato")
     private TipoContrato tipoContrato;
 
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_oficina")
+    private Oficina oficina;
+
     @PrePersist
     public void prePersist() {
         fechaCreacion = LocalDate.now();

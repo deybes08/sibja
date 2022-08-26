@@ -77,9 +77,6 @@
               <th>Email</th>
               <th>Teléfono</th>
               <th>Celular</th>
-              <th>Infraestructura</th>
-              <th>Piso</th>
-              <th>Oficina</th>
               <th>Opciones</th>
             </tr>
           </thead>
@@ -119,27 +116,6 @@
               <td>{{administrativo.correoElectronico}}</td>
               <td>{{administrativo.telefono}}</td>
               <td>{{administrativo.celular}}</td>
-              <td>
-                <b 
-                class="text-info" 
-                *ngIf="verDatoInfraestructura">
-                  {{administrativo.oficina.piso.infraestructura.descripcion}}
-                </b>
-              </td>
-              <td>
-                <b 
-                class="text-info" 
-                *ngIf="verDatoInfraestructura">
-                  {{administrativo.oficina.piso.nombre}}
-                </b>
-              </td>
-              <td>
-                <b 
-                class="text-info" 
-                *ngIf="verDatoInfraestructura">
-                  {{administrativo.oficina.descripcion}}
-                </b>
-              </td>
 
               <td>
                 <button 
@@ -190,7 +166,6 @@
               <th>Email</th>
               <th>Teléfono</th>
               <th>Celular</th>
-              <th>Municipio</th>
               <th>Opciones</th>
             </tr>
           </thead>
@@ -234,10 +209,6 @@
               <td>{{medico.correoElectronico}}</td>
               <td>{{medico.telefono}}</td>
               <td>{{medico.celular}}</td>
-
-              <td>
-                <b class="text-info" *ngIf="verDescripcionMunicipio">{{medico.municipio.descripcion}}</b>
-              </td>
 
               <td>
                 <button 
@@ -821,82 +792,6 @@
           </div>
         </div>
       </div>
-
-      <div class="form-row">
-        <div class="form-group col-md-3">
-          <label for="infraestructura">Infraestructura</label>
-          <select 
-          class="form-control small p-l-5 p-r-5" 
-          [compareWith]="compararInfraestructura" 
-          name="infraestructura" 
-          [(ngModel)]="infraestructura" 
-          (ngModelChange)="getAllPiso('NUEVO')"
-          #infra="ngModel" 
-          [ngClass]="{'is-invalid animated shake': infra?.errors && (infra?.touched || infra?.dirty), 'is-valid':infra?.valid}" 
-          required>
-              <option 
-              *ngFor="let infraestructura of infraestructuras" 
-              [ngValue]="infraestructura">
-                {{infraestructura.descripcion}}
-              </option>
-          </select>
-
-          <div class="invalid-feedback">
-            <strong *ngIf="infra?.errors?.required">
-              Campo requerido
-            </strong>
-          </div>
-        </div>
-
-        <div class="form-group col-md-3">
-          <label for="piso">Piso</label>
-          <select 
-          class="form-control small p-l-5 p-r-5" 
-          [compareWith]="compararPiso" 
-          name="piso" 
-          [(ngModel)]="piso" 
-          (ngModelChange)="getAllOficinas('NUEVO')" 
-          #pisoelegido="ngModel" 
-          [ngClass]="{'is-invalid animated shake': pisoelegido?.errors && (pisoelegido?.touched || pisoelegido?.dirty), 'is-valid':pisoelegido?.valid}" 
-          required>
-              <option 
-              *ngFor="let piso of pisos" 
-              [ngValue]="piso">
-                {{piso.nombre}}
-              </option>
-          </select>
-          
-          <div class="invalid-feedback">
-            <strong *ngIf="pisoelegido?.errors?.required">
-              Campo requerido
-            </strong>
-          </div>
-        </div>
-
-        <div class="form-group col-md-3">
-          <label for="piso">Oficina</label>
-          <select 
-          class="form-control small p-l-5 p-r-5" 
-          [compareWith]="compararOficina" 
-          name="oficina" 
-          [(ngModel)]="administrativo.oficina"
-          #oficina="ngModel" 
-          [ngClass]="{'is-invalid animated shake': oficina?.errors && (oficina?.touched || oficina?.dirty), 'is-valid':oficina?.valid}" 
-          required>
-              <option 
-              *ngFor="let oficina of oficinas" 
-              [ngValue]="oficina">
-                {{oficina.descripcion}}
-              </option>
-          </select>
-          
-          <div class="invalid-feedback">
-            <strong *ngIf="oficina?.errors?.required">
-              Campo requerido
-            </strong>
-          </div>
-        </div>
-      </div> 
     </form> 
   </div>
   
@@ -922,7 +817,7 @@
 
     <button 
     class="btn btn-danger" 
-    (click)="closeModalAdministrativo()">
+    (click)="close()">
       <i class="fas fa-times"></i> 
       Cerrar
     </button>
@@ -1293,82 +1188,6 @@
           </div>
         </div>
       </div>
-
-      <div class="form-row">
-        <div class="form-group col-md-3">
-          <label for="departamento">Departamento</label>
-          <select 
-          class="form-control small p-l-5 p-r-5" 
-          [compareWith]="compararDepartamento" 
-          name="departamento" 
-          [(ngModel)]="departamento" 
-          (ngModelChange)="getAllProvinciasByDepartamentoActivos('NUEVO')"
-          #depa="ngModel" 
-          [ngClass]="{'is-invalid animated shake': depa?.errors && (depa?.touched || depa?.dirty), 'is-valid':depa?.valid}" 
-          required>
-              <option 
-              *ngFor="let departamento of departamentos" 
-              [ngValue]="departamento">
-                {{departamento.descripcion}}
-              </option>
-          </select>
-
-          <div class="invalid-feedback">
-            <strong *ngIf="depa?.errors?.required">
-              Campo requerido
-            </strong>
-          </div>
-        </div>
-
-        <div class="form-group col-md-4">
-          <label for="provincia">Provincia</label>
-          <select 
-          class="form-control small p-l-5 p-r-5" 
-          [compareWith]="compararProvincia" 
-          name="provincia" 
-          [(ngModel)]="provincia" 
-          (ngModelChange)="getAllMunicipiosByProvinciasActivos('NUEVO')" 
-          #provinci="ngModel" 
-          [ngClass]="{'is-invalid animated shake': provinci?.errors && (provinci?.touched || provinci?.dirty), 'is-valid':provinci?.valid}" 
-          required>
-              <option 
-              *ngFor="let provincia of provincias" 
-              [ngValue]="provincia">
-                {{provincia.descripcion}}
-              </option>
-          </select>
-          
-          <div class="invalid-feedback">
-            <strong *ngIf="provinci?.errors?.required">
-              Campo requerido
-            </strong>
-          </div>
-        </div>
-
-        <div class="form-group col-md-5">
-          <label for="piso">Municipio</label>
-          <select 
-          class="form-control small p-l-5 p-r-5" 
-          [compareWith]="compararMunicipio" 
-          name="municipio" 
-          [(ngModel)]="medico.municipio"
-          #municip="ngModel" 
-          [ngClass]="{'is-invalid animated shake': municip?.errors && (municip?.touched || municip?.dirty), 'is-valid':municip?.valid}" 
-          required>
-              <option 
-              *ngFor="let municipio of municipios" 
-              [ngValue]="municipio">
-                {{municipio.descripcion}}
-              </option>
-          </select>
-          
-          <div class="invalid-feedback">
-            <strong *ngIf="municip?.errors?.required">
-              Campo requerido
-            </strong>
-          </div>
-        </div>
-      </div> 
     </form> 
   </div>
 
@@ -1393,7 +1212,7 @@
 
     <button 
     class="btn btn-danger" 
-    (click)="closeModalMedico()"
+    (click)="close()"
     >
       <i class="fas fa-times"></i> 
       Cerrar

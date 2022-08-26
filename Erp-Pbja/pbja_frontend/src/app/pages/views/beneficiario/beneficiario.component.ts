@@ -114,7 +114,8 @@ export class BeneficiarioComponent implements OnInit {
   getBeneficiario() {
     if (this.buscarBeneficiario.nroDocumento != "" &&
       this.buscarBeneficiario.fechaNacimiento != "") {
-        this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario).subscribe((response) => {      
+        this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario).subscribe((response) => { 
+          
           if(response.length > 0){
             this.beneficiarios = response;
             this.verTablaBeneficiarios = true;
@@ -181,15 +182,6 @@ export class BeneficiarioComponent implements OnInit {
 
         this.corresponsabilidadesSuppv = response;
         this.verTablaCorresponsabilidadSuppv = true;
-
-        // if(response.repetido == "si"){
-        //   this.estadoBoton = false;
-        //   swal.fire('Alerta', response.mensaje, 'warning');
-        // } else {
-        //   this.estadoBoton = true;
-        // }
-
-        // this.gestantesSuppv = response.gestanteSuppv;
       });
     }
   }
