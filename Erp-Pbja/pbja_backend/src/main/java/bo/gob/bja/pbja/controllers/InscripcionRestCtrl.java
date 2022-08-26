@@ -86,10 +86,6 @@ public class InscripcionRestCtrl {
         } 
 
         try {
-            inscripcionActual.setFechaInscripcion(inscripcion.getFechaInscripcion());
-            inscripcionActual.setBeneficioCompleto(inscripcion.getBeneficioCompleto());
-            inscripcionActual.setEstado(inscripcion.getEstado());
-
             inscripcionUpdate = inscripcionService.save(inscripcionActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");

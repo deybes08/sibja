@@ -43,9 +43,6 @@ public class GestanteSuppvRestCtrl {
                 gestantes = gestanteSuppvService.buscaDatosPersonaGestanteBjaPic(documentoDos, fechaNacimiento);
                 if(gestantes.size() == 0){
                     gestantes = gestanteSuppvService.buscaDatosPersonaTitularGestantePic(documentoDos, fechaNacimiento);
-                    if(gestantes.size() == 0){
-                        gestantes = gestanteSuppvService.buscaDatosPersonaElegible(documentoDos, fechaNacimiento);
-                    }
                 }
             }
         } catch (DataAccessException e) {
@@ -61,43 +58,6 @@ public class GestanteSuppvRestCtrl {
             .concat(documentoDos).concat(" en la Base de Datos"));
             response.put("repetido", "si");
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
-        }
-
-        if(gestantes.size() == 2){
-            Integer contadorTitular = 0;
-            Integer contadorGestante = 0;
-            GestanteSuppv gestanteBJA_aux = null;
-            for (GestanteSuppv gestanteBJA : gestantes) {
-                switch (gestanteBJA.getTipo()) {
-                    case "GESTANTE ELEGIBLE":
-                        contadorGestante++;
-                        gestanteBJA_aux = gestanteBJA;
-                        break;
-                    case "TITULAR ELEGIBLE":
-                        contadorTitular++;
-                        break;
-                }
-            }
-
-            if(contadorGestante == 2){
-                response.put("mensaje", "Existe más de un registro del Documento ".concat(documentoDos)
-                .concat(" como GESTANTE en la Base de Datos"));
-                response.put("repetido", "si");
-                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
-            }            
-            if(contadorTitular == 2){
-                response.put("mensaje", "Existe más de un registro del Documento ".concat(documentoDos)
-                .concat(": como TITULAR en la Base de Datos"));
-                response.put("repetido", "si");
-                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
-            }
-
-            if((gestantes.size() == 2) && (contadorTitular == 1 || contadorGestante == 1)) {
-                gestantes.remove(2);
-                gestantes.add(gestanteBJA_aux);
-                response.put("repetido", "no");
-                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
-            }
         }
         
         response.put("repetido", "no");

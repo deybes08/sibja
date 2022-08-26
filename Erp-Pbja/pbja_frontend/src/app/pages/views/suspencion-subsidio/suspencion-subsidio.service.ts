@@ -6,6 +6,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 import { formatdatepicker } from '../../../config/constantes';
 import { SuspencionSubsidio } from '../../../entities/SuspencionSubsidio';
+import { Subsidio } from '../../../entities/Subsidio';
 
 @Injectable({
   providedIn: 'root'
@@ -54,6 +55,16 @@ export class SuspencionSubsidioService {
 
   getSuspencionSubsidio(suspencionSubsidio: SuspencionSubsidio): Observable<any> {
     return this.http.get<any>(`${this.host}/${suspencionSubsidio.idSuspencionSubsidio}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  getSuspencionSubsidioPorSubsidio(subsidio: Subsidio): Observable<any> {
+    return this.http.get<any>(`${this.host}/subsidio/${subsidio.idSubsidio}`).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');

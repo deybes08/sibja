@@ -10,7 +10,7 @@ import bo.gob.bja.pbja.entitiesSecondary.GestanteSuppv;
 
 public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
 
-    @Query(value = "select 'GESTANTE BJA' as tipo,ma.Id,ma.PrimerApellido,ma.SegundoApellido,ma.TercerApellido,ma.PrimerNombre,ma.SegundoNombre,ma.TercerNombre \n" 
+    @Query(value = "select 'MADRE' as tipo,ma.Id,ma.PrimerApellido,ma.SegundoApellido,ma.TercerApellido,ma.PrimerNombre,ma.SegundoNombre,ma.TercerNombre \n" 
 		+ ",case patindex('e-%',ma.[DocumentoIdentidad]) \n" 
 		+ "when 0 then \n"
 		+ "case patindex('%-%',ma.[DocumentoIdentidad]) when 0 then ma.[DocumentoIdentidad] \n"
@@ -45,7 +45,7 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
         , nativeQuery = true)
         List<GestanteSuppv> buscaDatosPersonaGestanteBja(String documento, Date nacimiento);
 
-    @Query(value = "select 'GESTANTE BJA PIC' as tipo,ma.Id,ma.PrimerApellido,ma.SegundoApellido,ma.TercerApellido,ma.PrimerNombre,ma.SegundoNombre,ma.TercerNombre \n" 
+    @Query(value = "select 'MADRE' as tipo,ma.Id,ma.PrimerApellido,ma.SegundoApellido,ma.TercerApellido,ma.PrimerNombre,ma.SegundoNombre,ma.TercerNombre \n" 
 		+ ",case patindex('e-%',ma.[DocumentoIdentidad]) \n" 
 		+ "when 0 then \n"
 		+ "case patindex('%-%',ma.[DocumentoIdentidad]) when 0 then ma.[DocumentoIdentidad] \n"
@@ -82,7 +82,7 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
         , nativeQuery = true)
         List<GestanteSuppv> buscaDatosPersonaGestanteBjaPic(String documento, Date nacimiento);
 
-    @Query(value = "select 'TITULAR GESTANTE PIC' as tipo,tu.Id,tu.PrimerApellido,tu.SegundoApellido,tu.TercerApellido,tu.PrimerNombre,tu.SegundoNombre,tu.TercerNombre \n" 
+    @Query(value = "select 'TITULAR' as tipo,tu.Id,tu.PrimerApellido,tu.SegundoApellido,tu.TercerApellido,tu.PrimerNombre,tu.SegundoNombre,tu.TercerNombre \n" 
 		+ ",case patindex('e-%',tu.[DocumentoIdentidad]) \n" 
 		+ "when 0 then \n"
 		+ "case patindex('%-%',tu.[DocumentoIdentidad]) when 0 then tu.[DocumentoIdentidad] \n"
@@ -105,7 +105,7 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
         + "and tu.Sexo = 'F' and gf.TitularPagoVigente = 1 and gf.IdTipoParentesco = 1 \n"
         + "and not exists ( \n"
         + "select 1 from [BJACENTRAL].[dbo].GruposFamiliares g inner join [BJACENTRAL].[dbo].Madres m \n"
-        + "on g.IdMadre = m.Id where gf.IdFamilia = IdFamilia \n"
+        + "on g.IdMadre = m.Id where g.IdFamilia = gf.IdFamilia \n"
         + "and g.EstadoRegistro != 2 and m.EstadoRegistro != 2 \n"
         + ") and exists ( \n"
         + "select 1 from [BJACENTRAL].[dbo].GruposFamiliares g inner join [BJACENTRAL].[dbo].Menores m \n"

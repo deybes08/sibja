@@ -5,7 +5,6 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-import bo.gob.bja.pbja.entities.Beneficiario;
 import bo.gob.bja.pbja.entities.ControlSubsidio;
 import bo.gob.bja.pbja.entities.Paquete;
 import bo.gob.bja.pbja.entities.PaqueteHabilitado;

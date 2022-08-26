@@ -114,7 +114,8 @@ export class BeneficiarioComponent implements OnInit {
   getBeneficiario() {
     if (this.buscarBeneficiario.nroDocumento != "" &&
       this.buscarBeneficiario.fechaNacimiento != "") {
-        this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario).subscribe((response) => {      
+        this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario).subscribe((response) => { 
+          
           if(response.length > 0){
             this.beneficiarios = response;
             this.verTablaBeneficiarios = true;
@@ -139,14 +140,14 @@ export class BeneficiarioComponent implements OnInit {
     this.gestanteSuppv = gestante;
     this.asignarValor();
     this.ngModal.open(verificar, this.modalOptions);
-    this.tituloModal = "Verificar Datos de Gestante";
+    this.tituloModal = "Verificar Datos de la Gestante";
     this.nuevo = false;
   }
   datosGestante(beneficiario, verificar) {
     this.beneficiario = beneficiario;
     this.bloquearDatos = true;
     this.ngModal.open(verificar, this.modalOptions);
-    this.tituloModal = "Datos Gestante";
+    this.tituloModal = "Datos de la Gestante";
     this.nuevo = true;
   }
 
@@ -181,15 +182,6 @@ export class BeneficiarioComponent implements OnInit {
 
         this.corresponsabilidadesSuppv = response;
         this.verTablaCorresponsabilidadSuppv = true;
-
-        // if(response.repetido == "si"){
-        //   this.estadoBoton = false;
-        //   swal.fire('Alerta', response.mensaje, 'warning');
-        // } else {
-        //   this.estadoBoton = true;
-        // }
-
-        // this.gestantesSuppv = response.gestanteSuppv;
       });
     }
   }

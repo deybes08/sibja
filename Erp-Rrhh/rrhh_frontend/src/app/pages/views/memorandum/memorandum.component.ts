@@ -14,6 +14,7 @@ import { MemorandumService } from './memorandum.service';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { OrganigramaDetalle } from '../../../entities/organigramadetalle';
+import { MemorandumDesigancion } from '../../../entities/MemorandumDesigancion';
 
 @Component({
   selector: 'app-memorandum',
@@ -26,9 +27,11 @@ export class MemorandumComponent implements OnInit {
   filePersonal: FilePersonal;
   condicionLaboral: CondicionLaboral;
   tipoMemorandums: TipoMemorandum[];
-  tipoMemorandum: TipoMemorandum;
+  tipoMemorandum: TipoMemorandum = new TipoMemorandum();
   memorandums: Memorandum[];
   memorandum: Memorandum;
+  memorandumsDesignacion: MemorandumDesigancion[];
+  memorandumDesignacion: MemorandumDesigancion;
   contratoInformacion: CondicionLaboral;
   plantaInformacion: CondicionLaboral;
   itemInformacion: OrganigramaDetalle;
@@ -41,6 +44,8 @@ export class MemorandumComponent implements OnInit {
   verContrato: Boolean = false;
   verItem: Boolean = false;
   verInactivo: Boolean = false;
+  verMemorandumsDesignacion: Boolean = false;
+  verMemorandums: Boolean = false;
 
   rutaImagen: string = `${environment.host}/api/uploads/img/`;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
@@ -132,6 +137,14 @@ export class MemorandumComponent implements OnInit {
     });
   }
 
+  getTipoListaMemorandums() {
+    if( this.tipoMemorandum.idTipoMemorandum == 1 ) {
+      this.getMemorandumsDesignacion();
+    } else {
+      this.getMemorandums();
+    }
+  }
+
   getMemorandums() {
     this.memorandumService.getMemorandumByTipoMemorandum(
       this.pagina, 
@@ -151,6 +164,34 @@ export class MemorandumComponent implements OnInit {
         this.currenPage = response.pageable.pageNumber+1;
         this.totalElements = response.totalElements;
         this.totalPages = response.totalPages;
+
+        this.verMemorandums = true;
+        this.verMemorandumsDesignacion = false;
+      });
+  }
+
+  getMemorandumsDesignacion() {
+    this.memorandumService.getMemorandumDesignacionByTipoMemorandum(
+      this.pagina, 
+      this.tipoMemorandum.idTipoMemorandum, 
+      this.filePersonal.idFilePersonal,
+      this.buscar == '' ? '*' : this.buscar,
+      )
+      .pipe(
+        tap(response => {
+          (response.content as MemorandumDesigancion[]).forEach(memorandumDesignacion => {});
+        })
+      ).subscribe(response => {
+        this.memorandumsDesignacion = response.content as MemorandumDesigancion[];
+        this.total = response.totalElements;
+
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber+1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
+
+        this.verMemorandums = false;
+        this.verMemorandumsDesignacion = true;
       });
   }
 
