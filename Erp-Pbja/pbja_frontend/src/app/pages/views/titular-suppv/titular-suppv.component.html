@@ -1,105 +1,213 @@
 <panel title="{{tituloPanel}}" >
   <div class="panel-body">
-      <div class="row">
-          <div class="col-md-3 text-left">Total encontrados {{total}}</div>
-          <div class="col-md-6">
-            <div class="input-group">
-              <input
-                type="text" [(ngModel)]="buscarBeneficiario.nroDocumento"
-                name="documentoB" class="form-control"
-                placeholder="Documento Identidad" #documentoB="ngModel"
-                [ngClass]="{'is-invalid': documentoB?.errors && (documentoB?.touched || documentoB?.dirty),
-                'is-valid':documentoB?.valid}" 
-                (ngModelChange)="buscarBeneficiario.nroDocumento = $event.toUpperCase()">
-              <h2> - </h2>
-              <input
-                type="text" [(ngModel)]="buscarBeneficiario.complemento"
-                name="complemento" class="form-control"
-                placeholder="Complemento" #complemento="ngModel"
-                [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
-                'is-valid':complemento?.valid}"
-                (ngModelChange)="buscarBeneficiario.complemento = $event.toUpperCase()">
-              <input 
-                class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker 
-                #fechaN="ngbDatepicker" [minDate]="fechaLimitInicio" [maxDate]="fechaLimitFin"
-                [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
-                (click)="fechaN.toggle()" [disabled]="false" readonly>
-                <button 
-                class="btn btn-primary fa fa-calendar" (click)="fechaN.toggle()" type="button">
-                </button>
-
-              <span class="input-group-append">
-                <button class="btn btn-info" type="button" title="BUSCAR"
-                (click)="buscaPersona(am)"><i class="fa fa-search"></i></button>
-              </span>
-            </div>
-          </div>
-          <div class="col-md-3 text-right">
-            <a 
-                href="javascript:void(0)" 
-                title="VOLVER AL ADMINISTRADOR DE BENEFICIARIOS" 
-                class="btn btn-md btn-black" 
-                [routerLink]="[ruta, subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]">
-                    <i class="fa fa-arrow-left"></i>
-                </a>
-          </div>
+    <div class="row">
+      <div class="col-md-12 text-right">
+        <a 
+        href="javascript:void(0)" 
+        title="VOLVER AL ADMINISTRADOR DE BENEFICIARIOS" 
+        class="btn btn-md btn-black" 
+        [routerLink]="[ruta, subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]">
+            <i class="fa fa-arrow-left"></i>
+        </a>
       </div>
-<!-- tabla persona -->
-      <div data-scrollbar="true" data-height="280px">
-        <div class="table-responsive">
-            <div class="alert alert-info" *ngIf="titulares?.length == 0">
-                <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+      <div class="col-md-12">
+        <div class="panel panel-info">
+            <div class="panel-heading">
+              <b>Datos Generales del Subsidio</b>
             </div>
-            <table class="table table-hover table-stripet" *ngIf="titulares?.length>0">
-                <thead>
-                    <tr>
-                        <th>Nro.</th>
-                        <th>Número Documento</th>
-                        <th>Complemento</th>
-                        <th>Primer Apellido</th>
-                        <th>Segundo Apellido</th>
-                        <th>Nombres</th>
-                        <th>Fecha Nacimiento</th>
-                        <th>Genero</th>
-                        <th>Opciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let titular of titulares; let i = index " >
-                        <td>{{i + 1}}</td>
-                        <td>{{titular.beneficiario.nroDocumento}}</td>
-                        <td>{{titular.beneficiario.complemento}}</td>
-                        <td>{{titular.beneficiario.primerApellido}}</td>
-                        <td>{{titular.beneficiario.segundoApellido}}</td>
-                        <td>{{titular.beneficiario.nombres}}</td>
-                        <td>{{titular.beneficiario.fechaNacimiento}}</td>
-                        <td>{{titular.beneficiario.genero.descripcion}}</td>
-                        <td>
-                            <a
-                            href="javascript:void(0)" class="btn btn-sm btn-warning mr-1"
-                            title="VER DATOS" [hidden]="titularRepetido==false"
-                            (click)="amTitular(titular,am)"><i class="fa fa-edit"></i></a>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="panel-body bg-purple-transparent-1">
+              <div class="row">
+                <div class="col-md-4">
+                  <b>
+                    <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                    <label>
+                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.primerApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.segundoApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.nombres}}
+                    </label>
+                  </b>
+                </div>
+                <div class="col-md-4">
+                  <b>
+                    <label class="text-info mr-2">FECHA NACIMEINTO:</label>
+                    <label>
+                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.fechaNacimiento}}
+                    </label>
+                  </b>
+                </div>
+                <div class="col-md-4">
+                  <b>
+                    <label class="text-info mr-2">NRO. DOCUMENTO:</label>
+                    <label>
+                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento}}
+                    </label>
+                  </b>
+                </div>
 
-            <ngb-pagination
-            class="d-flex justify-content-center table-responsive"
-            *ngIf="titulares?.length>0"
-            (pageChange)="cambioPagina($event)"
-            [collectionSize]="totalElements"
-            [(page)]="currenPage"
-            [pageSize]="itemsPage"
-            [maxSize]="10"
-            [rotate]="true"
-            [boundaryLinks]="true"
-            >
-                <ng-template ngbPaginationPrevious>Anterior</ng-template>
-                <ng-template ngbPaginationNext>Siguiente</ng-template>
-            </ngb-pagination>
+              </div>
+            </div>
+          </div>
         </div>
+    </div>
+
+    <!-- tabla historial de titulares -->
+    <div data-scrollbar="true" data-height="280px">
+      <div class="table-responsive">
+        <div class="col-md-12 text-center">
+          <b class="text text-center">HISTORIAL DE TITULARES</b>
+        </div>
+        <div class="alert alert-info" *ngIf="asignacionesTitularSuppvHistorial?.length == 0">
+            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+        </div>
+        <table class="table table-hover table-stripet" *ngIf="asignacionesTitularSuppvHistorial?.length>0">
+            <thead>
+                <tr>
+                    <th>Nro.</th>
+                    <th>Número Embarazo</th>
+                    <th>F.U.M.</th>
+                    <th>Número Documento</th>
+                    <th>Primer Apellido</th>
+                    <th>Segundo Apellido</th>
+                    <th>Nombres</th>
+                    <th>Fecha Nacimiento</th>
+                    <th>Genero</th>
+                    <th>Estado</th>
+                    <th>Opciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let asignacionTitularSuppvHistorial of asignacionesTitularSuppvHistorial; let i = index " >
+                    <td>{{i + 1}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.subsidio.embarazo.numeroEmbarazo}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.subsidio.embarazo.fechaUltimaMenstruacion}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nroDocumento}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.primerApellido}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.segundoApellido}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nombres}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.fechaNacimiento}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.genero.descripcion}}</td>
+                    <td>
+                      <label 
+                        class="label label-success"
+                        *ngIf="asignacionTitularSuppvHistorial.estado==true">
+                          ACTUAL
+                        </label>
+                        <label 
+                        class="label label-default"
+                        *ngIf="asignacionTitularSuppvHistorial.estado==false">
+                          Inhabilitado
+                        </label>
+                    </td>
+                    <td>
+                      <a
+                      href="javascript:void(0)" 
+                      class="btn btn-sm btn-success mr-1" 
+                      title="Asignar como Titular"
+                      (click)="update(asignacionTitularSuppvHistorial.titular)"
+                      [hidden]="asignacionTitularSuppvHistorial.estado==true">
+                        <i class="fa fa-check-circle"></i>
+                      </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+
       </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3 text-left">Total encontrados {{total}}</div>
+        <div class="col-md-6">
+          <div class="input-group">
+            <input
+              type="text" [(ngModel)]="buscarBeneficiario.nroDocumento"
+              name="documentoB" class="form-control"
+              placeholder="Documento Identidad" #documentoB="ngModel"
+              [ngClass]="{'is-invalid': documentoB?.errors && (documentoB?.touched || documentoB?.dirty),
+              'is-valid':documentoB?.valid}" 
+              (ngModelChange)="buscarBeneficiario.nroDocumento = $event.toUpperCase()">
+            <h2> - </h2>
+            <input
+              type="text" [(ngModel)]="buscarBeneficiario.complemento"
+              name="complemento" class="form-control"
+              placeholder="Complemento" #complemento="ngModel"
+              [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
+              'is-valid':complemento?.valid}"
+              (ngModelChange)="buscarBeneficiario.complemento = $event.toUpperCase()">
+            <input 
+              class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker 
+              #fechaN="ngbDatepicker" [minDate]="fechaLimitInicio" [maxDate]="fechaLimitFin"
+              [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
+              (click)="fechaN.toggle()" [disabled]="false" readonly>
+              <button 
+              class="btn btn-primary fa fa-calendar" (click)="fechaN.toggle()" type="button">
+              </button>
+
+            <span class="input-group-append">
+              <button class="btn btn-info" type="button" title="BUSCAR"
+              (click)="buscaPersona(am)"><i class="fa fa-search"></i></button>
+            </span>
+          </div>
+        </div>
+        <div class="col-md-3">
+          
+        </div>
+    </div>
+    <!-- tabla persona -->
+    <div data-scrollbar="true" data-height="280px">
+      <div class="table-responsive">
+          <div class="alert alert-info" *ngIf="titulares?.length == 0">
+              <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+          </div>
+          <table class="table table-hover table-stripet" *ngIf="titulares?.length>0">
+              <thead>
+                  <tr>
+                      <th>Nro.</th>
+                      <th>Número Documento</th>
+                      <th>Complemento</th>
+                      <th>Primer Apellido</th>
+                      <th>Segundo Apellido</th>
+                      <th>Nombres</th>
+                      <th>Fecha Nacimiento</th>
+                      <th>Genero</th>
+                      <th>Opciones</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr *ngFor="let titular of titulares; let i = index " >
+                      <td>{{i + 1}}</td>
+                      <td>{{titular.beneficiario.nroDocumento}}</td>
+                      <td>{{titular.beneficiario.complemento}}</td>
+                      <td>{{titular.beneficiario.primerApellido}}</td>
+                      <td>{{titular.beneficiario.segundoApellido}}</td>
+                      <td>{{titular.beneficiario.nombres}}</td>
+                      <td>{{titular.beneficiario.fechaNacimiento}}</td>
+                      <td>{{titular.beneficiario.genero.descripcion}}</td>
+                      <td>
+                          <a
+                          href="javascript:void(0)" class="btn btn-sm btn-warning mr-1"
+                          title="VER DATOS" [hidden]="titularRepetido==false"
+                          (click)="amTitular(titular,am)"><i class="fa fa-edit"></i></a>
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
+
+          <ngb-pagination
+          class="d-flex justify-content-center table-responsive"
+          *ngIf="titulares?.length>0"
+          (pageChange)="cambioPagina($event)"
+          [collectionSize]="totalElements"
+          [(page)]="currenPage"
+          [pageSize]="itemsPage"
+          [maxSize]="10"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          >
+              <ng-template ngbPaginationPrevious>Anterior</ng-template>
+              <ng-template ngbPaginationNext>Siguiente</ng-template>
+          </ngb-pagination>
+      </div>
+    </div>
+
   </div>
 
 </panel>
@@ -299,6 +407,23 @@
               <div class="row">
 
                 <div class="col-md-3">
+                  <label for="correoElectronico">Pais</label>
+                  <select 
+                  [compareWith]="compararPais" 
+                  class="form-control small p-l-5 p-r-5" 
+                  name="pais" [disabled]="bloquearDatos"
+                  [(ngModel)]="titular.beneficiario.pais" 
+                  #pais="ngModel"
+                  [ngClass]="{'is-invalid animated shake': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
+                  required>
+                      <option 
+                      *ngFor="let pais of paises" 
+                      [ngValue]="pais">
+                          {{pais.descripcionPais}}
+                      </option>
+                  </select>
+                </div>
+                <div class="col-md-3">
                   <label for="tipoSangre">Tipo de Sangre</label>
                   <select
                   class="form-control small p-l-5 p-r-5" name="tipoSangre"
@@ -317,25 +442,6 @@
                     <option [ngValue]="'AB(+)'">AB(+)</option>
                     <option [ngValue]="'AB(-)'">AB(-)</option>
                   </select>
-                </div>
-                <div class="col-md-3">
-                  <label for="correoElectronico">Correo Electronico</label>
-                  <input
-                  type="email" [(ngModel)]="titular.beneficiario.correoElectronico"
-                  name="correoElectronico" class="form-control"
-                  placeholder="Ej. xx@presidencia.gob.bo" #correoElectronico="ngModel"
-                  minlength="9"
-                  pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$"
-                  [ngClass]="{'is-invalid': correoElectronico?.errors && (correoElectronico?.touched || correoElectronico?.dirty),
-                  'is-valid':correoElectronico?.valid}">
-                  <div class="invalid-feedback">
-                    <strong *ngIf="correoElectronico?.errors?.minlength">
-                      Se requiere {{correoElectronico?.errors?.minlength.requiredLength}} caracteres.
-                    </strong>
-                    <strong *ngIf="correoElectronico?.errors?.pattern">
-                      Ingrese un correo valido.
-                    </strong>
-                  </div>
                 </div>
                 <div class="col-md-3">
                   <label for="telefono">Teléfono</label>
@@ -386,7 +492,7 @@
 
     <button
     class="btn btn-warning"
-    (click)="update()"
+    (click)="update(undefined)"
     [hidden]="nuevo"
     [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
