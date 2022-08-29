@@ -57,6 +57,7 @@ export class TitularSuppvComponent implements OnInit {
   mostrarExtension: boolean;
   bloquearDatosPrioritarios: boolean;
   bloquearDatosPrioritariosTipoDocumento: boolean;
+  bloquearDatos: boolean = false;
 
   buscarBeneficiario: BuscarBeneficiario;
   personas: Persona[];
@@ -309,6 +310,7 @@ export class TitularSuppvComponent implements OnInit {
 
         this.titular.beneficiario.pais = this.paises.filter(pais => pais.descripcionPais == "BOLIVIA")[0];
 
+        this.bloquearDatos = false;
         this.bloquearDatosPrioritarios = false;
         this.bloquearDatosPrioritariosTipoDocumento = false;
         this.nuevo = true;
@@ -321,6 +323,7 @@ export class TitularSuppvComponent implements OnInit {
         this.edadPersona = pEdad;
         this.validarCamposTipoDocumento(this.titular.beneficiario.tipoDocumento);
 
+        this.bloquearDatos = false;
         this.bloquearDatosPrioritarios = false;
         this.bloquearDatosPrioritariosTipoDocumento = false;
         this.nuevo = false;
@@ -339,6 +342,7 @@ export class TitularSuppvComponent implements OnInit {
       var pEdad = this.calculoEdad(this.titular.beneficiario.fechaNacimiento);
       this.edadPersona = pEdad;
 
+      this.bloquearDatos = true;
       this.bloquearDatosPrioritarios = true;
       this.bloquearDatosPrioritariosTipoDocumento = true;
       this.nuevo = true;
@@ -826,7 +830,8 @@ export class TitularSuppvComponent implements OnInit {
     });
   }
   validarCamposTipoDocumento(tipoDocumento) {
-    if (tipoDocumento.tipoDocumento == 'CEDULA DE IDENTIDAD' || tipoDocumento.tipoDocumento == 'CEDULA IDENTIDAD CÓDIGO DE BARRAS') {
+    if (tipoDocumento.tipoDocumento == 'CEDULA DE IDENTIDAD' || tipoDocumento.tipoDocumento == 'CEDULA DE IDENTIDAD CODIGO DE BARRAS'
+      || tipoDocumento.tipoDocumento == 'CEDULA DE IDENTIDAD CODIGO QR') {
       if(this.titular.beneficiario.nroDocumento.indexOf("e-") != -1 
         || this.titular.beneficiario.nroDocumento.indexOf("E-") != -1){
         this.titular.beneficiario.tipoDocumento = this.tipoDocumentos.filter(tipo => tipo.tipoDocumento == 'CEDULA DE IDENTIDAD')[0];
@@ -839,7 +844,7 @@ export class TitularSuppvComponent implements OnInit {
       else {
         this.mostrarComplemento = true;
         if(this.titular.beneficiario.tipoDocumento != null){
-          if(this.titular.beneficiario.tipoDocumento.tipoDocumento != 'CEDULA IDENTIDAD QR'){
+          if(this.titular.beneficiario.tipoDocumento.tipoDocumento != 'CEDULA DE IDENTIDAD CODIGO QR'){
             this.mostrarExtension = true;
           }
           else{

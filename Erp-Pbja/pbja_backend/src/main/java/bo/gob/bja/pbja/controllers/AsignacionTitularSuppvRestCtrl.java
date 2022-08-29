@@ -122,4 +122,9 @@ public class AsignacionTitularSuppvRestCtrl {
     public List<AsignacionTitularSuppv> devAsignacionTitularSuppvIdsubsidio(@PathVariable Long idsubsidio){
         return asignacionTitularSuppvService.devAsignacionTitularSuppvIdsubsidio(idsubsidio);
     }
+
+    @GetMapping("/asignacionTitularSuppv/beneficiario/{idbeneficiario}")
+    public List<AsignacionTitularSuppv> devAsignacionTitularSuppvIdBeneficiario(@PathVariable Long idbeneficiario){
+        return asignacionTitularSuppvService.devAsignacionTitularSuppvIdBeneficiario(idbeneficiario);
+    }
 }

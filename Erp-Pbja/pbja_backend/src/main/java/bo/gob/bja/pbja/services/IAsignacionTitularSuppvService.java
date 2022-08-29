@@ -15,4 +15,6 @@ public interface IAsignacionTitularSuppvService {
     public void delete(Long id);
 
     public List<AsignacionTitularSuppv> devAsignacionTitularSuppvIdsubsidio(Long idsubsidio);
+
+    public List<AsignacionTitularSuppv> devAsignacionTitularSuppvIdBeneficiario(Long idbeneficiario);
 }

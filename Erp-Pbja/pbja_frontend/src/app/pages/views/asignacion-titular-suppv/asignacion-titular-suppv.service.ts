@@ -62,4 +62,8 @@ export class AsignacionTitularSuppvService {
   getAsignacionTitularSuppvIdsubsidio(idsubsidio: number): Observable<any> {
     return this.http.get<any>(`${this.host}/subsidio/${idsubsidio}`);
   }
+
+  getAsignacionTitularSuppvIdBeneficiario(idbeneficiario: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/beneficiario/${idbeneficiario}`);
+  }
 }

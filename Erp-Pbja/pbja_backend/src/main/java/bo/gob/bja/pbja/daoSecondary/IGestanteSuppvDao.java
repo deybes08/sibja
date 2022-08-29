@@ -10,7 +10,7 @@ import bo.gob.bja.pbja.entitiesSecondary.GestanteSuppv;
 
 public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
 
-    @Query(value = "select 'MADRE' as tipo,ma.Id,ma.PrimerApellido,ma.SegundoApellido,ma.TercerApellido,ma.PrimerNombre,ma.SegundoNombre,ma.TercerNombre \n" 
+    @Query(value = "select distinct 'MADRE' as tipo,ma.Id,ma.PrimerApellido,ma.SegundoApellido,ma.TercerApellido,ma.PrimerNombre,ma.SegundoNombre,ma.TercerNombre \n" 
 		+ ",case patindex('e-%',ma.[DocumentoIdentidad]) \n" 
 		+ "when 0 then \n"
 		+ "case patindex('%-%',ma.[DocumentoIdentidad]) when 0 then ma.[DocumentoIdentidad] \n"
@@ -45,7 +45,7 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
         , nativeQuery = true)
         List<GestanteSuppv> buscaDatosPersonaGestanteBja(String documento, Date nacimiento);
 
-    @Query(value = "select 'MADRE' as tipo,ma.Id,ma.PrimerApellido,ma.SegundoApellido,ma.TercerApellido,ma.PrimerNombre,ma.SegundoNombre,ma.TercerNombre \n" 
+    @Query(value = "select distinct 'MADRE' as tipo,ma.Id,ma.PrimerApellido,ma.SegundoApellido,ma.TercerApellido,ma.PrimerNombre,ma.SegundoNombre,ma.TercerNombre \n" 
 		+ ",case patindex('e-%',ma.[DocumentoIdentidad]) \n" 
 		+ "when 0 then \n"
 		+ "case patindex('%-%',ma.[DocumentoIdentidad]) when 0 then ma.[DocumentoIdentidad] \n"
@@ -82,7 +82,7 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
         , nativeQuery = true)
         List<GestanteSuppv> buscaDatosPersonaGestanteBjaPic(String documento, Date nacimiento);
 
-    @Query(value = "select 'TITULAR' as tipo,tu.Id,tu.PrimerApellido,tu.SegundoApellido,tu.TercerApellido,tu.PrimerNombre,tu.SegundoNombre,tu.TercerNombre \n" 
+    @Query(value = "select distinct 'TITULAR' as tipo,tu.Id,tu.PrimerApellido,tu.SegundoApellido,tu.TercerApellido,tu.PrimerNombre,tu.SegundoNombre,tu.TercerNombre \n" 
 		+ ",case patindex('e-%',tu.[DocumentoIdentidad]) \n" 
 		+ "when 0 then \n"
 		+ "case patindex('%-%',tu.[DocumentoIdentidad]) when 0 then tu.[DocumentoIdentidad] \n"

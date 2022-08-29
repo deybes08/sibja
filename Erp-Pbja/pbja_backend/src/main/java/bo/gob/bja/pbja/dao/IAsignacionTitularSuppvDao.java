@@ -16,4 +16,11 @@ public interface IAsignacionTitularSuppvDao extends JpaRepository<AsignacionTitu
     + "on ats.id_subsidio = s.id_subsidio \n"
     + "where s.id_subsidio = :idsubsidio", nativeQuery = true)
     List<AsignacionTitularSuppv> devAsignacionTitularSuppvIdsubsidio(Long idsubsidio);
+
+    @Query(value = "select * \n"
+    + "from subsidio.asignacion_titular_suppv ats inner join subsidio.subsidio s \n"
+    + "on ats.id_subsidio = s.id_subsidio inner join nucleo_bono.titular t \n"
+    + "on ats.id_titular = t.id_titular \n"
+    + "where t.idpersona = :idbeneficiario", nativeQuery = true)
+    List<AsignacionTitularSuppv> devAsignacionTitularSuppvIdBeneficiario(Long idbeneficiario);
 }
