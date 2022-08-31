@@ -1,0 +1,29 @@
+package bo.gob.bja.bancarizacion.entitiesSecondary;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+
+import lombok.Data;
+
+@Data
+@Entity
+public class ControlesBeneficiario implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+	
+	@Id
+	private Long codigoTransferencia;
+    @Column(name = "IdTitular")
+	private Long idTitular;    
+    @Column(name = "IdControl")
+	private Long idControl;    
+    @Column(name = "CodigoControl")
+	private String codigoControl;
+	private LocalDate fecha;       
+    @Column(name = "Monto")
+	private Integer monto;        
+}
