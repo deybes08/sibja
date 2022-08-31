@@ -49,4 +49,9 @@ public class PersonaServiceImpl implements IPersonaService{
     	return personaDao.findAllPersonasSinAbonoCuentaDepartamento(pageable, busqueda, estado, departamento);
 	}
 	
+	@Override
+    @Transactional(readOnly = true)
+	public Persona findByPersonaBja(String busqueda) {
+        return personaDao.findByPersonaBja(busqueda);
+	}
 }
