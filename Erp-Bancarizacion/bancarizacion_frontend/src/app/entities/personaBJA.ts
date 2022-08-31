@@ -16,5 +16,7 @@ export class PersonaBJA {
     abonoCuenta: string;
     fechaBancarizacion: Date;
     departamentoBancarizacion: string;
+    tipoCuenta: string;
+    email: string;
  
 }

@@ -19,4 +19,6 @@ public interface IPersonaService {
     public void updatePersonaDatosCuenta(Long id, Long codigoUnico, String cuentabancaria, String email, String celular, String tipoCuenta, LocalDate fechaBancarizacion);
 
 	public Page<Persona> findAllPersonasSinAbonoCuentaDepartamento(Pageable pageable, String busqueda, String estado, String departamento);    
+
+	public Persona findByPersonaBja(String busqueda);
 }
