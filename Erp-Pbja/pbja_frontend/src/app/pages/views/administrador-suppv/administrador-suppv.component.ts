@@ -1073,6 +1073,7 @@ export class AdministradorSuppvComponent implements OnInit {
   }
   verDatosGestante(mdVerGestante) {
     this.bloquearDatos = true;
+    this.validarCamposTipoDocumentoBeneficiario(this.beneficiarioCondicion.beneficiario.tipoDocumento);
     var pEdad = this.calculoEdad(this.beneficiarioCondicion.beneficiario.fechaNacimiento);
     this.edadPersona = pEdad;
     this.ngModal.open(mdVerGestante, this.modalOptionsGrande);
@@ -1081,6 +1082,7 @@ export class AdministradorSuppvComponent implements OnInit {
   }
   verDatosTitular(mdVerTitular){
     this.bloquearDatos = true;
+    this.validarCamposTipoDocumentoTitular(this.titular.beneficiario.tipoDocumento);
     var pEdad = this.calculoEdad(this.titular.beneficiario.fechaNacimiento);
     this.edadPersona = pEdad;
     this.ngModal.open(mdVerTitular, this.modalOptionsGrande);
@@ -1101,6 +1103,66 @@ export class AdministradorSuppvComponent implements OnInit {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
       : o1.idPais === o2.idPais;
+  }
+  validarCamposTipoDocumentoTitular(tipoDocumento) {
+    if (tipoDocumento.tipoDocumento == 'CEDULA DE IDENTIDAD' || tipoDocumento.tipoDocumento == 'CEDULA DE IDENTIDAD CODIGO DE BARRAS'
+      || tipoDocumento.tipoDocumento == 'CEDULA DE IDENTIDAD CODIGO QR') {
+      if(this.asignacionTitularSuppv.titular.beneficiario.nroDocumento.indexOf("e-") != -1 
+        || this.asignacionTitularSuppv.titular.beneficiario.nroDocumento.indexOf("E-") != -1){
+        this.asignacionTitularSuppv.titular.beneficiario.tipoDocumento = this.tipoDocumentos.filter(tipo => tipo.tipoDocumento == 'CEDULA DE IDENTIDAD')[0];
+
+        this.mostrarComplemento = false;
+        this.mostrarExtension = false;
+      }
+      else {
+        this.mostrarComplemento = true;
+        if(this.asignacionTitularSuppv.titular.beneficiario.tipoDocumento != null){
+          if(this.asignacionTitularSuppv.titular.beneficiario.tipoDocumento.tipoDocumento != 'CEDULA DE IDENTIDAD CODIGO QR'){
+            this.mostrarExtension = true;
+          }
+          else{
+            this.mostrarExtension = false;
+          }
+        }
+        else{
+          this.mostrarExtension = false;
+          this.asignacionTitularSuppv.titular.beneficiario.extension = null;
+        }
+      }
+    } else {
+      this.mostrarComplemento = false;
+      this.mostrarExtension = false;
+    }
+  }
+  validarCamposTipoDocumentoBeneficiario(tipoDocumento) {
+    if (tipoDocumento.tipoDocumento == 'CEDULA DE IDENTIDAD' || tipoDocumento.tipoDocumento == 'CEDULA DE IDENTIDAD CODIGO DE BARRAS'
+      || tipoDocumento.tipoDocumento == 'CEDULA DE IDENTIDAD CODIGO QR') {
+      if(this.beneficiarioCondicion.beneficiario.nroDocumento.indexOf("e-") != -1 
+        || this.beneficiarioCondicion.beneficiario.nroDocumento.indexOf("E-") != -1){
+        this.beneficiarioCondicion.beneficiario.tipoDocumento = this.tipoDocumentos.filter(tipo => tipo.tipoDocumento == 'CEDULA DE IDENTIDAD')[0];
+
+        this.mostrarComplemento = false;
+        this.mostrarExtension = false;
+      }
+      else {
+        this.mostrarComplemento = true;
+        if(this.beneficiarioCondicion.beneficiario.tipoDocumento != null){
+          if(this.beneficiarioCondicion.beneficiario.tipoDocumento.tipoDocumento != 'CEDULA DE IDENTIDAD CODIGO QR'){
+            this.mostrarExtension = true;
+          }
+          else{
+            this.mostrarExtension = false;
+          }
+        }
+        else{
+          this.mostrarExtension = false;
+          this.beneficiarioCondicion.beneficiario.extension = null;
+        }
+      }
+    } else {
+      this.mostrarComplemento = false;
+      this.mostrarExtension = false;
+    }
   }
 
   //manejo de paquetes modal NUEVO PAQUETE//////////////////

@@ -1,8 +1,10 @@
 <panel title="{{tituloPanel}}" >
     <div class="panel-body">
-        <div class="row p-b-5">
-            <div class="col-md-3 text-left">Búsqueda por Beneficiarias Gestantes<p>Total: {{total}}</div>
-
+        <div class="row text-center">
+            <div class="col-md-12"><b>Búsqueda por Beneficiaria Gestante (5° mes gestación) y Tutor autorizado</b></div>
+        </div>
+        <div class="row">
+            <div class="col-md-3 text-left">Total encontrados: {{total}}</div>
             <div class="col-md-6">
                 <div class="input-group">
                     <input
@@ -59,30 +61,26 @@
                     <thead>
                         <tr>
                             <th>Nro.</th>
-                            <th>Fecha nacimiento</th>
                             <th>Nro. Documento</th>
                             <th>Expedido</th>
                             <th>Nombre completo</th>
+                            <th>Fecha nacimiento</th>
                             <th>Celular</th>
                             <th>Correo</th>
-                            <th>Opciones</th>
+                            <th>Datos personales</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let gestante of gestantesSuppv; let i = index " >
                             <td>{{i + 1}}</td>
-                            <td>{{ gestante.fechaNacimiento }}</td>
                             <td>{{ gestante.documentoIdentidad }}</td>
                             <td>{{ gestante.expedido}}</td>
                             <td>
                                 {{ gestante.primerNombre + ' ' + gestante.segundoNombre + ' ' + gestante.primerApellido + ' ' + gestante.segundoApellido }}
                             </td>
-                            <td>
-                                {{ gestante.celular }}
-                            </td>
-                            <td>
-                                {{ gestante.email }}
-                            </td>
+                            <td>{{ gestante.fechaNacimiento }}</td>
+                            <td>{{ gestante.celular }}</td>
+                            <td>{{ gestante.email }}</td>
                             <td>
                                 <a
                                 href="javascript:void(0)" 
@@ -114,7 +112,7 @@
                             <th>Fecha nacimiento</th>
                             <th>Genero</th>
                             <th>Celular</th>
-                            <th>Opciones</th>
+                            <th>Datos personales</th>
                             <th>Opciones</th>
                         </tr>
                     </thead>
@@ -122,7 +120,7 @@
                         <tr *ngFor="let tutorSubsidioAsignados of tutoresSubsidioAsignados; let i = index " >
                             <td>{{i + 1}}</td>
                             <td>{{ tutorSubsidioAsignados.beneficiario.nroDocumento }}</td>
-                            <td>{{ tutorSubsidioAsignados.beneficiario.expedido}}</td>
+                            <td>{{ tutorSubsidioAsignados.beneficiario.extension}}</td>
                             <td>
                                 {{ tutorSubsidioAsignados.beneficiario.nombres + ' ' + tutorSubsidioAsignados.beneficiario.primerApellido + ' ' + tutorSubsidioAsignados.beneficiario.segundoApellido }}
                             </td>
@@ -139,9 +137,26 @@
                                     <i class="fa fa-user"></i> Ver Datos
                                 </a>
                             </td>
-                            <td>
-                                <div class="row">
-                                    <div class="col-md-3" *ngFor="let asignacionTitularSuppv of tutorSubsidioAsignados.asignacionSuppv; let j = index ">
+                            <td *ngIf="tutorSubsidioAsignados.asignacionSuppv?.length==0">
+                                <a 
+                                class="btn btn-success btn-sm mr-1" 
+                                [routerLink]="[rutaAdministradorSuppv, tutorSubsidioAsignados.beneficiario.idpersona]">
+                                    <i class="fa fa-check-circle"></i> Ir Subsidio
+                                </a>
+                            </td>
+                            <td *ngIf="tutorSubsidioAsignados.asignacionSuppv?.length==1">
+                                <a 
+                                class="btn btn-success btn-sm mr-1" 
+                                [routerLink]="[rutaAdministradorSuppv, tutorSubsidioAsignados.asignacionSuppv[0].subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]">
+                                    <i class="fa fa-check-circle"></i> Ir Subsidio
+                                </a>
+                            </td>
+                            <td *ngIf="tutorSubsidioAsignados.asignacionSuppv?.length>1">
+                                <div class="row" *ngFor="let asignacionTitularSuppv of tutorSubsidioAsignados.asignacionSuppv; let j = index ">
+                                    <div class="col-md-5" >
+                                        Nro. Documento Beneficiaria: <b>{{asignacionTitularSuppv.subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento}}</b>
+                                    </div>
+                                    <div class="col-md-7" >
                                         <a 
                                         class="btn btn-success btn-sm mr-1" 
                                         [routerLink]="[rutaAdministradorSuppv, asignacionTitularSuppv.subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]">
@@ -151,6 +166,7 @@
                                 </div>
                                 
                             </td>
+
                         </tr>
                     </tbody>
                 </table>
@@ -349,10 +365,18 @@
                   <div class="col-md-6">
                     <label for="celular">Segundo Apellido</label>
                     <input 
-                    [disabled]="!bloquearDatosPrioritariosTipoDocumento"
                     type="text" disabled="true"
                     [(ngModel)]="beneficiario.segundoApellido" 
                     name="segundoApellido" 
+                    class="form-control"
+                    >
+                  </div>
+                  <div class="col-md-6">
+                    <label for="celular">Tercer Apellido</label>
+                    <input 
+                    type="text" disabled="true"
+                    [(ngModel)]="beneficiario.tercerApellido" 
+                    name="tercerApellido" 
                     class="form-control"
                     >
                   </div>
@@ -427,7 +451,7 @@
   
         <div class="row">
           <div class="col-md-12">
-            <div class="panel panel-default">
+            <div class="panel panel-warning">
               <div class="panel-heading">Datos Complementários</div>
               <div class="panel-body">
                 <div class="row">

@@ -236,6 +236,7 @@
                                         </div>
                                         
                                         <div class="col-md-12" [hidden]="verSuspencionSubsidio">
+                                            <label>Causa de la Conclusión: </label>
                                             <b><label class="text-danger"> {{detalleCausa.causa.descripcion}}</label></b>
                                         </div>
                                         <div class="col-md-6" [hidden]="!verSuspencionSubsidio">
@@ -397,14 +398,14 @@
                                     </div>
                                     
                                 </div>
-                                <div class="panel-body bg-blue">
+                                <div class="panel-body bg-red-transparent-3">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label for="numeroFormularioSuppv1">Nro Formulario</label>
                                         <input
                                         type="text" 
                                         [(ngModel)]="paqueteHabilitado.numeroFormularioSuppv" 
-                                        [disabled]="true"
+                                        readonly
                                         name="numeroFormularioSuppv" 
                                         class="form-control" 
                                         #numeroFormularioSuppv="ngModel">
@@ -412,8 +413,12 @@
                                     <div class="col-md-12">
                                         <label for="fechaControl1">Fecha Control Médico</label>
                                         <input
-                                        type="text" [(ngModel)]="paqueteHabilitado.controlSubsidio.fechaControl"
-                                        name="fechaControl1" class="form-control" #fechaControl1="ngModel" [disabled]="true">
+                                        type="text" 
+                                        [(ngModel)]="paqueteHabilitado.controlSubsidio.fechaControl"
+                                        name="fechaControl1" 
+                                        class="form-control" 
+                                        #fechaControl1="ngModel" 
+                                        readonly>
                                     </div>
                                     <div class="col-md-12">
                                         <div class="row">
@@ -428,7 +433,7 @@
                                                 name="delFecha" 
                                                 class="form-control" 
                                                 #delFecha="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                             <div class="col-md-6">
                                                 <label for="alFecha">AL</label>
@@ -438,7 +443,7 @@
                                                 name="alFecha" 
                                                 class="form-control" 
                                                 #alFecha="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                         </div>
                                     </div>
@@ -456,7 +461,7 @@
                                                 name="delFechaVigencia" 
                                                 class="form-control" 
                                                 #delFechaVigencia="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                             <div class="col-md-6">
                                                 <label for="alFechaVigencia">AL</label>
@@ -466,9 +471,22 @@
                                                 name="alFechaVigencia" 
                                                 class="form-control" 
                                                 #alFechaVigencia="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                         </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label for="fechaRecojo1">Fecha de Recojo</label>
+                                        <input
+                                        type="text" 
+                                        name="fechaRecojo1" class="form-control" readonly>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label for="usuarioRegistro1">Usuario Registró</label>
+                                        <input
+                                        type="text" 
+                                        name="usuarioRegistro1" class="form-control" readonly>
                                     </div>
                                 </div>
                                 </div>
@@ -476,7 +494,7 @@
                         </div>
 
                         <div class="col-md-3">
-                            <div class="panel panel-info">
+                            <div class="panel panel-warning">
                                 <div class="panel-heading">
                                     <div class="col-md-12">
                                         <div class="row">
@@ -507,14 +525,14 @@
                                     </div>
                                     
                                 </div>
-                                <div class="panel-body bg-info">
+                                <div class="panel-body bg-orange-transparent-3">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label for="numeroFormularioSuppv2">Nro Formulario</label>
                                         <input
                                         type="text" 
                                         [(ngModel)]="paqueteHabilitado2.numeroFormularioSuppv" 
-                                        [disabled]="true"
+                                        readonly
                                         name="numeroFormularioSuppv2" 
                                         class="form-control" 
                                         #numeroFormularioSuppv2="ngModel">
@@ -527,7 +545,7 @@
                                         name="fechaControl2" 
                                         class="form-control" 
                                         #fechaControl2="ngModel" 
-                                        [disabled]="true">
+                                        readonly>
                                     </div>
 
                                     <div class="col-md-12">
@@ -545,7 +563,7 @@
                                                 name="delFecha2" 
                                                 class="form-control" 
                                                 #delFecha2="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                             <div class="col-md-6">
                                                 <label for="alFecha2">AL</label>
@@ -555,7 +573,7 @@
                                                 name="alFecha2" 
                                                 class="form-control" 
                                                 #alFecha2="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                         </div>
                                     </div>
@@ -575,7 +593,7 @@
                                                 name="delFechaVigencia2" 
                                                 class="form-control" 
                                                 #delFechaVigencia2="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                             <div class="col-md-6">
                                                 <label for="alFechaVigencia2">AL</label>
@@ -585,9 +603,22 @@
                                                 name="alFechaVigencia2" 
                                                 class="form-control" 
                                                 #alFechaVigencia2="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                         </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label for="fechaRecojo2">Fecha de Recojo</label>
+                                        <input
+                                        type="text" 
+                                        name="fechaRecojo2" class="form-control" readonly>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label for="usuarioRegistro2">Usuario Registró</label>
+                                        <input
+                                        type="text" 
+                                        name="usuarioRegistro2" class="form-control" readonly>
                                     </div>
                                 </div>
                                 </div>
@@ -595,7 +626,7 @@
                         </div>
 
                         <div class="col-md-3">
-                            <div class="panel panel-success">
+                            <div class="panel panel-info">
                                 <div class="panel-heading">
                                     <div class="col-md-12">
                                         <div class="row">
@@ -625,14 +656,14 @@
                                     </div>
                                     
                                 </div>
-                                <div class="panel-body btn-success">
+                                <div class="panel-body bg-yellow-transparent-3">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label for="numeroFormularioSuppv3">Nro Formulario</label>
                                         <input
                                         type="text" 
                                         [(ngModel)]="paqueteHabilitado3.numeroFormularioSuppv" 
-                                        [disabled]="true"
+                                        readonly
                                         name="numeroFormularioSuppv3" 
                                         class="form-control" 
                                         #numeroFormularioSuppv3="ngModel">
@@ -645,7 +676,7 @@
                                         name="fechaControl3" 
                                         class="form-control" 
                                         #fechaControl3="ngModel" 
-                                        [disabled]="true">
+                                        readonly>
                                     </div>
 
                                     <div class="col-md-12">
@@ -663,7 +694,7 @@
                                                 name="delFecha3" 
                                                 class="form-control" 
                                                 #delFecha3="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                             <div class="col-md-6">
                                                 <label for="alFecha3">AL</label>
@@ -672,7 +703,7 @@
                                                 name="alFecha3" 
                                                 class="form-control" 
                                                 #alFecha3="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                         </div>
                                     </div>
@@ -691,7 +722,7 @@
                                                 name="delFechaVigencia3" 
                                                 class="form-control" 
                                                 #delFechaVigencia3="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                             <div class="col-md-6">
                                                 <label for="alFechaVigencia3">AL</label>
@@ -701,9 +732,22 @@
                                                 name="alFechaVigencia3" 
                                                 class="form-control" 
                                                 #alFechaVigencia3="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                         </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label for="fechaRecojo3">Fecha de Recojo</label>
+                                        <input
+                                        type="text" 
+                                        name="fechaRecojo3" class="form-control" readonly>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label for="usuarioRegistro3">Usuario Registró</label>
+                                        <input
+                                        type="text" 
+                                        name="usuarioRegistro3" class="form-control" readonly>
                                     </div>
                                 </div>
                                 </div>
@@ -711,7 +755,7 @@
                         </div>
 
                         <div class="col-md-3">
-                            <div class="panel panel-warning">
+                            <div class="panel panel-success">
                                 <div class="panel-heading">
                                     <div class="col-md-12">
                                         <div class="row">
@@ -742,14 +786,14 @@
                                     </div>
                                     
                                 </div>
-                                <div class="panel-body btn-warning">
+                                <div class="panel-body  bg-green-transparent-3">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label for="numeroFormularioSuppv4">Nro Formulario</label>
                                         <input
                                         type="text" 
                                         [(ngModel)]="paqueteHabilitado4.numeroFormularioSuppv" 
-                                        [disabled]="true"
+                                        readonly
                                         name="numeroFormularioSuppv4" 
                                         class="form-control" 
                                         #numeroFormularioSuppv4="ngModel">
@@ -762,7 +806,7 @@
                                         name="fechaControl4" 
                                         class="form-control" 
                                         #fechaControl4="ngModel" 
-                                        [disabled]="true">
+                                        readonly>
                                     </div>
 
                                     <div class="col-md-12">
@@ -780,7 +824,7 @@
                                                 name="delFecha4" 
                                                 class="form-control" 
                                                 #delFecha4="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                             <div class="col-md-6">
                                                 <label for="alFecha4">AL</label>
@@ -790,7 +834,7 @@
                                                 name="alFecha4" 
                                                 class="form-control" 
                                                 #alFecha4="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                         </div>
                                     </div>
@@ -810,7 +854,7 @@
                                                 name="delFechaVigencia4" 
                                                 class="form-control" 
                                                 #delFechaVigencia4="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                             <div class="col-md-6">
                                                 <label for="alFechaVigencia4">AL</label>
@@ -820,9 +864,22 @@
                                                 name="alFechaVigencia4" 
                                                 class="form-control" 
                                                 #alFechaVigencia4="ngModel" 
-                                                [disabled]="true">
+                                                readonly>
                                             </div>
                                         </div>
+                                    </div>
+
+                                    <div class="col-md-12">
+                                        <label for="fechaRecojo4">Fecha de Recojo</label>
+                                        <input
+                                        type="text" 
+                                        name="fechaRecojo4" class="form-control" readonly>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <label for="usuarioRegistro4">Usuario Registró</label>
+                                        <input
+                                        type="text" 
+                                        name="usuarioRegistro4" class="form-control" readonly>
                                     </div>
                                 </div>
                                 </div>
@@ -1619,13 +1676,13 @@
                   <div class="col-md-12">
                     <b class="text-danger">*</b><label for="tipoDocumento">Tipo Documento</label>
                     <select
-                    [disabled]="!bloquearDatosPrioritariosTipoDocumento"
+                    disabled="true"
                     [compareWith]="compararTipoDocumento" 
                     class="form-control small p-l-5 p-r-5"
                     [ngClass]="{'is-invalid animated shake': tipoDocumento?.errors && (tipoDocumento?.touched || tipoDocumento?.dirty), 'is-valid':tipoDocumento?.valid}"
                     name="tipoDocumento" 
                     [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.tipoDocumento"
-                    (ngModelChange)="(validarCamposTipoDocumento(asignacionTitularSuppv.titular.beneficiario.tipoDocumento))"
+                    (ngModelChange)="(validarCamposTipoDocumentoTitular(asignacionTitularSuppv.titular.beneficiario.tipoDocumento))"
                     #tipoDocumento="ngModel">
                       <option *ngFor="let tipoDocumento of tipoDocumentos" [ngValue]="tipoDocumento">
                         {{tipoDocumento.tipoDocumento}}
@@ -1638,8 +1695,10 @@
                     <input
                     type="text" 
                     [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.nroDocumento"
-                    name="documento" class="form-control"
-                    placeholder="Documento" #documento="ngModel"
+                    name="documento" 
+                    class="form-control"
+                    placeholder="Documento" 
+                    #documento="ngModel"
                     [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
                     'is-valid':documento?.valid}" readonly
                     (ngModelChange)="asignacionTitularSuppv.titular.beneficiario.nroDocumento = $event.toUpperCase()"  required>
@@ -1652,7 +1711,9 @@
                     <input
                     type="text" 
                     [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.complemento"
-                    name="complemento" class="form-control" #complemento="ngModel"
+                    name="complemento" 
+                    class="form-control" 
+                    #complemento="ngModel"
                     [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
                     'is-valid':complemento?.valid}" readonly
                     (ngModelChange)="titular.beneficiario.complemento = $event.toUpperCase()">
@@ -1661,8 +1722,11 @@
                   <div class="col-md-4" *ngIf="mostrarExtension == true">
                     <b class="text-danger">*</b><label for="extension">Extensión</label>
                     <select
-                    name="extension" class="form-control"
-                    [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.extension" #extension="ngModel"
+                    name="extension" 
+                    disabled="true"
+                    class="form-control"
+                    [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.extension" 
+                    #extension="ngModel"
                     [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
                     required>
                       <option value="CH">CH</option>
@@ -1694,9 +1758,12 @@
                   <div class="col-md-6">
                     <b class="text-danger">*</b><label for="primerApellido">Primer Apellido</label>
                     <input
-                    [disabled]="!bloquearDatosPrioritarios"
-                    type="text" [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.primerApellido"
-                    name="primerApellido" class="form-control" #primerApellido="ngModel"
+                    disabled="true"
+                    type="text" 
+                    [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.primerApellido"
+                    name="primerApellido" 
+                    class="form-control" 
+                    #primerApellido="ngModel"
                     [ngClass]="{'is-invalid': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty),
                     'is-valid':primerApellido?.valid}"
                     (ngModelChange)="asignacionTitularSuppv.titular.beneficiario.primerApellido = $event.toUpperCase()"  required>
@@ -1707,21 +1774,34 @@
                   <div class="col-md-6">
                     <label for="segundoApellido">Segundo Apellido</label>
                     <input
-                    [disabled]="!bloquearDatosPrioritarios"
+                    disabled="true"
                     type="text" 
                     [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.segundoApellido"
-                    name="segundoApellido" class="form-control" #segundoApellido="ngModel"
+                    name="segundoApellido" 
+                    class="form-control" 
+                    #segundoApellido="ngModel"
                     [ngClass]="{'is-invalid': segundoApellido?.errors && (segundoApellido?.touched || segundoApellido?.dirty),
                     'is-valid':segundoApellido?.valid}"
                     (ngModelChange)="asignacionTitularSuppv.titular.beneficiario.segundoApellido = $event.toUpperCase()">
                   </div>
                   <div class="col-md-6">
+                    <label for="celular">Tercer Apellido</label>
+                    <input 
+                    type="text" disabled="true"
+                    [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.tercerApellido" 
+                    name="tercerApellido" 
+                    class="form-control"
+                    >
+                  </div>
+                  <div class="col-md-6">
                     <b class="text-danger">*</b><label for="nombres">Nombres</label>
                     <input
-                    [disabled]="!bloquearDatosPrioritarios"
+                    disabled="true"
                     type="text" 
                     [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.nombres"
-                    name="nombres" class="form-control" #nombres="ngModel"
+                    name="nombres" 
+                    class="form-control" 
+                    #nombres="ngModel"
                     [ngClass]="{'is-invalid': nombres?.errors && (nombres?.touched || nombres?.dirty),
                     'is-valid':nombres?.valid}"
                     (ngModelChange)="asignacionTitularSuppv.titular.beneficiario.nombres = $event.toUpperCase()"  required>
@@ -1732,8 +1812,9 @@
                   <div class="col-md-6">
                     <b class="text-danger">*</b><label for="genero">Genero</label>
                     <select
-                    [disabled]="!bloquearDatosPrioritarios"
-                    [compareWith]="compararGenero" class="form-control small p-l-5 p-r-5"
+                    disabled="true"
+                    [compareWith]="compararGenero" 
+                    class="form-control small p-l-5 p-r-5"
                     name="genero" 
                     [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.genero"
                     #sexo="ngModel"
@@ -1753,7 +1834,9 @@
                     <input
                     type="text" 
                     [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.fechaNacimiento"
-                    name="fechaNacimiento" class="form-control" #fechaNacimiento="ngModel"
+                    name="fechaNacimiento" 
+                    class="form-control" 
+                    #fechaNacimiento="ngModel"
                     [ngClass]="{'is-invalid': fechaNacimiento?.errors && (fechaNacimiento?.touched || fechaNacimiento?.dirty),
                     'is-valid':fechaNacimiento?.valid}" readonly
                     (ngModelChange)="asignacionTitularSuppv.titular.beneficiario.fechaNacimiento = $event.toUpperCase()">
@@ -1776,7 +1859,7 @@
   
         <div class="row">
           <div class="col-md-12">
-            <div class="panel panel-default">
+            <div class="panel panel-warning">
               <div class="panel-heading">Datos Complementários</div>
               <div class="panel-body">
                 <div class="row">
@@ -1786,7 +1869,8 @@
                     <select 
                     [compareWith]="compararPais" 
                     class="form-control small p-l-5 p-r-5" 
-                    name="pais" [disabled]="bloquearDatos"
+                    name="pais" 
+                    disabled="true"
                     [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.pais" 
                     #pais="ngModel"
                     [ngClass]="{'is-invalid animated shake': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
@@ -1803,7 +1887,7 @@
                     <select
                     class="form-control small p-l-5 p-r-5" 
                     name="tipoSangre"
-                    [disabled]="bloquearDatos"
+                    disabled="true"
                     [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.tipoSangre"
                     #tipoSangre="ngModel"
                     [ngClass]="{'is-invalid animated shake': tipoSangre?.errors && (tipoSangre?.touched || tipoSangre?.dirty), 'is-valid':tipoSangre?.valid}"
@@ -1824,7 +1908,7 @@
                     <label for="telefono">Teléfono</label>
                     <input
                     type="text" 
-                    [disabled]="bloquearDatos"
+                    disabled="true"
                     [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.telefono"
                     name="telefono" class="form-control" #telefono="ngModel"
                     [ngClass]="{'is-invalid': telefono?.errors && (telefono?.touched || telefono?.dirty),
@@ -1835,7 +1919,7 @@
                     <label for="celular">Celular</label>
                     <input
                     type="text" 
-                    [disabled]="bloquearDatos"
+                    disabled="true"
                     [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.celular"
                     name="celular" class="form-control" #celular="ngModel"
                     [ngClass]="{'is-invalid': celular?.errors && (celular?.touched || celular?.dirty),
@@ -1847,7 +1931,7 @@
                     <label for="direccion">Dirección</label>
                     <input
                     type="text" 
-                    [disabled]="bloquearDatos"
+                    disabled="true"
                     [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.direccion"
                     name="direccion" class="form-control" #direccion="ngModel"
                     [ngClass]="{'is-invalid': direccion?.errors && (direccion?.touched || direccion?.dirty),
@@ -1901,13 +1985,13 @@
                   <div class="col-md-12">
                     <b class="text-danger">*</b><label for="tipoDocumento">Tipo Documento</label>
                     <select
-                    [disabled]="!bloquearDatosPrioritariosTipoDocumento"
+                    disabled="true"
                     [compareWith]="compararTipoDocumento" 
                     class="form-control small p-l-5 p-r-5"
                     [ngClass]="{'is-invalid animated shake': tipoDocumento?.errors && (tipoDocumento?.touched || tipoDocumento?.dirty), 'is-valid':tipoDocumento?.valid}"
                     name="tipoDocumento" 
                     [(ngModel)]="beneficiarioCondicion.beneficiario.tipoDocumento"
-                    (ngModelChange)="(validarCamposTipoDocumento(beneficiarioCondicion.beneficiario.tipoDocumento))"
+                    (ngModelChange)="(validarCamposTipoDocumentoBeneficiario(beneficiarioCondicion.beneficiario.tipoDocumento))"
                     #tipoDocumento="ngModel">
                       <option *ngFor="let tipoDocumento of tipoDocumentos" [ngValue]="tipoDocumento">
                         {{tipoDocumento.tipoDocumento}}
@@ -1943,8 +2027,11 @@
                   <div class="col-md-4" *ngIf="mostrarExtension == true">
                     <b class="text-danger">*</b><label for="extension">Extensión</label>
                     <select
-                    name="extension" class="form-control"
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.extension" #extension="ngModel"
+                    name="extension" 
+                    disabled="true"
+                    class="form-control"
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.extension" 
+                    #extension="ngModel"
                     [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
                     required>
                       <option value="CH">CH</option>
@@ -1976,7 +2063,7 @@
                   <div class="col-md-6">
                     <b class="text-danger">*</b><label for="primerApellido">Primer Apellido</label>
                     <input
-                    [disabled]="!bloquearDatosPrioritarios"
+                    disabled="true"
                     type="text" 
                     [(ngModel)]="beneficiarioCondicion.beneficiario.primerApellido"
                     name="primerApellido" class="form-control" #primerApellido="ngModel"
@@ -1990,7 +2077,7 @@
                   <div class="col-md-6">
                     <label for="segundoApellido">Segundo Apellido</label>
                     <input
-                    [disabled]="!bloquearDatosPrioritarios"
+                    disabled="true"
                     type="text" 
                     [(ngModel)]="beneficiarioCondicion.beneficiario.segundoApellido"
                     name="segundoApellido" class="form-control" #segundoApellido="ngModel"
@@ -1999,9 +2086,19 @@
                     (ngModelChange)="beneficiarioCondicion.beneficiario.segundoApellido = $event.toUpperCase()">
                   </div>
                   <div class="col-md-6">
+                    <label for="celular">Tercer Apellido</label>
+                    <input 
+                    type="text" 
+                    disabled="true"
+                    [(ngModel)]="beneficiarioCondicion.beneficiario.tercerApellido" 
+                    name="tercerApellido" 
+                    class="form-control"
+                    >
+                  </div>
+                  <div class="col-md-6">
                     <b class="text-danger">*</b><label for="nombres">Nombres</label>
                     <input
-                    [disabled]="!bloquearDatosPrioritarios"
+                    disabled="true"
                     type="text" 
                     [(ngModel)]="beneficiarioCondicion.beneficiario.nombres"
                     name="nombres" class="form-control" #nombres="ngModel"
@@ -2015,7 +2112,7 @@
                   <div class="col-md-6">
                     <b class="text-danger">*</b><label for="genero">Genero</label>
                     <select
-                    [disabled]="!bloquearDatosPrioritarios"
+                    disabled="true"
                     [compareWith]="compararGenero" class="form-control small p-l-5 p-r-5"
                     name="genero" 
                     [(ngModel)]="beneficiarioCondicion.beneficiario.genero"
@@ -2034,7 +2131,7 @@
                   <div class="col-md-6">
                     <b class="text-danger">*</b><label for="nombres">Fecha Nacimiento</label>
                     <input
-                    type="text" 
+                    type="text" disabled="true"
                     [(ngModel)]="beneficiarioCondicion.beneficiario.fechaNacimiento"
                     name="fechaNacimiento" class="form-control" #fechaNacimiento="ngModel"
                     [ngClass]="{'is-invalid': fechaNacimiento?.errors && (fechaNacimiento?.touched || fechaNacimiento?.dirty),
@@ -2059,7 +2156,7 @@
   
         <div class="row">
           <div class="col-md-12">
-            <div class="panel panel-default">
+            <div class="panel panel-warning">
               <div class="panel-heading">Datos Complementários</div>
               <div class="panel-body">
                 <div class="row">
@@ -2069,7 +2166,8 @@
                     <select 
                     [compareWith]="compararPais" 
                     class="form-control small p-l-5 p-r-5" 
-                    name="pais" [disabled]="bloquearDatos"
+                    name="pais" 
+                    disabled="true"
                     [(ngModel)]="beneficiarioCondicion.beneficiario.pais" 
                     #pais="ngModel"
                     [ngClass]="{'is-invalid animated shake': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
@@ -2086,7 +2184,7 @@
                     <select
                     class="form-control small p-l-5 p-r-5" 
                     name="tipoSangre"
-                    [disabled]="bloquearDatos"
+                    disabled="true"
                     [(ngModel)]="beneficiarioCondicion.beneficiario.tipoSangre"
                     #tipoSangre="ngModel"
                     [ngClass]="{'is-invalid animated shake': tipoSangre?.errors && (tipoSangre?.touched || tipoSangre?.dirty), 'is-valid':tipoSangre?.valid}"
@@ -2107,7 +2205,7 @@
                     <label for="telefono">Teléfono</label>
                     <input
                     type="text" 
-                    [disabled]="bloquearDatos"
+                    disabled="true"
                     [(ngModel)]="beneficiarioCondicion.beneficiario.telefono"
                     name="telefono" class="form-control" #telefono="ngModel"
                     [ngClass]="{'is-invalid': telefono?.errors && (telefono?.touched || telefono?.dirty),
@@ -2118,7 +2216,7 @@
                     <label for="celular">Celular</label>
                     <input
                     type="text" 
-                    [disabled]="bloquearDatos"
+                    disabled="true"
                     [(ngModel)]="beneficiarioCondicion.beneficiario.celular"
                     name="celular" class="form-control" #celular="ngModel"
                     [ngClass]="{'is-invalid': celular?.errors && (celular?.touched || celular?.dirty),
@@ -2130,7 +2228,7 @@
                     <label for="direccion">Dirección</label>
                     <input
                     type="text" 
-                    [disabled]="bloquearDatos"
+                    disabled="true"
                     [(ngModel)]="beneficiarioCondicion.beneficiario.direccion"
                     name="direccion" class="form-control" #direccion="ngModel"
                     [ngClass]="{'is-invalid': direccion?.errors && (direccion?.touched || direccion?.dirty),

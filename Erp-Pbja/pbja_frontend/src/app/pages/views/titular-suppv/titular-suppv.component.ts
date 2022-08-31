@@ -310,7 +310,7 @@ export class TitularSuppvComponent implements OnInit {
 
         this.titular.beneficiario.pais = this.paises.filter(pais => pais.descripcionPais == "BOLIVIA")[0];
 
-        this.bloquearDatos = false;
+        this.bloquearDatos = true;
         this.bloquearDatosPrioritarios = false;
         this.bloquearDatosPrioritariosTipoDocumento = false;
         this.nuevo = true;
@@ -921,5 +921,8 @@ export class TitularSuppvComponent implements OnInit {
   closeCalendario() {
     this.buscarBeneficiario.fechaNacimiento = '';
     this.ngModal.dismissAll();
-  }  
+  }
+  verHistorialTitular(historialTutor){
+    this.ngModal.open(historialTutor, this.modalOptions);
+  }
 }
