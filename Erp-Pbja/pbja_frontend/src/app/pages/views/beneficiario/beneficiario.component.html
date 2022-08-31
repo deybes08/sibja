@@ -62,6 +62,7 @@
                         <tr>
                             <th>Nro.</th>
                             <th>Nro. Documento</th>
+                            <th>Complemento</th>
                             <th>Expedido</th>
                             <th>Nombre completo</th>
                             <th>Fecha nacimiento</th>
@@ -74,6 +75,7 @@
                         <tr *ngFor="let gestante of gestantesSuppv; let i = index " >
                             <td>{{i + 1}}</td>
                             <td>{{ gestante.documentoIdentidad }}</td>
+                            <td>{{ gestante.complemento }}</td>
                             <td>{{ gestante.expedido}}</td>
                             <td>
                                 {{ gestante.primerNombre + ' ' + gestante.segundoNombre + ' ' + gestante.primerApellido + ' ' + gestante.segundoApellido }}
@@ -107,6 +109,7 @@
                         <tr>
                             <th>Nro.</th>
                             <th>Nro. Documento</th>
+                            <th>Complemento</th>
                             <th>Expedido</th>
                             <th>Nombre completo</th>
                             <th>Fecha nacimiento</th>
@@ -120,6 +123,7 @@
                         <tr *ngFor="let tutorSubsidioAsignados of tutoresSubsidioAsignados; let i = index " >
                             <td>{{i + 1}}</td>
                             <td>{{ tutorSubsidioAsignados.beneficiario.nroDocumento }}</td>
+                            <td>{{ tutorSubsidioAsignados.beneficiario.complemento }}</td>
                             <td>{{ tutorSubsidioAsignados.beneficiario.extension}}</td>
                             <td>
                                 {{ tutorSubsidioAsignados.beneficiario.nombres + ' ' + tutorSubsidioAsignados.beneficiario.primerApellido + ' ' + tutorSubsidioAsignados.beneficiario.segundoApellido }}

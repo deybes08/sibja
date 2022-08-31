@@ -97,6 +97,9 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.buscarBeneficiario = new BuscarBeneficiario();
+    this.buscarBeneficiario.nroDocumento = '';
+    this.buscarBeneficiario.fechaNacimiento = '';
     this.buscarBeneficiario.complemento = '';
     this.pipe = new DatePipe("en-US");
     this.estadoBoton = true;
@@ -127,8 +130,7 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   getBeneficiario() {
-    if (this.buscarBeneficiario.nroDocumento != "" &&
-      this.buscarBeneficiario.fechaNacimiento != "") {
+    if (this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != "") {
         this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario).subscribe((response) => { 
           
           if(response.length > 0){
@@ -267,7 +269,7 @@ export class BeneficiarioComponent implements OnInit {
 
   getAllTipoDocumentos() {
     this.tipoDocumentoService.getAllTipoDocumentos().subscribe((response) => {
-      this.tipoDocumentos = response;
+      this.tipoDocumentos = response.filter(persona => persona.tipoDocumento != 'PASAPORTE');
     });
   }
   getAllTipoBeneficiarios() {

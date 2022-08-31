@@ -76,18 +76,6 @@ export class TitularSuppvComponent implements OnInit {
   asignacionesTitularSuppv: AsignacionTitularSuppv[];
   asignacionesTitularSuppvHistorial: AsignacionTitularSuppv[];
 
-  /*******Para paginador*******/
-  itemsPage:number;
-  currenPage:number;
-  totalElements:number;
-  totalPages:number;
-  pagina:number=0;
-
-  buscar:string;
-  estado:string;
-  pageSize:number;
-  /*****************************/
-
   formatdatepicker = formatdatepicker;
 
   filtroNumeros: RegExp = /^[0-9]/;
@@ -135,7 +123,6 @@ export class TitularSuppvComponent implements OnInit {
   ngOnInit() {
     this.pipe = new DatePipe('en-US');
     this.tituloPanel = 'pagina titular SUPPV';
-    this.buscar = '';
     let fechaActual = new Date();
     this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1 };
     this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) - 10, month: 12, day: 31 };
@@ -230,7 +217,7 @@ export class TitularSuppvComponent implements OnInit {
                           aux.beneficiario = new Beneficiario();
                           aux.beneficiario.primerApellido = element.primerApellido;
                           aux.beneficiario.segundoApellido = element.segundoApellido;
-                          // = element.tercerApellido;
+                          aux.beneficiario.tercerApellido = element.tercerApellido;
                           aux.beneficiario.nombres = element.primerNombre + ' ' + element.segundoNombre + ' ' + element.tercerNombre;
                           aux.beneficiario.nroDocumento = element.documentoIdentidad;
                           aux.beneficiario.complemento = element.complemento;        
@@ -248,10 +235,10 @@ export class TitularSuppvComponent implements OnInit {
                           aux.beneficiario.genero = this.generos.filter(sexo => sexo.abreviatura == element.sexo)[0];
                           switch (element.expedido) {
                             case 'QR':
-                              aux.beneficiario.tipoDocumento = this.tipoDocumentos.filter(tipo => tipo.tipoDocumento == 'CEDULA IDENTIDAD QR')[0];
+                              aux.beneficiario.tipoDocumento = this.tipoDocumentos.filter(tipo => tipo.tipoDocumento == 'CEDULA DE IDENTIDAD CODIGO QR')[0];
                               break;
                             case 'EXT':
-                              aux.beneficiario.tipoDocumento = this.tipoDocumentos.filter(tipo => tipo.tipoDocumento == 'CEDULA DE IDENTIDAD EXTRANJERA')[0];
+                              aux.beneficiario.tipoDocumento = this.tipoDocumentos.filter(tipo => tipo.tipoDocumento == 'CEDULA DE IDENTIDAD')[0];
                               break;
                             default:
                               aux.beneficiario.tipoDocumento = this.tipoDocumentos.filter(tipo => tipo.tipoDocumento == 'CEDULA DE IDENTIDAD')[0];
@@ -303,7 +290,7 @@ export class TitularSuppvComponent implements OnInit {
       if(titular.idTitular == 0){
         this.titulomodal = 'Nuevo Registro';
         this.titular = titular;
-
+        
         var pEdad = this.calculoEdad(this.titular.beneficiario.fechaNacimiento);
         this.edadPersona = pEdad;
         this.validarCamposTipoDocumento(this.titular.beneficiario.tipoDocumento);
@@ -343,8 +330,8 @@ export class TitularSuppvComponent implements OnInit {
       this.edadPersona = pEdad;
 
       this.bloquearDatos = true;
-      this.bloquearDatosPrioritarios = true;
-      this.bloquearDatosPrioritariosTipoDocumento = true;
+      this.bloquearDatosPrioritarios = false;
+      this.bloquearDatosPrioritariosTipoDocumento = false;
       this.nuevo = true;
     }
   }
@@ -899,7 +886,6 @@ export class TitularSuppvComponent implements OnInit {
   }
 
   cambioPagina(event) {
-    this.pagina = event-1;
     this.buscaPersona(undefined);
   }
   close() {

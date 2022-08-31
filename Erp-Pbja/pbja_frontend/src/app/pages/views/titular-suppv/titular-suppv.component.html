@@ -105,6 +105,7 @@
                       <th>Nro.</th>
                       <th>Número Documento</th>
                       <th>Complemento</th>
+                      <th>Expedido</th>
                       <th>Primer Apellido</th>
                       <th>Segundo Apellido</th>
                       <th>Nombres</th>
@@ -118,6 +119,7 @@
                       <td>{{i + 1}}</td>
                       <td>{{titular.beneficiario.nroDocumento}}</td>
                       <td>{{titular.beneficiario.complemento}}</td>
+                      <td>{{titular.beneficiario.extension}}</td>
                       <td>{{titular.beneficiario.primerApellido}}</td>
                       <td>{{titular.beneficiario.segundoApellido}}</td>
                       <td>{{titular.beneficiario.nombres}}</td>
@@ -133,100 +135,8 @@
               </tbody>
           </table>
 
-          <ngb-pagination
-          class="d-flex justify-content-center table-responsive"
-          *ngIf="titulares?.length>0"
-          (pageChange)="cambioPagina($event)"
-          [collectionSize]="totalElements"
-          [(page)]="currenPage"
-          [pageSize]="itemsPage"
-          [maxSize]="10"
-          [rotate]="true"
-          [boundaryLinks]="true"
-          >
-              <ng-template ngbPaginationPrevious>Anterior</ng-template>
-              <ng-template ngbPaginationNext>Siguiente</ng-template>
-          </ngb-pagination>
       </div>
     </div>
-
-    <!-- tabla historial de titulares -->
-    <!-- <div data-scrollbar="true" data-height="280px">
-      <div class="table-responsive">
-        <div class="panel panel-warning">
-          <div class="panel-heading">
-            <b>HISTORIAL DE TITULARES</b>
-          </div>
-          <div class="panel-body ">
-            <div class="row">
-              <div class="alert alert-info" *ngIf="asignacionesTitularSuppvHistorial?.length == 0">
-                <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
-            </div>
-            <table class="table table-hover table-stripet" *ngIf="asignacionesTitularSuppvHistorial?.length>0">
-                <thead>
-                    <tr>
-                        <th class="text-info">Nro.</th>
-                        <th colspan="2" class="text-center text-info">Datos Subsidio</th>
-                        <th colspan="6" class="text-center text-info">Datos personales de los Tutores</th>
-                        <th class="text-info">Estado</th>
-                        <th class="text-info">Opciones</th>
-                    </tr>
-                    <tr>
-                      <th ></th>
-                      <th>Número Embarazo</th>
-                      <th>F.U.M.</th>
-                      <th>Número Documento</th>
-                      <th>Primer Apellido</th>
-                      <th>Segundo Apellido</th>
-                      <th>Nombres</th>
-                      <th>Fecha Nacimiento</th>
-                      <th>Genero</th>
-                      <th ></th>
-                      <th ></th>
-                  </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let asignacionTitularSuppvHistorial of asignacionesTitularSuppvHistorial; let i = index " >
-                        <td>{{i + 1}}</td>
-                        <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.numeroEmbarazo}}</b></td>
-                        <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.fechaUltimaMenstruacion}}</b></td>
-                        <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nroDocumento}}</td>
-                        <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.primerApellido}}</td>
-                        <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.segundoApellido}}</td>
-                        <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nombres}}</td>
-                        <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.fechaNacimiento}}</td>
-                        <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.genero.descripcion}}</td>
-                        <td>
-                          <label 
-                            class="label label-success"
-                            *ngIf="asignacionTitularSuppvHistorial.estado==true">
-                              ACTUAL
-                            </label>
-                            <label 
-                            class="label label-default"
-                            *ngIf="asignacionTitularSuppvHistorial.estado==false">
-                              Inhabilitado
-                            </label>
-                        </td>
-                        <td>
-                          <a
-                          href="javascript:void(0)" 
-                          class="btn btn-sm btn-success mr-1" 
-                          title="Asignar como Titular"
-                          (click)="update(asignacionTitularSuppvHistorial.titular)"
-                          [hidden]="asignacionTitularSuppvHistorial.estado==true">
-                            <i class="fa fa-check-circle"></i>
-                          </a>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div> -->
 
   </div>
 
@@ -575,68 +485,71 @@
   <div class="modal-body">
     <form #myForm="ngForm">
       <div class="row">
-        <div class="alert alert-info" *ngIf="asignacionesTitularSuppvHistorial?.length == 0">
-          <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
-      </div>
-      <table class="table table-hover table-stripet" *ngIf="asignacionesTitularSuppvHistorial?.length>0">
-          <thead>
-              <tr>
-                  <th class="text-info">Nro.</th>
-                  <th colspan="2" class="text-center text-info">Datos Subsidio</th>
-                  <th colspan="6" class="text-center text-info">Datos personales de los Tutores</th>
-                  <th class="text-info">Estado</th>
-                  <th class="text-info">Opciones</th>
+        <div class="col-md-12">
+          <div class="alert alert-info" *ngIf="asignacionesTitularSuppvHistorial?.length == 0">
+            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+          </div>
+        </div>
+        
+        <table class="table table-hover table-stripet" *ngIf="asignacionesTitularSuppvHistorial?.length>0">
+            <thead>
+                <tr>
+                    <th class="text-info">Nro.</th>
+                    <th colspan="2" class="text-center text-info">Datos Subsidio</th>
+                    <th colspan="6" class="text-center text-info">Datos personales de los Tutores</th>
+                    <th class="text-info">Estado</th>
+                    <th class="text-info">Opciones</th>
+                </tr>
+                <tr>
+                  <th ></th>
+                  <th>Número Embarazo</th>
+                  <th>F.U.M.</th>
+                  <th>Número Documento</th>
+                  <th>Primer Apellido</th>
+                  <th>Segundo Apellido</th>
+                  <th>Nombres</th>
+                  <th>Fecha Nacimiento</th>
+                  <th>Genero</th>
+                  <th ></th>
+                  <th ></th>
               </tr>
-              <tr>
-                <th ></th>
-                <th>Número Embarazo</th>
-                <th>F.U.M.</th>
-                <th>Número Documento</th>
-                <th>Primer Apellido</th>
-                <th>Segundo Apellido</th>
-                <th>Nombres</th>
-                <th>Fecha Nacimiento</th>
-                <th>Genero</th>
-                <th ></th>
-                <th ></th>
-            </tr>
-          </thead>
-          <tbody>
-              <tr *ngFor="let asignacionTitularSuppvHistorial of asignacionesTitularSuppvHistorial; let i = index " >
-                  <td>{{i + 1}}</td>
-                  <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.numeroEmbarazo}}</b></td>
-                  <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.fechaUltimaMenstruacion}}</b></td>
-                  <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nroDocumento}}</td>
-                  <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.primerApellido}}</td>
-                  <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.segundoApellido}}</td>
-                  <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nombres}}</td>
-                  <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.fechaNacimiento}}</td>
-                  <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.genero.descripcion}}</td>
-                  <td>
-                    <label 
-                      class="label label-success"
-                      *ngIf="asignacionTitularSuppvHistorial.estado==true">
-                        ACTUAL
-                      </label>
+            </thead>
+            <tbody>
+                <tr *ngFor="let asignacionTitularSuppvHistorial of asignacionesTitularSuppvHistorial; let i = index " >
+                    <td>{{i + 1}}</td>
+                    <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.numeroEmbarazo}}</b></td>
+                    <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.fechaUltimaMenstruacion}}</b></td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nroDocumento}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.primerApellido}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.segundoApellido}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nombres}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.fechaNacimiento}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.genero.descripcion}}</td>
+                    <td>
                       <label 
-                      class="label label-default"
-                      *ngIf="asignacionTitularSuppvHistorial.estado==false">
-                        Inhabilitado
-                      </label>
-                  </td>
-                  <td>
-                    <a
-                    href="javascript:void(0)" 
-                    class="btn btn-sm btn-success mr-1" 
-                    title="Asignar como Titular"
-                    (click)="update(asignacionTitularSuppvHistorial.titular)"
-                    [hidden]="asignacionTitularSuppvHistorial.estado==true">
-                      <i class="fa fa-check-circle"></i>
-                    </a>
-                  </td>
-              </tr>
-          </tbody>
-      </table>
+                        class="label label-success"
+                        *ngIf="asignacionTitularSuppvHistorial.estado==true">
+                          ACTUAL
+                        </label>
+                        <label 
+                        class="label label-default"
+                        *ngIf="asignacionTitularSuppvHistorial.estado==false">
+                          Inhabilitado
+                        </label>
+                    </td>
+                    <td>
+                      <a
+                      href="javascript:void(0)" 
+                      class="btn btn-sm btn-success mr-1" 
+                      title="Asignar como Titular"
+                      (click)="update(asignacionTitularSuppvHistorial.titular)"
+                      [hidden]="asignacionTitularSuppvHistorial.estado==true">
+                        <i class="fa fa-check-circle"></i>
+                      </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
       </div>
 
     </form>
