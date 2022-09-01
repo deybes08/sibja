@@ -1800,7 +1800,7 @@ export class AdministradorSuppvComponent implements OnInit {
     else{
       swal.fire(
         "Alerta!!",
-        `<b>Mensaje:</b> No se tiene la Fecha de Médico para realizar el cálculo del Rango de Vigencia del Pauqte`,
+        `<b>Mensaje:</b> No se tiene la Fecha de Médico para realizar el cálculo del Rango de Vigencia del Paquete`,
         "warning"
       );
     }
