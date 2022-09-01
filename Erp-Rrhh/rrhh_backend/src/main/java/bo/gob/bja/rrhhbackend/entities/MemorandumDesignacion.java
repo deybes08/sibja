@@ -13,7 +13,7 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "memorandum_designacion", schema = "rrhh")
-public class MemorandumDesigancion extends Memorandum{
+public class MemorandumDesignacion extends Memorandum{
     
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

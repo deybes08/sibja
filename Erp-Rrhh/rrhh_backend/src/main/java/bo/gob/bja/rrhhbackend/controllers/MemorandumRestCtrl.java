@@ -20,7 +20,6 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.rrhhbackend.entities.Memorandum;
-import bo.gob.bja.rrhhbackend.entities.MemorandumDesigancion;
 import bo.gob.bja.rrhhbackend.services.IMemorandumService;
 
 @RestController
@@ -39,16 +38,6 @@ public class MemorandumRestCtrl {
     public Page<Memorandum> index(@PathVariable Integer page, @PathVariable Long idTipoMemorandum,
             @PathVariable String nroMemorandum, @PathVariable Long idFilePersonal) {
         return memorandumService.findByTipoMemorandumAndFilePersonal(idTipoMemorandum, idFilePersonal, nroMemorandum,
-                PageRequest.of(page, 12));
-    }
-
-    @GetMapping("/memorandum/designacion/page/{page}/{idTipoMemorandum}/{idFilePersonal}/{nroMemorandum}")
-    public Page<MemorandumDesigancion> findMemorandumDesignacion(@PathVariable Integer page, @PathVariable Long idTipoMemorandum,
-            @PathVariable String nroMemorandum, @PathVariable Long idFilePersonal) {
-                if( nroMemorandum == "*") {
-                    nroMemorandum = "%";
-                }
-        return memorandumService.findByTipoMemorandumDesignacionAndFilePersonal(idTipoMemorandum, idFilePersonal, nroMemorandum,
                 PageRequest.of(page, 12));
     }
 

@@ -4,7 +4,6 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { Administrativo } from '../../../entities/Administrativo';
-import { AsignacionRedsaludCentrosalud } from '../../../entities/AsignacionRedsaludCentrosalud';
 import { Departamento } from '../../../entities/departamento';
 import { Empleado } from '../../../entities/empleado';
 import { Genero } from '../../../entities/genero';
@@ -14,17 +13,8 @@ import { Municipio } from '../../../entities/Municipio';
 import { Oficina } from '../../../entities/oficina';
 import { Piso } from '../../../entities/piso';
 import { Provincia } from '../../../entities/Provincia';
-import { RedSalud } from '../../../entities/red-salud';
 import { TipoDocumento } from '../../../entities/tipodocumento';
-import { AsignacionRedsaludCentrosaludService } from '../asignacion-redsalud-centrosalud/asignacion-redsalud-centrosalud.service';
-import { DepartamentoService } from '../departamento/departamento.service';
 import { GeneroService } from '../genero/genero.service';
-import { InfraestructuraService } from '../infraestructura/infraestructura.service';
-import { MunicipioService } from '../municipio/municipio.service';
-import { OficinaService } from '../oficina/oficina.service';
-import { PisoService } from '../piso/piso.service';
-import { ProvinciaService } from '../provincia/provincia.service';
-import { RedSaludService } from '../red-salud/red-salud.service';
 import { TipodocumentoService } from '../tipodocumento/tipodocumento.service';
 import { EmpleadoService } from './empleado.service';
 
@@ -94,15 +84,7 @@ export class EmpleadoComponent implements OnInit {
     private empleadoService: EmpleadoService,
     private ngModal: NgbModal,
     private tipoDocumentoService: TipodocumentoService,
-    private generoService: GeneroService,
-    private infraestructuraService: InfraestructuraService,
-    private pisoService: PisoService,
-    private oficinaService: OficinaService,
-    private departamentoService: DepartamentoService,
-    private redSaludService: RedSaludService,
-    private asignacionService: AsignacionRedsaludCentrosaludService,
-    private provinciaService: ProvinciaService,
-    private municipioService: MunicipioService
+    private generoService: GeneroService
   ) {
     this.modalOptions = {
       backdrop: "static",

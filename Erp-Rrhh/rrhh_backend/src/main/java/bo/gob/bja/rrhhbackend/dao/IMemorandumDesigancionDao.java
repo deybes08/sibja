@@ -5,11 +5,11 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-import bo.gob.bja.rrhhbackend.entities.MemorandumDesigancion;
+import bo.gob.bja.rrhhbackend.entities.MemorandumDesignacion;
 
-public interface IMemorandumDesigancionDao extends JpaRepository<MemorandumDesigancion, Long> {
+public interface IMemorandumDesigancionDao extends JpaRepository<MemorandumDesignacion, Long> {
 
-    @Query(value = "select md.* \n"
+    @Query(value = "select m.*, md.* \n"
             + "from rrhh.memorandum_designacion md \n"
             + "inner join rrhh.memorandum m on md.id_memorandum = m.id_memorandum \n"
             + "inner join rrhh.tipo_memorandum tm on tm.id_tipo_memorandum = m.id_tipo_memorandum \n"
@@ -24,6 +24,6 @@ public interface IMemorandumDesigancionDao extends JpaRepository<MemorandumDesig
                     + "inner join rrhh.file_personal fp on fp.id_file_personal = cl.id_file_personal \n"
                     + "where upper(m.nro_memorandum) like concat('%', :nroMemorandum, '%') \n"
                     + "and m.id_tipo_memorandum = :idTipoMemorandum and fp.id_file_personal = :idFilePersonal", nativeQuery = true)
-    Page<MemorandumDesigancion> findByTipoMemorandumDesignacionAndFilePersonal(Long idTipoMemorandum, Long idFilePersonal,
+    Page<MemorandumDesignacion> findByTipoMemorandumDesignacionAndFilePersonal(Long idTipoMemorandum, Long idFilePersonal,
             String nroMemorandum, Pageable pageable);
 }

@@ -1,0 +1,174 @@
+package bo.gob.bja.rrhhbackend.controllers;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import bo.gob.bja.rrhhbackend.entities.AsignacionMunicipio;
+import bo.gob.bja.rrhhbackend.entities.Memorandum;
+import bo.gob.bja.rrhhbackend.entities.MemorandumDesignacion;
+import bo.gob.bja.rrhhbackend.services.IAsignacionMunicipioService;
+import bo.gob.bja.rrhhbackend.services.IMemorandumDesignacionService;
+
+@RestController
+@RequestMapping("/api")
+public class MemorandumDesignacionRestCtrl {
+
+    @Autowired
+    private IMemorandumDesignacionService memorandumDesignacionService;
+
+    @Autowired
+    private IAsignacionMunicipioService asignacionMunicipioService;
+    
+    @GetMapping("/memorandumDesignacion")
+    public List<MemorandumDesignacion> index() {
+        return memorandumDesignacionService.findAll();
+    }
+
+    @GetMapping("/memorandumDesignacion/page/{page}/{idTipoMemorandum}/{idFilePersonal}/{nroMemorandum}")
+    public Page<MemorandumDesignacion> findMemorandumDesignacion(@PathVariable Integer page, @PathVariable Long idTipoMemorandum,
+            @PathVariable String nroMemorandum, @PathVariable Long idFilePersonal) {
+                if( nroMemorandum.equals("*")) {
+                    nroMemorandum = "%";
+                }
+        return memorandumDesignacionService.findByTipoMemorandumDesignacionAndFilePersonal(idTipoMemorandum, idFilePersonal, nroMemorandum.toUpperCase(),
+                PageRequest.of(page, 12));
+    }
+
+    @GetMapping("/memorandumDesignacion/{id}")
+    public ResponseEntity<?> show(@PathVariable Long id) {
+
+        MemorandumDesignacion memorandumDesignacion = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            memorandumDesignacion = memorandumDesignacionService.findById(id);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        if (memorandumDesignacion == null) {
+            response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<Memorandum>(memorandumDesignacion, HttpStatus.OK);
+    }
+
+    @PostMapping("/memorandumDesignacion")
+    public ResponseEntity<?> create(@RequestBody MemorandumDesignacion memorandumDesignacion) {
+        
+        MemorandumDesignacion memorandumDesignacionNew = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            memorandumDesignacionNew = memorandumDesignacionService.save(memorandumDesignacion);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+        response.put("memorandumDesignacion", memorandumDesignacionNew);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/memorandumDesignacion/{id}")
+    public ResponseEntity<?> update(@RequestBody MemorandumDesignacion memorandumDesignacion, @PathVariable Long id) {
+
+        MemorandumDesignacion memorandumDesignacionActual = memorandumDesignacionService.findById(id);
+        MemorandumDesignacion memorandunDesignacionUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (memorandumDesignacionActual == null) {
+            response.put("mensaje",
+                    "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }
+
+        try {
+            memorandumDesignacionActual.setTipoMemorandum(memorandumDesignacion.getTipoMemorandum());
+            memorandumDesignacionActual.setFechaRecepcion(memorandumDesignacion.getFechaRecepcion());
+            memorandumDesignacionActual.setNroMemorandum(memorandumDesignacion.getNroMemorandum());
+            memorandumDesignacionActual.setResumen(memorandumDesignacion.getResumen());
+            memorandumDesignacionActual.setInfraestructura(memorandumDesignacion.getInfraestructura());
+
+            memorandunDesignacionUpdate = memorandumDesignacionService.save(memorandumDesignacionActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("memorandumDesignacion", memorandunDesignacionUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PostMapping("/memorandumDesignacion/asignacionMunicipio")
+    public ResponseEntity<?> createAsignacion(@RequestBody AsignacionMunicipio asignacionMunicipio) {
+        
+        System.out.println("Asignacionnnnnnnnnnnnnnnnnnnnnnnnnnnnn:" + asignacionMunicipio);
+        AsignacionMunicipio asignacionMunicipioNew = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            asignacionMunicipioNew = asignacionMunicipioService.save(asignacionMunicipio);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+        response.put("asignacionMunicipio", asignacionMunicipioNew);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/memorandumDesignacion/asignacionMunicipio/{id}")
+    public ResponseEntity<?> updateAsignacion(@RequestBody AsignacionMunicipio asignacionMunicipio, @PathVariable Long id) {
+
+        AsignacionMunicipio asignacionMunicipioActual = asignacionMunicipioService.findById(id);
+        AsignacionMunicipio asignacionMunicipioUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (asignacionMunicipioActual == null) {
+            response.put("mensaje",
+                    "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }
+
+        try {
+            asignacionMunicipioActual.setActivo(asignacionMunicipio.getActivo());
+
+            asignacionMunicipioUpdate = asignacionMunicipioService.save(asignacionMunicipioActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("asignacionMunicipio", asignacionMunicipioUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/memorandumDesignacion/municipiosAsignados/{idMemorandum}")
+    public List<AsignacionMunicipio> municipiosAsignados(@PathVariable Long idMemorandum) {
+        return asignacionMunicipioService.findMunicipiosAsignadosMemorandum(idMemorandum);
+    }
+}

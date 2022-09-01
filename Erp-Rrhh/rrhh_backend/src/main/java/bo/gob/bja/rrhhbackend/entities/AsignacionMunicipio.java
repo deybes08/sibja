@@ -36,5 +36,6 @@ public class AsignacionMunicipio implements Serializable{
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_memorandum")
-    private MemorandumDesigancion memorandumDesigancion;
+    private MemorandumDesignacion memorandumDesignacion;
+    private Boolean activo;
 }

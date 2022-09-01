@@ -13,4 +13,6 @@ public interface IInfraestructuraService {
     public Infraestructura save(Infraestructura infraestructura);
 
     public void delete(Long id);
+
+    public List<Infraestructura> findByEstadoTrue();
 }

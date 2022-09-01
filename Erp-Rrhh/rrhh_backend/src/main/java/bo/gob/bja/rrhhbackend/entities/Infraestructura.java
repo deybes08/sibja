@@ -27,5 +27,6 @@ public class Infraestructura implements Serializable{
     @Column(length = 20, nullable = true)
     private String latitud;
     @Column(length = 20, nullable = true)
-    private String longitud;    
+    private String longitud; 
+    private Boolean estado;   
 }
