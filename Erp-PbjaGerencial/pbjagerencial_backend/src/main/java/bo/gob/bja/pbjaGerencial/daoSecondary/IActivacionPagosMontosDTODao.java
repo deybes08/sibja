@@ -59,7 +59,7 @@ public interface IActivacionPagosMontosDTODao extends JpaRepository<ActivacionPa
 			+ "(\n"
 			+ "	select act.gestion, sum(Monto) as Monto \n"
 			+ "	from (Select act.IdActivacion, year(act.FechaMigracion) as gestion from BJAEnlaceSintesis..Activacion act\n"
-			+ "		  where act.Gestion=year(:fechaInicio) and act.tipo='Sintesis' and act.FechaMigracion between :fechaInicio  and '2022-07-29') act\n"
+			+ "		  where act.Gestion=year(:fechaInicio) and act.tipo='Sintesis' and act.FechaMigracion between :fechaInicio  and :fechaFin) act\n"
 			+ "	inner join (\n"
 			+ "	select controles.IdActivacion,sum(controles.Monto) as Monto\n"
 			+ "	from \n"
