@@ -321,8 +321,14 @@ export class AdministradorSuppvComponent implements OnInit {
       this.fechaControlMedico = { year: Number(fechaAux.getFullYear()), month: Number(fechaAux.getMonth()) + 1, day: Number(fechaAux.getDate()) };
       var fechaAux = new Date(corresponsabilidadSuppv.fechaUltimaMenstruacion + ' 00:00:00');
       this.fechaFUM = { year: Number(fechaAux.getFullYear()), month: Number(fechaAux.getMonth()) + 1, day: Number(fechaAux.getDate()) };
-      var fechaAux = new Date(corresponsabilidadSuppv.fechaUltimoParto + ' 00:00:00');
-      this.fechaFUP = { year: Number(fechaAux.getFullYear()), month: Number(fechaAux.getMonth()) + 1, day: Number(fechaAux.getDate()) };
+      
+      if(corresponsabilidadSuppv.fechaUltimoParto != ''){
+        var fechaAux = new Date(corresponsabilidadSuppv.fechaUltimoParto + ' 00:00:00');
+        this.fechaFUP = { year: Number(fechaAux.getFullYear()), month: Number(fechaAux.getMonth()) + 1, day: Number(fechaAux.getDate()) };
+      }
+      else{
+        this.fechaFUP = undefined;
+      }
       
       this.nuevo = true;
     } else {
@@ -1262,7 +1268,9 @@ export class AdministradorSuppvComponent implements OnInit {
             if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.tipoEmbarazo != undefined){
               this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl = formatdatepicker(this.fechaControlMedico);
               this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion = formatdatepicker(this.fechaFUM);
-              this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimoParto = formatdatepicker(this.fechaFUP);
+              if(this.fechaFUP != undefined){
+                this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimoParto = formatdatepicker(this.fechaFUP);
+              }              
 
               if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion != null
                 && this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl != null){
@@ -1276,9 +1284,14 @@ export class AdministradorSuppvComponent implements OnInit {
                       var fech1 = new Date(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion+' 00:00:00');
                       this.fechaFUM = { year: Number(fech1.getFullYear()) 
                         , month: Number(fech1.getMonth())+1, day: Number(fech1.getDate()) };
-                      var fech2 = new Date(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimoParto+' 00:00:00');
-                      this.fechaFUP = { year: Number(fech2.getFullYear()) 
-                        , month: Number(fech2.getMonth())+1, day: Number(fech2.getDate()) };
+                      if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimoParto != undefined){
+                        var fech2 = new Date(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimoParto+' 00:00:00');
+                        this.fechaFUP = { year: Number(fech2.getFullYear()) 
+                          , month: Number(fech2.getMonth())+1, day: Number(fech2.getDate()) };
+                      }
+                      else{
+                        this.fechaFUP = undefined;
+                      }
   
                       this.numeroPaqueteHabilitado = response.nroPaquete;
                       this.mesGestacionActual = response.mesGestacion;
@@ -1390,7 +1403,6 @@ export class AdministradorSuppvComponent implements OnInit {
                   .then((result) => {
                     if (result.value) {
                       this.estadoBoton = false;
-            
                       this.embarazoService.createEmbarazo(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo)
                       .subscribe((response) => {
                         this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo = response.embarazo;
@@ -1913,8 +1925,7 @@ export class AdministradorSuppvComponent implements OnInit {
 
   registrarFinalizacionSubsidio(finalizado, nroEmbarazoLista){
     if(nroEmbarazoLista != undefined){
-      this.fechaSuspencion = undefined;
-      console.log(this.asignacionTitularSuppv);
+      this.fechaSuspencion = undefined;      
       if(this.asignacionTitularSuppv != undefined){        
         this.paqueteHabilitadoNuevoEdicion = this.paqueteHabilitados.filter(paqueteHabilitado => 
           paqueteHabilitado.controlSubsidio.primeraHabilitacion == true
