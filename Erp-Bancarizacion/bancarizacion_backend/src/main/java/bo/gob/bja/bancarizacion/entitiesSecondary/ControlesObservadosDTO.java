@@ -11,7 +11,7 @@ import lombok.Data;
 
 @Data
 @Entity
-public class ControlesObservados implements Serializable {
+public class ControlesObservadosDTO implements Serializable {
 
 	private static final long serialVersionUID = 1L;
 	
