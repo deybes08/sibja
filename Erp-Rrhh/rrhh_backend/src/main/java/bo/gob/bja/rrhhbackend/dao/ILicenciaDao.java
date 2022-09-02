@@ -50,6 +50,8 @@ public interface ILicenciaDao extends JpaRepository<Licencia, Long> {
     "WHERE \n"+
     "usuario.idusuario =:idusuario", nativeQuery = true)
     List<Licencia> findFilePersonal(Long idusuario);*/
+    
+    
 
     String estadoEliminado = "Eliminado";
     
@@ -58,5 +60,8 @@ public interface ILicenciaDao extends JpaRepository<Licencia, Long> {
 
     Page<Licencia> findByFilePersonalEmpleadoIdpersonaAndEstadoJustificacionAndEstadoJustificacionNotAndFechaInicioGreaterThanEqualAndFechaTerminoLessThanEqualAndHoraInicioGreaterThanEqualAndHoraTerminoLessThanEqual(
     Long idusuario, String estado, String estadoEliminado, LocalDate fechaInicio, LocalDate fechaTermino, LocalTime horaInicio, LocalTime horaTermino, Pageable pageable);
+        
+    Page<Licencia> findByFilePersonalEmpleadoIdpersonaAndEstadoJustificacionNot(
+    Long idusuario, String estadoEliminado, Pageable pageable);
     
 }

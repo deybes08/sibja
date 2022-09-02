@@ -37,11 +37,11 @@ export class KardexlicenciasComponent implements OnInit {
 	total:number;
 	titulo: string;
 
-	kardexlicencias :KardexLicencia[];	
+	kardexlicencias :KardexLicencia[];
 	kardexlicencia: KardexLicencia;
 	plantillaKardexLicencia: KardexLicencia;
 
-	filespersonal :FilePersonal[];	
+	filespersonal :FilePersonal[];
 	filepersonal: FilePersonal;
 	plantillaFilePersonal: FilePersonal;
 
@@ -63,19 +63,19 @@ export class KardexlicenciasComponent implements OnInit {
 	rutaArchivoAdjunto: string = "";
 	rutaImagen: string = "";
 
-	constructor(private loginService: LoginService, private kardexlicenciasService: KardexlicenciasService, private router: Router, 
+	constructor(private loginService: LoginService, private kardexlicenciasService: KardexlicenciasService, private router: Router,
 		private ngModal:NgbModal, private paginadorService:PaginadorService) {
 		this.modalOptions= {
 			backdrop: 'static',
-			backdropClass: 'customBackdrop',      
+			backdropClass: 'customBackdrop',
 			keyboard: false,
 			size: 'lg'
 		};
 	}
 
 	ngOnInit() {
-		if(!this.loginService.isAuthenticated()){      
-			this.router.navigate(['login']);      
+		if(!this.loginService.isAuthenticated()){
+			this.router.navigate(['login']);
 		}
 		this.nroIdUsuario = this.loginService._usuario.idusuario;
 		this.valorListaEstado = "Todos";
@@ -99,10 +99,10 @@ export class KardexlicenciasComponent implements OnInit {
 			}
 		}
 
-		if(disparador != "disparador"){	
+		if(disparador != "disparador"){
 			this.parametrosBusqueda[clave] = valor;
 		}
-	  
+
 		if(ejecutarBusqueda == true){
 			this.kardexlicenciasService.getFilePersonal(pagina, this.parametrosBusqueda)
 			.pipe(
@@ -136,11 +136,11 @@ export class KardexlicenciasComponent implements OnInit {
 			  	valor = '*';
 			}
 		}
-	  
-		if(disparador != "disparador"){	
+
+		if(disparador != "disparador"){
 			this.parametrosBusqueda[clave] = valor;
 		}
-	  
+
 		if(ejecutarBusqueda == true){
 			this.kardexlicenciasService.getLicencias(pagina, this.parametrosBusqueda)
 			.pipe(
@@ -163,7 +163,7 @@ export class KardexlicenciasComponent implements OnInit {
 	getAllByEstado(valorListaEstado:string, idusuario:number){
 		this.kardexlicenciasService.getAllPermisosByEstado(valorListaEstado, idusuario).subscribe((response)=>{
 			this.kardexlicencias = response;
-		  	this.total = response.length; 
+		  	this.total = response.length;
 		});
 	}
 
@@ -192,7 +192,7 @@ export class KardexlicenciasComponent implements OnInit {
 		this.parametrosBusqueda["fechaTermino"] = undefined;
 		this.parametrosBusqueda["horaInicio"] = undefined;
 		this.parametrosBusqueda["horaTermino"] = undefined;
-	
+
 		this.valorListaEstado = "Todos";
 		this.valorFechaInicio = undefined;
 		this.valorFechaTermino = undefined;
@@ -229,24 +229,24 @@ export class KardexlicenciasComponent implements OnInit {
 					swal.fire('Fecha actual o posterior', 'La fecha elegida debe ser igual o mayor a la fecha actual', 'error');
 				}else{
 					if(this.kardexlicencia.concepto == "Matrimonio" || this.kardexlicencia.concepto == "Nacimiento de hijo" || this.kardexlicencia.concepto == "Fallecimiento"){
-						
+
 					}else if(this.kardexlicencia.concepto == "Cumpleaños"){
 						this.valorFechaTerminoModal = this.valorFechaInicioModal;
 					}else{
-						
+
 					}
 				}
 			}
 		}else if(disparador == "fechaTermino"){
 			if(fecha2.getDay() > 4){
 				if(this.kardexlicencia.concepto == "Matrimonio" || this.kardexlicencia.concepto == "Nacimiento de hijo" || this.kardexlicencia.concepto == "Fallecimiento"){
-					this.valorFechaTerminoModal = undefined;	
+					this.valorFechaTerminoModal = undefined;
 				}else if(this.kardexlicencia.concepto == "Cumpleaños"){
 					this.valorFechaTerminoModal = this.valorFechaInicioModal;
 				}else{
 					this.valorFechaTerminoModal = undefined;
 				}
-				
+
 				swal.fire('Solo días hábiles', 'La fecha elegida debe ser un dia hábil', 'error');
 			}else{
 				if(fecha2.getTime() < fecha1.getTime() - (24 * 60 * 60 * 1000)){
@@ -255,8 +255,8 @@ export class KardexlicenciasComponent implements OnInit {
 				}else{
 					/********************************************************************/
 					if(this.kardexlicencia.concepto == "Matrimonio" || this.kardexlicencia.concepto == "Nacimiento de hijo" || this.kardexlicencia.concepto == "Fallecimiento"){
-						var diferenciaDias = fecha2.getDate() - fecha1.getDate(); 
-					
+						var diferenciaDias = fecha2.getDate() - fecha1.getDate();
+
 						for(let i = 0; i < diferenciaDias; i++){
 							var resultado = new Date(this.valorFechaInicioModal);
 							resultado.setDate(resultado.getDate() + i);
@@ -276,7 +276,7 @@ export class KardexlicenciasComponent implements OnInit {
 							this.valorFechaTerminoModal = undefined;
 							swal.fire('Fecha inválida', 'La fecha elegida debe ser un dia hábil igual a la fecha inicial', 'error');
 						}
-					}else{						
+					}else{
 					}
 					/*******************************************************************/
 				}
@@ -330,7 +330,7 @@ export class KardexlicenciasComponent implements OnInit {
 
 	subirArchivo() {
 		if (!this.archivoSeleccionado) {
-			//swal.fire('Error Upload', 'Debe Seleccionar un archivo', 'error');
+			swal.fire('Error Upload', 'Debe Seleccionar un archivo', 'error');
 			this.rutaArchivoAdjunto = "";
 			this.create();
 		} else {
@@ -342,7 +342,7 @@ export class KardexlicenciasComponent implements OnInit {
 					} else if (event.type === HttpEventType.Response) {
 						let response: any = event.body;
 						this.rutaArchivoAdjunto = response.mensaje;
-						
+
 						swal.fire('El archivo se ha subido completamente!', response.mensaje, 'success');
 						this.create();
 					}
@@ -355,7 +355,7 @@ export class KardexlicenciasComponent implements OnInit {
 
 	create(): void {
 		if ( this.estadoBoton == true){
-			this.estadoBoton = false; 
+			this.estadoBoton = false;
 
 			var hoy = new Date();
 			var dd = hoy.getDate();
@@ -370,7 +370,7 @@ export class KardexlicenciasComponent implements OnInit {
 				this.valorHoraTerminoModal = "23:59";
 			}
 
-			this.kardexlicencia["fechaSolicitud"] = aaaa + "-" + mm + "-" + dd;
+			//this.kardexlicencia["fechaSolicitud"] = aaaa + "-" + mm + "-" + dd;
 			this.kardexlicencia["fechaInicio"] = this.valorFechaInicioModal;
 			this.kardexlicencia["fechaTermino"] = this.valorFechaTerminoModal;
 			this.kardexlicencia["horaInicio"] = this.valorHoraInicioModal;
@@ -378,13 +378,13 @@ export class KardexlicenciasComponent implements OnInit {
 			this.kardexlicencia["estadoJustificacion"] = "Solicitado";
 			this.kardexlicencia["filePersonal"] = this.filepersonal;
 			this.kardexlicencia["adjunto"] = this.rutaArchivoAdjunto;
-			
+
 			if(this.archivoSeleccionado){
 				this.kardexlicencia["mimeTypeAdjunto"] = this.archivoSeleccionado.type;
 			}else{
 				this.kardexlicencia["mimeTypeAdjunto"] = "";
 			}
-
+      console.log(this.kardexlicencia);
 			this.kardexlicenciasService.createKardexLicencia(this.kardexlicencia)
 			.subscribe((response) => {
 				this.close();
@@ -406,7 +406,7 @@ export class KardexlicenciasComponent implements OnInit {
 		}
 
 	}
-	
+
 	update(): void {
 		this.kardexlicencia["fechaInicio"] = this.valorFechaInicioModal;
 		this.kardexlicencia["fechaTermino"] = this.valorFechaTerminoModal;
@@ -415,7 +415,7 @@ export class KardexlicenciasComponent implements OnInit {
 		this.kardexlicencia["estadoJustificacion"] = "Solicitado";
 		this.kardexlicencia["filePersonal"] = this.filepersonal;
 		this.kardexlicencia["adjunto"] = this.rutaArchivoAdjunto;
-		
+
 		this.kardexlicenciasService.updateKardexLicencia(this.kardexlicencia)
 		.subscribe((response) => {
 			this.close();
@@ -423,7 +423,7 @@ export class KardexlicenciasComponent implements OnInit {
 			this.getUsuarioLicencias('idusuario', this.nroIdUsuario, 'busqueda', 0, true);
 		});
 	}
-	
+
 	delete(kardexlicencia) {
 		swal.fire({
 			title: 'Estás seguro?',
@@ -446,8 +446,8 @@ export class KardexlicenciasComponent implements OnInit {
 	}
 
 	amKardexlicencias(kardexlicencia, am){
-		this.ngModal.open(am, this.modalOptions);    
-		if (kardexlicencia !== undefined) {      
+		this.ngModal.open(am, this.modalOptions);
+		if (kardexlicencia !== undefined) {
 		  this.titulo = 'Edicion de Licencia';
 
 		  this.kardexlicencia = kardexlicencia;
@@ -456,7 +456,7 @@ export class KardexlicenciasComponent implements OnInit {
 		  this.valorFechaTerminoModal = this.kardexlicencia["fechaTermino"];
 		  this.valorHoraInicioModal = this.kardexlicencia["horaInicio"];
 		  this.valorHoraTerminoModal = this.kardexlicencia["horaTermino"];
-		  
+
 		  this.seleccionarCampos();
 		  this.nuevo = false;
 		} else {
