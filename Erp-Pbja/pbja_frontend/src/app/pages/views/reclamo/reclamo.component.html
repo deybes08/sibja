@@ -148,31 +148,88 @@
                 <div class="col-12">
                     <label for="">Lugar del reclamo: <span class="text-danger">(*)</span> seleccione una opción</label>
                     <div class="form-check">
-                        <input class="form-check-input" type="radio" name="lugarReclamo" id="entidadFinanciera" [(ngModel)]="lugarReclamo" (change)="cargarDatos(1)" value="1" checked>
-                        <label class="form-check-label" for="entidadFinanciera">
-                            Entidad Financiera
-                        </label>
-                    </div>
-                    <div class="form-check">
-                        <input class="form-check-input" type="radio" name="lugarReclamo" id="puntoSedem" [(ngModel)]="lugarReclamo" (change)="cargarDatos(0)" value="0">
+                        <input class="form-check-input" type="radio" name="lugarReclamo" id="puntoSedem" [(ngModel)]="lugarReclamo" value="1" checked>
                         <label class="form-check-label" for="puntoSedem">
                             Punto de Distribución
                         </label>
                     </div>
+                    <div class="form-check">
+                        <input class="form-check-input" type="radio" name="lugarReclamo" id="entidadFinanciera"  [(ngModel)]="lugarReclamo" value="0">
+                        <label class="form-check-label" for="entidadFinanciera">
+                            Entidad Financiera
+                        </label>
+                    </div>
                     <div class="row mt-2">
-                        <div class="col-3">
-                            <select class="form-control" >
-                                <option value="">opcion</option>
-                            </select>
+                        <div class="col-12">
+                            <div class="input-group">
+                                <select
+                                    class="form-control small p-r-2"
+                                    name="departamento"
+                                    [(ngModel)]="departamento"
+                                    (ngModelChange)="getAllProvinciasByDepartamentoActivos()"
+                                    title="DEPARTAMENTO"
+                                >
+                                    <option value="undefined" disabled selected>Departamentos</option>
+                                    <option
+                                        *ngFor="let departamento of departamentos"
+                                        [ngValue]="departamento"
+                                    >
+                                    {{ departamento.descripcion }}
+                                    </option>
+                                </select>
+            
+                                <select
+                                    class="form-control small p-l-5 p-r-5"
+                                    name="provincia"
+                                    [(ngModel)]="provincia"
+                                    (ngModelChange)="getAllMunicipiosByProvinciasActivos()"
+                                    [disabled]="verComboProvincia"
+                                    title="PROVINCIA"
+                                >
+                                    <option value="undefined" disabled selected>Provincias</option>
+                                    <option 
+                                        *ngFor="let provincia of provincias" 
+                                        [ngValue]="provincia">
+                                    {{ provincia.descripcion }}
+                                    </option>
+                                </select>
+            
+                                <select
+                                    class="form-control small p-l-5 p-r-5"
+                                    name="municipio"
+                                    [(ngModel)]="municipio"
+                                    (ngModelChange)="cargarDatos(lugarReclamo)"
+                                    [disabled]="verComboMunicipio"
+                                    title="MUNICIPIO"
+                                >
+                                    <option value="undefined" disabled selected>Municipios</option>
+                                    <option *ngFor="let municipio of municipios" [ngValue]="municipio">
+                                    {{ municipio.descripcion }}
+                                    </option>
+                                </select>
+                                <!--<pre>{{ municipio | json }}</pre>-->
+                                <!--combo segun el tipo de seleccion entidades o puntos-->
+                                <select
+                                    class="form-control small p-l-5 p-r-5"
+                                    name="puntoDistribucionSedem"
+                                    [(ngModel)]="puntoDistribucionSedem"
+                                    title="PUNTO DE DISTRIBUCION"
+                                >
+                                    <option value="undefined" disabled selected>Puntos de Distribución</option>
+                                    <option *ngFor="let puntoDistribucion of puntosDistribucionSedem" [ngValue]="puntoDistribucion">
+                                    {{ puntoDistribucion.nombre }}
+                                    </option>
+                                </select>
+                                {{ puntoDistribucionSedem | json }}
+                            </div>
                         </div>
                     </div>
-                    <pre>{{ lugarReclamo }}</pre>
                 </div>
             </div>
             <div class="row pt-2">
                 <div class="col-12">
                     <label for="">Reclamo: <span class="text-danger">(*)</span></label>
-                    <textarea cols="30" rows="10" class="form-control" name="motivo"></textarea>
+                    <textarea cols="30" rows="10" class="form-control" [(ngModel)]="formulario.motivo" name="motivo"></textarea>
                 </div>
             </div>
             <div class="row pt-2">
