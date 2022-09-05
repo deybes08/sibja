@@ -13,3 +13,5 @@ public interface IReclamoDao extends JpaRepository<Reclamo, Long> {
     Page<Reclamo> findByUsuario(int idUsuario, Pageable pageable);
     
 }
+
+
