@@ -89,10 +89,7 @@ public class ReclamoRestCtrl {
         }
 
         try {
-            reclamoActual.setIdEntidadFinanciera(reclamo.getIdEntidadFinanciera());
-            reclamoActual.setIdPersona(reclamo.getIdPersona());
-            reclamoActual.setIdPuntoSedem(reclamo.getIdPuntoSedem());
-            reclamoActual.setIdUsuario(reclamo.getIdUsuario());
+            
             reclamoActual.setTipo(reclamo.getTipo());
             reclamoActual.setMotivo(reclamo.getMotivo());
 

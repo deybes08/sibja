@@ -1,6 +1,5 @@
 package bo.gob.bja.pbja.controllers;
 
-import bo.gob.bja.pbja.entities.Municipio;
 import bo.gob.bja.pbja.entities.SucursalEntidadBancaria;
 import bo.gob.bja.pbja.services.ISucursalEntidadBancariaService;
 import java.util.HashMap;
