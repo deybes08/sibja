@@ -54,4 +54,10 @@ public class PersonaServiceImpl implements IPersonaService{
 	public Persona findByPersonaBja(String busqueda) {
         return personaDao.findByPersonaBja(busqueda);
 	}
+
+    @Override
+    @Transactional(readOnly = true)
+	public Page<Persona> findAllPersonasBja(Pageable pageable, String busqueda) {
+    	return personaDao.findAllPersonasBja(pageable, busqueda);
+	}
 }

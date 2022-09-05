@@ -1,4 +1,4 @@
-export class ControlesBeneficiario {
+export class ControlesBeneficiarioDTO {
 
     codigoTransferencia: number;
 	idTitular: number;
