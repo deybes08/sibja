@@ -30,9 +30,13 @@ export class PersonaBJAService {
       return this.http.get<any>(`${this.host}/${busqueda}`).pipe(
         catchError((e) => {
           console.error(e.error.mensaje);
-          Swal.fire("Error",`${e.error.mensaje} Verifique la informacion en la BD`,"warning");
+          Swal.fire("Error",`${e.error.mensaje} `,"warning");
           return throwError(e);
         })
         );
+    }
+
+    getAllPersonasBja(page:number,buscar:string): Observable<any> {
+      return this.http.get<any>(`${this.host}/PersonasBja/${page}/${buscar}`);
     }
 }

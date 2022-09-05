@@ -75,4 +75,12 @@ public class PersonasRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
     
+    @GetMapping("/persona/PersonasBja/{page}/{busqueda}")
+    public Page<Persona> findAllPersonasBja(@PathVariable Integer page, @PathVariable String busqueda){    	
+        if(busqueda.isEmpty()){
+        	busqueda="";
+        }
+        return personaService.findAllPersonasBja(PageRequest.of(page, 10),busqueda);    
+    }
+    
 }

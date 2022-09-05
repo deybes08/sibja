@@ -39,11 +39,11 @@ export class KpermisosComponent implements OnInit {
 	total:number;
 	titulo: string;
 
-	kpermisos :Kpermiso[];	
+	kpermisos :Kpermiso[];
 	kpermiso: Kpermiso;
 	plantillaKpermiso: Kpermiso;
 
-	filespersonal :FilePersonal[];	
+	filespersonal :FilePersonal[];
 	filepersonal: FilePersonal;
 	plantillaFilePersonal: FilePersonal;
 
@@ -61,23 +61,23 @@ export class KpermisosComponent implements OnInit {
 	parametrosBusqueda:object = {};
 	/****************************/
 
-	constructor(private loginService: LoginService, private kpermisosService: KpermisosService, private router: Router, 
+	constructor(private loginService: LoginService, private kpermisosService: KpermisosService, private router: Router,
 		private ngModal:NgbModal, private paginadorService:PaginadorService) {
 		this.modalOptions= {
 			backdrop: 'static',
-			backdropClass: 'customBackdrop',      
+			backdropClass: 'customBackdrop',
 			keyboard: false,
 			size: 'lg'
 		};
 	}
 
 	ngOnInit() {
-		if(!this.loginService.isAuthenticated()){      
-			this.router.navigate(['login']);      
+		if(!this.loginService.isAuthenticated()){
+			this.router.navigate(['login']);
 		}
 		this.nroIdUsuario = this.loginService._usuario.idusuario;
 		this.valorListaEstado = "Todos";
-		
+
 		this.getUsuarioFilePersonal('idusuario', this.nroIdUsuario, 'busqueda', 0, true);
 		this.getUsuarioPermisos('idusuario', this.nroIdUsuario, 'busqueda', 0, true);
 		this.estadoBoton = true;
@@ -95,11 +95,11 @@ export class KpermisosComponent implements OnInit {
 			  	valor = '*';
 			}
 		}
-	  
-		if(disparador != "disparador"){	
+
+		if(disparador != "disparador"){
 			this.parametrosBusqueda[clave] = valor;
 		}
-	  
+
 		if(ejecutarBusqueda == true){
 			this.kpermisosService.getFilePersonal(pagina, this.parametrosBusqueda)
 			.pipe(
@@ -129,11 +129,11 @@ export class KpermisosComponent implements OnInit {
 			  	valor = '*';
 			}
 		}
-	  
-		if(disparador != "disparador"){	
+
+		if(disparador != "disparador"){
 			this.parametrosBusqueda[clave] = valor;
 		}
-	  
+
 		if(ejecutarBusqueda == true){
 			this.kpermisosService.getPermisos(pagina, this.parametrosBusqueda)
 			.pipe(
@@ -155,7 +155,7 @@ export class KpermisosComponent implements OnInit {
 	getAllByEstado(valorListaEstado:string, idusuario:number){
 		this.kpermisosService.getAllPermisosByEstado(valorListaEstado, idusuario).subscribe((response)=>{
 			this.kpermisos = response;
-		  	this.total = response.length; 
+		  	this.total = response.length;
 		});
 	}
 
@@ -185,7 +185,7 @@ export class KpermisosComponent implements OnInit {
 
 				horas.style.visibility = "hidden";
 				horas.style.zIndex = "-1";
-				
+
 				motivo.style.visibility = "visible";
 				motivo.style.zIndex = "0";
 
@@ -207,13 +207,13 @@ export class KpermisosComponent implements OnInit {
 
 		if(this.nuevo == true){
 			this.resetCampos();
-		}		
+		}
 	}
 
 	getAll(idusuario:number){
 		this.kpermisosService.getAllPermisoByUsuario(idusuario).subscribe((response) => {
 			this.kpermisos = response;
-		  	this.total = response.length; 
+		  	this.total = response.length;
 		});
 	}
 
@@ -244,7 +244,7 @@ export class KpermisosComponent implements OnInit {
 		//Obtener inicio y fin de periodo de permiso personal
 		var fechaInicioPeriodo = "";
 		var fechaTerminoPeriodo = "";
-		
+
 		if(dia >= 21 && dia <= ultimoDiaMes){
 			fechaInicioPeriodo = anio.toString() + "-" + mes.toString() + "-" + "21";
 			fechaTerminoPeriodo = anio.toString() + "-" + (mes + 1).toString() + "-" + "20";
@@ -257,7 +257,7 @@ export class KpermisosComponent implements OnInit {
 			if(response == null){
 				response = 0;
 			}
-				
+
 			if(response >= 120){
 				swal.fire('Permisos personales agotados', 'Los minutos de permisos personales disponibles para el mes se han agotado', 'error');
 				this.close();
@@ -278,7 +278,7 @@ export class KpermisosComponent implements OnInit {
 		this.parametrosBusqueda["fechaTermino"] = undefined;
 		this.parametrosBusqueda["horaInicio"] = undefined;
 		this.parametrosBusqueda["horaTermino"] = undefined;
-	
+
 		this.valorListaEstado = "Todos";
 		this.valorFechaInicio = undefined;
 		this.valorFechaTermino = undefined;
@@ -302,7 +302,7 @@ export class KpermisosComponent implements OnInit {
 		var fechaHoy = new Date();
 		var fecha1 = new Date(this.valorFechaInicioModal);
 		var fecha2 = new Date(this.valorFechaTerminoModal);
-		var diferenciaDias = fecha2.getDate() - fecha1.getDate(); 
+		var diferenciaDias = fecha2.getDate() - fecha1.getDate();
 
 		if(disparador == "fechaInicio"){
 			if(fecha1.getDay() <= 4){
@@ -315,10 +315,10 @@ export class KpermisosComponent implements OnInit {
 							this.valorFechaTerminoModal = this.valorFechaInicioModal;
 						break;
 						case "Sin goce de haberes":
-							
+
 						break;
 						case "Declaración en comisión":
-							
+
 						break;
 					}
 				}
@@ -340,7 +340,7 @@ export class KpermisosComponent implements OnInit {
 						this.valorFechaTerminoModal = undefined;
 					break;
 				}
-				
+
 				swal.fire('Solo días hábiles', 'La fecha elegida debe ser un dia hábil', 'error');
 			}else{
 				switch(this.kpermiso.concepto){
@@ -445,18 +445,12 @@ export class KpermisosComponent implements OnInit {
 
 	create(): void {
 		if ( this.estadoBoton == true){
-			this.estadoBoton = false; 
-
-			var hoy = new Date();
-			var dd = hoy.getDate();
-			var mm = hoy.getMonth() + 1;
-			var aaaa = hoy.getFullYear();
+			this.estadoBoton = false;
 
 			this.kpermiso.horaInicio = this.valorHoraInicioModal;
 			this.kpermiso.horaTermino = this.valorHoraTerminoModal;
 			this.kpermiso["fechaInicio"] = this.valorFechaInicioModal;
 			this.kpermiso["fechaTermino"] = this.valorFechaTerminoModal;
-			this.kpermiso["fechaSolicitud"] = aaaa + "-" + mm + "-" + dd;
 			this.kpermiso["estadoJustificacion"] = "Solicitado";
 			this.kpermiso["filePersonal"] = this.filepersonal;
 			this.kpermiso.motivo = this.valorMotivoModal;
@@ -481,7 +475,7 @@ export class KpermisosComponent implements OnInit {
 			});
 		}
 	}
-	
+
 	update(): void {
 		this.kpermiso.horaInicio = this.valorHoraInicioModal;
 		this.kpermiso.horaTermino = this.valorHoraTerminoModal;
@@ -499,7 +493,7 @@ export class KpermisosComponent implements OnInit {
 			this.getUsuarioPermisos('idusuario', this.nroIdUsuario, 'busqueda', 0, true);
 		});
 	}
-	
+
 	delete(kpermiso) {
 		swal.fire({
 			title: 'Estás seguro?',
@@ -522,8 +516,8 @@ export class KpermisosComponent implements OnInit {
 	}
 
 	amKpermiso(kpermiso, am){
-		this.ngModal.open(am, this.modalOptions);    
-		if (kpermiso !== undefined) {      
+		this.ngModal.open(am, this.modalOptions);
+		if (kpermiso !== undefined) {
 		  this.titulo = 'Edicion de Permiso';
 		  this.kpermiso = kpermiso;
 

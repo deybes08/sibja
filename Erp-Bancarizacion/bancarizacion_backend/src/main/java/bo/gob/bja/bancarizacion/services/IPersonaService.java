@@ -21,4 +21,6 @@ public interface IPersonaService {
 	public Page<Persona> findAllPersonasSinAbonoCuentaDepartamento(Pageable pageable, String busqueda, String estado, String departamento);    
 
 	public Persona findByPersonaBja(String busqueda);
+	
+    public Page<Persona> findAllPersonasBja(Pageable pageable, String busqueda);
 }

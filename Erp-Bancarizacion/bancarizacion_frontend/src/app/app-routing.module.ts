@@ -10,7 +10,7 @@ import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { WaraComponent } from './pages/views/wara/wara.component';
 import { RegistrobeneficiarioComponent } from './pages/views/beneficiario/registrobeneficiario/registrobeneficiario.component';
 import { VerificacionbeneficiarioComponent } from './pages/views/beneficiario/verificacionbeneficiario/verificacionbeneficiario.component';
-import { EstadobeneficiarioComponent } from './pages/views/beneficiario/estadobeneficiario/estadobeneficiario.component';
+import { SeguimientobeneficiarioComponent } from './pages/views/beneficiario/seguimientobeneficiario/seguimientobeneficiario.component';
 
 
 
@@ -23,7 +23,7 @@ const routes: Routes = [
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Listar Beneficiarios ' } },
   { path: 'registrobeneficiario', component: RegistrobeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Registro Beneficiario ' } },
   { path: 'verificacionbeneficiario', component: VerificacionbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Verificacion Beneficiario ' } },
-  { path: 'seguimientobeneficiario', component: EstadobeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Beneficiario ' } }
+  { path: 'seguimientobeneficiario', component: SeguimientobeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Beneficiario ' } }
   
 ];
 
