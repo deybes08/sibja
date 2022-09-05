@@ -13,4 +13,6 @@ public interface IDetalleAutorizacionTitularSubsidioService {
     public DetalleAutorizacionTitularSubsidio save(DetalleAutorizacionTitularSubsidio detalleAutorizacionTitularSubsidio);
 
     public void delete(Long id);
+
+    public DetalleAutorizacionTitularSubsidio findByIdSubsidioAndIdTitular(Long idsubsidio, Long idtitular);
 }

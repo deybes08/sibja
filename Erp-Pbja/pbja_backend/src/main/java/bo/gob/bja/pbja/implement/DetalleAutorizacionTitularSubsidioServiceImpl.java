@@ -41,4 +41,10 @@ public class DetalleAutorizacionTitularSubsidioServiceImpl implements IDetalleAu
     public void delete(Long id) {
         detalleAutorizacionTitularSubsidioDao.deleteById(id);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public DetalleAutorizacionTitularSubsidio findByIdSubsidioAndIdTitular(Long idsubsidio, Long idtitular) {
+        return detalleAutorizacionTitularSubsidioDao.findByIdSubsidioAndIdTitular(idsubsidio,idtitular);
+    }
 }

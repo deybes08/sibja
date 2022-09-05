@@ -88,6 +88,7 @@ public class DetalleAutorizacionTitularSubsidioRestCrtl {
         try {
             detalleAutorizacionTitularSubsidioActual.setParentesco(detalleAutorizacionTitularSubsidio.getParentesco());
             detalleAutorizacionTitularSubsidioActual.setCausaAutorizacionSubsidio(detalleAutorizacionTitularSubsidio.getCausaAutorizacionSubsidio());
+            detalleAutorizacionTitularSubsidioActual.setAsignacionTitularSuppv(detalleAutorizacionTitularSubsidio.getAsignacionTitularSuppv());
             detalleAutorizacionTitularSubsidioActual.setEstado(detalleAutorizacionTitularSubsidio.getEstado());
 
             detalleAutorizacionTitularSubsidioUpdate = detalleAutorizacionTitularSubsidioService.save(detalleAutorizacionTitularSubsidioActual);
@@ -116,6 +117,29 @@ public class DetalleAutorizacionTitularSubsidioRestCrtl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
+    }
+
+    @GetMapping("/detalleAutorizacionTitularSubsidio/subsidioTitular/{idsubsidio}/{idtitular}")
+    public ResponseEntity<?> findByIdSubsidioAndIdTitular(@PathVariable Long idsubsidio, @PathVariable Long idtitular){
+        
+        DetalleAutorizacionTitularSubsidio detalleAutorizacionTitularSubsidio = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            detalleAutorizacionTitularSubsidio = detalleAutorizacionTitularSubsidioService.findByIdSubsidioAndIdTitular(idsubsidio, idtitular);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        if (detalleAutorizacionTitularSubsidio == null) {
+            response.put("mensaje", "El ID: ".concat(idsubsidio.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+        } 
+
+        response.put("mensaje", "OK");
+        response.put("detalleAutorizacionTitularSubsidio", detalleAutorizacionTitularSubsidio);        
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
 
 }

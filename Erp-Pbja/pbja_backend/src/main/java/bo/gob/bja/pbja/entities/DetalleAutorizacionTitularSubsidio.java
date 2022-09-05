@@ -10,7 +10,6 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
-import javax.persistence.OneToOne;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -33,11 +32,16 @@ public class DetalleAutorizacionTitularSubsidio implements Serializable {
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "id_parametrica")
     private CausaAutorizacionSubsidio causaAutorizacionSubsidio;
-	
+	                                                                                                                                                                                      
 	@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
-	@OneToOne(fetch = FetchType.LAZY)
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "id_parentesco")
     private Parentesco parentesco;
+
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+	@ManyToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "id_asignacion_titular_suppv")
+    private AsignacionTitularSuppv asignacionTitularSuppv;
 
     private Boolean estado;
 }

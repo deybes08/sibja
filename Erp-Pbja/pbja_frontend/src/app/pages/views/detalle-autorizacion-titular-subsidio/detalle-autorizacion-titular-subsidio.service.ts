@@ -48,4 +48,24 @@ export class DetalleAutorizacionTitularSubsidioService {
       })
     );
   }
+
+  getDetalleAutorizacionTitularSubsidio(detalleAutorizacionTitularSubsidio: DetalleAutorizacionTitularSubsidio): Observable<any> {
+    return this.http.get<any>(`${this.host}/${detalleAutorizacionTitularSubsidio.idDetalleAutorizacionTitularSubsidio}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al consultar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  getDetalleAutorizacionTitularSubsidioPorIdSubsidioAndIdTitular(idsubsidio: number, idtitular: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/subsidioTitular/${idsubsidio}/${idtitular}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al consultar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
 }
