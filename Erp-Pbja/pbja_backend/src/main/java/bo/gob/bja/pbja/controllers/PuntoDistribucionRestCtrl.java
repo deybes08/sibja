@@ -105,7 +105,7 @@ public class PuntoDistribucionRestCtrl {
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         response.put("puntoDistribucionSedem", puntoDistribucionSedemUpdate);
-        return new ResponseEntity<>(response, HttpStatus.CREATED);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
     @DeleteMapping("/puntoDistribucionSedem/{id}")
@@ -116,11 +116,11 @@ public class PuntoDistribucionRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al eliminar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
-        return new ResponseEntity<>(response, HttpStatus.OK);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
     }
 }
