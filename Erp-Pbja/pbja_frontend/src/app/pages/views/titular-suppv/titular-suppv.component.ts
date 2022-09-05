@@ -26,7 +26,12 @@ import { Embarazo } from '../../../entities/Embarazo';
 import { AsignacionTitularSuppv } from '../../../entities/AsignacionTitularSuppv';
 import { AsignacionTitularSuppvService } from '../asignacion-titular-suppv/asignacion-titular-suppv.service';
 import { Pais } from '../../../entities/Pais';
+import { Parentesco } from '../../../entities/parentesco';
+import { CausaAutorizacionSubsidio } from '../../../entities/CausaAutorizacionSubsidio';
+import { ParentescoService } from '../parentesco/parentesco.service';
+import { CausaAutorizacionSubsidioService } from '../causa-autorizacion-subsidio/causa-autorizacion-subsidio.service';
 import { PaisService } from '../pais/pais.service';
+import { DetalleAutorizacionTitularSubsidio } from '../../../entities/DetalleAutorizacionTitularSubsidio';
 
 @Component({
   selector: 'app-titular-suppv',
@@ -75,6 +80,9 @@ export class TitularSuppvComponent implements OnInit {
   asignacionTitularSuppvHistorial: AsignacionTitularSuppv;
   asignacionesTitularSuppv: AsignacionTitularSuppv[];
   asignacionesTitularSuppvHistorial: AsignacionTitularSuppv[];
+  parentescos: Parentesco[];
+  causaAutorizacionSubsidios: CausaAutorizacionSubsidio[];
+  detalleAutorizacionTitularSubsidio: DetalleAutorizacionTitularSubsidio;
 
   formatdatepicker = formatdatepicker;
 
@@ -98,6 +106,8 @@ export class TitularSuppvComponent implements OnInit {
     , private beneficiarioCondicionService: BeneficiarioCondicionService
     , private subsidioService: SubsidioService
     , private asignacionTitularSuppvService: AsignacionTitularSuppvService
+    , private parentescoService: ParentescoService
+    , private causaAutorizacionSubsidioService: CausaAutorizacionSubsidioService
     , private paisService: PaisService
     , private router: Router
     , private activateRoute: ActivatedRoute) {
@@ -153,6 +163,8 @@ export class TitularSuppvComponent implements OnInit {
     this.getAllGenero();
     this.getAllPais();
     this.getAllTipoBeneficiarios();
+    this.getAllParentescos();
+    this.getAllcausaAutorizacionSubsidios();
   }
 
   busquedaVentanaPersona (busquedaVentana) {
@@ -297,6 +309,10 @@ export class TitularSuppvComponent implements OnInit {
 
         this.titular.beneficiario.pais = this.paises.filter(pais => pais.descripcionPais == "BOLIVIA")[0];
 
+        this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
+        this.detalleAutorizacionTitularSubsidio.causaAutorizacionSubsidio = new CausaAutorizacionSubsidio();
+        this.detalleAutorizacionTitularSubsidio.parentesco = new Parentesco();
+
         this.bloquearDatos = true;
         this.bloquearDatosPrioritarios = false;
         this.bloquearDatosPrioritariosTipoDocumento = false;
@@ -309,6 +325,10 @@ export class TitularSuppvComponent implements OnInit {
         var pEdad = this.calculoEdad(this.titular.beneficiario.fechaNacimiento);
         this.edadPersona = pEdad;
         this.validarCamposTipoDocumento(this.titular.beneficiario.tipoDocumento);
+
+        this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
+        this.detalleAutorizacionTitularSubsidio.causaAutorizacionSubsidio = new CausaAutorizacionSubsidio();
+        this.detalleAutorizacionTitularSubsidio.parentesco = new Parentesco();
 
         this.bloquearDatos = false;
         this.bloquearDatosPrioritarios = false;
@@ -323,6 +343,9 @@ export class TitularSuppvComponent implements OnInit {
       this.titular.beneficiario.complemento = this.buscarBeneficiario.complemento;
       this.titular.beneficiario.fechaNacimiento = new Date(formatdatepicker(this.buscarBeneficiario.fechaNacimiento));
       this.titular.beneficiario.genero = new Genero();
+      this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
+      this.detalleAutorizacionTitularSubsidio.causaAutorizacionSubsidio = new CausaAutorizacionSubsidio();
+      this.detalleAutorizacionTitularSubsidio.parentesco = new Parentesco();
 
       this.titular.beneficiario.pais = this.paises.filter(pais => pais.descripcionPais == "BOLIVIA")[0];
 
@@ -884,6 +907,16 @@ export class TitularSuppvComponent implements OnInit {
       ? false
       : o1.idPais === o2.idPais;
   }
+  compararCausaAutorizacionSubsidio(o1: CausaAutorizacionSubsidio, o2: CausaAutorizacionSubsidio): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
+  }
+  compararParentesco(o1: Parentesco, o2: Parentesco): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParentesco === o2.idParentesco;
+  }
 
   cambioPagina(event) {
     this.buscaPersona(undefined);
@@ -910,5 +943,17 @@ export class TitularSuppvComponent implements OnInit {
   }
   verHistorialTitular(historialTutor){
     this.ngModal.open(historialTutor, this.modalOptions);
+  }
+  getAllParentescos() {
+    this.parentescoService.getAllParentesco()
+    .subscribe((response) => {
+      this.parentescos = response;
+    });
+  }
+  getAllcausaAutorizacionSubsidios() {
+    this.causaAutorizacionSubsidioService.getAllCausaAutorizacionSubsidio()
+    .subscribe((response) => {
+      this.causaAutorizacionSubsidios = response;
+    });
   }
 }
