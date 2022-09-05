@@ -31,4 +31,6 @@ public interface ILicenciaService {
 
     public Page<Licencia> findByFilePersonalEmpleadoIdpersonaAndEstadoJustificacionAndEstadoJustificacionNotAndFechaInicioGreaterThanEqualAndFechaTerminoLessThanEqualAndHoraInicioGreaterThanEqualAndHoraTerminoLessThanEqual(
         Long idusuario, String estado, String estadoEliminado, LocalDate fechaInicio, LocalDate fechaTermino, LocalTime horaInicio, LocalTime horaTermino, Pageable pageable);
+    
+    public Page<Licencia> findByFilePersonalEmpleadoIdpersonaAndEstadoJustificacionNot(Long idusuario, String estadoEliminado,Pageable pageable);
 }
