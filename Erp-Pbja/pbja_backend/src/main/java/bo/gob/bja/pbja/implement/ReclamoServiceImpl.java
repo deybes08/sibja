@@ -17,8 +17,8 @@ public class ReclamoServiceImpl implements IReclamoService {
 
     @Override
     @Transactional(readOnly = true)
-    public Page<Reclamo> findAll(Pageable pageable) {
-        return (Page<Reclamo>) reclamoDao.findAll(pageable);
+    public Page<Reclamo> findAll(Pageable page) {
+        return (Page<Reclamo>) reclamoDao.findAll(page);
     }
 
     @Override
