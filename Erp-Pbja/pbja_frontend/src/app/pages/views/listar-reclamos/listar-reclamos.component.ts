@@ -1,6 +1,10 @@
 import { Component, OnInit } from '@angular/core';
 import { tap } from 'rxjs/operators';
 import { Reclamo } from '../../../entities/Reclamo';
+import { ReclamoBancaria } from '../../../entities/ReclamoBancaria';
+import { ReclamoPuntoSedem } from '../../../entities/ReclamoPuntoSedem';
+import { ReclamoBancariaService } from '../reclamo/reclamo-bancaria.service';
+import { ReclamoSedemService } from '../reclamo/reclamo-sedem.service';
 import { ReclamoService } from '../reclamo/reclamo.service';
 
 @Component({
@@ -13,6 +17,9 @@ export class ListarReclamosComponent implements OnInit {
   tituloPanel: string;
   total: number = 0;
   reclamos: Reclamo[];
+  tipoReclamo: string;
+  reclamosBancaria: ReclamoBancaria[];
+  reclamosSedem: ReclamoPuntoSedem[];
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -26,12 +33,18 @@ export class ListarReclamosComponent implements OnInit {
   pageSize:number;
   /*****************************/
 
-  constructor(private reclamoService: ReclamoService) { }
+  constructor(
+    private reclamoService: ReclamoService,
+    private reclamoSedemService: ReclamoSedemService,
+    private reclamoBancariaService: ReclamoBancariaService
+    ) { }
 
   ngOnInit() {
+    this.tipoReclamo = 'ENTIDAD BANCARIA';
     this.tituloPanel = 'Lista de Reclamos Registrados';
     this.buscar = '';
     this.getAllReclamos();
+    this.getReclamos(this.tipoReclamo);
 
   }
 
@@ -54,6 +67,32 @@ export class ListarReclamosComponent implements OnInit {
   cambioPagina(event) {
     this.pagina = event-1;
     this.getAllReclamos();
+  }
+
+  getReclamosBancaria() {
+    // this.reclamosSedem = [];
+    this.reclamoBancariaService.getAllReclamosBancaria(this.pagina).subscribe(pResp => {
+      this.reclamosBancaria = pResp.content;
+      console.log('entidades:', pResp.content);
+      
+    })
+  }
+
+  getReclamosSedem() {
+    // this.reclamosBancaria = [];
+    this.reclamoSedemService.getAllReclamosSedem(this.pagina).subscribe(pResp => {
+      this.reclamosSedem = pResp.content;
+    })
+  }
+
+  getReclamos(tipo) {
+
+    if(tipo === 'ENTIDAD BANCARIA') {
+      this.getReclamosBancaria();
+    } else {
+      this.getReclamosSedem();
+    }
+
   }
 
 }

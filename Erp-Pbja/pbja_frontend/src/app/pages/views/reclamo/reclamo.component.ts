@@ -25,6 +25,10 @@ import { PersonaService } from '../persona/persona.service';
 import { SucursalEntidadBancariaService } from '../sucursal-entidad-bancaria/sucursal-entidad-bancaria.service';
 import { SucursalEntidadBancaria } from '../../../entities/SucursalEntidadBancaria';
 import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
+import { ReclamoPuntoSedem } from '../../../entities/ReclamoPuntoSedem';
+import { ReclamoBancariaService } from './reclamo-bancaria.service';
+import { ReclamoSedemService } from './reclamo-sedem.service';
+import { Route, Router } from '@angular/router';
 
 @Component({
   selector: 'app-reclamo',
@@ -60,30 +64,7 @@ export class ReclamoComponent implements OnInit {
   sucursalesEntidadesBancarias: SucursalEntidadBancaria[];
   sucursalEntidadBancaria: SucursalEntidadBancaria;
   pagina: number = 0;
-  punto: PuntoDistribucionSedem = {
-    "idPuntoDistribucionSedem": 1,
-    "direccion": "CAMACHO",
-    "codigo": "P-0001",
-    "nombre": "CENTRAL SEDEM",
-    "estado": true,
-    "municipio": {
-      "idMunicipio": 30,
-      "descripcion": "LA PAZ",
-      "estado": true,
-      "codigo": "20101",
-      "provincia": null
-    },
-    "tipoPuntoDistribucion": {
-      "idTipoPuntoDistribucion": 2,
-      "descripcionTipoPuntoDistribucion": "FIJO",
-      "estado": true
-    }
-  };
-  entidad: EntidadBancaria = {
-    "idEntidadBancaria": 1,
-    "descripcionEntidadBancaria": "BANCO UNION",
-    "estado": true
-  }
+  rutaListaPermisos: string;
 
 
   constructor(
@@ -96,6 +77,9 @@ export class ReclamoComponent implements OnInit {
     private municipioService: MunicipioService,
     private entidadBancariaService: EntidadBancariaService,
     private sucursalEntidadBancariaService: SucursalEntidadBancariaService,
+    private reclamoSedemService: ReclamoSedemService,
+    private reclamoBancariaService: ReclamoBancariaService,
+    private router: Router,
     private fb: FormBuilder) { }
 
   ngOnInit() {
@@ -106,6 +90,7 @@ export class ReclamoComponent implements OnInit {
     this.pipe = new DatePipe("en-US");
     this.verFormulario = false;
     this.lugarReclamo = '1';
+    this.rutaListaPermisos = 'listaReclamos';
 
     let fechaActual = new Date();
     this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1 };
@@ -232,18 +217,43 @@ export class ReclamoComponent implements OnInit {
   }
 
   enviarFormulario() {
-    let data: Reclamo = {
+    let data: any = {
       persona: this.beneficiario,
       idUsuario: this.loginService._usuario.idusuario,
-      entidadbancaria: this.lugarReclamo === '0' ? this.sucursalEntidadBancaria.entidadbancaria : this.entidad,
-      puntodistribucionsedem: this.lugarReclamo === '1' ? this.puntoDistribucionSedem : this.punto,
-      tipo: this.lugarReclamo === '1' ? 1 : 0,
       motivo: this.formulario.motivo
     };
-
-    console.log('data a enviar', data);
+    if(this.lugarReclamo === '1') {
+      // sedem
+      data.puntodistribucionsedem = this.puntoDistribucionSedem;
+      this.reclamoSedemService.createSedem(data).subscribe(pResp => {
+        swal.fire({
+          title: 'Formulario de Reclamo',
+          html:
+          `<b>datos enviado correctamente`,
+          icon: 'success',
+          confirmButtonColor: '#3085d6',
+          confirmButtonText: 'Si'
+        }).then(result => {
+          this.router.navigate([this.rutaListaPermisos]);
+        });
+      })
+    } else {
+      data.sucursalentidadbancaria = this.sucursalEntidadBancaria;
+      this.reclamoBancariaService.createBancaria(data).subscribe(pResp => {
+        swal.fire({
+          title: 'Formulario de Reclamo',
+          html:
+          `<b>datos enviado correctamente`,
+          icon: 'success',
+          confirmButtonColor: '#3085d6',
+          confirmButtonText: 'Si'
+        }).then(result => {
+          this.router.navigate([this.rutaListaPermisos]);
+        });
+      })
+    }
     
-    this.reclamoService.createFormulario(data).subscribe(pResp => {
+    /*this.reclamoService.createFormulario(data).subscribe(pResp => {
       console.log('respuesta-', pResp);
       
       swal.fire({
@@ -254,7 +264,7 @@ export class ReclamoComponent implements OnInit {
         confirmButtonColor: '#3085d6',
         confirmButtonText: 'Si'
       })
-    })
+    })*/
     
   }
 
