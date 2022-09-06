@@ -37,4 +37,12 @@ public class SucursalEntidadBancaria implements Serializable{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idEntidadBancaria")
     private EntidadBancaria entidadbancaria;
+    
+    @Column(name = "nombre_agencia")
+    private String nombreAgencia;
+    
+//    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+//    @ManyToOne(fetch = FetchType.LAZY)
+//    @JoinColumn(name = "cod_ciudad")
+//    private Ciudad ciudad;
 }

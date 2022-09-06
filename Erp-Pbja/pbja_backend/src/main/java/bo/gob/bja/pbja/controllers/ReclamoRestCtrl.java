@@ -1,6 +1,9 @@
 package bo.gob.bja.pbja.controllers;
 
 import bo.gob.bja.pbja.entities.Reclamo;
+import bo.gob.bja.pbja.entities.ReclamoPuntoSedem;
+import bo.gob.bja.pbja.services.IReclamoBancariaService;
+import bo.gob.bja.pbja.services.IReclamoPuntoSedemService;
 import bo.gob.bja.pbja.services.IReclamoService;
 import java.sql.Date;
 import java.text.SimpleDateFormat;
@@ -27,7 +30,7 @@ public class ReclamoRestCtrl {
 
     @Autowired
     private IReclamoService reclamoService;
-
+    
     @GetMapping("/reclamo/page/{page}")
     public Page<Reclamo> index(@PathVariable Integer page) {
         return reclamoService.findAll(PageRequest.of(page, 10));
@@ -58,6 +61,7 @@ public class ReclamoRestCtrl {
     public ResponseEntity<?> create(@RequestBody Reclamo reclamo) {
 
         Reclamo reclamoNew = null;
+        
         Map<String, Object> response = new HashMap<>();
         try {
             SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd 'at' HH:mm:ss z");
@@ -65,7 +69,7 @@ public class ReclamoRestCtrl {
             reclamo.setFecharegistro(hoy);
             reclamo.setMotivo(reclamo.getMotivo().toUpperCase());
             reclamoNew = reclamoService.save(reclamo);
-
+                        
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
@@ -90,7 +94,7 @@ public class ReclamoRestCtrl {
 
         try {
             
-            reclamoActual.setTipo(reclamo.getTipo());
+            //reclamoActual.setTipo(reclamo.getTipo());
             reclamoActual.setMotivo(reclamo.getMotivo());
 
             reclamoUpdate = reclamoService.save(reclamoActual);
