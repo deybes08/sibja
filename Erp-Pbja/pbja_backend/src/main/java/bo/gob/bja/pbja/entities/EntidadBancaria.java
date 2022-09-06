@@ -18,7 +18,7 @@ public class EntidadBancaria implements Serializable{
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_entidad_bancaria", nullable = false)
-    private Long idEntidadFinanciera;
+    private Long idEntidadBancaria;
     private String descripcionEntidadBancaria;
     private Boolean estado;
     
