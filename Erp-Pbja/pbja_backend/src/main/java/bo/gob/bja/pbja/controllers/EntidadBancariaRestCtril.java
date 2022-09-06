@@ -42,14 +42,14 @@ public class EntidadBancariaRestCtril {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         if (entidadbancaria == null) {
             response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
 
-        return new ResponseEntity<EntidadBancaria>(entidadbancaria, HttpStatus.OK);
+        return new ResponseEntity<>(entidadbancaria, HttpStatus.OK);
     }
 
     @PostMapping("/entidadbancaria")
@@ -58,45 +58,47 @@ public class EntidadBancariaRestCtril {
         EntidadBancaria entidadbancariaNew = null;
         Map<String, Object> response = new HashMap<>();
         try {
-            //entidadbancaria.setDescripcionEntidadBancaria(entidadbancaria.getDescripcionEntidadBancaria().toUpperCase());
+            
+            entidadbancaria.setDescripcionEntidadBancaria(entidadbancaria.getDescripcionEntidadBancaria().toUpperCase());
             entidadbancariaNew = entidadbancariaService.save(entidadbancaria);
 
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("entidadbancaria", entidadbancariaNew);
-        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     @PutMapping("/entidadbancaria/{id}")
     public ResponseEntity<?> update(@RequestBody EntidadBancaria entidadbancaria, @PathVariable Long id) {
-
+                
+        
         EntidadBancaria entidadbancariaActual = entidadbancariaService.findById(id);
         EntidadBancaria entidadbancariaUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
         if (entidadbancariaActual == null) {
             response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
 
         try {           
-            //entidadbancariaActual.setDescripcionEntidadBancaria(entidadbancaria.getDescripcionEntidadBancaria());
-            //entidadbancariaActual.setEstado(entidadbancaria.getEstado());
+            entidadbancariaActual.setDescripcionEntidadBancaria(entidadbancaria.getDescripcionEntidadBancaria());
+            entidadbancariaActual.setEstado(entidadbancaria.getEstado());
 
             entidadbancariaUpdate = entidadbancariaService.save(entidadbancariaActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         response.put("entidadbancaria", entidadbancariaUpdate);
-        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     @DeleteMapping("/entidadbancaria/{id}")
@@ -107,11 +109,11 @@ public class EntidadBancariaRestCtril {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al eliminar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
-        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+        return new ResponseEntity<>(response, HttpStatus.OK);
 
     }
 }

@@ -1,4 +1,3 @@
-
 package bo.gob.bja.pbja.entities;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;

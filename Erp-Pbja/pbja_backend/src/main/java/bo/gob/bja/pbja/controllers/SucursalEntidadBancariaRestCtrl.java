@@ -27,7 +27,6 @@ public class SucursalEntidadBancariaRestCtrl {
     @Autowired
     private ISucursalEntidadBancariaService sucursalentidadbancariaService;
 
-    //private IMunicipioService municipiosService;
     @GetMapping("/sucursalentidadbancaria/page/{page}")
     public Page<SucursalEntidadBancaria> index(@PathVariable Integer page) {
         return sucursalentidadbancariaService.findAll(PageRequest.of(page, 10));
@@ -61,7 +60,7 @@ public class SucursalEntidadBancariaRestCtrl {
         Map<String, Object> response = new HashMap<>();
 
         try {
-
+            
             sucursalentidadbancariaNew = sucursalentidadbancariaService.save(sucursalentidadbancaria);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
