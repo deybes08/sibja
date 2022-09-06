@@ -31,7 +31,7 @@ export class BeneficiarioService {
     return this.http.get<any>(`${this.host}/CodigoUnico/${id}/${codigoUnico}`).pipe(
       catchError((e) => {
         console.error(e.error.mensaje);
-        Swal.fire("Los Datos de la persona no Coinciden!","Verifique la informacion en la BD","warning");
+        Swal.fire("Bancarizado Anteriormente!","El beneficiario fue bancarizado en la Gestion Anterior","warning");
         return throwError(e);
       })
       );

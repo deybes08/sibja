@@ -4,6 +4,8 @@ export class ControlesBeneficiarioDTO {
 	idTitular: number;
 	idControl: number;
 	codigoControl: string;
-	fecha: Date;
 	monto: number;
+	fechaSolicitud: Date;
+	fechaPago: Date;
+	idActivacion: number;    
 }

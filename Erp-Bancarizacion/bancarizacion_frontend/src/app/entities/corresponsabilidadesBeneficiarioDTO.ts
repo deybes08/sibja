@@ -4,15 +4,15 @@ import { ControlesObservadosDTO } from "./controlesObservadosDTO";
 export class CorresponsabilidadesBeneficiarioDTO {
 
     id: number; 
-    fechaInscripcion: Date;
+    fechaRegistro: Date;
     codigoBeneficiario: string;
     fechaUltimaMenstruacion: Date;
     fechaUltimoParto: Date;
-    fechaSalidaPrograma: Date;
-    numeroEmbarazo: number;
+    nombreCompleto: string;
+    idEstablecimiento: number;
+    establecimiento: string
     tipo: string;
  
-    controlesActivados: ControlesBeneficiarioDTO[];
-    controlesPagados: ControlesBeneficiarioDTO[];
-    controlesObservados: ControlesObservadosDTO[];
+    controlesActivadosPagados: ControlesBeneficiarioDTO[];
+    controlesObservados: ControlesObservadosDTO[]; 
 }

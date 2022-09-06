@@ -13,8 +13,8 @@
           </div>
       </div>
       <div class="col-md-4 text-right" *ngIf="mostrar && dpersonaBJA.abonoCuenta != 'NO' && !mostrarlista">
-        <a href="javascript:void(0)" class="btn btn-sm btn-info m-r-5" (click)="amDocumentos(dpersonaBJA, amdocumentos)" title="Ver Documentos"><i class="fa fa-file-lines"> Documentos</i></a>
-        <a href="javascript:void(0)" class="btn btn-sm btn-warning m-l-5" (click)="obsBeneficiario(dpersonaBJA, obs)" title="Observacion Beneficiario"><i class="fa fa-question-circle"> Observacion</i></a>
+        <a href="javascript:void(0)" class="btn btn-sm btn-info m-r-5" (click)="amDocumentos(dpersonaBJA, amdocumentos)" title="Ver Documentos"><i class="fa fa-file-lines"></i> Documentos</a>
+        <a href="javascript:void(0)" class="btn btn-sm btn-warning m-l-5" (click)="obsBeneficiario(dpersonaBJA, obs)" title="Observacion Beneficiario"><i class="fa fa-question-circle"></i> Observacion</a>
       </div>
   </div>
 
@@ -137,40 +137,44 @@
   <div class="row">
 
     <div class="col-md-6 p-r-5">
-      <panel title="CORRESPONSABILIDADES MADRE" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5">
+      <panel title="CORRESPONSABILIDADES MADRE" noButton="true" variant="primary" panelClass="m-0" bodyClass="p-5">
         <!-- begin #accordion -->
         <div class="card-accordion rounded overflow-hidden">
           <ngb-accordion #acc="ngbAccordion" [closeOthers]="true" animation="true">
 
-            <ngb-panel cardClass="border-0 bg-gray text-white rounded-0 p-b-1 text-left" *ngFor="let corresponsabilidad of dcorresponsabilidadesMadresDTO">
+            <ngb-panel cardClass="border-0 bg-gray text-white rounded-0 p-b-1" *ngFor="let corresponsabilidad of dcorresponsabilidadesMadresDTO">
               <ng-template ngbPanelHeader>
-                <button ngbPanelToggle class="btn btn-inverse bg-gray-900 d-block w-100 rounded-0 text-start border-0 py-10px px-3">
-                  <i class="fa fa-circle fa-fw text-blue me-2 fs-8px"></i> {{corresponsabilidad.id}} - {{corresponsabilidad.tipo}}
+                <button ngbPanelToggle class="btn btn-inverse bg-gray-900 d-block w-100 rounded-0 text-start border-0 py-10px px-3 text-left">
+                  <i class="fa fa-circle fa-fw text-blue me-2 fs-8px"></i> FUM: {{corresponsabilidad.fechaUltimaMenstruacion }} - {{corresponsabilidad.establecimiento}}
                 </button>
               </ng-template>
               <ng-template ngbPanelContent>
                 <div class="row">
-                  <div class="col-md-6 p-r-5">
-                    <panel title="CONTROLES ACTIVADOS" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5">
+                  <div class="col-md-12">
+                    <panel title="CONTROLES ACTIVADOS - PAGADOS" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5">
                         <div data-scrollbar="true" data-height="280px">
                           <div class="table-responsive">              
-                              <div class="alert alert-info" *ngIf="corresponsabilidad.controlesActivados?.length == 0">
+                              <div class="alert alert-info" *ngIf="corresponsabilidad.controlesActivadosPagados?.length == 0">
                                   <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                               </div>
-                              <table class="table table-hover table-stripet" *ngIf="corresponsabilidad.controlesActivados?.length>0">
+                              <table class="table table-hover table-stripet" *ngIf="corresponsabilidad.controlesActivadosPagados?.length>0">
                                   <thead>
                                       <tr>
                                           <th>Nro.</th>
                                           <th>Control</th>                        
                                           <th>Fecha Activado</th>
+                                          <th>Fecha Pago</th>
+                                          <th>Activacion</th>
                                           <th>Monto</th>  
                                       </tr>
                                   </thead>
                                   <tbody>
-                                      <tr *ngFor="let control of corresponsabilidad.controlesActivados; let i = index">
+                                      <tr *ngFor="let control of corresponsabilidad.controlesActivadosPagados; let i = index">
                                           <td>{{i + 1}}</td>
                                           <td>{{control.codigoControl}}</td>  
-                                          <td>{{control.fecha}}</td>  
+                                          <td>{{control.fechaSolicitud}}</td>  
+                                          <td>{{control.fechaPago}}</td> 
+                                          <td>{{control.idActivacion}}</td> 
                                           <td>{{control.monto}}</td>       
                                       </tr>  
                                   </tbody>
@@ -179,36 +183,6 @@
                         </div>
                     </panel> 
                   </div>
-              
-                  <div class="col-md-6 p-l-5">
-                    <panel title="CONTROLES PAGADOS" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5">
-                        <div data-scrollbar="true" data-height="280px">
-                          <div class="table-responsive">              
-                              <div class="alert alert-info" *ngIf="corresponsabilidad.controlesPagados?.length == 0">
-                                  <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
-                              </div>
-                              <table class="table table-hover table-stripet" *ngIf="corresponsabilidad.controlesPagados?.length>0">
-                                  <thead>
-                                      <tr>
-                                          <th>Nro.</th>
-                                          <th>Control</th>                        
-                                          <th>Fecha Pago</th>
-                                          <th>Monto</th>  
-                                      </tr>
-                                  </thead>
-                                  <tbody>
-                                      <tr *ngFor="let control of corresponsabilidad.controlesPagados; let i = index">
-                                          <td>{{i + 1}}</td>
-                                          <td>{{control.codigoControl}}</td>  
-                                          <td>{{control.fecha}}</td>  
-                                          <td>{{control.monto}}</td>       
-                                      </tr>  
-                                  </tbody>
-                              </table>
-                          </div>
-                        </div>
-                    </panel>  
-                  </div>  
                 </div>
               
                 <div class="row">
@@ -224,8 +198,7 @@
                                       <tr>
                                           <th>Nro.</th>
                                           <th>Control</th>
-                                          <th>Beneficiario</th>
-                                          <th>Fecha</th>                           
+                                          <th>Fecha Solicitud</th>                      
                                           <th>Monto</th>
                                           <th>Observacion</th>  
                                           <th>Descripcion Obs</th>  
@@ -235,8 +208,7 @@
                                       <tr *ngFor="let control of corresponsabilidad.controlesObservados; let i = index">
                                           <td>{{i + 1}}</td>
                                           <td>{{control.codigoControl}}</td>
-                                          <td>{{control.beneficiario}}</td>
-                                          <td>{{control.fecha}}</td>     
+                                          <td>{{control.fechaSolicitud}}</td>     
                                           <td>{{control.monto}}</td>  
                                           <td>{{control.observacion}}</td>  
                                           <td>{{control.descripcion}}</td>     
@@ -264,35 +236,39 @@
         <div class="card-accordion rounded overflow-hidden">
           <ngb-accordion #acc="ngbAccordion" [closeOthers]="true" activeIds="ngb-panel-0">
 
-            <ngb-panel cardClass="border-0 bg-gray text-white rounded-0 p-b-1 text-left" *ngFor="let corresponsabilidad of dcorresponsabilidadesMenoresDTO">
+            <ngb-panel cardClass="border-0 bg-gray text-white rounded-0 p-b-1" *ngFor="let corresponsabilidad of dcorresponsabilidadesMenoresDTO">
               <ng-template ngbPanelHeader>
-                <button ngbPanelToggle class="btn btn-inverse bg-gray-900 d-block w-100 rounded-0 text-start border-0 py-10px px-3">
-                  <i class="fa fa-circle fa-fw text-blue me-2 fs-8px"></i> {{corresponsabilidad.id}} - {{corresponsabilidad.tipo}}
+                <button ngbPanelToggle class="btn btn-inverse bg-gray-900 d-block w-100 rounded-0 text-start border-0 py-10px px-3 text-left">
+                  <i class="fa fa-circle fa-fw text-blue me-2 fs-8px"></i>FN: {{corresponsabilidad.fechaUltimoParto}} - {{corresponsabilidad.nombreCompleto}} - {{corresponsabilidad.establecimiento}}
                 </button>
               </ng-template>
               <ng-template ngbPanelContent>
                 <div class="row">
-                  <div class="col-md-6 p-r-5">
-                    <panel title="CONTROLES ACTIVADOS" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5">
+                  <div class="col-md-12">
+                    <panel title="CONTROLES ACTIVADOS - PAGADOS" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5">
                         <div data-scrollbar="true" data-height="280px">
                           <div class="table-responsive">              
-                              <div class="alert alert-info" *ngIf="corresponsabilidad.controlesActivados?.length == 0">
+                              <div class="alert alert-info" *ngIf="corresponsabilidad.controlesActivadosPagados?.length == 0">
                                   <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                               </div>
-                              <table class="table table-hover table-stripet" *ngIf="corresponsabilidad.controlesActivados?.length>0">
+                              <table class="table table-hover table-stripet" *ngIf="corresponsabilidad.controlesActivadosPagados?.length>0">
                                   <thead>
                                       <tr>
                                           <th>Nro.</th>
                                           <th>Control</th>                        
                                           <th>Fecha Activado</th>
+                                          <th>Fecha Pago</th>
+                                          <th>Activacion</th>
                                           <th>Monto</th>  
                                       </tr>
                                   </thead>
                                   <tbody>
-                                      <tr *ngFor="let control of corresponsabilidad.controlesActivados; let i = index">
+                                      <tr *ngFor="let control of corresponsabilidad.controlesActivadosPagados; let i = index">
                                           <td>{{i + 1}}</td>
                                           <td>{{control.codigoControl}}</td>  
-                                          <td>{{control.fecha}}</td>  
+                                          <td>{{control.fechaSolicitud}}</td>  
+                                          <td>{{control.fechaPago}}</td> 
+                                          <td>{{control.idActivacion}}</td> 
                                           <td>{{control.monto}}</td>       
                                       </tr>  
                                   </tbody>
@@ -301,36 +277,6 @@
                         </div>
                     </panel> 
                   </div>
-              
-                  <div class="col-md-6 p-l-5">
-                    <panel title="CONTROLES PAGADOS" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5">
-                        <div data-scrollbar="true" data-height="280px">
-                          <div class="table-responsive">              
-                              <div class="alert alert-info" *ngIf="corresponsabilidad.controlesPagados?.length == 0">
-                                  <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
-                              </div>
-                              <table class="table table-hover table-stripet" *ngIf="corresponsabilidad.controlesPagados?.length>0">
-                                  <thead>
-                                      <tr>
-                                          <th>Nro.</th>
-                                          <th>Control</th>                        
-                                          <th>Fecha Pago</th>
-                                          <th>Monto</th>  
-                                      </tr>
-                                  </thead>
-                                  <tbody>
-                                      <tr *ngFor="let control of corresponsabilidad.controlesPagados; let i = index">
-                                          <td>{{i + 1}}</td>
-                                          <td>{{control.codigoControl}}</td>  
-                                          <td>{{control.fecha}}</td>  
-                                          <td>{{control.monto}}</td>       
-                                      </tr>  
-                                  </tbody>
-                              </table>
-                          </div>
-                        </div>
-                    </panel>  
-                  </div>  
                 </div>
               
                 <div class="row">
@@ -346,8 +292,7 @@
                                       <tr>
                                           <th>Nro.</th>
                                           <th>Control</th>
-                                          <th>Beneficiario</th>
-                                          <th>Fecha</th>                           
+                                          <th>Fecha Solicitud</th>                           
                                           <th>Monto</th>
                                           <th>Observacion</th>  
                                           <th>Descripcion Obs</th>  
@@ -357,8 +302,7 @@
                                       <tr *ngFor="let control of corresponsabilidad.controlesObservados; let i = index">
                                           <td>{{i + 1}}</td>
                                           <td>{{control.codigoControl}}</td>
-                                          <td>{{control.beneficiario}}</td>
-                                          <td>{{control.fecha}}</td>     
+                                          <td>{{control.fechaSolicitud}}</td>     
                                           <td>{{control.monto}}</td>  
                                           <td>{{control.observacion}}</td>  
                                           <td>{{control.descripcion}}</td>     

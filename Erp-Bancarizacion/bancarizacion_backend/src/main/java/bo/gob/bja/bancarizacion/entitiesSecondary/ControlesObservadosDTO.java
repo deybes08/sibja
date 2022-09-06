@@ -17,15 +17,16 @@ public class ControlesObservadosDTO implements Serializable {
 	
 	@Id
 	private Long codigoTransferencia;
+    @Column(name = "IdTitular")
+	private Long idTitular;    
     @Column(name = "CodigoControl")
-	private String codigoControl;    
-    @Column(name = "Beneficiario")
-	private String beneficiario;    
-    @Column(name = "IdActivacion")
-	private Integer idActivacion;
-	private LocalDate fecha;       
+	private String codigoControl;        
     @Column(name = "Monto")
-	private Integer monto;    
+	private Integer monto;        
+    @Column(name = "IdActivacion")
+	private Integer idActivacion;    
+    @Column(name = "FechaSolicitud")
+	private LocalDate fechaSolicitud;       
 	private String observacion;   
     @Column(name = "Descripcion")
 	private String descripcion;   

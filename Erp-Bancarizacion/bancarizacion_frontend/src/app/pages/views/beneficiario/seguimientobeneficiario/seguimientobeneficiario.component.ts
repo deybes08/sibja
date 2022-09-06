@@ -69,7 +69,6 @@ export class SeguimientobeneficiarioComponent implements OnInit {
     .subscribe((response) => {
       this.mostrar = true;
       this.dpersonasBJA = response.content;
-      console.log(this.dpersonasBJA.length);
 
       if(this.dpersonasBJA.length == 1){
         this.mostrarlista = false;
@@ -102,11 +101,8 @@ export class SeguimientobeneficiarioComponent implements OnInit {
 
     this.seguimientobeneficiarioService.getfindAllCorresponsabilidadBeneficiario(idbeneficiario)
     .subscribe((response) => {
-      console.log(response);
       this.dcorresponsabilidadesMadresDTO = response.Corresponsabilidad.filter((dat) => dat.tipo !== 'menor');
       this.dcorresponsabilidadesMenoresDTO = response.Corresponsabilidad.filter((dat) => dat.tipo !== 'madre');
-      console.log(this.dcorresponsabilidadesMadresDTO);
-      console.log(this.dcorresponsabilidadesMenoresDTO);
     });
   }
 
@@ -115,17 +111,21 @@ export class SeguimientobeneficiarioComponent implements OnInit {
     this.getAllPersonasBja();
   };
 
-  getBeneficiarioDocumentoIdentidad(personabja) {
+  getBeneficiarioDocumentoIdentidad(personabja,ammodal,tipo) {
     this.beneficiarioService.getBeneficiarioIdCodigoUnico(personabja.id,personabja.codigoUnico)
     .subscribe((response) => {
       this.dbeneficiario = response.Beneficiario;
+      if(tipo === 'doc'){
+        this.ngModal.open(ammodal, this.modalOptionsDocumentos);
+      }else if(tipo === 'obs'){
+        this.ngModal.open(ammodal, this.modalOptions);
+      }
       this.titulo = "Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
     });
   }
 
   amDocumentos(personabja, amdocumentos) {
-    this.getBeneficiarioDocumentoIdentidad(personabja);
-    this.ngModal.open(amdocumentos, this.modalOptionsDocumentos);
+    this.getBeneficiarioDocumentoIdentidad(personabja,amdocumentos,'doc');
   }  
 
   normal(){
@@ -142,8 +142,7 @@ export class SeguimientobeneficiarioComponent implements OnInit {
   }
 
   obsBeneficiario(personabja, obs) {
-    this.getBeneficiarioDocumentoIdentidad(personabja);
-    this.ngModal.open(obs, this.modalOptions);
+    this.getBeneficiarioDocumentoIdentidad(personabja,obs,'obs');
     this.dseguimiento = new Seguimiento();
     this.dpersonaBJA = personabja;  
     this.nuevo = false;
