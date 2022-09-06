@@ -1,6 +1,5 @@
 package bo.gob.bja.pbja.services;
 
-import bo.gob.bja.pbja.entities.Municipio;
 import bo.gob.bja.pbja.entities.SucursalEntidadBancaria;
 import java.util.List;
 import org.springframework.data.domain.Page;

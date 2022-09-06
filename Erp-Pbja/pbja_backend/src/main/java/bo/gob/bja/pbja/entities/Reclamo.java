@@ -1,12 +1,16 @@
 package bo.gob.bja.pbja.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.util.Date;
 import javax.persistence.Column;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import lombok.Data;
@@ -23,14 +27,25 @@ public class Reclamo implements Serializable{
     private Long idReclamo;
     @Temporal(javax.persistence.TemporalType.TIMESTAMP)
     private Date fecharegistro;
-    @Column(name = "id_entidad_financiera", nullable = false)
-    private Integer idEntidadFinanciera;
-    @Column(name = "id_persona", nullable = false)
-    private Integer idPersona;
-    @Column(name = "id_punto_sedem", nullable = false)
-    private Integer idPuntoSedem;
+    
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idEntidadFinanciera")
+    private EntidadBancaria entidadbancaria;
+   
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idPersona")
+    private Persona persona;
+    
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idPuntoDistribucionSedem")
+    private PuntoDistribucionSedem puntodistribucionsedem;
+    
     @Column(name = "id_usuario", nullable = false)
-    private Integer idUsuario;
+    private int idUsuario;            
+    
     private String motivo;
     private Integer tipo;
 }
