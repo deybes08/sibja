@@ -4,11 +4,14 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.util.Date;
 import javax.persistence.Column;
+import javax.persistence.DiscriminatorColumn;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.Inheritance;
+import javax.persistence.InheritanceType;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
@@ -18,6 +21,8 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "reclamo", schema = "nucleo_bono")
+@Inheritance(strategy = InheritanceType.JOINED)
+//@DiscriminatorColumn(name="tipo")
 public class Reclamo implements Serializable{
     private static final long serialVersionUID = 1L;
 
@@ -27,26 +32,16 @@ public class Reclamo implements Serializable{
     private Long idReclamo;
     @Temporal(javax.persistence.TemporalType.TIMESTAMP)
     private Date fecharegistro;
-    
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idEntidadBancaria")
-    private EntidadBancaria entidadbancaria;
-   
+       
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idPersona")
     private Persona persona;
-    
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idPuntoDistribucionSedem")
-    private PuntoDistribucionSedem puntodistribucionsedem;
+      
     
     @Column(name = "id_usuario", nullable = false)
     private int idUsuario;            
     
     private String motivo;
-    private Integer tipo;
 }
 
