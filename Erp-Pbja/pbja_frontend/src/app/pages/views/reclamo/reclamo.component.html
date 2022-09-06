@@ -148,13 +148,13 @@
                 <div class="col-12">
                     <label for="">Lugar del reclamo: <span class="text-danger">(*)</span> seleccione una opción</label>
                     <div class="form-check">
-                        <input class="form-check-input" type="radio" name="lugarReclamo" id="puntoSedem" [(ngModel)]="lugarReclamo" value="1" checked>
+                        <input class="form-check-input" type="radio" name="lugarReclamo" id="puntoSedem" (ngModelChange)="validar('DEPARTAMENTO')" [(ngModel)]="lugarReclamo" value="1" checked>
                         <label class="form-check-label" for="puntoSedem">
                             Punto de Distribución
                         </label>
                     </div>
                     <div class="form-check">
-                        <input class="form-check-input" type="radio" name="lugarReclamo" id="entidadFinanciera"  [(ngModel)]="lugarReclamo" value="0">
+                        <input class="form-check-input" type="radio" name="lugarReclamo" id="entidadFinanciera" (ngModelChange)="validar('DEPARTAMENTO')" [(ngModel)]="lugarReclamo" value="0">
                         <label class="form-check-label" for="entidadFinanciera">
                             Entidad Financiera
                         </label>
@@ -232,7 +232,7 @@
                                 >
                                     <option value="undefined" disabled selected>Entidad Bancaria</option>
                                     <option *ngFor="let sucursalEntidadBancaria of sucursalesEntidadesBancarias" [ngValue]="sucursalEntidadBancaria">
-                                    {{ sucursalEntidadBancaria.direccion }}
+                                    {{ sucursalEntidadBancaria.entidadbancaria.descripcionEntidadBancaria}} - {{ sucursalEntidadBancaria.direccion }}
                                     </option>
                                 </select>
                             </div>
