@@ -18,6 +18,12 @@ import swal from 'sweetalert2';
 import { Reclamo } from '../../../entities/Reclamo';
 import { LoginService } from '../login/login.service';
 import { tap } from 'rxjs/operators';
+import { EntidadBancariaService } from '../entidad-bancaria/entidad-bancaria.service';
+import { EntidadBancaria } from '../../../entities/entidadBancaria';
+import { Persona } from '../../../entities/persona';
+import { PersonaService } from '../persona/persona.service';
+import { SucursalEntidadBancariaService } from '../sucursal-entidad-bancaria/sucursal-entidad-bancaria.service';
+import { SucursalEntidadBancaria } from '../../../entities/SucursalEntidadBancaria';
 
 @Component({
   selector: 'app-reclamo',
@@ -48,6 +54,36 @@ export class ReclamoComponent implements OnInit {
   verComboProvincia: Boolean = true;
   verComboMunicipio: Boolean = true;
   verComboPuntosEntidades: Boolean = true;
+  entidadBancaria: EntidadBancaria;
+  entidadesBancarias: EntidadBancaria[];
+  sucursalesEntidadesBancarias: SucursalEntidadBancaria[];
+  sucursalEntidadBancaria: SucursalEntidadBancaria;
+  pagina: number = 0;
+  punto: PuntoDistribucionSedem = {
+    "idPuntoDistribucionSedem": 1,
+    "direccion": "CAMACHO",
+    "codigo": "P-0001",
+    "nombre": "CENTRAL SEDEM",
+    "estado": true,
+    "municipio": {
+      "idMunicipio": 30,
+      "descripcion": "LA PAZ",
+      "estado": true,
+      "codigo": "20101",
+      "provincia": null
+    },
+    "tipoPuntoDistribucion": {
+      "idTipoPuntoDistribucion": 2,
+      "descripcionTipoPuntoDistribucion": "FIJO",
+      "estado": true
+    }
+  };
+  entidad: EntidadBancaria = {
+    "idEntidadFinanciera": 1,
+    "descripcionEntidadBancaria": "BANCO UNION",
+    "estado": true
+  }
+
 
   constructor(
     private beneficiarioService: BeneficiarioService,
@@ -57,6 +93,8 @@ export class ReclamoComponent implements OnInit {
     private departamentoService: DepartamentoService,
     private provinciaService: ProvinciaService,
     private municipioService: MunicipioService,
+    private entidadBancariaService: EntidadBancariaService,
+    private sucursalEntidadFinancieraService: SucursalEntidadBancariaService,
     private fb: FormBuilder) { }
 
   ngOnInit() {
@@ -148,11 +186,12 @@ export class ReclamoComponent implements OnInit {
     } else {
       console.log('Entidad Financiera');
       this.lugarReclamo = '0';
+      this.getSucursalEntidadBancariaPorMunicipio(this.municipio.idMunicipio);
     }
   }
   
   getPuntosDistribucion() {
-    this.puntoDistribucionService.getPuntoDistribucionByMunicipio(0, this.municipio)
+    this.puntoDistribucionService.getPuntoDistribucionByMunicipio(this.pagina, this.municipio)
     .pipe(
       tap(response => {
         (response.content as PuntoDistribucionSedem[]).forEach(puntosDistribucion => {});
@@ -164,16 +203,26 @@ export class ReclamoComponent implements OnInit {
     })
   }
 
+  getSucursalEntidadBancariaPorMunicipio(idMunicipio: number) {
+    this.sucursalEntidadFinancieraService.getEntidadBancariaPorMunicipio(idMunicipio).subscribe(pResp => {
+      this.sucursalesEntidadesBancarias = pResp;
+      console.log('sucursal: ', this.sucursalesEntidadesBancarias);
+      
+    });
+  }
+
   enviarFormulario() {
     let data: Reclamo = {
-      idPersona: this.beneficiario.idpersona,
+      persona: this.beneficiario,
       idUsuario: this.loginService._usuario.idusuario,
-      idEntidadFinanciera: 0,
-      idPuntoSedem: this.puntoDistribucionSedem.idPuntoDistribucionSedem,
-      tipo: 0,
+      entidadbancaria: this.lugarReclamo === '0' ? this.entidadBancaria : this.entidad,
+      puntodistribucionsedem: this.lugarReclamo === '1' ? this.puntoDistribucionSedem : this.punto,
+      tipo: this.lugarReclamo === '1' ? 1 : 0,
       motivo: this.formulario.motivo
     };
 
+    console.log('data a enviar', data);
+    
     this.reclamoService.createFormulario(data).subscribe(pResp => {
       console.log('respuesta-', pResp);
       

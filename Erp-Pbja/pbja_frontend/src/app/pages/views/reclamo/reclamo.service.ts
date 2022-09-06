@@ -23,4 +23,22 @@ export class ReclamoService {
       })
     );
   }
+
+  getAllReclamos(page: number): Observable<any> {
+    return this.http.get(this.host + '/page/' + page).pipe(
+      tap((response: any) => {
+        (response.content as Reclamo[]).forEach(reclamo => {});
+      }),
+      map((response: any) => {
+        (response.content as Reclamo[]).map(reclamo => {
+          return reclamo;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as Reclamo[]).forEach(reclamo => {});
+      })
+    );
+  }
+  
 }

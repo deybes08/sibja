@@ -67,6 +67,7 @@ import { TipoBeneficiarioComponent } from './pages/views/tipo-beneficiario/tipo-
 import { AdministradorSuppvComponent } from './pages/views/administrador-suppv/administrador-suppv.component';
 import { TipoEmbarazoComponent } from './pages/views/tipo-embarazo/tipo-embarazo.component';
 import { ReclamoComponent } from './pages/views/reclamo/reclamo.component';
+import { ListarReclamosComponent } from './pages/views/listar-reclamos/listar-reclamos.component';
 
 
 @NgModule({
@@ -98,7 +99,8 @@ import { ReclamoComponent } from './pages/views/reclamo/reclamo.component';
     TipoBeneficiarioComponent,
     AdministradorSuppvComponent,
     TipoEmbarazoComponent,
-    ReclamoComponent
+    ReclamoComponent,
+    ListarReclamosComponent
   ],
   imports: [
     AppRoutingModule,

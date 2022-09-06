@@ -207,20 +207,32 @@
                                     {{ municipio.descripcion }}
                                     </option>
                                 </select>
-                                <!--<pre>{{ municipio | json }}</pre>-->
+                                <pre>{{ municipio | json }}</pre>
                                 <!--combo segun el tipo de seleccion entidades o puntos-->
                                 <select
                                     class="form-control small p-l-5 p-r-5"
                                     name="puntoDistribucionSedem"
                                     [(ngModel)]="puntoDistribucionSedem"
                                     title="PUNTO DE DISTRIBUCION"
+                                    *ngIf="lugarReclamo === '1'"
                                 >
                                     <option value="undefined" disabled selected>Puntos de Distribución</option>
                                     <option *ngFor="let puntoDistribucion of puntosDistribucionSedem" [ngValue]="puntoDistribucion">
                                     {{ puntoDistribucion.nombre }}
                                     </option>
                                 </select>
-                                {{ puntoDistribucionSedem | json }}
+                                <select
+                                    class="form-control small p-l-5 p-r-5"
+                                    name="entidadBancaria"
+                                    [(ngModel)]="entidadBancaria"
+                                    title="ENTIDAD BANCARIA"
+                                    *ngIf="lugarReclamo === '0'"
+                                >
+                                    <option value="undefined" disabled selected>Entidad Bancaria</option>
+                                    <option *ngFor="let entidadBancaria of entidadesBancarias" [ngValue]="entidadBancaria">
+                                    {{ entidadBancaria.descripcionEntidadBancaria }}
+                                    </option>
+                                </select>
                             </div>
                         </div>
                     </div>

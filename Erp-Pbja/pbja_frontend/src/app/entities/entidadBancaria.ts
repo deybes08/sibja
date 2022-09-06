@@ -1,6 +1,5 @@
 export class EntidadBancaria {
-    idEntidadBancaria: number;
-    descripcion: string;
-    tipoEntidadBancaria: string;
+    idEntidadFinanciera: number;
+    descripcionEntidadBancaria: string;
     estado: boolean;
 }

@@ -1,7 +1,11 @@
+import { EntidadBancaria } from "./entidadBancaria";
+import { Persona } from "./persona";
+import { PuntoDistribucionSedem } from "./PuntoDistribucionSedem";
+
 export class Reclamo {
-    idEntidadFinanciera: number;
-    idPersona: number;
-    idPuntoSedem: number;
+    entidadbancaria: EntidadBancaria;
+    persona: Persona;
+    puntodistribucionsedem: PuntoDistribucionSedem;
     idUsuario: number;
     motivo: string;
     tipo: number;
