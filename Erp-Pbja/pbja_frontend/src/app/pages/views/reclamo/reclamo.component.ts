@@ -24,6 +24,7 @@ import { Persona } from '../../../entities/persona';
 import { PersonaService } from '../persona/persona.service';
 import { SucursalEntidadBancariaService } from '../sucursal-entidad-bancaria/sucursal-entidad-bancaria.service';
 import { SucursalEntidadBancaria } from '../../../entities/SucursalEntidadBancaria';
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 
 @Component({
   selector: 'app-reclamo',
@@ -53,7 +54,7 @@ export class ReclamoComponent implements OnInit {
   puntoDistribucionSedem: PuntoDistribucionSedem;
   verComboProvincia: Boolean = true;
   verComboMunicipio: Boolean = true;
-  verComboPuntosEntidades: Boolean = true;
+  verComboDatos: Boolean = true;
   entidadBancaria: EntidadBancaria;
   entidadesBancarias: EntidadBancaria[];
   sucursalesEntidadesBancarias: SucursalEntidadBancaria[];
@@ -79,7 +80,7 @@ export class ReclamoComponent implements OnInit {
     }
   };
   entidad: EntidadBancaria = {
-    "idEntidadFinanciera": 1,
+    "idEntidadBancaria": 1,
     "descripcionEntidadBancaria": "BANCO UNION",
     "estado": true
   }
@@ -94,7 +95,7 @@ export class ReclamoComponent implements OnInit {
     private provinciaService: ProvinciaService,
     private municipioService: MunicipioService,
     private entidadBancariaService: EntidadBancariaService,
-    private sucursalEntidadFinancieraService: SucursalEntidadBancariaService,
+    private sucursalEntidadBancariaService: SucursalEntidadBancariaService,
     private fb: FormBuilder) { }
 
   ngOnInit() {
@@ -152,14 +153,25 @@ export class ReclamoComponent implements OnInit {
       this.puntosDistribucionSedem = [];
       this.provincias = [];
       this.municipios = [];
+      this.puntosDistribucionSedem = [];
+      this.sucursalesEntidadesBancarias = [];
       this.provincia = undefined;
       this.municipio = undefined;
+      this.puntoDistribucionSedem = undefined;
+      this.sucursalEntidadBancaria = undefined;
     }
 
     if( valor == 'PROVINCIA' ) {
       this.puntosDistribucionSedem = [];
       this.municipios = [];
       this.municipio = undefined;
+      this.puntoDistribucionSedem = undefined;
+      this.sucursalEntidadBancaria = undefined;
+    }
+
+    if( valor == 'MUNICIPIO' ) {
+      this.puntosDistribucionSedem = [];
+      this.sucursalesEntidadesBancarias = [];
     }
   }
 
@@ -186,6 +198,8 @@ export class ReclamoComponent implements OnInit {
     } else {
       console.log('Entidad Financiera');
       this.lugarReclamo = '0';
+      console.log('idMunicipio-------', this.municipio.idMunicipio);
+      
       this.getSucursalEntidadBancariaPorMunicipio(this.municipio.idMunicipio);
     }
   }
@@ -197,17 +211,23 @@ export class ReclamoComponent implements OnInit {
         (response.content as PuntoDistribucionSedem[]).forEach(puntosDistribucion => {});
       })
     ).subscribe( response => {
+      this.validar('MUNICIPIO');
       this.puntosDistribucionSedem = response.content as PuntoDistribucionSedem[];
       console.log('puntos: ', this.puntosDistribucionSedem);
-      
+      if( this.puntosDistribucionSedem.length > 0 ){
+        this.verComboDatos = false;
+      }
     })
   }
 
   getSucursalEntidadBancariaPorMunicipio(idMunicipio: number) {
-    this.sucursalEntidadFinancieraService.getEntidadBancariaPorMunicipio(idMunicipio).subscribe(pResp => {
+    this.sucursalEntidadBancariaService.getEntidadBancariaPorMunicipio(idMunicipio).subscribe(pResp => {
+      this.validar('MUNICIPIO');
       this.sucursalesEntidadesBancarias = pResp;
       console.log('sucursal: ', this.sucursalesEntidadesBancarias);
-      
+      if( this.sucursalesEntidadesBancarias.length > 0 ){
+        this.verComboDatos = false;
+      }
     });
   }
 
@@ -215,7 +235,7 @@ export class ReclamoComponent implements OnInit {
     let data: Reclamo = {
       persona: this.beneficiario,
       idUsuario: this.loginService._usuario.idusuario,
-      entidadbancaria: this.lugarReclamo === '0' ? this.entidadBancaria : this.entidad,
+      entidadbancaria: this.lugarReclamo === '0' ? this.sucursalEntidadBancaria.entidadbancaria : this.entidad,
       puntodistribucionsedem: this.lugarReclamo === '1' ? this.puntoDistribucionSedem : this.punto,
       tipo: this.lugarReclamo === '1' ? 1 : 0,
       motivo: this.formulario.motivo

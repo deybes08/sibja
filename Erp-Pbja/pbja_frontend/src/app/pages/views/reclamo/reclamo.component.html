@@ -207,12 +207,13 @@
                                     {{ municipio.descripcion }}
                                     </option>
                                 </select>
-                                <pre>{{ municipio | json }}</pre>
+                                <!--<pre>{{ municipio | json }}</pre>-->
                                 <!--combo segun el tipo de seleccion entidades o puntos-->
                                 <select
                                     class="form-control small p-l-5 p-r-5"
                                     name="puntoDistribucionSedem"
                                     [(ngModel)]="puntoDistribucionSedem"
+                                    [disabled]="verComboDatos"
                                     title="PUNTO DE DISTRIBUCION"
                                     *ngIf="lugarReclamo === '1'"
                                 >
@@ -223,14 +224,15 @@
                                 </select>
                                 <select
                                     class="form-control small p-l-5 p-r-5"
-                                    name="entidadBancaria"
-                                    [(ngModel)]="entidadBancaria"
+                                    name="sucursalEntidadBancaria"
+                                    [(ngModel)]="sucursalEntidadBancaria"
+                                    [disabled]="verComboDatos"
                                     title="ENTIDAD BANCARIA"
                                     *ngIf="lugarReclamo === '0'"
                                 >
                                     <option value="undefined" disabled selected>Entidad Bancaria</option>
-                                    <option *ngFor="let entidadBancaria of entidadesBancarias" [ngValue]="entidadBancaria">
-                                    {{ entidadBancaria.descripcionEntidadBancaria }}
+                                    <option *ngFor="let sucursalEntidadBancaria of sucursalesEntidadesBancarias" [ngValue]="sucursalEntidadBancaria">
+                                    {{ sucursalEntidadBancaria.direccion }}
                                     </option>
                                 </select>
                             </div>
