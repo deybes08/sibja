@@ -20,15 +20,12 @@ import { LoginService } from '../login/login.service';
 import { tap } from 'rxjs/operators';
 import { EntidadBancariaService } from '../entidad-bancaria/entidad-bancaria.service';
 import { EntidadBancaria } from '../../../entities/entidadBancaria';
-import { Persona } from '../../../entities/persona';
-import { PersonaService } from '../persona/persona.service';
 import { SucursalEntidadBancariaService } from '../sucursal-entidad-bancaria/sucursal-entidad-bancaria.service';
 import { SucursalEntidadBancaria } from '../../../entities/SucursalEntidadBancaria';
-import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { ReclamoPuntoSedem } from '../../../entities/ReclamoPuntoSedem';
 import { ReclamoBancariaService } from './reclamo-bancaria.service';
 import { ReclamoSedemService } from './reclamo-sedem.service';
-import { Route, Router } from '@angular/router';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-reclamo',
@@ -79,8 +76,7 @@ export class ReclamoComponent implements OnInit {
     private sucursalEntidadBancariaService: SucursalEntidadBancariaService,
     private reclamoSedemService: ReclamoSedemService,
     private reclamoBancariaService: ReclamoBancariaService,
-    private router: Router,
-    private fb: FormBuilder) { }
+    private router: Router) { }
 
   ngOnInit() {
     this.buscarBeneficiario = new BuscarBeneficiario();
@@ -176,15 +172,11 @@ export class ReclamoComponent implements OnInit {
 
   cargarDatos(op: string) {
     if (op === '1') {
-      console.log('punto SEDEM');
       this.lugarReclamo = '1';
       this.getPuntosDistribucion();
       
     } else {
-      console.log('Entidad Financiera');
       this.lugarReclamo = '0';
-      console.log('idMunicipio-------', this.municipio.idMunicipio);
-      
       this.getSucursalEntidadBancariaPorMunicipio(this.municipio.idMunicipio);
     }
   }
@@ -198,7 +190,6 @@ export class ReclamoComponent implements OnInit {
     ).subscribe( response => {
       this.validar('MUNICIPIO');
       this.puntosDistribucionSedem = response.content as PuntoDistribucionSedem[];
-      console.log('puntos: ', this.puntosDistribucionSedem);
       if( this.puntosDistribucionSedem.length > 0 ){
         this.verComboDatos = false;
       }
@@ -209,7 +200,6 @@ export class ReclamoComponent implements OnInit {
     this.sucursalEntidadBancariaService.getEntidadBancariaPorMunicipio(idMunicipio).subscribe(pResp => {
       this.validar('MUNICIPIO');
       this.sucursalesEntidadesBancarias = pResp;
-      console.log('sucursal: ', this.sucursalesEntidadesBancarias);
       if( this.sucursalesEntidadesBancarias.length > 0 ){
         this.verComboDatos = false;
       }
@@ -251,21 +241,7 @@ export class ReclamoComponent implements OnInit {
           this.router.navigate([this.rutaListaPermisos]);
         });
       })
-    }
-    
-    /*this.reclamoService.createFormulario(data).subscribe(pResp => {
-      console.log('respuesta-', pResp);
-      
-      swal.fire({
-        title: 'Formulario de Reclamo',
-        html:
-        `<b>datos enviado correctamente`,
-        icon: 'success',
-        confirmButtonColor: '#3085d6',
-        confirmButtonText: 'Si'
-      })
-    })*/
-    
+    } 
   }
 
   

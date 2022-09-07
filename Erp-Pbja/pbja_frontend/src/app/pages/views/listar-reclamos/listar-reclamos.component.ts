@@ -73,8 +73,6 @@ export class ListarReclamosComponent implements OnInit {
     // this.reclamosSedem = [];
     this.reclamoBancariaService.getAllReclamosBancaria(this.pagina).subscribe(pResp => {
       this.reclamosBancaria = pResp.content;
-      console.log('entidades:', pResp.content);
-      
     })
   }
 
