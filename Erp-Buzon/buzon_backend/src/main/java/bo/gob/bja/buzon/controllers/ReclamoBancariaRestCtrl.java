@@ -1,0 +1,123 @@
+package bo.gob.bja.buzon.controllers;
+
+import bo.gob.bja.buzon.entities.ReclamoBancaria;
+import bo.gob.bja.buzon.services.IReclamoBancariaService;
+import java.sql.Date;
+import java.text.SimpleDateFormat;
+import java.util.HashMap;
+import java.util.Map;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+@RestController
+@RequestMapping("/api")
+public class ReclamoBancariaRestCtrl {
+
+    @Autowired
+    private IReclamoBancariaService reclamobancariaService;
+
+    @GetMapping("/reclamobancaria/page/{page}")
+    public Page<ReclamoBancaria> index(@PathVariable Integer page) {
+        return reclamobancariaService.findAll(PageRequest.of(page, 10));
+    }
+
+    @GetMapping("/reclamobancaria/{id}")
+    public ResponseEntity<?> show(@PathVariable Long id) {
+
+        ReclamoBancaria reclamo = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            reclamo = reclamobancariaService.findById(id);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        if (reclamo == null) {
+            response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<ReclamoBancaria>(reclamo, HttpStatus.OK);
+    }
+
+    @PostMapping("/reclamobancaria")
+    public ResponseEntity<?> create(@RequestBody ReclamoBancaria reclamo) {
+
+        ReclamoBancaria reclamoNew = null;
+
+        Map<String, Object> response = new HashMap<>();
+        try {
+            SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd 'at' HH:mm:ss z");
+            Date hoy = new Date(System.currentTimeMillis());
+            reclamo.setFecharegistro(hoy);
+            reclamo.setMotivo(reclamo.getMotivo().toUpperCase());
+            reclamoNew = reclamobancariaService.save(reclamo);
+
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+        response.put("reclamo", reclamoNew);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/reclamobancaria/{id}")
+    public ResponseEntity<?> update(@RequestBody ReclamoBancaria reclamo, @PathVariable Long id) {
+
+        ReclamoBancaria reclamoActual = reclamobancariaService.findById(id);
+        ReclamoBancaria reclamoUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (reclamoActual == null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }
+
+        try {
+
+            reclamoActual.setMotivo(reclamo.getMotivo());
+
+            reclamoUpdate = reclamobancariaService.save(reclamoActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("reclamo", reclamoUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @DeleteMapping("/reclamobancaria/{id}")
+    public ResponseEntity<?> delete(@PathVariable Long id) {
+        Map<String, Object> response = new HashMap<>();
+        try {
+            reclamobancariaService.delete(id);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al eliminar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+
+    }
+}
