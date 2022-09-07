@@ -1,11 +1,11 @@
-import { HttpClient, HttpEvent, HttpHeaders, HttpRequest } from '@angular/common/http';
-import { EventEmitter, Injectable } from '@angular/core';
-import { Observable, throwError } from 'rxjs';
-import { catchError, map, tap } from 'rxjs/operators';
-import { environment } from '../../../../environments/environment';
-import { Empleado } from '../../../entities/empleado';
+import {HttpClient, HttpEvent, HttpHeaders, HttpRequest} from '@angular/common/http';
+import {EventEmitter, Injectable} from '@angular/core';
+import {Observable, throwError} from 'rxjs';
+import {catchError, map, tap} from 'rxjs/operators';
+import {environment} from '../../../../environments/environment';
+import {Empleado} from '../../../entities/Empleado';
 import swal from 'sweetalert2';
-import { LoginService } from '../login/login.service';
+import {LoginService} from '../login/login.service';
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +17,8 @@ export class EmpleadoService {
   private _notificarUpload = new EventEmitter<any>();
   private host = `${environment.host_rrhh}/api/empleado`;
 
-  constructor(private http: HttpClient, private loginService: LoginService) { }
+  constructor(private http: HttpClient, private loginService: LoginService) {
+  }
 
   getAllEmpleados(): Observable<Empleado[]> {
     return this.http.get<Empleado[]>(this.host);
@@ -25,7 +26,7 @@ export class EmpleadoService {
 
   get notificarUpload(): EventEmitter<any> {
     return this._notificarUpload;
-  }  
+  }
 
 
   getEmpleado(idpersona: number): Observable<any> {
@@ -40,11 +41,12 @@ export class EmpleadoService {
 
   getAllEmpleadosByNombre(page: number, parametrosBusqueda: object): Observable<any> {
     /***************extraer variables del objeto******************/
-    let nombre = parametrosBusqueda["nombre"];
+    let nombre = parametrosBusqueda['nombre'];
     /*************************************************************/
-    return this.http.get(this.host + '/page/' + page  + '/' + nombre).pipe(
+    return this.http.get(this.host + '/page/' + page + '/' + nombre).pipe(
       tap((response: any) => {
-        (response.content as Empleado[]).forEach(empleado => {});
+        (response.content as Empleado[]).forEach(empleado => {
+        });
       }),
       map((response: any) => {
         (response.content as Empleado[]).map(empleado => {
@@ -53,7 +55,8 @@ export class EmpleadoService {
         return response;
       }),
       tap(response => {
-        (response.content as Empleado[]).forEach(empleado => {});
+        (response.content as Empleado[]).forEach(empleado => {
+        });
       })
     );
   }
@@ -87,12 +90,12 @@ export class EmpleadoService {
       })
     );
   }
-  
+
   subirFoto(archivo: File, id): Observable<HttpEvent<{}>> {
     let formData = new FormData();
     formData.append('archivo', archivo);
     formData.append('id', id);
-    console.log("subiendo:"+formData);
+    console.log('subiendo:' + formData);
 
     let httpHeaders = new HttpHeaders();
     let token = this.loginService.token;

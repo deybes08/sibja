@@ -1,15 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { Persona } from '../../../entities/persona';
+import { Persona } from '../../../entities/Persona';
 import { UsuarioService } from './usuario.service';
 import swal from 'sweetalert2';
-import { Usuario } from '../../../entities/usuario';
+import { Usuario } from '../../../entities/Usuario';
 import { Router } from '@angular/router';
 import { UploadService } from '../upload/upload.service';
 import { environment } from '../../../../environments/environment';
 import { HttpEventType } from '@angular/common/http';
 import { LoginService } from '../login/login.service';
 import { EmpleadoService } from '../empleado/empleado.service';
-import { Empleado } from '../../../entities/empleado';
+import { Empleado } from '../../../entities/Empleado';
 
 @Component({
   selector: 'app-perfilusuario',
@@ -31,7 +31,7 @@ export class PerfilusuarioComponent implements OnInit {
   password: string;
   clave: string;
   estado: boolean;
-  
+
 
   constructor(private usuarioService: UsuarioService, private router: Router, private uploadService: UploadService,
       private loginService :LoginService, private empleadoService: EmpleadoService) { }
@@ -116,12 +116,12 @@ export class PerfilusuarioComponent implements OnInit {
   validar_clave(contrasenna)
   {
     if(contrasenna.length >= 8)
-    {		
+    {
       var mayuscula = false;
       var minuscula = false;
       var numero = false;
       var caracter_raro = false;
-      
+
       for(var i = 0;i<contrasenna.length;i++)
       {
         if(contrasenna.charCodeAt(i) >= 65 && contrasenna.charCodeAt(i) <= 90)

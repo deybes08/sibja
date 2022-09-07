@@ -3,7 +3,7 @@ import { AfterViewChecked, Component, ElementRef, EventEmitter, HostListener, In
 import pageSettings from '../../config/page-settings';
 
 import { Menu } from '../../entities/menu';
-import { Usuario } from '../../entities/usuario';
+import { Usuario } from '../../entities/Usuario';
 import { EmpleadoService } from '../../pages/views/empleado/empleado.service';
 import { LoginService } from '../../pages/views/login/login.service';
 import { MenuService } from '../../pages/views/menu/menu.service';

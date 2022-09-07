@@ -1,42 +1,43 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import {HttpClient} from '@angular/common/http';
+import {Injectable} from '@angular/core';
+import {Observable, throwError} from 'rxjs';
+import {catchError} from 'rxjs/operators';
 import Swal from 'sweetalert2';
-import { environment } from '../../../../environments/environment';
+import {environment} from '../../../../environments/environment';
 
 @Injectable({
-    providedIn: 'root'
-  })
+  providedIn: 'root'
+})
 export class PersonaBJAService {
 
-    private host = `${environment.host}/api/persona`;
-  
-    constructor(private http: HttpClient) { }
-  
-    getPersonasSinAbonoCuentaDepartamento(page:number,buscar:string,estado:string,departamento:string): Observable<any> {
-      return this.http.get<any>(`${this.host}/PersonasSinAbonoCuentaDepartamento/${page}/${buscar}/${estado}/${departamento}`);
-    }
+  private host = `${environment.host}/api/persona`;
 
-    getPersonasSinAbonoCuentaEstado(page:number,buscar:string,estado:string): Observable<any> {
-      return this.http.get<any>(`${this.host}/PersonasSinAbonoCuentaEstado/${page}/${buscar}/${estado}`);
-    }
+  constructor(private http: HttpClient) {
+  }
 
-    getPersonasObservaciones(carnet:string,codigoUnico:number): Observable<any> {
-      return this.http.get<any>(`${this.host}/PersonasObservaciones/${carnet}/${codigoUnico}`);
-    }
+  getPersonasSinAbonoCuentaDepartamento(page: number, buscar: string, estado: string, departamento: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/PersonasSinAbonoCuentaDepartamento/${page}/${buscar}/${estado}/${departamento}`);
+  }
 
-    getPersonaBja(busqueda:string): Observable<any> {
-      return this.http.get<any>(`${this.host}/${busqueda}`).pipe(
-        catchError((e) => {
-          console.error(e.error.mensaje);
-          Swal.fire("Error",`${e.error.mensaje} `,"warning");
-          return throwError(e);
-        })
-        );
-    }
+  getPersonasSinAbonoCuentaEstado(page: number, buscar: string, estado: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/PersonasSinAbonoCuentaEstado/${page}/${buscar}/${estado}`);
+  }
 
-    getAllPersonasBja(page:number,buscar:string): Observable<any> {
-      return this.http.get<any>(`${this.host}/PersonasBja/${page}/${buscar}`);
-    }
+  getPersonasObservaciones(carnet: string, codigoUnico: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/PersonasObservaciones/${carnet}/${codigoUnico}`);
+  }
+
+  getPersonaBja(busqueda: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/${busqueda}`).pipe(
+      catchError((e) => {
+        console.error(e.error.mensaje);
+        Swal.fire('Error', `${e.error.mensaje} `, 'warning');
+        return throwError(e);
+      })
+    );
+  }
+
+  getAllPersonasBja(page: number, buscar: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/PersonasBja/${page}/${buscar}`);
+  }
 }

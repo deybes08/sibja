@@ -1,19 +1,20 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import {HttpClient} from '@angular/common/http';
+import {Injectable} from '@angular/core';
+import {Observable, throwError} from 'rxjs';
+import {catchError} from 'rxjs/operators';
 import swal from 'sweetalert2';
-import { environment } from '../../../../environments/environment';
-import { Rol } from '../../../entities/rol';
+import {environment} from '../../../../environments/environment';
+import {Rol} from '../../../entities/rol';
 
 @Injectable({
   providedIn: 'root'
 })
 export class RolService {
 
-  private host=`${environment.host_registrarSistema}/api/rol`;
+  private host = `${environment.host_registrarSistema}/api/rol`;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {
+  }
 
 
   getAllRol(): Observable<Rol[]> {
@@ -24,31 +25,31 @@ export class RolService {
     return this.http.get<Rol[]>(`${this.host}/buscar/${rol}`);
   }
 
-  createRol(rol:Rol):Observable<any>{
+  createRol(rol: Rol): Observable<any> {
     return this.http.post<any>(`${this.host}`, rol).pipe(
-      catchError(e=>{
+      catchError(e => {
         console.log(e.error.mensaje);
-        swal.fire('Error al Crear',e.error.mensaje,'error');
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
         return throwError(e);
       })
     );
   }
 
-  updateRol(rol:Rol):Observable<any>{
+  updateRol(rol: Rol): Observable<any> {
     return this.http.put<any>(`${this.host}/${rol.idrol}`, rol).pipe(
-      catchError(e=>{
+      catchError(e => {
         console.log(e.error.mensaje);
-        swal.fire('Error al Editar',e.error.mensaje,'error');
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
         return throwError(e);
       })
     );
   }
 
-  deleteRol(id:number):Observable<any>{
+  deleteRol(id: number): Observable<any> {
     return this.http.delete<any>(`${this.host}/${id}`).pipe(
-      catchError(e=>{
+      catchError(e => {
         console.log(e.error.mensaje);
-        swal.fire('Error al Eliminar',e.error.mensaje,'error');
+        swal.fire('Error al Eliminar', e.error.mensaje, 'error');
         return throwError(e);
       })
     );
@@ -74,12 +75,13 @@ export class RolService {
       })
     );
   }
+
   /*permisos rol*/
   getRolNoAsignados(idpermiso: number, idsistema: number): Observable<Rol[]> {
     return this.http.get<Rol[]>(`${this.host}/noasignados/${idpermiso}/${idsistema}`);
   }
 
-  getRolAsignados(idpermiso: number, idsistema: number): Observable<Rol[]>  {
+  getRolAsignados(idpermiso: number, idsistema: number): Observable<Rol[]> {
     return this.http.get<Rol[]>(`${this.host}/asignados/${idpermiso}/${idsistema}`);
   }
 }

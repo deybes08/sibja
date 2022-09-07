@@ -1,4 +1,4 @@
-import { Persona } from './persona';
+import { Persona } from './Persona';
 import { Permiso } from './permiso';
 
 export class Usuario{

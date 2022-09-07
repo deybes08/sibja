@@ -1,5 +1,5 @@
-import { TipoDocumento } from './tipodocumento';
-import { Usuario } from './usuario';
+import { TipoDocumento } from './TipoDocumento';
+import { Usuario } from './Usuario';
 
 export class Persona {
 

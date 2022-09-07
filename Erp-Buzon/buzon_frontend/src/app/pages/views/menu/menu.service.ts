@@ -1,13 +1,13 @@
-import { HttpClient } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import {HttpClient} from '@angular/common/http';
+import {Injectable} from '@angular/core';
+import {Observable, throwError} from 'rxjs';
+import {catchError} from 'rxjs/operators';
 import swal from 'sweetalert2';
-import { environment } from '../../../../environments/environment';
-import { Menu } from '../../../entities/menu';
-import { Sistema } from '../../../entities/sistema';
-import { LoginService } from '../login/login.service';
-import { siglaSistema } from '../../../config/constantes';
+import {environment} from '../../../../environments/environment';
+import {Menu} from '../../../entities/menu';
+import {Sistema} from '../../../entities/sistema';
+import {LoginService} from '../login/login.service';
+import {siglaSistema} from '../../../config/constantes';
 
 @Injectable({
   providedIn: 'root'
@@ -18,7 +18,8 @@ export class MenuService {
 
   private host = `${environment.host_registrarSistema}/api/menu`;
 
-  constructor(private http: HttpClient, private loginService: LoginService) { }
+  constructor(private http: HttpClient, private loginService: LoginService) {
+  }
 
   getAll(): Observable<Menu[]> {
     return this.http.get<Menu[]>(this.host);
@@ -62,8 +63,8 @@ export class MenuService {
     return this.http.get<Menu[]>(`${this.host}/sistema/${sistema.idsistema}`);
   }
 
-  getAllMenuActivosBySistema(sistema: Sistema):Observable<Menu[]>{
-    return this.http.get<Menu[]>(`${this.host}/activo/${sistema.idsistema}`) 
+  getAllMenuActivosBySistema(sistema: Sistema): Observable<Menu[]> {
+    return this.http.get<Menu[]>(`${this.host}/activo/${sistema.idsistema}`);
   }
 
 }

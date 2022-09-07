@@ -1,11 +1,11 @@
-import { Injectable } from '@angular/core';
-import { environment } from '../../../../environments/environment';
-import { HttpClient } from '@angular/common/http';
-import { SubMenu } from '../../../entities/submenu';
-import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
+import {Injectable} from '@angular/core';
+import {environment} from '../../../../environments/environment';
+import {HttpClient} from '@angular/common/http';
+import {SubMenu} from '../../../entities/submenu';
+import {Observable, throwError} from 'rxjs';
+import {catchError} from 'rxjs/operators';
 import swal from 'sweetalert2';
-import { Menu } from '../../../entities/menu';
+import {Menu} from '../../../entities/menu';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +14,8 @@ export class SubmenuService {
 
   private host = `${environment.host_registrarSistema}/api/submenu`;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) {
+  }
 
   getBuscarSubMenu(menu: Menu): Observable<SubMenu[]> {
     return this.http.get<SubMenu[]>(`${this.host}/buscar/${menu.idmenu}`);

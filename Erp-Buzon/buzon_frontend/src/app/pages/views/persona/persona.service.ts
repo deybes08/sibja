@@ -1,13 +1,13 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { Injectable } from '@angular/core';
-import { Observable, throwError } from 'rxjs';
-import { catchError, map, tap } from 'rxjs/operators';
+import {HttpClient, HttpHeaders} from '@angular/common/http';
+import {Injectable} from '@angular/core';
+import {Observable, throwError} from 'rxjs';
+import {catchError, map, tap} from 'rxjs/operators';
 import swal from 'sweetalert2';
-import { environment } from '../../../../environments/environment';
-import { httpOptionsPDF } from '../../../config/constantes';
-import { Persona } from '../../../entities/persona';
-import { Usuario } from '../../../entities/usuario';
-import { LoginService } from '../login/login.service';
+import {environment} from '../../../../environments/environment';
+import {httpOptionsPDF} from '../../../config/constantes';
+import {Persona} from '../../../entities/Persona';
+import {Usuario} from '../../../entities/Usuario';
+import {LoginService} from '../login/login.service';
 
 @Injectable({
   providedIn: 'root'
@@ -17,7 +17,8 @@ export class PersonaService {
   private host = `${environment.host_registrarSistema}/api/persona`;
   private httpHeaders = new HttpHeaders({'Content-Type': 'application/json'});
 
-  constructor(private http: HttpClient , private loginService: LoginService) { }
+  constructor(private http: HttpClient, private loginService: LoginService) {
+  }
 
   getAllPersona(): Observable<Persona[]> {
     return this.http.get<Persona[]>(this.host);
@@ -32,9 +33,10 @@ export class PersonaService {
   }
 
   getAllPersonas(page: number, nombre: string): Observable<any> {
-    return this.http.get(this.host + '/page/' + page  + '/' + nombre).pipe(
+    return this.http.get(this.host + '/page/' + page + '/' + nombre).pipe(
       tap((response: any) => {
-        (response.content as Persona[]).forEach(persona => {});
+        (response.content as Persona[]).forEach(persona => {
+        });
       }),
       map((response: any) => {
         (response.content as Persona[]).map(persona => {
@@ -43,7 +45,8 @@ export class PersonaService {
         return response;
       }),
       tap(response => {
-        (response.content as Persona[]).forEach(persona => {});
+        (response.content as Persona[]).forEach(persona => {
+        });
       })
     );
   }
@@ -78,7 +81,7 @@ export class PersonaService {
     );
   }
 
- /*creacion de usuarios*/
+  /*creacion de usuarios*/
 
   createUsuario(usuario: Usuario): Observable<any> {
     return this.http.post<any>(`${this.host}/usuario`, usuario).pipe(
@@ -110,13 +113,13 @@ export class PersonaService {
     );
   }
 
-  reporteRelojesBiometricos(tipo:string):Observable<any>{
+  reporteRelojesBiometricos(tipo: string): Observable<any> {
     console.log(tipo);
-    return this.http.get<any>(`${this.host}/Asistencia/${tipo}`,httpOptionsPDF ).pipe(
-      catchError (e=> {
+    return this.http.get<any>(`${this.host}/Asistencia/${tipo}`, httpOptionsPDF).pipe(
+      catchError(e => {
         console.log(e.error.message);
         swal.fire('Error al Obtener el reporte', e.error.mensaje, 'error');
         return throwError(e);
-      } ))
+      }));
   }
 }
