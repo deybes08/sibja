@@ -3,6 +3,7 @@ package bo.gob.bja.pbja.controllers;
 import bo.gob.bja.pbja.entities.EntidadBancaria;
 import bo.gob.bja.pbja.services.IEntidadBancariaService;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
@@ -29,6 +30,11 @@ public class EntidadBancariaRestCtril {
     @GetMapping("/entidadbancaria/page/{page}")
     public Page<EntidadBancaria> index(@PathVariable Integer page) {
         return entidadbancariaService.findAll(PageRequest.of(page, 10));
+    }
+    
+    @GetMapping("/entidadbancaria/listar")
+    public List<EntidadBancaria> listar() {
+        return entidadbancariaService.findAllByOrderByDescripcionEntidadBancariaAsc();
     }
 
     @GetMapping("/entidadbancaria/{id}")

@@ -1,6 +1,7 @@
 package bo.gob.bja.pbja.services;
 
 import bo.gob.bja.pbja.entities.EntidadBancaria;
+import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -13,4 +14,6 @@ public interface IEntidadBancariaService {
     public EntidadBancaria save(EntidadBancaria entidadbancaria);
 
     public void delete(Long id);
+    
+    List<EntidadBancaria> findAllByOrderByDescripcionEntidadBancariaAsc();
 }

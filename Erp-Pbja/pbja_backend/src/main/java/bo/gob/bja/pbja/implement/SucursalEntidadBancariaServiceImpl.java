@@ -1,7 +1,6 @@
 package bo.gob.bja.pbja.implement;
 
 import bo.gob.bja.pbja.dao.ISucursalEntidadBancariaDao;
-import bo.gob.bja.pbja.entities.Municipio;
 import bo.gob.bja.pbja.entities.SucursalEntidadBancaria;
 import bo.gob.bja.pbja.services.ISucursalEntidadBancariaService;
 import java.util.List;
@@ -43,9 +42,8 @@ public class SucursalEntidadBancariaServiceImpl implements ISucursalEntidadBanca
 
     @Override
     @Transactional(readOnly = true)
-    public List<SucursalEntidadBancaria> findByMunicipioIdMunicipio(Long idMunicipio) {
-        return (List<SucursalEntidadBancaria>) sucursalentidadbancariaDao.findByMunicipioIdMunicipio(idMunicipio);
+    public List<SucursalEntidadBancaria> findSucursal(Long idDepartamento, Long idEntidadBancaria) {
+        return (List<SucursalEntidadBancaria>) sucursalentidadbancariaDao.findSucursal(idDepartamento, idEntidadBancaria);
     }
-    
-    
+
 }

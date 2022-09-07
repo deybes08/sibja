@@ -16,33 +16,27 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "sucursal_entidad_bancaria", schema = "nucleo_bono")
-public class SucursalEntidadBancaria implements Serializable{
-    
+public class SucursalEntidadBancaria implements Serializable {
+
     private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_sucursal")
     private Long idSucursal;
-    
+
     private String direccion;
     private String telefono;
-    
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idMunicipio")
-    private Municipio municipio;
-    
+    @Column(name = "nombre_agencia")
+    private String nombreAgencia;
+
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idEntidadBancaria")
     private EntidadBancaria entidadbancaria;
-    
-    @Column(name = "nombre_agencia")
-    private String nombreAgencia;
-    
-//    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-//    @ManyToOne(fetch = FetchType.LAZY)
-//    @JoinColumn(name = "cod_ciudad")
-//    private Ciudad ciudad;
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_departamento")
+    private Departamento departamento;
 }
