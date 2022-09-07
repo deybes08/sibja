@@ -1,6 +1,8 @@
 package bo.gob.bja.buzon.services;
 
 import bo.gob.bja.buzon.entities.ReclamoPuntoSedem;
+import java.sql.Date;
+import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -14,4 +16,5 @@ public interface IReclamoPuntoSedemService {
 
     public void delete(Long id);
     
+    public List<ReclamoPuntoSedem> buscarReclamo(String carnet, Date fechanacimiento);
 }

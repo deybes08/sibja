@@ -61,7 +61,6 @@ public class ReclamoBancariaRestCtrl {
 
         Map<String, Object> response = new HashMap<>();
         try {
-            SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd 'at' HH:mm:ss z");
             Date hoy = new Date(System.currentTimeMillis());
             reclamo.setFecharegistro(hoy);
             reclamo.setMotivo(reclamo.getMotivo().toUpperCase());
@@ -91,7 +90,10 @@ public class ReclamoBancariaRestCtrl {
 
         try {
 
-            reclamoActual.setMotivo(reclamo.getMotivo());
+            Date hoy = new Date(System.currentTimeMillis());
+            reclamoActual.setAtencion(reclamo.getAtencion().toUpperCase());
+            reclamoActual.setFechaatencion(hoy);
+            reclamoActual.setMotivo(reclamo.getMotivo().toUpperCase());
 
             reclamoUpdate = reclamobancariaService.save(reclamoActual);
         } catch (DataAccessException e) {

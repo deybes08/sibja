@@ -41,4 +41,8 @@ public class Reclamo implements Serializable {
     private int idUsuario;
 
     private String motivo;
+    private String atencion;
+    @Temporal(javax.persistence.TemporalType.TIMESTAMP)
+    private Date fechaatencion;
+    
 }

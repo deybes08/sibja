@@ -3,6 +3,8 @@ package bo.gob.bja.buzon.implement;
 import bo.gob.bja.buzon.entities.ReclamoPuntoSedem;
 import bo.gob.bja.buzon.services.IReclamoPuntoSedemService;
 import bo.gob.bja.buzon.dao.IReclamoPuntoSedemDao;
+import java.sql.Date;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -37,6 +39,11 @@ public class ReclamoPuntoSedemServiceImpl implements IReclamoPuntoSedemService {
     @Transactional
     public void delete(Long id) {
         reclamopuntosedemDao.deleteById(id);
+    }
+
+    @Override
+    public List<ReclamoPuntoSedem> buscarReclamo(String carnet, Date fechanacimiento) {
+        return reclamopuntosedemDao.buscarReclamo(carnet, fechanacimiento);
     }
 
 }
