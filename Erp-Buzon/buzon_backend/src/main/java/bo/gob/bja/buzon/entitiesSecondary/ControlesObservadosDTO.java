@@ -1,0 +1,32 @@
+package bo.gob.bja.buzon.entitiesSecondary;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.Id;
+
+import lombok.Data;
+
+@Data
+@Entity
+public class ControlesObservadosDTO implements Serializable {
+
+	private static final long serialVersionUID = 1L;
+	
+	@Id
+	private Long codigoTransferencia;
+    @Column(name = "CodigoControl")
+	private String codigoControl;    
+    @Column(name = "Beneficiario")
+	private String beneficiario;    
+    @Column(name = "IdActivacion")
+	private Integer idActivacion;
+	private LocalDate fecha;       
+    @Column(name = "Monto")
+	private Integer monto;    
+	private String observacion;   
+    @Column(name = "Descripcion")
+	private String descripcion;   
+}
