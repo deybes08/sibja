@@ -6,7 +6,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 public interface ISucursalEntidadBancariaService {
-    
+
     public Page<SucursalEntidadBancaria> findAll(Pageable page);
 
     public SucursalEntidadBancaria findById(Long id);
@@ -14,6 +14,6 @@ public interface ISucursalEntidadBancariaService {
     public SucursalEntidadBancaria save(SucursalEntidadBancaria sucursalentidadbancaria);
 
     public void delete(Long id);
-    
-    public List<SucursalEntidadBancaria> findByMunicipioIdMunicipio(Long idMunicipio);
+
+    public List<SucursalEntidadBancaria> findSucursal(Long idDepartamento, Long idEntidadBancaria );
 }

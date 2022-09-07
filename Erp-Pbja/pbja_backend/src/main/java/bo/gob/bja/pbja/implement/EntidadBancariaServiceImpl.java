@@ -3,6 +3,7 @@ package bo.gob.bja.pbja.implement;
 import bo.gob.bja.pbja.dao.IEntidadBancariaDao;
 import bo.gob.bja.pbja.entities.EntidadBancaria;
 import bo.gob.bja.pbja.services.IEntidadBancariaService;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -37,6 +38,12 @@ public class EntidadBancariaServiceImpl implements IEntidadBancariaService{
     @Transactional
     public void delete(Long id) {
         entidadbancariaDao.deleteById(id);
+    }
+    
+    @Override
+    @Transactional(readOnly = true)
+    public List<EntidadBancaria> findAllByOrderByDescripcionEntidadBancariaAsc() {
+         return entidadbancariaDao.findAllByOrderByDescripcionEntidadBancariaAsc();
     }
     
 }
