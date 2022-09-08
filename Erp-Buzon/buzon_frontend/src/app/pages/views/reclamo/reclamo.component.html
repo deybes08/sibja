@@ -70,42 +70,40 @@
           </tr>
           </thead>
           <tbody>
-          <!--<tr *ngFor="let beneficiaria of beneficiarios; let i = index">
-            <td>{{ i + 1}}</td>
-            <td>{{ beneficiaria.nroDocumento }}</td>
-            <td>{{ beneficiaria.complemento }}</td>
-            <td>{{ beneficiaria.extension }}</td>
-            <td>{{ beneficiaria.nombres }} {{ beneficiaria.primerApellido }} {{ beneficiaria. segundoApellido }}</td>
-            <td>{{ beneficiaria.fechaNacimiento }}</td>
-            <td>{{ beneficiaria.celular }}</td>
-            <td>{{ beneficiaria.correoElectronico }}</td>
+          <tr>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
+            <td></td>
             <td class="text-right">
               <a
                 href="javascript:void(0)"
                 class="btn btn-sm btn-info"
                 title="Llenar Formulario Reclamo"
-                (click)="poblarDatosFormulario(beneficiaria)"
               >
                 <i class="fa fa-search"> Llenar Formulario Reclamo</i>
               </a>
             </td>
-          </tr>-->
+          </tr>
           </tbody>
         </table>
       </div>
     </div>
   </div>
 </panel>
-<!--<panel title="{{ tituloPanelFormulario }}" *ngIf="verFormulario">
+<panel title="{{ tituloPanelFormulario }}" >
   <div class="panel-body">
-    <input type="text" [(ngModel)]="beneficiario.idpersona" hidden name="" id="">
+    <input type="text" hidden name="" id="">
     <p>Los campos con <span class="text-danger">(*)</span> son obligatorios</p>
     <div class="row ">
       <div class="col-md-6">
         <label for="">Nombres: <span class="text-danger">(*)</span></label>
         <input
           type="text"
-          [(ngModel)]="beneficiario.nombres"
           disabled
           class="form-control"
         />
@@ -114,7 +112,6 @@
         <label for="">Apellidos: <span class="text-danger">(*)</span></label>
         <input
           type="text"
-          [(ngModel)]="beneficiario.primerApellido"
           disabled
           class="form-control"
         />
@@ -125,7 +122,6 @@
         <label for="">C.I.: <span class="text-danger">(*)</span></label>
         <input
           type="text"
-          [(ngModel)]="beneficiario.nroDocumento"
           disabled
           class="form-control"
         />
@@ -134,7 +130,6 @@
         <label for="">Número de celular: <span class="text-danger">(*)</span></label>
         <input
           type="text"
-          [(ngModel)]="beneficiario.celular"
           disabled
           class="form-control"
         />
@@ -145,13 +140,13 @@
         <div class="col-12">
           <label for="">Lugar del reclamo: <span class="text-danger">(*)</span> seleccione una opción</label>
           <div class="form-check">
-            <input class="form-check-input" type="radio" name="lugarReclamo" id="puntoSedem" (ngModelChange)="validar('DEPARTAMENTO')" [(ngModel)]="lugarReclamo" value="1" checked>
+            <input class="form-check-input" type="radio" name="lugarReclamo" id="puntoSedem" value="1" checked>
             <label class="form-check-label" for="puntoSedem">
               Punto de Distribución
             </label>
           </div>
           <div class="form-check">
-            <input class="form-check-input" type="radio" name="lugarReclamo" id="entidadFinanciera" (ngModelChange)="validar('DEPARTAMENTO')" [(ngModel)]="lugarReclamo" value="0">
+            <input class="form-check-input" type="radio" name="lugarReclamo" id="entidadFinanciera" value="0">
             <label class="form-check-label" for="entidadFinanciera">
               Entidad Financiera
             </label>
@@ -163,7 +158,6 @@
                   class="form-control small p-r-2"
                   name="departamento"
                   [(ngModel)]="departamento"
-                  (ngModelChange)="getAllProvinciasByDepartamentoActivos()"
                   title="DEPARTAMENTO"
                 >
                   <option value="undefined" disabled selected>Departamentos</option>
@@ -174,65 +168,36 @@
                     {{ departamento.descripcion }}
                   </option>
                 </select>
-
                 <select
                   class="form-control small p-l-5 p-r-5"
-                  name="provincia"
-                  [(ngModel)]="provincia"
-                  (ngModelChange)="getAllMunicipiosByProvinciasActivos()"
-                  [disabled]="verComboProvincia"
-                  title="PROVINCIA"
+                  name="entidadBancaria"
+                  [(ngModel)]="entidadBancaria"
+                  (ngModelChange)="buscarSucursal()"
+                  title="ENTIDAD BANCARIA"
                 >
-                  <option value="undefined" disabled selected>Provincias</option>
+                  <option value="undefined" disabled selected>Entidades Bancarias</option>
                   <option
-                    *ngFor="let provincia of provincias"
-                    [ngValue]="provincia">
-                    {{ provincia.descripcion }}
-                  </option>
-                </select>
-
-                <select
-                  class="form-control small p-l-5 p-r-5"
-                  name="municipio"
-                  [(ngModel)]="municipio"
-                  (ngModelChange)="cargarDatos(lugarReclamo)"
-                  [disabled]="verComboMunicipio"
-                  title="MUNICIPIO"
-                >
-                  <option value="undefined" disabled selected>Municipios</option>
-                  <option *ngFor="let municipio of municipios" [ngValue]="municipio">
-                    {{ municipio.descripcion }}
-                  </option>
-                </select>
-                &lt;!&ndash;<pre>{{ municipio | json }}</pre>&ndash;&gt;
-                &lt;!&ndash;combo segun el tipo de seleccion entidades o puntos&ndash;&gt;
-                <select
-                  class="form-control small p-l-5 p-r-5"
-                  name="puntoDistribucionSedem"
-                  [(ngModel)]="puntoDistribucionSedem"
-                  [disabled]="verComboDatos"
-                  title="PUNTO DE DISTRIBUCION"
-                  *ngIf="lugarReclamo === '1'"
-                >
-                  <option value="undefined" disabled selected>Puntos de Distribución</option>
-                  <option *ngFor="let puntoDistribucion of puntosDistribucionSedem" [ngValue]="puntoDistribucion">
-                    {{ puntoDistribucion.nombre }}
+                    *ngFor="let entidad of entidadesBancarias"
+                    [ngValue]="entidad"
+                  >
+                    {{ entidad.descripcionEntidadBancaria }}
                   </option>
                 </select>
                 <select
                   class="form-control small p-l-5 p-r-5"
                   name="sucursalEntidadBancaria"
-                  [(ngModel)]="sucursalEntidadBancaria"
-                  [disabled]="verComboDatos"
-                  title="ENTIDAD BANCARIA"
-                  *ngIf="lugarReclamo === '0'"
+                  [(ngModel)]="sucursalBancaria"
+                  [disabled]="verComboSucursal"
+                  title="SUCURSAL ENTIDAD BANCARIA"
                 >
-                  <option value="undefined" disabled selected>Entidad Bancaria</option>
-                  <option *ngFor="let sucursalEntidadBancaria of sucursalesEntidadesBancarias" [ngValue]="sucursalEntidadBancaria">
-                    {{ sucursalEntidadBancaria.entidadbancaria.descripcionEntidadBancaria}} - {{ sucursalEntidadBancaria.direccion }}
+                  <option value="undefined" disabled selected>Sucursales</option>
+                  <option
+                    *ngFor="let sucursal of sucursalesBancarias"
+                    [ngValue]="sucursal"
+                  >
+                    {{ sucursal.nombreAgencia }}
                   </option>
                 </select>
-                &lt;!&ndash;<pre>{{ sucursalEntidadBancaria | json }}</pre>&ndash;&gt;
               </div>
             </div>
           </div>
@@ -241,14 +206,14 @@
       <div class="row pt-2">
         <div class="col-12">
           <label for="">Reclamo: <span class="text-danger">(*)</span></label>
-          <textarea cols="30" rows="10" class="form-control" [(ngModel)]="formulario.motivo" name="motivo"></textarea>
+          <textarea cols="30" rows="10" class="form-control" name="motivo"></textarea>
         </div>
       </div>
       <div class="row pt-2">
         <div class="col-4 text-left">
-          <button (click)="enviarFormulario()" class="btn btn-success"><span class="fa fa-send"></span> Enviar formulario</button>
+          <button class="btn btn-success"><span class="fa fa-send"></span> Enviar formulario</button>
         </div>
       </div>
     </form>
   </div>
-</panel>-->
+</panel>

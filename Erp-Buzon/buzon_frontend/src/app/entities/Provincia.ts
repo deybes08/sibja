@@ -1,4 +1,4 @@
-import { Departamento } from './departamento';
+import { Departamento } from './Departamento';
 
 export class Provincia {
   idProvincia: number;

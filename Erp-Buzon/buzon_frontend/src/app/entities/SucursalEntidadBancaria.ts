@@ -1,10 +1,11 @@
 import { EntidadBancaria } from './entidadBancaria';
-import { Municipio } from './Municipio';
+import {Departamento} from './Departamento';
 
 export class SucursalEntidadBancaria {
   idSucursal: number;
   direccion: string;
   telefono: string;
-  municipio: Municipio;
+  nombreAgencia: string;
   entidadbancaria: EntidadBancaria;
+  departamento: Departamento;
 }

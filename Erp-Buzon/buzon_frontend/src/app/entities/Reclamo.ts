@@ -5,4 +5,6 @@ export class Reclamo {
   persona: Persona;
   idUsuario: number;
   motivo: string;
+  atencion: string;
+  fechaatencion: Date;
 }

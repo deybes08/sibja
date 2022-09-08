@@ -4,6 +4,7 @@ import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {EntidadBancaria} from '../../../entities/EntidadBancaria';
 import {map, tap} from 'rxjs/operators';
+import {SucursalEntidadBancaria} from '../../../entities/SucursalEntidadBancaria';
 
 @Injectable({
   providedIn: 'root'
@@ -13,20 +14,9 @@ export class EntidadBancariaService {
   private host = `${environment.host}/api/entidadbancaria`;
   constructor(private http: HttpClient) { }
 
-  getAllEntidadBancaria(page: number): Observable<any> {
-    return this.http.get(this.host + '/page/' + page).pipe(
-      tap((response: any) => {
-        (response.content as EntidadBancaria[]).forEach(entidad => {});
-      }),
-      map((response: any) => {
-        (response.content as EntidadBancaria[]).map(entidad => {
-          return entidad;
-        });
-        return response;
-      }),
-      tap(response => {
-        (response.content as EntidadBancaria[]).forEach(entidad => {});
-      })
-    );
+  getAllEntidades(): Observable<EntidadBancaria[]> {
+    return this.http.get<EntidadBancaria[]>(`${this.host}/listar`);
   }
+
+
 }

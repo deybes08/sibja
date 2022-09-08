@@ -27,6 +27,8 @@ export class BeneficiarioService {
     );
   }
 
+  
+
   /*getBeneficiarioPaginado(page: number, busqueda: string, verificado: Boolean, departamento: string, idusuario: string): Observable<any> {
     return this.http.get<any>(`${this.host}/findAllBeneficiarios/${page}/${busqueda}/${verificado}/${departamento}/${idusuario}`);
   }

@@ -6,7 +6,7 @@ import swall from 'sweetalert2';
 import {environment} from '../../../../environments/environment';
 import {Usuario} from '../../../entities/Usuario';
 import {Persona} from '../../../entities/Persona';
-import {Departamento} from '../../../entities/departamento';
+import {Departamento} from '../../../entities/Departamento';
 
 @Injectable({
   providedIn: 'root'
