@@ -1,4 +1,12 @@
 import { Component, OnInit } from '@angular/core';
+import {ReclamoBancariaService} from '../reclamo-bancaria.service';
+import {ReclamoSedemService} from '../reclamo-sedem.service';
+import {tap} from 'rxjs/operators';
+import {ReclamoBancaria} from '../../../../entities/ReclamoBancaria';
+import {ReclamoPuntoSedem} from '../../../../entities/ReclamoPuntoSedem';
+import {Reclamo} from '../../../../entities/Reclamo';
+import {NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
+import {BuscarBeneficiario} from '../../../../parametros/BuscarBeneficiario';
 
 @Component({
   selector: 'app-lista-reclamos',
@@ -7,9 +15,111 @@ import { Component, OnInit } from '@angular/core';
 })
 export class ListaReclamosComponent implements OnInit {
 
-  constructor() { }
+  tipo: string;
+  total = 0;
+  tituloPanel: string;
+  verLinkModal: boolean;
+  modalOptions: NgbModalOptions;
+  reclamosBancarios: ReclamoBancaria[];
+  reclamosSedem: ReclamoPuntoSedem[];
+  motivo: string;
+  habilitarBusqueda: boolean;
+  buscarBeneficiario: BuscarBeneficiario = new BuscarBeneficiario();
+
+  /*******Para paginador*******/
+  itemsPage: number;
+  currenPage: number;
+  totalElements: number;
+  totalPages: number;
+  pagina = 0;
+
+  buscar: string;
+  estado: string;
+  pageSize: number;
+  /*****************************/
+
+  constructor(
+    private reclamoBancariaService: ReclamoBancariaService,
+    private reclamoSedemService: ReclamoSedemService,
+    private ngModal: NgbModal
+  ) {
+    this.modalOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'xl'
+    };
+  }
 
   ngOnInit() {
+    this.tituloPanel = 'Lista de Reclamos Registrados';
+    this.tipo = 'ENTIDAD BANCARIA';
+    this.verLinkModal = true;
+    this.habilitarBusqueda = false;
+    this.motivo = '';
+    this.getMostrarReclamos(this.tipo);
+  }
+
+  getReclamosBancarias () {
+    this.reclamoBancariaService.getAllReclamosBancaria(this.pagina).pipe(
+      tap(response => {
+        (response.content as ReclamoBancaria[]).forEach(reclamo => {});
+      })
+    ).subscribe(response => {
+      this.reclamosBancarios = response.content as ReclamoBancaria[];
+      this.total = response.totalElements;
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber + 1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
+  }
+
+  getReclamosSedem () {
+    this.reclamoSedemService.getAllReclamosPuntoSedem(this.pagina).pipe(
+      tap(response => {
+        (response.content as ReclamoBancaria[]).forEach(reclamo => {});
+      })
+    ).subscribe(response => {
+      this.reclamosSedem = response.content as ReclamoPuntoSedem[];
+      this.total = response.totalElements;
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber + 1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
+  }
+
+  getMostrarReclamos (tipo: string) {
+    if (tipo === 'ENTIDAD BANCARIA') {
+      this.getReclamosBancarias();
+    } else {
+      this.getReclamosSedem();
+    }
+  }
+
+  buscarReclamosBeneficiario () {
+    if (this.tipo === 'PUNTOS SEDEM') {
+      const { nroDocumento, fechaNacimiento } = this.buscarBeneficiario;
+    }
+  }
+
+  mostrarModalMotivo(motivo: string, idModal) {
+    this.ngModal.open(idModal, this.modalOptions);
+    this.motivo = motivo;
+  }
+
+  guardar () {
+    console.log(this.buscarBeneficiario);
+  }
+
+  cambioPagina(event) {
+    this.pagina = event - 1;
+    this.getMostrarReclamos(this.tipo);
+  }
+
+  close(): void {
+    this.ngModal.dismissAll();
   }
 
 }

@@ -1,5 +1,5 @@
 export class BuscarBeneficiario {
-  nroDocumento = '';
-  complemento = '';
-  fechaNacimiento = '';
+  nroDocumento: string;
+  complemento: string;
+  fechaNacimiento: string;
 }

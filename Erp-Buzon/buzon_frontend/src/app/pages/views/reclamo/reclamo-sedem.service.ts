@@ -14,7 +14,7 @@ export class ReclamoSedemService {
   private host = `${environment.host}/api/reclamopuntosedem`;
   constructor(private http: HttpClient) { }
 
-  getAllReclamosPuntoSedem(page: number): Observable<ReclamoPuntoSedem[]> {
+  getAllReclamosPuntoSedem(page: number): Observable<any> {
     return this.http.get<ReclamoPuntoSedem[]>(`${this.host}/page/${page}`).pipe(
       tap((response: any) => {
         (response.content as ReclamoPuntoSedem[]).forEach(reclamo => {});
@@ -37,5 +37,9 @@ export class ReclamoSedemService {
         return throwError(e);
       })
     );
+  }
+
+  buscarReclamoSedem(nroDocumento: string, fechaNacimiento: string): Observable<ReclamoPuntoSedem> {
+    return this.http.get<ReclamoPuntoSedem>(`${this.host}/buscar/reclamo/${nroDocumento}/${fechaNacimiento}`);
   }
 }
