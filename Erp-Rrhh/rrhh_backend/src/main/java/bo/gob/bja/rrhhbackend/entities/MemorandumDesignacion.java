@@ -1,5 +1,6 @@
 package bo.gob.bja.rrhhbackend.entities;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.JoinColumn;
@@ -19,4 +20,6 @@ public class MemorandumDesignacion extends Memorandum{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_infraestructura")
     private Infraestructura infraestructura;
+    @Column(name = "nro_documento_designacion")
+    private Boolean activo;
 }

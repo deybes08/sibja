@@ -66,12 +66,12 @@ public class TrabajoCentroSalud implements Serializable{
     @PrePersist
     public void prePersist() {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
-           .getRequest();
-           fechaCreacion = LocalDateTime.now();
-           estadoRegistro = true;
-           hostCreacion = request.getRemoteHost();
-           usuarioCreacion = request.getUserPrincipal().getName();
-           activo = true;
+        .getRequest();
+        fechaCreacion = LocalDateTime.now();
+        estadoRegistro = true;
+        hostCreacion = request.getRemoteHost();
+        usuarioCreacion = request.getUserPrincipal().getName();
+        activo = true;
     }
 
     @PreUpdate

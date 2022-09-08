@@ -1,8 +1,9 @@
 package bo.gob.bja.pbja.services;
 
+import java.sql.Date;
 import java.util.List;
 
-import bo.gob.bja.pbja.entities.Beneficiario;
+import bo.gob.bja.pbja.dto.BeneficiarioHabilitado;
 import bo.gob.bja.pbja.entities.ControlSubsidio;
 import bo.gob.bja.pbja.entities.Paquete;
 import bo.gob.bja.pbja.entities.PaqueteHabilitado;
@@ -23,4 +24,5 @@ public interface IPaqueteHabilitadoService {
 
     public List<PaqueteHabilitado> devPaqueteHabilitado(Long idBeneficiario);
 
+    public List<BeneficiarioHabilitado> paqueteHabilitadoASedem(String nroDocumento, Date fechaNacimiento);
 }
