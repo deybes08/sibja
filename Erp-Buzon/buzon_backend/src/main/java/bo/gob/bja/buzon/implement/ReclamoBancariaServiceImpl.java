@@ -3,6 +3,9 @@ package bo.gob.bja.buzon.implement;
 import bo.gob.bja.buzon.entities.ReclamoBancaria;
 import bo.gob.bja.buzon.services.IReclamoBancariaService;
 import bo.gob.bja.buzon.dao.IReclamoBancariaDao;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.image.BufferedImage;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -37,6 +40,18 @@ public class ReclamoBancariaServiceImpl implements IReclamoBancariaService {
     @Transactional
     public void delete(Long id) {
         reclamobancariaDao.deleteById(id);
+    }
+
+    @Override
+    public BufferedImage redimension(BufferedImage imagen, int width, int height) {
+        int w = imagen.getWidth();
+        int h = imagen.getHeight();
+        BufferedImage imagenRedimensionada = new BufferedImage(width, height, imagen.getType());
+        Graphics2D g = imagenRedimensionada.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g.drawImage(imagen, 0, 0, width, height, 0, 0, w, h, null);
+        g.dispose();
+        return imagenRedimensionada;
     }
 
 }

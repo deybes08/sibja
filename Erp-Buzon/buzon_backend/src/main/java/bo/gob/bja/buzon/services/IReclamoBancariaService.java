@@ -1,6 +1,7 @@
 package bo.gob.bja.buzon.services;
 
 import bo.gob.bja.buzon.entities.ReclamoBancaria;
+import java.awt.image.BufferedImage;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -13,5 +14,7 @@ public interface IReclamoBancariaService {
     public ReclamoBancaria save(ReclamoBancaria reclamobancaria);
 
     public void delete(Long id);
+    
+    public BufferedImage redimension(BufferedImage imagen, int width, int height);
     
 }
