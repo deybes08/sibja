@@ -44,5 +44,7 @@ public class Reclamo implements Serializable {
     private String atencion;
     @Temporal(javax.persistence.TemporalType.TIMESTAMP)
     private Date fechaatencion;
-    
+    @Column(name = "ruta_respaldo", nullable = false)
+    private String rutarespaldo;
+
 }
