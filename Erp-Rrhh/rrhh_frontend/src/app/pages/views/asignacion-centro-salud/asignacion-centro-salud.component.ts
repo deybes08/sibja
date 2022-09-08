@@ -1,3 +1,4 @@
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
@@ -41,6 +42,7 @@ export class AsignacionCentroSaludComponent implements OnInit {
   municipio: Municipio;
   centroSalud: CentroSalud;
   trabajoCentrosSalud: TrabajoCentroSalud[];
+  trabajoCentroSalud: TrabajoCentroSalud = new TrabajoCentroSalud();
 
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
@@ -228,6 +230,106 @@ export class AsignacionCentroSaludComponent implements OnInit {
     this.getTrabajoCentroSalud();
   }
 
+  createTrabajoCentroSalud(): void {
+    this.trabajoCentroSalud.asignacionCentroSalud = this.asignacionCentroSalud;
+    this.trabajoCentroSaludService.createTrabajoCentroSalud(this.trabajoCentroSalud)
+    .subscribe((response) => {
+      this.getCentroSaludDisponibles();
+      this.getTrabajoCentroSalud();
+      swal.fire('Nueva Asignación', `<b>${response.trabajoCentroSalud.centroSalud.nombreCentroSalud}</b> : ${response.mensaje}`, 'success');
+    });
+  }
+
+  desasignarCentroSalud(trabajoCentroSalud) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: '¡Desasignar Centros de Salud!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, Desasignar!'
+    })
+    .then((result) => {
+      if (result.value) {
+        trabajoCentroSalud.activo = false;
+        this.trabajoCentroSaludService.updateTrabajoCentroSalud(trabajoCentroSalud)
+        .subscribe((response) => {
+          swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');
+          this.getTrabajoCentroSalud();
+        });
+      }
+    });
+  }
+
+  asignarCentroSalud(trabajoCentroSalud) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: '¡Desasignar Centros de Salud!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, Desasignar!'
+    })
+    .then((result) => {
+      if (result.value) {
+        trabajoCentroSalud.activo = true;
+        this.trabajoCentroSaludService.updateTrabajoCentroSalud(trabajoCentroSalud)
+        .subscribe((response) => {
+          swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');
+          this.getTrabajoCentroSalud();
+        });
+      }
+    });
+  }
+
+  darBajaAsignacion(asignacionCentroSalud) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: '¡Desasignar Centros de Salud!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, Desasignar!'
+    })
+    .then((result) => {
+      if (result.value) {
+        asignacionCentroSalud.activo = false;
+        this.asignacionCentroSaludService.updateAsignacion(asignacionCentroSalud)
+        .subscribe((response) => {
+          swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');
+          this.getBuscarAsignacionCentroSalud();
+          this.getMemorandumAsignacionActiva();
+        });
+      }
+    });
+  }
+
+  darAtalAsignacion(asignacionCentroSalud) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: '¡Desasignar Centros de Salud!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, Desasignar!'
+    })
+    .then((result) => {
+      if (result.value) {
+        asignacionCentroSalud.activo = true;
+        this.asignacionCentroSaludService.updateAsignacion(asignacionCentroSalud)
+        .subscribe((response) => {
+          swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');
+          this.getBuscarAsignacionCentroSalud();
+          this.getMemorandumAsignacionActiva();
+        });
+      }
+    });
+  }
+
   close(): void {
     this.ngModal.dismissAll();
   }
@@ -237,6 +339,12 @@ export class AsignacionCentroSaludComponent implements OnInit {
     this.verFormularioRegistro = false;
     this.verCentrosAsignados = false;
     this.ngModal.dismissAll();
+  }
+
+  volver() {
+    this.verDetalleAsignacion = true;
+    this.verFormularioRegistro = false;
+    this.verCentrosAsignados = false;
   }
 
   cancelar() {

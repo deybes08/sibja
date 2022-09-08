@@ -195,7 +195,7 @@
                                     <button 
                                     href="javascript:void(0)" 
                                     class="btn btn-sm btn-primary mr-1" 
-                                    title="ASIGNAR CENTRO DE SALUD"
+                                    title="DETALLE CENTRO DE SALUD"
                                     [disabled]="estadoBoton == false" 
                                     (click)="detalleAsignacionCentroSalud(centroSaludAsignado)">
                                         <i class="fa fa-hospital"></i>
@@ -205,9 +205,18 @@
                                     href="javascript:void(0)" 
                                     class="btn btn-sm btn-danger" 
                                     title="DAR DE BAJA LA ASIGNACION"
-                                    *ngIf="centroSaludAsignado.activo" 
-                                    (click)="asignacionCentroSalud(medico, modalAsignacion)">
+                                    [hidden]="!centroSaludAsignado.activo"
+                                    (click)="darBajaAsignacion(centroSaludAsignado)">
                                         <i class="fa fa-trash"></i>
+                                    </button>
+
+                                    <button 
+                                    href="javascript:void(0)" 
+                                    class="btn btn-sm btn-success mr-1" 
+                                    title="DAR DE ALTA ASIGNACION"
+                                    [hidden]="centroSaludAsignado.activo"
+                                    (click)="darAtalAsignacion(centroSaludAsignado)">
+                                        <i class="fa fa-thumbs-up"></i>
                                     </button>
                                 </td>
                             </tr>
@@ -303,7 +312,7 @@
                         <select
                         class="form-control small p-l-5 p-r-5"
                         name="centroSalud"
-                        [(ngModel)]="centroSalud"
+                        [(ngModel)]="trabajoCentroSalud.centroSalud"
                         title="CENTRO DE SALUD"
                         >
                             <option 
@@ -320,14 +329,14 @@
 
                         <button 
                         class="btn btn-primary" 
-                        (click)="agregarCentroSalud()">
+                        (click)="createTrabajoCentroSalud()">
                             <i class="fas fa-plus"></i> 
                             Agregar Centro Salud
                         </button>
 
                         <button 
                         class="btn btn-black" 
-                        (click)="agregarCentroSalud()">
+                        (click)="volver()">
                             <i class="fas fa-arrow-left"></i> 
                             Volver
                         </button>
@@ -388,19 +397,19 @@
                                 <td class="text-center">
                                     <button 
                                     href="javascript:void(0)" 
-                                    class="btn btn-sm btn-primary mr-1" 
+                                    class="btn btn-sm btn-success mr-1" 
                                     title="ASIGNAR CENTRO DE SALUD"
-                                    [disabled]="estadoBoton == false" 
-                                    (click)="detalleAsignacionCentroSalud(centroSaludAsignado)">
-                                        <i class="fa fa-hospital"></i>
+                                    [hidden]="trabajoCentroSalud.activo"
+                                    (click)="asignarCentroSalud(trabajoCentroSalud)">
+                                        <i class="fa fa-thumbs-up"></i>
                                     </button>
 
                                     <button 
                                     href="javascript:void(0)" 
                                     class="btn btn-sm btn-danger" 
                                     title="DAR DE BAJA LA ASIGNACION"
-                                    *ngIf="trabajoCentroSalud.activo" 
-                                    (click)="asignacionCentroSalud(medico, modalAsignacion)">
+                                    [hidden]="!trabajoCentroSalud.activo" 
+                                    (click)="desasignarCentroSalud(trabajoCentroSalud)">
                                         <i class="fa fa-trash"></i>
                                     </button>
                                 </td>

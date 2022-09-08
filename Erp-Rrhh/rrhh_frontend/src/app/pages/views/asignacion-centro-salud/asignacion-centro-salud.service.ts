@@ -45,6 +45,16 @@ export class AsignacionCentroSaludService {
     );
   }
 
+  updateAsignacion(asignacionCentroSalu: AsignacionCentroSalud): Observable<any> {
+    return this.http.put<any>(`${this.host}/${asignacionCentroSalu.idAsignacionCentroSalud}`, asignacionCentroSalu).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   getAsignacionCentroSaludActiva(medico: Medico): Observable<any> {
     return this.http.get<any>(`${this.host}/activo/${medico.idpersona}`).pipe(
       catchError(e => {
