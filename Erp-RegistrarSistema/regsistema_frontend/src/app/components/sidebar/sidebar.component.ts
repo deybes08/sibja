@@ -182,7 +182,6 @@ export class SidebarComponent implements AfterViewChecked {
   ngOnInit(): void {
     this.getDetalleMenu();
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
-    this.getEmpleado();
   }
 
   getDetalleMenu() {
@@ -190,12 +189,5 @@ export class SidebarComponent implements AfterViewChecked {
       .subscribe((response) => {
         this.menus = response;
       });
-  }
-
-  getEmpleado() {
-    this.empleadoService.getEmpleado(this.dusuario.persona.idpersona).subscribe((response) => {
-      this.doficina = response.oficina.descripcion;
-      this.dinfraestructura = response.oficina.piso.infraestructura.descripcion;
-    })
   }
 }
