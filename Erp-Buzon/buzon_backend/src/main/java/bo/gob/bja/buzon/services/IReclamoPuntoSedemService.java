@@ -1,6 +1,7 @@
 package bo.gob.bja.buzon.services;
 
 import bo.gob.bja.buzon.entities.ReclamoPuntoSedem;
+import java.awt.image.BufferedImage;
 import java.sql.Date;
 import java.util.List;
 import org.springframework.data.domain.Page;
@@ -15,6 +16,8 @@ public interface IReclamoPuntoSedemService {
     public ReclamoPuntoSedem save(ReclamoPuntoSedem reclamopuntosedem);
 
     public void delete(Long id);
+    
+    public BufferedImage redimension(BufferedImage imagen, int width, int height);
     
     public List<ReclamoPuntoSedem> buscarReclamo(String carnet, Date fechanacimiento);
 }

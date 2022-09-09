@@ -2,11 +2,19 @@ package bo.gob.bja.buzon.controllers;
 
 import bo.gob.bja.buzon.entities.ReclamoPuntoSedem;
 import bo.gob.bja.buzon.services.IReclamoPuntoSedemService;
+import java.awt.image.BufferedImage;
+import java.io.File;
+import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
+import javax.imageio.ImageIO;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -19,7 +27,9 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api")
@@ -27,7 +37,10 @@ public class ReclamoPuntoSedemRestCtrl {
 
     @Autowired
     private IReclamoPuntoSedemService reclamopuntosedemService;
-
+    
+    @Value("${ruta.archivos}")
+    private String rutaarchivos;
+    
     @GetMapping("/reclamopuntosedem/page/{page}")
     public Page<ReclamoPuntoSedem> index(@PathVariable Integer page) {
         return reclamopuntosedemService.findAll(PageRequest.of(page, 10));
@@ -121,6 +134,62 @@ public class ReclamoPuntoSedemRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<>(response, HttpStatus.OK);
 
+    }
+    
+    @PutMapping("/reclamopuntosedem/respaldo/{idReclamo}")
+    public ResponseEntity<?> updateRespaldo(@RequestParam("respaldo") MultipartFile respaldo, @PathVariable Long idReclamo) {
+
+        ReclamoPuntoSedem reclamoPuntoSedemActual = reclamopuntosedemService.findById(idReclamo);
+        ReclamoPuntoSedem reclamoBancariaUpdate;
+        Map<String, Object> response = new HashMap<>();
+
+        if (reclamoPuntoSedemActual == null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(idReclamo.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        }
+
+        if (!respaldo.isEmpty()) {
+            String nombreArchivoAnterior = reclamoPuntoSedemActual.getRutarespaldo();
+
+            if (nombreArchivoAnterior != null && nombreArchivoAnterior.length() > 0) {
+                Path rutaArchivoAnterior = Paths.get(rutaarchivos).resolve(nombreArchivoAnterior).toAbsolutePath();
+                File archivoAnterior = rutaArchivoAnterior.toFile();
+                if (archivoAnterior.exists() && archivoAnterior.canRead()) {
+                    archivoAnterior.delete();
+                }
+            }
+
+            String extractobancarioruta = UUID.randomUUID().toString() + ".jpg";
+            Path rutaArchivo = Paths.get(rutaarchivos).resolve(extractobancarioruta).toAbsolutePath();
+
+            try {
+                //Files.copy(extractobancario.getInputStream(), rutaArchivo);
+
+                BufferedImage imagen = ImageIO.read(respaldo.getInputStream());
+                BufferedImage imagenRedimensionada = reclamopuntosedemService.redimension(imagen, 1024, 768);
+                ImageIO.write(imagenRedimensionada, "jpg", new File(rutaArchivo.toString()));
+
+            } catch (IOException e) {
+                response.put("mensaje", "Error al subir las imagenes");
+                //response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
+                response.put("error", e.getMessage());
+                return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+
+            reclamoPuntoSedemActual.setRutarespaldo(extractobancarioruta);
+        }
+
+        try {
+            reclamoBancariaUpdate = reclamopuntosedemService.save(reclamoPuntoSedemActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("reclamo", reclamoBancariaUpdate);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     @GetMapping("/reclamopuntosedem/buscar/reclamo/{carnet}/{fechanacimiento}")
