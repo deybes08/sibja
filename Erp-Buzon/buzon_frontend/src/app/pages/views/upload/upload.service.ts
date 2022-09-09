@@ -3,7 +3,7 @@ import {Injectable} from '@angular/core';
 import {Observable, throwError} from 'rxjs';
 import {catchError} from 'rxjs/operators';
 import {environment} from '../../../../environments/environment';
-import swall from 'sweetalert2';
+import Swal from 'sweetalert2';
 
 @Injectable({
   providedIn: 'root'
@@ -16,14 +16,22 @@ export class UploadService {
   }
 
   subirArchivoBancaria(archivo: File, id): Observable<HttpEvent<{}>> {
+    console.log(archivo);
     const formData = new FormData();
     formData.append('respaldo', archivo);
     formData.append('idReclamo', id.toString());
+    console.log(formData);
 
     const req = new HttpRequest('PUT', `${this.hostSubirArchivoBancaria}/respaldo/`, formData, {
       reportProgress: true
     });
 
-    return this.http.request(req);
+    return this.http.request(req).pipe(
+      catchError((e)=>{
+        console.error(e.error.message);
+        Swal.fire('Error al Subir el Archivo ', e.error.message, 'error');
+        return throwError(e);
+      })
+    );
   }
 }

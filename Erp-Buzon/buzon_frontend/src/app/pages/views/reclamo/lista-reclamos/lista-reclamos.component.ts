@@ -216,6 +216,7 @@ export class ListaReclamosComponent implements OnInit {
 
   // Metodos para cargar el archivo
   seleccionarArchivo (event) {
+    console.log(event.target.files[0]);
     this.archivo = event.target.files[0];
     this.progreso = 0;
     const nombreArchivo = event.target.files[0].name;
