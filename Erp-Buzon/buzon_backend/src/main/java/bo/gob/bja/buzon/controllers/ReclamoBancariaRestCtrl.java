@@ -41,9 +41,9 @@ public class ReclamoBancariaRestCtrl {
     @Value("${ruta.archivos}")
     private String rutaarchivos;
 
-    @GetMapping("/reclamobancaria/page/{page}")
-    public Page<ReclamoBancaria> index(@PathVariable Integer page) {
-        return reclamobancariaService.findAll(PageRequest.of(page, 10));
+    @GetMapping("/reclamobancaria/page/{page}/{idDepartamento}")
+    public Page<ReclamoBancaria> index(@PathVariable Integer page, @PathVariable Long idDepartamento) {
+        return reclamobancariaService.listarReclamoBancaria(PageRequest.of(page, 10), idDepartamento);
     }
 
     @GetMapping("/reclamobancaria/{id}")

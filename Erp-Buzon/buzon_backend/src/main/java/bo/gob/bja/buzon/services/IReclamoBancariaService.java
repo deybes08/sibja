@@ -21,4 +21,6 @@ public interface IReclamoBancariaService {
     
     public List<ReclamoBancaria> buscarReclamoBancaria(String carnet, Date fechanacimiento);
     
+    public Page<ReclamoBancaria> listarReclamoBancaria(Pageable pageable, Long idDepartamento);
+    
 }
