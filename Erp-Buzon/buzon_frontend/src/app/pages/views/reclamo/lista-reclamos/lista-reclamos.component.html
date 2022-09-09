@@ -64,7 +64,18 @@
               >
                   <i class="fa fa-search"></i>
               </button>
-          </span>
+            </span>
+            <span class="input-group-append">
+              <button
+                class="btn btn-warning"
+                type="button"
+                title="LIMPIAR BUSQUEDA"
+                [disabled]="!habilitarBusqueda"
+                (click)="limpiarBusqueda()"
+              >
+                  <i class="fa fa-trash"> Limpiar busqueda</i>
+              </button>
+            </span>
           </div>
         </form>
       </div>
@@ -96,6 +107,10 @@
                 <div class="mb-2px text-gray-500">
                   <span class="text-aqua">Nro. Documento:</span>
                   {{ reclamoBancaria.persona.nroDocumento }}
+                </div>
+                <div class="mb-2px text-gray-500">
+                  <span class="text-aqua">Fecha nacimiento:</span>
+                  {{ reclamoBancaria.persona.fechaNacimiento }}
                 </div>
               </td>
               <td>
@@ -167,6 +182,10 @@
               <div class="mb-2px text-gray-500">
                 <span class="text-aqua">Nro. Documento:</span>
                 {{ reclamoSedem.persona.nroDocumento }}
+              </div>
+              <div class="mb-2px text-gray-500">
+                <span class="text-aqua">Fecha nacimiento:</span>
+                {{ reclamoSedem.persona.fechaNacimiento }}
               </div>
             </td>
             <td>

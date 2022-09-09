@@ -7,6 +7,7 @@ import {ReclamoPuntoSedem} from '../../../../entities/ReclamoPuntoSedem';
 import {Reclamo} from '../../../../entities/Reclamo';
 import {NgbDateStruct, NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
 import {BuscarBeneficiario} from '../../../../parametros/BuscarBeneficiario';
+import {fecha, formatdatepicker} from '../../../../config/constantes';
 
 @Component({
   selector: 'app-lista-reclamos',
@@ -105,10 +106,17 @@ export class ListaReclamosComponent implements OnInit {
 
   buscarReclamosBeneficiario () {
     const { nroDocumento, fechaNacimiento } = this.buscarBeneficiario;
-    if (this.tipo === 'PUNTOS SEDEM') {
-      this.reclamoSedemService.buscarReclamoSedem(nroDocumento, fechaNacimiento).subscribe(response => {
-        // this.reclamosSedem = response.content as
-      });
+    console.log('fecha', formatdatepicker(fechaNacimiento));
+    if (this.tipo === 'PUNTO SEDEM') {
+      this.reclamoSedemService.buscarReclamoSedem(nroDocumento, formatdatepicker(fechaNacimiento))
+        .subscribe((data: ReclamoPuntoSedem[]) => {
+          this.reclamosSedem =  data;
+        });
+    } else {
+      this.reclamoBancariaService.buscarReclamoBancaria(nroDocumento, formatdatepicker(fechaNacimiento))
+        .subscribe((data: ReclamoBancaria[]) => {
+          this.reclamosBancarios =  data;
+        });
     }
   }
 
@@ -130,4 +138,9 @@ export class ListaReclamosComponent implements OnInit {
     this.ngModal.dismissAll();
   }
 
+  limpiarBusqueda () {
+    this.buscarBeneficiario = new BuscarBeneficiario();
+    this.habilitarBusqueda = false;
+    this.getMostrarReclamos(this.tipo);
+  }
 }

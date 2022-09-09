@@ -38,4 +38,8 @@ export class ReclamoBancariaService {
       })
     );
   }
+
+  buscarReclamoBancaria(nroDocumento: string, fechaNacimiento: string): Observable<ReclamoBancaria[]> {
+    return this.http.get<ReclamoBancaria[]>(`${this.host}/buscar/reclamo/${nroDocumento}/${fechaNacimiento}`);
+  }
 }
