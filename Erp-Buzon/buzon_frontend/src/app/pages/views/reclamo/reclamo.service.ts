@@ -1,5 +1,10 @@
 import { Injectable } from '@angular/core';
 import {environment} from '../../../../environments/environment';
+import {Reclamo} from '../../../entities/Reclamo';
+import {Observable, throwError} from 'rxjs';
+import {HttpClient} from '@angular/common/http';
+import {catchError} from 'rxjs/operators';
+import swal from 'sweetalert2';
 
 @Injectable({
   providedIn: 'root'
@@ -7,5 +12,9 @@ import {environment} from '../../../../environments/environment';
 export class ReclamoService {
 
   private host = `${environment.host}/api/reclamo`;
-  constructor() { }
-}
+  constructor(private http: HttpClient) { }
+
+  updateReclamo(reclamo: Reclamo): Observable<Reclamo> {
+    return this.http.put<Reclamo>(`${this.host}/${reclamo.idReclamo}`, reclamo);
+  }
+ }

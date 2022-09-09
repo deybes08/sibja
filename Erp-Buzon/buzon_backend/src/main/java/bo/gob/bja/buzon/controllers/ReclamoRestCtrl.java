@@ -80,6 +80,7 @@ public class ReclamoRestCtrl {
     public ResponseEntity<?> update(@RequestBody Reclamo reclamo, @PathVariable Long id) {
 
         Reclamo reclamoActual = reclamoService.findById(id);
+        System.out.println("reclamoActual" + reclamoActual);
         Reclamo reclamoUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
@@ -90,8 +91,8 @@ public class ReclamoRestCtrl {
 
         try {
             Date hoy = new Date(System.currentTimeMillis());
-            reclamo.setAtencion(reclamo.getAtencion().toUpperCase());
-            reclamo.setFechaatencion(hoy);
+            reclamoActual.setAtencion(reclamo.getAtencion().toUpperCase());
+            reclamoActual.setFechaatencion(hoy);
             reclamoActual.setMotivo(reclamo.getMotivo().toUpperCase());
 
             reclamoUpdate = reclamoService.save(reclamoActual);

@@ -1,13 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import {ReclamoBancariaService} from '../reclamo-bancaria.service';
 import {ReclamoSedemService} from '../reclamo-sedem.service';
-import {tap} from 'rxjs/operators';
+import {catchError, tap} from 'rxjs/operators';
 import {ReclamoBancaria} from '../../../../entities/ReclamoBancaria';
 import {ReclamoPuntoSedem} from '../../../../entities/ReclamoPuntoSedem';
 import {Reclamo} from '../../../../entities/Reclamo';
 import {NgbDateStruct, NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
 import {BuscarBeneficiario} from '../../../../parametros/BuscarBeneficiario';
 import {fecha, formatdatepicker} from '../../../../config/constantes';
+import {ReclamoService} from '../reclamo.service';
+import swal from 'sweetalert2';
+import {throwError} from 'rxjs';
 
 @Component({
   selector: 'app-lista-reclamos',
@@ -28,6 +31,8 @@ export class ListaReclamosComponent implements OnInit {
   buscarBeneficiario: BuscarBeneficiario = new BuscarBeneficiario();
   fechaLimitInicio: NgbDateStruct;
   fechaLimitFin: NgbDateStruct;
+  detalle: any;
+  reclamo: Reclamo;
 
   /*******Para paginador*******/
   itemsPage: number;
@@ -44,6 +49,7 @@ export class ListaReclamosComponent implements OnInit {
   constructor(
     private reclamoBancariaService: ReclamoBancariaService,
     private reclamoSedemService: ReclamoSedemService,
+    private reclamoService: ReclamoService,
     private ngModal: NgbModal
   ) {
     this.modalOptions = {
@@ -106,27 +112,59 @@ export class ListaReclamosComponent implements OnInit {
 
   buscarReclamosBeneficiario () {
     const { nroDocumento, fechaNacimiento } = this.buscarBeneficiario;
-    console.log('fecha', formatdatepicker(fechaNacimiento));
-    if (this.tipo === 'PUNTO SEDEM') {
-      this.reclamoSedemService.buscarReclamoSedem(nroDocumento, formatdatepicker(fechaNacimiento))
-        .subscribe((data: ReclamoPuntoSedem[]) => {
-          this.reclamosSedem =  data;
-        });
+    if (nroDocumento !== '' && fechaNacimiento !== '') {
+      if (this.tipo === 'PUNTO SEDEM') {
+        this.reclamoSedemService.buscarReclamoSedem(nroDocumento, formatdatepicker(fechaNacimiento))
+          .subscribe((data: ReclamoPuntoSedem[]) => {
+            this.reclamosSedem =  data;
+          });
+      } else {
+        this.reclamoBancariaService.buscarReclamoBancaria(nroDocumento, formatdatepicker(fechaNacimiento))
+          .subscribe((data: ReclamoBancaria[]) => {
+            this.reclamosBancarios =  data;
+          });
+      }
     } else {
-      this.reclamoBancariaService.buscarReclamoBancaria(nroDocumento, formatdatepicker(fechaNacimiento))
-        .subscribe((data: ReclamoBancaria[]) => {
-          this.reclamosBancarios =  data;
-        });
+      swal.fire({
+        title: 'Error al enviar la información',
+        html:
+          `<b>Verifique que los datos esten correctamente llenados`,
+        icon: 'error',
+        confirmButtonColor: '#3085d6',
+        confirmButtonText: 'Ok'
+      });
     }
   }
 
-  mostrarModalMotivo(motivo: string, idModal) {
+  mostrarModalMotivo(detalle: any, idModal, tipo: string) {
     this.ngModal.open(idModal, this.modalOptions);
-    this.motivo = motivo;
+    this.detalle = detalle;
   }
 
-  guardar () {
-    console.log(this.buscarBeneficiario);
+  openModalObservacion (reclamo: Reclamo, idModal) {
+    this.modalOptions.size = 'xs';
+    this.ngModal.open(idModal, this.modalOptions);
+    this.reclamo = reclamo;
+  }
+
+  guardarObservacion (reclamo: Reclamo) {
+    this.reclamoService.updateReclamo(reclamo).pipe(
+      catchError(e => {
+        swal.fire('Error al Actualizar la información', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    ).subscribe((data: Reclamo) => {
+      swal.fire({
+        title: 'Registro de Observación',
+        html:
+          `<b>Datos enviado correctamente`,
+        icon: 'success',
+        confirmButtonColor: '#3085d6',
+        confirmButtonText: 'Si'
+      }).then(() => {
+        this.close();
+      });
+    });
   }
 
   cambioPagina(event) {

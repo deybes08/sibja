@@ -93,6 +93,7 @@
               <th>Sucursal entidad bancaria</th>
               <th>Motivo</th>
               <th class="text-center">Fecha de Reclamo</th>
+              <th class="text-center">Observacion</th>
             </tr>
           </thead>
           <tbody>
@@ -129,13 +130,16 @@
                 <a
                   class="badge bg-teal fs-10px"
                   href="javascript:void(0)"
-                  (click)="mostrarModalMotivo(reclamoBancaria.motivo, modMotivo)"
+                  (click)="mostrarModalMotivo(reclamoBancaria, modMotivo, 'bancaria')"
                   *ngIf="reclamoBancaria.motivo.length > 80"
                 >
                   Ver mas
                 </a>
               </td>
               <td class="text-center">{{ reclamoBancaria.fecharegistro | date: 'dd/MM/yyyy' }}</td>
+              <td>
+                <button class="btn btn-lime btn-sm text-left" (click)="openModalObservacion(reclamoBancaria, modObs)"><i class="fa fa-check"></i> Registrar observación</button>
+              </td>
             </tr>
           </tbody>
         </table>
@@ -168,6 +172,7 @@
             <th>Punto de distribución SEDEM</th>
             <th>Motivo</th>
             <th class="text-center">Fecha de Reclamo</th>
+            <th class="text-center">Observacion</th>
           </tr>
           </thead>
           <tbody>
@@ -200,13 +205,16 @@
               <a
                 class="badge bg-teal fs-10px"
                 href="javascript:void(0)"
-                (click)="mostrarModalMotivo(reclamoSedem.motivo, modMotivo)"
+                (click)="mostrarModalMotivo(reclamoSedem, modMotivo, 'sedem')"
                 *ngIf="reclamoSedem.motivo.length > 80"
               >
                 Ver mas
               </a>
             </td>
             <td class="text-center">{{ reclamoSedem.fecharegistro | date: 'dd/MM/yyyy' }}</td>
+            <td class="text-center">
+              <button class="btn btn-lime btn-sm text-left" (click)="openModalObservacion(reclamoSedem, modObs)"><i class="fa fa-check"></i> Registrar observación</button>
+            </td>
           </tr>
           </tbody>
         </table>
@@ -234,7 +242,29 @@
     <h4 class="modal-title">Detalle motivo reclamo</h4>
   </div>
   <div class="modal-body">
-    <textarea rows="20" class="form form-control" disabled>{{ motivo | uppercase }}</textarea>
+    <div class="row">
+      <div class="col-12">
+        <div class="mb-2px text-truncate">
+          <span class="text-aqua">Beneficiaria: </span>
+          {{ detalle.persona.nombres }}
+          {{ detalle.persona.primerApellido }}
+          {{ detalle.persona.segundoApellido}}
+        </div>
+        <div class="mb-2px text-gray-500">
+          <span class="text-aqua">Nro. Documento:</span>
+          {{ detalle.persona.nroDocumento }}
+        </div>
+        <div class="mb-2px text-gray-500">
+          <span class="text-aqua">Fecha nacimiento:</span>
+          {{ detalle.persona.fechaNacimiento }}
+        </div>
+      </div>
+    </div>
+    <div class="row pt-3">
+      <div class="col-12">
+        <textarea rows="10" class="form form-control" disabled>{{ detalle.motivo }}</textarea>
+      </div>
+    </div>
   </div>
   <div class="modal-footer">
     <button
@@ -242,6 +272,53 @@
       (click)="close()">
       <i class="fas fa-times"></i>
       Cerrar
+    </button>
+  </div>
+</ng-template>
+
+<ng-template #modObs let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">Observación</h4>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <div class="col-12">
+        <div class="mb-2px text-truncate">
+          <span class="text-aqua">Beneficiaria: </span>
+          {{ reclamo.persona.nombres }}
+          {{ reclamo.persona.primerApellido }}
+          {{ reclamo.persona.segundoApellido}}
+        </div>
+        <div class="mb-2px text-gray-500">
+          <span class="text-aqua">Nro. Documento:</span>
+          {{ reclamo.persona.nroDocumento }}
+        </div>
+        <div class="mb-2px text-gray-500">
+          <span class="text-aqua">Fecha nacimiento:</span>
+          {{ reclamo.persona.fechaNacimiento }}
+        </div>
+      </div>
+    </div>
+    <div class="row pt-3">
+      <div class="col-12">
+        <textarea rows="20" class="form form-control" [(ngModel)]="reclamo.atencion"></textarea>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button
+      class="btn btn-danger"
+      (click)="close()">
+      <i class="fas fa-times"></i>
+      Cerrar
+    </button>
+    <button
+      class="btn btn-green"
+      (click)="guardarObservacion(reclamo)"
+      [disabled]="reclamo.atencion.length === 0"
+    >
+      <i class="fas fa-save"></i>
+      Guardar
     </button>
   </div>
 </ng-template>

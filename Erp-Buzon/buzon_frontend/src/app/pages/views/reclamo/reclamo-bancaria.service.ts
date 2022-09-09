@@ -5,6 +5,7 @@ import {Observable, throwError} from 'rxjs';
 import {ReclamoBancaria} from '../../../entities/ReclamoBancaria';
 import {catchError, map, tap} from 'rxjs/operators';
 import swal from 'sweetalert2';
+import {Reclamo} from '../../../entities/Reclamo';
 
 @Injectable({
   providedIn: 'root'
