@@ -2,10 +2,9 @@
   <div class="panel-body">
     <div class="row">
       <div class="col-3">
-        <label for="tipo">Filtrar por:</label>
+        <label>Filtrar por:</label>
         <select
           name="tipo"
-          id="tipo"
           class="form form-control"
           [(ngModel)]="tipo"
           (ngModelChange)="getMostrarReclamos(tipo)"
@@ -21,12 +20,10 @@
         <input
           class="form-check-input"
           type="checkbox"
-          id="flexSwitchCheckChecked"
-          [checked]="habilitarBusqueda"
+          name="habilitarBusqueda"
+          [(ngModel)]="habilitarBusqueda"
         >
-          <!--<label class="form-check-label" for="flexSwitchCheckChecked">Checked switch checkbox input</label>-->
-
-
+        {{ habilitarBusqueda }}
         <form class="row row-cols-lg-auto g-3 align-items-center">
           <div class="col-6">
             <input
@@ -34,20 +31,24 @@
               class="form form-control"
               placeholder="Nro. de documento"
               [disabled]="!habilitarBusqueda"
+              name="nroDocumento"
               [(ngModel)]="buscarBeneficiario.nroDocumento"
             >
           </div>
           <div class="input-group col-6">
-            <!--<input
+            <input
               class="form-control"
               placeholder="yyyy-mm-dd"
               ngbDatepicker
+              name="fechaNacimiento"
               #fechaN="ngbDatepicker"
+              [minDate]="fechaLimitInicio"
+              [maxDate]="fechaLimitFin"
               (click)="fechaN.toggle()"
               [disabled]="!habilitarBusqueda"
               [(ngModel)]="buscarBeneficiario.fechaNacimiento"
               readonly
-            >-->
+            >
             <button
               class="btn btn-primary fa fa-calendar"
               (click)="fechaN.toggle()"
@@ -60,7 +61,7 @@
                 type="button"
                 title="BUSCAR"
                 [disabled]="!habilitarBusqueda"
-                (click)="guardar()"
+                (click)="buscarReclamosBeneficiario()"
               >
                   <i class="fa fa-search"></i>
               </button>
