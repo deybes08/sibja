@@ -40,6 +40,11 @@ public class MunicipioRestCtrl {
         return municipioService.findByProvinciaAndEstadoTrue(provincia);
     }
 
+    @GetMapping("/municipio/asignados/{idPersona}")
+    public List<Municipio> municipiosAsignadosMedico(@PathVariable Long idPersona){
+        return municipioService.findMunicipiosAsignadosAllMedico (idPersona);
+    }
+
     @GetMapping("/municipio/asignadosByMemorandum/{idMemorandum}/{idProvincia}")
     public List<Municipio> municipiosAsignadosByMemorandum(@PathVariable Long idMemorandum ,@PathVariable Long idProvincia){
         return municipioService.findMunicipiosLibrePorMemorandumAndProvincia(idMemorandum, idProvincia);
