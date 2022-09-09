@@ -10,7 +10,7 @@ import { BeneficiarioService } from '../beneficiario.service';
 import { SeguimientobeneficiarioService } from './seguimientobeneficiario.service';
 
 @Component({
-  selector: 'app-estadobeneficiario',
+  selector: 'app-seguimientobeneficiario',
   templateUrl: './seguimientobeneficiario.component.html'
 })
 export class SeguimientobeneficiarioComponent implements OnInit {
@@ -27,6 +27,7 @@ export class SeguimientobeneficiarioComponent implements OnInit {
   nuevo: Boolean;
   mostrar: Boolean = false;
   mostrarlista: Boolean = false;
+  carga: boolean = false;
   buscar:string;
 
   /*******imagen******/
@@ -65,11 +66,12 @@ export class SeguimientobeneficiarioComponent implements OnInit {
 
   getPersonaBja(buscar){
     this.mostrar = false;
+    this.carga = true;
     this.personaBjaService.getAllPersonasBja(this.pagina,buscar)
     .subscribe((response) => {
       this.mostrar = true;
+      this.carga = false;
       this.dpersonasBJA = response.content;
-
       if(this.dpersonasBJA.length == 1){
         this.mostrarlista = false;
         this.dpersonaBJA = this.dpersonasBJA[0];
@@ -94,7 +96,8 @@ export class SeguimientobeneficiarioComponent implements OnInit {
 
   getElegirPersonaBja(personabja){
     this.mostrarlista = false;
-    this.getfindAllCorresponsabilidadBeneficiario(personabja.id);
+    this.dpersonaBJA = personabja;
+    this.getfindAllCorresponsabilidadBeneficiario(this.dpersonaBJA.id);
   }
 
   getfindAllCorresponsabilidadBeneficiario(idbeneficiario){

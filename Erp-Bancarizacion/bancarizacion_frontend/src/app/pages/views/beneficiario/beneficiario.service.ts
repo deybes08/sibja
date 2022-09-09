@@ -31,7 +31,7 @@ export class BeneficiarioService {
     return this.http.get<any>(`${this.host}/CodigoUnico/${id}/${codigoUnico}`).pipe(
       catchError((e) => {
         console.error(e.error.mensaje);
-        Swal.fire("Bancarizado Anteriormente!","El beneficiario fue bancarizado en la Gestion Anterior","warning");
+        Swal.fire("Bancarizado en Gestion Anterior!","El beneficiario fue bancarizado en la Gestion Anterior por lo cual no se cuenta con los Documentos en Sistema","warning");
         return throwError(e);
       })
       );

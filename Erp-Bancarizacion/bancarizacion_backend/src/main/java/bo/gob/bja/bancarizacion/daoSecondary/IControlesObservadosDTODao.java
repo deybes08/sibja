@@ -14,7 +14,7 @@ public interface IControlesObservadosDTODao extends JpaRepository<ControlesObser
     		+ "	inner join BJAEnlaceSintesis.dbo.ActivacionTitulares ati on obs.num_cuenta  = cast(ati.CuentaBancaria as bigint) and ati.IdActivacion=obs.IdActivacion\n"
     		+ "	inner join BJAEnlaceSintesis.dbo.ActivacionBeneficios ab  on ab.CodigoUnico= ati.CodigoUnico and ati.IdTitular=ab.IdTitular and ab.IdActivacion=ati.IdActivacion\n"
     		+ "	inner join BJAEnlaceSintesis.dbo.Activacion a on a.IdActivacion = obs.IdActivacion \n"
-    		+ "	where  ab.activar = 'SI' and ab.observacion = '000' and ati.activar = 'SI' and ati.observacion = '000' and\n"
+    		+ "	where ab.activar = 'SI' and ab.observacion = '000' and ati.activar = 'SI' and ati.observacion = '000' and\n"
     		+ "	ab.CodigoTransferencia > 0 and ab.IdCorresponsabilidad = :idcorresponsabilidad\n"
     		+ "	and exists(select 1 from BJAEnlaceSintesis..ActivacionTitulares where IdTitular = ab.IdTitular\n"
     		+ "		and activar = 'si' and IdActivacion = ab.IdActivacion )\n"
