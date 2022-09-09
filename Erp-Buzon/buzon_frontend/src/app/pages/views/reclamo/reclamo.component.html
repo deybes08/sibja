@@ -272,9 +272,13 @@
         </div>
       </div>
       <div class="row pt-2">
-        <div class="col-12">
+        <div class="col-8">
           <label for="">Reclamo: <span class="text-danger">(*)</span></label>
           <textarea cols="30" rows="10" class="form-control" [(ngModel)]="formulario.motivo" name="motivo" placeholder="Indique el motivo del reclamo..."></textarea>
+        </div>
+        <div class="col-4">
+          <label for="">Respaldo: <span class="text-danger">(*)</span></label>
+          <input type="file" class="form-control" (change)="seleccionarExtractoBancario($event)" name="rutarespaldo">
         </div>
       </div>
       <div class="row pt-2">

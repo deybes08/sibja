@@ -61,5 +61,11 @@ public class ReclamoPuntoSedemServiceImpl implements IReclamoPuntoSedemService {
     public List<ReclamoPuntoSedem> buscarReclamo(String carnet, Date fechanacimiento) {
         return reclamopuntosedemDao.buscarReclamo(carnet, fechanacimiento);
     }
+    
+    @Override
+    @Transactional(readOnly = true)
+    public Page<ReclamoPuntoSedem> listarReclamoPuntoSedem(Pageable pageable, Long idDepartamento) {
+        return reclamopuntosedemDao.listarReclamoPuntoSedem(pageable, idDepartamento);
+    }
 
 }

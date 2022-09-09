@@ -66,7 +66,7 @@ export class ReclamoComponent implements OnInit {
   sucursalesBancarias: SucursalEntidadBancaria[];
   verComboSucursal: boolean;
   verComboEntidades: boolean;
-
+  respaldo: any;
 
   constructor(
     private beneficiarioService: BeneficiarioService,
@@ -219,6 +219,8 @@ export class ReclamoComponent implements OnInit {
       motivo: this.formulario.motivo
     };
     data.rutarespaldo = '';
+    data.atencion = '';
+    
     if (this.lugarReclamo === '1') {
       // sedem
       data.puntodistribucionsedem = this.puntoDistribucionSedem;
@@ -264,6 +266,22 @@ export class ReclamoComponent implements OnInit {
         this.sucursalesBancarias = data;
         data.length > 0 ? this.verComboSucursal = false : this.verComboSucursal = true;
       });
+  }
+
+  seleccionarExtractoBancario(event) {
+    this.respaldo = event.target.files[0];
+  
+    let nombreArchivoeb = event.target.files[0].name;
+    let extencionesPermitidas =
+      /(.jpg|.jpeg|.png|.gif)$/i;
+    if (!extencionesPermitidas.exec(nombreArchivoeb)) {
+      swal.fire(
+        "Error al selecionar el Archivo",
+        "El archivo debe pertenecer a uno de los siguientes tipos Imagen",
+        "error"
+      );
+      this.respaldo = null;
+    }
   }
 
 

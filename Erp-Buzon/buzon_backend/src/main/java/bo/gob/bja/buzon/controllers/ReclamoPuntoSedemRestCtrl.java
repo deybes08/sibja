@@ -37,13 +37,13 @@ public class ReclamoPuntoSedemRestCtrl {
 
     @Autowired
     private IReclamoPuntoSedemService reclamopuntosedemService;
-    
+
     @Value("${ruta.archivos}")
     private String rutaarchivos;
-    
-    @GetMapping("/reclamopuntosedem/page/{page}")
-    public Page<ReclamoPuntoSedem> index(@PathVariable Integer page) {
-        return reclamopuntosedemService.findAll(PageRequest.of(page, 10));
+
+    @GetMapping("/reclamopuntosedem/page/{page}/{idDepartamento}")
+    public Page<ReclamoPuntoSedem> index(@PathVariable Integer page, @PathVariable Long idDepartamento) {
+        return reclamopuntosedemService.listarReclamoPuntoSedem(PageRequest.of(page, 10), idDepartamento);
     }
 
     @GetMapping("/reclamopuntosedem/{id}")
@@ -82,11 +82,11 @@ public class ReclamoPuntoSedemRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("reclamo", reclamoNew);
-        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     @PutMapping("/reclamopuntosedem/{id}")
@@ -135,7 +135,7 @@ public class ReclamoPuntoSedemRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.OK);
 
     }
-    
+
     @PutMapping("/reclamopuntosedem/respaldo/{idReclamo}")
     public ResponseEntity<?> updateRespaldo(@RequestParam("respaldo") MultipartFile respaldo, @PathVariable Long idReclamo) {
 
