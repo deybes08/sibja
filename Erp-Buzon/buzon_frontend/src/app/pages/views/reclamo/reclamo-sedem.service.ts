@@ -43,3 +43,4 @@ export class ReclamoSedemService {
     return this.http.get<ReclamoPuntoSedem[]>(`${this.host}/buscar/reclamo/${nroDocumento}/${fechaNacimiento}`);
   }
 }
+

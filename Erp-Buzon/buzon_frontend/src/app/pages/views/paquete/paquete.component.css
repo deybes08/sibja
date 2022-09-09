@@ -1,0 +1,21 @@
+.my-custom-scrollbar {
+    position: relative;
+    height: 430px;
+    overflow: auto;
+}
+
+.table-wrapper-scroll-y {
+    display: block;
+}
+
+.paquete-thead {
+    top: 0;
+    position: sticky;
+    background-color: black;
+    color: white;
+}
+
+.paquete-table {
+    position: relative;
+    border-collapse: collapse;      
+}

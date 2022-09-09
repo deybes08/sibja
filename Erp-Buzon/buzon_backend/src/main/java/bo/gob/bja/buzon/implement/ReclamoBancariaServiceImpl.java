@@ -55,11 +55,16 @@ public class ReclamoBancariaServiceImpl implements IReclamoBancariaService {
         g.dispose();
         return imagenRedimensionada;
     }
-    
+
     @Override
     @Transactional(readOnly = true)
     public List<ReclamoBancaria> buscarReclamoBancaria(String carnet, Date fechanacimiento) {
         return reclamobancariaDao.buscarReclamoBancaria(carnet, fechanacimiento);
+    }
+
+    @Override
+    public Page<ReclamoBancaria> listarReclamoBancaria(Pageable pageable, Long idDepartamento) {
+        return reclamobancariaDao.listarReclamoBancaria(pageable, idDepartamento);
     }
 
 }
