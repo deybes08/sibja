@@ -1,10 +1,11 @@
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import {environment} from '../../../../environments/environment';
-import {HttpClient} from '@angular/common/http';
-import {Observable, throwError} from 'rxjs';
-import {ReclamoBancaria} from '../../../entities/ReclamoBancaria';
-import {catchError, map, tap} from 'rxjs/operators';
+import { Observable, throwError } from 'rxjs';
+import { environment } from '../../../../environments/environment';
+import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
+import { Reclamo } from '../../../entities/Reclamo';
+import { ReclamoBancaria } from '../../../entities/ReclamoBancaria';
 
 @Injectable({
   providedIn: 'root'
@@ -12,25 +13,10 @@ import swal from 'sweetalert2';
 export class ReclamoBancariaService {
 
   private host = `${environment.host}/api/reclamobancaria`;
-  constructor(private http: HttpClient) { }
+  constructor(private http:HttpClient) { }
 
-  getAllReclamosBancaria(page: number): Observable<any> {
-    return this.http.get<ReclamoBancaria>(`${this.host}/page/${page}`).pipe(
-      tap((response: any) => {
-        (response.content as ReclamoBancaria[]).forEach(reclamo => {});
-      }), map((response: any) => {
-        (response.content as ReclamoBancaria[]).map(reclamo => {
-          return reclamo;
-        });
-        return response;
-      }), tap(response => {
-        (response.content as ReclamoBancaria[]).forEach(reclamo => {});
-      })
-    );
-  }
-
-  addReclamoBancaria(data: ReclamoBancaria): Observable<ReclamoBancaria> {
-    return this.http.post<ReclamoBancaria>(this.host, data).pipe(
+  createBancaria(data: ReclamoBancaria): Observable<any> {
+    return this.http.post(this.host, data).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');
@@ -39,7 +25,38 @@ export class ReclamoBancariaService {
     );
   }
 
-  buscarReclamoBancaria(nroDocumento: string, fechaNacimiento: string): Observable<ReclamoBancaria[]> {
-    return this.http.get<ReclamoBancaria[]>(`${this.host}/buscar/reclamo/${nroDocumento}/${fechaNacimiento}`);
+  getAllReclamosBancaria(page: number): Observable<any> {
+    return this.http.get(this.host + '/page/' + page).pipe(
+      tap((response: any) => {
+        (response.content as ReclamoBancaria[]).forEach(reclamo => {});
+      }),
+      map((response: any) => {
+        (response.content as ReclamoBancaria[]).map(reclamo => {
+          return reclamo;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as ReclamoBancaria[]).forEach(reclamo => {});
+      })
+    );
   }
+
+  buscarReclamoBancaria(nroDocumento: string, fechaNacimiento: string ): Observable<any> {
+    return this.http.get(this.host + '/page/' + 1).pipe(
+      tap((response: any) => {
+        (response.content as ReclamoBancaria[]).forEach(reclamo => {});
+      }),
+      map((response: any) => {
+        (response.content as ReclamoBancaria[]).map(reclamo => {
+          return reclamo;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as ReclamoBancaria[]).forEach(reclamo => {});
+      })
+    );
+  }
+  
 }
