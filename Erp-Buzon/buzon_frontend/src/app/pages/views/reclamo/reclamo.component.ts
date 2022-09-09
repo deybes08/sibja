@@ -10,6 +10,10 @@ import {EntidadBancaria} from '../../../entities/EntidadBancaria';
 import {EntidadBancariaService} from '../entidad-bancaria/entidad-bancaria.service';
 import {SucursalEntidadBancariaService} from '../sucursal-entidad-bancaria/sucursal-entidad-bancaria.service';
 import {SucursalEntidadBancaria} from '../../../entities/SucursalEntidadBancaria';
+import {ProvinciaService} from '../provincia/provincia.service';
+import {MunicipioService} from '../municipio/municipio.service';
+import {Provincia} from '../../../entities/Provincia';
+import {Municipio} from '../../../entities/Municipio';
 
 @Component({
   selector: 'app-reclamo',
@@ -30,6 +34,10 @@ export class ReclamoComponent implements OnInit {
   beneficiarios: Beneficiario[];
   departamento: Departamento;
   departamentos: Departamento[];
+  provincia: Provincia;
+  provincias: Provincia[];
+  municipio: Municipio;
+  municipios: Municipio[];
   entidadBancaria: EntidadBancaria;
   entidadesBancarias: EntidadBancaria[];
   sucursalBancaria: SucursalEntidadBancaria;
@@ -40,6 +48,8 @@ export class ReclamoComponent implements OnInit {
   constructor(
     private beneficiarioService: BeneficiarioService,
     private departamentoService: DepartamentosService,
+    private provinciaService: ProvinciaService,
+    private municipioService: MunicipioService,
     private entidadBancariaService: EntidadBancariaService,
     private sucursalEntidadBancaria: SucursalEntidadBancariaService
   ) { }

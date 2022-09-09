@@ -140,20 +140,20 @@
         <div class="col-12">
           <label for="">Lugar del reclamo: <span class="text-danger">(*)</span> seleccione una opción</label>
           <div class="form-check">
-            <input class="form-check-input" type="radio" name="lugarReclamo" id="puntoSedem" value="1" checked>
+            <input class="form-check-input" type="radio" name="lugarReclamo" [(ngModel)]="lugarReclamo" id="puntoSedem" value="1" checked>
             <label class="form-check-label" for="puntoSedem">
               Punto de Distribución
             </label>
           </div>
           <div class="form-check">
-            <input class="form-check-input" type="radio" name="lugarReclamo" id="entidadFinanciera" value="0">
+            <input class="form-check-input" type="radio" name="lugarReclamo" [(ngModel)]="lugarReclamo" id="entidadFinanciera" value="0">
             <label class="form-check-label" for="entidadFinanciera">
               Entidad Financiera
             </label>
           </div>
           <div class="row mt-2">
             <div class="col-12">
-              <div class="input-group">
+              <div class="input-group" *ngIf="lugarReclamo === '0'">
                 <select
                   class="form-control small p-r-2"
                   name="departamento"
@@ -196,6 +196,65 @@
                     [ngValue]="sucursal"
                   >
                     {{ sucursal.nombreAgencia }}
+                  </option>
+                </select>
+              </div>
+              <div class="input-group" *ngIf="lugarReclamo === '0'">
+                <select
+                  class="form-control small p-r-2"
+                  name="departamento"
+                  [(ngModel)]="departamento"
+                  (ngModelChange)="getAllProvinciasByDepartamentoActivos()"
+                  title="DEPARTAMENTO"
+                >
+                  <option value="undefined" disabled selected>Departamentos</option>
+                  <option
+                    *ngFor="let departamento of departamentos"
+                    [ngValue]="departamento"
+                  >
+                    {{ departamento.descripcion }}
+                  </option>
+                </select>
+
+                <select
+                  class="form-control small p-l-5 p-r-5"
+                  name="provincia"
+                  [(ngModel)]="provincia"
+                  (ngModelChange)="getAllMunicipiosByProvinciasActivos()"
+                  title="PROVINCIA"
+                >
+                  <option value="undefined" disabled selected>Provincias</option>
+                  <option
+                    *ngFor="let provincia of provincias"
+                    [ngValue]="provincia">
+                    {{ provincia.descripcion }}
+                  </option>
+                </select>
+
+                <select
+                  class="form-control small p-l-5 p-r-5"
+                  name="municipio"
+                  [(ngModel)]="municipio"
+                  (ngModelChange)="cargarDatos(lugarReclamo)"
+                  title="MUNICIPIO"
+                >
+                  <option value="undefined" disabled selected>Municipios</option>
+                  <option *ngFor="let municipio of municipios" [ngValue]="municipio">
+                    {{ municipio.descripcion }}
+                  </option>
+                </select>
+                <!--<pre>{{ municipio | json }}</pre>-->
+                <!--combo segun el tipo de seleccion entidades o puntos-->
+                <select
+                  class="form-control small p-l-5 p-r-5"
+                  name="puntoDistribucionSedem"
+                  [(ngModel)]="puntoDistribucionSedem"
+                  title="PUNTO DE DISTRIBUCION"
+                  *ngIf="lugarReclamo === '1'"
+                >
+                  <option value="undefined" disabled selected>Puntos de Distribución</option>
+                  <option *ngFor="let puntoDistribucion of puntosDistribucionSedem" [ngValue]="puntoDistribucion">
+                    {{ puntoDistribucion.nombre }}
                   </option>
                 </select>
               </div>
