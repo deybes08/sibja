@@ -10,28 +10,17 @@ import swall from 'sweetalert2';
 })
 export class UploadService {
 
-  private host = `${environment.host_registrarSistema}/api/upload`;
+  private hostSubirArchivoBancaria = `${environment.host}/api/reclamobancaria`;
 
   constructor(private http: HttpClient) {
   }
 
-  subirFoto(archivo: File, id): Observable<HttpEvent<{}>> {
-    let formData = new FormData();
+  subirArchivoBancaria(archivo: File, id): Observable<HttpEvent<{}>> {
+    const formData = new FormData();
     formData.append('archivo', archivo);
     formData.append('id', id);
 
-    const req = new HttpRequest('POST', `${this.host}/imagen/`, formData, {
-      reportProgress: true
-    });
-
-    return this.http.request(req);
-  }
-
-  subirPostulantesAdmitidos(archivo: File): Observable<HttpEvent<{}>> {
-    let formData = new FormData();
-    formData.append('archivo', archivo);
-
-    const req = new HttpRequest('POST', `${this.host}/postulantesAdmitidos/`, formData, {
+    const req = new HttpRequest('POST', `${this.hostSubirArchivoBancaria}/respaldo/`, formData, {
       reportProgress: true
     });
 

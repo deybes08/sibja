@@ -137,8 +137,9 @@
                 </a>
               </td>
               <td class="text-center">{{ reclamoBancaria.fecharegistro | date: 'dd/MM/yyyy' }}</td>
-              <td>
-                <button class="btn btn-lime btn-sm text-left" (click)="openModalObservacion(reclamoBancaria, modObs)"><i class="fa fa-check"></i> Registrar observación</button>
+              <td class="text-center">
+                <button class="btn btn-lime btn-sm text-left mr-2" (click)="openModalObservacion(reclamoBancaria, modObs)"><i class="fa fa-check"></i> Registrar observación</button>
+                <button class="btn btn-warning btn-sm text-left"><i class="fa fa-file"></i> Subir Archivo</button>
               </td>
             </tr>
           </tbody>
@@ -213,7 +214,8 @@
             </td>
             <td class="text-center">{{ reclamoSedem.fecharegistro | date: 'dd/MM/yyyy' }}</td>
             <td class="text-center">
-              <button class="btn btn-lime btn-sm text-left" (click)="openModalObservacion(reclamoSedem, modObs)"><i class="fa fa-check"></i> Registrar observación</button>
+              <button class="btn btn-lime btn-sm text-left mr-2" (click)="openModalObservacion(reclamoSedem, modObs)"><i class="fa fa-check"></i> Registrar observación</button>
+              <button class="btn btn-warning btn-sm text-left"><i class="fa fa-file"></i> Subir Archivo</button>
             </td>
           </tr>
           </tbody>
