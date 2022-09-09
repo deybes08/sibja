@@ -26,7 +26,13 @@ import { Embarazo } from '../../../entities/Embarazo';
 import { AsignacionTitularSuppv } from '../../../entities/AsignacionTitularSuppv';
 import { AsignacionTitularSuppvService } from '../asignacion-titular-suppv/asignacion-titular-suppv.service';
 import { Pais } from '../../../entities/Pais';
+import { Parentesco } from '../../../entities/parentesco';
+import { CausaAutorizacionSubsidio } from '../../../entities/CausaAutorizacionSubsidio';
+import { ParentescoService } from '../parentesco/parentesco.service';
+import { CausaAutorizacionSubsidioService } from '../causa-autorizacion-subsidio/causa-autorizacion-subsidio.service';
 import { PaisService } from '../pais/pais.service';
+import { DetalleAutorizacionTitularSubsidio } from '../../../entities/DetalleAutorizacionTitularSubsidio';
+import { DetalleAutorizacionTitularSubsidioService } from '../detalle-autorizacion-titular-subsidio/detalle-autorizacion-titular-subsidio.service';
 
 @Component({
   selector: 'app-titular-suppv',
@@ -75,6 +81,9 @@ export class TitularSuppvComponent implements OnInit {
   asignacionTitularSuppvHistorial: AsignacionTitularSuppv;
   asignacionesTitularSuppv: AsignacionTitularSuppv[];
   asignacionesTitularSuppvHistorial: AsignacionTitularSuppv[];
+  parentescos: Parentesco[];
+  causaAutorizacionSubsidios: CausaAutorizacionSubsidio[];
+  detalleAutorizacionTitularSubsidio: DetalleAutorizacionTitularSubsidio;
 
   formatdatepicker = formatdatepicker;
 
@@ -98,7 +107,10 @@ export class TitularSuppvComponent implements OnInit {
     , private beneficiarioCondicionService: BeneficiarioCondicionService
     , private subsidioService: SubsidioService
     , private asignacionTitularSuppvService: AsignacionTitularSuppvService
+    , private parentescoService: ParentescoService
+    , private causaAutorizacionSubsidioService: CausaAutorizacionSubsidioService
     , private paisService: PaisService
+    , private detalleAutorizacionTitularSubsidioService: DetalleAutorizacionTitularSubsidioService
     , private router: Router
     , private activateRoute: ActivatedRoute) {
     this.modalOptions = {
@@ -137,6 +149,10 @@ export class TitularSuppvComponent implements OnInit {
     this.subsidio.embarazo = new Embarazo();
     this.subsidio.embarazo.beneficiarioCondicion = new BeneficiarioCondicion();
     this.subsidio.embarazo.beneficiarioCondicion.beneficiario = new Beneficiario();
+    this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
+    this.detalleAutorizacionTitularSubsidio.estado = true;
+    this.detalleAutorizacionTitularSubsidio.causaAutorizacionSubsidio = new CausaAutorizacionSubsidio();
+    this.detalleAutorizacionTitularSubsidio.parentesco = new Parentesco();
 
     this.activateRoute.params.subscribe(
       (params: Params) => {
@@ -153,6 +169,8 @@ export class TitularSuppvComponent implements OnInit {
     this.getAllGenero();
     this.getAllPais();
     this.getAllTipoBeneficiarios();
+    this.getAllParentescos();
+    this.getAllcausaAutorizacionSubsidios();
   }
 
   busquedaVentanaPersona (busquedaVentana) {
@@ -166,17 +184,15 @@ export class TitularSuppvComponent implements OnInit {
       //verifica en postgres
       this.titularService.getTitular(this.buscarBeneficiario)
       .subscribe(response => {
-          if(response.length > 0){
-            //existe titular
+          if(response.length > 0){//existe titular
             this.titulares = response as Titular[];
             this.total = this.titulares.length;
             this.titularRepetido = true;
           }
-          else{
+          else{//no existe y se verifica en el sql server
             this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario)
             .subscribe(response => {
-                if(response.length > 0){
-                  //existe beneficiario
+                if(response.length > 0){//existe beneficiario
                   this.beneficiarios = response as Beneficiario[];
                   this.total = this.beneficiarios.length;
 
@@ -189,13 +205,12 @@ export class TitularSuppvComponent implements OnInit {
                   
                   this.titularRepetido = true;
                 }
-                else{
-                  //verifica en sql server
+                else{//verifica en sql server
                   this.personaBjaService.getBuscarPersonaPorParametros(this.buscarBeneficiario)
                     .subscribe(response => {
                       this.personasBJA = response.personaBja as PersonaBJA[];
                       
-                      if(this.personasBJA.length > 0){
+                      if(this.personasBJA.length > 0){//existe en el sql server
 
                         if(response.repetido == 'no')
                           this.titularRepetido = true;
@@ -253,8 +268,7 @@ export class TitularSuppvComponent implements OnInit {
                           i++;
                         });
                       }
-                      else{
-                        //no existe en ningun lado
+                      else{//no existe en ningun lado
                         swal.fire({
                           title: 'Fin Búsqueda',
                           text: '¡no se encontró a la Persona!',
@@ -287,8 +301,8 @@ export class TitularSuppvComponent implements OnInit {
   amTitular (titular, am) {
     this.ngModal.open(am, this.modalOptions);
     if (titular != undefined) {
-      if(titular.idTitular == 0){
-        this.titulomodal = 'Nuevo Registro';
+      if(titular.idTitular == 0){//NUEVO (EXISTE COMO BENEFICIARIO)
+        this.titulomodal = 'Nuevo Registro Titular';
         this.titular = titular;
         
         var pEdad = this.calculoEdad(this.titular.beneficiario.fechaNacimiento);
@@ -297,25 +311,43 @@ export class TitularSuppvComponent implements OnInit {
 
         this.titular.beneficiario.pais = this.paises.filter(pais => pais.descripcionPais == "BOLIVIA")[0];
 
+        this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
+        this.detalleAutorizacionTitularSubsidio.estado = true;
+        this.detalleAutorizacionTitularSubsidio.causaAutorizacionSubsidio = new CausaAutorizacionSubsidio();
+        this.detalleAutorizacionTitularSubsidio.parentesco = new Parentesco();
+
         this.bloquearDatos = true;
         this.bloquearDatosPrioritarios = false;
         this.bloquearDatosPrioritariosTipoDocumento = false;
         this.nuevo = true;
       }
-      else{
-        this.titulomodal = 'Edición De Registro';
+      else{//EDICION (YA REGISTRADO)
+        this.titulomodal = 'Edición de Registro';
         this.titular = titular;
 
         var pEdad = this.calculoEdad(this.titular.beneficiario.fechaNacimiento);
         this.edadPersona = pEdad;
         this.validarCamposTipoDocumento(this.titular.beneficiario.tipoDocumento);
 
+        this.detalleAutorizacionTitularSubsidioService.getDetalleAutorizacionTitularSubsidioPorIdSubsidioAndIdTitular(
+          this.subsidio.idSubsidio,this.titular.idTitular)
+        .subscribe((response) => {
+          if(response.mensaje == 'OK'){
+            this.detalleAutorizacionTitularSubsidio = response.detalleAutorizacionTitularSubsidio;
+
+          } else{
+            this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
+            this.detalleAutorizacionTitularSubsidio.causaAutorizacionSubsidio = new CausaAutorizacionSubsidio();
+            this.detalleAutorizacionTitularSubsidio.parentesco = new Parentesco();
+          }
+        });
+
         this.bloquearDatos = false;
         this.bloquearDatosPrioritarios = false;
         this.bloquearDatosPrioritariosTipoDocumento = false;
         this.nuevo = false;
       }
-    } else {
+    } else {//NUEVO
       this.titulomodal = 'Nuevo Registro';
       this.titular = new Titular();
       this.titular.beneficiario = new Beneficiario();
@@ -323,6 +355,9 @@ export class TitularSuppvComponent implements OnInit {
       this.titular.beneficiario.complemento = this.buscarBeneficiario.complemento;
       this.titular.beneficiario.fechaNacimiento = new Date(formatdatepicker(this.buscarBeneficiario.fechaNacimiento));
       this.titular.beneficiario.genero = new Genero();
+      this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
+      this.detalleAutorizacionTitularSubsidio.causaAutorizacionSubsidio = new CausaAutorizacionSubsidio();
+      this.detalleAutorizacionTitularSubsidio.parentesco = new Parentesco();
 
       this.titular.beneficiario.pais = this.paises.filter(pais => pais.descripcionPais == "BOLIVIA")[0];
 
@@ -373,9 +408,7 @@ export class TitularSuppvComponent implements OnInit {
                       if(element.titular.idTitular != auxasignacionesTitular.titular.idTitular){
                         element.estado = false;
                         this.asignacionTitularSuppvService.updateAsignacionTitularSuppv(element)
-                        .subscribe((response) => {
-
-                        });
+                        .subscribe((response) => { });
                       }
                     });
 
@@ -416,7 +449,47 @@ export class TitularSuppvComponent implements OnInit {
                     
                     this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
                     .subscribe((response) => {
-                      
+                      this.detalleAutorizacionTitularSubsidio.asignacionTitularSuppv = response.asignacionTitularSuppv;
+
+                      this.detalleAutorizacionTitularSubsidioService.createDetalleAutorizacionTitularSubsidio(this.detalleAutorizacionTitularSubsidio)
+                      .subscribe((response) => {
+                        this.detalleAutorizacionTitularSubsidio = response.detalleAutorizacionTitularSubsidio;
+
+                        swal.fire({
+                          title: 'Nuevo Registro',
+                          html:
+                          `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
+                          icon: 'success',
+                          confirmButtonColor: '#3085d6',
+                          confirmButtonText: 'Si'
+                        })
+                        .then((result) => {
+                          if (result.value) {
+                            this.close();
+                            this.router.navigate([this.ruta, this.subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]);
+                          }
+                        });
+
+                      });
+
+                    });
+
+                  }
+                }
+                else{//no tiene asignado un titular
+                  this.asignacionTitularSuppv = new AsignacionTitularSuppv();
+                  this.asignacionTitularSuppv.titular = this.titular;
+                  this.asignacionTitularSuppv.subsidio = this.subsidio;
+                  this.asignacionTitularSuppv.estado = true;
+                  
+                  this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
+                  .subscribe((response) => {
+                    this.detalleAutorizacionTitularSubsidio.asignacionTitularSuppv = response.asignacionTitularSuppv;
+
+                    this.detalleAutorizacionTitularSubsidioService.createDetalleAutorizacionTitularSubsidio(this.detalleAutorizacionTitularSubsidio)
+                    .subscribe((response) => {
+                      this.detalleAutorizacionTitularSubsidio = response.detalleAutorizacionTitularSubsidio;
+
                       swal.fire({
                         title: 'Nuevo Registro',
                         html:
@@ -431,36 +504,9 @@ export class TitularSuppvComponent implements OnInit {
                           this.router.navigate([this.ruta, this.subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]);
                         }
                       });
-          
+
                     });
 
-                  }
-
-                }
-                else{//no tiene asignado un titular
-                  this.asignacionTitularSuppv = new AsignacionTitularSuppv();
-                  this.asignacionTitularSuppv.titular = this.titular;
-                  this.asignacionTitularSuppv.subsidio = this.subsidio;
-                  this.asignacionTitularSuppv.estado = true;
-                  
-                  this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
-                  .subscribe((response) => {
-                    
-                    swal.fire({
-                      title: 'Nuevo Registro',
-                      html:
-                      `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
-                      icon: 'success',
-                      confirmButtonColor: '#3085d6',
-                      confirmButtonText: 'Si'
-                    })
-                    .then((result) => {
-                      if (result.value) {
-                        this.close();
-                        this.router.navigate([this.ruta, this.subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]);
-                      }
-                    });
-        
                   });
                 }
                 
@@ -481,62 +527,67 @@ export class TitularSuppvComponent implements OnInit {
 
                   var auxasignacionesTitular = this.asignacionesTitularSuppv.filter(
                     asignacionTitularSuppv => asignacionTitularSuppv.titular.idTitular == this.titular.idTitular)[0];
-                    if(auxasignacionesTitular != undefined){//el titular ya fue asignado anteriormente
-                      this.asignacionesTitularSuppv.forEach(element => {//todos los titulares se los da de baja
-                        element.estado = false;
-                        this.asignacionTitularSuppvService.updateAsignacionTitularSuppv(element)
-                        .subscribe((response) => {
+                  if(auxasignacionesTitular != undefined){//el titular ya fue asignado anteriormente
+                    this.asignacionesTitularSuppv.forEach(element => {//todos los titulares se los da de baja
+                      element.estado = false;
+                      this.asignacionTitularSuppvService.updateAsignacionTitularSuppv(element)
+                      .subscribe((response) => { });
+                    });
 
-                        });
-                      });
-  
-                      auxasignacionesTitular.estado = true;
-                      this.asignacionTitularSuppvService.updateAsignacionTitularSuppv(auxasignacionesTitular)
-                      .subscribe((response) => {
-                        
-                        swal.fire({
-                          title: 'Nuevo Registro',
-                          html:
-                          `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
-                          icon: 'success',
-                          confirmButtonColor: '#3085d6',
-                          confirmButtonText: 'Si'
-                        })
-                        .then((result) => {
-                          if (result.value) {
-                            this.close();
-                            this.router.navigate([this.ruta, this.subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]);
-                          }
-                        });
-                      });
-  
-                    }
-                    else{//no fue asignado como titular al SUPPV
-                      this.asignacionesTitularSuppv.forEach(element => {//todos los titulares se los da de baja
-                        element.estado = false;
-                        this.asignacionTitularSuppvService.updateAsignacionTitularSuppv(element)
-                        .subscribe((response) => {
-                          
-                        });
-                      });
-  
-                      this.beneficiarioCondicion = new BeneficiarioCondicion();
-                      this.beneficiarioCondicion.beneficiario = this.titular.beneficiario;
-                      this.beneficiarioCondicion.estado = true;
-                      this.beneficiarioCondicion.tipoBeneficiario = this.tipoBeneficiario;
+                    auxasignacionesTitular.estado = true;
+                    this.asignacionTitularSuppvService.updateAsignacionTitularSuppv(auxasignacionesTitular)
+                    .subscribe((response) => {
                       
-                      this.beneficiarioCondicionService.createBeneficiarioCondicion(this.beneficiarioCondicion)
+                      // this.detalleAutorizacionTitularSubsidioService.updateDetalleAutorizacionTitularSubsidio()
+                      // .subscribe((response) => {
+
+                      // });
+                      swal.fire({
+                        title: 'Nuevo Registro',
+                        html:
+                        `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
+                        icon: 'success',
+                        confirmButtonColor: '#3085d6',
+                        confirmButtonText: 'Si'
+                      })
+                      .then((result) => {
+                        if (result.value) {
+                          this.close();
+                          this.router.navigate([this.ruta, this.subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]);
+                        }
+                      });
+                    });
+
+                  }
+                  else{//no fue asignado como titular al SUPPV
+                    this.asignacionesTitularSuppv.forEach(element => {//todos los titulares se los da de baja
+                      element.estado = false;
+                      this.asignacionTitularSuppvService.updateAsignacionTitularSuppv(element)
+                      .subscribe((response) => { });
+                    });
+
+                    this.beneficiarioCondicion = new BeneficiarioCondicion();
+                    this.beneficiarioCondicion.beneficiario = this.titular.beneficiario;
+                    this.beneficiarioCondicion.estado = true;
+                    this.beneficiarioCondicion.tipoBeneficiario = this.tipoBeneficiario;
+                    
+                    this.beneficiarioCondicionService.createBeneficiarioCondicion(this.beneficiarioCondicion)
+                    .subscribe((response) => {
+                      this.beneficiarioCondicion = response;
+            
+                      this.asignacionTitularSuppv = new AsignacionTitularSuppv();
+                      this.asignacionTitularSuppv.titular = this.titular;
+                      this.asignacionTitularSuppv.subsidio = this.subsidio;
+                      this.asignacionTitularSuppv.estado = true;
+                      
+                      this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
                       .subscribe((response) => {
-                        this.beneficiarioCondicion = response;
-              
-                        this.asignacionTitularSuppv = new AsignacionTitularSuppv();
-                        this.asignacionTitularSuppv.titular = this.titular;
-                        this.asignacionTitularSuppv.subsidio = this.subsidio;
-                        this.asignacionTitularSuppv.estado = true;
-                        
-                        this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
+                        this.detalleAutorizacionTitularSubsidio.asignacionTitularSuppv = response.asignacionTitularSuppv;
+
+                        this.detalleAutorizacionTitularSubsidioService.createDetalleAutorizacionTitularSubsidio(this.detalleAutorizacionTitularSubsidio)
                         .subscribe((response) => {
-                          
+                          this.detalleAutorizacionTitularSubsidio = response.detalleAutorizacionTitularSubsidio;
+
                           swal.fire({
                             title: 'Nuevo Registro',
                             html:
@@ -551,12 +602,13 @@ export class TitularSuppvComponent implements OnInit {
                               this.router.navigate([this.ruta, this.subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]);
                             }
                           });
-              
                         });
                         
                       });
-  
-                    }
+                      
+                    });
+
+                  }
                 }
                 else{//no tiene asignado un titular
                   this.beneficiarioCondicion = new BeneficiarioCondicion();
@@ -566,7 +618,7 @@ export class TitularSuppvComponent implements OnInit {
                   
                   this.beneficiarioCondicionService.createBeneficiarioCondicion(this.beneficiarioCondicion)
                   .subscribe((response) => {
-                    this.beneficiarioCondicion = response;
+                    this.beneficiarioCondicion = response.beneficiarioCondicion;
           
                     this.asignacionTitularSuppv = new AsignacionTitularSuppv();
                     this.asignacionTitularSuppv.titular = this.titular;
@@ -575,20 +627,26 @@ export class TitularSuppvComponent implements OnInit {
                     
                     this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
                     .subscribe((response) => {
-                      
-                      swal.fire({
-                        title: 'Nuevo Registro',
-                        html:
-                        `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
-                        icon: 'success',
-                        confirmButtonColor: '#3085d6',
-                        confirmButtonText: 'Si'
-                      })
-                      .then((result) => {
-                        if (result.value) {
-                          this.close();
-                          this.router.navigate([this.ruta, this.subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]);
-                        }
+                      this.detalleAutorizacionTitularSubsidio.asignacionTitularSuppv = response.asignacionTitularSuppv;
+
+                      this.detalleAutorizacionTitularSubsidioService.createDetalleAutorizacionTitularSubsidio(this.detalleAutorizacionTitularSubsidio)
+                      .subscribe((response) => {
+                        this.detalleAutorizacionTitularSubsidio = response.detalleAutorizacionTitularSubsidio;
+
+                        swal.fire({
+                          title: 'Nuevo Registro',
+                          html:
+                          `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
+                          icon: 'success',
+                          confirmButtonColor: '#3085d6',
+                          confirmButtonText: 'Si'
+                        })
+                        .then((result) => {
+                          if (result.value) {
+                            this.close();
+                            this.router.navigate([this.ruta, this.subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]);
+                          }
+                        });
                       });
           
                     });
@@ -639,8 +697,6 @@ export class TitularSuppvComponent implements OnInit {
               var auxasignacionesTitular = this.asignacionesTitularSuppv.filter(
                 asignacionTitularSuppv => asignacionTitularSuppv.titular.idTitular == this.titular.idTitular)[0];
                 
-              console.log(auxasignacionesTitular);
-
               if(auxasignacionesTitular != undefined){//el titular ya fue asignado anteriormente
                 this.asignacionesTitularSuppv.forEach(element => {//todos los titulares se los da de baja
                   if(element.titular.idTitular != auxasignacionesTitular.titular.idTitular){
@@ -884,6 +940,16 @@ export class TitularSuppvComponent implements OnInit {
       ? false
       : o1.idPais === o2.idPais;
   }
+  compararCausaAutorizacionSubsidio(o1: CausaAutorizacionSubsidio, o2: CausaAutorizacionSubsidio): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
+  }
+  compararParentesco(o1: Parentesco, o2: Parentesco): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParentesco === o2.idParentesco;
+  }
 
   cambioPagina(event) {
     this.buscaPersona(undefined);
@@ -910,5 +976,17 @@ export class TitularSuppvComponent implements OnInit {
   }
   verHistorialTitular(historialTutor){
     this.ngModal.open(historialTutor, this.modalOptions);
+  }
+  getAllParentescos() {
+    this.parentescoService.getAllParentesco()
+    .subscribe((response) => {
+      this.parentescos = response;
+    });
+  }
+  getAllcausaAutorizacionSubsidios() {
+    this.causaAutorizacionSubsidioService.getAllCausaAutorizacionSubsidio()
+    .subscribe((response) => {
+      this.causaAutorizacionSubsidios = response;
+    });
   }
 }

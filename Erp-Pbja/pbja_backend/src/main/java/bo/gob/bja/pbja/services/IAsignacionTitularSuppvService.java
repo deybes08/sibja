@@ -10,7 +10,7 @@ public interface IAsignacionTitularSuppvService {
 
     public AsignacionTitularSuppv findById(Long id);
 
-    public AsignacionTitularSuppv save(AsignacionTitularSuppv ssignacionTitularSuppv);
+    public AsignacionTitularSuppv save(AsignacionTitularSuppv asignacionTitularSuppv);
 
     public void delete(Long id);
 

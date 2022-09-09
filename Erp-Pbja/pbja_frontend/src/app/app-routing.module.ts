@@ -21,6 +21,7 @@ import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.c
 import { TipoBeneficiarioComponent } from './pages/views/tipo-beneficiario/tipo-beneficiario.component';
 import { AdministradorSuppvComponent } from './pages/views/administrador-suppv/administrador-suppv.component';
 import { TipoEmbarazoComponent } from './pages/views/tipo-embarazo/tipo-embarazo.component';
+import { CausaAutorizacionSubsidioComponent } from './pages/views/causa-autorizacion-subsidio/causa-autorizacion-subsidio.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -36,14 +37,13 @@ const routes: Routes = [
   { path: 'paqueteDepartamento', component: PaqueteDepartamentoComponent, canActivate: [AuthGuard], data: { title: 'Paquete Departamento' } },
   { path: 'tipoPuntoDistribucion', component: TipoPuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Tipo Punto Distribucion' } },
   { path: 'parentesco', component: ParentescoComponent, canActivate: [AuthGuard], data: { title: 'Parentesco' } },
-  //{ path: 'titularSuppv', component: TitularSuppvComponent, canActivate: [AuthGuard], data: { title: 'Titular SUPPV' } },
   { path: 'titularSuppv/:idsubsidio', component: TitularSuppvComponent, canActivate: [AuthGuard], data: { title: 'Titular SUPPV' } },
   { path: 'puntoDistribucion', component: PuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Punto Distribucion' } },
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
   { path: 'tipoBeneficiario', component: TipoBeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Tipo Beneficiario' } },
-  //{ path: 'administradorSuppv', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador Suppv' } },
   { path: 'administradorSuppv/:ipdersona', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador Suppv' } },
-  { path: 'tipoEmbarazo', component: TipoEmbarazoComponent, canActivate: [AuthGuard], data: { title: 'Tipo Embarazo' } }
+  { path: 'tipoEmbarazo', component: TipoEmbarazoComponent, canActivate: [AuthGuard], data: { title: 'Tipo Embarazo' } },
+  { path: 'causaAutorizacionSubsidio', component: CausaAutorizacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Causa Autorizacion Subsidio' } },
 ];
 
 @NgModule({

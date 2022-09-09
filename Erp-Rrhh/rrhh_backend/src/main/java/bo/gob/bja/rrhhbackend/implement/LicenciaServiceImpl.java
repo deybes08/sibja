@@ -16,14 +16,14 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 @Service
-public class LicenciaServiceImpl implements ILicenciaService{
-    
+public class LicenciaServiceImpl implements ILicenciaService {
+
     @Autowired
     private ILicenciaDao licenciaDao;
-    
+
     @Override
     @Transactional(readOnly = true)
-    public List<Licencia> findAll(){
+    public List<Licencia> findAll() {
         return (List<Licencia>) licenciaDao.findAll();
     }
 
@@ -63,12 +63,16 @@ public class LicenciaServiceImpl implements ILicenciaService{
         return licenciaDao.findFilePersonal(idusuario2);
     }*/
 
-    String estadoEliminado = "Eliminado";
-
     @Override
     @Transactional(readOnly = true)
     public Page<Licencia> findByFilePersonalEmpleadoIdpersonaAndEstadoJustificacionNotAndFechaInicioGreaterThanEqualAndFechaTerminoLessThanEqualAndHoraInicioGreaterThanEqualAndHoraTerminoLessThanEqual(Long idusuario, String estadoEliminado, LocalDate fechaInicio, LocalDate fechaTermino, LocalTime horaInicio, LocalTime horaTermino, Pageable pageable) {
         return licenciaDao.findByFilePersonalEmpleadoIdpersonaAndEstadoJustificacionNotAndFechaInicioGreaterThanEqualAndFechaTerminoLessThanEqualAndHoraInicioGreaterThanEqualAndHoraTerminoLessThanEqual(idusuario, estadoEliminado, fechaInicio, fechaTermino, horaInicio, horaTermino, pageable);
+    }
+    
+    @Override
+    @Transactional(readOnly = true)
+    public Page<Licencia> findByFilePersonalEmpleadoIdpersonaAndEstadoJustificacionNot(Long idusuario, String estadoEliminado,Pageable pageable) {
+        return licenciaDao.findByFilePersonalEmpleadoIdpersonaAndEstadoJustificacionNot(idusuario, estadoEliminado, pageable);
     }
 
     @Override

@@ -1,4 +1,4 @@
-export class ControlesObservados {
+export class ControlesObservadosDTO {
     
     codigoTransferencia: number;
 	codigoControl: string;
