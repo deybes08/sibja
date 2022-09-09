@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {ReclamoBancariaService} from '../reclamo-bancaria.service';
 import {ReclamoSedemService} from '../reclamo-sedem.service';
 import {catchError, tap} from 'rxjs/operators';
@@ -7,10 +7,13 @@ import {ReclamoPuntoSedem} from '../../../../entities/ReclamoPuntoSedem';
 import {Reclamo} from '../../../../entities/Reclamo';
 import {NgbDateStruct, NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
 import {BuscarBeneficiario} from '../../../../parametros/BuscarBeneficiario';
-import {fecha, formatdatepicker} from '../../../../config/constantes';
+import {formatdatepicker} from '../../../../config/constantes';
 import {ReclamoService} from '../reclamo.service';
 import swal from 'sweetalert2';
 import {throwError} from 'rxjs';
+import {environment} from '../../../../../environments/environment';
+import {UploadService} from '../../upload/upload.service';
+import {HttpEventType} from '@angular/common/http';
 
 @Component({
   selector: 'app-lista-reclamos',
@@ -33,6 +36,12 @@ export class ListaReclamosComponent implements OnInit {
   fechaLimitFin: NgbDateStruct;
   detalle: any;
   reclamo: Reclamo;
+  progreso: number;
+  carga: boolean;
+  imagen1: boolean;
+  imagen2: boolean;
+  host: string;
+  archivo: File;
 
   /*******Para paginador*******/
   itemsPage: number;
@@ -50,13 +59,14 @@ export class ListaReclamosComponent implements OnInit {
     private reclamoBancariaService: ReclamoBancariaService,
     private reclamoSedemService: ReclamoSedemService,
     private reclamoService: ReclamoService,
+    private uploadService: UploadService,
     private ngModal: NgbModal
   ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
       keyboard: false,
-      size: 'xl'
+      size: 'lg'
     };
   }
 
@@ -69,6 +79,10 @@ export class ListaReclamosComponent implements OnInit {
     const fechaActual = new Date();
     this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1 };
     this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) - 10, month: 12, day: 31 };
+    this.progreso = 0;
+    this.imagen1 = false;
+    this.imagen2 = false;
+    this.host = `${environment.host}/api/reclamo`;
     this.getMostrarReclamos(this.tipo);
   }
 
@@ -142,7 +156,6 @@ export class ListaReclamosComponent implements OnInit {
   }
 
   openModalObservacion (reclamo: Reclamo, idModal) {
-    this.modalOptions.size = 'xs';
     this.ngModal.open(idModal, this.modalOptions);
     this.reclamo = reclamo;
   }
@@ -167,6 +180,11 @@ export class ListaReclamosComponent implements OnInit {
     });
   }
 
+  openModalArchivo (reclamo: Reclamo, idModal) {
+    this.reclamo = reclamo;
+    this.ngModal.open(idModal, this.modalOptions);
+  }
+
   cambioPagina(event) {
     this.pagina = event - 1;
     this.getMostrarReclamos(this.tipo);
@@ -181,4 +199,59 @@ export class ListaReclamosComponent implements OnInit {
     this.habilitarBusqueda = false;
     this.getMostrarReclamos(this.tipo);
   }
+
+  // Metodos para la imagen
+  normal() {
+    this.imagen1 = false;
+    this.imagen2 = false;
+  }
+
+  ampliar(imagen) {
+    if (imagen === 'img1') {
+      this.imagen2 = true;
+    } else {
+      this.imagen1 = true;
+    }
+  }
+
+  // Metodos para cargar el archivo
+  seleccionarArchivo (event) {
+    this.archivo = event.target.files[0];
+    this.progreso = 0;
+    const nombreArchivo = event.target.files[0].name;
+    const extensionesPermitidas = /(.jpg|.jpeg|.png|.gif)$/i;
+    if (!extensionesPermitidas.exec(nombreArchivo)) {
+      swal.fire(
+        'Error al selecionar el Archivo',
+        'El archivo debe pertenecer a uno de los siguientes tipos Imagen',
+        'error'
+      );
+      this.archivo = null;
+    }
+  }
+
+  subirArchivo (reclamo: Reclamo) {
+    if (this.archivo === null && this.archivo === undefined) {
+      swal.fire('Atencion!', 'Debe selccionar un archivo para poder subir', 'error');
+    } else {
+      this.archivo = new File(new Array<Blob>(), 'Clear.jpg', {
+        type: 'application/jpg',
+      });
+    }
+    this.uploadService.subirArchivoBancaria(this.archivo, reclamo.idReclamo).subscribe((event) => {
+      if (event.type === HttpEventType.UploadProgress) {
+        this.progreso = Math.round((event.loaded / event.total) *  100);
+      } else if (event.type === HttpEventType.Response) {
+        const response: any = event.body;
+        this.ngModal.dismissAll();
+        swal.fire(
+          'El archivo se subio correctamente',
+          `<b>mensaje</b> : ${response.mensaje}`,
+          'success'
+        );
+        this.archivo = null;
+      }
+    });
+  }
+
 }
