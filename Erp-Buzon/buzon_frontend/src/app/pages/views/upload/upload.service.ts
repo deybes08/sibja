@@ -17,10 +17,10 @@ export class UploadService {
 
   subirArchivoBancaria(archivo: File, id): Observable<HttpEvent<{}>> {
     const formData = new FormData();
-    formData.append('archivo', archivo);
-    formData.append('id', id);
+    formData.append('respaldo', archivo);
+    formData.append('idReclamo', id.toString());
 
-    const req = new HttpRequest('POST', `${this.hostSubirArchivoBancaria}/respaldo/`, formData, {
+    const req = new HttpRequest('PUT', `${this.hostSubirArchivoBancaria}/respaldo/`, formData, {
       reportProgress: true
     });
 
