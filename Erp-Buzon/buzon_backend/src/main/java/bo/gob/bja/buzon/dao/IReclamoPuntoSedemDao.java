@@ -8,6 +8,6 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface IReclamoPuntoSedemDao extends JpaRepository<ReclamoPuntoSedem, Long> {
 
-    @Query(value = "Select r.* from buzon.reclamo_punto_sedem r join buzon.reclamo using (id_reclamo) join nucleo_bono.beneficiario b using(idpersona) join nucleo.persona p using(idpersona) where p.nro_documento = ?1 and p.fecha_nacimiento = ?2", nativeQuery = true)
+    @Query(value = "Select r.*,rr.* from buzon.reclamo_punto_sedem r join buzon.reclamo rr using (id_reclamo) join nucleo_bono.beneficiario b using(idpersona) join nucleo.persona p using(idpersona) where p.nro_documento = ?1 and p.fecha_nacimiento = ?2", nativeQuery = true)
     List<ReclamoPuntoSedem> buscarReclamo(String carnet, Date fechanacimiento);
 }

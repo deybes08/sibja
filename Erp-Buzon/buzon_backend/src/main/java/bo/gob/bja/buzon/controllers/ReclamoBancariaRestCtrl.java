@@ -9,6 +9,7 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import javax.imageio.ImageIO;
@@ -189,5 +190,10 @@ public class ReclamoBancariaRestCtrl {
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         response.put("reclamo", reclamoBancariaUpdate);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+    
+    @GetMapping("/reclamobancaria/buscar/reclamo/{carnet}/{fechanacimiento}")
+    public List<ReclamoBancaria> buscarReclamo(@PathVariable String carnet, @PathVariable Date fechanacimiento) {
+        return reclamobancariaService.buscarReclamoBancaria(carnet, fechanacimiento);
     }
 }
