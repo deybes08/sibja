@@ -5,7 +5,7 @@ import {tap} from 'rxjs/operators';
 import {ReclamoBancaria} from '../../../../entities/ReclamoBancaria';
 import {ReclamoPuntoSedem} from '../../../../entities/ReclamoPuntoSedem';
 import {Reclamo} from '../../../../entities/Reclamo';
-import {NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
+import {NgbDateStruct, NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
 import {BuscarBeneficiario} from '../../../../parametros/BuscarBeneficiario';
 
 @Component({
@@ -25,6 +25,8 @@ export class ListaReclamosComponent implements OnInit {
   motivo: string;
   habilitarBusqueda: boolean;
   buscarBeneficiario: BuscarBeneficiario = new BuscarBeneficiario();
+  fechaLimitInicio: NgbDateStruct;
+  fechaLimitFin: NgbDateStruct;
 
   /*******Para paginador*******/
   itemsPage: number;
@@ -57,6 +59,9 @@ export class ListaReclamosComponent implements OnInit {
     this.verLinkModal = true;
     this.habilitarBusqueda = false;
     this.motivo = '';
+    const fechaActual = new Date();
+    this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1 };
+    this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) - 10, month: 12, day: 31 };
     this.getMostrarReclamos(this.tipo);
   }
 
@@ -78,7 +83,7 @@ export class ListaReclamosComponent implements OnInit {
   getReclamosSedem () {
     this.reclamoSedemService.getAllReclamosPuntoSedem(this.pagina).pipe(
       tap(response => {
-        (response.content as ReclamoBancaria[]).forEach(reclamo => {});
+        (response.content as ReclamoPuntoSedem[]).forEach(reclamo => {});
       })
     ).subscribe(response => {
       this.reclamosSedem = response.content as ReclamoPuntoSedem[];
@@ -99,8 +104,11 @@ export class ListaReclamosComponent implements OnInit {
   }
 
   buscarReclamosBeneficiario () {
+    const { nroDocumento, fechaNacimiento } = this.buscarBeneficiario;
     if (this.tipo === 'PUNTOS SEDEM') {
-      const { nroDocumento, fechaNacimiento } = this.buscarBeneficiario;
+      this.reclamoSedemService.buscarReclamoSedem(nroDocumento, fechaNacimiento).subscribe(response => {
+        // this.reclamosSedem = response.content as
+      });
     }
   }
 
