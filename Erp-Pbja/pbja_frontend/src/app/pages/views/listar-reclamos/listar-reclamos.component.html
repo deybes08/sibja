@@ -1,0 +1,112 @@
+<panel title="{{ tituloPanel }}">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-3">
+                <select 
+                    name="tipoReclamo"
+                    class="form form-control"
+                    [(ngModel)]="tipoReclamo"
+                    (ngModelChange)="getReclamos(tipoReclamo)"
+                >
+                    <option value="undefined" disabled selected>Tipo Reclamo</option>
+                    <option value="ENTIDAD BANCARIA">ENTIDADES BANCARIAS</option>
+                    <option value="PUNTO SEDEM">PUNTOS DE DISTRIBUCION</option>
+                </select>
+            </div>
+        </div>
+        <div class="pt-2" data-scrollbar="true" data-height="280px" *ngIf="tipoReclamo === 'ENTIDAD BANCARIA'">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="reclamosBancaria?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet" *ngIf="reclamosBancaria?.length>0">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Persona</th>
+                            <th>Sucursal</th>
+                            <th>Motivo</th>
+                            <th class="text-center">Fecha de Reclamo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let reclamoBancaria of reclamosBancaria; let i = index " >
+                            <td>{{i + 1}}</td>
+                            <td class="text-info">
+                              {{ reclamoBancaria.persona.nombres }} {{ reclamoBancaria.persona.primerApellido }}
+                            </td>
+                            <td>
+                              {{ reclamoBancaria.sucursalentidadbancaria.direccion }}
+                            </td>
+                            <td>{{ reclamoBancaria.motivo }}</td>
+                            <td class="text-center">{{ reclamoBancaria.fecharegistro  | date: 'dd/MM/yyyy' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+    
+                <ngb-pagination
+                    class="d-flex justify-content-center table-responsive"
+                    *ngIf="reclamosBancaria?.length>0"
+                    (pageChange)="cambioPagina($event)"
+                    [collectionSize]="totalElements"
+                    [(page)]="currenPage"
+                    [pageSize]="itemsPage"
+                    [maxSize]="10"
+                    [rotate]="true"
+                    [boundaryLinks]="true"
+                >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+                </ngb-pagination>
+            </div>
+    
+        </div>
+        <div class="pt-2" data-scrollbar="true" data-height="280px" *ngIf="tipoReclamo === 'PUNTO SEDEM'">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="reclamosSedem?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table table-hover table-stripet" *ngIf="reclamosSedem?.length>0">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Persona</th>
+                            <th>Punto de Distribución</th>
+                            <th>Motivo</th>
+                            <th>Fecha de Reclamo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let reclamo of reclamosSedem; let i = index " >
+                            <td>{{i + 1}}</td>
+                            <td class="text-info">
+                              {{ reclamo.persona.nombres }} {{ reclamo.persona.primerApellido }}
+                            </td>
+                            <td>
+                              {{ reclamo.puntodistribucionsedem.codigo }} - {{ reclamo.puntodistribucionsedem.nombre }}
+                            </td>
+                            <td>{{ reclamo.motivo }}</td>
+                            <td class="text-center">{{ reclamo.fecharegistro  | date: 'dd/MM/yyyy' }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+    
+                <ngb-pagination
+                    class="d-flex justify-content-center table-responsive"
+                    *ngIf="reclamosSedem?.length>0"
+                    (pageChange)="cambioPagina($event)"
+                    [collectionSize]="totalElements"
+                    [(page)]="currenPage"
+                    [pageSize]="itemsPage"
+                    [maxSize]="10"
+                    [rotate]="true"
+                    [boundaryLinks]="true"
+                >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+                </ngb-pagination>
+            </div>
+    
+        </div>
+    </div>
+</panel>

@@ -32,6 +32,11 @@ public class InfraestructuraRestCtrl {
         return infraestructuraService.findAll();
     }
 
+    @GetMapping("/infraestructura/activos")
+    public List<Infraestructura> infraestrurasActivos(){
+        return infraestructuraService.findByEstadoTrue();
+    }
+
     @GetMapping("/infraestructura/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){
         

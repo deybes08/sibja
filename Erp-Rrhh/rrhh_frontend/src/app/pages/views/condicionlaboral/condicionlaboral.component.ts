@@ -23,6 +23,12 @@ import { Planta } from '../../../entities/planta';
 
 import { PaginadorService } from '../../../components/paginador/paginador.service';
 import { environment } from '../../../../environments/environment';
+import { InfraestructuraService } from '../infraestructura/infraestructura.service';
+import { Infraestructura } from '../../../entities/infraestructura';
+import { PisoService } from '../piso/piso.service';
+import { Piso } from '../../../entities/piso';
+import { OficinaService } from '../oficina/oficina.service';
+import { Oficina } from '../../../entities/oficina';
 
 @Component({
   selector: 'app-condicionlaboral',
@@ -50,6 +56,11 @@ export class CondicionlaboralComponent implements OnInit {
   contratoInformacion: CondicionLaboral;
   plantaInformacion: CondicionLaboral;
   itemInformacion: OrganigramaDetalle;
+  infraestructuras: Infraestructura[];
+  infraestructura: Infraestructura;
+  pisos: Piso[];
+  piso: Piso;
+  oficinas: Oficina[];
 
   modalOptions: NgbModalOptions;
 
@@ -87,13 +98,16 @@ export class CondicionlaboralComponent implements OnInit {
   /*****************************/
 
   constructor(
-    private empleadoService: EmpleadoService, 
-    private condicionLaboralService: CondicionlaboralService, 
-    private activateRoute: ActivatedRoute, 
-    private ngModal: NgbModal, 
-    private tipoContratoService: TipocontratoService,
-    private fuenteFinanciamientoService: FuentefinanciamientoService, 
-    private paginadorService:PaginadorService) {
+      private empleadoService: EmpleadoService, 
+      private condicionLaboralService: CondicionlaboralService, 
+      private activateRoute: ActivatedRoute, 
+      private ngModal: NgbModal, 
+      private tipoContratoService: TipocontratoService,
+      private fuenteFinanciamientoService: FuentefinanciamientoService, 
+      private infraestructuraService: InfraestructuraService,
+      private pisoService: PisoService,
+      private oficinaService: OficinaService
+    ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
@@ -114,6 +128,7 @@ export class CondicionlaboralComponent implements OnInit {
     this.ruta = '/filepersonal';
 
     this.getAllEntidad();
+    this.getInfraestrurasActivos();
   }
 
   getEmpleado(idempleado) {
@@ -396,6 +411,27 @@ export class CondicionlaboralComponent implements OnInit {
       this.botonNuevoPlanta = false;
       this.botonNuevoContrato = true;
       swal.fire('Nuevo Registro', `<b>Contrato</b> : ${response.mensaje}`, 'success');
+    });
+  }
+
+  getInfraestrurasActivos() {
+    this.infraestructuraService.getAllInfraestructuraActivos()
+    .subscribe((response) => {
+      this.infraestructuras = response;
+    })
+  }
+
+  getAllPiso() {
+    this.pisoService.getAllPiso(this.infraestructura)
+    .subscribe((response) => {
+      this.pisos = response;
+    });
+  }
+
+  getAllOficina() {
+    this.oficinaService.getAllOficinasByPiso(this.piso)
+    .subscribe((response) => {
+      this.oficinas = response;
     });
   }
 

@@ -16,4 +16,8 @@ export class DepartamentoService {
   getAllDepartamentos(): Observable<Departamento[]> {
     return this.http.get<Departamento[]>(this.host);
   }
+
+  getAllDepartamentosActivos(): Observable<Departamento[]> {
+    return this.http.get<Departamento[]>(`${this.host}/activos`);
+  }
 }

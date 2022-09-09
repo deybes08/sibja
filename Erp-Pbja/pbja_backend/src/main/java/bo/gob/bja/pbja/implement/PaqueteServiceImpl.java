@@ -46,4 +46,9 @@ public class PaqueteServiceImpl implements IPaqueteService{
     public Page<Paquete> findPaquetes(String descripcion,Pageable pageable) {
         return paqueteDao.findPaquetes(descripcion,pageable);
     }
+
+    @Override
+    public List<Paquete> findPaqueteByBeneficiario(Long idPersona) {
+        return paqueteDao.findPaqueteByBeneficiario(idPersona);
+    }
 }

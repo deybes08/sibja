@@ -17,4 +17,6 @@ public interface IPaqueteService {
     public void delete(Long id); 
 
     public Page<Paquete> findPaquetes(String descripcion,Pageable pageable); 
+
+    public List<Paquete> findPaqueteByBeneficiario(Long idPersona);
 }

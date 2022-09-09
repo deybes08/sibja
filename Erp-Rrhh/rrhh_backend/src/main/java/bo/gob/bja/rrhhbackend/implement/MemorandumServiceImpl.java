@@ -9,20 +9,18 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.rrhhbackend.dao.IMemorandumDao;
-import bo.gob.bja.rrhhbackend.entities.FilePersonal;
 import bo.gob.bja.rrhhbackend.entities.Memorandum;
-import bo.gob.bja.rrhhbackend.entities.TipoMemorandum;
 import bo.gob.bja.rrhhbackend.services.IMemorandumService;
 
 @Service
-public class MemorandumServiceImpl implements IMemorandumService{
-    
+public class MemorandumServiceImpl implements IMemorandumService {
+
     @Autowired
     private IMemorandumDao memorandumDao;
-    
+
     @Override
     @Transactional(readOnly = true)
-    public List<Memorandum> findAll(){
+    public List<Memorandum> findAll() {
         return (List<Memorandum>) memorandumDao.findAll();
     }
 
@@ -47,6 +45,7 @@ public class MemorandumServiceImpl implements IMemorandumService{
     @Override
     public Page<Memorandum> findByTipoMemorandumAndFilePersonal(Long idTipoMemorandum, Long idFilePersonal,
             String nroMemorandum, Pageable pageable) {
-        return memorandumDao.findByTipoMemorandumAndFilePersonal(idTipoMemorandum, idFilePersonal, nroMemorandum, pageable);
+        return memorandumDao.findByTipoMemorandumAndFilePersonal(idTipoMemorandum, idFilePersonal, nroMemorandum,
+                pageable);
     }
 }

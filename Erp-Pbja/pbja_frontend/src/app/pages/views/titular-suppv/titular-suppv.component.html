@@ -1,105 +1,143 @@
 <panel title="{{tituloPanel}}" >
   <div class="panel-body">
-      <div class="row">
-          <div class="col-md-3 text-left">Total encontrados {{total}}</div>
-          <div class="col-md-6">
-            <div class="input-group">
-              <input
-                type="text" [(ngModel)]="buscarBeneficiario.nroDocumento"
-                name="documentoB" class="form-control"
-                placeholder="Documento Identidad" #documentoB="ngModel"
-                [ngClass]="{'is-invalid': documentoB?.errors && (documentoB?.touched || documentoB?.dirty),
-                'is-valid':documentoB?.valid}" 
-                (ngModelChange)="buscarBeneficiario.nroDocumento = $event.toUpperCase()">
-              <h2> - </h2>
-              <input
-                type="text" [(ngModel)]="buscarBeneficiario.complemento"
-                name="complemento" class="form-control"
-                placeholder="Complemento" #complemento="ngModel"
-                [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
-                'is-valid':complemento?.valid}"
-                (ngModelChange)="buscarBeneficiario.complemento = $event.toUpperCase()">
-              <input 
-                class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker 
-                #fechaN="ngbDatepicker" [minDate]="fechaLimitInicio" [maxDate]="fechaLimitFin"
-                [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
-                (click)="fechaN.toggle()" [disabled]="false" readonly>
-                <button 
-                class="btn btn-primary fa fa-calendar" (click)="fechaN.toggle()" type="button">
-                </button>
-
-              <span class="input-group-append">
-                <button class="btn btn-info" type="button" title="BUSCAR"
-                (click)="buscaPersona(am)"><i class="fa fa-search"></i></button>
-              </span>
+    <div class="row">
+      
+      <div class="col-md-11">
+        <div class="panel panel-info">
+            <div class="panel-heading">
+              <b>Datos Generales de la beneficiaria del Subsidio</b>
             </div>
-          </div>
-          <div class="col-md-3 text-right">
-            <a 
-                href="javascript:void(0)" 
-                title="VOLVER AL ADMINISTRADOR DE BENEFICIARIOS" 
-                class="btn btn-md btn-black" 
-                [routerLink]="[ruta, subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]">
-                    <i class="fa fa-arrow-left"></i>
-                </a>
-          </div>
-      </div>
-<!-- tabla persona -->
-      <div data-scrollbar="true" data-height="280px">
-        <div class="table-responsive">
-            <div class="alert alert-info" *ngIf="titulares?.length == 0">
-                <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
-            </div>
-            <table class="table table-hover table-stripet" *ngIf="titulares?.length>0">
-                <thead>
-                    <tr>
-                        <th>Nro.</th>
-                        <th>Número Documento</th>
-                        <th>Complemento</th>
-                        <th>Primer Apellido</th>
-                        <th>Segundo Apellido</th>
-                        <th>Nombres</th>
-                        <th>Fecha Nacimiento</th>
-                        <th>Genero</th>
-                        <th>Opciones</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr *ngFor="let titular of titulares; let i = index " >
-                        <td>{{i + 1}}</td>
-                        <td>{{titular.beneficiario.nroDocumento}}</td>
-                        <td>{{titular.beneficiario.complemento}}</td>
-                        <td>{{titular.beneficiario.primerApellido}}</td>
-                        <td>{{titular.beneficiario.segundoApellido}}</td>
-                        <td>{{titular.beneficiario.nombres}}</td>
-                        <td>{{titular.beneficiario.fechaNacimiento}}</td>
-                        <td>{{titular.beneficiario.genero.descripcion}}</td>
-                        <td>
-                            <a
-                            href="javascript:void(0)" class="btn btn-sm btn-warning mr-1"
-                            title="VER DATOS" [hidden]="titularRepetido==false"
-                            (click)="amTitular(titular,am)"><i class="fa fa-edit"></i></a>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+            <div class="panel-body bg-purple-transparent-1">
+              <div class="row">
+                <div class="col-md-4">
+                  <b>
+                    <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                    <label>
+                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.primerApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.segundoApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.nombres}}
+                    </label>
+                  </b>
+                </div>
+                <div class="col-md-4">
+                  <b>
+                    <label class="text-info mr-2">FECHA NACIMEINTO:</label>
+                    <label>
+                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.fechaNacimiento}}
+                    </label>
+                  </b>
+                </div>
+                <div class="col-md-4">
+                  <b>
+                    <label class="text-info mr-2">NRO. DOCUMENTO:</label>
+                    <label>
+                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento}}
+                    </label>
+                  </b>
+                </div>
 
-            <ngb-pagination
-            class="d-flex justify-content-center table-responsive"
-            *ngIf="titulares?.length>0"
-            (pageChange)="cambioPagina($event)"
-            [collectionSize]="totalElements"
-            [(page)]="currenPage"
-            [pageSize]="itemsPage"
-            [maxSize]="10"
-            [rotate]="true"
-            [boundaryLinks]="true"
-            >
-                <ng-template ngbPaginationPrevious>Anterior</ng-template>
-                <ng-template ngbPaginationNext>Siguiente</ng-template>
-            </ngb-pagination>
+              </div>
+            </div>
         </div>
       </div>
+      <div class="col-md-1 text-right">
+        <a 
+        href="javascript:void(0)" 
+        title="VOLVER AL ADMINISTRADOR DE BENEFICIARIOS" 
+        class="btn btn-md btn-black" 
+        [routerLink]="[ruta, subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]">
+            <i class="fa fa-arrow-left"></i>
+        </a>
+      </div>
+    </div>
+
+    <!-- parametros de busqueda -->
+    <div class="row">
+        <div class="col-md-3 text-left">Total encontrados {{total}}</div>
+        <div class="col-md-6">
+          <div class="input-group">
+            <input
+              type="text" [(ngModel)]="buscarBeneficiario.nroDocumento"
+              name="documentoB" class="form-control"
+              placeholder="Documento Identidad" #documentoB="ngModel"
+              [ngClass]="{'is-invalid': documentoB?.errors && (documentoB?.touched || documentoB?.dirty),
+              'is-valid':documentoB?.valid}" 
+              (ngModelChange)="buscarBeneficiario.nroDocumento = $event.toUpperCase()">
+            <h2> - </h2>
+            <input
+              type="text" [(ngModel)]="buscarBeneficiario.complemento"
+              name="complemento" class="form-control"
+              placeholder="Complemento" #complemento="ngModel"
+              [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
+              'is-valid':complemento?.valid}"
+              (ngModelChange)="buscarBeneficiario.complemento = $event.toUpperCase()">
+            <input 
+              class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker 
+              #fechaN="ngbDatepicker" [minDate]="fechaLimitInicio" [maxDate]="fechaLimitFin"
+              [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
+              (click)="fechaN.toggle()" [disabled]="false" readonly>
+              <button 
+              class="btn btn-primary fa fa-calendar" (click)="fechaN.toggle()" type="button">
+              </button>
+
+            <span class="input-group-append">
+              <button class="btn btn-info" type="button" title="BUSCAR"
+              (click)="buscaPersona(am)"><i class="fa fa-search"></i></button>
+            </span>
+          </div>
+        </div>
+        <div class="col-md-3 text-right">
+          <a
+          title="Historial de titulares" 
+          class="btn btn-md btn-warning"
+          (click)="verHistorialTitular(historialTutor)">
+              Historial de titulares
+          </a>
+        </div>
+    </div>
+    <!-- tabla persona -->
+    <div data-scrollbar="true" data-height="280px">
+      <div class="table-responsive">
+          <div class="alert alert-info" *ngIf="titulares?.length == 0">
+              <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+          </div>
+          <table class="table table-hover table-stripet" *ngIf="titulares?.length>0">
+              <thead>
+                  <tr>
+                      <th>Nro.</th>
+                      <th>Número Documento</th>
+                      <th>Complemento</th>
+                      <th>Expedido</th>
+                      <th>Primer Apellido</th>
+                      <th>Segundo Apellido</th>
+                      <th>Nombres</th>
+                      <th>Fecha Nacimiento</th>
+                      <th>Genero</th>
+                      <th>Opciones</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr *ngFor="let titular of titulares; let i = index " >
+                      <td>{{i + 1}}</td>
+                      <td>{{titular.beneficiario.nroDocumento}}</td>
+                      <td>{{titular.beneficiario.complemento}}</td>
+                      <td>{{titular.beneficiario.extension}}</td>
+                      <td>{{titular.beneficiario.primerApellido}}</td>
+                      <td>{{titular.beneficiario.segundoApellido}}</td>
+                      <td>{{titular.beneficiario.nombres}}</td>
+                      <td>{{titular.beneficiario.fechaNacimiento}}</td>
+                      <td>{{titular.beneficiario.genero.descripcion}}</td>
+                      <td>
+                          <a
+                          href="javascript:void(0)" class="btn btn-sm btn-warning mr-1"
+                          title="VER DATOS" [hidden]="titularRepetido==false"
+                          (click)="amTitular(titular,am)"><i class="fa fa-edit"></i></a>
+                      </td>
+                  </tr>
+              </tbody>
+          </table>
+
+      </div>
+    </div>
+
   </div>
 
 </panel>
@@ -144,10 +182,12 @@
                 <div class="col-md-12">
                   <b class="text-danger">*</b><label for="tipoDocumento">Tipo Documento</label>
                   <select
-                  [disabled]="!bloquearDatosPrioritariosTipoDocumento"
-                  [compareWith]="compararTipoDocumento" class="form-control small p-l-5 p-r-5"
+                  [disabled]="!bloquearDatos"
+                  [compareWith]="compararTipoDocumento" 
+                  class="form-control small p-l-5 p-r-5"
                   [ngClass]="{'is-invalid animated shake': tipoDocumento?.errors && (tipoDocumento?.touched || tipoDocumento?.dirty), 'is-valid':tipoDocumento?.valid}"
-                  name="tipoDocumento" [(ngModel)]="titular.beneficiario.tipoDocumento"
+                  name="tipoDocumento" 
+                  [(ngModel)]="titular.beneficiario.tipoDocumento"
                   (ngModelChange)="(validarCamposTipoDocumento(titular.beneficiario.tipoDocumento))"
                   #tipoDocumento="ngModel">
                     <option *ngFor="let tipoDocumento of tipoDocumentos" [ngValue]="tipoDocumento">
@@ -159,9 +199,12 @@
                 <div class="col-md-5">
                   <b class="text-danger">*</b><label for="documento">Documento</label>
                   <input
-                  type="text" [(ngModel)]="titular.beneficiario.nroDocumento"
-                  name="documento" class="form-control"
-                  placeholder="Documento" #documento="ngModel"
+                  type="text" 
+                  [(ngModel)]="titular.beneficiario.nroDocumento"
+                  name="documento" 
+                  class="form-control"
+                  placeholder="Documento" 
+                  #documento="ngModel"
                   [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
                   'is-valid':documento?.valid}" readonly
                   (ngModelChange)="titular.beneficiario.nroDocumento = $event.toUpperCase()"  required>
@@ -172,7 +215,8 @@
                 <div class="col-md-3" *ngIf="mostrarComplemento == true">
                   <label for="complemento">Complemento</label>
                   <input
-                  type="text" [(ngModel)]="titular.beneficiario.complemento"
+                  type="text" 
+                  [(ngModel)]="titular.beneficiario.complemento"
                   name="complemento" class="form-control" #complemento="ngModel"
                   [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
                   'is-valid':complemento?.valid}" readonly
@@ -182,8 +226,11 @@
                 <div class="col-md-4" *ngIf="mostrarExtension == true">
                   <b class="text-danger">*</b><label for="extension">Extensión</label>
                   <select
-                  name="extension" class="form-control"
-                  [(ngModel)]="titular.beneficiario.extension" #extension="ngModel"
+                  name="extension" 
+                  [disabled]="!bloquearDatos"
+                  class="form-control"
+                  [(ngModel)]="titular.beneficiario.extension"
+                   #extension="ngModel"
                   [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
                   required>
                     <option value="CH">CH</option>
@@ -216,8 +263,11 @@
                   <b class="text-danger">*</b><label for="primerApellido">Primer Apellido</label>
                   <input
                   [disabled]="!bloquearDatosPrioritarios"
-                  type="text" [(ngModel)]="titular.beneficiario.primerApellido"
-                  name="primerApellido" class="form-control" #primerApellido="ngModel"
+                  type="text" 
+                  [(ngModel)]="titular.beneficiario.primerApellido"
+                  name="primerApellido" 
+                  class="form-control" 
+                  #primerApellido="ngModel"
                   [ngClass]="{'is-invalid': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty),
                   'is-valid':primerApellido?.valid}"
                   (ngModelChange)="titular.beneficiario.primerApellido = $event.toUpperCase()"  required>
@@ -229,11 +279,24 @@
                   <label for="segundoApellido">Segundo Apellido</label>
                   <input
                   [disabled]="!bloquearDatosPrioritarios"
-                  type="text" [(ngModel)]="titular.beneficiario.segundoApellido"
-                  name="segundoApellido" class="form-control" #segundoApellido="ngModel"
+                  type="text" 
+                  [(ngModel)]="titular.beneficiario.segundoApellido"
+                  name="segundoApellido" 
+                  class="form-control" 
+                  #segundoApellido="ngModel"
                   [ngClass]="{'is-invalid': segundoApellido?.errors && (segundoApellido?.touched || segundoApellido?.dirty),
                   'is-valid':segundoApellido?.valid}"
                   (ngModelChange)="titular.beneficiario.segundoApellido = $event.toUpperCase()">
+                </div>
+                <div class="col-md-6">
+                  <label for="celular">Tercer Apellido</label>
+                  <input 
+                  [disabled]="!bloquearDatosPrioritarios"
+                  type="text" 
+                  [(ngModel)]="titular.beneficiario.tercerApellido" 
+                  name="tercerApellido" 
+                  class="form-control"
+                  >
                 </div>
                 <div class="col-md-6">
                   <b class="text-danger">*</b><label for="nombres">Nombres</label>
@@ -293,15 +356,33 @@
 
       <div class="row">
         <div class="col-md-12">
-          <div class="panel panel-default">
+          <div class="panel panel-warning">
             <div class="panel-heading">Datos Complementários</div>
             <div class="panel-body">
               <div class="row">
 
                 <div class="col-md-3">
+                  <label for="correoElectronico">Pais</label>
+                  <select 
+                  [compareWith]="compararPais" 
+                  [disabled]="!bloquearDatos"
+                  class="form-control small p-l-5 p-r-5" 
+                  name="pais" 
+                  [(ngModel)]="titular.beneficiario.pais" 
+                  #pais="ngModel"
+                  [ngClass]="{'is-invalid animated shake': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
+                  required>
+                      <option *ngFor="let pais of paises" [ngValue]="pais">
+                          {{pais.descripcionPais}}
+                      </option>
+                  </select>
+                </div>
+                <div class="col-md-3">
                   <label for="tipoSangre">Tipo de Sangre</label>
                   <select
-                  class="form-control small p-l-5 p-r-5" name="tipoSangre"
+                  class="form-control small p-l-5 p-r-5" 
+                  [disabled]="!bloquearDatos"
+                  name="tipoSangre"
                   [(ngModel)]="titular.beneficiario.tipoSangre"
                   #tipoSangre="ngModel"
                   [ngClass]="{'is-invalid animated shake': tipoSangre?.errors && (tipoSangre?.touched || tipoSangre?.dirty), 'is-valid':tipoSangre?.valid}"
@@ -319,50 +400,43 @@
                   </select>
                 </div>
                 <div class="col-md-3">
-                  <label for="correoElectronico">Correo Electronico</label>
-                  <input
-                  type="email" [(ngModel)]="titular.beneficiario.correoElectronico"
-                  name="correoElectronico" class="form-control"
-                  placeholder="Ej. xx@presidencia.gob.bo" #correoElectronico="ngModel"
-                  minlength="9"
-                  pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$"
-                  [ngClass]="{'is-invalid': correoElectronico?.errors && (correoElectronico?.touched || correoElectronico?.dirty),
-                  'is-valid':correoElectronico?.valid}">
-                  <div class="invalid-feedback">
-                    <strong *ngIf="correoElectronico?.errors?.minlength">
-                      Se requiere {{correoElectronico?.errors?.minlength.requiredLength}} caracteres.
-                    </strong>
-                    <strong *ngIf="correoElectronico?.errors?.pattern">
-                      Ingrese un correo valido.
-                    </strong>
-                  </div>
-                </div>
-                <div class="col-md-3">
                   <label for="telefono">Teléfono</label>
                   <input
-                  type="text" [(ngModel)]="titular.beneficiario.telefono"
-                  name="telefono" class="form-control" #telefono="ngModel"
-                  [ngClass]="{'is-invalid': telefono?.errors && (telefono?.touched || telefono?.dirty),
-                  'is-valid':telefono?.valid}"
+                  type="text" 
+                  [disabled]="!bloquearDatos"
+                  [(ngModel)]="titular.beneficiario.telefono"
+                  name="telefono" 
+                  class="form-control"
+                  #telefono="ngModel"
                   (ngModelChange)="titular.beneficiario.telefono = $event.toUpperCase()">
                 </div>
                 <div class="col-md-3">
                   <label for="celular">Celular</label>
                   <input
-                  type="text" [(ngModel)]="titular.beneficiario.celular"
-                  name="celular" class="form-control" #celular="ngModel"
+                  type="text" 
+                  [disabled]="!bloquearDatos"
+                  [(ngModel)]="titular.beneficiario.celular"
+                  name="celular" 
+                  class="form-control" 
+                  #celular="ngModel"
                   [ngClass]="{'is-invalid': celular?.errors && (celular?.touched || celular?.dirty),
                   'is-valid':celular?.valid}"
+                  autocomplete="off"
                   (ngModelChange)="titular.beneficiario.celular = $event.toUpperCase()">
                 </div>
 
                 <div class="col-md-12">
                   <label for="direccion">Dirección</label>
                   <input
-                  type="text" [(ngModel)]="titular.beneficiario.direccion"
-                  name="direccion" class="form-control" #direccion="ngModel"
+                  type="text" 
+                  [disabled]="!bloquearDatos"
+                  [(ngModel)]="titular.beneficiario.direccion"
+                  name="direccion" 
+                  class="form-control" 
+                  #direccion="ngModel"
                   [ngClass]="{'is-invalid': direccion?.errors && (direccion?.touched || direccion?.dirty),
                   'is-valid':direccion?.valid}"
+                  autocomplete="off"
                   (ngModelChange)="titular.beneficiario.direccion = $event.toUpperCase()">
                 </div>
 
@@ -386,7 +460,7 @@
 
     <button
     class="btn btn-warning"
-    (click)="update()"
+    (click)="update(undefined)"
     [hidden]="nuevo"
     [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
@@ -402,3 +476,90 @@
   </div>
 </ng-template>
 <!-- end modal -->
+
+<!-- modal Historial -->
+<ng-template #historialTutor let-c="close" let-d="dismiss" >
+  <div class="modal-header">
+    <h4 class="modal-title">Historial de Titulares</h4>
+  </div>
+  <div class="modal-body">
+    <form #myForm="ngForm">
+      <div class="row">
+        <div class="col-md-12">
+          <div class="alert alert-info" *ngIf="asignacionesTitularSuppvHistorial?.length == 0">
+            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+          </div>
+        </div>
+        
+        <table class="table table-hover table-stripet" *ngIf="asignacionesTitularSuppvHistorial?.length>0">
+            <thead>
+                <tr>
+                    <th class="text-info">Nro.</th>
+                    <th colspan="2" class="text-center text-info">Datos Subsidio</th>
+                    <th colspan="6" class="text-center text-info">Datos personales de los Tutores</th>
+                    <th class="text-info">Estado</th>
+                    <th class="text-info">Opciones</th>
+                </tr>
+                <tr>
+                  <th ></th>
+                  <th>Número Embarazo</th>
+                  <th>F.U.M.</th>
+                  <th>Número Documento</th>
+                  <th>Primer Apellido</th>
+                  <th>Segundo Apellido</th>
+                  <th>Nombres</th>
+                  <th>Fecha Nacimiento</th>
+                  <th>Genero</th>
+                  <th ></th>
+                  <th ></th>
+              </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let asignacionTitularSuppvHistorial of asignacionesTitularSuppvHistorial; let i = index " >
+                    <td>{{i + 1}}</td>
+                    <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.numeroEmbarazo}}</b></td>
+                    <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.fechaUltimaMenstruacion}}</b></td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nroDocumento}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.primerApellido}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.segundoApellido}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nombres}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.fechaNacimiento}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.genero.descripcion}}</td>
+                    <td>
+                      <label 
+                        class="label label-success"
+                        *ngIf="asignacionTitularSuppvHistorial.estado==true">
+                          ACTUAL
+                        </label>
+                        <label 
+                        class="label label-default"
+                        *ngIf="asignacionTitularSuppvHistorial.estado==false">
+                          Inhabilitado
+                        </label>
+                    </td>
+                    <td>
+                      <a
+                      href="javascript:void(0)" 
+                      class="btn btn-sm btn-success mr-1" 
+                      title="Asignar como Titular"
+                      (click)="update(asignacionTitularSuppvHistorial.titular)"
+                      [hidden]="asignacionTitularSuppvHistorial.estado==true">
+                        <i class="fa fa-check-circle"></i>
+                      </a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+      </div>
+
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button
+    class="btn btn-danger"
+    (click)="close()">
+      <i class="fas fa-times"></i>
+      Cerrar
+    </button>
+  </div>
+</ng-template>

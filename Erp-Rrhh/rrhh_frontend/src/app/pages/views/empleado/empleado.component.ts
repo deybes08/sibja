@@ -4,7 +4,6 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { Administrativo } from '../../../entities/Administrativo';
-import { AsignacionRedsaludCentrosalud } from '../../../entities/AsignacionRedsaludCentrosalud';
 import { Departamento } from '../../../entities/departamento';
 import { Empleado } from '../../../entities/empleado';
 import { Genero } from '../../../entities/genero';
@@ -14,17 +13,8 @@ import { Municipio } from '../../../entities/Municipio';
 import { Oficina } from '../../../entities/oficina';
 import { Piso } from '../../../entities/piso';
 import { Provincia } from '../../../entities/Provincia';
-import { RedSalud } from '../../../entities/red-salud';
 import { TipoDocumento } from '../../../entities/tipodocumento';
-import { AsignacionRedsaludCentrosaludService } from '../asignacion-redsalud-centrosalud/asignacion-redsalud-centrosalud.service';
-import { DepartamentoService } from '../departamento/departamento.service';
 import { GeneroService } from '../genero/genero.service';
-import { InfraestructuraService } from '../infraestructura/infraestructura.service';
-import { MunicipioService } from '../municipio/municipio.service';
-import { OficinaService } from '../oficina/oficina.service';
-import { PisoService } from '../piso/piso.service';
-import { ProvinciaService } from '../provincia/provincia.service';
-import { RedSaludService } from '../red-salud/red-salud.service';
 import { TipodocumentoService } from '../tipodocumento/tipodocumento.service';
 import { EmpleadoService } from './empleado.service';
 
@@ -39,28 +29,10 @@ export class EmpleadoComponent implements OnInit {
   generos: Genero[];
   genero: Genero = new Genero();
   tipoDocumentos: TipoDocumento[];
-  infraestructuras: Infraestructura[];
-  infraestructura: Infraestructura;
-  pisos: Piso[];
-  piso: Piso;
-  oficinas: Oficina[];
-  oficina: Oficina;
   administrativos: Administrativo[];
   administrativo: Administrativo;
   medicos: Medico[];
   medico: Medico;
-  departamentos: Departamento[];
-  departamento: Departamento;
-  redesSalud: RedSalud[];
-  redSalud: RedSalud;
-  asignaciones: AsignacionRedsaludCentrosalud[];
-  asignacionRedsaludCentrosalud: AsignacionRedsaludCentrosalud;
-  provincias: Provincia[];
-  provincia: Provincia;
-  municipios: Municipio[];
-  municipio: Municipio;
-  municipioAnterior: Municipio;
-  oficinaAnterior: Oficina;
 
   total: number;
   modalOptions: NgbModalOptions;
@@ -112,15 +84,7 @@ export class EmpleadoComponent implements OnInit {
     private empleadoService: EmpleadoService,
     private ngModal: NgbModal,
     private tipoDocumentoService: TipodocumentoService,
-    private generoService: GeneroService,
-    private infraestructuraService: InfraestructuraService,
-    private pisoService: PisoService,
-    private oficinaService: OficinaService,
-    private departamentoService: DepartamentoService,
-    private redSaludService: RedSaludService,
-    private asignacionService: AsignacionRedsaludCentrosaludService,
-    private provinciaService: ProvinciaService,
-    private municipioService: MunicipioService
+    private generoService: GeneroService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -158,8 +122,6 @@ export class EmpleadoComponent implements OnInit {
 
     this.buscar = '';
     this.estadoBoton = true;
-    this.getAllInfraestructura();
-    this.getAllDepartamentos();
     this.getEmpleados('ADMINISTRATIVO');
   }
 
@@ -186,8 +148,6 @@ export class EmpleadoComponent implements OnInit {
     this.ngModal.open(amAdmin, this.modalOptions);
     
     if (administrativo !== undefined) {
-      this.infraestructura = administrativo.oficina.piso.infraestructura;
-      this.piso = administrativo.oficina.piso;
       
       this.titulo = "Edicion de Registro";
       this.administrativo = administrativo;
@@ -199,11 +159,7 @@ export class EmpleadoComponent implements OnInit {
         this.mostrarCampos = false;
       }
 
-      this.oficinaAnterior = administrativo.oficina;
       this.verDatoInfraestructura = false;
-
-      this.getAllPiso('UPDATE');
-      this.getAllOficinas('UPDATE');
     } else {
       this.titulo = "Nuevo Registro";
       this.administrativo = new Administrativo();
@@ -215,13 +171,6 @@ export class EmpleadoComponent implements OnInit {
     this.ngModal.open(amMedico, this.modalOptions);
     
     if (medico !== undefined) {
-      this.municipio = medico.municipio;
-      this.provincia = medico.municipio.provincia;
-      this.departamento = medico.municipio.provincia.departamento;
-      this.municipioAnterior = medico.municipio;
-
-      this.getAllProvinciasByDepartamentoActivos('UPDATE');
-      this.getAllMunicipiosByProvinciasActivos('UPDATE');
 
       this.titulo = "Edicion de Registro";
       this.medico = medico;
@@ -556,69 +505,6 @@ export class EmpleadoComponent implements OnInit {
     }
   }
 
-  getAllInfraestructura() {
-    this.infraestructuraService.getAllInfraestructura()
-    .subscribe((response) => {
-      this.infraestructuras = response;
-    });
-  }
-
-  getAllPiso(valor) {
-
-    if( valor == 'NUEVO' ) {
-      this.pisos = [];
-      this.oficinas = [];
-      this.piso = null;
-      this.administrativo.oficina = null;
-    }
-
-    this.pisoService.getAllPiso(this.infraestructura)
-    .subscribe((response) => {
-      this.pisos = response;
-    });
-  }
-
-  getAllPisoMedico(infraestructura, valor) {
-
-    if( valor == 'NUEVO' ) {
-      this.pisos = [];
-      this.oficinas = [];
-      this.piso = null;
-      this.medico.oficina = null;
-    }
-
-    this.pisoService.getAllPiso(infraestructura)
-    .subscribe((response) => {
-      this.pisos = response;
-    });
-  }
-
-  getAllOficinas(valor) {
-
-    if( valor == 'NUEVO' ){
-      this.oficinas = [];
-      this.administrativo.oficina = null; 
-    }
-
-    this.oficinaService.getAllOficinasByPiso(this.piso)
-    .subscribe((response) => {
-      this.oficinas = response;
-    });
-  }
-
-  getAllOficinasMedico(piso, valor) {
-
-    if( valor == 'NUEVO' ){
-      this.oficinas = [];
-      this.medico.oficina = null; 
-    }
-
-    this.oficinaService.getAllOficinasByPiso(piso)
-    .subscribe((response) => {
-      this.oficinas = response;
-    });
-  }
-
   getEmpleados(tipo){
 
     if(tipo == 'ADMINISTRATIVO') {
@@ -659,67 +545,6 @@ export class EmpleadoComponent implements OnInit {
       this.currenPage = response.pageable.pageNumber+1;
       this.totalElements = response.totalElements;
       this.totalPages = response.totalPages;
-    });
-  }
-
-  getAsignacionesByRedSalud(redSalud, valor) {
-
-    if( valor == 'NUEVO' ) {
-      this.asignaciones = [];
-    }
-
-    this.asignacionService.getAsignacionByRedSalud(redSalud)
-    .subscribe((response) => {
-      this.asignaciones = response;
-    });
-  }
-
-  getRedSaludByDepartamento(departamento, valor) {
-
-    if( valor == 'NUEVO' ) {
-      this.redesSalud=[];
-      this.redSalud = null;
-      this.asignaciones = [];
-    }
-
-    this.redSaludService.getAllRedesSaludActivosByDepartamento(departamento)
-    .subscribe((response) => {
-      this.redesSalud = response;
-      this.departamento = this.departamento;
-    });
-  }
-
-  getAllDepartamentos() {
-    this.departamentoService.getAllDepartamentos()
-    .subscribe((response) => {
-      this.departamentos = response;
-    });
-  }
-
-  getAllProvinciasByDepartamentoActivos(valor) {
-
-    if( valor == 'NUEVO' ) {
-      this.provincias = [];
-      this.provincia = null;
-      this.municipios = [];
-      this.medico.municipio = null;
-    }
-
-    this.provinciaService.getAllProvinciasActivos(this.departamento)
-    .subscribe((response) => {
-      this.provincias = response;
-    });
-  }
-
-  getAllMunicipiosByProvinciasActivos(valor) {
-
-    if( valor == 'NUEVO' ) {
-      this.municipios = [];
-      this.medico.municipio = null;  
-    }
-    this.municipioService.getAllMunicipiosActivos(this.provincia)
-    .subscribe((response) => {
-      this.municipios = response;
     });
   }
 
@@ -779,18 +604,6 @@ export class EmpleadoComponent implements OnInit {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
       : o1.idMunicipio === o2.idMunicipio;
-  }
-
-  closeModalMedico(): void {
-    this.medico.municipio = this.municipioAnterior;
-    this.verDescripcionMunicipio = true;
-    this.ngModal.dismissAll();
-  }
-
-  closeModalAdministrativo(): void {
-    this.administrativo.oficina = this.oficinaAnterior;
-    this.verDatoInfraestructura = true;
-    this.ngModal.dismissAll();
   }
 
   close(): void {

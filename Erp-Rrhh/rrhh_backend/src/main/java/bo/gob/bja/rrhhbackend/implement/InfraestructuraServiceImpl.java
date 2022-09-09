@@ -39,4 +39,9 @@ public class InfraestructuraServiceImpl implements IInfraestructuraService{
     public void delete(Long id) {
         infraestructuraDao.deleteById(id);
     }
+
+    @Override
+    public List<Infraestructura> findByEstadoTrue() {
+        return infraestructuraDao.findByEstadoTrue();
+    }
 }

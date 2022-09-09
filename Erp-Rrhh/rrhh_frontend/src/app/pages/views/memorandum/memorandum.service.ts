@@ -4,7 +4,9 @@ import { Observable, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
+import { AsignacionMunicipio } from '../../../entities/AsignacionMunicipio';
 import { Memorandum } from '../../../entities/memorandum';
+import { MemorandumDesigancion } from '../../../entities/MemorandumDesigancion';
 
 @Injectable({
   providedIn: 'root'
@@ -12,6 +14,7 @@ import { Memorandum } from '../../../entities/memorandum';
 export class MemorandumService {
 
   private host = `${environment.host}/api/memorandum`;
+  private hostDesignacion = `${environment.host}/api/memorandumDesignacion`;
 
   constructor(private http: HttpClient) { }
 
@@ -62,6 +65,57 @@ export class MemorandumService {
       }),
       tap(response => {
         (response.content as Memorandum[]).forEach(Memorandum => {});
+      })
+    );
+  }
+
+  createMemorandumDesignacion(memorandumDesignacion: MemorandumDesigancion): Observable<any> {
+    return this.http.post<any>(this.hostDesignacion, memorandumDesignacion).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  getMemorandumDesignacionByTipoMemorandum(page: number, idTipoMemorandum: number, idFilePersonal: number, buscar: string): Observable<any> {
+    return this.http.get(`${this.hostDesignacion}/page/${page}/${idTipoMemorandum}/${idFilePersonal}/${buscar}`).pipe(
+      tap((response: any) => {
+        (response.content as MemorandumDesigancion[]).forEach(memorandumDesignacion => {});
+      }),
+      map((response: any) => {
+        (response.content as MemorandumDesigancion[]).map(memorandumDesignacion => {
+          return memorandumDesignacion;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as MemorandumDesigancion[]).forEach(MemorandumDesigancion => {});
+      })
+    );
+  }
+
+  getAllMuncicipiosAsignadosByMemorandum(memorandumDesignacion: MemorandumDesigancion): Observable<AsignacionMunicipio[]> {
+    return this.http.get<AsignacionMunicipio[]>(`${this.hostDesignacion}/municipiosAsignados/${memorandumDesignacion.idMemorandum}`);
+  }
+
+  createAsignacionMunicipio(asignacionMuncipio: AsignacionMunicipio): Observable<any> {
+    return this.http.post<any>(`${this.hostDesignacion}/asignacionMunicipio`, asignacionMuncipio).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  updateAsignacionMunicipio(asignacionMuncipio: AsignacionMunicipio): Observable<any> {
+    return this.http.put<any>(`${this.hostDesignacion}/asignacionMunicipio/${asignacionMuncipio.idAsignacionMunicipio}`, asignacionMuncipio).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
       })
     );
   }

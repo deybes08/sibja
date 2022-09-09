@@ -10,6 +10,7 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Inheritance;
 import javax.persistence.InheritanceType;
+import javax.persistence.PrePersist;
 import javax.persistence.Table;
 
 import lombok.Data;
@@ -26,9 +27,11 @@ public class Inscripcion implements Serializable{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_inscripcion")
     private Long idInscripcion;
-    private String estado;
-    @Column(name = "fechaInscripcion")
-    private LocalDate fechaInscripcion;
-    @Column(name = "beneficio_completo")
-    private Boolean beneficioCompleto;
+    @Column(name = "fecha_inscripcion_sistema")
+    private LocalDate fechaInscripcionSistema;
+
+    @PrePersist
+    public void prePersist() {
+        fechaInscripcionSistema = LocalDate.now();
+    }
 }

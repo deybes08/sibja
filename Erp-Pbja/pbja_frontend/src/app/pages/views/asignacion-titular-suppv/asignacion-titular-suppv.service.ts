@@ -60,12 +60,10 @@ export class AsignacionTitularSuppvService {
   }
 
   getAsignacionTitularSuppvIdsubsidio(idsubsidio: number): Observable<any> {
-    return this.http.get<any>(`${this.host}/subsidio/${idsubsidio}`).pipe(
-      catchError(e => {
-        console.log(e.error.mensaje);
-        swal.fire('Error al retornar', e.error.mensaje, 'error');
-        return throwError(e);
-      })
-    );
+    return this.http.get<any>(`${this.host}/subsidio/${idsubsidio}`);
+  }
+
+  getAsignacionTitularSuppvIdBeneficiario(idbeneficiario: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/beneficiario/${idbeneficiario}`);
   }
 }

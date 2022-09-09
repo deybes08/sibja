@@ -1,0 +1,120 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row p-b-5 mb-3">
+            <div class="col-md-2 text-left">Total {{total}}</div>
+            <div class="col-md-10">
+                <div class="input-group">
+                    <input 
+                    type="text" 
+                    class="form-control" 
+                    name="buscar" 
+                    placeholder="Nombre..."
+                    [(ngModel)]="buscar"
+                    (ngModelChange)="buscar = $event.toUpperCase()"
+                    (keyup.enter)="getEmpleadoMedicoByDescripcion()">
+                    <span class="input-group-append">
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        title="BUSCAR"
+                        (click)="getEmpleadoMedicoByDescripcion()">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="medicos?.length == 0">
+                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                </div>
+                <table class="table" *ngIf="medicos?.length>0">
+                    <thead>
+                        <tr>
+                            <th>Nro.</th>
+                            <th>Foto</th>
+                            <th>Nro. Documento</th>
+                            <th>Matricula Profesional</th>
+                            <th>Nombre Completo</th>
+                            <th>Fecha Nacimiento</th>
+                            <th>Genero</th>
+                            <th>Email</th>
+                            <th>Teléfono</th>
+                            <th>Celular</th>
+                            <th>Opciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let medico of medicos; let i = index ">
+                            <td>{{i + 1}}</td>
+            
+                            <td class="text-center">
+                                <img 
+                                (click)="modalSubirFotoMedico(medico, modalFotoMedico)" 
+                                *ngIf="medico?.foto" 
+                                src="{{rutaImagen+medico.foto}}"
+                                alt="{{medico.foto}}" 
+                                class="img-thumbnail rounded mx-auto" 
+                                style="width: auto; height: auto;max-width: 60px;max-height: 56px; cursor: pointer;">
+                
+                                <img 
+                                (click)="modalSubirFotoMedico(medico, modalFotoMedico)" 
+                                *ngIf="!medico?.foto" 
+                                src="{{rutaImagenDefault}}"
+                                class="img-thumbnail rounded" 
+                                style="width: 56px; cursor: pointer;">
+                            </td>
+            
+                            <td>
+                                <b class="text-info">{{medico.nroDocumento + " "}}</b>
+                            </td>
+            
+                            <td>
+                                <b class="text-info">{{medico.matriculaColegioMedico}}</b>
+                            </td>
+            
+                            <td>
+                                <b class="text-info">{{medico.primerApellido + " "}}</b>
+                                <b class="text-info" *ngIf="medico.segundoApellido">{{medico.segundoApellido + " "}}</b>
+                                <b class="text-info">{{medico.nombres + " "}}</b>
+                            </td>
+            
+                            <td>{{ medico.fechaNacimiento }}</td>
+                            <td>{{ medico.genero.descripcion }}</td>
+                            <td>{{ medico.correoElectronico }}</td>
+                            <td>{{ medico.telefono }}</td>
+                            <td>{{ medico.celular }}</td>
+            
+                            <td>
+                                <button 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-primary" 
+                                title="ASIGNAR CENTRO DE SALUD"
+                                [disabled]="estadoBoton == false" 
+                                (click)="amMedico(medico, amMedic)">
+                                    <i class="fa fa-edit"></i>
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <ngb-pagination 
+                class="d-flex justify-content-center table-responsive" 
+                *ngIf="medicos?.length>0" 
+                (pageChange)="cambioPagina($event)" 
+                [collectionSize]="totalElements" 
+                [(page)]="currenPage"
+                [pageSize]="itemsPage" 
+                [maxSize]="10" 
+                [rotate]="true" 
+                [boundaryLinks]="true"
+                >
+                <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                <ng-template ngbPaginationNext>Siguiente</ng-template>
+                </ngb-pagination>
+            </div>
+        </div>
+    </div>
+</panel>

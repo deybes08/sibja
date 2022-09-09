@@ -11,6 +11,7 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.PrePersist;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
@@ -47,4 +48,9 @@ public class SuspencionSubsidio implements Serializable{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idSubsidio")
     private Subsidio subsidio;
+
+    @PrePersist
+    public void prePersist() {
+        fechaSuspencion = LocalDate.now();
+    }
 }

@@ -25,24 +25,25 @@ import bo.gob.bja.rrhhbackend.services.IMemorandumService;
 @RestController
 @RequestMapping("/api")
 public class MemorandumRestCtrl {
-    
+
     @Autowired
     private IMemorandumService memorandumService;
-    
+
     @GetMapping("/memorandum")
-    public List<Memorandum> index(){
+    public List<Memorandum> index() {
         return memorandumService.findAll();
     }
 
     @GetMapping("/memorandum/page/{page}/{idTipoMemorandum}/{idFilePersonal}/{nroMemorandum}")
-    public Page<Memorandum> index(@PathVariable Integer page, @PathVariable Long idTipoMemorandum, 
-    @PathVariable String nroMemorandum, @PathVariable Long idFilePersonal){
-        return memorandumService.findByTipoMemorandumAndFilePersonal(idTipoMemorandum, idFilePersonal, nroMemorandum, PageRequest.of(page, 12));
+    public Page<Memorandum> index(@PathVariable Integer page, @PathVariable Long idTipoMemorandum,
+            @PathVariable String nroMemorandum, @PathVariable Long idFilePersonal) {
+        return memorandumService.findByTipoMemorandumAndFilePersonal(idTipoMemorandum, idFilePersonal, nroMemorandum,
+                PageRequest.of(page, 12));
     }
 
     @GetMapping("/memorandum/{id}")
-    public ResponseEntity<?> show(@PathVariable Long id){
-        
+    public ResponseEntity<?> show(@PathVariable Long id) {
+
         Memorandum memorandum = null;
         Map<String, Object> response = new HashMap<>();
 
@@ -51,19 +52,19 @@ public class MemorandumRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        if (memorandum==null) {
+        if (memorandum == null) {
             response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
+        }
 
         return new ResponseEntity<Memorandum>(memorandum, HttpStatus.OK);
     }
 
     @PostMapping("/memorandum")
     public ResponseEntity<?> create(@RequestBody Memorandum memorandum) {
-        Memorandum memorandumNew= null;
+        Memorandum memorandumNew = null;
         Map<String, Object> response = new HashMap<>();
 
         try {
@@ -71,7 +72,7 @@ public class MemorandumRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("memorandum", memorandumNew);
@@ -80,15 +81,16 @@ public class MemorandumRestCtrl {
 
     @PutMapping("/memorandum/{id}")
     public ResponseEntity<?> update(@RequestBody Memorandum memorandum, @PathVariable Long id) {
-        
+
         Memorandum memorandumActual = memorandumService.findById(id);
         Memorandum memorandunUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
-        if (memorandumActual==null) {
-            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+        if (memorandumActual == null) {
+            response.put("mensaje",
+                    "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
+        }
 
         try {
             memorandumActual.setTipoMemorandum(memorandum.getTipoMemorandum());
@@ -99,7 +101,7 @@ public class MemorandumRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
@@ -115,11 +117,11 @@ public class MemorandumRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al eliminar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
-        
+
     }
 }

@@ -21,4 +21,6 @@ public interface IMunicipioService {
     public Page<Municipio> findByDescripcionAndProvinciaOrderByDescripcionDesc(String descripcion, Provincia provincia, Pageable pageable);
 
     public List<Municipio> findByProvinciaAndEstadoTrue(Provincia provincia);
+
+    public List<Municipio> findMunicipiosLibrePorMemorandumAndProvincia(Long idMemorandum, Long idProvincia);
 }

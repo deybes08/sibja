@@ -75,7 +75,7 @@ export class PaqueteComponent implements OnInit {
     , private convenioSedemService: ConvenioSedemService
     , private productoService: ProductoService
     , private detallePaqueteService: DetallePaqueteService
-     ) {
+    ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',

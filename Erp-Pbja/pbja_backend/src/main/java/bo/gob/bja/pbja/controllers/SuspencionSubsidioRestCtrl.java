@@ -16,6 +16,8 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import bo.gob.bja.pbja.entities.Subsidio;
 import bo.gob.bja.pbja.entities.SuspencionSubsidio;
 import bo.gob.bja.pbja.services.ISuspencionSubsidioService;
 
@@ -114,4 +116,21 @@ public class SuspencionSubsidioRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
     
+    @GetMapping("/suspencionSubsidio/subsidio/{subsidio}")
+    public ResponseEntity<?> getSuspencionSubsidioPorSubsidio(@PathVariable Subsidio subsidio){
+        
+        SuspencionSubsidio suspencionSubsidio = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            suspencionSubsidio = suspencionSubsidioService.findBySubsidio(subsidio);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "OK");
+        response.put("suspencionSubsidio", suspencionSubsidio);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+    }
 }

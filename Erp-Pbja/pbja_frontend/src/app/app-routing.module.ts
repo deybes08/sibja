@@ -21,6 +21,8 @@ import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.c
 import { TipoBeneficiarioComponent } from './pages/views/tipo-beneficiario/tipo-beneficiario.component';
 import { AdministradorSuppvComponent } from './pages/views/administrador-suppv/administrador-suppv.component';
 import { TipoEmbarazoComponent } from './pages/views/tipo-embarazo/tipo-embarazo.component';
+import { ReclamoComponent } from './pages/views/reclamo/reclamo.component';
+import { ListarReclamosComponent } from './pages/views/listar-reclamos/listar-reclamos.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -43,7 +45,9 @@ const routes: Routes = [
   { path: 'tipoBeneficiario', component: TipoBeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Tipo Beneficiario' } },
   //{ path: 'administradorSuppv', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador Suppv' } },
   { path: 'administradorSuppv/:ipdersona', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador Suppv' } },
-  { path: 'tipoEmbarazo', component: TipoEmbarazoComponent, canActivate: [AuthGuard], data: { title: 'Tipo Embarazo' } }
+  { path: 'tipoEmbarazo', component: TipoEmbarazoComponent, canActivate: [AuthGuard], data: { title: 'Tipo Embarazo' } },
+  { path: 'formularioReclamo', component: ReclamoComponent, canActivate: [AuthGuard], data: { title: 'Formulario de Reclamo' } },
+  { path: 'listaReclamos', component: ListarReclamosComponent, canActivate: [AuthGuard], data: { title: 'Listado de Reclamos' } }
 ];
 
 @NgModule({

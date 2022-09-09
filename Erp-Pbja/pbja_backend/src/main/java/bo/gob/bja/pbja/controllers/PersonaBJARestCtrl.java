@@ -47,8 +47,8 @@ public class PersonaBJARestCtrl {
         response.put("personaBja", personas);
 
         if (personas.size() > 2) {
-            response.put("mensaje", "Existe más de un registro del Documento "
-            .concat(documento).concat(" en la Base de Datos"));
+            response.put("mensaje", "Existe más de un registro del Documento ".concat(documento)
+            .concat(" en la Base de Datos"));
             response.put("repetido", "si");
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         }
@@ -69,14 +69,14 @@ public class PersonaBJARestCtrl {
 
             if(contadorTitular == 2){
                 response.put("mensaje", "Existe más de un registro del Documento ".concat(documento)
-                .concat(": como TITULAR en la Base de Datos"));
+                .concat(" como TITULAR en la Base de Datos. Favor coordinar con su informático departamental, para su corrección."));
                 response.put("repetido", "si");
                 return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
             }
 
             if(contadorGestante == 2){
                 response.put("mensaje", "Existe más de un registro del Documento ".concat(documento)
-                .concat(" como GESTANTE en la Base de Datos"));
+                .concat(" como GESTANTE en la Base de Datos. Favor coordinar con su informático departamental, para su corrección."));
                 response.put("repetido", "si");
                 return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
             }

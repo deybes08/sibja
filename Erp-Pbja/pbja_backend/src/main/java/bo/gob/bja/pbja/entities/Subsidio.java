@@ -11,6 +11,7 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.PrePersist;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -36,6 +37,8 @@ public class Subsidio implements Serializable{
     private LocalDate fechaConclusion;
     
     private Boolean estado;
+    @Column(name = "subsidio_completo")
+    private Boolean subsidioCompleto;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
@@ -44,4 +47,9 @@ public class Subsidio implements Serializable{
 
     @Column(name = "id_corresponsabilidad_migrado")
     private Long idCorresponsabilidadMigrado;
+
+    @PrePersist
+    public void prePersist() {
+        subsidioCompleto = false;
+    }
 }

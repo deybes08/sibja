@@ -17,7 +17,11 @@ export class InfraestructuraService {
   getAllInfraestructura():Observable<Infraestructura[]>{
     return this.http.get<Infraestructura[]>(`${this.host}`) 
   }
- 
+
+  getAllInfraestructuraActivos():Observable<Infraestructura[]>{
+    return this.http.get<Infraestructura[]>(`${this.host}/activos`) 
+  }
+
   getAllInfraestructuraByUsuario(idusuario:number):Observable<Infraestructura[]>{
     return this.http.get<Infraestructura[]>(`${this.host}/usuario/${idusuario}`)
   }

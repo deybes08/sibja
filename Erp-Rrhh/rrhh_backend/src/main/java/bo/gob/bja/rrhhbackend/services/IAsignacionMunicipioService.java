@@ -1,0 +1,14 @@
+package bo.gob.bja.rrhhbackend.services;
+
+import java.util.List;
+
+import bo.gob.bja.rrhhbackend.entities.AsignacionMunicipio;
+
+public interface IAsignacionMunicipioService {
+    
+    public AsignacionMunicipio findById(Long id);
+
+    public AsignacionMunicipio save(AsignacionMunicipio asignacion_municipio);
+
+    public List<AsignacionMunicipio> findMunicipiosAsignadosMemorandum(Long idMemorandum);
+}

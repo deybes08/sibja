@@ -46,4 +46,9 @@ public class DetalleCausaServiceImpl implements IDetalleCausaService{
     public List<DetalleCausa> findByCausa(Causa causa) {
         return detalleCausaDao.findByCausa(causa);
     }
+
+    @Override
+    public DetalleCausa devDetalleCausaPorSubsidio(Long idSubsidio) {
+        return detalleCausaDao.devDetalleCausaPorSubsidio(idSubsidio);
+    }
 }

@@ -10,6 +10,7 @@ export class Persona {
     nombres: string;
     primerApellido: string;
     segundoApellido: string;
+    tercerApellido: string;
     correoElectronico: string;
     foto: string;
 
@@ -19,7 +20,6 @@ export class Persona {
     fechaNacimiento: Date;
     tipoSangre: string;
     extension: string;
-    tercerApellido: string;
 
     genero: Genero;
     tipoDocumento: TipoDocumento;

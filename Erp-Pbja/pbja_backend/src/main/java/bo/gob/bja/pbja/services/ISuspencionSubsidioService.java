@@ -15,7 +15,7 @@ public interface ISuspencionSubsidioService {
 
     public void delete(Long id);
     
-    public List<SuspencionSubsidio> findBySubsidio(Subsidio subsidio);
+    public SuspencionSubsidio findBySubsidio(Subsidio subsidio);
 
     
 }

@@ -290,17 +290,23 @@
                             <th>Fecha Inicio</th>
                             <th>Fecha Fin</th>
                             <th>Cargo</th>
+                            <th>Infraestructura</th>
+                            <th>Piso</th>
+                            <th>oficina</th>
                             <th>Estado</th>
                             <th>Obciones</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let contrato of contratos; let i = index">
-                            <td>{{i + 1}}</td>
-                            <td>{{contrato.nroContrato}}</td>
-                            <td>{{contrato.fechaInicio}}</td>
-                            <td>{{contrato.fechaFin}}</td>
-                            <td>{{contrato.organigramaDetalle.cargos.descripcion}}</td>
+                            <td>{{ i + 1 }}</td>
+                            <td>{{ contrato.nroContrato }}</td>
+                            <td>{{ contrato.fechaInicio }}</td>
+                            <td>{{ contrato.fechaFin }}</td>
+                            <td>{{ contrato.organigramaDetalle.cargos.descripcion }}</td>
+                            <td>{{ contrato.oficina.piso.infraestructura.descripcion }}</td>
+                            <td>{{ contrato.oficina.piso.nombre }}</td>
+                            <td>{{ contrato.oficina.descripcion }}</td>
                             <td>
                                 <label class="label label-danger" *ngIf="!contrato.estado" >INACTIVO</label>
                                 <label class="label label-success" *ngIf="contrato.estado" >ACTIVO</label>
@@ -444,7 +450,8 @@
         <form #myForm="ngForm">
             <div class="form-row">
                 <div class="form-group col-md-12">
-                    <b>Número de contrato</b>{{contrato.nroContrato}}
+                    <b class="text-danger">*</b>
+                    <label><b>Número de contrato</b></label>
                     <input 
                     type="text" 
                     [(ngModel)]="contrato.nroContrato" 
@@ -452,21 +459,86 @@
                     class="form-control" 
                     placeholder="C-PBJA-4585" 
                     #nroContrato="ngModel"
-                    [ngClass]="{'is-invalid': nroContrato?.errors && (nroContrato?.touched || nroContrato?.dirty), 'is-valid':nroContrato?.valid}" 
+                    [ngClass]="{'is-invalid animated shake': nroContrato?.errors && (nroContrato?.touched || nroContrato?.dirty), 'is-valid':nroContrato?.valid}" 
                     (ngModelChange)="contrato.nroContrato = $event.toUpperCase()"  
                     required>
                     <div class="invalid-feedback">
-                        <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+                        <strong *ngIf="nroContrato?.errors?.required">Campo requerido</strong>
                     </div>
                 </div>
                 <div class="form-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label><b>Infraestructura</b></label>
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="infraestructura"
+                    [(ngModel)]="infraestructura"
+                    #infraEs="ngModel"
+                    (ngModelChange)="getAllPiso()"
+                    [ngClass]="{'is-invalid animated shake': infraEs?.errors && (infraEs?.touched || infraEs?.dirty), 'is-valid':infraEs?.valid}"
+                    required>
+                        <option
+                        *ngFor="let infraestructura of infraestructuras"
+                        [ngValue]="infraestructura"
+                        >
+                            {{ infraestructura.descripcion }}
+                        </option>
+                    </select>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="detalle?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+                <div class="fom-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label><b>Piso</b></label>
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="piso"
+                    [(ngModel)]="piso"
+                    (ngModelChange)="getAllOficina()"
+                    #pisoTrab="ngModel"
+                    [ngClass]="{'is-invalid animated shake': pisoTrab?.errors && (pisoTrab?.touched || pisoTrab?.dirty), 'is-valid':pisoTrab?.valid}"
+                    required>
+                        <option
+                        *ngFor="let piso of pisos"
+                        [ngValue]="piso"
+                        >
+                            {{ piso.nombre }}
+                        </option>
+                    </select>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="pisoTrab?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+                <div class="fom-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label><b>Oficina</b></label>
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="oficina"
+                    [(ngModel)]="contrato.oficina"
+                    #oficina="ngModel"
+                    [ngClass]="{'is-invalid animated shake': oficina?.errors && (oficina?.touched || oficina?.dirty), 'is-valid':oficina?.valid}"
+                    required>
+                        <option
+                        *ngFor="let oficina of oficinas"
+                        [ngValue]="oficina"
+                        >
+                            {{ oficina.descripcion }}
+                        </option>
+                    </select>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="oficina?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+                <div class="form-group col-md-12 mt-2">
                     <b class="text-info">Cargo - Nro. Item</b>
                     <select 
                     class="form-control small p-l-5 p-r-5" 
                     name="unidadOrganizacional" 
                     [(ngModel)]="contrato.organigramaDetalle" 
                     #detalle="ngModel" 
-                    [ngClass]="{'is-invalid': detalle?.errors && (detalle?.touched || detalle?.dirty), 'is-valid':detalle?.valid}"
+                    [ngClass]="{'is-invalid animated shake': detalle?.errors && (detalle?.touched || detalle?.dirty), 'is-valid':detalle?.valid}"
                     (ngModelChange)="cargarDatos(contrato)"  
                     required>
                         <option 
