@@ -167,8 +167,8 @@ public class ReclamoPuntoSedemRestCtrl {
 
     }
 
-    @PutMapping("/reclamopuntosedem/respaldo/{idReclamo}")
-    public ResponseEntity<?> updateRespaldo(@RequestParam("respaldo") MultipartFile respaldo, @PathVariable Long idReclamo) {
+    @PutMapping("/reclamopuntosedem/respaldo")
+    public ResponseEntity<?> updateRespaldo(@RequestParam("respaldo") MultipartFile respaldo, @RequestParam("idReclamo") Long idReclamo) {
 
         ReclamoPuntoSedem reclamoPuntoSedemActual = reclamopuntosedemService.findById(idReclamo);
         ReclamoPuntoSedem reclamoBancariaUpdate;

@@ -46,6 +46,7 @@ export class ListaReclamosComponent implements OnInit {
   archivo: File;
   dptosUsuario: any;
   idDpto: number;
+  tipoArch: string;
 
   /*******Para paginador*******/
   itemsPage: number;
@@ -198,8 +199,9 @@ export class ListaReclamosComponent implements OnInit {
     });
   }
 
-  openModalArchivo (reclamo: Reclamo, idModal) {
+  openModalArchivo (reclamo: Reclamo, idModal, tipo) {
     this.reclamo = reclamo;
+    this.tipoArch = tipo;
     this.ngModal.open(idModal, this.modalOptions);
   }
 
@@ -256,7 +258,7 @@ export class ListaReclamosComponent implements OnInit {
         type: 'application/jpg',
       });
     } else {
-      this.uploadService.subirArchivoBancaria(this.archivo, reclamo.idReclamo).subscribe((event) => {
+      this.uploadService.subirArchivoBancaria(this.archivo, reclamo.idReclamo, this.tipoArch).subscribe((event) => {
         if (event.type === HttpEventType.UploadProgress) {
           this.progreso = Math.round((event.loaded / event.total) *  100);
         } else if (event.type === HttpEventType.Response) {
