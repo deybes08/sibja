@@ -32,10 +32,10 @@
       <div data-scrollbar="true" data-height="280px" *ngIf="beneficiarios">
       <!-- <div data-scrollbar="true" data-height="280px"> -->
           <div class="table-responsive pt-1">
-              <!--<div class="alert alert-info" >
-                  <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
-              </div>-->
-              <table class="table table-hover table-stripet">
+              <div class="alert alert-info" *ngIf="beneficiarios?.length === 0">
+                <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
+              </div>
+              <table class="table table-hover table-stripet" *ngIf="beneficiarios?.length > 0">
                   <thead>
                       <tr>
                           <th>Nro.</th>
@@ -58,7 +58,7 @@
                           <td class="text-right">
                               <a
                                   href="javascript:void(0)" 
-                                  class="btn btn-sm btn-info" 
+                                  class="btn btn-sm btn-success" 
                                   title="Llenar Formulario Reclamo"
                                   (click)="poblarDatosFormulario(beneficiaria)"
                               >

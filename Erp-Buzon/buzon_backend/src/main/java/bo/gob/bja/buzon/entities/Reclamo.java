@@ -39,7 +39,8 @@ public class Reclamo implements Serializable {
 
     @Column(name = "id_usuario", nullable = false)
     private int idUsuario;
-
+    
+    @Column(name = "motivo", length = 1000)
     private String motivo;
     private String atencion;
     @Temporal(javax.persistence.TemporalType.TIMESTAMP)

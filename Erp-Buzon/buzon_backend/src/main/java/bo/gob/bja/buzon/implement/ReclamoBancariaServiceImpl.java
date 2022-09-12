@@ -58,8 +58,8 @@ public class ReclamoBancariaServiceImpl implements IReclamoBancariaService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<ReclamoBancaria> buscarReclamoBancaria(String carnet, Date fechanacimiento) {
-        return reclamobancariaDao.buscarReclamoBancaria(carnet, fechanacimiento);
+    public List<ReclamoBancaria> buscarReclamoBancaria(String carnet) {
+        return reclamobancariaDao.buscarReclamoBancaria(carnet);
     }
 
     @Override

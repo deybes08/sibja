@@ -81,7 +81,7 @@ public class ReclamoPuntoSedemRestCtrl {
         
         Map<String, Object> response = new HashMap<>();
         try {
-            Beneficiario benneficiarioGuardado;
+            Beneficiario benneficiarioGuardado; 
             
             if(registrado.getIdBeneficiario()>0){
                 //no guarda nuevamente
@@ -223,9 +223,9 @@ public class ReclamoPuntoSedemRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    @GetMapping("/reclamopuntosedem/buscar/reclamo/{carnet}/{fechanacimiento}")
-    public List<ReclamoPuntoSedem> buscarReclamo(@PathVariable String carnet, @PathVariable Date fechanacimiento) {
-        return reclamopuntosedemService.buscarReclamo(carnet, fechanacimiento);
+    @GetMapping("/reclamopuntosedem/buscar/reclamo/{carnet}")
+    public List<ReclamoPuntoSedem> buscarReclamo(@PathVariable String carnet) {
+        return reclamopuntosedemService.buscarReclamo(carnet);
     }
 
 }

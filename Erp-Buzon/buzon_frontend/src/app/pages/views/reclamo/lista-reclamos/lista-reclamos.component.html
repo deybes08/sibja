@@ -47,20 +47,7 @@
               [(ngModel)]="buscarBeneficiario.nroDocumento"
             >
           </div>
-          <div class="input-group col-6">
-            <input
-              class="form-control"
-              placeholder="yyyy-mm-dd"
-              ngbDatepicker
-              name="fechaNacimiento"
-              #fechaN="ngbDatepicker"
-              [minDate]="fechaLimitInicio"
-              [maxDate]="fechaLimitFin"
-              (click)="fechaN.toggle()"
-              [disabled]="!habilitarBusqueda"
-              [(ngModel)]="buscarBeneficiario.fechaNacimiento"
-              readonly
-            >
+          <div class="input-group col-6">                       
             <button
               class="btn btn-primary fa fa-calendar"
               (click)="fechaN.toggle()"
@@ -80,7 +67,7 @@
             </span>
             <span class="input-group-append">
               <button
-                class="btn btn-warning"
+                class="btn btn-default"
                 type="button"
                 title="LIMPIAR BUSQUEDA"
                 [disabled]="!habilitarBusqueda"
@@ -147,7 +134,10 @@
                 Ver mas
               </a>
             </td>
-            <td class="text-center">{{ reclamoBancaria.fecharegistro | date: 'dd/MM/yyyy' }}</td>
+            <td class="text-center">
+                {{ reclamoBancaria.fecharegistro | date: 'dd/MM/yyyy' }} <br>
+                <span class="text-warning">{{ reclamoBancaria.fecharegistro | date: 'HH:mm:ss' }}</span>
+             </td>
             <td class="text-center">
               <button class="btn btn-lime btn-sm text-left mr-2" (click)="openModalObservacion(reclamoBancaria, modObs)"><i class="fa fa-check"></i> Registrar observación</button>
               <button class="btn btn-warning btn-sm text-left" (click)="openModalArchivo(reclamoBancaria, modArch)"><i class="fa fa-file"></i> Subir Archivo</button>
@@ -257,17 +247,15 @@
       <div class="col-12">
         <div class="mb-2px text-truncate">
           <span class="text-aqua">Beneficiaria: </span>
-          {{ detalle.persona.nombres }}
-          {{ detalle.persona.primerApellido }}
-          {{ detalle.persona.segundoApellido}}
+          {{ detalle.beneficiario.nombreCompleto }}
         </div>
         <div class="mb-2px text-gray-500">
           <span class="text-aqua">Nro. Documento:</span>
-          {{ detalle.persona.nroDocumento }}
+          {{ detalle.beneficiario.documentoIdentidad }}
         </div>
         <div class="mb-2px text-gray-500">
           <span class="text-aqua">Fecha nacimiento:</span>
-          {{ detalle.persona.fechaNacimiento }}
+          {{ detalle.beneficiario.fechaNacimiento }}
         </div>
       </div>
     </div>
@@ -296,17 +284,15 @@
       <div class="col-12">
         <div class="mb-2px text-truncate">
           <span class="text-aqua">Beneficiaria: </span>
-          {{ reclamo.persona.nombres }}
-          {{ reclamo.persona.primerApellido }}
-          {{ reclamo.persona.segundoApellido}}
+          {{ reclamo.beneficiario.nombreCompleto }}
         </div>
         <div class="mb-2px text-gray-500">
           <span class="text-aqua">Nro. Documento:</span>
-          {{ reclamo.persona.nroDocumento }}
+          {{ reclamo.beneficiario.documentoIdentidad }}
         </div>
         <div class="mb-2px text-gray-500">
           <span class="text-aqua">Fecha nacimiento:</span>
-          {{ reclamo.persona.fechaNacimiento }}
+          {{ reclamo.beneficiario.fechaNacimiento }}
         </div>
       </div>
     </div>
