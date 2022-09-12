@@ -84,7 +84,7 @@ public class ReclamoBancariaRestCtrl {
         try {
             Beneficiario benneficiarioGuardado;
 
-            if (registrado != null) {                
+            if (registrado != null) {
                 benneficiarioGuardado = registrado;
             } else {
                 Beneficiario nuevoBeneficiario = new Beneficiario();
@@ -223,8 +223,8 @@ public class ReclamoBancariaRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    @GetMapping("/reclamobancaria/buscar/reclamo/{carnet}/{fechanacimiento}")
-    public List<ReclamoBancaria> buscarReclamo(@PathVariable String carnet, @PathVariable Date fechanacimiento) {
-        return reclamobancariaService.buscarReclamoBancaria(carnet, fechanacimiento);
+    @GetMapping("/reclamobancaria/buscar/reclamo/{carnet}")
+    public List<ReclamoBancaria> buscarReclamo(@PathVariable String carnet) {
+        return reclamobancariaService.buscarReclamoBancaria(carnet);
     }
 }

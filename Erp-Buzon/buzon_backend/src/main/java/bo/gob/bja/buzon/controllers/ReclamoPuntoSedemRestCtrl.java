@@ -224,9 +224,9 @@ public class ReclamoPuntoSedemRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    @GetMapping("/reclamopuntosedem/buscar/reclamo/{carnet}/{fechanacimiento}")
-    public List<ReclamoPuntoSedem> buscarReclamo(@PathVariable String carnet, @PathVariable Date fechanacimiento) {
-        return reclamopuntosedemService.buscarReclamo(carnet, fechanacimiento);
+    @GetMapping("/reclamopuntosedem/buscar/reclamo/{carnet}")
+    public List<ReclamoPuntoSedem> buscarReclamo(@PathVariable String carnet) {
+        return reclamopuntosedemService.buscarReclamo(carnet);
     }
 
 }
