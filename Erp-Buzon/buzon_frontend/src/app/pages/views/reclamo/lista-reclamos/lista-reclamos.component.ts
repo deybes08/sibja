@@ -73,7 +73,7 @@ export class ListaReclamosComponent implements OnInit {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
       keyboard: false,
-      size: 'lg'
+      size: 'xl'
     };
   }
 

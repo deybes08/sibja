@@ -329,30 +329,31 @@
   </div>
   <div class="modal-body">
     <form #subirArchivoForm="ngForm">
-      <div class="form-group row">
-        <label class="col-form-label text-center" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2 === false,'col-md-12':imagen2 === true}">
-          <h4><b>Archivo</b> <b class="text-red">(*)</b></h4>
-        </label>
-
-        <div class="" [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1 === false,'col-md-12':imagen1 === true}">
-          <div class="input-group">
-            <input type="file" (change)="seleccionarArchivo($event)" class="form-control" name="archivo"
-                   placeholder="Seleccionar Carta de Solicitud">
+        <div class="row">
+          <div class="col-md-2">
+            <label class="col-form-label text-center">
+              <h4><b>Archivo</b> <b class="text-red">(*)</b></h4>
+            </label>
           </div>
-          <b class="text-red">(Tipos de Archivos Permitidos Imagen)</b><br>
-          <div class="progress rounded-corner m-b-15">
-            <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
-                 [ngStyle]="{'width': progreso + '%'}" attr.aria-valuenow="{{ progreso }}" aria-valuemin="0"
-                 aria-valuemax="100">
-              {{ progreso }}%
+          <div class="col-md-4">
+            <div class="input-group">
+              <input type="file" (change)="seleccionarArchivo($event)" class="form-control" name="archivo"
+                     placeholder="Seleccionar Carta de Solicitud">
+            </div>
+            <b class="text-red">(Tipos de Archivos Permitidos Imagen)</b><br>
+            <div class="progress rounded-corner m-b-15">
+              <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+                   [ngStyle]="{'width': progreso + '%'}" attr.aria-valuenow="{{ progreso }}" aria-valuemin="0"
+                   aria-valuemax="100">
+                {{ progreso }}%
+              </div>
             </div>
           </div>
-        </div>
       </div>
     </form>
 
     <div class="form-group row">
-      <div class=" p-l-5 p-r-5" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2 === true}">
+      <div class="text-center" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2 === true}">
         <img *ngIf="reclamo.rutarespaldo" [src]="host+reclamo.rutarespaldo" alt="{{reclamo.rutarespaldo}}"
              class="img-thumbnail rounded" (click)="normal()" (dblclick)="ampliar('img1')" [ngStyle]="{'max-width':imagen2==false?'100%':'300%'}">
       </div>
