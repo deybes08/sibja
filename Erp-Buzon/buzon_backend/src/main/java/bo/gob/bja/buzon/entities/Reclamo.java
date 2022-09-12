@@ -34,8 +34,8 @@ public class Reclamo implements Serializable {
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idPersona")
-    private Persona persona;
+    @JoinColumn(name = "idBeneficiario")
+    private Beneficiario beneficiario;
 
     @Column(name = "id_usuario", nullable = false)
     private int idUsuario;
