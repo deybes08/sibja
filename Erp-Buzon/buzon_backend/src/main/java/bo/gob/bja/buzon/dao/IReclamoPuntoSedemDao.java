@@ -4,7 +4,6 @@ import bo.gob.bja.buzon.entities.ReclamoBancaria;
 import bo.gob.bja.buzon.entities.ReclamoPuntoSedem;
 import java.sql.Date;
 import java.util.List;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

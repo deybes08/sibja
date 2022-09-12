@@ -2,15 +2,23 @@ package bo.gob.bja.buzon.controllers;
 
 import bo.gob.bja.buzon.entities.Reclamo;
 import bo.gob.bja.buzon.services.IReclamoService;
+import java.net.MalformedURLException;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.sql.Date;
 import java.util.HashMap;
 import java.util.Map;
+import net.sf.jasperreports.repo.Resource;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.UrlResource;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.MultiValueMap;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,6 +34,9 @@ public class ReclamoRestCtrl {
 
     @Autowired
     private IReclamoService reclamoService;
+    
+    @Value("${ruta.archivos}")
+    private String rutaarchivos;
 
     @GetMapping("/reclamo/page/{page}")
     public Page<Reclamo> index(@PathVariable Integer page) {
@@ -142,6 +153,29 @@ public class ReclamoRestCtrl {
         }
 
         return new ResponseEntity<>(reclamo, HttpStatus.OK);
+    }
+    
+    @GetMapping({"/reclamo/mostrararchivo/{nombreArchivo:.+}"})
+    public ResponseEntity<Resource> verDocumentos(@PathVariable String nombreArchivo) {
+        UrlResource urlResource = null;
+        Path rutaArchivo = Paths.get(rutaarchivos, new String[0]).resolve(nombreArchivo).toAbsolutePath();
+        try {
+            urlResource = new UrlResource(rutaArchivo.toUri());
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+        }
+        if (!urlResource.exists() && !urlResource.isReadable()) {
+            throw new RuntimeException("Error no se pudo cargar la imagen: " + nombreArchivo);
+        }
+        HttpHeaders cabecera = new HttpHeaders();
+        String extension = nombreArchivo.substring(nombreArchivo.length() - 3, nombreArchivo.length());
+        if (extension.equals("pdf")) {
+            cabecera.add("Content-Disposition", "inline; filename=\"" + urlResource.getFilename() + "\"");
+            cabecera.add("Content-Type", "application/pdf");
+        } else {
+            cabecera.add("Content-Disposition", "attachment; filename=\"" + urlResource.getFilename() + "\"");
+        }
+        return new ResponseEntity(urlResource, (MultiValueMap) cabecera, HttpStatus.OK);
     }
 
 }

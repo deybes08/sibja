@@ -1,50 +1,26 @@
 <panel title="{{tituloPanel}}">
   <div class="panel-body">
       <div class="row text-center">
-          <div class="col-md-12"><b>Búsqueda por Beneficiaria Gestante (5° mes gestación) y Tutor autorizado</b></div>
+          <div class="col-md-12"><b>Búsqueda por Beneficiaria</b></div>
       </div>
       <div class="row pt-3">
           <div class="col-md-3 text-left">Total encontrados:</div>
-          <div class="col-md-6">
+          <div class="col-md-3">
               <div class="input-group">
                   <input
                       type="text" 
                       [(ngModel)]="buscarBeneficiario.nroDocumento"
                       name="nroDocumento" 
                       class="form-control"
-                      placeholder="Documento Identidad"
+                      placeholder="Documento Identidad..."
                   >
-                  <input
-                      type="text"
-                      [(ngModel)]="buscarBeneficiario.complemento"
-                      name="complemento" 
-                      class="form-control"
-                      placeholder="Complemento"
-                  >
-                  <input 
-                      class="form-control" 
-                      placeholder="yyyy-mm-dd" 
-                      ngbDatepicker 
-                      #fechaN="ngbDatepicker" 
-                      [minDate]="fechaLimitInicio"
-                      [maxDate]="fechaLimitFin"
-                      [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
-                      (click)="fechaN.toggle()"  
-                      [disabled]="false"
-                      readonly
-                  >
-                  <button 
-                      class="btn btn-primary fa fa-calendar" 
-                      (click)="fechaN.toggle()"
-                      type="button">
-                  </button>
   
                   <span class="input-group-append">
                       <button 
                           class="btn btn-info" 
                           type="button" 
                           title="BUSCAR"
-                          (click)="getBeneficiario()"
+                          (click)="getAllPersonasBja()"
                       >
                           <i class="fa fa-search"></i>
                       </button>
@@ -64,8 +40,6 @@
                       <tr>
                           <th>Nro.</th>
                           <th>Nro. Documento</th>
-                          <th>Complemento</th>
-                          <th>Expedido</th>
                           <th>Nombre completo</th>
                           <th>Fecha nacimiento</th>
                           <th>Celular</th>
@@ -76,13 +50,11 @@
                   <tbody>
                       <tr *ngFor="let beneficiaria of beneficiarios; let i = index">
                           <td>{{ i + 1}}</td>
-                          <td>{{ beneficiaria.nroDocumento }}</td>
-                          <td>{{ beneficiaria.complemento }}</td>
-                          <td>{{ beneficiaria.extension }}</td>
-                          <td>{{ beneficiaria.nombres }} {{ beneficiaria.primerApellido }} {{ beneficiaria. segundoApellido }}</td>
+                          <td>{{ beneficiaria.documentoIdentidad }}</td>
+                          <td>{{ beneficiaria.nombreCompleto }}</td>
                           <td>{{ beneficiaria.fechaNacimiento }}</td>
                           <td>{{ beneficiaria.celular }}</td>
-                          <td>{{ beneficiaria.correoElectronico }}</td>
+                          <td>{{ beneficiaria.email }}</td>
                           <td class="text-right">
                               <a
                                   href="javascript:void(0)" 
@@ -102,38 +74,37 @@
   <hr>
     <div class="panel-body" *ngIf="beneficiarios && verFormulario">
     <!-- <div class="panel-body"> -->
-    <input type="text" [(ngModel)]="beneficiario.idpersona" hidden name="" id="">
+    <input type="text" [(ngModel)]="beneficiario.id" hidden name="" id="">
     <p>Los campos con <span class="text-danger">(*)</span> son obligatorios</p>
     <div class="row ">
-        <div class="col-md-6">
+        <div class="col-md-3">
+          <label for="">C.I.: <span class="text-danger">(*)</span></label>
+          <input
+              type="text"
+              [(ngModel)]="beneficiario.documentoIdentidad"
+              disabled
+              class="form-control"
+          />
+        </div>
+        <div class="col-md-3">
             <label for="">Nombres: <span class="text-danger">(*)</span></label>
             <input
                 type="text"
-                [(ngModel)]="beneficiario.nombres"
+                [(ngModel)]="beneficiario.nombreCompleto"
                 disabled
                 class="form-control"
             />
         </div>
-        <div class="col-md-6">
-            <label for="">Apellidos: <span class="text-danger">(*)</span></label>
-            <input
-                type="text"
-                [(ngModel)]="beneficiario.primerApellido"
-                disabled
-                class="form-control"
-            />
-        </div>
-    </div>
-    <div class="row pt-2">
+        
         <div class="col-md-3">
-            <label for="">C.I.: <span class="text-danger">(*)</span></label>
-            <input
-                type="text"
-                [(ngModel)]="beneficiario.nroDocumento"
-                disabled
-                class="form-control"
-            />
-        </div>
+          <label for="">Fec. Nac.: <span class="text-danger">(*)</span></label>
+          <input
+              type="text"
+              [(ngModel)]="beneficiario.fechaNacimiento"
+              disabled
+              class="form-control"
+          />
+         </div>
         <div class="col-md-3">
             <label for="">Número de celular: <span class="text-danger">(*)</span></label>
             <input
@@ -197,7 +168,7 @@
                 <select
                   class="form-control small p-l-5 p-r-5"
                   name="sucursalEntidadBancaria"
-                  [(ngModel)]="sucursalBancaria"
+                  [(ngModel)]="sucursalEntidadBancaria"
                   [disabled]="verComboSucursal"
                   title="SUCURSAL ENTIDAD BANCARIA"
                 >
@@ -272,10 +243,14 @@
         </div>
       </div>
       <div class="row pt-2">
-        <div class="col-12">
+        <div class="col-8">
           <label for="">Reclamo: <span class="text-danger">(*)</span></label>
           <textarea cols="30" rows="10" class="form-control" [(ngModel)]="formulario.motivo" name="motivo" placeholder="Indique el motivo del reclamo..."></textarea>
         </div>
+        <!-- <div class="col-4">
+          <label for="">Respaldo: <span class="text-danger">(*)</span></label>
+          <input type="file" class="form-control" (change)="seleccionarExtractoBancario($event)" name="rutarespaldo">
+        </div> -->
       </div>
       <div class="row pt-2">
         <div class="col-4 text-left">

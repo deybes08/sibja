@@ -63,6 +63,7 @@ public class ReclamoBancariaServiceImpl implements IReclamoBancariaService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Page<ReclamoBancaria> listarReclamoBancaria(Pageable pageable, Long idDepartamento) {
         return reclamobancariaDao.listarReclamoBancaria(pageable, idDepartamento);
     }

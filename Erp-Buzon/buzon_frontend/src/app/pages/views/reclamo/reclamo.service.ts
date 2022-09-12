@@ -17,4 +17,5 @@ export class ReclamoService {
   updateReclamo(reclamo: Reclamo): Observable<Reclamo> {
     return this.http.put<Reclamo>(`${this.host}/${reclamo.idReclamo}`, reclamo);
   }
+
  }
