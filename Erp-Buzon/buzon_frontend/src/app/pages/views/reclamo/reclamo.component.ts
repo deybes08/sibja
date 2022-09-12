@@ -25,6 +25,10 @@ import {SucursalEntidadBancaria} from '../../../entities/SucursalEntidadBancaria
 import {ReclamoPuntoSedem} from '../../../entities/ReclamoPuntoSedem';
 import {ReclamoBancariaService} from './reclamo-bancaria.service';
 import {ReclamoSedemService} from './reclamo-sedem.service';
+import { PersonaBJA } from '../../../entities/personaBJA';
+
+import { PersonaBJAService } from '../personaBJA/personaBJA.service';
+
 import {Router} from '@angular/router';
 
 @Component({
@@ -66,7 +70,8 @@ export class ReclamoComponent implements OnInit {
   sucursalesBancarias: SucursalEntidadBancaria[];
   verComboSucursal: boolean;
   verComboEntidades: boolean;
-
+  respaldo: any;
+  dpersonasBJA: PersonaBJA[];
 
   constructor(
     private beneficiarioService: BeneficiarioService,
@@ -80,6 +85,7 @@ export class ReclamoComponent implements OnInit {
     private sucursalEntidadBancariaService: SucursalEntidadBancariaService,
     private reclamoSedemService: ReclamoSedemService,
     private reclamoBancariaService: ReclamoBancariaService,
+    private personaBjaService: PersonaBJAService,
     private router: Router) {
   }
 
@@ -162,13 +168,12 @@ export class ReclamoComponent implements OnInit {
     }
   }
 
-  getBeneficiario() {
-    if (this.buscarBeneficiario.nroDocumento !== '' && this.buscarBeneficiario.fechaNacimiento !== '') {
-      this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario).subscribe((pResp) => {
-        console.log('respuesta:', pResp);
-        this.beneficiarios = pResp;
-      });
-    }
+  getAllPersonasBja(){
+
+    this.personaBjaService.getAllPersonasBja(this.pagina, this.buscarBeneficiario.nroDocumento)
+    .subscribe((response) => {
+      this.beneficiarios = response.content;
+    });
   }
 
   poblarDatosFormulario(data: Beneficiario) {
@@ -214,11 +219,13 @@ export class ReclamoComponent implements OnInit {
 
   enviarFormulario() {
     const data: any = {
-      persona: this.beneficiario,
+      beneficiario: this.beneficiario,
       idUsuario: this.loginService._usuario.idusuario,
-      motivo: this.formulario.motivo
+      motivo: this.formulario.motivo,
+      rutarespaldo : '',
+      atencion : ''
     };
-    data.rutarespaldo = '';
+    
     if (this.lugarReclamo === '1') {
       // sedem
       data.puntodistribucionsedem = this.puntoDistribucionSedem;
@@ -235,6 +242,7 @@ export class ReclamoComponent implements OnInit {
         });
       });
     } else {
+      console.log(this.sucursalEntidadBancaria);
       data.sucursalentidadbancaria = this.sucursalEntidadBancaria;
       this.reclamoBancariaService.addReclamoBancaria(data).subscribe(pResp => {
         swal.fire({
@@ -264,6 +272,22 @@ export class ReclamoComponent implements OnInit {
         this.sucursalesBancarias = data;
         data.length > 0 ? this.verComboSucursal = false : this.verComboSucursal = true;
       });
+  }
+
+  seleccionarExtractoBancario(event) {
+    this.respaldo = event.target.files[0];
+  
+    let nombreArchivoeb = event.target.files[0].name;
+    let extencionesPermitidas =
+      /(.jpg|.jpeg|.png|.gif)$/i;
+    if (!extencionesPermitidas.exec(nombreArchivoeb)) {
+      swal.fire(
+        "Error al selecionar el Archivo",
+        "El archivo debe pertenecer a uno de los siguientes tipos Imagen",
+        "error"
+      );
+      this.respaldo = null;
+    }
   }
 
 

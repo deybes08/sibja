@@ -1,6 +1,8 @@
 package bo.gob.bja.buzon.controllers;
 
+import bo.gob.bja.buzon.entities.Beneficiario;
 import bo.gob.bja.buzon.entities.ReclamoPuntoSedem;
+import bo.gob.bja.buzon.services.IBeneficiarioService;
 import bo.gob.bja.buzon.services.IReclamoPuntoSedemService;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -38,12 +40,15 @@ public class ReclamoPuntoSedemRestCtrl {
     @Autowired
     private IReclamoPuntoSedemService reclamopuntosedemService;
     
+    @Autowired
+    private IBeneficiarioService benficiarioService;
+
     @Value("${ruta.archivos}")
     private String rutaarchivos;
-    
-    @GetMapping("/reclamopuntosedem/page/{page}")
-    public Page<ReclamoPuntoSedem> index(@PathVariable Integer page) {
-        return reclamopuntosedemService.findAll(PageRequest.of(page, 10));
+
+    @GetMapping("/reclamopuntosedem/page/{page}/{idDepartamento}")
+    public Page<ReclamoPuntoSedem> index(@PathVariable Integer page, @PathVariable Long idDepartamento) {
+        return reclamopuntosedemService.listarReclamoPuntoSedem(PageRequest.of(page, 10), idDepartamento);
     }
 
     @GetMapping("/reclamopuntosedem/{id}")
@@ -71,22 +76,48 @@ public class ReclamoPuntoSedemRestCtrl {
     public ResponseEntity<?> create(@RequestBody ReclamoPuntoSedem reclamo) {
 
         ReclamoPuntoSedem reclamoNew = null;
-
+        
+        Beneficiario registrado =  benficiarioService.findByDocumentoIdentidad(reclamo.getBeneficiario().getDocumentoIdentidad());
+        
         Map<String, Object> response = new HashMap<>();
         try {
+            Beneficiario benneficiarioGuardado;
+            
+            if(registrado.getIdBeneficiario()>0){
+                //no guarda nuevamente
+                 benneficiarioGuardado = registrado;
+            }else{
+                //guarda
+                Beneficiario nuevoBeneficiario = new Beneficiario();
+                nuevoBeneficiario.setNombreCompleto(reclamo.getBeneficiario().getNombreCompleto());
+                nuevoBeneficiario.setDocumentoIdentidad(reclamo.getBeneficiario().getDocumentoIdentidad());
+                nuevoBeneficiario.setCelular(reclamo.getBeneficiario().getCelular());
+                nuevoBeneficiario.setCorreoElectronico(reclamo.getBeneficiario().getCorreoElectronico());
+                nuevoBeneficiario.setPrimerApellido(reclamo.getBeneficiario().getPrimerApellido());
+                nuevoBeneficiario.setSegundoApellido(reclamo.getBeneficiario().getSegundoApellido());
+                nuevoBeneficiario.setTercerApellido(reclamo.getBeneficiario().getTercerApellido());
+                nuevoBeneficiario.setPrimerNombre(reclamo.getBeneficiario().getPrimerNombre());
+                nuevoBeneficiario.setSegundoNombre(reclamo.getBeneficiario().getSegundoNombre());
+                nuevoBeneficiario.setFechaNacimiento(reclamo.getBeneficiario().getFechaNacimiento());
+                nuevoBeneficiario.setId(reclamo.getBeneficiario().getId());
+
+                benneficiarioGuardado = benficiarioService.save(nuevoBeneficiario);
+            } 
+            
             Date hoy = new Date(System.currentTimeMillis());
             reclamo.setFecharegistro(hoy);
             reclamo.setMotivo(reclamo.getMotivo().toUpperCase());
+            reclamo.setBeneficiario(benneficiarioGuardado);
             reclamoNew = reclamopuntosedemService.save(reclamo);
 
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("reclamo", reclamoNew);
-        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     @PutMapping("/reclamopuntosedem/{id}")
@@ -135,7 +166,7 @@ public class ReclamoPuntoSedemRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.OK);
 
     }
-    
+
     @PutMapping("/reclamopuntosedem/respaldo/{idReclamo}")
     public ResponseEntity<?> updateRespaldo(@RequestParam("respaldo") MultipartFile respaldo, @PathVariable Long idReclamo) {
 

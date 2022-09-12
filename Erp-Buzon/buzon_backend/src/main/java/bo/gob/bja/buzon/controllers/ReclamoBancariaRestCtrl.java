@@ -1,6 +1,8 @@
 package bo.gob.bja.buzon.controllers;
 
+import bo.gob.bja.buzon.entities.Beneficiario;
 import bo.gob.bja.buzon.entities.ReclamoBancaria;
+import bo.gob.bja.buzon.services.IBeneficiarioService;
 import bo.gob.bja.buzon.services.IReclamoBancariaService;
 import java.awt.image.BufferedImage;
 import java.io.File;
@@ -38,6 +40,9 @@ public class ReclamoBancariaRestCtrl {
     @Autowired
     private IReclamoBancariaService reclamobancariaService;
 
+    @Autowired
+    private IBeneficiarioService benficiarioService;
+
     @Value("${ruta.archivos}")
     private String rutaarchivos;
 
@@ -71,12 +76,38 @@ public class ReclamoBancariaRestCtrl {
     public ResponseEntity<?> create(@RequestBody ReclamoBancaria reclamo) {
 
         ReclamoBancaria reclamoNew = null;
-
+        
+        Beneficiario registrado =  benficiarioService.findByDocumentoIdentidad(reclamo.getBeneficiario().getDocumentoIdentidad());
+        
         Map<String, Object> response = new HashMap<>();
         try {
+            Beneficiario benneficiarioGuardado;
+            
+            if(registrado.getIdBeneficiario()>0){
+                //no guarda nuevamente
+                 benneficiarioGuardado = registrado;
+            }else{
+                //guarda
+                Beneficiario nuevoBeneficiario = new Beneficiario();
+                nuevoBeneficiario.setNombreCompleto(reclamo.getBeneficiario().getNombreCompleto());
+                nuevoBeneficiario.setDocumentoIdentidad(reclamo.getBeneficiario().getDocumentoIdentidad());
+                nuevoBeneficiario.setCelular(reclamo.getBeneficiario().getCelular());
+                nuevoBeneficiario.setCorreoElectronico(reclamo.getBeneficiario().getCorreoElectronico());
+                nuevoBeneficiario.setPrimerApellido(reclamo.getBeneficiario().getPrimerApellido());
+                nuevoBeneficiario.setSegundoApellido(reclamo.getBeneficiario().getSegundoApellido());
+                nuevoBeneficiario.setTercerApellido(reclamo.getBeneficiario().getTercerApellido());
+                nuevoBeneficiario.setPrimerNombre(reclamo.getBeneficiario().getPrimerNombre());
+                nuevoBeneficiario.setSegundoNombre(reclamo.getBeneficiario().getSegundoNombre());
+                nuevoBeneficiario.setFechaNacimiento(reclamo.getBeneficiario().getFechaNacimiento());
+                nuevoBeneficiario.setId(reclamo.getBeneficiario().getId());
+
+                benneficiarioGuardado = benficiarioService.save(nuevoBeneficiario);
+            }  
+            
             Date hoy = new Date(System.currentTimeMillis());
             reclamo.setFecharegistro(hoy);
             reclamo.setMotivo(reclamo.getMotivo().toUpperCase());
+            reclamo.setBeneficiario(benneficiarioGuardado);
             reclamoNew = reclamobancariaService.save(reclamo);
 
         } catch (DataAccessException e) {
@@ -191,7 +222,7 @@ public class ReclamoBancariaRestCtrl {
         response.put("reclamo", reclamoBancariaUpdate);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
-    
+
     @GetMapping("/reclamobancaria/buscar/reclamo/{carnet}/{fechanacimiento}")
     public List<ReclamoBancaria> buscarReclamo(@PathVariable String carnet, @PathVariable Date fechanacimiento) {
         return reclamobancariaService.buscarReclamoBancaria(carnet, fechanacimiento);

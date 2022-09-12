@@ -14,6 +14,8 @@ import {throwError} from 'rxjs';
 import {environment} from '../../../../../environments/environment';
 import {UploadService} from '../../upload/upload.service';
 import {HttpEventType} from '@angular/common/http';
+import {UsuarioService} from '../../usuario/usuario.service';
+import {LoginService} from '../../login/login.service';
 
 @Component({
   selector: 'app-lista-reclamos',
@@ -42,6 +44,8 @@ export class ListaReclamosComponent implements OnInit {
   imagen2: boolean;
   host: string;
   archivo: File;
+  dptosUsuario: any;
+  idDpto: number;
 
   /*******Para paginador*******/
   itemsPage: number;
@@ -60,6 +64,8 @@ export class ListaReclamosComponent implements OnInit {
     private reclamoSedemService: ReclamoSedemService,
     private reclamoService: ReclamoService,
     private uploadService: UploadService,
+    private usuarioService: UsuarioService,
+    private loginService: LoginService,
     private ngModal: NgbModal
   ) {
     this.modalOptions = {
@@ -84,15 +90,25 @@ export class ListaReclamosComponent implements OnInit {
     this.imagen2 = false;
     this.host = `${environment.host}/api/reclamo`;
     this.archivo = null;
+    this.idDpto = 1;
     this.getMostrarReclamos(this.tipo);
+    this.getAllDepartamentosUsuario();
+  }
+
+  getAllDepartamentosUsuario () {
+    const { idusuario } = this.loginService.usuario;
+    this.usuarioService.getAllDepartamentosUsuario(idusuario).subscribe((data) => {
+      this.dptosUsuario = data.departamentos;
+    });
   }
 
   getReclamosBancarias () {
-    this.reclamoBancariaService.getAllReclamosBancaria(this.pagina, 1).pipe(
+    this.reclamoBancariaService.getAllReclamosBancaria(this.pagina, this.idDpto).pipe(
       tap(response => {
         (response.content as ReclamoBancaria[]).forEach(reclamo => {});
       })
     ).subscribe(response => {
+      console.log('bancaria', response);
       this.reclamosBancarios = response.content as ReclamoBancaria[];
       this.total = response.totalElements;
       this.itemsPage = response.pageable.pageSize;
@@ -103,11 +119,12 @@ export class ListaReclamosComponent implements OnInit {
   }
 
   getReclamosSedem () {
-    this.reclamoSedemService.getAllReclamosPuntoSedem(this.pagina).pipe(
+    this.reclamoSedemService.getAllReclamosPuntoSedem(this.pagina, this.idDpto).pipe(
       tap(response => {
         (response.content as ReclamoPuntoSedem[]).forEach(reclamo => {});
       })
     ).subscribe(response => {
+      console.log('sedem', response);
       this.reclamosSedem = response.content as ReclamoPuntoSedem[];
       this.total = response.totalElements;
       this.itemsPage = response.pageable.pageSize;
@@ -217,6 +234,7 @@ export class ListaReclamosComponent implements OnInit {
 
   // Metodos para cargar el archivo
   seleccionarArchivo (event) {
+    console.log(event.target.files[0]);
     this.archivo = event.target.files[0];
     this.progreso = 0;
     const nombreArchivo = event.target.files[0].name;
