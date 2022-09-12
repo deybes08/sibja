@@ -72,6 +72,7 @@ export class ReclamoComponent implements OnInit {
   verComboEntidades: boolean;
   respaldo: any;
   dpersonasBJA: PersonaBJA[];
+  cargando: Boolean;
 
   constructor(
     private beneficiarioService: BeneficiarioService,
@@ -105,6 +106,7 @@ export class ReclamoComponent implements OnInit {
 
     this.getAllDepartamentosActivos();
     this.getEntidadesBancarias();
+    this.cargando = false;
   }
 
   getAllDepartamentosActivos() {
@@ -169,10 +171,11 @@ export class ReclamoComponent implements OnInit {
   }
 
   getAllPersonasBja(){
-
+    this.cargando = true;
     this.personaBjaService.getAllPersonasBja(this.pagina, this.buscarBeneficiario.nroDocumento)
     .subscribe((response) => {
       this.beneficiarios = response.content;
+      this.cargando = false;
     });
   }
 
@@ -288,6 +291,15 @@ export class ReclamoComponent implements OnInit {
       );
       this.respaldo = null;
     }
+  }
+
+  elegirLugar(){
+    if(this.lugarReclamo==='1'){
+      this.lugarReclamo = '0';   
+    }else{
+      this.lugarReclamo = '1';   
+    }
+   
   }
 
 

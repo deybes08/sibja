@@ -2,7 +2,6 @@ package bo.gob.bja.buzon.services;
 
 import bo.gob.bja.buzon.entities.ReclamoBancaria;
 import java.awt.image.BufferedImage;
-import java.sql.Date;
 import java.util.List;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
