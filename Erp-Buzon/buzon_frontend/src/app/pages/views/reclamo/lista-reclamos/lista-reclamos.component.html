@@ -47,7 +47,7 @@
               [(ngModel)]="buscarBeneficiario.nroDocumento"
             >
           </div>
-          <div class="input-group col-6">                       
+          <div class="input-group col-6">
             <button
               class="btn btn-primary fa fa-calendar"
               (click)="fechaN.toggle()"
@@ -348,12 +348,12 @@
       </div>
     </form>
 
-    <!--<div class="form-group row">
+    <div class="form-group row">
       <div class=" p-l-5 p-r-5" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2 === true}">
-        <img *ngIf="dbeneficiario.extractoBancario" [src]="host+dbeneficiario.extractoBancario" alt="{{dbeneficiario.extractoBancario}}"
+        <img *ngIf="reclamo.rutarespaldo" [src]="host+reclamo.rutarespaldo" alt="{{reclamo.rutarespaldo}}"
              class="img-thumbnail rounded" (click)="normal()" (dblclick)="ampliar('img1')" [ngStyle]="{'max-width':imagen2==false?'100%':'300%'}">
       </div>
-    </div>-->
+    </div>
 
     <div class="modal-footer">
       <button class="btn btn-success" (click)="subirArchivo(subirArchivoForm, reclamo)"><i class="fas fa-save"></i> Actualizar</button>

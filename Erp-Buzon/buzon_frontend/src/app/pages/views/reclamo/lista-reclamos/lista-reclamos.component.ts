@@ -88,7 +88,7 @@ export class ListaReclamosComponent implements OnInit {
     this.progreso = 0;
     this.imagen1 = false;
     this.imagen2 = false;
-    this.host = `${environment.host}/api/reclamo`;
+    this.host = `${environment.host}/api/reclamo/mostrararchivo/`;
     this.archivo = null;
     this.idDpto = 1;
     this.getMostrarReclamos(this.tipo);
