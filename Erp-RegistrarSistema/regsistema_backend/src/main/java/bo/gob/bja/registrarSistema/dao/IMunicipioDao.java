@@ -12,27 +12,35 @@ import bo.gob.bja.registrarSistema.entities.Provincia;
 
 public interface IMunicipioDao extends JpaRepository<Municipio, Long> {
 
-    @Query(value = "select * \n"
-            + "from nucleo.municipio \n"
-            + "where id_provincia = ?2 and descripcion like concat('%' , replace(?1, '*', '%'), '%') \n"
-            + "order by municipio.codigo", countQuery = "select count(*) \n"
-                    + "from nucleo.municipio \n"
-                    + "where id_provincia = ?2 and descripcion like concat('%' , replace(?1, '*', '%'), '%')", nativeQuery = true)
-    Page<Municipio> findByDescripcionAndProvinciaOrderByDescripcionDesc(String descripcion, Provincia provincia,
-            Pageable pageable);
+        @Query(value = "select * \n"
+                        + "from nucleo.municipio \n"
+                        + "where id_provincia = ?2 and descripcion like concat('%' , replace(?1, '*', '%'), '%') \n"
+                        + "order by municipio.codigo", countQuery = "select count(*) \n"
+                                        + "from nucleo.municipio \n"
+                                        + "where id_provincia = ?2 and descripcion like concat('%' , replace(?1, '*', '%'), '%')", nativeQuery = true)
+        Page<Municipio> findByDescripcionAndProvinciaOrderByDescripcionDesc(String descripcion, Provincia provincia,
+                        Pageable pageable);
 
-    List<Municipio> findByProvinciaAndEstadoTrue(Provincia provincia);
+        List<Municipio> findByProvinciaAndEstadoTrue(Provincia provincia);
 
-    @Query(value = "select m.* \n"
-            + "from nucleo.municipio m \n"
-            + "where not exists (select municipio.id_municipio \n"
-            + "					from nucleo.municipio \n"
-            + "					inner join rrhh.asignacion_municipio am \n"
-            + "					on municipio.id_municipio = am.id_municipio \n"
-            + "					inner join rrhh.memorandum_designacion md \n"
-            + "					on md.id_memorandum = am.id_memorandum \n"
-            + "					where am.id_memorandum = :idMemorandum \n"
-            + "					and m.id_municipio = municipio.id_municipio) \n"
-            + "and m.id_provincia = :idProvincia and m.estado = true", nativeQuery = true)
-    List<Municipio> findMunicipiosLibrePorMemorandumAndProvincia(Long idMemorandum, Long idProvincia);
+        @Query(value = "select m.* \n"
+                        + "from nucleo.municipio m \n"
+                        + "where not exists (select municipio.id_municipio \n"
+                        + "					from nucleo.municipio \n"
+                        + "					inner join rrhh.asignacion_municipio am \n"
+                        + "					on municipio.id_municipio = am.id_municipio \n"
+                        + "					inner join rrhh.memorandum_designacion md \n"
+                        + "					on md.id_memorandum = am.id_memorandum \n"
+                        + "					where am.id_memorandum = :idMemorandum \n"
+                        + "					and m.id_municipio = municipio.id_municipio) \n"
+                        + "and m.id_provincia = :idProvincia and m.estado = true", nativeQuery = true)
+        List<Municipio> findMunicipiosLibrePorMemorandumAndProvincia(Long idMemorandum, Long idProvincia);
+
+        @Query(value = "select m.* \n"
+                        + "from rrhh.asignacion_municipio am \n"
+                        + "inner join rrhh.memorandum_designacion md on md.id_memorandum = am.id_memorandum \n"
+                        + "inner join rrhh.memorandum me on me.id_memorandum = md.id_memorandum \n"
+                        + "inner join nucleo.municipio m on m.id_municipio = am.id_municipio \n"
+                        + "where am.activo = true and me.idpersona = :idPersona", nativeQuery = true)
+        List<Municipio> findMunicipiosAsignadosAllMedico(Long idPersona);
 }

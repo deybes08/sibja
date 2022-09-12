@@ -58,15 +58,20 @@ export class CasComponent implements OnInit {
   pageSize:number;
   /*****************************/
 
-  constructor(private activateRoute: ActivatedRoute, private empleadoService: EmpleadoService,
-    private condicionLaboralService: CondicionlaboralService, private ngModal: NgbModal,
-    private paginadorService: PaginadorService, private casService: CasService) { 
-      this.modalOptions = {
-        backdrop: 'static',
-        backdropClass: 'customBackdrop',
-        keyboard: false
-      };
-    }
+  constructor(
+    private activateRoute: ActivatedRoute, 
+    private empleadoService: EmpleadoService,
+    private condicionLaboralService: CondicionlaboralService, 
+    private ngModal: NgbModal,
+    private paginadorService: PaginadorService, 
+    private casService: CasService
+  ) { 
+    this.modalOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false
+    };
+  }
 
   ngOnInit() {
     this.rutaImagen = `${environment.host}/api/uploads/img/`;

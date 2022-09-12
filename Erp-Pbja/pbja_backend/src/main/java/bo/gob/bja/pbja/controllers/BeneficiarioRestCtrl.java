@@ -1,10 +1,7 @@
 package bo.gob.bja.pbja.controllers;
 
 import java.sql.Date;
-import java.time.LocalDate;
-import java.time.Month;
 import java.util.HashMap;
-import java.util.LinkedList;
 import java.util.List;
 import java.util.Map;
 
@@ -24,7 +21,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.pbja.dto.BeneficiarioHabilitado;
 import bo.gob.bja.pbja.entities.Beneficiario;
-import bo.gob.bja.pbja.entities.Paquete;
 import bo.gob.bja.pbja.services.IBeneficiarioService;
 import bo.gob.bja.pbja.services.IPaqueteService;
 
@@ -138,41 +134,5 @@ public class BeneficiarioRestCtrl {
     @GetMapping("/beneficiario/{nroDocumento}/{fechaNacimiento}")
     public List<Beneficiario> index(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {
         return beneficiarioService.findByDocumentoAndFechaNacimiento(nroDocumento, Date.valueOf(fechaNacimiento));
-    }
-
-    @GetMapping("/beneficiario/habilitado/{nroDocumento}/{fechaNacimiento}")
-    public ResponseEntity<?> findBeneficiarioHabilitado(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {
-
-        List<Beneficiario> beneficiario = null;
-        BeneficiarioHabilitado beneficiarioHabilitado = new BeneficiarioHabilitado();
-        Map<String, Object> response = new HashMap<>();
-
-        try {
-            beneficiario = beneficiarioService.findByDocumentoAndFechaNacimiento(nroDocumento, Date.valueOf(fechaNacimiento));
-
-            if (beneficiario.isEmpty()) {
-                response.put("mensaje", "No se encontro ningun registro con número de documento: ".concat(nroDocumento)
-                        + " y fecha de nacimiento:".concat(fechaNacimiento) + " en los datos del sistema");
-                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
-            }
-
-            List<Paquete> paquetes = paqueteService.findPaqueteByBeneficiario(beneficiario.get(0).getIdpersona());
-
-            beneficiarioHabilitado.setNombres(beneficiario.get(0).getNombres());
-            beneficiarioHabilitado.setApellido_paterno(beneficiario.get(0).getPrimerApellido());
-            beneficiarioHabilitado.setApellido_materno(beneficiario.get(0).getSegundoApellido());
-            beneficiarioHabilitado.setNro_celuda(beneficiario.get(0).getNroDocumento());
-            beneficiarioHabilitado.setExpedido(beneficiario.get(0).getExtension());
-            beneficiarioHabilitado.setPaquetes(paquetes);
-
-        } catch (DataAccessException e) {
-            response.put("mensaje", "Error al realizar la consulta en la base de datos");
-            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-
-        response.put("mensaje", "La busqueda fue exitosa");
-        response.put("beneficiarioHabilitado", beneficiarioHabilitado);
-        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 }
