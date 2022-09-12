@@ -12,6 +12,7 @@ import javax.persistence.Id;
 import javax.persistence.Inheritance;
 import javax.persistence.InheritanceType;
 import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
 import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
@@ -40,12 +41,15 @@ public class Reclamo implements Serializable {
     @Column(name = "id_usuario", nullable = false)
     private int idUsuario;
     
-    @Column(name = "motivo", length = 1000)
+    @Column(name = "motivo" ,length = 1000)
     private String motivo;
+    
+    @Column(name = "atencion" ,length = 1000)
     private String atencion;
+    
     @Temporal(javax.persistence.TemporalType.TIMESTAMP)
     private Date fechaatencion;
-    @Column(name = "ruta_respaldo", nullable = false)
+    @Column(name = "ruta_respaldo", nullable = false, length = 255)
     private String rutarespaldo;
 
 }
