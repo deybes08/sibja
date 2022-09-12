@@ -15,8 +15,8 @@ export class ReclamoBancariaService {
   private host = `${environment.host}/api/reclamobancaria`;
   constructor(private http: HttpClient) { }
 
-  getAllReclamosBancaria(page: number): Observable<any> {
-    return this.http.get<ReclamoBancaria>(`${this.host}/page/${page}/1`).pipe(
+  getAllReclamosBancaria(page: number, idDepartamento: number): Observable<any> {
+    return this.http.get<ReclamoBancaria>(`${this.host}/page/${page}/${idDepartamento}`).pipe(
       tap((response: any) => {
         (response.content as ReclamoBancaria[]).forEach(reclamo => {});
       }), map((response: any) => {

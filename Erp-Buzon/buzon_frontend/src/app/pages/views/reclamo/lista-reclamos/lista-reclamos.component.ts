@@ -83,11 +83,12 @@ export class ListaReclamosComponent implements OnInit {
     this.imagen1 = false;
     this.imagen2 = false;
     this.host = `${environment.host}/api/reclamo`;
+    this.archivo = null;
     this.getMostrarReclamos(this.tipo);
   }
 
   getReclamosBancarias () {
-    this.reclamoBancariaService.getAllReclamosBancaria(this.pagina).pipe(
+    this.reclamoBancariaService.getAllReclamosBancaria(this.pagina, 1).pipe(
       tap(response => {
         (response.content as ReclamoBancaria[]).forEach(reclamo => {});
       })
@@ -230,28 +231,28 @@ export class ListaReclamosComponent implements OnInit {
     }
   }
 
-  subirArchivo (reclamo: Reclamo) {
-    if (this.archivo === null && this.archivo === undefined) {
+  subirArchivo (subirArchivoForm, reclamo: Reclamo) {
+    if (this.archivo === null) {
       swal.fire('Atencion!', 'Debe selccionar un archivo para poder subir', 'error');
-    } else {
       this.archivo = new File(new Array<Blob>(), 'Clear.jpg', {
         type: 'application/jpg',
       });
+    } else {
+      this.uploadService.subirArchivoBancaria(this.archivo, reclamo.idReclamo).subscribe((event) => {
+        if (event.type === HttpEventType.UploadProgress) {
+          this.progreso = Math.round((event.loaded / event.total) *  100);
+        } else if (event.type === HttpEventType.Response) {
+          const response: any = event.body;
+          this.ngModal.dismissAll();
+          swal.fire(
+            'El archivo se subio correctamente',
+            `<b>mensaje</b> : ${response.mensaje}`,
+            'success'
+          );
+          this.archivo = null;
+        }
+      });
     }
-    this.uploadService.subirArchivoBancaria(this.archivo, reclamo.idReclamo).subscribe((event) => {
-      if (event.type === HttpEventType.UploadProgress) {
-        this.progreso = Math.round((event.loaded / event.total) *  100);
-      } else if (event.type === HttpEventType.Response) {
-        const response: any = event.body;
-        this.ngModal.dismissAll();
-        swal.fire(
-          'El archivo se subio correctamente',
-          `<b>mensaje</b> : ${response.mensaje}`,
-          'success'
-        );
-        this.archivo = null;
-      }
-    });
   }
 
 }

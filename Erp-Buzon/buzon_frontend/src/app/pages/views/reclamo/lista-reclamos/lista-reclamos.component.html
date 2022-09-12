@@ -1,6 +1,17 @@
 <panel title="{{ tituloPanel }}">
   <div class="panel-body">
     <div class="row">
+      <div class="col-2">
+        <label for="depto">Departamentos:</label>
+        <select
+          name="depto"
+          id="depto"
+          class="form form-control"
+        >
+        </select>
+      </div>
+    </div>
+    <div class="row pt-2">
       <div class="col-3">
         <label>Filtrar por:</label>
         <select
@@ -330,26 +341,28 @@
     <h4 class="modal-title">Subir archivo</h4>
   </div>
   <div class="modal-body">
-    <div class="form-group row">
-      <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2 === false,'col-md-12':imagen2 === true}">
-        <h4><b>Archivo</b> <b class="text-red">(*)</b></h4>
-      </label>
+    <form #subirArchivoForm="ngForm">
+      <div class="form-group row">
+        <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2 === false,'col-md-12':imagen2 === true}">
+          <h4><b>Archivo</b> <b class="text-red">(*)</b></h4>
+        </label>
 
-      <div class="p-l-5 p-r-5" [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1 === false,'col-md-12':imagen1 === true}">
-        <div class="input-group">
-          <input type="file" (change)="seleccionarArchivo($event)" class="form-control" name="archivo"
-                 placeholder="Seleccionar Carta de Solicitud">
-        </div>
-        <b class="text-red">(Tipos de Archivos Permitidos Imagen)</b><br>
-        <div class="progress rounded-corner m-b-15">
-          <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
-               [ngStyle]="{'width': progreso + '%'}" attr.aria-valuenow="{{ progreso }}" aria-valuemin="0"
-               aria-valuemax="100">
-            {{ progreso }}%
+        <div class="p-l-5 p-r-5" [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1 === false,'col-md-12':imagen1 === true}">
+          <div class="input-group">
+            <input type="file" (change)="seleccionarArchivo($event)" class="form-control" name="archivo"
+                   placeholder="Seleccionar Carta de Solicitud">
+          </div>
+          <b class="text-red">(Tipos de Archivos Permitidos Imagen)</b><br>
+          <div class="progress rounded-corner m-b-15">
+            <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
+                 [ngStyle]="{'width': progreso + '%'}" attr.aria-valuenow="{{ progreso }}" aria-valuemin="0"
+                 aria-valuemax="100">
+              {{ progreso }}%
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </form>
 
     <!--<div class="form-group row">
       <div class=" p-l-5 p-r-5" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2 === true}">
@@ -359,7 +372,7 @@
     </div>-->
 
     <div class="modal-footer">
-      <button class="btn btn-success" (click)="subirArchivo(reclamo)"><i class="fas fa-save"></i> Actualizar</button>
+      <button class="btn btn-success" (click)="subirArchivo(subirArchivoForm, reclamo)"><i class="fas fa-save"></i> Actualizar</button>
     </div>
   </div>
 </ng-template>
