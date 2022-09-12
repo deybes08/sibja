@@ -114,22 +114,22 @@ public class SucursalEntidadBancariaRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
-
-    @GetMapping("/sucursalentidadbancaria/buscar/municipio/{idMunicipio}")
-    public ResponseEntity<?> buscarmunicipio(@PathVariable Long idMunicipio) {
+    
+    @GetMapping("/sucursalentidadbancaria/buscar/{idDepartamento}/{idEntidadBancaria}")
+    public ResponseEntity<?> buscarmunicipio(@PathVariable Long idDepartamento, @PathVariable Long idEntidadBancaria) {
 
         List<SucursalEntidadBancaria> sucursalentidadbancaria = null;
         Map<String, Object> response = new HashMap<>();
 
         try {
-            sucursalentidadbancaria = sucursalentidadbancariaService.findByMunicipioIdMunicipio(idMunicipio);
+            sucursalentidadbancaria = sucursalentidadbancariaService.findSucursal(idDepartamento, idEntidadBancaria);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         if (sucursalentidadbancaria == null) {
-            response.put("mensaje", "El ID: ".concat(idMunicipio.toString()).concat(" no existe en la Base de Datos"));
+            response.put("mensaje", "El ID: ".concat(idDepartamento.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
 
