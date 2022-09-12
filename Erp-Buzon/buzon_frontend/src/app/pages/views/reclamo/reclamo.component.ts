@@ -92,7 +92,7 @@ export class ReclamoComponent implements OnInit {
 
   ngOnInit() {
     this.buscarBeneficiario = new BuscarBeneficiario();
-    this.buscarBeneficiario.nroDocumento = '10090091';
+    this.buscarBeneficiario.nroDocumento = '10001589';
     this.buscarBeneficiario.fechaNacimiento = '';
     this.buscarBeneficiario.complemento = '';
     this.pipe = new DatePipe('en-US');
@@ -180,6 +180,7 @@ export class ReclamoComponent implements OnInit {
   }
 
   poblarDatosFormulario(data: Beneficiario) {
+
     this.verFormulario = true;
     this.beneficiario = data;
   }
@@ -221,6 +222,7 @@ export class ReclamoComponent implements OnInit {
   }
 
   enviarFormulario() {
+
     const data: any = {
       beneficiario: this.beneficiario,
       idUsuario: this.loginService._usuario.idusuario,
@@ -228,7 +230,6 @@ export class ReclamoComponent implements OnInit {
       rutarespaldo : '',
       atencion : ''
     };
-    
     if (this.lugarReclamo === '1') {
       // sedem
       data.puntodistribucionsedem = this.puntoDistribucionSedem;
@@ -279,7 +280,7 @@ export class ReclamoComponent implements OnInit {
 
   seleccionarExtractoBancario(event) {
     this.respaldo = event.target.files[0];
-  
+
     let nombreArchivoeb = event.target.files[0].name;
     let extencionesPermitidas =
       /(.jpg|.jpeg|.png|.gif)$/i;
@@ -295,11 +296,11 @@ export class ReclamoComponent implements OnInit {
 
   elegirLugar(){
     if(this.lugarReclamo==='1'){
-      this.lugarReclamo = '0';   
+      this.lugarReclamo = '0';
     }else{
-      this.lugarReclamo = '1';   
+      this.lugarReclamo = '1';
     }
-   
+
   }
 
 

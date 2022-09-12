@@ -144,15 +144,15 @@ export class ListaReclamosComponent implements OnInit {
   }
 
   buscarReclamosBeneficiario () {
-    const { nroDocumento } = this.buscarBeneficiario;
-    if (nroDocumento !== '') {
+    const { nroDocumento, fechaNacimiento } = this.buscarBeneficiario;
+    if (nroDocumento !== '' && fechaNacimiento !== '') {
       if (this.tipo === 'PUNTO SEDEM') {
-        this.reclamoSedemService.buscarReclamoSedem(nroDocumento)
+        this.reclamoSedemService.buscarReclamoSedem(nroDocumento, formatdatepicker(fechaNacimiento))
           .subscribe((data: ReclamoPuntoSedem[]) => {
             this.reclamosSedem =  data;
           });
       } else {
-        this.reclamoBancariaService.buscarReclamoBancaria(nroDocumento)
+        this.reclamoBancariaService.buscarReclamoBancaria(nroDocumento, formatdatepicker(fechaNacimiento))
           .subscribe((data: ReclamoBancaria[]) => {
             this.reclamosBancarios =  data;
           });

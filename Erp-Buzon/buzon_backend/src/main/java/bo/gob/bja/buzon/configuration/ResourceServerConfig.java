@@ -21,11 +21,11 @@ import org.springframework.web.filter.CorsFilter;
 @Configuration
 public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
 
-	@Autowired
-	private Environment environment;
-	
+    @Autowired
+    private Environment environment;
+
     @Override
-    public void configure(HttpSecurity http) throws Exception{
+    public void configure(HttpSecurity http) throws Exception {
         http.authorizeRequests()
         .antMatchers(HttpMethod.GET, "/api/reclamo/mostrararchivo/*").permitAll()
         .anyRequest().authenticated()
@@ -33,48 +33,48 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
     }
 
     @Bean
-    public CorsConfigurationSource corsConfigurationSource(){
+    public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
 
         configuration.setAllowedOrigins(Arrays.asList("*"));
         configuration.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         configuration.setAllowCredentials(true);
         configuration.setAllowedHeaders(Arrays.asList("Content-type", "Authorization"));
-    
+
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         source.registerCorsConfiguration("/**", configuration);
         return source;
     }
-    
+
     @Bean
-    public FilterRegistrationBean<CorsFilter> corsFilter(){
+    public FilterRegistrationBean<CorsFilter> corsFilter() {
         FilterRegistrationBean<CorsFilter> bean = new FilterRegistrationBean<CorsFilter>(new CorsFilter(corsConfigurationSource()));
         bean.setOrder(Ordered.HIGHEST_PRECEDENCE);
         return bean;
     }
 
     @Bean
-    public ResourceServerTokenServices tokenService(){
+    public ResourceServerTokenServices tokenService() {
         RemoteTokenServices tokenServices = new RemoteTokenServices();
         tokenServices.setClientId("ssoadmin");
         tokenServices.setClientSecret("insanedevil");
-        
+
         String[] profiles = environment.getActiveProfiles();
-        String endpoint="";
-        
+        String endpoint = "";
+
         switch (profiles[0]) {
-			case "dev":
-		        endpoint="http://localhost:8780/app-seguridad/oauth/check_token";
-			break;
-			case "pre":
-		        endpoint="https://desarrollo.bja.gob.bo:8780/app-seguridad/oauth/check_token";
-			break;
-			case "prod":
-		        endpoint="https://sibja.bja.gob.bo:8780/app-seguridad/oauth/check_token";
-			break;
-		}    
-        tokenServices.setCheckTokenEndpointUrl(endpoint);      
-        return tokenServices;        
+            case "dev":
+                endpoint = "http://localhost:8780/app-seguridad/oauth/check_token";
+                break;
+            case "pre":
+                endpoint = "https://desarrollo.bja.gob.bo:8780/app-seguridad/oauth/check_token";
+                break;
+            case "prod":
+                endpoint = "https://sibja.bja.gob.bo:8780/app-seguridad/oauth/check_token";
+                break;
+        }
+        tokenServices.setCheckTokenEndpointUrl(endpoint);
+        return tokenServices;
     }
 
 }

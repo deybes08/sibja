@@ -39,8 +39,8 @@ export class ReclamoSedemService {
     );
   }
 
-  buscarReclamoSedem(nroDocumento: string): Observable<ReclamoPuntoSedem[]> {
-    return this.http.get<ReclamoPuntoSedem[]>(`${this.host}/buscar/reclamo/${nroDocumento}`);
+  buscarReclamoSedem(nroDocumento: string, fechaNacimiento: string): Observable<ReclamoPuntoSedem[]> {
+    return this.http.get<ReclamoPuntoSedem[]>(`${this.host}/buscar/reclamo/${nroDocumento}/${fechaNacimiento}`);
   }
 }
 
