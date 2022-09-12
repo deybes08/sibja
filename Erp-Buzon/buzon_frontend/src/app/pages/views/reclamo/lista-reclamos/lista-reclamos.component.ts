@@ -202,6 +202,8 @@ export class ListaReclamosComponent implements OnInit {
   openModalArchivo (reclamo: Reclamo, idModal, tipo) {
     this.reclamo = reclamo;
     this.tipoArch = tipo;
+    this.imagen2 = false;
+    this.imagen1 = false;
     this.ngModal.open(idModal, this.modalOptions);
   }
 
