@@ -272,6 +272,8 @@ export class ListaReclamosComponent implements OnInit {
             'success'
           );
           this.archivo = null;
+          this.progreso = 0;
+          this.getMostrarReclamos(this.tipo);
         }
       });
     }
