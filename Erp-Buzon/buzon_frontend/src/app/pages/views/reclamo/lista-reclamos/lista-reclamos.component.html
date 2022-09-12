@@ -1,17 +1,19 @@
 <panel title="{{ tituloPanel }}">
   <div class="panel-body">
-    <div class="row">
+    <div class="row pt-2">
       <div class="col-2">
-        <label for="depto">Departamentos:</label>
+        <label for="dpto">Departamentos:</label>
         <select
-          name="depto"
-          id="depto"
+          name="dpto"
+          id="dpto"
           class="form form-control"
+          [(ngModel)]="idDpto"
+          (ngModelChange)="getMostrarReclamos(tipo)"
         >
+          <option value="undefined" disabled selected>Seleccione un departamento</option>
+          <option *ngFor="let dpto of dptosUsuario" [value]="dpto.idDepartamento">{{ dpto.descripcion }}</option>
         </select>
       </div>
-    </div>
-    <div class="row pt-2">
       <div class="col-3">
         <label>Filtrar por:</label>
         <select
@@ -25,7 +27,7 @@
           <option value="PUNTO SEDEM">PUNTOS DE DISTRIBUCION SEDEM</option>
         </select>
       </div>
-      <div class="col-3"></div>
+      <div class="col-1"></div>
       <div class="col-6 text-left">
         <label class="mr-4">Burcar por beneficiaria:</label>
         <input
@@ -343,11 +345,11 @@
   <div class="modal-body">
     <form #subirArchivoForm="ngForm">
       <div class="form-group row">
-        <label class="col-form-label p-l-5 p-r-5 text-center" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2 === false,'col-md-12':imagen2 === true}">
+        <label class="col-form-label text-center" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2 === false,'col-md-12':imagen2 === true}">
           <h4><b>Archivo</b> <b class="text-red">(*)</b></h4>
         </label>
 
-        <div class="p-l-5 p-r-5" [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1 === false,'col-md-12':imagen1 === true}">
+        <div class="" [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1 === false,'col-md-12':imagen1 === true}">
           <div class="input-group">
             <input type="file" (change)="seleccionarArchivo($event)" class="form-control" name="archivo"
                    placeholder="Seleccionar Carta de Solicitud">
@@ -373,6 +375,7 @@
 
     <div class="modal-footer">
       <button class="btn btn-success" (click)="subirArchivo(subirArchivoForm, reclamo)"><i class="fas fa-save"></i> Actualizar</button>
+      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
     </div>
   </div>
 </ng-template>

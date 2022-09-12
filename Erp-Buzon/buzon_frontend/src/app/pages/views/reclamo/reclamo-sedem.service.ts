@@ -14,8 +14,8 @@ export class ReclamoSedemService {
   private host = `${environment.host}/api/reclamopuntosedem`;
   constructor(private http: HttpClient) { }
 
-  getAllReclamosPuntoSedem(page: number): Observable<any> {
-    return this.http.get<ReclamoPuntoSedem[]>(`${this.host}/page/${page}`).pipe(
+  getAllReclamosPuntoSedem(page: number, idDepartamento: number): Observable<any> {
+    return this.http.get<ReclamoPuntoSedem[]>(`${this.host}/page/${page}/${idDepartamento}`).pipe(
       tap((response: any) => {
         (response.content as ReclamoPuntoSedem[]).forEach(reclamo => {});
       }), map((response: any) => {
