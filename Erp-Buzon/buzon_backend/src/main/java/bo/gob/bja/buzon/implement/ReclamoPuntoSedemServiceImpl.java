@@ -1,5 +1,6 @@
 package bo.gob.bja.buzon.implement;
 
+import bo.gob.bja.buzon.entities.ReclamoBancaria;
 import bo.gob.bja.buzon.entities.ReclamoPuntoSedem;
 import bo.gob.bja.buzon.services.IReclamoPuntoSedemService;
 import bo.gob.bja.buzon.dao.IReclamoPuntoSedemDao;
@@ -62,4 +63,8 @@ public class ReclamoPuntoSedemServiceImpl implements IReclamoPuntoSedemService {
         return reclamopuntosedemDao.buscarReclamo(carnet, fechanacimiento);
     }
 
+    @Override
+    public Page<ReclamoPuntoSedem> listarReclamoPuntoSedem(Pageable pageable, Long idDepartamento) {
+        return reclamopuntosedemDao.listarReclamoPuntoSedem(pageable, idDepartamento);
+    }
 }

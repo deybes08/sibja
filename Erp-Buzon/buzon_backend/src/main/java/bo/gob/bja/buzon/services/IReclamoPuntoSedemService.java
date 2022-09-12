@@ -20,4 +20,6 @@ public interface IReclamoPuntoSedemService {
     public BufferedImage redimension(BufferedImage imagen, int width, int height);
     
     public List<ReclamoPuntoSedem> buscarReclamo(String carnet, Date fechanacimiento);
+
+    public Page<ReclamoPuntoSedem> listarReclamoPuntoSedem(Pageable pageable, Long idDepartamento);
 }
