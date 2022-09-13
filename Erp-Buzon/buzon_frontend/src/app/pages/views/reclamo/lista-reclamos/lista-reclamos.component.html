@@ -20,7 +20,7 @@
           name="tipo"
           class="form form-control"
           [(ngModel)]="tipo"
-          (ngModelChange)="getMostrarReclamos(tipo)"
+          (ngModelChange)="getMostrarReclamos(tipo); limpiarBusqueda()"
         >
           <option value="undefined" disabled selected>Tipo Reclamo</option>
           <option value="ENTIDAD BANCARIA">ENTIDADES BANCARIAS</option>
@@ -45,6 +45,8 @@
                 [disabled]="!habilitarBusqueda"
                 name="nroDocumento"
                 [(ngModel)]="buscarBeneficiario.nroDocumento"
+                (keydown.enter)="buscarReclamosBeneficiario()"
+                (ngModelChange)="buscarBeneficiario.nroDocumento.length === 0 ? limpiarBusqueda() : null"
               >
               <span class="input-group-append">
               <button
@@ -59,13 +61,13 @@
             </span>
               <span class="input-group-append">
               <button
-                class="btn btn-default"
+                class="btn btn-black"
                 type="button"
                 title="LIMPIAR BUSQUEDA"
                 [disabled]="!habilitarBusqueda"
                 (click)="limpiarBusqueda()"
               >
-                  <i class="fa fa-trash"> Limpiar busqueda</i>
+                  <i class="fa fa-times"></i>
               </button>
             </span>
             </div>
@@ -73,12 +75,20 @@
         </div>
       </div>
     </div>
-    <div class="pt-3" data-scrollbar="true" data-height="280px" *ngIf="tipo === 'ENTIDAD BANCARIA'">
+    <div class="row pt-3">
+      <div class="col-md-12">
+        <div class="alert alert-info" *ngIf="cargando">
+          <p><span class="spinner align-bottom"></span></p>
+          <p class="text text-center text-blue"><b>CARGANDO INFORMACIÓN ...</b></p>
+        </div>
+      </div>
+    </div>
+    <div class="" data-scrollbar="true" data-height="280px" *ngIf="tipo === 'ENTIDAD BANCARIA'">
       <div class="table-responsive">
         <div class="alert alert-info" *ngIf="reclamosBancarios?.length === 0">
           <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
         </div>
-        <table class="table table-hover table-striped">
+        <table class="table table-hover table-striped" *ngIf="reclamosBancarios?.length > 0">
           <thead>
           <tr>
             <th>Nro.</th>
@@ -137,8 +147,8 @@
               <span *ngIf="reclamoBancaria.atencion.length > 0">{{ reclamoBancaria.atencion }}</span>
             </td>
             <td class="text-center">
-              <button class="btn btn-lime btn-sm text-left mr-2" (click)="openModalObservacion(reclamoBancaria, modObs)"><i class="fa fa-check"></i> Registrar observación</button>
-              <button class="btn btn-warning btn-sm text-left" (click)="openModalArchivo(reclamoBancaria, modArch, 'BANCARIA')"><i class="fa fa-file"></i> Subir Archivo</button>
+              <button class="btn btn-lime btn-sm text-left mr-2" (click)="openModalObservacion(reclamoBancaria, modObs)"><i class="fa fa-check"></i> Registrar acciones</button>
+              <button class="btn btn-warning btn-sm text-left" (click)="openModalArchivo(reclamoBancaria, modArch, 'BANCARIA')"><i class="fa fa-file"></i> Subir respaldo digital</button>
             </td>
           </tr>
           </tbody>
@@ -164,7 +174,7 @@
         <div class="alert alert-info" *ngIf="reclamosSedem?.length === 0">
           <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
         </div>
-        <table class="table table-hover table-striped">
+        <table class="table table-hover table-striped" *ngIf="reclamosSedem?.length > 0">
           <thead>
           <tr>
             <th>Nro.</th>
@@ -219,8 +229,8 @@
               <span *ngIf="reclamoSedem.atencion.length > 0">{{ reclamoSedem.atencion }}</span>
             </td>
             <td class="text-center">
-              <button class="btn btn-lime btn-sm text-left mr-2" (click)="openModalObservacion(reclamoSedem, modObs)"><i class="fa fa-check"></i> Registrar observación</button>
-              <button class="btn btn-warning btn-sm text-left" (click)="openModalArchivo(reclamoSedem, modArch, 'SEDEM')"><i class="fa fa-file"></i> Subir Archivo</button>
+              <button class="btn btn-lime btn-sm text-left mr-2" (click)="openModalObservacion(reclamoSedem, modObs)"><i class="fa fa-check"></i> Registrar acciones</button>
+              <button class="btn btn-warning btn-sm text-left" (click)="openModalArchivo(reclamoSedem, modArch, 'SEDEM')"><i class="fa fa-file"></i> Subir respaldo digital</button>
             </td>
           </tr>
           </tbody>
@@ -283,7 +293,7 @@
 
 <ng-template #modObs let-c="close" let-d="dismiss">
   <div class="modal-header">
-    <h4 class="modal-title">Observación</h4>
+    <h4 class="modal-title">Acciones llevadas a cabo</h4>
   </div>
   <div class="modal-body">
     <div class="row">
@@ -328,7 +338,7 @@
 
 <ng-template #modArch let-c="close" let-d="dismiss">
   <div class="modal-header">
-    <h4 class="modal-title">Subir archivo</h4>
+    <h4 class="modal-title">Subir respaldo digital</h4>
   </div>
   <div class="modal-body">
     <form #subirArchivoForm="ngForm">
@@ -363,7 +373,7 @@
     </div>
 
     <div class="modal-footer">
-      <button class="btn btn-success" (click)="subirArchivo(subirArchivoForm, reclamo)"><i class="fas fa-save"></i> Actualizar</button>
+      <button class="btn btn-success" (click)="subirArchivo(subirArchivoForm, reclamo)"><i class="fas fa-save"></i> Guardar</button>
       <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
     </div>
   </div>

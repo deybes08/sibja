@@ -46,6 +46,7 @@ import {TokenInterceptor} from './interceptors/token.interceptor';
 import {AuthInterceptor} from './interceptors/auth.interceptor';
 import {ReclamoComponent} from './pages/views/reclamo/reclamo.component';
 import { ListaReclamosComponent } from './pages/views/reclamo/lista-reclamos/lista-reclamos.component';
+import { ReporteReclamosComponent } from './pages/views/reclamo/reporte-reclamos/reporte-reclamos.component';
 
 @NgModule({
   declarations: [
@@ -64,6 +65,7 @@ import { ListaReclamosComponent } from './pages/views/reclamo/lista-reclamos/lis
     PerfilusuarioComponent,
     ReclamoComponent,
     ListaReclamosComponent,
+    ReporteReclamosComponent,
   ],
   imports: [
     AppRoutingModule,

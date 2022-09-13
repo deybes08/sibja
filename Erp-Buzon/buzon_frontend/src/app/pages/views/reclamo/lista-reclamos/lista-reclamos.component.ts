@@ -48,6 +48,7 @@ export class ListaReclamosComponent implements OnInit {
   idDpto: number;
   tipoArch: string;
   observacion: string;
+  cargando: boolean;
 
   /*******Para paginador*******/
   itemsPage: number;
@@ -94,6 +95,7 @@ export class ListaReclamosComponent implements OnInit {
     this.archivo = null;
     this.idDpto = 1;
     this.observacion = '';
+    this.cargando = false;
     this.getMostrarReclamos(this.tipo);
     this.getAllDepartamentosUsuario();
   }
@@ -106,11 +108,13 @@ export class ListaReclamosComponent implements OnInit {
   }
 
   getReclamosBancarias () {
+    this.cargando = true;
     this.reclamoBancariaService.getAllReclamosBancaria(this.pagina, this.idDpto).pipe(
       tap(response => {
         (response.content as ReclamoBancaria[]).forEach(reclamo => {});
       })
     ).subscribe(response => {
+      this.cargando = false;
       console.log('bancaria', response);
       this.reclamosBancarios = response.content as ReclamoBancaria[];
       this.total = response.totalElements;
@@ -122,11 +126,13 @@ export class ListaReclamosComponent implements OnInit {
   }
 
   getReclamosSedem () {
+    this.cargando = true;
     this.reclamoSedemService.getAllReclamosPuntoSedem(this.pagina, this.idDpto).pipe(
       tap(response => {
         (response.content as ReclamoPuntoSedem[]).forEach(reclamo => {});
       })
     ).subscribe(response => {
+      this.cargando = false;
       console.log('sedem', response);
       this.reclamosSedem = response.content as ReclamoPuntoSedem[];
       this.total = response.totalElements;
@@ -146,16 +152,19 @@ export class ListaReclamosComponent implements OnInit {
   }
 
   buscarReclamosBeneficiario () {
+    this.cargando = true;
     const { nroDocumento, fechaNacimiento } = this.buscarBeneficiario;
     if (nroDocumento !== '') {
       if (this.tipo === 'PUNTO SEDEM') {
         this.reclamoSedemService.buscarReclamoSedem(nroDocumento)
           .subscribe((data: ReclamoPuntoSedem[]) => {
+            this.cargando = false;
             this.reclamosSedem =  data;
           });
       } else {
         this.reclamoBancariaService.buscarReclamoBancaria(nroDocumento)
           .subscribe((data: ReclamoBancaria[]) => {
+            this.cargando = false;
             this.reclamosBancarios =  data;
           });
       }
@@ -260,9 +269,9 @@ export class ListaReclamosComponent implements OnInit {
   subirArchivo (subirArchivoForm, reclamo: Reclamo) {
     if (this.archivo === null) {
       swal.fire('Atencion!', 'Debe selccionar un archivo para poder subir', 'error');
-      this.archivo = new File(new Array<Blob>(), 'Clear.jpg', {
+      /*this.archivo = new File(new Array<Blob>(), 'Clear.jpg', {
         type: 'application/jpg',
-      });
+      });*/
     } else {
       this.uploadService.subirArchivoBancaria(this.archivo, reclamo.idReclamo, this.tipoArch).subscribe((event) => {
         if (event.type === HttpEventType.UploadProgress) {

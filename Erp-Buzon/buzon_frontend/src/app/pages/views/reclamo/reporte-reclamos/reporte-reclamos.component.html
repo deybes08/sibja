@@ -1,0 +1,44 @@
+<panel title="{{ tituloPanel }}" class="m-b-0">
+  <div class="panel-body p-5">
+    <div class="row p-b-5">
+      <div class="col-md-2 ">
+        <div class="input-group ">
+          <label class="col-form-label text-right p-r-5">Del : </label>
+          <input class="form-control" id="fechai" placeholder="yyyy-mm-dd" ngbDatepicker #fi="ngbDatepicker" [(ngModel)]="fechainicio" (click)="fi.toggle()"
+                 (dateSelect)="parametrosReporte.fechaInicio = formatdatepicker($event)" [disabled]="deshabilitar">
+          <button class="btn btn-primary fa fa-calendar" (click)="fi.toggle()" type="button" [disabled]="deshabilitar"></button>
+        </div>
+      </div>
+
+      <div class="col-md-2 ">
+        <div class="input-group">
+          <label class="col-form-label text-right p-r-5">Hasta : </label>
+          <input class="form-control" id="fechaf" placeholder="yyyy-mm-dd" ngbDatepicker #ff="ngbDatepicker" [(ngModel)]="fechafin" (click)="ff.toggle()"
+                 (dateSelect)="parametrosReporte.fechaFin = formatdatepicker($event)">
+          <button class="btn btn-primary fa fa-calendar" (click)="ff.toggle()" type="button"></button>
+        </div>
+      </div>
+
+      <div class="col-md-8 text-right">
+        <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
+        <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
+        <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button>
+      </div>
+    </div>
+  </div>
+
+  <hr class="m-5"/>
+
+  <div class="row-fluid p-t-10" data-scrollbar="true" data-height="280px">
+    <div class="alert alert-info" *ngIf="cargando">
+      <span class="spinner align-bottom"></span> <br>
+      <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>
+
+    </div>
+
+    <div id="pdfvizualizador">
+    </div>
+
+  </div>
+
+</panel>
