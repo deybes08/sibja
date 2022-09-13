@@ -58,4 +58,9 @@ public class MunicipioServiceImpl implements IMunicipioService{
     public List<Municipio> findMunicipiosLibrePorMemorandumAndProvincia(Long idMemorandum, Long idProvincia) {
         return municipioDao.findMunicipiosLibrePorMemorandumAndProvincia(idMemorandum, idProvincia);
     }
+
+    @Override
+    public List<Municipio> findMunicipiosAsignadosAllMedico(Long idPersona) {
+        return municipioDao.findMunicipiosAsignadosAllMedico(idPersona);
+    }
 }

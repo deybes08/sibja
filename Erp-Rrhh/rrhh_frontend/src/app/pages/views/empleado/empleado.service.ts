@@ -45,6 +45,16 @@ export class EmpleadoService {
     );
   }
 
+  getMedico(idpersona: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/medico/${idpersona}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   getAllEmpleadosByNombre(page: number, parametrosBusqueda: object): Observable<any> {
     /***************extraer variables del objeto******************/
     let nombre = parametrosBusqueda["nombre"];

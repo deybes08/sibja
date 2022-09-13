@@ -36,15 +36,16 @@ public class SeguimientoBeneficiarioRestCtrl {
         		CorresponsabilidadesBeneficiarioDTO corres = new CorresponsabilidadesBeneficiarioDTO();
         		
         		corres.setId(corresponsabilidad.getId());
-        		corres.setFechaInscripcion(corresponsabilidad.getFechaInscripcion());
+        		corres.setFechaRegistro(corresponsabilidad.getFechaRegistro());
         	    corres.setCodigoBeneficiario(corresponsabilidad.getCodigoBeneficiario());
         	    corres.setFechaUltimaMenstruacion(corresponsabilidad.getFechaUltimaMenstruacion());
         	    corres.setFechaUltimoParto(corresponsabilidad.getFechaUltimoParto());
-        	    corres.setNumeroEmbarazo(corresponsabilidad.getNumeroEmbarazo());
+        	    corres.setNombreCompleto(corresponsabilidad.getNombreCompleto());
+        	    corres.setIdEstablecimiento(corresponsabilidad.getIdEstablecimiento());
+        	    corres.setEstablecimiento(corresponsabilidad.getEstablecimiento());
         	    corres.setTipo(corresponsabilidad.getTipo());      	    
         		
-        	    corres.setControlesActivados(seguimientoBeneficiarioService.findAllControlesActivadosAbono(corresponsabilidad.getId()));
-        	    corres.setControlesPagados(seguimientoBeneficiarioService.findAllControlesPagadosAbono(corresponsabilidad.getId()));
+        	    corres.setControlesActivadosPagados(seguimientoBeneficiarioService.findAllControlesActivadosPagadosAbono(corresponsabilidad.getId()));
         	    corres.setControlesObservados(seguimientoBeneficiarioService.findAllControlesObservadosAbono(corresponsabilidad.getId()));
         		
         		corresponsabilidades.add(corres);
@@ -54,12 +55,7 @@ public class SeguimientoBeneficiarioRestCtrl {
             response.put("mensaje", "Error al realizar la busqueda en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-        if (corresponsabilidades == null) {
-            response.put("mensaje", "El Parametro: ".concat(idbeneficiario.toString()).concat(" no existe en la Base de Datos"));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
-        
+        }        
         response.put("mensaje", "Se ha encontro al Beneficiario");
         response.put("Corresponsabilidad", corresponsabilidades);
 

@@ -34,16 +34,10 @@ public class SeguimientoBeneficiarioServiceImpl implements ISeguimientoBeneficia
 	
 	@Override
     @Transactional(readOnly = true)
-	public List<ControlesBeneficiarioDTO> findAllControlesActivadosAbono(Long idcorresponsabilidad) {
-    	return controlesBeneficiarioDTODao.findAllControlesActivadosAbono(idcorresponsabilidad);
+	public List<ControlesBeneficiarioDTO> findAllControlesActivadosPagadosAbono(Long idcorresponsabilidad) {
+    	return controlesBeneficiarioDTODao.findAllControlesActivadosPagadosAbono(idcorresponsabilidad);
 	}
-
-	@Override
-    @Transactional(readOnly = true)
-	public List<ControlesBeneficiarioDTO> findAllControlesPagadosAbono(Long idcorresponsabilidad) {
-    	return controlesBeneficiarioDTODao.findAllControlesPagadosAbono(idcorresponsabilidad);
-	}
-
+	
 	@Override
     @Transactional(readOnly = true)
 	public List<ControlesObservadosDTO> findAllControlesObservadosAbono(Long idcorresponsabilidad) {

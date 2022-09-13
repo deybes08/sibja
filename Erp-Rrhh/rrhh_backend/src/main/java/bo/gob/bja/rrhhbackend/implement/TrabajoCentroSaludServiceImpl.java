@@ -39,4 +39,9 @@ public class TrabajoCentroSaludServiceImpl implements ITrabajoCentroSaludService
     public void delete(Long id) {
         trabajoCentroSaludDao.deleteById(id);
     }
+
+    @Override
+    public List<TrabajoCentroSalud> findCentroSaludAsignados(Long idAsignacionCentroSalud) {
+        return trabajoCentroSaludDao.findCentroSaludAsignados(idAsignacionCentroSalud);
+    }
 }

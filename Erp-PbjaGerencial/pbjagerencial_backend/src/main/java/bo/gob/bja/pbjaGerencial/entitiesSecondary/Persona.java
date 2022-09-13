@@ -6,13 +6,11 @@ import java.time.LocalDate;
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.Id;
-import javax.persistence.Table;
 
 import lombok.Data;
 
 @Data
 @Entity
-@Table(name ="Madres", schema = "dbo")
 public class Persona implements Serializable{
 
 	private static final long serialVersionUID = 1L;
@@ -50,4 +48,8 @@ public class Persona implements Serializable{
     private LocalDate fechaBancarizacion;
     @Column(name = "DepartamentoBancarizacion")
     private String departamentoBancarizacion;
+    @Column(name = "TipoCuenta")
+    private String tipoCuenta;
+    @Column(name = "Email")
+    private String email;
 }

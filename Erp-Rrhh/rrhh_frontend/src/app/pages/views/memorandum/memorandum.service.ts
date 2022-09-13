@@ -5,6 +5,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { AsignacionMunicipio } from '../../../entities/AsignacionMunicipio';
+import { Medico } from '../../../entities/Medico';
 import { Memorandum } from '../../../entities/memorandum';
 import { MemorandumDesigancion } from '../../../entities/MemorandumDesigancion';
 
@@ -118,5 +119,9 @@ export class MemorandumService {
         return throwError(e);
       })
     );
+  }
+
+  getMemorandumDesignacionActivo(medico: Medico): Observable<MemorandumDesigancion> {
+    return this.http.get<MemorandumDesigancion>(`${this.hostDesignacion}/activo/${medico.idpersona}`);
   }
 }

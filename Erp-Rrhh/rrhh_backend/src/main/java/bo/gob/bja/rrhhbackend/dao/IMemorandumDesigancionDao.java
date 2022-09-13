@@ -26,4 +26,6 @@ public interface IMemorandumDesigancionDao extends JpaRepository<MemorandumDesig
                     + "and m.id_tipo_memorandum = :idTipoMemorandum and fp.id_file_personal = :idFilePersonal", nativeQuery = true)
     Page<MemorandumDesignacion> findByTipoMemorandumDesignacionAndFilePersonal(Long idTipoMemorandum, Long idFilePersonal,
             String nroMemorandum, Pageable pageable);
+
+        MemorandumDesignacion findByEmpleadoIdpersonaAndActivoTrue(Long idPersona);
 }

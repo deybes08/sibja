@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import Swal from 'sweetalert2';
 import { environment } from '../../../../../environments/environment';
 
 @Injectable({
@@ -20,8 +22,22 @@ export class PersonaBJAService {
       return this.http.get<any>(`${this.host}/PersonasSinAbonoCuentaEstado/${page}/${buscar}/${estado}`);
     }
 
-      getPersonasObservaciones(carnet:string,codigoUnico:number): Observable<any> {
+    getPersonasObservaciones(carnet:string,codigoUnico:number): Observable<any> {
       return this.http.get<any>(`${this.host}/PersonasObservaciones/${carnet}/${codigoUnico}`);
+    }
+
+    getPersonaBja(busqueda:string): Observable<any> {
+      return this.http.get<any>(`${this.host}/${busqueda}`).pipe(
+        catchError((e) => {
+          console.error(e.error.mensaje);
+          Swal.fire("Error",`${e.error.mensaje} `,"warning");
+          return throwError(e);
+        })
+        );
+    }
+
+    getAllPersonasBja(page:number,buscar:string): Observable<any> {
+      return this.http.get<any>(`${this.host}/PersonasBja/${page}/${buscar}`);
     }
 
 }

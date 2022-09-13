@@ -21,6 +21,7 @@ import { SeguimientoActPagMunicipioComponent } from './pages/views/seguimientoAc
 import { SeguimientoActPagRedSaludComponent } from './pages/views/seguimientoActPag/seguimientoActPagRedSalud/seguimientoActPagRedSalud.component';
 import { SeguimientoActPagEstablecimientoComponent } from './pages/views/seguimientoActPag/seguimientoActPagEstablecimiento/seguimientoActPagEstablecimiento.component';
 import { TableroControlComponent } from './pages/views/tableroControl/tableroControl.component';
+import { SeguimientobeneficiarioComponent } from './pages/views/seguimientobeneficiario/seguimientobeneficiario.component';
 
 
 
@@ -47,7 +48,9 @@ const routes: Routes = [
   { path: 'seguimientoActPagRedSalud', component: SeguimientoActPagRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Activacion Pago Red Salud' } },
   { path: 'seguimientoActPagEstablecimiento', component: SeguimientoActPagEstablecimientoComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Ativacion Pago Establecimiento' } },
   //planificacion
-  { path: 'planificacionDepartamento', component: PlanificacionComponent, canActivate:[AuthGuard], data: { title: 'Planificacion por Departamento ' } }
+  { path: 'planificacionDepartamento', component: PlanificacionComponent, canActivate:[AuthGuard], data: { title: 'Planificacion por Departamento ' } },
+  //seguimiento Benficiario
+  { path: 'seguimientobeneficiario', component: SeguimientobeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Beneficiario ' } }
 ];
 
 @NgModule({

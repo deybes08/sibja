@@ -1,19 +1,23 @@
 package bo.gob.bja.pbja.dto;
 
 import java.io.Serializable;
-import java.util.List;
 
-import bo.gob.bja.pbja.entities.Paquete;
 import lombok.Data;
 
 @Data
 public class BeneficiarioHabilitado implements Serializable {
     
+    private Long nro_ticket;
     private String nro_celuda;
-    private String expedido;
+    private String complemento;
+    private String extension;
     private String nombres;
-    private String apellido_paterno;
-    private String apellido_materno;
-
-    private List<Paquete> paquetes;
+    private String primer_apellido;
+    private String segundo_apellido;
+    private String fecha_nacimiento;
+    private String fecha_control_medico;
+    private Integer nro_paquete;
+    private String ci_titular;
+    private String fecha_nacimiento_titular;
+    private String nombre_completo_titular;
 }
