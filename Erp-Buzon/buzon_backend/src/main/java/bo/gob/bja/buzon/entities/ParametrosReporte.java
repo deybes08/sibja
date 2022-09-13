@@ -10,4 +10,5 @@ public class ParametrosReporte {
     private String fechaInicio;
     private String fechaFin;
     private String usuario;
+    private int id_departamento;
 }

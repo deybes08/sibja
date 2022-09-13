@@ -60,6 +60,7 @@ export class ListaReclamosComponent implements OnInit {
   buscar: string;
   estado: string;
   pageSize: number;
+
   /*****************************/
 
   constructor(
@@ -86,8 +87,8 @@ export class ListaReclamosComponent implements OnInit {
     this.habilitarBusqueda = false;
     this.motivo = '';
     const fechaActual = new Date();
-    this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1 };
-    this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) - 10, month: 12, day: 31 };
+    this.fechaLimitInicio = {year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1};
+    this.fechaLimitFin = {year: Number(fechaActual.getFullYear()) - 10, month: 12, day: 31};
     this.progreso = 0;
     this.imagen1 = false;
     this.imagen2 = false;
@@ -100,18 +101,19 @@ export class ListaReclamosComponent implements OnInit {
     this.getAllDepartamentosUsuario();
   }
 
-  getAllDepartamentosUsuario () {
-    const { idusuario } = this.loginService.usuario;
+  getAllDepartamentosUsuario() {
+    const {idusuario} = this.loginService.usuario;
     this.usuarioService.getAllDepartamentosUsuario(idusuario).subscribe((data) => {
       this.dptosUsuario = data.departamentos;
     });
   }
 
-  getReclamosBancarias () {
+  getReclamosBancarias() {
     this.cargando = true;
     this.reclamoBancariaService.getAllReclamosBancaria(this.pagina, this.idDpto).pipe(
       tap(response => {
-        (response.content as ReclamoBancaria[]).forEach(reclamo => {});
+        (response.content as ReclamoBancaria[]).forEach(reclamo => {
+        });
       })
     ).subscribe(response => {
       this.cargando = false;
@@ -125,11 +127,12 @@ export class ListaReclamosComponent implements OnInit {
     });
   }
 
-  getReclamosSedem () {
+  getReclamosSedem() {
     this.cargando = true;
     this.reclamoSedemService.getAllReclamosPuntoSedem(this.pagina, this.idDpto).pipe(
       tap(response => {
-        (response.content as ReclamoPuntoSedem[]).forEach(reclamo => {});
+        (response.content as ReclamoPuntoSedem[]).forEach(reclamo => {
+        });
       })
     ).subscribe(response => {
       this.cargando = false;
@@ -143,7 +146,7 @@ export class ListaReclamosComponent implements OnInit {
     });
   }
 
-  getMostrarReclamos (tipo: string) {
+  getMostrarReclamos(tipo: string) {
     if (tipo === 'ENTIDAD BANCARIA') {
       this.getReclamosBancarias();
     } else {
@@ -151,21 +154,21 @@ export class ListaReclamosComponent implements OnInit {
     }
   }
 
-  buscarReclamosBeneficiario () {
+  buscarReclamosBeneficiario() {
     this.cargando = true;
-    const { nroDocumento, fechaNacimiento } = this.buscarBeneficiario;
+    const {nroDocumento, fechaNacimiento} = this.buscarBeneficiario;
     if (nroDocumento !== '') {
       if (this.tipo === 'PUNTO SEDEM') {
         this.reclamoSedemService.buscarReclamoSedem(nroDocumento)
           .subscribe((data: ReclamoPuntoSedem[]) => {
             this.cargando = false;
-            this.reclamosSedem =  data;
+            this.reclamosSedem = data;
           });
       } else {
         this.reclamoBancariaService.buscarReclamoBancaria(nroDocumento)
           .subscribe((data: ReclamoBancaria[]) => {
             this.cargando = false;
-            this.reclamosBancarios =  data;
+            this.reclamosBancarios = data;
           });
       }
     } else {
@@ -185,13 +188,13 @@ export class ListaReclamosComponent implements OnInit {
     this.detalle = detalle;
   }
 
-  openModalObservacion (reclamo: Reclamo, idModal) {
+  openModalObservacion(reclamo: Reclamo, idModal) {
     this.ngModal.open(idModal, this.modalOptions);
     this.reclamo = reclamo;
     this.observacion = reclamo.atencion;
   }
 
-  guardarObservacion (reclamo: Reclamo) {
+  guardarObservacion(reclamo: Reclamo) {
     reclamo.atencion = this.observacion;
     this.reclamoService.updateReclamo(reclamo).pipe(
       catchError(e => {
@@ -212,7 +215,7 @@ export class ListaReclamosComponent implements OnInit {
     });
   }
 
-  openModalArchivo (reclamo: Reclamo, idModal, tipo) {
+  openModalArchivo(reclamo: Reclamo, idModal, tipo) {
     this.reclamo = reclamo;
     this.tipoArch = tipo;
     this.imagen2 = false;
@@ -229,7 +232,7 @@ export class ListaReclamosComponent implements OnInit {
     this.ngModal.dismissAll();
   }
 
-  limpiarBusqueda () {
+  limpiarBusqueda() {
     this.buscarBeneficiario = new BuscarBeneficiario();
     this.habilitarBusqueda = false;
     this.getMostrarReclamos(this.tipo);
@@ -250,7 +253,7 @@ export class ListaReclamosComponent implements OnInit {
   }
 
   // Metodos para cargar el archivo
-  seleccionarArchivo (event) {
+  seleccionarArchivo(event) {
     console.log(event.target.files[0]);
     this.archivo = event.target.files[0];
     this.progreso = 0;
@@ -266,7 +269,7 @@ export class ListaReclamosComponent implements OnInit {
     }
   }
 
-  subirArchivo (subirArchivoForm, reclamo: Reclamo) {
+  subirArchivo(subirArchivoForm, reclamo: Reclamo) {
     if (this.archivo === null) {
       swal.fire('Atencion!', 'Debe selccionar un archivo para poder subir', 'error');
       /*this.archivo = new File(new Array<Blob>(), 'Clear.jpg', {
@@ -275,7 +278,7 @@ export class ListaReclamosComponent implements OnInit {
     } else {
       this.uploadService.subirArchivoBancaria(this.archivo, reclamo.idReclamo, this.tipoArch).subscribe((event) => {
         if (event.type === HttpEventType.UploadProgress) {
-          this.progreso = Math.round((event.loaded / event.total) *  100);
+          this.progreso = Math.round((event.loaded / event.total) * 100);
         } else if (event.type === HttpEventType.Response) {
           const response: any = event.body;
           this.ngModal.dismissAll();

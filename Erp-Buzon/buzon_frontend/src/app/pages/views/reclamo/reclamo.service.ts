@@ -3,8 +3,8 @@ import {environment} from '../../../../environments/environment';
 import {Reclamo} from '../../../entities/Reclamo';
 import {Observable, throwError} from 'rxjs';
 import {HttpClient} from '@angular/common/http';
-import {catchError} from 'rxjs/operators';
-import swal from 'sweetalert2';
+import {ParametrosReporte} from '../../../parametros/ParametrosReporte';
+import {httpOptionsPDF} from '../../../config/constantes';
 
 @Injectable({
   providedIn: 'root'
@@ -18,4 +18,7 @@ export class ReclamoService {
     return this.http.put<Reclamo>(`${this.host}/${reclamo.idReclamo}`, reclamo);
   }
 
+  getReporteReclamoBancaria(parametrosReporte: ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/reporte/bancaria`, parametrosReporte, httpOptionsPDF);
+  }
  }
