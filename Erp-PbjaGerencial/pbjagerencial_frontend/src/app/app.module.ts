@@ -64,6 +64,7 @@ import { SeguimientoActPagMunicipioComponent } from './pages/views/seguimientoAc
 import { SeguimientoActPagRedSaludComponent } from './pages/views/seguimientoActPag/seguimientoActPagRedSalud/seguimientoActPagRedSalud.component';
 import { SeguimientoActPagEstablecimientoComponent } from './pages/views/seguimientoActPag/seguimientoActPagEstablecimiento/seguimientoActPagEstablecimiento.component';
 import { TableroControlComponent } from './pages/views/tableroControl/tableroControl.component';
+import { SeguimientobeneficiarioComponent } from './pages/views/seguimientobeneficiario/seguimientobeneficiario.component';
 
 
 @NgModule({
@@ -95,7 +96,8 @@ import { TableroControlComponent } from './pages/views/tableroControl/tableroCon
     SeguimientoActPagProvinciaComponent,
     SeguimientoActPagMunicipioComponent,
     SeguimientoActPagRedSaludComponent,
-    SeguimientoActPagEstablecimientoComponent
+    SeguimientoActPagEstablecimientoComponent,
+    SeguimientobeneficiarioComponent
 
   ],
   imports: [

@@ -13,4 +13,6 @@ public interface ITrabajoCentroSaludService {
     public TrabajoCentroSalud save(TrabajoCentroSalud trabajoCentroSalud);
 
     public void delete(Long id);
+
+    public List<TrabajoCentroSalud> findCentroSaludAsignados(Long idAsignacionCentroSalud);
 }

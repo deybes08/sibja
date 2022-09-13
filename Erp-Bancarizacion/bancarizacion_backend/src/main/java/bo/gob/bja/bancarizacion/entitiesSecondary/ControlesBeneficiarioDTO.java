@@ -23,7 +23,12 @@ public class ControlesBeneficiarioDTO implements Serializable {
 	private Long idControl;    
     @Column(name = "CodigoControl")
 	private String codigoControl;
-	private LocalDate fecha;       
     @Column(name = "Monto")
 	private Integer monto;        
-}
+    @Column(name = "FechaSolicitud")
+	private LocalDate fechaSolicitud;       
+    @Column(name = "FechaPago")
+	private LocalDate fechaPago;     
+    @Column(name = "IdActivacion")
+	private Integer idActivacion;       
+    }

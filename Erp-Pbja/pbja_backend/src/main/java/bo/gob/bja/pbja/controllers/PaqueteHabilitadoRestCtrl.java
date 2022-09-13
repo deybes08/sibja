@@ -1,5 +1,6 @@
 package bo.gob.bja.pbja.controllers;
 
+import java.sql.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -17,7 +18,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.pbja.entities.Beneficiario;
+import bo.gob.bja.pbja.dto.BeneficiarioHabilitado;
 import bo.gob.bja.pbja.entities.ControlSubsidio;
 import bo.gob.bja.pbja.entities.Paquete;
 import bo.gob.bja.pbja.entities.PaqueteHabilitado;
@@ -54,6 +55,27 @@ public class PaqueteHabilitadoRestCtrl {
         } 
 
         return new ResponseEntity<PaqueteHabilitado>(paqueteHabilitado, HttpStatus.OK);
+    }
+
+    @GetMapping("/paqueteHabilitado/beneficiario/{nroDocumento}/{fechaNacimiento}")
+    public ResponseEntity<?> show(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento){
+        
+        List<BeneficiarioHabilitado> beneficiarioHabilitado = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            beneficiarioHabilitado = paqueteHabilitadoService.paqueteHabilitadoASedem(nroDocumento, Date.valueOf(fechaNacimiento));
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        if (beneficiarioHabilitado == null) {
+            response.put("mensaje", "El ID: ".concat(nroDocumento).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        return new ResponseEntity<List<BeneficiarioHabilitado>>(beneficiarioHabilitado, HttpStatus.OK);
     }
 
     @PostMapping("/paqueteHabilitado")

@@ -215,16 +215,19 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 \n"
     		+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
     		+ "and t.EstadoRegistro !=2 and not t.CodigoUnico is null and t.CodigoUnico > 0 and t.Sexo = 'F'",
-    		countQuery = "select count(Id) \n"
-    	    		+ "from BJACENTRAL.dbo.Madres \n"
-    	    		+ "where concat(replace(NombreCompleto, ' ', '%'),'*', DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    	    		+ "and EstadoRegistro !=2 and not CodigoUnico is null and CodigoUnico > 0	\n"
-    	    		+ "union all \n"
-    	    		+ "select count(t.Id) \n"
-    	    		+ "from BJACENTRAL.dbo.Tutores t \n"
-    	    		+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 \n"
-    	    		+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    	    		+ "and t.EstadoRegistro !=2 and not t.CodigoUnico is null and t.CodigoUnico > 0 and t.Sexo = 'F'",
+    		countQuery = "select count(mt.id)\n"
+    				+ "from (\n"
+    				+ "select cast(m.Id as bigint) as Id\n"
+    				+ "from BJACENTRAL.dbo.Madres m\n"
+    				+ "where concat(replace(m.NombreCompleto, ' ', '%'),'*', m.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
+    				+ "and m.EstadoRegistro !=2 and not m.CodigoUnico is null and m.CodigoUnico > 0	\n"
+    				+ "union all \n"
+    				+ "select cast(t.Id as bigint) as Id\n"
+    				+ "from BJACENTRAL.dbo.Tutores t \n"
+    				+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 \n"
+    				+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
+    				+ "and t.EstadoRegistro !=2 and not t.CodigoUnico is null and t.CodigoUnico > 0 and t.Sexo = 'F'\n"
+    				+ ") mt",
     		nativeQuery = true)
     Page<Persona> findAllPersonasBja(Pageable pageable, String busqueda);
     

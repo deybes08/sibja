@@ -65,4 +65,9 @@ public class CentroSaludServiceImpl implements ICentroSaludService{
     public List<CentroSalud> findCentroSaludByDepartamento(Long idDepartamento) {
         return centroSaludDao.findCentroSaludByDepartamento(idDepartamento);
     }
+
+    @Override
+    public List<CentroSalud> findCentroSaludByMunicipioAndAsignacionMedico(Long idMunicipio, Long idAsignacionCentroSalud) {
+        return centroSaludDao.findCentroSaludByMunicipioAndAsignacionMedico(idMunicipio, idAsignacionCentroSalud);
+    }
 }

@@ -1,12 +1,11 @@
 export class ControlesObservadosDTO {
     
     codigoTransferencia: number;
-	codigoControl: string;
-	beneficiario: string;
-	idActivacion: number;
-	fecha: Date;
+	idTitular: number;
+	codigoControl: string;	
 	monto: number;
+	idActivacion: number;
+	fechaSolicitud: Date;
 	observacion: string;
 	descripcion: string;
-
 }

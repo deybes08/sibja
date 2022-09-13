@@ -5,6 +5,4 @@ import { Municipio } from "./Municipio";
 export class Medico extends Empleado {
     
     matriculaColegioMedico: string;
-
-    municipio: Municipio;
 }
