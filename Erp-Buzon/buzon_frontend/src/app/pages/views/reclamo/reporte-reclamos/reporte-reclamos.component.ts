@@ -1,13 +1,14 @@
 import {Component, OnInit} from '@angular/core';
 import {NgbDateStruct} from '@ng-bootstrap/ng-bootstrap';
 import {danio, ddia, dfechafin, dfechainicio, dmes, formatdatepicker} from '../../../../config/constantes';
-import {ParametrosReporte} from '../../../../parametros/ParametrosReporte';
 import {LoginService} from '../../login/login.service';
 import {ReclamoService} from '../reclamo.service';
 import {catchError} from 'rxjs/operators';
 import swal from 'sweetalert2';
 import {throwError} from 'rxjs';
 import {UsuarioService} from '../../usuario/usuario.service';
+import {ParametrosReporte} from '../../../../parametros/ParametrosReporte';
+
 
 @Component({
   selector: 'app-reporte-reclamos',
@@ -22,7 +23,7 @@ export class ReporteReclamosComponent implements OnInit {
   deshabilitar: boolean;
   cargando: boolean;
   formatdatepicker = formatdatepicker;
-  parametrosReporte: ParametrosReporte = new ParametrosReporte();
+  parametrosReporte: ParametrosReporte =  new ParametrosReporte();
   nombreReporte: string;
   reporteUrl: string;
   dptosUsuario: any;
@@ -42,7 +43,7 @@ export class ReporteReclamosComponent implements OnInit {
     this.cargando = false;
     this.parametrosReporte.fechaInicio = dfechainicio;
     this.parametrosReporte.fechaFin = dfechafin;
-    this.parametrosReporte.departamento = 1;
+    this.parametrosReporte.departamento = '1';
     this.nombreReporte = 'Reporte de reclamos registrados';
     this.reporteUrl = '';
     this.getAllDepartamentosUsuario();
@@ -61,8 +62,10 @@ export class ReporteReclamosComponent implements OnInit {
     this.cargando = true;
     if (tipo === 'pdf') {
       this.deletehijo();
+    } else {
+
+      this.getReporteReclamos();
     }
-    this.getReporteReclamos();
   }
 
   deletehijo() {
@@ -74,22 +77,39 @@ export class ReporteReclamosComponent implements OnInit {
   }
 
   getReporteReclamos() {
-    this.reclamoService.getReporteReclamoBancaria(this.parametrosReporte).pipe(
-      catchError(e => {
-        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+    if (this.parametrosReporte.lugarReclamo === 'ENTIDAD BANCARIA') {
+      this.reclamoService.getReporteReclamoBancaria(this.parametrosReporte).pipe(
+        catchError(e => {
+          swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+          this.cargando = false;
+          return throwError(e);
+        })
+      ).subscribe(data => {
+        const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
+        this.reporteUrl = window.URL.createObjectURL(file);
         this.cargando = false;
-        return throwError(e);
-      })
-    ).subscribe(data => {
-      const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
-      this.reporteUrl = window.URL.createObjectURL(file);
-      this.cargando = false;
-      this.visualizarReporte();
-    });
+        this.visualizarReporte();
+      });
+    } else { // Reporte Sedem
+      this.reclamoService.getReporteReclamoSedem(this.parametrosReporte).pipe(
+        catchError(e => {
+          swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+          this.cargando = false;
+          return throwError(e);
+        })
+      ).subscribe(data => {
+        const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
+        this.reporteUrl = window.URL.createObjectURL(file);
+        this.cargando = false;
+        this.visualizarReporte();
+      });
+    }
   }
 
   getCargarReporteExcel(tipo: string) {
-    this.cargando = false;
+    if (this.parametrosReporte.lugarReclamo === 'ENTIDAD BANCARIA') {
+    } else { // Reporte Sedem
+    }
   }
 
   visualizarReporte() {

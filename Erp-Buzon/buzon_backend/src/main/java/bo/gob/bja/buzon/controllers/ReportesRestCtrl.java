@@ -66,7 +66,7 @@ public class ReportesRestCtrl {
         datos.put("dirlogopie", dirlogopie.toString());
         datos.put("format", parametrosReporte.getTipo());
         datos.put("usuario", parametrosReporte.getUsuario());
-        datos.put("departamento", "%"/* parametrosReporte.getId_departamento()*/);
+        datos.put("departamento", parametrosReporte.getDepartamento());
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
         datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
 
