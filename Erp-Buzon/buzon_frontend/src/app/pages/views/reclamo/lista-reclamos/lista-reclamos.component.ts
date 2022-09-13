@@ -47,6 +47,7 @@ export class ListaReclamosComponent implements OnInit {
   dptosUsuario: any;
   idDpto: number;
   tipoArch: string;
+  observacion: string;
 
   /*******Para paginador*******/
   itemsPage: number;
@@ -92,6 +93,7 @@ export class ListaReclamosComponent implements OnInit {
     this.host = `${environment.host}/api/reclamo/mostrararchivo/`;
     this.archivo = null;
     this.idDpto = 1;
+    this.observacion = '';
     this.getMostrarReclamos(this.tipo);
     this.getAllDepartamentosUsuario();
   }
@@ -177,9 +179,11 @@ export class ListaReclamosComponent implements OnInit {
   openModalObservacion (reclamo: Reclamo, idModal) {
     this.ngModal.open(idModal, this.modalOptions);
     this.reclamo = reclamo;
+    this.observacion = reclamo.atencion;
   }
 
   guardarObservacion (reclamo: Reclamo) {
+    reclamo.atencion = this.observacion;
     this.reclamoService.updateReclamo(reclamo).pipe(
       catchError(e => {
         swal.fire('Error al Actualizar la información', e.error.mensaje, 'error');
