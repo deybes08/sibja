@@ -50,7 +50,6 @@
           <div class="input-group col-6">
             <button
               class="btn btn-primary fa fa-calendar"
-              (click)="fechaN.toggle()"
               [disabled]="!habilitarBusqueda"
               type="button">
             </button>
@@ -93,7 +92,8 @@
             <th>Sucursal entidad bancaria</th>
             <th>Motivo</th>
             <th class="text-center">Fecha de Reclamo</th>
-            <th class="text-center">Observacion</th>
+            <th class="text-center">Observación</th>
+            <th class="text-center">Opciones</th>
           </tr>
           </thead>
           <tbody>
@@ -139,6 +139,10 @@
               <span class="text-warning">{{ reclamoBancaria.fecharegistro | date: 'HH:mm:ss' }}</span>
             </td>
             <td class="text-center">
+              <span class="badge badge-info" *ngIf="reclamoBancaria.atencion.length === 0">sin observaciones</span>
+              <span *ngIf="reclamoBancaria.atencion.length > 0">{{ reclamoBancaria.atencion }}</span>
+            </td>
+            <td class="text-center">
               <button class="btn btn-lime btn-sm text-left mr-2" (click)="openModalObservacion(reclamoBancaria, modObs)"><i class="fa fa-check"></i> Registrar observación</button>
               <button class="btn btn-warning btn-sm text-left" (click)="openModalArchivo(reclamoBancaria, modArch, 'BANCARIA')"><i class="fa fa-file"></i> Subir Archivo</button>
             </td>
@@ -174,7 +178,8 @@
             <th>Punto de distribución SEDEM</th>
             <th>Motivo</th>
             <th class="text-center">Fecha de Reclamo</th>
-            <th class="text-center">Observacion</th>
+            <th class="text-center">Observación</th>
+            <th class="text-center">Opciones</th>
           </tr>
           </thead>
           <tbody>
@@ -214,6 +219,10 @@
             <td class="text-center">
               {{ reclamoSedem.fecharegistro | date: 'dd/MM/yyyy' }} <br>
               <span class="text-warning">{{ reclamoSedem.fecharegistro | date: 'HH:mm:ss' }}</span>
+            </td>
+            <td class="text-center">
+              <span class="badge badge-info" *ngIf="reclamoSedem.atencion.length === 0">sin observaciones</span>
+              <span *ngIf="reclamoSedem.atencion.length > 0">{{ reclamoSedem.atencion }}</span>
             </td>
             <td class="text-center">
               <button class="btn btn-lime btn-sm text-left mr-2" (click)="openModalObservacion(reclamoSedem, modObs)"><i class="fa fa-check"></i> Registrar observación</button>
