@@ -348,12 +348,12 @@
             <h4><b>Archivo</b> <b class="text-red">(*)</b></h4>
           </label>
         </div>
-        <div class="col-md-4">
+        <div class="col-md-5">
           <div class="input-group">
             <input type="file" (change)="seleccionarArchivo($event)" class="form-control" name="archivo"
                    placeholder="Seleccionar Carta de Solicitud">
           </div>
-          <b class="text-red">(Tipos de Archivos Permitidos Imagen)</b><br>
+          <b class="text-red">(Tipos de Archivos Permitidos Imagen) - (.jpg|.jpeg|.png|.gif)</b><br>
           <div class="progress rounded-corner m-b-15">
             <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
                  [ngStyle]="{'width': progreso + '%'}" attr.aria-valuenow="{{ progreso }}" aria-valuemin="0"
