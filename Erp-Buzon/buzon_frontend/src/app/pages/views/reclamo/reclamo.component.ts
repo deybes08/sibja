@@ -73,6 +73,7 @@ export class ReclamoComponent implements OnInit {
   respaldo: any;
   dpersonasBJA: PersonaBJA[];
   cargando: Boolean;
+  tituloTab: string;
 
   constructor(
     private beneficiarioService: BeneficiarioService,
@@ -92,17 +93,12 @@ export class ReclamoComponent implements OnInit {
 
   ngOnInit() {
     this.buscarBeneficiario = new BuscarBeneficiario();
-    this.buscarBeneficiario.nroDocumento = '10001589';
-    this.buscarBeneficiario.fechaNacimiento = '';
-    this.buscarBeneficiario.complemento = '';
-    this.pipe = new DatePipe('en-US');
+    this.buscarBeneficiario.nroDocumento = '';
+   
     this.verFormulario = false;
-    this.lugarReclamo = '1';
+    this.lugarReclamo = '1'; 
+    this.tituloTab = "FORMULARIO DE RECLAMO | Punto de Distribución SEDEM";
     this.rutaListaPermisos = 'listaReclamos';
-
-    const fechaActual = new Date();
-    this.fechaLimitInicio = {year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1};
-    this.fechaLimitFin = {year: Number(fechaActual.getFullYear()) - 10, month: 12, day: 31};
 
     this.getAllDepartamentosActivos();
     this.getEntidadesBancarias();
@@ -171,6 +167,7 @@ export class ReclamoComponent implements OnInit {
   }
 
   getAllPersonasBja(){
+    this.verFormulario = false;
     this.cargando = true;
     this.personaBjaService.getAllPersonasBja(this.pagina, this.buscarBeneficiario.nroDocumento)
     .subscribe((response) => {
@@ -294,13 +291,28 @@ export class ReclamoComponent implements OnInit {
     }
   }
 
-  elegirLugar(){
-    if(this.lugarReclamo==='1'){
-      this.lugarReclamo = '0';
+  elegirLugar(valor){
+    this.lugarReclamo = String(valor);
+    if(valor=='1'){
+      this.tituloTab = "FORMULARIO DE RECLAMO | Punto de Distribución SEDEM";
     }else{
-      this.lugarReclamo = '1';
-    }
+      this.tituloTab = "FORMULARIO DE RECLAMO | Entidad Financiera";
+    }    
 
+  }
+
+  limpiar(){
+    this.buscarBeneficiario = new BuscarBeneficiario();
+    this.buscarBeneficiario.nroDocumento = '';
+   
+    this.verFormulario = false;
+    this.lugarReclamo = '1';
+    this.rutaListaPermisos = 'listaReclamos';
+
+    this.beneficiario = null;
+    this.verFormulario=false;
+    this.cargando=false;
+    this.beneficiarios= null;
   }
 
 

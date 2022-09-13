@@ -16,6 +16,7 @@
                           class="btn btn-info" 
                           type="button" 
                           title="BUSCAR"
+                          [disabled]="buscarBeneficiario.nroDocumento==''" 
                           (click)="getAllPersonasBja()"
                       >
                           <i class="fa fa-search"></i>
@@ -73,191 +74,205 @@
               </table>
           </div>
       </div>
-  </div>
-  <div class="panel-body" *ngIf="beneficiarios && verFormulario && !cargando">
-    <h3 class="text-center">Formulario de Reclamo</h3>
-    <input type="text" [(ngModel)]="beneficiario.id" hidden name="" id="">
-    <p>Los campos con <span class="text-danger">(*)</span> son obligatorios</p>
-    <div class="row ">
-        <div class="col-md-3">
-          <label for="">C.I.: <span class="text-danger">(*)</span></label>
-          <input
-              type="text"
-              [(ngModel)]="beneficiario.documentoIdentidad"
-              disabled
-              class="form-control"
-          />
-        </div>
-        <div class="col-md-3">
-            <label for="">Nombres: <span class="text-danger">(*)</span></label>
+  </div>  
+</panel>
+
+<div class="col-12" *ngIf="beneficiario && verFormulario && !cargando">    
+  <ul class="nav nav-tabs">
+    <li class="nav-item">
+      <a class="nav-link" [ngClass]="{'active': lugarReclamo==='1', '': lugarReclamo==='0'}"  (click)="elegirLugar(1)" style="cursor: pointer;">
+        <span class="d-sm-block d-none" > Punto de Distribución SEDEM</span>
+      </a>
+    </li>
+    <li class="nav-item">
+      <a class="nav-link" [ngClass]="{'active': lugarReclamo==='0', '': lugarReclamo==='1'}" (click)="elegirLugar(0)" style="cursor: pointer;">
+        <span class="d-sm-block d-none"> Entidad Financiera</span>
+      </a>
+    </li>
+  </ul>          
+  
+  <div class="tab-content panel rounded-0 p-3 m-0">
+    
+      
+    <div class="row p-4 m-5" *ngIf="beneficiarios && verFormulario && !cargando" >
+      <div class="col-md-12">
+        <h3 class="text-center">{{tituloTab}} </h3>
+        <input type="text" [(ngModel)]="beneficiario.id" hidden name="" id="">
+        <div class="row ">
+          <div class="col-md-3">
+            <label for="">C.I.: <span class="text-danger">(*)</span></label>
             <input
                 type="text"
-                [(ngModel)]="beneficiario.nombreCompleto"
+                [(ngModel)]="beneficiario.documentoIdentidad"
                 disabled
                 class="form-control"
             />
-        </div>
-        
-        <div class="col-md-3">
-          <label for="">Fec. Nac.: <span class="text-danger">(*)</span></label>
-          <input
-              type="text"
-              [(ngModel)]="beneficiario.fechaNacimiento"
-              disabled
-              class="form-control"
-          />
-         </div>
-        <div class="col-md-3">
-            <label for="">Número de celular: <span class="text-danger">(*)</span></label>
-            <input
-                type="text"
-                [(ngModel)]="beneficiario.celular"
-                disabled
-                class="form-control"
-            />
-        </div>
-    </div>
-    <hr>
-    <form>
-      <div class="row pt-2">
-        <div class="col-12">
-          <label for="">Lugar del reclamo: <span class="text-danger">(*)</span> seleccione una opción</label>
-          <div class="row">
-            <div class="col-md-4">
-
-              <a class="btn" [ngClass]="{'btn-primary text-white': lugarReclamo==='1', 'btn-default': lugarReclamo==='0'}" (click)="elegirLugar()">Punto de Distribución Sedem</a>
-              <a class="btn" [ngClass]="{'btn-primary text-white': lugarReclamo==='0', 'btn-default': lugarReclamo==='1'}" (click)="elegirLugar()">Entidad Financiera</a>
-              
-            </div>
-
-          </div>          
+          </div>
+          <div class="col-md-3">
+              <label for="">Nombres: <span class="text-danger">(*)</span></label>
+              <input
+                  type="text"
+                  [(ngModel)]="beneficiario.nombreCompleto"
+                  disabled
+                  class="form-control"
+              />
+          </div>
           
-          <div class="row mt-2">
-            <div class="col-12">
-              <div class="input-group" *ngIf="lugarReclamo === '0'">
-                <select
-                  class="form-control small p-r-2"
-                  name="departamento"
-                  [(ngModel)]="departamento"
-                  title="DEPARTAMENTO"
-                >
-                  <option value="undefined" disabled selected>Departamentos</option>
-                  <option
-                    *ngFor="let departamento of departamentos"
-                    [ngValue]="departamento"
-                  >
-                    {{ departamento.descripcion }}
-                  </option>
-                </select>
-
-                <select
-                  class="form-control small p-l-5 p-r-5"
-                  name="entidadBancaria"
-                  [(ngModel)]="entidadBancaria"
-                  (ngModelChange)="buscarSucursal()"
-                  title="ENTIDAD BANCARIA"
-                >
-                  <option value="undefined" disabled selected>Entidades Bancarias</option>
-                  <option
-                    *ngFor="let entidad of entidadesBancarias"
-                    [ngValue]="entidad"
-                  >
-                    {{ entidad.descripcionEntidadBancaria }}
-                  </option>
-                </select>
-                <select
-                  class="form-control small p-l-5 p-r-5"
-                  name="sucursalEntidadBancaria"
-                  [(ngModel)]="sucursalEntidadBancaria"
-                  [disabled]="verComboSucursal"
-                  title="SUCURSAL ENTIDAD BANCARIA"
-                >
-                  <option value="undefined" disabled selected>Sucursales</option>
-                  <option
-                    *ngFor="let sucursal of sucursalesBancarias"
-                    [ngValue]="sucursal"
-                  >
-                    {{ sucursal.nombreAgencia }}
-                  </option>
-                </select>
-              </div>
-              <div class="input-group" *ngIf="lugarReclamo === '1'">
-                <select
-                  class="form-control small p-r-2"
-                  name="departamento"
-                  [(ngModel)]="departamento"
-                  (ngModelChange)="getAllProvinciasByDepartamentoActivos()"
-                  title="DEPARTAMENTO"
-                >
-                  <option value="undefined" disabled selected>Departamentos</option>
-                  <option
-                    *ngFor="let departamento of departamentos"
-                    [ngValue]="departamento"
-                  >
-                    {{ departamento.descripcion }}
-                  </option>
-                </select>
-
-                <select
-                  class="form-control small p-l-5 p-r-5"
-                  name="provincia"
-                  [(ngModel)]="provincia"
-                  (ngModelChange)="getAllMunicipiosByProvinciasActivos()"
-                  title="PROVINCIA"
-                >
-                  <option value="undefined" disabled selected>Provincias</option>
-                  <option
-                    *ngFor="let provincia of provincias"
-                    [ngValue]="provincia">
-                    {{ provincia.descripcion }}
-                  </option>
-                </select>
-
-                <select
-                  class="form-control small p-l-5 p-r-5"
-                  name="municipio"
-                  [(ngModel)]="municipio"
-                  (ngModelChange)="cargarDatos(lugarReclamo)"
-                  title="MUNICIPIO"
-                >
-                  <option value="undefined" disabled selected>Municipios</option>
-                  <option *ngFor="let municipio of municipios" [ngValue]="municipio">
-                    {{ municipio.descripcion }}
-                  </option>
-                </select>
-                <select
-                  class="form-control small p-l-5 p-r-5"
-                  name="puntoDistribucionSedem"
-                  [(ngModel)]="puntoDistribucionSedem"
-                  title="PUNTO DE DISTRIBUCION"
-                  *ngIf="lugarReclamo === '1'"
-                >
-                  <option value="undefined" disabled selected>Puntos de Distribución</option>
-                  <option *ngFor="let puntoDistribucion of puntosDistribucionSedem" [ngValue]="puntoDistribucion">
-                    {{ puntoDistribucion.nombre }}
-                  </option>
-                </select>
-              </div>
-            </div>
+          <div class="col-md-3">
+            <label for="">Fec. Nac.: <span class="text-danger">(*)</span></label>
+            <input
+                type="text"
+                [(ngModel)]="beneficiario.fechaNacimiento"
+                disabled
+                class="form-control"
+            />
+          </div>
+          <div class="col-md-3">
+              <label for="">Número de celular: <span class="text-danger">(*)</span></label>
+              <input
+                  type="text"
+                  [(ngModel)]="beneficiario.celular"
+                  disabled
+                  class="form-control"
+              />
           </div>
         </div>
       </div>
-      <div class="row pt-2">
-        <div class="col-8">
+    </div>
+
+    <div class="row p-4 m-5">
+      <div class="col-md-12">
+        <div class="tab-pane fade" [ngClass]="{'active show': lugarReclamo==='1', 'tab-pane fade': lugarReclamo==='0'}" >
+          <div class="input-group" *ngIf="lugarReclamo === '1'">
+            <select
+              class="form-control small p-r-2"
+              name="departamento"
+              [(ngModel)]="departamento"
+              (ngModelChange)="getAllProvinciasByDepartamentoActivos()"
+              title="DEPARTAMENTO"
+            >
+              <option value="undefined" disabled selected>Departamentos</option>
+              <option
+                *ngFor="let departamento of departamentos"
+                [ngValue]="departamento"
+              >
+                {{ departamento.descripcion }}
+              </option>
+            </select>
+    
+            <select
+              class="form-control small p-l-5 p-r-5"
+              name="provincia"
+              [(ngModel)]="provincia"
+              (ngModelChange)="getAllMunicipiosByProvinciasActivos()"
+              title="PROVINCIA"
+            >
+              <option value="undefined" disabled selected>Provincias</option>
+              <option
+                *ngFor="let provincia of provincias"
+                [ngValue]="provincia">
+                {{ provincia.descripcion }}
+              </option>
+            </select>
+    
+            <select
+              class="form-control small p-l-5 p-r-5"
+              name="municipio"
+              [(ngModel)]="municipio"
+              (ngModelChange)="cargarDatos(lugarReclamo)"
+              title="MUNICIPIO"
+            >
+              <option value="undefined" disabled selected>Municipios</option>
+              <option *ngFor="let municipio of municipios" [ngValue]="municipio">
+                {{ municipio.descripcion }}
+              </option>
+            </select>
+            <select
+              class="form-control small p-l-5 p-r-5"
+              name="puntoDistribucionSedem"
+              [(ngModel)]="puntoDistribucionSedem"
+              title="PUNTO DE DISTRIBUCION"
+              *ngIf="lugarReclamo === '1'"
+            >
+              <option value="undefined" disabled selected>Puntos de Distribución</option>
+              <option *ngFor="let puntoDistribucion of puntosDistribucionSedem" [ngValue]="puntoDistribucion">
+                {{ puntoDistribucion.nombre }}
+              </option>
+            </select>
+          </div>
+        </div>  
+      </div>
+     
+    </div>
+                
+    <div class="row p-4 m-5">
+      <div class="col-md-12">
+        <div class="tab-pane fade" [ngClass]="{'active show': lugarReclamo==='0', 'tab-pane fade': lugarReclamo==='1'}">
+          <div class="input-group" *ngIf="lugarReclamo === '0'">
+            <select
+              class="form-control small p-r-2"
+              name="departamento"
+              [(ngModel)]="departamento"
+              title="DEPARTAMENTO"
+            >
+              <option value="undefined" disabled selected>Departamentos</option>
+              <option
+                *ngFor="let departamento of departamentos"
+                [ngValue]="departamento"
+              >
+                {{ departamento.descripcion }}
+              </option>
+            </select>
+
+            <select
+              class="form-control small p-l-5 p-r-5"
+              name="entidadBancaria"
+              [(ngModel)]="entidadBancaria"
+              (ngModelChange)="buscarSucursal()"
+              title="ENTIDAD BANCARIA"
+            >
+              <option value="undefined" disabled selected>Entidades Bancarias</option>
+              <option
+                *ngFor="let entidad of entidadesBancarias"
+                [ngValue]="entidad"
+              >
+                {{ entidad.descripcionEntidadBancaria }}
+              </option>
+            </select>
+            <select
+              class="form-control small p-l-5 p-r-5"
+              name="sucursalEntidadBancaria"
+              [(ngModel)]="sucursalEntidadBancaria"
+              [disabled]="verComboSucursal"
+              title="SUCURSAL ENTIDAD BANCARIA"
+            >
+              <option value="undefined" disabled selected>Sucursales</option>
+              <option
+                *ngFor="let sucursal of sucursalesBancarias"
+                [ngValue]="sucursal"
+              >
+                {{ sucursal.nombreAgencia }}
+              </option>
+            </select>
+          </div>
+        </div>  
+      </div>
+    </div>      
+    <div>
+      <div class="row p-4 m-5">
+        <div class="col-md-12">
           <label for="">Reclamo: <span class="text-danger">(*)</span></label>
           <textarea cols="30" rows="10" class="form-control" [(ngModel)]="formulario.motivo" name="motivo" placeholder="Indique el motivo del reclamo..."></textarea>
         </div>
-        <!-- <div class="col-4">
-          <label for="">Respaldo: <span class="text-danger">(*)</span></label>
-          <input type="file" class="form-control" (change)="seleccionarExtractoBancario($event)" name="rutarespaldo">
-        </div> -->
       </div>
-      <div class="row pt-2">
+      <div class="row p-4 m-5">
         <div class="col-4 text-left">
           <button (click)="enviarFormulario()" class="btn btn-success"><span class="fa fa-send"></span> Enviar formulario</button>
+          <a (click)="limpiar()" class="btn btn-default"><span class="fa fa-times"></span> Cancelar</a>
         </div>
       </div>
-    </form>
+    </div>                
+
   </div>
-  
-</panel>
+
+</div>
