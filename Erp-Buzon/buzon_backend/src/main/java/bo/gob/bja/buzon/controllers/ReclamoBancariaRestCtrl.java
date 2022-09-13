@@ -76,18 +76,17 @@ public class ReclamoBancariaRestCtrl {
     public ResponseEntity<?> create(@RequestBody ReclamoBancaria reclamo) {
 
         ReclamoBancaria reclamoNew = null;
-        
-        Beneficiario registrado =  benficiarioService.findByDocumentoIdentidad(reclamo.getBeneficiario().getDocumentoIdentidad());
-        
+
+        Beneficiario registrado = null;
+        registrado = benficiarioService.findByDocumentoIdentidad(reclamo.getBeneficiario().getDocumentoIdentidad());
+
         Map<String, Object> response = new HashMap<>();
         try {
             Beneficiario benneficiarioGuardado;
-            
-            if(registrado.getIdBeneficiario()>0){
-                //no guarda nuevamente
-                 benneficiarioGuardado = registrado;
-            }else{
-                //guarda
+
+            if (registrado != null) {
+                benneficiarioGuardado = registrado;
+            } else {
                 Beneficiario nuevoBeneficiario = new Beneficiario();
                 nuevoBeneficiario.setNombreCompleto(reclamo.getBeneficiario().getNombreCompleto());
                 nuevoBeneficiario.setDocumentoIdentidad(reclamo.getBeneficiario().getDocumentoIdentidad());
@@ -100,10 +99,11 @@ public class ReclamoBancariaRestCtrl {
                 nuevoBeneficiario.setSegundoNombre(reclamo.getBeneficiario().getSegundoNombre());
                 nuevoBeneficiario.setFechaNacimiento(reclamo.getBeneficiario().getFechaNacimiento());
                 nuevoBeneficiario.setId(reclamo.getBeneficiario().getId());
+                nuevoBeneficiario.setIdBeneficiario(reclamo.getBeneficiario().getIdBeneficiario());
 
                 benneficiarioGuardado = benficiarioService.save(nuevoBeneficiario);
-            }  
-            
+            }
+
             Date hoy = new Date(System.currentTimeMillis());
             reclamo.setFecharegistro(hoy);
             reclamo.setMotivo(reclamo.getMotivo().toUpperCase());
@@ -223,8 +223,8 @@ public class ReclamoBancariaRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    @GetMapping("/reclamobancaria/buscar/reclamo/{carnet}/{fechanacimiento}")
-    public List<ReclamoBancaria> buscarReclamo(@PathVariable String carnet, @PathVariable Date fechanacimiento) {
-        return reclamobancariaService.buscarReclamoBancaria(carnet, fechanacimiento);
+    @GetMapping("/reclamobancaria/buscar/reclamo/{carnet}")
+    public List<ReclamoBancaria> buscarReclamo(@PathVariable String carnet) {
+        return reclamobancariaService.buscarReclamoBancaria(carnet);
     }
 }

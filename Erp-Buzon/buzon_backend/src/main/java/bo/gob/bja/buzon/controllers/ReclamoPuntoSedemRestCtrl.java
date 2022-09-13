@@ -39,7 +39,7 @@ public class ReclamoPuntoSedemRestCtrl {
 
     @Autowired
     private IReclamoPuntoSedemService reclamopuntosedemService;
-    
+
     @Autowired
     private IBeneficiarioService benficiarioService;
 
@@ -76,17 +76,18 @@ public class ReclamoPuntoSedemRestCtrl {
     public ResponseEntity<?> create(@RequestBody ReclamoPuntoSedem reclamo) {
 
         ReclamoPuntoSedem reclamoNew = null;
-        
-        Beneficiario registrado =  benficiarioService.findByDocumentoIdentidad(reclamo.getBeneficiario().getDocumentoIdentidad());
-        
+
+        Beneficiario registrado = null;
+        registrado = benficiarioService.findByDocumentoIdentidad(reclamo.getBeneficiario().getDocumentoIdentidad());
+
         Map<String, Object> response = new HashMap<>();
         try {
             Beneficiario benneficiarioGuardado;
-            
-            if(registrado.getIdBeneficiario()>0){
+
+            if (registrado != null) {
                 //no guarda nuevamente
-                 benneficiarioGuardado = registrado;
-            }else{
+                benneficiarioGuardado = registrado;
+            } else {
                 //guarda
                 Beneficiario nuevoBeneficiario = new Beneficiario();
                 nuevoBeneficiario.setNombreCompleto(reclamo.getBeneficiario().getNombreCompleto());
@@ -102,8 +103,8 @@ public class ReclamoPuntoSedemRestCtrl {
                 nuevoBeneficiario.setId(reclamo.getBeneficiario().getId());
 
                 benneficiarioGuardado = benficiarioService.save(nuevoBeneficiario);
-            } 
-            
+            }
+
             Date hoy = new Date(System.currentTimeMillis());
             reclamo.setFecharegistro(hoy);
             reclamo.setMotivo(reclamo.getMotivo().toUpperCase());
@@ -167,8 +168,8 @@ public class ReclamoPuntoSedemRestCtrl {
 
     }
 
-    @PutMapping("/reclamopuntosedem/respaldo/{idReclamo}")
-    public ResponseEntity<?> updateRespaldo(@RequestParam("respaldo") MultipartFile respaldo, @PathVariable Long idReclamo) {
+    @PutMapping("/reclamopuntosedem/respaldo")
+    public ResponseEntity<?> updateRespaldo(@RequestParam("respaldo") MultipartFile respaldo, @RequestParam("idReclamo") Long idReclamo) {
 
         ReclamoPuntoSedem reclamoPuntoSedemActual = reclamopuntosedemService.findById(idReclamo);
         ReclamoPuntoSedem reclamoBancariaUpdate;
@@ -223,9 +224,9 @@ public class ReclamoPuntoSedemRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    @GetMapping("/reclamopuntosedem/buscar/reclamo/{carnet}/{fechanacimiento}")
-    public List<ReclamoPuntoSedem> buscarReclamo(@PathVariable String carnet, @PathVariable Date fechanacimiento) {
-        return reclamopuntosedemService.buscarReclamo(carnet, fechanacimiento);
+    @GetMapping("/reclamopuntosedem/buscar/reclamo/{carnet}")
+    public List<ReclamoPuntoSedem> buscarReclamo(@PathVariable String carnet) {
+        return reclamopuntosedemService.buscarReclamo(carnet);
     }
 
 }

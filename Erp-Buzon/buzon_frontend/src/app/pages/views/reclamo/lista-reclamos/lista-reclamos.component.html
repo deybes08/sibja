@@ -1,7 +1,7 @@
 <panel title="{{ tituloPanel }}">
   <div class="panel-body">
     <div class="row pt-2">
-      <div class="col-2">
+      <div class="col-md-2 col-xs-12">
         <label for="dpto">Departamentos:</label>
         <select
           name="dpto"
@@ -14,60 +14,41 @@
           <option *ngFor="let dpto of dptosUsuario" [value]="dpto.idDepartamento">{{ dpto.descripcion }}</option>
         </select>
       </div>
-      <div class="col-3">
+      <div class="col-md-3 col-xs-12">
         <label>Filtrar por:</label>
         <select
           name="tipo"
           class="form form-control"
           [(ngModel)]="tipo"
-          (ngModelChange)="getMostrarReclamos(tipo)"
+          (ngModelChange)="getMostrarReclamos(tipo); limpiarBusqueda()"
         >
           <option value="undefined" disabled selected>Tipo Reclamo</option>
           <option value="ENTIDAD BANCARIA">ENTIDADES BANCARIAS</option>
           <option value="PUNTO SEDEM">PUNTOS DE DISTRIBUCION SEDEM</option>
         </select>
       </div>
-      <div class="col-1"></div>
-      <div class="col-6 text-left">
-        <label class="mr-4">Burcar por beneficiaria:</label>
-        <input
-          class="form-check-input"
-          type="checkbox"
-          name="habilitarBusqueda"
-          [(ngModel)]="habilitarBusqueda"
-        >
-        <form class="row row-cols-lg-auto g-3 align-items-center">
-          <div class="col-6">
-            <input
-              type="text"
-              class="form form-control"
-              placeholder="Nro. de documento"
-              [disabled]="!habilitarBusqueda"
-              name="nroDocumento"
-              [(ngModel)]="buscarBeneficiario.nroDocumento"
-            >
-          </div>
-          <div class="input-group col-6">
-            <input
-              class="form-control"
-              placeholder="yyyy-mm-dd"
-              ngbDatepicker
-              name="fechaNacimiento"
-              #fechaN="ngbDatepicker"
-              [minDate]="fechaLimitInicio"
-              [maxDate]="fechaLimitFin"
-              (click)="fechaN.toggle()"
-              [disabled]="!habilitarBusqueda"
-              [(ngModel)]="buscarBeneficiario.fechaNacimiento"
-              readonly
-            >
-            <button
-              class="btn btn-primary fa fa-calendar"
-              (click)="fechaN.toggle()"
-              [disabled]="!habilitarBusqueda"
-              type="button">
-            </button>
-            <span class="input-group-append">
+      <div class="col-md-6 col-xs-12">
+        <div class="text-left">
+          <label class="mr-4">Burcar por beneficiaria:</label>
+          <input
+            class="form-check-input"
+            type="checkbox"
+            name="habilitarBusqueda"
+            [(ngModel)]="habilitarBusqueda"
+          >
+          <form class="row">
+            <div class="input-group col-md-8 col-xs-12">
+              <input
+                type="text"
+                class="form form-control"
+                placeholder="Nro. de documento"
+                [disabled]="!habilitarBusqueda"
+                name="nroDocumento"
+                [(ngModel)]="buscarBeneficiario.nroDocumento"
+                (keydown.enter)="buscarReclamosBeneficiario()"
+                (ngModelChange)="buscarBeneficiario.nroDocumento.length === 0 ? limpiarBusqueda() : null"
+              >
+              <span class="input-group-append">
               <button
                 class="btn btn-info"
                 type="button"
@@ -78,27 +59,36 @@
                   <i class="fa fa-search"></i>
               </button>
             </span>
-            <span class="input-group-append">
+              <span class="input-group-append">
               <button
-                class="btn btn-warning"
+                class="btn btn-black"
                 type="button"
                 title="LIMPIAR BUSQUEDA"
                 [disabled]="!habilitarBusqueda"
                 (click)="limpiarBusqueda()"
               >
-                  <i class="fa fa-trash"> Limpiar busqueda</i>
+                  <i class="fa fa-times"></i>
               </button>
             </span>
-          </div>
-        </form>
+            </div>
+          </form>
+        </div>
       </div>
     </div>
-    <div class="pt-3" data-scrollbar="true" data-height="280px" *ngIf="tipo === 'ENTIDAD BANCARIA'">
+    <div class="row pt-3">
+      <div class="col-md-12">
+        <div class="alert alert-info" *ngIf="cargando">
+          <p><span class="spinner align-bottom"></span></p>
+          <p class="text text-center text-blue"><b>CARGANDO INFORMACIÓN ...</b></p>
+        </div>
+      </div>
+    </div>
+    <div class="" data-scrollbar="true" data-height="280px" *ngIf="tipo === 'ENTIDAD BANCARIA'">
       <div class="table-responsive">
         <div class="alert alert-info" *ngIf="reclamosBancarios?.length === 0">
           <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
         </div>
-        <table class="table table-hover table-striped">
+        <table class="table table-hover table-striped" *ngIf="reclamosBancarios?.length > 0">
           <thead>
           <tr>
             <th>Nro.</th>
@@ -106,7 +96,8 @@
             <th>Sucursal entidad bancaria</th>
             <th>Motivo</th>
             <th class="text-center">Fecha de Reclamo</th>
-            <th class="text-center">Observacion</th>
+            <th class="text-center">Observación</th>
+            <th class="text-center">Opciones</th>
           </tr>
           </thead>
           <tbody>
@@ -147,10 +138,17 @@
                 Ver mas
               </a>
             </td>
-            <td class="text-center">{{ reclamoBancaria.fecharegistro | date: 'dd/MM/yyyy' }}</td>
             <td class="text-center">
-              <button class="btn btn-lime btn-sm text-left mr-2" (click)="openModalObservacion(reclamoBancaria, modObs)"><i class="fa fa-check"></i> Registrar observación</button>
-              <button class="btn btn-warning btn-sm text-left" (click)="openModalArchivo(reclamoBancaria, modArch)"><i class="fa fa-file"></i> Subir Archivo</button>
+              {{ reclamoBancaria.fecharegistro | date: 'dd/MM/yyyy' }} <br>
+              <span class="text-warning">{{ reclamoBancaria.fecharegistro | date: 'HH:mm:ss' }}</span>
+            </td>
+            <td class="text-center">
+              <span class="badge badge-info" *ngIf="reclamoBancaria.atencion.length === 0">sin observaciones</span>
+              <span *ngIf="reclamoBancaria.atencion.length > 0">{{ reclamoBancaria.atencion }}</span>
+            </td>
+            <td class="text-center">
+              <button class="btn btn-lime btn-sm text-left mr-2" (click)="openModalObservacion(reclamoBancaria, modObs)"><i class="fa fa-check"></i> Registrar acciones</button>
+              <button class="btn btn-warning btn-sm text-left" (click)="openModalArchivo(reclamoBancaria, modArch, 'BANCARIA')"><i class="fa fa-file"></i> Subir respaldo digital</button>
             </td>
           </tr>
           </tbody>
@@ -176,7 +174,7 @@
         <div class="alert alert-info" *ngIf="reclamosSedem?.length === 0">
           <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
         </div>
-        <table class="table table-hover table-striped">
+        <table class="table table-hover table-striped" *ngIf="reclamosSedem?.length > 0">
           <thead>
           <tr>
             <th>Nro.</th>
@@ -184,7 +182,8 @@
             <th>Punto de distribución SEDEM</th>
             <th>Motivo</th>
             <th class="text-center">Fecha de Reclamo</th>
-            <th class="text-center">Observacion</th>
+            <th class="text-center">Observación</th>
+            <th class="text-center">Opciones</th>
           </tr>
           </thead>
           <tbody>
@@ -221,10 +220,17 @@
                 Ver mas
               </a>
             </td>
-            <td class="text-center">{{ reclamoSedem.fecharegistro | date: 'dd/MM/yyyy' }}</td>
             <td class="text-center">
-              <button class="btn btn-lime btn-sm text-left mr-2" (click)="openModalObservacion(reclamoSedem, modObs)"><i class="fa fa-check"></i> Registrar observación</button>
-              <button class="btn btn-warning btn-sm text-left" (click)="openModalArchivo(reclamoSedem, modArch)"><i class="fa fa-file"></i> Subir Archivo</button>
+              {{ reclamoSedem.fecharegistro | date: 'dd/MM/yyyy' }} <br>
+              <span class="text-warning">{{ reclamoSedem.fecharegistro | date: 'HH:mm:ss' }}</span>
+            </td>
+            <td class="text-center">
+              <span class="badge badge-info" *ngIf="reclamoSedem.atencion.length === 0">sin observaciones</span>
+              <span *ngIf="reclamoSedem.atencion.length > 0">{{ reclamoSedem.atencion }}</span>
+            </td>
+            <td class="text-center">
+              <button class="btn btn-lime btn-sm text-left mr-2" (click)="openModalObservacion(reclamoSedem, modObs)"><i class="fa fa-check"></i> Registrar acciones</button>
+              <button class="btn btn-warning btn-sm text-left" (click)="openModalArchivo(reclamoSedem, modArch, 'SEDEM')"><i class="fa fa-file"></i> Subir respaldo digital</button>
             </td>
           </tr>
           </tbody>
@@ -257,17 +263,15 @@
       <div class="col-12">
         <div class="mb-2px text-truncate">
           <span class="text-aqua">Beneficiaria: </span>
-          {{ detalle.persona.nombres }}
-          {{ detalle.persona.primerApellido }}
-          {{ detalle.persona.segundoApellido}}
+          {{ detalle.beneficiario.nombreCompleto }}
         </div>
         <div class="mb-2px text-gray-500">
           <span class="text-aqua">Nro. Documento:</span>
-          {{ detalle.persona.nroDocumento }}
+          {{ detalle.beneficiario.documentoIdentidad }}
         </div>
         <div class="mb-2px text-gray-500">
           <span class="text-aqua">Fecha nacimiento:</span>
-          {{ detalle.persona.fechaNacimiento }}
+          {{ detalle.beneficiario.fechaNacimiento }}
         </div>
       </div>
     </div>
@@ -289,30 +293,28 @@
 
 <ng-template #modObs let-c="close" let-d="dismiss">
   <div class="modal-header">
-    <h4 class="modal-title">Observación</h4>
+    <h4 class="modal-title">Acciones llevadas a cabo</h4>
   </div>
   <div class="modal-body">
     <div class="row">
       <div class="col-12">
         <div class="mb-2px text-truncate">
           <span class="text-aqua">Beneficiaria: </span>
-          {{ reclamo.persona.nombres }}
-          {{ reclamo.persona.primerApellido }}
-          {{ reclamo.persona.segundoApellido}}
+          {{ reclamo.beneficiario.nombreCompleto }}
         </div>
         <div class="mb-2px text-gray-500">
           <span class="text-aqua">Nro. Documento:</span>
-          {{ reclamo.persona.nroDocumento }}
+          {{ reclamo.beneficiario.documentoIdentidad }}
         </div>
         <div class="mb-2px text-gray-500">
           <span class="text-aqua">Fecha nacimiento:</span>
-          {{ reclamo.persona.fechaNacimiento }}
+          {{ reclamo.beneficiario.fechaNacimiento }}
         </div>
       </div>
     </div>
     <div class="row pt-3">
       <div class="col-12">
-        <textarea rows="20" class="form form-control" [(ngModel)]="reclamo.atencion"></textarea>
+        <textarea rows="20" class="form form-control" [(ngModel)]="observacion"></textarea>
       </div>
     </div>
   </div>
@@ -326,7 +328,7 @@
     <button
       class="btn btn-green"
       (click)="guardarObservacion(reclamo)"
-      [disabled]="reclamo.atencion.length === 0"
+      [disabled]="observacion.length === 0"
     >
       <i class="fas fa-save"></i>
       Guardar
@@ -336,21 +338,22 @@
 
 <ng-template #modArch let-c="close" let-d="dismiss">
   <div class="modal-header">
-    <h4 class="modal-title">Subir archivo</h4>
+    <h4 class="modal-title">Subir respaldo digital</h4>
   </div>
   <div class="modal-body">
     <form #subirArchivoForm="ngForm">
-      <div class="form-group row">
-        <label class="col-form-label text-center" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2 === false,'col-md-12':imagen2 === true}">
-          <h4><b>Archivo</b> <b class="text-red">(*)</b></h4>
-        </label>
-
-        <div class="" [hidden]="imagen2" [ngClass]="{'col-md-6':imagen1 === false,'col-md-12':imagen1 === true}">
+      <div class="row">
+        <div class="col-md-2">
+          <label class="col-form-label text-center">
+            <h4><b>Archivo</b> <b class="text-red">(*)</b></h4>
+          </label>
+        </div>
+        <div class="col-md-5">
           <div class="input-group">
             <input type="file" (change)="seleccionarArchivo($event)" class="form-control" name="archivo"
                    placeholder="Seleccionar Carta de Solicitud">
           </div>
-          <b class="text-red">(Tipos de Archivos Permitidos Imagen)</b><br>
+          <b class="text-red">(Tipos de Archivos Permitidos Imagen) - (.jpg|.jpeg|.png|.gif)</b><br>
           <div class="progress rounded-corner m-b-15">
             <div class="progress-bar bg-success progress-bar-striped progress-bar-animated"
                  [ngStyle]="{'width': progreso + '%'}" attr.aria-valuenow="{{ progreso }}" aria-valuemin="0"
@@ -362,15 +365,15 @@
       </div>
     </form>
 
-    <!--<div class="form-group row">
-      <div class=" p-l-5 p-r-5" [hidden]="imagen1" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2 === true}">
-        <img *ngIf="dbeneficiario.extractoBancario" [src]="host+dbeneficiario.extractoBancario" alt="{{dbeneficiario.extractoBancario}}"
+    <div class="form-group row">
+      <div class="text-center" [ngClass]="{'col-md-6':imagen2==false,'col-md-12':imagen2 === true}">
+        <img *ngIf="reclamo.rutarespaldo" [src]="host+reclamo.rutarespaldo" alt="{{reclamo.rutarespaldo}}"
              class="img-thumbnail rounded" (click)="normal()" (dblclick)="ampliar('img1')" [ngStyle]="{'max-width':imagen2==false?'100%':'300%'}">
       </div>
-    </div>-->
+    </div>
 
     <div class="modal-footer">
-      <button class="btn btn-success" (click)="subirArchivo(subirArchivoForm, reclamo)"><i class="fas fa-save"></i> Actualizar</button>
+      <button class="btn btn-success" (click)="subirArchivo(subirArchivoForm, reclamo)"><i class="fas fa-save"></i> Guardar</button>
       <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
     </div>
   </div>

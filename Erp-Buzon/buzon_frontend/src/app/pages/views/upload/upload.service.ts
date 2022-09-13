@@ -11,18 +11,25 @@ import swal from 'sweetalert2';
 export class UploadService {
 
   private hostSubirArchivoBancaria = `${environment.host}/api/reclamobancaria`;
+  private hostSubirArchivoSedem = `${environment.host}/api/reclamopuntosedem`;
 
   constructor(private http: HttpClient) {
   }
 
-  subirArchivoBancaria(archivo: File, id): Observable<HttpEvent<{}>> {
+  subirArchivoBancaria(archivo: File, id, tipo: string): Observable<HttpEvent<{}>> {
     const formData = new FormData();
     formData.append('respaldo', archivo);
     formData.append('idReclamo', id);
-
-    const req = new HttpRequest('PUT', `${this.hostSubirArchivoBancaria}/respaldo/`, formData, {
-      reportProgress: true
-    });
+    let req;
+    if (tipo === 'BANCARIA') {
+      req = new HttpRequest('PUT', `${this.hostSubirArchivoBancaria}/respaldo/`, formData, {
+        reportProgress: true
+      });
+    } else {
+      req = new HttpRequest('PUT', `${this.hostSubirArchivoSedem}/respaldo/`, formData, {
+        reportProgress: true
+      });
+    }
 
     return this.http.request(req).pipe(
       catchError((e) => {

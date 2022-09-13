@@ -2,8 +2,8 @@ import {DatePipe} from '@angular/common';
 import {Component, OnInit} from '@angular/core';
 import {FormBuilder, Validators} from '@angular/forms';
 import {NgbDateStruct} from '@ng-bootstrap/ng-bootstrap';
-import {Beneficiario} from '../../../entities/beneficiario';
-import {Departamento} from '../../../entities/departamento';
+import {Beneficiario} from '../../../entities/Beneficiario';
+import {Departamento} from '../../../entities/Departamento';
 import {Municipio} from '../../../entities/Municipio';
 import {Provincia} from '../../../entities/Provincia';
 import {PuntoDistribucionSedem} from '../../../entities/PuntoDistribucionSedem';
@@ -19,7 +19,7 @@ import {Reclamo} from '../../../entities/Reclamo';
 import {LoginService} from '../login/login.service';
 import {tap} from 'rxjs/operators';
 import {EntidadBancariaService} from '../entidad-bancaria/entidad-bancaria.service';
-import {EntidadBancaria} from '../../../entities/entidadBancaria';
+import {EntidadBancaria} from '../../../entities/EntidadBancaria';
 import {SucursalEntidadBancariaService} from '../sucursal-entidad-bancaria/sucursal-entidad-bancaria.service';
 import {SucursalEntidadBancaria} from '../../../entities/SucursalEntidadBancaria';
 import {ReclamoPuntoSedem} from '../../../entities/ReclamoPuntoSedem';
@@ -72,6 +72,8 @@ export class ReclamoComponent implements OnInit {
   verComboEntidades: boolean;
   respaldo: any;
   dpersonasBJA: PersonaBJA[];
+  cargando: Boolean;
+  tituloTab: string;
 
   constructor(
     private beneficiarioService: BeneficiarioService,
@@ -91,20 +93,16 @@ export class ReclamoComponent implements OnInit {
 
   ngOnInit() {
     this.buscarBeneficiario = new BuscarBeneficiario();
-    this.buscarBeneficiario.nroDocumento = '10090091';
-    this.buscarBeneficiario.fechaNacimiento = '';
-    this.buscarBeneficiario.complemento = '';
-    this.pipe = new DatePipe('en-US');
+    this.buscarBeneficiario.nroDocumento = '';
+   
     this.verFormulario = false;
-    this.lugarReclamo = '1';
+    this.lugarReclamo = '1'; 
+    this.tituloTab = "FORMULARIO DE RECLAMO | Punto de Distribución SEDEM";
     this.rutaListaPermisos = 'listaReclamos';
-
-    const fechaActual = new Date();
-    this.fechaLimitInicio = {year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1};
-    this.fechaLimitFin = {year: Number(fechaActual.getFullYear()) - 10, month: 12, day: 31};
 
     this.getAllDepartamentosActivos();
     this.getEntidadesBancarias();
+    this.cargando = false;
   }
 
   getAllDepartamentosActivos() {
@@ -169,14 +167,17 @@ export class ReclamoComponent implements OnInit {
   }
 
   getAllPersonasBja(){
-
+    this.verFormulario = false;
+    this.cargando = true;
     this.personaBjaService.getAllPersonasBja(this.pagina, this.buscarBeneficiario.nroDocumento)
     .subscribe((response) => {
       this.beneficiarios = response.content;
+      this.cargando = false;
     });
   }
 
   poblarDatosFormulario(data: Beneficiario) {
+
     this.verFormulario = true;
     this.beneficiario = data;
   }
@@ -218,6 +219,7 @@ export class ReclamoComponent implements OnInit {
   }
 
   enviarFormulario() {
+
     const data: any = {
       beneficiario: this.beneficiario,
       idUsuario: this.loginService._usuario.idusuario,
@@ -225,7 +227,6 @@ export class ReclamoComponent implements OnInit {
       rutarespaldo : '',
       atencion : ''
     };
-    
     if (this.lugarReclamo === '1') {
       // sedem
       data.puntodistribucionsedem = this.puntoDistribucionSedem;
@@ -276,7 +277,7 @@ export class ReclamoComponent implements OnInit {
 
   seleccionarExtractoBancario(event) {
     this.respaldo = event.target.files[0];
-  
+
     let nombreArchivoeb = event.target.files[0].name;
     let extencionesPermitidas =
       /(.jpg|.jpeg|.png|.gif)$/i;
@@ -288,6 +289,30 @@ export class ReclamoComponent implements OnInit {
       );
       this.respaldo = null;
     }
+  }
+
+  elegirLugar(valor){
+    this.lugarReclamo = String(valor);
+    if(valor=='1'){
+      this.tituloTab = "FORMULARIO DE RECLAMO | Punto de Distribución SEDEM";
+    }else{
+      this.tituloTab = "FORMULARIO DE RECLAMO | Entidad Financiera";
+    }    
+
+  }
+
+  limpiar(){
+    this.buscarBeneficiario = new BuscarBeneficiario();
+    this.buscarBeneficiario.nroDocumento = '';
+   
+    this.verFormulario = false;
+    this.lugarReclamo = '1';
+    this.rutaListaPermisos = 'listaReclamos';
+
+    this.beneficiario = null;
+    this.verFormulario=false;
+    this.cargando=false;
+    this.beneficiarios= null;
   }
 
 

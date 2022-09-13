@@ -6,7 +6,6 @@ import bo.gob.bja.buzon.dao.IReclamoBancariaDao;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
-import java.sql.Date;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -58,8 +57,8 @@ public class ReclamoBancariaServiceImpl implements IReclamoBancariaService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<ReclamoBancaria> buscarReclamoBancaria(String carnet, Date fechanacimiento) {
-        return reclamobancariaDao.buscarReclamoBancaria(carnet, fechanacimiento);
+    public List<ReclamoBancaria> buscarReclamoBancaria(String carnet) {
+        return reclamobancariaDao.buscarReclamoBancaria(carnet);
     }
 
     @Override

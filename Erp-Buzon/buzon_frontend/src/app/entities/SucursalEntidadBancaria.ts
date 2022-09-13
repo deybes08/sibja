@@ -1,4 +1,4 @@
-import { EntidadBancaria } from './entidadBancaria';
+import { EntidadBancaria } from './EntidadBancaria';
 import {Departamento} from './Departamento';
 
 export class SucursalEntidadBancaria {

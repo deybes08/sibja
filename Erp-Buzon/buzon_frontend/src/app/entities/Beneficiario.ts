@@ -1,11 +1,15 @@
-import {Persona} from './Persona';
-import {Pais} from './Pais';
+export class Beneficiario {
 
-export class Beneficiario extends Persona {
-  codigoBeneficiario: string;
-  defuncion: boolean;
-  tipoMigrado: string;
-  idBeneficiarioMigrado: number;
-  codigoUnicoMigrado: number;
-  pais: Pais;
+  idBeneficiario: number;
+  id: number;
+  nombreCompleto : string;
+  documentoIdentidad : string;
+  primerApellido : string;
+  primerNombre : string;
+  segundoApellido : string;
+  segundoNombre : string;
+  tercerApellido : string;
+  fechaNacimiento : string;
+  celular : string;
+  correoElectronico : string;
 }

@@ -1,13 +1,11 @@
 package bo.gob.bja.buzon.implement;
 
-import bo.gob.bja.buzon.entities.ReclamoBancaria;
 import bo.gob.bja.buzon.entities.ReclamoPuntoSedem;
 import bo.gob.bja.buzon.services.IReclamoPuntoSedemService;
 import bo.gob.bja.buzon.dao.IReclamoPuntoSedemDao;
 import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
-import java.sql.Date;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -59,8 +57,8 @@ public class ReclamoPuntoSedemServiceImpl implements IReclamoPuntoSedemService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<ReclamoPuntoSedem> buscarReclamo(String carnet, Date fechanacimiento) {
-        return reclamopuntosedemDao.buscarReclamo(carnet, fechanacimiento);
+    public List<ReclamoPuntoSedem> buscarReclamo(String carnet) {
+        return reclamopuntosedemDao.buscarReclamo(carnet);
     }
 
     @Override

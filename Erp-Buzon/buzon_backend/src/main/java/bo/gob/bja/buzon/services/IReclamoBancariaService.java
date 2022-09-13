@@ -19,7 +19,7 @@ public interface IReclamoBancariaService {
     
     public BufferedImage redimension(BufferedImage imagen, int width, int height);
     
-    public List<ReclamoBancaria> buscarReclamoBancaria(String carnet, Date fechanacimiento);
+    public List<ReclamoBancaria> buscarReclamoBancaria(String carnet);
     
     public Page<ReclamoBancaria> listarReclamoBancaria(Pageable pageable, Long idDepartamento);
     
