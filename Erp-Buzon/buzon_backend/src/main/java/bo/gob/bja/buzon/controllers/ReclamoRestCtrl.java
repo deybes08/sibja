@@ -34,7 +34,7 @@ public class ReclamoRestCtrl {
 
     @Autowired
     private IReclamoService reclamoService;
-    
+
     @Value("${ruta.archivos}")
     private String rutaarchivos;
 
@@ -74,7 +74,7 @@ public class ReclamoRestCtrl {
             Date hoy = new Date(System.currentTimeMillis());
             reclamo.setFecharegistro(hoy);
             reclamo.setMotivo(reclamo.getMotivo().toUpperCase());
-            
+
             reclamoNew = reclamoService.save(reclamo);
 
         } catch (DataAccessException e) {
@@ -154,7 +154,7 @@ public class ReclamoRestCtrl {
 
         return new ResponseEntity<>(reclamo, HttpStatus.OK);
     }
-    
+
     @GetMapping({"/reclamo/mostrararchivo/{nombreArchivo:.+}"})
     public ResponseEntity<Resource> verDocumentos(@PathVariable String nombreArchivo) {
         UrlResource urlResource = null;
