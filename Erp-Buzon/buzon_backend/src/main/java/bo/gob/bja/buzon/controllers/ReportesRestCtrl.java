@@ -66,9 +66,9 @@ public class ReportesRestCtrl {
         datos.put("dirlogopie", dirlogopie.toString());
         datos.put("format", parametrosReporte.getTipo());
         datos.put("usuario", parametrosReporte.getUsuario());
-        datos.put("departamento", "%"/* parametrosReporte.getId_departamento()*/);
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
-        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+        datos.put("departamento", parametrosReporte.getDepartamento());
 
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
