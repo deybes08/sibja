@@ -10,6 +10,7 @@ export class Persona {
     nombres: string;
     primerApellido: string;
     segundoApellido: string;
+    tercerApellido: string;
     correoElectronico: string;
     foto: string;
     telefono: number;
