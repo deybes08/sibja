@@ -108,6 +108,7 @@ export class ReporteReclamosComponent implements OnInit {
 
   getCargarReporteExcel(tipo: string) {
     this.cargando = true;
+    this.parametrosReporte.tipo = tipo;
     if (this.parametrosReporte.lugarReclamo === 'ENTIDAD BANCARIA') {
       this.reclamoService.getReporteReclamoBancariaExcel(this.parametrosReporte).pipe(
         catchError(e => {
