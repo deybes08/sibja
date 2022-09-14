@@ -30,12 +30,16 @@ import org.springframework.util.ResourceUtils;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import bo.gob.bja.buzon.entities.ParametrosReporte;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
 
+@RestController
+@RequestMapping("/api")
 public class ReportesRestCtrl {
 
     @Autowired
-    @Qualifier("secondaryDataSource")
-    private DataSource secondaryDataSource;
+    @Qualifier("primaryDataSource")
+    private DataSource primaryDataSource;
 
     @Value("${ruta.logo}")
     private String rutalogo;
@@ -45,13 +49,13 @@ public class ReportesRestCtrl {
 
     private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReportesRestCtrl.class);
 
-    @PostMapping("/reclamo/reporte")
+    @PostMapping("/reclamo/reporte/bancaria")
     public void seguimientoActPagGeneral(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte) throws JRException, IOException, SQLException {
 
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
-        Path reporte = Paths.get(rutareporte + "/seguimientoActPag").resolve("ReporteReclamo.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte + "/buzon").resolve("ListaReclamosBanco.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -63,9 +67,10 @@ public class ReportesRestCtrl {
         datos.put("format", parametrosReporte.getTipo());
         datos.put("usuario", parametrosReporte.getUsuario());
         datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
-        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin()));
+        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+        datos.put("departamento", parametrosReporte.getDepartamento());
 
-        try ( Connection conexion = secondaryDataSource.getConnection();) {
+        try ( Connection conexion = primaryDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -75,7 +80,7 @@ public class ReportesRestCtrl {
                 response.setContentType("application/vnd.ms-excel");
             }
 
-            response.setHeader("Content-disposition", "inline; filename=seguimientoActPagGeneral." + parametrosReporte.getTipo());
+            response.setHeader("Content-disposition", "inline; filename=ListaReclamosBanco." + parametrosReporte.getTipo());
 
             OutputStream outStream = response.getOutputStream();
 
