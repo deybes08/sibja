@@ -10,7 +10,8 @@ import {environment} from '../../../../environments/environment';
 })
 export class PersonaBJAService {
 
-  private host = `${environment.host_gerencial}/api/persona`;
+  //private host = `${environment.host_gerencial}/api/persona`;
+  private host = `${environment.host_bancarizacion}/api/persona`;
 
   constructor(private http: HttpClient) {
   }
