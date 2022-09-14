@@ -44,7 +44,7 @@ public class Memorandum implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idTipoMemorandum")
+    @JoinColumn(name = "id_tipo_memorandum")
     private TipoMemorandum tipoMemorandum;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
@@ -54,7 +54,7 @@ public class Memorandum implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idCondicionLaboral")
+    @JoinColumn(name = "id_condicion_laboral")
     private CondicionLaboral condicionLaboral;
 
     @PrePersist

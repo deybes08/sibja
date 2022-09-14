@@ -157,10 +157,10 @@ export class CentroSaludComponent implements OnInit {
     this.redesSalud = [];
     this.redSalud = null;
     
-    this.redSaludService.getAllRedesSaludNoAsignados(this.municipio, this.centroSalud)
-    .subscribe((response) => {
-      this.redesSalud = response;
-    });
+    // this.redSaludService.getAllRedesSaludNoAsignados(this.municipio, this.centroSalud)
+    // .subscribe((response) => {
+    //   this.redesSalud = response;
+    // });
   }
 
   getAllProvinciasByDepartamentoActivos(departamento) {

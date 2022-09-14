@@ -35,11 +35,11 @@ public class Titulo implements Serializable{
 
     @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idFilePersonal")
+    @JoinColumn(name = "id_file_personal")
 	private FilePersonal filePersonal;
 
     @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idCentroFormacion")
+    @JoinColumn(name = "id_centro_cormacion")
 	private CentroFormacion centroFormacion;
 }

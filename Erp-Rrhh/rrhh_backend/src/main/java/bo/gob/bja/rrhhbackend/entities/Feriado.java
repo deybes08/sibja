@@ -35,6 +35,6 @@ public class Feriado implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idGestion")
+    @JoinColumn(name = "id_gestion")
     private Gestion gestion;
 }

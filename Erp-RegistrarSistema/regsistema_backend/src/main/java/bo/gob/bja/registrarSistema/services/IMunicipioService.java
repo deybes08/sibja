@@ -25,4 +25,6 @@ public interface IMunicipioService {
     public List<Municipio> findMunicipiosLibrePorMemorandumAndProvincia(Long idMemorandum, Long idProvincia);
 
     public List<Municipio> findMunicipiosAsignadosAllMedico(Long idPersona);
+
+    public List<Municipio> findMunicipiosLibresByRedSaludAndProvincia(Long idProvincia, Long idRedSalud);
 }

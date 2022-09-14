@@ -30,7 +30,7 @@ public class Contrato extends CondicionLaboral {
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idTipoContrato")
+    @JoinColumn(name = "id_tipo_contrato")
     private TipoContrato tipoContrato;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})

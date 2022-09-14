@@ -21,43 +21,7 @@ export class RedSaludService {
 
   getByDescripcionAndDepartamento(page: number, buscar: string, departamento: Departamento): Observable<any> {
     
-    return this.http.get(`${this.host}/page/${page}/${buscar}/${departamento.idDepartamento}`).pipe(
-      tap((response: any) => {
-        (response.content as RedSalud[]).forEach(redSalud => {});
-      }),
-      map((response: any) => {
-        (response.content as RedSalud[]).map(redSalud => {
-          return redSalud;
-        });
-        return response;
-      }),
-      tap(response => {
-        (response.content as RedSalud[]).forEach(RedSalud => {});
-      })
-    );
-  }
-
-  getByDescripcionAndDepartamentoProvincia(page: number, buscar: string, departamento: Departamento, provincia: Provincia): Observable<any> {
-    
-    return this.http.get(`${this.host}/provincia/page/${page}/${buscar}/${departamento.idDepartamento}/${provincia.idProvincia}`).pipe(
-      tap((response: any) => {
-        (response.content as RedSalud[]).forEach(redSalud => {});
-      }),
-      map((response: any) => {
-        (response.content as RedSalud[]).map(redSalud => {
-          return redSalud;
-        });
-        return response;
-      }),
-      tap(response => {
-        (response.content as RedSalud[]).forEach(RedSalud => {});
-      })
-    );
-  }
-
-  getByDescripcionAndDepartamentoProvinciaMunicipio(page: number, buscar: string, departamento: Departamento, provincia: Provincia, municipio: Municipio): Observable<any> {
-    
-    return this.http.get(`${this.host}/municipio/page/${page}/${buscar}/${departamento.idDepartamento}/${provincia.idProvincia}/${municipio.idMunicipio}`).pipe(
+    return this.http.get(`${this.host}/byDepartamento/page/${page}/${buscar}/${departamento.idDepartamento}`).pipe(
       tap((response: any) => {
         (response.content as RedSalud[]).forEach(redSalud => {});
       }),
@@ -103,11 +67,11 @@ export class RedSaludService {
     );
   }
 
-  getAllRedesSaludActivosByDepartamento(departamento: Departamento): Observable<RedSalud[]> {
-    return this.http.get<RedSalud[]>(`${this.host}/activos/${departamento.idDepartamento}`);
-  }
+  // getAllRedesSaludActivosByDepartamento(departamento: Departamento): Observable<RedSalud[]> {
+  //   return this.http.get<RedSalud[]>(`${this.host}/activos/${departamento.idDepartamento}`);
+  // }
 
-  getAllRedesSaludNoAsignados(municipio: Municipio, centroSalud: CentroSalud): Observable<RedSalud[]> {
-    return this.http.get<RedSalud[]>(`${this.host}/noAsignados/${municipio.idMunicipio}/${centroSalud.idCentroSalud}`);
-  }
+  // getAllRedesSaludNoAsignados(municipio: Municipio, centroSalud: CentroSalud): Observable<RedSalud[]> {
+  //   return this.http.get<RedSalud[]>(`${this.host}/noAsignados/${municipio.idMunicipio}/${centroSalud.idCentroSalud}`);
+  // }
 }

@@ -43,4 +43,13 @@ public interface IMunicipioDao extends JpaRepository<Municipio, Long> {
                         + "inner join nucleo.municipio m on m.id_municipio = am.id_municipio \n"
                         + "where am.activo = true and me.idpersona = :idPersona", nativeQuery = true)
         List<Municipio> findMunicipiosAsignadosAllMedico(Long idPersona);
+
+        @Query(value = "select * \n"
+                        + "from nucleo.municipio m \n"
+                        + "where not exists (select * \n"
+                        + "                                from nucleo.asignacion_redsalud_municipio arm \n"
+                        + "                                where arm.id_municipio = m.id_municipio \n"
+                        + "                                and arm.id_red_salud = :idRedSalud) \n"
+                        + "and m.id_provincia = :idProvincia and m.estado = true", nativeQuery = true)
+        List<Municipio> findMunicipiosLibresByRedSaludAndProvincia(Long idProvincia, Long idRedSalud);
 }

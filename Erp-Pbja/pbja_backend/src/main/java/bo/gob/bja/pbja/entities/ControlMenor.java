@@ -17,7 +17,4 @@ public class ControlMenor extends Control{
 	private String desnutricionAguda;
     @Column(name = "desnutricion_cronica", length = 10)
 	private String desnutricionCronica;
-	
-	
-
 }

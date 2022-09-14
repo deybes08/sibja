@@ -63,11 +63,11 @@ public class Persona implements Serializable {
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idGenero")
+    @JoinColumn(name = "id_genero")
     private Genero genero;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idTipoDocumento")
+    @JoinColumn(name = "id_tipo_documento")
     private TipoDocumento tipoDocumento;
 }

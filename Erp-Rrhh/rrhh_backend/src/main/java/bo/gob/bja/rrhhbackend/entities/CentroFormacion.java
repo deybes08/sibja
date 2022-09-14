@@ -20,6 +20,7 @@ public class CentroFormacion implements Serializable{
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_centro_formacion")
     private Long idCentroFormacion;
     @Column(name = "centro_formacion")
     private String centroFormacion;

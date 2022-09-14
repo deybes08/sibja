@@ -20,7 +20,10 @@
                     <b>
                         <label class="text-info mr-2">NOMBRE COMPLETO:</label>
                         <label>
-                            {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
+                            {{empleado.primerApellido + " " + 
+                            (empleado.segundoApellido!=null?empleado.segundoApellido:'') + " " +
+                            (empleado.tercerApellido!=null?empleado.tercerApellido:'') + " " + 
+                            empleado.nombres}}
                         </label>
                     </b>
                 </div>

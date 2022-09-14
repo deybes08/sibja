@@ -42,7 +42,7 @@ public class TipoInfraccion implements Serializable{
 
     @JsonIgnoreProperties(value={"tipoInfraccion", "hibernateLazyInitializer", "handler"}, allowSetters=true)
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idTipoSancion")
+    @JoinColumn(name = "id_tipo_sancion")
     private TipoSancion tipoSancion;
 
 }

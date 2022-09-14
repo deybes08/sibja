@@ -31,6 +31,6 @@ public class RedSalud implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idDepartamento")
+    @JoinColumn(name = "id_departamento")
     private Departamento departamento;
 }
