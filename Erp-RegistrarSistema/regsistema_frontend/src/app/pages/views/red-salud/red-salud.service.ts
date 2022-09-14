@@ -71,7 +71,7 @@ export class RedSaludService {
   //   return this.http.get<RedSalud[]>(`${this.host}/activos/${departamento.idDepartamento}`);
   // }
 
-  // getAllRedesSaludNoAsignados(municipio: Municipio, centroSalud: CentroSalud): Observable<RedSalud[]> {
-  //   return this.http.get<RedSalud[]>(`${this.host}/noAsignados/${municipio.idMunicipio}/${centroSalud.idCentroSalud}`);
-  // }
+  getAllRedesSaludNoAsignados(departamento: Departamento, centroSalud: CentroSalud): Observable<RedSalud[]> {
+    return this.http.get<RedSalud[]>(`${this.host}/noAsignados/${departamento.idDepartamento}/${centroSalud.idCentroSalud}`);
+  }
 }

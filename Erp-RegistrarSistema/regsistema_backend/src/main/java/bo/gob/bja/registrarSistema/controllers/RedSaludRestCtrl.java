@@ -43,6 +43,11 @@ public class RedSaludRestCtrl {
         return redSaludService.findByNombreRedSaludAndDepartamento(descripcion, idDepartamento, PageRequest.of(page, 10));
     }
 
+    @GetMapping("/redSalud/noAsignados/{idDepartamento}/{idCentroSalud}")
+    public List<RedSalud> findNoAsignados(@PathVariable Long idDepartamento, @PathVariable Long idCentroSalud){
+        return redSaludService.findNoAsignados(idDepartamento, idCentroSalud);
+    }
+
     @GetMapping("/redSalud/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){
         

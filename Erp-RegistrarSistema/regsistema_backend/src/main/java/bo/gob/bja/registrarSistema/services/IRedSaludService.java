@@ -19,4 +19,6 @@ public interface IRedSaludService {
 
     public Page<RedSalud> findByNombreRedSaludAndDepartamento(String descripcion, Long idDepartamento,
             Pageable pageable);
+
+    public List<RedSalud> findNoAsignados(Long idDepartamento, Long idCentroSalud);
 }

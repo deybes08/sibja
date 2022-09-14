@@ -47,4 +47,9 @@ public class RedSaludServiceImpl implements IRedSaludService{
             Pageable pageable) {
         return redSaludDao.findByNombreRedSaludAndDepartamento(descripcion, idDepartamento, pageable);
     }
+
+    @Override
+    public List<RedSalud> findNoAsignados(Long idDepartamento, Long idCentroSalud) {
+        return redSaludDao.findNoAsignados(idDepartamento, idCentroSalud);
+    }
 }
