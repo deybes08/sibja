@@ -23,10 +23,14 @@ export class ReclamoService {
   }
 
   getReporteReclamoSedem(parametrosReporte: ParametrosReporte): Observable<any> {
-    return this.http.post<any>(`${this.host}/reporte/bancaria`, parametrosReporte, httpOptionsPDF);
+    return this.http.post<any>(`${this.host}/reporte/sedem`, parametrosReporte, httpOptionsPDF);
   }
 
   getReporteReclamoBancariaExcel(parametrosReporte: ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/reporte/bancaria-excel`, parametrosReporte, httpOptionsPDF);
+  }
+
+  getReporteReclamoSedemExcel(parametrosReporte: ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/reporte/sedem-excel`, parametrosReporte, httpOptionsPDF);
   }
  }
