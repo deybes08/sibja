@@ -107,7 +107,20 @@ export class ReporteReclamosComponent implements OnInit {
   }
 
   getCargarReporteExcel(tipo: string) {
+    this.cargando = true;
     if (this.parametrosReporte.lugarReclamo === 'ENTIDAD BANCARIA') {
+      this.reclamoService.getReporteReclamoBancariaExcel(this.parametrosReporte).pipe(
+        catchError(e => {
+          swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+          this.cargando = false;
+          return throwError(e);
+        })
+      ).subscribe(data => {
+        const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
+        this.reporteUrl = window.URL.createObjectURL(file);
+        this.cargando = false;
+        this.visualizarReporte();
+      });
     } else { // Reporte Sedem
     }
   }
