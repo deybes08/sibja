@@ -190,4 +190,8 @@ export class SidebarComponent implements AfterViewChecked {
         this.menus = response;
       });
   }
+<<<<<<< HEAD
+=======
+
+>>>>>>> dev_personal
 }

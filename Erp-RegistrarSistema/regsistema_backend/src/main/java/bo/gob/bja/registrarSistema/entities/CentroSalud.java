@@ -25,7 +25,9 @@ public class CentroSalud implements Serializable{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_centro_salud")
     private Long idCentroSalud;
+    @Column(name = "nombre_centro_salud")
     private String nombreCentroSalud;
     private String codigo;
     private String telefono;
@@ -38,6 +40,6 @@ public class CentroSalud implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idMunicipio")
+    @JoinColumn(name = "id_municipio")
     private Municipio municipio;
 }

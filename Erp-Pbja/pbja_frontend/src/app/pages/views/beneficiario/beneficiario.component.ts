@@ -1,5 +1,4 @@
 import { DatePipe } from "@angular/common";
-import { THIS_EXPR } from "@angular/compiler/src/output/output_ast";
 import { Component, OnInit } from "@angular/core";
 import { NgbDateStruct, NgbModal, NgbModalOptions } from "@ng-bootstrap/ng-bootstrap";
 import swal from "sweetalert2";
@@ -41,6 +40,13 @@ export class BeneficiarioComponent implements OnInit {
   pais: Pais;
   beneficiarios: Beneficiario[];
   corresponsabilidadesSuppv: CorresponsabilidadSuppv[];
+  beneficiarioCondicion: BeneficiarioCondicion;
+  beneficiarioCondiciones: BeneficiarioCondicion[];
+  tipoBeneficiario: TipoBeneficiario;
+  AsignacionTitularesSuppv: AsignacionTitularSuppv[];
+  tutoresSubsidioAsignados: TutorSubsidioAsignados[];
+  tutorSubsidioAsignados: TutorSubsidioAsignados;
+  asignacionTitularSuppv: AsignacionTitularSuppv;
 
   tituloPanel: string = "BENEFICIARIOS";
   tituloModalTitular: string = "ASIGNAR TITULAR";
@@ -58,12 +64,7 @@ export class BeneficiarioComponent implements OnInit {
   verTablaCorresponsabilidadSuppv: boolean = false;
   verTablaGestantes: boolean = false;
   bloquearDatos: boolean = false;
-
   rutaAdministradorSuppv: any;  
-  beneficiarioCondicion: BeneficiarioCondicion;
-  beneficiarioCondiciones: BeneficiarioCondicion[];
-  tipoBeneficiario: TipoBeneficiario;
-
   modalOptions: NgbModalOptions;
   pipe: DatePipe;
   edadPersona: string;
@@ -71,10 +72,7 @@ export class BeneficiarioComponent implements OnInit {
   bloquearDatosPrioritariosTipoDocumento: boolean= true;
   mostrarComplemento: boolean;
   mostrarExtension: boolean;
-  AsignacionTitularesSuppv: AsignacionTitularSuppv[];
-  tutoresSubsidioAsignados: TutorSubsidioAsignados[];
-  tutorSubsidioAsignados: TutorSubsidioAsignados;
-  asignacionTitularSuppv: AsignacionTitularSuppv;
+  carga: Boolean = false;
 
   constructor(
     private ngModal: NgbModal,
@@ -125,15 +123,22 @@ export class BeneficiarioComponent implements OnInit {
         } else {
           this.estadoBoton = true;
         }
+        this.carga = false;
         this.gestantesSuppv = response.gestanteSuppv;
       });
   }
 
   getBeneficiario() {
     if (this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != "") {
+        this.verTablaGestantes = false;
+        this.verTablaBeneficiarios = false;
+        this.gestantesSuppv = [];
+        this.tutoresSubsidioAsignados = [];
+        this.carga = true;
         this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario).subscribe((response) => { 
           
           if(response.length > 0){
+            this.carga = false;
             this.beneficiarios = response;
 
             this.tutoresSubsidioAsignados = new Array<TutorSubsidioAsignados>();
@@ -183,6 +188,7 @@ export class BeneficiarioComponent implements OnInit {
     
     this.nuevo = false;
   }
+
   datosGestante(beneficiario, verificar) {
     this.beneficiario = beneficiario;
     this.validarCamposTipoDocumento(this.beneficiario.tipoDocumento);
@@ -201,7 +207,6 @@ export class BeneficiarioComponent implements OnInit {
     this.beneficiario.defuncion = this.gestanteSuppv.defuncion;
     this.beneficiario.nroDocumento = this.gestanteSuppv.documentoIdentidad;
     this.beneficiario.correoElectronico = this.gestanteSuppv.email;
-    this.beneficiario.extension = this.gestanteSuppv.expedido;
     this.beneficiario.fechaNacimiento = this.gestanteSuppv.fechaNacimiento;
     this.beneficiario.primerApellido = this.gestanteSuppv.primerApellido;
     this.beneficiario.segundoApellido = this.gestanteSuppv.segundoApellido;
@@ -312,6 +317,7 @@ export class BeneficiarioComponent implements OnInit {
   close() {
     this.ngModal.dismissAll();
   }
+
   validarCamposTipoDocumento(tipoDocumento) {
     if (tipoDocumento.tipoDocumento == 'CEDULA DE IDENTIDAD' || tipoDocumento.tipoDocumento == 'CEDULA DE IDENTIDAD CODIGO DE BARRAS'
       || tipoDocumento.tipoDocumento == 'CEDULA DE IDENTIDAD CODIGO QR') {
@@ -342,16 +348,14 @@ export class BeneficiarioComponent implements OnInit {
       this.mostrarExtension = false;
     }
   }
+
   calculoEdad(nacimiento) {
     var fechaNace = new Date(nacimiento);
     var fechaActual = new Date();
- 
-    var dias_tranascurridos = Math.floor(
-      ((fechaActual.getTime() - fechaNace.getTime()) / (1000 * 60 * 60 * 24) )); 
-	  var anios = Math.floor(dias_tranascurridos/365);
+    var dias_tranascurridos = Math.floor(((fechaActual.getTime() - fechaNace.getTime()) / (1000 * 60 * 60 * 24) ));
+    var anios = Math.floor(dias_tranascurridos/365);
     var meses_1 = dias_tranascurridos % 365;
     var meses = Math.floor(meses_1/30);
-    //var dias = meses_1 % 30; 
     
     var edadCadena = anios.toString() + ' años';
     if(meses > 1){

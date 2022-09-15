@@ -33,7 +33,7 @@ public class DetalleHora implements Serializable {
 
     @JsonIgnoreProperties(value={"detalleHora", "hibernateLazyInitializer", "handler"}, allowSetters=true)
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idTipoHorario")
+    @JoinColumn(name = "id_tipo_horario")
     private TipoHorario tipoHorario;
 
 }

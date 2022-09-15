@@ -51,8 +51,7 @@
                             <td>{{i + 1}}</td>
             
                             <td class="text-center">
-                                <img 
-                                (click)="modalSubirFotoMedico(medico, modalFotoMedico)" 
+                                <img  
                                 *ngIf="medico?.foto" 
                                 src="{{rutaImagen+medico.foto}}"
                                 alt="{{medico.foto}}" 
@@ -60,7 +59,6 @@
                                 style="width: auto; height: auto;max-width: 60px;max-height: 56px; cursor: pointer;">
                 
                                 <img 
-                                (click)="modalSubirFotoMedico(medico, modalFotoMedico)" 
                                 *ngIf="!medico?.foto" 
                                 src="{{rutaImagenDefault}}"
                                 class="img-thumbnail rounded" 
@@ -188,7 +186,7 @@
 
                                 <td>
                                     <label class="label label-success" *ngIf="centroSaludAsignado.activo">VIGENTE</label>
-                                    <label class="label label-danger" *ngIf="!centroSaludAsignado.activo">PASADO</label>
+                                    <label class="label label-danger" *ngIf="!centroSaludAsignado.activo">CERRADO</label>
                                 </td>
                 
                                 <td class="text-center">
@@ -301,6 +299,7 @@
                         name="municipio"
                         [(ngModel)]="municipio"
                         (ngModelChange)="getCentroSaludDisponibles()"
+                        [disabled] = "!asignacionCentroSalud.activo"
                         title="MUNICIPIO"
                         >
                             <option value="undefined" disabled selected>Municipio</option>
@@ -314,6 +313,7 @@
                         name="centroSalud"
                         [(ngModel)]="trabajoCentroSalud.centroSalud"
                         title="CENTRO DE SALUD"
+                        [disabled] = "!asignacionCentroSalud.activo"
                         >
                             <option 
                             value="undefined" 
@@ -329,7 +329,8 @@
 
                         <button 
                         class="btn btn-primary" 
-                        (click)="createTrabajoCentroSalud()">
+                        (click)="createTrabajoCentroSalud()"
+                        [disabled] = "!asignacionCentroSalud.activo">
                             <i class="fas fa-plus"></i> 
                             Agregar Centro Salud
                         </button>
@@ -358,7 +359,7 @@
                                 <th>Municipio</th>
                                 <th>Establecimiento de Salud</th>
                                 <th>Estado</th>
-                                <th>Opciones</th>
+                                <th *ngIf="asignacionCentroSalud.activo">Opciones</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -394,7 +395,7 @@
                                     <label class="label label-danger" *ngIf="!trabajoCentroSalud.activo">CERRADO</label>
                                 </td>
                 
-                                <td class="text-center">
+                                <td class="text-center" *ngIf="asignacionCentroSalud.activo">
                                     <button 
                                     href="javascript:void(0)" 
                                     class="btn btn-sm btn-success mr-1" 
