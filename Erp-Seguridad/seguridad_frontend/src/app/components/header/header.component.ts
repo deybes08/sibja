@@ -15,6 +15,7 @@ export class HeaderComponent implements OnDestroy {
 	@Output() toggleMobileSidebar = new EventEmitter<boolean>();
 	@Output() toggleMobileRightSidebar = new EventEmitter<boolean>();
 	pageSettings = pageSettings;
+	cliente:string;
 
 	mobileSidebarToggle() {
 		this.toggleMobileSidebar.emit(true);
@@ -43,6 +44,11 @@ export class HeaderComponent implements OnDestroy {
 	
 	constructor(private renderer: Renderer2, public loginService: LoginService, private router: Router) {
 
+	}
+
+	ngOnInit() {
+		let ncliente = this.loginService.leerCookie('cliente').substring();
+		this.cliente = ncliente.substring(4,ncliente.length);
 	}
 
 	logout(): void {

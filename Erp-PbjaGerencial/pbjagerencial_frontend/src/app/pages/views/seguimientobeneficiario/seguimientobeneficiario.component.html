@@ -5,7 +5,7 @@
 
       <div class="col-md-5">
           <div class="input-group">
-              <label class="col-form-label text-right p-r-10">Beneficiario :  </label>
+              <label class="col-form-label text-right p-r-10">Beneficiario - Titular :  </label>
               <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (keyup.enter)="getPersonaBja(buscar)" placeholder="Ingrese Ci. o Nombre Completo">
               <span class="input-group-append">
                   <button class="btn btn-info" type="button" (click)="getPersonaBja(buscar)"><i class="fa fa-search"></i></button>
@@ -78,7 +78,10 @@
 
         <label class="col-form-label col-xs-12 col-lg-6 p-b-5" *ngIf="dpersonaBJA.tipoCuenta == '1'" ><b>Tipo Cuenta : </b> Caja Ahorro Banco Union  </label>
         <label class="col-form-label col-xs-12 col-lg-6 p-b-5" *ngIf="dpersonaBJA.tipoCuenta == '2'" ><b>Tipo Cuenta : </b> Banca Bono Juana Azurduy </label>
-        <label class="col-form-label col-xs-12 col-lg-4 p-b-5"><b>Cuenta Banco : </b>  {{dpersonaBJA.cuentaBancaria}}</label>
+
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancaria == '0'"><b>Cuenta Banco : </b>  Sin Cuenta Bancaria</label>
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancaria != '0'"><b>Cuenta Banco : </b>  {{dpersonaBJA.cuentaBancaria}}</label>
+
       </div>
     </div>
 
@@ -86,7 +89,7 @@
       <div class="widget widget-stats m-b-0 text-center" 
       [ngClass]="{'bg-gradient-orange-red-to-right': dpersonaBJA.abonoCuenta == 'NO','bg-gradient-yellow-orange-to-right': dpersonaBJA.abonoCuenta == 'EP',
       'bg-gradient-teal-green-to-right': dpersonaBJA.abonoCuenta == 'SI','bg-gradient-yellow-red-to-right': dpersonaBJA.abonoCuenta == 'OBS',
-      'bg-gradient-gradient-silver-to-right': dpersonaBJA.abonoCuenta == 'DB'}">
+      'bg-silver-darker': dpersonaBJA.abonoCuenta == 'DB'}">
 
         <div class="stats-icon stats-icon-lg"><i class="fa fa-fw" 
           [ngClass]="{'fa-times-circle': dpersonaBJA.abonoCuenta == 'NO','fa-upload': dpersonaBJA.abonoCuenta == 'EP',
@@ -115,7 +118,11 @@
     <div class="col-md-6 p-r-5">
       <panel title="CORRESPONSABILIDADES MADRE" noButton="true" variant="primary" panelClass="m-0" bodyClass="p-5">
         <!-- begin #accordion -->
-        <div class="card-accordion rounded overflow-hidden">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="cargacorres">
+          <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  CARGANDO INFORMACION ...</b> </span>          
+        </div>   
+
+        <div class="card-accordion rounded overflow-hidden" *ngIf="!cargacorres">
           <ngb-accordion #acc="ngbAccordion" [closeOthers]="true" animation="true">
 
             <ngb-panel cardClass="border-0 bg-gray text-white rounded-0 p-b-1" *ngFor="let corresponsabilidad of dcorresponsabilidadesMadresDTO">
@@ -209,7 +216,11 @@
     <div class="col-md-6 p-r-5">
       <panel title="CORRESPONSABILIDADES MENOR" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5">
         <!-- begin #accordion -->
-        <div class="card-accordion rounded overflow-hidden">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="cargacorres">
+          <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  CARGANDO INFORMACION ...</b> </span>          
+        </div>   
+
+        <div class="card-accordion rounded overflow-hidden" *ngIf="!cargacorres">
           <ngb-accordion #acc="ngbAccordion" [closeOthers]="true" activeIds="ngb-panel-0">
 
             <ngb-panel cardClass="border-0 bg-gray text-white rounded-0 p-b-1" *ngFor="let corresponsabilidad of dcorresponsabilidadesMenoresDTO">

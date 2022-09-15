@@ -11,6 +11,8 @@ export class Sistema {
     fecharegistro: Date;
     clienteid:string;
     secret:string;
+    registeredRedirectUri:string;
+    sigla: string;
 
     rols:Rol[] = [];
 }

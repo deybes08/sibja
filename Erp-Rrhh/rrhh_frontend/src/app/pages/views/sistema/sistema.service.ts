@@ -22,6 +22,10 @@ export class SistemaService {
     return this.http.get<any>(`${this.host}/${idsistema}`);  
   }
 
+  getAllSistemaByUsuario(idusuario:number):Observable<Sistema[]>{
+    return this.http.get<Sistema[]>(`${this.host}/usuario/${idusuario}`)
+  }
+
   createSistema(sistema:Sistema):Observable<any>{
     return this.http.post<any>(this.host, sistema).pipe(
       catchError(e=>{
