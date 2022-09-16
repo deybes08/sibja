@@ -8,6 +8,7 @@ export const environment = {
   host_bancarizacion: `${serverHost}:8785/app-bancarizacion`,
   host: `${serverHost}:8788/app-buzon`,
   host_wara: `http://wara.bja.gob.bo/menuPrincipal`,
+  host_gerencial: `${serverHost}:8786/app-pbjaGerencial`,
   recurso: 'assets/',
   entorno: 'prod'
 };

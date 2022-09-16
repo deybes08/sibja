@@ -41,6 +41,7 @@ export class HeaderComponent implements OnDestroy {
 	}
 
 	host_rrhh = `${environment.host}/api/uploads/img/${this.loginService.usuario.persona.foto}`;
+	recurso = environment.recurso;
 	
 	constructor(private renderer: Renderer2, public loginService: LoginService, private router: Router) {
 
