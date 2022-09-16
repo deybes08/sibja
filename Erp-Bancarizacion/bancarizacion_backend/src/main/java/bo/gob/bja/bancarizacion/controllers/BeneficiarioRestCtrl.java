@@ -286,7 +286,71 @@ public class BeneficiarioRestCtrl {
 		response.put("beneficiario", BeneficiarioUpdate);	
 		return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
 	}
+	
+	@PutMapping("/beneficiario/documentosModEstadistico")
+	public ResponseEntity<?> updatedocumentosModEstadistico(@RequestParam("extractobancario") MultipartFile extractobancario, @RequestParam("cartadesolicitud") MultipartFile cartadesolicitud,
+			@RequestParam("idbeneficiario") Long idbeneficiario) {
+		
+		Beneficiario BeneficiarioActual = beneficiarioService.findById(idbeneficiario);
+		Beneficiario BeneficiarioUpdate = null;
+		Map<String, Object> response = new HashMap<>();
+		
+		if (BeneficiarioActual == null) {
+			response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(idbeneficiario.toString()).concat(" no existe en la Base de Datos"));
+			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+		}
+		 
+		if (!extractobancario.isEmpty()) {
+			
+			String extractobancarioruta = UUID.randomUUID().toString()+".jpg";
+			Path rutaArchivo = Paths.get(rutaarchivos).resolve(extractobancarioruta).toAbsolutePath();
+			
+			try {
+				BufferedImage imagen = ImageIO.read(extractobancario.getInputStream());					
+				BufferedImage imagenRedimensionada = beneficiarioService.redimension(imagen, 1024, 768);
+				ImageIO.write(imagenRedimensionada, "jpg", new File(rutaArchivo.toString()));
+				
+			} catch (IOException e) {
+				response.put("mensaje", "Error al subir las imagenes");
+				response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
+				return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+			}	
+			
+			BeneficiarioActual.setExtractoBancario(extractobancarioruta);
+		}		
 
+		if (!cartadesolicitud.isEmpty()) {			
+			
+			String cartadesolicitudruta = UUID.randomUUID().toString()+".jpg";
+			Path rutaArchivo1 = Paths.get(rutaarchivos).resolve(cartadesolicitudruta).toAbsolutePath();
+			
+			try {				
+				BufferedImage imagen = ImageIO.read(cartadesolicitud.getInputStream());				
+				BufferedImage imagenRedimensionada = beneficiarioService.redimension(imagen, 1024, 768);
+				ImageIO.write(imagenRedimensionada, "jpg", new File(rutaArchivo1.toString()));
+			} catch (IOException e) {
+				response.put("mensaje", "Error al cargar los archivos");
+				response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
+				return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+			}
+			
+			BeneficiarioActual.setCartaSolicitud(cartadesolicitudruta);
+		}
+		
+		try {	
+			BeneficiarioUpdate = beneficiarioService.save(BeneficiarioActual);			
+		} catch (DataAccessException e) {
+			response.put("mensaje", "Error al actualizar en la base de datos");
+			response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+			return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+		}
+		
+		response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+		response.put("beneficiario", BeneficiarioUpdate);	
+		return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+	}
+	
+	
 	@DeleteMapping("/beneficiario/{id}")
 	public ResponseEntity<?> delete(@PathVariable Long id) {
 		
