@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError } from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
-import { Permiso } from '../../../entities/permiso';
+import { Permiso } from '../../../entities/Permiso';
 
 @Injectable({
   providedIn: 'root'
@@ -15,11 +15,11 @@ export class PermisoService {
   constructor(private http: HttpClient) { }
 
   getAllPermiso():Observable<Permiso[]>{
-    return this.http.get<Permiso[]>(`${this.host}`) 
+    return this.http.get<Permiso[]>(`${this.host}`)
   }
 
   getPermiso(idpermiso:number):Observable<any>{
-    return this.http.get<any>(`${this.host}/${idpermiso}`);  
+    return this.http.get<any>(`${this.host}/${idpermiso}`);
   }
 
   createPermiso(permiso:Permiso):Observable<any>{

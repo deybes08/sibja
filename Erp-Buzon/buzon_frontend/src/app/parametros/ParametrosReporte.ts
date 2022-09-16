@@ -4,5 +4,5 @@ export class ParametrosReporte {
   tipo: string;
   lugarReclamo = 'ENTIDAD BANCARIA';
   usuario: string;
-  departamento: number;
+  departamento: string;
 }
