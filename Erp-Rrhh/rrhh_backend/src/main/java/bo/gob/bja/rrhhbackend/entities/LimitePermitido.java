@@ -26,8 +26,8 @@ public class LimitePermitido implements Serializable{
     @Column(name = "cantidad_maxima")
     private Integer cantidadMaxima;
 
-    @Column(length = 50, nullable = false)
-    private String periodo;
+    @Column(name = "unidad_tiempo")
+    private String unidadTiempo;
 
     @Column(name = "dias_para_solicitud")
     private Integer diasParaSolicitud;

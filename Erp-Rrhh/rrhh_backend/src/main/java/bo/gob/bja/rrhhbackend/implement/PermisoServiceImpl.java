@@ -82,4 +82,9 @@ public class PermisoServiceImpl implements IPermisoService{
     public Page<Permiso> findByFilePersonalEmpleadoIdpersonaAndEstadoJustificacionAndEstadoJustificacionNotAndFechaInicioGreaterThanEqualAndFechaTerminoLessThanEqualAndHoraInicioGreaterThanEqualAndHoraTerminoLessThanEqual(Long idusuario, String estado, String estadoEliminado, LocalDate fechaInicio, LocalDate fechaTermino, LocalTime horaInicio, LocalTime horaTermino, Pageable pageable) {
         return permisoDao.findByFilePersonalEmpleadoIdpersonaAndEstadoJustificacionAndEstadoJustificacionNotAndFechaInicioGreaterThanEqualAndFechaTerminoLessThanEqualAndHoraInicioGreaterThanEqualAndHoraTerminoLessThanEqual(idusuario, estado, estadoEliminado, fechaInicio, fechaTermino, horaInicio, horaTermino, pageable);
     }
+
+    @Override
+    public List<Permiso> listaDePermisosPorUsuario(String estado, String inicio, String fin, Long idusuario) {
+        return permisoDao.listaDePermisosPorUsuario(estado, inicio, fin, idusuario);
+    }
 }

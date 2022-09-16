@@ -106,13 +106,8 @@ public class PermisoRestCtrl {
         Map<String, Object> response = new HashMap<>();
 
         try {
-            if(permiso.getHoraInicio() == null){
-                permiso.setHoraInicio(LocalTime.parse("00:00:00"));
-            }
-
-            if(permiso.getHoraTermino() == null){
-                permiso.setHoraTermino(LocalTime.parse("23:59:00"));
-            }
+            System.out.printf("permiso", permiso);
+            permiso.setFechaSolicitud(LocalDate.now());
             permisonew = permisoService.save(permiso);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
@@ -197,4 +192,15 @@ public class PermisoRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
+
+    @GetMapping("/permiso/listar/{estado}/{inicio}/{fin}/{idusuario}")
+    public ResponseEntity<List<Permiso>> listaDePermisosPorUsuario(
+            @PathVariable("estado") String estado,
+            @PathVariable("inicio") String inicio,
+            @PathVariable("fin") String fin,
+            @PathVariable("idusuario") Long idusuario
+    ) {
+        return new ResponseEntity<List<Permiso>>(permisoService.listaDePermisosPorUsuario(estado, inicio, fin, idusuario), HttpStatus.OK);
+    }
+
 }

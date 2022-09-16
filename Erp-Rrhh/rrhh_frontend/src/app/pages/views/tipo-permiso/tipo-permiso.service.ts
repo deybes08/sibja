@@ -17,4 +17,8 @@ export class TipoPermisoService {
     return this.http.get<TipoPermiso[]>(this.host);
   }
 
+  getTipoPermisoById(id: number): Observable<TipoPermiso> {
+    return this.http.get<TipoPermiso>(`${this.host}/${id}`);
+  }
+
 }

@@ -1,4 +1,6 @@
-export class TipoPermiso {
+import {LimitePermitido} from './LimitePermitido';
+
+export class TipoPermiso extends LimitePermitido {
 
   tipoPermiso: string;
   estado: boolean;

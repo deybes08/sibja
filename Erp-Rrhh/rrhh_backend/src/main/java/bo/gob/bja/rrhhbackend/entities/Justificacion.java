@@ -34,9 +34,9 @@ public class Justificacion implements Serializable{
     private Long idJustificacion;
     @Column(name = "fecha_solicitud", nullable = false)
     private LocalDate fechaSolicitud;
-    @Column(name = "fecha_inicio", nullable = false)
+    @Column(name = "fecha_inicio", nullable = true)
     private LocalDate fechaInicio;
-    @Column(name = "fecha_termino", nullable = false)
+    @Column(name = "fecha_termino", nullable = true)
     private LocalDate fechaTermino;
     @Column(length = 20,name = "estado_justificacion", nullable = false)
     private String estadoJustificacion;

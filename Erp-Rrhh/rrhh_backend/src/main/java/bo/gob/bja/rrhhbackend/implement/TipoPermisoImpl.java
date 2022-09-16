@@ -21,4 +21,10 @@ public class TipoPermisoImpl implements ITipoPermisoService {
         return (List<TipoPermiso>) tipoPermisoDao.findAll();
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public TipoPermiso findById(Long id) {
+        return tipoPermisoDao.findById(id).orElse(null);
+    }
+
 }

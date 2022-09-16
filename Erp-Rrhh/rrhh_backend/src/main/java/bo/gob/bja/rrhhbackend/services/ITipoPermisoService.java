@@ -8,4 +8,6 @@ import java.util.List;
 public interface ITipoPermisoService {
 
     public List<TipoPermiso> findAll();
+
+    public TipoPermiso findById(Long id);
 }
