@@ -57,7 +57,7 @@ public class PaqueteHabilitadoRestCtrl {
         return new ResponseEntity<PaqueteHabilitado>(paqueteHabilitado, HttpStatus.OK);
     }
 
-    @GetMapping("/paqueteHabilitado/beneficiario/{nroDocumento}/{fechaNacimiento}")
+    @GetMapping("/paqueteHabilitado/beneficiario/sedem/{nroDocumento}/{fechaNacimiento}")
     public ResponseEntity<?> show(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento){
         
         List<BeneficiarioHabilitado> beneficiarioHabilitado = null;

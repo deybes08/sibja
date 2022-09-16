@@ -53,7 +53,7 @@ public class TipoHorario implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idTipoTolerancia")
+    @JoinColumn(name = "id_tipo_tolerancia")
     private TipoTolerancia tipoTolerancia;
 
     @JsonIgnoreProperties(value={"tipoHorario", "hibernateLazyInitializer", "handler"}, allowSetters=true)

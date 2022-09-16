@@ -9,8 +9,7 @@
                         class="form-control small p-l-5 p-r-5"
                         name="departamento"
                         [(ngModel)]="departamento"
-                        (ngModelChange)="
-                        getAllProvinciasByDepartamentoActivos(departamento)"
+                        (ngModelChange)="getBuscarRedSalud(); getAllProvinciasByDepartamentoActivos();"
                         title="DEPARTAMENTO"
                     >
                         <option value="undefined" disabled selected>Departamentos</option>
@@ -19,35 +18,6 @@
                         [ngValue]="departamento"
                         >
                         {{ departamento.descripcion }}
-                        </option>
-                    </select>
-
-                    <select
-                        class="form-control small p-l-5 p-r-5"
-                        name="provincia"
-                        [(ngModel)]="provincia"
-                        [disabled]="!verCmdProvincia"
-                        (ngModelChange)="getAllMunicipiosByProvinciasActivos(provincia)"
-                        title="PROVINCIAS"
-                    >
-                        <option value="undefined" disabled selected>Provincias</option>
-                        <option *ngFor="let provincia of provincias" [ngValue]="provincia">
-                        {{ provincia.descripcion }}
-                        </option>
-                    </select>
-
-                    <select
-                        class="form-control small p-l-5 p-r-5"
-                        name="municipio"
-                        [(ngModel)]="municipio"
-                        [disabled]="!verCmdMunicipio"
-                        (ngModelChange)="
-                        getBuscarRedSalud()"
-                        title="MUNICIPIOS"
-                    >
-                        <option value="undefined" disabled selected>Municipios</option>
-                        <option *ngFor="let municipio of municipios" [ngValue]="municipio">
-                        {{ municipio.descripcion }}
                         </option>
                     </select>
 
@@ -114,9 +84,38 @@
                               <label class="label label-danger" *ngIf="!redSalud.estado" >INACTIVO</label>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" title="EDITAR" (click)="amRedSalud(redSalud, departamento,am)"><i class="fa fa-edit"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="DAR BAJA" *ngIf="redSalud.estado" (click)="darBaja(redSalud)"><i class="fa fa-thumbs-down"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-success" title="DAR ALTA" *ngIf="!redSalud.estado" (click)="darAlta(redSalud)"><i class="fa fa-thumbs-up"></i></a>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-warning mr-1" 
+                                title="EDITAR" 
+                                (click)="amRedSalud(redSalud, departamento,am)">
+                                    <i class="fa fa-edit"></i>
+                                </a>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-danger mr-1" 
+                                title="DAR BAJA" 
+                                *ngIf="redSalud.estado" 
+                                (click)="darBaja(redSalud)">
+                                    <i class="fa fa-thumbs-down"></i>
+                                </a>
+
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-green mr-1" 
+                                title="DAR ALTA" 
+                                *ngIf="!redSalud.estado" 
+                                (click)="darAlta(redSalud)">
+                                    <i class="fa fa-check"></i>
+                                </a>
+
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-purple" 
+                                title="ASIGNAR MUNICIPIO A LA RED DE SALUD" 
+                                (click)="asignacionMunicipio(asig, redSalud)">
+                                    <i class="fa fa-object-ungroup"></i>
+                                </a>
                             </td>
                         </tr>
                     </tbody>
@@ -141,6 +140,7 @@
     </div>
 </panel>
 
+<!-- Modal registro RedSalud -->
 <ng-template #am let-c="close" let-d="dismiss">
     <div class="modal-header">
     <h4 class="modal-title">{{ titulo }}</h4>
@@ -177,3 +177,136 @@
     <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
     </div>
 </ng-template>
+<!-- Fin modal registro RedSalud -->
+
+<!-- Asignación de Municipio a los que pertenece la Red de Salud -->
+<ng-template #asig let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row" *ngIf="redesSalud?.length > 0">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+        <form #myForm="ngForm">
+            <div class="form-row" *ngIf="redesSalud?.length > 0">
+                <div class="input-group">
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="provincia"
+                    [(ngModel)]="provincia"
+                    (ngModelChange) = "getAllMunicipiosByProvinciasActivos()"
+                    #provin="ngModel"
+                    [disabled]="!redSalud.estado"
+                    [ngClass]="{'is-invalid': provin?.errors && (provin?.touched || provin?.dirty), 'is-valid':provin?.valid}"   
+                    required
+                    >
+                        <option value="undefined" disabled selected>Provincia</option>
+                        <option
+                            *ngFor="let provincia of provincias"
+                            [ngValue]="provincia"
+                        >
+                            {{ provincia.descripcion }}
+                        </option>
+                    </select>
+
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="municipio"
+                    [(ngModel)]="asignacionRedsaludMunicipio.municipio"
+                    #municipio="ngModel"
+                    [disabled]="!redSalud.estado"
+                    [ngClass]="{'is-invalid': municipio?.errors && (municipio?.touched || municipio?.dirty), 'is-valid':municipio?.valid}"   
+                    required
+                    >
+                        <option value="undefined" disabled selected>Municipio</option>
+                        <option
+                            *ngFor="let municipio of municipios"
+                            [ngValue]="municipio"
+                        >
+                            {{ municipio.descripcion }}
+                        </option>
+                    </select>
+        
+                    <button
+                    class="btn btn-success"
+                    (click)="createAsignacion()"
+                    [disabled]="myForm.invalid"
+                    [disabled]="!redSalud.estado"
+                    >
+                        <i class="fas fa-check"></i> 
+                        Asignar Municipio Seleccionado
+                    </button>
+                </div>
+            </div>
+            <div class="from-row">
+                <div data-scrollbar="true" data-height="280px">
+                    <div class="table-responsive">
+                        <div class="alert alert-info mt-3" *ngIf="asignacionesRedsaludMunicipios?.length == 0">
+                            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                        </div>
+        
+                        <div class="mt-3 text-center" *ngIf="asignacionesRedsaludMunicipios?.length > 0">
+                        <label><h3>Lista de Municipios asignados a la red: {{ redSalud.nombreRedSalud }}.</h3></label>
+                        </div>
+        
+                        <table class="table table-hover table-stripet" *ngIf="asignacionesRedsaludMunicipios?.length>0">
+                            <thead>
+                                <tr>
+                                    <th>Nro.</th>
+                                    <th>Fecha Registro</th>
+                                    <th>Municipio</th>
+                                    <th>Estado</th>
+                                    <th *ngIf="redSalud.estado">Opciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let asignacion of asignacionesRedsaludMunicipios; let i = index " >
+                                    <td>{{i + 1}}</td>
+                                    <td>
+                                        <b class="text-info">{{ asignacion.fechaRegistro }}</b>
+                                    </td>
+                                    <td>
+                                        {{ asignacion.municipio.descripcion }}
+                                    </td>
+                                    <td>
+                                        <label class="label label-success" *ngIf="asignacion.estado" >ACTIVO</label>
+                                        <label class="label label-danger" *ngIf="!asignacion.estado" >INACTIVO</label>
+                                    </td>
+                                    <td *ngIf="redSalud.estado">
+                                        <a 
+                                        href="javascript:void(0)" 
+                                        class="btn btn-sm btn-success mr-1" 
+                                        title="DAR DE ALTA EL REGISTRO" 
+                                        *ngIf="!asignacion.estado"
+                                        (click)="darAltaAsignacion(asignacion)">
+                                        <i class="fa fa-thumbs-up"></i>
+                                        </a>
+        
+                                        <a 
+                                        href="javascript:void(0)" 
+                                        class="btn btn-sm btn-danger" 
+                                        title="DAR DE BAJA EL REGISTRO" 
+                                        *ngIf="asignacion.estado"
+                                        (click)="darBajaAsignacion(asignacion)">
+                                        <i class="fa fa-thumbs-down"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin asignación de Municipio a los que pertenece la Red de Salud -->

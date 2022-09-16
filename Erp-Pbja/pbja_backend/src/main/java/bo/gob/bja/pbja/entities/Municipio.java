@@ -33,6 +33,6 @@ public class Municipio implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idProvincia")
+    @JoinColumn(name = "id_provincia")
     private Provincia provincia;
 }

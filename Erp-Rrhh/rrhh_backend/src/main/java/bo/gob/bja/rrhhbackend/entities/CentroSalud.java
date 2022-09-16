@@ -33,6 +33,6 @@ public class CentroSalud implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idMunicipio")
+    @JoinColumn(name = "id_municipio")
     private Municipio municipio;
 }

@@ -2,6 +2,7 @@ package bo.gob.bja.rrhhbackend.entities;
 
 import java.io.Serializable;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
@@ -24,6 +25,7 @@ public class Municipio implements Serializable{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_municipio")
     private Long idMunicipio;
     private String descripcion;
     private Boolean estado;
@@ -31,6 +33,6 @@ public class Municipio implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idProvincia")
+    @JoinColumn(name = "id_provincia")
     private Provincia provincia;
 }

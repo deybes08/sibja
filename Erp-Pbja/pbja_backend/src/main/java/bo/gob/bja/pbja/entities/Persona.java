@@ -56,7 +56,7 @@ public class Persona implements Serializable {
     private String direccion;
     @Column(name = "fecha_nacimiento", nullable = false)
     private LocalDate fechaNacimiento;
-    @Column(name = "tipo_sangre", nullable = false, length = 10)
+    @Column(name = "tipo_sangre", nullable = true, length = 10)
     private String tipoSangre;
     @Column(nullable = false, length =4)
     private String extension;

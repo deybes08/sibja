@@ -265,7 +265,7 @@ export class AsignacionCentroSaludComponent implements OnInit {
   asignarCentroSalud(trabajoCentroSalud) {
     swal.fire({
       title: 'Estás seguro?',
-      text: '¡Desasignar Centros de Salud!',
+      text: '¡Asignar Centro de Salud!',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#00acac',
@@ -287,7 +287,7 @@ export class AsignacionCentroSaludComponent implements OnInit {
   darBajaAsignacion(asignacionCentroSalud) {
     swal.fire({
       title: 'Estás seguro?',
-      text: '¡Desasignar Centros de Salud!',
+      text: '¡Dar de baja la asignación!',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#00acac',
@@ -299,7 +299,7 @@ export class AsignacionCentroSaludComponent implements OnInit {
         asignacionCentroSalud.activo = false;
         this.asignacionCentroSaludService.updateAsignacion(asignacionCentroSalud)
         .subscribe((response) => {
-          swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');
+          swal.fire('Dado de baja!', `${response.mensaje}`, 'success');
           this.getBuscarAsignacionCentroSalud();
           this.getMemorandumAsignacionActiva();
         });
@@ -310,7 +310,7 @@ export class AsignacionCentroSaludComponent implements OnInit {
   darAtalAsignacion(asignacionCentroSalud) {
     swal.fire({
       title: 'Estás seguro?',
-      text: '¡Desasignar Centros de Salud!',
+      text: '¡Dar de alta la asignación!',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#00acac',
@@ -322,7 +322,7 @@ export class AsignacionCentroSaludComponent implements OnInit {
         asignacionCentroSalud.activo = true;
         this.asignacionCentroSaludService.updateAsignacion(asignacionCentroSalud)
         .subscribe((response) => {
-          swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');
+          swal.fire('Dar de Alta!', `${response.mensaje}`, 'success');
           this.getBuscarAsignacionCentroSalud();
           this.getMemorandumAsignacionActiva();
         });

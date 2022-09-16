@@ -108,6 +108,7 @@
               <td>
                 <b class="text-info">{{administrativo.primerApellido + " "}}</b>
                 <b class="text-info" *ngIf="administrativo.segundoApellido">{{administrativo.segundoApellido + " "}}</b>
+                <b class="text-info" *ngIf="administrativo.tercerApellido">{{administrativo.tercerApellido + " "}}</b>
                 <b class="text-info">{{administrativo.nombres + " "}}</b>
               </td>
 
@@ -201,6 +202,7 @@
               <td>
                 <b class="text-info">{{medico.primerApellido + " "}}</b>
                 <b class="text-info" *ngIf="medico.segundoApellido">{{medico.segundoApellido + " "}}</b>
+                <b class="text-info" *ngIf="medico.tercerApellido">{{medico.tercerApellido + " "}}</b>
                 <b class="text-info">{{medico.nombres + " "}}</b>
               </td>
 
@@ -571,6 +573,32 @@
       <div class="form-row">
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
+          <label for="genero">Genero</label>
+          <select 
+          [compareWith]="compararGenero" 
+          class="form-control small p-l-5 p-r-5" 
+          name="genero"
+          [(ngModel)]="administrativo.genero" 
+          (ngModelChange)="verificarCampoTercerApellido()"
+          #sexo="ngModel" 
+          [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
+          required>
+            <option 
+            *ngFor="let genero of generos" 
+            [ngValue]="genero">
+              {{genero.descripcion}}
+            </option>
+          </select>
+
+          <div class="invalid-feedback">
+            <strong *ngIf="sexo?.errors?.required">
+              Campo requerido
+            </strong>
+          </div>
+        </div>
+
+        <div class="form-group col-md-6">
+          <b class="text-danger">*</b>
           <label for="primernombre">Nombres</label>
           <input 
           type="text" 
@@ -604,7 +632,7 @@
           name="primerApellido" 
           class="form-control"
           placeholder="Primer Apellido" 
-          minlength="4" 
+          minlength="3" 
           #primerApellido="ngModel"
           [ngClass]="{'is-invalid animated shake': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
           (ngModelChange)="administrativo.primerApellido = $event.toUpperCase()" 
@@ -619,7 +647,9 @@
             </strong>
           </div>
         </div>
+      </div>
 
+      <div class="form-row">
         <div class="form-group col-md-3">
           <label for="segundoapellido">Segundo Apellido</label>
           <input 
@@ -630,44 +660,26 @@
           placeholder="Segundo Apellido" 
           (ngModelChange)="administrativo.segundoApellido = $event.toUpperCase()">
         </div>
-        
-        <div class="form-group col-md-3">
-          <b class="text-danger">*</b>
-          <label for="genero">Genero</label>
-          <select 
-          [compareWith]="compararGenero" 
-          class="form-control small p-l-5 p-r-5" 
-          name="genero"
-          [(ngModel)]="administrativo.genero" 
-          #sexo="ngModel" 
-          [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
-          required>
-            <option 
-            *ngFor="let genero of generos" 
-            [ngValue]="genero">
-              {{genero.descripcion}}
-            </option>
-          </select>
 
-          <div class="invalid-feedback">
-            <strong *ngIf="sexo?.errors?.required">
-              Campo requerido
-            </strong>
-          </div>
+        <div class="form-group col-md-3">
+          <label for="segundoapellido">Tercer Apellido</label>
+          <input 
+          type="text" 
+          [(ngModel)]="administrativo.tercerApellido" 
+          name="tercerApellido" 
+          class="form-control"
+          placeholder="Tercer Apellido" 
+          [disabled]="verTercerApellido"
+          (ngModelChange)="administrativo.tercerApellido = $event.toUpperCase()">
         </div>
-      </div>
 
-      <div class="form-row">
         <div class="form-group col-md-3">
-          <b class="text-danger">*</b>
           <label for="tipoS">Tipo Sangre</label>
           <select 
           class="form-control small p-l-5 p-r-5" 
           name="tipoS" 
           [(ngModel)]="administrativo.tipoSangre"
-          #tipoS="ngModel" 
-          [ngClass]="{'is-invalid animated shake': tipoS?.errors && (tipoS?.touched || tipoS?.dirty), 'is-valid':tipoS?.valid}"
-          required>
+          >
             <option [ngValue]="'ORH(+)'">ORH(+)</option>
             <option [ngValue]="'O(-)'">O(-)</option>
             <option [ngValue]="'A(+)'">A(+)</option>
@@ -679,12 +691,6 @@
             <option [ngValue]="'AB(+)'">AB(+)</option>
             <option [ngValue]="'AB(-)'">AB(-)</option>
           </select>
-
-          <div class="invalid-feedback">
-            <strong *ngIf="tipoS?.errors?.required">
-              Campo requerido
-            </strong>
-          </div>
         </div>
 
         <div class="form-group col-md-3">
@@ -715,7 +721,9 @@
             </strong>
           </div>
         </div>
+      </div>
 
+      <div class="form-row">
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="segundoapellido">Dirección</label>
@@ -750,9 +758,7 @@
           class="form-control"
           placeholder="Telefono">
         </div>
-      </div>
 
-      <div class="form-row">
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="celular">Celular</label>
@@ -949,6 +955,32 @@
       <div class="form-row">
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
+          <label for="genero">Genero</label>
+          <select 
+          [compareWith]="compararGenero" 
+          class="form-control small p-l-5 p-r-5" 
+          name="genero"
+          [(ngModel)]="medico.genero"
+          (ngModelChange)="verificarCampoTercerApellidoMedico()" 
+          #sexo="ngModel" 
+          [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
+          required>
+            <option 
+            *ngFor="let genero of generos" 
+            [ngValue]="genero">
+              {{genero.descripcion}}
+            </option>
+          </select>
+
+          <div class="invalid-feedback">
+            <strong *ngIf="sexo?.errors?.required">
+              Campo requerido
+            </strong>
+          </div>
+        </div>
+
+        <div class="form-group col-md-6">
+          <b class="text-danger">*</b>
           <label for="primernombre">Nombres</label>
           <input 
           type="text" 
@@ -997,7 +1029,9 @@
             </strong>
           </div>
         </div>
+      </div>
 
+      <div class="form-row">
         <div class="form-group col-md-3">
           <label for="segundoapellido">Segundo Apellido</label>
           <input 
@@ -1008,44 +1042,26 @@
           placeholder="Segundo Apellido" 
           (ngModelChange)="medico.segundoApellido = $event.toUpperCase()">
         </div>
-        
-        <div class="form-group col-md-3">
-          <b class="text-danger">*</b>
-          <label for="genero">Genero</label>
-          <select 
-          [compareWith]="compararGenero" 
-          class="form-control small p-l-5 p-r-5" 
-          name="genero"
-          [(ngModel)]="medico.genero" 
-          #sexo="ngModel" 
-          [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
-          required>
-            <option 
-            *ngFor="let genero of generos" 
-            [ngValue]="genero">
-              {{genero.descripcion}}
-            </option>
-          </select>
 
-          <div class="invalid-feedback">
-            <strong *ngIf="sexo?.errors?.required">
-              Campo requerido
-            </strong>
-          </div>
+        <div class="form-group col-md-3">
+          <label for="tercerApelldio">Tercer Apellido</label>
+          <input 
+          type="text" 
+          [(ngModel)]="medico.tercerApellido" 
+          name="tercerApellido" 
+          class="form-control"
+          placeholder="Tercer Apellido" 
+          [disabled]="verTercerApellido"
+          (ngModelChange)="medico.tercerApellido = $event.toUpperCase()">
         </div>
-      </div>
 
-      <div class="form-row">
         <div class="form-group col-md-3">
-          <b class="text-danger">*</b>
           <label for="tipoS">Tipo Sangre</label>
           <select 
           class="form-control small p-l-5 p-r-5" 
           name="tipoS" 
           [(ngModel)]="medico.tipoSangre"
-          #tipoS="ngModel" 
-          [ngClass]="{'is-invalid animated shake': tipoS?.errors && (tipoS?.touched || tipoS?.dirty), 'is-valid':tipoS?.valid}"
-          required>
+          >
             <option [ngValue]="'ORH(+)'">ORH(+)</option>
             <option [ngValue]="'O(-)'">O(-)</option>
             <option [ngValue]="'A(+)'">A(+)</option>
@@ -1057,12 +1073,6 @@
             <option [ngValue]="'AB(+)'">AB(+)</option>
             <option [ngValue]="'AB(-)'">AB(-)</option>
           </select>
-
-          <div class="invalid-feedback">
-            <strong *ngIf="tipoS?.errors?.required">
-              Campo requerido
-            </strong>
-          </div>
         </div>
 
         <div class="form-group col-md-3">
@@ -1092,7 +1102,9 @@
             </strong>
           </div>
         </div>
+      </div>
 
+      <div class="form-row">
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="segundoapellido">Dirección</label>
@@ -1127,9 +1139,7 @@
           class="form-control"
           placeholder="Telefono">
         </div>
-      </div>
 
-      <div class="form-row">
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="celular">Celular</label>
@@ -1150,7 +1160,7 @@
           </div>
         </div>
         
-        <div class="form-group col-md-4">
+        <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="codigo">Codigo</label>
           <input 
@@ -1168,8 +1178,10 @@
             </strong>
           </div>
         </div>
+      </div>
 
-        <div class="form-group col-md-5">
+      <div class="form-row">
+        <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="matriculaColegioMedico">Matricula profesional</label>
           <input 

@@ -1,17 +1,18 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
-import { PaginadorService } from '../../../components/paginador/paginador.service';
-import { Departamento } from '../../../entities/deparatmento';
-import { RedSalud } from '../../../entities/red-salud';
-import { DepartamentoService } from '../departamento/departamento.service';
-import { RedSaludService } from './red-salud.service';
 import swal from 'sweetalert2';
+import { AsignacionRedsaludMunicipio } from '../../../entities/AsignacionRedsaludMunicipio';
 import { CentroSalud } from '../../../entities/centro-salud';
-import { Provincia } from '../../../entities/provincia';
+import { Departamento } from '../../../entities/deparatmento';
 import { Municipio } from '../../../entities/municipio';
-import { ProvinciaService } from '../provincia/provincia.service';
+import { Provincia } from '../../../entities/provincia';
+import { RedSalud } from '../../../entities/red-salud';
+import { AsignacionRedsaludMunicipioService } from '../asignacion-redsalud-municipio/asignacion-redsalud-municipio.service';
+import { DepartamentoService } from '../departamento/departamento.service';
 import { MunicipioService } from '../municipio/municipio.service';
+import { ProvinciaService } from '../provincia/provincia.service';
+import { RedSaludService } from './red-salud.service';
 
 @Component({
   selector: 'app-red-salud',
@@ -32,6 +33,8 @@ export class RedSaludComponent implements OnInit {
   provincia: Provincia;
   municipios: Municipio[];
   municipio: Municipio;
+  asignacionRedsaludMunicipio: AsignacionRedsaludMunicipio = new AsignacionRedsaludMunicipio();
+  asignacionesRedsaludMunicipios: AsignacionRedsaludMunicipio[];
 
   titulo: string;
   nuevo: boolean;
@@ -41,6 +44,7 @@ export class RedSaludComponent implements OnInit {
   verTxtBuscar: boolean;
 
   modalOptions: NgbModalOptions;
+  modalOptionsAsignacion: NgbModalOptions;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -54,16 +58,25 @@ export class RedSaludComponent implements OnInit {
   pageSize:number;
   /*****************************/
 
-  constructor(private departamentoService: DepartamentoService,
-    private ngModal:NgbModal,
-    private paginadorService: PaginadorService,
-    private redSaludService: RedSaludService,
-    private provinciaService: ProvinciaService,
-    private municipioService: MunicipioService) {
+  constructor(
+      private departamentoService: DepartamentoService,
+      private ngModal:NgbModal,
+      private redSaludService: RedSaludService,
+      private municipioService: MunicipioService,
+      private provinciaService: ProvinciaService,
+      private asignacionRedsaludMunicipioService: AsignacionRedsaludMunicipioService
+    ) {
       this.modalOptions = {
         backdrop: 'static',
         backdropClass: 'customBackdrop',
         keyboard: false
+      };
+
+      this.modalOptionsAsignacion = {
+        backdrop: 'static',
+        backdropClass: 'customBackdrop',
+        keyboard: false,
+        size: 'lg'
       };
     }
 
@@ -80,83 +93,66 @@ export class RedSaludComponent implements OnInit {
     });
   }
 
+  getAllProvinciasByDepartamentoActivos() {
+    this.validar('DEPARTAMENTO');
+    this.provinciaService.getAllProvinciasActivos(this.departamento)
+    .subscribe((response) => {
+      this.provincias = response;
+    });
+
+    this.getBuscarRedSalud();
+  }
+
+  getAllMunicipiosByProvinciasActivos() {
+    this.validar('PROVINCIA')
+    this.municipioService.getAllMunicipiosLibres(this.provincia, this.redSalud)
+    .subscribe((response) => {
+      this.municipios = response;
+    });
+
+    this.getBuscarRedSalud();
+  }
+
+  validar(valor) {
+    
+    if( valor == 'DEPARTAMENTO' ) {
+      this.provincias = [];
+      this.municipios = [];
+      this.provincia = null;
+      this.asignacionRedsaludMunicipio.municipio = null;
+    }
+
+    if( valor == 'PROVINCIA' ) {
+      this.municipios = [];
+      this.asignacionRedsaludMunicipio.municipio = null;
+    }
+  }
+
   getBuscarRedSalud() {
-
-    if( this.departamento != null && this.provincia == null && this.municipio == null  ){
-
-      this.redSaludService.getByDescripcionAndDepartamento(
-        this.pagina,
-        this.buscar == '' ? '*' : this.buscar,
-        this.departamento)
-      .pipe(
-        tap(response => {
-          (response.content as RedSalud[]).forEach(redSalud => {});
-        })
-      ).subscribe(response => {
-        this.redesSalud = response.content as RedSalud[];
-        this.total = response.totalElements;
-  
-        this.itemsPage = response.pageable.pageSize;
-        this.currenPage = response.pageable.pageNumber+1;
-        this.totalElements = response.totalElements;
-        this.totalPages = response.totalPages;
-      });
-    }
-
-    if( this.departamento != null && this.provincia != null && this.municipio == null ){
-      this.redSaludService.getByDescripcionAndDepartamentoProvincia(
-        this.pagina,
-        this.buscar == '' ? '*' : this.buscar,
-        this.departamento,
-        this.provincia
-      )
-      .pipe(
-        tap(response => {
-          (response.content as RedSalud[]).forEach(redSalud => {});
-        })
-      ).subscribe( response => {
-        this.redesSalud = response.content as RedSalud[];
-
-        this.total = response.totalElements;
-  
-        this.itemsPage = response.pageable.pageSize;
-        this.currenPage = response.pageable.pageNumber+1;
-        this.totalElements = response.totalElements;
-        this.totalPages = response.totalPages;
+    this.redSaludService.getByDescripcionAndDepartamento(
+      this.pagina,
+      this.buscar == '' ? '*' : this.buscar,
+      this.departamento)
+    .pipe(
+      tap(response => {
+        (response.content as RedSalud[]).forEach(redSalud => {});
       })
-    }
+    ).subscribe(response => {
+      this.redesSalud = response.content as RedSalud[];
+      this.total = response.totalElements;
 
-    if( this.departamento != null && this.provincia != null && this.municipio != null ){
-      this.redSaludService.getByDescripcionAndDepartamentoProvinciaMunicipio(
-        this.pagina,
-        this.buscar == '' ? '*' : this.buscar,
-        this.departamento,
-        this.provincia,
-        this.municipio
-      )
-      .pipe(
-        tap(response => {
-          (response.content as RedSalud[]).forEach(redSalud => {});
-        })
-      ).subscribe( response => {
-        this.redesSalud = response.content as RedSalud[];
-        
-        this.total = response.totalElements;
-  
-        this.itemsPage = response.pageable.pageSize;
-        this.currenPage = response.pageable.pageNumber+1;
-        this.totalElements = response.totalElements;
-        this.totalPages = response.totalPages;
-      })
-    }
-
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
   create(): void {
     if ( this.estadoBoton == true){
       this.estadoBoton = false;
       this.redSalud.estado = true;
-      this.redSalud.municipio = this.municipio;
+      this.redSalud.departamento = this.departamento;
       this.redSaludService.createRedSalud(this.redSalud)
       .subscribe((response) => {
         this.close();
@@ -266,54 +262,92 @@ export class RedSaludComponent implements OnInit {
     }
   }
 
-  validar(valor) {
-    
-    if( valor == 'DEPARTAMENTO' ) {
-      this.centrosSalud = [];
-      this.provincias = [];
-      this.municipios = [];
-    }
+  asignacionMunicipio(asig, redSalud){
+    this.redSalud = redSalud;
+    this.asignacionRedsaludMunicipio.redSalud = this.redSalud;
 
-    if( valor == 'PROVINCIA' ) {
-      this.centrosSalud = [];
-      this.municipios = [];
+    this.ngModal.open(asig, this.modalOptionsAsignacion); 
+    this.titulo = 'Asignación de Municipio';
+
+    this.getMunicipiosAsignadosRedSalud();
+
+    if( this.provincia ) {
+      this.getAllMunicipiosByProvinciasActivos();
     }
   }
 
-  getAllProvinciasByDepartamentoActivos(departamento) {
-    this.validar('DEPARTAMENTO');
-    this.provinciaService.getAllProvinciasActivos(departamento)
+  getMunicipiosAsignadosRedSalud() {
+    this.asignacionRedsaludMunicipioService.getMunicipiosAsignados(this.redSalud)
     .subscribe((response) => {
-      this.provincias = response;
+      this.asignacionesRedsaludMunicipios = response;
+    });
+  }
+
+  createAsignacion() {
       
-      this.verTxtBuscar = false;
-
-      if( this.provincias.length > 0) {
-        this.verCmdProvincia = true;
-      } else {
-        this.verCmdProvincia = false;
-        this.verCmdMunicipio = false;
-      }
+    this.asignacionRedsaludMunicipio.estado = true;
+      
+    this.asignacionRedsaludMunicipioService.createAsignacionRedsaludMunicipio(this.asignacionRedsaludMunicipio)
+    .subscribe((response) => {
+      swal.fire({
+        title: 'Nuevo Registro',
+        html:
+        `<b>${this.asignacionRedsaludMunicipio.municipio.descripcion}</b> fue agregado exitosamente: ${response.mensaje}`,
+        icon: 'success',
+        confirmButtonColor: '#3085d6',
+        confirmButtonText: 'Si'
+      })
+      .then((result) => {
+        if (result.value) {
+          this.estadoBoton = true;
+        }
+      });
+      this.getMunicipiosAsignadosRedSalud();
+      this.getAllMunicipiosByProvinciasActivos();
     });
-    this.getBuscarRedSalud();
   }
 
-  getAllMunicipiosByProvinciasActivos(provincia) {
-    this.validar('PROVINCIA')
-    this.municipioService.getAllMunicipiosActivos(provincia)
-    .subscribe((response) => {
-      this.municipios = response;
-
-      this.verTxtBuscar = false;
-
-      if( this.municipios.length > 0) {
-        this.verCmdMunicipio = true;
-      } else {
-        this.verCmdMunicipio = false;
+  darBajaAsignacion(asignacion) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `¡Daras de baja la asignación de Municipio: ${asignacion.municipio.descripcion}!`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, dar de Baja!'
+    })
+    .then((result) => {
+      if (result.value) {
+        asignacion.estado = false;
+        this.asignacionRedsaludMunicipioService.updateAsignacionRedsaludMunicipio(asignacion)
+        .subscribe((response) => {
+          this.getMunicipiosAsignadosRedSalud();
+          swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+        });
       }
     });
+  }
 
-    this.getBuscarRedSalud();
+  darAltaAsignacion(asignacion) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `¡Daras de alta la asignación de Municipio: ${asignacion.municipio.descripcion}!`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, dar de Alta!'
+    })
+    .then((result) => {
+      
+      asignacion.estado = true;
+      this.asignacionRedsaludMunicipioService.updateAsignacionRedsaludMunicipio(asignacion)
+      .subscribe((response) => {
+        this.getMunicipiosAsignadosRedSalud();
+        swal.fire('La alta fue exitosa!', `${response.mensaje}`, 'success');
+      });
+    });
   }
 
   cambioPagina(event) {
