@@ -77,6 +77,8 @@ import { DetalleRequisitoComponent } from './pages/views/detalle-requisito/detal
 import { TipoDocumentoSegipComponent } from './pages/views/tipo-documento-segip/tipo-documento-segip.component';
 import { AsignacionCentroSaludComponent } from './pages/views/asignacion-centro-salud/asignacion-centro-salud.component';
 import { TipoPermisoComponent } from './pages/views/tipo-permiso/tipo-permiso.component';
+import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar-permisos.component';
+import { FormularioPermisosComponent } from './pages/views/permisosespeciales/formulario/formulario-permisos.component';
 
 @NgModule({
   declarations: [
@@ -121,7 +123,9 @@ import { TipoPermisoComponent } from './pages/views/tipo-permiso/tipo-permiso.co
     DetalleRequisitoComponent,
     TipoDocumentoSegipComponent,
     AsignacionCentroSaludComponent,
-    TipoPermisoComponent
+    TipoPermisoComponent,
+    ListarPermisosComponent,
+    FormularioPermisosComponent
   ],
   imports: [
     AppRoutingModule,
