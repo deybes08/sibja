@@ -3,7 +3,7 @@ import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { donutChartOptions, stackedCharOptionsMultiBarChartCantidad, stackedChartOptionsAreaChartCantidad, stackedChartOptionsAreaChartMonto, stackedChartOptionsMultiBarChartMonto } from '../../../config/configuracionChars';
-import { dfechafin, dfechainicio, nombremes } from '../../../config/constantes';
+import { dfechafin, dfechafinActual, dfechainicio, nombremes } from '../../../config/constantes';
 import { ActivacionPagosDTO } from '../../../entities/activacionPagosDTO';
 import { ActivacionPagosDTOMes } from '../../../entities/activacionPagosDTOMes';
 import { ActivacionPagosMontosDTO } from '../../../entities/activacionPagosMontosDTO';
@@ -56,6 +56,7 @@ export class TableroControlComponent implements OnInit {
 
   fechaInicio = dfechainicio; 
   fechaFin = dfechafin;
+  fechaFinActual = dfechafinActual;
 
   //chars
 
@@ -247,7 +248,7 @@ export class TableroControlComponent implements OnInit {
   } 
 
   getmadresMenoresInscritos(depto){
-    this.tableroControlService.getmadresMenoresInscritos(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
+    this.tableroControlService.getmadresMenoresInscritos(this.fechaInicio,this.fechaFinActual,depto).subscribe((response) => {
       this.dmadresMenoresInsc = response;
 
       this.donutChartDataInscritos = [

@@ -7,6 +7,7 @@ import { Usuario } from '../../entities/Usuario';
 import { EmpleadoService } from '../../pages/views/empleado/empleado.service';
 import { LoginService } from '../../pages/views/login/login.service';
 import { MenuService } from '../../pages/views/menu/menu.service';
+import { SistemaService } from '../../pages/views/sistema/sistema.service';
 
 @Component({
   selector: 'sidebar',
@@ -55,6 +56,7 @@ export class SidebarComponent implements AfterViewChecked {
   doficina: String;
   dinfraestructura: String;
   dusuario: Usuario = new Usuario();
+  dsistemas = [];
 
   toggleNavProfile() {
     if (this.navProfileState == 'collapse') {
@@ -169,7 +171,7 @@ export class SidebarComponent implements AfterViewChecked {
     }
   }
 
-  constructor(private eRef: ElementRef, private menuService: MenuService, private loginService: LoginService, private empleadoService: EmpleadoService) {
+  constructor(private eRef: ElementRef, private menuService: MenuService, private loginService: LoginService, private empleadoService: EmpleadoService, private sistemaService: SistemaService) {
     if (window.innerWidth <= 767) {
       this.mobileMode = true;
       this.desktopMode = false;
@@ -189,5 +191,19 @@ export class SidebarComponent implements AfterViewChecked {
       .subscribe((response) => {
         this.menus = response;
       });
+  }
+
+  getSistemasUsuario(){
+    this.sistemaService.getAllSistemaByUsuario(this.dusuario.idusuario).subscribe((response) => {
+
+      for (const sist of response) {
+        this.dsistemas.push({idsistema:sist.idsistema,
+          icono:sist.icono,
+          nombre:sist.nombre.substring(7,sist.nombre.length),
+          registeredRedirectUri:sist.registeredRedirectUri,
+          sigla:sist.sigla})        
+      }
+
+    })
   }
 }

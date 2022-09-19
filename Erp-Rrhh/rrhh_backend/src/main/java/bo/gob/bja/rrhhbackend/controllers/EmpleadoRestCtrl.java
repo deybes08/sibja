@@ -210,6 +210,7 @@ public class EmpleadoRestCtrl {
             administrativoActual.setTelefono(administrativo.getTelefono());
             administrativoActual.setTipoDocumento(administrativo.getTipoDocumento());
             administrativoActual.setTipoSangre(administrativo.getTipoSangre());
+            administrativoActual.setTercerApellido(administrativo.getTercerApellido());
             
             administrativoUpdate = administrativoService.save(administrativoActual);
         } catch (DataAccessException e) {
@@ -252,6 +253,7 @@ public class EmpleadoRestCtrl {
             medicoActual.setTipoSangre(medico.getTipoSangre());
             medicoActual.setMatriculaColegioMedico(medico.getMatriculaColegioMedico());
             medicoActual.setExtension(medico.getExtension());
+            medicoActual.setTercerApellido(medico.getTercerApellido());
             
             medicoUpdate = medicoService.save(medicoActual);
         } catch (DataAccessException e) {

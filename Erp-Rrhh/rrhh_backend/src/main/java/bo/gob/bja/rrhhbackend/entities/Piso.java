@@ -31,6 +31,6 @@ public class Piso implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idInfraestructura")
+    @JoinColumn(name = "id_infraestructura")
     private Infraestructura infraestructura;
 }

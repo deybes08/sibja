@@ -1,5 +1,5 @@
 import { Persona } from './persona';
-import { Permiso } from './permiso';
+import { Permiso } from './Permiso';
 
 export class Usuario{
 

@@ -15,6 +15,7 @@ export class HeaderComponent implements OnDestroy {
 	@Output() toggleMobileSidebar = new EventEmitter<boolean>();
 	@Output() toggleMobileRightSidebar = new EventEmitter<boolean>();
 	pageSettings = pageSettings;
+	cliente:string;
 
 	mobileSidebarToggle() {
 		this.toggleMobileSidebar.emit(true);
@@ -40,9 +41,15 @@ export class HeaderComponent implements OnDestroy {
 	}
 
 	host_rrhh = `${environment.host}/api/uploads/img/${this.loginService.usuario.persona.foto}`;
+	recurso = environment.recurso;
 	
 	constructor(private renderer: Renderer2, public loginService: LoginService, private router: Router) {
 
+	}
+
+	ngOnInit() {
+		let ncliente = this.loginService.leerCookie('cliente').substring();
+		this.cliente = ncliente.substring(4,ncliente.length);
 	}
 
 	logout(): void {

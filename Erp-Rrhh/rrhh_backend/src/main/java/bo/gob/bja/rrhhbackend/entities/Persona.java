@@ -42,6 +42,8 @@ public class Persona implements Serializable {
     private String primerApellido;
     @Column(name = "segundo_apellido", length = 100)
     private String segundoApellido;
+    @Column(name = "tercer_apellido", length = 100)
+    private String tercerApellido;
     @Column(name = "correo_electronico", nullable = false, length = 100)
     private String correoElectronico;
     @Column (length = 200)
@@ -54,18 +56,18 @@ public class Persona implements Serializable {
     private String direccion;
     @Column(name = "fecha_nacimiento", nullable = false)
     private LocalDate fechaNacimiento;
-    @Column(name = "tipo_sangre", nullable = false, length = 10)
+    @Column(name = "tipo_sangre", length = 10)
     private String tipoSangre;
     @Column(nullable = false, length =4)
     private String extension;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idGenero")
+    @JoinColumn(name = "id_genero")
     private Genero genero;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idTipoDocumento")
+    @JoinColumn(name = "id_tipo_documento")
     private TipoDocumento tipoDocumento;
 }

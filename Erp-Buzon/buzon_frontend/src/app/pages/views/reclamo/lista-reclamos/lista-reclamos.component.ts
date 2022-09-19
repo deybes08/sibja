@@ -26,6 +26,7 @@ export class ListaReclamosComponent implements OnInit {
 
   tipo: string;
   total = 0;
+  totalSedem = 0;
   tituloPanel: string;
   verLinkModal: boolean;
   modalOptions: NgbModalOptions;
@@ -50,7 +51,7 @@ export class ListaReclamosComponent implements OnInit {
   observacion: string;
   cargando: boolean;
 
-  /*******Para paginador*******/
+  /*******Para paginador bancaria*******/
   itemsPage: number;
   currenPage: number;
   totalElements: number;
@@ -60,6 +61,19 @@ export class ListaReclamosComponent implements OnInit {
   buscar: string;
   estado: string;
   pageSize: number;
+
+  /*****************************/
+
+  /*******Para paginador sedem*******/
+  itemsPageSedem: number;
+  currenPageSedem: number;
+  totalElementsSedem: number;
+  totalPagesSedem: number;
+  paginaSedem = 0;
+
+  buscarSedem: string;
+  estadoSedem: string;
+  pageSizeSedem: number;
 
   /*****************************/
 
@@ -129,7 +143,7 @@ export class ListaReclamosComponent implements OnInit {
 
   getReclamosSedem() {
     this.cargando = true;
-    this.reclamoSedemService.getAllReclamosPuntoSedem(this.pagina, this.idDpto).pipe(
+    this.reclamoSedemService.getAllReclamosPuntoSedem(this.paginaSedem, this.idDpto).pipe(
       tap(response => {
         (response.content as ReclamoPuntoSedem[]).forEach(reclamo => {
         });
@@ -138,19 +152,21 @@ export class ListaReclamosComponent implements OnInit {
       this.cargando = false;
       console.log('sedem', response);
       this.reclamosSedem = response.content as ReclamoPuntoSedem[];
-      this.total = response.totalElements;
-      this.itemsPage = response.pageable.pageSize;
-      this.currenPage = response.pageable.pageNumber + 1;
-      this.totalElements = response.totalElements;
-      this.totalPages = response.totalPages;
+      this.totalSedem = response.totalElements;
+      this.itemsPageSedem = response.pageable.pageSize;
+      this.currenPageSedem = response.pageable.pageNumber + 1;
+      this.totalElementsSedem = response.totalElements;
+      this.totalPagesSedem = response.totalPages;
     });
   }
 
   getMostrarReclamos(tipo: string) {
     if (tipo === 'ENTIDAD BANCARIA') {
       this.getReclamosBancarias();
+      this.pagina = 0;
     } else {
       this.getReclamosSedem();
+      this.paginaSedem = 0;
     }
   }
 
@@ -225,6 +241,7 @@ export class ListaReclamosComponent implements OnInit {
 
   cambioPagina(event) {
     this.pagina = event - 1;
+    this.paginaSedem = event - 1;
     this.getMostrarReclamos(this.tipo);
   }
 

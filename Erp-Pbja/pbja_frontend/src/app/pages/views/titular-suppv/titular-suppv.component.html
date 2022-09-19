@@ -311,7 +311,8 @@
                     <strong *ngIf="nombres?.errors?.required">Campo requerido</strong>
                   </div>
                 </div>
-                <div class="col-md-6">
+
+                <div class="col-md-4">
                   <b class="text-danger">*</b><label for="genero">Genero</label>
                   <select
                   [disabled]="!bloquearDatosPrioritarios"
@@ -328,8 +329,7 @@
                     <strong *ngIf="genero?.errors?.required">Campo requerido</strong>
                   </div>
                 </div>
-
-                <div class="col-md-6">
+                <div class="col-md-4">
                   <b class="text-danger">*</b><label for="nombres">Fecha Nacimiento</label>
                   <input
                   type="text" [(ngModel)]="titular.beneficiario.fechaNacimiento"
@@ -338,7 +338,7 @@
                   'is-valid':fechaNacimiento?.valid}" readonly
                   (ngModelChange)="titular.beneficiario.fechaNacimiento = $event.toUpperCase()">
                 </div>
-                <div class="col-md-6">
+                <div class="col-md-4">
                   <label for="edad">Edad</label>
                   <input
                   type="text" [(ngModel)]="edadPersona"
@@ -352,10 +352,7 @@
           </div>
         </div>
 
-      </div>
-
-      <div class="row">
-        <div class="col-md-12">
+        <div class="col-md-7">
           <div class="panel panel-warning">
             <div class="panel-heading">Datos Complementários</div>
             <div class="panel-body">
@@ -445,7 +442,49 @@
           </div>
         </div>
 
+        <div class="col-md-5">
+          <div class="panel panel-info">
+            <div class="panel-heading">Causa de la Autorización</div>
+            <div class="panel-body">
+              <div class="row">
+                <div class="col-md-12">
+                  <b class="text-danger">*</b><label for="parentesco">Parentesco</label>
+                  <select
+                  [disabled]="!bloquearDatos"
+                  [compareWith]="compararParentesco" 
+                  class="form-control small p-l-5 p-r-5"
+                  [ngClass]="{'is-invalid animated shake': parentesco?.errors && (parentesco?.touched || parentesco?.dirty), 'is-valid':parentesco?.valid}"
+                  name="parentesco" 
+                  [(ngModel)]="detalleAutorizacionTitularSubsidio.parentesco"
+                  #parentesco="ngModel">
+                    <option *ngFor="let parentesco of parentescos" [ngValue]="parentesco">
+                      {{parentesco.descripcionParentesco}}
+                    </option>
+                  </select>
+                </div>
+                <div class="col-md-12">
+                  <b class="text-danger">*</b><label for="causaAutorizacionSubsidio">Causa para autorización de Recojo de S.U.P.P.V.</label>
+                  <select
+                  [disabled]="!bloquearDatos"
+                  [compareWith]="compararCausaAutorizacionSubsidio" 
+                  class="form-control small p-l-5 p-r-5"
+                  [ngClass]="{'is-invalid animated shake': causaAutorizacionSubsidio?.errors && (causaAutorizacionSubsidio?.touched || causaAutorizacionSubsidio?.dirty), 'is-valid':causaAutorizacionSubsidio?.valid}"
+                  name="causaAutorizacionSubsidio" 
+                  [(ngModel)]="detalleAutorizacionTitularSubsidio.causaAutorizacionSubsidio"
+                  #causaAutorizacionSubsidio="ngModel">
+                    <option *ngFor="let causaAutorizacionSubsidio of causaAutorizacionSubsidios" [ngValue]="causaAutorizacionSubsidio">
+                      {{causaAutorizacionSubsidio.descripcion}}
+                    </option>
+                  </select>
+                </div>
+
+              </div>
+            </div>
+          </div>
+        </div>
+
       </div>
+
     </form>
   </div>
   <div class="modal-footer">

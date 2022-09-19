@@ -106,6 +106,7 @@ export class ReporteReclamosComponent implements OnInit {
     }
   }
 
+  // reporte excel crudo
   getCargarReporteExcel(tipo: string) {
     this.cargando = true;
     this.parametrosReporte.tipo = tipo;
@@ -123,6 +124,18 @@ export class ReporteReclamosComponent implements OnInit {
         this.visualizarReporte();
       });
     } else { // Reporte Sedem
+      this.reclamoService.getReporteReclamoSedemExcel(this.parametrosReporte).pipe(
+        catchError(e => {
+          swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+          this.cargando = false;
+          return throwError(e);
+        })
+      ).subscribe(data => {
+        const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
+        this.reporteUrl = window.URL.createObjectURL(file);
+        this.cargando = false;
+        this.visualizarReporte();
+      });
     }
   }
 

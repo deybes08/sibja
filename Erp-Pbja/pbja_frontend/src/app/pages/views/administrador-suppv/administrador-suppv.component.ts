@@ -45,6 +45,12 @@ import { PaisService } from '../pais/pais.service';
 import { TipoDocumento } from '../../../entities/tipodocumento';
 import { Genero } from '../../../entities/genero';
 import { Pais } from '../../../entities/Pais';
+import { DetalleAutorizacionTitularSubsidio } from '../../../entities/DetalleAutorizacionTitularSubsidio';
+import { DetalleAutorizacionTitularSubsidioService } from '../detalle-autorizacion-titular-subsidio/detalle-autorizacion-titular-subsidio.service';
+import { Parentesco } from '../../../entities/parentesco';
+import { CausaAutorizacionSubsidio } from '../../../entities/CausaAutorizacionSubsidio';
+import { ParentescoService } from '../parentesco/parentesco.service';
+import { CausaAutorizacionSubsidioService } from '../causa-autorizacion-subsidio/causa-autorizacion-subsidio.service';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -110,6 +116,14 @@ export class AdministradorSuppvComponent implements OnInit {
   colorHabilitado2: string="panel panel-info";
   colorHabilitado3: string="panel panel-warning";
   colorHabilitado4: string="panel panel-primary";
+  colorHabilitadoFondo1: string="bg-green-transparent-3";
+  colorHabilitadoFondo2: string="bg-yellow-transparent-3";
+  colorHabilitadoFondo3: string="bg-orange-transparent-3";
+  colorHabilitadoFondo4: string="bg-red-transparent-3";
+  chFondo1: string = "";
+  chFondo2: string = "";
+  chFondo3: string = "";
+  chFondo4: string = "";
   paqueteHabilitadoNuevoEdicion: PaqueteHabilitado;
   fechaDesdeNuevoEdicion: Date;
   fechaHastaNuevoEdicion: Date;
@@ -154,6 +168,7 @@ export class AdministradorSuppvComponent implements OnInit {
   causa: Causa;
   detalleCausa: DetalleCausa;
   suspencionSubsidio: SuspencionSubsidio;
+  detalleAutorizacionTitularSubsidio: DetalleAutorizacionTitularSubsidio;
 
   tiposEmbarazo: TipoEmbarazo[];
   detallePaquetes: DetallePaquete[];
@@ -165,6 +180,8 @@ export class AdministradorSuppvComponent implements OnInit {
   tipoDocumentos: TipoDocumento[];
   generos: Genero[];
   paises: Pais[];
+  parentescos: Parentesco[];
+  causaAutorizacionSubsidios: CausaAutorizacionSubsidio[];
 
   constructor(private ngModal: NgbModal
     , private detallePaqueteService: DetallePaqueteService
@@ -185,6 +202,9 @@ export class AdministradorSuppvComponent implements OnInit {
     , private asignacionTitularSuppvService: AsignacionTitularSuppvService
     , private tipoDocumentoService: TipoDocumentoService
     , private generoService: GeneroService
+    , private detalleAutorizacionTitularSubsidioService: DetalleAutorizacionTitularSubsidioService
+    , private parentescoService: ParentescoService
+    , private causaAutorizacionSubsidioService: CausaAutorizacionSubsidioService
     , private paisService: PaisService
     , private activateRoute: ActivatedRoute) {
     
@@ -229,6 +249,10 @@ export class AdministradorSuppvComponent implements OnInit {
     this.paqueteHabilitado4.controlSubsidio = new ControlSubsidio();
     this.detalleCausa = new DetalleCausa();
     this.detalleCausa.causa = new Causa();
+    this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
+    this.detalleAutorizacionTitularSubsidio.estado = true;
+    this.detalleAutorizacionTitularSubsidio.causaAutorizacionSubsidio = new CausaAutorizacionSubsidio();
+    this.detalleAutorizacionTitularSubsidio.parentesco = new Parentesco();
     
     this.getAllPaquete();
     this.getAllTipoEmbarazo();
@@ -237,6 +261,8 @@ export class AdministradorSuppvComponent implements OnInit {
     this.getAllTipoDocumentos();
     this.getAllGenero();
     this.getAllPais();
+    this.getAllParentescos();
+    this.getAllcausaAutorizacionSubsidios();
 
     this.activateRoute.params.subscribe(
       (params: Params) => {
@@ -735,7 +761,10 @@ export class AdministradorSuppvComponent implements OnInit {
     this.detalleCausa = new DetalleCausa();
     this.detalleCausa.causa = new Causa();
     this.asignacionTitularSuppv = undefined;
-    
+    this.chFondo1 = "";
+    this.chFondo2 = "";
+    this.chFondo3 = "";
+    this.chFondo4 = "";
 
     if(nroEmbarazoLista != ''){
       var ltControles = this.paqueteHabilitados
@@ -827,6 +856,7 @@ export class AdministradorSuppvComponent implements OnInit {
             case 1:
               this.paqueteHabilitado = element;
 
+              this.chFondo1 = this.colorHabilitadoFondo1;
               if(this.paqueteHabilitado.controlSubsidio.estadoControlSubsidio != 'INHABILITADO'){
                 this.colorHabilitado1 = 'panel panel-success';
                 if(this.paqueteHabilitado.controlSubsidio.primeraHabilitacion){
@@ -853,6 +883,7 @@ export class AdministradorSuppvComponent implements OnInit {
             case 2:
               this.paqueteHabilitado2 = element;
 
+              this.chFondo2 = this.colorHabilitadoFondo2;
               if(this.paqueteHabilitado2.controlSubsidio.estadoControlSubsidio != 'INHABILITADO'){
                 this.colorHabilitado2 = 'panel panel-info';
                 if(this.paqueteHabilitado2.controlSubsidio.primeraHabilitacion){
@@ -878,7 +909,8 @@ export class AdministradorSuppvComponent implements OnInit {
               break;
             case 3:
               this.paqueteHabilitado3 = element;
-
+              
+              this.chFondo3 = this.colorHabilitadoFondo3;
               if(this.paqueteHabilitado3.controlSubsidio.estadoControlSubsidio != 'INHABILITADO'){
                 this.colorHabilitado3 = 'panel panel-warning';
                 if(this.paqueteHabilitado3.controlSubsidio.primeraHabilitacion){
@@ -905,6 +937,7 @@ export class AdministradorSuppvComponent implements OnInit {
             case 4:
               this.paqueteHabilitado4 = element;
 
+              this.chFondo4 = this.colorHabilitadoFondo4;
               if(this.paqueteHabilitado4.controlSubsidio.estadoControlSubsidio != 'INHABILITADO'){
                 this.colorHabilitado4 = 'panel panel-primary';
                 if(this.paqueteHabilitado4.controlSubsidio.primeraHabilitacion){
@@ -1176,6 +1209,22 @@ export class AdministradorSuppvComponent implements OnInit {
     this.edadPersona = pEdad;
     this.ngModal.open(mdVerTitular, this.modalOptionsGrande);
     this.titulomodal = "Datos del Titular";
+
+    var auxpaqueteHabilitado = this.paqueteHabilitados
+            .filter(c => c.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString() == this.nroEmbarazoLista)[0];
+    this.detalleAutorizacionTitularSubsidioService.getDetalleAutorizacionTitularSubsidioPorIdSubsidioAndIdTitular(
+      auxpaqueteHabilitado.controlSubsidio.subsidio.idSubsidio,this.titular.idTitular)
+    .subscribe((response) => {
+      if(response.mensaje == 'OK'){
+        this.detalleAutorizacionTitularSubsidio = response.detalleAutorizacionTitularSubsidio;
+
+      } else{
+        this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
+        this.detalleAutorizacionTitularSubsidio.causaAutorizacionSubsidio = new CausaAutorizacionSubsidio();
+        this.detalleAutorizacionTitularSubsidio.parentesco = new Parentesco();
+      }
+    });
+
     this.nuevo = true;
   }
   compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {
@@ -1252,6 +1301,16 @@ export class AdministradorSuppvComponent implements OnInit {
       this.mostrarComplemento = false;
       this.mostrarExtension = false;
     }
+  }
+  compararCausaAutorizacionSubsidio(o1: CausaAutorizacionSubsidio, o2: CausaAutorizacionSubsidio): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
+  }
+  compararParentesco(o1: Parentesco, o2: Parentesco): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParentesco === o2.idParentesco;
   }
 
   //manejo de paquetes modal NUEVO PAQUETE//////////////////
@@ -2107,5 +2166,16 @@ export class AdministradorSuppvComponent implements OnInit {
     }
     return edadCadena;
   }
-
+  getAllParentescos() {
+    this.parentescoService.getAllParentesco()
+    .subscribe((response) => {
+      this.parentescos = response;
+    });
+  }
+  getAllcausaAutorizacionSubsidios() {
+    this.causaAutorizacionSubsidioService.getAllCausaAutorizacionSubsidio()
+    .subscribe((response) => {
+      this.causaAutorizacionSubsidios = response;
+    });
+  }
 }

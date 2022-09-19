@@ -30,6 +30,4 @@ public class Departamento implements Serializable{
     @Column(length = 20, nullable = true)
     private String longitud;
     private Integer zoom;
-    //agregado de sqlserver bjacentral
-    private Long id_antiguo;
 }

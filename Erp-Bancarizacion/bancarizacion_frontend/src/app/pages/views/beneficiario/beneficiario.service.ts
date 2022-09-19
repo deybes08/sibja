@@ -76,6 +76,25 @@ export class BeneficiarioService {
     );
   }
 
+  updateDocumentosModEstadistico(extractobancario: File,cartadesolicitud: File,beneficiario: Beneficiario):Observable<HttpEvent<{}>>{
+    let formData = new FormData();
+    formData.append("extractobancario",extractobancario);
+    formData.append("cartadesolicitud",cartadesolicitud);
+    formData.append("idbeneficiario",beneficiario.idbeneficiario.toString());
+
+    const req = new HttpRequest('PUT',`${this.host}/documentosModEstadistico`, formData,{
+      reportProgress:true
+    });
+
+    return this.http.request(req).pipe(
+      catchError((e)=>{
+        console.error(e.error.message);
+        Swal.fire('Error al Subir el Archivo ', e.error.message, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   deleteBeneficiario(beneficiario: Beneficiario):Observable<any> {
     return this.http.put<any>(`${this.host}/${beneficiario.idbeneficiario}`, beneficiario).pipe(
       catchError(e => {

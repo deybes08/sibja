@@ -1,0 +1,12 @@
+import {TipoPermiso} from './TipoPermiso';
+import {Justificacion} from './justificacion';
+
+export class Permiso extends Justificacion{
+
+  horaInicio: string;
+  horaTermino: string;
+  concepto: string;
+  motivo: string;
+  tipoPermiso: TipoPermiso;
+
+}

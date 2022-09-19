@@ -31,11 +31,11 @@ public class DetalleRequisito implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idParametrica")
+    @JoinColumn(name = "id_parametrica")
     private Requisito requisito;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idGestion")
+    @JoinColumn(name = "id_gestion")
     private Gestion gestion;
 }

@@ -2,6 +2,7 @@ package bo.gob.bja.registrarSistema.entities;
 
 import java.io.Serializable;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
@@ -24,13 +25,15 @@ public class RedSalud implements Serializable{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_red_salud")
     private Long idRedSalud;
+    @Column(name = "nombre_red_salud")
     private String nombreRedSalud;
     private String codigo;
     private Boolean estado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idMunicipio")
-    private Municipio municipio;
+    @JoinColumn(name = "id_departamento")
+    private Departamento departamento;
 }

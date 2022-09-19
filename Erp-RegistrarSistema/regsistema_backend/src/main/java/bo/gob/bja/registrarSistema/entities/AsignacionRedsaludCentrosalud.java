@@ -3,6 +3,7 @@ package bo.gob.bja.registrarSistema.entities;
 import java.io.Serializable;
 import java.time.LocalDate;
 
+import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
@@ -26,18 +27,20 @@ public class AsignacionRedsaludCentrosalud implements Serializable{
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_asignacion_redsalud_centrosalud")
     private Long idAsignacionRedsaludCentrosalud;
+    @Column(name = "fecha_registro")
     private LocalDate fechaRegistro;
     private Boolean estado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idCentroSalud" )
+    @JoinColumn(name = "id_centro_salud" )
     private CentroSalud centroSalud;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idRedSalud" )
+    @JoinColumn(name = "id_red_salud" )
     private RedSalud redSalud;
 
     @PrePersist

@@ -28,6 +28,7 @@ export class SeguimientobeneficiarioComponent implements OnInit {
   mostrar: Boolean = false;
   mostrarlista: Boolean = false;
   carga: boolean = false;
+  cargacorres: boolean = false;
   buscar:string;
 
   /*******imagen******/
@@ -101,9 +102,10 @@ export class SeguimientobeneficiarioComponent implements OnInit {
   }
 
   getfindAllCorresponsabilidadBeneficiario(idbeneficiario){
-
+    this.cargacorres = true;
     this.seguimientobeneficiarioService.getfindAllCorresponsabilidadBeneficiario(idbeneficiario)
     .subscribe((response) => {
+      this.cargacorres = false;
       this.dcorresponsabilidadesMadresDTO = response.Corresponsabilidad.filter((dat) => dat.tipo !== 'menor');
       this.dcorresponsabilidadesMenoresDTO = response.Corresponsabilidad.filter((dat) => dat.tipo !== 'madre');
     });
