@@ -140,6 +140,7 @@ public class PermisoRestCtrl {
             permisoActual.setHoraInicio(permiso.getHoraInicio());
             permisoActual.setHoraTermino(permiso.getHoraTermino());
             permisoActual.setMotivo(permiso.getMotivo());
+            permisoActual.setTipoPermiso(permiso.getTipoPermiso());
             permisoUpdate = permisoService.save(permisoActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
@@ -193,14 +194,15 @@ public class PermisoRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
 
-    @GetMapping("/permiso/listar/{estado}/{inicio}/{fin}/{idusuario}")
-    public ResponseEntity<List<Permiso>> listaDePermisosPorUsuario(
+    @GetMapping("/permiso/listar/{page}/{estado}/{inicio}/{fin}/{idusuario}")
+    public Page<Permiso> listaDePermisosPorUsuario(
+            @PathVariable("page") Integer page,
             @PathVariable("estado") String estado,
             @PathVariable("inicio") String inicio,
             @PathVariable("fin") String fin,
             @PathVariable("idusuario") Long idusuario
     ) {
-        return new ResponseEntity<List<Permiso>>(permisoService.listaDePermisosPorUsuario(estado, inicio, fin, idusuario), HttpStatus.OK);
+        return permisoService.listaDePermisosPorUsuario(PageRequest.of(page, 10), estado, inicio, fin, idusuario);
     }
 
 }

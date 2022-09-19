@@ -27,6 +27,10 @@ export class PermisoService {
     return this.http.post<Permiso>(`${this.host}`, permiso);
   }
 
+  updatePermiso(permiso: Permiso): Observable<Permiso> {
+    return this.http.put<Permiso>(`${this.host}/${permiso.idJustificacion}`, permiso);
+  }
+
   /*updatePermiso(permiso:Permiso):Observable<any>{
     return this.http.put<any>(`${this.host}/${permiso.idLimitePermitido}`, permiso).pipe(
       catchError(e=>{
@@ -48,7 +52,12 @@ export class PermisoService {
     );
   }
 
-  listarPermisosUsuario(estado: string, inicio: string, fin: string, idusuario: number): Observable<Permiso[]> {
-    return this.http.get<Permiso[]>(`${this.host}/listar/${estado}/${inicio}/${fin}/${idusuario}`);
+  listarPermisosUsuario(
+    pagina: number,
+    estado: string,
+    inicio: string,
+    fin: string,
+    idusuario: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/listar/${pagina}/${estado}/${inicio}/${fin}/${idusuario}`);
   }
 }

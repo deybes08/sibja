@@ -84,7 +84,8 @@ public class PermisoServiceImpl implements IPermisoService{
     }
 
     @Override
-    public List<Permiso> listaDePermisosPorUsuario(String estado, String inicio, String fin, Long idusuario) {
-        return permisoDao.listaDePermisosPorUsuario(estado, inicio, fin, idusuario);
+    @Transactional(readOnly = true)
+    public Page<Permiso> listaDePermisosPorUsuario(Pageable pageable, String estado, String inicio, String fin, Long idusuario) {
+        return permisoDao.listaDePermisosPorUsuario(pageable, estado, inicio, fin, idusuario);
     }
 }
