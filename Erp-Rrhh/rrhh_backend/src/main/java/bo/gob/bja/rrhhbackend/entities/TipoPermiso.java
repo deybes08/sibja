@@ -12,6 +12,7 @@ public class TipoPermiso extends LimitePermitido {
     @Column(name = "tipo_permiso", length = 150, nullable = false)
     private String tipoPermiso;
 
+    @Column(name = "estado")
     private Boolean estado;
 
 }

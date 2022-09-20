@@ -16,7 +16,7 @@
     <div class="input-group">
       <div class="col-xs-12 col-md-12 col-lg-2">
         <div class="form-group">
-          <label class="font-weight-bold">Total: {{ total }}</label>
+          <label class="font-weight-bold">Filtrar por estado: </label>
           <select
             class="form-control"
             [(ngModel)]="parametrosBusqueda.estado"
@@ -111,42 +111,46 @@
         <div class="alert alert-info" *ngIf="permisos?.length === 0 && !cargando">
           <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
         </div>
+        <div class="text-left">
+          <b>Total registros:</b> {{total}}
+        </div>
+        <hr class="mb-0" />
         <table class="table table-hover table-stripet" *ngIf="permisos?.length > 0 && !cargando">
           <thead>
           <tr>
-            <th>Nro.</th>
-            <th>Concepto</th>
-            <th class="text-center">Fecha de Solicitud</th>
-            <th class="text-center">Fecha de inicio</th>
-            <th class="text-center">Fecha de termino</th>
-            <th class="text-center">Hora de inicio</th>
-            <th class="text-center">Hora de termino</th>
-            <th>Motivo</th>
-            <th class="text-center">Estado</th>
-            <th class="text-center">Acciones</th>
+            <th class="align-middle">Nro.</th>
+            <th class="align-middle">Concepto</th>
+            <th class="text-center align-middle">Fecha de Solicitud</th>
+            <th class="text-center align-middle">Fecha de inicio</th>
+            <th class="text-center align-middle">Fecha de termino</th>
+            <th class="text-center" width="80 align-middle">Hora de inicio</th>
+            <th class="text-center" width="80 align-middle">Hora de termino</th>
+            <th class="text-center align-middle">Motivo</th>
+            <th class="text-center align-middle">Estado</th>
+            <th class="text-center align-middle">Acciones</th>
           </tr>
           </thead>
           <tbody>
           <tr *ngFor="let permiso of permisos; let i = index">
             <td>{{i + 1}}</td>
-            <td>{{permiso.concepto}}</td>
-            <td class="text-center">{{permiso.fechaSolicitud}}</td>
-            <td class="text-center">{{permiso.fechaInicio}}</td>
-            <td class="text-center">{{permiso.fechaTermino}}</td>
-            <td class="text-center">{{permiso.horaInicio}}</td>
-            <td class="text-center">{{permiso.horaTermino}}</td>
-            <td>{{permiso.motivo}}</td>
-            <td class="text-center">
+            <td class="align-middle">{{permiso.concepto}}</td>
+            <td class="text-center align-middle text-white bg-primary">{{permiso.fechaSolicitud | date: 'dd-MM-yyyy' }}</td>
+            <td class="text-center align-middle text-white bg-lime">{{permiso.fechaInicio | date: 'dd-MM-yyyy' }}</td>
+            <td class="text-center align-middle text-white bg-danger">{{permiso.fechaTermino | date: 'dd-MM-yyyy' }}</td>
+            <td class="text-center align-middle text-gray-darker bg-grey-lighter">{{permiso.horaInicio }}</td>
+            <td class="text-center align-middle text-white bg-gray-lighter">{{permiso.horaTermino }}</td>
+            <td class="text-center align-middle">{{permiso.motivo}}</td>
+            <td class="text-center align-middle">
               <span class="badge badge-info"
                      *ngIf="permiso.estadoJustificacion === 'SOLICITADO'">{{permiso.estadoJustificacion}}</span>
-              <span class="badge badge-green"
+              <span class="badge badge-lime"
                      *ngIf="permiso.estadoJustificacion === 'AUTORIZADO' || permiso.estadoJustificacion == 'APROBADO'">{{permiso.estadoJustificacion}}</span>
               <span class="badge badge-danger"
                      *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion == 'NO APROBADO'">{{permiso.estadoJustificacion}}</span>
             </td>
-            <td class="text-center">
+            <td class="text-center align-middle">
               <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-warning m-r-1" (click)="amPermisos(permiso, am)"><i class="fa fa-edit"></i></button>
-<!--              <button class="btn btn-sm btn-danger" (click)="amPermisos(permiso, am)"><i class="fa fa-trash"></i></button>-->
+              <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-danger" (click)="eliminarPermiso(permiso.idJustificacion)"><i class="fa fa-trash"></i></button>
             </td>
           </tr>
           </tbody>
@@ -197,13 +201,14 @@
             [ngClass]="{'is-invalid': concepto.invalid && concepto.touched || concepto.invalid && permisosForm.submitted,
             'is-valid': concepto.valid && concepto.touched || concepto.valid && permisosForm.submitted}"
             (ngModelChange)="cambiar(tipoPermiso.unidadTiempo)"
+            required
           >
             <option value="undefined" disabled selected>Seleccione un tipo de permiso</option>
             <option
               *ngFor="let tipo of tipoPermisos"
               [ngValue]="tipo"
             >
-              {{ tipo.tipoPermiso }}
+              {{ tipo.tipoPermiso | uppercase }}
             </option>
           </select>
           <div class="pt-2">
@@ -239,8 +244,8 @@
             [ngClass]="{'is-invalid': fechaInicio.invalid && fechaInicio.touched || fechaInicio.invalid && permisosForm.submitted,
                     'is-valid': fechaInicio.valid && fechaInicio.touched || fechaInicio.valid && permisosForm.submitted}"
           />
-          <div class="invalid-feedback" *ngIf="mensajesError.dias_habiles">{{ mensajesError.dias_habiles }}</div>
-          <div class="invalid-feedback" *ngIf="mensajesError.fecha_inicio">{{ mensajesError.fecha_inicio }}</div>
+          <div class="invalid-feedback" *ngIf="mensajesError['dias_habiles']">{{ mensajesError['dias_habiles'] }}</div>
+          <div class="invalid-feedback" *ngIf="mensajesError['fecha_inicio']">{{ mensajesError['fecha_inicio'] }}</div>
         </div>
 
         <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Fecha de término</label>
@@ -257,8 +262,8 @@
             [ngClass]="{'is-invalid': fechaTermino.invalid && fechaTermino.touched || fechaTermino.invalid && permisosForm.submitted,
                     'is-valid': fechaTermino.valid && fechaTermino.touched || fechaTermino.valid && permisosForm.submitted}"
           />
-          <div class="invalid-feedback" *ngIf="mensajesError.dias_habiles">{{ mensajesError.dias_habiles }}</div>
-          <div class="invalid-feedback" *ngIf="mensajesError.fecha_fin">{{ mensajesError.fecha_fin }}</div>
+          <div class="invalid-feedback" *ngIf="mensajesError['dias_habiles']">{{ mensajesError['dias_habiles'] }}</div>
+          <div class="invalid-feedback" *ngIf="mensajesError['fecha_fin']">{{ mensajesError['fecha_fin'] }}</div>
         </div>
       </div>
 
@@ -323,7 +328,7 @@
     <button class="btn btn-success" (click)="guardarPermiso()" [hidden]="!nuevo"
             [disabled]="permisosForm.invalid"><i class="fas fa-save"></i> Guardar
     </button>
-    <button class="btn btn-warning" (click)="editarPermiso()" [hidden]="nuevo"
+    <button class="btn btn-success" (click)="editarPermiso()" [hidden]="nuevo"
             [disabled]="permisosForm.invalid"><i class="fas fa-save"></i> Guardar cambios
     </button>
 

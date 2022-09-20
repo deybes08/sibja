@@ -8,16 +8,14 @@ import {environment} from '../../../../environments/environment';
 import {PaginadorService} from '../../../components/paginador/paginador.service';
 import {Empleado} from '../../../entities/empleado';
 import {FilePersonal} from '../../../entities/filepersonal';
-// import {KardexlicenciasService} from './kardexlicencias.service';
 import {LoginService} from '../login/login.service';
 import {TipoPermisoService} from '../tipo-permiso/tipo-permiso.service';
 import {TipoPermiso} from '../../../entities/TipoPermiso';
-import {mensajes} from '../../../config/constantes';
+import {fecha, mensajes} from '../../../config/constantes';
 import {FilePersonalService} from '../filepersonal/file-personal.service';
 import {PermisoService} from '../permiso/permiso.service';
 import {Permiso} from '../../../entities/Permiso';
 import {ParametrosBusquesdaPermisos, TipoEstado} from '../../../parametros/ParametrosBusquesdaPermisos';
-import {Provincia} from '../../../entities/Provincia';
 
 
 @Component({
@@ -84,7 +82,7 @@ export class KardexlicenciasComponent implements OnInit {
 
   ngOnInit() {
     this.tituloPanel = 'PERMISOS SOLICITADOS';
-    this.parametrosBusqueda = new ParametrosBusquesdaPermisos(TipoEstado.TODOS, '2022-01-01', '2022-09-20',
+    this.parametrosBusqueda = new ParametrosBusquesdaPermisos(TipoEstado.TODOS, '2022-01-01', fecha(new Date()),
       '08:00', '16:30', this.loginService.usuario.idusuario);
     this.pagina = 0;
     this.cargando = false;
@@ -95,7 +93,6 @@ export class KardexlicenciasComponent implements OnInit {
     this.motivo = '';
     this.pFechas = true;
   }
-
   // Obtener el file personal del usuario logueado
   getFilePersonalUsurario(idUsuario: number) {
     this.filePersonalService.getFilePersonalUsuario(idUsuario).subscribe((data: FilePersonal) => {
@@ -106,8 +103,7 @@ export class KardexlicenciasComponent implements OnInit {
   // Recupera todos los tipos de permisos
   getAllTipoPermisos() {
     this.tipoPermisoService.getAllTipoPermisos().subscribe((data: TipoPermiso[]) => {
-      this.tipoPermisos =  data;
-      console.log('data', data);
+      this.tipoPermisos = data.filter(tipo => tipo.estado === true); // solo con estado true
     });
   }
 
@@ -151,10 +147,6 @@ export class KardexlicenciasComponent implements OnInit {
     this.getAllPermisosUsuario(this.parametrosBusqueda);
   }
 
-  obtenerRegistro(permiso: Permiso) {
-    console.log('permiso: ', permiso);
-  }
-
   validarDatos(disparador) {
     const fechaHoy = new Date();
     const fecha1 = new Date(this.valorFechaInicioModal);
@@ -188,7 +180,6 @@ export class KardexlicenciasComponent implements OnInit {
         if (fecha1.getDay() === 4) {
           const dias = (fecha2.getDate() - fecha1.getDate()) - 2;
           if (dias > this.tipoPermiso.cantidadMaxima) {
-            console.log('resta:', (fecha2.getDate() - fecha1.getDate()));
             this.valorFechaTerminoModal = undefined;
             swal.fire('Fecha fin', mensajes['fecha_fin'].fecha_maxima, 'error');
             this.mensajesError['fecha_fin'] = mensajes['fecha_fin'].fecha_maxima;
@@ -211,9 +202,7 @@ export class KardexlicenciasComponent implements OnInit {
     if (disparador === 'horaTermino') {
       auxHoraTermino = this.valorHoraTerminoModal.split(':');
       auxHoraInicio = this.valorHoraInicioModal.split(':');
-      console.log('horaInicioParse', parseInt(auxHoraInicio[0], 0));
       const horas = parseInt(auxHoraTermino[0], 0) - parseInt(auxHoraInicio[0], 0);
-      console.log('horas....', horas);
       if (horas === this.tipoPermiso.cantidadMaxima) {
         if (parseInt(auxHoraTermino[1], 0) > 0) {
           this.mensajesError['hora_termino'] = mensajes['hora_termino'].hora_maxima;
@@ -248,7 +237,6 @@ export class KardexlicenciasComponent implements OnInit {
       fechaSolicitud: undefined,
       idJustificacion: null
     };
-    console.log('dataEnviar:', dataEnviar);
     this.permisoService.createPermiso(dataEnviar).subscribe((data: Permiso) => {
       swal.fire({
         title: 'Nuevo Registro',
@@ -277,7 +265,6 @@ export class KardexlicenciasComponent implements OnInit {
       fechaSolicitud: this.fechaSolicitud,
       idJustificacion: this.idJustificacion
     };
-    console.log('dataEnviar:', dataEnviar);
     this.permisoService.updatePermiso(dataEnviar).subscribe((data: Permiso) => {
       swal.fire({
         title: 'Editar Registro',
@@ -289,6 +276,25 @@ export class KardexlicenciasComponent implements OnInit {
         this.close();
         this.getAllPermisosUsuario(this.parametrosBusqueda);
       });
+    });
+  }
+
+  eliminarPermiso(id: number) {
+    swal.fire({
+      title: 'Esta seguro?',
+      text: '¡No podrás revertir esto!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, eliminalo!'
+    }).then((result) => {
+      if (result.value) {
+        this.permisoService.deletePermiso(id).subscribe((data) => {
+          swal.fire('Eliminado!', `${data.mensaje}`, 'success');
+          this.getAllPermisosUsuario(this.parametrosBusqueda);
+        });
+      }
     });
   }
 
@@ -304,8 +310,8 @@ export class KardexlicenciasComponent implements OnInit {
 
   amPermisos(permiso: Permiso, am) {
     this.ngModal.open(am, this.modalOptions);
-    console.log('permiso:', permiso);
     if (permiso !== undefined) {
+
       this.titulo = 'Editar solicitud de permiso';
       this.permiso = permiso;
       this.tipoPermiso = permiso.tipoPermiso;
@@ -317,19 +323,10 @@ export class KardexlicenciasComponent implements OnInit {
       this.fechaSolicitud = permiso.fechaSolicitud;
       this.motivo =  permiso.motivo;
       this.nuevo = false;
-      console.log('TipoPermiso:', permiso.tipoPermiso);
+      console.log('permiso:', { permiso });
 
-      // this.getAllTipoPermisos();
-      // this.kardexlicencia = kardexlicencia;
-
-      /*this.valorFechaInicioModal = this.kardexlicencia['fechaInicio'];
-      this.valorFechaTerminoModal = this.kardexlicencia['fechaTermino'];
-      this.valorHoraInicioModal = this.kardexlicencia['horaInicio'];
-      this.valorHoraTerminoModal = this.kardexlicencia['horaTermino'];
-
-      this.seleccionarCampos();
-      this.nuevo = false;*/
     } else {
+
       this.nuevo = true;
       this.titulo = 'Nuevo solicitud de permiso';
       this.permiso = undefined;
@@ -341,9 +338,7 @@ export class KardexlicenciasComponent implements OnInit {
       this.idJustificacion = undefined;
       this.fechaSolicitud = undefined;
       this.motivo =  '';
-      /*this.kardexlicencia = new KardexLicencia();
-      this.nuevo = true;
-      this.resetCampos();*/
+
     }
   }
 
