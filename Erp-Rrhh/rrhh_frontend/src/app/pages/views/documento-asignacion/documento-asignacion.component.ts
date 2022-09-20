@@ -23,8 +23,7 @@ import { DocumentoAsignacionService } from './documento-asignacion.service';
 
 @Component({
   selector: 'app-documento-asignacion',
-  templateUrl: './documento-asignacion.component.html',
-  styleUrls: ['./documento-asignacion.component.css']
+  templateUrl: './documento-asignacion.component.html'
 })
 export class DocumentoAsignacionComponent implements OnInit {
 
@@ -246,7 +245,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     })
     .then((result) => {
       if (result.value) {
-        this.asignacionCentroSalud.activo = false;
+        asignacionCentroSalud.activo = false;
         this.asignacionCentroSaludService.updateAsignacionCentroSalud(asignacionCentroSalud)
         .subscribe((response) => {
           swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');
@@ -268,7 +267,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     })
     .then((result) => {
       if (result.value) {
-        this.asignacionCentroSalud.activo = true;
+        asignacionCentroSalud.activo = true;
         this.asignacionCentroSaludService.updateAsignacionCentroSalud(asignacionCentroSalud)
         .subscribe((response) => {
           swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');
@@ -316,8 +315,7 @@ export class DocumentoAsignacionComponent implements OnInit {
         this.documentoAsignacionService.updateDocumentacionAsignacion(documentoAsignacion)
         .subscribe((response) => {
           swal.fire('Dar de Alta!', `${response.mensaje}`, 'success');
-          // this.getBuscarDocumentacionAsignacion();
-          // this.getMemorandumAsignacionActiva();
+          this.getBuscarDocumentacionAsignacion();
         });
       }
     });
