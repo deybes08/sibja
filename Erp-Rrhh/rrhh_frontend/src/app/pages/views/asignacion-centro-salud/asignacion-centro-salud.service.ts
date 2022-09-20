@@ -1,13 +1,12 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs-compat';
-import { environment } from '../../../../environments/environment';
-import { AsignacionCentroSalud } from '../../../entities/AsignacionCentroSalud';
-import { Medico } from '../../../entities/Medico';
-import { catchError, map, tap } from 'rxjs/operators';
 import { throwError } from 'rxjs';
+import { Observable } from 'rxjs-compat';
+import { catchError } from 'rxjs/operators';
+import { environment } from '../../../../environments/environment';
+import { DocumentoAsignacion } from '../../../entities/DocumentoAsignacion';
+import { AsignacionCentroSalud } from '../../../entities/AsignacionCentroSalud';
 import swal from 'sweetalert2';
-
 
 @Injectable({
   providedIn: 'root'
@@ -18,24 +17,11 @@ export class AsignacionCentroSaludService {
 
   constructor(private http: HttpClient) { }
 
-  getAllAsignacionCentroSaludByNroDocumentoAsignacion(page: number, medico: Medico, buscar: string): Observable<any> {
-    return this.http.get(`${this.host}/${page}/${medico.idpersona}/${buscar}`).pipe(
-      tap((response: any) => {
-        (response.content as AsignacionCentroSalud[]).forEach(asignacionCentroSalud => {});
-      }),
-      map((response: any) => {
-        (response.content as AsignacionCentroSalud[]).map(asignacionCentroSalud => {
-          return asignacionCentroSalud;
-        });
-        return response;
-      }),
-      tap(response => {
-        (response.content as AsignacionCentroSalud[]).forEach(asignacionCentroSalud => {});
-      })
-    );
+  getAllCentrosSaludAsignados(documentoAsignacion: DocumentoAsignacion): Observable<AsignacionCentroSalud[]> {
+    return this.http.get<AsignacionCentroSalud[]>(`${this.host}/asignados/${documentoAsignacion.idDocumentoAsignacion}`);
   }
 
-  createAsignacion(asignacionCentroSalud: AsignacionCentroSalud): Observable<any> {
+  createAsignacionCentroSalud(asignacionCentroSalud: AsignacionCentroSalud): Observable<any> {
     return this.http.post<any>(this.host, asignacionCentroSalud).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
@@ -45,21 +31,13 @@ export class AsignacionCentroSaludService {
     );
   }
 
-  updateAsignacion(asignacionCentroSalu: AsignacionCentroSalud): Observable<any> {
-    return this.http.put<any>(`${this.host}/${asignacionCentroSalu.idAsignacionCentroSalud}`, asignacionCentroSalu).pipe(
-      catchError(e => {
-        console.log(e.error.mensaje);
-        swal.fire('Error al Editar', e.error.mensaje, 'error');
-        return throwError(e);
-      })
-    );
-  }
-
-  getAsignacionCentroSaludActiva(medico: Medico): Observable<any> {
-    return this.http.get<any>(`${this.host}/activo/${medico.idpersona}`).pipe(
-      catchError(e => {
-        console.log(e.error.mensaje);
-        swal.fire('Error al Crear', e.error.mensaje, 'error');
+  updateAsignacionCentroSalud(asignacionCentroSalud: AsignacionCentroSalud):Observable<any>{
+    return this.http.put<any>(`${this.host}/${asignacionCentroSalud.idAsignacionCentrosalud}`, asignacionCentroSalud).pipe(
+      catchError(e=>{
+        if(e.status == 400){
+          return throwError(e);
+        }
+        console.error(e.error.mensaje);
         return throwError(e);
       })
     );

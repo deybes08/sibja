@@ -4,6 +4,7 @@ import { Observable } from 'rxjs-compat';
 import { environment } from '../../../../environments/environment';
 import { AsignacionCentroSalud } from '../../../entities/AsignacionCentroSalud';
 import { CentroSalud } from '../../../entities/centro-salud';
+import { DocumentoAsignacion } from '../../../entities/DocumentoAsignacion';
 import { Municipio } from '../../../entities/Municipio';
 
 @Injectable({
@@ -15,7 +16,8 @@ export class CentroSaludService {
 
   constructor(private http: HttpClient) { }
 
-  getCentrosSaludDisponibles(municipio: Municipio, asignacionCentroSalud: AsignacionCentroSalud): Observable<CentroSalud[]> {
-    return this.http.get<CentroSalud[]>(`${this.host}/centrosSaludDisponibleByMunicipioAsignacion/${municipio.idMunicipio}/${asignacionCentroSalud.idAsignacionCentroSalud}`);
+  getCentrosSaludDisponibles(municipio: Municipio, documentoAsignacion: DocumentoAsignacion): Observable<CentroSalud[]> {
+    console.log('DocumentoAsignacionCentro:', documentoAsignacion);
+    return this.http.get<CentroSalud[]>(`${this.host}/centrosSaludDisponibleByMunicipioAsignacion/${municipio.idMunicipio}/${documentoAsignacion.idDocumentoAsignacion}`);
   }
 }

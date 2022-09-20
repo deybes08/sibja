@@ -1,6 +1,7 @@
 package bo.gob.bja.rrhhbackend.entities;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import javax.persistence.Column;
@@ -25,26 +26,25 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name = "trabajo_centro_salud", schema = "rrhh")
-public class TrabajoCentroSalud implements Serializable{
+@Table(name = "documento_asignacion", schema = "rrhh")
+public class DocumentoAsignacion implements Serializable{
     
     private static final long serialVersionUID = 1L;
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_trabajo_centro_salud")
-    private Long idTrabajoCentroSalud;
+    @Column(name = "id_documento_asignacion")
+    private Long idDocumentoAsignacion;
+    @Column(name = "nro_documento_asignacion")
+    private String nroDocumentoAsignacion;
+    @Column(name = "fecha_asignacion")
+    private LocalDate fechaAsignacion;
     private Boolean activo;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_centro_salud")
-    private CentroSalud centroSalud;
-
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_asignacion_centro_salud")
-    private AsignacionCentroSalud asignacionCentroSalud;
+    @JoinColumn(name = "idpersona")
+    private Medico medico;
 
     /********************AUDITORIA********************************/
     @Column(columnDefinition = "boolean default true", nullable = false, name = "estado_registro")
@@ -66,12 +66,12 @@ public class TrabajoCentroSalud implements Serializable{
     @PrePersist
     public void prePersist() {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
-        .getRequest();
-        fechaCreacion = LocalDateTime.now();
-        estadoRegistro = true;
-        hostCreacion = request.getRemoteHost();
-        usuarioCreacion = request.getUserPrincipal().getName();
-        activo = true;
+           .getRequest();
+           fechaCreacion = LocalDateTime.now();
+           estadoRegistro = true;
+           hostCreacion = request.getRemoteHost();
+           usuarioCreacion = request.getUserPrincipal().getName();
+           activo = true;
     }
 
     @PreUpdate
