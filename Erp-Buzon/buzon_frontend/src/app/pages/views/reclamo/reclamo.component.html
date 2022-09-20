@@ -225,7 +225,7 @@
                 >
                   <option value="undefined" disabled selected>Puntos de Distribución</option>
                   <option *ngFor="let puntoDistribucion of puntosDistribucionSedem" [ngValue]="puntoDistribucion">
-                    {{ puntoDistribucion.nombre }}
+                    {{puntoDistribucion.nombre}} - {{puntoDistribucion.direccion }}
                   </option>
                 </select>
                 <div class="invalid-feedback">

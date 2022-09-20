@@ -34,7 +34,7 @@ export class ReporteReclamosComponent implements OnInit {
     private usuarioService: UsuarioService
   ) {
     this.fechainicio = {year: danio, month: 1, day: 1};
-    this.fechafin = {year: danio, month: dmes, day: ddia};
+    this.fechafin = {year: danio, month: dmes, day: ddia+1};
   }
 
   ngOnInit() {
