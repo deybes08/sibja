@@ -26,12 +26,12 @@ public class RevisionPermisoRestCtrl {
     @Autowired
     private IRevisionPermisoService revisionPermisoService;
 
-    @GetMapping("/permisoEspecial/page/{page}")
+    @GetMapping("/revisionPermiso/page/{page}")
     public Page<RevisionPermiso> index(@PathVariable Integer page) {
         return revisionPermisoService.findAll(PageRequest.of(page, 10));
     }
 
-    @GetMapping("/permisoEspecial/{id}")
+    @GetMapping("/revisionPermiso/{id}")
     public ResponseEntity<?> show(@PathVariable Long id) {
 
         RevisionPermiso permisoEspecial = null;
@@ -52,7 +52,7 @@ public class RevisionPermisoRestCtrl {
         return new ResponseEntity<>(permisoEspecial, HttpStatus.OK);
     }
 
-    @PostMapping("/permisoEspecial")
+    @PostMapping("/revisionPermiso")
     public ResponseEntity<?> create(@RequestBody RevisionPermiso permisoEspecial) {
 
         RevisionPermiso permisoEspecialNew = null;
@@ -72,7 +72,7 @@ public class RevisionPermisoRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    @PutMapping("/permisoEspecial/{id}")
+    @PutMapping("/revisionPermiso/{id}")
     public ResponseEntity<?> update(@RequestBody RevisionPermiso permisoEspecial, @PathVariable Long id) {
 
         RevisionPermiso permisoEspecialActual = revisionPermisoService.findById(id);
@@ -99,7 +99,7 @@ public class RevisionPermisoRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    @DeleteMapping("/permisoEspecial/{id}")
+    @DeleteMapping("/revisionPermiso/{id}")
     public ResponseEntity<?> delete(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();
         try {
