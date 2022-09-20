@@ -117,7 +117,7 @@
     </div>
 </panel>
 
-<!-- modal asignacion de centros de salud -->
+<!-- modal Documento Asignacion -->
 <ng-template #modalAsignacion let-c="close" let-d="dismiss" >
     <div class="modal-header">
     <h4 class="modal-title">{{ titulomodal }}</h4>
@@ -159,10 +159,10 @@
             <!-- ver lista de asignaciones -->
             <div [hidden]="!verDetalleAsignacion">
                 <div class="table-responsive">
-                    <div class="alert alert-info" *ngIf="centroSaludAsignados?.length == 0">
+                    <div class="alert alert-info" *ngIf="documentosAsignaciones?.length == 0">
                         <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                     </div>
-                    <table class="table" *ngIf="centroSaludAsignados?.length>0">
+                    <table class="table" *ngIf="documentosAsignaciones?.length>0">
                         <thead>
                             <tr>
                                 <th>Nro.</th>
@@ -173,20 +173,25 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let centroSaludAsignado of centroSaludAsignados; let i = index ">
+                            <tr *ngFor="let documentoAsignacion of documentosAsignaciones; let i = index ">
                                 <td>{{i + 1}}</td>
                 
                                 <td>
-                                    <b class="text-info">{{ centroSaludAsignado.fechaAsignacion }}</b>
+                                    <b class="text-info">{{ documentoAsignacion.fechaAsignacion }}</b>
                                 </td>
                 
                                 <td>
-                                    <b class="text-info">{{ centroSaludAsignado.nroDocumentoAsignacion}}</b>
+                                    <b class="text-info">{{ documentoAsignacion.nroDocumentoAsignacion}}</b>
                                 </td>
 
                                 <td>
+<<<<<<< HEAD:Erp-Rrhh/rrhh_frontend/src/app/pages/views/asignacion-centro-salud/asignacion-centro-salud.component.html
                                     <label class="label label-success" *ngIf="centroSaludAsignado.activo">VIGENTE</label>
                                     <label class="label label-danger" *ngIf="!centroSaludAsignado.activo">CERRADO</label>
+=======
+                                    <label class="label label-success" *ngIf="documentoAsignacion.activo">VIGENTE</label>
+                                    <label class="label label-danger" *ngIf="!documentoAsignacion.activo">CERRADO</label>
+>>>>>>> 536c20cfa350508b6b17b752bc4728370ac889e5:Erp-Rrhh/rrhh_frontend/src/app/pages/views/documento-asignacion/documento-asignacion.component.html
                                 </td>
                 
                                 <td class="text-center">
@@ -195,7 +200,7 @@
                                     class="btn btn-sm btn-primary mr-1" 
                                     title="DETALLE CENTRO DE SALUD"
                                     [disabled]="estadoBoton == false" 
-                                    (click)="detalleAsignacionCentroSalud(centroSaludAsignado)">
+                                    (click)="detalleDocumentoAsignacion(documentoAsignacion)">
                                         <i class="fa fa-hospital"></i>
                                     </button>
 
@@ -203,8 +208,8 @@
                                     href="javascript:void(0)" 
                                     class="btn btn-sm btn-danger" 
                                     title="DAR DE BAJA LA ASIGNACION"
-                                    [hidden]="!centroSaludAsignado.activo"
-                                    (click)="darBajaAsignacion(centroSaludAsignado)">
+                                    [hidden]="!documentoAsignacion.activo"
+                                    (click)="darBajaDocumentoAsignacion(documentoAsignacion)">
                                         <i class="fa fa-trash"></i>
                                     </button>
 
@@ -212,8 +217,8 @@
                                     href="javascript:void(0)" 
                                     class="btn btn-sm btn-success mr-1" 
                                     title="DAR DE ALTA ASIGNACION"
-                                    [hidden]="centroSaludAsignado.activo"
-                                    (click)="darAtalAsignacion(centroSaludAsignado)">
+                                    [hidden]="documentoAsignacion.activo"
+                                    (click)="darAltaDocumentoAsignacion(documentoAsignacion)">
                                         <i class="fa fa-thumbs-up"></i>
                                     </button>
                                 </td>
@@ -222,7 +227,7 @@
                     </table>
                     <ngb-pagination 
                     class="d-flex justify-content-center table-responsive" 
-                    *ngIf="centroSaludAsignados?.length>0" 
+                    *ngIf="documentosAsignaciones?.length>0" 
                     (pageChange)="cambioPagina($event)" 
                     [collectionSize]="totalElements" 
                     [(page)]="currenPage"
@@ -247,7 +252,7 @@
                             <mat-label>Fecha de Inicio</mat-label>
                             <input 
                             matInput [matDatepicker]="picker1" 
-                            [(ngModel)]="asignacionCentroSalud.fechaAsignacion" 
+                            [(ngModel)]="documentoAsignacion.fechaAsignacion" 
                             name="fechaAsignacion"
                             readonly 
                             required>
@@ -260,7 +265,7 @@
                             <label><b>Nro. del documento de asignación</b></label>
                             <input 
                             type="text" 
-                            [(ngModel)]="asignacionCentroSalud.nroDocumentoAsignacion" 
+                            [(ngModel)]="documentoAsignacion.nroDocumentoAsignacion" 
                             name="nroDocumentoAsignacion" 
                             class="form-control" 
                             placeholder="Ej.: MEM-001"
@@ -292,6 +297,7 @@
 
             <!-- Asignación de centros de salud -->
             <div [hidden]="!verCentrosAsignados">
+<<<<<<< HEAD:Erp-Rrhh/rrhh_frontend/src/app/pages/views/asignacion-centro-salud/asignacion-centro-salud.component.html
                 <div class="row">
                     <div class="input-group">
                         <select
@@ -341,14 +347,73 @@
                             <i class="fas fa-arrow-left"></i> 
                             Volver
                         </button>
+=======
+                <form #myForm="ngForm">
+                    <div class="row">
+                        <div class="input-group">
+                            <select
+                            class="form-control small p-l-5 p-r-5"
+                            name="municipio"
+                            [(ngModel)]="municipio"
+                            (ngModelChange)="getCentroSaludDisponibles()"
+                            [disabled] = "!documentoAsignacion.activo"
+                            title="MUNICIPIO"
+                            #muni="ngModel"
+                            [ngClass]="{'is-invalid': muni?.errors && (muni?.touched || muni?.dirty), 'is-valid':muni?.valid}"
+                            required
+                            >
+                                <option value="undefined" disabled selected>Municipio</option>
+                                <option *ngFor="let municipio of municipios" [ngValue]="municipio">
+                                    {{ municipio.descripcion }}
+                                </option>
+                            </select>
+    
+                            <select
+                            class="form-control small p-l-5 p-r-5"
+                            name="centroSalud"
+                            [(ngModel)]="asignacionCentroSalud.centroSalud"
+                            title="CENTRO DE SALUD"
+                            [disabled] = "!documentoAsignacion.activo"
+                            #cs="ngModel"
+                            [ngClass]="{'is-invalid': cs?.errors && (cs?.touched || cs?.dirty), 'is-valid':cs?.valid}"
+                            required
+                            >
+                                <option 
+                                value="undefined" 
+                                disabled selected>
+                                    Centro de Salud
+                                </option>
+                                <option 
+                                *ngFor="let centroSalud of centrosSaludDisponibles" 
+                                [ngValue]="centroSalud">
+                                    {{ centroSalud.nombreCentroSalud }}
+                                </option>
+                            </select>
+    
+                            <button 
+                            class="btn btn-primary" 
+                            (click)="createTrabajoCentroSalud()"
+                            [disabled]="myForm.invalid || !documentoAsignacion.activo">
+                                <i class="fas fa-plus"></i> 
+                                Agregar Centro Salud
+                            </button>
+    
+                            <button 
+                            class="btn btn-black" 
+                            (click)="volver()">
+                                <i class="fas fa-arrow-left"></i> 
+                                Volver
+                            </button>
+                        </div>
+>>>>>>> 536c20cfa350508b6b17b752bc4728370ac889e5:Erp-Rrhh/rrhh_frontend/src/app/pages/views/documento-asignacion/documento-asignacion.component.html
                     </div>
-                </div>
+                </form>
 
                 <div class="table-responsive mt-3">
-                    <div class="alert alert-info" *ngIf="trabajoCentrosSalud?.length == 0">
+                    <div class="alert alert-info" *ngIf="asignacionesCentrosSalud?.length == 0">
                         <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                     </div>
-                    <table class="table" *ngIf="trabajoCentrosSalud?.length>0">
+                    <table class="table" *ngIf="asignacionesCentrosSalud?.length>0">
                         <thead>
                             <tr>
                                 <th>Nro.</th>
@@ -359,58 +424,66 @@
                                 <th>Municipio</th>
                                 <th>Establecimiento de Salud</th>
                                 <th>Estado</th>
+<<<<<<< HEAD:Erp-Rrhh/rrhh_frontend/src/app/pages/views/asignacion-centro-salud/asignacion-centro-salud.component.html
                                 <th *ngIf="asignacionCentroSalud.activo">Opciones</th>
+=======
+                                <th *ngIf="documentoAsignacion.activo">Opciones</th>
+>>>>>>> 536c20cfa350508b6b17b752bc4728370ac889e5:Erp-Rrhh/rrhh_frontend/src/app/pages/views/documento-asignacion/documento-asignacion.component.html
                             </tr>
                         </thead>
                         <tbody>
-                            <tr *ngFor="let trabajoCentroSalud of trabajoCentrosSalud; let i = index ">
+                            <tr *ngFor="let asignacion of asignacionesCentrosSalud; let i = index ">
                                 <td>{{i + 1}}</td>
                 
                                 <td>
-                                    <b class="text-info"> {{ trabajoCentroSalud.asignacionCentroSalud.fechaAsignacion }} </b>
+                                    <b class="text-info"> {{ asignacion.documentoAsignacion.fechaAsignacion }} </b>
                                 </td>
                 
                                 <td>
-                                    <b class="text-info"> {{ trabajoCentroSalud.centroSalud.codigo }} </b>
+                                    <b class="text-info"> {{ asignacion.centroSalud.codigo }} </b>
                                 </td>
 
                                 <td>
-                                    <b class="text-info"> {{ trabajoCentroSalud.centroSalud.municipio.provincia.departamento.descripcion }} </b>
+                                    <b class="text-info"> {{ asignacion.centroSalud.municipio.provincia.departamento.descripcion }} </b>
                                 </td>
 
                                 <td>
-                                    <b class="text-info"> {{ trabajoCentroSalud.centroSalud.municipio.provincia.descripcion }} </b>
+                                    <b class="text-info"> {{ asignacion.centroSalud.municipio.provincia.descripcion }} </b>
                                 </td>
 
                                 <td>
-                                    <b class="text-info"> {{ trabajoCentroSalud.centroSalud.municipio.descripcion }} </b>
+                                    <b class="text-info"> {{ asignacion.centroSalud.municipio.descripcion }} </b>
                                 </td>
 
                                 <td>
-                                    <b class="text-info"> {{ trabajoCentroSalud.centroSalud.nombreCentroSalud }} </b>
+                                    <b class="text-info"> {{ asignacion.centroSalud.nombreCentroSalud }} </b>
                                 </td>
 
                                 <td>
-                                    <label class="label label-success" *ngIf="trabajoCentroSalud.activo">VIGENTE</label>
-                                    <label class="label label-danger" *ngIf="!trabajoCentroSalud.activo">CERRADO</label>
+                                    <label class="label label-success" *ngIf="asignacion.activo">VIGENTE</label>
+                                    <label class="label label-danger" *ngIf="!asignacion.activo">CERRADO</label>
                                 </td>
                 
+<<<<<<< HEAD:Erp-Rrhh/rrhh_frontend/src/app/pages/views/asignacion-centro-salud/asignacion-centro-salud.component.html
                                 <td class="text-center" *ngIf="asignacionCentroSalud.activo">
+=======
+                                <td class="text-center" *ngIf="documentoAsignacion.activo">
+>>>>>>> 536c20cfa350508b6b17b752bc4728370ac889e5:Erp-Rrhh/rrhh_frontend/src/app/pages/views/documento-asignacion/documento-asignacion.component.html
                                     <button 
                                     href="javascript:void(0)" 
                                     class="btn btn-sm btn-success mr-1" 
                                     title="ASIGNAR CENTRO DE SALUD"
-                                    [hidden]="trabajoCentroSalud.activo"
-                                    (click)="asignarCentroSalud(trabajoCentroSalud)">
+                                    [hidden]="asignacion.activo"
+                                    (click)="asignarCentroSalud(asignacion)">
                                         <i class="fa fa-thumbs-up"></i>
                                     </button>
 
                                     <button 
                                     href="javascript:void(0)" 
                                     class="btn btn-sm btn-danger" 
-                                    title="DAR DE BAJA LA ASIGNACION"
-                                    [hidden]="!trabajoCentroSalud.activo" 
-                                    (click)="desasignarCentroSalud(trabajoCentroSalud)">
+                                    title="DAR DE BAJA EL CENTRO DE SALUD"
+                                    [hidden]="!asignacion.activo" 
+                                    (click)="desasignarCentroSalud(asignacion)">
                                         <i class="fa fa-trash"></i>
                                     </button>
                                 </td>
@@ -431,4 +504,4 @@
         </button>
     </div>
 </ng-template>
-<!-- Fin modal asignacion de centros de salud -->
+<!-- Fin documento asignacion -->

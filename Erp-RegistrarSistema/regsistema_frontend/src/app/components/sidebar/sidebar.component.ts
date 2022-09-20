@@ -192,6 +192,7 @@ export class SidebarComponent implements AfterViewChecked {
         this.menus = response;
       });
   }
+<<<<<<< HEAD
  getEmpleado() {
     this.empleadoService.getEmpleado(this.dusuario.persona.idpersona).subscribe((response) => {
       this.doficina = response.oficina.descripcion;
@@ -213,3 +214,7 @@ export class SidebarComponent implements AfterViewChecked {
     })
   }
 }
+=======
+
+}
+>>>>>>> 536c20cfa350508b6b17b752bc4728370ac889e5

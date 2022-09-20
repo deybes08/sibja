@@ -30,10 +30,8 @@ import { DocumentoComponent } from './pages/views/documento/documento.component'
 import { RequisitoComponent } from './pages/views/requisito/requisito.component';
 import { OficinaComponent } from './pages/views/oficina/oficina.component';
 import { DetalleRequisitoComponent } from './pages/views/detalle-requisito/detalle-requisito.component';
-import { TipoDocumentoSegipComponent } from './pages/views/tipo-documento-segip/tipo-documento-segip.component';
-import { AsignacionCentroSaludComponent } from './pages/views/asignacion-centro-salud/asignacion-centro-salud.component';
-import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar-permisos.component';
-import { FormularioPermisosComponent } from './pages/views/permisosespeciales/formulario/formulario-permisos.component';
+import { DocumentoAsignacionComponent } from './pages/views/documento-asignacion/documento-asignacion.component';
+
 // Home
 
 
@@ -69,10 +67,7 @@ const routes: Routes = [
   { path: 'requisito', component: RequisitoComponent, canActivate: [AuthGuard], data: { title: 'Requisito' } },
   { path: 'oficina', component: OficinaComponent, canActivate: [AuthGuard], data: { title: 'Oficina' } },
   { path: 'detalleRequisitos', component: DetalleRequisitoComponent, canActivate: [AuthGuard], data: { title: 'Detalle Requisitos' } },
-  { path: 'tipoDocumentoSegip', component: TipoDocumentoSegipComponent, canActivate: [AuthGuard], data: { title: 'Tipo Documento Segip' } },
-  { path: 'asignacionCentroSalud', component: AsignacionCentroSaludComponent, canActivate: [AuthGuard], data: { title: 'Asignacion centro de salud' } },
-  { path: 'permisosespeciales', component: ListarPermisosComponent, canActivate: [AuthGuard], data: { title: 'Permisos de 8 hrs.' } },
-  { path: 'formulario', component: FormularioPermisosComponent, canActivate: [AuthGuard], data: { title: 'Formulario' } }
+  { path: 'documentoAsignacion', component: DocumentoAsignacionComponent, canActivate: [AuthGuard], data: { title: 'Documento Asignación' } },
 ];
 
 @NgModule({
