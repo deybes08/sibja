@@ -31,8 +31,6 @@ import { RequisitoComponent } from './pages/views/requisito/requisito.component'
 import { OficinaComponent } from './pages/views/oficina/oficina.component';
 import { DetalleRequisitoComponent } from './pages/views/detalle-requisito/detalle-requisito.component';
 import { DocumentoAsignacionComponent } from './pages/views/documento-asignacion/documento-asignacion.component';
-import { TipoDocumentoSegipComponent } from './pages/views/tipoocumento-segip/tipo-documento-segip.component';
-import { AsignacionCentroSaludComponent } from './pages/views/asignacion-centro-salud/asignacion-centro-salud.component';
 import {TipoPermisoComponent} from './pages/views/tipo-permiso/tipo-permiso.component';
 
 // Home
@@ -71,8 +69,6 @@ const routes: Routes = [
   { path: 'oficina', component: OficinaComponent, canActivate: [AuthGuard], data: { title: 'Oficina' } },
   { path: 'detalleRequisitos', component: DetalleRequisitoComponent, canActivate: [AuthGuard], data: { title: 'Detalle Requisitos' } },
   { path: 'documentoAsignacion', component: DocumentoAsignacionComponent, canActivate: [AuthGuard], data: { title: 'Documento Asignación' } },
-  { path: 'tipoDocumentoSegip', component: TipoDocumentoSegipComponent, canActivate: [AuthGuard], data: { title: 'Tipo Documento Segip' } },
-  { path: 'asignacionCentroSalud', component: AsignacionCentroSaludComponent, canActivate: [AuthGuard], data: { title: 'Asignacion centro de salud' } },
   { path: 'tipopermisos', component: TipoPermisoComponent, canActivate: [AuthGuard], data: { title: 'Gestionar tipo de permisos' } }
 ];
 
