@@ -1,9 +1,13 @@
 package bo.gob.bja.rrhhbackend.controllers;
 
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
 import bo.gob.bja.rrhhbackend.entities.PermisoEspecial;
 import bo.gob.bja.rrhhbackend.entities.PermisoHora;
+import bo.gob.bja.rrhhbackend.entities.Usuario;
+import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
 import bo.gob.bja.rrhhbackend.services.IPermisoEspecialService;
 import bo.gob.bja.rrhhbackend.services.IPermisoHoraService;
+import bo.gob.bja.rrhhbackend.services.IUsuarioService;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
@@ -31,6 +35,12 @@ public class PermisoHoraRestCtrl {
 
     @Autowired
     private IPermisoEspecialService permisoEspecialService;
+    
+    @Autowired
+    private IUsuarioService usuarioService;
+    
+    @Autowired
+    private IFilePersonalService fllePersonalService;
 
     @GetMapping("/permisoHora/{id}")
     public List<PermisoHora> index(@PathVariable Long id) {
@@ -41,7 +51,9 @@ public class PermisoHoraRestCtrl {
     public ResponseEntity<?> create(@RequestBody PermisoHora permisoHora) {
         
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        System.out.println("us"+auth.getName());
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        
+        FilePersonal filePersonal = fllePersonalService.findbyIdUsuario(usuario.getIdusuario());
         
         PermisoHora permisoHoraNew = null;
         Map<String, Object> response = new HashMap<>();
@@ -59,7 +71,9 @@ public class PermisoHoraRestCtrl {
                 permisoEspecial.setAprobadoSuperior(Boolean.FALSE);
                 permisoEspecial.setFechaInicio(permisoHora.getPermisoEspecial().getFechaInicio());
                 permisoEspecial.setFechaTermino(permisoHora.getPermisoEspecial().getFechaTermino());
-                permisoEspecial.setFilePersonal(permisoHora.getPermisoEspecial().getFilePersonal());
+                //
+                permisoEspecial.setFilePersonal(filePersonal);
+                //
                 permisoEspecialNew = permisoEspecialService.save(permisoEspecial);
 
                 permisoHora.setPermisoEspecial(permisoEspecialNew);

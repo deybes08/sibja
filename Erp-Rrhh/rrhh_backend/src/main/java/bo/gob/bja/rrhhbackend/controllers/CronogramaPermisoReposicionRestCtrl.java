@@ -2,7 +2,6 @@ package bo.gob.bja.rrhhbackend.controllers;
 
 import bo.gob.bja.rrhhbackend.entities.CronogramaReposicionPermiso;
 import bo.gob.bja.rrhhbackend.services.ICronogramaReposicionPermisoService;
-import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -10,8 +9,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -35,13 +32,8 @@ public class CronogramaPermisoReposicionRestCtrl {
     @PostMapping("/cronogramaReposicionPermiso")
     public ResponseEntity<?> create(@RequestBody CronogramaReposicionPermiso crogramaReposicion) {
 
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        System.out.println("us" + auth.getName());
-
         CronogramaReposicionPermiso croogramaNew = null;
         Map<String, Object> response = new HashMap<>();
-
-        LocalDate now = LocalDate.now();
 
         try {
             crogramaReposicion.setEstadoRegistro(Boolean.TRUE);

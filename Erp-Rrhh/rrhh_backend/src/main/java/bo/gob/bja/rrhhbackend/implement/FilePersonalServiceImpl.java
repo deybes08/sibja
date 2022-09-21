@@ -41,4 +41,10 @@ public class FilePersonalServiceImpl implements IFilePersonalService {
     public FilePersonal save(FilePersonal filePersonal) {
         return filePersonalDao.save(filePersonal);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public FilePersonal findbyIdUsuario(Long idusuario) {
+        return filePersonalDao.findbyIdUsuario(idusuario);
+    }
 }
