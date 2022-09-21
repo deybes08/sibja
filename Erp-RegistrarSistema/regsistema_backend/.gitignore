@@ -32,4 +32,4 @@ build/
 ### VS Code ###
 .vscode/
 
-/src/main/java/bo/gob/bja/registrarSistema/RegistrarSistemaApplication.java
+src/main/java/bo/gob/bja/registrarSistema/RegistrarSistemaApplication.java
