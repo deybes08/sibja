@@ -1,4 +1,4 @@
-import { Justificacion } from './justificacion';
+import { Justificacion } from './Justificacion';
 
 export class Vacacion extends Justificacion{
 

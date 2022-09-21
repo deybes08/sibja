@@ -6,6 +6,8 @@ import javax.persistence.*;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import lombok.Data;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
 
 @Entity
 @Table(name ="limite_permitido", schema = "rrhh")
@@ -26,12 +28,12 @@ public class LimitePermitido implements Serializable{
     @Column(name = "cantidad_maxima")
     private Integer cantidadMaxima;
 
-    @Column(length = 50, nullable = false)
-    private String periodo;
+    @Column(name = "unidad_tiempo")
+    private String unidadTiempo;
 
     @Column(name = "dias_para_solicitud")
     private Integer diasParaSolicitud;
 
-    private Boolean estado;
+    private Boolean estado = Boolean.TRUE;
 
 }

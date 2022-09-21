@@ -1,216 +1,339 @@
 <!-- begin panel -->
-<panel title="KARDEX LICENCIAS">
-    <div class="panel-body">
-        <div class="input-group">
-            <div class="col-md-12 text-right">
-                <button href="javascript:void(0)" class="btn btn-md btn-primary"  [disabled]="estadoBoton == false" (click)="amKardexlicencias(undefined,am)"><i class="fa fa-plus"></i></button>
-            </div>
-        </div>
-
-        <div class="col-md-4 text-left">Total {{total}}</div>
-        <div class="input-group">
-            <div class="col-md-2">
-                <div class="input-group">
-                    <select class="form-control" [(ngModel)]="valorListaEstado" (change)="getUsuarioLicencias('estado', valorListaEstado, 'select', 0, false)">
-                        <option [ngValue]="'Todos'">Todos</option>
-                        <option [ngValue]="'Solicitado'">Solicitado</option>
-                        <option [ngValue]="'Autorizado'">Autorizado</option>
-                        <option [ngValue]="'Aprobado'">Aprobado</option>
-                        <option [ngValue]="'No autorizado'">No autorizado</option>
-                        <option [ngValue]="'No aprobado'">No aprobado</option>
-                    </select>
-                </div>
-            </div>
-
-            <div class="col-md-2">
-                <div class="input-group">
-                    Desde:<input type="date" class="form-control" [(ngModel)]="valorFechaInicio" (change)="getUsuarioLicencias('fechaInicio', valorFechaInicio, 'date1', 0, false)">
-                </div>
-            </div>
-
-            <div class="col-md-2">
-                <div class="input-group">
-                    Hasta:<input type="date" class="form-control" [(ngModel)]="valorFechaTermino" (change)="getUsuarioLicencias('fechaTermino', valorFechaTermino, 'date2', 0, false)">
-                </div>
-            </div>
-
-            <div class="col-md-2">
-                <div class="input-group">
-                    Desde:<input type="time" class="form-control" [(ngModel)]="valorHoraInicio" (change)="getUsuarioLicencias('horaInicio', valorHoraInicio, 'time1', 0, false)">
-                </div>
-            </div>
-
-            <div class="col-md-2">
-                <div class="input-group">
-                    Hasta:<input type="time" class="form-control" [(ngModel)]="valorHoraTermino" (change)="getUsuarioLicencias('horaTermino', valorHoraTermino, 'time2', 0, false)">
-                </div>
-            </div>
-
-            <span class="input-group-append">
-                <button class="btn btn-info" type="button" title="BUSCAR" (click)="getUsuarioLicencias('', undefined, 'busqueda', 0, true)"><i class="fa fa-search"></i></button>
-                <a href="javascript:void(0)" class="btn btn-md btn-info ml-3" (click)="vaciarCampos()" ><i class="fas fa-save"></i> Limpiar</a>
-            </span>
-        </div>
-
-        <div data-scrollbar="true" data-height="280px">
-            <div class="table-responsive">
-                <table class="table table-hover table-stripet">
-                    <thead>
-                        <tr>
-                            <th>Nro.</th>
-                            <th>Concepto</th>
-                            <th>Fecha de inicio</th>
-                            <th>Fecha de termino</th>
-                            <th>Hora de inicio</th>
-                            <th>Hora de termino</th>
-                            <th>Adjunto</th>
-                            <th>Estado<br>justificación</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let kardexlicencia of kardexlicencias; let i = index">
-                            <td>{{i + 1}}</td>
-                            <td>{{kardexlicencia.concepto}}</td>
-                            <td>{{kardexlicencia.fechaInicio}}</td>
-                            <td>{{kardexlicencia.fechaTermino}}</td>
-                            <td>{{kardexlicencia.horaInicio}}</td>
-                            <td>{{kardexlicencia.horaTermino}}</td>
-                            <td><a *ngIf="kardexlicencia.adjunto" type="{{kardexlicencia.mimeTypeAdjunto}}" href="{{rutaImagen+kardexlicencia.adjunto}}" target="_blank" rel="noopener" class="btn btn-sm btn-success">Ver</a></td>
-                            <td>
-                                <label class="label label-warning" *ngIf="kardexlicencia.estadoJustificacion == 'Solicitado'" >{{kardexlicencia.estadoJustificacion}}</label>
-                                <label class="label label-success" *ngIf="kardexlicencia.estadoJustificacion == 'Autorizado' || kardexlicencia.estadoJustificacion == 'Aprobado'" >{{kardexlicencia.estadoJustificacion}}</label>
-                                <label class="label label-danger" *ngIf="kardexlicencia.estadoJustificacion == 'No autorizado' || kardexlicencia.estadoJustificacion == 'No aprobado'" >{{kardexlicencia.estadoJustificacion}}</label>
-                            </td>
-                            <td>
-                                <button href="javascript:void(0)" class="btn btn-sm btn-warning"  [disabled]="estadoBoton == false" (click)="amKardexlicencias(kardexlicencia,am)"><i class="fa fa-edit"></i></button>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" (click)="delete(kardexlicencia)"><i class="fa fa-trash"></i></a>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <div class="paginador" *ngFor="let pagina of paginas;">
-                    <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'" (click)="getUsuarioLicencias('', undefined, 'paginador', pagina-1, true)">
-                      {{pagina}}
-                    </div>
-                </div>
-            </div>
-        </div>
+<panel title="{{ tituloPanel }}">
+  <div class="panel-body">
+    <div class="input-group">
+      <div class="col-md-12 text-xs-left text-md-left text-lg-right mb-xs-2 mb-md-2">
+        <button
+          href="javascript:void(0)"
+          class="btn btn-md btn-lime"
+          (click)="amPermisos(undefined,am)"
+        >
+          <i class="fa fa-plus"></i> Solicitar permiso
+        </button>
+      </div>
     </div>
+
+    <div class="input-group">
+      <div class="col-xs-12 col-md-12 col-lg-2">
+        <div class="form-group">
+          <label class="font-weight-bold">Filtrar por estado: </label>
+          <select
+            class="form-control"
+            [(ngModel)]="parametrosBusqueda.estado"
+          >
+            <option [ngValue]="'TODOS'">TODOS</option>
+            <option [ngValue]="'SOLICITADO'">SOLICITADO</option>
+            <option [ngValue]="'AUTORIZADO'">AUTORIZADO</option>
+            <option [ngValue]="'APROBADO'">APROBADO</option>
+            <option [ngValue]="'NO AUTORIZADO'">NO AUTORIZADO</option>
+            <option [ngValue]="'NO APROBADO'">NO APROBADO</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-md-12 col-lg-2">
+        <div class="form-group">
+          <label class="font-weight-bold">Desde:</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="parametrosBusqueda.fechaInicio"
+          >
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-md-12 col-lg-2">
+        <div class="form-group">
+          <label class="font-weight-bold">Hasta:</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="parametrosBusqueda.fechaFin"
+          >
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-md-12 col-lg-2">
+        <div class="form-group">
+          <label class="font-weight-bold">Desde:</label>
+          <input
+            type="time"
+            class="form-control"
+            [(ngModel)]="parametrosBusqueda.horaInicio"
+          >
+        </div>
+      </div>
+
+      <div class="col-xs-12 col-md-12 col-lg-2">
+        <div class="form-group">
+          <label class="font-weight-bold">Hasta:</label>
+          <input
+            type="time"
+            class="form-control"
+            [(ngModel)]="parametrosBusqueda.horaFin"
+          >
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-12 col-lg-2 text-xs-left text-md-left text-lg-right">
+        <!--<div class="input-group">
+          <span class="input-group-append mt-lg-4 mt-md-4 mt-xs-1 text-xs-left text-md-left text-lg-right">
+            <button class="btn btn-primary btn-block" type="button"><i class="fa fa-search"></i> Buscar</button>
+            <button class="btn btn-primary" type="button"><i class="fa fa-trash"></i></button>
+          </span>
+        </div>-->
+        <div class="form-group">
+          <button
+            class="btn btn-primary mt-lg-4 mt-md-4 mt-xs-1"
+            type="button"
+            title="BUSCAR"
+            (click)="buscarRegistros(parametrosBusqueda)"
+            style="width: 125px"
+          >
+            <i class="fa fa-search"> Buscar</i>
+          </button>
+          <a href="javascript:void(0)" class="btn btn-md btn-default text-gray ml-1 mt-lg-4 mt-md-4 mt-xs-1" (click)="vaciarCampos()"><i
+            class="fas fa-trash"></i> Limpiar</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="row pt-3">
+      <div class="col-md-12">
+        <div class="alert alert-info" *ngIf="cargando">
+          <p><span class="spinner align-bottom"></span></p>
+          <p class="text text-center text-blue"><b>CARGANDO INFORMACIÓN ...</b></p>
+        </div>
+      </div>
+    </div>
+
+    <div data-scrollbar="true" data-height="280px" class="pt-3">
+      <div class="table-responsive">
+        <div class="alert alert-info" *ngIf="permisos?.length === 0 && !cargando">
+          <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
+        </div>
+        <div class="text-left">
+          <b>Total registros:</b> {{total}}
+        </div>
+        <hr class="mb-0" />
+        <table class="table table-hover table-stripet" *ngIf="permisos?.length > 0 && !cargando">
+          <thead>
+          <tr>
+            <th class="align-middle">Nro.</th>
+            <th class="align-middle">Concepto</th>
+            <th class="text-center align-middle">Fecha de Solicitud</th>
+            <th class="text-center align-middle">Fecha de inicio</th>
+            <th class="text-center align-middle">Fecha de termino</th>
+            <th class="text-center" width="80 align-middle">Hora de inicio</th>
+            <th class="text-center" width="80 align-middle">Hora de termino</th>
+            <th class="text-center align-middle">Motivo</th>
+            <th class="text-center align-middle">Estado</th>
+            <th class="text-center align-middle">Acciones</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let permiso of permisos; let i = index">
+            <td>{{i + 1}}</td>
+            <td class="align-middle">{{permiso.concepto}}</td>
+            <td class="text-center align-middle text-white bg-primary">{{permiso.fechaSolicitud | date: 'dd-MM-yyyy' }}</td>
+            <td class="text-center align-middle text-white bg-lime">{{permiso.fechaInicio | date: 'dd-MM-yyyy' }}</td>
+            <td class="text-center align-middle text-white bg-danger">{{permiso.fechaTermino | date: 'dd-MM-yyyy' }}</td>
+            <td class="text-center align-middle text-gray-darker bg-grey-lighter">{{permiso.horaInicio }}</td>
+            <td class="text-center align-middle text-white bg-gray-lighter">{{permiso.horaTermino }}</td>
+            <td class="text-center align-middle">{{permiso.motivo}}</td>
+            <td class="text-center align-middle">
+              <span class="badge badge-info"
+                     *ngIf="permiso.estadoJustificacion === 'SOLICITADO'">{{permiso.estadoJustificacion}}</span>
+              <span class="badge badge-lime"
+                     *ngIf="permiso.estadoJustificacion === 'AUTORIZADO' || permiso.estadoJustificacion == 'APROBADO'">{{permiso.estadoJustificacion}}</span>
+              <span class="badge badge-danger"
+                     *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion == 'NO APROBADO'">{{permiso.estadoJustificacion}}</span>
+            </td>
+            <td class="text-center align-middle">
+              <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-warning m-r-1" (click)="amPermisos(permiso, am)"><i class="fa fa-edit"></i></button>
+              <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-danger" (click)="eliminarPermiso(permiso.idJustificacion)"><i class="fa fa-trash"></i></button>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+        <ngb-pagination
+          class="d-flex justify-content-center table-responsive"
+          *ngIf="permisos?.length > 0"
+          (pageChange)="cambioPagina($event)"
+          [collectionSize]="totalElements"
+          [(page)]="currenPage"
+          [pageSize]="itemsPage"
+          [maxSize]="10"
+          [rotate]="true"
+          [boundaryLinks]="true"
+        >
+          <ng-template ngbPaginationPrevious>Anterior</ng-template>
+          <ng-template ngbPaginationNext>Siguiente</ng-template>
+        </ngb-pagination>
+        <!--<div class="paginador" *ngFor="let pagina of paginas;">
+          <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
+               (click)="getUsuarioLicencias('', undefined, 'paginador', pagina-1, true)">
+            {{pagina}}
+          </div>
+        </div>-->
+      </div>
+    </div>
+  </div>
 </panel>
 <!-- end panel -->
 
 <!-- begin modal-->
 <ng-template #am let-c="close" let-d="dismiss">
-    <div class="modal-header">
-        <h4 class="modal-title">Nueva solicitud de permiso</h4>
-    </div>
-    <div class="modal-body">
-        <form class="form-horizontal form-bordered" name="menu" #kardexlicenciaForm="ngForm">
-            <div class="form-group row">
-                <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Tipo de permiso</label>
-                <div class="col-md-6 p-l-5 p-r-5">
-                  <select
-                    class="form-control"
-                    name="tipoPermiso"
-                    [(ngModel)]="tipoPermiso"
-                  >
-                    <option value="undefined" disabled selected>Tipo de permiso</option>
-                    <option
-                      *ngFor="let tipo of tipoPermisos"
-                      [ngValue]="tipo"
-                    >
-                      {{ tipo.tipoPermiso }}
-                    </option>
-                  </select>
-                  <div class="pt-2">
-                    <div class="alert alert-info">
-                      <strong>{{ tipoPermiso.tipoPermiso }}: </strong>
-                      {{ tipoPermiso.descripcion }}
-                    </div>
-                  </div>
-                    <!--<select class="form-control small p-l-5 p-r-5" name="concepto" [(ngModel)]="kardexlicencia.concepto" #concepto="ngModel"
-                    [ngClass]="{'is-invalid': concepto.invalid && concepto.touched || concepto.invalid && kardexlicenciaForm.submitted,
-                    'is-valid': concepto.valid && concepto.touched || concepto.valid && kardexlicenciaForm.submitted}" (change)="seleccionarCampos()" required>
-                        <option [ngValue]="'Becas, cursos o seminarios'">Becas, cursos o seminarios</option>
-                        <option [ngValue]="'Matrimonio'">Matrimonio</option>
-                        <option [ngValue]="'Fallecimiento'">Fallecimiento</option>
-                        <option [ngValue]="'Cumpleaños'">Cumpleaños</option>
-                        <option [ngValue]="'Nacimiento de hijo'">Nacimiento de hijo</option>
-                        <option [ngValue]="'Baja médica'">Baja médica</option>
-                        <option [ngValue]="'Por invalidez'">Por invalidez</option>
-                        <option [ngValue]="'Atención médica de emergencia'">Atención médica de emergencia</option>
-                        <option [ngValue]="'A cuenta de vacación'">A cuenta de vacación</option>
-                        <option [ngValue]="'Comisión por viaje'">Comisión por viaje</option>
-                    </select>-->
-                </div>
-                <!--<div class="col-md-6 col-xs-12">
-                  <div class="alert alert-info">
-                    <strong>Success!</strong>
-                    This is a success alert with
-                  </div>
-                </div>-->
-                <div class="col-md-1  p-l-5 p-r-5">
-                    <i class="{{kardexlicencia.concepto}} fa-3x"></i>
-                </div>
-                <div class="invalid-feedback">
-                    <strong *ngIf="concepto?.errors?.required">Campo requerido</strong>
-                 </div>
+  <div class="modal-header">
+    <h4 class="modal-title">{{ titulo }}</h4>
+  </div>
+  <div class="modal-body">
+    <p>Todos los campos con <span class="text-danger">(*)</span> son obligatorios</p>
+    <form class="form-horizontal form-bordered" name="menu" #permisosForm="ngForm">
+      <div class="form-group row">
+        <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Tipo de permiso</label>
+        <div class="col-md-6 p-l-5 p-r-5">
+          <select
+            class="form-control"
+            [compareWith]="compararTipoPermiso"
+            name="concepto"
+            #concepto="ngModel"
+            [(ngModel)]="tipoPermiso"
+            [ngClass]="{'is-invalid': concepto.invalid && concepto.touched || concepto.invalid && permisosForm.submitted,
+            'is-valid': concepto.valid && concepto.touched || concepto.valid && permisosForm.submitted}"
+            (ngModelChange)="cambiar(tipoPermiso.unidadTiempo)"
+            required
+          >
+            <option value="undefined" disabled selected>Seleccione un tipo de permiso</option>
+            <option
+              *ngFor="let tipo of tipoPermisos"
+              [ngValue]="tipo"
+              [disabled]="tipo.estado === false"
+            >
+              {{ tipo.tipoPermiso | uppercase }}
+            </option>
+          </select>
+          <div class="pt-2">
+            <div class="alert alert-info" *ngIf="tipoPermiso">
+              <strong>{{ tipoPermiso.tipoPermiso }}: </strong>
+              {{ tipoPermiso.descripcion }}
             </div>
+          </div>
+        </div>
+        <div class="col-md-4 p-l-5 p-r-5">
+          <div class="pt-4">
+            <div class="pt-3"></div>
+          </div>
+          <div class="alert alert-warning" *ngIf="tipoPermiso">
+            <strong>Nota: </strong>
+            <span *ngIf="tipoPermiso.unidadTiempo === 'DIAS'"> El permiso seleccionado tiene como limite <b>{{ tipoPermiso.cantidadMaxima }}</b> días</span>
+            <span *ngIf="tipoPermiso.unidadTiempo === 'HORAS'"> El permiso seleccionado tiene como limite <b>{{ tipoPermiso.cantidadMaxima }}</b> horas</span>
+          </div>
+        </div>
+      </div>
+      <div class="form-group row" id="fechas">
+        <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Fecha de inicio</label>
+        <div class="col-md-3  p-l-5 p-r-5">
+          <input
+            [disabled]="tipoPermiso?.unidadTiempo !== 'DIAS'"
+            type="date"
+            class="form-control"
+            [(ngModel)]="valorFechaInicioModal"
+            name="fechaInicio"
+            placeholder="Ingrese fecha de inicio"
+            required #fechaInicio="ngModel"
+            (change)="validarDatos('fechaInicio')"
+            [ngClass]="{'is-invalid': fechaInicio.invalid && fechaInicio.touched || fechaInicio.invalid && permisosForm.submitted,
+                    'is-valid': fechaInicio.valid && fechaInicio.touched || fechaInicio.valid && permisosForm.submitted}"
+          />
+          <div class="invalid-feedback" *ngIf="mensajesError['dias_habiles']">{{ mensajesError['dias_habiles'] }}</div>
+          <div class="invalid-feedback" *ngIf="mensajesError['fecha_inicio']">{{ mensajesError['fecha_inicio'] }}</div>
+        </div>
 
-            <div class="form-group row" id="fechas">
-                <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Fecha de inicio</label>
-                <div class="col-md-3  p-l-5 p-r-5">
-                    <input type="date" class="form-control" [(ngModel)]="valorFechaInicioModal" name="fechaInicio" placeholder="Ingrese fecha de inicio " required #fechaInicio="ngModel" (change)="validarTiempoLicencia('fechaInicio')"
-                    [ngClass]="{'is-invalid': fechaInicio.invalid && fechaInicio.touched || fechaInicio.invalid && kardexlicenciaForm.submitted,
-                    'is-valid': fechaInicio.valid && fechaInicio.touched || fechaInicio.valid && kardexlicenciaForm.submitted}"/>
-                </div>
+        <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Fecha de término</label>
+        <div class="col-md-3  p-l-5 p-r-5">
+          <input
+            [disabled]="tipoPermiso?.unidadTiempo !== 'DIAS'"
+            type="date"
+            class="form-control"
+            [(ngModel)]="valorFechaTerminoModal"
+            name="fechaTermino"
+            placeholder="Ingrese fecha de término"
+            required #fechaTermino="ngModel"
+            (change)="validarDatos('fechaTermino')"
+            [ngClass]="{'is-invalid': fechaTermino.invalid && fechaTermino.touched || fechaTermino.invalid && permisosForm.submitted,
+                    'is-valid': fechaTermino.valid && fechaTermino.touched || fechaTermino.valid && permisosForm.submitted}"
+          />
+          <div class="invalid-feedback" *ngIf="mensajesError['dias_habiles']">{{ mensajesError['dias_habiles'] }}</div>
+          <div class="invalid-feedback" *ngIf="mensajesError['fecha_fin']">{{ mensajesError['fecha_fin'] }}</div>
+        </div>
+      </div>
 
-                <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Fecha de término</label>
-                <div class="col-md-3  p-l-5 p-r-5">
-                    <input type="date" class="form-control" [(ngModel)]="valorFechaTerminoModal" name="fechaTermino" placeholder="Ingrese fecha de término " required #fechaTermino="ngModel" (change)="validarTiempoLicencia('fechaTermino')"
-                    [ngClass]="{'is-invalid': fechaTermino.invalid && fechaTermino.touched || fechaTermino.invalid && kardexlicenciaForm.submitted,
-                    'is-valid': fechaTermino.valid && fechaTermino.touched || fechaTermino.valid && kardexlicenciaForm.submitted}"/>
-                </div>
-            </div>
+      <div class="form-group row" id="horas">
+        <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Hora de inicio</label>
+        <div class="col-md-3  p-l-5 p-r-5">
+          <input
+            [disabled]="tipoPermiso?.unidadTiempo !== 'HORAS'"
+            type="time"
+            class="form-control"
+            [(ngModel)]="valorHoraInicioModal"
+            name="horaInicio"
+            placeholder="Ingrese fecha de inicio"
+            required #horaInicio="ngModel"
+            (change)="validarDatos('horaInicio')"
+            [ngClass]="{'is-invalid': horaInicio.invalid && horaInicio.touched || horaInicio.invalid && permisosForm.submitted,
+                      'is-valid': horaInicio.valid && horaInicio.touched || horaInicio.valid && permisosForm.submitted}"
+          />
+        </div>
 
-            <div class="form-group row" id="horas">
-                <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Hora de inicio</label>
-                <div class="col-md-3  p-l-5 p-r-5">
-                    <input type="time" class="form-control" [(ngModel)]="valorHoraInicioModal" name="horaInicio" placeholder="Ingrese fecha de inicio " required #horaInicio="ngModel" (change)="validarTiempoLicencia('horaInicio')"
-                    [ngClass]="{'is-invalid': horaInicio.invalid && horaInicio.touched || horaInicio.invalid && kardexlicenciaForm.submitted,
-                    'is-valid': horaInicio.valid && horaInicio.touched || horaInicio.valid && kardexlicenciaForm.submitted}"/>
-                </div>
+        <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Hora de término</label>
+        <div class="col-md-3 p-l-5 p-r-5">
+          <input
+            [disabled]="tipoPermiso?.unidadTiempo !== 'HORAS'"
+            type="time"
+            class="form-control"
+            [(ngModel)]="valorHoraTerminoModal"
+            name="horaTermino"
+            placeholder="Ingrese fecha de término"
+            required #horaTermino="ngModel"
+            (change)="validarDatos('horaTermino')"
+            [ngClass]="{'is-invalid': horaTermino.invalid && horaTermino.touched || horaTermino.invalid && permisosForm.submitted,
+                      'is-valid': horaTermino.valid && horaTermino.touched || horaTermino.valid && permisosForm.submitted}"
+          />
+          <div class="invalid-feedback" *ngIf="mensajesError['hora_termino']">{{ mensajesError['hora_termino'] }}</div>
+        </div>
+      </div>
+      <div class="form-group row">
+        <label class="col-md-2 col-form-label p-l-5 p-r-5">Motivo</label>
+        <div class="col-md-10 p-l-5 p-r-5 ">
+          <textarea [(ngModel)]="motivo" name="motivo" class="form-control" rows="10" placeholder="Describa brevemente el motivo del permiso solicitado"></textarea>
+        </div>
+      </div>
+      <!--<div class="form-group row" id="adjunto">
+        <label class="col-md-2 col-form-label p-l-5 p-r-5">Adjunto</label>
+        <div class="input-group mb-3">
+          <div class="custom-file">
+            <input type="file" (change)="seleccionarArchivo($event)" class="custom-file-input" id="inputGroupFile04"
+                   aria-describedby="inputGroupFileAddon04">
+            <label class="custom-file-label" for="inputGroupFile04"
+                   *ngIf="kardexlicencia.adjunto == undefined || kardexlicencia.adjunto == null || kardexlicencia.adjunto == ''">Seleccione
+              Archivo</label>
+            <label class="custom-file-label" for="inputGroupFile04"
+                   *ngIf="kardexlicencia.adjunto != undefined || kardexlicencia.adjunto != null || kardexlicencia.adjunto != ''">{{kardexlicencia.adjunto}}</label>
+          </div>
+        </div>
+      </div>-->
+    </form>
+  </div>
 
-                <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Hora de término</label>
-                <div class="col-md-3  p-l-5 p-r-5">
-                    <input type="time" class="form-control" [(ngModel)]="valorHoraTerminoModal" name="horaTermino" placeholder="Ingrese fecha de término " required #horaTermino="ngModel" (change)="validarTiempoLicencia('horaTermino')"
-                    [ngClass]="{'is-invalid': horaTermino.invalid && horaTermino.touched || horaTermino.invalid && kardexlicenciaForm.submitted,
-                    'is-valid': horaTermino.valid && horaTermino.touched || horaTermino.valid && kardexlicenciaForm.submitted}"/>
-                </div>
-            </div>
+  <div class="modal-footer">
+    <button class="btn btn-success" (click)="guardarPermiso()" [hidden]="!nuevo"
+            [disabled]="permisosForm.invalid"><i class="fas fa-save"></i> Guardar
+    </button>
+    <button class="btn btn-success" (click)="editarPermiso()" [hidden]="nuevo"
+            [disabled]="permisosForm.invalid"><i class="fas fa-save"></i> Guardar cambios
+    </button>
 
-            <div class="form-group row" id="adjunto">
-                <label class="col-md-2 col-form-label p-l-5 p-r-5">Adjunto</label>
-                <div class="input-group mb-3">
-                    <div class="custom-file">
-                        <input type="file" (change)="seleccionarArchivo($event)" class="custom-file-input" id="inputGroupFile04"
-                        aria-describedby="inputGroupFileAddon04">
-                        <label class="custom-file-label" for="inputGroupFile04" *ngIf="kardexlicencia.adjunto == undefined || kardexlicencia.adjunto == null || kardexlicencia.adjunto == ''">Seleccione Archivo</label>
-                        <label class="custom-file-label" for="inputGroupFile04" *ngIf="kardexlicencia.adjunto != undefined || kardexlicencia.adjunto != null || kardexlicencia.adjunto != ''">{{kardexlicencia.adjunto}}</label>
-                    </div>
-                </div>
-            </div>
-        </form>
-    </div>
-
-    <div class="modal-footer">
-        <button class="btn btn-success" (click)="subirArchivo()" [hidden]="!nuevo"
-        [disabled]="habilitarBotonGuardar == false"><i class="fas fa-save"></i> Guardar</button>
-        <button class="btn btn-warning" (click)="update()" [hidden]="nuevo"
-        [disabled]="habilitarBotonGuardar == false"><i class="fas fa-save"></i> Guardar cambios</button>
-
-        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
-    </div>
-  </ng-template>
+    <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+  </div>
+</ng-template>
 <!-- end modal-->

@@ -87,7 +87,6 @@ public class LimitePermitidoRestCtrl {
             limitePermitidoActual.setDescripcion(limitePermitido.getDescripcion());
             limitePermitidoActual.setDiasParaSolicitud(limitePermitido.getDiasParaSolicitud());
             limitePermitidoActual.setEstado(limitePermitido.getEstado());
-            limitePermitidoActual.setPeriodo(limitePermitido.getPeriodo());
             limitePermitidoUpdate = limitePermitidoService.save(limitePermitidoActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");

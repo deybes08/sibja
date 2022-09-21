@@ -1,6 +1,8 @@
 package bo.gob.bja.rrhhbackend.entities;
 
 import lombok.Data;
+import org.hibernate.annotations.SQLDelete;
+import org.hibernate.annotations.Where;
 
 import javax.persistence.*;
 
@@ -12,7 +14,8 @@ public class TipoPermiso extends LimitePermitido {
     @Column(name = "tipo_permiso", length = 150, nullable = false)
     private String tipoPermiso;
 
-    private Boolean estado;
+    @Column(name = "estado")
+    private Boolean estado = Boolean.TRUE;
 
 }
 
