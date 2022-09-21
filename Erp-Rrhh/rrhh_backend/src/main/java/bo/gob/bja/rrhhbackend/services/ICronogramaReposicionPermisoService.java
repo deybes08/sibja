@@ -5,12 +5,10 @@ import java.util.List;
 
 public interface ICronogramaReposicionPermisoService {
 
-    public List<CronogramaReposicionPermiso> findAll();
-
-    public CronogramaReposicionPermiso findById(Long id);
+    public List<CronogramaReposicionPermiso> findByIdJustificacion(Long id);
 
     public CronogramaReposicionPermiso save(CronogramaReposicionPermiso cronogramaReposicionPermiso);
 
     public void delete(Long id);
-    
+
 }
