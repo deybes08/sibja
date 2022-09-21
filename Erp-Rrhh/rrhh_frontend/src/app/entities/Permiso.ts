@@ -3,7 +3,7 @@ import {Justificacion} from './Justificacion';
 
 export class Permiso extends Justificacion {
 
-  idpermiso: number;
+  // idpermiso: number;
   horaInicio: string;
   horaTermino: string;
   concepto: string;

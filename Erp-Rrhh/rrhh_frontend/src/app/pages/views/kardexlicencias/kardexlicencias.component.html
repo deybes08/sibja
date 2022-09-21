@@ -1,7 +1,7 @@
 <!-- begin panel -->
 <panel title="{{ tituloPanel }}">
   <div class="panel-body">
-    <div class="input-group">
+    <div class="input-group row">
       <div class="col-md-12 text-xs-left text-md-left text-lg-right mb-xs-2 mb-md-2">
         <button
           href="javascript:void(0)"
@@ -13,8 +13,8 @@
       </div>
     </div>
 
-    <div class="input-group">
-      <div class="col-xs-12 col-md-12 col-lg-2">
+    <div class="input-group row">
+      <div class="col-xs-12 col-md-12 col-lg-4">
         <div class="form-group">
           <label class="font-weight-bold">Filtrar por estado: </label>
           <select
@@ -52,35 +52,7 @@
           >
         </div>
       </div>
-
-      <div class="col-xs-12 col-md-12 col-lg-2">
-        <div class="form-group">
-          <label class="font-weight-bold">Desde:</label>
-          <input
-            type="time"
-            class="form-control"
-            [(ngModel)]="parametrosBusqueda.horaInicio"
-          >
-        </div>
-      </div>
-
-      <div class="col-xs-12 col-md-12 col-lg-2">
-        <div class="form-group">
-          <label class="font-weight-bold">Hasta:</label>
-          <input
-            type="time"
-            class="form-control"
-            [(ngModel)]="parametrosBusqueda.horaFin"
-          >
-        </div>
-      </div>
-      <div class="col-xs-12 col-md-12 col-lg-2 text-xs-left text-md-left text-lg-right">
-        <!--<div class="input-group">
-          <span class="input-group-append mt-lg-4 mt-md-4 mt-xs-1 text-xs-left text-md-left text-lg-right">
-            <button class="btn btn-primary btn-block" type="button"><i class="fa fa-search"></i> Buscar</button>
-            <button class="btn btn-primary" type="button"><i class="fa fa-trash"></i></button>
-          </span>
-        </div>-->
+      <div class="col-xs-12 col-md-12 col-lg-4">
         <div class="form-group">
           <button
             class="btn btn-primary mt-lg-4 mt-md-4 mt-xs-1"
@@ -95,9 +67,59 @@
             class="fas fa-trash"></i> Limpiar</a>
         </div>
       </div>
+
+<!--      <div class="col-xs-12 col-md-12 col-lg-2">-->
+<!--        <div class="form-group">-->
+<!--          <label class="font-weight-bold">Desde:</label>-->
+<!--          <input-->
+<!--            type="time"-->
+<!--            class="form-control"-->
+<!--            [(ngModel)]="parametrosBusqueda.horaInicio"-->
+<!--          >-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      <div class="col-xs-12 col-md-12 col-lg-2">-->
+<!--        <div class="form-group">-->
+<!--          <label class="font-weight-bold">Hasta:</label>-->
+<!--          <input-->
+<!--            type="time"-->
+<!--            class="form-control"-->
+<!--            [(ngModel)]="parametrosBusqueda.horaFin"-->
+<!--          >-->
+<!--        </div>-->
+<!--      </div>-->
+      <!--<div class="col-xs-12 col-md-12 col-lg-4 text-xs-left text-md-left text-lg-right">
+        &lt;!&ndash;<div class="input-group">
+          <span class="input-group-append mt-lg-4 mt-md-4 mt-xs-1 text-xs-left text-md-left text-lg-right">
+            <button class="btn btn-primary btn-block" type="button"><i class="fa fa-search"></i> Buscar</button>
+            <button class="btn btn-primary" type="button"><i class="fa fa-trash"></i></button>
+          </span>
+        </div>&ndash;&gt;
+        <div class="form-group">
+          <button
+            class="btn btn-primary mt-lg-4 mt-md-4 mt-xs-1"
+            type="button"
+            title="BUSCAR"
+            (click)="buscarRegistros(parametrosBusqueda)"
+            style="width: 125px"
+          >
+            <i class="fa fa-search"> Buscar</i>
+          </button>
+          <a href="javascript:void(0)" class="btn btn-md btn-default text-gray ml-1 mt-lg-4 mt-md-4 mt-xs-1" (click)="vaciarCampos()"><i
+            class="fas fa-trash"></i> Limpiar</a>
+          <button
+            href="javascript:void(0)"
+            class="btn btn-md btn-lime mt-lg-4 mt-md-4 mt-xs-1"
+            (click)="amPermisos(undefined,am)"
+          >
+            <i class="fa fa-plus"></i> Solicitar permiso
+          </button>
+        </div>
+      </div>-->
     </div>
 
-    <div class="row pt-3">
+    <div class="row pt-2">
       <div class="col-md-12">
         <div class="alert alert-info" *ngIf="cargando">
           <p><span class="spinner align-bottom"></span></p>
@@ -106,15 +128,15 @@
       </div>
     </div>
 
-    <div data-scrollbar="true" data-height="280px" class="pt-3">
+    <div data-scrollbar="true" data-height="280px" class="pt-2">
       <div class="table-responsive">
         <div class="alert alert-info" *ngIf="permisos?.length === 0 && !cargando">
           <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
         </div>
-        <div class="text-left">
+        <div class="text-left" *ngIf="permisos?.length > 0">
           <b>Total registros:</b> {{total}}
         </div>
-        <hr class="mb-0" />
+        <hr class="mb-0" *ngIf="permisos?.length > 0"/>
         <table class="table table-hover table-stripet" *ngIf="permisos?.length > 0 && !cargando">
           <thead>
           <tr>

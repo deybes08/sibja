@@ -140,9 +140,9 @@ export class KardexlicenciasComponent implements OnInit {
   vaciarCampos() {
     this.parametrosBusqueda.estado = TipoEstado.TODOS;
     this.parametrosBusqueda.fechaInicio = '2022-01-01';
-    this.parametrosBusqueda.fechaFin = '2022-09-20';
+    this.parametrosBusqueda.fechaFin = fecha(new Date());
     this.parametrosBusqueda.horaInicio = '08:00';
-    this.parametrosBusqueda.horaFin = '14:30';
+    this.parametrosBusqueda.horaFin = '16:30';
 
     this.getAllPermisosUsuario(this.parametrosBusqueda);
   }
