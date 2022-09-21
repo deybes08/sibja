@@ -41,8 +41,8 @@ public class TipoPermisoImpl implements ITipoPermisoService {
     }
 
     @Override
-    public Page<TipoPermiso> listarTipoPermisosPaginados(Pageable pageable) {
-        return tipoPermisoDao.findAll(pageable);
+    public Page<TipoPermiso> findByTipoPermisoAndDescripcion(String valor, Pageable pageable) {
+        return tipoPermisoDao.findByTipoPermisoAndDescripcion(valor, pageable);
     }
 
 

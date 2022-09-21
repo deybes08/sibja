@@ -11,21 +11,26 @@
     </div>
     <div data-scrollbar="true" data-height="280px" class="pt-3">
       <div class="table-responsive">
-        <div class="alert alert-info"  *ngIf="tipoPermisos?.length === 0">
-          <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
-        </div>
         <div class="row input-group">
-          <div class="col-md-8 col-sm-12 col-xs-12 mt-4">
+          <div class="col-md-7 col-sm-12 col-xs-12 mt-4">
             <b>Total registros:</b> {{total}}
           </div>
-          <div class="col-md-4 col-sm-12 col-xs-12">
+          <div class="col-md-5 col-sm-12 col-xs-12">
             <div class="input-group">
-              <input type="text" class="form-control">
+              <input
+                type="text"
+                [(ngModel)]="pBusqueda"
+                class="form-control"
+                (keydown.enter)="getAllTipoPermisosPaginados(pBusqueda, pagina)"
+                (ngModelChange)="pBusqueda.length === 0 && getAllTipoPermisosPaginados(pBusqueda, pagina)"
+              >
               <div class="input-group-append">
                 <button
                   type="button"
                   class="btn btn-info mr-1"
                   data-toggle="dropdown"
+                  [disabled]="pBusqueda.length === 0"
+                  (click)="getAllTipoPermisosPaginados(pBusqueda, pagina)"
                 >
                   <span class="text-white"><i class="fa fa-search"></i> Buscar</span>
                 </button>
@@ -42,6 +47,9 @@
 <!--          <div class="col-md-2 col-sm-12 col-xs-12 text-xs-left text-md-left text-lg-right pull-right">-->
 <!--            -->
 <!--          </div>-->
+        </div>
+        <div class="alert alert-info"  *ngIf="tipoPermisos?.length === 0">
+          <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
         </div>
         <hr class="mb-0" />
         <table class="table table-hover table-stripet" *ngIf="tipoPermisos?.length > 0">
@@ -185,8 +193,9 @@
             [ngClass]="{'is-invalid': estado.invalid && estado.touched || estado.invalid && myForm.submitted,
                     'is-valid': estado.valid && estado.touched || estado.valid && myForm.submitted}"
             required
+            disabled
           >
-            <option value="undefined" selected disabled>Seleccione una opción</option>
+<!--            <option value="undefined" selected disabled>Seleccione una opción</option>-->
             <option [ngValue]="true">ACTIVO</option>
             <option [ngValue]="false">INACTIVO</option>
           </select>

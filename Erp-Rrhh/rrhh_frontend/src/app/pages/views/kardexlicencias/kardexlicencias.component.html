@@ -207,6 +207,7 @@
             <option
               *ngFor="let tipo of tipoPermisos"
               [ngValue]="tipo"
+              [disabled]="tipo.estado === false"
             >
               {{ tipo.tipoPermiso | uppercase }}
             </option>

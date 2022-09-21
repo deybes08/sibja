@@ -17,8 +17,8 @@ export class TipoPermisoService {
     return this.http.get<TipoPermiso[]>(this.host);
   }
 
-  getAllTipoPermisosPaginados(pagina: number): Observable<any> {
-    return this.http.get<any>(`${this.host}/listar/${pagina}`);
+  getAllTipoPermisosPaginados(valor: string, pagina: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/listar/${pagina}/${valor}`);
   }
 
   getTipoPermisoById(id: number): Observable<TipoPermiso> {

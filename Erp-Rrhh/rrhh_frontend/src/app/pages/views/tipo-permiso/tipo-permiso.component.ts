@@ -22,6 +22,7 @@ export class TipoPermisoComponent implements OnInit {
   nuevo: boolean;
   objTipoPermisoClonado: any;
   total: number;
+  pBusqueda: string;
 
   /********** paginador **************/
   itemsPage: number;
@@ -48,8 +49,9 @@ export class TipoPermisoComponent implements OnInit {
     this.tituloPanel = 'GESTIONAR TIPO DE PERMISOS';
     this.cargando = false;
     this.pagina = 0;
+    this.pBusqueda = '';
     // this.getAllTipoPersmisos();
-    this.getAllTipoPermisosPaginados(this.pagina);
+    this.getAllTipoPermisosPaginados(this.pBusqueda, this.pagina);
   }
 
   getAllTipoPersmisos() {
@@ -60,14 +62,15 @@ export class TipoPermisoComponent implements OnInit {
     });
   }
 
-  getAllTipoPermisosPaginados(pagina: number) {
-    this.tipoPermisosService.getAllTipoPermisosPaginados(pagina)
+  getAllTipoPermisosPaginados(valor: string, pagina: number) {
+    const val = valor === '' ? '*' : valor;
+    this.tipoPermisosService.getAllTipoPermisosPaginados(val, pagina)
       .pipe(
         tap(response => {
           (response.content as TipoPermiso[]).forEach(tipopermiso => {});
         })
       ).subscribe((data) => {
-        this.tipoPermisos = data.content as TipoPermiso[];
+        this.tipoPermisos = (data.content as TipoPermiso[]).filter(dato => dato.estado === true);
         this.total = data.totalElements;
         this.itemsPage = data.pageable.pageSize;
         this.currenPage = data.pageable.pageNumber + 1;
@@ -94,11 +97,13 @@ export class TipoPermisoComponent implements OnInit {
       this.tituloModal = 'Nuevo registro';
       this.objTipoPermisoClonado = {};
       this.objTipoPermisoClonado.cantidadMaxima = 1;
+      this.objTipoPermisoClonado.estado = true;
       this.nuevo = true;
     }
   }
 
   crearTipoPermiso(tipoPermiso: TipoPermiso) {
+    tipoPermiso.diasParaSolicitud = tipoPermiso.cantidadMaxima; // TODO: ver la forma de ingresar los dias para solicitud
     this.tipoPermisosService.create(tipoPermiso).subscribe((data: TipoPermiso) => {
       swal.fire({
         title: 'Nuevo Registro',
@@ -108,7 +113,7 @@ export class TipoPermisoComponent implements OnInit {
         confirmButtonText: 'Si'
       }).then(() => {
         this.close();
-        this.getAllTipoPersmisos();
+        this.getAllTipoPermisosPaginados(this.pBusqueda, this.pagina);
       });
     });
   }
@@ -123,7 +128,7 @@ export class TipoPermisoComponent implements OnInit {
         confirmButtonText: 'Si'
       }).then(() => {
         this.close();
-        this.getAllTipoPersmisos();
+        this.getAllTipoPermisosPaginados(this.pBusqueda, this.pagina);
       });
     });
   }
@@ -141,14 +146,14 @@ export class TipoPermisoComponent implements OnInit {
       if (result.value) {
         this.tipoPermisosService.delete(id).subscribe((data) => {
           swal.fire('Eliminado!', `${data.mensaje}`, 'success');
-          this.getAllTipoPersmisos();
+          this.getAllTipoPermisosPaginados(this.pBusqueda, this.pagina);
         });
       }
     });
   }
   cambioPagina(event) {
     this.pagina = event - 1;
-    this.getAllTipoPermisosPaginados(this.pagina);
+    this.getAllTipoPermisosPaginados(this.pBusqueda, this.pagina);
   }
 
   close(): void {

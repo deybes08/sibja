@@ -103,7 +103,7 @@ export class KardexlicenciasComponent implements OnInit {
   // Recupera todos los tipos de permisos
   getAllTipoPermisos() {
     this.tipoPermisoService.getAllTipoPermisos().subscribe((data: TipoPermiso[]) => {
-      this.tipoPermisos = data.filter(tipo => tipo.estado === true); // solo con estado true
+      this.tipoPermisos = data; // .filter(tipo => tipo.estado === true); // solo con estado true
     });
   }
 

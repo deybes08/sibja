@@ -2,6 +2,7 @@ package bo.gob.bja.rrhhbackend.controllers;
 
 import bo.gob.bja.rrhhbackend.entities.Permiso;
 import bo.gob.bja.rrhhbackend.entities.TipoPermiso;
+import bo.gob.bja.rrhhbackend.services.ILimitePermitidoService;
 import bo.gob.bja.rrhhbackend.services.ITipoPermisoService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
@@ -21,6 +22,9 @@ public class TipoPermisoRestCtrl {
 
     @Autowired
     private ITipoPermisoService tipoPermisoService;
+
+    @Autowired
+    private ILimitePermitidoService limitePermitidoService;
 
     @GetMapping("/tipo-permiso")
     public List<TipoPermiso> index() {
@@ -99,7 +103,7 @@ public class TipoPermisoRestCtrl {
         Map<String, Object> response = new HashMap<>();
 
         try {
-            tipoPermisoService.delete(id);
+            limitePermitidoService.deleteLogico(id);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al eliminar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
@@ -110,8 +114,11 @@ public class TipoPermisoRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
 
-    @GetMapping("tipo-permiso/listar/{page}")
-    public Page<TipoPermiso> listarTipoPermisosPaginados(@PathVariable("page") Integer page) {
-        return tipoPermisoService.listarTipoPermisosPaginados(PageRequest.of(page, 10));
+    @GetMapping("tipo-permiso/listar/{page}/{valor}")
+    public Page<TipoPermiso> listarTipoPermisosPaginados(@PathVariable("valor") String valor, @PathVariable("page") Integer page) {
+        if( valor.isEmpty() || valor.equals("*") ){
+            valor = "%";
+        }
+        return tipoPermisoService.findByTipoPermisoAndDescripcion(valor, PageRequest.of(page, 10));
     }
 }

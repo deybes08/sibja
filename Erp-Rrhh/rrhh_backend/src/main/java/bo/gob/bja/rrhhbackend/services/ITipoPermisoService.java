@@ -17,5 +17,5 @@ public interface ITipoPermisoService {
 
     public void delete(Long id);
 
-    public Page<TipoPermiso> listarTipoPermisosPaginados(Pageable pageable);
+    public Page<TipoPermiso> findByTipoPermisoAndDescripcion(String valor, Pageable pageable);
 }
