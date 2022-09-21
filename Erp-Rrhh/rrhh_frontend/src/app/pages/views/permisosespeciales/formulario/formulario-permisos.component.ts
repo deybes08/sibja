@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { PermisoEspecial } from '../../../../entities/PermisoEspecial';
+import {PermisoEspecialService} from '../permisoEspecial.service';
 
 @Component({
   selector: 'app-formulario-permisos',

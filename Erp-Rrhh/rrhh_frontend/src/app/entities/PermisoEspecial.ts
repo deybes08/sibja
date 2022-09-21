@@ -1,6 +1,15 @@
-export class PermisoEspecial {
+import { Justificacion } from './justificacion';
 
-    id_permiso: number;
-    fechaPermiso: Date;
-    Hora: Number;
+export class PermisoEspecial extends Justificacion {
+
+    aprobadoRrhh: Boolean;
+    aprobadoSuperior: Boolean;
+    estadoRegistro: Boolean;
+    fechaCreacion: Date;
+    fechaModificacion: Date;
+    hostCreacion: String;
+    hostModificacion: String;
+    usuarioCreacion: String;
+    usuarioModificacion: String;
+
 }

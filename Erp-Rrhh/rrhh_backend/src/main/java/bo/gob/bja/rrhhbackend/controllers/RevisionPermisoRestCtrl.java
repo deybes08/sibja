@@ -1,7 +1,12 @@
 package bo.gob.bja.rrhhbackend.controllers;
 
+import bo.gob.bja.rrhhbackend.entities.Justificacion;
+import bo.gob.bja.rrhhbackend.entities.PermisoEspecial;
 import bo.gob.bja.rrhhbackend.entities.RevisionPermiso;
+import bo.gob.bja.rrhhbackend.services.IJustificacionService;
+import bo.gob.bja.rrhhbackend.services.IPermisoEspecialService;
 import bo.gob.bja.rrhhbackend.services.IRevisionPermisoService;
+import java.sql.Date;
 import java.util.HashMap;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +30,12 @@ public class RevisionPermisoRestCtrl {
 
     @Autowired
     private IRevisionPermisoService revisionPermisoService;
+
+    @Autowired
+    private IJustificacionService jutificacionService;
+
+    @Autowired
+    private IPermisoEspecialService permisoEspecialService;
 
     @GetMapping("/revisionPermiso/page/{page}")
     public Page<RevisionPermiso> index(@PathVariable Integer page) {
@@ -53,14 +64,24 @@ public class RevisionPermisoRestCtrl {
     }
 
     @PostMapping("/revisionPermiso")
-    public ResponseEntity<?> create(@RequestBody RevisionPermiso permisoEspecial) {
+    public ResponseEntity<?> create(@RequestBody RevisionPermiso revisionPermiso) {
 
         RevisionPermiso permisoEspecialNew = null;
-
+        Justificacion justificacionUpdate = jutificacionService.findById(revisionPermiso.getJustificacion().getIdJustificacion());
+        PermisoEspecial permisoEspecialUpdate = permisoEspecialService.findById(revisionPermiso.getJustificacion().getIdJustificacion());
+        Date hoy = new Date(System.currentTimeMillis());
         Map<String, Object> response = new HashMap<>();
-        try {
 
-            permisoEspecialNew = revisionPermisoService.save(permisoEspecial);
+        try {
+            //
+            permisoEspecialUpdate.setAprobadoRrhh(Boolean.TRUE);
+            permisoEspecialService.save(permisoEspecialUpdate);
+            //
+            justificacionUpdate.setEstadoJustificacion("REVISADO");
+            jutificacionService.save(justificacionUpdate);
+            //
+            revisionPermiso.setFechaRevision(hoy);
+            permisoEspecialNew = revisionPermisoService.save(revisionPermiso);
 
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");

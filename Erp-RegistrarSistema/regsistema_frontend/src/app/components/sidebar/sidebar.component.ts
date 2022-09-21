@@ -192,29 +192,5 @@ export class SidebarComponent implements AfterViewChecked {
         this.menus = response;
       });
   }
-<<<<<<< HEAD
- getEmpleado() {
-    this.empleadoService.getEmpleado(this.dusuario.persona.idpersona).subscribe((response) => {
-      this.doficina = response.oficina.descripcion;
-      this.dinfraestructura = response.oficina.piso.infraestructura.descripcion;
-    })
-  }
-
-  getSistemasUsuario(){
-    this.sistemaService.getAllSistemaByUsuario(this.dusuario.idusuario).subscribe((response) => {
-
-      for (const sist of response) {
-        this.dsistemas.push({idsistema:sist.idsistema,
-          icono:sist.icono,
-          nombre:sist.nombre.substring(7,sist.nombre.length),
-          registeredRedirectUri:sist.registeredRedirectUri,
-          sigla:sist.sigla})
-      }
-
-    })
-  }
-}
-=======
 
 }
->>>>>>> 536c20cfa350508b6b17b752bc4728370ac889e5

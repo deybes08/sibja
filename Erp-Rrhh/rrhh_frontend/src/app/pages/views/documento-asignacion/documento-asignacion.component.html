@@ -185,13 +185,8 @@
                                 </td>
 
                                 <td>
-<<<<<<< HEAD:Erp-Rrhh/rrhh_frontend/src/app/pages/views/asignacion-centro-salud/asignacion-centro-salud.component.html
-                                    <label class="label label-success" *ngIf="centroSaludAsignado.activo">VIGENTE</label>
-                                    <label class="label label-danger" *ngIf="!centroSaludAsignado.activo">CERRADO</label>
-=======
                                     <label class="label label-success" *ngIf="documentoAsignacion.activo">VIGENTE</label>
                                     <label class="label label-danger" *ngIf="!documentoAsignacion.activo">CERRADO</label>
->>>>>>> 536c20cfa350508b6b17b752bc4728370ac889e5:Erp-Rrhh/rrhh_frontend/src/app/pages/views/documento-asignacion/documento-asignacion.component.html
                                 </td>
                 
                                 <td class="text-center">
@@ -297,57 +292,6 @@
 
             <!-- Asignación de centros de salud -->
             <div [hidden]="!verCentrosAsignados">
-<<<<<<< HEAD:Erp-Rrhh/rrhh_frontend/src/app/pages/views/asignacion-centro-salud/asignacion-centro-salud.component.html
-                <div class="row">
-                    <div class="input-group">
-                        <select
-                        class="form-control small p-l-5 p-r-5"
-                        name="municipio"
-                        [(ngModel)]="municipio"
-                        (ngModelChange)="getCentroSaludDisponibles()"
-                        [disabled] = "!asignacionCentroSalud.activo"
-                        title="MUNICIPIO"
-                        >
-                            <option value="undefined" disabled selected>Municipio</option>
-                            <option *ngFor="let municipio of municipios" [ngValue]="municipio">
-                                {{ municipio.descripcion }}
-                            </option>
-                        </select>
-
-                        <select
-                        class="form-control small p-l-5 p-r-5"
-                        name="centroSalud"
-                        [(ngModel)]="trabajoCentroSalud.centroSalud"
-                        title="CENTRO DE SALUD"
-                        [disabled] = "!asignacionCentroSalud.activo"
-                        >
-                            <option 
-                            value="undefined" 
-                            disabled selected>
-                                Centro de Salud
-                            </option>
-                            <option 
-                            *ngFor="let centroSalud of centrosSaludDisponibles" 
-                            [ngValue]="centroSalud">
-                                {{ centroSalud.nombreCentroSalud }}
-                            </option>
-                        </select>
-
-                        <button 
-                        class="btn btn-primary" 
-                        (click)="createTrabajoCentroSalud()"
-                        [disabled] = "!asignacionCentroSalud.activo">
-                            <i class="fas fa-plus"></i> 
-                            Agregar Centro Salud
-                        </button>
-
-                        <button 
-                        class="btn btn-black" 
-                        (click)="volver()">
-                            <i class="fas fa-arrow-left"></i> 
-                            Volver
-                        </button>
-=======
                 <form #myForm="ngForm">
                     <div class="row">
                         <div class="input-group">
@@ -405,7 +349,6 @@
                                 Volver
                             </button>
                         </div>
->>>>>>> 536c20cfa350508b6b17b752bc4728370ac889e5:Erp-Rrhh/rrhh_frontend/src/app/pages/views/documento-asignacion/documento-asignacion.component.html
                     </div>
                 </form>
 
@@ -424,11 +367,7 @@
                                 <th>Municipio</th>
                                 <th>Establecimiento de Salud</th>
                                 <th>Estado</th>
-<<<<<<< HEAD:Erp-Rrhh/rrhh_frontend/src/app/pages/views/asignacion-centro-salud/asignacion-centro-salud.component.html
-                                <th *ngIf="asignacionCentroSalud.activo">Opciones</th>
-=======
                                 <th *ngIf="documentoAsignacion.activo">Opciones</th>
->>>>>>> 536c20cfa350508b6b17b752bc4728370ac889e5:Erp-Rrhh/rrhh_frontend/src/app/pages/views/documento-asignacion/documento-asignacion.component.html
                             </tr>
                         </thead>
                         <tbody>
@@ -464,11 +403,7 @@
                                     <label class="label label-danger" *ngIf="!asignacion.activo">CERRADO</label>
                                 </td>
                 
-<<<<<<< HEAD:Erp-Rrhh/rrhh_frontend/src/app/pages/views/asignacion-centro-salud/asignacion-centro-salud.component.html
-                                <td class="text-center" *ngIf="asignacionCentroSalud.activo">
-=======
                                 <td class="text-center" *ngIf="documentoAsignacion.activo">
->>>>>>> 536c20cfa350508b6b17b752bc4728370ac889e5:Erp-Rrhh/rrhh_frontend/src/app/pages/views/documento-asignacion/documento-asignacion.component.html
                                     <button 
                                     href="javascript:void(0)" 
                                     class="btn btn-sm btn-success mr-1" 

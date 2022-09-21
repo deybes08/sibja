@@ -23,8 +23,7 @@ import { DocumentoAsignacionService } from './documento-asignacion.service';
 
 @Component({
   selector: 'app-documento-asignacion',
-  templateUrl: './documento-asignacion.component.html',
-  styleUrls: ['./documento-asignacion.component.css']
+  templateUrl: './documento-asignacion.component.html'
 })
 export class DocumentoAsignacionComponent implements OnInit {
 
@@ -294,12 +293,7 @@ export class DocumentoAsignacionComponent implements OnInit {
         this.documentoAsignacionService.updateDocumentacionAsignacion(documentoAsignacion)
         .subscribe((response) => {
           swal.fire('Dado de baja!', `${response.mensaje}`, 'success');
-<<<<<<< HEAD:Erp-Rrhh/rrhh_frontend/src/app/pages/views/asignacion-centro-salud/asignacion-centro-salud.component.ts
-          this.getBuscarAsignacionCentroSalud();
-          this.getMemorandumAsignacionActiva();
-=======
           this.getBuscarDocumentacionAsignacion();
->>>>>>> 536c20cfa350508b6b17b752bc4728370ac889e5:Erp-Rrhh/rrhh_frontend/src/app/pages/views/documento-asignacion/documento-asignacion.component.ts
         });
       }
     });
@@ -308,11 +302,7 @@ export class DocumentoAsignacionComponent implements OnInit {
   darAltaDocumentoAsignacion(documentoAsignacion) {
     swal.fire({
       title: 'Estás seguro?',
-<<<<<<< HEAD:Erp-Rrhh/rrhh_frontend/src/app/pages/views/asignacion-centro-salud/asignacion-centro-salud.component.ts
-      text: '¡Dar de alta la asignación!',
-=======
       text: '¡Dar de alta la Documentación Asignacion!',
->>>>>>> 536c20cfa350508b6b17b752bc4728370ac889e5:Erp-Rrhh/rrhh_frontend/src/app/pages/views/documento-asignacion/documento-asignacion.component.ts
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#00acac',
@@ -325,13 +315,8 @@ export class DocumentoAsignacionComponent implements OnInit {
         this.documentoAsignacionService.updateDocumentacionAsignacion(documentoAsignacion)
         .subscribe((response) => {
           swal.fire('Dar de Alta!', `${response.mensaje}`, 'success');
-<<<<<<< HEAD:Erp-Rrhh/rrhh_frontend/src/app/pages/views/asignacion-centro-salud/asignacion-centro-salud.component.ts
-          this.getBuscarAsignacionCentroSalud();
-          this.getMemorandumAsignacionActiva();
-=======
           // this.getBuscarDocumentacionAsignacion();
           // this.getMemorandumAsignacionActiva();
->>>>>>> 536c20cfa350508b6b17b752bc4728370ac889e5:Erp-Rrhh/rrhh_frontend/src/app/pages/views/documento-asignacion/documento-asignacion.component.ts
         });
       }
     });

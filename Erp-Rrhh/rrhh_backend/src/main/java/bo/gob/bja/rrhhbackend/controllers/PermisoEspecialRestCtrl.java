@@ -2,7 +2,7 @@ package bo.gob.bja.rrhhbackend.controllers;
 
 import bo.gob.bja.rrhhbackend.entities.PermisoEspecial;
 import bo.gob.bja.rrhhbackend.services.IPermisoEspecialService;
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -57,12 +57,13 @@ public class PermisoEspecialRestCtrl {
     public ResponseEntity<?> create(@RequestBody PermisoEspecial permisoEspecial) {
 
         PermisoEspecial permisoEspecialNew = null;
-
         Map<String, Object> response = new HashMap<>();
+
+        LocalDate now = LocalDate.now();
+
         try {
-            Date hoy = new Date(System.currentTimeMillis());
-            permisoEspecial.setFechaPermiso(hoy);
-            permisoEspecial.setAtendido(Boolean.FALSE);
+            permisoEspecial.setEstadoJustificacion("PENDIENTE");
+            permisoEspecial.setFechaSolicitud(now);
             permisoEspecial.setAprobadoRrhh(Boolean.FALSE);
             permisoEspecial.setAprobadoSuperior(Boolean.FALSE);
             permisoEspecialNew = permisoEspecialService.save(permisoEspecial);
@@ -81,7 +82,7 @@ public class PermisoEspecialRestCtrl {
     public ResponseEntity<?> update(@RequestBody PermisoEspecial permisoEspecial, @PathVariable Long id) {
 
         PermisoEspecial permisoEspecialActual = permisoEspecialService.findById(id);
-        
+
         PermisoEspecial permisoEspecialUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
@@ -90,8 +91,9 @@ public class PermisoEspecialRestCtrl {
             return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
 
-        try {
-            permisoEspecial.setAtendido(permisoEspecial.getAtendido());
+        try {            
+            permisoEspecial.setAprobadoRrhh(Boolean.FALSE);
+            permisoEspecial.setAprobadoSuperior(Boolean.FALSE);
             permisoEspecialUpdate = permisoEspecialService.save(permisoEspecialActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
