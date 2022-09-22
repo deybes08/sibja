@@ -225,6 +225,7 @@ export class KardexlicenciasComponent implements OnInit {
 
   guardarPermiso() {
     const dataEnviar: Permiso = {
+      idpermiso: 0,
       concepto: this.tipoPermiso.tipoPermiso,
       motivo: this.motivo,
       fechaInicio: this.valorFechaInicioModal,
@@ -253,6 +254,7 @@ export class KardexlicenciasComponent implements OnInit {
 
   editarPermiso() {
     const dataEnviar: Permiso = {
+      idpermiso: 0,
       concepto: this.tipoPermiso.tipoPermiso,
       motivo: this.motivo,
       fechaInicio: this.valorFechaInicioModal,

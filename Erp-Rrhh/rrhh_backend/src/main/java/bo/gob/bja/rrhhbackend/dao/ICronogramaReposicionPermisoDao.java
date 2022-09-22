@@ -7,6 +7,6 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface ICronogramaReposicionPermisoDao extends JpaRepository<CronogramaReposicionPermiso, Long> {
 
-    @Query(value = "select * from rrhh.cronograma_permiso_reposicion where id_justificacion = ?1 ", nativeQuery = true)
+    @Query(value = "select * from rrhh.cronograma_reposicion_permiso where id_justificacion = ?1 ", nativeQuery = true)
     List<CronogramaReposicionPermiso> findByIdJustificacion(Long id);
 }

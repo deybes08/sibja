@@ -1,12 +1,11 @@
 package bo.gob.bja.rrhhbackend.services;
 
 import bo.gob.bja.rrhhbackend.entities.PermisoEspecial;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.Pageable;
+import java.util.List;
 
 public interface IPermisoEspecialService {
 
-    public Page<PermisoEspecial> findAll(Pageable pageable);
+    public List<PermisoEspecial> findAll(Integer mes, Long id);
 
     public PermisoEspecial findById(Long id);
 

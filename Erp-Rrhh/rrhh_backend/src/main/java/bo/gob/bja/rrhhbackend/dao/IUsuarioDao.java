@@ -6,6 +6,6 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface IUsuarioDao extends JpaRepository<Usuario, Long> {
 
-    @Query(value = "select * from seguridad.usuario where usuario = ?1 ", nativeQuery = true)
+    @Query(value = "select * from seguridad.usuario where usuario = ?1 limit 1", nativeQuery = true)
     public Usuario findByUsuario(String usuario);
 }
