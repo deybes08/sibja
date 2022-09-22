@@ -20,7 +20,11 @@ export class PermisoEspecialService {
     return this.http.get<any>(`${this.host}/mes/${mes}`);
   }
 
-  createPermisoEspecial(permisoEspecial: PermisoEspecial): Observable<any> {
+  getAllPermisoEspecialAtendidos(): Observable<any> {
+    return this.http.get<any>(`${this.host}/atendidos`);
+  }
+
+  createPermisoEspecial(permisoEspecial): Observable<any> {
     return this.http.post<any>(`${this.host}`, permisoEspecial).pipe(
       catchError(e => {
         console.log(e.error.mensaje);

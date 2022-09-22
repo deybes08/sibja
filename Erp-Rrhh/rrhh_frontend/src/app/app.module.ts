@@ -77,7 +77,6 @@ import { DetalleRequisitoComponent } from './pages/views/detalle-requisito/detal
 import { DocumentoAsignacionComponent } from './pages/views/documento-asignacion/documento-asignacion.component';
 import { TipoPermisoComponent } from './pages/views/tipo-permiso/tipo-permiso.component';
 import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar-permisos.component';
-import { FormularioPermisosComponent } from './pages/views/permisosespeciales/formulario/formulario-permisos.component';
 
 @NgModule({
   declarations: [
@@ -122,8 +121,7 @@ import { FormularioPermisosComponent } from './pages/views/permisosespeciales/fo
     DetalleRequisitoComponent,
     DocumentoAsignacionComponent,
     TipoPermisoComponent,
-    ListarPermisosComponent,
-    FormularioPermisosComponent
+    ListarPermisosComponent
   ],
   imports: [
     AppRoutingModule,

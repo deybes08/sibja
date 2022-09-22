@@ -5,7 +5,6 @@ import swal from 'sweetalert2';
 import { PermisoEspecial } from '../../../entities/PermisoEspecial';
 import { PermisoEspecialService } from './permisoEspecial.service'; 
 import { CronogramaReposicionPermisoService } from './cronogramaReposicionPermiso.service'; 
-import { PermisoHoraService } from './permisoHora.service'; 
 import { fecha } from '../../../config/constantes';
 import { PermisoHora } from '../../../entities/PermisoHora';
 import { CronogramaReposicionPermiso } from '../../../entities/CronogramaReposicionPermiso';
@@ -20,7 +19,6 @@ export class ListarPermisosComponent implements OnInit {
   permisosPendientes: PermisoEspecial;
   permisosEnviados: PermisoEspecial;
   permisosAtendidos: PermisoEspecial;
-  permisosHoras: PermisoHora;
   mes: Number;
   modalOptions: NgbModalOptions;
   tituloModalNuevo: string;
@@ -30,9 +28,9 @@ export class ListarPermisosComponent implements OnInit {
   valorHoraPermisoModal:Number;
   valorFechaInicioModal:string;
   tituloModalCronograma: string;
-  idJustificacionModal:number;
   permisoHabilitado:Boolean;
-  horasReponer: number;
+  permisoHabilitadoAtendidos:Boolean;
+  permisoElegido: PermisoEspecial;
   permisosCronograma: CronogramaReposicionPermiso;
   idJustificacionCronograma:number;
   valorHoraPermisoCronograma:Number;
@@ -41,7 +39,6 @@ export class ListarPermisosComponent implements OnInit {
   constructor(
     private router: Router,
     private permisoEspecialService: PermisoEspecialService,
-    private permisoHoraService: PermisoHoraService,
     private cronogramaReposicionPermisoService: CronogramaReposicionPermisoService,
     private ngModal: NgbModal
   ) {
@@ -57,32 +54,45 @@ export class ListarPermisosComponent implements OnInit {
     let fec = new Date();
     this.mes = fec.getMonth() + 1; 
     this.getAllPermisoEspecial(this.mes);
+    this.getAllPermisoEspecialAtendidos();
     this.fechaMinima = fecha(new Date(Date.now()+1));
     this.horaMinima= 1;
     this.valorHoraPermisoModal= 1;
-    this.valorFechaInicioModal= fecha(new Date(Date.now()+1));
-    this.idJustificacionModal = 0;
-    this.valorFechaInicioCronograma = fecha(new Date(Date.now()+1));
-    this.valorHoraPermisoCronograma = 0;
+    this.valorFechaInicioModal= fecha(new Date(Date.now()+1));   
     this.permisoHabilitado = false;
+    this.permisoHabilitadoAtendidos= false;
   }
 
   getAllPermisoEspecial(mes) {
     this.permisoEspecialService.getAllPermisoEspecial(mes).subscribe((response) => {
-      this.permisosPendientes = response;
-      let v = Object.keys(this.permisosPendientes).length;        
-      if(v > 0 ){
-        this.permisoHabilitado = false;
-      }else{
-        this.permisoHabilitado = true;
+      this.permisosPendientes = response.content;
+      console.log('total   '+response.totalElements); 
+      let sumaHoras = 0;
+      for (let i = 0; i < response.totalElements; i++) {
+        const fila = response.content[i].cantidadHoras;
+        sumaHoras+=fila;
+        console.log('total fila:  '+fila);      
       }
-
+      
+      if(sumaHoras < 8 ){
+        this.permisoHabilitado = true;
+      }else{
+        this.permisoHabilitado = false;
+      }
     });
   }
 
-  getAllPermisoHora(id) {
-    this.permisoHoraService.getAllPermisoHora(id).subscribe((response) => {
-      this.permisosHoras = response;
+
+  getAllPermisoEspecialAtendidos() {
+    this.permisoEspecialService.getAllPermisoEspecialAtendidos().subscribe((response) => {
+      this.permisosAtendidos = response;
+      let v = Object.keys(this.permisosAtendidos).length;        
+      if(v > 0 ){
+        this.permisoHabilitadoAtendidos = false;
+      }else{
+        this.permisoHabilitadoAtendidos = true;
+      }
+
     });
   }
 
@@ -95,20 +105,15 @@ export class ListarPermisosComponent implements OnInit {
   close(): void {
     this.ngModal.dismissAll();
     this.getAllPermisoEspecial(this.mes);
-    this.idJustificacionModal = 0;
   }
 
   guardarPermiso() {
     let dataEnviar = { 
-      permisoEspecial : {
-          idJustificacion: this.idJustificacionModal,
-          fechaInicio: this.valorFechaInicioModal,
-          fechaTermino: this.valorFechaInicioModal
-      },
-      fecha : this.valorFechaInicioModal,
-      cantidadHora : this.valorHoraPermisoModal 
+      fechaInicio: this.valorFechaInicioModal,
+      fechaTermino: this.valorFechaInicioModal,      
+      cantidadHoras : this.valorHoraPermisoModal 
     }
-    this.permisoHoraService.createPermisoHora(dataEnviar).subscribe((data) => {
+    this.permisoEspecialService.createPermisoEspecial(dataEnviar).subscribe((data) => {
       swal.fire({
         title: 'Nuevo Registro',
         html: `<b>Permiso</b>: Se registró correctamente`,
@@ -116,8 +121,8 @@ export class ListarPermisosComponent implements OnInit {
         confirmButtonColor: '#3085d6',
         confirmButtonText: 'Si'
       }).then(() => {
-        this.idJustificacionModal = data.permisoEspecial.permisoEspecial.idJustificacion;
-        this.getAllPermisoHora(this.idJustificacionModal);
+        this.ngModal.dismissAll();
+        this.getAllPermisoEspecial(this.mes);
       });
     });
   }
@@ -153,12 +158,17 @@ export class ListarPermisosComponent implements OnInit {
   getAllCronogramaReposicionPermiso(id) {
     this.cronogramaReposicionPermisoService.getAllCronograma(id).subscribe((response) => {
       this.permisosCronograma = response;
+      
     });
   }
 
   cronograma(permiso: PermisoEspecial, cronogramaModal){
-    this.ngModal.open(cronogramaModal, this.modalOptions);    
-    this.tituloModalCronograma= 'Cronograma'; 
+    this.ngModal.open(cronogramaModal, this.modalOptions);   
+    console.log(permiso); 
+    this.permisoElegido = permiso;
+    this.valorFechaInicioCronograma = (this.permisoElegido.fechaInicio).toString();
+    this.valorHoraPermisoCronograma = 1;
+    this.tituloModalCronograma= `Cronograma de Reposición de Permisos`; 
     this.idJustificacionCronograma = permiso.idJustificacion;
     this.getAllCronogramaReposicionPermiso(this.idJustificacionCronograma);
   }
@@ -166,7 +176,7 @@ export class ListarPermisosComponent implements OnInit {
   closeCronograma(): void {
     this.ngModal.dismissAll();
     this.getAllPermisoEspecial(this.mes);
-    this.idJustificacionModal = 0;
+    this.idJustificacionCronograma = 0;
   }
 
   borrarDetalleCronograma(item){

@@ -1,7 +1,9 @@
 package bo.gob.bja.rrhhbackend.controllers;
 
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
 import bo.gob.bja.rrhhbackend.entities.PermisoEspecial;
 import bo.gob.bja.rrhhbackend.entities.Usuario;
+import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
 import bo.gob.bja.rrhhbackend.services.IPermisoEspecialService;
 import bo.gob.bja.rrhhbackend.services.IUsuarioService;
 import java.time.LocalDate;
@@ -10,6 +12,8 @@ import java.util.List;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -33,12 +37,23 @@ public class PermisoEspecialRestCtrl {
     @Autowired
     private IUsuarioService usuarioService;
     
+    @Autowired
+    private IFilePersonalService fllePersonalService;
+    
     @GetMapping("/permisoEspecial/mes/{mes}")
-    public List<PermisoEspecial> index(@PathVariable Integer mes) {
+    public Page<PermisoEspecial> index(@PathVariable Integer mes) {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
         
-        return permisoEspecialService.findAll(mes, usuario.getIdusuario());
+        return permisoEspecialService.findAll(mes, usuario.getIdusuario(), PageRequest.of(0, 10));
+    }
+    
+    @GetMapping("/permisoEspecial/atendidos")
+    public List<PermisoEspecial> listarAtendidos() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        
+        return permisoEspecialService.findAtendidos(usuario.getIdusuario());
     }
 
     @GetMapping("/permisoEspecial/{id}")
@@ -64,6 +79,11 @@ public class PermisoEspecialRestCtrl {
 
     @PostMapping("/permisoEspecial")
     public ResponseEntity<?> create(@RequestBody PermisoEspecial permisoEspecial) {
+        
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        
+        FilePersonal filePersonal = fllePersonalService.findbyIdUsuario(usuario.getIdusuario());
 
         PermisoEspecial permisoEspecialNew = null;
         Map<String, Object> response = new HashMap<>();
@@ -76,6 +96,7 @@ public class PermisoEspecialRestCtrl {
             permisoEspecial.setAprobadoRrhh(Boolean.FALSE);
             permisoEspecial.setAprobadoSuperior(Boolean.FALSE);
             permisoEspecial.setCompletado(Boolean.FALSE);
+            permisoEspecial.setFilePersonal(filePersonal);
             permisoEspecialNew = permisoEspecialService.save(permisoEspecial);
 
         } catch (DataAccessException e) {

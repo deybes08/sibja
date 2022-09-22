@@ -5,6 +5,8 @@ import bo.gob.bja.rrhhbackend.entities.PermisoEspecial;
 import bo.gob.bja.rrhhbackend.services.IPermisoEspecialService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -16,8 +18,8 @@ public class PermisoEspecialServiceImpl implements IPermisoEspecialService {
 
     @Override
     @Transactional(readOnly = true)
-    public List<PermisoEspecial> findAll(Integer mes, Long id) {
-        return (List<PermisoEspecial>) permisoEspecialDao.findAll(mes, id);
+    public Page<PermisoEspecial> findAll(Integer mes, Long id, Pageable page) {
+        return (Page<PermisoEspecial>) permisoEspecialDao.findAll(mes, id, page);
     }
 
     @Override
@@ -36,6 +38,12 @@ public class PermisoEspecialServiceImpl implements IPermisoEspecialService {
     @Transactional
     public void delete(Long id) {
         permisoEspecialDao.deleteById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<PermisoEspecial> findAtendidos(Long id) {
+        return permisoEspecialDao.findAtendidos(id);
     }
 
 }

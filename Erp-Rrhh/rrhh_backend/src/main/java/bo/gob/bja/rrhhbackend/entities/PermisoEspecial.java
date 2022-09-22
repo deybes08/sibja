@@ -25,6 +25,9 @@ public class PermisoEspecial extends Justificacion {
     
     private Boolean completado;
     
+    @Column(name = "cantidad_horas")
+    private Integer cantidadHoras;
+    
     //auditoria
     @Column(columnDefinition = "boolean default true", nullable = false, name = "estado_registro")
     private Boolean estadoRegistro;
