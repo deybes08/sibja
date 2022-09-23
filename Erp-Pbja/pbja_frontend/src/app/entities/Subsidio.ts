@@ -1,4 +1,5 @@
 import { Embarazo } from "./Embarazo";
+import { TipoArea } from "./TipoArea";
 
 export class Subsidio{
     idSubsidio: number;
@@ -9,4 +10,5 @@ export class Subsidio{
     idCorresponsabilidadMigrado: number;
     
     embarazo: Embarazo;
+    tipoArea: TipoArea;
 }

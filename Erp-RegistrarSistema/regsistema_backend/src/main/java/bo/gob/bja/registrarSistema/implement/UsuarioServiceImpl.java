@@ -40,4 +40,9 @@ public class UsuarioServiceImpl implements IUsuarioService {
         usuarioDao.deleteById(id);
     }
 
+    @Override
+    public Usuario findByUsuario(String usuario) {
+        return usuarioDao.findByUsuario(usuario);
+    }
+
 }

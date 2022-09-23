@@ -10,9 +10,16 @@ import bo.gob.bja.rrhhbackend.entities.AsignacionCentroSalud;
 public interface IAsignacionCentroSaludDao extends JpaRepository<AsignacionCentroSalud, Long> {
 
     @Query(value = "select acs.* \n"
-    + "from rrhh.asignacion_centro_salud acs \n" 
-    + "inner join rrhh.documento_asignacion da on da.id_documento_asignacion = acs.id_documento_asignacion \n"
-    + "inner join nucleo.centro_salud cs on cs.id_centro_salud = acs.id_centro_salud \n"
-    + "where acs.id_documento_asignacion = :idDocumentoAsignacion", nativeQuery = true)
+            + "from rrhh.asignacion_centro_salud acs \n"
+            + "inner join rrhh.documento_asignacion da on da.id_documento_asignacion = acs.id_documento_asignacion \n"
+            + "inner join nucleo.centro_salud cs on cs.id_centro_salud = acs.id_centro_salud \n"
+            + "where acs.id_documento_asignacion = :idDocumentoAsignacion", nativeQuery = true)
     List<AsignacionCentroSalud> findCentroSaludAsignados(Long idDocumentoAsignacion);
+
+    @Query(value = "select acs.* \n"
+            + "from rrhh.documento_asignacion da \n"
+            + "inner join rrhh.asignacion_centro_salud acs on acs.id_documento_asignacion = da.id_documento_asignacion \n"
+            + "inner join nucleo.centro_salud cs on cs.id_centro_salud = acs.id_centro_salud \n"
+            + "where da.idpersona = :idPersona and acs.activo = true", nativeQuery = true)
+    List<AsignacionCentroSalud> findCentrosSaludAsignadosMedico(Long idPersona);
 }

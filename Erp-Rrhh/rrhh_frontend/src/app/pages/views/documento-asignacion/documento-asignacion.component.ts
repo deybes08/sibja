@@ -173,6 +173,7 @@ export class DocumentoAsignacionComponent implements OnInit {
 
   nuevaAsignacion(){
     if ( this.condicionLaboral !== null ) {
+      this.documentoAsignacion = new DocumentoAsignacion();
       console.log('DocumentoAsignacion:', this.documentoAsignacion);
       this.verDetalleAsignacion = false;
       this.verFormularioRegistro = true;
@@ -182,6 +183,7 @@ export class DocumentoAsignacionComponent implements OnInit {
   }
 
   create(): void {
+    console.log('ingreso al metodo de creacion de asignacion');
     this.documentoAsignacion.medico = this.medico;
     this.documentoAsignacionService.createDocumentoAsignacion(this.documentoAsignacion)
     .subscribe((response) => {
@@ -202,11 +204,12 @@ export class DocumentoAsignacionComponent implements OnInit {
   getCentroSaludDisponibles() {
     this.centrosSaludDisponibles = [];
     this.centroSalud = null;
-    console.log('DocumentoAsigancion:', this.documentoAsignacion);
-    this.centroSaludService.getCentrosSaludDisponibles(this.municipio, this.documentoAsignacion)
-    .subscribe((response) => {
-      this.centrosSaludDisponibles = response;
-    });
+    if ( this.municipio ){
+      this.centroSaludService.getCentrosSaludDisponibles(this.municipio, this.documentoAsignacion.medico.idpersona)
+      .subscribe((response) => {
+        this.centrosSaludDisponibles = response;
+      });
+    }
   }
 
   getAsignacionCentroSalud() {
@@ -221,6 +224,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.verDetalleAsignacion = false;
     this.verCentrosAsignados = true;
     this.getAsignacionCentroSalud();
+    this.getCentroSaludDisponibles()
   }
 
   createTrabajoCentroSalud(): void {
@@ -246,28 +250,6 @@ export class DocumentoAsignacionComponent implements OnInit {
     .then((result) => {
       if (result.value) {
         asignacionCentroSalud.activo = false;
-        this.asignacionCentroSaludService.updateAsignacionCentroSalud(asignacionCentroSalud)
-        .subscribe((response) => {
-          swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');
-          this.getAsignacionCentroSalud();
-        });
-      }
-    });
-  }
-
-  asignarCentroSalud(asignacionCentroSalud) {
-    swal.fire({
-      title: 'Estás seguro?',
-      text: '¡Asignar Centro de Salud!',
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#00acac',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Si, Desasignar!'
-    })
-    .then((result) => {
-      if (result.value) {
-        asignacionCentroSalud.activo = true;
         this.asignacionCentroSaludService.updateAsignacionCentroSalud(asignacionCentroSalud)
         .subscribe((response) => {
           swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');

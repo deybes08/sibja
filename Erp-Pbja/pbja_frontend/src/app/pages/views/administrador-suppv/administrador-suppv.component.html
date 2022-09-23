@@ -905,307 +905,318 @@
     </div>
     <div class="modal-body">
         <form #myForm="ngForm">
-        <div class="row">
-            <div class="col-md-12">
-                <div class="panel panel-primary">
-                    <div class="panel-heading">Datos Inscripción al SUPPV</div>
-                    <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-6">
-                            <div class="col-md-12">
-                                <b class="text-danger">*</b><label for="fechaUltimaMenstruacion">Fecha Ultima Menstruación</label>
-                                <input
-                                type="text" 
-                                class="form-control" 
-                                name="fechaUltimaMenstruacion" 
-                                #fechaUltimaMenstruacion="ngModel"
-                                [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion"
-                                [hidden]="!verControlesModal" 
-                                [disabled]="true">
-
-                                <input
-                                class="form-control" 
-                                placeholder="yyyy-mm-dd" 
-                                ngbDatepicker 
-                                name="fechaNFUM"
-                                #fechaNFUM="ngbDatepicker" 
-                                [minDate]="fechaLimitInicio" 
-                                [maxDate]="fechaLimitFin"
-                                [(ngModel)]="fechaFUM" 
-                                [hidden]="verControlesModal"
-                                (click)="fechaNFUM.toggle()" 
-                                [disabled]="false"
-                                readonly>
-
-                                <button 
-                                class="btn btn-primary fa fa-calendar" 
-                                (click)="fechaNFUM.toggle()" 
-                                type="button" 
-                                [hidden]="verControlesModal">
-                                </button>
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="col-md-12">
+                        <div class="panel panel-primary">
+                            <div class="panel-heading">
+                                Datos Inscripción al SUPPV
                             </div>
-                            <div class="col-md-12">
-                                <label for="fechaUltimoParto">Fecha Ultimo Parto</label>
-                                <input
-                                type="text" 
-                                class="form-control" 
-                                name="fechaUltimoParto" 
-                                #fechaUltimoParto="ngModel"
-                                [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimoParto"
-                                [hidden]="!verControlesModal" 
-                                [disabled]="true">
-
-                                <input
-                                class="form-control" 
-                                placeholder="yyyy-mm-dd" 
-                                ngbDatepicker 
-                                name="fechaNFUP1"
-                                #fechaNFUP1="ngbDatepicker" 
-                                [minDate]="fechaLimitInicio" 
-                                [maxDate]="fechaLimitFin"
-                                [(ngModel)]="fechaFUP" 
-                                [hidden]="verControlesModal"
-                                (click)="fechaNFUP1.toggle()" 
-                                [disabled]="false" 
-                                readonly>
-                                
-                                <button 
-                                class="btn btn-primary fa fa-calendar" 
-                                (click)="fechaNFUP1.toggle()" 
-                                type="button" 
-                                [hidden]="verControlesModal">
-                                </button>
-                                <button 
-                                class="btn btn-danger fa fa-times" 
-                                (click)="sinFechaFUP()" 
-                                type="button" 
-                                [hidden]="verControlesModal">
-                                </button>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="col-md-12">
+                            
+                            <div class="panel-body">
                                 <div class="row">
                                     <div class="col-md-6">
-                                        <b class="text-danger">*</b><label for="numeroEmbarazo">Embarazo</label>
-                                        <input
-                                        type="text" 
-                                        [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo"
-                                        name="numeroEmbarazo" 
-                                        class="form-control" 
-                                        #numeroEmbarazo="ngModel"
-                                        [disabled]="verControlesModal"
-                                        (ngModelChange)="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo = $event.toUpperCase()"  
-                                        >
+                                        <div class="col-md-12">
+                                            <b class="text-danger">*</b>
+                                            <label for="fechaUltimaMenstruacion">Fecha Ultima Menstruación</label>
+                                            <input
+                                            type="text" 
+                                            class="form-control" 
+                                            name="fechaUltimaMenstruacion" 
+                                            #fechaUltimaMenstruacion="ngModel"
+                                            [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion"
+                                            [hidden]="!verControlesModal" 
+                                            [disabled]="true">
+            
+                                            <input
+                                            class="form-control" 
+                                            placeholder="yyyy-mm-dd" 
+                                            ngbDatepicker 
+                                            name="fechaNFUM"
+                                            #fechaNFUM="ngbDatepicker" 
+                                            [minDate]="fechaLimitInicio" 
+                                            [maxDate]="fechaLimitFin"
+                                            [(ngModel)]="fechaFUM" 
+                                            [hidden]="verControlesModal"
+                                            (click)="fechaNFUM.toggle()" 
+                                            [disabled]="false"
+                                            readonly>
+            
+                                            <button 
+                                            class="btn btn-primary fa fa-calendar" 
+                                            (click)="fechaNFUM.toggle()" 
+                                            type="button" 
+                                            [hidden]="verControlesModal">
+                                            </button>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <label for="fechaUltimoParto">Fecha Ultimo Parto</label>
+                                            <input
+                                            type="text" 
+                                            class="form-control" 
+                                            name="fechaUltimoParto" 
+                                            #fechaUltimoParto="ngModel"
+                                            [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimoParto"
+                                            [hidden]="!verControlesModal" 
+                                            [disabled]="true">
+            
+                                            <input
+                                            class="form-control" 
+                                            placeholder="yyyy-mm-dd" 
+                                            ngbDatepicker 
+                                            name="fechaNFUP1"
+                                            #fechaNFUP1="ngbDatepicker" 
+                                            [minDate]="fechaLimitInicio" 
+                                            [maxDate]="fechaLimitFin"
+                                            [(ngModel)]="fechaFUP" 
+                                            [hidden]="verControlesModal"
+                                            (click)="fechaNFUP1.toggle()" 
+                                            [disabled]="false" 
+                                            readonly>
+                                            
+                                            <button 
+                                            class="btn btn-primary fa fa-calendar" 
+                                            (click)="fechaNFUP1.toggle()" 
+                                            type="button" 
+                                            [hidden]="verControlesModal">
+                                            </button>
+                                            <button 
+                                            class="btn btn-danger fa fa-times" 
+                                            (click)="sinFechaFUP()" 
+                                            type="button" 
+                                            [hidden]="verControlesModal">
+                                            </button>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <b class="text-danger">*</b>
+                                            <label for="tipoEmbarazo">Área donde vive</label>
+                                            <select 
+                                            class="form-control small p-l-5 p-r-5" 
+                                            name="tipoArea" 
+                                            [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.tipoArea">
+                                                <option *ngFor="let tipoArea of tipoAreas" [ngValue]="tipoArea">
+                                                    {{ tipoArea.descripcion }}
+                                                </option>
+                                            </select>
+                                        </div>
                                     </div>
                                     <div class="col-md-6">
-                                        <b class="text-danger">*</b><label for="talla">Talla cm</label>
-                                        <input
-                                        type="text" 
-                                        [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla"
-                                        name="talla" 
-                                        class="form-control" 
-                                        #talla="ngModel"
-                                        [disabled]="verControlesModal"
-                                        (ngModelChange)="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla = $event.toUpperCase()"  
-                                        >
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <b class="text-danger">*</b>
+                                                    <label for="numeroEmbarazo">Embarazo</label>
+                                                    <input
+                                                    type="text" 
+                                                    [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo"
+                                                    name="numeroEmbarazo" 
+                                                    class="form-control" 
+                                                    #numeroEmbarazo="ngModel"
+                                                    [disabled]="verControlesModal"
+                                                    (ngModelChange)="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo = $event.toUpperCase()"  
+                                                    >
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <b class="text-danger">*</b>
+                                                    <label for="talla">Talla cm</label>
+                                                    <input
+                                                    type="text" 
+                                                    [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla"
+                                                    name="talla" 
+                                                    class="form-control" 
+                                                    #talla="ngModel"
+                                                    [disabled]="verControlesModal"
+                                                    (ngModelChange)="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla = $event.toUpperCase()"  
+                                                    >
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <b class="text-danger">*</b>
+                                            <label for="tipoEmbarazo">Tipo Embarazo</label>
+                                            <select 
+                                            class="form-control small p-l-5 p-r-5" 
+                                            [compareWith]="compararTipoEmbarazo"
+                                            name="tipoEmbarazo" 
+                                            #tipoEmbarazo="ngModel" 
+                                            [disabled]="verControlesModal"
+                                            [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.tipoEmbarazo">
+                                                <option *ngFor="let _item of tiposEmbarazo" [ngValue]="_item">
+                                                    {{_item.descripcion}}
+                                                </option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <b class="text-danger">*</b><label for="aro">A.R.O.</label>
+                                            <select
+                                                name="aro" class="form-control"
+                                                [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.aro" #aro="ngModel">
+                                                    <option value="true">SI</option>
+                                                    <option value="false">NO</option>
+                                            </select>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-12">
-                                <b class="text-danger">*</b><label for="tipoEmbarazo">Tipo Embarazo</label>
-                                <select 
-                                class="form-control small p-l-5 p-r-5" 
-                                [compareWith]="compararTipoEmbarazo"
-                                name="tipoEmbarazo" 
-                                #tipoEmbarazo="ngModel" 
-                                [disabled]="verControlesModal"
-                                [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.tipoEmbarazo">
-                                    <option *ngFor="let _item of tiposEmbarazo" [ngValue]="_item">
-                                        {{_item.descripcion}}
-                                    </option>
-                                </select>
-                            </div>
-                            <div class="col-md-12">
-                                <b class="text-danger">*</b><label for="aro">A.R.O.</label>
-                                <select
-                                    name="aro" class="form-control"
-                                    [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.aro" #aro="ngModel">
-                                        <option value="true">SI</option>
-                                        <option value="false">NO</option>
-                                </select>
-                            </div>
                         </div>
-
                     </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="col-md-12" [hidden]="verControlFechaMedico">
-                <div class="panel panel-success">
-                    <div class="panel-heading">Primer Paquete Habilitado</div>
-                    <div class="panel-body">
-                        <div class="row">
-                            <div class="col-md-2">
-                                <label for="fechaControl">Fecha Médico</label>
+                    
+                    <div class="col-md-12" [hidden]="verControlFechaMedico">
+                        <div class="panel panel-success">
+                            <div class="panel-heading">
+                                Primer Paquete Habilitado
                             </div>
-                            <div class="col-md-6">
-                                <input
-                                class="form-control" 
-                                placeholder="yyyy-mm-dd" 
-                                ngbDatepicker 
-                                name="fechaN"
-                                #fechaN="ngbDatepicker" 
-                                [minDate]="fechaLimitInicio" 
-                                [maxDate]="fechaLimitFin"
-                                [(ngModel)]="fechaControlMedico"
-                                (click)="fechaN.toggle()" 
-                                [disabled]="false" 
-                                readonly>
-                            </div>
-                            <div class="col-md-2">
-                                <button class="btn btn-primary fa fa-calendar" (click)="fechaN.toggle()" type="button">
-                                </button>
-                            </div>
-                            <div class="col-md-2">
-                                <button class="btn btn-success" (click)="verificarFechaControl()">
-                                        Verificar
-                                </button>
+                            
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <label for="fechaControl">Fecha control del médico</label>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="input-group">
+                                            <input
+                                            class="form-control" 
+                                            placeholder="yyyy-mm-dd" 
+                                            ngbDatepicker 
+                                            name="fechaN"
+                                            #fechaN="ngbDatepicker" 
+                                            [minDate]="fechaLimitInicio" 
+                                            [maxDate]="fechaLimitFin"
+                                            [(ngModel)]="fechaControlMedico"
+                                            (click)="fechaN.toggle()" 
+                                            [disabled]="false" 
+                                            readonly>
+                                            <span class="input-group-append">
+                                                <button 
+                                                class="btn btn-primary fa fa-calendar" 
+                                                (click)="fechaN.toggle()" 
+                                                type="button">
+                                                </button>
+            
+                                                <button 
+                                                class="btn btn-success" 
+                                                (click)="verificarFechaControl()">
+                                                    Verificar
+                                                </button>
+                                            </span>
+                                        </div>  
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-
-            <div class="col-md-12" [hidden]="!verControlFechaMedico">
-                <div class="panel panel-success">
-                    <div class="panel-heading">Primer Paquete Habilitado</div>
-                    <div class="panel-body">
-                    <div class="row">
-                        <div class="col-md-12">
-                            <h4>{{mesGestacionActual}} meses de gestación con el control médico</h4>
-                        </div>
-                        <div class="col-md-12">
-                            <h1>Paquete {{numeroPaqueteHabilitado}}</h1>
-                        </div>
-                        <!-- <div class="col-md-12">
-                            <b class="text-danger">*</b><label for="establecimientoSalud">Establecimiento de Salud</label>
-                            <select 
-                            class="form-control" 
-                            name="establecimientoSalud"
-                            >
-                                <option *ngFor="let _item of paquetes" [ngValue]="_item">{{_item.descripcionPaquete}}</option>
-                            </select>
-                        </div> -->
-                        <div class="col-md-12">
-                            <b class="text-danger">*</b><label for="numeroFormularioSuppv">Nro Formulario</label>
-                            <input
-                            type="text" 
-                            [(ngModel)]="paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv"
-                            name="numeroFormularioSuppv" 
-                            class="form-control" 
-                            #numeroFormularioSuppv="ngModel"
-                            (ngModelChange)="paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv = $event.toUpperCase()"  
-                            >
-                        </div>
-                        <div class="col-md-12">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <label for="mensaje1"><b>Rango de Habilitación del Paquete</b></label>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-4">
-                                    <label for="delFecha">DEL</label>
-                                    <input type="text" [(ngModel)]="fechaDesde"
-                                    name="delFecha" class="form-control" #delFecha="ngModel" [disabled]="true">
-                                </div>
-                                <div class="col-md-4">
-                                    <label for="fechaControl">Fecha Médico</label>
-                                    <input
-                                    type="text" 
-                                    [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl"
-                                    name="fechaControl" 
-                                    class="form-control" 
-                                    #fechaControl="ngModel"
-                                    [disabled]="true"
-                                    (ngModelChange)="paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl = $event.toUpperCase()">
-                                </div>
-                                <div class="col-md-4">
-                                    <label for="alFecha">AL</label>
-                                    <input 
-                                    type="text" 
-                                    [(ngModel)]="fechaHasta"
-                                    name="alFecha" 
-                                    class="form-control" 
-                                    #alFecha="ngModel" 
-                                    [disabled]="true">
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-12">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <label for="mensaje1"><b>Paquete que le corresponde</b></label>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <b class="text-danger">*</b><label for="paquetes">Paquete</label>
-                                    <input
-                                    type="text" 
-                                    class="form-control" 
-                                    name="descripcionPaquete" 
-                                    #descripcionPaquete="ngModel"
-                                    [(ngModel)]="paqueteHabilitadoNuevoEdicion.paquete.descripcionPaquete" 
-                                    [disabled]="true"
-                                    >
-                                </div>
-                                <div class="col-md-12">
-                                    <button class="btn btn-success" (click)="detalleModalPaqueteElegido(detalleModal)">
-                                        Ver Paquete
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-12">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <label for="mensaje1"><b>Rango de Vigencia del Paquete</b></label>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label for="delFechaVigencia">DEL</label>
-                                    <input 
-                                    type="text" 
-                                    [(ngModel)]="fechaDesdeVigenciaNuevoEdicion"
-                                    name="delFechaVigencia" 
-                                    class="form-control" 
-                                    delFechaVigencia="ngModel" 
-                                    [disabled]="true">
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="alFechaVigencia">AL</label>
-                                    <input 
-                                    type="text" 
-                                    [(ngModel)]="fechaHastaVigenciaNuevoEdicion"
-                                    name="alFechaVigencia" 
-                                    class="form-control" 
-                                    #alFechaVigencia="ngModel" 
-                                    [disabled]="true">
-                                </div>
-                            </div>
-                        </div>
+                <div class="col-md-6">
+                    <div class="col-md-12 alert alert-warning text-center" [hidden]="verControlFechaMedico">
+                        <h2>Para registrar los datos del paquete, primeramente debe verificar la fecha de control del medico</h2>
                     </div>
+                    <div class="col-md-12" [hidden]="!verControlFechaMedico">
+                        <div class="panel panel-success">
+                            <div class="panel-heading">
+                                Primer Paquete Habilitado
+                            </div>
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <h4>{{mesGestacionActual}} meses de gestación con el control médico</h4>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <h1>Paquete {{numeroPaqueteHabilitado}}</h1>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <b class="text-danger">*</b>
+                                        <label>Establecimiento de Salud</label>
+                                        <select 
+                                        class="form-control" 
+                                        name="establecimientoSalud"
+                                        [(ngModel)]="paqueteHabilitadoNuevoEdicion.asignacionCentroSalud"
+                                        >
+                                            <option *ngFor="let _item of asignacionesCentroSalud" [ngValue]="_item">{{_item.centroSalud.nombreCentroSalud}}</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-12">
+                                        <b class="text-danger">*</b><label for="numeroFormularioSuppv">Nro Formulario</label>
+                                        <input
+                                        type="text" 
+                                        [(ngModel)]="paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv"
+                                        name="numeroFormularioSuppv" 
+                                        class="form-control" 
+                                        #numeroFormularioSuppv="ngModel"
+                                        (ngModelChange)="paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv = $event.toUpperCase()"  
+                                        >
+                                    </div>
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <label for="mensaje1"><b>Rango de Habilitación del Paquete</b></label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-4">
+                                                <label for="delFecha">DEL</label>
+                                                <input type="text" [(ngModel)]="fechaDesde"
+                                                name="delFecha" class="form-control" #delFecha="ngModel" [disabled]="true">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="fechaControl">Fecha Médico</label>
+                                                <input
+                                                type="text" 
+                                                [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl"
+                                                name="fechaControl" 
+                                                class="form-control" 
+                                                #fechaControl="ngModel"
+                                                [disabled]="true"
+                                                (ngModelChange)="paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl = $event.toUpperCase()">
+                                            </div>
+                                            <div class="col-md-4">
+                                                <label for="alFecha">AL</label>
+                                                <input 
+                                                type="text" 
+                                                [(ngModel)]="fechaHasta"
+                                                name="alFecha" 
+                                                class="form-control" 
+                                                #alFecha="ngModel" 
+                                                [disabled]="true">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-12">
+                                        <div class="row">
+                                            <div class="col-md-12">
+                                                <label for="mensaje1"><b>Rango de Vigencia del Paquete</b></label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <label for="delFechaVigencia">DEL</label>
+                                                <input 
+                                                type="text" 
+                                                [(ngModel)]="fechaDesdeVigenciaNuevoEdicion"
+                                                name="delFechaVigencia" 
+                                                class="form-control" 
+                                                delFechaVigencia="ngModel" 
+                                                [disabled]="true">
+                                            </div>
+                                            <div class="col-md-6">
+                                                <label for="alFechaVigencia">AL</label>
+                                                <input 
+                                                type="text" 
+                                                [(ngModel)]="fechaHastaVigenciaNuevoEdicion"
+                                                name="alFechaVigencia" 
+                                                class="form-control" 
+                                                #alFechaVigencia="ngModel" 
+                                                [disabled]="true">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </form>
+        </form>
     </div>
     <div class="modal-footer">
         <button

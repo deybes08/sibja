@@ -406,15 +406,6 @@
                                 <td class="text-center" *ngIf="documentoAsignacion.activo">
                                     <button 
                                     href="javascript:void(0)" 
-                                    class="btn btn-sm btn-success mr-1" 
-                                    title="ASIGNAR CENTRO DE SALUD"
-                                    [hidden]="asignacion.activo"
-                                    (click)="asignarCentroSalud(asignacion)">
-                                        <i class="fa fa-thumbs-up"></i>
-                                    </button>
-
-                                    <button 
-                                    href="javascript:void(0)" 
                                     class="btn btn-sm btn-danger" 
                                     title="DAR DE BAJA EL CENTRO DE SALUD"
                                     [hidden]="!asignacion.activo" 

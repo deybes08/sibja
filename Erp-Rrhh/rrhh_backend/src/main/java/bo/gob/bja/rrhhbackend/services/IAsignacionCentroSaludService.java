@@ -15,4 +15,6 @@ public interface IAsignacionCentroSaludService {
     public void delete(Long id);
 
     public List<AsignacionCentroSalud> findCentroSaludAsignados(Long idDocumentoAsignacion);
+
+    public List<AsignacionCentroSalud> findCentrosSaludAsignadosMedico(Long idPersona);
 }

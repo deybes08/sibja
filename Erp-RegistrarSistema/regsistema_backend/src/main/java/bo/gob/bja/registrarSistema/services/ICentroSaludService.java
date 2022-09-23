@@ -27,5 +27,5 @@ public interface ICentroSaludService {
 
     public List<CentroSalud> findCentroSaludByDepartamento(Long idDepartamento);
 
-    public List<CentroSalud> findCentroSaludByMunicipioAndAsignacionMedico(Long idMunicipio, Long idDocumentoAsignacion);
+    public List<CentroSalud> findCentroSaludByMunicipioAndAsignacionMedico(Long idMunicipio, Long idPersona);
 }

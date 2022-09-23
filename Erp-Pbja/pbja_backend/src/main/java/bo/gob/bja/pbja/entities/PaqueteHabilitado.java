@@ -34,8 +34,8 @@ public class PaqueteHabilitado implements Serializable{
     
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idPaquete")
-    private Paquete paquete;
+    @JoinColumn(name = "id_asignacion_centrosalud")
+    private AsignacionCentroSalud asignacionCentroSalud;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
