@@ -31,4 +31,10 @@ public class CronogramaReposicionPermisoServiceImpl implements ICronogramaReposi
     public void delete(Long id) {
         cronogramaReposicionPermisoDao.deleteById(id);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public CronogramaReposicionPermiso findById(Long id) {
+        return cronogramaReposicionPermisoDao.findById(id).orElse(null);
+    }
 }

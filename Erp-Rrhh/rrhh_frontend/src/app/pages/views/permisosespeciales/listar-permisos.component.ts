@@ -1,12 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
 import {NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
 import swal from 'sweetalert2';
 import { PermisoEspecial } from '../../../entities/PermisoEspecial';
 import { PermisoEspecialService } from './permisoEspecial.service'; 
 import { CronogramaReposicionPermisoService } from './cronogramaReposicionPermiso.service'; 
 import { fecha } from '../../../config/constantes';
-import { PermisoHora } from '../../../entities/PermisoHora';
 import { CronogramaReposicionPermiso } from '../../../entities/CronogramaReposicionPermiso';
 
 @Component({
@@ -22,7 +20,6 @@ export class ListarPermisosComponent implements OnInit {
   mes: Number;
   modalOptions: NgbModalOptions;
   tituloModalNuevo: string;
-  nuevo: Boolean;
   fechaMinima: string;
   horaMinima: Number;
   valorHoraPermisoModal:Number;
@@ -35,9 +32,14 @@ export class ListarPermisosComponent implements OnInit {
   idJustificacionCronograma:number;
   valorHoraPermisoCronograma:Number;
   valorFechaInicioCronograma:string;
+  totalPermisosPendientes:number;
+  sumaHorasPermiso: number;
+  horasValidasPermiso: Boolean;
+  totalHorasCronograma:Number;
+  horasValidasCronograma: Boolean;
+  crnogramaCompletado:Boolean;
 
   constructor(
-    private router: Router,
     private permisoEspecialService: PermisoEspecialService,
     private cronogramaReposicionPermisoService: CronogramaReposicionPermisoService,
     private ngModal: NgbModal
@@ -61,20 +63,24 @@ export class ListarPermisosComponent implements OnInit {
     this.valorFechaInicioModal= fecha(new Date(Date.now()+1));   
     this.permisoHabilitado = false;
     this.permisoHabilitadoAtendidos= false;
+    this.totalPermisosPendientes=0;
+    this.horasValidasPermiso=true;
+    this.totalHorasCronograma=0;
+    this.horasValidasCronograma= true;
   }
 
   getAllPermisoEspecial(mes) {
     this.permisoEspecialService.getAllPermisoEspecial(mes).subscribe((response) => {
       this.permisosPendientes = response.content;
-      console.log('total   '+response.totalElements); 
-      let sumaHoras = 0;
+      this.totalPermisosPendientes = response.totalElements;
+      this.sumaHorasPermiso = 0;
+
       for (let i = 0; i < response.totalElements; i++) {
         const fila = response.content[i].cantidadHoras;
-        sumaHoras+=fila;
-        console.log('total fila:  '+fila);      
-      }
-      
-      if(sumaHoras < 8 ){
+        this.sumaHorasPermiso+=fila;     
+      }   
+
+      if(this.sumaHorasPermiso < 8 ){
         this.permisoHabilitado = true;
       }else{
         this.permisoHabilitado = false;
@@ -98,8 +104,8 @@ export class ListarPermisosComponent implements OnInit {
 
   amPermiso(permiso: PermisoEspecial, am) {
     this.ngModal.open(am, this.modalOptions);    
-    this.tituloModalNuevo = 'Nueva Solicitud de Permiso';
-    this.nuevo = false;    
+    this.tituloModalNuevo = `Nueva Solicitud de Permiso | Horas Disponibles: ${8-Number(this.sumaHorasPermiso)}`;
+
   }
 
   close(): void {
@@ -158,14 +164,24 @@ export class ListarPermisosComponent implements OnInit {
   getAllCronogramaReposicionPermiso(id) {
     this.cronogramaReposicionPermisoService.getAllCronograma(id).subscribe((response) => {
       this.permisosCronograma = response;
-      
+      this.totalHorasCronograma=0;      
+      for (let i = 0; i < response.length; i++) {
+        const fila = response[i]; 
+        this.totalHorasCronograma+=fila.cantidadHora;
+      }
+      if(this.totalHorasCronograma == this.permisoElegido.cantidadHoras){
+        this.crnogramaCompletado= true;
+      }else{
+        this.crnogramaCompletado= false;
+      }      
+
     });
   }
 
   cronograma(permiso: PermisoEspecial, cronogramaModal){
-    this.ngModal.open(cronogramaModal, this.modalOptions);   
-    console.log(permiso); 
+    this.ngModal.open(cronogramaModal, this.modalOptions); 
     this.permisoElegido = permiso;
+    this.crnogramaCompletado= this.permisoElegido.completado;
     this.valorFechaInicioCronograma = (this.permisoElegido.fechaInicio).toString();
     this.valorHoraPermisoCronograma = 1;
     this.tituloModalCronograma= `Cronograma de Reposición de Permisos`; 
@@ -177,26 +193,6 @@ export class ListarPermisosComponent implements OnInit {
     this.ngModal.dismissAll();
     this.getAllPermisoEspecial(this.mes);
     this.idJustificacionCronograma = 0;
-  }
-
-  borrarDetalleCronograma(item){
-    swal.fire({
-      title: 'Estás seguro?',
-      text: 'Anulará el registro!',
-      icon: 'warning',
-      showCancelButton: true,
-      confirmButtonColor: '#00acac',
-      cancelButtonColor: '#d33',
-      confirmButtonText: 'Si, anular!'
-    })
-    .then((result) => {
-      if (result.value) {
-        this.cronogramaReposicionPermisoService.deleteCronogramaReposicion(item).subscribe((response) => {   
-          this.getAllCronogramaReposicionPermiso(this.idJustificacionCronograma);
-          swal.fire('ANULADO!', `${response.mensaje}`, 'success');
-        });
-      }
-    });
   }
 
   guardarCronograma(){ 
@@ -220,6 +216,43 @@ export class ListarPermisosComponent implements OnInit {
         this.getAllCronogramaReposicionPermiso(this.idJustificacionCronograma);
       });
     });
+  }
+  
+  borrarDetalleCronograma(item){
+    swal.fire({
+      title: 'Estás seguro?',
+      text: 'Anulará el registro!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, anular!'
+    })
+    .then((result) => {
+      if (result.value) {
+        this.cronogramaReposicionPermisoService.deleteCronogramaReposicion(item).subscribe((response) => {   
+          this.getAllCronogramaReposicionPermiso(this.idJustificacionCronograma);
+          swal.fire('ANULADO!', `${response.mensaje}`, 'success');
+        });
+      }
+    });
+  }
+
+  verificarHoras(horas, total){
+    if(horas <= (8-Number(total))){
+      this.horasValidasPermiso = true;
+    }else{
+      this.horasValidasPermiso= false;
+    }    
+  }
+
+  verificarHorasCronograma(horas, total){
+    let actual = Number(this.permisoElegido.cantidadHoras) - total;
+    if(horas <= actual ){
+      this.horasValidasCronograma = true;
+    }else{
+      this.horasValidasCronograma= false;
+    }    
   }
 
 }

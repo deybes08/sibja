@@ -38,12 +38,12 @@
                                 <option [ngValue]="12">DICIEMBRE</option>
                             </select>
                         </div>  
-                        <span *ngIf="!permisoHabilitado">Ya tiene permisos solicitados para este mes</span>
+                        <span *ngIf="!permisoHabilitado">Ya solicitó el máximo de horas permitidas para este mes</span>
                         <button href="javascript:void(0)" class="btn btn-md btn-lime" *ngIf="permisoHabilitado" (click)="amPermiso(undefined,am)"><i class="fa fa-plus"></i> Nuevo Permiso</button> 
                     </div>
                 </div>
                          
-                <div class="table-responsive">
+                <div class="table-responsive" *ngIf="totalPermisosPendientes>0">
                     <table class="table table-hover table-stripet table-bordered">
                         <thead>
                             <tr>
@@ -58,7 +58,7 @@
                         <tbody>
                             <tr *ngFor="let item of permisosPendientes; let i = index" [ngClass]="{'table-lime': item.aprobadoRrhh}">
                                 <td>{{i + 1}}</td>
-                                <td>{{item.fechaCreacion}}</td>
+                                <td>{{item.fechaCreacion | date: 'yyyy-MM-dd HH:mm:ss'}}</td>
                                 <td>{{item.fechaInicio}}</td>
                                 <td>{{item.cantidadHoras}}</td>
                                 <td>
@@ -66,26 +66,28 @@
                                     <span *ngIf="!item.completado" class="text-warning">Cronograma Pendiente</span>
                                 </td>
                                 <td class="text-center"> 
-                                    <span *ngIf="!item.aprobadoRrhh">                                        
-                                        <a href="javascript:void(0)" class="btn btn-sm btn-purple" (click)="cronograma(item, cronogramaModal)" title="Cronograma"><i class="fa fa-calendar"></i></a>                                 
+                                    <a href="javascript:void(0)" class="btn btn-sm btn-purple" (click)="cronograma(item, cronogramaModal)" title="Cronograma"><i class="fa fa-calendar"></i></a>                                 
+                                    <span *ngIf="!item.completado">   
                                         <!-- <a href="javascript:void(0)" class="btn btn-sm btn-warning" (click)="editarPendiente(item)" title="Editar"><i class="fa fa-edit"></i></a> -->
                                         <a href="javascript:void(0)" class="btn btn-sm btn-danger" (click)="borrarPendiente(item)" title="Eliminar"><i class="fa fa-trash"></i></a>                                 
                                     </span>
-                                    <span *ngIf="item.aprobadoRrhh">                                       
+                                    <span *ngIf="item.completado">                                       
                                         <a href="javascript:void(0)" class="btn btn-sm btn-info" (click)="imprimir(item)"><i class="fa fa-print"></i></a>
                                     </span>
                                 </td>   
                             </tr>
                         </tbody>
+                        <tfoot>
+                            <tr class="table-active">
+                                <th colspan="3" class="text-center">TOTAL HORAS:</th>
+                                <th>{{sumaHorasPermiso}}</th>
+                                <th colspan="2"></th>
+                            </tr>
+                        </tfoot>
                     </table>
     
-                    <div class="paginador" *ngFor="let pagina of paginas;">
-                        <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'" (click)="getUsuarioLicencias('', undefined, 'paginador', pagina-1, true)">
-                            {{pagina}}
-                        </div>
-                    </div>
                 </div>
-                <div class="alert alert-yellow" *ngIf="permisoHabilitado">
+                <div class="alert alert-yellow" *ngIf="totalPermisosPendientes==0">
                     No existen permisos pendientes de revisión.
                 </div>
             </div>            
@@ -103,7 +105,7 @@
                             <div class="note-icon"><i class="fa fa-calendar-check"></i></div>
                             <div class="note-content">
                                 <h4><b>Permisos Revisados</b></h4>
-                                <p>Lista de permisos atendidos por el área de RRHH.</p>
+                                <p>Lista de permisos atendidos por su inmediato superior y el área de RRHH.</p>
                             </div>
                         </div>
 
@@ -116,15 +118,26 @@
                         <thead>
                             <tr>
                                 <th>Nro.</th>
-                                <th>Fecha de inicio</th>
-                                <th>Fecha de termino</th>
+                                <th>Fecha de Permiso</th>
+                                <th>Cantidad de Horas</th>
+                                <th>Revisado Superior</th>
+                                <th>Revisado RRHH</th>                                
+                                <th>Acciones</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr *ngFor="let item of permisosAtendidos; let i = index">
                                 <td>{{i + 1}}</td>
                                 <td>{{item.fechaInicio}}</td>
-                                <td>{{item.fechaTermino}}</td>                                
+                                <td>{{item.cantidadHoras}}</td> 
+                                <td>                                    
+                                    <span *ngIf="item.aprobadoSuperior" class="btn btn-sm btn-success"><i class="fa fa-check"></i> APROBADO</span>
+                                    <span *ngIf="!item.aprobadoSuperior" class="btn btn-sm btn-warning"><i class="fa fa-ban"></i> PENDIENTE</span>
+                                </td>
+                                <td>
+                                    <span *ngIf="item.aprobadoRrhh" class="btn btn-sm btn-success"><i class="fa fa-check"></i> APROBADO</span>
+                                    <span *ngIf="!item.aprobadoRrhh" class="btn btn-sm btn-warning"><i class="fa fa-ban"></i> PENDIENTE</span>
+                                </td>                               
                                 <td>
                                     <a href="javascript:void(0)" class="btn btn-sm btn-info" (click)="imprimir(item)"><i class="fa fa-print"></i></a>
                                 </td>
@@ -132,14 +145,6 @@
                         </tbody>
                     </table>
     
-                    <div class="paginador" *ngFor="let pagina of paginas;">
-                        <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'" (click)="getUsuarioLicencias('', undefined, 'paginador', pagina-1, true)">
-                            {{pagina}}
-                        </div>
-                    </div>
-                </div>
-                <div class="alert">
-
                 </div>
             </div>
         </panel>
@@ -180,8 +185,10 @@
                     placeholder="Cantidad de Horas"
                     required
                     [min]="horaMinima"  
-                    [max]="8"                 
+                    [max]="sumaHorasPermiso"
+                    (keyup)="verificarHoras(valorHoraPermisoModal,sumaHorasPermiso)"               
                 />
+                <p class="text-danger" *ngIf="!horasValidasPermiso">* No tiene suficientes horas disponibles.</p>
               </div>
 
             </div>
@@ -189,7 +196,7 @@
     </div>
   
     <div class="modal-footer">        
-        <button class="btn btn-lime" (click)="guardarPermiso()" [disabled]="permisosForm.invalid"><i class="fa fa-save"></i> Guardar</button>
+        <button class="btn btn-lime" (click)="guardarPermiso()" [disabled]="permisosForm.invalid || !horasValidasPermiso"><i class="fa fa-save"></i> Guardar</button>
         <button class="btn btn-default" (click)="close()"><i class="fas fa-check"></i> Cerrar</button>
     </div>
   </ng-template>
@@ -203,10 +210,10 @@
     </div>
     <div class="modal-body">
         <p>Solicitante: {{permisoElegido.filePersonal.empleado.nombres}} {{permisoElegido.filePersonal.empleado.primerApellido}} {{permisoElegido.filePersonal.empleado.segundoApellido}}</p>
-        <p>Fecha Solicitud: {{permisoElegido.fechaCreacion}}</p>
+        <p>Fecha Solicitud: {{permisoElegido.fechaCreacion | date: 'yyyy-MM-dd HH:mm:ss'}}</p>
         <p>Fecha Permiso:{{permisoElegido.fechaInicio}} </p>
-        <form class="form-horizontal form-bordered" name="menu" #cronogramaForm="ngForm" *ngIf="!permisoElegido.completado">
-            <h4>Total horas a reponer: {{permisoElegido.cantidadHoras}} Hrs.</h4>
+        <h4>Total horas a reponer: {{permisoElegido.cantidadHoras}} Hrs.</h4>
+        <form class="form-horizontal form-bordered" name="menu" #cronogramaForm="ngForm" *ngIf="!crnogramaCompletado">            
             <div class="form-group row">
               <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Fecha de permiso</label>
               <div class="col-md-3 p-l-5 p-r-5">
@@ -231,11 +238,13 @@
                     placeholder="Cantidad de Horas"
                     required
                     [min]="horaMinimaCronograma"  
-                    [max]="8"                 
+                    [max]="totalHorasCronograma"   
+                    (keyup)="verificarHorasCronograma(valorHoraPermisoCronograma,totalHorasCronograma)"               
                 />
+                <p class="text-danger" *ngIf="!horasValidasCronograma">* Lìmite excedido.</p>
               </div>
               <div class="col-md-2 p-l-5 p-r-5">
-                <button class="btn btn-lime" (click)="guardarCronograma()" [disabled]="cronogramaForm.invalid"><i class="fa fa-save"></i> Guardar</button>
+                <button class="btn btn-lime" (click)="guardarCronograma()" [disabled]="cronogramaForm.invalid || !horasValidasCronograma"><i class="fa fa-save"></i> Guardar</button>
               </div>
               
             </div>

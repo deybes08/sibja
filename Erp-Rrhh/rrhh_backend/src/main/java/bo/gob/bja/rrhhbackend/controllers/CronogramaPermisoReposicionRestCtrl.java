@@ -22,10 +22,10 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController
 @RequestMapping("/api")
 public class CronogramaPermisoReposicionRestCtrl {
-    
+
     @Autowired
     private IPermisoEspecialService permisoEspecialService;
-    
+
     @Autowired
     private ICronogramaReposicionPermisoService cronogramaPermisoReposicionService;
 
@@ -36,13 +36,13 @@ public class CronogramaPermisoReposicionRestCtrl {
 
     @PostMapping("/cronogramaReposicionPermiso")
     public ResponseEntity<?> create(@RequestBody CronogramaReposicionPermiso crogramaReposicion) {
-        
+
         Map<String, Object> response = new HashMap<>();
-        Long idJustificacion = crogramaReposicion.getPermisoEspecial().getIdJustificacion();        
-                        
-        if(verificaCompletado(idJustificacion)){
+        Long idJustificacion = crogramaReposicion.getPermisoEspecial().getIdJustificacion();
+
+        if (verificaCompletado(idJustificacion)) {
             CronogramaReposicionPermiso croogramaNew;
-            
+
             try {
                 crogramaReposicion.setEstadoRegistro(Boolean.TRUE);
                 croogramaNew = cronogramaPermisoReposicionService.save(crogramaReposicion);
@@ -52,7 +52,7 @@ public class CronogramaPermisoReposicionRestCtrl {
                 response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
                 return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
             }
-            if(verificaCompletado(idJustificacion)){
+            if (verificaCompletado(idJustificacion)) {
                 PermisoEspecial permisoEspecialUpdate = permisoEspecialService.findById(idJustificacion);
                 permisoEspecialUpdate.setCompletado(Boolean.TRUE);
                 permisoEspecialService.save(permisoEspecialUpdate);
@@ -60,19 +60,26 @@ public class CronogramaPermisoReposicionRestCtrl {
             response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
             response.put("permisoEspecial", croogramaNew);
             return new ResponseEntity<>(response, HttpStatus.CREATED);
-        }else{
+        } else {
             response.put("mensaje", "El total de horas a reponer fue completado, no puede agregar màs horas");
-            return new ResponseEntity<>(response, HttpStatus.ACCEPTED);
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
-        
-        
+
     }
 
     @DeleteMapping("/cronogramaReposicionPermiso/{id}")
     public ResponseEntity<?> delete(@PathVariable Long id) {
+
+        CronogramaReposicionPermiso cronograma = cronogramaPermisoReposicionService.findById(id);
+
         Map<String, Object> response = new HashMap<>();
         try {
             cronogramaPermisoReposicionService.delete(id);
+
+            PermisoEspecial permisoEspecialUpdate = permisoEspecialService.findById(cronograma.getPermisoEspecial().getIdJustificacion());
+            permisoEspecialUpdate.setCompletado(Boolean.FALSE);
+            permisoEspecialService.save(permisoEspecialUpdate);
+
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al eliminar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
@@ -83,16 +90,16 @@ public class CronogramaPermisoReposicionRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.OK);
 
     }
-    
-    public Boolean verificaCompletado(Long id){
+
+    public Boolean verificaCompletado(Long id) {
         PermisoEspecial permiso = permisoEspecialService.findById(id);
         List<CronogramaReposicionPermiso> cronograma = cronogramaPermisoReposicionService.findByIdJustificacion(id);
-        
+
         int totalHorasAlmacenadas = 0;
         for (int i = 0; i < cronograma.size(); i++) {
             totalHorasAlmacenadas += cronograma.get(i).getCantidadHora();
         }
-        if(totalHorasAlmacenadas < permiso.getCantidadHoras()){
+        if (totalHorasAlmacenadas <= permiso.getCantidadHoras()) {
             return true;
         }
         return false;

@@ -90,14 +90,29 @@ public class PermisoEspecialRestCtrl {
 
         LocalDate now = LocalDate.now();
 
+        //        
+        Integer mes = permisoEspecial.getFechaInicio().getMonthValue();        
+        Page<PermisoEspecial> permisosAnteriores = permisoEspecialService.findAll(mes, usuario.getIdusuario(), PageRequest.of(0, 10));
+        int totalHoras = 0;
+        for (int i = 0; i < permisosAnteriores.getTotalElements(); i++) {
+            totalHoras = totalHoras + permisosAnteriores.getContent().get(i).getCantidadHoras();
+        }
+        int valorMaximo = 8-totalHoras;                   
+        //
+        
         try {
-            permisoEspecial.setEstadoJustificacion("PENDIENTE");
-            permisoEspecial.setFechaSolicitud(now);
-            permisoEspecial.setAprobadoRrhh(Boolean.FALSE);
-            permisoEspecial.setAprobadoSuperior(Boolean.FALSE);
-            permisoEspecial.setCompletado(Boolean.FALSE);
-            permisoEspecial.setFilePersonal(filePersonal);
-            permisoEspecialNew = permisoEspecialService.save(permisoEspecial);
+            if(permisoEspecial.getCantidadHoras()<=valorMaximo){
+                permisoEspecial.setEstadoJustificacion("PENDIENTE");
+                permisoEspecial.setFechaSolicitud(now);
+                permisoEspecial.setAprobadoRrhh(Boolean.FALSE);
+                permisoEspecial.setAprobadoSuperior(Boolean.FALSE);
+                permisoEspecial.setCompletado(Boolean.FALSE);
+                permisoEspecial.setFilePersonal(filePersonal);
+                permisoEspecialNew = permisoEspecialService.save(permisoEspecial);
+            }else{
+                response.put("mensaje", "Limite de horas permitidas superado para el mes solicitado");               
+                return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+            }              
 
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
