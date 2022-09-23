@@ -216,8 +216,8 @@ export class RegistrobeneficiarioComponent implements OnInit {
     this.dbeneficiario.fechaNacimiento = this.dpersonaBJA.fechaNacimiento;
     this.dbeneficiario.celular = this.dpersonaBJA.celular;
 
-    if(this.dpersonaBJA.cuentaBancaria !== 0){
-      this.dbeneficiario.cuentaBanco = this.dpersonaBJA.cuentaBancaria;
+    if(parseInt(this.dpersonaBJA.cuentaBancariaUsuario) !== 0){
+      this.dbeneficiario.cuentaBanco = parseInt(this.dpersonaBJA.cuentaBancariaUsuario);
     }     
 
     this.getPersonasObservaciones(this.dpersonaBJA.documentoIdentidad,this.dpersonaBJA.codigoUnico);
@@ -239,7 +239,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
       this.dseguimiento.fechaRegistro = new Date();
       this.dbeneficiario.seguimientos.push(this.dseguimiento);
 
-      if(this.dpersonaBJA.cuentaBancaria !== 0){
+      if(parseInt(this.dpersonaBJA.cuentaBancariaUsuario) !== 0){
         if(this.dbeneficiario.cuentaBanco.toString().length == 14)
         {
           if(this.dbeneficiario.cuentaBanco === this.dbeneficiario.cuentaBancoInformatico){

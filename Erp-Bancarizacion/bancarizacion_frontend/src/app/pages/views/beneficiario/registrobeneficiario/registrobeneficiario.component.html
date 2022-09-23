@@ -188,16 +188,16 @@
             </select>
           </div>
 
-          <label class="col-md-1 col-form-label p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancaria != 0 && dpersonaBJA.cuentaBancaria != null">Cuenta Banco <b class="text-red">(*)</b></label>
-          <div class="col-md-3  p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancaria != 0 && dpersonaBJA.cuentaBancaria != null">
+          <label class="col-md-1 col-form-label p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != 0 && dpersonaBJA.cuentaBancariaUsuario != null">Cuenta Banco <b class="text-red">(*)</b></label>
+          <div class="col-md-3  p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != 0 && dpersonaBJA.cuentaBancariaUsuario != null">
             <input type="number" class="form-control" [(ngModel)]="dbeneficiario.cuentaBanco" name="cuentaBanco" maxlength="14" minlength="14"
               placeholder="Ingrese el cuentaBanco" required disabled #cuentaBanco="ngModel" [ngClass]="{'is-invalid': cuentaBanco.invalid && cuentaBanco.touched || cuentaBanco.invalid 
               || cuentaBanco?.length != 14 && beneficiarioForm.submitted,
             'is-valid': cuentaBanco.valid && cuentaBanco.touched || cuentaBanco.valid || cuentaBanco?.length == 14 && beneficiarioForm.submitted}" />
           </div>
 
-          <label class="col-md-1 col-form-label p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancaria != 0 && dpersonaBJA.cuentaBancaria != null">Verificar Cuenta Banco <b class="text-red">(*)</b></label>
-          <label class="col-md-1 col-form-label p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancaria == 0 || dpersonaBJA.cuentaBancaria == null">Cuenta Banco <b class="text-red">(*)</b></label>
+          <label class="col-md-1 col-form-label p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != 0 && dpersonaBJA.cuentaBancariaUsuario != null">Verificar Cuenta Banco <b class="text-red">(*)</b></label>
+          <label class="col-md-1 col-form-label p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario == 0 || dpersonaBJA.cuentaBancariaUsuario == null">Cuenta Banco <b class="text-red">(*)</b></label>
           <div class="col-md-3  p-l-5 p-r-5">
             <input type="number" class="form-control" [(ngModel)]="dbeneficiario.cuentaBancoInformatico" name="cuentaBancoInformatico" maxlength="14" minlength="14"
               placeholder="Ingrese el cuentaBancoInformatico" required #cuentaBancoInformatico="ngModel" [ngClass]="{'is-invalid': cuentaBancoInformatico.invalid && cuentaBancoInformatico.touched || cuentaBancoInformatico.invalid 

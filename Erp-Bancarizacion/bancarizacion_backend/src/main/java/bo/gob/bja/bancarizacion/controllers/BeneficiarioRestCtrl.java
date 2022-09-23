@@ -172,20 +172,17 @@ public class BeneficiarioRestCtrl {
 			BeneficiarioUpdate = beneficiarioService.save(BeneficiarioActual);
 						
 			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == true ) {
-				logger.info("ingreso a verificacion estadistico");
 				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"SI",BeneficiarioActual.getDepartamento());
 				personaService.updatePersonaDatosCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(), beneficiario.getCuentaBancoEstadistico().toString(), 
 				beneficiario.getCorreoElectronico(), beneficiario.getCelular().toString(), beneficiario.getTipoCuenta().toString(),LocalDate.now());
 			}
 			
 			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == false && beneficiario.getObservado() == true) {
-				logger.info("ingreso a observacion estadistico");
 				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"OBS",BeneficiarioActual.getDepartamento());
 				
 			}
 			
 			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == false && beneficiario.getObservado() == false) {
-				logger.info("ingreso a en proceso informatico");
 				personaService.updatePersonaAbonoCuenta(beneficiario.getId(), beneficiario.getCodigoUnico(),"EP",BeneficiarioActual.getDepartamento());
 				
 			}

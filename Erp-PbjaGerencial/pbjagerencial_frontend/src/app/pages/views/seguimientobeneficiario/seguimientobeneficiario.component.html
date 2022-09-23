@@ -80,7 +80,8 @@
         <label class="col-form-label col-xs-12 col-lg-6 p-b-5" *ngIf="dpersonaBJA.tipoCuenta == '2'" ><b>Tipo Cuenta : </b> Banca Bono Juana Azurduy </label>
 
         <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancaria == '0'"><b>Cuenta Banco : </b>  Sin Cuenta Bancaria</label>
-        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancaria != '0'"><b>Cuenta Banco : </b>  {{dpersonaBJA.cuentaBancaria}}</label>
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != '0' && dpersonaBJA.abonoCuenta == 'NO'"><b>Cuenta Banco : </b>  {{dpersonaBJA.cuentaBancariaUsuario}}</label>
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != '0' && dpersonaBJA.abonoCuenta != 'NO'""><b>Cuenta Banco : </b>  {{dpersonaBJA.cuentaBancaria}}</label>
 
       </div>
     </div>
