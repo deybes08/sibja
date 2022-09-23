@@ -1,17 +1,16 @@
 import {HttpEventType} from '@angular/common/http';
 import {Component, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
-import {NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
+import {NgbCalendar, NgbDate, NgbDatepickerConfig, NgbDateStruct, NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
 import {tap} from 'rxjs/operators';
 import swal from 'sweetalert2';
-import {environment} from '../../../../environments/environment';
 import {PaginadorService} from '../../../components/paginador/paginador.service';
 import {Empleado} from '../../../entities/empleado';
 import {FilePersonal} from '../../../entities/filepersonal';
 import {LoginService} from '../login/login.service';
 import {TipoPermisoService} from '../tipo-permiso/tipo-permiso.service';
 import {TipoPermiso} from '../../../entities/TipoPermiso';
-import {fecha, mensajes} from '../../../config/constantes';
+import {fecha, formatdatepicker, formatofecha, mensajes} from '../../../config/constantes';
 import {FilePersonalService} from '../filepersonal/file-personal.service';
 import {PermisoService} from '../permiso/permiso.service';
 import {Permiso} from '../../../entities/Permiso';
@@ -25,11 +24,9 @@ import {ParametrosBusquesdaPermisos, TipoEstado} from '../../../parametros/Param
 })
 export class KardexlicenciasComponent implements OnInit {
 
-  private host = `${environment.host}/api/licencia`;
   tituloPanel: string;
   modalOptions: NgbModalOptions;
-  valorFechaInicioModal: Date = new Date();
-  valorFechaTerminoModal: Date = new Date();
+  modalOptionsDetalle: NgbModalOptions;
   valorHoraInicioModal: string;
   valorHoraTerminoModal: string;
   total: number;
@@ -53,6 +50,15 @@ export class KardexlicenciasComponent implements OnInit {
   idJustificacion: number;
   fechaSolicitud: Date;
   pFechas: boolean;
+  detalle: {};
+
+  /********** calendar **************/
+  date: { year: number, month: number };
+  valorFechaInicioModal: NgbDateStruct;
+  valorFechaTerminoModal: NgbDateStruct;
+  isDisabledInicio;
+  isDisabledFin;
+  dateSelect: NgbDateStruct;
 
   /********** paginador **************/
   itemsPage: number;
@@ -70,14 +76,37 @@ export class KardexlicenciasComponent implements OnInit {
     private paginadorService: PaginadorService,
     private tipoPermisoService: TipoPermisoService,
     private filePersonalService: FilePersonalService,
-    private permisoService: PermisoService
+    private permisoService: PermisoService,
+    private calendar: NgbCalendar,
+    private config: NgbDatepickerConfig
   ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
       keyboard: false,
-      size: 'lg'
+      size: 'lg',
+      centered: true
     };
+    this.modalOptionsDetalle = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'md',
+      centered: true
+    };
+
+    config.outsideDays = 'hidden'; // se ocultan los días que no pertenencen al mes
+    const hoy = new Date();
+    this.valorFechaInicioModal = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
+    this.valorFechaTerminoModal = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
+    this.dateSelect = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
+
+    config.minDate = { year: hoy.getFullYear(), month: hoy.getMonth() + 1, day: hoy.getDay() };
+    // se desabilita los días anteriores a la fecha actual
+    config.markDisabled = (date: NgbDate) => {
+      return calendar.getWeekday(date) >= 6 || date.day < this.dateSelect.day;
+    };
+
   }
 
   ngOnInit() {
@@ -86,13 +115,53 @@ export class KardexlicenciasComponent implements OnInit {
       '08:00', '16:30', this.loginService.usuario.idusuario);
     this.pagina = 0;
     this.cargando = false;
-    this.rutaImagen = `${environment.host}/api/uploads/archivos/`;
     this.getAllTipoPermisos();
     this.getFilePersonalUsurario(this.loginService.usuario.idusuario);
     this.getAllPermisosUsuario(this.parametrosBusqueda);
     this.motivo = '';
     this.pFechas = true;
+    this.detalle = {};
   }
+
+  obtenerFechasPermitidas() {
+    this.valorFechaTerminoModal = this.valorFechaInicioModal;
+    let diasParahabilitar: number;
+    const diaSemana = this.calendar.getWeekday(new NgbDate(this.valorFechaInicioModal.year, this.valorFechaInicioModal.month, this.valorFechaInicioModal.day));
+    const totalDiasSemana = 7;
+    const diasRestantesSemana = totalDiasSemana - diaSemana;
+    const diasNoHabiles = 2;
+    const diasDisponibles = diasRestantesSemana - diasNoHabiles;
+    const diasSolicitados = this.tipoPermiso.cantidadMaxima;
+    if (diasSolicitados > diasDisponibles) {
+      diasParahabilitar = diasSolicitados + diasNoHabiles;
+    } else {
+      diasParahabilitar = diasSolicitados;
+    }
+    const fechaHabilitada = new NgbDate(
+      this.valorFechaInicioModal.year,
+      this.valorFechaInicioModal.month,
+      this.valorFechaInicioModal.day + diasParahabilitar - 1
+    );
+
+
+    this.isDisabledInicio = (date: NgbDate) => {
+      // deshabilita los fines de semana, los dias anteriores a la fecha actual solo del mes actual
+      return this.calendar.getWeekday(date) >= 6
+        || date.day < this.dateSelect.day
+        && date.month === this.dateSelect.month;
+    };
+    this.isDisabledFin = (date: NgbDate) => {
+      // deshabilita los fines de semana, los dias anteriores a la fecha actual solo del mes actual
+      return this.calendar.getWeekday(date) >= 6
+        || date.day < this.valorFechaInicioModal.day
+        && date.month === this.valorFechaInicioModal.month
+        || date.after(fechaHabilitada);
+    };
+  }
+
+
+
+
   // Obtener el file personal del usuario logueado
   getFilePersonalUsurario(idUsuario: number) {
     this.filePersonalService.getFilePersonalUsuario(idUsuario).subscribe((data: FilePersonal) => {
@@ -148,14 +217,13 @@ export class KardexlicenciasComponent implements OnInit {
   }
 
   validarDatos(disparador) {
-    const fechaHoy = new Date();
+    /*const fechaHoy = new Date();
     const fecha1 = new Date(this.valorFechaInicioModal);
-    const fecha2 = new Date(this.valorFechaTerminoModal);
+    const fecha2 = new Date(this.valorFechaTerminoModal);*/
     let auxHoraTermino = [];
     let auxHoraInicio = [];
     this.mensajesError = [];
-    if (disparador === 'fechaInicio') {
-      console.log('fechaInicio:', fecha1.getDate());
+    /*if (disparador === 'fechaInicio') {
       if (fecha1.getDay() > 4) { // días hábiles
         this.mensajesError['dias_habiles'] = mensajes['dias_habiles'];
         this.valorFechaInicioModal = undefined;
@@ -167,7 +235,6 @@ export class KardexlicenciasComponent implements OnInit {
       }
     }
     if (disparador === 'fechaTermino') {
-      console.log('fechaFin:', fecha2.getDate());
       if (fecha2.getDay() > 4) { // días hábiles
         this.mensajesError['dias_habiles'] = mensajes['dias_habiles'];
         this.valorFechaTerminoModal = undefined;
@@ -179,13 +246,15 @@ export class KardexlicenciasComponent implements OnInit {
       } else {
         if (fecha1.getDay() === 4) {
           const dias = (fecha2.getDate() - fecha1.getDate()) - 2;
+          console.log('dias-if:', dias);
           if (dias > this.tipoPermiso.cantidadMaxima) {
             this.valorFechaTerminoModal = undefined;
             swal.fire('Fecha fin', mensajes['fecha_fin'].fecha_maxima, 'error');
             this.mensajesError['fecha_fin'] = mensajes['fecha_fin'].fecha_maxima;
           }
         } else {
-          const dias = (fecha2.getDate() - fecha1.getDate());
+          const dias = ((fecha2.getDate() + 1) - (fecha1.getDate() + 1));
+          console.log('dias-else:', {fechafin: fecha2.getDate() + 1, fechaini: fecha1.getDate() + 1, dias});
           if (dias > this.tipoPermiso.cantidadMaxima) {
             this.valorFechaTerminoModal = undefined;
             swal.fire('Fecha fin', mensajes['fecha_fin'].fecha_maxima, 'error');
@@ -193,7 +262,7 @@ export class KardexlicenciasComponent implements OnInit {
           }
         }
       }
-    }
+    }*/
     if (disparador === 'horaInicio') {
       // auxHoraInicio = this.valorHoraInicioModal.split(':');
       /*const horaInicio = this.valorHoraInicioModal;
@@ -224,11 +293,13 @@ export class KardexlicenciasComponent implements OnInit {
   }
 
   guardarPermiso() {
+    const fechaIni: Date = this.valorFechaInicioModal ? new Date(Date.parse(formatdatepicker(this.valorFechaInicioModal))) : undefined;
+    const fechaFin: Date = this.valorFechaTerminoModal ?  new Date(Date.parse(formatdatepicker(this.valorFechaTerminoModal))) : undefined;
     const dataEnviar: Permiso = {
       concepto: this.tipoPermiso.tipoPermiso,
       motivo: this.motivo,
-      fechaInicio: this.valorFechaInicioModal,
-      fechaTermino: this.valorFechaTerminoModal,
+      fechaInicio: fechaIni,
+      fechaTermino: fechaFin,
       horaInicio: this.valorHoraInicioModal,
       horaTermino: this.valorHoraTerminoModal,
       estadoJustificacion: 'SOLICITADO',
@@ -252,11 +323,13 @@ export class KardexlicenciasComponent implements OnInit {
   }
 
   editarPermiso() {
+    const fechaIni: Date = this.valorFechaInicioModal ? new Date(Date.parse(formatdatepicker(this.valorFechaInicioModal))) : undefined;
+    const fechaFin: Date = this.valorFechaTerminoModal ?  new Date(Date.parse(formatdatepicker(this.valorFechaTerminoModal))) : undefined;
     const dataEnviar: Permiso = {
       concepto: this.tipoPermiso.tipoPermiso,
       motivo: this.motivo,
-      fechaInicio: this.valorFechaInicioModal,
-      fechaTermino: this.valorFechaTerminoModal,
+      fechaInicio: fechaIni,
+      fechaTermino: fechaFin,
       horaInicio: this.valorHoraInicioModal,
       horaTermino: this.valorHoraTerminoModal,
       estadoJustificacion: 'SOLICITADO',
@@ -299,6 +372,12 @@ export class KardexlicenciasComponent implements OnInit {
   }
 
   cambiar(uniTiempo: string) {
+    // this.obtenerFechasPermitidas();
+    const hoy = new Date();
+    console.log('hoy', hoy);
+    this.valorFechaInicioModal = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
+    this.valorFechaTerminoModal = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
+
     if (uniTiempo === 'DIAS') {
       this.valorHoraInicioModal = undefined;
       this.valorHoraTerminoModal = undefined;
@@ -311,19 +390,19 @@ export class KardexlicenciasComponent implements OnInit {
   amPermisos(permiso: Permiso, am) {
     this.ngModal.open(am, this.modalOptions);
     if (permiso !== undefined) {
-
       this.titulo = 'Editar solicitud de permiso';
       this.permiso = permiso;
       this.tipoPermiso = permiso.tipoPermiso;
-      this.valorFechaInicioModal = permiso.fechaInicio;
-      this.valorFechaTerminoModal = permiso.fechaTermino;
+      const fechaIni = permiso.fechaInicio !== null ? new Date(permiso.fechaInicio) : undefined;
+      const fechaTer = permiso.fechaTermino !== null ? new Date(permiso.fechaTermino) : undefined;
+      this.valorFechaInicioModal = fechaIni !== undefined ? new NgbDate(fechaIni.getFullYear(), fechaIni.getMonth() + 1 , fechaIni.getDate() + 1) : undefined;
+      this.valorFechaTerminoModal = fechaTer !== undefined ? new NgbDate(fechaTer.getFullYear(), fechaTer.getMonth() + 1, fechaTer.getDate() + 1) : undefined;
       this.valorHoraInicioModal = permiso.horaInicio;
       this.valorHoraTerminoModal = permiso.horaTermino;
       this.idJustificacion = permiso.idJustificacion;
       this.fechaSolicitud = permiso.fechaSolicitud;
       this.motivo =  permiso.motivo;
       this.nuevo = false;
-      console.log('permiso:', { permiso });
 
     } else {
 
@@ -340,6 +419,12 @@ export class KardexlicenciasComponent implements OnInit {
       this.motivo =  '';
 
     }
+  }
+
+  verDetalle(permiso: Permiso, detalle) {
+    this.ngModal.open(detalle, this.modalOptionsDetalle);
+    const { filePersonal } = permiso;
+    this.detalle = permiso;
   }
 
   close(): void {

@@ -12,8 +12,7 @@ export class PermisoService {
 
   private host = `${environment.host}/api/permiso`;
 
-  constructor(private http: HttpClient) {
-  }
+  constructor(private http: HttpClient) { }
 
   getAllPermiso(): Observable<Permiso[]> {
     return this.http.get<Permiso[]>(`${this.host}`);

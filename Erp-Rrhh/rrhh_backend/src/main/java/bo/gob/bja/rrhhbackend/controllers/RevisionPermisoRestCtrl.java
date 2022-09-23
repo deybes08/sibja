@@ -34,15 +34,12 @@ public class RevisionPermisoRestCtrl {
     @Autowired
     private IJustificacionService jutificacionService;
 
-    @Autowired
-    private IPermisoEspecialService permisoEspecialService;
-
     @GetMapping("/revisionPermiso/page/{page}")
     public Page<RevisionPermiso> index(@PathVariable Integer page) {
         return revisionPermisoService.findAll(PageRequest.of(page, 10));
     }
 
-    @GetMapping("/revisionPermiso/{id}")
+    /*@GetMapping("/revisionPermiso/{id}")
     public ResponseEntity<?> show(@PathVariable Long id) {
 
         RevisionPermiso permisoEspecial = null;
@@ -61,27 +58,25 @@ public class RevisionPermisoRestCtrl {
         }
 
         return new ResponseEntity<>(permisoEspecial, HttpStatus.OK);
-    }
+    }*/
 
-    @PostMapping("/revisionPermiso")
-    public ResponseEntity<?> create(@RequestBody RevisionPermiso revisionPermiso) {
+    @PostMapping("/revisionPermiso/{estado}")
+    public ResponseEntity<?> create(@RequestBody RevisionPermiso revisionPermiso, @PathVariable String estado) {
 
-        RevisionPermiso permisoEspecialNew = null;
+        RevisionPermiso revisionPermisoNew = null;
         Justificacion justificacionUpdate = jutificacionService.findById(revisionPermiso.getJustificacion().getIdJustificacion());
-        PermisoEspecial permisoEspecialUpdate = permisoEspecialService.findById(revisionPermiso.getJustificacion().getIdJustificacion());
+
         Date hoy = new Date(System.currentTimeMillis());
         Map<String, Object> response = new HashMap<>();
 
         try {
-            //
-            permisoEspecialUpdate.setAprobadoRrhh(Boolean.TRUE);
-            permisoEspecialService.save(permisoEspecialUpdate);
-            //
-            justificacionUpdate.setEstadoJustificacion("REVISADO");
+
+            justificacionUpdate.setEstadoJustificacion(estado);
             jutificacionService.save(justificacionUpdate);
             //
             revisionPermiso.setFechaRevision(hoy);
-            permisoEspecialNew = revisionPermisoService.save(revisionPermiso);
+            revisionPermiso.setObservacionSuperior(revisionPermiso.getObservacionSuperior());
+            revisionPermisoNew = revisionPermisoService.save(revisionPermiso);
 
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
@@ -89,11 +84,11 @@ public class RevisionPermisoRestCtrl {
             return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-        response.put("permisoEspecial", permisoEspecialNew);
+        response.put("revisionpermiso", revisionPermisoNew);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
-    @PutMapping("/revisionPermiso/{id}")
+    /*@PutMapping("/revisionPermiso/{id}")
     public ResponseEntity<?> update(@RequestBody RevisionPermiso permisoEspecial, @PathVariable Long id) {
 
         RevisionPermiso permisoEspecialActual = revisionPermisoService.findById(id);
@@ -134,5 +129,5 @@ public class RevisionPermisoRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<>(response, HttpStatus.OK);
 
-    }
+    }*/
 }

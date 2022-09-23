@@ -131,7 +131,6 @@ export class ListaReclamosComponent implements OnInit {
       })
     ).subscribe(response => {
       this.cargando = false;
-      console.log('bancaria', response);
       this.reclamosBancarios = response.content as ReclamoBancaria[];
       this.total = response.totalElements;
       this.itemsPage = response.pageable.pageSize;
@@ -150,7 +149,6 @@ export class ListaReclamosComponent implements OnInit {
       })
     ).subscribe(response => {
       this.cargando = false;
-      console.log('sedem', response);
       this.reclamosSedem = response.content as ReclamoPuntoSedem[];
       this.totalSedem = response.totalElements;
       this.itemsPageSedem = response.pageable.pageSize;
