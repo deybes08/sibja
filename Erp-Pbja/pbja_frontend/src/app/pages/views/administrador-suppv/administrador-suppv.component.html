@@ -399,7 +399,7 @@
                                     </div>
                                     
                                 </div>
-                                <div class="panel-body  bg-red-transparent-3">
+                                <div class="panel-body {{chFondo4}}">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label for="numeroFormularioSuppv4">Nro Formulario</label>
@@ -530,7 +530,7 @@
                                     </div>
                                     
                                 </div>
-                                <div class="panel-body bg-orange-transparent-3">
+                                <div class="panel-body {{chFondo3}}">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label for="numeroFormularioSuppv3">Nro Formulario</label>
@@ -660,7 +660,7 @@
                                     </div>
                                     
                                 </div>
-                                <div class="panel-body bg-yellow-transparent-3">
+                                <div class="panel-body {{chFondo2}}">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label for="numeroFormularioSuppv2">Nro Formulario</label>
@@ -792,7 +792,7 @@
                                     </div>
                                     
                                 </div>
-                                <div class="panel-body bg-green-transparent-3">
+                                <div class="panel-body {{chFondo1}}">
                                 <div class="row">
                                     <div class="col-md-12">
                                         <label for="numeroFormularioSuppv1">Nro Formulario</label>
@@ -1861,10 +1861,7 @@
             </div>
           </div>
   
-        </div>
-  
-        <div class="row">
-          <div class="col-md-12">
+          <div class="col-md-7">
             <div class="panel panel-warning">
               <div class="panel-heading">Datos Complementários</div>
               <div class="panel-body">
@@ -1949,7 +1946,48 @@
               </div>
             </div>
           </div>
+
+          <div class="col-md-5">
+            <div class="panel panel-info">
+              <div class="panel-heading">Causa de la Autorización</div>
+              <div class="panel-body">
+                <div class="row">
+                  <div class="col-md-12">
+                    <b class="text-danger">*</b><label for="parentesco">Parentesco</label>
+                    <select
+                    [disabled]="true"
+                    [compareWith]="compararParentesco" 
+                    class="form-control small p-l-5 p-r-5"
+                    [ngClass]="{'is-invalid animated shake': parentesco?.errors && (parentesco?.touched || parentesco?.dirty), 'is-valid':parentesco?.valid}"
+                    name="parentesco" 
+                    [(ngModel)]="detalleAutorizacionTitularSubsidio.parentesco"
+                    #parentesco="ngModel">
+                      <option *ngFor="let parentesco of parentescos" [ngValue]="parentesco">
+                        {{parentesco.descripcionParentesco}}
+                      </option>
+                    </select>
+                  </div>
+                  <div class="col-md-12">
+                    <b class="text-danger">*</b><label for="causaAutorizacionSubsidio">Causa para autorización de Recojo de S.U.P.P.V.</label>
+                    <select
+                    [disabled]="true"
+                    [compareWith]="compararCausaAutorizacionSubsidio" 
+                    class="form-control small p-l-5 p-r-5"
+                    [ngClass]="{'is-invalid animated shake': causaAutorizacionSubsidio?.errors && (causaAutorizacionSubsidio?.touched || causaAutorizacionSubsidio?.dirty), 'is-valid':causaAutorizacionSubsidio?.valid}"
+                    name="causaAutorizacionSubsidio" 
+                    [(ngModel)]="detalleAutorizacionTitularSubsidio.causaAutorizacionSubsidio"
+                    #causaAutorizacionSubsidio="ngModel">
+                      <option *ngFor="let causaAutorizacionSubsidio of causaAutorizacionSubsidios" [ngValue]="causaAutorizacionSubsidio">
+                        {{causaAutorizacionSubsidio.descripcion}}
+                      </option>
+                    </select>
+                  </div>
   
+                </div>
+              </div>
+            </div>
+          </div>
+
         </div>
       </form>
     </div>

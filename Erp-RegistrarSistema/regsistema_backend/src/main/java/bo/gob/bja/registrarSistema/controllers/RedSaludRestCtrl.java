@@ -19,9 +19,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.registrarSistema.entities.Departamento;
-import bo.gob.bja.registrarSistema.entities.Municipio;
-import bo.gob.bja.registrarSistema.entities.Provincia;
 import bo.gob.bja.registrarSistema.entities.RedSalud;
 import bo.gob.bja.registrarSistema.services.IRedSaludService;
 
@@ -37,41 +34,18 @@ public class RedSaludRestCtrl {
         return redSaludService.findAll();
     }
 
-    @GetMapping("/redSalud/activos/{minicipio}")
-    public List<RedSalud> redSaludActivosPorDepartamento(@PathVariable Municipio municipio){
-        return redSaludService.findByMunicipioAndEstadoTrue(municipio);
-    }
-
-    @GetMapping("/redSalud/noAsignados/{idMunicipio}/{idCentroSalud}")
-    public List<RedSalud> findNoAsignados(@PathVariable Long idMunicipio, @PathVariable Long idCentroSalud){
-        return redSaludService.findNoAsignados(idMunicipio, idCentroSalud);
-    }
-
-    @GetMapping("/redSalud/page/{page}/{descripcion}/{departamento}")
+    @GetMapping("/redSalud/byDepartamento/page/{page}/{descripcion}/{idDepartamento}")
     public Page<RedSalud> findByDescripcionAndDepartamento(@PathVariable Integer page, @PathVariable String descripcion,
-        @PathVariable Departamento departamento){
-        if(descripcion.isEmpty()){
-            descripcion="";
-        }
-        return redSaludService.findByNombreRedSaludAndDepartamentoOrderByNombreRedSaludDesc(descripcion, departamento, PageRequest.of(page, 10));
+        @PathVariable Long idDepartamento){
+            if( descripcion.equals("*") ){
+                descripcion = "%";
+            }
+        return redSaludService.findByNombreRedSaludAndDepartamento(descripcion, idDepartamento, PageRequest.of(page, 10));
     }
 
-    @GetMapping("/redSalud/provincia/page/{page}/{descripcion}/{departamento}/{provincia}")
-    public Page<RedSalud> findByDescripcionAndDepartamentoProvincia(@PathVariable Integer page, @PathVariable String descripcion,
-        @PathVariable Departamento departamento, @PathVariable Provincia provincia){
-        if(descripcion.isEmpty()){
-            descripcion="";
-        }
-        return redSaludService.findByNombreRedSaludAndDepartamentoProvincia(descripcion, departamento, provincia, PageRequest.of(page, 10));
-    }
-
-    @GetMapping("/redSalud/municipio/page/{page}/{descripcion}/{departamento}/{provincia}/{municipio}")
-    public Page<RedSalud> findByDescripcionAndDepartamentoProvincia(@PathVariable Integer page, @PathVariable String descripcion,
-        @PathVariable Departamento departamento, @PathVariable Provincia provincia, @PathVariable Municipio municipio){
-        if(descripcion.isEmpty()){
-            descripcion="";
-        }
-        return redSaludService.findByNombreRedSaludAndDepartamentoProvinciaMunicipio(descripcion, departamento, provincia, municipio, PageRequest.of(page, 10));
+    @GetMapping("/redSalud/noAsignados/{idDepartamento}/{idCentroSalud}")
+    public List<RedSalud> findNoAsignados(@PathVariable Long idDepartamento, @PathVariable Long idCentroSalud){
+        return redSaludService.findNoAsignados(idDepartamento, idCentroSalud);
     }
 
     @GetMapping("/redSalud/{id}")
@@ -127,7 +101,7 @@ public class RedSaludRestCtrl {
 
         try {
             redSaludActual.setCodigo(redSalud.getCodigo());
-            redSaludActual.setMunicipio(redSalud.getMunicipio());
+            redSaludActual.setDepartamento(redSalud.getDepartamento());
             redSaludActual.setNombreRedSalud(redSalud.getNombreRedSalud());
             redSaludActual.setEstado(redSalud.getEstado());
 

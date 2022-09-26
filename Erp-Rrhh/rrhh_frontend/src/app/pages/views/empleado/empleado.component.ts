@@ -42,6 +42,7 @@ export class EmpleadoComponent implements OnInit {
   tipoPersonal: string;
   verDescripcionMunicipio: Boolean = true;
   verDatoInfraestructura: Boolean = true;
+  verTercerApellido: Boolean = true;
   
   //progreso: number = 0;
   rutaImagen: string;
@@ -159,6 +160,7 @@ export class EmpleadoComponent implements OnInit {
         this.mostrarCampos = false;
       }
 
+      this.verificarCampoTercerApellido();
       this.verDatoInfraestructura = false;
     } else {
       this.titulo = "Nuevo Registro";
@@ -182,6 +184,7 @@ export class EmpleadoComponent implements OnInit {
       } else {
         this.mostrarCampos = false;
       }
+      this.verificarCampoTercerApellidoMedico();
     } else {
       this.titulo = "Nuevo Registro";
       this.medico = new Medico();
@@ -546,6 +549,24 @@ export class EmpleadoComponent implements OnInit {
       this.totalElements = response.totalElements;
       this.totalPages = response.totalPages;
     });
+  }
+
+  verificarCampoTercerApellido() {
+    if( this.administrativo.genero.idParametrica == 1 ) {
+      this.verTercerApellido = false;
+    } else {
+      this.verTercerApellido = true;
+      this.administrativo.tercerApellido = '';
+    }
+  }
+
+  verificarCampoTercerApellidoMedico() {
+    if( this.medico.genero.idParametrica == 1 ) {
+      this.verTercerApellido = false;
+    } else {
+      this.verTercerApellido = true;
+      this.medico.tercerApellido = '';
+    }
   }
 
   cambioPagina(event) {

@@ -1,0 +1,19 @@
+package bo.gob.bja.rrhhbackend.entities;
+
+import lombok.Data;
+
+import javax.persistence.*;
+
+@Entity
+@Table(name = "tipo_permiso", schema = "rrhh")
+@Data
+public class TipoPermiso extends LimitePermitido {
+
+    @Column(name = "tipo_permiso", length = 150, nullable = false)
+    private String tipoPermiso;
+
+    private Boolean estado;
+
+}
+
+

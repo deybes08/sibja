@@ -25,4 +25,6 @@ public class TipoPaquete implements Serializable{
     @Column(name = "descripcion_tipo_paquete", length = 150)
     private String descripcionTipoPaquete;
     private Boolean estado;
+    @Column(name = "dias_limite_recojo")
+    private Integer diasLimiteRecojo;
 }
