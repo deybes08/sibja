@@ -121,16 +121,16 @@
                      *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion == 'NO APROBADO'">{{permiso.estadoJustificacion}}</span>
             </td>
             <td class="text-center align-middle">
+              <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-warning m-r-1" (click)="amPermisos(permiso, am)"><i class="fa fa-edit"></i></button>
+              <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-danger" (click)="eliminarPermiso(permiso.idJustificacion)"><i class="fa fa-trash"></i></button>
               <button
                 *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion === 'NO APROBADO'"
-                class="btn btn-sm btn-primary m-r-1"
+                class="btn btn-sm btn-primary m-l-1"
                 (click)="verDetalle(permiso, detalle)"
                 title="Ver detalle"
               >
                 <i class="fa fa-eye"></i>
               </button>
-              <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-warning m-r-1" (click)="amPermisos(permiso, am)"><i class="fa fa-edit"></i></button>
-              <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-danger" (click)="eliminarPermiso(permiso.idJustificacion)"><i class="fa fa-trash"></i></button>
             </td>
           </tr>
           </tbody>
@@ -331,50 +331,54 @@
         <tbody>
           <tr>
             <td class="bg-light" width="160">Funcionario</td>
-            <td colspan="3"><span class="text-black-lighter">Luis Marcelo Oros Vela</span></td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['solicitante'] }}</span></td>
           </tr>
           <tr>
             <td class="bg-light">Usuario</td>
-            <td colspan="3"><span class="text-black-lighter">marcelo.oros77</span></td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['usuarioSolicitante'] }}</span></td>
           </tr>
           <tr>
             <td class="bg-light">Tipo de Permiso</td>
-            <td colspan="3"><span class="text-black-lighter">	Nacimiento hijo(a)</span></td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['tipoPermiso'] }}</span></td>
+          </tr>
+          <tr>
+            <td class="bg-light">Periodo</td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['periodo'] }}</span></td>
           </tr>
           <tr>
             <td class="bg-light">Fecha Solicitud</td>
-            <td colspan="3"><span class="text-black-lighter">	20-09-2022</span></td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['fechaSolicitud'] | date: 'dd-MM-yyyy' }}</span></td>
           </tr>
           <tr>
             <td class="bg-light">Fecha Inicio</td>
-            <td><span class="text-black-lighter">	20-09-2022</span></td>
+            <td><span class="text-black-lighter">{{ detallePermiso['fechaInicio'] | date: 'dd-MM-yyyy' }}</span></td>
             <td class="bg-light">Fecha Fin</td>
-            <td><span class="text-black-lighter">	23-09-2022</span></td>
+            <td><span class="text-black-lighter">{{ detallePermiso['fechaFin'] | date: 'dd-MM-yyyy' }}</span></td>
           </tr>
           <tr>
             <td class="bg-light">Hora Inicio</td>
-            <td><span class="text-black-lighter">	</span></td>
+            <td><span class="text-black-lighter">{{ detallePermiso['horaInicio'] }}</span></td>
             <td class="bg-light">Hora Fin</td>
-            <td><span class="text-black-lighter">	</span></td>
+            <td><span class="text-black-lighter">{{ detallePermiso['horaFin'] }}</span></td>
           </tr>
           <tr>
             <th colspan="4">Dettalle del rechazo a la solicitud</th>
           </tr>
           <tr>
             <td class="bg-light">Funcionario</td>
-            <td colspan="3"><span class="text-black-lighter">Deybes Richard Condori Condori</span></td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['revisor'] }}</span></td>
           </tr>
           <tr>
             <td class="bg-light">Usuario</td>
-            <td colspan="3"><span class="text-black-lighter">deybes.condori4</span></td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['usuarioRevisor'] }}</span></td>
           </tr>
           <tr>
             <td class="bg-light">Fecha Revisión</td>
-            <td colspan="3"><span class="text-black-lighter">21-09-2022</span></td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['fechaRevision'] | date: 'dd-MM-yyyy' }}</span></td>
           </tr>
           <tr>
             <td class="bg-light">Observación</td>
-            <td colspan="3"><span class="text-black-lighter text-justify">esta es una prueba para ver si se puede registrar en la tabla revision permiso</span></td>
+            <td colspan="3"><span class="text-black-lighter text-justify">{{ detallePermiso['observacion'] | uppercase }}</span></td>
           </tr>
         </tbody>
       </table>

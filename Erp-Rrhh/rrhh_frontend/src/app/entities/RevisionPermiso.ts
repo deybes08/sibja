@@ -2,9 +2,9 @@ import { Justificacion } from './justificacion';
 import { Persona } from './persona';
 
 export class RevisionPermiso  {
-    
-	aprobado: Boolean;	
-	observacion: String;
+
+	aprobado: Boolean;
+	observacionSuperior: String;
 
     estadoRegistro: Boolean;
     fechaCreacion: Date;
@@ -13,8 +13,8 @@ export class RevisionPermiso  {
     hostModificacion: String;
     usuarioCreacion: String;
     usuarioModificacion: String;
-	
+
 	justificacion: Justificacion;
-    persona: Persona;
-    
+    personaRevisora: Persona;
+
 }

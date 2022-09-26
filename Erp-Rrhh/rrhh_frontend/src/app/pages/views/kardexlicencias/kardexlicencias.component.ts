@@ -15,6 +15,8 @@ import {FilePersonalService} from '../filepersonal/file-personal.service';
 import {PermisoService} from '../permiso/permiso.service';
 import {Permiso} from '../../../entities/Permiso';
 import {ParametrosBusquesdaPermisos, TipoEstado} from '../../../parametros/ParametrosBusquesdaPermisos';
+import {RevisionPermisosService} from '../revision-permisos/revision-permisos.service';
+import {RevisionPermiso} from '../../../entities/RevisionPermiso';
 
 
 @Component({
@@ -50,7 +52,7 @@ export class KardexlicenciasComponent implements OnInit {
   idJustificacion: number;
   fechaSolicitud: Date;
   pFechas: boolean;
-  detalle: {};
+  detallePermiso: {};
 
   /********** calendar **************/
   date: { year: number, month: number };
@@ -77,6 +79,7 @@ export class KardexlicenciasComponent implements OnInit {
     private tipoPermisoService: TipoPermisoService,
     private filePersonalService: FilePersonalService,
     private permisoService: PermisoService,
+    private revisionPermisoService: RevisionPermisosService,
     private calendar: NgbCalendar,
     private config: NgbDatepickerConfig
   ) {
@@ -120,7 +123,7 @@ export class KardexlicenciasComponent implements OnInit {
     this.getAllPermisosUsuario(this.parametrosBusqueda);
     this.motivo = '';
     this.pFechas = true;
-    this.detalle = {};
+    this.detallePermiso = {};
   }
 
   obtenerFechasPermitidas() {
@@ -424,7 +427,28 @@ export class KardexlicenciasComponent implements OnInit {
   verDetalle(permiso: Permiso, detalle) {
     this.ngModal.open(detalle, this.modalOptionsDetalle);
     const { filePersonal } = permiso;
-    this.detalle = permiso;
+    let datos: RevisionPermiso = new RevisionPermiso();
+    this.revisionPermisoService.findByIdJustificacion(permiso.idJustificacion).subscribe((data: RevisionPermiso) => {
+      datos = data;
+      this.detallePermiso = {
+        solicitante: filePersonal['empleado'].nombres + ' ' + filePersonal['empleado'].primerApellido + ' ' + filePersonal['empleado'].segundoApellido,
+        usuarioSolicitante: this.loginService.usuario.usuario,
+        tipoPermiso: permiso.tipoPermiso.tipoPermiso,
+        fechaSolicitud: permiso.fechaSolicitud,
+        fechaInicio: permiso.fechaInicio,
+        fechaFin: permiso.fechaTermino,
+        horaInicio: permiso.horaInicio,
+        horaFin: permiso.horaTermino,
+        periodo: permiso.tipoPermiso.unidadTiempo,
+        revisor: datos.personaRevisora.nombres + ' ' + datos.personaRevisora.primerApellido + ' ' + datos.personaRevisora.segundoApellido,
+        usuarioRevisor: datos.usuarioCreacion,
+        fechaRevision: datos.fechaCreacion,
+        observacion: datos.observacionSuperior
+      };
+    }, error => {
+      console.error('ocurrio un error:', error.message);
+    });
+
   }
 
   close(): void {

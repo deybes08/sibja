@@ -24,7 +24,7 @@ export class AutorizarPermisosComponent implements OnInit {
   total: number;
   modalOptions: NgbModalOptions;
   nombrePersonaPermiso: string;
-  estado: string;
+  estado: TipoEstado;
   observacion: string;
   dataEnviar: {};
 
@@ -58,7 +58,7 @@ export class AutorizarPermisosComponent implements OnInit {
       '08:00', '16:30', this.loginService.usuario.idusuario);
     this.cargando = false;
     this.pagina = 0;
-    this.estado = 'AUTORIZADO';
+    this.estado = TipoEstado.AUTORIZADO;
     this.observacion = '';
     this.getAllPermisosUsuario(this.parametrosBusqueda);
   }

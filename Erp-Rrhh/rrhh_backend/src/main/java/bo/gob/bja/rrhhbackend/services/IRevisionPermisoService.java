@@ -13,4 +13,6 @@ public interface IRevisionPermisoService {
     public RevisionPermiso save(RevisionPermiso permisoEspecial);
 
     public void delete(Long id);
+
+    public RevisionPermiso findByIdJustificacion(Long id);
 }

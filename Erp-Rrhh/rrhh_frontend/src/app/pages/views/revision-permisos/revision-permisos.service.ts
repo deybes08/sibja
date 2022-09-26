@@ -16,4 +16,8 @@ export class RevisionPermisosService {
   createRevisionPermiso(revision: any, estado: string): Observable<RevisionPermiso> {
     return this.http.post<RevisionPermiso>(`${this.host}/${estado}`, revision);
   }
+
+  findByIdJustificacion(id: number): Observable<RevisionPermiso> {
+    return this.http.get<RevisionPermiso>(`${this.host}/justificacion/${id}`);
+  }
 }

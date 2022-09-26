@@ -13,6 +13,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.repository.query.Param;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -39,26 +40,26 @@ public class RevisionPermisoRestCtrl {
         return revisionPermisoService.findAll(PageRequest.of(page, 10));
     }
 
-    /*@GetMapping("/revisionPermiso/{id}")
+    @GetMapping("/revisionPermiso/{id}")
     public ResponseEntity<?> show(@PathVariable Long id) {
 
-        RevisionPermiso permisoEspecial = null;
+        RevisionPermiso revisionPermiso = null;
         Map<String, Object> response = new HashMap<>();
 
         try {
-            permisoEspecial = revisionPermisoService.findById(id);
+            revisionPermiso = revisionPermisoService.findById(id);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        if (permisoEspecial == null) {
+        if (revisionPermiso == null) {
             response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
 
-        return new ResponseEntity<>(permisoEspecial, HttpStatus.OK);
-    }*/
+        return new ResponseEntity<>(revisionPermiso, HttpStatus.OK);
+    }
 
     @PostMapping("/revisionPermiso/{estado}")
     public ResponseEntity<?> create(@RequestBody RevisionPermiso revisionPermiso, @PathVariable String estado) {
@@ -130,4 +131,25 @@ public class RevisionPermisoRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.OK);
 
     }*/
+
+    @GetMapping("/revisionPermiso/justificacion/{id}")
+    public ResponseEntity<?> findByIdJustificaion(@PathVariable Long id) {
+
+        RevisionPermiso revisionPermiso = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            revisionPermiso = revisionPermisoService.findByIdJustificacion(id);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        if (revisionPermiso == null) {
+            response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<>(revisionPermiso, HttpStatus.OK);
+    }
 }

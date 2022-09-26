@@ -141,29 +141,48 @@
   </div>
   <div class="modal-body">
     <label class="font-weight-bold mr-2">Nombre: </label> <span>{{ nombrePersonaPermiso }}</span>
-    <div class="row">
+    <form #autorizarForm="ngForm">
       <div class="col-12">
+
         <div class="form-group">
           <label class="font-weight-bold">Estado de la solicitud:</label>
           <select
             class="form-control"
             [(ngModel)]="estado"
+            name="estado"
+            #est="ngModel"
+            [ngClass]="{'is-invalid': est.invalid && est.touched || est.invalid && autorizarForm.submitted,
+              'is-valid': est.valid && est.touched || est.valid && autorizarForm.submitted}"
+            required
           >
             <option [value]="'AUTORIZADO'" selected>AUTORIZADO</option>
-            <option [value]="'RECHAZADO'">RECHAZADO</option>
+            <option [value]="'NO AUTORIZADO'">RECHAZADO</option>
           </select>
         </div>
         <div class="form-group">
           <label class="font-weight-bold">Motivo del rechazo:</label> <span *ngIf="estado !== 'AUTORIZADO'" class="text-danger ml-2">Campo obligatorio</span>
-          <textarea [disabled]="estado === 'AUTORIZADO'" [(ngModel)]="observacion" name="observacion" class="form-control" placeholder="Descripción breve del motivo del rechazo de la solicitud"></textarea>
+          <textarea
+            [disabled]="estado === 'AUTORIZADO'"
+            [(ngModel)]="observacion"
+            #obs="ngModel"
+            name="observacion"
+            class="form-control"
+            placeholder="Descripción breve del motivo del rechazo de la solicitud"
+            [ngClass]="{'is-invalid': obs.invalid && obs.touched || obs.invalid && autorizarForm.submitted,
+              'is-valid': obs.valid && obs.touched || obs.valid && autorizarForm.submitted}"
+            required
+          ></textarea>
         </div>
       </div>
+    </form>
+    <div class="row">
     </div>
   </div>
   <div class="modal-footer">
     <button
       class="btn btn-success"
       *ngIf="estado === 'AUTORIZADO'"
+      [disabled]="autorizarForm.invalid"
       (click)="crearRevision()"
     >
       <i class="fas fa-check"></i> Autorizar solicitud
@@ -171,6 +190,7 @@
     <button
       class="btn btn-danger"
       *ngIf="estado !== 'AUTORIZADO'"
+      [disabled]="autorizarForm.invalid"
       (click)="crearRevision()"
     >
       <i class="fas fa-ban"></i> Rechazar solicitud

@@ -38,4 +38,10 @@ public class RevisionPermisoServiceImpl implements IRevisionPermisoService {
     public void delete(Long id) {
         permisoEspecialSuperiorDao.deleteById(id);
     }
+
+    @Override
+    @Transactional
+    public RevisionPermiso findByIdJustificacion(Long id) {
+        return permisoEspecialSuperiorDao.findByJustificacion_IdJustificacion(id);
+    }
 }
