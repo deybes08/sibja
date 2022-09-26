@@ -91,10 +91,11 @@
       <h4 class="modal-title">{{ titulo }}</h4>
     </div>
     <div class="modal-body">
-      <div class="alert alert-info" *ngIf="cargaobservacion">
-        <span class="spinner align-bottom"></span> <br>
-        <p class="text text-center text-info-darker"><b>VERIFICANDO SI EXISTEN OBSERVACIONES ...</b></p>          
-      </div> 
+      
+      <div class="alert alert-info m-t-10 text-center" *ngIf="cargaobservacion">
+        <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  VERIFICANDO SI EXISTEN OBSERVACIONES ...</b> </span>          
+      </div>   
+
       <div [hidden]="cargaobservacion">
           <p class="text text-danger">(*) Campos Obligatorios</p>
           <p class="text text-danger" *ngIf="dobservacionPersona?.length>0">El Beneficiario Seleccionado tiene las Siguientes Observaciones Codigo</p>
