@@ -219,7 +219,7 @@ export class TableroControlComponent implements OnInit {
     this.tableroControlService.getactivacionPagosMontos(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
       this.dactivacionPagos = response;
 
-      this.dmontoActivado = this.dactivacionPagos[0].totalActivado;
+      this.dmontoActivado = this.dactivacionPagos[0].totalActivado - this.dactivacionPagos[0].montoRevertidoAbono;
       this.dmontoPagado = this.dactivacionPagos[0].totalPagado;
       this.dporcentajeActivadoPresupuesto = ((this.dmontoActivado / this.dpresupuesto) * 100).toFixed(2); 
       this.dporcentajePagadoPresupuesto = ((this.dmontoPagado / this.dpresupuesto) * 100).toFixed(2);  

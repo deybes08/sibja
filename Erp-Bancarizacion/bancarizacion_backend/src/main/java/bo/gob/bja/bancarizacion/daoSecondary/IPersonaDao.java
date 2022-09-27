@@ -120,9 +120,9 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     
     @Modifying
     @Transactional
-    @Query(value = "update BJACENTRAL.dbo.Madres set AbonoCuenta = :estado, DepartamentoBancarizacion =:departamentoBancarizacion where Id = :id  and CodigoUnico  = :codigoUnico ;\n"
-    		+ "update BJACENTRAL.dbo.Tutores set AbonoCuenta = :estado, DepartamentoBancarizacion =:departamentoBancarizacion where Id = :id  and CodigoUnico  = :codigoUnico ; ", nativeQuery = true)
-    void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado, String departamentoBancarizacion);
+    @Query(value = "update BJACENTRAL.dbo.Madres set AbonoCuenta = :estado where Id = :id  and CodigoUnico  = :codigoUnico ;\n"
+    		+ "update BJACENTRAL.dbo.Tutores set AbonoCuenta = :estado where Id = :id  and CodigoUnico  = :codigoUnico ; ", nativeQuery = true)
+    void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado);
     
     @Modifying
     @Transactional
