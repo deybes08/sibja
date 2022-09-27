@@ -146,7 +146,6 @@ export class KardexlicenciasComponent implements OnInit {
       this.valorFechaInicioModal.day + diasParahabilitar - 1
     );
 
-
     this.isDisabledInicio = (date: NgbDate) => {
       // deshabilita los fines de semana, los dias anteriores a la fecha actual solo del mes actual
       return this.calendar.getWeekday(date) >= 6
