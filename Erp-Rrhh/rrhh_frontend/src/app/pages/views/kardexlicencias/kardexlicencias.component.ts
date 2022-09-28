@@ -17,6 +17,9 @@ import {Permiso} from '../../../entities/Permiso';
 import {ParametrosBusquesdaPermisos, TipoEstado} from '../../../parametros/ParametrosBusquesdaPermisos';
 import {RevisionPermisosService} from '../revision-permisos/revision-permisos.service';
 import {RevisionPermiso} from '../../../entities/RevisionPermiso';
+import {ParametrosReporte} from '../../../parametros/ParametrosReporte';
+import {catchError} from 'rxjs/operators';
+import {throwError} from 'rxjs';
 
 
 @Component({
@@ -53,6 +56,8 @@ export class KardexlicenciasComponent implements OnInit {
   fechaSolicitud: Date;
   pFechas: boolean;
   detallePermiso: {};
+  parametrosReporte: ParametrosReporte;
+  reporteUrl: string;
 
   /********** calendar **************/
   date: { year: number, month: number };
@@ -124,6 +129,7 @@ export class KardexlicenciasComponent implements OnInit {
     this.motivo = '';
     this.pFechas = true;
     this.detallePermiso = {};
+    this.parametrosReporte = new ParametrosReporte();
   }
 
   obtenerFechasPermitidas() {
@@ -466,6 +472,21 @@ export class KardexlicenciasComponent implements OnInit {
       console.error('ocurrio un error:', error.message);
     });
 
+  }
+
+  getCargarReporte(idJustificacion: number, tipo: string) {
+    this.parametrosReporte.id_justificacion = idJustificacion;
+    this.parametrosReporte.tipo = tipo;
+    this.permisoService.getReporteSolicitudPermiso(this.parametrosReporte).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      console.log(this.reporteUrl);
+    });
   }
 
   close(): void {

@@ -131,6 +131,14 @@
               >
                 <i class="fa fa-eye"></i>
               </button>
+              <button
+                *ngIf="permiso.estadoJustificacion === 'AUTORIZADO'"
+                class="btn btn-sm btn-info m-l-1"
+                (click)="getCargarReporte(permiso.idJustificacion, 'pdf')"
+                title="Ver reporte"
+              >
+                <i class="fa fa-file-pdf"></i>
+              </button>
             </td>
           </tr>
           </tbody>

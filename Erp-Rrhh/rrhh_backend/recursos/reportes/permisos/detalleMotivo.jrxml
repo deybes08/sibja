@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalleMotivo" columnCount="2" pageWidth="350" pageHeight="65" columnWidth="175" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="4de78b2a-c671-46a8-97d8-f7ca599c069b">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataSourcePostgres"/>
+	<property name="com.jaspersoft.studio.data.sql.tables">
+		<![CDATA[cnJoaC5saW1pdGVfcGVybWl0aWRvICwxNSwxNSw3NjIyYTc0MC0yY2U2LTQ0ODQtYjhiYS1mOGZj
+OTVmNGNhMGI7cnJoaC50aXBvX3Blcm1pc28gLDIwMiw2Nyw0ODY1MjI2Yi02NTFhLTQ3ZTItYmE1
+ZS1jZTVlNmJiYTMxNGY7]]>
+	</property>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<parameter name="motivo" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT tp.tipo_permiso
+FROM rrhh.tipo_permiso tp
+	inner join rrhh.limite_permitido lp ON 
+	 lp.id_limite_permitido = tp.id_limite_permitido 
+WHERE 
+	 lp.estado = true]]>
+	</queryString>
+	<field name="tipo_permiso" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tipo_permiso"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipo_permiso"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tipo_permiso"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="13" splitType="Stretch">
+			<textField>
+				<reportElement x="1" y="0" width="19" height="12" uuid="8ce8ef49-e090-443d-9381-3288b4198b13">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_permiso}.compareTo( $P{motivo} ) == 0 ? 'x' : ' ']]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="27" y="0" width="213" height="12" uuid="cd1ed9e8-d003-4313-8702-bb374b2255d5">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f68c834d-d04e-4b44-8184-f0f823f8b5b1"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_permiso}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
