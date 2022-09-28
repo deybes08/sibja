@@ -46,10 +46,10 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService{
         paqueteHabilitadoDao.deleteById(id);
     }
 
-    @Override
-    public List<Paquete> findByPaquete(Paquete paquete) {
-        return paqueteHabilitadoDao.findByPaquete(paquete);
-    }
+    // @Override
+    // public List<Paquete> findByPaquete(Paquete paquete) {
+    //     return paqueteHabilitadoDao.findByPaquete(paquete);
+    // }
 
     @Override
     public List<ControlSubsidio> findByControlSubsidio(ControlSubsidio controlSubsidio) {

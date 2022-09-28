@@ -277,8 +277,16 @@
                     <div>
                         <b class="text-danger">*</b><label for="fecharealizada">Fecha Realizada</label>
                     </div>
-                    <input [matDatepicker]="miDatepicker" class="form-control" [(ngModel)]="curso.fecharealizada" name="fecharealizada" style="display: inline; width:auto" #fecharealizada="ngModel"
-                    [ngClass]="{'is-invalid': fecharealizada?.errors && (fecharealizada?.touched || fecharealizada?.dirty), 'is-valid':fecharealizada?.valid}" readonly required>
+                    <input 
+                    [matDatepicker]="miDatepicker" 
+                    class="form-control" 
+                    [(ngModel)]="curso.fecharealizada" 
+                    name="fecharealizada" 
+                    style="display: inline; width:auto" 
+                    #fecharealizada="ngModel"
+                    [ngClass]="{'is-invalid': fecharealizada?.errors && (fecharealizada?.touched || fecharealizada?.dirty), 'is-valid':fecharealizada?.valid}" 
+                    readonly 
+                    required>
                     <mat-datepicker-toggle [for]="miDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
                     <mat-datepicker #miDatepicker></mat-datepicker>
                     <div class="invalid-feedback">

@@ -109,7 +109,7 @@ public class PaqueteHabilitadoRestCtrl {
         } 
 
         try {
-            paqueteHabilitadoActual.setPaquete(paqueteHabilitado.getPaquete());
+            paqueteHabilitadoActual.setAsignacionCentroSalud(paqueteHabilitado.getAsignacionCentroSalud());
             paqueteHabilitadoActual.setControlSubsidio(paqueteHabilitado.getControlSubsidio());
             paqueteHabilitadoActual.setNumeroFormularioSuppv(paqueteHabilitado.getNumeroFormularioSuppv());
             paqueteHabilitadoActual.setNumeroPaquete(paqueteHabilitado.getNumeroPaquete());
@@ -141,10 +141,10 @@ public class PaqueteHabilitadoRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
     
-    @GetMapping("/paqueteHabilitado/paquete/{Paquete}")
-    public List<Paquete> listaPaquete(@PathVariable Paquete paquete){
-        return paqueteHabilitadoService.findByPaquete(paquete);
-    }
+    // @GetMapping("/paqueteHabilitado/paquete/{Paquete}")
+    // public List<Paquete> listaPaquete(@PathVariable Paquete paquete){
+    //     return paqueteHabilitadoService.findByPaquete(paquete);
+    // }
 
     @GetMapping("/paqueteHabilitado/controlSubsidio/{ControlSubsidio}")
     public List<ControlSubsidio> listaControlSubsidio(@PathVariable ControlSubsidio controlSubsidio){

@@ -631,7 +631,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 		
 		PaqueteHabilitado ph=new PaqueteHabilitado();
 		ph.setControlSubsidio(cs);
-		ph.setPaquete(null);
+		ph.setAsignacionCentroSalud(null);
 		paqueteHabilitadoService.save(ph);
 
 
@@ -658,7 +658,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 		
 		PaqueteHabilitado ph=new PaqueteHabilitado();
 		ph.setControlSubsidio(cs);
-		ph.setPaquete(null);
+		ph.setAsignacionCentroSalud(null);
 		paqueteHabilitadoService.save(ph);
 		Long id=ph.getIdPaqueteHabilitado();
 	
@@ -686,7 +686,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 		
 		PaqueteHabilitado ph=new PaqueteHabilitado();
 		ph.setControlSubsidio(cs);
-		ph.setPaquete(null);
+		ph.setAsignacionCentroSalud(null);
 		
 	ObjectMapper om=new ObjectMapper();
 	om.registerModule(new JavaTimeModule());	
@@ -724,7 +724,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 		
 		PaqueteHabilitado ph=new PaqueteHabilitado();
 		ph.setControlSubsidio(cs);
-		ph.setPaquete(null);
+		ph.setAsignacionCentroSalud(null);
 		paqueteHabilitadoService.save(ph);
 		
 		Long id=ph.getIdPaqueteHabilitado();
@@ -760,7 +760,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 		
 	PaqueteHabilitado ph=new PaqueteHabilitado();
 	ph.setControlSubsidio(cs);
-	ph.setPaquete(null);
+	ph.setAsignacionCentroSalud(null);
 	paqueteHabilitadoService.save(ph);
 	Long id=ph.getIdPaqueteHabilitado();
 		

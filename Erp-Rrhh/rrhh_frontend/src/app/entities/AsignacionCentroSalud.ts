@@ -1,21 +1,22 @@
-import { Medico } from "./Medico";
+import { CentroSalud } from "./centro-salud";
+import { DocumentoAsignacion } from "./DocumentoAsignacion";
 
 export class AsignacionCentroSalud {
 
-    idAsignacionCentroSalud: number;
-    nroDocumentoAsignacion: string;
-    fechaAsignacion: Date;
-    activo: boolean;
+    idAsignacionCentrosalud: number;
+    activo: Boolean;
 
-    medico: Medico;
+    centroSalud: CentroSalud;
 
-    // Campos auditoria
+    documentoAsignacion: DocumentoAsignacion;
+
+    /********************AUDITORIA********************************/
     estadoRegistro: Boolean;    
     usuarioCreacion: string;
     fechaCreacion: Date;
     hostCreacion: string;
     
-    usuarioModificacion: string;
+    usuarioModificacion: string;    
     fechaModificacion: Date;    
     hostModificacion: string;
 }

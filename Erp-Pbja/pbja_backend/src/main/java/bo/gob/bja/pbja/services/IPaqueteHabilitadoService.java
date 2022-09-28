@@ -18,7 +18,7 @@ public interface IPaqueteHabilitadoService {
 
     public void delete(Long id);
     
-    public List<Paquete> findByPaquete(Paquete paquete);
+    // public List<Paquete> findByPaquete(Paquete paquete);
 
     public List<ControlSubsidio> findByControlSubsidio(ControlSubsidio controlSubsidio);
 

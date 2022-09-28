@@ -6,6 +6,8 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -17,81 +19,92 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.rrhhbackend.entities.TrabajoCentroSalud;
-import bo.gob.bja.rrhhbackend.services.ITrabajoCentroSaludService;
+import bo.gob.bja.rrhhbackend.entities.DocumentoAsignacion;
+import bo.gob.bja.rrhhbackend.entities.Medico;
+import bo.gob.bja.rrhhbackend.services.IDocumentoAsignacionService;
 
 @RestController
 @RequestMapping("/api")
-public class TrabajoCentroSaludRestCtrl {
+public class DocumentoAsignacionRestCtrl {
     
     @Autowired
-    private ITrabajoCentroSaludService trabajoCentroSaludService;
+    private IDocumentoAsignacionService documentoAsignacionService;
     
-    @GetMapping("/trabajoCentroSalud")
-    public List<TrabajoCentroSalud> index(){
-        return trabajoCentroSaludService.findAll();
+    @GetMapping("/documentoAsignacion")
+    public List<DocumentoAsignacion> index(){
+        return documentoAsignacionService.findAll();
     }
 
-    @GetMapping("/trabajoCentroSalud/asignados/{idAsignacionCentroSalud}")
-    public List<TrabajoCentroSalud> getCentrosSaludAsignados(@PathVariable Long idAsignacionCentroSalud){
-        return trabajoCentroSaludService.findCentroSaludAsignados(idAsignacionCentroSalud);
+    @GetMapping("/documentoAsignacion/activo/{medico}")
+    public DocumentoAsignacion asignacionCentroSaludActivo(@PathVariable Medico medico){
+        return documentoAsignacionService.findByActivoTrueAndMedico(medico);
     }
 
-    @GetMapping("/trabajoCentroSalud/{id}")
+    @GetMapping("/documentoAsignacion/{page}/{idPersona}/{nroDocumentoAsignacion}")
+    public Page<DocumentoAsignacion> index(@PathVariable Integer page, @PathVariable Long idPersona, @PathVariable String nroDocumentoAsignacion){
+        if( nroDocumentoAsignacion.equals("*") ){
+            nroDocumentoAsignacion = "%";
+        }
+        return documentoAsignacionService.findAsignacionByMemorandum(idPersona, nroDocumentoAsignacion, PageRequest.of(page, 10));
+    }
+
+    @GetMapping("/documentoAsignacion/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){
         
-        TrabajoCentroSalud trabajoCentroSalud = null;
+        DocumentoAsignacion documentoAsignacion = null;
         Map<String, Object> response = new HashMap<>();
 
         try {
-            trabajoCentroSalud = trabajoCentroSaludService.findById(id);
+            documentoAsignacion = documentoAsignacionService.findById(id);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        if (trabajoCentroSalud==null) {
+        if (documentoAsignacion==null) {
             response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
         } 
 
-        return new ResponseEntity<TrabajoCentroSalud>(trabajoCentroSalud, HttpStatus.OK);
+        return new ResponseEntity<DocumentoAsignacion>(documentoAsignacion, HttpStatus.OK);
     }
 
-    @PostMapping("/trabajoCentroSalud")
-    public ResponseEntity<?> create(@RequestBody TrabajoCentroSalud trabajoCentroSalud) {
+    @PostMapping("/documentoAsignacion")
+    public ResponseEntity<?> create(@RequestBody DocumentoAsignacion documentoAsignacion) {
 
-        TrabajoCentroSalud trabajoCentroSaludNew = null;
+        DocumentoAsignacion documentoAsignacionNew = null;
         Map<String, Object> response = new HashMap<>();
 
         try {
-            trabajoCentroSaludNew = trabajoCentroSaludService.save(trabajoCentroSalud);
+            documentoAsignacionNew = documentoAsignacionService.save(documentoAsignacion);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-        response.put("trabajoCentroSalud", trabajoCentroSaludNew);
+        response.put("documentoAsignacion", documentoAsignacionNew);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
-    @PutMapping("/trabajoCentroSalud/{id}")
-    public ResponseEntity<?> update(@RequestBody TrabajoCentroSalud trabajoCentroSalud, @PathVariable Long id) {
+    @PutMapping("/documentoAsignacion/{id}")
+    public ResponseEntity<?> update(@RequestBody DocumentoAsignacion asignacionCentroSalud, @PathVariable Long id) {
         
-        TrabajoCentroSalud trabajoCentroSaludActual = trabajoCentroSaludService.findById(id);
-        TrabajoCentroSalud trabajoCentroSaludUpdate = null;
+        DocumentoAsignacion documentoAsignacionActual = documentoAsignacionService.findById(id);
+        DocumentoAsignacion documentoAsignacionUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
-        if (trabajoCentroSaludActual==null) {
+        if (documentoAsignacionActual==null) {
             response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
         } 
 
         try {
-            trabajoCentroSaludActual.setActivo(trabajoCentroSalud.getActivo());
-            
-            trabajoCentroSaludUpdate = trabajoCentroSaludService.save(trabajoCentroSalud);
+            documentoAsignacionActual.setActivo(asignacionCentroSalud.getActivo());
+            documentoAsignacionActual.setEstadoRegistro(asignacionCentroSalud.getEstadoRegistro());
+            documentoAsignacionActual.setMedico(asignacionCentroSalud.getMedico());
+            documentoAsignacionActual.setNroDocumentoAsignacion(asignacionCentroSalud.getNroDocumentoAsignacion());
+            documentoAsignacionUpdate = documentoAsignacionService.save(documentoAsignacionActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
@@ -99,15 +112,15 @@ public class TrabajoCentroSaludRestCtrl {
         }
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
-        response.put("trabajoCentroSalud", trabajoCentroSaludUpdate);
+        response.put("documentoAsignacion", documentoAsignacionUpdate);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
-    @DeleteMapping("/trabajoCentroSalud/{id}")
+    @DeleteMapping("/documentoAsignacion/{id}")
     public ResponseEntity<?> delete(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();
         try {
-            trabajoCentroSaludService.delete(id);
+            documentoAsignacionService.delete(id);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al eliminar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));

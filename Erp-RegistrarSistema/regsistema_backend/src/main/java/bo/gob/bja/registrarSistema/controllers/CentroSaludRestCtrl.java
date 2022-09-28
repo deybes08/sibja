@@ -41,9 +41,9 @@ public class CentroSaludRestCtrl {
         return centroSaludService.findCentroSaludDisponiblesByMunicipio(municipio);
     }
 
-    @GetMapping("/centroSalud/centrosSaludDisponibleByMunicipioAsignacion/{idMunicipio}/{idAsignacionCentroSalud}")
-    public List<CentroSalud> findCentroSaludLibresSinAsignar(@PathVariable Long idMunicipio, @PathVariable Long idAsignacionCentroSalud){
-        return centroSaludService.findCentroSaludByMunicipioAndAsignacionMedico(idMunicipio, idAsignacionCentroSalud);
+    @GetMapping("/centroSalud/centrosSaludDisponibleByMunicipioAsignacion/{idMunicipio}/{idPersona}")
+    public List<CentroSalud> findCentroSaludLibresSinAsignar(@PathVariable Long idMunicipio, @PathVariable Long idPersona){
+        return centroSaludService.findCentroSaludByMunicipioAndAsignacionMedico(idMunicipio, idPersona);
     }
 
     @GetMapping("/centroSalud/departamento/{idDepartamento}")

@@ -6,10 +6,10 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -20,8 +20,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.rrhhbackend.entities.AsignacionCentroSalud;
-import bo.gob.bja.rrhhbackend.entities.Medico;
+import bo.gob.bja.rrhhbackend.entities.Usuario;
 import bo.gob.bja.rrhhbackend.services.IAsignacionCentroSaludService;
+import bo.gob.bja.rrhhbackend.services.IUsuarioService;
 
 @RestController
 @RequestMapping("/api")
@@ -29,23 +30,27 @@ public class AsignacionCentroSaludRestCtrl {
     
     @Autowired
     private IAsignacionCentroSaludService asignacionCentroSaludService;
+
+    @Autowired
+    private IUsuarioService usuarioService;
     
     @GetMapping("/asignacionCentroSalud")
     public List<AsignacionCentroSalud> index(){
         return asignacionCentroSaludService.findAll();
     }
 
-    @GetMapping("/asignacionCentroSalud/activo/{medico}")
-    public AsignacionCentroSalud asignacionCentroSaludActivo(@PathVariable Medico medico){
-        return asignacionCentroSaludService.findByActivoTrueAndMedico(medico);
+    @GetMapping("/asignacionCentroSalud/asignadoMedico")
+    public List<AsignacionCentroSalud> findByPersonas(){
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+
+        return asignacionCentroSaludService.findCentrosSaludAsignadosMedico(usuario.getPersona().getIdpersona());
     }
 
-    @GetMapping("/asignacionCentroSalud/{page}/{idPersona}/{nroDocumentoAsignacion}")
-    public Page<AsignacionCentroSalud> index(@PathVariable Integer page, @PathVariable Long idPersona, @PathVariable String nroDocumentoAsignacion){
-        if( nroDocumentoAsignacion.equals("*") ){
-            nroDocumentoAsignacion = "%";
-        }
-        return asignacionCentroSaludService.findAsignacionByMemorandum(idPersona, nroDocumentoAsignacion, PageRequest.of(page, 10));
+    @GetMapping("/asignacionCentroSalud/asignados/{idAsignacionCentroSalud}")
+    public List<AsignacionCentroSalud> getCentrosSaludAsignados(@PathVariable Long idAsignacionCentroSalud){
+        return asignacionCentroSaludService.findCentroSaludAsignados(idAsignacionCentroSalud);
     }
 
     @GetMapping("/asignacionCentroSalud/{id}")
@@ -87,23 +92,21 @@ public class AsignacionCentroSaludRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
-    @PutMapping("/asignacionCentroSalud/{id}")
-    public ResponseEntity<?> update(@RequestBody AsignacionCentroSalud asignacionCentroSalud, @PathVariable Long id) {
+    @PutMapping("/asignacionCentroSalud/{idAsignacionCentrosalud}")
+    public ResponseEntity<?> update(@RequestBody AsignacionCentroSalud asignacionCentroSalud, @PathVariable Long idAsignacionCentrosalud) {
         
-        AsignacionCentroSalud asignacionCentroSaludActual = asignacionCentroSaludService.findById(id);
+        AsignacionCentroSalud asignacionCentroSaludActual = asignacionCentroSaludService.findById(idAsignacionCentrosalud);
         AsignacionCentroSalud asignacionCentroSaludUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
         if (asignacionCentroSaludActual==null) {
-            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(idAsignacionCentrosalud.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
         } 
 
         try {
             asignacionCentroSaludActual.setActivo(asignacionCentroSalud.getActivo());
-            asignacionCentroSaludActual.setEstadoRegistro(asignacionCentroSalud.getEstadoRegistro());
-            asignacionCentroSaludActual.setMedico(asignacionCentroSalud.getMedico());
-            asignacionCentroSaludActual.setNroDocumentoAsignacion(asignacionCentroSalud.getNroDocumentoAsignacion());
+            
             asignacionCentroSaludUpdate = asignacionCentroSaludService.save(asignacionCentroSaludActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");

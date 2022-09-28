@@ -1,4 +1,4 @@
-package bo.gob.bja.rrhhbackend.entities;
+package bo.gob.bja.pbja.entities;
 
 import java.io.Serializable;
 import java.time.LocalDateTime;
@@ -11,13 +11,7 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
-import javax.persistence.PrePersist;
-import javax.persistence.PreUpdate;
 import javax.persistence.Table;
-import javax.servlet.http.HttpServletRequest;
-
-import org.springframework.web.context.request.RequestContextHolder;
-import org.springframework.web.context.request.ServletRequestAttributes;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
@@ -25,15 +19,15 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name = "trabajo_centro_salud", schema = "rrhh")
-public class TrabajoCentroSalud implements Serializable{
+@Table(name = "asignacion_centro_salud", schema = "rrhh")
+public class AsignacionCentroSalud implements Serializable{
     
     private static final long serialVersionUID = 1L;
     
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_trabajo_centro_salud")
-    private Long idTrabajoCentroSalud;
+    @Column(name = "id_asignacion_centrosalud")
+    private Long idAsignacionCentrosalud;
     private Boolean activo;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
@@ -43,8 +37,8 @@ public class TrabajoCentroSalud implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_asignacion_centro_salud")
-    private AsignacionCentroSalud asignacionCentroSalud;
+    @JoinColumn(name = "id_documento_asignacion")
+    private DocumentoAsignacion documentoAsignacion;
 
     /********************AUDITORIA********************************/
     @Column(columnDefinition = "boolean default true", nullable = false, name = "estado_registro")
@@ -62,24 +56,4 @@ public class TrabajoCentroSalud implements Serializable{
     private LocalDateTime fechaModificacion;    
     @Column( length = 40, name = "host_modificacion")
     private String hostModificacion;
-
-    @PrePersist
-    public void prePersist() {
-        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
-        .getRequest();
-        fechaCreacion = LocalDateTime.now();
-        estadoRegistro = true;
-        hostCreacion = request.getRemoteHost();
-        usuarioCreacion = request.getUserPrincipal().getName();
-        activo = true;
-    }
-
-    @PreUpdate
-    public void preUpdate(){
-        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
-        .getRequest();
-        fechaModificacion = LocalDateTime.now();
-        hostModificacion = request.getRemoteHost();
-        usuarioModificacion = request.getUserPrincipal().getName(); 
-    }
 }

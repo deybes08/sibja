@@ -51,7 +51,6 @@
                     <tr *ngFor="let tipoPaquete of tipoPaquetes; let i = index " >
                         <td>{{ i + 1 }}</td>
                         <td>{{ tipoPaquete.descripcionTipoPaquete }}</td>
-                        <td class="text-center">{{ tipoPaquete.diasLimiteRecojo }}</td>
                         <td>
                           <label class="label label-success" *ngIf="tipoPaquete.estado">ACTIVO</label>
                           <label class="label label-danger" *ngIf="!tipoPaquete.estado">INACTIVO</label>

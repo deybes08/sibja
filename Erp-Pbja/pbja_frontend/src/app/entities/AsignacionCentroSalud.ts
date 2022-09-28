@@ -1,14 +1,11 @@
-import { AsignacionCentroSalud } from "./AsignacionCentroSalud";
-import { CentroSalud } from "./centro-salud";
+import { CentroSalud } from "./CentroSalud";
 
-export class TrabajoCentroSalud {
+export class AsignacionCentroSalud {
 
-    idTrabajoCentroSalud: number;
+    idAsignacionCentrosalud: number;
     activo: Boolean;
 
     centroSalud: CentroSalud;
-
-    asignacionCentroSalud: AsignacionCentroSalud;
 
     /********************AUDITORIA********************************/
     estadoRegistro: Boolean;    
