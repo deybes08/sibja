@@ -890,7 +890,6 @@ export class AdministradorSuppvComponent implements OnInit {
             case 2:
               this.paqueteHabilitado2 = element;
               const {asignacionCentroSalud} = this.paqueteHabilitado2;
-              this.prueba = asignacionCentroSalud;
 
               this.chFondo2 = this.colorHabilitadoFondo2;
               if(this.paqueteHabilitado2.controlSubsidio.estadoControlSubsidio != 'INHABILITADO'){
