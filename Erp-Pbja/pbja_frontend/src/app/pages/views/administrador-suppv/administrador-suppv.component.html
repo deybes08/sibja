@@ -273,7 +273,7 @@
                         <div class="col-md-4">
                             <div class="row">
                                 <!-- NO EXISTE TITULAR -->
-                                <div class="card card bg-purple-transparent-1 mb-2 mr-2" style="width: 25rem;" [hidden]="verTitularSuppv">
+                                <div class="card card bg-purple-transparent-1 mb-2 mr-2" style="width: 100%;" [hidden]="verTitularSuppv">
                                     <div class="row">
                                         <div class="col-auto container justify-content-center mt-2">
                                             <h5 class="text-success">
@@ -299,7 +299,7 @@
                                     </div>                                    
                                 </div>                                
                                 <!-- BENEFICIARIO TITULAR -->
-                                <div class="card card bg-purple-transparent-1 mb-2 mr-2" style="width: 25rem;" [hidden]="verBeneficiariaTitularSuppv">
+                                <div class="card card bg-purple-transparent-1 mb-2 mr-2" style="width: 100%;" [hidden]="verBeneficiariaTitularSuppv">
                                     <div class="row">
                                         <div class="col-auto container justify-content-center mt-2">
                                             <h5 class="text-success">
@@ -311,16 +311,16 @@
                                         <div class="col-auto justify-content-center">
                                             <img  
                                             src="{{rutaImagenDefault}}"
-                                            class="img-thumbnail rounded mx-auto d-block"
-                                            style="width: 48px;">
+                                            class="img-thumbnail rounded mx-auto d-block mb-3"
+                                            style="width: 80px;">
                                         </div>
-                                        <div class="col-auto">
+                                        <div class="col-auto text-center    ">
                                             <p class="card-text"><b>EL TITULAR ES LA MISMA GESTANTE</b></p>
                                             <button 
                                             class="btn btn-success btn-sm mr-1" 
                                             [hidden]="verBotonTitularSuppv"
                                             (click)="asignarTitular(1)">
-                                                Cambiar Titular
+                                                Cambiar persona autorizada
                                             </button>
                                         </div>
                                     </div>
