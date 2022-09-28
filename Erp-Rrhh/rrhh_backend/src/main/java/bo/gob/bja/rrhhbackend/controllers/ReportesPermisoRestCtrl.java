@@ -43,13 +43,14 @@ public class ReportesPermisoRestCtrl {
 
     @PostMapping("/permiso/reporte/solicitud")
     public void reporteSolicitudPermiso(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte) throws JRException, IOException, SQLException {
-        Path reporte = Paths.get(rutareporte + "/permisos").resolve("SolicitudPermisos.jrxml").toAbsolutePath();
+       
+    	Path reporte = Paths.get(rutareporte + "/permisos").resolve("SolicitudPermisos.jrxml").toAbsolutePath();
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
         Map<String, Object> datos =  new HashMap<>();
         datos.put("id_justificacion", parametrosReporte.getId_justificacion());
-        datos.put("format", parametrosReporte.getTipo());
+        datos.put("format", parametrosReporte.getTipo()); 
 
         try (Connection conexion = primaryDataSource.getConnection();) {
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);

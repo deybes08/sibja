@@ -271,7 +271,7 @@ WHERE
 					<subreportParameterExpression><![CDATA[$F{concepto}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["recursos/reportes/permisos/detalleMotivo.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["classpath:/reportes/permisos/detalleMotivo.jasper"]]></subreportExpression>
 			</subreport>
 			<staticText>
 				<reportElement x="3" y="147" width="120" height="15" uuid="59769c83-db26-4ce2-b886-685cc3c9f396"/>

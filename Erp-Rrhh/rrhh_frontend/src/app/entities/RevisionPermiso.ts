@@ -1,4 +1,4 @@
-import { Justificacion } from './justificacion';
+import { Justificacion } from './Justificacion';
 import { Persona } from './persona';
 
 export class RevisionPermiso  {
