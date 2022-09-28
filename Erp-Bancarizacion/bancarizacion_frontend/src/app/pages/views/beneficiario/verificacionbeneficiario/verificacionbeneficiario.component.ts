@@ -1,3 +1,4 @@
+import { HttpEventType } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from "sweetalert2";
@@ -83,33 +84,7 @@ export class VerificacionbeneficiarioComponent implements OnInit {
     this.estado = false;
     this.buscar = '*'
     this.dabonoCuentas = [{id:false,desc:'PENDIENTE'},{id:true,desc:'VERIFICADO'}];
-    //this.ddepartamentos = [{id:'*',desc:'TODOS'},{id:'CHUQUISACA',desc:'CHUQUISACA'},{id:'LA PAZ',desc:'LA PAZ'},{id:'COCHABAMBA',desc:'COCHABAMBA'},
-   // {id:'ORURO',desc:'ORURO'},{id:'POTOSI',desc:'POTOSI'},{id:'TARIJA',desc:'TARIJA'},{id:'SANTA CRUZ',desc:'SANTA CRUZ'},{id:'BENI',desc:'BENI'},{id:'PANDO',desc:'PANDO'}];
-
-    /*
-    this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara')); 
-    if(this.usuarioWara == null){
-      swal
-      .fire({
-        title: "Usuario Wara no Existe?",
-        text: "¡El usuario que esta Utilizando no proviene del Sistema Wara \n"+
-           "para continuar Tiene que estar logueado con un Usuario del Sistema Wara!\n"+
-           "por lo cual sera redireccionado al Usuario WARA",
-        icon: "warning",
-        showCancelButton: false,
-        confirmButtonColor: "#00acac",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Cerrar Session!",
-        allowOutsideClick: false,
-        allowEscapeKey: false,
-        allowEnterKey :false
-      })
-      .then((result) => {
-        if (result.value) {
-          window.location.href= this.host_wara,true;
-        }
-      });
-    }*/
+    this.dtipoCuentas = [{id:'2',desc:'Banca Bono Juana Azurduy'},{id:'1',desc:'Caja Ahorro'}];
 
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
 
@@ -184,7 +159,6 @@ export class VerificacionbeneficiarioComponent implements OnInit {
     this.dseguimiento = new Seguimiento();
     this.nuevo = false;
     this.ngModal.open(am, this.modalOptions);
-    this.dtipoCuentas = [{id:'2',desc:'Banca Bono Juana Azurduy'},{id:'1',desc:'Caja Ahorro'}];
 
     this.titulo = "Verificacion de Registro Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
 
@@ -292,6 +266,142 @@ export class VerificacionbeneficiarioComponent implements OnInit {
       else {
         swal.fire('Atencion!', 'Algunos campos del formulario no estan correctamente llenados', 'error');
       }
+  }
+
+  /*--MODIFICACION DE ESTADISTICOS--*/
+
+  modBeneficiario(beneficiario, obs) {
+    this.dbeneficiario = beneficiario;
+    this.titulo = "Edicion de Registro Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
+    this.dseguimiento = new Seguimiento();  
+    this.ngModal.open(obs, this.modalOptions);
+    this.nuevo = false;
+  }  
+
+  seleccionarExtractoBancario(event) {
+    this.extractobancario = event.target.files[0];
+    this.progreso = 0;
+    let nombreArchivoeb = event.target.files[0].name;
+    let extencionesPermitidas =
+      /(.jpg|.jpeg|.png|.gif)$/i;
+    if (!extencionesPermitidas.exec(nombreArchivoeb)) {
+      swal.fire(
+        "Error al selecionar el Archivo",
+        "El archivo debe pertenecer a uno de los siguientes tipos Imagen",
+        "error"
+      );
+      this.extractobancario = null;
+    }
+  }
+
+  seleccionarCartadeSolicitud(event) {
+    this.cartadesolicitud = event.target.files[0];
+    this.progreso1 = 0;
+    let nombreArchivocs = event.target.files[0].name;
+    let extencionesPermitidas =
+      /(.jpg|.jpeg|.png|.gif)$/i;
+    if (!extencionesPermitidas.exec(nombreArchivocs)) {
+      swal.fire(
+        "Error al selecionar el Archivo",
+        "El archivo debe pertenecer a uno de los siguientes tipos Imagen",
+        "error"
+      );
+      this.cartadesolicitud = null;
+    }
+  }
+
+  updateBeneficiarioEstadistico(form): void {
+    if (form.form.valid) {  
+      if(this.dbeneficiario.cuentaBanco.toString().length == 14)
+      {
+        this.dbeneficiario.cuentaBanco = this.dbeneficiario.cuentaBanco;
+        this.dbeneficiario.cuentaBancoInformatico = this.dbeneficiario.cuentaBancoInformatico;
+        this.dbeneficiario.usuarioUpdate = this.dusuario.usuario;
+  
+        this.dseguimiento.usuario = this.dusuario.usuario;
+        this.dseguimiento.observacion = 'Correccion de Datos por Estadistico';
+        this.dseguimiento.fechaRegistro = new Date();
+        this.dbeneficiario.seguimientos.push(this.dseguimiento);
+  
+        this.beneficiarioService.updateBeneficiario(this.dbeneficiario).subscribe((response) => {
+          this.getBeneficiarioPaginado(this.buscar,this.estado,this.departamento);
+          
+          this.ngModal.dismissAll();
+          swal.fire(
+            "Datos del Beneficiario Corregido con Exito",
+            `<b>${(response.Beneficiario.primerNombre +' '+ response.Beneficiario.segundoNombre +' '+ response.Beneficiario.tercerNombre +' '+response.Beneficiario.primerApellido +' '+ 
+            response.Beneficiario.segundoApellido+' '+ response.Beneficiario.tercerApellido)}</b> : ${response.mensaje}`,
+            "success"
+          );
+        });
+      }else{
+        swal.fire(
+          "Cuenta de Banco no Valida!",
+          "La Cuenta de Banco debe tener 14 Caracteres",
+          "error"
+        );
+      }
+    }
+      else {
+        swal.fire('Atencion!', 'Algunos campos del formulario no estan correctamente llenados', 'error');
+      }
+  }
+  
+  updateDocumentosBeneficiarioEstadistico(): void {
+    if(this.dbeneficiario.cuentaBanco.toString().length == 14)
+    {
+      this.dbeneficiario.cuentaBanco = this.dbeneficiario.cuentaBanco;
+      this.dbeneficiario.cuentaBancoInformatico = this.dbeneficiario.cuentaBancoInformatico;
+      this.dbeneficiario.usuarioUpdate = this.dusuario.usuario;
+
+      this.dseguimiento.usuario = this.dusuario.usuario;
+      this.dseguimiento.observacion = 'Correccion de Documentos por Estadistico - ' + this.dbeneficiario.cartaSolicitud + ' - ' + this.dbeneficiario.extractoBancario;
+      this.dseguimiento.fechaRegistro = new Date();
+      this.dbeneficiario.seguimientos.push(this.dseguimiento);
+
+      this.beneficiarioService.updateBeneficiario(this.dbeneficiario).subscribe((response) => {
+        this.getBeneficiarioPaginado(this.buscar,this.estado,this.departamento);
+        
+        this.ngModal.dismissAll();
+        this.cargarDocumentos();
+      });
+    }else{
+      swal.fire(
+        "Cuenta de Banco no Valida!",
+        "La Cuenta de Banco debe tener 14 Caracteres",
+        "error"
+      );
+    }
+  }
+
+  cargarDocumentos(){
+    if (this.extractobancario == undefined) {
+      this.extractobancario = new File(new Array<Blob>(), "Clear.jpg", {
+        type: "application/jpg",
+      });
+    }
+    if (this.cartadesolicitud == undefined) {
+      this.cartadesolicitud = new File(new Array<Blob>(), "Clear.jpg", {
+        type: "application/jpg",
+      });
+    }
+
+    this.beneficiarioService.updateDocumentosModEstadistico(this.extractobancario, this.cartadesolicitud, this.dbeneficiario).subscribe((event) => {
+      if (event.type === HttpEventType.UploadProgress) {
+        this.progreso = Math.round((event.loaded / event.total) * 100);
+      } else if (event.type === HttpEventType.Response) {
+        let response: any = event.body;
+        this.ngModal.dismissAll();
+        swal.fire(
+          "Actualizacion de Documentos Beneficiario Exitoso",
+          `<b>${response.beneficiario.primerNombre} ${response.beneficiario.segundoNombre} ${response.beneficiario.tercerApellido} ${response.beneficiario.primerApellido} ${response.beneficiario.segundoApellido} ${response.beneficiario.tercerApellido}</b> : ${response.mensaje}`,
+          "success"
+        );
+        this.extractobancario = null;
+        this.cartadesolicitud = null;
+        
+      };
+    });
   }
 
   close(): void {

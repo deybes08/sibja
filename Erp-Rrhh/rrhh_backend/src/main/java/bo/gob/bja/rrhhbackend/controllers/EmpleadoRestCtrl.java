@@ -83,6 +83,28 @@ public class EmpleadoRestCtrl {
         return new ResponseEntity<Empleado>(empleado, HttpStatus.OK);
     }
 
+    @GetMapping("/empleado/medico/{id}")
+    public ResponseEntity<?> getMedico(@PathVariable Long id){
+        
+        Medico medico = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            medico = medicoService.findById(id);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        
+        if (medico==null) {
+            response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<Empleado>(medico, HttpStatus.OK);
+    }
+
     @GetMapping("/empleado/page/{page}/{nombre}")
     public Page<Empleado> index(@PathVariable Integer page, @PathVariable String nombre){
         return empleadoService.findEmpleado(nombre, PageRequest.of(page, 10));
@@ -188,6 +210,7 @@ public class EmpleadoRestCtrl {
             administrativoActual.setTelefono(administrativo.getTelefono());
             administrativoActual.setTipoDocumento(administrativo.getTipoDocumento());
             administrativoActual.setTipoSangre(administrativo.getTipoSangre());
+            administrativoActual.setTercerApellido(administrativo.getTercerApellido());
             
             administrativoUpdate = administrativoService.save(administrativoActual);
         } catch (DataAccessException e) {
@@ -230,6 +253,7 @@ public class EmpleadoRestCtrl {
             medicoActual.setTipoSangre(medico.getTipoSangre());
             medicoActual.setMatriculaColegioMedico(medico.getMatriculaColegioMedico());
             medicoActual.setExtension(medico.getExtension());
+            medicoActual.setTercerApellido(medico.getTercerApellido());
             
             medicoUpdate = medicoService.save(medicoActual);
         } catch (DataAccessException e) {

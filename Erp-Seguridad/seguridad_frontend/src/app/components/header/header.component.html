@@ -7,7 +7,9 @@
       <span class="icon-bar"></span>
       <span class="icon-bar"></span>
     </button>
-    <a href="/" class="navbar-brand"><span class="navbar-logo"></span> <b></b> Programa Bono Juana Azurduy</a>
+    <a href="/" class="navbar-brand"><img class="m-r-5" [src]="this.recurso + '/img/logo/logo-2.png'"> 
+      <b>{{cliente | uppercase}}</b> </a>
+      
     <button type="button" class="navbar-toggle pt-0 pb-0 mr-0" (click)="mobileTopMenuToggle()" *ngIf="this.pageSettings.pageTopMenu && !this.pageSettings.pageWithoutSidebar">
       <span class="fa-stack fa-lg text-inverse">
         <i class="far fa-square fa-stack-2x"></i>
@@ -124,7 +126,7 @@
 
   <!-- begin header-nav -->
   <ul class="navbar-nav navbar-right">
-    <li class="navbar-form">
+    <li class="navbar-form m-0">
       <form name="search_form" action="" method="POST">
         <div class="form-group">
           <input type="text" class="form-control" placeholder="Enter keyword" />

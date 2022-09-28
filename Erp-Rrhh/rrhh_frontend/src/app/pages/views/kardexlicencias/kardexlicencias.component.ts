@@ -2,7 +2,7 @@ import { HttpEventType } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { tap } from 'rxjs/operators';
+import {catchError, tap} from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { PaginadorService } from '../../../components/paginador/paginador.service';
@@ -11,6 +11,8 @@ import { FilePersonal } from '../../../entities/filepersonal';
 import { KardexLicencia } from '../../../entities/kardexlicencia';
 import { KardexlicenciasService } from '../kardexlicencias/kardexlicencias.service';
 import { LoginService } from '../login/login.service';
+import {TipoPermisoService} from '../tipo-permiso/tipo-permiso.service';
+import {TipoPermiso} from '../../../entities/TipoPermiso';
 
 @Component({
   selector: 'app-kardexlicencias',
@@ -63,28 +65,48 @@ export class KardexlicenciasComponent implements OnInit {
 	rutaArchivoAdjunto: string = "";
 	rutaImagen: string = "";
 
-	constructor(private loginService: LoginService, private kardexlicenciasService: KardexlicenciasService, private router: Router,
-		private ngModal:NgbModal, private paginadorService:PaginadorService) {
-		this.modalOptions= {
-			backdrop: 'static',
-			backdropClass: 'customBackdrop',
-			keyboard: false,
-			size: 'lg'
-		};
-	}
+  tipoPermisos: TipoPermiso[];
+  tipoPermiso: TipoPermiso;
+  idTipoPermiso: number;
 
-	ngOnInit() {
-		if(!this.loginService.isAuthenticated()){
-			this.router.navigate(['login']);
-		}
-		this.nroIdUsuario = this.loginService._usuario.idusuario;
-		this.valorListaEstado = "Todos";
-		this.getUsuarioFilePersonal('idusuario', this.nroIdUsuario, 'busqueda', 0, true);
-		this.getUsuarioLicencias('idusuario', this.nroIdUsuario, 'busqueda', 0, true);
-		this.estadoBoton = true;
+  constructor(
+    private loginService: LoginService,
+    private kardexlicenciasService: KardexlicenciasService,
+    private router: Router,
+    private ngModal: NgbModal,
+    private paginadorService: PaginadorService,
+    private tipoPermisoService: TipoPermisoService
+  ) {
+    this.modalOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'lg'
+    };
+  }
 
-		this.rutaImagen = `${environment.host}/api/uploads/archivos/`;
-	}
+  ngOnInit() {
+    this.tipoPermiso = new TipoPermiso();
+    if (!this.loginService.isAuthenticated()) {
+      this.router.navigate(['login']);
+    }
+    this.nroIdUsuario = this.loginService._usuario.idusuario;
+    this.valorListaEstado = 'Todos';
+    this.getUsuarioFilePersonal('idusuario', this.nroIdUsuario, 'busqueda', 0, true);
+    this.getUsuarioLicencias('idusuario', this.nroIdUsuario, 'busqueda', 0, true);
+    this.estadoBoton = true;
+
+    this.rutaImagen = `${environment.host}/api/uploads/archivos/`;
+
+    this.getAllTipoPermisos();
+  }
+
+  getAllTipoPermisos() {
+    this.tipoPermisoService.getAllTipoPermisos().subscribe((data: TipoPermiso[]) => {
+      this.tipoPermisos =  data;
+      console.log('data', data);
+    });
+  }
 
 	getUsuarioFilePersonal(clave, valor, disparador, pagina, ejecutarBusqueda){
 		if(disparador == "paginador"){

@@ -1,23 +1,22 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import * as L from 'leaflet';
+import { icon, latLng, Map, MapOptions, Marker, tileLayer } from 'leaflet';
 import { tap } from 'rxjs/operators';
-import { PaginadorService } from '../../../components/paginador/paginador.service';
+import swal from 'sweetalert2';
+import { environment } from '../../../../environments/environment';
+import { AsignacionRedsaludCentrosalud } from '../../../entities/AsignacionRedsaludCentrosalud';
 import { CentroSalud } from '../../../entities/centro-salud';
 import { Departamento } from '../../../entities/deparatmento';
 import { Municipio } from '../../../entities/municipio';
 import { Provincia } from '../../../entities/provincia';
 import { RedSalud } from '../../../entities/red-salud';
+import { AsignacionRedsaludCentrosaludService } from '../asignacion-redsalud-centrosalud/asignacion-redsalud-centrosalud.service';
 import { DepartamentoService } from '../departamento/departamento.service';
 import { MunicipioService } from '../municipio/municipio.service';
 import { ProvinciaService } from '../provincia/provincia.service';
 import { RedSaludService } from '../red-salud/red-salud.service';
 import { CentroSaludService } from './centro-salud.service';
-import swal from 'sweetalert2';
-import { AsignacionRedsaludCentrosaludService } from '../asignacion-redsalud-centrosalud/asignacion-redsalud-centrosalud.service';
-import { AsignacionRedsaludCentrosalud } from '../../../entities/AsignacionRedsaludCentrosalud';
-import * as L from 'leaflet';
-import { icon, latLng, Map, MapOptions, Marker, tileLayer } from 'leaflet';
-import { environment } from '../../../../environments/environment';
 
 @Component({
   selector: 'app-centro-salud',
@@ -157,7 +156,7 @@ export class CentroSaludComponent implements OnInit {
     this.redesSalud = [];
     this.redSalud = null;
     
-    this.redSaludService.getAllRedesSaludNoAsignados(this.municipio, this.centroSalud)
+    this.redSaludService.getAllRedesSaludNoAsignados(this.departamento, this.centroSalud)
     .subscribe((response) => {
       this.redesSalud = response;
     });
@@ -246,6 +245,8 @@ export class CentroSaludComponent implements OnInit {
   asignacionRed(asig, centroSalud){
 
     this.centroSalud = centroSalud;
+    console.log('CentroSalud:', this.centroSalud);
+    console.log('Municipio:', this.municipio);
 
     this.ngModal.open(asig, this.modalOptionsAsignacion); 
     this.titulo = `Asignación de red de salud al centro de salud: ${this.centroSalud.nombreCentroSalud}`;
@@ -316,7 +317,7 @@ export class CentroSaludComponent implements OnInit {
       if (result.value) {
         this.centroSaludService.deleteCentroSalud(centroSalud.idCentroSalud)
         .subscribe((response) => {
-          //this.getAllDepartamentos();
+          this.getBuscarCentroSalud();
           swal.fire('Eliminado!', `${response.mensaje}`, 'success');
         });
       }

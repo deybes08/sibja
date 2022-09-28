@@ -34,13 +34,13 @@ public class Documento implements Serializable{
 
     @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idFilePersonal")
+    @JoinColumn(name = "id_file_personal")
     private FilePersonal filePersonal;
     private String estado;
     
     @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idParametrica")
+    @JoinColumn(name = "id_parametrica")
     private Requisito requisito;
     
     @PrePersist

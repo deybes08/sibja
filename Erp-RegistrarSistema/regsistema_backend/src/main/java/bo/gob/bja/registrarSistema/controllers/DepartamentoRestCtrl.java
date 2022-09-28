@@ -19,6 +19,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.registrarSistema.entities.Departamento;
 import bo.gob.bja.registrarSistema.services.IDepartamentoService;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 @RestController
 @RequestMapping("/api")
@@ -131,6 +133,9 @@ public class DepartamentoRestCtrl {
         
     @GetMapping("/departamento/departamentosUsuario/{idusuario}")
     public ResponseEntity<?> departamentosUsuario(@PathVariable Long idusuario){
+        
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        System.out.println("us"+auth.getName());
     	
         List<Departamento> departamentos = null;
         Departamento departamentoBase = null;

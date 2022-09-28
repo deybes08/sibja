@@ -1,0 +1,16 @@
+export class ParametrosReporte {
+
+  gestion: string;
+  mes: string;
+  departamento: string;
+  provincia: string;
+  municipio: string;
+  redSalud: string;
+  centroSalud: string;
+  tipo: string;
+  fechaInicio: string;
+  fechaFin: string;
+  usuario: string;
+  medico: string;
+
+}

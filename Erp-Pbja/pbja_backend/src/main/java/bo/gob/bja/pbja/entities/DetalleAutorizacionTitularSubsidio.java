@@ -31,8 +31,7 @@ public class DetalleAutorizacionTitularSubsidio implements Serializable {
     @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "id_parametrica")
-    private CausaAutorizacionSubsidio causaAutorizacionSubsidio;
-	                                                                                                                                                                                      
+    private CausaAutorizacionSubsidio causaAutorizacionSubsidio;                                                                                                                                               
 	@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "id_parentesco")

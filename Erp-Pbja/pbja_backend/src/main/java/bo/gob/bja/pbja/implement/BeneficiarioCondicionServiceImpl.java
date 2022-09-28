@@ -7,7 +7,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.pbja.dao.IBeneficiarioCondicionDao;
-import bo.gob.bja.pbja.entities.Beneficiario;
 import bo.gob.bja.pbja.entities.BeneficiarioCondicion;
 import bo.gob.bja.pbja.services.IBeneficiarioCondicionService;
 

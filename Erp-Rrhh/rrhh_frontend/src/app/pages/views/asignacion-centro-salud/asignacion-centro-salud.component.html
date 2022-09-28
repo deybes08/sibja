@@ -51,8 +51,7 @@
                             <td>{{i + 1}}</td>
             
                             <td class="text-center">
-                                <img 
-                                (click)="modalSubirFotoMedico(medico, modalFotoMedico)" 
+                                <img  
                                 *ngIf="medico?.foto" 
                                 src="{{rutaImagen+medico.foto}}"
                                 alt="{{medico.foto}}" 
@@ -60,7 +59,6 @@
                                 style="width: auto; height: auto;max-width: 60px;max-height: 56px; cursor: pointer;">
                 
                                 <img 
-                                (click)="modalSubirFotoMedico(medico, modalFotoMedico)" 
                                 *ngIf="!medico?.foto" 
                                 src="{{rutaImagenDefault}}"
                                 class="img-thumbnail rounded" 
@@ -93,8 +91,8 @@
                                 class="btn btn-sm btn-primary" 
                                 title="ASIGNAR CENTRO DE SALUD"
                                 [disabled]="estadoBoton == false" 
-                                (click)="amMedico(medico, amMedic)">
-                                    <i class="fa fa-edit"></i>
+                                (click)="asignacionCentroSaludMedico(medico, modalAsignacion)">
+                                    <i class="fa fa-hotel"></i>
                                 </button>
                             </td>
                         </tr>
@@ -118,3 +116,319 @@
         </div>
     </div>
 </panel>
+
+<!-- modal asignacion de centros de salud -->
+<ng-template #modalAsignacion let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+    <h4 class="modal-title">{{ titulomodal }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row p-b-5 mb-3" [hidden]="!verDetalleAsignacion">
+            <div class="col-md-2 text-left">Total {{total}}</div>
+            <div class="col-md-10">
+                <div class="input-group">
+                    <input 
+                    type="text" 
+                    class="form-control" 
+                    name="buscar" 
+                    (keyup.enter)="getBuscarCas()" 
+                    [(ngModel)]="buscar" 
+                    (ngModelChange)="buscar = $event.toUpperCase()"
+                    placeholder="Buscar. . .">
+                    <span class="input-group-append">
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        title="BUSCAR" 
+                        (click)="getBuscarCas()">
+                            <i class="fa fa-search"></i>
+                        </button>
+                        <button 
+                        class="btn btn-primary" 
+                        type="button" 
+                        title="NUEVA ASIGNACION DE CENTROS DE SALUD"
+                        (click)="nuevaAsignacion()">
+                            <i class="fa fa-plus"></i>
+                        </button>
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <!-- ver lista de asignaciones -->
+            <div [hidden]="!verDetalleAsignacion">
+                <div class="table-responsive">
+                    <div class="alert alert-info" *ngIf="centroSaludAsignados?.length == 0">
+                        <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                    </div>
+                    <table class="table" *ngIf="centroSaludAsignados?.length>0">
+                        <thead>
+                            <tr>
+                                <th>Nro.</th>
+                                <th>Fecha asignación</th>
+                                <th>Nro. Documento de asignación</th>
+                                <th>Estado</th>
+                                <th>Opciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let centroSaludAsignado of centroSaludAsignados; let i = index ">
+                                <td>{{i + 1}}</td>
+                
+                                <td>
+                                    <b class="text-info">{{ centroSaludAsignado.fechaAsignacion }}</b>
+                                </td>
+                
+                                <td>
+                                    <b class="text-info">{{ centroSaludAsignado.nroDocumentoAsignacion}}</b>
+                                </td>
+
+                                <td>
+                                    <label class="label label-success" *ngIf="centroSaludAsignado.activo">VIGENTE</label>
+                                    <label class="label label-danger" *ngIf="!centroSaludAsignado.activo">CERRADO</label>
+                                </td>
+                
+                                <td class="text-center">
+                                    <button 
+                                    href="javascript:void(0)" 
+                                    class="btn btn-sm btn-primary mr-1" 
+                                    title="DETALLE CENTRO DE SALUD"
+                                    [disabled]="estadoBoton == false" 
+                                    (click)="detalleAsignacionCentroSalud(centroSaludAsignado)">
+                                        <i class="fa fa-hospital"></i>
+                                    </button>
+
+                                    <button 
+                                    href="javascript:void(0)" 
+                                    class="btn btn-sm btn-danger" 
+                                    title="DAR DE BAJA LA ASIGNACION"
+                                    [hidden]="!centroSaludAsignado.activo"
+                                    (click)="darBajaAsignacion(centroSaludAsignado)">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+
+                                    <button 
+                                    href="javascript:void(0)" 
+                                    class="btn btn-sm btn-success mr-1" 
+                                    title="DAR DE ALTA ASIGNACION"
+                                    [hidden]="centroSaludAsignado.activo"
+                                    (click)="darAtalAsignacion(centroSaludAsignado)">
+                                        <i class="fa fa-thumbs-up"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <ngb-pagination 
+                    class="d-flex justify-content-center table-responsive" 
+                    *ngIf="centroSaludAsignados?.length>0" 
+                    (pageChange)="cambioPagina($event)" 
+                    [collectionSize]="totalElements" 
+                    [(page)]="currenPage"
+                    [pageSize]="itemsPage" 
+                    [maxSize]="10" 
+                    [rotate]="true" 
+                    [boundaryLinks]="true"
+                    >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+                    </ngb-pagination>
+                </div>
+            </div>
+            <!-- fin ver lista de asignaciones -->
+
+            <!-- Formulario de registro de nueva asignacion -->
+            <div [hidden]="!verFormularioRegistro">
+                <form #myForm="ngForm">
+                    <div class="row">
+                        <div class="col-md-4">
+                            <mat-form-field appearance="standard" class="mt-3">
+                            <mat-label>Fecha de Inicio</mat-label>
+                            <input 
+                            matInput [matDatepicker]="picker1" 
+                            [(ngModel)]="asignacionCentroSalud.fechaAsignacion" 
+                            name="fechaAsignacion"
+                            readonly 
+                            required>
+                            <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+                            <mat-datepicker #picker1></mat-datepicker>
+                            </mat-form-field>
+                        </div>
+                        <div class="col-md-8">
+                            <b class="text-danger">*</b>
+                            <label><b>Nro. del documento de asignación</b></label>
+                            <input 
+                            type="text" 
+                            [(ngModel)]="asignacionCentroSalud.nroDocumentoAsignacion" 
+                            name="nroDocumentoAsignacion" 
+                            class="form-control" 
+                            placeholder="Ej.: MEM-001"
+                            #nroDocument="ngModel"
+                            [ngClass]="{'is-invalid': nroDocument?.errors && (nroDocument?.touched || nroDocument?.dirty), 'is-valid':nroDocument?.valid}" 
+                            required>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="nroDocument?.errors?.required">Campo requerido</strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row justify-content-center mt-3">
+                        <button 
+                        class="btn btn-success mr-1" 
+                        (click)="create()">
+                            <i class="fas fa-save"></i> 
+                            Guardar
+                        </button>
+                        <button 
+                        class="btn btn-danger" 
+                        (click)="cancelar()">
+                            <i class="fas fa-times"></i> 
+                            Calcelar
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <!-- Fin formulario de registro de nueva asignacion -->
+
+            <!-- Asignación de centros de salud -->
+            <div [hidden]="!verCentrosAsignados">
+                <div class="row">
+                    <div class="input-group">
+                        <select
+                        class="form-control small p-l-5 p-r-5"
+                        name="municipio"
+                        [(ngModel)]="municipio"
+                        (ngModelChange)="getCentroSaludDisponibles()"
+                        [disabled] = "!asignacionCentroSalud.activo"
+                        title="MUNICIPIO"
+                        >
+                            <option value="undefined" disabled selected>Municipio</option>
+                            <option *ngFor="let municipio of municipios" [ngValue]="municipio">
+                                {{ municipio.descripcion }}
+                            </option>
+                        </select>
+
+                        <select
+                        class="form-control small p-l-5 p-r-5"
+                        name="centroSalud"
+                        [(ngModel)]="trabajoCentroSalud.centroSalud"
+                        title="CENTRO DE SALUD"
+                        [disabled] = "!asignacionCentroSalud.activo"
+                        >
+                            <option 
+                            value="undefined" 
+                            disabled selected>
+                                Centro de Salud
+                            </option>
+                            <option 
+                            *ngFor="let centroSalud of centrosSaludDisponibles" 
+                            [ngValue]="centroSalud">
+                                {{ centroSalud.nombreCentroSalud }}
+                            </option>
+                        </select>
+
+                        <button 
+                        class="btn btn-primary" 
+                        (click)="createTrabajoCentroSalud()"
+                        [disabled] = "!asignacionCentroSalud.activo">
+                            <i class="fas fa-plus"></i> 
+                            Agregar Centro Salud
+                        </button>
+
+                        <button 
+                        class="btn btn-black" 
+                        (click)="volver()">
+                            <i class="fas fa-arrow-left"></i> 
+                            Volver
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive mt-3">
+                    <div class="alert alert-info" *ngIf="trabajoCentrosSalud?.length == 0">
+                        <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                    </div>
+                    <table class="table" *ngIf="trabajoCentrosSalud?.length>0">
+                        <thead>
+                            <tr>
+                                <th>Nro.</th>
+                                <th>Fecha asignación</th>
+                                <th>Codigo</th>
+                                <th>Departamento</th>
+                                <th>Provincia</th>
+                                <th>Municipio</th>
+                                <th>Establecimiento de Salud</th>
+                                <th>Estado</th>
+                                <th *ngIf="asignacionCentroSalud.activo">Opciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let trabajoCentroSalud of trabajoCentrosSalud; let i = index ">
+                                <td>{{i + 1}}</td>
+                
+                                <td>
+                                    <b class="text-info"> {{ trabajoCentroSalud.asignacionCentroSalud.fechaAsignacion }} </b>
+                                </td>
+                
+                                <td>
+                                    <b class="text-info"> {{ trabajoCentroSalud.centroSalud.codigo }} </b>
+                                </td>
+
+                                <td>
+                                    <b class="text-info"> {{ trabajoCentroSalud.centroSalud.municipio.provincia.departamento.descripcion }} </b>
+                                </td>
+
+                                <td>
+                                    <b class="text-info"> {{ trabajoCentroSalud.centroSalud.municipio.provincia.descripcion }} </b>
+                                </td>
+
+                                <td>
+                                    <b class="text-info"> {{ trabajoCentroSalud.centroSalud.municipio.descripcion }} </b>
+                                </td>
+
+                                <td>
+                                    <b class="text-info"> {{ trabajoCentroSalud.centroSalud.nombreCentroSalud }} </b>
+                                </td>
+
+                                <td>
+                                    <label class="label label-success" *ngIf="trabajoCentroSalud.activo">VIGENTE</label>
+                                    <label class="label label-danger" *ngIf="!trabajoCentroSalud.activo">CERRADO</label>
+                                </td>
+                
+                                <td class="text-center" *ngIf="asignacionCentroSalud.activo">
+                                    <button 
+                                    href="javascript:void(0)" 
+                                    class="btn btn-sm btn-success mr-1" 
+                                    title="ASIGNAR CENTRO DE SALUD"
+                                    [hidden]="trabajoCentroSalud.activo"
+                                    (click)="asignarCentroSalud(trabajoCentroSalud)">
+                                        <i class="fa fa-thumbs-up"></i>
+                                    </button>
+
+                                    <button 
+                                    href="javascript:void(0)" 
+                                    class="btn btn-sm btn-danger" 
+                                    title="DAR DE BAJA LA ASIGNACION"
+                                    [hidden]="!trabajoCentroSalud.activo" 
+                                    (click)="desasignarCentroSalud(trabajoCentroSalud)">
+                                        <i class="fa fa-trash"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <!-- Fin asignación de centros de salud -->
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="closeAsignacion()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal asignacion de centros de salud -->

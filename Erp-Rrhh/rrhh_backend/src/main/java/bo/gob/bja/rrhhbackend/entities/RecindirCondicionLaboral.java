@@ -29,6 +29,6 @@ public class RecindirCondicionLaboral implements Serializable {
 
     @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @OneToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idCondicionLaboral")
+    @JoinColumn(name = "id_condicion_laboral")
 	private CondicionLaboral condicionlaboral;
 }

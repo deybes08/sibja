@@ -6,6 +6,7 @@ import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { Municipio } from '../../../entities/municipio';
 import { Provincia } from '../../../entities/provincia';
+import { RedSalud } from '../../../entities/red-salud';
 
 @Injectable({
   providedIn: 'root'
@@ -75,5 +76,9 @@ export class MunicipioService {
 
   getAllMunicipiosActivos(provincia: Provincia): Observable<Municipio[]> {
     return this.http.get<Municipio[]>(`${this.host}/activos/${provincia.idProvincia}`);
+  }
+
+  getAllMunicipiosLibres(provincia: Provincia, redSalud: RedSalud): Observable<Municipio[]> {
+    return this.http.get<Municipio[]>(`${this.host}/libres/${provincia.idProvincia}/${redSalud.idRedSalud}`);
   }
 }

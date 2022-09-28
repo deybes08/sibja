@@ -4,12 +4,20 @@
           <div class="col-md-4 text-left">Total {{total}}</div>
           <div class="col-md-4">
             <div class="input-group">
-              <input type="text" class="form-control" name="buscar"
-              (keyup.enter)="getAllTipoPaquete()" [(ngModel)]="buscar"
+              <input type="text" 
+              class="form-control" 
+              name="buscar"
+              (keyup.enter)="getAllTipoPaquete()" 
+              [(ngModel)]="buscar"
               (ngModelChange)="buscar = $event.toUpperCase()">
               <span class="input-group-append">
-                  <button class="btn btn-info" type="button" title="BUSCAR"
-                  (click)="getAllTipoPaquete()"><i class="fa fa-search"></i></button>
+                  <button 
+                  class="btn btn-info" 
+                  type="button" 
+                  title="BUSCAR"
+                  (click)="getAllTipoPaquete()">
+                    <i class="fa fa-search"></i>
+                  </button>
               </span>
             </div>
           </div>
@@ -34,31 +42,45 @@
                     <tr>
                         <th>Nro.</th>
                         <th>Nombre</th>
+                        <th class="text-center">Dias limite de recojo</th>
                         <th>Estado</th>
                         <th>Opciones</th>
                     </tr>
                 </thead>
                 <tbody>
                     <tr *ngFor="let tipoPaquete of tipoPaquetes; let i = index " >
-                        <td>{{i + 1}}</td>
-                        <td>{{tipoPaquete.descripcionTipoPaquete}}</td>
+                        <td>{{ i + 1 }}</td>
+                        <td>{{ tipoPaquete.descripcionTipoPaquete }}</td>
+                        <td class="text-center">{{ tipoPaquete.diasLimiteRecojo }}</td>
                         <td>
                           <label class="label label-success" *ngIf="tipoPaquete.estado">ACTIVO</label>
                           <label class="label label-danger" *ngIf="!tipoPaquete.estado">INACTIVO</label>
                         </td>
                         <td>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" [hidden]="tipoPaquete.estado==false"
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-warning mr-1" 
+                            [hidden]="tipoPaquete.estado==false"
                             title="EDITAR TIPO PAQUETE"
-                            (click)="amTipoPaquete(tipoPaquete,am)"><i class="fa fa-edit"></i></a>
+                            (click)="amTipoPaquete(tipoPaquete,am)">
+                              <i class="fa fa-edit"></i>
+                            </a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="tipoPaquete.estado==false"
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-danger" 
+                            [hidden]="tipoPaquete.estado==false"
                             title="DESHABILITAR REGISTRO"
-                            (click)="deshabilitar(tipoPaquete)"><i class="fa fa-trash"></i></a>
+                            (click)="deshabilitar(tipoPaquete)">
+                              <i class="fa fa-trash"></i>
+                            </a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="tipoPaquete.estado==true"
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-success" 
+                            [hidden]="tipoPaquete.estado==true"
                             title="HABILITAR REGISTRO"
-                            (click)="habilitar(tipoPaquete)"><i class="fa fa-check"></i></a>
+                            (click)="habilitar(tipoPaquete)">
+                              <i class="fa fa-check"></i>
+                            </a>
                         </td>
                     </tr>
                 </tbody>
@@ -96,19 +118,39 @@
     </div>
     <form #myForm="ngForm">
       <div class="form-row">
-        <div class="form-group col-md-12">
-          <b class="text-danger">*</b><label for="nombre">Nombre</label>
+        <div class="col-md-12">
+          <b class="text-danger">*</b>
+          <label for="nombre">Tipo Paquete</label>
           <input
           type="text"
           [(ngModel)]="tipoPaquete.descripcionTipoPaquete"
-          name="nombre" class="form-control"
+          name="nombre" 
+          class="form-control"
           placeholder="TipoPaquete"
           #nombre="ngModel"
-          [ngClass]="{'is-invalid': nombre?.errors && (nombre?.touched || nombre?.dirty),
+          [ngClass]="{'is-invalid animated shake': nombre?.errors && (nombre?.touched || nombre?.dirty),
           'is-valid':nombre?.valid}"
-          (ngModelChange)="tipoPaquete.descripcionTipoPaquete = $event.toUpperCase()"  required>
+          (ngModelChange)="tipoPaquete.descripcionTipoPaquete = $event.toUpperCase()"  
+          required>
           <div class="invalid-feedback">
             <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
+          </div>
+        </div>
+        <div class="col-md-12">
+          <b class="text-danger">*</b>
+          <label for="nombre">Dias habiles de recojo</label>
+          <input
+          type="number"
+          [(ngModel)]="tipoPaquete.diasLimiteRecojo"
+          name="diasLimiteRecojo" 
+          class="form-control"
+          placeholder="diasLimiteRecojo"
+          #diasLimiteRecojo="ngModel"
+          [ngClass]="{'is-invalid animated shake': diasLimiteRecojo?.errors && (diasLimiteRecojo?.touched || diasLimiteRecojo?.dirty),
+          'is-valid':diasLimiteRecojo?.valid}" 
+          required>
+          <div class="invalid-feedback">
+            <strong *ngIf="diasLimiteRecojo?.errors?.required">Campo requerido</strong>
           </div>
         </div>
       </div>

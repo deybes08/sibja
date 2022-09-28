@@ -43,7 +43,7 @@ public class Justificacion implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idFilePersonal")
+    @JoinColumn(name = "id_file_personal")
     private FilePersonal filePersonal;
 
     @PrePersist

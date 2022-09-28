@@ -42,4 +42,9 @@ public class MemorandumDesignacionServiceImpl implements IMemorandumDesignacionS
         return memorandumDesignacionDao.findByTipoMemorandumDesignacionAndFilePersonal(idTipoMemorandum, idFilePersonal,
                 nroMemorandum, pageable);
     }
+
+    @Override
+    public MemorandumDesignacion findByEmpleadoIdpersonaAndActivoTrue(Long idPersona) {
+        return memorandumDesignacionDao.findByEmpleadoIdpersonaAndActivoTrue(idPersona);
+    }
 }

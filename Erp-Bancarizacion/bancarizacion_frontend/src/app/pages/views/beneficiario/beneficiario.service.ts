@@ -31,7 +31,7 @@ export class BeneficiarioService {
     return this.http.get<any>(`${this.host}/CodigoUnico/${id}/${codigoUnico}`).pipe(
       catchError((e) => {
         console.error(e.error.mensaje);
-        Swal.fire("Los Datos de la persona no Coinciden!","Verifique la informacion en la BD","warning");
+        Swal.fire("Bancarizado en Gestion Anterior!","El beneficiario fue bancarizado en la Gestion Anterior por lo cual no se cuenta con los Documentos en Sistema","warning");
         return throwError(e);
       })
       );
@@ -64,6 +64,25 @@ export class BeneficiarioService {
     formData.append("idbeneficiario",beneficiario.idbeneficiario.toString());
 
     const req = new HttpRequest('PUT',`${this.host}/documentos`, formData,{
+      reportProgress:true
+    });
+
+    return this.http.request(req).pipe(
+      catchError((e)=>{
+        console.error(e.error.message);
+        Swal.fire('Error al Subir el Archivo ', e.error.message, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  updateDocumentosModEstadistico(extractobancario: File,cartadesolicitud: File,beneficiario: Beneficiario):Observable<HttpEvent<{}>>{
+    let formData = new FormData();
+    formData.append("extractobancario",extractobancario);
+    formData.append("cartadesolicitud",cartadesolicitud);
+    formData.append("idbeneficiario",beneficiario.idbeneficiario.toString());
+
+    const req = new HttpRequest('PUT',`${this.host}/documentosModEstadistico`, formData,{
       reportProgress:true
     });
 

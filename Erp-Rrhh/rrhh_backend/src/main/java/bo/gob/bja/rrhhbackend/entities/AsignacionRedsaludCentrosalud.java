@@ -32,12 +32,12 @@ public class AsignacionRedsaludCentrosalud implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idCentroSalud" )
+    @JoinColumn(name = "id_centro_salud" )
     private CentroSalud centroSalud;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idRedSalud" )
+    @JoinColumn(name = "id_red_salud" )
     private RedSalud redSalud;
 
     @PrePersist

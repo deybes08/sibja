@@ -33,6 +33,6 @@ public class Oficina implements Serializable{
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idPiso")
+    @JoinColumn(name = "id_piso")
     private Piso piso;
 }

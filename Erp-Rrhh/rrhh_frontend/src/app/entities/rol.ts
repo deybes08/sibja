@@ -1,5 +1,5 @@
 import { SubMenu } from './submenu';
-import { Permiso } from './permiso';
+import { Permiso } from './Permiso';
 
 export class Rol {
 

@@ -11,50 +11,59 @@ import bo.gob.bja.registrarSistema.entities.CentroSalud;
 import bo.gob.bja.registrarSistema.entities.Municipio;
 import bo.gob.bja.registrarSistema.entities.RedSalud;
 
-public interface ICentroSaludDao extends JpaRepository<CentroSalud, Long>{
-    
-    @Query(value = "select centro_salud.* \n"
-    + "from nucleo.centro_salud \n"
-    + "where nombre_centro_salud like concat('%', replace(?1, '*', '%'), '%') \n"
-    + "and id_municipio = ?2 \n"
-    + "order by codigo desc \n",
-    countQuery =  "select count(*) \n"
-    + "from nucleo.centro_salud \n"
-    + "where nombre_centro_salud like concat('%', replace(?1, '*', '%'), '%') \n"
-    + "and id_municipio = ?2",nativeQuery = true)
-    Page<CentroSalud> findByDescripcionAndMunicipioOrderByCodigoDesc(String descripcion, Municipio municipio, Pageable pageable);
+public interface ICentroSaludDao extends JpaRepository<CentroSalud, Long> {
 
     @Query(value = "select centro_salud.* \n"
-    + "from nucleo.asignacion_redsalud_centrosalud inner join nucleo.red_salud on asignacion_redsalud_centrosalud.id_red_salud = red_salud.id_red_salud \n"
-    + "inner join nucleo.centro_salud on asignacion_redsalud_centrosalud.id_centro_salud = centro_salud.id_centro_salud \n"
-    + "where nombre_centro_salud like concat('%', replace(?1, '*', '%'), '%') \n"
-    + "and red_salud.id_red_salud = ?2 and asignacion_redsalud_centrosalud.estado = true",
-    countQuery =  "select count(*) \n"
-    + "from nucleo.asignacion_redsalud_centrosalud inner join nucleo.red_salud on asignacion_redsalud_centrosalud.id_red_salud = red_salud.id_red_salud \n"
-    + "inner join nucleo.centro_salud on asignacion_redsalud_centrosalud.id_centro_salud = centro_salud.id_centro_salud \n"
-    + "where nombre_centro_salud like concat('%', replace(?1, '*', '%'), '%') \n"
-    + "and red_salud.id_red_salud = ?2 and asignacion_redsalud_centrosalud.estado = true",nativeQuery = true)
+            + "from nucleo.centro_salud \n"
+            + "where nombre_centro_salud like concat('%', replace(?1, '*', '%'), '%') \n"
+            + "and id_municipio = ?2 \n"
+            + "order by codigo desc \n", countQuery = "select count(*) \n"
+                    + "from nucleo.centro_salud \n"
+                    + "where nombre_centro_salud like concat('%', replace(?1, '*', '%'), '%') \n"
+                    + "and id_municipio = ?2", nativeQuery = true)
+    Page<CentroSalud> findByDescripcionAndMunicipioOrderByCodigoDesc(String descripcion, Municipio municipio,
+            Pageable pageable);
+
+    @Query(value = "select centro_salud.* \n"
+            + "from nucleo.asignacion_redsalud_centrosalud inner join nucleo.red_salud on asignacion_redsalud_centrosalud.id_red_salud = red_salud.id_red_salud \n"
+            + "inner join nucleo.centro_salud on asignacion_redsalud_centrosalud.id_centro_salud = centro_salud.id_centro_salud \n"
+            + "where nombre_centro_salud like concat('%', replace(?1, '*', '%'), '%') \n"
+            + "and red_salud.id_red_salud = ?2 and asignacion_redsalud_centrosalud.estado = true", countQuery = "select count(*) \n"
+                    + "from nucleo.asignacion_redsalud_centrosalud inner join nucleo.red_salud on asignacion_redsalud_centrosalud.id_red_salud = red_salud.id_red_salud \n"
+                    + "inner join nucleo.centro_salud on asignacion_redsalud_centrosalud.id_centro_salud = centro_salud.id_centro_salud \n"
+                    + "where nombre_centro_salud like concat('%', replace(?1, '*', '%'), '%') \n"
+                    + "and red_salud.id_red_salud = ?2 and asignacion_redsalud_centrosalud.estado = true", nativeQuery = true)
     Page<CentroSalud> findByDescripcionAndRedSaludAsignados(String descripcion, RedSalud redSalud, Pageable pageable);
 
     @Query(value = "select centro_salud.* \n"
-    + "from nucleo.centro_salud \n"
-    + "where estado = true \n"
-    + "and not exists (select * \n"
-    + "                from nucleo.asignacion_redsalud_centrosalud \n"
-    + "                where estado = true \n"
-    + "                and centro_salud.id_centro_salud = asignacion_redsalud_centrosalud.id_centro_salud \n"
-    + "                and estado = true) \n"
-    + "and id_municipio = ?1", nativeQuery = true)
+            + "from nucleo.centro_salud \n"
+            + "where estado = true \n"
+            + "and not exists (select * \n"
+            + "                from nucleo.asignacion_redsalud_centrosalud \n"
+            + "                where estado = true \n"
+            + "                and centro_salud.id_centro_salud = asignacion_redsalud_centrosalud.id_centro_salud \n"
+            + "                and estado = true) \n"
+            + "and id_municipio = ?1", nativeQuery = true)
     List<CentroSalud> findCentroSaludDisponiblesByMunicipio(Municipio municipio);
 
     @Query(value = "select centro_salud.* \n"
-    + "from nucleo.centro_salud \n"
-    + "inner join nucleo.municipio on municipio.id_municipio = centro_salud.id_municipio \n"
-    + "inner join nucleo.provincia on provincia.id_provincia = municipio.id_provincia \n"
-    + "inner join nucleo.departamento on departamento.id_departamento = provincia.id_departamento \n"
-    + "where not exists (select asignacion_redsalud_centrosalud.* \n"
-    + "                from nucleo.asignacion_redsalud_centrosalud \n"
-    + "                where asignacion_redsalud_centrosalud.id_centro_salud = centro_salud.id_centro_salud) \n"
-    + "and departamento.id_departamento = :idDepartamento", nativeQuery = true)
+            + "from nucleo.centro_salud \n"
+            + "inner join nucleo.municipio on municipio.id_municipio = centro_salud.id_municipio \n"
+            + "inner join nucleo.provincia on provincia.id_provincia = municipio.id_provincia \n"
+            + "inner join nucleo.departamento on departamento.id_departamento = provincia.id_departamento \n"
+            + "where not exists (select asignacion_redsalud_centrosalud.* \n"
+            + "                from nucleo.asignacion_redsalud_centrosalud \n"
+            + "                where asignacion_redsalud_centrosalud.id_centro_salud = centro_salud.id_centro_salud) \n"
+            + "and departamento.id_departamento = :idDepartamento", nativeQuery = true)
     List<CentroSalud> findCentroSaludByDepartamento(Long idDepartamento);
+
+    @Query(value = "select cs.* \n"
+            + "from nucleo.centro_salud cs \n"
+            + "where not exists (select cs2.* \n"
+            + "                    from rrhh.trabajo_centro_salud tcs \n"
+            + "                    inner join nucleo.centro_salud cs2 on cs2.id_centro_salud = tcs.id_centro_salud \n"
+            + "                    inner join rrhh.asignacion_centro_salud acs on acs.id_asignacion_centro_salud = tcs.id_asignacion_centro_salud \n"
+            + "                    where cs.id_centro_salud = cs2.id_centro_salud and acs.activo = true and acs.id_asignacion_centro_salud = :idAsignacionCentroSalud) \n"
+            + "and cs.id_municipio = :idMunicipio and cs.estado = true", nativeQuery = true)
+    List<CentroSalud> findCentroSaludByMunicipioAndAsignacionMedico(Long idMunicipio, Long idAsignacionCentroSalud);
 }
