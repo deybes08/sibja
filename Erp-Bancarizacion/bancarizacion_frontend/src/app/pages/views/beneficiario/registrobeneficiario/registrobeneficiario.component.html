@@ -15,9 +15,9 @@
           <div class="col-md-5">
               <div class="input-group">
                   <label class="col-form-label text-right p-r-5">BUSCAR : </label>
-                  <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (keyup.enter)="getPersonasSinCuentaPaginado(buscar,estado)">
+                  <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (keyup.enter)="this.pagina = 0 ; getPersonasSinCuentaPaginado(buscar,estado)">
                   <span class="input-group-append">
-                      <button class="btn btn-info" type="button" (click)="getPersonasSinCuentaPaginado(buscar,estado)"><i class="fa fa-search"></i></button>
+                      <button class="btn btn-info" type="button" (click)="this.pagina = 0 ; getPersonasSinCuentaPaginado(buscar,estado)"><i class="fa fa-search"></i></button>
                   </span>
               </div>
           </div>
@@ -64,7 +64,7 @@
                             <label class="label label-success">Bancarizado</label>
                           </td>                                                                                              
                           <td *ngIf="personabja.abonoCuenta != 'SI'">                            
-                              <label class="label label-success" *ngIf="personabja.abonoCuenta == 'NO' && personabja.cuentaBancariaUsuario == '0'"> Cuenta Bancaria No Registrada Por el Medico</label>
+                              <label class="label label-warning f-s-10" *ngIf="personabja.abonoCuenta == 'NO' && personabja.cuentaBancariaUsuario == '0'"> Cuenta Bancaria No Registrada Por el Medico</label>
                               <a href="javascript:void(0)" class="btn btn-sm btn-success m-r-5" (click)="aBeneficiario(personabja, am)" *ngIf="personabja.abonoCuenta == 'NO' && personabja.cuentaBancariaUsuario != '0'" title="Registrar Beneficiario"><i class="fa fa-check-circle"></i></a>
                               <a href="javascript:void(0)" class="btn btn-sm btn-warning m-r-5" (click)="mBeneficiario(personabja, am)" *ngIf="personabja.abonoCuenta == 'EP'" title="Editar Beneficiario"><i class="fa fa-check-circle"></i></a>
                               <a href="javascript:void(0)" class="btn btn-sm btn-info m-r-5" (click)="amDocumentos(personabja, amdocumentos)" *ngIf="personabja.abonoCuenta == 'EP'" title="Subir Documentos"><i class="fa fa-check-circle"></i></a>

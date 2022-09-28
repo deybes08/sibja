@@ -59,7 +59,7 @@ export class BeneficiarioComponent implements OnInit {
 
     this.modalOptionsDocumentos = {
       backdrop: 'static',
-      size:'lg',
+      size:'xl',
       backdropClass: 'customBackdrop',      
       keyboard: false
     };
@@ -91,12 +91,16 @@ export class BeneficiarioComponent implements OnInit {
     this.getPersonasSinCuentaPaginado(this.buscar,this.estado);
   };
 
-  getBeneficiarioDocumentoIdentidad(personabja,am) {
+  getBeneficiarioDocumentoIdentidad(personabja,am,tipo) {
     this.beneficiarioService.getBeneficiarioIdCodigoUnico(personabja.id,personabja.codigoUnico)
     .subscribe((response) => {
       this.dbeneficiario = response.Beneficiario;
       this.titulo = "Edicion de Registro Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
+     if(tipo === 'obs'){
       this.ngModal.open(am, this.modalOptions);
+     }else if(tipo === 'doc'){
+      this.ngModal.open(am, this.modalOptionsDocumentos);
+     }
     });
   }
 
@@ -107,7 +111,7 @@ export class BeneficiarioComponent implements OnInit {
   }*/
 
   amDocumentos(personabja, amdocumentos) {
-    this.getBeneficiarioDocumentoIdentidad(personabja,amdocumentos);
+    this.getBeneficiarioDocumentoIdentidad(personabja,amdocumentos,'doc');
   }  
 
   normal(){
@@ -124,7 +128,7 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   obsBeneficiario(personabja, obs) {
-    this.getBeneficiarioDocumentoIdentidad(personabja,obs);
+    this.getBeneficiarioDocumentoIdentidad(personabja,obs,'obs');
     this.dseguimiento = new Seguimiento();
     this.dpersonaBJA = personabja;  
     this.nuevo = false;

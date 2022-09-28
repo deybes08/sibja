@@ -6,9 +6,9 @@
       <div class="col-md-5">
           <div class="input-group">
               <label class="col-form-label text-right p-r-10">Beneficiario :  </label>
-              <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (keyup.enter)="getPersonaBja(buscar)" placeholder="Ingrese Ci. o Nombre Completo">
+              <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (keyup.enter)="this.pagina = 0 ; getPersonaBja(buscar)" placeholder="Ingrese Ci. o Nombre Completo">
               <span class="input-group-append">
-                  <button class="btn btn-info" type="button" (click)="getPersonaBja(buscar)"><i class="fa fa-search"></i></button>
+                  <button class="btn btn-info" type="button" (click)="this.pagina = 0 ; getPersonaBja(buscar)"><i class="fa fa-search"></i></button>
               </span>
           </div>
       </div>
@@ -227,7 +227,7 @@
             <ngb-panel cardClass="border-0 bg-gray text-white rounded-0 p-b-1" *ngFor="let corresponsabilidad of dcorresponsabilidadesMenoresDTO">
               <ng-template ngbPanelHeader>
                 <button ngbPanelToggle class="btn btn-inverse bg-gray-900 d-block w-100 rounded-0 text-start border-0 py-10px px-3 text-left">
-                  <i class="fa fa-circle fa-fw text-blue me-2 fs-8px"></i>FN: {{corresponsabilidad.fechaUltimoParto}} - {{corresponsabilidad.nombreCompleto}} - {{corresponsabilidad.establecimiento}}
+                  <i class="fa fa-circle fa-fw text-blue me-2 fs-8px"></i>FN: {{corresponsabilidad.fechaNacimiento}} - {{corresponsabilidad.nombreCompleto}} - {{corresponsabilidad.establecimiento}}
                 </button>
               </ng-template>
               <ng-template ngbPanelContent>
