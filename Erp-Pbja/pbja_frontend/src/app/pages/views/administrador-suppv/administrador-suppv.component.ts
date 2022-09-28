@@ -1415,7 +1415,6 @@ export class AdministradorSuppvComponent implements OnInit {
         && this.fechaControlMedico != undefined
         && this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv != undefined
         && this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.tipoArea){
-          console.log('PaqueteHabilitado:', this.paqueteHabilitadoNuevoEdicion);
           // parametro tentativo del número de embarazo
           if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo > 0
             && this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo < 15){
@@ -1455,12 +1454,11 @@ export class AdministradorSuppvComponent implements OnInit {
                                 this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoNuevoEdicion)
                                 .subscribe((response) => {
                                   this.paqueteHabilitado = response.paqueteHabilitado;
-                                  
+
+                                  this.asignarTitularPrimerPaquete();
                                   this.getAllPaqueteHabilitado();
                                   this.close();
-                    
                                   this.mostrarMensajeRegistroControles(response.paqueteHabilitado.numeroFormularioSuppv, response.mensaje);
-                    
                                 });
                               });
                               break;
@@ -1491,11 +1489,10 @@ export class AdministradorSuppvComponent implements OnInit {
                                     .subscribe((response) => {
                                       this.paqueteHabilitado2 = response.paqueteHabilitado;
                                       
+                                      this.asignarTitularPrimerPaquete();
                                       this.getAllPaqueteHabilitado();
                                       this.close();
-                        
                                       this.mostrarMensajeRegistroControles(response.paqueteHabilitado.numeroFormularioSuppv, response.mensaje);
-                        
                                     });
                                   });
                                 });
@@ -1542,36 +1539,15 @@ export class AdministradorSuppvComponent implements OnInit {
                                       this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitadoNuevoEdicion.controlSubsidio)
                                       .subscribe((response) => {
                                         this.paqueteHabilitadoNuevoEdicion.controlSubsidio = response.controlSubsidio;
-
-                                        // this.controlSubsidioService.getcalculaFechaVigencia(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.tipoArea.idParametrica, this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl)
-                                        // .subscribe((response) => {
-                                        //   if(response.mensaje == 'OK'){
-                                        //     this.paqueteHabilitado3 = response.fechaHasta;
-                                        //     this.paqueteHabilitadoNuevoEdicion.fechaVigente = response.fechaHasta;
-                                        //     console.log('paqueteHabilitadoNuevoEdicionFecha:', this.paqueteHabilitadoNuevoEdicion.fechaVigente);
-
-                                        //     this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoNuevoEdicion)
-                                        //     .subscribe((response) => {
-                                        //       this.paqueteHabilitado3 = response.paqueteHabilitado;
-                                              
-                                        //       this.getAllPaqueteHabilitado();
-                                        //       this.close();
-                                
-                                        //       this.mostrarMensajeRegistroControles(response.paqueteHabilitado.numeroFormularioSuppv, response.mensaje);
-                                
-                                        //     });
-                                        //   }
-                                        // });
                                         
                                         this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoNuevoEdicion)
                                         .subscribe((response) => {
                                           this.paqueteHabilitado3 = response.paqueteHabilitado;
                                           
+                                          this.asignarTitularPrimerPaquete();
                                           this.getAllPaqueteHabilitado();
                                           this.close();
-                            
                                           this.mostrarMensajeRegistroControles(response.paqueteHabilitado.numeroFormularioSuppv, response.mensaje);
-                            
                                         });
                                       });
             
@@ -1644,11 +1620,10 @@ export class AdministradorSuppvComponent implements OnInit {
                                             .subscribe((response) => {                                    
                                               this.paqueteHabilitado4 = response.paqueteHabilitado;
                                               
+                                              this.asignarTitularPrimerPaquete();
                                               this.getAllPaqueteHabilitado();
                                               this.close();
-            
                                               this.mostrarMensajeRegistroControles(response.paqueteHabilitado.numeroFormularioSuppv, response.mensaje);
-                                
                                             });
                                           });
             
@@ -2180,6 +2155,45 @@ export class AdministradorSuppvComponent implements OnInit {
       if(response.mensaje == 'OK'){
         this.paqueteHabilitadoNuevoEdicion.fechaVigente = response.fechaHasta;
       }
+    });
+  }
+
+  asignarTitularPrimerPaquete() {
+    this.titular.beneficiario = this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.beneficiarioCondicion.beneficiario;
+    this.titularService.createTitular(this.titular)
+    .subscribe((response) => {
+      this.titular = response.titular;
+
+      var beneficiarioCondicion = new BeneficiarioCondicion();
+      beneficiarioCondicion.beneficiario = this.titular.beneficiario;
+      beneficiarioCondicion.estado = true;
+      beneficiarioCondicion.tipoBeneficiario = this.tipoBeneficiario;
+
+      this.beneficiarioCondicionService.createBeneficiarioCondicion(beneficiarioCondicion)
+      .subscribe((response) => {
+        
+        this.asignacionTitularSuppv = new AsignacionTitularSuppv();
+        this.asignacionTitularSuppv.titular = this.titular;
+        this.asignacionTitularSuppv.subsidio = this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio;
+        this.asignacionTitularSuppv.estado = true;
+        
+        this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
+        .subscribe((response) => {
+          this.getAllPaqueteHabilitado();
+
+          swal.fire({
+            title: 'Nuevo Registro',
+            html:
+            `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
+            icon: 'success',
+            confirmButtonColor: '#3085d6',
+            confirmButtonText: 'Si'
+          })
+          .then((result) => {
+
+          });
+        });
+      });
     });
   }
 }
