@@ -35,7 +35,7 @@ export class PermisoService {
   }
 
   updatePermiso(permiso:Permiso):Observable<any>{
-    return this.http.put<any>(`${this.host}/${permiso.idpermiso}`, permiso).pipe(
+    return this.http.put<any>(`${this.host}/${permiso.idJustificacion}`, permiso).pipe(
       catchError(e=>{
         if(e.status == 400){
           return throwError(e);
