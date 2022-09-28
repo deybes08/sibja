@@ -105,20 +105,20 @@
           <tbody>
           <tr *ngFor="let permiso of permisos; let i = index">
             <td>{{i + 1}}</td>
-            <td class="align-middle">{{permiso.concepto}}</td>
-            <td class="text-center align-middle text-white bg-primary">{{permiso.fechaSolicitud | date: 'dd-MM-yyyy' }}</td>
-            <td class="text-center align-middle text-white bg-lime">{{permiso.fechaInicio | date: 'dd-MM-yyyy' }}</td>
-            <td class="text-center align-middle text-white bg-danger">{{permiso.fechaTermino | date: 'dd-MM-yyyy' }}</td>
-            <td class="text-center align-middle text-gray-darker bg-grey-lighter">{{permiso.horaInicio }}</td>
-            <td class="text-center align-middle text-white bg-gray-lighter">{{permiso.horaTermino }}</td>
-            <td class="text-center align-middle">{{permiso.motivo}}</td>
+            <td class="align-middle">{{ permiso.concepto | uppercase }}</td>
+            <td class="text-center align-middle text-white bg-primary">{{ permiso.fechaSolicitud | date: 'dd-MM-yyyy' }}</td>
+            <td class="text-center align-middle text-white bg-lime">{{ permiso.fechaInicio | date: 'dd-MM-yyyy' }}</td>
+            <td class="text-center align-middle text-white bg-danger">{{ permiso.fechaTermino | date: 'dd-MM-yyyy' }}</td>
+            <td class="text-center align-middle text-gray-darker bg-grey-lighter">{{ permiso.horaInicio }}</td>
+            <td class="text-center align-middle text-white bg-gray-lighter">{{ permiso.horaTermino }}</td>
+            <td class="text-center align-middle">{{ permiso.motivo | uppercase }}</td>
             <td class="text-center align-middle">
               <span class="badge badge-info"
                      *ngIf="permiso.estadoJustificacion === 'SOLICITADO'">{{permiso.estadoJustificacion}}</span>
               <span class="badge badge-lime"
-                     *ngIf="permiso.estadoJustificacion === 'AUTORIZADO' || permiso.estadoJustificacion == 'APROBADO'">{{permiso.estadoJustificacion}}</span>
+                     *ngIf="permiso.estadoJustificacion === 'AUTORIZADO' || permiso.estadoJustificacion == 'APROBADO'">{{ permiso.estadoJustificacion }}</span>
               <span class="badge badge-danger"
-                     *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion == 'NO APROBADO'">{{permiso.estadoJustificacion}}</span>
+                     *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion == 'NO APROBADO'">{{ permiso.estadoJustificacion }}</span>
             </td>
             <td class="text-center align-middle">
               <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-warning m-r-1" (click)="amPermisos(permiso, am)"><i class="fa fa-edit"></i></button>
@@ -174,7 +174,7 @@
             [(ngModel)]="tipoPermiso"
             [ngClass]="{'is-invalid': concepto.invalid && concepto.touched || concepto.invalid && permisosForm.submitted,
             'is-valid': concepto.valid && concepto.touched || concepto.valid && permisosForm.submitted}"
-            (ngModelChange)="cambiar(tipoPermiso.unidadTiempo); obtenerFechasPermitidas()"
+            (ngModelChange)="cambiar(tipoPermiso.unidadTiempo);"
             required
           >
             <option value="undefined" disabled selected>Seleccione un tipo de permiso</option>
@@ -217,7 +217,7 @@
               placeholder="yyyy-mm-dd"
               #a="ngbDatepicker"
               [markDisabled]="isDisabledInicio"
-              (ngModelChange)="obtenerFechasPermitidas()"
+              (ngModelChange)="obtenerFechasPermitidas();"
               required #fechaInicio="ngModel"
               [ngClass]="{'is-invalid': fechaInicio.invalid && fechaInicio.touched || fechaInicio.invalid && permisosForm.submitted,
                     'is-valid': fechaInicio.valid && fechaInicio.touched || fechaInicio.valid && permisosForm.submitted}"
@@ -232,7 +232,6 @@
             </button>
           </div>
         </div>
-
         <label class="col-md-2 col-form-label p-l-5 p-r-5 pr-5"><b class="text-danger">*</b>Fecha de término</label>
         <div class="col-md-3 p-l-5 p-r-5">
           <div class="input-group">
