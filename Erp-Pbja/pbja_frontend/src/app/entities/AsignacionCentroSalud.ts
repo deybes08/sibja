@@ -1,4 +1,5 @@
 import { CentroSalud } from "./CentroSalud";
+import { DocumentoAsignacion } from "./DocumentoAsignacion";
 
 export class AsignacionCentroSalud {
 
@@ -6,7 +7,8 @@ export class AsignacionCentroSalud {
     activo: Boolean;
 
     centroSalud: CentroSalud;
-
+    documentoAsignacion: DocumentoAsignacion;
+    
     /********************AUDITORIA********************************/
     estadoRegistro: Boolean;    
     usuarioCreacion: string;

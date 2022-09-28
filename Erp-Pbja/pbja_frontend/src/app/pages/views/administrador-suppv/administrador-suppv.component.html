@@ -78,9 +78,7 @@
                         </div>
                     </div>
                 </div>
-
             </div>
-
         </div>       
 
 <!-- NUEVO Y SU EMBARAZO ESTA REGISTRADO EN EL ISALLAVI II -->
@@ -159,7 +157,7 @@
                 <div class="col-md-12">
                     <div class="row">
 
-                        <div class="col-md-5">
+                        <div class="col-md-4">
                             <div class="panel panel-info">
                                 <div class="panel-heading">
                                     <b>Datos del Embarazo</b>
@@ -221,18 +219,27 @@
                                     <div class="row">
                                         <div class="col-md-12">
                                             <div class="row">
+                                                <div class="col-md-6">
+                                                    <label>Tipo Area</label>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <h5>{{ tipoArea }}</h5>
+                                                </div>
+                                            </div>
+                                            <div class="row">
                                                 <div class="col-md-6">Fecha Habilitación</div>
                                                 <div class="col-md-6">
                                                     <h5>{{vistaHabilitacion}}</h5>
                                                 </div>
                                             </div>
                                             <div class="row">
-                                                <div class="col-md-6"><label for="vistaHab">Fecha Conclución</label></div>
+                                                <div class="col-md-6">
+                                                    <label for="vistaHab">Fecha Conclución</label>
+                                                </div>
                                                 <div class="col-md-6">
                                                     <h5>{{vistaConclusion}}</h5>
                                                 </div>
                                             </div>
-                                            
                                         </div>
                                         
                                         <div class="col-md-12" [hidden]="verSuspencionSubsidio">
@@ -263,7 +270,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-3">
+                        <div class="col-md-4">
                             <div class="row">
                                 <!-- NO EXISTE TITULAR -->
                                 <div class="card card bg-purple-transparent-1 mb-2 mr-2" style="width: 25rem;" [hidden]="verTitularSuppv">
@@ -320,7 +327,7 @@
                                     
                                 </div>
                                 <!-- OTRO TITULAR QUE NO ES LA BENEFICIARIA -->
-                                <div class="card card bg-purple-transparent-1 mb-2 mr-2" style="width: 25rem;" [hidden]="verDatosTitularSuppv">
+                                <div class="card card bg-purple-transparent-1 mb-2 mr-2" style="width: 100%;" [hidden]="verDatosTitularSuppv">
                                     <div class="row">
                                         <div class="col-auto container justify-content-center mt-2">
                                             <h5 class="text-success">
@@ -328,16 +335,17 @@
                                             </h5>
                                         </div>
                                     </div>
-                                    <div class="row container justify-content-center mb-2">
+                                    <div class="row container justify-content-center mb-3">
                                         <div class="col-auto justify-content-center">
                                             <img  
                                             src="{{rutaImagenDefault}}"
                                             class="img-thumbnail rounded mx-auto d-block"
-                                            style="width: 48px;">
+                                            style="width: 80px;">
                                         </div>
                                         <div class="col-auto">
                                             <p class="card-text"><b>Nro. Documento:</b>{{" " + titular.beneficiario.nroDocumento}}</p>
                                             <p class="card-text"><b>Celular:</b>{{" " + titular.beneficiario.celular}}</p>
+                                            <p class="card-text"><b>Dirección:</b>{{ titular.beneficiario.direccion }}</p>
                                         </div>
                                     </div>
                                     <div class="row container justify-content-center mb-2">
@@ -345,28 +353,27 @@
                                             <a 
                                             class="btn btn-primary btn-sm mr-1"  
                                             (click)="verDatosTitular(mdVerTitular)">
-                                                Datos Titular
+                                                Datos de la persona autorizada
                                             </a>
                                             <a 
                                             class="btn btn-success text-white btn-sm" 
                                             [hidden]="verBotonTitularSuppv"
                                             (click)="asignarTitular(1)">
-                                                Cambiar Titular
+                                                Cambiar persona autorizada
                                             </a>                                            
                                         </div>
                                     </div>
 
                                 </div>
-                                
                             </div>
                         </div>
-
                     </div>
                 </div>
                 
                 <div class="col-md-12">
                     <div class="row">
 
+                        <!-- Paquete Nro. 4 -->
                         <div class="col-md-3">
                             <div class={{colorHabilitado4}}>
                                 <div class="panel-heading">
@@ -401,7 +408,7 @@
                                 </div>
                                 <div class="panel-body {{chFondo4}}">
                                 <div class="row">
-                                    <div class="col-md-12">
+                                    <div class="col-md-6">
                                         <label for="numeroFormularioSuppv4">Nro Formulario</label>
                                         <input
                                         type="text" 
@@ -411,7 +418,7 @@
                                         class="form-control" 
                                         #numeroFormularioSuppv4="ngModel">
                                     </div>
-                                    <div class="col-md-12">
+                                    <div class="col-md-6">
                                         <label for="fechaControl4">Fecha Control Médico</label>
                                         <input
                                         type="text" 
@@ -421,10 +428,31 @@
                                         #fechaControl4="ngModel" 
                                         readonly>
                                     </div>
+                                    <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado4.asignacionCentroSalud">
+                                        <label for="usuarioRegistro2">Usuario Registró</label>
+                                        <input
+                                        type="text" 
+                                        name="usuarioRegistro4" 
+                                        class="form-control"
+                                        [(ngModel)]="paqueteHabilitado4.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' ' + 
+                                        paqueteHabilitado4.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' + 
+                                        paqueteHabilitado4.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido" 
+                                        readonly>
+                                    </div>
 
-                                    <div class="col-md-12">
+                                    <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado4.asignacionCentroSalud">
+                                        <label for="usuarioRegistro4">Establecimiento de salud</label>
+                                        <input
+                                        type="text" 
+                                        name="usuarioRegistro4" 
+                                        class="form-control"
+                                        [(ngModel)]="paqueteHabilitado4.asignacionCentroSalud.centroSalud.nombreCentroSalud" 
+                                        readonly>
+                                    </div>
+
+                                    <div class="col-md-12 mt-3">
                                         <div class="row">
-                                            <div class="col-md-12">
+                                            <div class="col-md-12 text-center">
                                                 <label for="mensaje1"><b>Rango de Habilitación del Paquete</b></label>
                                             </div>
                                         </div>
@@ -452,53 +480,29 @@
                                         </div>
                                     </div>
                         
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                                <label for="mensaje1"><b>Rango de Vigencia del Paquete</b></label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <label for="delFechaVigencia4">DEL</label>
-                                                <input 
-                                                type="text" 
-                                                [(ngModel)]="fechaDesdeVigencia4"
-                                                name="delFechaVigencia4" 
-                                                class="form-control" 
-                                                #delFechaVigencia4="ngModel" 
-                                                readonly>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label for="alFechaVigencia4">AL</label>
-                                                <input 
-                                                type="text" 
-                                                [(ngModel)]="fechaHastaVigencia4"
-                                                name="alFechaVigencia4" 
-                                                class="form-control" 
-                                                #alFechaVigencia4="ngModel" 
-                                                readonly>
-                                            </div>
-                                        </div>
+                                    <div class="col-md-12 mt-2">
+                                        <label for="fechaVigente">Fecha límite de recojo del paquete</label>
+                                        <input 
+                                        type="text" 
+                                        [(ngModel)]="paqueteHabilitado4.fechaVigente"
+                                        name="fechaVigente" 
+                                        class="form-control"  
+                                        readonly>
                                     </div>
 
-                                    <div class="col-md-12">
-                                        <label for="fechaRecojo4">Fecha de Recojo</label>
+                                    <div class="col-md-12 mt-2">
+                                        <label for="fechaRecojo2">Fecha de Recojo</label>
                                         <input
                                         type="text" 
-                                        name="fechaRecojo4" class="form-control" readonly>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <label for="usuarioRegistro4">Usuario Registró</label>
-                                        <input
-                                        type="text" 
-                                        name="usuarioRegistro4" class="form-control" readonly>
+                                        name="fechaRecojo2" class="form-control" readonly>
                                     </div>
                                 </div>
                                 </div>
                             </div>
                         </div>
+                        <!-- Fin paquete Nro. 4 -->
 
+                        <!-- Paquete Nro. 3 -->
                         <div class="col-md-3">
                             <div class={{colorHabilitado3}}>
                                 <div class="panel-heading">
@@ -532,7 +536,7 @@
                                 </div>
                                 <div class="panel-body {{chFondo3}}">
                                 <div class="row">
-                                    <div class="col-md-12">
+                                    <div class="col-md-6">
                                         <label for="numeroFormularioSuppv3">Nro Formulario</label>
                                         <input
                                         type="text" 
@@ -542,7 +546,8 @@
                                         class="form-control" 
                                         #numeroFormularioSuppv3="ngModel">
                                     </div>
-                                    <div class="col-md-12">
+
+                                    <div class="col-md-6">
                                         <label for="fechaControl3">Fecha Control Médico</label>
                                         <input
                                         type="text" 
@@ -553,10 +558,34 @@
                                         readonly>
                                     </div>
 
-                                    <div class="col-md-12">
+                                    <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado3.asignacionCentroSalud">
+                                        <label for="usuarioRegistro2">Usuario Registró</label>
+                                        <input
+                                        type="text" 
+                                        name="usuarioRegistro3" 
+                                        class="form-control"
+                                        [(ngModel)]="paqueteHabilitado3.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' ' + 
+                                        paqueteHabilitado3.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' + 
+                                        paqueteHabilitado3.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido" 
+                                        readonly>
+                                    </div>
+
+                                    <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado3.asignacionCentroSalud">
+                                        <label for="usuarioRegistro2">Establecimiento de salud</label>
+                                        <input
+                                        type="text" 
+                                        name="usuarioRegistro3" 
+                                        class="form-control"
+                                        [(ngModel)]="paqueteHabilitado3.asignacionCentroSalud.centroSalud.nombreCentroSalud" 
+                                        readonly>
+                                    </div>
+
+                                    <div class="col-md-12 mt-3">
                                         <div class="row">
-                                            <div class="col-md-12">
-                                                <label for="mensaje1"><b>Rango de Habilitación del Paquete</b></label>
+                                            <div class="col-md-12 text-center">
+                                                <label for="mensaje1">
+                                                    <b>Rango de Habilitación del Paquete</b>
+                                                </label>
                                             </div>
                                         </div>
                                         <div class="row">
@@ -582,52 +611,29 @@
                                         </div>
                                     </div>
                         
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                                <label for="mensaje1"><b>Rango de Vigencia del Paquete</b></label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <label for="delFechaVigencia3">DEL</label>
-                                                <input type="text" 
-                                                [(ngModel)]="fechaDesdeVigencia3"
-                                                name="delFechaVigencia3" 
-                                                class="form-control" 
-                                                #delFechaVigencia3="ngModel" 
-                                                readonly>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label for="alFechaVigencia3">AL</label>
-                                                <input 
-                                                type="text" 
-                                                [(ngModel)]="fechaHastaVigencia3"
-                                                name="alFechaVigencia3" 
-                                                class="form-control" 
-                                                #alFechaVigencia3="ngModel" 
-                                                readonly>
-                                            </div>
-                                        </div>
+                                    <div class="col-md-12 mt-2">
+                                        <label for="fechaVigente">Fecha límite de recojo del paquete</label>
+                                        <input 
+                                        type="text" 
+                                        [(ngModel)]="paqueteHabilitado3.fechaVigente"
+                                        name="fechaVigente" 
+                                        class="form-control"  
+                                        readonly>
                                     </div>
 
-                                    <div class="col-md-12">
-                                        <label for="fechaRecojo3">Fecha de Recojo</label>
+                                    <div class="col-md-12 mt-2">
+                                        <label for="fechaRecojo2">Fecha de Recojo</label>
                                         <input
                                         type="text" 
-                                        name="fechaRecojo3" class="form-control" readonly>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <label for="usuarioRegistro3">Usuario Registró</label>
-                                        <input
-                                        type="text" 
-                                        name="usuarioRegistro3" class="form-control" readonly>
+                                        name="fechaRecojo2" class="form-control" readonly>
                                     </div>
                                 </div>
                                 </div>
                             </div>
                         </div>
+                        <!-- Fin paquete Nro. 3 -->
 
+                        <!-- Paquete Nro. 2 -->
                         <div class="col-md-3">
                             <div class={{colorHabilitado2}}>
                                 <div class="panel-heading">
@@ -658,108 +664,107 @@
                                             </div>
                                         </div>
                                     </div>
-                                    
                                 </div>
+
                                 <div class="panel-body {{chFondo2}}">
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <label for="numeroFormularioSuppv2">Nro Formulario</label>
-                                        <input
-                                        type="text" 
-                                        [(ngModel)]="paqueteHabilitado2.numeroFormularioSuppv" 
-                                        readonly
-                                        name="numeroFormularioSuppv2" 
-                                        class="form-control" 
-                                        #numeroFormularioSuppv2="ngModel">
-                                    </div>
-                                    <div class="col-md-12">
-                                        <label for="fechaControl2">Fecha Control Médico</label>
-                                        <input
-                                        type="text" 
-                                        [(ngModel)]="paqueteHabilitado2.controlSubsidio.fechaControl"
-                                        name="fechaControl2" 
-                                        class="form-control" 
-                                        #fechaControl2="ngModel" 
-                                        readonly>
-                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-6">
+                                            <label for="numeroFormularioSuppv2">Nro Formulario</label>
+                                            <input
+                                            type="text" 
+                                            [(ngModel)]="paqueteHabilitado2.numeroFormularioSuppv" 
+                                            readonly
+                                            name="numeroFormularioSuppv2" 
+                                            class="form-control" 
+                                            #numeroFormularioSuppv2="ngModel">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label for="fechaControl2">Fecha Control Médico</label>
+                                            <input
+                                            type="text" 
+                                            [(ngModel)]="paqueteHabilitado2.controlSubsidio.fechaControl"
+                                            name="fechaControl2" 
+                                            class="form-control" 
+                                            #fechaControl2="ngModel" 
+                                            readonly>
+                                        </div>
 
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                                <label for="mensaje1"><b>Rango de Habilitación del Paquete</b></label>
-                                            </div>
+                                        <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado2.asignacionCentroSalud">
+                                            <label for="usuarioRegistro2">Usuario Registró</label>
+                                            <input
+                                            type="text" 
+                                            name="usuarioRegistro2" 
+                                            class="form-control"
+                                            [(ngModel)]="paqueteHabilitado2.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' ' + 
+                                            paqueteHabilitado2.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' + 
+                                            paqueteHabilitado2.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido" 
+                                            readonly>
                                         </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <label for="delFecha2">DEL</label>
-                                                <input 
-                                                ype="text" 
-                                                [(ngModel)]="fechaDesde2"
-                                                name="delFecha2" 
-                                                class="form-control" 
-                                                #delFecha2="ngModel" 
-                                                readonly>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label for="alFecha2">AL</label>
-                                                <input 
-                                                type="text" 
-                                                [(ngModel)]="fechaHasta2"
-                                                name="alFecha2" 
-                                                class="form-control" 
-                                                #alFecha2="ngModel" 
-                                                readonly>
-                                            </div>
-                                        </div>
-                                    </div>
-                        
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                                <label for="mensaje1"><b>Rango de Vigencia del Paquete</b></label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <label for="delFechaVigencia2">DEL</label>
-                                                <input 
-                                                type="text" 
-                                                [(ngModel)]="fechaDesdeVigencia2"
-                                                name="delFechaVigencia2" 
-                                                class="form-control" 
-                                                #delFechaVigencia2="ngModel" 
-                                                readonly>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label for="alFechaVigencia2">AL</label>
-                                                <input 
-                                                type="text" 
-                                                [(ngModel)]="fechaHastaVigencia2"
-                                                name="alFechaVigencia2" 
-                                                class="form-control" 
-                                                #alFechaVigencia2="ngModel" 
-                                                readonly>
-                                            </div>
-                                        </div>
-                                    </div>
 
-                                    <div class="col-md-12">
-                                        <label for="fechaRecojo2">Fecha de Recojo</label>
-                                        <input
-                                        type="text" 
-                                        name="fechaRecojo2" class="form-control" readonly>
+                                        <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado2.asignacionCentroSalud">
+                                            <label for="usuarioRegistro2">Establecimiento de salud</label>
+                                            <input
+                                            type="text" 
+                                            name="usuarioRegistro2" 
+                                            class="form-control"
+                                            [(ngModel)]="paqueteHabilitado2.asignacionCentroSalud.centroSalud.nombreCentroSalud" 
+                                            readonly>
+                                        </div>
+
+                                        <div class="col-md-12 mt-3">
+                                            <div class="row">
+                                                <div class="col-md-12 text-center">
+                                                    <label>
+                                                        <b>Rango de Habilitación del Paquete</b>
+                                                    </label>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <label for="delFecha2">DEL</label>
+                                                    <input 
+                                                    ype="text" 
+                                                    [(ngModel)]="fechaDesde2"
+                                                    name="delFecha2" 
+                                                    class="form-control" 
+                                                    #delFecha2="ngModel" 
+                                                    readonly>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label for="fechaVigente">AL</label>
+                                                    <input 
+                                                    type="text" 
+                                                    [(ngModel)]="fechaHasta"
+                                                    name="fechaVigente" 
+                                                    class="form-control" 
+                                                    readonly>
+                                                </div>
+                                            </div>
+                                        </div>
+                            
+                                        <div class="col-md-12 mt-2">
+                                            <label for="fechaVigente">Fecha límite de recojo del paquete</label>
+                                            <input 
+                                            type="text" 
+                                            [(ngModel)]="paqueteHabilitado2.fechaVigente"
+                                            name="fechaVigente" 
+                                            class="form-control"  
+                                            readonly>
+                                        </div>
+
+                                        <div class="col-md-12 mt-2">
+                                            <label for="fechaRecojo2">Fecha de Recojo</label>
+                                            <input
+                                            type="text" 
+                                            name="fechaRecojo2" class="form-control" readonly>
+                                        </div>
                                     </div>
-                                    <div class="col-md-12">
-                                        <label for="usuarioRegistro2">Usuario Registró</label>
-                                        <input
-                                        type="text" 
-                                        name="usuarioRegistro2" class="form-control" readonly>
-                                    </div>
-                                </div>
                                 </div>
                             </div>
                         </div>
+                        <!-- Fin paquete Nro. 2 -->
 
+                        <!-- Paquete Nro. 1 -->
                         <div class="col-md-3">
                             <div class={{colorHabilitado1}}>
                                 <div class="panel-heading">
@@ -794,7 +799,7 @@
                                 </div>
                                 <div class="panel-body {{chFondo1}}">
                                 <div class="row">
-                                    <div class="col-md-12">
+                                    <div class="col-md-6">
                                         <label for="numeroFormularioSuppv1">Nro Formulario</label>
                                         <input
                                         type="text" 
@@ -804,7 +809,8 @@
                                         class="form-control" 
                                         #numeroFormularioSuppv="ngModel">
                                     </div>
-                                    <div class="col-md-12">
+
+                                    <div class="col-md-6">
                                         <label for="fechaControl1">Fecha Control Médico</label>
                                         <input
                                         type="text" 
@@ -814,9 +820,32 @@
                                         #fechaControl1="ngModel" 
                                         readonly>
                                     </div>
-                                    <div class="col-md-12">
+
+                                    <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado.asignacionCentroSalud">
+                                        <label for="usuarioRegistro2">Usuario Registró</label>
+                                        <input
+                                        type="text" 
+                                        name="usuarioRegistro" 
+                                        class="form-control"
+                                        [(ngModel)]="paqueteHabilitado.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' ' + 
+                                        paqueteHabilitado.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' + 
+                                        paqueteHabilitado.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido" 
+                                        readonly>
+                                    </div>
+
+                                    <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado.asignacionCentroSalud">
+                                        <label for="usuarioRegistro2">Establecimiento de salud</label>
+                                        <input
+                                        type="text" 
+                                        name="usuarioRegistro" 
+                                        class="form-control"
+                                        [(ngModel)]="paqueteHabilitado.asignacionCentroSalud.centroSalud.nombreCentroSalud" 
+                                        readonly>
+                                    </div>
+
+                                    <div class="col-md-12 mt-3">
                                         <div class="row">
-                                            <div class="col-md-12">
+                                            <div class="col-md-12 text-center">
                                                 <label for="mensaje1"><b>Rango de Habilitación del Paquete</b></label>
                                             </div>
                                             <div class="col-md-6">
@@ -842,57 +871,32 @@
                                         </div>
                                     </div>
                         
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-md-12">
-                                                <label for="mensaje1"><b>Rango de Vigencia del Paquete</b></label>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label for="delFechaVigencia">DEL</label>
-                                                <input 
-                                                type="text" 
-                                                [(ngModel)]="fechaDesdeVigencia"
-                                                name="delFechaVigencia" 
-                                                class="form-control" 
-                                                #delFechaVigencia="ngModel" 
-                                                readonly>
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label for="alFechaVigencia">AL</label>
-                                                <input 
-                                                type="text" 
-                                                [(ngModel)]="fechaHastaVigencia"
-                                                name="alFechaVigencia" 
-                                                class="form-control" 
-                                                #alFechaVigencia="ngModel" 
-                                                readonly>
-                                            </div>
-                                        </div>
+                                    <div class="col-md-12 mt-2">
+                                        <label for="fechaVigente">Fecha límite de recojo del paquete</label>
+                                        <input 
+                                        type="text" 
+                                        [(ngModel)]="paqueteHabilitado2.fechaVigente"
+                                        name="fechaVigente" 
+                                        class="form-control"  
+                                        readonly>
                                     </div>
 
-                                    <div class="col-md-12">
-                                        <label for="fechaRecojo1">Fecha de Recojo</label>
+                                    <div class="col-md-12 mt-2">
+                                        <label for="fechaRecojo2">Fecha de Recojo</label>
                                         <input
                                         type="text" 
-                                        name="fechaRecojo1" class="form-control" readonly>
-                                    </div>
-                                    <div class="col-md-12">
-                                        <label for="usuarioRegistro1">Usuario Registró</label>
-                                        <input
-                                        type="text" 
-                                        name="usuarioRegistro1" class="form-control" readonly>
+                                        name="fechaRecojo2" class="form-control" readonly>
                                     </div>
                                 </div>
                                 </div>
                             </div>
                         </div>
+                        <!-- Fin paquete Nro. 1 -->
                         
                     </div>
 
                 </div>
-                
             </div>
-
         </div>
     </div>
 </panel>
@@ -1106,6 +1110,7 @@
                         </div>
                     </div>
                 </div>
+                <!-- Primer Paquete -->
                 <div class="col-md-6">
                     <div class="col-md-12 alert alert-warning text-center" [hidden]="verControlFechaMedico">
                         <h2>Para registrar los datos del paquete, primeramente debe verificar la fecha de control del medico</h2>
@@ -1146,7 +1151,7 @@
                                         >
                                     </div>
                                     <div class="col-md-12">
-                                        <div class="row">
+                                        <div class="row mt-3">
                                             <div class="col-md-12">
                                                 <label for="mensaje1"><b>Rango de Habilitación del Paquete</b></label>
                                             </div>
@@ -1183,23 +1188,8 @@
                                     
                                     <div class="col-md-12">
                                         <div class="row">
-                                            <div class="col-md-12">
-                                                <label for="mensaje1"><b>Rango de Vigencia del Paquete</b></label>
-                                            </div>
-                                        </div>
-                                        <div class="row">
-                                            <div class="col-md-6">
-                                                <label for="delFechaVigencia">DEL</label>
-                                                <input 
-                                                type="text" 
-                                                [(ngModel)]="fechaDesdeVigenciaNuevoEdicion"
-                                                name="delFechaVigencia" 
-                                                class="form-control" 
-                                                delFechaVigencia="ngModel" 
-                                                [disabled]="true">
-                                            </div>
-                                            <div class="col-md-6">
-                                                <label for="alFechaVigencia">AL</label>
+                                            <div class="col-md-12 mt-2">
+                                                <label>Fecha límite de recojo del paquete</label>
                                                 <input 
                                                 type="text" 
                                                 [(ngModel)]="fechaHastaVigenciaNuevoEdicion"
@@ -1215,6 +1205,7 @@
                         </div>
                     </div>
                 </div>
+                <!-- Fin primer paquete -->
             </div>
         </form>
     </div>
@@ -1249,21 +1240,27 @@
             
             <div class="col-md-12">
                 <div class="panel panel-success">
-                    <div class="panel-heading">Paquete Habilitado</div>
+                    <div class="panel-heading">
+                        <h5 class="mr-5">Paquete Habilitado</h5> 
+                        <h3>{{ '(' + paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.tipoArea.descripcion + ')' }}</h3>
+                    </div>
                     <div class="panel-body">
                     <div class="row">
                         <div class="col-md-12">
                             <h1>Paquete {{numeroPaqueteHabilitado}}</h1>
                         </div>
-                        <!-- <div class="col-md-12">
-                            <b class="text-danger">*</b><label for="establecimientoSalud">Establecimiento de Salud</label>
+                        <div class="col-md-12">
+                            <b class="text-danger">*</b>
+                            <label>Establecimiento de Salud</label>
                             <select 
                             class="form-control" 
                             name="establecimientoSalud"
+                            [(ngModel)]="paqueteHabilitadoNuevoEdicion.asignacionCentroSalud"
+                            [compareWith]="compararAsignacionCentroSalud"
                             >
-                                <option *ngFor="let _item of paquetes" [ngValue]="_item">{{_item.descripcionPaquete}}</option>
+                                <option *ngFor="let _item of asignacionesCentroSalud" [ngValue]="_item">{{_item.centroSalud.nombreCentroSalud}}</option>
                             </select>
-                        </div> -->
+                        </div>
                         <div class="col-md-12">
                             <b class="text-danger">*</b><label for="numeroFormularioSuppv">Nro Formulario</label>
                             <input
@@ -1285,28 +1282,36 @@
                                 <b class="text-danger">La fecha Actual, no se encuentra en el Rango permitido</b>
                         </div>
                         <div class="col-md-12" [hidden]="verFumRango">
-                            <b class="text-danger">*</b><label for="fechaControl">Fecha Médico</label>
-                            <input
-                            class="form-control" 
-                            placeholder="yyyy-mm-dd" 
-                            ngbDatepicker 
-                            name="fechaN"
-                            #fechaN="ngbDatepicker" 
-                            [minDate]="fechaLimitInicio" 
-                            [maxDate]="fechaLimitFin"
-                            [(ngModel)]="fechaControlMedico"
-                            (click)="fechaN.toggle()" 
-                            [disabled]="false" 
-                            readonly>
-                            <button 
-                            class="btn btn-primary fa fa-calendar" 
-                            (click)="fechaN.toggle()" 
-                            type="button">
-                            </button>
+                            <div class="row">
+                                <b class="text-danger">*</b>
+                                <label for="fechaControl">Fecha Médico</label>
+                            </div>
+                            <div class="input-group">
+                                <input
+                                class="form-control" 
+                                placeholder="yyyy-mm-dd" 
+                                ngbDatepicker 
+                                name="fechaN"
+                                #fechaN="ngbDatepicker" 
+                                [minDate]="fechaLimitInicio" 
+                                [maxDate]="fechaLimitFin"
+                                [(ngModel)]="fechaControlMedico"
+                                (click)="fechaN.toggle()" 
+                                [disabled]="false"
+                                (ngModelChange)="calcularVigenciaPaquete()" 
+                                readonly>
+                                <span class="input-group-append">
+                                    <button 
+                                    class="btn btn-primary fa fa-calendar" 
+                                    (click)="fechaN.toggle()" 
+                                    type="button">
+                                    </button>
+                                </span>
+                            </div>
                         </div>
                         <div class="col-md-12">
                             <div class="row">
-                                <div class="col-md-12">
+                                <div class="col-md-12 mt-3">
                                     <label for="mensaje1"><b>Rango de Habilitación del Paquete</b></label>
                                 </div>
                             </div>
@@ -1336,51 +1341,11 @@
 
                         <div class="col-md-12">
                             <div class="row">
-                                <div class="col-md-12">
-                                    <label for="mensaje1"><b>Paquete que le corresponde</b></label>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <b class="text-danger">*</b><label for="paquetes">Paquete</label>
-                                    <input
-                                    type="text" 
-                                    class="form-control" 
-                                    name="descripcionPaquete" 
-                                    #descripcionPaquete="ngModel"
-                                    [(ngModel)]="paqueteHabilitadoNuevoEdicion.paquete.descripcionPaquete" 
-                                    [disabled]="true">
-                                </div>
-                                <div class="col-md-12">
-                                    <button class="btn btn-success" (click)="detalleModalPaqueteElegido(detalleModal)">
-                                        Ver Paquete
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-12">
-                            <div class="row">
-                                <div class="col-md-12">
-                                    <label for="mensaje1"><b>Rango de Vigencia del Paquete</b></label>
-                                </div>
-                            </div>
-                            <div class="row">
-                                <div class="col-md-6">
-                                    <label for="delFechaVigencia">DEL</label>
-                                    <input 
-                                    type="text" 
-                                    [(ngModel)]="fechaDesdeVigenciaNuevoEdicion"
-                                    name="delFechaVigencia" 
-                                    class="form-control" 
-                                    #delFechaVigencia="ngModel" 
-                                    [disabled]="true">
-                                </div>
-                                <div class="col-md-6">
-                                    <label for="alFechaVigencia">AL</label>
+                                <div class="col-md-12 mt-2">
+                                    <label for="alFechaVigencia">Fecha límite de recojo del paquete</label>
                                     <input 
                                     ype="text" 
-                                    [(ngModel)]="fechaHastaVigenciaNuevoEdicion"
+                                    [(ngModel)]="paqueteHabilitadoNuevoEdicion.fechaVigente"
                                     name="alFechaVigencia" 
                                     class="form-control" 
                                     #alFechaVigencia="ngModel" 
@@ -2019,9 +1984,9 @@
         Cerrar
       </button>
     </div>
-  </ng-template>
+</ng-template>
 
-  <!-- Modal Datos Beneficiaria -->
+<!-- Modal Datos Beneficiaria -->
 <ng-template #mdVerGestante let-c="close" let-d="dismiss" >
     <div class="modal-header">
       <h4 class="modal-title">{{ titulomodal }}</h4>
@@ -2316,4 +2281,4 @@
             Cerrar
         </button>
     </div>
-  </ng-template>
+</ng-template>
