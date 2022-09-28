@@ -20,25 +20,24 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.pbja.dto.BeneficiarioHabilitado;
 import bo.gob.bja.pbja.entities.ControlSubsidio;
-import bo.gob.bja.pbja.entities.Paquete;
 import bo.gob.bja.pbja.entities.PaqueteHabilitado;
 import bo.gob.bja.pbja.services.IPaqueteHabilitadoService;
 
 @RestController
 @RequestMapping("/api")
 public class PaqueteHabilitadoRestCtrl {
-    
+
     @Autowired
     private IPaqueteHabilitadoService paqueteHabilitadoService;
-    
+
     @GetMapping("/paqueteHabilitado")
-    public List<PaqueteHabilitado> index(){
+    public List<PaqueteHabilitado> index() {
         return paqueteHabilitadoService.findAll();
     }
 
     @GetMapping("/paqueteHabilitado/{id}")
-    public ResponseEntity<?> show(@PathVariable Long id){
-        
+    public ResponseEntity<?> show(@PathVariable Long id) {
+
         PaqueteHabilitado paqueteHabilitado = null;
         Map<String, Object> response = new HashMap<>();
 
@@ -47,33 +46,34 @@ public class PaqueteHabilitadoRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         if (paqueteHabilitado == null) {
             response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
+        }
 
         return new ResponseEntity<PaqueteHabilitado>(paqueteHabilitado, HttpStatus.OK);
     }
 
     @GetMapping("/paqueteHabilitado/beneficiario/sedem/{nroDocumento}/{fechaNacimiento}")
-    public ResponseEntity<?> show(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento){
-        
+    public ResponseEntity<?> show(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {
+
         List<BeneficiarioHabilitado> beneficiarioHabilitado = null;
         Map<String, Object> response = new HashMap<>();
 
         try {
-            beneficiarioHabilitado = paqueteHabilitadoService.paqueteHabilitadoASedem(nroDocumento, Date.valueOf(fechaNacimiento));
+            beneficiarioHabilitado = paqueteHabilitadoService.paqueteHabilitadoASedem(nroDocumento,
+                    Date.valueOf(fechaNacimiento));
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         if (beneficiarioHabilitado == null) {
             response.put("mensaje", "El ID: ".concat(nroDocumento).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
+        }
 
         return new ResponseEntity<List<BeneficiarioHabilitado>>(beneficiarioHabilitado, HttpStatus.OK);
     }
@@ -84,12 +84,20 @@ public class PaqueteHabilitadoRestCtrl {
         PaqueteHabilitado paqueteHabilitadoNew = null;
         Map<String, Object> response = new HashMap<>();
 
+        System.out.println("PaqueteHabilitado:" + paqueteHabilitado);
+
+        if( paqueteHabilitado.getNumeroFormularioSuppv() != "" ) {
+            System.out.println("Ingresooooooooooooooooooooooooooooooooooooooo");
+            paqueteHabilitado.setFechaVigente(paqueteHabilitado.getControlSubsidio().getFechaControl()
+                .plusDays(paqueteHabilitado.getControlSubsidio().getSubsidio().getTipoArea().getDiasLimiteRecojo()));
+        }
+
         try {
             paqueteHabilitadoNew = paqueteHabilitadoService.save(paqueteHabilitado);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("paqueteHabilitado", paqueteHabilitadoNew);
@@ -98,15 +106,16 @@ public class PaqueteHabilitadoRestCtrl {
 
     @PutMapping("/paqueteHabilitado/{id}")
     public ResponseEntity<?> update(@RequestBody PaqueteHabilitado paqueteHabilitado, @PathVariable Long id) {
-        
+
         PaqueteHabilitado paqueteHabilitadoActual = paqueteHabilitadoService.findById(id);
         PaqueteHabilitado paqueteHabilitadoUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
         if (paqueteHabilitadoActual == null) {
-            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            response.put("mensaje",
+                    "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
+        }
 
         try {
             paqueteHabilitadoActual.setAsignacionCentroSalud(paqueteHabilitado.getAsignacionCentroSalud());
@@ -118,7 +127,7 @@ public class PaqueteHabilitadoRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
@@ -134,25 +143,25 @@ public class PaqueteHabilitadoRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al eliminar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
-    
+
     // @GetMapping("/paqueteHabilitado/paquete/{Paquete}")
     // public List<Paquete> listaPaquete(@PathVariable Paquete paquete){
-    //     return paqueteHabilitadoService.findByPaquete(paquete);
+    // return paqueteHabilitadoService.findByPaquete(paquete);
     // }
 
     @GetMapping("/paqueteHabilitado/controlSubsidio/{ControlSubsidio}")
-    public List<ControlSubsidio> listaControlSubsidio(@PathVariable ControlSubsidio controlSubsidio){
+    public List<ControlSubsidio> listaControlSubsidio(@PathVariable ControlSubsidio controlSubsidio) {
         return paqueteHabilitadoService.findByControlSubsidio(controlSubsidio);
     }
 
     @GetMapping("/paqueteHabilitado/beneficiario/{idBeneficiario}")
-    public List<PaqueteHabilitado> devPaqueteHabilitado(@PathVariable Long idBeneficiario){
+    public List<PaqueteHabilitado> devPaqueteHabilitado(@PathVariable Long idBeneficiario) {
         return paqueteHabilitadoService.devPaqueteHabilitado(idBeneficiario);
     }
 

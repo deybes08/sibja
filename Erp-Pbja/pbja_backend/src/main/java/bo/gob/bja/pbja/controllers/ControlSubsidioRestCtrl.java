@@ -22,8 +22,10 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.pbja.entities.ControlSubsidio;
 import bo.gob.bja.pbja.entities.Subsidio;
+import bo.gob.bja.pbja.entities.TipoArea;
 import bo.gob.bja.pbja.parametros.RangoFechaPaquete;
 import bo.gob.bja.pbja.services.IControlSubsidioService;
+import bo.gob.bja.pbja.services.ITipoAreaService;
 
 @RestController
 @RequestMapping("/api")
@@ -31,6 +33,9 @@ public class ControlSubsidioRestCtrl {
     
     @Autowired
     private IControlSubsidioService controlSubsidioService;
+
+    @Autowired
+    private ITipoAreaService tipoAreaService;
     
     @GetMapping("/controlSubsidio")
     public List<ControlSubsidio> index(){
@@ -330,16 +335,18 @@ public class ControlSubsidioRestCtrl {
     }
 
     @GetMapping("/controlSubsidio/calculaVigencia/{tipoPaquete}/{control}")
-    public ResponseEntity<?> calculaFechaVigencia(@PathVariable Integer tipoPaquete, @PathVariable Date control){
+    public ResponseEntity<?> calculaFechaVigencia(@PathVariable Long tipoPaquete, @PathVariable Date control){
         Map<String, Object> response = new HashMap<>();
         LocalDate pFechaControl = control.toLocalDate();
         LocalDate pFechaRespuesta = pFechaControl;
         
-        if(tipoPaquete == 0){//URBANO
-            pFechaRespuesta = pFechaControl.plusDays(44);
+        TipoArea tipoArea = tipoAreaService.findById(tipoPaquete);
+        
+        if(tipoPaquete == 24){//URBANO
+            pFechaRespuesta = pFechaControl.plusDays(tipoArea.getDiasLimiteRecojo());
         }
-        else if(tipoPaquete == 1){//RURAL
-            pFechaRespuesta = pFechaControl.plusDays(89);
+        else if(tipoPaquete == 25){//RURAL
+            pFechaRespuesta = pFechaControl.plusDays(tipoArea.getDiasLimiteRecojo());
         }
         else {
             response.put("mensaje", "Parametro no valido");
