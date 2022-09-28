@@ -4,7 +4,6 @@ import java.sql.Date;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.joda.time.LocalDate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 import bo.gob.bja.pbja.dao.IPaqueteHabilitadoDao;
 import bo.gob.bja.pbja.dto.BeneficiarioHabilitado;
 import bo.gob.bja.pbja.entities.ControlSubsidio;
-import bo.gob.bja.pbja.entities.Paquete;
 import bo.gob.bja.pbja.entities.PaqueteHabilitado;
 import bo.gob.bja.pbja.services.IPaqueteHabilitadoService;
 
