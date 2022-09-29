@@ -36,10 +36,10 @@ public class SeguimientoBeneficiarioRestCtrl {
         		CorresponsabilidadesBeneficiarioDTO corres = new CorresponsabilidadesBeneficiarioDTO();
         		
         		corres.setId(corresponsabilidad.getId());
-        		corres.setFechaRegistro(corresponsabilidad.getFechaRegistro());
+        		corres.setFechaInscripcion(corresponsabilidad.getFechaInscripcion());
         	    corres.setCodigoBeneficiario(corresponsabilidad.getCodigoBeneficiario());
         	    corres.setFechaUltimaMenstruacion(corresponsabilidad.getFechaUltimaMenstruacion());
-        	    corres.setFechaUltimoParto(corresponsabilidad.getFechaUltimoParto());
+        	    corres.setFechaNacimiento(corresponsabilidad.getFechaNacimiento());
         	    corres.setNombreCompleto(corresponsabilidad.getNombreCompleto());
         	    corres.setIdEstablecimiento(corresponsabilidad.getIdEstablecimiento());
         	    corres.setEstablecimiento(corresponsabilidad.getEstablecimiento());

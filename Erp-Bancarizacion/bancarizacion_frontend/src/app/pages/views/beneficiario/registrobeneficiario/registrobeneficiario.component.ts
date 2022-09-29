@@ -65,6 +65,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
   /*Usuario*/
   dusuario: Usuario = new Usuario();
   ddepartamentoUsuario: Departamento = new Departamento();
+  habilitar: Boolean = false;
 
   constructor(private beneficiarioService: BeneficiarioService,private personaBJAService: PersonaBJAService, private ngModal:NgbModal, private loginService: LoginService,
     private usuarioService: UsuarioService ){ 
@@ -216,8 +217,8 @@ export class RegistrobeneficiarioComponent implements OnInit {
     this.dbeneficiario.fechaNacimiento = this.dpersonaBJA.fechaNacimiento;
     this.dbeneficiario.celular = this.dpersonaBJA.celular;
 
-    if(this.dpersonaBJA.cuentaBancaria !== 0){
-      this.dbeneficiario.cuentaBanco = this.dpersonaBJA.cuentaBancaria;
+    if(parseInt(this.dpersonaBJA.cuentaBancariaUsuario) !== 0){
+      this.dbeneficiario.cuentaBanco = parseInt(this.dpersonaBJA.cuentaBancariaUsuario);
     }     
 
     this.getPersonasObservaciones(this.dpersonaBJA.documentoIdentidad,this.dpersonaBJA.codigoUnico);
@@ -239,18 +240,20 @@ export class RegistrobeneficiarioComponent implements OnInit {
       this.dseguimiento.fechaRegistro = new Date();
       this.dbeneficiario.seguimientos.push(this.dseguimiento);
 
-      if(this.dpersonaBJA.cuentaBancaria !== 0){
+      if(parseInt(this.dpersonaBJA.cuentaBancariaUsuario) !== 0){
         if(this.dbeneficiario.cuentaBanco.toString().length == 14)
         {
           if(this.dbeneficiario.cuentaBanco === this.dbeneficiario.cuentaBancoInformatico){
             this.dbeneficiario.id = this.dpersonaBJA.id;
             this.dbeneficiario.codigoUnico = this.dpersonaBJA.codigoUnico; 
      
+            this.habilitar = true;
             this.beneficiarioService.createBeneficiario(this.dbeneficiario).subscribe((response) => {
               this.dbeneficiario = response.Beneficiario;
               this.ngModal.dismissAll();  
             
               this.ngModal.open(amdocumentos, this.modalOptions);    
+              this.progreso = 0; this.progreso1 = 0;
               this.titulo = "Subir Documento Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
             });
           }else{
@@ -276,11 +279,13 @@ export class RegistrobeneficiarioComponent implements OnInit {
           this.dbeneficiario.id = this.dpersonaBJA.id;
           this.dbeneficiario.codigoUnico = this.dpersonaBJA.codigoUnico; 
     
+          this.habilitar = true;
           this.beneficiarioService.createBeneficiario(this.dbeneficiario).subscribe((response) => {
             this.dbeneficiario = response.Beneficiario;
             this.ngModal.dismissAll();
 
             this.ngModal.open(amdocumentos, this.modalOptions);   
+            this.progreso = 0; this.progreso1 = 0;
             this.titulo = "Subir Documento Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
           });
         }else{
@@ -336,6 +341,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
   amDocumentos(personabja, amdocumentos) {
     this.getBeneficiarioDocumentoIdentidad(personabja,amdocumentos);
     this.nuevo = false;
+    this.progreso = 0; this.progreso1 = 0;
   }  
 
   seleccionarExtractoBancario(event) {
@@ -407,6 +413,8 @@ export class RegistrobeneficiarioComponent implements OnInit {
         this.progreso = Math.round((event.loaded / event.total) * 100);
       } else if (event.type === HttpEventType.Response) {
         let response: any = event.body;
+
+        this.habilitar = false;
         //this.getPersonasSinCuentaPaginado(this.buscar,this.estado);
         this.ngModal.dismissAll();
         swal.fire(
@@ -427,6 +435,7 @@ export class RegistrobeneficiarioComponent implements OnInit {
     this.dseguimiento = new Seguimiento();
     this.dpersonaBJA = personabja;  
     this.nuevo = false;
+    this.progreso = 0; this.progreso1 = 0;
   }  
 
   normal(){

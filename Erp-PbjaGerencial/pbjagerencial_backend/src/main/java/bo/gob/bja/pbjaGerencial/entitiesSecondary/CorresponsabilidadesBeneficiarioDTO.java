@@ -20,14 +20,14 @@ public class CorresponsabilidadesBeneficiarioDTO implements Serializable {
 	@Id  
     @Column(name = "Id")
     private Long id;                     
-    @Column(name = "FechaRegistro")
-    private LocalDate fechaRegistro;       
+    @Column(name = "FechaInscripcion")
+    private LocalDate fechaInscripcion;       
     @Column(name = "CodigoBeneficiario")
     private String codigoBeneficiario;     
     @Column(name = "FechaUltimaMenstruacion")
     private LocalDate fechaUltimaMenstruacion;
-    @Column(name = "FechaUltimoParto")
-    private LocalDate fechaUltimoParto;        
+    @Column(name = "FechaNacimiento")
+    private LocalDate fechaNacimiento;        
     @Column(name = "NombreCompleto")
     private String nombreCompleto;          
     @Column(name = "IdEstablecimiento")
