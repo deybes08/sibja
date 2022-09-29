@@ -84,4 +84,9 @@ export const mensajes = {
   }
 };
 
+export const httpOptionsPDF = {
+  responseType: 'arraybuffer' as 'json',
+
+};
+
 

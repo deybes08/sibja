@@ -33,6 +33,8 @@ import { DetalleRequisitoComponent } from './pages/views/detalle-requisito/detal
 import { DocumentoAsignacionComponent } from './pages/views/documento-asignacion/documento-asignacion.component';
 import {TipoPermisoComponent} from './pages/views/tipo-permiso/tipo-permiso.component';
 import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar-permisos.component';
+import { ReportesCentrosComponent } from './pages/views/reportes-personal/reportes-centros.component';
+import { ReportesPersonalComponent } from './pages/views/reportes-personal/reportes-personal.component';
 
 // Home
 
@@ -71,7 +73,9 @@ const routes: Routes = [
   { path: 'detalleRequisitos', component: DetalleRequisitoComponent, canActivate: [AuthGuard], data: { title: 'Detalle Requisitos' } },
   { path: 'documentoAsignacion', component: DocumentoAsignacionComponent, canActivate: [AuthGuard], data: { title: 'Documento Asignación' } },
   { path: 'tipopermisos', component: TipoPermisoComponent, canActivate: [AuthGuard], data: { title: 'Gestionar tipo de permisos' } },
-  { path: 'permisoEspecial', component: ListarPermisosComponent, canActivate: [AuthGuard], data: { title: 'Permisos Especiales' } }
+  { path: 'permisoEspecial', component: ListarPermisosComponent, canActivate: [AuthGuard], data: { title: 'Permisos Especiales' } },
+  { path: 'reporteCentros', component: ReportesCentrosComponent, canActivate: [AuthGuard], data: { title: 'Reporte Centros' } },
+  { path: 'reportePersonal', component: ReportesPersonalComponent, canActivate: [AuthGuard], data: { title: 'Reporte Personal' } }
 ];
 
 @NgModule({
