@@ -4,7 +4,6 @@ import java.sql.Date;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.joda.time.LocalDate;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -12,7 +11,6 @@ import org.springframework.transaction.annotation.Transactional;
 import bo.gob.bja.pbja.dao.IPaqueteHabilitadoDao;
 import bo.gob.bja.pbja.dto.BeneficiarioHabilitado;
 import bo.gob.bja.pbja.entities.ControlSubsidio;
-import bo.gob.bja.pbja.entities.Paquete;
 import bo.gob.bja.pbja.entities.PaqueteHabilitado;
 import bo.gob.bja.pbja.services.IPaqueteHabilitadoService;
 
@@ -46,11 +44,6 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService{
         paqueteHabilitadoDao.deleteById(id);
     }
 
-    // @Override
-    // public List<Paquete> findByPaquete(Paquete paquete) {
-    //     return paqueteHabilitadoDao.findByPaquete(paquete);
-    // }
-
     @Override
     public List<ControlSubsidio> findByControlSubsidio(ControlSubsidio controlSubsidio) {
         return paqueteHabilitadoDao.findByControlSubsidio(controlSubsidio);
@@ -70,19 +63,27 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService{
         for (Object[] objeto: datos) {
             BeneficiarioHabilitado beneficiarioHabilitado = new BeneficiarioHabilitado();
 
-            beneficiarioHabilitado.setNro_ticket(Long.parseLong(objeto[0].toString()));
-            beneficiarioHabilitado.setNro_celuda(objeto[1].toString());
-            beneficiarioHabilitado.setComplemento(objeto[2].toString());
-            beneficiarioHabilitado.setExtension(objeto[3].toString());
-            beneficiarioHabilitado.setNombres(objeto[4].toString());
-            beneficiarioHabilitado.setPrimer_apellido(objeto[5].toString());
-            beneficiarioHabilitado.setSegundo_apellido(objeto[6].toString());
-            beneficiarioHabilitado.setFecha_nacimiento(objeto[7].toString());
-            beneficiarioHabilitado.setFecha_control_medico(objeto[8].toString());
-            beneficiarioHabilitado.setNro_paquete(Integer.parseInt(objeto[9].toString()));
-            beneficiarioHabilitado.setCi_titular(objeto[10].toString());
-            beneficiarioHabilitado.setFecha_nacimiento_titular(objeto[11].toString());
-            beneficiarioHabilitado.setNombre_completo_titular(objeto[12].toString());
+            beneficiarioHabilitado.setCodigo_paquete_habilitado(Long.parseLong(objeto[0].toString()));
+            beneficiarioHabilitado.setTipo_paquete(objeto[1].toString());
+            beneficiarioHabilitado.setNumero_formulario(objeto[2].toString());
+            beneficiarioHabilitado.setMes_gestacion(Integer.parseInt(objeto[3].toString()));
+            beneficiarioHabilitado.setFecha_control_medico(objeto[4].toString());
+            beneficiarioHabilitado.setFecha_limite_del(objeto[5].toString());
+            beneficiarioHabilitado.setFecha_limite_al(objeto[6].toString());
+            beneficiarioHabilitado.setMunicipio(objeto[7].toString());
+            beneficiarioHabilitado.setBeneficiario_documento_identidad(objeto[8].toString());
+            beneficiarioHabilitado.setBeneficiario_complemento(objeto[9].toString());
+            beneficiarioHabilitado.setBeneficiario_expedido(objeto[10].toString());
+            beneficiarioHabilitado.setBeneficiario_nombres(objeto[11].toString());
+            beneficiarioHabilitado.setBeneficiario_primer_apellido(objeto[12].toString());
+            beneficiarioHabilitado.setBeneficiario_segundo_apellido(objeto[13].toString());
+            beneficiarioHabilitado.setBeneficiario_tercer_apellido(objeto[14].toString());
+            beneficiarioHabilitado.setBeneficiario_fecha_nacimiento(objeto[15].toString());
+            beneficiarioHabilitado.setPersona_autorizada_documento_identidad(objeto[16].toString());
+            beneficiarioHabilitado.setPersona_autorizada_fecha_nacimiento(objeto[17].toString());
+            beneficiarioHabilitado.setPersona_autorizada_nombre_completo(objeto[18].toString());
+            beneficiarioHabilitado.setMedico_nombre_completo(objeto[19].toString());
+
 
             beneficiariosHabilitados.add(beneficiarioHabilitado);
         }
