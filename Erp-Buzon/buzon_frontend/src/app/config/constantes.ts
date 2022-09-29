@@ -1,4 +1,5 @@
 export var siglaSistema = 'app-buzon';
+export var descripcionSistema = "Buzon Reclamos";
 
 export const eliminar = ({
   title: 'Estás seguro?',

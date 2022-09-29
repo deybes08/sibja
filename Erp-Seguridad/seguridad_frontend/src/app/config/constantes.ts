@@ -1,5 +1,5 @@
-
 export var siglaSistema = "app-seguridad";
+export var descripcionSistema = "Seguridad";
 
 export const eliminar = ({
     title: 'Estás seguro?',

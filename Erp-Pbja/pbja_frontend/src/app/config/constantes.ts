@@ -1,4 +1,5 @@
 export var siglaSistema = "app-pbja";
+export var descripcionSistema = "Subsidio Universal";
 
 export const eliminar = ({
     title: 'Estás seguro?',

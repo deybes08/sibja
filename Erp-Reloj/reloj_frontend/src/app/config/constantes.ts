@@ -1,4 +1,5 @@
 export var siglaSistema = "app-reloj";
+export var descripcionSistema = "Marcador Biometrico";
 
 export const eliminar = ({
     title: 'Estás seguro?',
