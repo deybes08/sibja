@@ -1113,7 +1113,24 @@
                 <!-- Primer Paquete -->
                 <div class="col-md-6">
                     <div class="col-md-12 alert alert-warning text-center" [hidden]="verControlFechaMedico">
-                        <h2>Para registrar los datos del paquete, primeramente debe verificar la fecha de control del medico</h2>
+                        <h2>Para registrar los datos del paquete, primeramente debe verificar la fecha de control del médico</h2>
+
+                        <table class="table table-hover table-stripet" *ngIf="rangoFechaPaquetes?.length>0">
+                            <thead>
+                                <tr>
+                                    <th>numero paquete</th>
+                                    <th>desde</th>
+                                    <th>hasta</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr *ngFor="let rangoFechaPaquete of rangoFechaPaquetes; let i = index " >
+                                    <td>{{ rangoFechaPaquete.numeroPaquete }}</td>
+                                    <td>{{ rangoFechaPaquete.fechaDesde }}</td>
+                                    <td>{{ rangoFechaPaquete.fechaHasta }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
                     </div>
                     <div class="col-md-12" [hidden]="!verControlFechaMedico">
                         <div class="panel panel-success">

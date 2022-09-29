@@ -1318,54 +1318,64 @@ export class AdministradorSuppvComponent implements OnInit {
               if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion != null
                 && this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl != null){
 
-                  this.controlSubsidioService.getcalculaFechaVigencia(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.tipoArea.idParametrica, this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl)
+                  this.controlSubsidioService.getGeneraCronogramaSuppv(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion)
                   .subscribe((response) => {
-                    if(response.mensaje == 'OK'){
-                      this.fechaHastaVigenciaNuevoEdicion = response.fechaHasta;
+                    if(response.length > 0){
+                      this.rangoFechaPaquetes = response;
+
+                      console.log(this.rangoFechaPaquetes);
+                      if(this.rangoFechaPaquetes.length == 0){
+                        this.controlSubsidioService.getcalculaFechaVigencia(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.tipoArea.idParametrica, this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl)
+                        .subscribe((response) => {
+                          if(response.mensaje == 'OK'){
+                            this.fechaHastaVigenciaNuevoEdicion = response.fechaHasta;
+                          }
+                        }); 
+                
+                        this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
+                          this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion
+                          ,this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl)
+                        .subscribe((response) => {
+                          if(response.mensaje == 'OK'){
+                            this.verControlesModal = true;
+                            var fech1 = new Date(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion+' 00:00:00');
+                            this.fechaFUM = { year: Number(fech1.getFullYear()) 
+                              , month: Number(fech1.getMonth())+1, day: Number(fech1.getDate()) };
+                            if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimoParto != undefined){
+                              var fech2 = new Date(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimoParto+' 00:00:00');
+                              this.fechaFUP = { year: Number(fech2.getFullYear()) 
+                                , month: Number(fech2.getMonth())+1, day: Number(fech2.getDate()) };
+                            }
+                            else{
+                              this.fechaFUP = undefined;
+                            }
+        
+                            this.numeroPaqueteHabilitado = response.nroPaquete;
+                            this.mesGestacionActual = response.mesGestacion;
+                            this.fechaDesde = response.fechaDesde;
+                            this.fechaHasta = response.fechaHasta;
+                
+                            this.paqueteHabilitadoNuevoEdicion.numeroPaquete = response.nroPaquete;
+                            this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.fechaHabilitacion = 
+                                this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl;
+                            this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.estado = true;
+                            this.paqueteHabilitadoNuevoEdicion.controlSubsidio.primeraHabilitacion = true;
+                            this.paqueteHabilitadoNuevoEdicion.controlSubsidio.estadoControlSubsidio = 'HABILITADO';
+                            this.paqueteHabilitadoNuevoEdicion.controlSubsidio.estado = true;
+                
+                            this.verControlFechaMedico = true;
+                          }
+                          else{
+                            swal.fire(
+                              "Alerta!!",
+                              `<b>Mensaje:</b> : ${response.mensaje}`,
+                              "warning"
+                            );
+                          }
+                        });
+                      }                      
                     }
-                  }); 
-          
-                  this.controlSubsidioService.getCalculaRangoFechasHabilitacion(
-                    this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion
-                    ,this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl)
-                  .subscribe((response) => {
-                    if(response.mensaje == 'OK'){
-                      this.verControlesModal = true;
-                      var fech1 = new Date(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion+' 00:00:00');
-                      this.fechaFUM = { year: Number(fech1.getFullYear()) 
-                        , month: Number(fech1.getMonth())+1, day: Number(fech1.getDate()) };
-                      if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimoParto != undefined){
-                        var fech2 = new Date(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimoParto+' 00:00:00');
-                        this.fechaFUP = { year: Number(fech2.getFullYear()) 
-                          , month: Number(fech2.getMonth())+1, day: Number(fech2.getDate()) };
-                      }
-                      else{
-                        this.fechaFUP = undefined;
-                      }
-  
-                      this.numeroPaqueteHabilitado = response.nroPaquete;
-                      this.mesGestacionActual = response.mesGestacion;
-                      this.fechaDesde = response.fechaDesde;
-                      this.fechaHasta = response.fechaHasta;
-          
-                      this.paqueteHabilitadoNuevoEdicion.numeroPaquete = response.nroPaquete;
-                      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.fechaHabilitacion = 
-                          this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl;
-                      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.estado = true;
-                      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.primeraHabilitacion = true;
-                      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.estadoControlSubsidio = 'HABILITADO';
-                      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.estado = true;
-          
-                      this.verControlFechaMedico = true;
-                    }
-                    else{
-                      swal.fire(
-                        "Alerta!!",
-                        `<b>Mensaje:</b> : ${response.mensaje}`,
-                        "warning"
-                      );
-                    }
-                  });
+                  });                  
               }
 
             }
