@@ -75,6 +75,8 @@ import { OficinaComponent } from './pages/views/oficina/oficina.component';
 import { PaginadorComponent } from './components/paginador/paginador.component';
 import { DetalleRequisitoComponent } from './pages/views/detalle-requisito/detalle-requisito.component';
 import { DocumentoAsignacionComponent } from './pages/views/documento-asignacion/documento-asignacion.component';
+import { TipoPermisoComponent } from './pages/views/tipo-permiso/tipo-permiso.component';
+import { AutorizarPermisosComponent } from './pages/views/autorizar-permisos/autorizar-permisos.component';
 
 @NgModule({
   declarations: [
@@ -88,11 +90,11 @@ import { DocumentoAsignacionComponent } from './pages/views/documento-asignacion
     FloatSubMenuComponent,
     HomeComponent,
     PerfilusuarioComponent,
-    KpermisosComponent,   
-    HomeComponent,  
-    EmpleadoComponent, 
-    TipodocumentoComponent, 
-    GeneroComponent, 
+    KpermisosComponent,
+    HomeComponent,
+    EmpleadoComponent,
+    TipodocumentoComponent,
+    GeneroComponent,
     VacacionComponent,
     FilepersonalComponent,
     PaginadorComponent,
@@ -117,7 +119,9 @@ import { DocumentoAsignacionComponent } from './pages/views/documento-asignacion
     RequisitoComponent,
     OficinaComponent,
     DetalleRequisitoComponent,
-    DocumentoAsignacionComponent
+    DocumentoAsignacionComponent,
+    TipoPermisoComponent,
+    AutorizarPermisosComponent
   ],
   imports: [
     AppRoutingModule,
@@ -135,7 +139,7 @@ import { DocumentoAsignacionComponent } from './pages/views/documento-asignacion
     HttpClientModule,
     //material componentes
     MatDatepickerModule,
-    MatNativeDateModule, 
+    MatNativeDateModule,
     MatMomentDateModule,
     MatInputModule,
 
@@ -150,17 +154,17 @@ import { DocumentoAsignacionComponent } from './pages/views/documento-asignacion
 
   ],
   providers: [
-    Title, 
+    Title,
     {provide: MAT_DATE_LOCALE, useValue: 'es-BO'},
     {provide: PERFECT_SCROLLBAR_CONFIG,
     useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG},
     {provide: LocationStrategy, useClass: HashLocationStrategy},
-    
+
     {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
     {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true},
     MatDatepickerModule,
     MatNativeDateModule
-    
+
   ],
   bootstrap: [AppComponent]
 })

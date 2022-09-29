@@ -36,6 +36,7 @@
     "ng2-nvd3": "^2.0.0",
     "ngx-bootstrap": "^5.2.0",
     "ngx-perfect-scrollbar": "^8.0.0",
+    "npkill": "^0.8.3",
     "rxjs": "^6.5.2",
     "rxjs-compat": "^6.5.2",
     "simple-line-icons": "^2.4.1",

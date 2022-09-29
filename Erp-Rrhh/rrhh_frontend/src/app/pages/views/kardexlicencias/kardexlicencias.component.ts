@@ -1,473 +1,501 @@
-import { HttpEventType } from '@angular/common/http';
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { tap } from 'rxjs/operators';
+import {HttpEventType} from '@angular/common/http';
+import {Component, OnInit} from '@angular/core';
+import {Router} from '@angular/router';
+import {NgbCalendar, NgbDate, NgbDatepickerConfig, NgbDateStruct, NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
+import {tap} from 'rxjs/operators';
 import swal from 'sweetalert2';
-import { environment } from '../../../../environments/environment';
-import { PaginadorService } from '../../../components/paginador/paginador.service';
-import { Empleado } from '../../../entities/empleado';
-import { FilePersonal } from '../../../entities/filepersonal';
-import { KardexLicencia } from '../../../entities/kardexlicencia';
-import { KardexlicenciasService } from '../kardexlicencias/kardexlicencias.service';
-import { LoginService } from '../login/login.service';
+import {PaginadorService} from '../../../components/paginador/paginador.service';
+import {Empleado} from '../../../entities/empleado';
+import {FilePersonal} from '../../../entities/filepersonal';
+import {LoginService} from '../login/login.service';
+import {TipoPermisoService} from '../tipo-permiso/tipo-permiso.service';
+import {TipoPermiso} from '../../../entities/TipoPermiso';
+import {fecha, formatdatepicker, formatofecha, mensajes} from '../../../config/constantes';
+import {FilePersonalService} from '../filepersonal/file-personal.service';
+import {PermisoService} from '../permiso/permiso.service';
+import {Permiso} from '../../../entities/Permiso';
+import {ParametrosBusquesdaPermisos, TipoEstado} from '../../../parametros/ParametrosBusquesdaPermisos';
+import {RevisionPermisosService} from '../revision-permisos/revision-permisos.service';
+import {RevisionPermiso} from '../../../entities/RevisionPermiso';
+import {ParametrosReporte} from '../../../parametros/ParametrosReporte';
+import {catchError} from 'rxjs/operators';
+import {throwError} from 'rxjs';
+
 
 @Component({
   selector: 'app-kardexlicencias',
   templateUrl: './kardexlicencias.component.html',
-  styleUrls: ['../../../components/paginador/paginador.component.css']
+  styleUrls: []
 })
 export class KardexlicenciasComponent implements OnInit {
-	private host=`${environment.host}/api/licencia`;
-  	tituloPanel: string = "KARDEX LICENCIAS";
-	modalOptions: NgbModalOptions;
 
-	nroIdUsuario:number;
-	valorFechaInicio: Date = new Date();
-	valorFechaTermino: Date = new Date();
-	valorHoraInicio: string;
-	valorHoraTermino: string;
-	valorListaEstado: string;
+  tituloPanel: string;
+  modalOptions: NgbModalOptions;
+  modalOptionsDetalle: NgbModalOptions;
+  valorHoraInicioModal: string;
+  valorHoraTerminoModal: string;
+  total: number;
+  titulo: string;
+  filespersonal: FilePersonal[];
+  filepersonal: FilePersonal;
+  nuevo: Boolean;
+  estadoBoton: boolean;
+  empleado: Empleado;
+  rutaArchivoAdjunto: string = '';
+  rutaImagen: string = '';
 
-	valorFechaInicioModal: Date = new Date();
-	valorFechaTerminoModal: Date = new Date();
-	valorHoraInicioModal: string;
-	valorHoraTerminoModal: string;
+  tipoPermisos: TipoPermiso[];
+  tipoPermiso: TipoPermiso;
+  mensajesError: object = {};
+  motivo: string;
+  permisos: Permiso[];
+  permiso: Permiso;
+  parametrosBusqueda: ParametrosBusquesdaPermisos;
+  cargando: boolean;
+  idJustificacion: number;
+  fechaSolicitud: Date;
+  pFechas: boolean;
+  detallePermiso: {};
+  parametrosReporte: ParametrosReporte;
+  reporteUrl: string;
 
-	total:number;
-	titulo: string;
+  /********** calendar **************/
+  date: { year: number, month: number };
+  valorFechaInicioModal: NgbDateStruct;
+  valorFechaTerminoModal: NgbDateStruct;
+  isDisabledInicio;
+  isDisabledFin;
+  dateSelect: NgbDateStruct;
 
-	kardexlicencias :KardexLicencia[];
-	kardexlicencia: KardexLicencia;
-	plantillaKardexLicencia: KardexLicencia;
+  /********** paginador **************/
+  itemsPage: number;
+  currenPage: number;
+  totalElements: number;
+  totalPages: number;
+  pagina: number;
+  buscar: string;
+  pageSize: number;
 
-	filespersonal :FilePersonal[];
-	filepersonal: FilePersonal;
-	plantillaFilePersonal: FilePersonal;
+  constructor(
+    private loginService: LoginService,
+    private router: Router,
+    private ngModal: NgbModal,
+    private paginadorService: PaginadorService,
+    private tipoPermisoService: TipoPermisoService,
+    private filePersonalService: FilePersonalService,
+    private permisoService: PermisoService,
+    private revisionPermisoService: RevisionPermisosService,
+    private calendar: NgbCalendar,
+    private config: NgbDatepickerConfig
+  ) {
+    this.modalOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'lg',
+      centered: true
+    };
+    this.modalOptionsDetalle = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'md',
+      centered: true
+    };
 
-	nuevo: Boolean;
-	estadoBoton: boolean;
-	permitirActualizar:boolean = false;
-	habilitarBotonGuardar:boolean = false;
+    config.outsideDays = 'hidden'; // se ocultan los días que no pertenencen al mes
+    const hoy = new Date();
+    this.valorFechaInicioModal = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
+    this.valorFechaTerminoModal = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
+    this.dateSelect = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
 
-	/*******Para paginador*******/
-	buscar:any;
-	paginas: number[];
-	botonActivoPaginador:number = 0;
-	parametrosBusqueda:object = {};
-	/****************************/
+    config.minDate = { year: hoy.getFullYear(), month: hoy.getMonth() + 1, day: hoy.getDay() };
+    // se desabilita los días anteriores a la fecha actual
+    config.markDisabled = (date: NgbDate) => {
+      return calendar.getWeekday(date) >= 6 || date.day < this.dateSelect.day;
+    };
 
-	archivoSeleccionado: File;
-	progreso: number = 0;
-	empleado: Empleado;
-	rutaArchivoAdjunto: string = "";
-	rutaImagen: string = "";
+  }
 
-	constructor(private loginService: LoginService, private kardexlicenciasService: KardexlicenciasService, private router: Router,
-		private ngModal:NgbModal, private paginadorService:PaginadorService) {
-		this.modalOptions= {
-			backdrop: 'static',
-			backdropClass: 'customBackdrop',
-			keyboard: false,
-			size: 'lg'
-		};
-	}
+  ngOnInit() {
+    this.tituloPanel = 'PERMISOS SOLICITADOS';
+    this.parametrosBusqueda = new ParametrosBusquesdaPermisos(TipoEstado.TODOS, '2022-01-01', fecha(new Date()),
+      '08:00', '16:30', this.loginService.usuario.idusuario);
+    this.pagina = 0;
+    this.cargando = false;
+    this.getAllTipoPermisos();
+    this.getFilePersonalUsurario(this.loginService.usuario.idusuario);
+    this.getAllPermisosUsuario(this.parametrosBusqueda);
+    this.motivo = '';
+    this.pFechas = true;
+    this.detallePermiso = {};
+    this.parametrosReporte = new ParametrosReporte();
+  }
 
-	ngOnInit() {
-		if(!this.loginService.isAuthenticated()){
-			this.router.navigate(['login']);
-		}
-		this.nroIdUsuario = this.loginService._usuario.idusuario;
-		this.valorListaEstado = "Todos";
-		this.getUsuarioFilePersonal('idusuario', this.nroIdUsuario, 'busqueda', 0, true);
-		this.getUsuarioLicencias('idusuario', this.nroIdUsuario, 'busqueda', 0, true);
-		this.estadoBoton = true;
+  obtenerFechasPermitidas() {
+    // debugger
+    // this.valorFechaTerminoModal = this.valorFechaInicioModal;
+    let diasParaHabilitar = 0;
+    let fechaHabilitada: NgbDate;
+    const diaSemana = this.calendar.getWeekday(new NgbDate(this.valorFechaInicioModal.year, this.valorFechaInicioModal.month, this.valorFechaInicioModal.day));
+    const totalDiasMes = new Date(this.valorFechaInicioModal.year, this.valorFechaInicioModal.month, 0).getDate();
+    const totalDiasSemana = 7;
+    const diasRestantesSemana = totalDiasSemana - (diaSemana - 1);
+    const diasNoHabiles = 2;
+    const diasDisponibles = diasRestantesSemana - diasNoHabiles;
+    const diasSolicitados = this.tipoPermiso.cantidadMaxima;
 
-		this.rutaImagen = `${environment.host}/api/uploads/archivos/`;
-	}
+    if (diasSolicitados > diasDisponibles) {
+      diasParaHabilitar = diasSolicitados + diasNoHabiles;
+    } else {
+      diasParaHabilitar = diasSolicitados;
+    }
+    if (this.valorFechaInicioModal.day + diasParaHabilitar >= totalDiasMes && diasSolicitados > diasDisponibles) {
+      this.valorFechaTerminoModal.month = this.valorFechaInicioModal.month + 1;
+      this.valorFechaTerminoModal.day = (diasParaHabilitar + this.valorFechaInicioModal.day) - totalDiasMes;
+      this.valorFechaTerminoModal.day -= 1;
+      fechaHabilitada = new NgbDate(
+        this.valorFechaInicioModal.year,
+        this.valorFechaTerminoModal.month,
+        this.valorFechaTerminoModal.day
+      );
+    } else {
+      this.valorFechaTerminoModal.month = this.valorFechaInicioModal.month;
+      this.valorFechaTerminoModal.day = this.valorFechaInicioModal.day + diasParaHabilitar - 1;
+      fechaHabilitada = new NgbDate(
+        this.valorFechaInicioModal.year,
+        this.valorFechaInicioModal.month,
+        this.valorFechaTerminoModal.day
+      );
+    }
 
-	getUsuarioFilePersonal(clave, valor, disparador, pagina, ejecutarBusqueda){
-		if(disparador == "paginador"){
-			if (this.buscar == null || this.buscar === '' || this.buscar === undefined) {
-			  	valor = '*';
-			}else{
-			  	valor = this.buscar;
-			}
-		}else{
-			if (valor == null || valor === '' || valor === undefined) {
-			  	valor = '*';
-			}
-		}
+    this.isDisabledInicio = (date: NgbDate) => {
+      // deshabilita los fines de semana, los dias anteriores a la fecha actual solo del mes actual
+      return this.calendar.getWeekday(date) >= 6
+        || date.day < this.dateSelect.day
+        && date.month === this.dateSelect.month;
+    };
+    this.isDisabledFin = (date: NgbDate) => {
+      // deshabilita los fines de semana, los dias anteriores a la fecha actual solo del mes actual
+      // y los dias posteriores a las fechas permiidas
+      return this.calendar.getWeekday(date) >= 6
+        || date.day < this.valorFechaInicioModal.day
+        && date.month === this.valorFechaInicioModal.month
+        || date.after(fechaHabilitada);
+    };
+  }
 
-		if(disparador != "disparador"){
-			this.parametrosBusqueda[clave] = valor;
-		}
 
-		if(ejecutarBusqueda == true){
-			this.kardexlicenciasService.getFilePersonal(pagina, this.parametrosBusqueda)
-			.pipe(
-				tap(response => {
-					(response.content as FilePersonal);
-				})
-			).subscribe(response => {
-				this.filepersonal = response[0];
 
-				if(this.filepersonal == undefined){
-					swal.fire('File personal no encontrado', 'Por favor verifique que exista su file personal', 'error');
-				}
 
-				this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-				this.paginas = this.paginadorService.ordenarPaginador(pagina, response.totalPages);
-				this.paginas.reverse();
-			});
-		}
-	}
+  // Obtener el file personal del usuario logueado
+  getFilePersonalUsurario(idUsuario: number) {
+    this.filePersonalService.getFilePersonalUsuario(idUsuario).subscribe((data: FilePersonal) => {
+      this.filepersonal = data[0];
+    });
+  }
 
-	/***************************************************************************/
-	getUsuarioLicencias(clave, valor, disparador, pagina, ejecutarBusqueda){
-		if(disparador == "paginador"){
-			if (this.buscar == null || this.buscar === '' || this.buscar === undefined) {
-			  	valor = '*';
-			}else{
-			  	valor = this.buscar;
-			}
-		}else{
-			if (valor == null || valor === '' || valor === undefined) {
-			  	valor = '*';
-			}
-		}
+  // Recupera todos los tipos de permisos
+  getAllTipoPermisos() {
+    this.tipoPermisoService.getAllTipoPermisos().subscribe((data: TipoPermiso[]) => {
+      this.tipoPermisos = data; // .filter(tipo => tipo.estado === true); // solo con estado true
+    });
+  }
 
-		if(disparador != "disparador"){
-			this.parametrosBusqueda[clave] = valor;
-		}
+  // Lista todos los permisos solicitados por el usuario logueado
+  getAllPermisosUsuario(parametros: ParametrosBusquesdaPermisos) {
+    const { estado, fechaInicio, fechaFin, horaInicio, horaFin, idusuario } = parametros;
+    const _estado = estado === TipoEstado.TODOS ? '*' : estado;
+    this.cargando = true;
+    this.permisoService.listarPermisosUsuario(this.pagina, _estado, fechaInicio, fechaFin, idusuario)
+      .pipe(
+        tap(response => {
+          (response.content as Permiso[]).forEach(permiso => {});
+        })
+      ).subscribe((data) => {
+        this.permisos = data.content as Permiso[];
+        this.total = data.totalElements;
+        this.itemsPage = data.pageable.pageSize;
+        this.currenPage = data.pageable.pageNumber + 1;
+        this.totalElements = data.totalElements;
+        this.totalPages = data.totalPages;
+        this.cargando = false;
+      });
+  }
 
-		if(ejecutarBusqueda == true){
-			this.kardexlicenciasService.getLicencias(pagina, this.parametrosBusqueda)
-			.pipe(
-				tap(response => {
-				(response.content as KardexLicencia[]).forEach(kermiso => {});
-				})
-			).subscribe(response => {
-				this.kardexlicencias = response.content as KardexLicencia[];
-				this.total = response.numberOfElements;
+  cambioPagina(event) {
+    this.pagina = event - 1;
+    this.getAllPermisosUsuario(this.parametrosBusqueda);
+  }
 
-				this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-				this.paginas = this.paginadorService.ordenarPaginador(pagina, response.totalPages);
-				this.paginas.reverse();
-			});
-		}
-	}
+  buscarRegistros(parametros: ParametrosBusquesdaPermisos) {
+   this.getAllPermisosUsuario(parametros);
+  }
 
-	/***************************************************************************/
+  vaciarCampos() {
+    this.parametrosBusqueda.estado = TipoEstado.TODOS;
+    this.parametrosBusqueda.fechaInicio = '2022-01-01';
+    this.parametrosBusqueda.fechaFin = fecha(new Date());
+    this.parametrosBusqueda.horaInicio = '08:00';
+    this.parametrosBusqueda.horaFin = '16:30';
 
-	getAllByEstado(valorListaEstado:string, idusuario:number){
-		this.kardexlicenciasService.getAllPermisosByEstado(valorListaEstado, idusuario).subscribe((response)=>{
-			this.kardexlicencias = response;
-		  	this.total = response.length;
-		});
-	}
+    this.getAllPermisosUsuario(this.parametrosBusqueda);
+  }
 
-	seleccionarCampos(){
-		let horas = document.getElementById("horas");
+  validarDatos(disparador) {
+    /*const fechaHoy = new Date();
+    const fecha1 = new Date(this.valorFechaInicioModal);
+    const fecha2 = new Date(this.valorFechaTerminoModal);*/
+    let auxHoraTermino = [];
+    let auxHoraInicio = [];
+    this.mensajesError = [];
+    /*if (disparador === 'fechaInicio') {
+      if (fecha1.getDay() > 4) { // días hábiles
+        this.mensajesError['dias_habiles'] = mensajes['dias_habiles'];
+        this.valorFechaInicioModal = undefined;
+        swal.fire('Solo días hábiles', mensajes['dias_habiles'], 'error');
+      } else if (fecha1.getTime() < fechaHoy.getTime() - (24 * 60 * 60 * 1000) ) { // fecha elegida no sea anterior a la fecha actual
+        this.valorFechaInicioModal = undefined;
+        swal.fire('Fecha de inicio', mensajes['fecha_inicio'].anterior, 'error');
+        this.mensajesError['fecha_inicio'] = mensajes['fecha_inicio'].anterior;
+      }
+    }
+    if (disparador === 'fechaTermino') {
+      if (fecha2.getDay() > 4) { // días hábiles
+        this.mensajesError['dias_habiles'] = mensajes['dias_habiles'];
+        this.valorFechaTerminoModal = undefined;
+        swal.fire('Solo días hábiles', mensajes['dias_habiles'], 'error');
+      }  else if (fecha2.getDate() < fecha1.getDate()) { // fecha_fin elegida no sea anterior a la fecha_inicio
+        this.valorFechaTerminoModal = undefined;
+        swal.fire('Fecha fin', mensajes['fecha_fin'].anterior, 'error');
+        this.mensajesError['fecha_fin'] = mensajes['fecha_fin'].anterior;
+      } else {
+        if (fecha1.getDay() === 4) {
+          const dias = (fecha2.getDate() - fecha1.getDate()) - 2;
+          console.log('dias-if:', dias);
+          if (dias > this.tipoPermiso.cantidadMaxima) {
+            this.valorFechaTerminoModal = undefined;
+            swal.fire('Fecha fin', mensajes['fecha_fin'].fecha_maxima, 'error');
+            this.mensajesError['fecha_fin'] = mensajes['fecha_fin'].fecha_maxima;
+          }
+        } else {
+          const dias = ((fecha2.getDate() + 1) - (fecha1.getDate() + 1));
+          console.log('dias-else:', {fechafin: fecha2.getDate() + 1, fechaini: fecha1.getDate() + 1, dias});
+          if (dias > this.tipoPermiso.cantidadMaxima) {
+            this.valorFechaTerminoModal = undefined;
+            swal.fire('Fecha fin', mensajes['fecha_fin'].fecha_maxima, 'error');
+            this.mensajesError['fecha_fin'] = mensajes['fecha_fin'].fecha_maxima;
+          }
+        }
+      }
+    }*/
+    if (disparador === 'horaInicio') {
+      // auxHoraInicio = this.valorHoraInicioModal.split(':');
+      /*const horaInicio = this.valorHoraInicioModal;
+      console.log('horaInicio', horaInicio);*/
+    }
+    if (disparador === 'horaTermino') {
+      auxHoraTermino = this.valorHoraTerminoModal.split(':');
+      auxHoraInicio = this.valorHoraInicioModal.split(':');
+      const horas = parseInt(auxHoraTermino[0], 0) - parseInt(auxHoraInicio[0], 0);
+      if (horas === this.tipoPermiso.cantidadMaxima) {
+        if (parseInt(auxHoraTermino[1], 0) > 0) {
+          this.mensajesError['hora_termino'] = mensajes['hora_termino'].hora_maxima;
+          swal.fire('Horas permitidas', mensajes['hora_termino'].hora_maxima, 'error');
+          this.valorHoraTerminoModal = undefined;
+        } else {
+          if (horas > this.tipoPermiso.cantidadMaxima) {
+            this.mensajesError['hora_termino'] = mensajes['hora_termino'].hora_maxima;
+            swal.fire('Horas permitidas', mensajes['hora_termino'].hora_maxima, 'error');
+            this.valorHoraTerminoModal = undefined;
+          }
+        }
+      } else if (horas > this.tipoPermiso.cantidadMaxima) {
+        this.mensajesError['hora_termino'] = mensajes['hora_termino'].hora_maxima;
+        swal.fire('Horas permitidas', mensajes['hora_termino'].hora_maxima, 'error');
+        this.valorHoraTerminoModal = undefined;
+      }
+    }
+  }
 
-		if(this.kardexlicencia.concepto == "Matrimonio" || this.kardexlicencia.concepto == "Nacimiento de hijo" || this.kardexlicencia.concepto == "Fallecimiento"){
-			horas.style.visibility = "hidden";
-			horas.style.zIndex = "-1";
+  guardarPermiso() {
+    const fechaIni: Date = this.valorFechaInicioModal ? new Date(Date.parse(formatdatepicker(this.valorFechaInicioModal))) : undefined;
+    const fechaFin: Date = this.valorFechaTerminoModal ?  new Date(Date.parse(formatdatepicker(this.valorFechaTerminoModal))) : undefined;
+    const dataEnviar: Permiso = {
+      concepto: this.tipoPermiso.tipoPermiso,
+      motivo: this.motivo,
+      fechaInicio: fechaIni,
+      fechaTermino: fechaFin,
+      horaInicio: this.valorHoraInicioModal,
+      horaTermino: this.valorHoraTerminoModal,
+      estadoJustificacion: 'SOLICITADO',
+      filePersonal: this.filepersonal,
+      tipoPermiso: this.tipoPermiso,
+      fechaSolicitud: undefined,
+      idJustificacion: null
+    };
+    this.permisoService.createPermiso(dataEnviar).subscribe((data: Permiso) => {
+      swal.fire({
+        title: 'Nuevo Registro',
+        html: `<b>Permiso</b>: Se ha creado correctamente en la Base de Datos`,
+        icon: 'success',
+        confirmButtonColor: '#3085d6',
+        confirmButtonText: 'Si'
+      }).then(() => {
+        this.close();
+        this.getAllPermisosUsuario(this.parametrosBusqueda);
+      });
+    });
+  }
 
-			this.valorHoraInicioModal = "00:00";
-			this.valorHoraTerminoModal = "23:59";
-		}else{
-			horas.style.visibility = "visible";
-			horas.style.zIndex = "0";
-		}
+  editarPermiso() {
+    const fechaIni: Date = this.valorFechaInicioModal ? new Date(Date.parse(formatdatepicker(this.valorFechaInicioModal))) : undefined;
+    const fechaFin: Date = this.valorFechaTerminoModal ?  new Date(Date.parse(formatdatepicker(this.valorFechaTerminoModal))) : undefined;
+    const dataEnviar: Permiso = {
+      concepto: this.tipoPermiso.tipoPermiso,
+      motivo: this.motivo,
+      fechaInicio: fechaIni,
+      fechaTermino: fechaFin,
+      horaInicio: this.valorHoraInicioModal,
+      horaTermino: this.valorHoraTerminoModal,
+      estadoJustificacion: 'SOLICITADO',
+      filePersonal: this.filepersonal,
+      tipoPermiso: this.tipoPermiso,
+      fechaSolicitud: this.fechaSolicitud,
+      idJustificacion: this.idJustificacion
+    };
+    this.permisoService.updatePermiso(dataEnviar).subscribe((data: Permiso) => {
+      swal.fire({
+        title: 'Editar Registro',
+        html: `<b>Permiso</b>: Se ha actualizado correctamente en la Base de Datos`,
+        icon: 'success',
+        confirmButtonColor: '#3085d6',
+        confirmButtonText: 'Si'
+      }).then(() => {
+        this.close();
+        this.getAllPermisosUsuario(this.parametrosBusqueda);
+      });
+    });
+  }
 
-		if(this.nuevo == true){
-			this.resetCampos();
-		}
-	}
+  eliminarPermiso(id: number) {
+    swal.fire({
+      title: 'Esta seguro?',
+      text: '¡No podrás revertir esto!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, eliminalo!'
+    }).then((result) => {
+      if (result.value) {
+        this.permisoService.deletePermiso(id).subscribe((data) => {
+          swal.fire('Eliminado!', `${data.mensaje}`, 'success');
+          this.getAllPermisosUsuario(this.parametrosBusqueda);
+        });
+      }
+    });
+  }
 
-	vaciarCampos(){
-		this.parametrosBusqueda["estado"] = "Todos";
-		this.parametrosBusqueda["fechaInicio"] = undefined;
-		this.parametrosBusqueda["fechaTermino"] = undefined;
-		this.parametrosBusqueda["horaInicio"] = undefined;
-		this.parametrosBusqueda["horaTermino"] = undefined;
+  cambiar(uniTiempo: string) {
+    // this.obtenerFechasPermitidas();
+    const hoy = new Date();
+    this.valorFechaInicioModal = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
+    this.valorFechaTerminoModal = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
 
-		this.valorListaEstado = "Todos";
-		this.valorFechaInicio = undefined;
-		this.valorFechaTermino = undefined;
-		this.valorHoraInicio = undefined;
-		this.valorHoraTermino = undefined;
+    if (uniTiempo === 'DIAS') {
+      this.obtenerFechasPermitidas();
+      this.valorHoraInicioModal = undefined;
+      this.valorHoraTerminoModal = undefined;
+    } else {
+      this.valorFechaInicioModal = undefined;
+      this.valorFechaTerminoModal = undefined;
+    }
+  }
 
-		this.getUsuarioLicencias('idusuario', this.nroIdUsuario, 'busqueda', 0, true);
-	}
+  amPermisos(permiso: Permiso, am) {
+    this.ngModal.open(am, this.modalOptions);
+    if (permiso !== undefined) {
+      this.titulo = 'Editar solicitud de permiso';
+      this.permiso = permiso;
+      this.tipoPermiso = permiso.tipoPermiso;
+      const fechaIni = permiso.fechaInicio !== null ? new Date(permiso.fechaInicio) : undefined;
+      const fechaTer = permiso.fechaTermino !== null ? new Date(permiso.fechaTermino) : undefined;
+      this.valorFechaInicioModal = fechaIni !== undefined ? new NgbDate(fechaIni.getFullYear(), fechaIni.getMonth() + 1 , fechaIni.getDate() + 1) : undefined;
+      this.valorFechaTerminoModal = fechaTer !== undefined ? new NgbDate(fechaTer.getFullYear(), fechaTer.getMonth() + 1, fechaTer.getDate() + 1) : undefined;
+      this.valorHoraInicioModal = permiso.horaInicio;
+      this.valorHoraTerminoModal = permiso.horaTermino;
+      this.idJustificacion = permiso.idJustificacion;
+      this.fechaSolicitud = permiso.fechaSolicitud;
+      this.motivo =  permiso.motivo;
+      this.nuevo = false;
 
-	resetCampos(){
-		this.valorFechaInicioModal = undefined;
-		this.valorFechaTerminoModal = undefined;
-		this.valorHoraInicioModal = undefined;
-		this.valorHoraTerminoModal = undefined;
-		this.kardexlicencia.adjunto = "";
-	}
+    } else {
 
-	validarTiempoLicencia(disparador){
-		let contadorDiasHabiles = 0;
+      this.nuevo = true;
+      this.titulo = 'Nuevo solicitud de permiso';
+      this.permiso = undefined;
+      this.tipoPermiso = undefined;
+      this.valorFechaInicioModal = undefined;
+      this.valorFechaTerminoModal = undefined;
+      this.valorHoraInicioModal = undefined;
+      this.valorHoraTerminoModal = undefined;
+      this.idJustificacion = undefined;
+      this.fechaSolicitud = undefined;
+      this.motivo =  '';
 
-		var fechaHoy = new Date();
-		var fecha1 = new Date(this.valorFechaInicioModal);
-		var fecha2 = new Date(this.valorFechaTerminoModal);
+    }
+  }
 
-		///////////////////////////////////////////////////////
-		if(disparador == "fechaInicio"){
-			if(fecha1.getDay() > 4){
-				this.valorFechaInicioModal = undefined;
-				this.valorFechaTerminoModal = undefined;
-				swal.fire('Solo días hábiles', 'La fecha elegida debe ser un dia hábil', 'error');
-			}else{
-				if(fecha1.getTime() < fechaHoy.getTime() - (24 * 60 * 60 * 1000)){
-					this.valorFechaInicioModal = undefined;
-					swal.fire('Fecha actual o posterior', 'La fecha elegida debe ser igual o mayor a la fecha actual', 'error');
-				}else{
-					if(this.kardexlicencia.concepto == "Matrimonio" || this.kardexlicencia.concepto == "Nacimiento de hijo" || this.kardexlicencia.concepto == "Fallecimiento"){
+  verDetalle(permiso: Permiso, detalle) {
+    this.ngModal.open(detalle, this.modalOptionsDetalle);
+    const { filePersonal } = permiso;
+    let datos: RevisionPermiso = new RevisionPermiso();
+    this.revisionPermisoService.findByIdJustificacion(permiso.idJustificacion).subscribe((data: RevisionPermiso) => {
+      datos = data;
+      this.detallePermiso = {
+        solicitante: filePersonal['empleado'].nombres + ' ' + filePersonal['empleado'].primerApellido + ' ' + filePersonal['empleado'].segundoApellido,
+        usuarioSolicitante: this.loginService.usuario.usuario,
+        tipoPermiso: permiso.tipoPermiso.tipoPermiso,
+        fechaSolicitud: permiso.fechaSolicitud,
+        fechaInicio: permiso.fechaInicio,
+        fechaFin: permiso.fechaTermino,
+        horaInicio: permiso.horaInicio,
+        horaFin: permiso.horaTermino,
+        periodo: permiso.tipoPermiso.unidadTiempo,
+        revisor: datos.personaRevisora.nombres + ' ' + datos.personaRevisora.primerApellido + ' ' + datos.personaRevisora.segundoApellido,
+        usuarioRevisor: datos.usuarioCreacion,
+        fechaRevision: datos.fechaCreacion,
+        observacion: datos.observacionSuperior
+      };
+    }, error => {
+      console.error('ocurrio un error:', error.message);
+    });
 
-					}else if(this.kardexlicencia.concepto == "Cumpleaños"){
-						this.valorFechaTerminoModal = this.valorFechaInicioModal;
-					}else{
+  }
 
-					}
-				}
-			}
-		}else if(disparador == "fechaTermino"){
-			if(fecha2.getDay() > 4){
-				if(this.kardexlicencia.concepto == "Matrimonio" || this.kardexlicencia.concepto == "Nacimiento de hijo" || this.kardexlicencia.concepto == "Fallecimiento"){
-					this.valorFechaTerminoModal = undefined;
-				}else if(this.kardexlicencia.concepto == "Cumpleaños"){
-					this.valorFechaTerminoModal = this.valorFechaInicioModal;
-				}else{
-					this.valorFechaTerminoModal = undefined;
-				}
+  getCargarReporte(idJustificacion: number, tipo: string) {
+    this.parametrosReporte.id_justificacion = idJustificacion;
+    this.parametrosReporte.tipo = tipo;
+    this.permisoService.getReporteSolicitudPermiso(this.parametrosReporte).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      console.log(this.reporteUrl);
+    });
+  }
 
-				swal.fire('Solo días hábiles', 'La fecha elegida debe ser un dia hábil', 'error');
-			}else{
-				if(fecha2.getTime() < fecha1.getTime() - (24 * 60 * 60 * 1000)){
-					this.valorFechaInicioModal = undefined;
-					swal.fire('Fecha actual o posterior', 'La fecha elegida debe ser igual o mayor a la fecha de inicio', 'error');
-				}else{
-					/********************************************************************/
-					if(this.kardexlicencia.concepto == "Matrimonio" || this.kardexlicencia.concepto == "Nacimiento de hijo" || this.kardexlicencia.concepto == "Fallecimiento"){
-						var diferenciaDias = fecha2.getDate() - fecha1.getDate();
+  close(): void {
+    this.ngModal.dismissAll();
+  }
 
-						for(let i = 0; i < diferenciaDias; i++){
-							var resultado = new Date(this.valorFechaInicioModal);
-							resultado.setDate(resultado.getDate() + i);
-
-							if(resultado.getDay() <= 4){
-								contadorDiasHabiles++;
-							}
-
-							if(contadorDiasHabiles > 2){
-								this.valorFechaTerminoModal = undefined;
-								swal.fire('Límite de días hábiles', 'El período no debe exceder los 3 días hábiles posterior a la fecha inicial', 'error');
-								break;
-							}
-						}
-					}else if(this.kardexlicencia.concepto == "Cumpleaños"){
-						if(fecha2.getDate() != fecha1.getDate() || fecha2.getMonth() + 1 != fecha1.getMonth() + 1 || fecha2.getFullYear() != fecha1.getFullYear()){
-							this.valorFechaTerminoModal = undefined;
-							swal.fire('Fecha inválida', 'La fecha elegida debe ser un dia hábil igual a la fecha inicial', 'error');
-						}
-					}else{
-					}
-					/*******************************************************************/
-				}
-			}
-		}else if(disparador == "horaInicio"){
-			if(this.kardexlicencia.concepto == "Matrimonio" || this.kardexlicencia.concepto == "Nacimiento de hijo" || this.kardexlicencia.concepto == "Fallecimiento"){
-			}else if(this.kardexlicencia.concepto == "Cumpleaños"){
-				let auxHoraTermino = [];
-				auxHoraTermino = this.valorHoraInicioModal.split(":");
-
-				let str = (parseInt(auxHoraTermino[0]) + 4) + ':' + auxHoraTermino[1];
-				this.valorHoraTerminoModal = str;
-			}else{
-			}
-		}else if(disparador == "horaTermino"){
-			if(this.kardexlicencia.concepto == "Matrimonio" || this.kardexlicencia.concepto == "Nacimiento de hijo" || this.kardexlicencia.concepto == "Fallecimiento"){
-			}else if(this.kardexlicencia.concepto == "Cumpleaños"){
-				let auxHoraTermino = [];
-				auxHoraTermino = this.valorHoraTerminoModal.split(":");
-
-				let str = (parseInt(auxHoraTermino[0]) + 4) + ':' + auxHoraTermino[1];
-				this.valorHoraTerminoModal = str;
-			}else{
-			}
-		}
-		///////////////////////////////////////////////////////
-
-		this.habilitarDeshabilitarGuardar();
-	}
-
-	habilitarDeshabilitarGuardar(){
-		if(this.kardexlicencia.concepto == "Matrimonio" || this.kardexlicencia.concepto == "Nacimiento de hijo" || this.kardexlicencia.concepto == "Fallecimiento"){
-			if(this.valorFechaInicioModal && this.valorFechaTerminoModal){
-				this.habilitarBotonGuardar = true;
-			}else{
-				this.habilitarBotonGuardar = false;
-			}
-		}else{
-			if(this.valorFechaInicioModal && this.valorFechaTerminoModal && this.valorHoraInicioModal && this.valorHoraTerminoModal){
-				this.habilitarBotonGuardar = true;
-			}else{
-				this.habilitarBotonGuardar = false;
-			}
-		}
-	}
-
-	seleccionarArchivo(event) {
-		this.archivoSeleccionado = event.target.files[0];
-		this.kardexlicencia.adjunto = this.archivoSeleccionado.name;
-	}
-
-	subirArchivo() {
-		if (!this.archivoSeleccionado) {
-			swal.fire('Error Upload', 'Debe Seleccionar un archivo', 'error');
-			this.rutaArchivoAdjunto = "";
-			this.create();
-		} else {
-			this.kardexlicenciasService.subirArchivo(this.archivoSeleccionado)
-			.subscribe(event => {
-				try{
-					if (event.type === HttpEventType.UploadProgress) {
-						this.progreso = Math.round((event.loaded / event.total) * 100);
-					} else if (event.type === HttpEventType.Response) {
-						let response: any = event.body;
-						this.rutaArchivoAdjunto = response.mensaje;
-
-						swal.fire('El archivo se ha subido completamente!', response.mensaje, 'success');
-						this.create();
-					}
-				}catch(err){
-					// Ignorar
-				}
-			});
-		}
-	}
-
-	create(): void {
-		if ( this.estadoBoton == true){
-			this.estadoBoton = false;
-
-			var hoy = new Date();
-			var dd = hoy.getDate();
-			var mm = hoy.getMonth() + 1;
-			var aaaa = hoy.getFullYear();
-
-			if(this.valorHoraInicioModal == null){
-				this.valorHoraInicioModal = "00:00";
-			}
-
-			if(this.valorHoraTerminoModal == null){
-				this.valorHoraTerminoModal = "23:59";
-			}
-
-			//this.kardexlicencia["fechaSolicitud"] = aaaa + "-" + mm + "-" + dd;
-			this.kardexlicencia["fechaInicio"] = this.valorFechaInicioModal;
-			this.kardexlicencia["fechaTermino"] = this.valorFechaTerminoModal;
-			this.kardexlicencia["horaInicio"] = this.valorHoraInicioModal;
-			this.kardexlicencia["horaTermino"] = this.valorHoraTerminoModal;
-			this.kardexlicencia["estadoJustificacion"] = "Solicitado";
-			this.kardexlicencia["filePersonal"] = this.filepersonal;
-			this.kardexlicencia["adjunto"] = this.rutaArchivoAdjunto;
-
-			if(this.archivoSeleccionado){
-				this.kardexlicencia["mimeTypeAdjunto"] = this.archivoSeleccionado.type;
-			}else{
-				this.kardexlicencia["mimeTypeAdjunto"] = "";
-			}
-      console.log(this.kardexlicencia);
-			this.kardexlicenciasService.createKardexLicencia(this.kardexlicencia)
-			.subscribe((response) => {
-				this.close();
-				swal.fire({
-					title: 'Nuevo Registro',
-					html:
-					`<b>Permiso</b>: ${response.mensaje}`,
-					icon: 'success',
-					confirmButtonColor: '#3085d6',
-					confirmButtonText: 'Si'
-				})
-				.then((result) => {
-					if (result.value) {
-						this.estadoBoton = true;
-					}
-				});
-				this.getUsuarioLicencias('idusuario', this.nroIdUsuario, 'busqueda', 0, true);
-			});
-		}
-
-	}
-
-	update(): void {
-		this.kardexlicencia["fechaInicio"] = this.valorFechaInicioModal;
-		this.kardexlicencia["fechaTermino"] = this.valorFechaTerminoModal;
-		this.kardexlicencia["horaInicio"] = this.valorHoraInicioModal;
-		this.kardexlicencia["horaTermino"] = this.valorHoraTerminoModal;
-		this.kardexlicencia["estadoJustificacion"] = "Solicitado";
-		this.kardexlicencia["filePersonal"] = this.filepersonal;
-		this.kardexlicencia["adjunto"] = this.rutaArchivoAdjunto;
-
-		this.kardexlicenciasService.updateKardexLicencia(this.kardexlicencia)
-		.subscribe((response) => {
-			this.close();
-			swal.fire('Actualizacion', `<b>Permiso</b> : ${response.mensaje}`, 'success');
-			this.getUsuarioLicencias('idusuario', this.nroIdUsuario, 'busqueda', 0, true);
-		});
-	}
-
-	delete(kardexlicencia) {
-		swal.fire({
-			title: 'Estás seguro?',
-			text: '¡No podrás revertir esto!',
-			icon: 'warning',
-			showCancelButton: true,
-			confirmButtonColor: '#00acac',
-			cancelButtonColor: '#d33',
-			confirmButtonText: 'Si, elimínalo!'
-		})
-		.then((result) => {
-			if (result.value) {
-			this.kardexlicenciasService.deleteKardexLicencia(kardexlicencia.idJustificacion, kardexlicencia)
-			.subscribe((response) => {
-				swal.fire('Eliminado!', `${response.mensaje}`, 'success');
-				this.getUsuarioLicencias('idusuario', this.nroIdUsuario, 'busqueda', 0, true);
-			});
-			}
-		});
-	}
-
-	amKardexlicencias(kardexlicencia, am){
-		this.ngModal.open(am, this.modalOptions);
-		if (kardexlicencia !== undefined) {
-		  this.titulo = 'Edicion de Licencia';
-
-		  this.kardexlicencia = kardexlicencia;
-
-		  this.valorFechaInicioModal = this.kardexlicencia["fechaInicio"];
-		  this.valorFechaTerminoModal = this.kardexlicencia["fechaTermino"];
-		  this.valorHoraInicioModal = this.kardexlicencia["horaInicio"];
-		  this.valorHoraTerminoModal = this.kardexlicencia["horaTermino"];
-
-		  this.seleccionarCampos();
-		  this.nuevo = false;
-		} else {
-		  this.titulo = 'Nuevo Licencia';
-		  this.kardexlicencia = new KardexLicencia();
-		  this.nuevo = true;
-		  this.resetCampos();
-		}
-	}
-
-	close(): void {
-		this.ngModal.dismissAll();
-	}
+  compararTipoPermiso(o1: TipoPermiso, o2: TipoPermiso): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idLimitePermitido === o2.idLimitePermitido;
+  }
 }

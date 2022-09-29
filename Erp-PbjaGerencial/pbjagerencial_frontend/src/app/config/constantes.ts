@@ -183,3 +183,4 @@ export const dmes = new Date(new Date(new Date().getFullYear(), new Date().getMo
 export const ddia = new Date(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).getDate()+1;
 export const dfechainicio = (new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0]).toString();
 export const dfechafin = (new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()-1).toISOString().split('T')[0]).toString();
+export const dfechafinActual = (new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()).toISOString().split('T')[0]).toString();

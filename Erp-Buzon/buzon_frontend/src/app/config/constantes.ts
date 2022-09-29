@@ -1,0 +1,100 @@
+export var siglaSistema = 'app-buzon';
+
+export const eliminar = ({
+  title: 'Estás seguro?',
+  text: '¡No podrás revertir esto!',
+  icon: 'warning',
+  showCancelButton: true,
+  confirmButtonColor: '#28a745',
+  cancelButtonColor: '#d33',
+  confirmButtonText: 'Si, elimínalo!'
+});
+
+export const fecha = function (fecha) {
+
+  var anio = fecha.getFullYear();
+  var mes = fecha.getMonth() + 1;
+  var dia = fecha.getDate();
+
+  var str_mes = new String(mes);
+  var str_dia = new String(dia);
+
+  if (str_mes.length === 1) {
+    mes = '0' + mes;
+  }
+  if (str_dia.length === 1) {
+    dia = '0' + dia;
+  }
+
+  var resultado = anio + '-' + mes + '-' + dia;
+
+  return resultado;
+};
+
+export const formatofecha = function (fecha) {
+  var fechaSinFormato = new Date(fecha);
+  var fechaFormateada = fechaSinFormato.setDate(fechaSinFormato.getDate());
+  return fechaFormateada;
+};
+
+export const formatohora = function (fecha) {
+  var hora = fecha.getHours();
+  var minuto = fecha.getMinutes();
+  var segundo = fecha.getSeconds();
+  var str_hora = new String(hora);
+  var str_minuto = new String(minuto);
+  var str_segundo = new String(segundo);
+  if (str_hora.length === 1) {
+    hora = '0' + hora;
+  }
+  if (str_minuto.length === 1) {
+    minuto = '0' + minuto;
+  }
+  if (str_segundo.length === 1) {
+    segundo = '0' + segundo;
+  }
+  var horaFormateada = hora + ':' + minuto + ':' + segundo;
+  return horaFormateada;
+};
+
+export const formatdatepicker = function (fecha) {
+
+  var anio = fecha.year;
+  var mes = fecha.month;
+  var dia = fecha.day;
+
+  var str_mes = new String(mes);
+  var str_dia = new String(dia);
+
+  if (str_mes.length === 1) {
+    mes = '0' + mes;
+  }
+  if (str_dia.length === 1) {
+    dia = '0' + dia;
+  }
+
+  var resultado = anio + '-' + mes + '-' + dia;
+
+  return resultado;
+};
+
+
+export const httpOptionsPDF = {
+  responseType: 'arraybuffer' as 'json',
+
+};
+
+export const gestiones = JSON.stringify([{id: '2016', desc: '2016'}, {id: '2017', desc: '2017'}, {id: '2018', desc: '2018'},
+  {id: '2019', desc: '2019'}, {id: '2020', desc: '2020'}, {id: '2021', desc: '2021'}, {id: '2022', desc: '2022'}]);
+
+export const meses = JSON.stringify([{id: '01', desc: 'Enero'}, {id: '02', desc: 'Febrero'}, {id: '03', desc: 'Marzo'},
+  {id: '04', desc: 'Abril'}, {id: '05', desc: 'Mayo'}, {id: '06', desc: 'Junio'}, {id: '07', desc: 'Julio'}, {id: '08', desc: 'Agosto'},
+  {id: '09', desc: 'Septiembre'}, {id: '10', desc: 'Octubre'}, {id: '11', desc: 'Noviembre'}, {id: '12', desc: 'Diciembre'}]);
+
+export const nombremes = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun', 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic'];
+
+export const danio = new Date(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() - 1).toISOString().split('T')[0]).getFullYear();
+export const dmes = new Date(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() ).toISOString().split('T')[0]).getMonth() + 1;
+export const ddia = new Date(new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() ).toISOString().split('T')[0]).getDate() + 1;
+export const dfechainicio = (new Date(new Date().getFullYear(), 0, 1).toISOString().split('T')[0]).toString();
+export const dfechafin = (new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() ).toISOString().split('T')[0]).toString();

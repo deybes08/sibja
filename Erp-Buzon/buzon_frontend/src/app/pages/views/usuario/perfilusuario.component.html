@@ -1,0 +1,62 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class=" row col-md-12">
+            <div class="col-md-6">
+                <div class="col-md-12 text-center">
+                    <label><strong>FOTO DE PERFIL</strong></label>
+                </div>
+                <div class="col-md-12 text-center mb-3">
+                    <img (click)="modalSubir(empleado,modal)" *ngIf="empleado?.foto" src="{{rutaImagen+empleado.foto}}"
+                    alt="{{empleado.foto}}" class="img-thumbnail rounded mx-auto" class="img-thumbnail rounded mx-auto d-block" width="200">
+                    
+                    <img (click)="modalSubir(empleado,modal)" *ngIf="!empleado?.foto" src="{{rutaImagenDefault}}"
+                    class="img-thumbnail rounded" style="width: 200px; cursor: pointer;">
+                </div>
+                <div class="col-md-12 input-group mb-3 text-center">
+                    <div class="custom-file">
+                        <input type="file" (change)="seleccionarFoto($event)" class="custom-file-input" id="inputGroupFile04"
+                          aria-describedby="inputGroupFileAddon04">
+                        <label class="custom-file-label" for="inputGroupFile04">Seleccione Nueva Foto</label>
+                    </div>
+                     <div class="input-group-append">
+                        <button (click)="subirFoto()" [disabled]="!fotoSeleccionada" class="btn btn-outline-secondary" type="button" id="inputGroupFileAddon04">Subir</button>
+                    </div>
+                </div>
+                <div *ngIf="progreso > 0" class="progress" style="height: 40px;">
+                    <div class="progress-bar progress-bar-striped" role="progressbar" [ngStyle]="{width: progreso + '%'}" attr.aria-valuenow="{{progreso}}" aria-valuemax="100">
+                      {{progreso}}%
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <form #myForm="ngForm">
+                    <div class="col-md-12 text-center">
+                        <label><strong>CAMBIAR CONTRASEÑA</strong></label>
+                    </div>
+                    <div class="col-md-12">
+                        <label for="clave">Password</label>
+                        <input type="password" name="clave" class="form-control" [(ngModel)]="clave" #clav="ngModel" 
+                        [ngClass]="{'is-invalid': clav?.errors && (clav?.touched || clav?.dirty), 'is-valid':clav?.valid}" required>
+                        <div class="invalid-feedback">
+                            <strong *ngIf="clav?.errors?.required">Campo requerido</strong>
+                        </div>
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <label for="password">Confirmar Password</label>
+                        <input type="password" name="password" class="form-control" [(ngModel)]="password" #confirmar="ngModel"
+                        [ngClass]="{'is-invalid': confirmar?.errors && (confirmar?.touched || confirmar?.dirty), 'is-valid':confirmar?.valid}" required>
+                        <div class="invalid-feedback">
+                            <strong *ngIf="confirmar?.errors?.required">Campo requerido</strong>
+                        </div>
+                    </div>
+                    <div class="col-md-12 text-right">
+                        <a title="INICIO" class="btn btn-md btn-black" [routerLink]="['//home']"><i class="fa fa-home">INICIO</i></a>
+                        <button class="btn btn-success" [disabled]="myForm.invalid" [hidden]="!estado" (click)="update()"><i class="fas fa-check"></i> Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</panel>
+<!-- end panel -->  

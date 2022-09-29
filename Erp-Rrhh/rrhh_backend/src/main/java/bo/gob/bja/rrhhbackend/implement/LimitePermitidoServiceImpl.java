@@ -39,4 +39,10 @@ public class LimitePermitidoServiceImpl implements ILimitePermitidoService{
     public void delete(Long id) {
         limitePermitidoDao.deleteById(id);
     }
+
+    @Override
+    @Transactional
+    public void deleteLogico(Long id) {
+        limitePermitidoDao.eliminacionLogica(id);
+    }
 }

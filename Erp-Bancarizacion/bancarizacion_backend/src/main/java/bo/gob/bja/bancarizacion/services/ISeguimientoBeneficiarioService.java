@@ -10,9 +10,7 @@ public interface ISeguimientoBeneficiarioService {
     
 	public List<CorresponsabilidadesBeneficiarioDTO> findAllCorresponsabilidadBeneficiario(Long idbeneficiario);
 	
-	public List<ControlesBeneficiarioDTO> findAllControlesActivadosAbono(Long idcorresponsabilidad);
-    
-	public List<ControlesBeneficiarioDTO> findAllControlesPagadosAbono(Long idcorresponsabilidad);
+	public List<ControlesBeneficiarioDTO> findAllControlesActivadosPagadosAbono(Long idcorresponsabilidad);
     
 	public List<ControlesObservadosDTO> findAllControlesObservadosAbono(Long idcorresponsabilidad);
 }

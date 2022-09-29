@@ -10,7 +10,7 @@ import { BeneficiarioService } from '../beneficiario.service';
 import { SeguimientobeneficiarioService } from './seguimientobeneficiario.service';
 
 @Component({
-  selector: 'app-estadobeneficiario',
+  selector: 'app-seguimientobeneficiario',
   templateUrl: './seguimientobeneficiario.component.html'
 })
 export class SeguimientobeneficiarioComponent implements OnInit {
@@ -27,6 +27,8 @@ export class SeguimientobeneficiarioComponent implements OnInit {
   nuevo: Boolean;
   mostrar: Boolean = false;
   mostrarlista: Boolean = false;
+  carga: boolean = false;
+  cargacorres: boolean = false;
   buscar:string;
 
   /*******imagen******/
@@ -65,12 +67,12 @@ export class SeguimientobeneficiarioComponent implements OnInit {
 
   getPersonaBja(buscar){
     this.mostrar = false;
+    this.carga = true;
     this.personaBjaService.getAllPersonasBja(this.pagina,buscar)
     .subscribe((response) => {
       this.mostrar = true;
+      this.carga = false;
       this.dpersonasBJA = response.content;
-      console.log(this.dpersonasBJA.length);
-
       if(this.dpersonasBJA.length == 1){
         this.mostrarlista = false;
         this.dpersonaBJA = this.dpersonasBJA[0];
@@ -95,18 +97,17 @@ export class SeguimientobeneficiarioComponent implements OnInit {
 
   getElegirPersonaBja(personabja){
     this.mostrarlista = false;
-    this.getfindAllCorresponsabilidadBeneficiario(personabja.id);
+    this.dpersonaBJA = personabja;
+    this.getfindAllCorresponsabilidadBeneficiario(this.dpersonaBJA.id);
   }
 
   getfindAllCorresponsabilidadBeneficiario(idbeneficiario){
-
+    this.cargacorres = true;
     this.seguimientobeneficiarioService.getfindAllCorresponsabilidadBeneficiario(idbeneficiario)
     .subscribe((response) => {
-      console.log(response);
+      this.cargacorres = false;
       this.dcorresponsabilidadesMadresDTO = response.Corresponsabilidad.filter((dat) => dat.tipo !== 'menor');
       this.dcorresponsabilidadesMenoresDTO = response.Corresponsabilidad.filter((dat) => dat.tipo !== 'madre');
-      console.log(this.dcorresponsabilidadesMadresDTO);
-      console.log(this.dcorresponsabilidadesMenoresDTO);
     });
   }
 
@@ -115,17 +116,21 @@ export class SeguimientobeneficiarioComponent implements OnInit {
     this.getAllPersonasBja();
   };
 
-  getBeneficiarioDocumentoIdentidad(personabja) {
+  getBeneficiarioDocumentoIdentidad(personabja,ammodal,tipo) {
     this.beneficiarioService.getBeneficiarioIdCodigoUnico(personabja.id,personabja.codigoUnico)
     .subscribe((response) => {
       this.dbeneficiario = response.Beneficiario;
+      if(tipo === 'doc'){
+        this.ngModal.open(ammodal, this.modalOptionsDocumentos);
+      }else if(tipo === 'obs'){
+        this.ngModal.open(ammodal, this.modalOptions);
+      }
       this.titulo = "Beneficiario - " + (this.dbeneficiario.primerNombre +' '+ this.dbeneficiario.segundoNombre +' '+ this.dbeneficiario.tercerNombre +' '+this.dbeneficiario.primerApellido +' '+ this.dbeneficiario.segundoApellido+' '+ this.dbeneficiario.tercerApellido);
     });
   }
 
   amDocumentos(personabja, amdocumentos) {
-    this.getBeneficiarioDocumentoIdentidad(personabja);
-    this.ngModal.open(amdocumentos, this.modalOptionsDocumentos);
+    this.getBeneficiarioDocumentoIdentidad(personabja,amdocumentos,'doc');
   }  
 
   normal(){
@@ -142,8 +147,7 @@ export class SeguimientobeneficiarioComponent implements OnInit {
   }
 
   obsBeneficiario(personabja, obs) {
-    this.getBeneficiarioDocumentoIdentidad(personabja);
-    this.ngModal.open(obs, this.modalOptions);
+    this.getBeneficiarioDocumentoIdentidad(personabja,obs,'obs');
     this.dseguimiento = new Seguimiento();
     this.dpersonaBJA = personabja;  
     this.nuevo = false;

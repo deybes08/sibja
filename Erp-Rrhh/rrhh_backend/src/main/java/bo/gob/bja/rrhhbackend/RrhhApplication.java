@@ -15,7 +15,7 @@ public class RrhhApplication {
 		//springApp.setAdditionalProfiles("pre");
 		//springApp.setAdditionalProfiles("prod");
 		springApp.run(args);
-		
+
 	}
 
 }

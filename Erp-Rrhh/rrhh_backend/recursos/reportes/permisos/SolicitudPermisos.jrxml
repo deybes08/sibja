@@ -1,0 +1,1355 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="SolicitudPermisos" pageWidth="623" pageHeight="821" orientation="Landscape" columnWidth="583" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="7b04b65d-1911-4190-a94b-591334211d97">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataSourcePostgres"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="217"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="777"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="id_justificacion" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[SELECT pe.primer_apellido,
+	pe.segundo_apellido,
+	pe.nombres,
+	p.concepto,
+	p.motivo,
+	p.hora_inicio,
+	p.hora_termino,
+	tp.tipo_permiso,
+	j.fecha_solicitud,
+	j.fecha_inicio,
+	j.fecha_termino,
+	j.estado_justificacion,
+	lp.unidad_tiempo
+FROM rrhh.permiso p
+	inner join rrhh.tipo_permiso tp ON 
+	 p.id_limite_permitido = tp.id_limite_permitido 
+	inner join rrhh.limite_permitido lp ON 
+	 p.id_limite_permitido = lp.id_limite_permitido 
+	inner join rrhh.justificacion j ON 
+	 j.id_justificacion = p.id_justificacion 
+	inner join rrhh.file_personal fp ON 
+	 fp.id_file_personal = j.id_file_personal 
+	inner join nucleo.persona pe ON 
+	 pe.idpersona = fp.idpersona 
+WHERE 
+	 j.estado_justificacion = 'AUTORIZADO' 
+	 AND j.id_justificacion = $P{id_justificacion}]]>
+	</queryString>
+	<field name="primer_apellido" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="primer_apellido"/>
+		<property name="com.jaspersoft.studio.field.label" value="primer_apellido"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="segundo_apellido" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="segundo_apellido"/>
+		<property name="com.jaspersoft.studio.field.label" value="segundo_apellido"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="nombres" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombres"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombres"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="concepto" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="concepto"/>
+		<property name="com.jaspersoft.studio.field.label" value="concepto"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="permiso"/>
+	</field>
+	<field name="motivo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="motivo"/>
+		<property name="com.jaspersoft.studio.field.label" value="motivo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="permiso"/>
+	</field>
+	<field name="hora_inicio" class="java.sql.Time">
+		<property name="com.jaspersoft.studio.field.name" value="hora_inicio"/>
+		<property name="com.jaspersoft.studio.field.label" value="hora_inicio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="permiso"/>
+	</field>
+	<field name="hora_termino" class="java.sql.Time">
+		<property name="com.jaspersoft.studio.field.name" value="hora_termino"/>
+		<property name="com.jaspersoft.studio.field.label" value="hora_termino"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="permiso"/>
+	</field>
+	<field name="tipo_permiso" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tipo_permiso"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipo_permiso"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tipo_permiso"/>
+	</field>
+	<field name="fecha_solicitud" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_solicitud"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_solicitud"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="justificacion"/>
+	</field>
+	<field name="fecha_inicio" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_inicio"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_inicio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="justificacion"/>
+	</field>
+	<field name="fecha_termino" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_termino"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_termino"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="justificacion"/>
+	</field>
+	<field name="estado_justificacion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado_justificacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado_justificacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="justificacion"/>
+	</field>
+	<field name="unidad_tiempo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="unidad_tiempo"/>
+		<property name="com.jaspersoft.studio.field.label" value="unidad_tiempo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="limite_permitido"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="771" splitType="Stretch">
+			<staticText>
+				<reportElement x="191" y="-4" width="200" height="20" uuid="c248ceab-5956-40aa-aea0-54adc1f3d45b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font size="12" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[MINISTERIO DE SALUD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="89" y="8" width="404" height="20" uuid="080ddc84-3527-4624-8b18-59ef1089887d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[DIRECCION GENERAL DE AUSNTOS ADMINISTRATIVOS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="130" y="19" width="320" height="20" uuid="af1fc987-2f85-4b7e-b6c0-b75e3d9ce5c2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[UNIDAD DE RECURSOS HUMANOS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="" x="131" y="27" width="320" height="30" uuid="b9370d2e-a4f8-47a0-bf94-64c6bed019b4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font size="16" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[F.C.P. 1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="" x="131" y="47" width="320" height="18" uuid="a69c7fb1-ba92-4664-86ca-a640f417f690"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font size="6"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[FORMULARIO DE CONTROL DE PERSONAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="" x="26" y="64" width="530" height="20" uuid="866c6a74-ee7e-46e8-ba44-587c16cd2127"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font size="13"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[FORMULARIO DE SOLICITUD DE PERMISO EN HORARIOS DE TRABAJO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="" x="415" y="49" width="71" height="12" uuid="b6625290-babc-4eb8-82d0-df16cc8e56f2"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" rotation="None">
+					<font size="7"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[NRO SISTEMA:]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="489" y="45" width="17" height="16" uuid="f0897a48-7cee-4dcb-92e7-3bdc7375a38c"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="506" y="45" width="17" height="16" uuid="ac892c31-0f11-4d3d-a97b-cc2b2bd5b6a8"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="523" y="45" width="17" height="16" uuid="098df0ad-1bac-4b08-bac6-1ccdf9bb8e3d"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="540" y="45" width="17" height="16" uuid="7e397901-3719-4764-907d-ed3ebbe4684b"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="557" y="45" width="17" height="16" uuid="bdbc3e88-3edc-450a-8664-38f289b34981"/>
+			</rectangle>
+			<line>
+				<reportElement x="0" y="84" width="583" height="3" uuid="bd882a14-cd54-4393-ac07-064a1f7e3dc4">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</line>
+			<staticText>
+				<reportElement x="3" y="87" width="120" height="15" uuid="8d4d1bda-efa1-4992-8faf-251a62fe52d7"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[NRO. ITEM/CONTRATO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="3" y="104" width="120" height="15" uuid="bbfb59f1-ac75-4128-9b86-0c4704bf873f"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[APELLIDO PATERNO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="3" y="121" width="120" height="15" uuid="6e58ccfe-d19e-4828-af14-eca899ab0dee"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[NOMBRES:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="126" y="104" width="186" height="15" uuid="0c132a83-8a34-489c-bfc3-a0db6274384b">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{primer_apellido}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="126" y="121" width="448" height="15" uuid="8ab2e662-0412-437a-84b1-1160a384e082">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombres}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="317" y="104" width="68" height="15" uuid="3d255f2a-6fad-4f38-a052-47884bcfa381"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[MATERNO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="388" y="104" width="186" height="15" uuid="751ff800-005f-4595-9b49-fb2409b44f7e">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{segundo_apellido}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="142" width="583" height="1" uuid="70a4097e-2165-4a45-9412-5a7faeff23a1">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</line>
+			<subreport overflowType="NoStretch">
+				<reportElement x="126" y="147" width="354" height="54" uuid="b4a6b9b1-5edf-4a61-84a7-c5ecb3c973fa"/>
+				<subreportParameter name="motivo">
+					<subreportParameterExpression><![CDATA[$F{concepto}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["classpath:/reportes/permisos/detalleMotivo.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement x="3" y="147" width="120" height="15" uuid="59769c83-db26-4ce2-b886-685cc3c9f396"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[MOTIVO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="5" y="205" width="225" height="15" uuid="ad7ea80a-949c-4637-986e-425a5f1837c9"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[DESCRIPCION DEL MOTIVO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="235" y="205" width="336" height="15" uuid="045b7987-e8fe-41a2-a298-cb9101368530">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{motivo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="6" y="223" width="224" height="15" uuid="1a5d8149-c6bb-4f1b-8c60-27637a7d99ee"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[TELEFONOS DE REFERENCIA DEL LUGAR:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="243" width="583" height="1" uuid="df7d7d33-9b6e-4e8a-ac3f-0ecaf5b8b44d">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</line>
+			<staticText>
+				<reportElement x="5" y="283" width="90" height="15" uuid="2d9f3986-5a15-498e-a14f-2c1d29d03903"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[LA PAZ:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="98" y="283" width="42" height="15" uuid="2e4d41d0-cd95-4d1b-ae8b-dde2a2c9d822"/>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[DAY($F{fecha_solicitud})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="145" y="283" width="23" height="15" uuid="7934151b-ab9c-4c5f-9cba-d7d94e559013"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[DE:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="171" y="283" width="193" height="15" uuid="ebd730af-8d9b-41ca-9db5-8c46eb862b9b"/>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_solicitud},"MMMM")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="366" y="283" width="34" height="15" uuid="1c440db1-fb64-4251-b503-ce61b1ff2a28"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[AÑO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="402" y="283" width="78" height="15" uuid="21747313-d15c-4b09-92c7-7f9268a0335e"/>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[YEAR($F{fecha_solicitud})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="107" y="298" width="24" height="12" uuid="9ffa1d47-3142-425c-aa58-688bdaa95e84">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+					<paragraph lineSpacingSize="1.0"/>
+				</textElement>
+				<text><![CDATA[día]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="255" y="298" width="24" height="12" uuid="3366aaa1-0c73-4b86-a2ee-d039020e5684">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+					<paragraph lineSpacingSize="1.0"/>
+				</textElement>
+				<text><![CDATA[mes]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="428" y="298" width="24" height="12" uuid="1d9dec76-5a42-42c7-b016-f010ed075355">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+					<paragraph lineSpacingSize="1.0"/>
+				</textElement>
+				<text><![CDATA[año]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="31" y="362" width="128" height="15" uuid="55648158-ec89-4baa-9822-08ba3f9b3908">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FIRMA FUNCIONARIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="227" y="362" width="128" height="15" uuid="7fa1bd5c-1283-42ec-bcd6-bb387b4fb8eb">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[JEFE DE REPARTICION]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="421" y="362" width="128" height="15" uuid="30eac0c1-8e0e-4df1-b282-3f9e314f29d3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Vo.Bo. RR.HH.]]></text>
+			</staticText>
+			<frame>
+				<reportElement x="7" y="246" width="557" height="27" uuid="0a06c978-cd5e-4194-b3a8-00f7c1871a8a">
+					<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+				</reportElement>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="0" y="4" width="65" height="15" uuid="9a066cec-3688-44b7-affa-c74f06d60d2c">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[DESDE:]]></text>
+				</staticText>
+				<textField>
+					<reportElement isPrintRepeatedValues="false" x="67" y="4" width="148" height="15" uuid="88a43203-8046-4025-a2dd-a7315e5cab85">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_inicio}, "dd-MM-yyyy") == null ? ' ' : DATEFORMAT($F{fecha_inicio}, "dd-MM-yyyy")]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="221" y="4" width="63" height="15" uuid="8d3a51f5-cea8-4972-b423-7f25191479e0">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[HASTA:]]></text>
+				</staticText>
+				<textField>
+					<reportElement isPrintRepeatedValues="false" x="286" y="4" width="148" height="15" uuid="468a001a-506c-4ab1-a5c0-3ad2a13373ba">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_termino}, "dd-MM-yyyy") == null ? ' ' : DATEFORMAT($F{fecha_termino}, "dd-MM-yyyy")]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="441" y="4" width="46" height="15" uuid="e8a908b7-e4e5-4250-8e44-5af9f9a5e37c">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[TOTAL:]]></text>
+				</staticText>
+				<textField>
+					<reportElement isPrintRepeatedValues="false" x="489" y="4" width="42" height="15" uuid="e86c611f-86d7-421a-9c11-f30d3e698caf">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{fecha_termino}.getDate() - $F{fecha_inicio}.getDate()]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="533" y="4" width="24" height="15" uuid="09d7f0a9-c78f-4c2e-ac19-63db03d6ba60">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[Días]]></text>
+				</staticText>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="500" y="19" width="24" height="12" uuid="96a75154-8d01-40a9-908f-c5941fe0d855">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[día]]></text>
+				</staticText>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="125" y="19" width="24" height="12" uuid="1d758931-2b6e-4b37-b399-86158156c729">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Fecha]]></text>
+				</staticText>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="348" y="19" width="24" height="12" uuid="c4909b4b-aa11-4f4b-bfa0-3a0fb95e2686">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Fecha]]></text>
+				</staticText>
+			</frame>
+			<frame>
+				<reportElement x="5" y="246" width="570" height="31" uuid="dce3b274-5b2f-4304-9720-f98c6cbab52e">
+					<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+				</reportElement>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="0" y="4" width="65" height="15" uuid="5addccec-622e-4e8a-ba93-cdec1a34604b">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[DE HORAS:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="67" y="4" width="42" height="15" uuid="e9507b10-d7f8-45ba-ab99-a84d40436889">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[HOUR($F{hora_inicio})]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="109" y="4" width="42" height="15" uuid="193506da-f79a-4a36-ad65-2ec98bdd3aef">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[MINUTE($F{hora_inicio})]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="77" y="19" width="24" height="12" uuid="48f7a527-e984-4900-a64d-763f9b0508ee">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Hrs.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="118" y="19" width="24" height="12" uuid="1e3ce4ff-be19-460d-8a72-aade5be7be64">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Min.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="167" y="4" width="63" height="15" uuid="3e1abaa3-2563-4f3e-a2e6-3d8c35859c77">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[A HORAS:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="232" y="4" width="42" height="15" uuid="52d1916e-0bbc-4438-9c55-1e3ab1527a57">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[HOUR($F{hora_termino})]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="274" y="4" width="42" height="15" uuid="f0d88622-8b0a-45df-a9e6-f1d65c8b17aa">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[MINUTE($F{hora_termino})]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="243" y="19" width="24" height="12" uuid="57a5dc4d-beb9-41ea-8dea-76daf2f7a52f">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Hrs.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="284" y="19" width="24" height="12" uuid="0478568a-e131-4f32-bb3f-a1642908b003">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Min.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="339" y="4" width="46" height="15" uuid="bc6ca560-6cdd-4318-91db-0cf0d2d3cd4e">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[TOTAL:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="387" y="4" width="42" height="15" uuid="d34f6f64-38c5-4708-a873-e97f8f1bbff4">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[HOUR($F{hora_termino}) - HOUR($F{hora_inicio})]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="431" y="4" width="24" height="15" uuid="499f5b3b-e029-4696-a945-8a4485553ce0">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[HRS.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="398" y="19" width="24" height="12" uuid="6eb58801-4a76-4bd6-b47b-d93a8bdbc8c3">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Hrs.]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="475" y="4" width="42" height="15" uuid="354aafed-d6d1-4775-b5c2-5bc3b5d4b95a">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[MINUTE($F{hora_termino}) - MINUTE($F{hora_inicio})]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="519" y="4" width="51" height="15" uuid="a952e0ad-f1be-4811-9960-7dcf470daa34">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[MINUTOS]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="484" y="19" width="24" height="12" uuid="c8fcf919-3bc4-441b-97ee-62b12b036878">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Hrs.]]></text>
+				</staticText>
+			</frame>
+			<line>
+				<reportElement x="-20" y="385" width="623" height="1" uuid="df5da711-3b7a-4cee-95d4-682af01e7acc"/>
+				<graphicElement>
+					<pen lineStyle="Dotted"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="191" y="390" width="200" height="20" uuid="1e8084ba-672f-4486-b2f1-1721ab04613d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font size="12" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[MINISTERIO DE SALUD]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="89" y="402" width="404" height="20" uuid="1a9826e7-f6d8-41d8-93f0-d0be0f412946"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font size="10"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[DIRECCION GENERAL DE AUSNTOS ADMINISTRATIVOS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="130" y="413" width="320" height="20" uuid="9c85e6bc-c2e9-4b9a-b6e9-844fd6488d4f"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font size="8"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[UNIDAD DE RECURSOS HUMANOS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="" x="131" y="421" width="320" height="30" uuid="1f576c0f-890b-44f0-b378-fcd6f893c535"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font size="16" isBold="true"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[F.C.P. 1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="" x="131" y="441" width="320" height="18" uuid="bc6dfe85-938f-4fea-aa35-ec9d0406b09a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font size="6"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[FORMULARIO DE CONTROL DE PERSONAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="" x="26" y="458" width="530" height="20" uuid="04249712-e1d8-4c98-88f5-4faf2c4d52b4"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
+					<font size="13"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[FORMULARIO DE SOLICITUD DE PERMISO EN HORARIOS DE TRABAJO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement key="" x="415" y="443" width="71" height="12" uuid="8454dfa7-2d35-4a72-b7a0-e8d36b95c832"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" rotation="None">
+					<font size="7"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[NRO SISTEMA:]]></text>
+			</staticText>
+			<rectangle>
+				<reportElement x="489" y="439" width="17" height="16" uuid="e9c7d4f1-e8fc-43d1-b5f0-1c68fb673145"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="506" y="439" width="17" height="16" uuid="8d1a1366-d0a1-46a1-ba82-fc4e15a50106"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="523" y="439" width="17" height="16" uuid="936ad957-b22c-4158-815a-0f8e35361983"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="540" y="439" width="17" height="16" uuid="c9955ca5-7c85-4d04-bc68-b505cb1968d7"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="557" y="439" width="17" height="16" uuid="8a2598bd-81fb-4c57-bbc3-4a9b11a41e40"/>
+			</rectangle>
+			<line>
+				<reportElement x="0" y="478" width="583" height="3" uuid="f9291262-7975-4f8f-963b-4074b0a03a1e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</line>
+			<staticText>
+				<reportElement x="3" y="481" width="120" height="15" uuid="72fbc74b-f71d-4da7-a4bf-6294d8be9fc0"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[NRO. ITEM/CONTRATO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="3" y="498" width="120" height="15" uuid="49d80c23-b803-4217-8c3d-08f91dfbb573"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[APELLIDO PATERNO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="3" y="515" width="120" height="15" uuid="12ab0468-d266-4950-971e-34ef0a76736e"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[NOMBRES:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="126" y="498" width="186" height="15" uuid="01df1608-bd04-461f-8246-0dceb2f4cfc1">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{primer_apellido}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="126" y="515" width="448" height="15" uuid="ce7c2137-860f-4e04-bd4f-d200ee7c0322">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombres}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="317" y="498" width="68" height="15" uuid="08617dec-1e07-43f6-b3ee-13d09a53bc7d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[MATERNO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="388" y="498" width="186" height="15" uuid="b2fd0cc5-edd0-49af-bb0d-c0a2763d4438">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{segundo_apellido}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="536" width="583" height="1" uuid="e4f9efda-83e3-40a7-8ebf-3ac152eaee48">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</line>
+			<subreport overflowType="NoStretch">
+				<reportElement x="126" y="541" width="354" height="54" uuid="57b38e3a-b91a-48cd-8fac-065a2b56b7a5"/>
+				<subreportParameter name="motivo">
+					<subreportParameterExpression><![CDATA[$F{concepto}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["recursos/reportes/permisos/detalleMotivo.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement x="3" y="541" width="120" height="15" uuid="a433be12-7c17-4c8b-a86e-0b8744e25c4f"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[MOTIVO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="5" y="599" width="225" height="15" uuid="bd401342-2672-44a6-be64-b0ecbe9a548d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[DESCRIPCION DEL MOTIVO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="235" y="599" width="336" height="15" uuid="973b79d8-4e9b-4d3a-8309-ca94790bbc80">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{motivo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="6" y="617" width="224" height="15" uuid="8796433d-025b-4535-b501-67ccb3217a25"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[TELEFONOS DE REFERENCIA DEL LUGAR:]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="637" width="583" height="1" uuid="59f902dd-f70a-4e12-bfb5-6398b537c78a">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</line>
+			<staticText>
+				<reportElement x="5" y="677" width="90" height="15" uuid="a5f955ac-b406-440a-92f8-025ec1c4d859"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[LA PAZ:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="98" y="677" width="42" height="15" uuid="d550b41c-3e05-4db1-8630-81ecc26ada99"/>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[DAY($F{fecha_solicitud})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="145" y="677" width="23" height="15" uuid="fa506808-05d0-4a00-ae84-f0bffddb4bf8"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[DE:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="171" y="677" width="193" height="15" uuid="8e2b3752-2c7f-4d7e-ace2-61b9d9acca4a"/>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_solicitud},"MMMM")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="366" y="677" width="34" height="15" uuid="dce5cf5d-5b69-4999-9da3-3809f974d25b"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
+				<text><![CDATA[AÑO:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="402" y="677" width="78" height="15" uuid="f3b655eb-52da-4310-9a66-6f9910de042e"/>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[YEAR($F{fecha_solicitud})]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="107" y="692" width="24" height="12" uuid="9b28f0ea-a522-4da4-8e87-818d240a9232">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+					<paragraph lineSpacingSize="1.0"/>
+				</textElement>
+				<text><![CDATA[día]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="255" y="692" width="24" height="12" uuid="28bfd7fe-69eb-4225-9b24-8edbb3f88969">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+					<paragraph lineSpacingSize="1.0"/>
+				</textElement>
+				<text><![CDATA[mes]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="428" y="692" width="24" height="12" uuid="6b7c26ce-9e6e-4ff7-bd7c-98b480be12ee">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8"/>
+					<paragraph lineSpacingSize="1.0"/>
+				</textElement>
+				<text><![CDATA[año]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="31" y="756" width="128" height="15" uuid="73be7b6b-b536-43a6-8fb5-eb604d413c0f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[FIRMA FUNCIONARIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="227" y="756" width="128" height="15" uuid="1bf7ffe6-f6f3-4da2-b277-2ded67a2cd68">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[JEFE DE REPARTICION]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="421" y="756" width="128" height="15" uuid="b391bffc-919a-4c17-b4a8-315686ce3a3f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Vo.Bo. RR.HH.]]></text>
+			</staticText>
+			<frame>
+				<reportElement x="7" y="640" width="557" height="27" uuid="23c5cc03-faf4-4968-8389-59523a0c054d">
+					<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+				</reportElement>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="0" y="4" width="65" height="15" uuid="6d3fa6cb-2d30-416c-a49c-ce620c110f4d">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[DESDE:]]></text>
+				</staticText>
+				<textField>
+					<reportElement isPrintRepeatedValues="false" x="67" y="4" width="148" height="15" uuid="68b59d93-771a-42ca-bd2a-4fc81dd6ff4d">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_inicio}, "dd-MM-yyyy") == null ? ' ' : DATEFORMAT($F{fecha_inicio}, "dd-MM-yyyy")]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="221" y="4" width="63" height="15" uuid="7953e821-f170-4c19-90f6-f398881fbf93">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[HASTA:]]></text>
+				</staticText>
+				<textField>
+					<reportElement isPrintRepeatedValues="false" x="286" y="4" width="148" height="15" uuid="c54e16ee-768f-491a-b318-f62f903cf17f">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_termino}, "dd-MM-yyyy") == null ? ' ' : DATEFORMAT($F{fecha_termino}, "dd-MM-yyyy")]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="441" y="4" width="46" height="15" uuid="c1317485-1bef-477c-96e2-4c2a5914e86f">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[TOTAL:]]></text>
+				</staticText>
+				<textField>
+					<reportElement isPrintRepeatedValues="false" x="489" y="4" width="42" height="15" uuid="3d220bed-c6f0-42b0-b1be-faa97913176f">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{fecha_termino}.getDate() - $F{fecha_inicio}.getDate()]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="533" y="4" width="24" height="15" uuid="31774ef0-1c6a-43cb-b61e-67d452ee8c85">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[Días]]></text>
+				</staticText>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="500" y="19" width="24" height="12" uuid="79f68ffc-e27a-44fe-a61a-79bc3fb08350">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[día]]></text>
+				</staticText>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="125" y="19" width="24" height="12" uuid="e6568981-7178-4285-ae53-62de180327de">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Fecha]]></text>
+				</staticText>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="348" y="19" width="24" height="12" uuid="0025b120-e37f-4c3d-959d-639c0530462e">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("DIAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Fecha]]></text>
+				</staticText>
+			</frame>
+			<frame>
+				<reportElement x="5" y="640" width="570" height="31" uuid="568417ae-c9d2-4f8e-ba1a-7061317a3bb3">
+					<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+				</reportElement>
+				<staticText>
+					<reportElement isPrintRepeatedValues="false" x="0" y="4" width="65" height="15" uuid="f30d0288-bd36-4010-892c-a63ba1230c6b">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[DE HORAS:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="67" y="4" width="42" height="15" uuid="95ee1927-5b4f-42e6-a8aa-39fa0f6b054b">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[HOUR($F{hora_inicio})]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="109" y="4" width="42" height="15" uuid="4a18ddbb-f81b-4f86-9c12-928cf5a49e02">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[MINUTE($F{hora_inicio})]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="77" y="19" width="24" height="12" uuid="82b9c43f-6e2d-48dc-8a37-c64d9d1e2be8">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Hrs.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="118" y="19" width="24" height="12" uuid="70be8bd7-3632-4ec4-96b6-d8148b7fb91d">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Min.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="167" y="4" width="63" height="15" uuid="d10d194e-b1ad-4093-934f-e7a8eb2b6c78">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[A HORAS:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="232" y="4" width="42" height="15" uuid="edc0e69b-5565-42c9-ac4f-b993087a486f">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[HOUR($F{hora_termino})]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="274" y="4" width="42" height="15" uuid="f3239000-2d12-4c9d-845c-0fced38c6336">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[MINUTE($F{hora_termino})]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="243" y="19" width="24" height="12" uuid="5ad1c61a-d825-4e2a-91b1-3084ae8c27e3">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Hrs.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="284" y="19" width="24" height="12" uuid="5b8d37ef-db3d-4ad3-9b1a-b56a6ac2e06c">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Min.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="339" y="4" width="46" height="15" uuid="ada7ba20-eb5a-4ce0-b8be-d0f7b49ac6fd">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[TOTAL:]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="387" y="4" width="42" height="15" uuid="27ff131a-f293-424a-97a8-32893da30a22">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[HOUR($F{hora_termino}) - HOUR($F{hora_inicio})]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="431" y="4" width="24" height="15" uuid="437b7cfd-39f6-46d7-9b25-a68d202c4948">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[HRS.]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="398" y="19" width="24" height="12" uuid="18969c4d-5b7d-4269-b6b5-30a051e652eb">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Hrs.]]></text>
+				</staticText>
+				<textField>
+					<reportElement x="475" y="4" width="42" height="15" uuid="41022cee-0983-477e-a4c1-fdc114deac81">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<box>
+						<pen lineWidth="0.1"/>
+						<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[MINUTE($F{hora_termino}) - MINUTE($F{hora_inicio})]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement x="519" y="4" width="51" height="15" uuid="9b97f383-7117-4642-9645-5bfb415ceb8c">
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Right" verticalAlignment="Middle"/>
+					<text><![CDATA[MINUTOS]]></text>
+				</staticText>
+				<staticText>
+					<reportElement x="484" y="19" width="24" height="12" uuid="815cf7dc-0701-43e0-ad23-794c37c4971f">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<printWhenExpression><![CDATA[$F{unidad_tiempo}.matches("HORAS")]]></printWhenExpression>
+					</reportElement>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="8"/>
+						<paragraph lineSpacingSize="1.0"/>
+					</textElement>
+					<text><![CDATA[Hrs.]]></text>
+				</staticText>
+			</frame>
+			<line>
+				<reportElement x="0" y="314" width="583" height="1" uuid="59b44221-2262-4534-b9ac-0c3aab23e87f">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</line>
+			<line>
+				<reportElement x="0" y="707" width="583" height="1" uuid="73041788-7d93-49de-9b90-e731f76f0dbc">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</line>
+		</band>
+	</detail>
+</jasperReport>
