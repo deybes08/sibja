@@ -87,7 +87,6 @@ public class PaqueteHabilitadoRestCtrl {
         System.out.println("PaqueteHabilitado:" + paqueteHabilitado);
 
         if( paqueteHabilitado.getNumeroFormularioSuppv() != "" ) {
-            System.out.println("Ingresooooooooooooooooooooooooooooooooooooooo");
             paqueteHabilitado.setFechaVigente(paqueteHabilitado.getControlSubsidio().getFechaControl()
                 .plusDays(paqueteHabilitado.getControlSubsidio().getSubsidio().getTipoArea().getDiasLimiteRecojo()));
         }
@@ -149,11 +148,6 @@ public class PaqueteHabilitadoRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
-
-    // @GetMapping("/paqueteHabilitado/paquete/{Paquete}")
-    // public List<Paquete> listaPaquete(@PathVariable Paquete paquete){
-    // return paqueteHabilitadoService.findByPaquete(paquete);
-    // }
 
     @GetMapping("/paqueteHabilitado/controlSubsidio/{ControlSubsidio}")
     public List<ControlSubsidio> listaControlSubsidio(@PathVariable ControlSubsidio controlSubsidio) {
