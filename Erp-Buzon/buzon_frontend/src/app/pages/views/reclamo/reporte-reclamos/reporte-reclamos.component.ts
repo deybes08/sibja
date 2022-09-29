@@ -47,6 +47,7 @@ export class ReporteReclamosComponent implements OnInit {
     this.nombreReporte = 'Reporte de reclamos registrados';
     this.reporteUrl = '';
     this.getAllDepartamentosUsuario();
+
   }
 
   getAllDepartamentosUsuario () {

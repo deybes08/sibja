@@ -1,0 +1,201 @@
+<panel title="{{ tituloPanel }}">
+  <div class="panel-body">
+    <div class="input-group row">
+      <div class="col-xs-12 col-md-12 col-lg-2">
+        <div class="form-group">
+          <label class="font-weight-bold">Filtrar por estado: </label>
+          <select
+            class="form-control"
+            [(ngModel)]="parametrosBusqueda.estado"
+          >
+            <option [ngValue]="'TODOS'">TODOS</option>
+            <option [ngValue]="'SOLICITADO'">SOLICITADO</option>
+            <option [ngValue]="'AUTORIZADO'">AUTORIZADO</option>
+            <option [ngValue]="'NO AUTORIZADO'">NO AUTORIZADO</option>
+          </select>
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-12 col-lg-2">
+        <div class="form-group">
+          <label class="font-weight-bold">Desde:</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="parametrosBusqueda.fechaInicio"
+          >
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-12 col-lg-2">
+        <div class="form-group">
+          <label class="font-weight-bold">Hasta:</label>
+          <input
+            type="date"
+            class="form-control"
+            [(ngModel)]="parametrosBusqueda.fechaFin"
+          >
+        </div>
+      </div>
+      <div class="col-xs-12 col-md-12 col-lg-4">
+        <div class="form-group">
+          <button
+            class="btn btn-primary mt-lg-4 mt-md-4 mt-xs-1"
+            type="button"
+            title="BUSCAR"
+            (click)="buscarRegistros(parametrosBusqueda)"
+            style="width: 125px"
+          >
+            <i class="fa fa-search"> Buscar</i>
+          </button>
+          <a href="javascript:void(0)" class="btn btn-md btn-default text-gray ml-1 mt-lg-4 mt-md-4 mt-xs-1" (click)="vaciarCampos()"><i
+            class="fas fa-trash"></i> Limpiar</a>
+        </div>
+      </div>
+    </div>
+    <div class="row pt-2">
+      <div class="col-md-12">
+        <div class="alert alert-info" *ngIf="cargando">
+          <p><span class="spinner align-bottom"></span></p>
+          <p class="text text-center text-blue"><b>CARGANDO INFORMACIÓN ...</b></p>
+        </div>
+      </div>
+    </div>
+    <div data-scrollbar="true" data-height="280px" class="pt-2">
+      <div class="table-responsive">
+        <div class="alert alert-info" *ngIf="permisos?.length === 0 && !cargando">
+          <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
+        </div>
+        <div class="text-left" *ngIf="permisos?.length > 0">
+          <b>Total registros:</b> {{total}}
+        </div>
+        <hr class="mb-0" *ngIf="permisos?.length > 0"/>
+        <table class="table table-hover table-striped" *ngIf="permisos?.length > 0">
+          <thead>
+            <tr>
+              <th class="align-middle">Nro.</th>
+              <th class="align-middle">Concepto</th>
+              <th class="text-center align-middle">Fecha de Solicitud</th>
+              <th class="text-center align-middle">Fecha de inicio</th>
+              <th class="text-center align-middle">Fecha de termino</th>
+              <th class="text-center" width="80 align-middle">Hora de inicio</th>
+              <th class="text-center" width="80 align-middle">Hora de termino</th>
+              <th class="text-center align-middle">Motivo</th>
+              <th class="text-center align-middle">Estado</th>
+              <th class="text-center align-middle">Acciones</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let permiso of permisos; let i = index">
+              <td>{{i + 1}}</td>
+              <td class="align-middle">{{permiso.concepto}}</td>
+              <td class="text-center align-middle text-white bg-primary">{{permiso.fechaSolicitud | date: 'dd-MM-yyyy' }}</td>
+              <td class="text-center align-middle text-white bg-lime">{{permiso.fechaInicio | date: 'dd-MM-yyyy' }}</td>
+              <td class="text-center align-middle text-white bg-danger">{{permiso.fechaTermino | date: 'dd-MM-yyyy' }}</td>
+              <td class="text-center align-middle text-gray-darker bg-grey-lighter">{{permiso.horaInicio }}</td>
+              <td class="text-center align-middle text-white bg-gray-lighter">{{permiso.horaTermino }}</td>
+              <td class="text-center align-middle">{{permiso.motivo}}</td>
+              <td class="text-center align-middle">
+                <span class="badge badge-info"
+                      *ngIf="permiso.estadoJustificacion === 'SOLICITADO'">{{permiso.estadoJustificacion}}</span>
+                <span class="badge badge-lime"
+                      *ngIf="permiso.estadoJustificacion === 'AUTORIZADO' || permiso.estadoJustificacion == 'APROBADO'">{{permiso.estadoJustificacion}}</span>
+                <span class="badge badge-danger"
+                      *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion == 'NO APROBADO'">{{permiso.estadoJustificacion}}</span>
+              </td>
+              <td class="text-center align-middle">
+                <button
+                  class="btn btn-sm btn-success"
+                  title="Autorizar/Rechazar"
+                  (click)="autorizarRechazar(permiso, autorizar_rechazar)"
+                  [disabled]="permiso.estadoJustificacion === 'AUTORIZADO'"
+                >
+                  <i class="fa fa-ban"></i>
+                </button>
+                <!--<button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-warning m-r-1" (click)="amPermisos(permiso, am)"><i class="fa fa-edit"></i></button>
+                <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-danger" (click)="eliminarPermiso(permiso.idJustificacion)"><i class="fa fa-trash"></i></button>-->
+              </td>
+            </tr>
+          </tbody>
+        </table>
+        <ngb-pagination
+          class="d-flex justify-content-center table-responsive"
+          *ngIf="permisos?.length > 0"
+          (pageChange)="cambioPagina($event)"
+          [collectionSize]="totalElements"
+          [(page)]="currenPage"
+          [pageSize]="itemsPage"
+          [maxSize]="10"
+          [rotate]="true"
+          [boundaryLinks]="true"
+        >
+          <ng-template ngbPaginationPrevious>Anterior</ng-template>
+          <ng-template ngbPaginationNext>Siguiente</ng-template>
+        </ngb-pagination>
+      </div>
+    </div>
+  </div>
+</panel>
+
+<ng-template #autorizar_rechazar let-c="close" let-d="dismiss">
+  <div class="modal-header bg-info">
+    <h4 class="modal-title text-white">Autorizar/Rechazar</h4>
+  </div>
+  <div class="modal-body">
+    <label class="font-weight-bold mr-2">Nombre: </label> <span>{{ nombrePersonaPermiso }}</span>
+    <form #autorizarForm="ngForm">
+      <div class="col-12">
+
+        <div class="form-group">
+          <label class="font-weight-bold">Estado de la solicitud:</label>
+          <select
+            class="form-control"
+            [(ngModel)]="estado"
+            name="estado"
+            #est="ngModel"
+            [ngClass]="{'is-invalid': est.invalid && est.touched || est.invalid && autorizarForm.submitted,
+              'is-valid': est.valid && est.touched || est.valid && autorizarForm.submitted}"
+            required
+          >
+            <option [value]="'AUTORIZADO'" selected>AUTORIZADO</option>
+            <option [value]="'NO AUTORIZADO'">RECHAZADO</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="font-weight-bold">Motivo del rechazo:</label> <span *ngIf="estado !== 'AUTORIZADO'" class="text-danger ml-2">Campo obligatorio</span>
+          <textarea
+            [disabled]="estado === 'AUTORIZADO'"
+            [(ngModel)]="observacion"
+            #obs="ngModel"
+            name="observacion"
+            class="form-control"
+            placeholder="Descripción breve del motivo del rechazo de la solicitud"
+            [ngClass]="{'is-invalid': obs.invalid && obs.touched || obs.invalid && autorizarForm.submitted,
+              'is-valid': obs.valid && obs.touched || obs.valid && autorizarForm.submitted}"
+            required
+          ></textarea>
+        </div>
+      </div>
+    </form>
+    <div class="row">
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button
+      class="btn btn-success"
+      *ngIf="estado === 'AUTORIZADO'"
+      [disabled]="autorizarForm.invalid"
+      (click)="crearRevision()"
+    >
+      <i class="fas fa-check"></i> Autorizar solicitud
+    </button>
+    <button
+      class="btn btn-danger"
+      *ngIf="estado !== 'AUTORIZADO'"
+      [disabled]="autorizarForm.invalid"
+      (click)="crearRevision()"
+    >
+      <i class="fas fa-ban"></i> Rechazar solicitud
+    </button>
+
+    <button class="btn btn-default" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+  </div>
+</ng-template>

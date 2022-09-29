@@ -240,7 +240,7 @@ export class DocumentoAsignacionComponent implements OnInit {
   desasignarCentroSalud(asignacionCentroSalud) {
     swal.fire({
       title: 'Estás seguro?',
-      text: '¡Dar de baja la asignación!',
+      text: '¡Desasignar Centros de Salud!',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#00acac',

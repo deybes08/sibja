@@ -12,16 +12,16 @@ import lombok.Data;
 @Data
 public class Permiso extends Justificacion {
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private LocalTime horaInicio;
 
-    @Column(nullable = false)
+    @Column(nullable = true)
     private LocalTime horaTermino;
 
-    @Column(length = 50, nullable = false)
+    @Column(length = 100, nullable = false)
     private String concepto;
 
-    @Column(length = 100, nullable = true)
+    @Column(length = 150, nullable = true)
     private String motivo;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})

@@ -12,7 +12,7 @@ public interface IPersonaService {
 
 	public Page<Persona> findAllPersonasSinAbonoCuenta(Pageable pageable, String busqueda, String estado);
 	
-	public void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado, String departamentoBancarizacion);
+	public void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado);
 	
     public List<Persona> observacionPersona(String carnet, Long codigoUnico);
     

@@ -106,18 +106,13 @@ public class PermisoRestCtrl {
         Map<String, Object> response = new HashMap<>();
 
         try {
-            if(permiso.getHoraInicio() == null){
-                permiso.setHoraInicio(LocalTime.parse("00:00:00"));
-            }
-
-            if(permiso.getHoraTermino() == null){
-                permiso.setHoraTermino(LocalTime.parse("23:59:00"));
-            }
+            System.out.printf("permiso", permiso);
+            permiso.setFechaSolicitud(LocalDate.now());
             permisonew = permisoService.save(permiso);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("permiso", permisonew);
@@ -145,6 +140,7 @@ public class PermisoRestCtrl {
             permisoActual.setHoraInicio(permiso.getHoraInicio());
             permisoActual.setHoraTermino(permiso.getHoraTermino());
             permisoActual.setMotivo(permiso.getMotivo());
+            permisoActual.setTipoPermiso(permiso.getTipoPermiso());
             permisoUpdate = permisoService.save(permisoActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
@@ -197,4 +193,16 @@ public class PermisoRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
+
+    @GetMapping("/permiso/listar/{page}/{estado}/{inicio}/{fin}/{idusuario}")
+    public Page<Permiso> listaDePermisosPorUsuario(
+            @PathVariable("page") Integer page,
+            @PathVariable("estado") String estado,
+            @PathVariable("inicio") String inicio,
+            @PathVariable("fin") String fin,
+            @PathVariable("idusuario") Long idusuario
+    ) {
+        return permisoService.listaDePermisosPorUsuario(PageRequest.of(page, 10), estado, inicio, fin, idusuario);
+    }
+
 }

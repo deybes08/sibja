@@ -53,4 +53,6 @@ public class Persona implements Serializable{
     private String tipoCuenta;
     @Column(name = "Email")
     private String email;
+    @Column(name = "CuentaBancariaUsuario")
+    private String cuentaBancariaUsuario;
 }

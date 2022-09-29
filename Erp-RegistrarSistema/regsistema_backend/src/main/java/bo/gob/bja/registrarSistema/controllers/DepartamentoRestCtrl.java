@@ -133,6 +133,10 @@ public class DepartamentoRestCtrl {
         
     @GetMapping("/departamento/departamentosUsuario/{idusuario}")
     public ResponseEntity<?> departamentosUsuario(@PathVariable Long idusuario){
+        
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        System.out.println("us"+auth.getName());
+
         List<Departamento> departamentos = null;
         Departamento departamentoBase = null;
         

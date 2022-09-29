@@ -13,4 +13,6 @@ public interface ILimitePermitidoService {
     public LimitePermitido save(LimitePermitido limitePermitido);
 
     public void delete(Long id);
+
+    public void deleteLogico(Long id);
 }

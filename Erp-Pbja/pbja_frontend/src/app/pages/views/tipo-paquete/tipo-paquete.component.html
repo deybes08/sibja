@@ -42,7 +42,6 @@
                     <tr>
                         <th>Nro.</th>
                         <th>Nombre</th>
-                        <th class="text-center">Dias limite de recojo</th>
                         <th>Estado</th>
                         <th>Opciones</th>
                     </tr>
@@ -133,23 +132,6 @@
           required>
           <div class="invalid-feedback">
             <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
-          </div>
-        </div>
-        <div class="col-md-12">
-          <b class="text-danger">*</b>
-          <label for="nombre">Dias habiles de recojo</label>
-          <input
-          type="number"
-          [(ngModel)]="tipoPaquete.diasLimiteRecojo"
-          name="diasLimiteRecojo" 
-          class="form-control"
-          placeholder="diasLimiteRecojo"
-          #diasLimiteRecojo="ngModel"
-          [ngClass]="{'is-invalid animated shake': diasLimiteRecojo?.errors && (diasLimiteRecojo?.touched || diasLimiteRecojo?.dirty),
-          'is-valid':diasLimiteRecojo?.valid}" 
-          required>
-          <div class="invalid-feedback">
-            <strong *ngIf="diasLimiteRecojo?.errors?.required">Campo requerido</strong>
           </div>
         </div>
       </div>

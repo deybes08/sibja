@@ -26,7 +26,8 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "cast(AbonoCuenta as text) as AbonoCuenta, \n"
     		+ "cast(coalesce(FechaBancarizacion,null,'1970-01-01') as date) as FechaBancarizacion,\n"
     		+ "cast(coalesce(DepartamentoBancarizacion,null,'') as text) as DepartamentoBancarizacion, \n"
-    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email \n"
+    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email, \n"
+    		+" CASE WHEN rtrim(ltrim(CuentaBancariaUsuario))='' then '0' when CuentaBancariaUsuario is null then '0' else CuentaBancariaUsuario END AS CuentaBancariaUsuario \n"
     		+ "from BJACENTRAL.dbo.Madres \n"
     		+ "where concat(replace(NombreCompleto, ' ', '%'),'*', DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
     		+ "and EstadoRegistro !=2  and AbonoCuenta = :estado and not CodigoUnico is null and CodigoUnico > 0 \n"
@@ -43,7 +44,8 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "cast(t.AbonoCuenta as text) as AbonoCuenta, \n"
     		+ "cast(coalesce(FechaBancarizacion,null,'1970-01-01') as date) as FechaBancarizacion,\n"
     		+ "cast(coalesce(DepartamentoBancarizacion,null,'') as text) as DepartamentoBancarizacion, \n"
-    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email \n"
+    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email, \n"
+    		+" CASE WHEN rtrim(ltrim(t.CuentaBancariaUsuario))='' then '0' when CuentaBancariaUsuario is null then '0' else CuentaBancariaUsuario END AS CuentaBancariaUsuario \n"
     		+ "from BJACENTRAL.dbo.Tutores t \n"
     		+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 \n"
     		+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
@@ -76,7 +78,8 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "cast(AbonoCuenta as text) as AbonoCuenta, \n"
     		+ "cast(coalesce(FechaBancarizacion,null,'1970-01-01') as date) as FechaBancarizacion,\n"
     		+ "cast(coalesce(DepartamentoBancarizacion,null,'') as text) as DepartamentoBancarizacion, \n"
-    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email \n"
+    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email, \n"
+    		+" CASE WHEN rtrim(ltrim(CuentaBancariaUsuario))='' then '0' when CuentaBancariaUsuario is null then '0' else CuentaBancariaUsuario END AS CuentaBancariaUsuario \n"
     		+ "from BJACENTRAL.dbo.Madres \n"
     		+ "where concat(replace(NombreCompleto, ' ', '%'),'*', DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
     		+ "and EstadoRegistro !=2  and AbonoCuenta = :estado and not CodigoUnico is null and CodigoUnico > 0 and DepartamentoBancarizacion=:departamento\n"
@@ -93,7 +96,8 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "cast(t.AbonoCuenta as text) as AbonoCuenta, \n"
     		+ "cast(coalesce(FechaBancarizacion,null,'1970-01-01') as date) as FechaBancarizacion,\n"
     		+ "cast(coalesce(DepartamentoBancarizacion,null,'') as text) as DepartamentoBancarizacion, \n"
-    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email \n"
+    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email, \n"
+    		+" CASE WHEN rtrim(ltrim(t.CuentaBancariaUsuario))='' then '0' when CuentaBancariaUsuario is null then '0' else CuentaBancariaUsuario END AS CuentaBancariaUsuario \n"
     		+ "from BJACENTRAL.dbo.Tutores t \n"
     		+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 \n"
     		+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
@@ -116,15 +120,15 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     
     @Modifying
     @Transactional
-    @Query(value = "update BJACENTRAL.dbo.Madres set AbonoCuenta = :estado, DepartamentoBancarizacion =:departamentoBancarizacion where Id = :id  and CodigoUnico  = :codigoUnico ;\n"
-    		+ "update BJACENTRAL.dbo.Tutores set AbonoCuenta = :estado, DepartamentoBancarizacion =:departamentoBancarizacion where Id = :id  and CodigoUnico  = :codigoUnico ; ", nativeQuery = true)
-    void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado, String departamentoBancarizacion);
+    @Query(value = "update BJACENTRAL.dbo.Madres set AbonoCuenta = :estado where Id = :id  and CodigoUnico  = :codigoUnico ;\n"
+    		+ "update BJACENTRAL.dbo.Tutores set AbonoCuenta = :estado where Id = :id  and CodigoUnico  = :codigoUnico ; ", nativeQuery = true)
+    void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado);
     
     @Modifying
     @Transactional
     @Query(value = "select distinct 0 as Id, at.observacion as NombreCompleto, '' as DocumentoIdentidad, 0 as CuentaBancaria, 0 as CodigoUnico, \n"
     		+ "'' as PrimerNombre, '' as SegundoNombre,'' as TercerNombre, '' as PrimerApellido, '' as SegundoApellido, '' as TercerApellido, null as FechaNacimiento, \n"
-    		+ "0 as Celular, '' as AbonoCuenta,'1970-01-01' as FechaBancarizacion, '' as DepartamentoBancarizacion, ' ' as TipoCuenta,' ' as Email \n"
+    		+ "0 as Celular, '' as AbonoCuenta,'1970-01-01' as FechaBancarizacion, '' as DepartamentoBancarizacion, ' ' as TipoCuenta,' ' as Email, ' ' as CuentaBancariaUsuario \n"
     		+ "from  BJAEnlaceSintesis.dbo.ActivacionBeneficios ab \n"
     		+ "inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on  at.CodigoUnico=ab.CodigoUnico\n"
     		+ "where  at.DocumentoIdentidad=:carnet and at.activar='no' and at.CodigoUnico = :codigoUnico \n"
@@ -136,9 +140,9 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     
     @Modifying
     @Transactional
-    @Query(value = "update BJACENTRAL.dbo.Madres set CuentaBancaria = :cuentabancaria,Email = :email, Celular =:celular, TipoCuenta = :tipoCuenta, "
+    @Query(value = "update BJACENTRAL.dbo.Madres set CuentaBancaria = :cuentabancaria,CuentaBancariaUsuario = :cuentabancaria,Email = :email, Celular =:celular, TipoCuenta = :tipoCuenta, "
     		+ "FechaBancarizacion =:fechaBancarizacion, IdBanco = 0020 where Id = :id  and CodigoUnico  = :codigoUnico ;\n"
-    		+ "update BJACENTRAL.dbo.Tutores set CuentaBancaria = :cuentabancaria,Email = :email, Celular =:celular, TipoCuenta = :tipoCuenta, "
+    		+ "update BJACENTRAL.dbo.Tutores set CuentaBancaria = :cuentabancaria,CuentaBancariaUsuario = :cuentabancaria,Email = :email, Celular =:celular, TipoCuenta = :tipoCuenta, "
     		+ "FechaBancarizacion =:fechaBancarizacion, IdBanco = 0020 where Id = :id  and CodigoUnico  = :codigoUnico ; ", nativeQuery = true)
     void updatePersonaDatosCuenta(Long id, Long codigoUnico, String cuentabancaria, String email, String celular, String tipoCuenta, LocalDate fechaBancarizacion);
     
@@ -155,7 +159,8 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "cast(AbonoCuenta as text) as AbonoCuenta, \n"
     		+ "cast(coalesce(FechaBancarizacion,null,'1970-01-01') as date) as FechaBancarizacion,\n"
     		+ "cast(coalesce(DepartamentoBancarizacion,null,'') as text) as DepartamentoBancarizacion, \n"
-    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email\n"
+    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email,\n"
+    		+" CASE WHEN rtrim(ltrim(CuentaBancariaUsuario))='' then '0' when CuentaBancariaUsuario is null then '0' else CuentaBancariaUsuario END AS CuentaBancariaUsuario \n"
     		+ "from BJACENTRAL.dbo.Madres \n"
     		+ "where concat(replace(NombreCompleto, ' ', '%'),'*', DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
     		+ "and EstadoRegistro !=2 and not CodigoUnico is null and CodigoUnico > 0	\n"
@@ -172,7 +177,8 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "cast(t.AbonoCuenta as text) as AbonoCuenta, \n"
     		+ "cast(coalesce(FechaBancarizacion,null,'1970-01-01') as date) as FechaBancarizacion,\n"
     		+ "cast(coalesce(DepartamentoBancarizacion,null,'') as text) as DepartamentoBancarizacion,\n"
-    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email\n"
+    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email,\n"
+    		+" CASE WHEN rtrim(ltrim(t.CuentaBancariaUsuario))='' then '0' when CuentaBancariaUsuario is null then '0' else CuentaBancariaUsuario END AS CuentaBancariaUsuario \n"
     		+ "from BJACENTRAL.dbo.Tutores t \n"
     		+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 \n"
     		+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
@@ -193,7 +199,8 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "cast(AbonoCuenta as text) as AbonoCuenta, \n"
     		+ "cast(coalesce(FechaBancarizacion,null,'1970-01-01') as date) as FechaBancarizacion,\n"
     		+ "cast(coalesce(DepartamentoBancarizacion,null,'') as text) as DepartamentoBancarizacion, \n"
-    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email\n"
+    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email,\n"
+    		+" CASE WHEN rtrim(ltrim(CuentaBancariaUsuario))='' then '0' when CuentaBancariaUsuario is null then '0' else CuentaBancariaUsuario END AS CuentaBancariaUsuario \n"
     		+ "from BJACENTRAL.dbo.Madres \n"
     		+ "where concat(replace(NombreCompleto, ' ', '%'),'*', DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
     		+ "and EstadoRegistro !=2 and not CodigoUnico is null and CodigoUnico > 0	\n"
@@ -210,7 +217,8 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "cast(t.AbonoCuenta as text) as AbonoCuenta, \n"
     		+ "cast(coalesce(FechaBancarizacion,null,'1970-01-01') as date) as FechaBancarizacion,\n"
     		+ "cast(coalesce(DepartamentoBancarizacion,null,'') as text) as DepartamentoBancarizacion,\n"
-    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email\n"
+    		+ "cast(coalesce(TipoCuenta,null,'') as text) TipoCuenta,cast(coalesce(Email,null,'') as text) Email,\n"
+    		+" CASE WHEN rtrim(ltrim(t.CuentaBancariaUsuario))='' then '0' when CuentaBancariaUsuario is null then '0' else CuentaBancariaUsuario END AS CuentaBancariaUsuario \n"
     		+ "from BJACENTRAL.dbo.Tutores t \n"
     		+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 \n"
     		+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"

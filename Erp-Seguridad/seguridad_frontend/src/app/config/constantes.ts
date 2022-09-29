@@ -1,4 +1,6 @@
 
+export var siglaSistema = "app-seguridad";
+
 export const eliminar = ({
     title: 'Estás seguro?',
     text: "¡No podrás revertir esto!",

@@ -15,9 +15,9 @@
             <div class="col-md-5">
                 <div class="input-group">
                     <label class="col-form-label text-right ">BUSCAR :</label>
-                    <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (keyup.enter)="getPersonasSinCuentaPaginado(buscar,estado)">
+                    <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (keyup.enter)="this.pagina = 0 ; getPersonasSinCuentaPaginado(buscar,estado)">
                     <span class="input-group-append">
-                        <button class="btn btn-info" type="button" (click)="getPersonasSinCuentaPaginado(buscar,estado)"><i class="fa fa-search"></i></button>
+                        <button class="btn btn-info" type="button" (click)="this.pagina = 0 ; getPersonasSinCuentaPaginado(buscar,estado)"><i class="fa fa-search"></i></button>
                     </span>
                 </div>
             </div>

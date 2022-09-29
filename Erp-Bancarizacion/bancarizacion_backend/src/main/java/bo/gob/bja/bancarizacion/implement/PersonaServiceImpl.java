@@ -27,8 +27,8 @@ public class PersonaServiceImpl implements IPersonaService{
 
     @Override
     @Transactional
-	public void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado, String departamentoBancarizacion) {
-		personaDao.updatePersonaAbonoCuenta(id, codigoUnico, estado, departamentoBancarizacion);
+	public void updatePersonaAbonoCuenta(Long id, Long codigoUnico, String estado) {
+		personaDao.updatePersonaAbonoCuenta(id, codigoUnico, estado);
 	}
 
     @Override
