@@ -486,6 +486,13 @@ export class KardexlicenciasComponent implements OnInit {
       const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
       this.reporteUrl = window.URL.createObjectURL(file);
       console.log(this.reporteUrl);
+      window.open(this.reporteUrl);
+      const a = document.createElement('a');
+      a.href = this.reporteUrl;
+      a.target = '_blank';
+      a.download = 'SolicitudPermiso.pdf';
+      document.body.appendChild(a);
+      a.click();
     });
   }
 
