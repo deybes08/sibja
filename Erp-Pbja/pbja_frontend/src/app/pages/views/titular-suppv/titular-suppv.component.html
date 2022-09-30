@@ -21,7 +21,7 @@
                   <b>
                     <label class="text-info mr-2">FECHA NACIMEINTO:</label>
                     <label>
-                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd-MM-yyyy'}}
+                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}
                     </label>
                   </b>
                 </div>
@@ -86,10 +86,10 @@
         </div>
         <div class="col-md-3 text-right">
           <a
-          title="Historial de titulares" 
+          title="Historial de Personas Autorizadas" 
           class="btn btn-md btn-warning"
           (click)="verHistorialTitular(historialTutor)">
-              Historial de titulares
+              Historial de Personas Autorizadas
           </a>
         </div>
     </div>
@@ -133,7 +133,7 @@
                       <td>{{titular.beneficiario.primerApellido}}</td>
                       <td>{{titular.beneficiario.segundoApellido}}</td>
                       <td>{{titular.beneficiario.nombres}}</td>
-                      <td>{{titular.beneficiario.fechaNacimiento | date:'dd-MM-yyyy'}}</td>
+                      <td>{{titular.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</td>
                       <td>{{titular.beneficiario.genero.descripcion}}</td>
                       <td>
                           <a
@@ -482,7 +482,7 @@
     [hidden]="!nuevo"
     [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
-      Asignar como titular
+      Asignar como Persona Autorizada
     </button>
 
     <button
@@ -491,7 +491,7 @@
     [hidden]="nuevo"
     [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
-      Asignar como titular
+      Asignar como Persona Autorizada
     </button>
 
     <button
@@ -507,7 +507,7 @@
 <!-- modal Historial -->
 <ng-template #historialTutor let-c="close" let-d="dismiss" >
   <div class="modal-header">
-    <h4 class="modal-title">Historial de Titulares</h4>
+    <h4 class="modal-title">Historial de Personas Autorizadas</h4>
   </div>
   <div class="modal-body">
     <form #myForm="ngForm">
@@ -545,12 +545,12 @@
                 <tr *ngFor="let asignacionTitularSuppvHistorial of asignacionesTitularSuppvHistorial; let i = index " >
                     <td>{{i + 1}}</td>
                     <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.numeroEmbarazo}}</b></td>
-                    <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.fechaUltimaMenstruacion | date:'dd-MM-yyyy'}}</b></td>
+                    <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.fechaUltimaMenstruacion | date:'dd/MM/yyyy'}}</b></td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nroDocumento}}</td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.primerApellido}}</td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.segundoApellido}}</td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nombres}}</td>
-                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.fechaNacimiento | date:'dd-MM-yyyy'}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.genero.descripcion}}</td>
                     <td>
                       <label 

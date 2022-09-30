@@ -135,7 +135,7 @@ export class TitularSuppvComponent implements OnInit {
 
   ngOnInit() {
     this.pipe = new DatePipe('en-US');
-    this.tituloPanel = 'pagina titular SUPPV';
+    this.tituloPanel = 'pagina Persona Autorizada SUPPV';
     let fechaActual = new Date();
     this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1 };
     this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) - 10, month: 12, day: 31 };
@@ -304,16 +304,13 @@ export class TitularSuppvComponent implements OnInit {
     this.ngModal.open(am, this.modalOptions);
     if (titular != undefined) {
       if(titular.idTitular == 0){//NUEVO (EXISTE COMO BENEFICIARIO)
-        this.titulomodal = 'Nuevo Registro Titular';
+        this.titulomodal = 'Nuevo Registro Persona Autorizada';
         this.titular = titular;
         
         var pEdad = this.calculoEdad(this.titular.beneficiario.fechaNacimiento);
         this.edadPersona = pEdad;
         this.validarCamposTipoDocumento(this.titular.beneficiario.tipoDocumento);
-
         this.titular.beneficiario.pais = this.paises.filter(pais => pais.descripcionPais == "BOLIVIA")[0];
-        
-        
         this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
 
         this.bloquearDatos = true;
@@ -325,6 +322,7 @@ export class TitularSuppvComponent implements OnInit {
         this.titulomodal = 'Edición de Registro';
         this.titular = titular;
 
+        this.titular.beneficiario.correoElectronico = '';
         var pEdad = this.calculoEdad(this.titular.beneficiario.fechaNacimiento);
         this.edadPersona = pEdad;
         this.validarCamposTipoDocumento(this.titular.beneficiario.tipoDocumento);
@@ -345,11 +343,21 @@ export class TitularSuppvComponent implements OnInit {
     } else {//NUEVO
       this.titulomodal = 'Nuevo Registro';
       this.titular = new Titular();
+      this.titular.idTitular = 0;
       this.titular.beneficiario = new Beneficiario();
       this.titular.beneficiario.nroDocumento = this.buscarBeneficiario.nroDocumento;
       this.titular.beneficiario.complemento = this.buscarBeneficiario.complemento;
       this.titular.beneficiario.fechaNacimiento = new Date(formatdatepicker(this.buscarBeneficiario.fechaNacimiento));
+      this.titular.beneficiario.correoElectronico = '';
+      this.titular.beneficiario.segundoApellido = '';
+      this.titular.beneficiario.tercerApellido = '';
+      this.titular.beneficiario.codigoUnicoMigrado = 0;
+      this.titular.beneficiario.idBeneficiarioMigrado = 0;
+      this.titular.beneficiario.tipoMigrado = '';
+      this.titular.beneficiario.tipoSangre = '';
+
       this.titular.beneficiario.genero = new Genero();
+      this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
 
       this.titular.beneficiario.pais = this.paises.filter(pais => pais.descripcionPais == "BOLIVIA")[0];
 
@@ -357,8 +365,8 @@ export class TitularSuppvComponent implements OnInit {
       this.edadPersona = pEdad;
 
       this.bloquearDatos = true;
-      this.bloquearDatosPrioritarios = false;
-      this.bloquearDatosPrioritariosTipoDocumento = false;
+      this.bloquearDatosPrioritarios = true;
+      this.bloquearDatosPrioritariosTipoDocumento = true;
       this.nuevo = true;
     }
   }
@@ -366,7 +374,7 @@ export class TitularSuppvComponent implements OnInit {
   create(): void {
     swal.fire({
       title: 'Pregunta',
-      html: `¿Está seguro de habilitar como Titular de Subsidio a <b>
+      html: `¿Está seguro de habilitar como Persona Autorizada de Subsidio a <b>
         ${this.titular.beneficiario.primerApellido} ${this.titular.beneficiario.segundoApellido} ${this.titular.beneficiario.nombres}</b> ?`,
       icon: 'question',
       showCancelButton: true,
@@ -383,6 +391,7 @@ export class TitularSuppvComponent implements OnInit {
             this.titular.beneficiario.extension == undefined) {
             this.titular.beneficiario.extension = "";
           }
+          console.log(this.titular);
           if(this.titular.idTitular != 0){//existe el titular
             this.titularService.updateTitular(this.titular)
             .subscribe((response) => {
@@ -510,7 +519,7 @@ export class TitularSuppvComponent implements OnInit {
             this.titularService.createTitular(this.titular)
             .subscribe((response) => {
               this.titular = response.titular;
-
+              console.log(response.titular);
               this.asignacionTitularSuppvService.getAsignacionTitularSuppvIdsubsidio(this.subsidio.idSubsidio)
               .subscribe((response) => {
                 this.asignacionesTitularSuppv = response as AsignacionTitularSuppv[];
@@ -663,7 +672,7 @@ export class TitularSuppvComponent implements OnInit {
     }
     swal.fire({
       title: 'Pregunta',
-      html: `¿Está seguro de habilitar como Titular de Subsidio a <b>
+      html: `¿Está seguro de habilitar como Persona Autorizada de Subsidio a <b>
         ${aux.beneficiario.primerApellido} ${aux.beneficiario.segundoApellido} ${aux.beneficiario.nombres}</b> ?`,
       icon: 'question',
       showCancelButton: true,
