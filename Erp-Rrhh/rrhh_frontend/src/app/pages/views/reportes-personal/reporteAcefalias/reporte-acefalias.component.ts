@@ -1,19 +1,21 @@
 import {Component, OnInit} from '@angular/core';
 import {NgbDateStruct} from '@ng-bootstrap/ng-bootstrap';
-import {LoginService} from '../login/login.service';
-import {ReportePersonalService} from './reporte-personal.service';
+import {LoginService} from '../../login/login.service';
+import {ReportePersonalService} from '../reporte-personal.service';
 import {catchError} from 'rxjs/operators';
 import swal from 'sweetalert2';
 import {throwError} from 'rxjs';
-import {UsuarioService} from '../usuario/usuario.service';
-import {ParametrosReporte} from '../../../parametros/ParametrosReporte';
+import {UsuarioService} from '../../usuario/usuario.service';
+import {ParametrosReporte} from '../../../../parametros/ParametrosReporte';
 
 @Component({
-  selector: 'app-reportes-personal',
-  templateUrl: './reportes-personal.component.html'
+  selector: 'app-reporte-acefalias',
+  templateUrl: './reporte-acefalias.component.html',
+  styles: []
 })
-export class ReportesPersonalComponent implements OnInit {
+export class ReporteAcefaliasComponent implements OnInit {
 
+  
   tituloPanel: string;
   fechainicio: NgbDateStruct;
   fechafin: NgbDateStruct;
@@ -21,7 +23,7 @@ export class ReportesPersonalComponent implements OnInit {
   cargando: boolean;
   parametrosReporte: ParametrosReporte =  new ParametrosReporte();
   nombreReporte: string;
-  reporteUrl: string;
+  reporteUrl: string; 
   dptosUsuario: any;
 
   constructor(
@@ -36,13 +38,10 @@ export class ReportesPersonalComponent implements OnInit {
     this.tituloPanel = 'Reporte del Personal';
     this.deshabilitar = false;
     this.cargando = false;
-    this.parametrosReporte.departamento = 0;
-    this.parametrosReporte.provincia = 0;
-    this.parametrosReporte.municipio = 0;
+    this.parametrosReporte.iduo = 12;
     this.nombreReporte = 'Reporte por Centros de Salud';
     this.reporteUrl = '';
     this.getAllDepartamentosUsuario();
-    this.parametrosReporte.condicionLaboral= 'TODOS';
 
   }
 

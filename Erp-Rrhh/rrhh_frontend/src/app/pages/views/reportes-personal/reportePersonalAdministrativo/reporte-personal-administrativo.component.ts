@@ -1,19 +1,19 @@
 import {Component, OnInit} from '@angular/core';
 import {NgbDateStruct} from '@ng-bootstrap/ng-bootstrap';
-import {LoginService} from '../login/login.service';
-import {ReportePersonalService} from './reporte-personal.service';
+import {LoginService} from '../../login/login.service';
+import {ReportePersonalService} from '../reporte-personal.service';
 import {catchError} from 'rxjs/operators';
 import swal from 'sweetalert2';
 import {throwError} from 'rxjs';
-import {UsuarioService} from '../usuario/usuario.service';
-import {ParametrosReporte} from '../../../parametros/ParametrosReporte';
-
+import {UsuarioService} from '../../usuario/usuario.service';
+import {ParametrosReporte} from '../../../../parametros/ParametrosReporte';
 
 @Component({
-  selector: 'app-reportes-centros',
-  templateUrl: './reportes-centros.component.html'
+  selector: 'app-reporte-personal-administrativo',
+  templateUrl: './reporte-personal-administrativo.component.html',
+  styles: []
 })
-export class ReportesCentrosComponent implements OnInit {
+export class ReportePersonalAdministrativoComponent implements OnInit {
   tituloPanel: string;
   fechainicio: NgbDateStruct;
   fechafin: NgbDateStruct;
@@ -21,7 +21,7 @@ export class ReportesCentrosComponent implements OnInit {
   cargando: boolean;
   parametrosReporte: ParametrosReporte =  new ParametrosReporte();
   nombreReporte: string;
-  reporteUrl: string;
+  reporteUrl: string; 
   dptosUsuario: any;
 
   constructor(
@@ -33,10 +33,10 @@ export class ReportesCentrosComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.tituloPanel = 'Reporte por Centros de Salud';
+    this.tituloPanel = 'Reporte del Personal';
     this.deshabilitar = false;
     this.cargando = false;
-    this.parametrosReporte.departamento = 1;
+    this.parametrosReporte.iduo = 12;
     this.nombreReporte = 'Reporte por Centros de Salud';
     this.reporteUrl = '';
     this.getAllDepartamentosUsuario();
@@ -70,20 +70,20 @@ export class ReportesCentrosComponent implements OnInit {
     this.getReportePersonal();
   }
 
-  getReportePersonal() {
-      this.reporteService.getReportePersonal(this.parametrosReporte).pipe(
-        catchError(e => {
-          swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
-          this.cargando = false;
-          return throwError(e);
-        })
-      ).subscribe(data => {
-        const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
-        this.reporteUrl = window.URL.createObjectURL(file);
+  getReportePersonal() {   
+    this.reporteService.getReportePersonal(this.parametrosReporte).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
-        this.visualizarReporte();
-      });
-    
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte();
+    });
+   
   }
 
   // reporte excel crudo
@@ -91,18 +91,18 @@ export class ReportesCentrosComponent implements OnInit {
     this.cargando = true;
     this.parametrosReporte.tipo = tipo;
 
-      this.reporteService.getReporteePersonalExcel(this.parametrosReporte).pipe(
-        catchError(e => {
-          swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
-          this.cargando = false;
-          return throwError(e);
-        })
-      ).subscribe(data => {
-        const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
-        this.reporteUrl = window.URL.createObjectURL(file);
+    this.reporteService.getReporteePersonalExcel(this.parametrosReporte).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
-        this.visualizarReporte();
-      });
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte();
+    });
     
   }
 
@@ -128,4 +128,5 @@ export class ReportesCentrosComponent implements OnInit {
     }
 
   }
+
 }

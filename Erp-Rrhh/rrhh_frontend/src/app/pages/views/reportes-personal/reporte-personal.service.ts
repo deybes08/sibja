@@ -11,6 +11,10 @@ import {httpOptionsPDF} from '../../../config/constantes';
 export class ReportePersonalService {
 
   private host = `${environment.host}/api/reportePersonal`;
+
+  private hostUo = `${environment.host_eo}/api/uo`;
+
+
   constructor(private http: HttpClient) { }
  
   getReportePersonal(parametrosReporte: ParametrosReporte): Observable<any> {
@@ -19,6 +23,10 @@ export class ReportePersonalService {
 
   getReporteePersonalExcel(parametrosReporte: ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/excel`, parametrosReporte, httpOptionsPDF);
+  }
+
+  getUnidadesOrganizacionales(id: number): Observable<any> {
+    return this.http.get<any>(`${this.hostUo}/da/${id}`);
   }
 
  }

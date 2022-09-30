@@ -1,6 +1,7 @@
 package bo.gob.bja.rrhhbackend.controllers;
 
 import bo.gob.bja.rrhhbackend.entities.ParametrosReporte;
+import bo.gob.bja.rrhhbackend.services.ICentroFormacionService;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -39,7 +40,7 @@ public class ReportePersonalRestCtrl {
     @Autowired
     @Qualifier("dataSource")
     private DataSource primaryDataSource;
-
+        
     @Value("${ruta.logo}")
     private String rutalogo;
 
@@ -54,10 +55,19 @@ public class ReportePersonalRestCtrl {
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
-        Path reporte = Paths.get(rutareporte + "/personal").resolve("ListaPersonalContrato.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte + "/personal").resolve("reportePersonalMedico.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+        
+        String iduo = parametrosReporte.getIduo().toString();
+        String unidadOrganizacional = parametrosReporte.getUnidadOrganizacional();
+        
+        if("2".equals(parametrosReporte.getIduo().toString())){
+            iduo= "%";
+            unidadOrganizacional = "COORDINACIÓN NACIONAL";
+            System.out.println("entra %");
+        }
 
         Map<String, Object> datos = new HashMap<>();
         datos.put("dirlogo", dirlogo.toString());
@@ -65,15 +75,12 @@ public class ReportePersonalRestCtrl {
         datos.put("dirlogopie", dirlogopie.toString());
         datos.put("format", parametrosReporte.getTipo());
         datos.put("usuario", parametrosReporte.getUsuario());
-        datos.put("departamento", parametrosReporte.getDepartamento());
-        datos.put("provincia", parametrosReporte.getProvincia());
-        datos.put("municipio", parametrosReporte.getMunicipio());
-        datos.put("condicionlaboral", parametrosReporte.getCondicionLaboral());
+        datos.put("iduo", iduo);
+        datos.put("unidadOrganizacional", unidadOrganizacional);
         datos.put("tipo", parametrosReporte.getTipo());
-        
+
         System.out.println("datos" + datos);
-        
-        
+
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
@@ -84,7 +91,7 @@ public class ReportePersonalRestCtrl {
                 response.setContentType("application/vnd.ms-excel");
             }
 
-            response.setHeader("Content-disposition", "inline; filename=ListaPersonalContrato." + parametrosReporte.getTipo());
+            response.setHeader("Content-disposition", "inline; filename=reportePersonalMedico." + parametrosReporte.getTipo());
 
             OutputStream outStream = response.getOutputStream();
 
@@ -113,7 +120,7 @@ public class ReportePersonalRestCtrl {
     @PostMapping("/reportePersonal/excel")
     public void monitoreoPagosNacionalExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte) throws JRException, IOException, SQLException {
 
-        Path reporte = Paths.get(rutareporte + "/personal").resolve("ListaPersonalContratoExcel.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte + "/personal").resolve("reportePersonalMedicoExcel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -121,14 +128,14 @@ public class ReportePersonalRestCtrl {
         Map<String, Object> datos = new HashMap<>();
         datos.put("format", parametrosReporte.getTipo());
         datos.put("usuario", parametrosReporte.getUsuario());
-        datos.put("departamento", parametrosReporte.getDepartamento());
+        datos.put("iduo", parametrosReporte.getIduo());
 
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
             response.setContentType("application/vnd.ms-excel");
-            response.setHeader("Content-disposition", "inline; filename=ListaPersonalContratoExcel." + parametrosReporte.getTipo());
+            response.setHeader("Content-disposition", "inline; filename=reportePersonalMedicoExcel." + parametrosReporte.getTipo());
 
             OutputStream outStream = response.getOutputStream();
             JRXlsxExporter exporter = new JRXlsxExporter();

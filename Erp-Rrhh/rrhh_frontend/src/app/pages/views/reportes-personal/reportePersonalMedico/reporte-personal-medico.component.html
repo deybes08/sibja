@@ -1,25 +1,26 @@
 <panel title="{{ tituloPanel }}" class="m-b-0">
     <div class="panel-body p-5">
       <div class="row p-b-5">
-     
-        <div class="col-md-3">
+        
+        <div class="col-md-4">
           <div class="input-group">
-            <label for="dpto" class="col-form-label text-right p-r-5">Departamentos:</label>
+            <label class="col-form-label text-right p-r-5">Unidad Organizacional:</label>
             <select
-              name="dpto"
-              id="dpto"
+              name="iduo"
+              id="iduo"
               class="form form-control"
-              [(ngModel)]="parametrosReporte.departamento"
+              [(ngModel)]="parametrosReporte.iduo"
+              (change)="elegirUnidad($event.target.value)"
             >
-              <option value="undefined" disabled selected>Seleccione un departamento</option>
-              <option *ngFor="let dpto of dptosUsuario" [value]="dpto.idDepartamento">{{ dpto.descripcion }}</option>
+              <option value="undefined" disabled selected>Seleccione una opción</option>
+              <option *ngFor="let dpto of unidades" [value]="dpto.iduo">{{ dpto.descripcion }}</option>
             </select>
           </div>
         </div>
         <div class="col-md-4">
-            
+         
         </div>
-        <div class="col-md-5 text-right">
+        <div class="col-md-4 text-right">
           <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
           <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
           <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button>

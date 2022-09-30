@@ -33,8 +33,9 @@ import { DetalleRequisitoComponent } from './pages/views/detalle-requisito/detal
 import { DocumentoAsignacionComponent } from './pages/views/documento-asignacion/documento-asignacion.component';
 import {TipoPermisoComponent} from './pages/views/tipo-permiso/tipo-permiso.component';
 import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar-permisos.component';
-import { ReportesCentrosComponent } from './pages/views/reportes-personal/reportes-centros.component';
-import { ReportesPersonalComponent } from './pages/views/reportes-personal/reportes-personal.component';
+import { ReportePersonalAdministrativoComponent } from './pages/views/reportes-personal/reportePersonalAdministrativo/reporte-personal-administrativo.component';
+import { ReportePersonalMedicoComponent } from './pages/views/reportes-personal/reportePersonalMedico/reporte-personal-medico.component';
+import { ReporteAcefaliasComponent } from './pages/views/reportes-personal/reporteAcefalias/reporte-acefalias.component';
 
 // Home
 
@@ -74,8 +75,9 @@ const routes: Routes = [
   { path: 'documentoAsignacion', component: DocumentoAsignacionComponent, canActivate: [AuthGuard], data: { title: 'Documento Asignación' } },
   { path: 'tipopermisos', component: TipoPermisoComponent, canActivate: [AuthGuard], data: { title: 'Gestionar tipo de permisos' } },
   { path: 'permisoEspecial', component: ListarPermisosComponent, canActivate: [AuthGuard], data: { title: 'Permisos Especiales' } },
-  { path: 'reporteCentros', component: ReportesCentrosComponent, canActivate: [AuthGuard], data: { title: 'Reporte Centros' } },
-  { path: 'reportePersonal', component: ReportesPersonalComponent, canActivate: [AuthGuard], data: { title: 'Reporte Personal' } }
+  { path: 'reportePersonalAdministrativo', component: ReportePersonalAdministrativoComponent, canActivate: [AuthGuard], data: { title: 'Personal Administrativo' } },
+  { path: 'reportePersonalMedico', component: ReportePersonalMedicoComponent, canActivate: [AuthGuard], data: { title: 'Personal Médico' } },
+  { path: 'acefalias', component: ReporteAcefaliasComponent, canActivate: [AuthGuard], data: { title: 'Acefalias' } }
 ];
 
 @NgModule({
