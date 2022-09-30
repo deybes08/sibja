@@ -17,16 +17,28 @@ export class ReportePersonalService {
 
   constructor(private http: HttpClient) { }
  
-  getReportePersonal(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
-    return this.http.post<any>(`${this.host}`, parametrosReportePersonal, httpOptionsPDF);
+  getReportePersonalMedico(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
+    return this.http.post<any>(`${this.host}/medico`, parametrosReportePersonal, httpOptionsPDF);
   }
 
-  getReporteePersonalExcel(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
-    return this.http.post<any>(`${this.host}/excel`, parametrosReportePersonal, httpOptionsPDF);
+  getReportePersonalMedicoExcel(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
+    return this.http.post<any>(`${this.host}/medico-excel`, parametrosReportePersonal, httpOptionsPDF);
+  }
+
+  getReportePersonalAdministrativo(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
+    return this.http.post<any>(`${this.host}/administrativo`, parametrosReportePersonal, httpOptionsPDF);
+  }
+
+  getReportePersonalAdministrativoExcel(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
+    return this.http.post<any>(`${this.host}/administrativo-excel`, parametrosReportePersonal, httpOptionsPDF);
   }
 
   getUnidadesOrganizacionales(id: number): Observable<any> {
     return this.http.get<any>(`${this.hostUo}/da/${id}`);
+  }
+
+  getAllUnidadesOrganizacionales(id: number): Observable<any> {
+    return this.http.get<any>(`${this.hostUo}/`);
   }
 
  }

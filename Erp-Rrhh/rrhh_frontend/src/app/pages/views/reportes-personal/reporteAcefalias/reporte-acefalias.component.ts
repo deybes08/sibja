@@ -73,7 +73,7 @@ export class ReporteAcefaliasComponent implements OnInit {
   }
 
   getReportePersonal() {   
-    this.reporteService.getReportePersonal(this.parametrosReportePersonal).pipe(
+    this.reporteService.getReportePersonalMedico(this.parametrosReportePersonal).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
@@ -93,7 +93,7 @@ export class ReporteAcefaliasComponent implements OnInit {
     this.cargando = true;
     this.parametrosReportePersonal.tipo = tipo;
 
-    this.reporteService.getReporteePersonalExcel(this.parametrosReportePersonal).pipe(
+    this.reporteService.getReportePersonalMedicoExcel(this.parametrosReportePersonal).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;

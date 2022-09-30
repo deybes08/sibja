@@ -23,6 +23,7 @@ export class ReportePersonalAdministrativoComponent implements OnInit {
   nombreReporte: string;
   reporteUrl: string; 
   dptosUsuario: any;
+  unidades: any;
 
   constructor(
     private loginService: LoginService,
@@ -33,22 +34,29 @@ export class ReportePersonalAdministrativoComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.tituloPanel = 'Reporte del Personal';
+    this.tituloPanel = 'Reporte del Personal Administrativo';
     this.deshabilitar = false;
     this.cargando = false;
     this.parametrosReportePersonal.iduo = 12;
-    this.nombreReporte = 'Reporte por Centros de Salud';
+    this.nombreReporte = this.tituloPanel;
     this.reporteUrl = '';
-    this.getAllDepartamentosUsuario();
+    this.getUnidadesOrganizacionales(1);
 
   }
 
-  getAllDepartamentosUsuario () {
-    const { idusuario } = this.loginService.usuario;
-    this.usuarioService.getAllDepartamentosUsuario(idusuario).subscribe((data) => {
-      this.dptosUsuario = data.departamentos;
+  // getAllDepartamentosUsuario () {
+  //   const { idusuario } = this.loginService.usuario;
+  //   this.usuarioService.getAllDepartamentosUsuario(idusuario).subscribe((data) => {
+  //     this.dptosUsuario = data.departamentos;
+  //   });
+  // }
+
+  getUnidadesOrganizacionales (id) {    
+    this.reporteService.getAllUnidadesOrganizacionales(id).subscribe((data) => {
+      this.unidades = data;
     });
   }
+
 
   getCargarReporte(tipo: string) {
     this.parametrosReportePersonal.tipo = tipo;
@@ -71,7 +79,7 @@ export class ReportePersonalAdministrativoComponent implements OnInit {
   }
 
   getReportePersonal() {   
-    this.reporteService.getReportePersonal(this.parametrosReportePersonal).pipe(
+    this.reporteService.getReportePersonalAdministrativo(this.parametrosReportePersonal).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
@@ -91,7 +99,7 @@ export class ReportePersonalAdministrativoComponent implements OnInit {
     this.cargando = true;
     this.parametrosReportePersonal.tipo = tipo;
 
-    this.reporteService.getReporteePersonalExcel(this.parametrosReportePersonal).pipe(
+    this.reporteService.getReportePersonalAdministrativoExcel(this.parametrosReportePersonal).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
@@ -127,6 +135,10 @@ export class ReportePersonalAdministrativoComponent implements OnInit {
       reporte.click();
     }
 
+  }
+
+  elegirUnidad(e){
+    this.parametrosReportePersonal.unidadOrganizacional= e;
   }
 
 }
