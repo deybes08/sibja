@@ -19,7 +19,7 @@ public interface IControlesBeneficiarioDTODao  extends JpaRepository<ControlesBe
     		+ "		and activar = 'si' and IdActivacion = ab.IdActivacion ) \n"
     		+ "	group by ab.IdControl,ab.CodigoControl, ab.monto ) cont\n"
     		+ "	inner join ( select  a.IdActivacion, a.FechaSolicitud from BJAEnlaceSintesis.dbo.Activacion a\n"
-    		+ "	where IdActivacion>0  and not FechaSolicitud is null\n"
+    		+ "	where IdActivacion>0 \n"
     		+ "	group by a.IdActivacion,a.FechaSolicitud ) act on act.IdActivacion=cont.idactivacion\n"
     		+ "),\n"
     		+ "pagodos (codigoTransferencia, IdTitular, IdControl, CodigoControl, Monto, FechaPago, IdActivacion) as \n"
