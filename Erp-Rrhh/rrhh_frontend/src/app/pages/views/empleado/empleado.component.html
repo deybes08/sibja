@@ -122,14 +122,16 @@
               <td>{{administrativo.celular}}</td>
 
               <td>
-                <button 
-                href="javascript:void(0)" 
-                class="btn btn-sm btn-warning" 
-                title="EDITAR REGISTRO"
-                [disabled]="estadoBoton == false" 
-                (click)="amAdministrativo(administrativo, amAdmin)">
-                  <i class="fa fa-edit"> Editar</i>
-                </button>
+                <div class="width-80">
+                  <button 
+                  href="javascript:void(0)" 
+                  class="btn btn-sm btn-warning" 
+                  title="EDITAR REGISTRO"
+                  [disabled]="estadoBoton == false" 
+                  (click)="amAdministrativo(administrativo, amAdmin)">
+                    <i class="fa fa-edit"> Editar</i>
+                  </button>
+                </div>
               </td>
             </tr>
           </tbody>
@@ -216,14 +218,16 @@
               </td>
 
               <td>
-                <button 
-                href="javascript:void(0)" 
-                class="btn btn-sm btn-warning" 
-                title="EDITAR REGISTRO"
-                [disabled]="estadoBoton == false" 
-                (click)="amMedico(medico, amMedic)">
-                  <i class="fa fa-edit"> Editar</i>
-                </button>
+                <div class="width-80">
+                  <button 
+                  href="javascript:void(0)" 
+                  class="btn btn-sm btn-warning" 
+                  title="EDITAR REGISTRO"
+                  [disabled]="estadoBoton == false" 
+                  (click)="amMedico(medico, amMedic)">
+                    <i class="fa fa-edit"> Editar</i>
+                  </button>
+                </div>
               </td>
             </tr>
           </tbody>
