@@ -112,12 +112,25 @@ public class EmpleadoRestCtrl {
 
     @GetMapping("/empleado/administrativo/page/{page}/{nombre}")
     public Page<Administrativo> EmpleadosAdministrativos(@PathVariable Integer page, @PathVariable String nombre){
-        return administrativoService.findEmpleadoAdministrativo(nombre, PageRequest.of(page, 12));
+
+        Page<Administrativo> administrativo = administrativoService.findEmpleadoAdministrativo(nombre, PageRequest.of(page, 10));
+
+        if(administrativo.isEmpty() && page!=0){
+            administrativo = administrativoService.findEmpleadoAdministrativo(nombre, PageRequest.of(0, 10));
+        }
+        return administrativo;
     }
 
     @GetMapping("/empleado/medico/page/{page}/{nombre}")
     public Page<Medico> EmpleadosMedicos(@PathVariable Integer page, @PathVariable String nombre){
-        return medicoService.findEmpleadoMedico(nombre, PageRequest.of(page, 12));
+        
+        Page<Medico> medico = medicoService.findEmpleadoMedico(nombre, PageRequest.of(page, 10));
+        
+        if(medico.isEmpty() && page != 0) {
+            medico = medicoService.findEmpleadoMedico(nombre, PageRequest.of(0, 10));
+        }
+
+        return medico;
     }
 
     @GetMapping("/empleado/documento/{nroDocumento}")

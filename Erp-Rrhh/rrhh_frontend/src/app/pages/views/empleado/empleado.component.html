@@ -30,6 +30,7 @@
               <button 
               class="btn btn-info" 
               type="button" 
+              (click)="getEmpleados(tipoPersonal)"
               title="BUSCAR">
                 <i class="fa fa-search"></i>
               </button>
@@ -69,10 +70,8 @@
           <thead>
             <tr>
               <th>Nro.</th>
-              <th>Foto</th>
-              <th>Nro. Documento</th>
-              <th>Nombre Completo</th>
-              <th>Fecha Nacimiento</th>
+              <th class="text-center">Foto</th>
+              <th>Empleado</th>
               <th>Genero</th>
               <th>Email</th>
               <th>Teléfono</th>
@@ -102,17 +101,21 @@
               </td>
 
               <td>
-                <b class="text-info">{{administrativo.nroDocumento + " "}}</b>
+                <div class="mb-2px text-truncate">
+                    {{ administrativo.primerApellido + ' ' + 
+                    (administrativo.segundoApellido!=null?administrativo.segundoApellido: '') + ' ' + 
+                    administrativo.nombres }}
+                </div>
+                <div class="mb-2px text-gray-500">
+                    <span class="text-aqua">Nro. Documento:</span>
+                    {{ administrativo.nroDocumento }}
+                </div>
+                <div class="mb-2px text-gray-500">
+                    <span class="text-aqua">Fecha nacimiento:</span>
+                    {{ administrativo.fechaNacimiento }}
+                </div>
               </td>
 
-              <td>
-                <b class="text-info">{{administrativo.primerApellido + " "}}</b>
-                <b class="text-info" *ngIf="administrativo.segundoApellido">{{administrativo.segundoApellido + " "}}</b>
-                <b class="text-info" *ngIf="administrativo.tercerApellido">{{administrativo.tercerApellido + " "}}</b>
-                <b class="text-info">{{administrativo.nombres + " "}}</b>
-              </td>
-
-              <td>{{administrativo.fechaNacimiento}}</td>
               <td>{{administrativo.genero.descripcion}}</td>
               <td>{{administrativo.correoElectronico}}</td>
               <td>{{administrativo.telefono}}</td>
@@ -125,7 +128,7 @@
                 title="EDITAR REGISTRO"
                 [disabled]="estadoBoton == false" 
                 (click)="amAdministrativo(administrativo, amAdmin)">
-                  <i class="fa fa-edit"></i>
+                  <i class="fa fa-edit"> Editar</i>
                 </button>
               </td>
             </tr>
@@ -159,14 +162,12 @@
             <tr>
               <th>Nro.</th>
               <th>Foto</th>
-              <th>Nro. Documento</th>
-              <th>Matricula Profesional</th>
-              <th>Nombre Completo</th>
-              <th>Fecha Nacimiento</th>
+              <th>Empleado</th>
               <th>Genero</th>
               <th>Email</th>
               <th>Teléfono</th>
               <th>Celular</th>
+              <th>Matricula Profesional</th>
               <th>Opciones</th>
             </tr>
           </thead>
@@ -192,25 +193,27 @@
               </td>
 
               <td>
-                <b class="text-info">{{medico.nroDocumento + " "}}</b>
+                <div class="mb-2px text-truncate">
+                    {{ medico.primerApellido + ' ' + (medico.segundoApellido!=null?medico.segundoApellido: '') + ' ' +medico.nombres }}
+                </div>
+                <div class="mb-2px text-gray-500">
+                    <span class="text-aqua">Nro. Documento:</span>
+                    {{ medico.nroDocumento }}
+                </div>
+                <div class="mb-2px text-gray-500">
+                    <span class="text-aqua">Fecha nacimiento:</span>
+                    {{ medico.fechaNacimiento }}
+                </div>
               </td>
 
-              <td>
-                <b class="text-info">{{medico.matriculaColegioMedico}}</b>
-              </td>
-
-              <td>
-                <b class="text-info">{{medico.primerApellido + " "}}</b>
-                <b class="text-info" *ngIf="medico.segundoApellido">{{medico.segundoApellido + " "}}</b>
-                <b class="text-info" *ngIf="medico.tercerApellido">{{medico.tercerApellido + " "}}</b>
-                <b class="text-info">{{medico.nombres + " "}}</b>
-              </td>
-
-              <td>{{medico.fechaNacimiento}}</td>
               <td>{{medico.genero.descripcion}}</td>
               <td>{{medico.correoElectronico}}</td>
               <td>{{medico.telefono}}</td>
               <td>{{medico.celular}}</td>
+
+              <td>
+                <b class="text-info">{{medico.matriculaColegioMedico}}</b>
+              </td>
 
               <td>
                 <button 
@@ -219,7 +222,7 @@
                 title="EDITAR REGISTRO"
                 [disabled]="estadoBoton == false" 
                 (click)="amMedico(medico, amMedic)">
-                  <i class="fa fa-edit"></i>
+                  <i class="fa fa-edit"> Editar</i>
                 </button>
               </td>
             </tr>
@@ -247,7 +250,7 @@
 
 <!-- Modal Subir Foto Administrativo --> 
 <ng-template #modalFotoAdministrativo let-c="close" let-d="dismiss">
-  <div class="modal-header">
+  <div class="modal-header bg-info text-white">
     <h4 class="modal-title">{{titulo}}</h4>
   </div>
 
@@ -349,7 +352,7 @@
 
 <!-- Modal Subir Foto Medico --> 
 <ng-template #modalFotoMedico let-c="close" let-d="dismiss">
-  <div class="modal-header">
+  <div class="modal-header bg-info text-white">
     <h4 class="modal-title">{{titulo}}</h4>
   </div>
 
@@ -451,7 +454,7 @@
 
 <!-- Modal Registro Empleado Administrativo --> 
 <ng-template #amAdmin let-c="close" let-d="dismiss">
-  <div class="modal-header">
+  <div class="modal-header bg-info text-white">
     <h4 class="modal-title">{{ titulo }}</h4>
   </div>
 
@@ -833,7 +836,7 @@
 
 <!-- Modal Registro Empleado Medico --> 
 <ng-template #amMedic let-c="close" let-d="dismiss">
-  <div class="modal-header">
+  <div class="modal-header bg-info text-white">
     <h4 class="modal-title">{{ titulo }}</h4>
   </div>
 

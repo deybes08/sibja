@@ -54,7 +54,7 @@ export class DocumentoAsignacionComponent implements OnInit {
   verCentrosAsignados: Boolean = false;
   modalOptions: NgbModalOptions;
 
-  /*******Para paginador*******/
+  /*******Para paginador documento asginacion*******/
   itemsPage:number;
   currenPage:number;
   totalElements:number;
@@ -64,6 +64,18 @@ export class DocumentoAsignacionComponent implements OnInit {
   buscar:string;
   estado:string;
   pageSize:number;
+  /****************************/
+
+  /*******Para paginador asignacion*******/
+  itemsPageAsignacion:number;
+  currenPageAsignacion:number;
+  totalElementsAsignacion:number;
+  totalPagesAsignacion:number;
+  paginaAsignacion:number=0;  
+
+  buscarAsignacion:string = '';
+  estadoAsignacion:string;
+  pageSizeAsignacion:number;
   /****************************/
 
   constructor(
@@ -121,9 +133,9 @@ export class DocumentoAsignacionComponent implements OnInit {
   getBuscarDocumentacionAsignacion() {
     this.documentoAsignacionService
     .getAllDocumentoAsignacionByNroDocumentoAsignacion(
-      this.pagina,
+      this.paginaAsignacion,
       this.medico,
-      this.buscar == '' ? '*' : this.buscar
+      this.buscarAsignacion == '' ? '*' : this.buscarAsignacion
       )
     .pipe(
       tap((response) => {
@@ -134,10 +146,10 @@ export class DocumentoAsignacionComponent implements OnInit {
       this.documentosAsignaciones = response.content as DocumentoAsignacion[];
       this.total = response.totalElements;
 
-      this.itemsPage = response.pageable.pageSize;
-      this.currenPage = response.pageable.pageNumber+1;
-      this.totalElements = response.totalElements;
-      this.totalPages = response.totalPages;
+      this.itemsPageAsignacion = response.pageable.pageSize;
+      this.currenPageAsignacion = response.pageable.pageNumber+1;
+      this.totalElementsAsignacion = response.totalElements;
+      this.totalPagesAsignacion = response.totalPages;
     });
   }
 
@@ -319,6 +331,16 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.verFormularioRegistro = false;
     this.verCentrosAsignados = false;
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getEmpleadoMedicoByDescripcion();
+  };
+
+  cambioPaginaAsignacion(event) {
+    this.paginaAsignacion = event-1; 
+    this.getBuscarDocumentacionAsignacion();
+  };
 
   cancelar() {
     this.verDetalleAsignacion = true;
