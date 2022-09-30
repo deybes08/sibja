@@ -21,9 +21,9 @@
                                 style="width: 80px;">
                             </div>
                             <div class="col-auto">
-                                <p class="card-text"><b>Nro. Documento:</b>{{" " + beneficiarioCondicion.beneficiario.nroDocumento}}</p>
-                                <p class="card-text"><b>Fecha Nacimiento:</b>{{" " + beneficiarioCondicion.beneficiario.fechaNacimiento}}</p>
-                                <p class="card-text"><b>Celular:</b>{{" " + beneficiarioCondicion.beneficiario.celular}}</p>
+                                <p class="card-text"><b>Nro. Documento:</b> {{ beneficiarioCondicion.beneficiario.nroDocumento}}</p>
+                                <p class="card-text"><b>Fecha Nacimiento:</b> {{ beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd-MM-yyyy'}}</p>
+                                <p class="card-text"><b>Celular:</b> {{ beneficiarioCondicion.beneficiario.celular}}</p>
                             </div>
                         </div>
                         <div class="row container justify-content-center mb-2">
@@ -127,13 +127,13 @@
                         <tbody>
                             <tr *ngFor="let corresponsabilidadSuppv of corresponsabilidadesSuppv; let i = index " >
                                 <td>{{ corresponsabilidadSuppv.numeroEmbarazo }}</td>
-                                <td>{{ corresponsabilidadSuppv.fechaInscripcion }}</td>
-                                <td>{{ corresponsabilidadSuppv.fechaUltimaMenstruacion }}</td>
-                                <td>{{ corresponsabilidadSuppv.fechaUltimoParto }}</td>
+                                <td>{{ corresponsabilidadSuppv.fechaInscripcion | date:'dd-MM-yyyy'}}</td>
+                                <td>{{ corresponsabilidadSuppv.fechaUltimaMenstruacion | date:'dd-MM-yyyy'}}</td>
+                                <td>{{ corresponsabilidadSuppv.fechaUltimoParto | date:'dd-MM-yyyy'}}</td>
                                 <td>{{ corresponsabilidadSuppv.tallaCm }}</td>
                                 <td>{{ corresponsabilidadSuppv.tipoEmbarazo }}</td>
                                 <td>{{ corresponsabilidadSuppv.ultimoControl }}</td>
-                                <td>{{ corresponsabilidadSuppv.fechaUltimoControl }}</td>
+                                <td>{{ corresponsabilidadSuppv.fechaUltimoControl | date:'dd-MM-yyyy'}}</td>
                                 <td>
                                     <a
                                     href="javascript:void(0)"
@@ -229,7 +229,7 @@
                                             <div class="row">
                                                 <div class="col-md-6">Fecha Habilitación</div>
                                                 <div class="col-md-6">
-                                                    <h5>{{vistaHabilitacion}}</h5>
+                                                    <h5>{{vistaHabilitacion | date:'dd-MM-yyyy'}}</h5>
                                                 </div>
                                             </div>
                                             <div class="row">
@@ -237,7 +237,7 @@
                                                     <label for="vistaHab">Fecha Conclución</label>
                                                 </div>
                                                 <div class="col-md-6">
-                                                    <h5>{{vistaConclusion}}</h5>
+                                                    <h5>{{vistaConclusion | date:'dd-MM-yyyy'}}</h5>
                                                 </div>
                                             </div>
                                         </div>
@@ -343,9 +343,9 @@
                                             style="width: 80px;">
                                         </div>
                                         <div class="col-auto">
-                                            <p class="card-text"><b>Nro. Documento:</b>{{" " + titular.beneficiario.nroDocumento}}</p>
-                                            <p class="card-text"><b>Celular:</b>{{" " + titular.beneficiario.celular}}</p>
-                                            <p class="card-text"><b>Dirección:</b>{{ titular.beneficiario.direccion }}</p>
+                                            <p class="card-text"><b>Nro. Documento:</b> {{ titular.beneficiario.nroDocumento}}</p>
+                                            <p class="card-text"><b>Celular:</b> {{ titular.beneficiario.celular}}</p>
+                                            <p class="card-text"><b>Dirección:</b> {{ titular.beneficiario.direccion }}</p>
                                         </div>
                                     </div>
                                     <div class="row container justify-content-center mb-2">
@@ -1112,25 +1112,71 @@
                 </div>
                 <!-- Primer Paquete -->
                 <div class="col-md-6">
-                    <div class="col-md-12 alert alert-warning text-center" [hidden]="verControlFechaMedico">
-                        <h2>Para registrar los datos del paquete, primeramente debe verificar la fecha de control del médico</h2>
+                    <div class="col-md-12" [hidden]="verControlFechaMedico">
+                        <div class="row">
+                            <div class="col-md-12 alert alert-warning text-center">
+                                <h3>Para registrar los datos del paquete, primeramente debe verificar la fecha de control del médico</h3>
+                            </div>
+                            <div class="col-md-12 text-center">
+                                <table class="table table-bordered" *ngIf="rangoFechaPaquetes?.length>0">
+                                    <thead>
+                                        <tr>
+                                            <th colspan="4"><b>Cronograma Gestacionario</b></th>
+                                        </tr>
+                                        <tr>
+                                            <th>Paquete</th>
+                                            <th>Desde</th>
+                                            <th>Fecha Control Médico</th>
+                                            <th>Hasta</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody *ngFor="let rangoFechaPaquete of rangoFechaPaquetes; let i = index">
+                                        <tr *ngIf="rangoFechaPaquete.numeroPaquete == paqueteHabilitadoNuevoEdicion.numeroPaquete">
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 1" style="background-color: #32a93270">{{ rangoFechaPaquete.numeroPaquete }}</td>
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 2" style="background-color: #ffd90070">{{ rangoFechaPaquete.numeroPaquete }}</td>
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 3" style="background-color: #f59c1a70">{{ rangoFechaPaquete.numeroPaquete }}</td>
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 4" style="background-color: #ff5b5770">{{ rangoFechaPaquete.numeroPaquete }}</td>
 
-                        <table class="table table-hover table-stripet" *ngIf="rangoFechaPaquetes?.length>0">
-                            <thead>
-                                <tr>
-                                    <th>numero paquete</th>
-                                    <th>desde</th>
-                                    <th>hasta</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr *ngFor="let rangoFechaPaquete of rangoFechaPaquetes; let i = index " >
-                                    <td>{{ rangoFechaPaquete.numeroPaquete }}</td>
-                                    <td>{{ rangoFechaPaquete.fechaDesde }}</td>
-                                    <td>{{ rangoFechaPaquete.fechaHasta }}</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 1" style="background-color: #32a93270">{{ rangoFechaPaquete.fechaDesde | date:'dd-MM-yyyy'}}</td>
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 2" style="background-color: #ffd90070">{{ rangoFechaPaquete.fechaDesde | date:'dd-MM-yyyy'}}</td>
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 3" style="background-color: #f59c1a70">{{ rangoFechaPaquete.fechaDesde | date:'dd-MM-yyyy'}}</td>
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 4" style="background-color: #ff5b5770">{{ rangoFechaPaquete.fechaDesde | date:'dd-MM-yyyy'}}</td>
+
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 1" style="background-color: #32a93270">
+                                                <b>{{ paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl | date:'dd-MM-yyyy'}}</b>
+                                            </td>
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 2" style="background-color: #ffd90070">
+                                                <b>{{ paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl | date:'dd-MM-yyyy'}}</b>
+                                            </td>
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 3" style="background-color: #f59c1a70">
+                                                <b>{{ paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl | date:'dd-MM-yyyy'}}</b>
+                                            </td>
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 4" style="background-color: #ff5b5770">
+                                                <b>{{ paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl | date:'dd-MM-yyyy'}}</b>
+                                            </td>
+
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 1" style="background-color: #32a93270">{{ rangoFechaPaquete.fechaHasta | date:'dd-MM-yyyy'}}</td>
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 2" style="background-color: #ffd90070">{{ rangoFechaPaquete.fechaHasta | date:'dd-MM-yyyy'}}</td>
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 3" style="background-color: #f59c1a70">{{ rangoFechaPaquete.fechaHasta | date:'dd-MM-yyyy'}}</td>
+                                            <td *ngIf="rangoFechaPaquete.numeroPaquete == 4" style="background-color: #ff5b5770">{{ rangoFechaPaquete.fechaHasta | date:'dd-MM-yyyy'}}</td>
+                                        </tr>
+                                        <tr *ngIf="rangoFechaPaquete.numeroPaquete != paqueteHabilitadoNuevoEdicion.numeroPaquete">
+                                            <td>{{ rangoFechaPaquete.numeroPaquete }}</td>
+                                            <td>{{ rangoFechaPaquete.fechaDesde | date:'dd-MM-yyyy'}}</td>
+                                            <td></td>
+                                            <td>{{ rangoFechaPaquete.fechaHasta | date:'dd-MM-yyyy'}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-md-12 text-right" *ngIf="rangoFechaPaquetes?.length>0">
+                                <button 
+                                class="btn btn-success" 
+                                (click)="aceptarCronogramaGestacionario()">
+                                    Aceptar Cronograma >>
+                                </button>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-md-12" [hidden]="!verControlFechaMedico">
                         <div class="panel panel-success">

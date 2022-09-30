@@ -92,7 +92,7 @@
                                 (gestante.primerApellido + ' ' + gestante.segundoApellido!=null?gestante.segundoApellido:'') + ' ' +
                                 (gestante.tercerApellido!=null?gestante.tercerApellido:'')}}
                             </td>
-                            <td>{{ gestante.fechaNacimiento }}</td>
+                            <td>{{ gestante.fechaNacimiento | date:'dd-MM-yyyy'}}</td>
                             <td>{{ gestante.celular }}</td>
                             <td>{{ gestante.email }}</td>
                             <td>
@@ -143,7 +143,7 @@
                                 (tutorSubsidioAsignados.beneficiario.segundoApellido!=null?tutorSubsidioAsignados.beneficiario.segundoApellido:'') + ' ' +
                                 (tutorSubsidioAsignados.beneficiario.tercerApellido!=null?tutorSubsidioAsignados.beneficiario.tercerApellido:'') }}
                             </td>
-                            <td>{{ tutorSubsidioAsignados.beneficiario.fechaNacimiento }}</td>
+                            <td>{{ tutorSubsidioAsignados.beneficiario.fechaNacimiento | date:'dd-MM-yyyy'}}</td>
                             <td>{{ tutorSubsidioAsignados.beneficiario.genero.descripcion }}</td>
                             <td>{{ tutorSubsidioAsignados.beneficiario.celular }}</td>
                             <td>
