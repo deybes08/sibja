@@ -20,7 +20,7 @@
                         type="button" 
                         title="BUSCAR"
                         (click)="getEmpleadoMedicoByDescripcion()">
-                            <i class="fa fa-search"></i>
+                            <i class="fa fa-search"> Buscar</i>
                         </button>
                     </span>
                 </div>
@@ -28,16 +28,16 @@
         </div>
 
         <div data-scrollbar="true" data-height="280px">
-            <div class="table-responsive">
+            <div class="table table-responsive table-hover">
                 <div class="alert alert-info" *ngIf="medicos?.length == 0">
                     <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                 </div>
                 <table class="table" *ngIf="medicos?.length>0">
-                    <thead>
+                    <thead class="bg-light text-black">
                         <tr>
                             <th>Nro.</th>
                             <th class="text-center">Foto</th>
-                            <th>Empleado</th>
+                            <th class="col-sm-5 col-md-5">Empleado</th>
                             <th>Genero</th>
                             <th>Email</th>
                             <th>Teléfono</th>
@@ -56,17 +56,17 @@
                                 src="{{rutaImagen+medico.foto}}"
                                 alt="{{medico.foto}}" 
                                 class="img-thumbnail rounded mx-auto" 
-                                style="width: auto; height: auto;max-width: 60%;max-height: 60%; cursor: pointer;">
+                                style="width: auto; height: auto;max-width: 60px;max-height: 56px;">
                 
                                 <img 
                                 *ngIf="!medico?.foto" 
                                 src="{{rutaImagenDefault}}"
                                 class="img-thumbnail rounded" 
-                                style="width: 56px; cursor: pointer;">
+                                style="width: auto; height: auto;max-width: 60px;max-height: 56px;">
                             </td>
 
                             <td>
-                                <div class="mb-2px text-truncate">
+                                <div class="width-200 font-weight-bold text-blue">
                                     {{ medico.primerApellido + ' ' + (medico.segundoApellido!=null?medico.segundoApellido: '') + ' ' +medico.nombres }}
                                 </div>
                                 <div class="mb-2px text-gray-500">
