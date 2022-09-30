@@ -18,7 +18,7 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name ="centro_atencion", schema = "nucleo")
+@Table(name ="centro_salud", schema = "nucleo")
 public class CentroSalud implements Serializable{
 
 	private static final long serialVersionUID = 1L;
@@ -33,7 +33,7 @@ public class CentroSalud implements Serializable{
 	@Column(length = 15)
 	private String Codigo;
 	@Column(length = 15)
-	private Integer telefono;
+	private String telefono;
 	@Column(length = 50)
 	private String direccion;
 	

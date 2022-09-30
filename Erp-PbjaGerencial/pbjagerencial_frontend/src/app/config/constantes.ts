@@ -2,6 +2,7 @@ import { NgbDateStruct } from "@ng-bootstrap/ng-bootstrap";
 import { ParametrosReporte } from "../entities/parametrosReporte";
 
 export var siglaSistema = "app-pbjaGerencial";
+export var descripcionSistema = "Pbja Gerencial";
 
 export const eliminar = ({
     title: 'Estás seguro?',

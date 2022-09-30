@@ -1,7 +1,7 @@
 <!-- begin panel -->
 <panel title="{{ tituloPanel }}">
   <div class="panel-body">
-    <div class="input-group">
+    <div class="input-group row">
       <div class="col-md-12 text-xs-left text-md-left text-lg-right mb-xs-2 mb-md-2">
         <button
           href="javascript:void(0)"
@@ -13,8 +13,8 @@
       </div>
     </div>
 
-    <div class="input-group">
-      <div class="col-xs-12 col-md-12 col-lg-2">
+    <div class="input-group row">
+      <div class="col-xs-12 col-md-12 col-lg-4">
         <div class="form-group">
           <label class="font-weight-bold">Filtrar por estado: </label>
           <select
@@ -52,35 +52,7 @@
           >
         </div>
       </div>
-
-      <div class="col-xs-12 col-md-12 col-lg-2">
-        <div class="form-group">
-          <label class="font-weight-bold">Desde:</label>
-          <input
-            type="time"
-            class="form-control"
-            [(ngModel)]="parametrosBusqueda.horaInicio"
-          >
-        </div>
-      </div>
-
-      <div class="col-xs-12 col-md-12 col-lg-2">
-        <div class="form-group">
-          <label class="font-weight-bold">Hasta:</label>
-          <input
-            type="time"
-            class="form-control"
-            [(ngModel)]="parametrosBusqueda.horaFin"
-          >
-        </div>
-      </div>
-      <div class="col-xs-12 col-md-12 col-lg-2 text-xs-left text-md-left text-lg-right">
-        <!--<div class="input-group">
-          <span class="input-group-append mt-lg-4 mt-md-4 mt-xs-1 text-xs-left text-md-left text-lg-right">
-            <button class="btn btn-primary btn-block" type="button"><i class="fa fa-search"></i> Buscar</button>
-            <button class="btn btn-primary" type="button"><i class="fa fa-trash"></i></button>
-          </span>
-        </div>-->
+      <div class="col-xs-12 col-md-12 col-lg-4">
         <div class="form-group">
           <button
             class="btn btn-primary mt-lg-4 mt-md-4 mt-xs-1"
@@ -97,7 +69,7 @@
       </div>
     </div>
 
-    <div class="row pt-3">
+    <div class="row pt-2">
       <div class="col-md-12">
         <div class="alert alert-info" *ngIf="cargando">
           <p><span class="spinner align-bottom"></span></p>
@@ -106,16 +78,16 @@
       </div>
     </div>
 
-    <div data-scrollbar="true" data-height="280px" class="pt-3">
+    <div data-scrollbar="true" data-height="280px" class="pt-2">
       <div class="table-responsive">
         <div class="alert alert-info" *ngIf="permisos?.length === 0 && !cargando">
           <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
         </div>
-        <div class="text-left">
+        <div class="text-left" *ngIf="permisos?.length > 0">
           <b>Total registros:</b> {{total}}
         </div>
-        <hr class="mb-0" />
-        <table class="table table-hover table-stripet" *ngIf="permisos?.length > 0 && !cargando">
+        <hr class="mb-0" *ngIf="permisos?.length > 0"/>
+        <table class="table table-hover table-striped" *ngIf="permisos?.length > 0 && !cargando">
           <thead>
           <tr>
             <th class="align-middle">Nro.</th>
@@ -133,24 +105,40 @@
           <tbody>
           <tr *ngFor="let permiso of permisos; let i = index">
             <td>{{i + 1}}</td>
-            <td class="align-middle">{{permiso.concepto}}</td>
-            <td class="text-center align-middle text-white bg-primary">{{permiso.fechaSolicitud | date: 'dd-MM-yyyy' }}</td>
-            <td class="text-center align-middle text-white bg-lime">{{permiso.fechaInicio | date: 'dd-MM-yyyy' }}</td>
-            <td class="text-center align-middle text-white bg-danger">{{permiso.fechaTermino | date: 'dd-MM-yyyy' }}</td>
-            <td class="text-center align-middle text-gray-darker bg-grey-lighter">{{permiso.horaInicio }}</td>
-            <td class="text-center align-middle text-white bg-gray-lighter">{{permiso.horaTermino }}</td>
-            <td class="text-center align-middle">{{permiso.motivo}}</td>
+            <td class="align-middle">{{ permiso.concepto | uppercase }}</td>
+            <td class="text-center align-middle text-white bg-primary">{{ permiso.fechaSolicitud | date: 'dd-MM-yyyy' }}</td>
+            <td class="text-center align-middle text-white bg-lime">{{ permiso.fechaInicio | date: 'dd-MM-yyyy' }}</td>
+            <td class="text-center align-middle text-white bg-danger">{{ permiso.fechaTermino | date: 'dd-MM-yyyy' }}</td>
+            <td class="text-center align-middle text-gray-darker bg-grey-lighter">{{ permiso.horaInicio }}</td>
+            <td class="text-center align-middle text-white bg-gray-lighter">{{ permiso.horaTermino }}</td>
+            <td class="text-center align-middle">{{ permiso.motivo | uppercase }}</td>
             <td class="text-center align-middle">
               <span class="badge badge-info"
                      *ngIf="permiso.estadoJustificacion === 'SOLICITADO'">{{permiso.estadoJustificacion}}</span>
               <span class="badge badge-lime"
-                     *ngIf="permiso.estadoJustificacion === 'AUTORIZADO' || permiso.estadoJustificacion == 'APROBADO'">{{permiso.estadoJustificacion}}</span>
+                     *ngIf="permiso.estadoJustificacion === 'AUTORIZADO' || permiso.estadoJustificacion == 'APROBADO'">{{ permiso.estadoJustificacion }}</span>
               <span class="badge badge-danger"
-                     *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion == 'NO APROBADO'">{{permiso.estadoJustificacion}}</span>
+                     *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion == 'NO APROBADO'">{{ permiso.estadoJustificacion }}</span>
             </td>
             <td class="text-center align-middle">
               <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-warning m-r-1" (click)="amPermisos(permiso, am)"><i class="fa fa-edit"></i></button>
               <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-danger" (click)="eliminarPermiso(permiso.idJustificacion)"><i class="fa fa-trash"></i></button>
+              <button
+                *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion === 'NO APROBADO'"
+                class="btn btn-sm btn-primary m-l-1"
+                (click)="verDetalle(permiso, detalle)"
+                title="Ver detalle"
+              >
+                <i class="fa fa-eye"></i>
+              </button>
+              <button
+                *ngIf="permiso.estadoJustificacion === 'AUTORIZADO'"
+                class="btn btn-sm btn-info m-l-1"
+                (click)="getCargarReporte(permiso.idJustificacion, 'pdf')"
+                title="Ver reporte"
+              >
+                <i class="fa fa-file-pdf"></i>
+              </button>
             </td>
           </tr>
           </tbody>
@@ -169,12 +157,6 @@
           <ng-template ngbPaginationPrevious>Anterior</ng-template>
           <ng-template ngbPaginationNext>Siguiente</ng-template>
         </ngb-pagination>
-        <!--<div class="paginador" *ngFor="let pagina of paginas;">
-          <div [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
-               (click)="getUsuarioLicencias('', undefined, 'paginador', pagina-1, true)">
-            {{pagina}}
-          </div>
-        </div>-->
       </div>
     </div>
   </div>
@@ -183,7 +165,7 @@
 
 <!-- begin modal-->
 <ng-template #am let-c="close" let-d="dismiss">
-  <div class="modal-header">
+  <div class="modal-header bg-info text-white">
     <h4 class="modal-title">{{ titulo }}</h4>
   </div>
   <div class="modal-body">
@@ -200,7 +182,7 @@
             [(ngModel)]="tipoPermiso"
             [ngClass]="{'is-invalid': concepto.invalid && concepto.touched || concepto.invalid && permisosForm.submitted,
             'is-valid': concepto.valid && concepto.touched || concepto.valid && permisosForm.submitted}"
-            (ngModelChange)="cambiar(tipoPermiso.unidadTiempo)"
+            (ngModelChange)="cambiar(tipoPermiso.unidadTiempo);"
             required
           >
             <option value="undefined" disabled selected>Seleccione un tipo de permiso</option>
@@ -233,38 +215,56 @@
       <div class="form-group row" id="fechas">
         <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Fecha de inicio</label>
         <div class="col-md-3  p-l-5 p-r-5">
-          <input
-            [disabled]="tipoPermiso?.unidadTiempo !== 'DIAS'"
-            type="date"
-            class="form-control"
-            [(ngModel)]="valorFechaInicioModal"
-            name="fechaInicio"
-            placeholder="Ingrese fecha de inicio"
-            required #fechaInicio="ngModel"
-            (change)="validarDatos('fechaInicio')"
-            [ngClass]="{'is-invalid': fechaInicio.invalid && fechaInicio.touched || fechaInicio.invalid && permisosForm.submitted,
+          <div class="input-group">
+            <input
+              [disabled]="tipoPermiso?.unidadTiempo !== 'DIAS'"
+              class="form-control"
+              name="valorFechaInicioModal"
+              ngbDatepicker
+              [(ngModel)]="valorFechaInicioModal"
+              placeholder="yyyy-mm-dd"
+              #a="ngbDatepicker"
+              [markDisabled]="isDisabledInicio"
+              (ngModelChange)="obtenerFechasPermitidas();"
+              required #fechaInicio="ngModel"
+              [ngClass]="{'is-invalid': fechaInicio.invalid && fechaInicio.touched || fechaInicio.invalid && permisosForm.submitted,
                     'is-valid': fechaInicio.valid && fechaInicio.touched || fechaInicio.valid && permisosForm.submitted}"
-          />
-          <div class="invalid-feedback" *ngIf="mensajesError['dias_habiles']">{{ mensajesError['dias_habiles'] }}</div>
-          <div class="invalid-feedback" *ngIf="mensajesError['fecha_inicio']">{{ mensajesError['fecha_inicio'] }}</div>
+              (click)="a.toggle()"
+            >
+            <button
+              [disabled]="tipoPermiso?.unidadTiempo !== 'DIAS'"
+              class="btn btn-outline-primary"
+              (click)="a.toggle()"
+            >
+              <i class="fa fa-calendar"></i>
+            </button>
+          </div>
         </div>
-
-        <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Fecha de término</label>
-        <div class="col-md-3  p-l-5 p-r-5">
-          <input
-            [disabled]="tipoPermiso?.unidadTiempo !== 'DIAS'"
-            type="date"
-            class="form-control"
-            [(ngModel)]="valorFechaTerminoModal"
-            name="fechaTermino"
-            placeholder="Ingrese fecha de término"
-            required #fechaTermino="ngModel"
-            (change)="validarDatos('fechaTermino')"
-            [ngClass]="{'is-invalid': fechaTermino.invalid && fechaTermino.touched || fechaTermino.invalid && permisosForm.submitted,
+        <label class="col-md-2 col-form-label p-l-5 p-r-5 pr-5"><b class="text-danger">*</b>Fecha de término</label>
+        <div class="col-md-3 p-l-5 p-r-5">
+          <div class="input-group">
+            <input
+              [disabled]="tipoPermiso?.unidadTiempo !== 'DIAS'"
+              class="form-control"
+              name="valorFechaTerminoModal"
+              ngbDatepicker
+              [(ngModel)]="valorFechaTerminoModal"
+              placeholder="yyyy-mm-dd"
+              #d="ngbDatepicker"
+              [markDisabled]="isDisabledFin"
+              required #fechaTermino="ngModel"
+              [ngClass]="{'is-invalid': fechaTermino.invalid && fechaTermino.touched || fechaTermino.invalid && permisosForm.submitted,
                     'is-valid': fechaTermino.valid && fechaTermino.touched || fechaTermino.valid && permisosForm.submitted}"
-          />
-          <div class="invalid-feedback" *ngIf="mensajesError['dias_habiles']">{{ mensajesError['dias_habiles'] }}</div>
-          <div class="invalid-feedback" *ngIf="mensajesError['fecha_fin']">{{ mensajesError['fecha_fin'] }}</div>
+              (click)="d.toggle()"
+            >
+            <button
+              [disabled]="tipoPermiso?.unidadTiempo !== 'DIAS'"
+              class="btn btn-outline-primary"
+              (click)="d.toggle()"
+            >
+              <i class="fa fa-calendar"></i>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -308,20 +308,6 @@
           <textarea [(ngModel)]="motivo" name="motivo" class="form-control" rows="10" placeholder="Describa brevemente el motivo del permiso solicitado"></textarea>
         </div>
       </div>
-      <!--<div class="form-group row" id="adjunto">
-        <label class="col-md-2 col-form-label p-l-5 p-r-5">Adjunto</label>
-        <div class="input-group mb-3">
-          <div class="custom-file">
-            <input type="file" (change)="seleccionarArchivo($event)" class="custom-file-input" id="inputGroupFile04"
-                   aria-describedby="inputGroupFileAddon04">
-            <label class="custom-file-label" for="inputGroupFile04"
-                   *ngIf="kardexlicencia.adjunto == undefined || kardexlicencia.adjunto == null || kardexlicencia.adjunto == ''">Seleccione
-              Archivo</label>
-            <label class="custom-file-label" for="inputGroupFile04"
-                   *ngIf="kardexlicencia.adjunto != undefined || kardexlicencia.adjunto != null || kardexlicencia.adjunto != ''">{{kardexlicencia.adjunto}}</label>
-          </div>
-        </div>
-      </div>-->
     </form>
   </div>
 
@@ -337,3 +323,75 @@
   </div>
 </ng-template>
 <!-- end modal-->
+<ng-template #detalle let-c="close" let-d="dismiss">
+  <div class="modal-header bg-info text-white">
+    <h4 class="modal-title">Detalle de la Solicitud</h4>
+  </div>
+  <div class="modal-body p-0">
+    <div class="table-responsive">
+      <table class="table table-condensed table-bordered">
+        <thead>
+          <tr>
+            <th colspan="4">Solicitud</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="bg-light" width="160">Funcionario</td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['solicitante'] }}</span></td>
+          </tr>
+          <tr>
+            <td class="bg-light">Usuario</td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['usuarioSolicitante'] }}</span></td>
+          </tr>
+          <tr>
+            <td class="bg-light">Tipo de Permiso</td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['tipoPermiso'] }}</span></td>
+          </tr>
+          <tr>
+            <td class="bg-light">Periodo</td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['periodo'] }}</span></td>
+          </tr>
+          <tr>
+            <td class="bg-light">Fecha Solicitud</td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['fechaSolicitud'] | date: 'dd-MM-yyyy' }}</span></td>
+          </tr>
+          <tr>
+            <td class="bg-light">Fecha Inicio</td>
+            <td><span class="text-black-lighter">{{ detallePermiso['fechaInicio'] | date: 'dd-MM-yyyy' }}</span></td>
+            <td class="bg-light">Fecha Fin</td>
+            <td><span class="text-black-lighter">{{ detallePermiso['fechaFin'] | date: 'dd-MM-yyyy' }}</span></td>
+          </tr>
+          <tr>
+            <td class="bg-light">Hora Inicio</td>
+            <td><span class="text-black-lighter">{{ detallePermiso['horaInicio'] }}</span></td>
+            <td class="bg-light">Hora Fin</td>
+            <td><span class="text-black-lighter">{{ detallePermiso['horaFin'] }}</span></td>
+          </tr>
+          <tr>
+            <th colspan="4">Dettalle del rechazo a la solicitud</th>
+          </tr>
+          <tr>
+            <td class="bg-light">Funcionario</td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['revisor'] }}</span></td>
+          </tr>
+          <tr>
+            <td class="bg-light">Usuario</td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['usuarioRevisor'] }}</span></td>
+          </tr>
+          <tr>
+            <td class="bg-light">Fecha Revisión</td>
+            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['fechaRevision'] | date: 'dd-MM-yyyy' }}</span></td>
+          </tr>
+          <tr>
+            <td class="bg-light">Observación</td>
+            <td colspan="3"><span class="text-black-lighter text-justify">{{ detallePermiso['observacion'] | uppercase }}</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="modal-footer p-2">
+      <button class="btn btn-default" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+  </div>
+</ng-template>

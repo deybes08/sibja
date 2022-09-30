@@ -219,15 +219,19 @@ export class TableroControlComponent implements OnInit {
     this.tableroControlService.getactivacionPagosMontos(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
       this.dactivacionPagos = response;
 
-      this.dmontoActivado = this.dactivacionPagos[0].totalActivado;
+      this.dmontoActivado = this.dactivacionPagos[0].totalActivado - this.dactivacionPagos[0].montoRevertidoAbono;
       this.dmontoPagado = this.dactivacionPagos[0].totalPagado;
       this.dporcentajeActivadoPresupuesto = ((this.dmontoActivado / this.dpresupuesto) * 100).toFixed(2); 
       this.dporcentajePagadoPresupuesto = ((this.dmontoPagado / this.dpresupuesto) * 100).toFixed(2);  
       let dporcentajePresuouestoFaltante = (100 - this.dporcentajePagadoPresupuesto).toFixed(2); 
 
-      this.dmontoPorCobrar = (this.dmontoActivado - this.dmontoPagado)-this.dactivacionPagos[0].montoRevertidoAbono;  
+      this.dmontoPorCobrar = (this.dmontoActivado - this.dmontoPagado);  
       this.dporcentajemontoPorCobrar = ((this.dmontoPorCobrar / this.dmontoActivado) * 100).toFixed(2);  
       this.dporcentajeAvance = ((this.dmontoPagado / this.dmontoActivado) * 100).toFixed(2);  
+
+      console.info('total activado', this.dmontoActivado)
+      console.info('total pagado', this.dmontoPagado)
+      console.info('total por cobrar', this.dmontoPorCobrar)
 
       this.donutChartDataActivacionPago = [
         { key: 'Total Activado', y : this.dactivacionPagos[0].totalActivado, 'color': '#00acac'},

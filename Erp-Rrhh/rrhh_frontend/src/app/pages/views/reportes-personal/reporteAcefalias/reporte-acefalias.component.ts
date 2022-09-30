@@ -6,7 +6,7 @@ import {catchError} from 'rxjs/operators';
 import swal from 'sweetalert2';
 import {throwError} from 'rxjs';
 import {UsuarioService} from '../../usuario/usuario.service';
-import {ParametrosReporte} from '../../../../parametros/ParametrosReporte';
+import {ParametrosReportePersonal} from '../../../../parametros/ParamentrosReportePersonal';
 
 @Component({
   selector: 'app-reporte-acefalias',
@@ -21,7 +21,7 @@ export class ReporteAcefaliasComponent implements OnInit {
   fechafin: NgbDateStruct;
   deshabilitar: boolean;
   cargando: boolean;
-  parametrosReporte: ParametrosReporte =  new ParametrosReporte();
+  parametrosReportePersonal: ParametrosReportePersonal =  new ParametrosReportePersonal();
   nombreReporte: string;
   reporteUrl: string; 
   dptosUsuario: any;
@@ -38,7 +38,7 @@ export class ReporteAcefaliasComponent implements OnInit {
     this.tituloPanel = 'Reporte del Personal';
     this.deshabilitar = false;
     this.cargando = false;
-    this.parametrosReporte.iduo = 12;
+    this.parametrosReportePersonal.iduo = 12;
     this.nombreReporte = 'Reporte por Centros de Salud';
     this.reporteUrl = '';
     this.getAllDepartamentosUsuario();
@@ -53,8 +53,8 @@ export class ReporteAcefaliasComponent implements OnInit {
   }
 
   getCargarReporte(tipo: string) {
-    this.parametrosReporte.tipo = tipo;
-    this.parametrosReporte.usuario = this.loginService.usuario.usuario;
+    this.parametrosReportePersonal.tipo = tipo;
+    this.parametrosReportePersonal.usuario = this.loginService.usuario.usuario;
     this.cargando = true;
     if (tipo === 'pdf') {
       this.deletehijo();
@@ -73,14 +73,14 @@ export class ReporteAcefaliasComponent implements OnInit {
   }
 
   getReportePersonal() {   
-    this.reporteService.getReportePersonal(this.parametrosReporte).pipe(
+    this.reporteService.getReportePersonal(this.parametrosReportePersonal).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
         return throwError(e);
       })
     ).subscribe(data => {
-      const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
+      const file = new Blob([data], {type: 'application/' + this.parametrosReportePersonal.tipo});
       this.reporteUrl = window.URL.createObjectURL(file);
       this.cargando = false;
       this.visualizarReporte();
@@ -91,16 +91,16 @@ export class ReporteAcefaliasComponent implements OnInit {
   // reporte excel crudo
   getCargarReporteExcel(tipo: string) {
     this.cargando = true;
-    this.parametrosReporte.tipo = tipo;
+    this.parametrosReportePersonal.tipo = tipo;
 
-    this.reporteService.getReporteePersonalExcel(this.parametrosReporte).pipe(
+    this.reporteService.getReporteePersonalExcel(this.parametrosReportePersonal).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
         return throwError(e);
       })
     ).subscribe(data => {
-      const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
+      const file = new Blob([data], {type: 'application/' + this.parametrosReportePersonal.tipo});
       this.reporteUrl = window.URL.createObjectURL(file);
       this.cargando = false;
       this.visualizarReporte();
@@ -109,7 +109,7 @@ export class ReporteAcefaliasComponent implements OnInit {
   }
 
   visualizarReporte() {
-    if (this.parametrosReporte.tipo === 'pdf') {
+    if (this.parametrosReportePersonal.tipo === 'pdf') {
 
       const reporte = document.createElement('embed');
       reporte.setAttribute('style', 'display:block;');
@@ -120,12 +120,12 @@ export class ReporteAcefaliasComponent implements OnInit {
       document.getElementById('pdfvizualizador').appendChild(reporte);
     }
 
-    if (this.parametrosReporte.tipo === 'xlsx') {
+    if (this.parametrosReportePersonal.tipo === 'xlsx') {
       const reporte = document.createElement('a');
       reporte.setAttribute('style', 'display:none;');
       document.body.appendChild(reporte);
       reporte.href = this.reporteUrl;
-      reporte.download = this.nombreReporte + '.' + this.parametrosReporte.tipo;
+      reporte.download = this.nombreReporte + '.' + this.parametrosReportePersonal.tipo;
       reporte.click();
     }
 

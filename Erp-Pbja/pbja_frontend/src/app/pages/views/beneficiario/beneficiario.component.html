@@ -1,7 +1,9 @@
 <panel title="{{tituloPanel}}" >
     <div class="panel-body">
         <div class="row text-center">
-            <div class="col-md-12"><b>Búsqueda por Beneficiaria Gestante (5° mes gestación) y Tutor autorizado</b></div>
+            <div class="col-md-12">
+                <b>Búsqueda por Beneficiaria Gestante (5° mes gestación) y Tutor autorizado</b>
+            </div>
         </div>
         <div class="row">
             <div class="col-md-3 text-left">Total encontrados: {{total}}</div>
@@ -52,10 +54,13 @@
             <div class="col-md-3"></div>
         </div>
 
-        <div class="alert alert-info mt-3" *ngIf="carga">
-            <span class="spinner align-bottom"></span> <br>
-            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>
+        <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b>CARGANDO INFORMACION ...</b>
+            </span>          
         </div>
+
 
         <div class="mt-3" data-scrollbar="true" data-height="280px" [hidden]="!verTablaGestantes">
             <div class="table-responsive">
@@ -83,7 +88,9 @@
                             <td>{{ gestante.complemento }}</td>
                             <td>{{ gestante.expedido}}</td>
                             <td>
-                                {{ gestante.primerNombre + ' ' + gestante.segundoNombre + ' ' + gestante.primerApellido + ' ' + gestante.segundoApellido }}
+                                {{ gestante.primerNombre + ' ' + gestante.segundoNombre + ' ' + 
+                                (gestante.primerApellido + ' ' + gestante.segundoApellido!=null?gestante.segundoApellido:'') + ' ' +
+                                (gestante.tercerApellido!=null?gestante.tercerApellido:'')}}
                             </td>
                             <td>{{ gestante.fechaNacimiento }}</td>
                             <td>{{ gestante.celular }}</td>
@@ -103,6 +110,7 @@
                 </table>
             </div>
         </div>
+        
         <div class="mt-3" data-scrollbar="true" data-height="280px" [hidden]="!verTablaBeneficiarios">
             <div class="table-responsive">
                 <div class="alert alert-info" *ngIf="tutoresSubsidioAsignados?.length == 0 && carga">
@@ -130,7 +138,10 @@
                             <td>{{ tutorSubsidioAsignados.beneficiario.complemento }}</td>
                             <td>{{ tutorSubsidioAsignados.beneficiario.extension}}</td>
                             <td>
-                                {{ tutorSubsidioAsignados.beneficiario.nombres + ' ' + tutorSubsidioAsignados.beneficiario.primerApellido + ' ' + tutorSubsidioAsignados.beneficiario.segundoApellido }}
+                                {{ tutorSubsidioAsignados.beneficiario.nombres + ' ' + 
+                                tutorSubsidioAsignados.beneficiario.primerApellido + ' ' + 
+                                (tutorSubsidioAsignados.beneficiario.segundoApellido!=null?tutorSubsidioAsignados.beneficiario.segundoApellido:'') + ' ' +
+                                (tutorSubsidioAsignados.beneficiario.tercerApellido!=null?tutorSubsidioAsignados.beneficiario.tercerApellido:'') }}
                             </td>
                             <td>{{ tutorSubsidioAsignados.beneficiario.fechaNacimiento }}</td>
                             <td>{{ tutorSubsidioAsignados.beneficiario.genero.descripcion }}</td>
@@ -329,11 +340,11 @@
                             <div class="col-md-6">
                                 <label for="celular">Tercer Apellido</label>
                                 <input 
-                                type="text" 
-                                disabled="true"
+                                type="text"
                                 [(ngModel)]="beneficiario.tercerApellido" 
                                 name="tercerApellido" 
                                 class="form-control"
+                                [disabled]="!bloquearDatos"
                                 >
                             </div>
                             <div class="col-md-6">

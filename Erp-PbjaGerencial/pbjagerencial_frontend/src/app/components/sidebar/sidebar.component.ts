@@ -9,6 +9,7 @@ import { LoginService } from '../../pages/views/login/login.service';
 import { MenuService } from '../../pages/views/services/menu/menu.service'; 
 import { SistemaService } from '../../pages/views/services/sistema/sistema.service';
 import { Sistema } from '../../entities/sistema';
+import { CondicionlaboralService } from '../../pages/views/services/condicionlaboral/condicionlaboral.service';
 
 @Component({
   selector: 'sidebar',
@@ -172,7 +173,8 @@ export class SidebarComponent implements AfterViewChecked {
     }
   }
 
-  constructor(private eRef: ElementRef, private menuService: MenuService, private loginService: LoginService, private empleadoService: EmpleadoService, private sistemaService: SistemaService) {
+  constructor(private eRef: ElementRef, private menuService: MenuService, private loginService: LoginService, private empleadoService: EmpleadoService, private sistemaService: SistemaService,
+    private condicionlaboralService : CondicionlaboralService) {
     if (window.innerWidth <= 767) {
       this.mobileMode = true;
       this.desktopMode = false;
@@ -198,6 +200,12 @@ export class SidebarComponent implements AfterViewChecked {
 
   getEmpleado() {
     this.empleadoService.getEmpleado(this.dusuario.persona.idpersona).subscribe((response) => {
+      this.getCondicionLaboral(response.filePersonal.idFilePersonal);
+    })
+  }
+
+  getCondicionLaboral(idFilePersonal) {
+    this.condicionlaboralService.getCondicionLaboral(idFilePersonal).subscribe((response) => {
       this.doficina = response.oficina.descripcion;
       this.dinfraestructura = response.oficina.piso.infraestructura.descripcion;
     })

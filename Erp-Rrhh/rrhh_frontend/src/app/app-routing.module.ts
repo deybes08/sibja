@@ -36,6 +36,7 @@ import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar
 import { ReportePersonalAdministrativoComponent } from './pages/views/reportes-personal/reportePersonalAdministrativo/reporte-personal-administrativo.component';
 import { ReportePersonalMedicoComponent } from './pages/views/reportes-personal/reportePersonalMedico/reporte-personal-medico.component';
 import { ReporteAcefaliasComponent } from './pages/views/reportes-personal/reporteAcefalias/reporte-acefalias.component';
+import { AutorizarPermisosComponent } from './pages/views/autorizar-permisos/autorizar-permisos.component';
 
 // Home
 
@@ -77,7 +78,8 @@ const routes: Routes = [
   { path: 'permisoEspecial', component: ListarPermisosComponent, canActivate: [AuthGuard], data: { title: 'Permisos Especiales' } },
   { path: 'reportePersonalAdministrativo', component: ReportePersonalAdministrativoComponent, canActivate: [AuthGuard], data: { title: 'Personal Administrativo' } },
   { path: 'reportePersonalMedico', component: ReportePersonalMedicoComponent, canActivate: [AuthGuard], data: { title: 'Personal Médico' } },
-  { path: 'acefalias', component: ReporteAcefaliasComponent, canActivate: [AuthGuard], data: { title: 'Acefalias' } }
+  { path: 'acefalias', component: ReporteAcefaliasComponent, canActivate: [AuthGuard], data: { title: 'Acefalias' } },
+  { path: 'autorizarPermisos', component: AutorizarPermisosComponent, canActivate: [AuthGuard], data: { title: 'Autorizar permisos inmediato superior' } }
 ];
 
 @NgModule({

@@ -95,7 +95,6 @@ public class TipoPaqueteRestCtrl {
 
         try {
             tipoPaqueteActual.setEstado(tipoPaquete.getEstado());
-            tipoPaqueteActual.setDiasLimiteRecojo(tipoPaquete.getDiasLimiteRecojo());
             tipoPaqueteActual.setDescripcionTipoPaquete(tipoPaquete.getDescripcionTipoPaquete());
 
             tipoPaqueteUpdate = tipoPaqueteService.save(tipoPaqueteActual);

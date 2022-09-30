@@ -110,7 +110,7 @@ public interface IPermisoDao extends JpaRepository<Permiso, Long> {
             "     rrhh.file_personal,\n" +
             "     nucleo.persona,\n" +
             "     seguridad.usuario\n" +
-            "WHERE UPPER(justificacion.estado_justificacion) like UPPER('%'||replace(trim(:estado), '*', '%')||'%')\n" +
+            "WHERE UPPER(justificacion.estado_justificacion) like UPPER(replace(trim(:estado), '*', '%')||'%')\n" +
             "  AND (justificacion.fecha_solicitud BETWEEN date(:inicio) AND date(:fin))\n" +
             "  AND permiso.id_justificacion = justificacion.id_justificacion\n" +
             "  AND justificacion.id_file_personal = file_personal.id_file_personal\n" +

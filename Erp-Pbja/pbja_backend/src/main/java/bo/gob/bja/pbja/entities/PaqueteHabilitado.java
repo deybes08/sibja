@@ -1,6 +1,7 @@
 package bo.gob.bja.pbja.entities;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -34,11 +35,13 @@ public class PaqueteHabilitado implements Serializable{
     
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idPaquete")
-    private Paquete paquete;
+    @JoinColumn(name = "id_asignacion_centrosalud")
+    private AsignacionCentroSalud asignacionCentroSalud;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idControlSubsidio")
     private ControlSubsidio controlSubsidio;
+    @Column(name = "fecha_vigente")
+    private LocalDate fechaVigente;
 }

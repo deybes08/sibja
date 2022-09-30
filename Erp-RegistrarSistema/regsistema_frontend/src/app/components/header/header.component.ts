@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { environment } from '../../../environments/environment';
 import pageSettings from '../../config/page-settings';
 import { LoginService } from '../../pages/views/login/login.service';
+import { descripcionSistema } from '../../config/constantes';
 
 @Component({
 	selector: 'header',
@@ -48,8 +49,7 @@ export class HeaderComponent implements OnDestroy {
 	}
 
 	ngOnInit() {
-		let ncliente = this.loginService.leerCookie('cliente').substring();
-		this.cliente = ncliente.substring(4,ncliente.length);
+		this.cliente = descripcionSistema;
 	}
 
 	logout(): void {

@@ -5,8 +5,6 @@ import lombok.Data;
 @Data
 public class ParametrosReporte {
 
+    private Long id_justificacion;
     private String tipo;
-    private String usuario;
-    private Long iduo;
-    private String unidadOrganizacional;
 }

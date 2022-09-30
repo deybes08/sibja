@@ -136,7 +136,7 @@ public class DepartamentoRestCtrl {
         
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         System.out.println("us"+auth.getName());
-    	
+
         List<Departamento> departamentos = null;
         Departamento departamentoBase = null;
         
@@ -159,7 +159,7 @@ public class DepartamentoRestCtrl {
         response.put("mensaje", "Se ha obtenido correctamente los datos");
         response.put("departamentos", departamentos);        
         response.put("departamento", departamentoBase);
-    	
+        
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
     

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import {environment} from '../../../../environments/environment';
 import {Observable, throwError} from 'rxjs';
 import {HttpClient} from '@angular/common/http';
-import {ParametrosReporte} from '../../../parametros/ParametrosReporte';
+import {ParametrosReportePersonal} from '../../../parametros/ParamentrosReportePersonal';
 import {httpOptionsPDF} from '../../../config/constantes';
 
 @Injectable({
@@ -17,12 +17,12 @@ export class ReportePersonalService {
 
   constructor(private http: HttpClient) { }
  
-  getReportePersonal(parametrosReporte: ParametrosReporte): Observable<any> {
-    return this.http.post<any>(`${this.host}`, parametrosReporte, httpOptionsPDF);
+  getReportePersonal(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
+    return this.http.post<any>(`${this.host}`, parametrosReportePersonal, httpOptionsPDF);
   }
 
-  getReporteePersonalExcel(parametrosReporte: ParametrosReporte): Observable<any> {
-    return this.http.post<any>(`${this.host}/excel`, parametrosReporte, httpOptionsPDF);
+  getReporteePersonalExcel(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
+    return this.http.post<any>(`${this.host}/excel`, parametrosReportePersonal, httpOptionsPDF);
   }
 
   getUnidadesOrganizacionales(id: number): Observable<any> {

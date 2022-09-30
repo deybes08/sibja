@@ -76,10 +76,11 @@ import { PaginadorComponent } from './components/paginador/paginador.component';
 import { DetalleRequisitoComponent } from './pages/views/detalle-requisito/detalle-requisito.component';
 import { DocumentoAsignacionComponent } from './pages/views/documento-asignacion/documento-asignacion.component';
 import { TipoPermisoComponent } from './pages/views/tipo-permiso/tipo-permiso.component';
-import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar-permisos.component';
 import { ReporteAcefaliasComponent } from './pages/views/reportes-personal/reporteAcefalias/reporte-acefalias.component';
 import { ReportePersonalMedicoComponent } from './pages/views/reportes-personal/reportePersonalMedico/reporte-personal-medico.component';
 import { ReportePersonalAdministrativoComponent } from './pages/views/reportes-personal/reportePersonalAdministrativo/reporte-personal-administrativo.component';
+import { AutorizarPermisosComponent } from './pages/views/autorizar-permisos/autorizar-permisos.component';
+import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar-permisos.component';
 
 @NgModule({
   declarations: [
@@ -93,11 +94,11 @@ import { ReportePersonalAdministrativoComponent } from './pages/views/reportes-p
     FloatSubMenuComponent,
     HomeComponent,
     PerfilusuarioComponent,
-    KpermisosComponent,   
-    HomeComponent,  
-    EmpleadoComponent, 
-    TipodocumentoComponent, 
-    GeneroComponent, 
+    KpermisosComponent,
+    HomeComponent,
+    EmpleadoComponent,
+    TipodocumentoComponent,
+    GeneroComponent,
     VacacionComponent,
     FilepersonalComponent,
     PaginadorComponent,
@@ -127,7 +128,8 @@ import { ReportePersonalAdministrativoComponent } from './pages/views/reportes-p
     ListarPermisosComponent,
     ReportePersonalMedicoComponent,
     ReportePersonalAdministrativoComponent,
-    ReporteAcefaliasComponent
+    ReporteAcefaliasComponent,
+    AutorizarPermisosComponent
   ],
   imports: [
     AppRoutingModule,
@@ -145,7 +147,7 @@ import { ReportePersonalAdministrativoComponent } from './pages/views/reportes-p
     HttpClientModule,
     //material componentes
     MatDatepickerModule,
-    MatNativeDateModule, 
+    MatNativeDateModule,
     MatMomentDateModule,
     MatInputModule,
 
@@ -160,17 +162,17 @@ import { ReportePersonalAdministrativoComponent } from './pages/views/reportes-p
 
   ],
   providers: [
-    Title, 
+    Title,
     {provide: MAT_DATE_LOCALE, useValue: 'es-BO'},
     {provide: PERFECT_SCROLLBAR_CONFIG,
     useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG},
     {provide: LocationStrategy, useClass: HashLocationStrategy},
-    
+
     {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
     {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true},
     MatDatepickerModule,
     MatNativeDateModule
-    
+
   ],
   bootstrap: [AppComponent]
 })

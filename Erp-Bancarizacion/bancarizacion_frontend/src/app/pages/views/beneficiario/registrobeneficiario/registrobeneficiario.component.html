@@ -15,9 +15,9 @@
           <div class="col-md-5">
               <div class="input-group">
                   <label class="col-form-label text-right p-r-5">BUSCAR : </label>
-                  <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (keyup.enter)="getPersonasSinCuentaPaginado(buscar,estado)">
+                  <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (keyup.enter)="this.pagina = 0 ; getPersonasSinCuentaPaginado(buscar,estado)">
                   <span class="input-group-append">
-                      <button class="btn btn-info" type="button" (click)="getPersonasSinCuentaPaginado(buscar,estado)"><i class="fa fa-search"></i></button>
+                      <button class="btn btn-info" type="button" (click)="this.pagina = 0 ; getPersonasSinCuentaPaginado(buscar,estado)"><i class="fa fa-search"></i></button>
                   </span>
               </div>
           </div>
@@ -57,14 +57,15 @@
                           <td>{{personabja.nombreCompleto}}</td>
                           <td>{{personabja.documentoIdentidad}}</td>
                           <td>{{personabja.fechaNacimiento}}</td>     
-                          <td>{{personabja.cuentaBancaria}}</td>  
+                          <td>{{personabja.cuentaBancariaUsuario}}</td>  
                           <td>{{personabja.codigoUnico}}</td>
                           <td *ngIf="personabja.abonoCuenta == 'SI'">{{personabja.fechaBancarizacion}}</td> 
                           <td *ngIf="personabja.abonoCuenta == 'SI'">
                             <label class="label label-success">Bancarizado</label>
                           </td>                                                                                              
-                          <td *ngIf="personabja.abonoCuenta != 'SI'">
-                              <a href="javascript:void(0)" class="btn btn-sm btn-success m-r-5" (click)="aBeneficiario(personabja, am)" *ngIf="personabja.abonoCuenta == 'NO'" title="Registrar Beneficiario"><i class="fa fa-check-circle"></i></a>
+                          <td *ngIf="personabja.abonoCuenta != 'SI'">                            
+                              <label class="label label-warning f-s-10" *ngIf="personabja.abonoCuenta == 'NO' && personabja.cuentaBancariaUsuario == '0'"> Cuenta Bancaria No Registrada Por el Medico</label>
+                              <a href="javascript:void(0)" class="btn btn-sm btn-success m-r-5" (click)="aBeneficiario(personabja, am)" *ngIf="personabja.abonoCuenta == 'NO' && personabja.cuentaBancariaUsuario != '0'" title="Registrar Beneficiario"><i class="fa fa-check-circle"></i></a>
                               <a href="javascript:void(0)" class="btn btn-sm btn-warning m-r-5" (click)="mBeneficiario(personabja, am)" *ngIf="personabja.abonoCuenta == 'EP'" title="Editar Beneficiario"><i class="fa fa-check-circle"></i></a>
                               <a href="javascript:void(0)" class="btn btn-sm btn-info m-r-5" (click)="amDocumentos(personabja, amdocumentos)" *ngIf="personabja.abonoCuenta == 'EP'" title="Subir Documentos"><i class="fa fa-check-circle"></i></a>
                               <a href="javascript:void(0)" class="btn btn-sm btn-warning m-r-5" (click)="obsBeneficiario(personabja, obs)" *ngIf="personabja.abonoCuenta == 'OBS'" title="Observacion Beneficiario"><i class="fa fa-check-circle"></i></a>
@@ -91,10 +92,11 @@
       <h4 class="modal-title">{{ titulo }}</h4>
     </div>
     <div class="modal-body">
-      <div class="alert alert-info" *ngIf="cargaobservacion">
-        <span class="spinner align-bottom"></span> <br>
-        <p class="text text-center text-info-darker"><b>VERIFICANDO SI EXISTEN OBSERVACIONES ...</b></p>          
-      </div> 
+      
+      <div class="alert alert-info m-t-10 text-center" *ngIf="cargaobservacion">
+        <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  VERIFICANDO SI EXISTEN OBSERVACIONES ...</b> </span>          
+      </div>   
+
       <div [hidden]="cargaobservacion">
           <p class="text text-danger">(*) Campos Obligatorios</p>
           <p class="text text-danger" *ngIf="dobservacionPersona?.length>0">El Beneficiario Seleccionado tiene las Siguientes Observaciones Codigo</p>
@@ -188,16 +190,16 @@
             </select>
           </div>
 
-          <label class="col-md-1 col-form-label p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancaria != 0 && dpersonaBJA.cuentaBancaria != null">Cuenta Banco <b class="text-red">(*)</b></label>
-          <div class="col-md-3  p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancaria != 0 && dpersonaBJA.cuentaBancaria != null">
+          <label class="col-md-1 col-form-label p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != 0 && dpersonaBJA.cuentaBancariaUsuario != null">Cuenta Banco <b class="text-red">(*)</b></label>
+          <div class="col-md-3  p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != 0 && dpersonaBJA.cuentaBancariaUsuario != null">
             <input type="number" class="form-control" [(ngModel)]="dbeneficiario.cuentaBanco" name="cuentaBanco" maxlength="14" minlength="14"
               placeholder="Ingrese el cuentaBanco" required disabled #cuentaBanco="ngModel" [ngClass]="{'is-invalid': cuentaBanco.invalid && cuentaBanco.touched || cuentaBanco.invalid 
               || cuentaBanco?.length != 14 && beneficiarioForm.submitted,
             'is-valid': cuentaBanco.valid && cuentaBanco.touched || cuentaBanco.valid || cuentaBanco?.length == 14 && beneficiarioForm.submitted}" />
           </div>
 
-          <label class="col-md-1 col-form-label p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancaria != 0 && dpersonaBJA.cuentaBancaria != null">Verificar Cuenta Banco <b class="text-red">(*)</b></label>
-          <label class="col-md-1 col-form-label p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancaria == 0 || dpersonaBJA.cuentaBancaria == null">Cuenta Banco <b class="text-red">(*)</b></label>
+          <label class="col-md-1 col-form-label p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != 0 && dpersonaBJA.cuentaBancariaUsuario != null">Verificar Cuenta Banco <b class="text-red">(*)</b></label>
+          <label class="col-md-1 col-form-label p-l-5 p-r-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario == 0 || dpersonaBJA.cuentaBancariaUsuario == null">Cuenta Banco <b class="text-red">(*)</b></label>
           <div class="col-md-3  p-l-5 p-r-5">
             <input type="number" class="form-control" [(ngModel)]="dbeneficiario.cuentaBancoInformatico" name="cuentaBancoInformatico" maxlength="14" minlength="14"
               placeholder="Ingrese el cuentaBancoInformatico" required #cuentaBancoInformatico="ngModel" [ngClass]="{'is-invalid': cuentaBancoInformatico.invalid && cuentaBancoInformatico.touched || cuentaBancoInformatico.invalid 
@@ -211,8 +213,8 @@
     </div>
     <div class="modal-footer" [hidden]="cargaobservacion">
       <button class="btn btn-success" (click)="create(beneficiarioForm,amdocumentos)" [hidden]="!nuevo" *ngIf="dobservacionPersona?.length==0 &&
-      this.dbeneficiario.documentoIdentidad != '0' && this.dbeneficiario.documentoIdentidad != ' ' && this.dbeneficiario.documentoIdentidad != null" ><i class="fas fa-save"></i> Aceptar</button>
-      <button class="btn btn-warning" (click)="update(beneficiarioForm)" [hidden]="nuevo" *ngIf="dobservacionPersona?.length==0"><i class="fas fa-save"></i> Editar</button>
+      this.dbeneficiario.documentoIdentidad != '0' && this.dbeneficiario.documentoIdentidad != ' ' && this.dbeneficiario.documentoIdentidad != null" [disabled]="habilitar" ><i class="fas fa-save"></i> Aceptar</button>
+      <button class="btn btn-warning" (click)="update(beneficiarioForm)" [hidden]="nuevo" *ngIf="dobservacionPersona?.length==0" [disabled]="habilitar"><i class="fas fa-save"></i> Editar</button>
       <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
     </div>
   </ng-template>

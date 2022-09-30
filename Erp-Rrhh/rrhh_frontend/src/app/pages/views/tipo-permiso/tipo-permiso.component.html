@@ -13,7 +13,7 @@
       <div class="table-responsive">
         <div class="row input-group">
           <div class="col-md-7 col-sm-12 col-xs-12 mt-4">
-            <b>Total registros:</b> {{total}}
+            <span *ngIf="tipoPermisos?.length > 0"><b>Total registros:</b> {{total}}</span>
           </div>
           <div class="col-md-5 col-sm-12 col-xs-12">
             <div class="input-group">
@@ -27,7 +27,7 @@
               <div class="input-group-append">
                 <button
                   type="button"
-                  class="btn btn-info mr-1"
+                  class="btn btn-primary mr-1"
                   data-toggle="dropdown"
                   [disabled]="pBusqueda.length === 0"
                   (click)="getAllTipoPermisosPaginados(pBusqueda, pagina)"
@@ -36,7 +36,7 @@
                 </button>
                 <button
                   href="javascript:void(0)"
-                  class="btn btn-md btn-primary"
+                  class="btn btn-md btn-lime"
                   (click)="amTipoPermisos(undefined, am)"
                 >
                   <i class="fa fa-plus"></i> Nuevo
@@ -48,10 +48,10 @@
 <!--            -->
 <!--          </div>-->
         </div>
-        <div class="alert alert-info"  *ngIf="tipoPermisos?.length === 0">
+        <div class="alert alert-info mt-2"  *ngIf="tipoPermisos?.length === 0">
           <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
         </div>
-        <hr class="mb-0" />
+        <hr class="mb-0" *ngIf="tipoPermisos?.length > 0"/>
         <table class="table table-hover table-stripet" *ngIf="tipoPermisos?.length > 0">
           <thead>
             <tr>
@@ -66,7 +66,7 @@
             <tr *ngFor="let tipo of tipoPermisos; let i = index">
               <td class="text-center align-middle">{{ i + 1}}</td>
               <td>
-                <span class="font-weight-bold text-blue-darker">{{ tipo.tipoPermiso | uppercase }}</span><br>
+                <span class="font-weight-bold text-blue">{{ tipo.tipoPermiso | uppercase }}</span><br>
                 <span class="text-grey-darker">Tiempo permitido: </span> {{ tipo.cantidadMaxima }}<br>
                 <span class="text-grey-darker">Unidad tiempo: </span> {{ tipo.unidadTiempo }}
               </td>

@@ -18,5 +18,6 @@ export class PersonaBJA {
     departamentoBancarizacion: string;
     tipoCuenta: string;
     email: string;
+    cuentaBancariaUsuario: string;
  
 }

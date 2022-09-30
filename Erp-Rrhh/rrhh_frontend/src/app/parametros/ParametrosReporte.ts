@@ -1,7 +1,4 @@
 export class ParametrosReporte {
-
+  id_justificacion: number;
   tipo: string;
-  usuario: string;
-  iduo: Number;
-  unidadOrganizacional: string;
 }

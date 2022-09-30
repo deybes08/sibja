@@ -64,6 +64,7 @@ export class TitularSuppvComponent implements OnInit {
   bloquearDatosPrioritarios: boolean;
   bloquearDatosPrioritariosTipoDocumento: boolean;
   bloquearDatos: boolean = false;
+  carga: Boolean = false;
 
   buscarBeneficiario: BuscarBeneficiario;
   personas: Persona[];
@@ -149,10 +150,6 @@ export class TitularSuppvComponent implements OnInit {
     this.subsidio.embarazo = new Embarazo();
     this.subsidio.embarazo.beneficiarioCondicion = new BeneficiarioCondicion();
     this.subsidio.embarazo.beneficiarioCondicion.beneficiario = new Beneficiario();
-    this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
-    this.detalleAutorizacionTitularSubsidio.estado = true;
-    this.detalleAutorizacionTitularSubsidio.causaAutorizacionSubsidio = new CausaAutorizacionSubsidio();
-    this.detalleAutorizacionTitularSubsidio.parentesco = new Parentesco();
 
     this.activateRoute.params.subscribe(
       (params: Params) => {
@@ -177,6 +174,7 @@ export class TitularSuppvComponent implements OnInit {
     this.ngModal.open(busquedaVentana, this.modalOptionsBuscaPersona);
     this.buscarBeneficiario = new BuscarBeneficiario();
   }
+
   buscaPersona(am){
     this.titulares = new Array<Titular>();
     if(this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != ""){
@@ -184,10 +182,12 @@ export class TitularSuppvComponent implements OnInit {
       //verifica en postgres
       this.titularService.getTitular(this.buscarBeneficiario)
       .subscribe(response => {
+          this.carga = true;
           if(response.length > 0){//existe titular
             this.titulares = response as Titular[];
             this.total = this.titulares.length;
             this.titularRepetido = true;
+            this.carga = false;
           }
           else{//no existe y se verifica en el sql server
             this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario)
@@ -204,6 +204,7 @@ export class TitularSuppvComponent implements OnInit {
                   });
                   
                   this.titularRepetido = true;
+                  this.carga = false;
                 }
                 else{//verifica en sql server
                   this.personaBjaService.getBuscarPersonaPorParametros(this.buscarBeneficiario)
@@ -267,8 +268,10 @@ export class TitularSuppvComponent implements OnInit {
                           this.titulares.push(aux);
                           i++;
                         });
+                        this.carga = false;
                       }
                       else{//no existe en ningun lado
+                        this.carga = false;
                         swal.fire({
                           title: 'Fin Búsqueda',
                           text: '¡no se encontró a la Persona!',
@@ -281,7 +284,6 @@ export class TitularSuppvComponent implements OnInit {
                         .then((result) => {
                           if (result.value) {
                             this.amTitular (undefined, am);
-                            //swal.fire('nuevo', `nuevo titutlar suppv`, 'success');
                           }
                         });
                       }
@@ -310,11 +312,9 @@ export class TitularSuppvComponent implements OnInit {
         this.validarCamposTipoDocumento(this.titular.beneficiario.tipoDocumento);
 
         this.titular.beneficiario.pais = this.paises.filter(pais => pais.descripcionPais == "BOLIVIA")[0];
-
+        
+        
         this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
-        this.detalleAutorizacionTitularSubsidio.estado = true;
-        this.detalleAutorizacionTitularSubsidio.causaAutorizacionSubsidio = new CausaAutorizacionSubsidio();
-        this.detalleAutorizacionTitularSubsidio.parentesco = new Parentesco();
 
         this.bloquearDatos = true;
         this.bloquearDatosPrioritarios = false;
@@ -334,11 +334,6 @@ export class TitularSuppvComponent implements OnInit {
         .subscribe((response) => {
           if(response.mensaje == 'OK'){
             this.detalleAutorizacionTitularSubsidio = response.detalleAutorizacionTitularSubsidio;
-
-          } else{
-            this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
-            this.detalleAutorizacionTitularSubsidio.causaAutorizacionSubsidio = new CausaAutorizacionSubsidio();
-            this.detalleAutorizacionTitularSubsidio.parentesco = new Parentesco();
           }
         });
 
@@ -355,9 +350,6 @@ export class TitularSuppvComponent implements OnInit {
       this.titular.beneficiario.complemento = this.buscarBeneficiario.complemento;
       this.titular.beneficiario.fechaNacimiento = new Date(formatdatepicker(this.buscarBeneficiario.fechaNacimiento));
       this.titular.beneficiario.genero = new Genero();
-      this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
-      this.detalleAutorizacionTitularSubsidio.causaAutorizacionSubsidio = new CausaAutorizacionSubsidio();
-      this.detalleAutorizacionTitularSubsidio.parentesco = new Parentesco();
 
       this.titular.beneficiario.pais = this.paises.filter(pais => pais.descripcionPais == "BOLIVIA")[0];
 

@@ -4,6 +4,8 @@ import {Observable, throwError} from 'rxjs';
 import {catchError} from 'rxjs/operators';
 import {environment} from '../../../../environments/environment';
 import {Permiso} from '../../../entities/Permiso';
+import {ParametrosReporte} from '../../../parametros/ParametrosReporte';
+import {httpOptionsPDF} from '../../../config/constantes';
 
 @Injectable({
   providedIn: 'root'
@@ -12,8 +14,7 @@ export class PermisoService {
 
   private host = `${environment.host}/api/permiso`;
 
-  constructor(private http: HttpClient) {
-  }
+  constructor(private http: HttpClient) { }
 
   getAllPermiso(): Observable<Permiso[]> {
     return this.http.get<Permiso[]>(`${this.host}`);
@@ -59,5 +60,9 @@ export class PermisoService {
     fin: string,
     idusuario: number): Observable<any> {
     return this.http.get<any>(`${this.host}/listar/${pagina}/${estado}/${inicio}/${fin}/${idusuario}`);
+  }
+
+  getReporteSolicitudPermiso(parametrosReporte: ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/reporte/solicitud`, parametrosReporte, httpOptionsPDF);
   }
 }
