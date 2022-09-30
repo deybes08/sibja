@@ -39,16 +39,23 @@ public class ReportesPermisoRestCtrl {
     @Value("${ruta.reporte}")
     private String rutareporte;
 
+    @Value("${ruta.logo}")
+    private String rutalogo;
+
     private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReportesPermisoRestCtrl.class);
 
     @PostMapping("/permiso/reporte/solicitud")
     public void reporteSolicitudPermiso(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte) throws JRException, IOException, SQLException {
-       
+
+        Path dirlogo1 = Paths.get(rutalogo).resolve("minsadep.png").toAbsolutePath();
+        Path dirlogo2 = Paths.get(rutalogo).resolve("redirh.png").toAbsolutePath();
     	Path reporte = Paths.get(rutareporte + "/permisos").resolve("SolicitudPermisos.jrxml").toAbsolutePath();
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
         Map<String, Object> datos =  new HashMap<>();
+        datos.put("logo1", dirlogo1.toString());
+        datos.put("logo2", dirlogo2.toString());
         datos.put("id_justificacion", parametrosReporte.getId_justificacion());
         datos.put("format", parametrosReporte.getTipo()); 
 

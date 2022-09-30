@@ -9,27 +9,43 @@
   <ng-template #sidebarNav>
     <!-- begin sidebar user -->
     <ul class="nav">
-      <li class="nav-profile mt-2" >
-        <a class="mb-1"> <!--a href="javascript:;" (click)="toggleNavProfile()"-->
-          <div class="cover mt-1"></div>
+      <li class="nav-profile" [ngClass]="{ 'active' : (navProfileState == 'expand') }">
+        <a href="javascript:;" (click)="toggleNavProfile()">
+          <div class="cover"></div>
           <div class="image">
             <!--img src="/assets/img/user/user-13.jpg" /-->
           </div>
           <div class="info">
             <b class="caret pull-right"></b>
+            <!--Sean Ngu aaaaa -->
+            <small><!--Front end developer--></small>
           </div>
+          <br><br>
         </a>
       </li>
-      <!-- <ul class="nav nav-profile" [style.display]="(navProfileState == 'expand') ? 'block' : ''">
-        <li><a href="javascript:;"><i class="fa fa-cog"></i> Settings</a></li>
-        <li><a href="javascript:;"><i class="fa fa-pencil-alt"></i> Send Feedback</a></li>
-        <li><a href="javascript:;"><i class="fa fa-question-circle"></i> Helps</a></li>
-      </ul> -->
+      <ul class="nav nav-profile" [style.display]="(navProfileState == 'expand') ? 'block' : ''">
+        <li class="nav-header p-t-5 p-b-5"><b>MODULOS BJA</b></li>
+        <li class="p-t-5 p-b-5 f-s-11"  *ngFor="let sistema of dsistemas">
+          <a class="p-t-0 p-b-0" href="//{{sistema.registeredRedirectUri}}">
+            <i class="fa {{sistema.icono}} f-s-11"></i> {{sistema.nombre  | uppercase}}
+          </a>
+        </li>
+      </ul>
     </ul>
     <!-- end sidebar user -->
 
     <!-- begin sidebar nav -->
-    <ul class="nav mt-2">
+    <ul class="nav">
+      <li class="nav-profile  p-t-5 p-l-20 p-b-10 p-r-5">
+        <a href="javascript:;">
+          <i class="text-success fas fa-lg fa-fw fa-building m-r-5"></i>
+          <div class="info">
+            {{doficina}}
+            <small>{{dinfraestructura}}</small>            
+          </div>
+        </a>
+
+      </li>
       <li class="nav-header p-t-5">OPCIONES</li>
 
       <!-- render sidebarMenuNav -->

@@ -4,6 +4,7 @@ import pageSettings from '../../config/page-settings';
 
 import { Menu } from '../../entities/menu';
 import { Usuario } from '../../entities/usuario';
+import { CondicionlaboralService } from '../../pages/views/condicionlaboral/condicionlaboral.service';
 import { EmpleadoService } from '../../pages/views/empleado/empleado.service';
 import { LoginService } from '../../pages/views/login/login.service';
 import { MenuService } from '../../pages/views/menu/menu.service';
@@ -171,7 +172,8 @@ export class SidebarComponent implements AfterViewChecked {
     }
   }
 
-  constructor(private eRef: ElementRef, private menuService: MenuService, private loginService: LoginService, private empleadoService: EmpleadoService, private sistemaService: SistemaService) {
+  constructor(private eRef: ElementRef, private menuService: MenuService, private loginService: LoginService, private empleadoService: EmpleadoService, private sistemaService: SistemaService,
+    private condicionlaboralService : CondicionlaboralService) {
     if (window.innerWidth <= 767) {
       this.mobileMode = true;
       this.desktopMode = false;
@@ -184,6 +186,8 @@ export class SidebarComponent implements AfterViewChecked {
   ngOnInit(): void {
     this.getDetalleMenu();
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
+    this.getEmpleado();
+    this.getSistemasUsuario();
   }
 
   getDetalleMenu() {
@@ -192,4 +196,31 @@ export class SidebarComponent implements AfterViewChecked {
         this.menus = response;
       });
   }
+
+  getEmpleado() {
+    this.empleadoService.getEmpleado(this.dusuario.persona.idpersona).subscribe((response) => {
+      this.getCondicionLaboral(response.filePersonal.idFilePersonal);
+    })
+  }
+
+  getCondicionLaboral(idFilePersonal) {
+    this.condicionlaboralService.getCondicionLaboral(idFilePersonal).subscribe((response) => {
+      this.doficina = response.oficina.descripcion;
+      this.dinfraestructura = response.oficina.piso.infraestructura.descripcion;
+    })
+  }
+
+  getSistemasUsuario(){
+    this.sistemaService.getAllSistemaByUsuario(this.dusuario.idusuario).subscribe((response) => {
+      for (const sist of response) {
+        this.dsistemas.push({idsistema:sist.idsistema,
+          icono:sist.icono,
+          nombre:sist.nombre.substring(7,sist.nombre.length),
+          registeredRedirectUri:sist.registeredRedirectUri,
+          sigla:sist.sigla})        
+      }
+
+    })
+  }
+
 }

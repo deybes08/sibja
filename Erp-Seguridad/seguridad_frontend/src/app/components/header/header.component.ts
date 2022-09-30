@@ -4,7 +4,7 @@ import swal from 'sweetalert2';
 import { environment } from '../../../environments/environment';
 import pageSettings from '../../config/page-settings';
 import { LoginService } from '../../pages/views/login/login.service';
-import { siglaSistema } from '../../config/constantes';
+import { descripcionSistema } from '../../config/constantes';
 @Component({
 	selector: 'header',
 	templateUrl: './header.component.html'
@@ -48,8 +48,7 @@ export class HeaderComponent implements OnDestroy {
 	}
 
 	ngOnInit() {
-		let ncliente = siglaSistema;
-		this.cliente = ncliente.substring(4,ncliente.length);
+		this.cliente = descripcionSistema;
 	}
 
 	logout(): void {
