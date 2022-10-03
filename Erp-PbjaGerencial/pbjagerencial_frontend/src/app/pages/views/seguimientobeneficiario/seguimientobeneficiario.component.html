@@ -129,7 +129,7 @@
             <ngb-panel cardClass="border-0 bg-gray text-white rounded-0 p-b-1" *ngFor="let corresponsabilidad of dcorresponsabilidadesMadresDTO">
               <ng-template ngbPanelHeader>
                 <button ngbPanelToggle class="btn btn-inverse bg-gray-900 d-block w-100 rounded-0 text-start border-0 py-10px px-3 text-left">
-                  <i class="fa fa-circle fa-fw text-blue me-2 fs-8px"></i> FUM: {{corresponsabilidad.fechaUltimaMenstruacion }} - {{corresponsabilidad.establecimiento}}
+                  <i class="fa fa-circle fa-fw text-blue me-2 fs-8px"></i> FINS: {{corresponsabilidad.fechaInscripcion}} - {{corresponsabilidad.establecimiento}}
                 </button>
               </ng-template>
               <ng-template ngbPanelContent>
@@ -149,6 +149,7 @@
                                           <th>Fecha Activado</th>
                                           <th>Fecha Pago</th>
                                           <th>Activacion</th>
+                                          <th>Tipo Act.</th>
                                           <th>Monto</th>  
                                       </tr>
                                   </thead>
@@ -159,6 +160,7 @@
                                           <td>{{control.fechaSolicitud}}</td>  
                                           <td>{{control.fechaPago}}</td> 
                                           <td>{{control.idActivacion}}</td> 
+                                          <td> - </td> 
                                           <td>{{control.monto}}</td>       
                                       </tr>  
                                   </tbody>
@@ -247,6 +249,7 @@
                                           <th>Fecha Activado</th>
                                           <th>Fecha Pago</th>
                                           <th>Activacion</th>
+                                          <th>Tipo Act.</th>
                                           <th>Monto</th>  
                                       </tr>
                                   </thead>
@@ -257,6 +260,7 @@
                                           <td>{{control.fechaSolicitud}}</td>  
                                           <td>{{control.fechaPago}}</td> 
                                           <td>{{control.idActivacion}}</td> 
+                                          <td> - </td> 
                                           <td>{{control.monto}}</td>       
                                       </tr>  
                                   </tbody>

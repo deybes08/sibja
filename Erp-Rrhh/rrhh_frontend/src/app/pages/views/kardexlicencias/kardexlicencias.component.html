@@ -225,7 +225,7 @@
               placeholder="yyyy-mm-dd"
               #a="ngbDatepicker"
               [markDisabled]="isDisabledInicio"
-              (ngModelChange)="obtenerFechasPermitidas();"
+              (ngModelChange)="obtenerFechasPermitidas()"
               required #fechaInicio="ngModel"
               [ngClass]="{'is-invalid': fechaInicio.invalid && fechaInicio.touched || fechaInicio.invalid && permisosForm.submitted,
                     'is-valid': fechaInicio.valid && fechaInicio.touched || fechaInicio.valid && permisosForm.submitted}"
@@ -252,6 +252,7 @@
               placeholder="yyyy-mm-dd"
               #d="ngbDatepicker"
               [markDisabled]="isDisabledFin"
+              [minDate]="minDateFin"
               required #fechaTermino="ngModel"
               [ngClass]="{'is-invalid': fechaTermino.invalid && fechaTermino.touched || fechaTermino.invalid && permisosForm.submitted,
                     'is-valid': fechaTermino.valid && fechaTermino.touched || fechaTermino.valid && permisosForm.submitted}"

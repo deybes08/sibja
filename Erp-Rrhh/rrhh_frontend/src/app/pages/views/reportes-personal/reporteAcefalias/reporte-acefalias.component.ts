@@ -1,0 +1,134 @@
+import {Component, OnInit} from '@angular/core';
+import {NgbDateStruct} from '@ng-bootstrap/ng-bootstrap';
+import {LoginService} from '../../login/login.service';
+import {ReportePersonalService} from '../reporte-personal.service';
+import {catchError} from 'rxjs/operators';
+import swal from 'sweetalert2';
+import {throwError} from 'rxjs';
+import {UsuarioService} from '../../usuario/usuario.service';
+import {ParametrosReportePersonal} from '../../../../parametros/ParamentrosReportePersonal';
+
+@Component({
+  selector: 'app-reporte-acefalias',
+  templateUrl: './reporte-acefalias.component.html',
+  styles: []
+})
+export class ReporteAcefaliasComponent implements OnInit {
+
+  
+  tituloPanel: string;
+  fechainicio: NgbDateStruct;
+  fechafin: NgbDateStruct;
+  deshabilitar: boolean;
+  cargando: boolean;
+  parametrosReportePersonal: ParametrosReportePersonal =  new ParametrosReportePersonal();
+  nombreReporte: string;
+  reporteUrl: string; 
+  dptosUsuario: any;
+
+  constructor(
+    private loginService: LoginService,
+    private reporteService: ReportePersonalService,
+    private usuarioService: UsuarioService
+  ) {
+    
+  }
+
+  ngOnInit() {
+    this.tituloPanel = 'Reporte del Personal';
+    this.deshabilitar = false;
+    this.cargando = false;
+    this.parametrosReportePersonal.iduo = 12;
+    this.nombreReporte = 'Reporte por Centros de Salud';
+    this.reporteUrl = '';
+    this.getAllDepartamentosUsuario();
+
+  }
+
+  getAllDepartamentosUsuario () {
+    const { idusuario } = this.loginService.usuario;
+    this.usuarioService.getAllDepartamentosUsuario(idusuario).subscribe((data) => {
+      this.dptosUsuario = data.departamentos;
+    });
+  }
+
+  getCargarReporte(tipo: string) {
+    this.parametrosReportePersonal.tipo = tipo;
+    this.parametrosReportePersonal.usuario = this.loginService.usuario.usuario;
+    this.cargando = true;
+    if (tipo === 'pdf') {
+      this.deletehijo();
+    } else {
+
+      this.getReportePersonal();
+    }
+  }
+
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReportePersonal();
+  }
+
+  getReportePersonal() {   
+    this.reporteService.getReportePersonalMedico(this.parametrosReportePersonal).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/' + this.parametrosReportePersonal.tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte();
+    });
+   
+  }
+
+  // reporte excel crudo
+  getCargarReporteExcel(tipo: string) {
+    this.cargando = true;
+    this.parametrosReportePersonal.tipo = tipo;
+
+    this.reporteService.getReportePersonalMedicoExcel(this.parametrosReportePersonal).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/' + this.parametrosReportePersonal.tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte();
+    });
+    
+  }
+
+  visualizarReporte() {
+    if (this.parametrosReportePersonal.tipo === 'pdf') {
+
+      const reporte = document.createElement('embed');
+      reporte.setAttribute('style', 'display:block;');
+      reporte.src = this.reporteUrl;
+      reporte.type = 'application/pdf';
+      reporte.width = '100%';
+      reporte.height = '600px';
+      document.getElementById('pdfvizualizador').appendChild(reporte);
+    }
+
+    if (this.parametrosReportePersonal.tipo === 'xlsx') {
+      const reporte = document.createElement('a');
+      reporte.setAttribute('style', 'display:none;');
+      document.body.appendChild(reporte);
+      reporte.href = this.reporteUrl;
+      reporte.download = this.nombreReporte + '.' + this.parametrosReportePersonal.tipo;
+      reporte.click();
+    }
+
+  }
+
+}

@@ -16,14 +16,8 @@ public class CronogramaReposicionPermisoServiceImpl implements ICronogramaReposi
 
     @Override
     @Transactional(readOnly = true)
-    public List<CronogramaReposicionPermiso> findAll() {
-        return (List<CronogramaReposicionPermiso>) cronogramaReposicionPermisoDao.findAll();
-    }
-
-    @Override
-    @Transactional(readOnly = true)
-    public CronogramaReposicionPermiso findById(Long id) {
-        return cronogramaReposicionPermisoDao.findById(id).orElse(null);
+    public List<CronogramaReposicionPermiso> findByIdJustificacion(Long id) {
+        return cronogramaReposicionPermisoDao.findByIdJustificacion(id);
     }
 
     @Override
@@ -36,5 +30,11 @@ public class CronogramaReposicionPermisoServiceImpl implements ICronogramaReposi
     @Transactional
     public void delete(Long id) {
         cronogramaReposicionPermisoDao.deleteById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public CronogramaReposicionPermiso findById(Long id) {
+        return cronogramaReposicionPermisoDao.findById(id).orElse(null);
     }
 }

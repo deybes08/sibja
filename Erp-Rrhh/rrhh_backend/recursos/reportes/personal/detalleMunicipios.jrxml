@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalleMunicipios" pageWidth="330" pageHeight="100" orientation="Landscape" columnWidth="330" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="2c36357f-c5a5-4a0a-a491-26ea72505ac7">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LOCAL"/>
+	<parameter name="idpersona" class="java.lang.Long"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT m.id_memorandum,
+	m.idpersona,
+	m.id_condicion_laboral,
+	m2.id_municipio,
+	m2.codigo as codigo_municipio,
+	m2.descripcion AS municipio,
+	p.descripcion AS provincia,
+	d.descripcion AS departamento
+FROM rrhh.memorandum m
+	join rrhh.memorandum_designacion md USING(id_memorandum) 
+	join rrhh.asignacion_municipio am USING(id_memorandum) 
+	join nucleo.municipio m2 USING(id_municipio) 
+	join nucleo.provincia p USING(id_provincia) 
+	join nucleo.departamento d USING(id_departamento) 
+WHERE 
+	 m.idpersona = $P{idpersona}]]>
+	</queryString>
+	<field name="id_memorandum" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_memorandum"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_memorandum"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="idpersona" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="idpersona"/>
+		<property name="com.jaspersoft.studio.field.label" value="idpersona"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="id_condicion_laboral" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_condicion_laboral"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_condicion_laboral"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="id_municipio" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_municipio"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_municipio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
+	</field>
+	<field name="codigo_municipio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codigo_municipio"/>
+		<property name="com.jaspersoft.studio.field.label" value="codigo_municipio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
+	</field>
+	<field name="municipio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="municipio"/>
+		<property name="com.jaspersoft.studio.field.label" value="municipio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
+	</field>
+	<field name="provincia" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="provincia"/>
+		<property name="com.jaspersoft.studio.field.label" value="provincia"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="provincia"/>
+	</field>
+	<field name="departamento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="departamento"/>
+		<property name="com.jaspersoft.studio.field.label" value="departamento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="departamento"/>
+	</field>
+	<detail>
+		<band height="11" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement stretchType="RelativeToBandHeight" x="163" y="0" width="166" height="11" uuid="8e8e5a08-4f5c-494b-bc0b-6f07b0b9e219">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<subreportParameter name="idPersona">
+					<subreportParameterExpression><![CDATA[$F{idpersona}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="idMunicipio">
+					<subreportParameterExpression><![CDATA[$F{id_municipio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["CentrosDeSaludPorMedicoYMunicipio.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="50" height="11" uuid="ab13f185-85ca-4e05-b879-661d65b9c9ed">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box padding="2">
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigo_municipio}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="RelativeToBandHeight" x="50" y="0" width="113" height="11" uuid="8bcd93d2-1acb-4e5f-a3a6-86a054c55ecc">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box padding="2">
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{municipio}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

@@ -14,5 +14,5 @@ export class CorresponsabilidadesBeneficiarioDTO {
     tipo: string;
  
     controlesActivadosPagados: ControlesBeneficiarioDTO[];
-    controlesObservados: ControlesObservadosDTO[];         
+    controlesObservados: ControlesObservadosDTO[];             
 }

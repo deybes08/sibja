@@ -186,8 +186,9 @@
     </div>
 </panel>
 
-<ng-template #am let-c="close" let-d="dismiss" >
-    <div class="modal-header">
+<!-- Modal opciones file personal -->
+<ng-template #am let-c="close" let-d="dismiss">
+    <div class="modal-header bg-info text-white">
         <h4 class="modal-title">{{ titulo }}</h4>
     </div>
     <div class="modal-body">
@@ -232,4 +233,4 @@
         <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
     </div>
 </ng-template>
-  <!--<paginator-nav *ngIf="paginador" [paginador] = "paginador" [ruta]="ruta" [buscar]="b"></paginator-nav>-->
+<!-- Fin opciones file personal -->

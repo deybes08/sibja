@@ -1,7 +1,9 @@
 <panel title="{{tituloPanel}}">
     <div class="panel-body">
         <div class="row p-b-5 mb-3">
-            <div class="col-md-2 text-left">Total {{total}}</div>
+            <div class="col-md-2 text-left">
+                <b>Total: {{total}}</b>
+            </div>
             <div class="col-md-10">
                 <div class="input-group">
                     <input 
@@ -18,7 +20,7 @@
                         type="button" 
                         title="BUSCAR"
                         (click)="getEmpleadoMedicoByDescripcion()">
-                            <i class="fa fa-search"></i>
+                            <i class="fa fa-search"> Buscar</i>
                         </button>
                     </span>
                 </div>
@@ -26,64 +28,65 @@
         </div>
 
         <div data-scrollbar="true" data-height="280px">
-            <div class="table-responsive">
+            <div class="table table-responsive table-hover">
                 <div class="alert alert-info" *ngIf="medicos?.length == 0">
                     <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                 </div>
                 <table class="table" *ngIf="medicos?.length>0">
-                    <thead>
+                    <thead class="bg-light text-black">
                         <tr>
                             <th>Nro.</th>
-                            <th>Foto</th>
-                            <th>Nro. Documento</th>
-                            <th>Matricula Profesional</th>
-                            <th>Nombre Completo</th>
-                            <th>Fecha Nacimiento</th>
+                            <th class="text-center">Foto</th>
+                            <th class="col-sm-5 col-md-5">Empleado</th>
                             <th>Genero</th>
                             <th>Email</th>
                             <th>Teléfono</th>
                             <th>Celular</th>
+                            <th>Matricula Profesional</th>
                             <th>Opciones</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let medico of medicos; let i = index ">
                             <td>{{i + 1}}</td>
-            
+
                             <td class="text-center">
                                 <img  
                                 *ngIf="medico?.foto" 
                                 src="{{rutaImagen+medico.foto}}"
                                 alt="{{medico.foto}}" 
                                 class="img-thumbnail rounded mx-auto" 
-                                style="width: auto; height: auto;max-width: 60px;max-height: 56px; cursor: pointer;">
+                                style="width: auto; height: auto;max-width: 60px;max-height: 56px;">
                 
                                 <img 
                                 *ngIf="!medico?.foto" 
                                 src="{{rutaImagenDefault}}"
                                 class="img-thumbnail rounded" 
-                                style="width: 56px; cursor: pointer;">
+                                style="width: auto; height: auto;max-width: 60px;max-height: 56px;">
                             </td>
-            
+
                             <td>
-                                <b class="text-info">{{medico.nroDocumento + " "}}</b>
+                                <div class="width-200 font-weight-bold text-blue">
+                                    {{ medico.primerApellido + ' ' + (medico.segundoApellido!=null?medico.segundoApellido: '') + ' ' +medico.nombres }}
+                                </div>
+                                <div class="mb-2px text-gray-500">
+                                    <span class="text-aqua">Nro. Documento:</span>
+                                    {{ medico.nroDocumento }}
+                                </div>
+                                <div class="mb-2px text-gray-500">
+                                    <span class="text-aqua">Fecha nacimiento:</span>
+                                    {{ medico.fechaNacimiento }}
+                                </div>
                             </td>
-            
-                            <td>
-                                <b class="text-info">{{medico.matriculaColegioMedico}}</b>
-                            </td>
-            
-                            <td>
-                                <b class="text-info">{{medico.primerApellido + " "}}</b>
-                                <b class="text-info" *ngIf="medico.segundoApellido">{{medico.segundoApellido + " "}}</b>
-                                <b class="text-info">{{medico.nombres + " "}}</b>
-                            </td>
-            
-                            <td>{{ medico.fechaNacimiento }}</td>
+
                             <td>{{ medico.genero.descripcion }}</td>
                             <td>{{ medico.correoElectronico }}</td>
                             <td>{{ medico.telefono }}</td>
                             <td>{{ medico.celular }}</td>
+
+                            <td>
+                                <b class="text-info">{{medico.matriculaColegioMedico}}</b>
+                            </td>
             
                             <td>
                                 <button 
@@ -119,7 +122,7 @@
 
 <!-- modal Documento Asignacion -->
 <ng-template #modalAsignacion let-c="close" let-d="dismiss" >
-    <div class="modal-header">
+    <div class="modal-header bg-info text-white">
     <h4 class="modal-title">{{ titulomodal }}</h4>
     </div>
     <div class="modal-body">
@@ -130,9 +133,9 @@
                     <input 
                     type="text" 
                     class="form-control" 
-                    name="buscar" 
-                    (keyup.enter)="getBuscarCas()" 
-                    [(ngModel)]="buscar" 
+                    name="buscarAsignacion" 
+                    (keyup.enter)="getBuscarDocumentacionAsignacion()" 
+                    [(ngModel)]="buscarAsignacion" 
                     (ngModelChange)="buscar = $event.toUpperCase()"
                     placeholder="Buscar. . .">
                     <span class="input-group-append">
@@ -140,7 +143,7 @@
                         class="btn btn-info" 
                         type="button" 
                         title="BUSCAR" 
-                        (click)="getBuscarCas()">
+                        (click)="getBuscarDocumentacionAsignacion()">
                             <i class="fa fa-search"></i>
                         </button>
                         <button 
@@ -223,10 +226,10 @@
                     <ngb-pagination 
                     class="d-flex justify-content-center table-responsive" 
                     *ngIf="documentosAsignaciones?.length>0" 
-                    (pageChange)="cambioPagina($event)" 
-                    [collectionSize]="totalElements" 
-                    [(page)]="currenPage"
-                    [pageSize]="itemsPage" 
+                    (pageChange)="cambioPaginaAsignacion($event)" 
+                    [collectionSize]="totalElementsAsignacion" 
+                    [(page)]="currenPageAsignacion"
+                    [pageSize]="itemsPageAsignacion" 
                     [maxSize]="10" 
                     [rotate]="true" 
                     [boundaryLinks]="true"

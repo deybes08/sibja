@@ -1,9 +1,14 @@
 package bo.gob.bja.rrhhbackend.controllers;
 
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
 import bo.gob.bja.rrhhbackend.entities.PermisoEspecial;
+import bo.gob.bja.rrhhbackend.entities.Usuario;
+import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
 import bo.gob.bja.rrhhbackend.services.IPermisoEspecialService;
+import bo.gob.bja.rrhhbackend.services.IUsuarioService;
 import java.time.LocalDate;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
@@ -11,6 +16,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -26,10 +33,27 @@ public class PermisoEspecialRestCtrl {
 
     @Autowired
     private IPermisoEspecialService permisoEspecialService;
-
-    @GetMapping("/permisoEspecial/page/{page}")
-    public Page<PermisoEspecial> index(@PathVariable Integer page) {
-        return permisoEspecialService.findAll(PageRequest.of(page, 10));
+    
+    @Autowired
+    private IUsuarioService usuarioService;
+    
+    @Autowired
+    private IFilePersonalService fllePersonalService;
+    
+    @GetMapping("/permisoEspecial/mes/{mes}")
+    public Page<PermisoEspecial> index(@PathVariable Integer mes) {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        
+        return permisoEspecialService.findAll(mes, usuario.getIdusuario(), PageRequest.of(0, 10));
+    }
+    
+    @GetMapping("/permisoEspecial/atendidos")
+    public List<PermisoEspecial> listarAtendidos() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        
+        return permisoEspecialService.findAtendidos(usuario.getIdusuario());
     }
 
     @GetMapping("/permisoEspecial/{id}")
@@ -55,18 +79,40 @@ public class PermisoEspecialRestCtrl {
 
     @PostMapping("/permisoEspecial")
     public ResponseEntity<?> create(@RequestBody PermisoEspecial permisoEspecial) {
+        
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        
+        FilePersonal filePersonal = fllePersonalService.findbyIdUsuario(usuario.getIdusuario());
 
         PermisoEspecial permisoEspecialNew = null;
         Map<String, Object> response = new HashMap<>();
 
         LocalDate now = LocalDate.now();
 
+        //        
+        Integer mes = permisoEspecial.getFechaInicio().getMonthValue();        
+        Page<PermisoEspecial> permisosAnteriores = permisoEspecialService.findAll(mes, usuario.getIdusuario(), PageRequest.of(0, 10));
+        int totalHoras = 0;
+        for (int i = 0; i < permisosAnteriores.getTotalElements(); i++) {
+            totalHoras = totalHoras + permisosAnteriores.getContent().get(i).getCantidadHoras();
+        }
+        int valorMaximo = 8-totalHoras;                   
+        //
+        
         try {
-            permisoEspecial.setEstadoJustificacion("PENDIENTE");
-            permisoEspecial.setFechaSolicitud(now);
-            permisoEspecial.setAprobadoRrhh(Boolean.FALSE);
-            permisoEspecial.setAprobadoSuperior(Boolean.FALSE);
-            permisoEspecialNew = permisoEspecialService.save(permisoEspecial);
+            if(permisoEspecial.getCantidadHoras()<=valorMaximo){
+                permisoEspecial.setEstadoJustificacion("PENDIENTE");
+                permisoEspecial.setFechaSolicitud(now);
+                permisoEspecial.setAprobadoRrhh(Boolean.FALSE);
+                permisoEspecial.setAprobadoSuperior(Boolean.FALSE);
+                permisoEspecial.setCompletado(Boolean.FALSE);
+                permisoEspecial.setFilePersonal(filePersonal);
+                permisoEspecialNew = permisoEspecialService.save(permisoEspecial);
+            }else{
+                response.put("mensaje", "Limite de horas permitidas superado para el mes solicitado");               
+                return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+            }              
 
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
@@ -83,7 +129,7 @@ public class PermisoEspecialRestCtrl {
 
         PermisoEspecial permisoEspecialActual = permisoEspecialService.findById(id);
 
-        PermisoEspecial permisoEspecialUpdate = null;
+        PermisoEspecial permisoEspecialUpdate;
         Map<String, Object> response = new HashMap<>();
 
         if (permisoEspecialActual == null) {
@@ -91,9 +137,8 @@ public class PermisoEspecialRestCtrl {
             return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
 
-        try {            
-            permisoEspecial.setAprobadoRrhh(Boolean.FALSE);
-            permisoEspecial.setAprobadoSuperior(Boolean.FALSE);
+        try {
+            
             permisoEspecialUpdate = permisoEspecialService.save(permisoEspecialActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
@@ -108,9 +153,12 @@ public class PermisoEspecialRestCtrl {
 
     @DeleteMapping("/permisoEspecial/{id}")
     public ResponseEntity<?> delete(@PathVariable Long id) {
+        PermisoEspecial permisoEspecialActual = permisoEspecialService.findById(id);
+        
         Map<String, Object> response = new HashMap<>();
         try {
-            permisoEspecialService.delete(id);
+            permisoEspecialActual.setEstadoRegistro(Boolean.FALSE);
+            permisoEspecialService.save(permisoEspecialActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al eliminar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));

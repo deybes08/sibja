@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="CentrosDeSaludPorMedicoYMunicipio" pageWidth="166" pageHeight="50" columnWidth="166" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="9e134ce3-4104-4e4f-96a0-1f6b675b8746">
+	<property name="com.jaspersoft.studio.data.sql.tables">
+		<![CDATA[cnJoaC5kb2N1bWVudG9fYXNpZ25hY2lvbiAsMjM5LDMyNiw2YjZlY2M5YS03Y2I5LTQ3YzgtODU1
+OS0zZGI5MjAwNzlkMDQ7bnVjbGVvLmNlbnRyb19zYWx1ZCAsMTUsMzY1LGNjNDljZGMwLTI0MTct
+NGI1Yi1iY2FmLWEyNDRmMzA0YWNkOTtycmhoLmFzaWduYWNpb25fY2VudHJvX3NhbHVkICwxNSwx
+NSxiOTNlOWNmNS0xNGVjLTQ0OGItYmM0MC1jY2VhMmVkZGY4NGE7bnVjbGVvLm11bmljaXBpbyAs
+MTUsNjY0LDZjMDQxYmZhLWQ3NmYtNGU2Yy1hNGRhLWZkOGRiMTI5ZThhOTs=]]>
+	</property>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BaseDesarrolloPostgres"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="idMunicipio" class="java.lang.Long"/>
+	<parameter name="idPersona" class="java.lang.Long"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT cs.id_centro_salud,
+	cs.codigo,
+	cs.nombre_centro_salud
+FROM rrhh.documento_asignacion da
+	join rrhh.asignacion_centro_salud acs USING(id_documento_asignacion) 
+	join nucleo.centro_salud cs USING(id_centro_salud) 
+	join nucleo.municipio m USING(id_municipio) 
+WHERE 
+	 m.id_municipio = $P{idMunicipio}  
+	 AND da.idpersona =  $P{idPersona}]]>
+	</queryString>
+	<field name="id_centro_salud" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_centro_salud"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_centro_salud"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="centro_salud"/>
+	</field>
+	<field name="codigo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codigo"/>
+		<property name="com.jaspersoft.studio.field.label" value="codigo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="centro_salud"/>
+	</field>
+	<field name="nombre_centro_salud" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre_centro_salud"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre_centro_salud"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="centro_salud"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="10" splitType="Stretch">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="40" height="10" uuid="af3d6f27-9819-4f0f-9224-1b5a14eef69d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
+					<topPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigo}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="RelativeToBandHeight" x="40" y="0" width="126" height="10" uuid="4c56da3b-8b28-4102-92a6-cd9e39a35d1b">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
+					<topPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.75" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombre_centro_salud}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

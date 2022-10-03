@@ -65,7 +65,7 @@ public class UploadFileServiceImpl implements IUploadFileService{
 	@Override
 	public String copiar(MultipartFile archivo) throws IOException {
 		
-		String nombreArchivo = UUID.randomUUID().toString() + "_" +  archivo.getOriginalFilename().replace(" ", "");
+		String nombreArchivo = UUID.randomUUID().toString();// + "_" +  archivo.getOriginalFilename().replace(" ", "");
 		
 		Path rutaArchivo = getPath("../uploads/photo/"+nombreArchivo);
 		log.info(rutaArchivo.toString());
@@ -77,7 +77,7 @@ public class UploadFileServiceImpl implements IUploadFileService{
 
 	@Override
 	public String copiarArchivo(MultipartFile archivo) throws IOException {
-		String nombreArchivo = UUID.randomUUID().toString() + "_" +  archivo.getOriginalFilename().replace(" ", "");
+		String nombreArchivo = UUID.randomUUID().toString();// + "_" +  archivo.getOriginalFilename().replace(" ", "");
 		
 		Path rutaArchivo = getPath("../uploads/archivos/"+ nombreArchivo);
 		log.info(rutaArchivo.toString());		

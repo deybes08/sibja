@@ -22,7 +22,12 @@ public class PermisoEspecial extends Justificacion {
     private Boolean aprobadoRrhh;
     @Column(name = "aprobado_superior")
     private Boolean aprobadoSuperior;
-
+    
+    private Boolean completado;
+    
+    @Column(name = "cantidad_horas")
+    private Integer cantidadHoras;
+    
     //auditoria
     @Column(columnDefinition = "boolean default true", nullable = false, name = "estado_registro")
     private Boolean estadoRegistro;

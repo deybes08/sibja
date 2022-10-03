@@ -32,7 +32,11 @@ import { OficinaComponent } from './pages/views/oficina/oficina.component';
 import { DetalleRequisitoComponent } from './pages/views/detalle-requisito/detalle-requisito.component';
 import { DocumentoAsignacionComponent } from './pages/views/documento-asignacion/documento-asignacion.component';
 import {TipoPermisoComponent} from './pages/views/tipo-permiso/tipo-permiso.component';
-import {AutorizarPermisosComponent} from './pages/views/autorizar-permisos/autorizar-permisos.component';
+import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar-permisos.component';
+import { ReportePersonalAdministrativoComponent } from './pages/views/reportes-personal/reportePersonalAdministrativo/reporte-personal-administrativo.component';
+import { ReportePersonalMedicoComponent } from './pages/views/reportes-personal/reportePersonalMedico/reporte-personal-medico.component';
+import { ReporteAcefaliasComponent } from './pages/views/reportes-personal/reporteAcefalias/reporte-acefalias.component';
+import { AutorizarPermisosComponent } from './pages/views/autorizar-permisos/autorizar-permisos.component';
 
 // Home
 
@@ -71,6 +75,10 @@ const routes: Routes = [
   { path: 'detalleRequisitos', component: DetalleRequisitoComponent, canActivate: [AuthGuard], data: { title: 'Detalle Requisitos' } },
   { path: 'documentoAsignacion', component: DocumentoAsignacionComponent, canActivate: [AuthGuard], data: { title: 'Documento Asignación' } },
   { path: 'tipopermisos', component: TipoPermisoComponent, canActivate: [AuthGuard], data: { title: 'Gestionar tipo de permisos' } },
+  { path: 'permisoEspecial', component: ListarPermisosComponent, canActivate: [AuthGuard], data: { title: 'Permisos Especiales' } },
+  { path: 'reportePersonalAdministrativo', component: ReportePersonalAdministrativoComponent, canActivate: [AuthGuard], data: { title: 'Personal Administrativo' } },
+  { path: 'reportePersonalMedico', component: ReportePersonalMedicoComponent, canActivate: [AuthGuard], data: { title: 'Personal Médico' } },
+  { path: 'acefalias', component: ReporteAcefaliasComponent, canActivate: [AuthGuard], data: { title: 'Acefalias' } },
   { path: 'autorizarPermisos', component: AutorizarPermisosComponent, canActivate: [AuthGuard], data: { title: 'Autorizar permisos inmediato superior' } }
 ];
 

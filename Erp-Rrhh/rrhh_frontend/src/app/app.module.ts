@@ -76,9 +76,11 @@ import { PaginadorComponent } from './components/paginador/paginador.component';
 import { DetalleRequisitoComponent } from './pages/views/detalle-requisito/detalle-requisito.component';
 import { DocumentoAsignacionComponent } from './pages/views/documento-asignacion/documento-asignacion.component';
 import { TipoPermisoComponent } from './pages/views/tipo-permiso/tipo-permiso.component';
+import { ReporteAcefaliasComponent } from './pages/views/reportes-personal/reporteAcefalias/reporte-acefalias.component';
+import { ReportePersonalMedicoComponent } from './pages/views/reportes-personal/reportePersonalMedico/reporte-personal-medico.component';
+import { ReportePersonalAdministrativoComponent } from './pages/views/reportes-personal/reportePersonalAdministrativo/reporte-personal-administrativo.component';
 import { AutorizarPermisosComponent } from './pages/views/autorizar-permisos/autorizar-permisos.component';
 import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar-permisos.component';
-import { FormularioPermisosComponent } from './pages/views/permisosespeciales/formulario/formulario-permisos.component';
 
 @NgModule({
   declarations: [
@@ -123,9 +125,11 @@ import { FormularioPermisosComponent } from './pages/views/permisosespeciales/fo
     DetalleRequisitoComponent,
     DocumentoAsignacionComponent,
     TipoPermisoComponent,
-    AutorizarPermisosComponent,
     ListarPermisosComponent,
-    FormularioPermisosComponent
+    ReportePersonalMedicoComponent,
+    ReportePersonalAdministrativoComponent,
+    ReporteAcefaliasComponent,
+    AutorizarPermisosComponent
   ],
   imports: [
     AppRoutingModule,

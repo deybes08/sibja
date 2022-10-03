@@ -40,7 +40,13 @@ public class RequisitoRestCtrl {
         if( descripcion.isEmpty() || descripcion.equals("*") ){
             descripcion = "%";
         }
-        return requisitoService.findByDescripcion(descripcion, PageRequest.of(page, 10));
+        Page<Requisito> requisito = requisitoService.findByDescripcion(descripcion, PageRequest.of(page, 10));
+
+        if(requisito.isEmpty() && page!=0){
+            requisito = requisitoService.findByDescripcion(descripcion, PageRequest.of(0, 10));
+        }
+        
+        return requisito;
     }
 
     @GetMapping("/requisito/sinAsignar/{idGestion}")

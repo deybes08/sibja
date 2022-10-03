@@ -34,7 +34,7 @@ public class CronogramaReposicionPermiso implements Serializable {
     private Long idCronograma;
 
     @Column(name = "cantidad_hora")
-    private Integer cantidadHoras;
+    private Integer cantidadHora;
 
     @Column(name = "fecha")
     @Temporal(javax.persistence.TemporalType.DATE)
