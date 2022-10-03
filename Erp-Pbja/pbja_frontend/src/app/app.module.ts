@@ -68,8 +68,6 @@ import { AdministradorSuppvComponent } from './pages/views/administrador-suppv/a
 import { TipoEmbarazoComponent } from './pages/views/tipo-embarazo/tipo-embarazo.component';
 import { CausaAutorizacionSubsidioComponent } from './pages/views/causa-autorizacion-subsidio/causa-autorizacion-subsidio.component';
 import { TipoAreaComponent } from './pages/views/tipo-area/tipo-area.component';
-import { ReclamoComponent } from './pages/views/reclamo/reclamo.component';
-import { ListarReclamosComponent } from './pages/views/listar-reclamos/listar-reclamos.component';
 
 
 @NgModule({
@@ -102,9 +100,7 @@ import { ListarReclamosComponent } from './pages/views/listar-reclamos/listar-re
     AdministradorSuppvComponent,
     TipoEmbarazoComponent,
     CausaAutorizacionSubsidioComponent,
-    TipoAreaComponent,
-    ReclamoComponent,
-    ListarReclamosComponent
+    TipoAreaComponent
   ],
   imports: [
     AppRoutingModule,
