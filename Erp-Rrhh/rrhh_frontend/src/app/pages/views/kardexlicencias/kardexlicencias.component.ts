@@ -20,6 +20,7 @@ import {RevisionPermiso} from '../../../entities/RevisionPermiso';
 import {ParametrosReporte} from '../../../parametros/ParametrosReporte';
 import {catchError} from 'rxjs/operators';
 import {throwError} from 'rxjs';
+import {desabilitarFechas, getCongiguracionCalendario, getDiaSemana, getFechaInicio} from './calculos';
 
 
 @Component({
@@ -66,6 +67,8 @@ export class KardexlicenciasComponent implements OnInit {
   isDisabledInicio;
   isDisabledFin;
   dateSelect: NgbDateStruct;
+  minDateInicio: NgbDateStruct;
+  minDateFin: NgbDateStruct;
 
   /********** paginador **************/
   itemsPage: number;
@@ -105,15 +108,8 @@ export class KardexlicenciasComponent implements OnInit {
 
     config.outsideDays = 'hidden'; // se ocultan los días que no pertenencen al mes
     const hoy = new Date();
-    this.valorFechaInicioModal = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
-    this.valorFechaTerminoModal = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
     this.dateSelect = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
-
     config.minDate = { year: hoy.getFullYear(), month: hoy.getMonth() + 1, day: hoy.getDay() };
-    // se desabilita los días anteriores a la fecha actual
-    config.markDisabled = (date: NgbDate) => {
-      return calendar.getWeekday(date) >= 6 || date.day < this.dateSelect.day;
-    };
 
   }
 
@@ -133,14 +129,13 @@ export class KardexlicenciasComponent implements OnInit {
   }
 
   obtenerFechasPermitidas() {
-    // debugger
-    // this.valorFechaTerminoModal = this.valorFechaInicioModal;
+    //debugger
     let diasParaHabilitar = 0;
     let fechaHabilitada: NgbDate;
     const diaSemana = this.calendar.getWeekday(new NgbDate(this.valorFechaInicioModal.year, this.valorFechaInicioModal.month, this.valorFechaInicioModal.day));
     const totalDiasMes = new Date(this.valorFechaInicioModal.year, this.valorFechaInicioModal.month, 0).getDate();
     const totalDiasSemana = 7;
-    const diasRestantesSemana = totalDiasSemana - (diaSemana - 1);
+    const diasRestantesSemana = totalDiasSemana - diaSemana;
     const diasNoHabiles = 2;
     const diasDisponibles = diasRestantesSemana - diasNoHabiles;
     const diasSolicitados = this.tipoPermiso.cantidadMaxima;
@@ -150,16 +145,29 @@ export class KardexlicenciasComponent implements OnInit {
     } else {
       diasParaHabilitar = diasSolicitados;
     }
-    if (this.valorFechaInicioModal.day + diasParaHabilitar >= totalDiasMes && diasSolicitados > diasDisponibles) {
+    if (this.valorFechaInicioModal.day + diasParaHabilitar > totalDiasMes) {
       this.valorFechaTerminoModal.month = this.valorFechaInicioModal.month + 1;
       this.valorFechaTerminoModal.day = (diasParaHabilitar + this.valorFechaInicioModal.day) - totalDiasMes;
-      this.valorFechaTerminoModal.day -= 1;
+      // this.valorFechaTerminoModal.day -= 1;
+      this.valorFechaTerminoModal.year = this.valorFechaInicioModal.year;
       fechaHabilitada = new NgbDate(
         this.valorFechaInicioModal.year,
         this.valorFechaTerminoModal.month,
         this.valorFechaTerminoModal.day
       );
+      console.log('fechaHabilitada', fechaHabilitada);
+    } else if (this.valorFechaInicioModal.day + diasParaHabilitar === totalDiasMes) {
+      this.valorFechaTerminoModal.year = this.valorFechaInicioModal.year;
+      this.valorFechaTerminoModal.month = this.valorFechaInicioModal.month + 1;
+      this.valorFechaTerminoModal.day = (diasParaHabilitar + this.valorFechaInicioModal.day) - totalDiasMes;
+      fechaHabilitada = new NgbDate(
+        this.valorFechaInicioModal.year,
+        this.valorFechaTerminoModal.month,
+        this.valorFechaTerminoModal.day
+      );
+      console.log('fechaHabilitada', fechaHabilitada);
     } else {
+      this.valorFechaTerminoModal.year = this.valorFechaInicioModal.year;
       this.valorFechaTerminoModal.month = this.valorFechaInicioModal.month;
       this.valorFechaTerminoModal.day = this.valorFechaInicioModal.day + diasParaHabilitar - 1;
       fechaHabilitada = new NgbDate(
@@ -167,22 +175,24 @@ export class KardexlicenciasComponent implements OnInit {
         this.valorFechaInicioModal.month,
         this.valorFechaTerminoModal.day
       );
+      console.log('fechaHabilitada', fechaHabilitada);
     }
 
-    this.isDisabledInicio = (date: NgbDate) => {
+    this.minDateFin = getCongiguracionCalendario(this.valorFechaInicioModal).minDate;
+    this.isDisabledInicio = desabilitarFechas((date: NgbDate) => {
       // deshabilita los fines de semana, los dias anteriores a la fecha actual solo del mes actual
       return this.calendar.getWeekday(date) >= 6
-        || date.day < this.dateSelect.day
-        && date.month === this.dateSelect.month;
-    };
-    this.isDisabledFin = (date: NgbDate) => {
+        || date.day < this.dateSelect.day && date.month === this.dateSelect.month
+        || date.month < this.dateSelect.month && date.year === this.valorFechaInicioModal.year;
+    });
+    this.isDisabledFin = desabilitarFechas((date: NgbDate) => {
       // deshabilita los fines de semana, los dias anteriores a la fecha actual solo del mes actual
-      // y los dias posteriores a las fechas permiidas
+      // y los dias posteriores a las fechas permitidas
       return this.calendar.getWeekday(date) >= 6
         || date.day < this.valorFechaInicioModal.day
-        && date.month === this.valorFechaInicioModal.month
+        && date.before(this.valorFechaInicioModal)
         || date.after(fechaHabilitada);
-    };
+    });
   }
 
 
@@ -402,7 +412,8 @@ export class KardexlicenciasComponent implements OnInit {
   cambiar(uniTiempo: string) {
     // this.obtenerFechasPermitidas();
     const hoy = new Date();
-    this.valorFechaInicioModal = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
+
+    this.valorFechaInicioModal = getFechaInicio(this.calendar);
     this.valorFechaTerminoModal = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
 
     if (uniTiempo === 'DIAS') {

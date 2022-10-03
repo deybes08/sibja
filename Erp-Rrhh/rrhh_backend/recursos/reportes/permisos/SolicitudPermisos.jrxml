@@ -126,7 +126,7 @@ WHERE j.estado_justificacion = 'AUTORIZADO'
 			<staticText>
 				<reportElement x="91" y="383" width="301" height="16" uuid="dc7e2d8a-67f7-4c39-b6e4-0987c9fe5d7d"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Broadway" size="14" isBold="true"/>
+					<font fontName="Arial" size="12" isBold="true"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<text><![CDATA[MINISTERIO DE SALUD Y DEPORTES]]></text>
@@ -150,7 +150,7 @@ WHERE j.estado_justificacion = 'AUTORIZADO'
 			<staticText>
 				<reportElement key="" x="81" y="411" width="320" height="30" uuid="e6115f88-2c1f-4914-a350-be6b8876e8b5"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Broadway" size="20" isBold="true"/>
+					<font fontName="Arial" size="12" isBold="true"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<text><![CDATA[F.C.P. 1]]></text>
@@ -844,7 +844,7 @@ WHERE j.estado_justificacion = 'AUTORIZADO'
 			<staticText>
 				<reportElement x="91" y="2" width="301" height="16" uuid="541d2762-7702-481f-b2a4-b6596ff50ed3"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Broadway" size="14" isBold="true"/>
+					<font fontName="Arial" size="12" isBold="true"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<text><![CDATA[MINISTERIO DE SALUD Y DEPORTES]]></text>
@@ -868,7 +868,7 @@ WHERE j.estado_justificacion = 'AUTORIZADO'
 			<staticText>
 				<reportElement key="" x="81" y="30" width="320" height="30" uuid="2c9e698e-4d99-445f-a393-fc236f91b6b3"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Broadway" size="20" isBold="true"/>
+					<font fontName="Arial" size="12" isBold="true"/>
 					<paragraph lineSpacing="Single"/>
 				</textElement>
 				<text><![CDATA[F.C.P. 1]]></text>
