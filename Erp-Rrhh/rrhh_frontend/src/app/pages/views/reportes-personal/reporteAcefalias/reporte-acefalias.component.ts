@@ -14,8 +14,6 @@ import {ParametrosReportePersonal} from '../../../../parametros/ParamentrosRepor
   styles: []
 })
 export class ReporteAcefaliasComponent implements OnInit {
-
-  
   tituloPanel: string;
   fechainicio: NgbDateStruct;
   fechafin: NgbDateStruct;
@@ -25,6 +23,7 @@ export class ReporteAcefaliasComponent implements OnInit {
   nombreReporte: string;
   reporteUrl: string; 
   dptosUsuario: any;
+  unidades: any;
 
   constructor(
     private loginService: LoginService,
@@ -39,18 +38,25 @@ export class ReporteAcefaliasComponent implements OnInit {
     this.deshabilitar = false;
     this.cargando = false;
     this.parametrosReportePersonal.iduo = 12;
-    this.nombreReporte = 'Reporte por Centros de Salud';
+    this.nombreReporte = this.tituloPanel;
     this.reporteUrl = '';
-    this.getAllDepartamentosUsuario();
+    this.getUnidadesOrganizacionales(1);
 
   }
 
-  getAllDepartamentosUsuario () {
-    const { idusuario } = this.loginService.usuario;
-    this.usuarioService.getAllDepartamentosUsuario(idusuario).subscribe((data) => {
-      this.dptosUsuario = data.departamentos;
+  // getAllDepartamentosUsuario () {
+  //   const { idusuario } = this.loginService.usuario;
+  //   this.usuarioService.getAllDepartamentosUsuario(idusuario).subscribe((data) => {
+  //     this.dptosUsuario = data.departamentos;
+  //   });
+  // }
+
+  getUnidadesOrganizacionales (id) {    
+    this.reporteService.getAllUnidadesOrganizacionales(id).subscribe((data) => {
+      this.unidades = data;
     });
   }
+
 
   getCargarReporte(tipo: string) {
     this.parametrosReportePersonal.tipo = tipo;
@@ -73,7 +79,8 @@ export class ReporteAcefaliasComponent implements OnInit {
   }
 
   getReportePersonal() {   
-    this.reporteService.getReportePersonalMedico(this.parametrosReportePersonal).pipe(
+    
+    this.reporteService.getReportePersonal(this.parametrosReportePersonal).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
@@ -93,7 +100,7 @@ export class ReporteAcefaliasComponent implements OnInit {
     this.cargando = true;
     this.parametrosReportePersonal.tipo = tipo;
 
-    this.reporteService.getReportePersonalMedicoExcel(this.parametrosReportePersonal).pipe(
+    this.reporteService.getReportePersonalExcel(this.parametrosReportePersonal).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
@@ -129,6 +136,11 @@ export class ReporteAcefaliasComponent implements OnInit {
       reporte.click();
     }
 
+  }
+
+  elegirUnidad(e){
+    console.log(e);
+    this.parametrosReportePersonal.unidadOrganizacional= e;
   }
 
 }

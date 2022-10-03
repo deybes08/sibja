@@ -3,5 +3,6 @@
     usuario: string;
     iduo: Number;
     unidadOrganizacional: string;
+    condicionLaboral: string;
   }
   
