@@ -347,6 +347,12 @@ export class TitularSuppvComponent implements OnInit {
       this.titular.beneficiario = new Beneficiario();
       this.titular.beneficiario.nroDocumento = this.buscarBeneficiario.nroDocumento;
       this.titular.beneficiario.complemento = this.buscarBeneficiario.complemento;
+      
+      console.log(this.buscarBeneficiario);
+      console.log(this.buscarBeneficiario.fechaNacimiento);
+      console.log(new Date(this.buscarBeneficiario.fechaNacimiento));
+      console.log(new Date(formatdatepicker(this.buscarBeneficiario.fechaNacimiento)));
+      
       this.titular.beneficiario.fechaNacimiento = new Date(formatdatepicker(this.buscarBeneficiario.fechaNacimiento));
       this.titular.beneficiario.correoElectronico = '';
       this.titular.beneficiario.segundoApellido = '';

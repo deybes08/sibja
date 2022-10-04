@@ -227,7 +227,7 @@ export class AdministradorSuppvComponent implements OnInit {
         keyboard: false,
         size: 'xl'
       };
-
+      
       this.modalOptionsGrande = {
         backdrop: 'static',
         backdropClass: 'customBackdrop',
@@ -1869,7 +1869,7 @@ export class AdministradorSuppvComponent implements OnInit {
         this.titulomodal = 'Causa de salida del Subsidio';
         this.nuevo = true;
 
-        this.ngModal.open(suspencion, this.modalOptions);
+        this.ngModal.open(suspencion, this.modalOptionsMediano);
       }
       else{
         swal.fire(

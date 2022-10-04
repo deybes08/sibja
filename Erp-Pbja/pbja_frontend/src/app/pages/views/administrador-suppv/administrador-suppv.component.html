@@ -157,7 +157,7 @@
                 <div class="col-md-12">
                     <div class="row">
 
-                        <div class="col-md-4">
+                        <div class="col-md-5">
                             <div class="panel panel-info">
                                 <div class="panel-heading">
                                     <b>Datos del Embarazo</b>
@@ -167,25 +167,25 @@
                                         <div class="col-md-4">
                                             <label for="vistaF">F.U.M.</label>
                                             <input
-                                            type="text" 
+                                            type="date" 
                                             class="form-control" 
                                             name="vistaF" 
                                             #vistaF="ngModel"
                                             [(ngModel)]="vistaFUM" 
                                             [disabled]="true">
                                         </div>
-                                        <div class="col-md-3">
+                                        <div class="col-md-4">
                                             <label for="vistaHab">F.U.P.</label>
                                             <input
-                                            type="text" 
+                                            type="date" 
                                             class="form-control" 
                                             name="vistaHab" 
                                             #vistaHab="ngModel"
                                             [(ngModel)]="vistaFUP" 
                                             [disabled]="true">
                                         </div>
-                                        <div class="col-md-3">
-                                            <label for="vistaHab">Talla [cm]</label>
+                                        <div class="col-md-2">
+                                            <label for="vistaHab">Talla</label>
                                             <input
                                             type="text" 
                                             class="form-control" 
@@ -210,7 +210,7 @@
                             </div>
                         </div>
 
-                        <div class="col-md-4">
+                        <div class="col-md-3">
                             <div class="panel panel-info">
                                 <div class="panel-heading">
                                     <b>Datos de la Inscripción</b>
@@ -220,7 +220,7 @@
                                         <div class="col-md-12">
                                             <div class="row">
                                                 <div class="col-md-6">
-                                                    <label>Tipo Area</label>
+                                                    <label>Tipo Paquete</label>
                                                 </div>
                                                 <div class="col-md-6">
                                                     <h5>{{ tipoArea }}</h5>
@@ -353,13 +353,13 @@
                                             <a 
                                             class="btn btn-primary btn-sm mr-1"  
                                             (click)="verDatosTitular(mdVerTitular)">
-                                                Datos de la Persona Autorizada
+                                                Persona Autorizada
                                             </a>
                                             <a 
                                             class="btn btn-success text-white btn-sm" 
                                             [hidden]="verBotonTitularSuppv"
                                             (click)="asignarTitular(1)">
-                                                Cambiar Persona Autorizada
+                                                Cambiar
                                             </a>                                            
                                         </div>
                                     </div>
@@ -421,7 +421,7 @@
                                     <div class="col-md-6">
                                         <label for="fechaControl4">Fecha Control Médico</label>
                                         <input
-                                        type="text" 
+                                        type="date" 
                                         [(ngModel)]="paqueteHabilitado4.controlSubsidio.fechaControl"
                                         name="fechaControl4" 
                                         class="form-control" 
@@ -460,7 +460,7 @@
                                             <div class="col-md-6">
                                                 <label for="delFecha4">DEL</label>
                                                 <input 
-                                                type="text" 
+                                                type="date" 
                                                 [(ngModel)]="fechaDesde4"
                                                 name="delFecha4" 
                                                 class="form-control" 
@@ -470,7 +470,7 @@
                                             <div class="col-md-6">
                                                 <label for="alFecha4">AL</label>
                                                 <input 
-                                                type="text" 
+                                                type="date" 
                                                 [(ngModel)]="fechaHasta4"
                                                 name="alFecha4" 
                                                 class="form-control" 
@@ -483,7 +483,7 @@
                                     <div class="col-md-12 mt-2">
                                         <label for="fechaVigente">Fecha límite de recojo del paquete</label>
                                         <input 
-                                        type="text" 
+                                        type="date" 
                                         [(ngModel)]="paqueteHabilitado4.fechaVigente"
                                         name="fechaVigente" 
                                         class="form-control"  
@@ -493,7 +493,7 @@
                                     <div class="col-md-12 mt-2">
                                         <label for="fechaRecojo2">Fecha de Recojo</label>
                                         <input
-                                        type="text" 
+                                        type="date" 
                                         name="fechaRecojo2" class="form-control" readonly>
                                     </div>
                                 </div>
@@ -550,7 +550,7 @@
                                     <div class="col-md-6">
                                         <label for="fechaControl3">Fecha Control Médico</label>
                                         <input
-                                        type="text" 
+                                        type="date" 
                                         [(ngModel)]="paqueteHabilitado3.controlSubsidio.fechaControl"
                                         name="fechaControl3" 
                                         class="form-control" 
@@ -592,7 +592,7 @@
                                             <div class="col-md-6">
                                                 <label for="delFecha3">DEL</label>
                                                 <input 
-                                                type="text" 
+                                                type="date" 
                                                 [(ngModel)]="fechaDesde3"
                                                 name="delFecha3" 
                                                 class="form-control" 
@@ -601,7 +601,7 @@
                                             </div>
                                             <div class="col-md-6">
                                                 <label for="alFecha3">AL</label>
-                                                <input type="text" 
+                                                <input type="date" 
                                                 [(ngModel)]="fechaHasta3"
                                                 name="alFecha3" 
                                                 class="form-control" 
@@ -614,7 +614,7 @@
                                     <div class="col-md-12 mt-2">
                                         <label for="fechaVigente">Fecha límite de recojo del paquete</label>
                                         <input 
-                                        type="text" 
+                                        type="date" 
                                         [(ngModel)]="paqueteHabilitado3.fechaVigente"
                                         name="fechaVigente" 
                                         class="form-control"  
@@ -624,7 +624,7 @@
                                     <div class="col-md-12 mt-2">
                                         <label for="fechaRecojo2">Fecha de Recojo</label>
                                         <input
-                                        type="text" 
+                                        type="date" 
                                         name="fechaRecojo2" class="form-control" readonly>
                                     </div>
                                 </div>
@@ -681,7 +681,7 @@
                                         <div class="col-md-6">
                                             <label for="fechaControl2">Fecha Control Médico</label>
                                             <input
-                                            type="text" 
+                                            type="date" 
                                             [(ngModel)]="paqueteHabilitado2.controlSubsidio.fechaControl"
                                             name="fechaControl2" 
                                             class="form-control" 
@@ -723,7 +723,7 @@
                                                 <div class="col-md-6">
                                                     <label for="delFecha2">DEL</label>
                                                     <input 
-                                                    ype="text" 
+                                                    ype="date" 
                                                     [(ngModel)]="fechaDesde2"
                                                     name="delFecha2" 
                                                     class="form-control" 
@@ -733,7 +733,7 @@
                                                 <div class="col-md-6">
                                                     <label for="fechaVigente">AL</label>
                                                     <input 
-                                                    type="text" 
+                                                    type="date" 
                                                     [(ngModel)]="fechaHasta"
                                                     name="fechaVigente" 
                                                     class="form-control" 
@@ -745,7 +745,7 @@
                                         <div class="col-md-12 mt-2">
                                             <label for="fechaVigente">Fecha límite de recojo del paquete</label>
                                             <input 
-                                            type="text" 
+                                            type="date" 
                                             [(ngModel)]="paqueteHabilitado2.fechaVigente"
                                             name="fechaVigente" 
                                             class="form-control"  
@@ -755,7 +755,7 @@
                                         <div class="col-md-12 mt-2">
                                             <label for="fechaRecojo2">Fecha de Recojo</label>
                                             <input
-                                            type="text" 
+                                            type="date" 
                                             name="fechaRecojo2" class="form-control" readonly>
                                         </div>
                                     </div>
@@ -813,7 +813,7 @@
                                     <div class="col-md-6">
                                         <label for="fechaControl1">Fecha Control Médico</label>
                                         <input
-                                        type="text" 
+                                        type="date" 
                                         [(ngModel)]="paqueteHabilitado.controlSubsidio.fechaControl"
                                         name="fechaControl1" 
                                         class="form-control" 
@@ -851,7 +851,7 @@
                                             <div class="col-md-6">
                                                 <label for="delFecha">DEL</label>
                                                 <input 
-                                                type="text" 
+                                                type="date" 
                                                 [(ngModel)]="fechaDesde"
                                                 name="delFecha" 
                                                 class="form-control" 
@@ -861,7 +861,7 @@
                                             <div class="col-md-6">
                                                 <label for="alFecha">AL</label>
                                                 <input 
-                                                type="text" 
+                                                type="date" 
                                                 [(ngModel)]="fechaHasta"
                                                 name="alFecha" 
                                                 class="form-control" 
@@ -874,7 +874,7 @@
                                     <div class="col-md-12 mt-2">
                                         <label for="fechaVigente">Fecha límite de recojo del paquete</label>
                                         <input 
-                                        type="text" 
+                                        type="date" 
                                         [(ngModel)]="paqueteHabilitado.fechaVigente"
                                         name="fechaVigente" 
                                         class="form-control"  
@@ -884,7 +884,7 @@
                                     <div class="col-md-12 mt-2">
                                         <label for="fechaRecojo2">Fecha de Recojo</label>
                                         <input
-                                        type="text" 
+                                        type="date" 
                                         name="fechaRecojo2" class="form-control" readonly>
                                     </div>
                                 </div>
@@ -924,7 +924,7 @@
                                             <b class="text-danger">*</b>
                                             <label for="fechaUltimaMenstruacion">Fecha Ultima Menstruación</label>
                                             <input
-                                            type="text" 
+                                            type="date" 
                                             class="form-control" 
                                             name="fechaUltimaMenstruacion" 
                                             #fechaUltimaMenstruacion="ngModel"
@@ -933,8 +933,9 @@
                                             [disabled]="true">
             
                                             <input
+                                            type="date" 
                                             class="form-control" 
-                                            placeholder="yyyy-mm-dd" 
+                                            placeholder="dd/mm/yyyy" 
                                             ngbDatepicker 
                                             name="fechaNFUM"
                                             #fechaNFUM="ngbDatepicker" 
@@ -956,7 +957,7 @@
                                         <div class="col-md-12">
                                             <label for="fechaUltimoParto">Fecha Ultimo Parto</label>
                                             <input
-                                            type="text" 
+                                            type="date" 
                                             class="form-control" 
                                             name="fechaUltimoParto" 
                                             #fechaUltimoParto="ngModel"
@@ -965,6 +966,7 @@
                                             [disabled]="true">
             
                                             <input
+                                            type="date" 
                                             class="form-control" 
                                             placeholder="yyyy-mm-dd" 
                                             ngbDatepicker 
@@ -1080,8 +1082,9 @@
                                     <div class="col-md-12">
                                         <div class="input-group">
                                             <input
+                                            type="date" 
                                             class="form-control" 
-                                            placeholder="yyyy-mm-dd" 
+                                            placeholder="dd/mm/yyyy" 
                                             ngbDatepicker 
                                             name="fechaN"
                                             #fechaN="ngbDatepicker" 
@@ -1223,13 +1226,13 @@
                                         <div class="row">
                                             <div class="col-md-4">
                                                 <label for="delFecha">DEL</label>
-                                                <input type="text" [(ngModel)]="fechaDesde"
+                                                <input type="date" [(ngModel)]="fechaDesde"
                                                 name="delFecha" class="form-control" #delFecha="ngModel" [disabled]="true">
                                             </div>
                                             <div class="col-md-4">
                                                 <label for="fechaControl">Fecha Médico</label>
                                                 <input
-                                                type="text" 
+                                                type="date"  
                                                 [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl"
                                                 name="fechaControl" 
                                                 class="form-control" 
@@ -1240,7 +1243,7 @@
                                             <div class="col-md-4">
                                                 <label for="alFecha">AL</label>
                                                 <input 
-                                                type="text" 
+                                                type="date" 
                                                 [(ngModel)]="fechaHasta"
                                                 name="alFecha" 
                                                 class="form-control" 
@@ -1255,7 +1258,7 @@
                                             <div class="col-md-12 mt-2">
                                                 <label>Fecha límite de recojo del paquete</label>
                                                 <input 
-                                                type="text" 
+                                                type="date" 
                                                 [(ngModel)]="fechaHastaVigenciaNuevoEdicion"
                                                 name="alFechaVigencia" 
                                                 class="form-control" 
@@ -1352,6 +1355,7 @@
                             </div>
                             <div class="input-group">
                                 <input
+                                type="date" 
                                 class="form-control" 
                                 placeholder="yyyy-mm-dd" 
                                 ngbDatepicker 
@@ -1383,7 +1387,7 @@
                                 <div class="col-md-6">
                                     <label for="delFecha">DEL</label>
                                     <input 
-                                    type="text" 
+                                    type="date"  
                                     [(ngModel)]="fechaDesdeNuevoEdicion"
                                     name="delFecha" 
                                     class="form-control" 
@@ -1393,7 +1397,7 @@
                                 <div class="col-md-6">
                                     <label for="alFecha">AL</label>
                                     <input 
-                                    type="text" 
+                                    type="date" 
                                     [(ngModel)]="fechaHastaNuevoEdicion"
                                     name="alFecha" 
                                     class="form-control" 
@@ -1408,7 +1412,7 @@
                                 <div class="col-md-12 mt-2">
                                     <label for="alFechaVigencia">Fecha límite de recojo del paquete</label>
                                     <input 
-                                    ype="text" 
+                                    type="date" 
                                     [(ngModel)]="paqueteHabilitadoNuevoEdicion.fechaVigente"
                                     name="alFechaVigencia" 
                                     class="form-control" 
@@ -1582,24 +1586,33 @@
                     </div>
                 </div>
                 <div class="form-group col-md-12">
-                    <b class="text-danger">*</b><label for="abreviatura">Fecha Suspención</label>
-                    <input
-                        class="form-control" 
-                        placeholder="yyyy-mm-dd" 
-                        ngbDatepicker name="fechaN"
-                        #fechaN="ngbDatepicker" 
-                        [minDate]="fechaLimitInicio" 
-                        [maxDate]="fechaLimitFin"
-                        [(ngModel)]="fechaSuspencion"
-                        (click)="fechaN.toggle()" 
-                        [disabled]="false" 
-                        readonly 
-                        required>
-                    <div class="invalid-feedback">
-                        <strong *ngIf="fechaN?.errors?.required">Campo requerido</strong>
+                    <div class="row">
+                        <div class="form-group col-md-12">
+                            <b class="text-danger">*</b><label for="abreviatura">Fecha Suspención</label>
+                        </div>
+                        <div class="form-group col-md-10">
+                            <input
+                            type="date" 
+                            class="form-control" 
+                            placeholder="dd/mm/yyyy" 
+                            ngbDatepicker name="fechaN"
+                            #fechaN="ngbDatepicker" 
+                            [minDate]="fechaLimitInicio" 
+                            [maxDate]="fechaLimitFin"
+                            [(ngModel)]="fechaSuspencion"
+                            (click)="fechaN.toggle()" 
+                            [disabled]="false" 
+                            readonly 
+                            required>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="fechaN?.errors?.required">Campo requerido</strong>
+                            </div>
+                        </div>
+                        <div class="form-group col-md-2">
+                            <button class="btn btn-primary fa fa-calendar" (click)="fechaN.toggle()" type="button">
+                            </button>
+                        </div>
                     </div>
-                    <button class="btn btn-primary fa fa-calendar" (click)="fechaN.toggle()" type="button">
-                    </button>
                 </div>
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b><label for="abreviatura">Comprobante</label>
@@ -1662,9 +1675,12 @@
             <div class="form-row">
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b><label for="abreviatura">Fecha de Finalización del Subsidio</label>
+                </div>
+                <div class="form-group col-md-10">
                     <input
+                        type="date" 
                         class="form-control" 
-                        placeholder="yyyy-mm-dd" 
+                        placeholder="dd/mm/yyyy" 
                         ngbDatepicker name="fechaN"
                         #fechaN="ngbDatepicker" 
                         [minDate]="fechaLimitInicio" 
@@ -1677,10 +1693,11 @@
                     <div class="invalid-feedback">
                         <strong *ngIf="fechaN?.errors?.required">Campo requerido</strong>
                     </div>
+                </div>
+                <div class="form-group col-md-2">
                     <button class="btn btn-primary fa fa-calendar" (click)="fechaN.toggle()" type="button">
                     </button>
                 </div>
-
             </div>
         </form>
         <div class="modal-footer">
@@ -1878,7 +1895,7 @@
                   <div class="col-md-6">
                     <b class="text-danger">*</b><label for="nombres">Fecha Nacimiento</label>
                     <input
-                    type="text" 
+                    type="date"
                     [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.fechaNacimiento"
                     name="fechaNacimiento" 
                     class="form-control" 
@@ -1907,7 +1924,7 @@
               <div class="panel-body">
                 <div class="row">
   
-                  <div class="col-md-3">
+                  <div class="col-md-4">
                     <label for="correoElectronico">Pais</label>
                     <select 
                     [compareWith]="compararPais" 
@@ -1925,29 +1942,7 @@
                         </option>
                     </select>
                   </div>
-                  <div class="col-md-3">
-                    <label for="tipoSangre">Tipo de Sangre</label>
-                    <select
-                    class="form-control small p-l-5 p-r-5" 
-                    name="tipoSangre"
-                    disabled="true"
-                    [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.tipoSangre"
-                    #tipoSangre="ngModel"
-                    [ngClass]="{'is-invalid animated shake': tipoSangre?.errors && (tipoSangre?.touched || tipoSangre?.dirty), 'is-valid':tipoSangre?.valid}"
-                    >
-                      <option [ngValue]="'ORH(+)'">ORH(+)</option>
-                      <option [ngValue]="'O(-)'">O(-)</option>
-                      <option [ngValue]="'A(+)'">A(+)</option>
-                      <option [ngValue]="'A(-)'">A(-)</option>
-                      <option [ngValue]="'ARH(+)'">ARH(+)</option>
-                      <option [ngValue]="'B(+)'">B(+)</option>
-                      <option [ngValue]="'B(-)'">B(-)</option>
-                      <option [ngValue]="'BRH(+)'">BRH(+)</option>
-                      <option [ngValue]="'AB(+)'">AB(+)</option>
-                      <option [ngValue]="'AB(-)'">AB(-)</option>
-                    </select>
-                  </div>
-                  <div class="col-md-3">
+                  <div class="col-md-4">
                     <label for="telefono">Teléfono</label>
                     <input
                     type="text" 
@@ -1958,7 +1953,7 @@
                     'is-valid':telefono?.valid}"
                     (ngModelChange)="asignacionTitularSuppv.titular.beneficiario.telefono = $event.toUpperCase()">
                   </div>
-                  <div class="col-md-3">
+                  <div class="col-md-4">
                     <label for="celular">Celular</label>
                     <input
                     type="text" 
@@ -2215,7 +2210,7 @@
                   <div class="col-md-6">
                     <b class="text-danger">*</b><label for="nombres">Fecha Nacimiento</label>
                     <input
-                    type="text" disabled="true"
+                    type="date" disabled="true"
                     [(ngModel)]="beneficiarioCondicion.beneficiario.fechaNacimiento"
                     name="fechaNacimiento" class="form-control" #fechaNacimiento="ngModel"
                     [ngClass]="{'is-invalid': fechaNacimiento?.errors && (fechaNacimiento?.touched || fechaNacimiento?.dirty),
@@ -2245,7 +2240,7 @@
               <div class="panel-body">
                 <div class="row">
   
-                  <div class="col-md-3">
+                  <div class="col-md-4">
                     <label for="correoElectronico">Pais</label>
                     <select 
                     [compareWith]="compararPais" 
@@ -2263,29 +2258,7 @@
                         </option>
                     </select>
                   </div>
-                  <div class="col-md-3">
-                    <label for="tipoSangre">Tipo de Sangre</label>
-                    <select
-                    class="form-control small p-l-5 p-r-5" 
-                    name="tipoSangre"
-                    disabled="true"
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.tipoSangre"
-                    #tipoSangre="ngModel"
-                    [ngClass]="{'is-invalid animated shake': tipoSangre?.errors && (tipoSangre?.touched || tipoSangre?.dirty), 'is-valid':tipoSangre?.valid}"
-                    >
-                      <option [ngValue]="'ORH(+)'">ORH(+)</option>
-                      <option [ngValue]="'O(-)'">O(-)</option>
-                      <option [ngValue]="'A(+)'">A(+)</option>
-                      <option [ngValue]="'A(-)'">A(-)</option>
-                      <option [ngValue]="'ARH(+)'">ARH(+)</option>
-                      <option [ngValue]="'B(+)'">B(+)</option>
-                      <option [ngValue]="'B(-)'">B(-)</option>
-                      <option [ngValue]="'BRH(+)'">BRH(+)</option>
-                      <option [ngValue]="'AB(+)'">AB(+)</option>
-                      <option [ngValue]="'AB(-)'">AB(-)</option>
-                    </select>
-                  </div>
-                  <div class="col-md-3">
+                  <div class="col-md-4">
                     <label for="telefono">Teléfono</label>
                     <input
                     type="text" 
@@ -2296,7 +2269,7 @@
                     'is-valid':telefono?.valid}"
                     (ngModelChange)="beneficiarioCondicion.beneficiario.telefono = $event.toUpperCase()">
                   </div>
-                  <div class="col-md-3">
+                  <div class="col-md-4">
                     <label for="celular">Celular</label>
                     <input
                     type="text" 
