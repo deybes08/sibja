@@ -9,4 +9,5 @@ public class ParametrosReportePersonal {
     private String usuario;
     private Long iduo;
     private String unidadOrganizacional;
+    private String condicionLaboral;
 }

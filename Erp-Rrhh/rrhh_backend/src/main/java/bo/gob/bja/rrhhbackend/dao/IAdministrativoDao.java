@@ -10,23 +10,8 @@ import bo.gob.bja.rrhhbackend.entities.Administrativo;
 
 public interface IAdministrativoDao extends JpaRepository<Administrativo, Long> {
     
-    @Query(value = "SELECT persona.*, empleado.*, administrativo.* \n"
-        + "FROM \n"
-        + "nucleo.persona JOIN rrhh.empleado USING (idpersona) \n"
-        + "join rrhh.administrativo using(idpersona) \n"
-        + "WHERE nombres like '%' || replace(?1, '*', '%')  || '%' \n"  
-        + "or primer_apellido like '%' || replace(?1, '*', '%') || '%' \n" 
-        + "or segundo_apellido like '%' || replace(?1, '*', '%') || '%' \n"
-        + "or extension like '%' || replace(?1, '*', '%') \n"
-        + "order by (primer_apellido, segundo_apellido, nombres)",
-    countQuery =  "SELECT count(*) \n"
-        + "FROM  \n"
-        + "nucleo.persona JOIN rrhh.empleado USING (idpersona) \n"
-        + "join rrhh.administrativo using(idpersona) \n"
-        + "WHERE nombres like '%' || replace(?1, '*', '%')  || '%' \n"    
-        + "or primer_apellido like '%' || replace(?1, '*', '%') || '%' \n"  
-        + "or segundo_apellido like '%' || replace(?1, '*', '%') || '%' \n"
-        + "or extension like '%' || replace(?1, '*', '%')",
+    @Query(value = "select * from rrhh.f_buscador_administrativos(?1) ",
+    countQuery =  "select count(*) from rrhh.f_buscador_administrativos(?1) ",
     nativeQuery = true)
     Page<Administrativo> findEmpleadoAdministrativo(String nombre, Pageable pageable);
 }
