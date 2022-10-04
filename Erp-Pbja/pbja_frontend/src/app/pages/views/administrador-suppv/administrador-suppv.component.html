@@ -916,7 +916,6 @@
                             <div class="panel-heading">
                                 Datos Inscripción al SUPPV
                             </div>
-                            
                             <div class="panel-body">
                                 <div class="row">
                                     <div class="col-md-6">
@@ -1351,7 +1350,7 @@
                         <div class="col-md-12" [hidden]="verFumRango">
                             <div class="row">
                                 <b class="text-danger">*</b>
-                                <label for="fechaControl">Fecha Médico</label>
+                                <label for="fechaControl">Fecha Control Médico</label>
                             </div>
                             <div class="input-group">
                                 <input
@@ -1590,28 +1589,28 @@
                         <div class="form-group col-md-12">
                             <b class="text-danger">*</b><label for="abreviatura">Fecha Suspención</label>
                         </div>
-                        <div class="form-group col-md-10">
-                            <input
-                            type="date" 
-                            class="form-control" 
-                            placeholder="dd/mm/yyyy" 
-                            ngbDatepicker name="fechaN"
-                            #fechaN="ngbDatepicker" 
-                            [minDate]="fechaLimitInicio" 
-                            [maxDate]="fechaLimitFin"
-                            [(ngModel)]="fechaSuspencion"
-                            (click)="fechaN.toggle()" 
-                            [disabled]="false" 
-                            readonly 
-                            required>
-                            <div class="invalid-feedback">
-                                <strong *ngIf="fechaN?.errors?.required">Campo requerido</strong>
-                            </div>
+                    </div>
+                    <div class="input-group">
+                        <input
+                        type="date" 
+                        class="form-control" 
+                        placeholder="dd/mm/yyyy" 
+                        ngbDatepicker name="fechaN"
+                        #fechaN="ngbDatepicker" 
+                        [minDate]="fechaLimitInicio" 
+                        [maxDate]="fechaLimitFin"
+                        [(ngModel)]="fechaSuspencion"
+                        (click)="fechaN.toggle()" 
+                        [disabled]="false" 
+                        readonly 
+                        required>
+                        <div class="invalid-feedback">
+                            <strong *ngIf="fechaN?.errors?.required">Campo requerido</strong>
                         </div>
-                        <div class="form-group col-md-2">
+                        <span class="input-group-append">
                             <button class="btn btn-primary fa fa-calendar" (click)="fechaN.toggle()" type="button">
                             </button>
-                        </div>
+                        </span>
                     </div>
                 </div>
                 <div class="form-group col-md-12">
@@ -1676,7 +1675,7 @@
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b><label for="abreviatura">Fecha de Finalización del Subsidio</label>
                 </div>
-                <div class="form-group col-md-10">
+                <div class="input-group">
                     <input
                         type="date" 
                         class="form-control" 
@@ -1693,11 +1692,12 @@
                     <div class="invalid-feedback">
                         <strong *ngIf="fechaN?.errors?.required">Campo requerido</strong>
                     </div>
+                    <span class="input-group-append">
+                        <button class="btn btn-primary fa fa-calendar" (click)="fechaN.toggle()" type="button">
+                        </button>
+                    </span>
                 </div>
-                <div class="form-group col-md-2">
-                    <button class="btn btn-primary fa fa-calendar" (click)="fechaN.toggle()" type="button">
-                    </button>
-                </div>
+                
             </div>
         </form>
         <div class="modal-footer">

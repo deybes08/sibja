@@ -5,7 +5,7 @@ export class PaqueteHabilitado {
     idPaqueteHabilitado: number;
     numeroFormularioSuppv: string;
     numeroPaquete: number;
-    fechaVigente: Date;
+    fechaVigente: string;
     
     controlSubsidio: ControlSubsidio;
     asignacionCentroSalud: AsignacionCentroSalud;

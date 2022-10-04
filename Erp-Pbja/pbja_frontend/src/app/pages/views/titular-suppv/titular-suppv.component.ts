@@ -239,6 +239,13 @@ export class TitularSuppvComponent implements OnInit {
                           aux.beneficiario.complemento = element.complemento;        
                           aux.beneficiario.extension = element.expedido;
                           aux.beneficiario.fechaNacimiento = element.fechaNacimiento;
+
+                          // var auxNac = new Date(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl + ' 00:00:00');
+                          // auxNac.setDate(auxNac.getDate() + this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.tipoArea.diasLimiteRecojo);
+                          // this.fechaHastaVigenciaNuevoEdicion = auxNac.getFullYear().toString() 
+                          //     + "-" + (((auxNac.getMonth() + 1) > 10) ? (auxNac.getMonth() + 1).toString() : "0" + (auxNac.getMonth() + 1).toString())
+                          //     + "-" + ((auxNac.getDate() > 10) ? auxNac.getDate().toString() : "0" + auxNac.getDate().toString());
+
                           aux.beneficiario.defuncion = element.defuncion;
                           aux.beneficiario.correoElectronico = '';
                           if(element.email != null){
@@ -347,12 +354,6 @@ export class TitularSuppvComponent implements OnInit {
       this.titular.beneficiario = new Beneficiario();
       this.titular.beneficiario.nroDocumento = this.buscarBeneficiario.nroDocumento;
       this.titular.beneficiario.complemento = this.buscarBeneficiario.complemento;
-      
-      console.log(this.buscarBeneficiario);
-      console.log(this.buscarBeneficiario.fechaNacimiento);
-      console.log(new Date(this.buscarBeneficiario.fechaNacimiento));
-      console.log(new Date(formatdatepicker(this.buscarBeneficiario.fechaNacimiento)));
-      
       this.titular.beneficiario.fechaNacimiento = new Date(formatdatepicker(this.buscarBeneficiario.fechaNacimiento));
       this.titular.beneficiario.correoElectronico = '';
       this.titular.beneficiario.segundoApellido = '';
@@ -397,7 +398,7 @@ export class TitularSuppvComponent implements OnInit {
             this.titular.beneficiario.extension == undefined) {
             this.titular.beneficiario.extension = "";
           }
-          console.log(this.titular);
+          
           if(this.titular.idTitular != 0){//existe el titular
             this.titularService.updateTitular(this.titular)
             .subscribe((response) => {
@@ -525,7 +526,7 @@ export class TitularSuppvComponent implements OnInit {
             this.titularService.createTitular(this.titular)
             .subscribe((response) => {
               this.titular = response.titular;
-              console.log(response.titular);
+              
               this.asignacionTitularSuppvService.getAsignacionTitularSuppvIdsubsidio(this.subsidio.idSubsidio)
               .subscribe((response) => {
                 this.asignacionesTitularSuppv = response as AsignacionTitularSuppv[];
