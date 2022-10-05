@@ -113,6 +113,7 @@ export class AdministradorSuppvComponent implements OnInit {
   vistaHabilitacion: string;
   vistaConclusion: string;
   edadPersona: string;
+  menorDeEdadMensaje: string = '';
   tipoArea: string;
 
   /*******Para control de los 4 controles*******/
@@ -281,6 +282,7 @@ export class AdministradorSuppvComponent implements OnInit {
         .subscribe((response) => {
           this.beneficiarioCondicion = response;
 
+          var pEdad = this.calculoEdad(this.beneficiarioCondicion.beneficiario.fechaNacimiento);
           this.getAllPaqueteHabilitado();
         });
       }
@@ -990,131 +992,45 @@ export class AdministradorSuppvComponent implements OnInit {
     var paqueteHabilitadoAux = this.paqueteHabilitados
       .filter(c => c.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString() == may)[0];
 
-    swal.fire({
-      title: 'Pregunta',
-      html: `¿Desea asignar como Persona Autorizada a la misma beneficiaria? <p><b>${this.beneficiarioCondicion.beneficiario.primerApellido} ${this.beneficiarioCondicion.beneficiario.segundoApellido} ${this.beneficiarioCondicion.beneficiario.nombres}</b>`,
-      icon: 'question',
-      showCancelButton: true,
-      cancelButtonColor: '#00acac',
-      cancelButtonText: 'No, nueva Persona Autorizada',
-      confirmButtonColor: '#3085d6',
-      confirmButtonText: 'Si, la misma beneficiaria'
-    })
-    .then((result) => {
-      if (result.isConfirmed) {
-        this.titular.beneficiario = paqueteHabilitadoAux.controlSubsidio.subsidio.embarazo.beneficiarioCondicion.beneficiario;
-
-        this.asignacionTitularSuppvService.getAsignacionTitularSuppvIdsubsidio(paqueteHabilitadoAux.controlSubsidio.subsidio.idSubsidio)
-        .subscribe((response) => {
-          this.asignacionTitularesSuppv = response as AsignacionTitularSuppv[];
-
-          if(this.asignacionTitularesSuppv.length > 0){//tiene asignado por lo menos a 1 titular
-
-            var auxasignacionesTitular = this.asignacionTitularesSuppv.filter(
-              asignacionTitularSuppv => asignacionTitularSuppv.titular.beneficiario.idpersona == this.titular.beneficiario.idpersona)[0];
-            if(auxasignacionesTitular != undefined){//el titular ya fue asignado anteriormente
-              this.asignacionTitularesSuppv.forEach(element => {//todos los titulares se los da de baja
-                if(element.titular.idTitular != auxasignacionesTitular.titular.idTitular){
-                  element.estado = false;
-                  this.asignacionTitularSuppvService.updateAsignacionTitularSuppv(element)
-                  .subscribe((response) => {
-
-                  });
-                }
-              });
-
-              auxasignacionesTitular.estado = true;
-              this.asignacionTitularSuppvService.updateAsignacionTitularSuppv(auxasignacionesTitular)
-              .subscribe((response) => {
-                this.getAllPaqueteHabilitado();
-
-                swal.fire({
-                  title: 'Nuevo Registro',
-                  html:
-                  `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
-                  icon: 'success',
-                  confirmButtonColor: '#3085d6',
-                  confirmButtonText: 'Si'
-                })
-                .then((result) => {
-
-                });
-              });
-
-            }
-            else{//no fue asignado como titular al SUPPV
-              this.asignacionTitularesSuppv.forEach(element => {//todos los titulares se los da de baja
-                if(element.titular.idTitular != auxasignacionesTitular.titular.idTitular){
-                  element.estado = false;
-                  this.asignacionTitularSuppvService.updateAsignacionTitularSuppv(element)
-                  .subscribe((response) => {
-                    
-                  });
-                }
-              });
-
-              this.titularService.createTitular(this.titular)
-              .subscribe((response) => {
-                this.titular = response.titular;
-
-                var beneficiarioCondicion = new BeneficiarioCondicion();
-                beneficiarioCondicion.beneficiario = this.titular.beneficiario;
-                beneficiarioCondicion.estado = true;
-                beneficiarioCondicion.tipoBeneficiario = this.tipoBeneficiario;
-
-                this.beneficiarioCondicionService.createBeneficiarioCondicion(beneficiarioCondicion)
-                .subscribe((response) => {
-                  this.asignacionTitularSuppv = new AsignacionTitularSuppv();
-                  this.asignacionTitularSuppv.titular = this.titular;
-                  this.asignacionTitularSuppv.subsidio = paqueteHabilitadoAux.controlSubsidio.subsidio;
-                  this.asignacionTitularSuppv.estado = true;
-                  
-                  this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
-                  .subscribe((response) => {
-                    this.getAllPaqueteHabilitado();
-
-                    swal.fire({
-                      title: 'Nuevo Registro',
-                      html:
-                      `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
-                      icon: 'success',
-                      confirmButtonColor: '#3085d6',
-                      confirmButtonText: 'Si'
-                    })
-                    .then((result) => {
-                      
+    if(this.menorDeEdadMensaje != 'BENEFICIARIA MENOR DE EDAD'){
+      swal.fire({
+        title: 'Pregunta',
+        html: `¿Desea asignar como Persona Autorizada a la misma beneficiaria? <p><b>${this.beneficiarioCondicion.beneficiario.primerApellido} ${this.beneficiarioCondicion.beneficiario.segundoApellido} ${this.beneficiarioCondicion.beneficiario.nombres}</b>`,
+        icon: 'question',
+        showCancelButton: true,
+        cancelButtonColor: '#00acac',
+        cancelButtonText: 'No, nueva Persona Autorizada',
+        confirmButtonColor: '#3085d6',
+        confirmButtonText: 'Si, la misma beneficiaria'
+      })
+      .then((result) => {
+        if (result.isConfirmed) {
+          this.titular.beneficiario = paqueteHabilitadoAux.controlSubsidio.subsidio.embarazo.beneficiarioCondicion.beneficiario;
+  
+          this.asignacionTitularSuppvService.getAsignacionTitularSuppvIdsubsidio(paqueteHabilitadoAux.controlSubsidio.subsidio.idSubsidio)
+          .subscribe((response) => {
+            this.asignacionTitularesSuppv = response as AsignacionTitularSuppv[];
+  
+            if(this.asignacionTitularesSuppv.length > 0){//tiene asignado por lo menos a 1 titular
+  
+              var auxasignacionesTitular = this.asignacionTitularesSuppv.filter(
+                asignacionTitularSuppv => asignacionTitularSuppv.titular.beneficiario.idpersona == this.titular.beneficiario.idpersona)[0];
+              if(auxasignacionesTitular != undefined){//el titular ya fue asignado anteriormente
+                this.asignacionTitularesSuppv.forEach(element => {//todos los titulares se los da de baja
+                  if(element.titular.idTitular != auxasignacionesTitular.titular.idTitular){
+                    element.estado = false;
+                    this.asignacionTitularSuppvService.updateAsignacionTitularSuppv(element)
+                    .subscribe((response) => {
+  
                     });
-        
-                  });
-
+                  }
                 });
-              });
-              
-            }
-
-          }
-          else{//no tiene asignado un titular
-            this.titularService.createTitular(this.titular)
-            .subscribe((response) => {
-              this.titular = response.titular;
-
-              var beneficiarioCondicion = new BeneficiarioCondicion();
-              beneficiarioCondicion.beneficiario = this.titular.beneficiario;
-              beneficiarioCondicion.estado = true;
-              beneficiarioCondicion.tipoBeneficiario = this.tipoBeneficiario;
-
-              this.beneficiarioCondicionService.createBeneficiarioCondicion(beneficiarioCondicion)
-              .subscribe((response) => {
-                
-                this.asignacionTitularSuppv = new AsignacionTitularSuppv();
-                this.asignacionTitularSuppv.titular = this.titular;
-                this.asignacionTitularSuppv.subsidio = paqueteHabilitadoAux.controlSubsidio.subsidio;
-                this.asignacionTitularSuppv.estado = true;
-                
-                this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
+  
+                auxasignacionesTitular.estado = true;
+                this.asignacionTitularSuppvService.updateAsignacionTitularSuppv(auxasignacionesTitular)
                 .subscribe((response) => {
                   this.getAllPaqueteHabilitado();
-
+  
                   swal.fire({
                     title: 'Nuevo Registro',
                     html:
@@ -1124,24 +1040,129 @@ export class AdministradorSuppvComponent implements OnInit {
                     confirmButtonText: 'Si'
                   })
                   .then((result) => {
-
+  
                   });
-      
                 });
-
-              });
-
-            });
-            
-          }
+  
+              }
+              else{//no fue asignado como titular al SUPPV
+                this.asignacionTitularesSuppv.forEach(element => {//todos los titulares se los da de baja
+                  if(element.titular.idTitular != auxasignacionesTitular.titular.idTitular){
+                    element.estado = false;
+                    this.asignacionTitularSuppvService.updateAsignacionTitularSuppv(element)
+                    .subscribe((response) => {
+                      
+                    });
+                  }
+                });
+  
+                this.titularService.createTitular(this.titular)
+                .subscribe((response) => {
+                  this.titular = response.titular;
+  
+                  var beneficiarioCondicion = new BeneficiarioCondicion();
+                  beneficiarioCondicion.beneficiario = this.titular.beneficiario;
+                  beneficiarioCondicion.estado = true;
+                  beneficiarioCondicion.tipoBeneficiario = this.tipoBeneficiario;
+  
+                  this.beneficiarioCondicionService.createBeneficiarioCondicion(beneficiarioCondicion)
+                  .subscribe((response) => {
+                    this.asignacionTitularSuppv = new AsignacionTitularSuppv();
+                    this.asignacionTitularSuppv.titular = this.titular;
+                    this.asignacionTitularSuppv.subsidio = paqueteHabilitadoAux.controlSubsidio.subsidio;
+                    this.asignacionTitularSuppv.estado = true;
+                    
+                    this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
+                    .subscribe((response) => {
+                      this.getAllPaqueteHabilitado();
+  
+                      swal.fire({
+                        title: 'Nuevo Registro',
+                        html:
+                        `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
+                        icon: 'success',
+                        confirmButtonColor: '#3085d6',
+                        confirmButtonText: 'Si'
+                      })
+                      .then((result) => {
+                        
+                      });
           
-        });
+                    });
+  
+                  });
+                });
+                
+              }
+  
+            }
+            else{//no tiene asignado un titular
+              this.titularService.createTitular(this.titular)
+              .subscribe((response) => {
+                this.titular = response.titular;
+  
+                var beneficiarioCondicion = new BeneficiarioCondicion();
+                beneficiarioCondicion.beneficiario = this.titular.beneficiario;
+                beneficiarioCondicion.estado = true;
+                beneficiarioCondicion.tipoBeneficiario = this.tipoBeneficiario;
+  
+                this.beneficiarioCondicionService.createBeneficiarioCondicion(beneficiarioCondicion)
+                .subscribe((response) => {
+                  
+                  this.asignacionTitularSuppv = new AsignacionTitularSuppv();
+                  this.asignacionTitularSuppv.titular = this.titular;
+                  this.asignacionTitularSuppv.subsidio = paqueteHabilitadoAux.controlSubsidio.subsidio;
+                  this.asignacionTitularSuppv.estado = true;
+                  
+                  this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
+                  .subscribe((response) => {
+                    this.getAllPaqueteHabilitado();
+  
+                    swal.fire({
+                      title: 'Nuevo Registro',
+                      html:
+                      `<b>${this.titular.beneficiario.nroDocumento}</b> : ${response.mensaje}`,
+                      icon: 'success',
+                      confirmButtonColor: '#3085d6',
+                      confirmButtonText: 'Si'
+                    })
+                    .then((result) => {
+  
+                    });
         
-      }
-      else{//paqueteHabilitadoAux.controlSubsidio.subsidio.embarazo.beneficiarioCondicion.idBeneficiarioCondicion
-        this.router.navigate([this.rutaTitular,paqueteHabilitadoAux.controlSubsidio.subsidio.idSubsidio]);
-      }
-    });
+                  });
+  
+                });
+  
+              });
+              
+            }
+            
+          });
+          
+        }
+        else{
+          this.router.navigate([this.rutaTitular,paqueteHabilitadoAux.controlSubsidio.subsidio.idSubsidio]);
+        }
+      });
+    }
+    else{
+      swal.fire({
+        title: 'No tiene asignado a una Persona Autorizada',
+        html: `¿Desea asignarla ahora?`,
+        icon: 'question',
+        showCancelButton: true,
+        cancelButtonColor: '#00acac',
+        cancelButtonText: 'No',
+        confirmButtonColor: '#3085d6',
+        confirmButtonText: 'Si'
+      })
+      .then((result) => {
+        if (result.isConfirmed) {
+          this.router.navigate([this.rutaTitular,paqueteHabilitadoAux.controlSubsidio.subsidio.idSubsidio]);
+        }
+      });
+    }
   }
 
   verificaEmbarazoBJA(control){
@@ -1466,7 +1487,9 @@ export class AdministradorSuppvComponent implements OnInit {
                                 .subscribe((response) => {
                                   this.paqueteHabilitado = response.paqueteHabilitado;
 
-                                  this.asignarTitularPrimerPaquete();
+                                  if(this.menorDeEdadMensaje != 'BENEFICIARIA MENOR DE EDAD'){
+                                    this.asignarTitularPrimerPaquete();
+                                  }
                                   this.getAllPaqueteHabilitado();
                                   this.close();
                                   this.mostrarMensajeRegistroControles(response.paqueteHabilitado.numeroFormularioSuppv, response.mensaje);
@@ -1500,7 +1523,9 @@ export class AdministradorSuppvComponent implements OnInit {
                                     .subscribe((response) => {
                                       this.paqueteHabilitado2 = response.paqueteHabilitado;
                                       
-                                      this.asignarTitularPrimerPaquete();
+                                      if(this.menorDeEdadMensaje != 'BENEFICIARIA MENOR DE EDAD'){
+                                        this.asignarTitularPrimerPaquete();
+                                      }
                                       this.getAllPaqueteHabilitado();
                                       this.close();
                                       this.mostrarMensajeRegistroControles(response.paqueteHabilitado.numeroFormularioSuppv, response.mensaje);
@@ -1555,7 +1580,9 @@ export class AdministradorSuppvComponent implements OnInit {
                                         .subscribe((response) => {
                                           this.paqueteHabilitado3 = response.paqueteHabilitado;
                                           
-                                          this.asignarTitularPrimerPaquete();
+                                          if(this.menorDeEdadMensaje != 'BENEFICIARIA MENOR DE EDAD'){
+                                            this.asignarTitularPrimerPaquete();
+                                          }
                                           this.getAllPaqueteHabilitado();
                                           this.close();
                                           this.mostrarMensajeRegistroControles(response.paqueteHabilitado.numeroFormularioSuppv, response.mensaje);
@@ -1631,7 +1658,9 @@ export class AdministradorSuppvComponent implements OnInit {
                                             .subscribe((response) => {                                    
                                               this.paqueteHabilitado4 = response.paqueteHabilitado;
 
-                                              this.asignarTitularPrimerPaquete();
+                                              if(this.menorDeEdadMensaje != 'BENEFICIARIA MENOR DE EDAD'){
+                                                this.asignarTitularPrimerPaquete();
+                                              }
                                               this.getAllPaqueteHabilitado();
                                               this.close();
                                               this.mostrarMensajeRegistroControles(response.paqueteHabilitado.numeroFormularioSuppv, response.mensaje);
@@ -2114,6 +2143,7 @@ export class AdministradorSuppvComponent implements OnInit {
         this.verDatosTitularSuppv = true;
 
         this.verTitularSuppv = false;
+        this.asignarTitular(0);
       }
 
     });
@@ -2131,6 +2161,15 @@ export class AdministradorSuppvComponent implements OnInit {
     //var dias = meses_1 % 30; 
     
     var edadCadena = anios.toString() + ' años';
+    if(anios < 18){
+      this.menorDeEdadMensaje = 'BENEFICIARIA MENOR DE EDAD';
+    }
+    else if(anios > 35){
+      this.menorDeEdadMensaje = 'BENEFICIARIA MAYOR DE EDAD';
+    }
+    else{
+      this.menorDeEdadMensaje = '';
+    }
     if(meses > 1){
       edadCadena = edadCadena + ' y ' + meses.toString() + ' meses';
     }    

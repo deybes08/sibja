@@ -68,6 +68,7 @@ export class BeneficiarioComponent implements OnInit {
   modalOptions: NgbModalOptions;
   pipe: DatePipe;
   edadPersona: string;
+  menorDeEdadMensaje: string = '';
   bloquearDatosPrioritarios: boolean= true;
   bloquearDatosPrioritariosTipoDocumento: boolean= true;
   mostrarComplemento: boolean;
@@ -361,6 +362,15 @@ export class BeneficiarioComponent implements OnInit {
     var meses = Math.floor(meses_1/30);
     
     var edadCadena = anios.toString() + ' años';
+    if(anios < 18){
+      this.menorDeEdadMensaje = 'BENEFICIARIA MENOR DE EDAD';
+    }
+    else if(anios > 35){
+      this.menorDeEdadMensaje = 'BENEFICIARIA MAYOR DE EDAD';
+    }
+    else{
+      this.menorDeEdadMensaje = '';
+    }
     if(meses > 1){
       edadCadena = edadCadena + ' y ' + meses.toString() + ' meses';
     }    

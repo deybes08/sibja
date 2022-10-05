@@ -414,9 +414,20 @@
                                 'is-valid':edad?.valid}" 
                                 readonly>
                             </div>
+                            <div class="col-md-6" *ngIf="menorDeEdadMensaje.length != 0">
+                                <label for="edad">Mensaje</label>
+                                <input
+                                type="text" 
+                                style="background-color:blue;color:white;font-size:12pt; font-family:Verdana;text-align:center;"
+                                [(ngModel)]="menorDeEdadMensaje"
+                                name="menorDeEdad" 
+                                class="form-control" #menorDeEdad="ngModel"
+                                readonly>
                             </div>
+
                         </div>
-                        </div>
+                    </div>
+                    </div>
                 </div>
             </div>
         

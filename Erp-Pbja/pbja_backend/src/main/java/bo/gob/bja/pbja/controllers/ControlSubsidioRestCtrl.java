@@ -184,11 +184,20 @@ public class ControlSubsidioRestCtrl {
                     pFechaDesde = pFechaDesde.plusDays(1);
                     pFechaHasta = pFechaFum.plusWeeks(36);
         }
-        else if(pFechaFum.plusWeeks(36).isBefore(pFechaControl) || pFechaFum.plusWeeks(36).isEqual(pFechaControl)){
+        else if(pFechaFum.plusWeeks(36).isBefore(pFechaControl) || pFechaFum.plusWeeks(36).isEqual(pFechaControl)
+                && (pFechaFum.plusWeeks(40).isAfter(pFechaControl))){
                     nroPaquete = 4;
+                    mesGestacion = 10;
                     pFechaDesde = pFechaFum.plusWeeks(36);
                     pFechaDesde = pFechaDesde.plusDays(1);
-                    pFechaHasta = pFechaFum.plusWeeks(44);//semanas 11
+                    pFechaHasta = pFechaFum.plusWeeks(40);
+        }
+        else if(pFechaFum.plusWeeks(40).isBefore(pFechaControl) || pFechaFum.plusWeeks(40).isEqual(pFechaControl)){
+                    nroPaquete = 4;
+                    mesGestacion = 11;
+                    pFechaDesde = pFechaFum.plusWeeks(40);
+                    pFechaDesde = pFechaDesde.plusDays(1);
+                    pFechaHasta = pFechaFum.plusWeeks(44);
         }
         else{
             nroPaquete = 0;
