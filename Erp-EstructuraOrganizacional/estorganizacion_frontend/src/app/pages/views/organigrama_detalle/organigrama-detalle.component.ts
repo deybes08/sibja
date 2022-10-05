@@ -374,7 +374,6 @@ export class OrganigramaDetalleComponent implements OnInit {
   getCargarReporteOrgGral(tipo: string) {
     this.parametrosReporte.tipo = tipo;
     this.parametrosReporte.usuario = this.loginService.usuario.usuario;
-    console.log('parametros', this.parametrosReporte);
     this.organigramaDetService.getReporteOrganigramaGral(this.parametrosReporte).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
@@ -391,7 +390,6 @@ export class OrganigramaDetalleComponent implements OnInit {
   getCargarReporteEspecifico(tipo: string) {
     this.parametrosReporte.tipo = tipo;
     this.parametrosReporte.usuario = this.loginService.usuario.usuario;
-    console.log('parametros', this.parametrosReporte);
     this.organigramaDetService.getReporteOrganigramaEspecifico(this.parametrosReporte).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');

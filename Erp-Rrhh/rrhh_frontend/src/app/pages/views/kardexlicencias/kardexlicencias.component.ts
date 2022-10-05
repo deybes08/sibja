@@ -65,6 +65,8 @@ export class KardexlicenciasComponent implements OnInit {
   detallePermiso: {};
   parametrosReporte: ParametrosReporte;
   reporteUrl: string;
+  cargandoReporte: boolean;
+  modalOptionsReporte: NgbModalOptions;
 
   /********** calendar **************/
   date: { year: number, month: number };
@@ -112,6 +114,14 @@ export class KardexlicenciasComponent implements OnInit {
       centered: true
     };
 
+    this.modalOptionsReporte = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      centered: true,
+      size: 'xl'
+    };
+
     config.outsideDays = 'hidden'; // se ocultan los días que no pertenencen al mes
     const hoy = new Date();
     this.dateSelect = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
@@ -132,6 +142,7 @@ export class KardexlicenciasComponent implements OnInit {
     this.pFechas = true;
     this.detallePermiso = {};
     this.parametrosReporte = new ParametrosReporte();
+    this.cargandoReporte = false;
   }
 
   obtenerFechasPermitidas() {
@@ -489,6 +500,11 @@ export class KardexlicenciasComponent implements OnInit {
 
   }
 
+  openModalReporte(idJustificacion: number, tipo: string, reportePermiso) {
+    this.cargandoReporte = true;
+    this.ngModal.open(reportePermiso, this.modalOptionsReporte);
+    this.getCargarReporte(idJustificacion, tipo);
+  }
   getCargarReporte(idJustificacion: number, tipo: string) {
     this.parametrosReporte.id_justificacion = idJustificacion;
     this.parametrosReporte.tipo = tipo;
@@ -498,17 +514,34 @@ export class KardexlicenciasComponent implements OnInit {
         return throwError(e);
       })
     ).subscribe(data => {
+      this.cargandoReporte = false;
       const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
       this.reporteUrl = window.URL.createObjectURL(file);
-      console.log(this.reporteUrl);
-      window.open(this.reporteUrl);
-      const a = document.createElement('a');
-      a.href = this.reporteUrl;
-      a.target = '_blank';
-      a.download = 'SolicitudPermiso.pdf';
-      document.body.appendChild(a);
-      a.click();
+      this.visualizarReporte();
     });
+  }
+
+  visualizarReporte() {
+    if (this.parametrosReporte.tipo === 'pdf') {
+
+      const reporte = document.createElement('embed');
+      reporte.setAttribute('style', 'display:block;');
+      reporte.src = this.reporteUrl;
+      reporte.type = 'application/pdf';
+      reporte.width = '100%';
+      reporte.height = '600px';
+      document.getElementById('pdfvizualizador').appendChild(reporte);
+    }
+
+    if (this.parametrosReporte.tipo === 'xlsx') {
+      const reporte = document.createElement('a');
+      reporte.setAttribute('style', 'display:none;');
+      document.body.appendChild(reporte);
+      reporte.href = this.reporteUrl;
+      reporte.download = 'SolicitudPermiso.' + this.parametrosReporte.tipo;
+      reporte.click();
+    }
+
   }
 
   close(): void {
