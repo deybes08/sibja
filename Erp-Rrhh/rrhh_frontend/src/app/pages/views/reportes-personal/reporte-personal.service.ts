@@ -14,7 +14,6 @@ export class ReportePersonalService {
 
   private hostUo = `${environment.host_eo}/api/uo`;
 
-
   constructor(private http: HttpClient) { }
  
   getReportePersonalMedico(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
@@ -47,6 +46,10 @@ export class ReportePersonalService {
 
   getReportePersonalExcel(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
     return this.http.post<any>(`${this.host}/excel`, parametrosReportePersonal, httpOptionsPDF);
+  }  
+
+  getUnidadesInfraestructura(id: number): Observable<any> {
+    return this.http.get<any>(`${this.hostUo}/inf/${id}`);
   }
 
  }

@@ -21,4 +21,6 @@ public interface IUnidadOrganizacionalService {
     
     public Page<UnidadOrganizacional> findUnidadOrganizacional(Long idda, String descripcion, Pageable pageable); 
     
+    public List<UnidadOrganizacional> findByIdInfraestructura(Long id);
+    
 }

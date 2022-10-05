@@ -1,7 +1,6 @@
 package bo.gob.bja.appeo.implement;
 
 import bo.gob.bja.appeo.dao.IUnidadOrganizacionalDao;
-import bo.gob.bja.appeo.entities.DireccionAdministrativa;
 import bo.gob.bja.appeo.entities.UnidadOrganizacional;
 import bo.gob.bja.appeo.services.IUnidadOrganizacionalService;
 import java.util.List;
@@ -12,8 +11,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public class UnidadOrganizacionalServiceImpl implements IUnidadOrganizacionalService{
-    
+public class UnidadOrganizacionalServiceImpl implements IUnidadOrganizacionalService {
+
     @Autowired
     private IUnidadOrganizacionalDao uoDao;
 
@@ -52,5 +51,11 @@ public class UnidadOrganizacionalServiceImpl implements IUnidadOrganizacionalSer
     public Page<UnidadOrganizacional> findUnidadOrganizacional(Long idda, String descripcion, Pageable pageable) {
         return uoDao.findUnidadOrganizacional(idda, descripcion, pageable);
     }
-    
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<UnidadOrganizacional> findByIdInfraestructura(Long id) {
+        return uoDao.findByIdInfraestructura(id);
+    }
+
 }
