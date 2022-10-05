@@ -22,4 +22,11 @@ public interface IAsignacionCentroSaludDao extends JpaRepository<AsignacionCentr
             + "inner join nucleo.centro_salud cs on cs.id_centro_salud = acs.id_centro_salud \n"
             + "where da.idpersona = :idPersona and acs.activo = true", nativeQuery = true)
     List<AsignacionCentroSalud> findCentrosSaludAsignadosMedico(Long idPersona);
+
+    @Query(value = "update rrhh.asignacion_centro_salud acs set activo = false\n"
+            + "from nucleo.centro_salud cs, rrhh.documento_asignacion da\n"
+            + "where id_municipio = :idMunicipio and da.idpersona = :idPersona\n"
+            + "and cs.id_centro_salud = acs.id_centro_salud \n"
+            + "and da.id_documento_asignacion = acs.id_documento_asignacion  ", nativeQuery = true)
+    void bajaCentrosDeSaludPorIdMunicipio(Long idMunicipio, Long idPersona);
 }
