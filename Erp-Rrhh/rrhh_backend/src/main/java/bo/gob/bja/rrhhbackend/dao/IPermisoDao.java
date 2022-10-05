@@ -124,4 +124,19 @@ public interface IPermisoDao extends JpaRepository<Permiso, Long> {
             @Param("fin") String fin,
             @Param("idusuario") Long idusuario
     );
+
+    @Query(value = "SELECT distinct persona.nro_documento, persona.nombres, persona.primer_apellido, persona.segundo_apellido, justificacion.*, permiso.*\n" +
+            "FROM rrhh.permiso,\n" +
+            "     rrhh.justificacion,\n" +
+            "     rrhh.file_personal,\n" +
+            "     nucleo.persona,\n" +
+            "     seguridad.usuario\n" +
+            "WHERE (UPPER(persona.nombres) ilike '%'|| replace(:valor, ' ', '%') ||'%' or UPPER(persona.primer_apellido) ilike '%'|| replace(:valor, ' ', '%') ||'%' or UPPER(persona.segundo_apellido) ilike '%'|| replace(:valor, ' ', '%') ||'%' or persona.nro_documento ilike '%'|| replace(:valor, ' ', '%')||'%')\n" +
+            "AND UPPER(justificacion.estado_justificacion) like UPPER(replace(trim(:estado), '*', '%') || '%')\n" +
+            "  AND (justificacion.fecha_solicitud BETWEEN date(:inicio) AND date(:fin))\n" +
+            "  AND permiso.id_justificacion = justificacion.id_justificacion\n" +
+            "  AND justificacion.id_file_personal = file_personal.id_file_personal\n" +
+            "  AND file_personal.idpersona = persona.idpersona\n" +
+            "  AND persona.idpersona = usuario.idpersona", nativeQuery = true)
+    Page<Permiso> listarTodos(Pageable pageable, String valor, String estado, String inicio, String fin);
 }

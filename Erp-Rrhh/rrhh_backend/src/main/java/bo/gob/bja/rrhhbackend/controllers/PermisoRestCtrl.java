@@ -196,13 +196,23 @@ public class PermisoRestCtrl {
 
     @GetMapping("/permiso/listar/{page}/{estado}/{inicio}/{fin}/{idusuario}")
     public Page<Permiso> listaDePermisosPorUsuario(
-            @PathVariable("page") Integer page,
-            @PathVariable("estado") String estado,
-            @PathVariable("inicio") String inicio,
-            @PathVariable("fin") String fin,
-            @PathVariable("idusuario") Long idusuario
+            @PathVariable Integer page,
+            @PathVariable String estado,
+            @PathVariable String inicio,
+            @PathVariable String fin,
+            @PathVariable Long idusuario
     ) {
         return permisoService.listaDePermisosPorUsuario(PageRequest.of(page, 10), estado, inicio, fin, idusuario);
     }
 
+    @GetMapping("/permiso/listar-todos/{page}/{valor}/{estado}/{inicio}/{fin}")
+    public Page<Permiso> listarTodos(
+            @PathVariable Integer page,
+            @PathVariable String valor,
+            @PathVariable String estado,
+            @PathVariable String inicio,
+            @PathVariable String fin
+    ) {
+        return permisoService.listarTodos(PageRequest.of(page, 10), valor, estado, inicio, fin);
+    }
 }

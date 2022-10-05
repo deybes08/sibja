@@ -35,10 +35,18 @@
           >
         </div>
       </div>
-      <div class="col-xs-12 col-md-12 col-lg-4">
-        <div class="form-group">
+      <div class="col-xs-12 col-md-12 col-lg-6 pull-right">
+        <label class="font-weight-bold ml-2">Buscar:</label> <span class="text-blue-lighter ml-2">Buscar por nombres o nro de documento</span>
+        <div class="input-group row pull-right">
+          <input
+            type="text"
+            placeholder="Buscar por nombre funcionario o nro de documento"
+            [(ngModel)]="parametrosBusqueda.valor"
+            (ngModelChange)="parametrosBusqueda.valor.length === 0 && vaciarCampos() "
+            class="form-control mr-1"
+          >
           <button
-            class="btn btn-primary mt-lg-4 mt-md-4 mt-xs-1"
+            class="btn btn-primary mr-2 width-200"
             type="button"
             title="BUSCAR"
             (click)="buscarRegistros(parametrosBusqueda)"
@@ -46,7 +54,7 @@
           >
             <i class="fa fa-search"> Buscar</i>
           </button>
-          <a href="javascript:void(0)" class="btn btn-md btn-default text-gray ml-1 mt-lg-4 mt-md-4 mt-xs-1" (click)="vaciarCampos()"><i
+          <a href="javascript:void(0)" class="btn btn-md btn-default text-gray mr-0" (click)="vaciarCampos()"><i
             class="fas fa-trash"></i> Limpiar</a>
         </div>
       </div>
@@ -66,18 +74,25 @@
         </div>
         <div class="text-left" *ngIf="permisos?.length > 0">
           <b>Total registros:</b> {{total}}
+          <button
+            class="btn btn-warning btn-sm pull-right"
+            (click)="openModalReporte(reporte)"
+          >
+            <i class="fa fa-bezier-curve"></i> Generar Reporte
+          </button>
         </div>
         <hr class="mb-0" *ngIf="permisos?.length > 0"/>
         <table class="table table-hover table-striped" *ngIf="permisos?.length > 0">
           <thead>
             <tr>
               <th class="align-middle">Nro.</th>
+              <th class="align-middle">Funcionario</th>
               <th class="align-middle">Concepto</th>
               <th class="text-center align-middle">Fecha de Solicitud</th>
               <th class="text-center align-middle">Fecha de inicio</th>
               <th class="text-center align-middle">Fecha de termino</th>
-              <th class="text-center" width="80 align-middle">Hora de inicio</th>
-              <th class="text-center" width="80 align-middle">Hora de termino</th>
+              <th class="text-center width-80 align-middle">Hora de inicio</th>
+              <th class="text-center width-80 align-middle">Hora de termino</th>
               <th class="text-center align-middle">Motivo</th>
               <th class="text-center align-middle">Estado</th>
               <th class="text-center align-middle">Acciones</th>
@@ -86,20 +101,29 @@
           <tbody>
             <tr *ngFor="let permiso of permisos; let i = index">
               <td>{{i + 1}}</td>
-              <td class="align-middle">{{permiso.concepto}}</td>
-              <td class="text-center align-middle text-white bg-primary">{{permiso.fechaSolicitud | date: 'dd-MM-yyyy' }}</td>
-              <td class="text-center align-middle text-white bg-lime">{{permiso.fechaInicio | date: 'dd-MM-yyyy' }}</td>
-              <td class="text-center align-middle text-white bg-danger">{{permiso.fechaTermino | date: 'dd-MM-yyyy' }}</td>
-              <td class="text-center align-middle text-gray-darker bg-grey-lighter">{{permiso.horaInicio }}</td>
-              <td class="text-center align-middle text-white bg-gray-lighter">{{permiso.horaTermino }}</td>
-              <td class="text-center align-middle">{{permiso.motivo}}</td>
+              <td class="align-middle">
+                <div class="width-200">
+                  <div class="font-weight-bold text-blue">{{ permiso.filePersonal['empleado'].nombres + ' ' + permiso.filePersonal['empleado'].primerApellido }}</div>
+                  <div class="mb-2px text-gray-500">
+                    <span class="text-grey-darker">Nro. Documento:</span>
+                    {{ permiso.filePersonal['empleado'].nroDocumento }}
+                  </div>
+                </div>
+              </td>
+              <td class="align-middle">{{ permiso.concepto }}</td>
+              <td class="text-center align-middle text-white bg-primary">{{ permiso.fechaSolicitud | date: 'dd-MM-yyyy' }}</td>
+              <td class="text-center align-middle text-white bg-lime">{{ permiso.fechaInicio | date: 'dd-MM-yyyy' }}</td>
+              <td class="text-center align-middle text-white bg-danger">{{ permiso.fechaTermino | date: 'dd-MM-yyyy' }}</td>
+              <td class="text-center align-middle text-gray-darker bg-grey-lighter">{{ permiso.horaInicio }}</td>
+              <td class="text-center align-middle text-white bg-gray-lighter">{{ permiso.horaTermino }}</td>
+              <td class="text-center align-middle">{{ permiso.motivo }}</td>
               <td class="text-center align-middle">
                 <span class="badge badge-info"
-                      *ngIf="permiso.estadoJustificacion === 'SOLICITADO'">{{permiso.estadoJustificacion}}</span>
+                      *ngIf="permiso.estadoJustificacion === 'SOLICITADO'">{{ permiso.estadoJustificacion }}</span>
                 <span class="badge badge-lime"
-                      *ngIf="permiso.estadoJustificacion === 'AUTORIZADO' || permiso.estadoJustificacion == 'APROBADO'">{{permiso.estadoJustificacion}}</span>
+                      *ngIf="permiso.estadoJustificacion === 'AUTORIZADO' || permiso.estadoJustificacion == 'APROBADO'">{{ permiso.estadoJustificacion }}</span>
                 <span class="badge badge-danger"
-                      *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion == 'NO APROBADO'">{{permiso.estadoJustificacion}}</span>
+                      *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion == 'NO APROBADO'">{{ permiso.estadoJustificacion }}</span>
               </td>
               <td class="text-center align-middle">
                 <button
@@ -197,5 +221,84 @@
     </button>
 
     <button class="btn btn-default" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+  </div>
+</ng-template>
+
+<ng-template #reporte let-c="close" let-d="dismiss">
+  <div class="modal-header bg-info">
+    <h4 class="modal-title text-white">Reporte permisos solicitados</h4>
+    <button type="button" class="close" (click)="close()" aria-hidden="true">×</button>
+  </div>
+  <div class="modal-body">
+    <div class="panel border">
+      <div class="panel-body pl-4 pr-4 pt-2 pb-0">
+        <div class="row">
+          <div class="col-xs-12 col-md-12 col-lg-2">
+            <div class="form-group">
+              <label class="font-weight-bold">Filtrar por estado: </label>
+              <select
+                class="form-control"
+                [(ngModel)]="parametros.estado"
+              >
+                <option [ngValue]="'TODOS'">TODOS</option>
+                <option [ngValue]="'SOLICITADO'">SOLICITADO</option>
+                <option [ngValue]="'AUTORIZADO'">AUTORIZADO</option>
+                <option [ngValue]="'NO AUTORIZADO'">NO AUTORIZADO</option>
+              </select>
+            </div>
+          </div>
+          <div class="col-xs-12 col-md-12 col-lg-2">
+            <div class="form-group">
+              <label class="font-weight-bold">Desde:</label>
+              <input
+                type="date"
+                class="form-control"
+                [(ngModel)]="parametros.fecha_inicio"
+              >
+            </div>
+          </div>
+          <div class="col-xs-12 col-md-12 col-lg-2">
+            <div class="form-group">
+              <label class="font-weight-bold">Hasta:</label>
+              <input
+                type="date"
+                class="form-control"
+                [(ngModel)]="parametros.fecha_fin"
+              >
+            </div>
+          </div>
+          <div class="col-xs-12 col-md-12 col-lg-6 mt-4">
+            <button
+              class="btn btn-outline-success pull-right"
+              title="Formato EXCEL sin formato"
+            >
+              <i class="fa fa-file-excel"></i> EXCEL
+            </button>
+            <button
+              class="btn btn-success mr-1 pull-right"
+              title="Formato EXCEL con formato"
+              (click)="getCargarReporte('xlsx')"
+            >
+              <i class="fa fa-file-excel"></i> EXCEL
+            </button>
+            <button
+              class="btn btn-danger mr-1 pull-right"
+              title="Formato PDF"
+              (click)="getCargarReporte('pdf')"
+            >
+              <i class="fa fa-file-excel"></i> PDF
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-info" *ngIf="cargandoReporte">
+      <span class="spinner align-bottom"></span> <br>
+      <p class="text text-center text-blue"><b>GENERANDO EL REPORTE ...</b></p>
+    </div>
+    <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+      <div id="pdfvizualizador">
+      </div>
+    </div>
   </div>
 </ng-template>
