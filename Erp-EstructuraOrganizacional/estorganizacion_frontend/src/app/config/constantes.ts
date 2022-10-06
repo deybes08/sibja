@@ -48,3 +48,7 @@ export const formatohora = function(fecha) {
     return horaFormateada;   
 }
 
+export const httpOptionsPDF = {
+    responseType: 'arraybuffer' as 'json',  
+};
+

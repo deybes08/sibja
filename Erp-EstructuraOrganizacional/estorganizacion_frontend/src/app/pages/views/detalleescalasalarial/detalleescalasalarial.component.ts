@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { tap } from 'rxjs/operators';
+import { catchError, tap } from 'rxjs/operators';
 import { PaginadorService } from '../../../components/paginador/paginador.service';
 import { Categoria } from '../../../entities/categoria';
 import { DetalleEscalaSalarial } from '../../../entities/detalleescalasalarial';
@@ -16,6 +16,9 @@ import { DestalleescalasalarialService } from './destalleescalasalarial.service'
 import Swal from 'sweetalert2';
 import { PuestoService } from '../puesto/puesto.service';
 import { Puesto } from '../../../entities/puesto';
+import { ReportesService } from '../reporte/reportes.service';
+import { Parametro } from '../../../entities/parametros/parametro';
+import { throwError } from 'rxjs';
 
 @Component({
   selector: 'app-detalleescalasalarial',
@@ -40,12 +43,16 @@ export class DetalleescalasalarialComponent implements OnInit {
   puestos: Puesto[];
   
   modalOptions: NgbModalOptions;
+  modalOptionsPdf: NgbModalOptions;
   tituloPanel: string = 'DETALLE ESCALA SALARIAL';
   estadoBoton: boolean;
   total: number;
   titulo: string;
   nuevo: boolean;
   estadoPuesto: Boolean;
+  parametro: Parametro = new Parametro();
+  cargando: Boolean = false;
+  reporteUrl: string;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -68,13 +75,22 @@ export class DetalleescalasalarialComponent implements OnInit {
     private puestoService: PuestoService,
     private paginadorService: PaginadorService,
     private ngModal: NgbModal,
-    private categoriaService: CategoriaService) {
-      this.modalOptions = {
-        backdrop: "static",
-        backdropClass: "customBackdrop",
-        keyboard: false
-      };
-    }
+    private categoriaService: CategoriaService,
+    private reporteService: ReportesService
+  ) {
+    this.modalOptions = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false
+    };
+
+    this.modalOptionsPdf = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: 'lg'
+    };
+  }
 
   ngOnInit() {
     this.getAllGestion();
@@ -237,4 +253,37 @@ export class DetalleescalasalarialComponent implements OnInit {
     this.pagina = event-1; 
     this.getBuscarDetalleEscalaSalarial();
   };
+
+  getReporteEscalaSalarial() {
+    this.parametro.tipo = 'pdf';
+    this.parametro.idEscalaSalarial = this.escalaSalarial.idEscalaSalarial;
+    
+    this.reporteService.postReporteEscalaSalarialPdf(this.parametro).pipe(
+      catchError(e => {
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/' + this.parametro.tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte();
+    });
+  }
+
+  openModalPdf(mpdf) {
+    this.ngModal.open(mpdf, this.modalOptionsPdf);
+    this.getReporteEscalaSalarial();
+  }
+
+  visualizarReporte() {
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte);
+  }
 }

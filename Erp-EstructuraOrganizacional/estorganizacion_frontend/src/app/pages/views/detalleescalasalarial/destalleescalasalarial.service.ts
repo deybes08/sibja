@@ -8,6 +8,7 @@ import { DetalleEscalaSalarial } from '../../../entities/detalleescalasalarial';
 import { EscalaSalarial } from '../../../entities/escalasalarial';
 import { Gestion } from '../../../entities/gestion';
 import { OrganoFinanciador } from '../../../entities/organofinanciador';
+import { Parametro } from '../../../entities/parametros/parametro';
 
 @Injectable({
   providedIn: 'root'
