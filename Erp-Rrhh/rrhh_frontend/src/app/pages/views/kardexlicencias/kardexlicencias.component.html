@@ -134,7 +134,7 @@
               <button
                 *ngIf="permiso.estadoJustificacion === 'AUTORIZADO'"
                 class="btn btn-sm btn-info m-l-1"
-                (click)="getCargarReporte(permiso.idJustificacion, 'pdf')"
+                (click)="openModalReporte(permiso.idJustificacion, 'pdf', reportePermiso)"
                 title="Ver reporte"
               >
                 <i class="fa fa-file-pdf"></i>
@@ -393,6 +393,24 @@
     </div>
     <div class="modal-footer p-2">
       <button class="btn btn-default" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #reportePermiso let-c="close" let-d="dismiss">
+  <div class="modal-header bg-info">
+    <h4 class="modal-title text-white">Reporte Solicitud de Permiso</h4>
+    <button type="button" class="close" (click)="close()" aria-hidden="true">×</button>
+  </div>
+  <div class="modal-body">
+    <div class="alert alert-info" *ngIf="cargandoReporte">
+      <span class="spinner align-bottom"></span> <br>
+      <p class="text text-center text-blue"><b>GENERANDO EL REPORTE ...</b></p>
+
+    </div>
+    <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+      <div id="pdfvizualizador">
+      </div>
     </div>
   </div>
 </ng-template>

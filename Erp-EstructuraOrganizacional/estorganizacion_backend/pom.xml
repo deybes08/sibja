@@ -56,6 +56,7 @@
 				</exclusion>
 			</exclusions>
 		</dependency>
+
 		<!--dependencias para jaspert report 6.20.0 -->
 		<dependency>
 			<groupId>net.sf.jasperreports</groupId>
@@ -82,7 +83,6 @@
 			<artifactId>jasperreports-functions</artifactId>
 			<version>6.20.0</version>
 		</dependency>
-		<!-- Fin dependencias de jaspert report 2.20.0 -->
 	</dependencies>
 
 	<dependencyManagement>
@@ -131,6 +131,13 @@
 				<enabled>true</enabled>
 			</snapshots>
 		</repository>
+
+		<!--dependencias para jaspert report 6.1.1 -->
+		<repository>
+			<id>jaspersoft-third-party</id>
+			<url>https://jaspersoft.jfrog.io/jaspersoft/third-party-ce-artifacts/</url>
+		</repository>
+
 	</repositories>
 	<pluginRepositories>
 		<pluginRepository>

@@ -28,7 +28,7 @@
             </div>
         </div>
         <div class="row p-b-5">
-            <div class="col-md-5">
+            <div class="col-md-4">
                 <label class="col-md-8 col-form-label p-l-5 p-r-5">DIRECCION ADMINISTRATIVA</label>
                 <select class="form-control small p-l-5 p-r-5" name="direccionAdministrativa"
                     [(ngModel)]="ddireccionAdministrativa"
@@ -37,14 +37,33 @@
                         [ngValue]="direccionAdministrativa">{{direccionAdministrativa.descripcion}}</option>
                 </select>
             </div>
-            <div class="col-md-5">
+            <div class="col-md-4">
                 <label class="col-md-8 col-form-label p-l-5 p-r-5">UNIDAD ORGANIZACIONAL</label>
                 <select class="form-control small p-l-5 p-r-5" name="unidadOrganizacional"
                     [(ngModel)]="dunidadOrganizacional"
-                    (ngModelChange)="getAllOrganigramaByUnidadOrg()">                    
+                    (ngModelChange)="getAllOrganigramaByUnidadOrg()">
                     <option *ngFor="let unidadOrganizacional of unidadesOrganizacionales"
                         [ngValue]="unidadOrganizacional">{{unidadOrganizacional.descripcion}}</option>
                 </select>
+            </div>
+            <div class="col-md-4">
+              <label class="col-md-12 col-form-label p-l-5 p-r-5 pull-right">GENERAR REPORTES</label>
+              <div class="pull-left">
+                <button
+                  [disabled]="!habilitarBotonReporteEspecifico"
+                  class="btn btn-success mr-2"
+                  (click)="openModalReporte(organigrama.idorganigrama, dunidadOrganizacional.iduo, 'pdf', 'especifico', reporteOrganigrama)"
+                >
+                  Reporte por unidad
+                </button>
+                <button
+                  [disabled]="!habilitarBotonReporteGeneral"
+                  class="btn btn-primary"
+                  (click)="openModalReporte(organigrama.idorganigrama, null, 'pdf', 'general', reporteOrganigrama)"
+                >
+                  Reporte General
+                </button>
+              </div>
             </div>
         </div>
         <div></div>
@@ -56,9 +75,9 @@
                 <table class="table table-hover table-stripet" *ngIf="organigramasDetalles?.length>0">
                     <thead>
                         <tr>
-                            <th>Nro.</th>  
+                            <th>Nro.</th>
                             <th>Escala Salarial</th>
-                            <th>Puesto</th>                          
+                            <th>Puesto</th>
                             <th>Cargo</th>
                             <th class="text-center">Nivel Salarial</th>
                             <th class="text-right">Item</th>
@@ -71,9 +90,9 @@
                     </thead>
                     <tbody>
                         <tr *ngFor="let organigramaDetalle of organigramasDetalles; let i = index">
-                            <td>{{i + 1}}</td> 
+                            <td>{{i + 1}}</td>
                             <td>{{organigramaDetalle.detalleEscalaSalarial.escalaSalarial.denominacion + " [ " + (organigramaDetalle.detalleEscalaSalarial.escalaSalarial.eventual?'EVENTUAL':'ITEM') + " ]"}}</td>
-                            <td>{{organigramaDetalle.detalleEscalaSalarial.puestos.descripcion}}</td>                          
+                            <td>{{organigramaDetalle.detalleEscalaSalarial.puestos.descripcion}}</td>
                             <td>{{organigramaDetalle.cargos.descripcion}}</td>
                             <td class="text-center">{{organigramaDetalle.detalleEscalaSalarial.nivelEscalaSalarial}}</td>
                             <td class="text-right">{{organigramaDetalle.item}}</td>
@@ -89,19 +108,19 @@
                                     *ngIf="organigramaDetalle.estado == 'VIGENTE'">{{organigramaDetalle.estado}}</label>
                             </td>
                             <td>
-                                <a 
-                                href="javascript:void(0)" 
+                                <a
+                                href="javascript:void(0)"
                                 class="btn btn-sm btn-warning mr-1"
-                                (click)="amOrganigramaDet(organigramaDetalle, amorganigramaDet)" 
+                                (click)="amOrganigramaDet(organigramaDetalle, amorganigramaDet)"
                                 [hidden]="organigramaDetalle.estado !=='BORRADOR'"
                                 >
                                     <i class="fa fa-edit"></i>
                                 </a>
 
-                                <a 
-                                href="javascript:void(0)" 
+                                <a
+                                href="javascript:void(0)"
                                 class="btn btn-sm btn-danger"
-                                (click)="delete(organigramaDetalle)" 
+                                (click)="delete(organigramaDetalle)"
                                 [hidden]="organigramaDetalle.estado !=='BORRADOR'">
                                     <i class="fa fa-trash"></i>
                                 </a>
@@ -109,16 +128,16 @@
                         </tr>
                     </tbody>
                 </table>
-                
-                <ngb-pagination 
-                class="d-flex justify-content-center table-responsive" 
-                *ngIf="organigramasDetalles?.length>0" 
-                (pageChange)="cambioPagina($event)" 
-                [collectionSize]="totalElements" 
+
+                <ngb-pagination
+                class="d-flex justify-content-center table-responsive"
+                *ngIf="organigramasDetalles?.length>0"
+                (pageChange)="cambioPagina($event)"
+                [collectionSize]="totalElements"
                 [(page)]="currenPage"
-                [pageSize]="itemsPage" 
-                [maxSize]="10" 
-                [rotate]="true" 
+                [pageSize]="itemsPage"
+                [maxSize]="10"
+                [rotate]="true"
                 [boundaryLinks]="true"
                 >
                     <ng-template ngbPaginationPrevious>Anterior</ng-template>
@@ -134,37 +153,37 @@
     <div class="modal-header">
         <h4 class="modal-title">{{ titulo }}</h4>
     </div>
-    <div class="modal-body">    
+    <div class="modal-body">
         <div class="row">
             <p class="text text-danger">(*) Campos Obligatorios</p>
-        </div>    
+        </div>
         <form class="form-horizontal form-bordered" #myForm="ngForm">
             <div class="form-group row">
                 <label class="col-md-4 col-form-label p-l-5 p-r-5">Unidad Organizacional:</label>
-                <div class="col-md-8  p-l-5 p-r-5"> 
+                <div class="col-md-8  p-l-5 p-r-5">
                     <input type="text" class="form-control" value="{{cabecera}}" name="codigo" readonly/>
-                </div>            
-            </div> 
+                </div>
+            </div>
             <div class="form-group row">
                 <label class="col-md-4 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>&nbsp;Escala Salarial:</label>
                 <div class="col-md-8  p-l-5 p-r-5">
-                    <select  
-                    [compareWith]="compararEscalaSalarial"  
-                    class="form-control" 
-                    name="escalaSalarial" 
-                    [(ngModel)]="escalaSalarial" 
-                    (ngModelChange)="(getDetalleEscalaSalarialDisponible(escalaSalarial))" 
+                    <select
+                    [compareWith]="compararEscalaSalarial"
+                    class="form-control"
+                    name="escalaSalarial"
+                    [(ngModel)]="escalaSalarial"
+                    (ngModelChange)="(getDetalleEscalaSalarialDisponible(escalaSalarial))"
                     [disabled]="!nuevo">
                         <option *ngFor="let escalaSalarial of escalaSalariales" [ngValue]="escalaSalarial">{{escalaSalarial.denominacion + " [ " + (escalaSalarial.eventual?'EVENTUAL':'ITEM') + " ]"}}</option>
-                    </select>                     
+                    </select>
                 </div>
-            </div>  
+            </div>
             <div class="form-group row">
                 <label class="col-md-4 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>&nbsp;Puesto:</label>
                 <div class="col-md-8  p-l-5 p-r-5" *ngIf="nuevo">
                     <select  [compareWith]="compararDetalleEscalaSalarial"  class="form-control" name="detalleEscalaSalarial" [(ngModel)]="organigramaDetalle.detalleEscalaSalarial">
                         <option *ngFor="let detalleEscalaSalarial of detalleEscalaSalariales" [ngValue]="detalleEscalaSalarial">{{ detalleEscalaSalarial.puestos.descripcion }}</option>
-                    </select>                     
+                    </select>
                 </div>
                 <div class="col-md-8  p-l-5 p-r-5" *ngIf="!nuevo">
                     {{ organigramaDetalle.detalleEscalaSalarial.puestos.descripcion }}
@@ -175,9 +194,9 @@
                 <div class="col-md-8  p-l-5 p-r-5">
                     <select  [compareWith]="compararCargo"  class="form-control" name="dcargo" [(ngModel)]="organigramaDetalle.cargos" [disabled]="!nuevo">
                         <option *ngFor="let cargo of cargos" [ngValue]="cargo">{{cargo.descripcion}}</option>
-                    </select>                     
+                    </select>
                 </div>
-            </div>       
+            </div>
             <div class="form-group row">
                 <label class="col-md-4 col-form-label p-l-5 p-r-5"><b class="text-danger text-right">*</b>&nbsp;Item
                     :</label>
@@ -189,21 +208,21 @@
                         required>
                     <div class="invalid-feedback">
                         <strong *ngIf="item?.errors?.required">Campo requerido</strong>
-                    </div>                    
+                    </div>
                 </div>
-            </div>            
-            <div class="form-group row">                
+            </div>
+            <div class="form-group row">
                 <label class="col-md-4 col-form-label p-l-5 p-r-5" for="fechaInicio"><b class="text-danger">*</b>&nbsp;Fecha Inicio:</label>
                 <div class="col-md-8  p-l-5 p-r-5">
-                    <mat-form-field appearance="standard">                    
+                    <mat-form-field appearance="standard">
                         <mat-label>Escoja la Fecha</mat-label>
                         <input matInput [matDatepicker]="picker1" [(ngModel)]="organigramaDetalle.fechaInicio" name="fechaInicio" [formControl]="startDate" required readonly>
                         <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
                         <mat-datepicker #picker1></mat-datepicker>
-                    </mat-form-field> 
+                    </mat-form-field>
                 </div>
             </div>
-            <div class="form-group row">                
+            <div class="form-group row">
                 <label class="col-md-4 col-form-label p-l-5 p-r-5" for="fechafin">&nbsp;Fecha Fin:</label>
                 <div class="col-md-8  p-l-5 p-r-5">
                     <mat-form-field appearance="standard">
@@ -211,9 +230,9 @@
                         <input matInput [matDatepicker]="picker" [(ngModel)]="organigramaDetalle.fechaFin" name="fechaFin" [min]="startDate.value" [formControl]="endDate" readonly>
                         <mat-datepicker-toggle matSuffix [for]="picker"></mat-datepicker-toggle>
                         <mat-datepicker #picker></mat-datepicker>
-                    </mat-form-field>     
+                    </mat-form-field>
                 </div>
-            </div> 
+            </div>
             <div class="form-group row">
                 <label for="permitirConsultoria" class="col-form-label p-l-5 p-r-5">Permitir Consultoria</label><br>
                 <div class="switcher">
@@ -232,3 +251,38 @@
     </div>
 </ng-template>
 <!-- end modal -->
+<ng-template #reporteOrganigrama let-c="close" let-d="dismiss">
+  <div class="modal-header bg-info">
+    <h4 class="modal-title text-white">Reporte Organigrama</h4>
+    <button type="button" class="close" (click)="close()" aria-hidden="true">×</button>
+  </div>
+  <div class="modal-body">
+    <div class="panel border">
+      <div class="panel-body">
+        <div class="pull-right">
+          <button
+            class="btn btn-lime mr-2"
+            (click)="openModalReporte(parametrosReporte.idOrganigrama, parametrosReporte.idUnidadOrganizacional, 'xlsx', tipoReporte, reporteOrganigrama)"
+          >
+            <i class="fa fa-file-excel"></i> Exportar a EXCEL con formato
+          </button>
+          <button
+            class="btn btn-outline-success"
+            (click)="getCargarReporteExcel('xlsx')"
+          >
+            <i class="fa fa-file-excel"></i> Exportar a EXCEL sin formato
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-info" *ngIf="cargando">
+      <span class="spinner align-bottom"></span> <br>
+      <p class="text text-center text-blue"><b>GENERANDO EL REPORTE ...</b></p>
+
+    </div>
+    <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+      <div id="pdfvizualizador">
+      </div>
+    </div>
+  </div>
+</ng-template>

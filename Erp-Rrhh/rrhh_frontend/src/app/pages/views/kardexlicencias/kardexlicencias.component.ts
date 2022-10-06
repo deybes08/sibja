@@ -20,7 +20,13 @@ import {RevisionPermiso} from '../../../entities/RevisionPermiso';
 import {ParametrosReporte} from '../../../parametros/ParametrosReporte';
 import {catchError} from 'rxjs/operators';
 import {throwError} from 'rxjs';
-import {desabilitarFechas, getCongiguracionCalendario, getDiaSemana, getFechaInicio} from './calculos';
+import {
+  desabilitarFechas,
+  getCongiguracionCalendario,
+  getDiaSemana,
+  getFechaInicio,
+  getTotalDiasMes
+} from './calculos';
 
 
 @Component({
@@ -59,6 +65,8 @@ export class KardexlicenciasComponent implements OnInit {
   detallePermiso: {};
   parametrosReporte: ParametrosReporte;
   reporteUrl: string;
+  cargandoReporte: boolean;
+  modalOptionsReporte: NgbModalOptions;
 
   /********** calendar **************/
   date: { year: number, month: number };
@@ -106,6 +114,14 @@ export class KardexlicenciasComponent implements OnInit {
       centered: true
     };
 
+    this.modalOptionsReporte = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      centered: true,
+      size: 'xl'
+    };
+
     config.outsideDays = 'hidden'; // se ocultan los días que no pertenencen al mes
     const hoy = new Date();
     this.dateSelect = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
@@ -126,40 +142,36 @@ export class KardexlicenciasComponent implements OnInit {
     this.pFechas = true;
     this.detallePermiso = {};
     this.parametrosReporte = new ParametrosReporte();
+    this.cargandoReporte = false;
   }
 
   obtenerFechasPermitidas() {
-    //debugger
+    // debugger
     let diasParaHabilitar = 0;
     let fechaHabilitada: NgbDate;
-    const diaSemana = this.calendar.getWeekday(new NgbDate(this.valorFechaInicioModal.year, this.valorFechaInicioModal.month, this.valorFechaInicioModal.day));
-    const totalDiasMes = new Date(this.valorFechaInicioModal.year, this.valorFechaInicioModal.month, 0).getDate();
+    const diaSemana = getDiaSemana({
+      year: this.valorFechaInicioModal.year,
+      month: this.valorFechaInicioModal.month,
+      day: this.valorFechaInicioModal.day
+    }, this.calendar);
+    const totalDiasMes = getTotalDiasMes(new NgbDate(this.valorFechaInicioModal.year, this.valorFechaInicioModal.month, 0));
     const totalDiasSemana = 7;
     const diasRestantesSemana = totalDiasSemana - diaSemana;
     const diasNoHabiles = 2;
     const diasDisponibles = diasRestantesSemana - diasNoHabiles;
     const diasSolicitados = this.tipoPermiso.cantidadMaxima;
 
-    if (diasSolicitados > diasDisponibles) {
+    if (diasSolicitados > diasDisponibles + 1) {
       diasParaHabilitar = diasSolicitados + diasNoHabiles;
     } else {
       diasParaHabilitar = diasSolicitados;
     }
-    if (this.valorFechaInicioModal.day + diasParaHabilitar > totalDiasMes) {
+    if (this.valorFechaInicioModal.day + diasParaHabilitar >= totalDiasMes) {
+      this.valorFechaTerminoModal.year = this.valorFechaInicioModal.year;
       this.valorFechaTerminoModal.month = this.valorFechaInicioModal.month + 1;
       this.valorFechaTerminoModal.day = (diasParaHabilitar + this.valorFechaInicioModal.day) - totalDiasMes;
       // this.valorFechaTerminoModal.day -= 1;
       this.valorFechaTerminoModal.year = this.valorFechaInicioModal.year;
-      fechaHabilitada = new NgbDate(
-        this.valorFechaInicioModal.year,
-        this.valorFechaTerminoModal.month,
-        this.valorFechaTerminoModal.day
-      );
-      console.log('fechaHabilitada', fechaHabilitada);
-    } else if (this.valorFechaInicioModal.day + diasParaHabilitar === totalDiasMes) {
-      this.valorFechaTerminoModal.year = this.valorFechaInicioModal.year;
-      this.valorFechaTerminoModal.month = this.valorFechaInicioModal.month + 1;
-      this.valorFechaTerminoModal.day = (diasParaHabilitar + this.valorFechaInicioModal.day) - totalDiasMes;
       fechaHabilitada = new NgbDate(
         this.valorFechaInicioModal.year,
         this.valorFechaTerminoModal.month,
@@ -179,6 +191,7 @@ export class KardexlicenciasComponent implements OnInit {
     }
 
     this.minDateFin = getCongiguracionCalendario(this.valorFechaInicioModal).minDate;
+    this.valorFechaTerminoModal = this.valorFechaInicioModal;
     this.isDisabledInicio = desabilitarFechas((date: NgbDate) => {
       // deshabilita los fines de semana, los dias anteriores a la fecha actual solo del mes actual
       return this.calendar.getWeekday(date) >= 6
@@ -487,6 +500,11 @@ export class KardexlicenciasComponent implements OnInit {
 
   }
 
+  openModalReporte(idJustificacion: number, tipo: string, reportePermiso) {
+    this.cargandoReporte = true;
+    this.ngModal.open(reportePermiso, this.modalOptionsReporte);
+    this.getCargarReporte(idJustificacion, tipo);
+  }
   getCargarReporte(idJustificacion: number, tipo: string) {
     this.parametrosReporte.id_justificacion = idJustificacion;
     this.parametrosReporte.tipo = tipo;
@@ -496,17 +514,34 @@ export class KardexlicenciasComponent implements OnInit {
         return throwError(e);
       })
     ).subscribe(data => {
+      this.cargandoReporte = false;
       const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
       this.reporteUrl = window.URL.createObjectURL(file);
-      console.log(this.reporteUrl);
-      window.open(this.reporteUrl);
-      const a = document.createElement('a');
-      a.href = this.reporteUrl;
-      a.target = '_blank';
-      a.download = 'SolicitudPermiso.pdf';
-      document.body.appendChild(a);
-      a.click();
+      this.visualizarReporte();
     });
+  }
+
+  visualizarReporte() {
+    if (this.parametrosReporte.tipo === 'pdf') {
+
+      const reporte = document.createElement('embed');
+      reporte.setAttribute('style', 'display:block;');
+      reporte.src = this.reporteUrl;
+      reporte.type = 'application/pdf';
+      reporte.width = '100%';
+      reporte.height = '600px';
+      document.getElementById('pdfvizualizador').appendChild(reporte);
+    }
+
+    if (this.parametrosReporte.tipo === 'xlsx') {
+      const reporte = document.createElement('a');
+      reporte.setAttribute('style', 'display:none;');
+      document.body.appendChild(reporte);
+      reporte.href = this.reporteUrl;
+      reporte.download = 'SolicitudPermiso.' + this.parametrosReporte.tipo;
+      reporte.click();
+    }
+
   }
 
   close(): void {
