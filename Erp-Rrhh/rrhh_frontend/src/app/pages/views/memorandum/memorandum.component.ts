@@ -365,7 +365,7 @@ export class MemorandumComponent implements OnInit {
   darBaja(asignacionMunicipio) {
     swal.fire({
       title: 'Estás seguro?',
-      text: `¡Daras de baja el centro de salud: ${asignacionMunicipio.municipio.descripcion}!`,
+      text: `Los centros de salud asignados al municipio: ${asignacionMunicipio.municipio.descripcion} también serán dados de baja.`,
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#00acac',

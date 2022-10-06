@@ -247,7 +247,8 @@ where m.idpersona = 413]]>
     uo.descripcion AS unidad_organizacional,
     o.descripcion as oficina, 
     p4.descripcion as puesto, 
-    des.haber_basico 
+    des.haber_basico,
+    i.descripcion as infraestructura
    FROM 
      rrhh.administrativo m 
      JOIN nucleo.persona p USING (idpersona)
@@ -262,9 +263,10 @@ where m.idpersona = 413]]>
      JOIN estructura_organizacional.unidad_organizacional uo ON uo.iduo = od.iduo
      join estructura_organizacional.detalle_escala_salarial des on des.id_detalle_escala_salarial = od.id_detalle_escala_salarial 
      join estructura_organizacional.puestos p4 on p4.idpuesto = des.idpuesto 
+     join rrhh.infraestructura i on i.id_infraestructura = uo.id_infraestructura 
   WHERE od.item::text = 'N/C'::text 
   and uo.iduo::varchar ilike  $P{iduo} 
-  ORDER BY p.primer_apellido, p.segundo_apellido, p.nombres;]]>
+  ORDER BY i.descripcion, uo.descripcion, p.primer_apellido, p.segundo_apellido, p.nombres;]]>
 	</queryString>
 	<field name="idpersona" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="idpersona"/>
@@ -399,10 +401,72 @@ where m.idpersona = 413]]>
 		<property name="com.jaspersoft.studio.field.label" value="haber_basico"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="detalle_escala_salarial"/>
 	</field>
+	<field name="infraestructura" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="infraestructura"/>
+		<property name="com.jaspersoft.studio.field.label" value="infraestructura"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="infraestructura"/>
+	</field>
 	<variable name="contador" class="java.lang.Integer" calculation="Count">
 		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
 		<initialValueExpression><![CDATA[1]]></initialValueExpression>
 	</variable>
+	<group name="Group1">
+		<groupExpression><![CDATA[$F{infraestructura}]]></groupExpression>
+		<groupHeader>
+			<band height="10">
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<textField textAdjust="StretchHeight" pattern="#,###">
+					<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="1" y="0" width="555" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="6c2d3aaa-c7a1-458b-ba9e-cb3da1c5be7e">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box topPadding="3" leftPadding="3" bottomPadding="3" rightPadding="3">
+						<pen lineWidth="0.25"/>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="9" isBold="false"/>
+						<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{infraestructura}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="Group2">
+		<groupExpression><![CDATA[$F{unidad_organizacional}]]></groupExpression>
+		<groupHeader>
+			<band height="10">
+				<textField textAdjust="StretchHeight" pattern="#,###">
+					<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="1" y="0" width="555" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="7261e980-8a00-4b3f-8ba7-e3d57eaba577">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box topPadding="3" leftPadding="3" bottomPadding="3" rightPadding="3">
+						<pen lineWidth="0.25"/>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="9" isBold="false"/>
+						<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{unidad_organizacional}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
 	<background>
 		<band height="736" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="cm"/>
@@ -528,8 +592,7 @@ where m.idpersona = 413]]>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["LISTA DE PERSONAL ADMINISTRATIVO\n"+
-$F{unidad_organizacional}]]></textFieldExpression>
+					<textFieldExpression><![CDATA["LISTA DE PERSONAL ADMINISTRATIVO"]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>

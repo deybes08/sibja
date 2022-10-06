@@ -60,12 +60,13 @@ public class ReportePersonalRestCtrl {
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
         String iduo = parametrosReportePersonal.getIduo().toString();
-        String unidadOrganizacional = parametrosReportePersonal.getUnidadOrganizacional();
+        String idInfraestructura = parametrosReportePersonal.getIdInfraestructura().toString();
 
-        if ("2".equals(parametrosReportePersonal.getIduo().toString())) {
+        if ("0".equals(iduo)) {
             iduo = "%";
-            unidadOrganizacional = "COORDINACIÓN NACIONAL";
-            System.out.println("entra %");
+        }
+        if ("0".equals(idInfraestructura)) {
+            idInfraestructura = "%";
         }
 
         Map<String, Object> datos = new HashMap<>();
@@ -75,7 +76,7 @@ public class ReportePersonalRestCtrl {
         datos.put("format", parametrosReportePersonal.getTipo());
         datos.put("usuario", parametrosReportePersonal.getUsuario());
         datos.put("iduo", iduo);
-        datos.put("unidadOrganizacional", unidadOrganizacional);
+        datos.put("idInfraestructura", idInfraestructura);
         datos.put("tipo", parametrosReportePersonal.getTipo());
 
         System.out.println("datos" + datos);
@@ -123,12 +124,23 @@ public class ReportePersonalRestCtrl {
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+        
+        String iduo = parametrosReportePersonal.getIduo().toString();
+        String idInfraestructura = parametrosReportePersonal.getIdInfraestructura().toString();
 
+        if ("0".equals(iduo)) {
+            iduo = "%";
+        }
+        if ("0".equals(idInfraestructura)) {
+            idInfraestructura = "%";
+        }
+        
         Map<String, Object> datos = new HashMap<>();
         datos.put("format", parametrosReportePersonal.getTipo());
         datos.put("usuario", parametrosReportePersonal.getUsuario());
-        datos.put("iduo", parametrosReportePersonal.getIduo());
-
+        datos.put("iduo", iduo);
+        datos.put("idInfraestructura", idInfraestructura);
+        
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
@@ -151,8 +163,7 @@ public class ReportePersonalRestCtrl {
             logger.error(e.toString());
         }
     }
-    
-    
+
     @PostMapping("/reportePersonal/administrativo")
     public void reportePersonalAdministrativo(HttpServletResponse response, @RequestBody ParametrosReportePersonal parametrosReportePersonal) throws JRException, IOException, SQLException {
 
@@ -165,12 +176,13 @@ public class ReportePersonalRestCtrl {
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
         String iduo = parametrosReportePersonal.getIduo().toString();
-        String unidadOrganizacional = parametrosReportePersonal.getUnidadOrganizacional();
+        String idInfraestructura = parametrosReportePersonal.getIdInfraestructura().toString();
 
-        if ("2".equals(parametrosReportePersonal.getIduo().toString())) {
+        if ("0".equals(iduo)) {
             iduo = "%";
-            unidadOrganizacional = "COORDINACIÓN NACIONAL";
-            System.out.println("entra %");
+        }
+        if ("0".equals(idInfraestructura)) {
+            idInfraestructura = "%";
         }
 
         Map<String, Object> datos = new HashMap<>();
@@ -180,7 +192,7 @@ public class ReportePersonalRestCtrl {
         datos.put("format", parametrosReportePersonal.getTipo());
         datos.put("usuario", parametrosReportePersonal.getUsuario());
         datos.put("iduo", iduo);
-        datos.put("unidadOrganizacional", unidadOrganizacional);
+        datos.put("idInfraestructura", idInfraestructura);
         datos.put("tipo", parametrosReportePersonal.getTipo());
 
         System.out.println("datos" + datos);
@@ -219,7 +231,7 @@ public class ReportePersonalRestCtrl {
             logger.error(e.toString());
         }
     }
-    
+
     /*reportes excel sin formato*/
     @PostMapping("/reportePersonal/administrativo-excel")
     public void reportePersonalAdministrativoExcel(HttpServletResponse response, @RequestBody ParametrosReportePersonal parametrosReportePersonal) throws JRException, IOException, SQLException {
@@ -229,10 +241,16 @@ public class ReportePersonalRestCtrl {
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
+        String iduo = parametrosReportePersonal.getIduo().toString();
+
+        if ("0".equals(iduo)) {
+            iduo = "%";
+        }
+
         Map<String, Object> datos = new HashMap<>();
         datos.put("format", parametrosReportePersonal.getTipo());
         datos.put("usuario", parametrosReportePersonal.getUsuario());
-        datos.put("iduo", parametrosReportePersonal.getIduo());
+        datos.put("iduo", iduo);
 
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
@@ -256,9 +274,134 @@ public class ReportePersonalRestCtrl {
             logger.error(e.toString());
         }
     }
-    
+
     @PostMapping("/reportePersonal")
     public void reportePersona(HttpServletResponse response, @RequestBody ParametrosReportePersonal parametrosReportePersonal) throws JRException, IOException, SQLException {
+
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
+        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
+        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte + "/personal").resolve("reporteGeneralAcefalias.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        String iduo = parametrosReportePersonal.getIduo().toString();
+        String idInfraestructura = parametrosReportePersonal.getIdInfraestructura().toString();
+        String condicionLaboral = parametrosReportePersonal.getCondicionLaboral();
+
+        if ("0".equals(iduo)) {
+            iduo = "%";
+        }
+        if ("0".equals(idInfraestructura)) {
+            idInfraestructura = "%";
+        }
+        if ("0".equals(condicionLaboral)) {
+            condicionLaboral = "%";
+        }
+
+        Map<String, Object> datos = new HashMap<>();
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("dirmagua", dirmagua.toString());
+        datos.put("dirlogopie", dirlogopie.toString());
+        datos.put("format", parametrosReportePersonal.getTipo());
+        datos.put("usuario", parametrosReportePersonal.getUsuario());
+        datos.put("tipo", parametrosReportePersonal.getTipo());
+        datos.put("iduo", iduo);
+        datos.put("idInfraestructura", idInfraestructura);
+        datos.put("condicionLaboral", condicionLaboral);
+
+        try ( Connection conexion = primaryDataSource.getConnection();) {
+
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
+
+            if (parametrosReportePersonal.getTipo().equals("pdf")) {
+                response.setContentType("application/x-pdf");
+            } else {
+                response.setContentType("application/vnd.ms-excel");
+            }
+
+            response.setHeader("Content-disposition", "inline; filename=reporteGeneralAcefalias." + parametrosReportePersonal.getTipo());
+
+            OutputStream outStream = response.getOutputStream();
+
+            if (parametrosReportePersonal.getTipo().equals("pdf")) {
+                JasperExportManager.exportReportToPdfStream(jasperPrint, outStream);
+            }
+            if (parametrosReportePersonal.getTipo().equals("xlsx")) {
+                JRXlsxExporter exporter = new JRXlsxExporter();
+                exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+                exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+                SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+                configuration.setOnePagePerSheet(true);
+                configuration.setDetectCellType(true);
+                exporter.setConfiguration(configuration);
+                exporter.exportReport();
+            }
+
+        } catch (JRException | SQLException e) {
+            e.printStackTrace();
+            logger.error("Error");
+            logger.error(e.toString());
+        }
+    }
+
+    /*reportes excel sin formato*/
+    @PostMapping("/reportePersonal/excel")
+    public void reoortPersonalExcel(HttpServletResponse response, @RequestBody ParametrosReportePersonal parametrosReportePersonal) throws JRException, IOException, SQLException {
+
+        Path reporte = Paths.get(rutareporte + "/personal").resolve("reporteGeneralAcefaliasExcel.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        String iduo = parametrosReportePersonal.getIduo().toString();
+        String idInfraestructura = parametrosReportePersonal.getIdInfraestructura().toString();
+        String condicionLaboral = parametrosReportePersonal.getCondicionLaboral();
+
+        if ("0".equals(iduo)) {
+            iduo = "%";
+        }
+        if ("0".equals(idInfraestructura)) {
+            idInfraestructura = "%";
+        }
+        if ("0".equals(condicionLaboral)) {
+            condicionLaboral = "%";
+        }
+
+        Map<String, Object> datos = new HashMap<>();
+        datos.put("format", parametrosReportePersonal.getTipo());
+        datos.put("usuario", parametrosReportePersonal.getUsuario());
+        datos.put("tipo", parametrosReportePersonal.getTipo());
+        datos.put("iduo", iduo);
+        datos.put("idInfraestructura", idInfraestructura);
+        datos.put("condicionLaboral", condicionLaboral);
+
+        try ( Connection conexion = primaryDataSource.getConnection();) {
+
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
+
+            response.setContentType("application/vnd.ms-excel");
+            response.setHeader("Content-disposition", "inline; filename=reporteGeneralAcefaliasExcel." + parametrosReportePersonal.getTipo());
+
+            OutputStream outStream = response.getOutputStream();
+            JRXlsxExporter exporter = new JRXlsxExporter();
+            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+            configuration.setOnePagePerSheet(true);
+            configuration.setDetectCellType(true);
+            exporter.setConfiguration(configuration);
+            exporter.exportReport();
+        } catch (JRException | SQLException e) {
+            e.printStackTrace();
+            logger.error("Error");
+            logger.error(e.toString());
+        }
+    }
+    
+    @PostMapping("/reportePersonal/reporteAcefalias")
+    public void reporteAcefalias(HttpServletResponse response, @RequestBody ParametrosReportePersonal parametrosReportePersonal) throws JRException, IOException, SQLException {
 
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
@@ -269,12 +412,17 @@ public class ReportePersonalRestCtrl {
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
         String iduo = parametrosReportePersonal.getIduo().toString();
-        String unidadOrganizacional = parametrosReportePersonal.getUnidadOrganizacional();
+        String idInfraestructura = parametrosReportePersonal.getIdInfraestructura().toString();
+        String condicionLaboral = parametrosReportePersonal.getCondicionLaboral();
 
-        if ("2".equals(parametrosReportePersonal.getIduo().toString())) {
+        if ("0".equals(iduo)) {
             iduo = "%";
-            unidadOrganizacional = "COORDINACIÓN NACIONAL";
-            System.out.println("entra %");
+        }
+        if ("0".equals(idInfraestructura)) {
+            idInfraestructura = "%";
+        }
+        if ("0".equals(condicionLaboral)) {
+            condicionLaboral = "%";
         }
 
         Map<String, Object> datos = new HashMap<>();
@@ -283,12 +431,10 @@ public class ReportePersonalRestCtrl {
         datos.put("dirlogopie", dirlogopie.toString());
         datos.put("format", parametrosReportePersonal.getTipo());
         datos.put("usuario", parametrosReportePersonal.getUsuario());
-        datos.put("iduo", iduo);
-        datos.put("unidadOrganizacional", unidadOrganizacional);
         datos.put("tipo", parametrosReportePersonal.getTipo());
-        datos.put("condicionLaboral", parametrosReportePersonal.getCondicionLaboral());
-
-        System.out.println("datos acefalia" + datos);
+        datos.put("iduo", iduo);
+        datos.put("idInfraestructura", idInfraestructura);
+        datos.put("condicionLaboral", condicionLaboral);
 
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
@@ -326,30 +472,35 @@ public class ReportePersonalRestCtrl {
     }
     
     /*reportes excel sin formato*/
-    @PostMapping("/reportePersonal/excel")
-    public void reoortPersonalExcel(HttpServletResponse response, @RequestBody ParametrosReportePersonal parametrosReportePersonal) throws JRException, IOException, SQLException {
+    @PostMapping("/reportePersonal/reporteAcefalias/excel")
+    public void reoortPersonalAcefaliasExcel(HttpServletResponse response, @RequestBody ParametrosReportePersonal parametrosReportePersonal) throws JRException, IOException, SQLException {
 
         Path reporte = Paths.get(rutareporte + "/personal").resolve("reporteAcefaliasExcel.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
-        
-        String iduo = parametrosReportePersonal.getIduo().toString();
-        String unidadOrganizacional = parametrosReportePersonal.getUnidadOrganizacional();
 
-        if ("2".equals(parametrosReportePersonal.getIduo().toString())) {
+        String iduo = parametrosReportePersonal.getIduo().toString();
+        String idInfraestructura = parametrosReportePersonal.getIdInfraestructura().toString();
+        String condicionLaboral = parametrosReportePersonal.getCondicionLaboral();
+
+        if ("0".equals(iduo)) {
             iduo = "%";
-            unidadOrganizacional = "COORDINACIÓN NACIONAL";
-            System.out.println("entra %");
         }
-        
+        if ("0".equals(idInfraestructura)) {
+            idInfraestructura = "%";
+        }
+        if ("0".equals(condicionLaboral)) {
+            condicionLaboral = "%";
+        }
+
         Map<String, Object> datos = new HashMap<>();
         datos.put("format", parametrosReportePersonal.getTipo());
         datos.put("usuario", parametrosReportePersonal.getUsuario());
-        datos.put("iduo", iduo);
-        datos.put("unidadOrganizacional", unidadOrganizacional);
         datos.put("tipo", parametrosReportePersonal.getTipo());
-        datos.put("condicionLaboral", parametrosReportePersonal.getCondicionLaboral());
+        datos.put("iduo", iduo);
+        datos.put("idInfraestructura", idInfraestructura);
+        datos.put("condicionLaboral", condicionLaboral);
 
         try ( Connection conexion = primaryDataSource.getConnection();) {
 

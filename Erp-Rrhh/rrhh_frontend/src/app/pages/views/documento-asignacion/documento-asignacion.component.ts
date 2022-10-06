@@ -46,7 +46,7 @@ export class DocumentoAsignacionComponent implements OnInit {
 
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
-  tituloPanel: String = 'Asignación de centros de salud a medicos';
+  tituloPanel: String = 'Asignación de centros de salud a médicos';
   titulomodal: String;
   total: number = 0;
   verDetalleAsignacion: Boolean = true;
@@ -265,6 +265,7 @@ export class DocumentoAsignacionComponent implements OnInit {
         this.asignacionCentroSaludService.updateAsignacionCentroSalud(asignacionCentroSalud)
         .subscribe((response) => {
           swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');
+          this.getCentroSaludDisponibles();
           this.getAsignacionCentroSalud();
         });
       }

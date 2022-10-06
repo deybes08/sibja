@@ -4,21 +4,34 @@
       
       <div class="col-md-4">
         <div class="input-group">
+          <label class="col-form-label text-right p-r-5">Infraestructura:</label>
+          <select
+            name="iduo"
+            id="iduo"
+            class="form form-control"
+            [(ngModel)]="parametrosReportePersonal.idInfraestructura"
+            (change)="getUnidadesOrganizacionales(parametrosReportePersonal.idInfraestructura)"
+          >
+            <option value="undefined" disabled>Seleccione una opción</option>
+            <option value="0" selected>TODOS</option>
+            <option *ngFor="let item of infraestructuras" [value]="item.idInfraestructura">{{ item.descripcion }}</option>
+          </select>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="input-group">
           <label class="col-form-label text-right p-r-5">Unidad Organizacional:</label>
           <select
             name="iduo"
             id="iduo"
             class="form form-control"
             [(ngModel)]="parametrosReportePersonal.iduo"
-            (change)="elegirUnidad($event.target.value)"
           >
-            <option value="undefined" disabled selected>Seleccione una opción</option>
-            <option *ngFor="let dpto of unidades" [value]="dpto.iduo">{{ dpto.descripcion }}</option>
+            <option value="undefined" disabled>Seleccione una opción</option>
+            <option value="0" selected>TODOS</option>
+            <option *ngFor="let item of unidades" [value]="item.iduo">{{ item.descripcion }}</option>
           </select>
         </div>
-      </div>
-      <div class="col-md-4">
-       
       </div>
       <div class="col-md-4 text-right">
         <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
