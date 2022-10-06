@@ -218,11 +218,10 @@ where m.idpersona = 413]]>
 	<parameter name="iduo" class="java.lang.String"/>
 	<parameter name="condicionLaboral" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[select * from rrhh.f_reporte_acefalias (
-	 $P{iduo} ,  $P{idInfraestructura} ,$P{condicionLaboral} 
-	 
-	
-)]]>
+		<![CDATA[select * from rrhh.f_reporte_acefalias(
+		 $P{iduo} , $P{idInfraestructura} ,  $P{condicionLaboral} 
+)  
+where id_condicion_laboral isnull]]>
 	</queryString>
 	<field name="infraestructura" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="infraestructura"/>

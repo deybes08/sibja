@@ -52,4 +52,12 @@ export class ReportePersonalService {
     return this.http.get<any>(`${this.hostUo}/inf/${id}`);
   }
 
+  getReportePersonalAcefalias(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
+    return this.http.post<any>(`${this.host}/reporteAcefalias`, parametrosReportePersonal, httpOptionsPDF);
+  }
+
+  getReportePersonalAcefaliasExcel(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
+    return this.http.post<any>(`${this.host}/reporteAcefalias/excel`, parametrosReportePersonal, httpOptionsPDF);
+  }  
+
  }

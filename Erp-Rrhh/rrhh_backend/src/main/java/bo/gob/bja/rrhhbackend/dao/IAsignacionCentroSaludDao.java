@@ -27,6 +27,6 @@ public interface IAsignacionCentroSaludDao extends JpaRepository<AsignacionCentr
             + "from nucleo.centro_salud cs, rrhh.documento_asignacion da\n"
             + "where id_municipio = :idMunicipio and da.idpersona = :idPersona\n"
             + "and cs.id_centro_salud = acs.id_centro_salud \n"
-            + "and da.id_documento_asignacion = acs.id_documento_asignacion  ", nativeQuery = true)
-    void bajaCentrosDeSaludPorIdMunicipio(Long idMunicipio, Long idPersona);
+            + "and da.id_documento_asignacion = acs.id_documento_asignacion returning acs.*  ", nativeQuery = true)
+    List<AsignacionCentroSalud> bajaCentrosDeSaludPorIdMunicipio(Long idMunicipio, Long idPersona);
 }

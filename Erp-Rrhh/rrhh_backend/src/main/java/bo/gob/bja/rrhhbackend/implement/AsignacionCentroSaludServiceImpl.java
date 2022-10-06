@@ -53,7 +53,7 @@ public class AsignacionCentroSaludServiceImpl implements IAsignacionCentroSaludS
     
     @Override
     @Modifying
-    public void bajaCentrosDeSaludPorIdMunicipio(Long idMunicipio, Long idPersona) {
-        asignacionCentroSaludSaludDao.bajaCentrosDeSaludPorIdMunicipio(idMunicipio, idPersona);
+    public List<AsignacionCentroSalud> bajaCentrosDeSaludPorIdMunicipio(Long idMunicipio, Long idPersona) {
+        return asignacionCentroSaludSaludDao.bajaCentrosDeSaludPorIdMunicipio(idMunicipio, idPersona);
     }
 }

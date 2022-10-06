@@ -18,5 +18,5 @@ public interface IAsignacionCentroSaludService {
 
     public List<AsignacionCentroSalud> findCentrosSaludAsignadosMedico(Long idPersona);
     
-    public void bajaCentrosDeSaludPorIdMunicipio(Long idMunicipio, Long idPersona);
+    public List<AsignacionCentroSalud> bajaCentrosDeSaludPorIdMunicipio(Long idMunicipio, Long idPersona);
 }

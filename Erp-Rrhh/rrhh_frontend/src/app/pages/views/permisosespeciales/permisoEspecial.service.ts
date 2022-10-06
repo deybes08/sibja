@@ -44,5 +44,15 @@ export class PermisoEspecialService {
     );
   }
 
+  updatePermiso(permisoEspecial, id): Observable<any> {
+    return this.http.put<any>(`${this.host}/${id}`, permisoEspecial).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
 
 }

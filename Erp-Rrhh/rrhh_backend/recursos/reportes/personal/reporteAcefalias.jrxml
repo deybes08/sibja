@@ -11,6 +11,12 @@
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LOCAL"/>
+	<style name="acefalos">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$F{id_condicion_laboral}== null]]></conditionExpression>
+			<style forecolor="#FF0905"/>
+		</conditionalStyle>
+	</style>
 	<subDataset name="Dataset1" uuid="09f4c048-f929-43da-919a-e336938a14d4">
 		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Desarrollo"/>
@@ -218,9 +224,10 @@ where m.idpersona = 413]]>
 	<parameter name="iduo" class="java.lang.String"/>
 	<parameter name="condicionLaboral" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[select * from rrhh.f_reporte_acefalias (
+		<![CDATA[select * from rrhh.f_reporte_acefalias(
 		 $P{iduo} , $P{idInfraestructura} ,  $P{condicionLaboral} 
-)]]>
+)  
+where id_condicion_laboral isnull]]>
 	</queryString>
 	<field name="infraestructura" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="infraestructura"/>
@@ -620,7 +627,7 @@ where m.idpersona = 413]]>
 				<textFieldExpression><![CDATA[$V{contador}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="19" y="0" width="170" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="fd706e48-70d1-4aba-93df-bd328a9fc62a">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="19" y="0" width="170" height="10" isPrintWhenDetailOverflows="true" forecolor="#FF0905" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="fd706e48-70d1-4aba-93df-bd328a9fc62a">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
@@ -638,8 +645,7 @@ where m.idpersona = 413]]>
 					<font size="5" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[IF($F{id_condicion_laboral} == null ,
- "ACEFALIA","NRO. CARNET: "+$F{nro_documento} +" "+$F{complemento}+" "+$F{extension}+"\n"+"NOMBRE: " + $F{nombres}+" "+$F{primer_apellido}+" "+$F{segundo_apellido} )]]></textFieldExpression>
+				<textFieldExpression><![CDATA["ACEFALIA"]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="190" y="0" width="44" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="338d5d73-34c9-4ddd-a23c-d8e6d880b529">

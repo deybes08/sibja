@@ -35,7 +35,7 @@ export class ReporteAcefaliasComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.tituloPanel = 'Reporte del Personal';
+    this.tituloPanel = 'Reporte de Acefalias';
     this.deshabilitar = false;
     this.cargando = false;
     this.parametrosReportePersonal.iduo = '0';
@@ -86,7 +86,7 @@ export class ReporteAcefaliasComponent implements OnInit {
 
   getReportePersonal() {   
     
-    this.reporteService.getReportePersonal(this.parametrosReportePersonal).pipe(
+    this.reporteService.getReportePersonalAcefalias(this.parametrosReportePersonal).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
@@ -106,7 +106,7 @@ export class ReporteAcefaliasComponent implements OnInit {
     this.cargando = true;
     this.parametrosReportePersonal.tipo = tipo;
 
-    this.reporteService.getReportePersonalExcel(this.parametrosReportePersonal).pipe(
+    this.reporteService.getReportePersonalAcefaliasExcel(this.parametrosReportePersonal).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;

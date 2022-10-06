@@ -138,6 +138,8 @@ public class PermisoEspecialRestCtrl {
         }
 
         try {
+            permisoEspecialActual.setCite(permisoEspecial.getCite());
+            permisoEspecialActual.setHr(permisoEspecial.getHr());
             
             permisoEspecialUpdate = permisoEspecialService.save(permisoEspecialActual);
         } catch (DataAccessException e) {
