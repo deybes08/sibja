@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 //import { FilepersonalService } from '../filepersonal/filepersonal.service';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { tap } from 'rxjs/operators';
+import {catchError, tap} from 'rxjs/operators';
 import { environment } from '../../../../environments/environment';
 import { PaginadorService } from '../../../components/paginador/paginador.service';
 import { Administrativo } from '../../../entities/Administrativo';
@@ -10,6 +10,11 @@ import { Empleado } from '../../../entities/empleado';
 import { FilePersonal } from '../../../entities/filepersonal';
 import { Medico } from '../../../entities/Medico';
 import { EmpleadoService } from '../empleado/empleado.service';
+import {ParametrosReporteFilePersonal} from '../../../parametros/ParametrosReporteFilePersonal';
+import {LoginService} from '../login/login.service';
+import {FilePersonalService} from './file-personal.service';
+import swal from 'sweetalert2';
+import {throwError} from 'rxjs';
 
 @Component({
   selector: 'app-filepersonal',
@@ -31,7 +36,7 @@ export class FilepersonalComponent implements OnInit {
   tituloPanel: string = "ARCHIVOS PERSONALES";
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
-  titulo: string; 
+  titulo: string;
   modalOptions: NgbModalOptions;
 
   progreso: number = 0;
@@ -45,29 +50,35 @@ export class FilepersonalComponent implements OnInit {
 
   generos: Object[];
   extension: Object[];
+  cargandoReporte: boolean;
+  parametrosReporteFile: ParametrosReporteFilePersonal;
+  reporteUrl: string;
 
    /*******Para paginador*******/
    itemsPage:number;
    currenPage:number;
    totalElements:number;
    totalPages:number;
-   pagina:number=0;  
- 
+   pagina:number=0;
+
    buscar:string;
    estado:string;
    pageSize:number;
    /****************************/
 
   constructor(
-    private empleadoService: EmpleadoService, 
-    private ngModal: NgbModal, 
-    private activateRoute: ActivatedRoute, 
-    private paginadorService: PaginadorService) {
+    private empleadoService: EmpleadoService,
+    private ngModal: NgbModal,
+    private activateRoute: ActivatedRoute,
+    private paginadorService: PaginadorService,
+    private loginService: LoginService,
+    private filePersonalService: FilePersonalService
+  ) {
     this.modalOptions= {
       backdrop: 'static',
-      backdropClass: 'customBackdrop',      
+      backdropClass: 'customBackdrop',
       keyboard: false,
-      size: 'xl'
+      size: 'lg'
     };
   }
 
@@ -84,6 +95,8 @@ export class FilepersonalComponent implements OnInit {
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
 
     this.getEmpleados('ADMINISTRATIVO');
+    this.cargandoReporte = false;
+
   }
 
   getAllEmpleados() {
@@ -150,7 +163,7 @@ export class FilepersonalComponent implements OnInit {
   }
 
   cambioPagina(event) {
-    this.pagina = event-1; 
+    this.pagina = event-1;
 
     if( this.tipoPersonal === 'ADMINISTRATIVO') {
       this.getEmpleadoAdminstrativoByDescripcion();
@@ -158,4 +171,62 @@ export class FilepersonalComponent implements OnInit {
       this.getEmpleadoMedicoByDescripcion();
     }
   };
+
+  verFilePersonal(empleado: Empleado, tipo: string) {
+    this.parametrosReporteFile =  new ParametrosReporteFilePersonal(tipo, empleado.filePersonal.idFilePersonal, this.loginService.usuario.usuario, empleado.foto);
+    if (tipo === 'pdf') {
+      this.deletehijo();
+    } else {
+
+      this.getCargarReporteFilePersonal();
+    }
+
+  }
+
+  getCargarReporteFilePersonal() {
+    this.cargandoReporte = true;
+    console.log('parametros', this.parametrosReporteFile);
+    this.filePersonalService.getReporteFilePersonal(this.parametrosReporteFile).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      this.cargandoReporte = false;
+      const file = new Blob([data], {type: 'application/' + this.parametrosReporteFile.tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.visualizarReporte();
+    });
+  }
+
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getCargarReporteFilePersonal();
+  }
+
+  visualizarReporte() {
+    if (this.parametrosReporteFile.tipo === 'pdf') {
+
+      const reporte = document.createElement('embed');
+      reporte.setAttribute('style', 'display:block;');
+      reporte.src = this.reporteUrl;
+      reporte.type = 'application/pdf';
+      reporte.width = '100%';
+      reporte.height = '600px';
+      document.getElementById('pdfvizualizador').appendChild(reporte);
+    }
+
+    if (this.parametrosReporteFile.tipo === 'xlsx') {
+      const reporte = document.createElement('a');
+      reporte.setAttribute('style', 'display:none;');
+      document.body.appendChild(reporte);
+      reporte.href = this.reporteUrl;
+      reporte.download = 'SolicitudPermisos.' + this.parametrosReporteFile.tipo;
+      reporte.click();
+    }
+
+  }
 }

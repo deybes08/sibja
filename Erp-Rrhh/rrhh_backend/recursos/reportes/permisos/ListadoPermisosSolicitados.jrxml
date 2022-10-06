@@ -243,7 +243,7 @@ WHERE
 				<text><![CDATA[Nro. de Documento:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="68" y="24" width="100" height="10" uuid="ad0e61d9-e41a-4453-9bdd-8deb3d452947">
+				<reportElement x="68" y="24" width="112" height="10" uuid="ad0e61d9-e41a-4453-9bdd-8deb3d452947">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
 				<textElement>

@@ -44,6 +44,7 @@ public class CondicionLaboralImpl implements ICondicionLaboralService{
     @Override
     @Transactional(readOnly = true)
     public CondicionLaboral findByFilePersonalAndEstadoTrue(FilePersonal filePersonal){
+        System.out.println("consulta");
         return condicionLaboralDao.findByFilePersonalAndEstadoTrue(filePersonal);
     }
 }
