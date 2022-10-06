@@ -1,0 +1,105 @@
+package bo.gob.bja.rrhhbackend.controllers;
+
+import bo.gob.bja.rrhhbackend.entities.ParametrosReporteFilePersonal;
+import bo.gob.bja.rrhhbackend.implement.UploadFileServiceImpl;
+import net.sf.jasperreports.engine.*;
+import net.sf.jasperreports.engine.export.ooxml.JRXlsxExporter;
+import net.sf.jasperreports.export.SimpleExporterInput;
+import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
+import net.sf.jasperreports.export.SimpleXlsxReportConfiguration;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.util.ResourceUtils;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import javax.servlet.http.HttpServletResponse;
+import javax.sql.DataSource;
+import java.io.File;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.util.HashMap;
+import java.util.Map;
+
+@RestController
+@RequestMapping("/api")
+public class ReporteFilePersonalCtrl {
+
+    @Autowired
+    @Qualifier("primaryDataSource")
+    private DataSource primaryDataSource;
+
+    @Autowired
+    private UploadFileServiceImpl uploadFileService;
+
+    @Value("${ruta.reporte}")
+    private String rutareporte;
+
+    @Value("${ruta.logo}")
+    private String rutalogo;
+    @Value("${ruta.uploads}")
+    private String rutauploads;
+
+    private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReportesPermisoRestCtrl.class);
+
+    @PostMapping("/filepersonal/reporte")
+    public void reporteFilePersonal(HttpServletResponse response, @RequestBody ParametrosReporteFilePersonal parametrosReporte) throws JRException, IOException, SQLException {
+
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
+        Path imguser = Paths.get(rutauploads).resolve("photo/" + parametrosReporte.getImguser()).toAbsolutePath();
+        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte + "/filepersonal").resolve("FilePersonal.jrxml").toAbsolutePath();
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos =  new HashMap<>();
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("dirpie", dirlogopie.toString());
+        datos.put("imguser", imguser.toString());
+        datos.put("format", parametrosReporte.getTipo());
+        datos.put("usuario", parametrosReporte.getUsuario());
+        datos.put("idFilePersonal", parametrosReporte.getIdFilePersonal());
+
+        try (Connection conexion = primaryDataSource.getConnection();) {
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
+
+            if (parametrosReporte.getTipo().equals("pdf")) {
+                response.setContentType("application/x-pdf");
+            } else {
+                response.setContentType("application/vnd.ms-excel");
+            }
+
+            response.setHeader("Content-disposition", "inline; filename=FilePersonal." + parametrosReporte.getTipo());
+
+            OutputStream outStream = response.getOutputStream();
+
+            if (parametrosReporte.getTipo().equals("pdf")) {
+                JasperExportManager.exportReportToPdfStream(jasperPrint, outStream);
+            }
+            if (parametrosReporte.getTipo().equals("xlsx")) {
+                JRXlsxExporter exporter = new JRXlsxExporter();
+                exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+                exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+                SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+                configuration.setOnePagePerSheet(true);
+                configuration.setDetectCellType(true);
+                exporter.setConfiguration(configuration);
+                exporter.exportReport();
+            }
+        } catch (JRException | SQLException e) {
+            e.printStackTrace();
+            logger.error("Error");
+            logger.error(e.toString());
+        }
+
+    }
+
+}
