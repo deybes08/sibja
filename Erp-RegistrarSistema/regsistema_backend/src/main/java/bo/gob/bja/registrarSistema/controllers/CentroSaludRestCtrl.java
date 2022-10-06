@@ -27,51 +27,51 @@ import bo.gob.bja.registrarSistema.services.ICentroSaludService;
 @RestController
 @RequestMapping("/api")
 public class CentroSaludRestCtrl {
-    
+
     @Autowired
     private ICentroSaludService centroSaludService;
-    
+
     @GetMapping("/centroSalud")
-    public List<CentroSalud> index(){
+    public List<CentroSalud> index() {
         return centroSaludService.findAll();
     }
 
     @GetMapping("/centroSalud/centrosSaludDisponible/{municipio}")
-    public List<CentroSalud> findByPersonas(@PathVariable Municipio municipio){
+    public List<CentroSalud> findByPersonas(@PathVariable Municipio municipio) {
         return centroSaludService.findCentroSaludDisponiblesByMunicipio(municipio);
     }
 
     @GetMapping("/centroSalud/centrosSaludDisponibleByMunicipioAsignacion/{idMunicipio}/{idPersona}")
-    public List<CentroSalud> findCentroSaludLibresSinAsignar(@PathVariable Long idMunicipio, @PathVariable Long idPersona){
+    public List<CentroSalud> findCentroSaludLibresSinAsignar(@PathVariable Long idMunicipio, @PathVariable Long idPersona) {
         return centroSaludService.findCentroSaludByMunicipioAndAsignacionMedico(idMunicipio, idPersona);
     }
 
     @GetMapping("/centroSalud/departamento/{idDepartamento}")
-    public List<CentroSalud> findByDepartamento(@PathVariable Long idDepartamento){
+    public List<CentroSalud> findByDepartamento(@PathVariable Long idDepartamento) {
         return centroSaludService.findCentroSaludByDepartamento(idDepartamento);
     }
 
     @GetMapping("/centroSalud/asignadosByRed/page/{page}/{descripcion}/{redSalud}")
     public Page<CentroSalud> findByDescripcionAndRedSaludAsignados(@PathVariable Integer page, @PathVariable String descripcion,
-        @PathVariable RedSalud redSalud){
-        if(descripcion.isEmpty()){
-            descripcion="";
+            @PathVariable RedSalud redSalud) {
+        if (descripcion.isEmpty()) {
+            descripcion = "";
         }
         return centroSaludService.findByDescripcionAndRedSaludAsignados(descripcion, redSalud, PageRequest.of(page, 10));
     }
 
     @GetMapping("/centroSalud/page/{page}/{descripcion}/{municipio}")
     public Page<CentroSalud> findByMunicipio(@PathVariable Integer page, @PathVariable String descripcion,
-        @PathVariable Municipio municipio){
-        if(descripcion.isEmpty()){
-            descripcion="";
+            @PathVariable Municipio municipio) {
+        if (descripcion.isEmpty()) {
+            descripcion = "";
         }
         return centroSaludService.findByDescripcionAndMunicipioOrderByCodigoDesc(descripcion, municipio, PageRequest.of(page, 10));
     }
 
     @GetMapping("/centroSalud/{id}")
-    public ResponseEntity<?> show(@PathVariable Long id){
-        
+    public ResponseEntity<?> show(@PathVariable Long id) {
+
         CentroSalud centroSalud = null;
         Map<String, Object> response = new HashMap<>();
 
@@ -80,12 +80,12 @@ public class CentroSaludRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         if (centroSalud == null) {
             response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
+        }
 
         return new ResponseEntity<CentroSalud>(centroSalud, HttpStatus.OK);
     }
@@ -101,7 +101,7 @@ public class CentroSaludRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("centroSalud", centroSaludNew);
@@ -110,7 +110,7 @@ public class CentroSaludRestCtrl {
 
     @PutMapping("/centroSalud/{id}")
     public ResponseEntity<?> update(@RequestBody CentroSalud centroSalud, @PathVariable Long id) {
-        
+
         CentroSalud centroSaludActual = centroSaludService.findById(id);
         CentroSalud centroSaludUpdate = null;
         Map<String, Object> response = new HashMap<>();
@@ -118,7 +118,7 @@ public class CentroSaludRestCtrl {
         if (centroSaludActual == null) {
             response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
+        }
 
         try {
             centroSaludActual.setCodigo(centroSalud.getCodigo());
@@ -134,7 +134,7 @@ public class CentroSaludRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
@@ -150,11 +150,11 @@ public class CentroSaludRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al eliminar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
-        
+
     }
 }

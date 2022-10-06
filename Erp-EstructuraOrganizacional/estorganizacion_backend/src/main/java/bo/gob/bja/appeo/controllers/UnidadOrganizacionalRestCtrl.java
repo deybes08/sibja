@@ -116,4 +116,9 @@ public class UnidadOrganizacionalRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
     
+    @GetMapping("/uo/inf/{id}")
+    public List<UnidadOrganizacional> findByIdInfraestructura(@PathVariable Long id){         
+        return uoService.findByIdInfraestructura(id);
+    }
+    
 }
