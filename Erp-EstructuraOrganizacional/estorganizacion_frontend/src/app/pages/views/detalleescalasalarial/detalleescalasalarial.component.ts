@@ -51,8 +51,9 @@ export class DetalleescalasalarialComponent implements OnInit {
   nuevo: boolean;
   estadoPuesto: Boolean;
   parametro: Parametro = new Parametro();
-  cargando: Boolean = false;
+  cargandoReporte: Boolean = false;
   reporteUrl: string;
+  tituloReporte: string = 'Reporte de Escala Salarial';
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -88,7 +89,7 @@ export class DetalleescalasalarialComponent implements OnInit {
       backdrop: "static",
       backdropClass: "customBackdrop",
       keyboard: false,
-      size: 'lg'
+      size: 'xl'
     };
   }
 
@@ -254,6 +255,20 @@ export class DetalleescalasalarialComponent implements OnInit {
     this.getBuscarDetalleEscalaSalarial();
   };
 
+  getCargarReporte(mPdf) {
+    this.ngModal.open(mPdf, this.modalOptionsPdf);
+    this.cargandoReporte = true;
+    this.deletehijo();
+  }
+
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteEscalaSalarial();
+  }
+
   getReporteEscalaSalarial() {
     this.parametro.tipo = 'pdf';
     this.parametro.idEscalaSalarial = this.escalaSalarial.idEscalaSalarial;
@@ -261,13 +276,13 @@ export class DetalleescalasalarialComponent implements OnInit {
     this.reporteService.postReporteEscalaSalarialPdf(this.parametro).pipe(
       catchError(e => {
         Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
-        this.cargando = false;
+        this.cargandoReporte = false;
         return throwError(e);
       })
     ).subscribe(data => {
       const file = new Blob([data], {type: 'application/' + this.parametro.tipo});
       this.reporteUrl = window.URL.createObjectURL(file);
-      this.cargando = false;
+      this.cargandoReporte = false;
       this.visualizarReporte();
     });
   }

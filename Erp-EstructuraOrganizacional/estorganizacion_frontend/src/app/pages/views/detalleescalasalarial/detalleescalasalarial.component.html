@@ -81,7 +81,7 @@
             <div class="col-md-2">
                 <button 
                 class="btn btn-info mt-4" 
-                (click)="openModalPdf(mpdf)">
+                (click)="getCargarReporte(mPdf)">
                     <i class="fas fa-file-pdf"></i> 
                     Imprimir
                 </button>
@@ -283,20 +283,21 @@
     </div>
 </ng-template>
 
-<ng-template #mReporte let-c="close" let-d="dismiss">
-    <div class="modal-header">
-        <h4 class="modal-title">{{ titulo }}</h4>
+<ng-template #mPdf let-c="close" let-d="dismiss">
+    <div class="modal-header bg-info">
+        <h4 class="modal-title text-white">{{ tituloReporte }}</h4>
     </div>
     <div class="modal-body">
-        <div class="alert alert-info" *ngIf="cargando">
-            <span class="spinner align-bottom"></span> <br>
-            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>
+        <div class="alert alert-info m-t-10 text-center" *ngIf="cargandoReporte">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b>GENERANDO EL REPORTE ...</b>
+            </span>          
         </div>
         
-        <div data-scrollbar="true" data-height="280px">
-            
-        </div>
-        <div id="pdfvizualizador">
+        <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+            <div id="pdfvizualizador">
+            </div>
         </div>
     </div>
     <div class="modal-footer">
