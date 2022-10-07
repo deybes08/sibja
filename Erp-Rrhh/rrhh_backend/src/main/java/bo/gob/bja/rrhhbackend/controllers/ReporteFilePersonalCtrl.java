@@ -54,7 +54,12 @@ public class ReporteFilePersonalCtrl {
     public void reporteFilePersonal(HttpServletResponse response, @RequestBody ParametrosReporteFilePersonal parametrosReporte) throws JRException, IOException, SQLException {
 
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
-        Path imguser = Paths.get(rutauploads).resolve("photo/" + parametrosReporte.getImguser()).toAbsolutePath();
+        Path imguser;
+        if (parametrosReporte.getImguser() != null) {
+            imguser = Paths.get(rutauploads).resolve("photo/" + parametrosReporte.getImguser()).toAbsolutePath();
+        } else {
+            imguser = Paths.get("src/main/resources/static/image").resolve("user.png").toAbsolutePath();
+        }
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
         Path reporte = Paths.get(rutareporte + "/filepersonal").resolve("FilePersonal.jrxml").toAbsolutePath();
         File file = ResourceUtils.getFile(reporte.toString());
