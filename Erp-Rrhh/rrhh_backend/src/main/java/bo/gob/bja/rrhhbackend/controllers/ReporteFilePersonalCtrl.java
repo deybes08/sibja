@@ -37,9 +37,6 @@ public class ReporteFilePersonalCtrl {
     @Qualifier("primaryDataSource")
     private DataSource primaryDataSource;
 
-    @Autowired
-    private UploadFileServiceImpl uploadFileService;
-
     @Value("${ruta.reporte}")
     private String rutareporte;
 
