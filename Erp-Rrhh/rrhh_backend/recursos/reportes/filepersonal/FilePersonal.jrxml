@@ -26,7 +26,7 @@
        p.tipo_sangre
 from rrhh.file_personal fp
          inner join nucleo.persona p on p.idpersona = fp.idpersona
-where fp.id_file_personal = $P{idFilePersonal} ]]>
+where fp.id_file_personal = $P{idFilePersonal}]]>
 	</queryString>
 	<field name="fecha_creacion_file" class="java.sql.Date">
 		<property name="com.jaspersoft.studio.field.name" value="fecha_creacion_file"/>
@@ -503,7 +503,7 @@ where fp.id_file_personal = $P{idFilePersonal} ]]>
 					<subreportParameterExpression><![CDATA[$P{idFilePersonal}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["CondicionLaboralDetalle.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["recursos/reportes/filepersonal/CondicionLaboralDetalle.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</columnHeader>
