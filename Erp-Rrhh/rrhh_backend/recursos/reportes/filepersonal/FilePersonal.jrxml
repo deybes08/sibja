@@ -23,23 +23,10 @@
        p.telefono,
        p.correo_electronico,
        p.direccion,
-       p.tipo_sangre,
-       cl.tipo,
-       c.descripcion,
-       c.fecha_inicio,
-       c.fecha_fin,
-       c2.nro_contrato,
-       tc.tipo_contrato
+       p.tipo_sangre
 from rrhh.file_personal fp
-         inner join rrhh.empleado e on e.idpersona = fp.idpersona
-         inner join nucleo.persona p on e.idpersona = p.idpersona
-         inner join rrhh.condicion_laboral cl on fp.id_file_personal = cl.id_file_personal
-         inner join estructura_organizacional.organigrama_detalle od
-                    on cl.idorganigramadetalle = od.idorganigramadetalle
-         inner join estructura_organizacional.cargos c on c.idcargo = od.idcargo
-         inner join rrhh.contrato c2 on cl.id_condicion_laboral = c2.id_condicion_laboral
-         inner join rrhh.tipo_contrato tc on tc.id_tipo_contrato = c2.id_tipo_contrato
-where fp.id_file_personal = $P{idFilePersonal}]]>
+         inner join nucleo.persona p on p.idpersona = fp.idpersona
+where fp.id_file_personal = $P{idFilePersonal} ]]>
 	</queryString>
 	<field name="fecha_creacion_file" class="java.sql.Date">
 		<property name="com.jaspersoft.studio.field.name" value="fecha_creacion_file"/>
@@ -115,36 +102,6 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 		<property name="com.jaspersoft.studio.field.name" value="tipo_sangre"/>
 		<property name="com.jaspersoft.studio.field.label" value="tipo_sangre"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
-	</field>
-	<field name="tipo" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="tipo"/>
-		<property name="com.jaspersoft.studio.field.label" value="tipo"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
-	</field>
-	<field name="descripcion" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="descripcion"/>
-		<property name="com.jaspersoft.studio.field.label" value="descripcion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="cargos"/>
-	</field>
-	<field name="fecha_inicio" class="java.sql.Date">
-		<property name="com.jaspersoft.studio.field.name" value="fecha_inicio"/>
-		<property name="com.jaspersoft.studio.field.label" value="fecha_inicio"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="cargos"/>
-	</field>
-	<field name="fecha_fin" class="java.sql.Date">
-		<property name="com.jaspersoft.studio.field.name" value="fecha_fin"/>
-		<property name="com.jaspersoft.studio.field.label" value="fecha_fin"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="cargos"/>
-	</field>
-	<field name="nro_contrato" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="nro_contrato"/>
-		<property name="com.jaspersoft.studio.field.label" value="nro_contrato"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="contrato"/>
-	</field>
-	<field name="tipo_contrato" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="tipo_contrato"/>
-		<property name="com.jaspersoft.studio.field.label" value="tipo_contrato"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="tipo_contrato"/>
 	</field>
 	<pageHeader>
 		<band height="48" splitType="Stretch">
@@ -425,7 +382,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 					<font fontName="Arial" size="8"/>
 					<paragraph leftIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_nacimiento}, "dd-MM-yyyy")]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{fecha_nacimiento} == null ? "" : DATEFORMAT($F{fecha_nacimiento}, "dd-MM-yyyy")]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement mode="Opaque" x="120" y="66" width="237" height="20" backcolor="#FAFAFA" uuid="d172674d-df8f-44f4-91c3-8bf7e300f3c6">
@@ -459,7 +416,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 					<font fontName="Arial" size="8"/>
 					<paragraph leftIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[CONCATENATE($F{nro_documento}, " ", $F{complemento}, " ",$F{extension})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[CONCATENATE($F{nro_documento}, " ", $F{extension})]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement mode="Opaque" x="120" y="110" width="237" height="20" backcolor="#FAFAFA" uuid="40f19f2c-afbe-4f93-8b0b-85b326531f1d">
@@ -540,36 +497,30 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<text><![CDATA[FOTOGRAFÍA]]></text>
 			</staticText>
-			<textField>
-				<reportElement x="395" y="152" width="170" height="22" uuid="cd77452c-d90c-477d-a377-d6d4abb4945a">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[UPPER($F{descripcion})]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="430" y="143" width="100" height="10" uuid="6e2afa0c-c056-4a8e-a9af-15ac34d19646"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[CONCATENATE($F{tipo_contrato}, ": ", $F{nro_contrato})]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="430" y="173" width="100" height="10" uuid="c7a35a36-3936-4905-9cee-fc2b95226065"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[CONCATENATE(DATEFORMAT($F{fecha_inicio}, "dd-MM-yyyy"), "  :  ", DATEFORMAT($F{fecha_fin}, "dd-MM-yyyy"))]]></textFieldExpression>
-			</textField>
+			<subreport>
+				<reportElement x="380" y="144" width="199" height="41" uuid="665756e8-f0a1-410e-ade4-1e3827945d7f"/>
+				<subreportParameter name="idFilePersonal">
+					<subreportParameterExpression><![CDATA[$P{idFilePersonal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["CondicionLaboralDetalle.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="22" splitType="Stretch">
+		<band height="21">
 			<subreport>
-				<reportElement x="-11" y="2" width="591" height="20" uuid="aeb9c841-8f22-4442-8825-873a204c8070"/>
+				<reportElement x="-11" y="1" width="591" height="20" uuid="12061282-b5e5-461c-97cb-18fa1e276fa9"/>
+				<subreportParameter name="idFilePersonal">
+					<subreportParameterExpression><![CDATA[$P{idFilePersonal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["recursos/reportes/filepersonal/CondicionLaboral.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="21" splitType="Stretch">
+			<subreport>
+				<reportElement x="-11" y="1" width="591" height="20" uuid="aeb9c841-8f22-4442-8825-873a204c8070"/>
 				<subreportParameter name="idFilePersonal">
 					<subreportParameterExpression><![CDATA[$P{idFilePersonal}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -577,9 +528,9 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				<subreportExpression><![CDATA["recursos/reportes/filepersonal/Titulos.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="20">
+		<band height="21">
 			<subreport>
-				<reportElement x="-11" y="0" width="591" height="20" uuid="8a1992f9-a3de-4810-b849-27ba56e49eeb"/>
+				<reportElement x="-11" y="1" width="591" height="20" uuid="8a1992f9-a3de-4810-b849-27ba56e49eeb"/>
 				<subreportParameter name="idFilePersonal">
 					<subreportParameterExpression><![CDATA[$P{idFilePersonal}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -589,7 +540,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 		</band>
 		<band height="20">
 			<subreport>
-				<reportElement x="-11" y="1" width="589" height="19" uuid="1b39dce5-754d-41d1-8f81-35d7c15cbf98"/>
+				<reportElement x="-11" y="1" width="591" height="19" uuid="1b39dce5-754d-41d1-8f81-35d7c15cbf98"/>
 				<subreportParameter name="idFilePersonal">
 					<subreportParameterExpression><![CDATA[$P{idFilePersonal}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -597,9 +548,9 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				<subreportExpression><![CDATA["recursos/reportes/filepersonal/Cas.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="20">
+		<band height="21">
 			<subreport>
-				<reportElement x="-11" y="0" width="589" height="20" uuid="9fa8e899-4c29-450e-8a60-dfafdfab6093"/>
+				<reportElement x="-11" y="1" width="591" height="20" uuid="9fa8e899-4c29-450e-8a60-dfafdfab6093"/>
 				<subreportParameter name="idFilePersonal">
 					<subreportParameterExpression><![CDATA[$P{idFilePersonal}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -611,7 +562,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 	<pageFooter>
 		<band height="147">
 			<image scaleImage="FillFrame" vAlign="Middle">
-				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="-11" y="0" width="591" height="145" uuid="6562b893-885f-4c39-ba59-7d8d064099ef">
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="-11" y="1" width="591" height="145" uuid="6562b893-885f-4c39-ba59-7d8d064099ef">
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
