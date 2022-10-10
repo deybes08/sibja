@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalle_escala_salarial" pageWidth="460" pageHeight="792" columnWidth="460" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="b1d40f88-83ea-4eb1-8183-792c7455de15">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="id_escala_salarial" class="java.lang.Long"/>
+	<parameter name="id_categoria" class="java.lang.Long" isForPrompting="false"/>
+	<queryString>
+		<![CDATA[SELECT des.nivel_escala_salarial,
+	p.descripcion,
+	des.cantidad_item,
+	des.haber_basico
+FROM estructura_organizacional.detalle_escala_salarial des
+	inner join estructura_organizacional.categorias c ON 
+	 c.idcategoria = des.idcategoria 
+	inner join estructura_organizacional.puestos p ON 
+	 p.idpuesto = des.idpuesto 
+WHERE 
+	 des.id_escala_salarial =  $P{id_escala_salarial} 
+	 AND des.idcategoria =  $P{id_categoria} 
+ORDER BY des.idcategoria, des.haber_basico DESC]]>
+	</queryString>
+	<field name="nivel_escala_salarial" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="nivel_escala_salarial"/>
+		<property name="com.jaspersoft.studio.field.label" value="nivel_escala_salarial"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="detalle_escala_salarial"/>
+	</field>
+	<field name="descripcion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.label" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="puestos"/>
+	</field>
+	<field name="cantidad_item" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="cantidad_item"/>
+		<property name="com.jaspersoft.studio.field.label" value="cantidad_item"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="detalle_escala_salarial"/>
+	</field>
+	<field name="haber_basico" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="haber_basico"/>
+		<property name="com.jaspersoft.studio.field.label" value="haber_basico"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="detalle_escala_salarial"/>
+	</field>
+	<variable name="total_costo" class="java.lang.Double">
+		<variableExpression><![CDATA[PRODUCT($F{cantidad_item}, $F{haber_basico} )]]></variableExpression>
+	</variable>
+	<variable name="total_mensual" class="java.lang.Double" calculation="Sum">
+		<variableExpression><![CDATA[$F{haber_basico}]]></variableExpression>
+	</variable>
+	<variable name="total_items" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{cantidad_item}]]></variableExpression>
+	</variable>
+	<variable name="total_anual" class="java.lang.Double">
+		<variableExpression><![CDATA[$V{total_mensual} * 12]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="10" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="50" height="10" uuid="c7f23a54-0b13-41ba-9263-308396ba8827">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="23b81bcc-ab28-4bbc-845b-2ededead02ab"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="5" bottomPadding="0" rightPadding="5">
+					<pen lineWidth="0.5"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nivel_escala_salarial}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="50" y="0" width="236" height="10" uuid="62749129-1d13-408d-8c65-cb7bfbad525d">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3bbf5bcf-7b7a-4270-8d31-4f4e3c064290"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="5" bottomPadding="0" rightPadding="5">
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="286" y="0" width="34" height="10" uuid="2f0d8505-3c30-45fb-ac38-5bdcccda9f1f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="69325852-23b6-4fdd-9db7-79f4690aa763"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="5" bottomPadding="0" rightPadding="5">
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cantidad_item}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,###.00#;#,###.00">
+				<reportElement x="320" y="0" width="70" height="10" uuid="4bfbdf32-b544-4744-be1b-d250a35fb764">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cf993cab-6d29-4e50-a846-6c3a8581af72"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="5" bottomPadding="0" rightPadding="5">
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{haber_basico}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,##0.00">
+				<reportElement x="390" y="0" width="69" height="10" uuid="bc44dbbb-6867-49b3-b966-4caf0634501f">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="5" bottomPadding="0" rightPadding="5">
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{total_costo}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

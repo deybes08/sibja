@@ -70,6 +70,8 @@ export class OrganigramaDetalleComponent implements OnInit {
   modalOptionsReporte: NgbModalOptions;
   cargando: boolean;
   tipoReporte: string;
+  disabledComboDirAdm: boolean;
+  disabledComboUniOrg: boolean;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -120,6 +122,8 @@ export class OrganigramaDetalleComponent implements OnInit {
     this.habilitarBotonReporteGeneral = false;
     this.parametrosReporte = new ParametrosReporteOrgGral();
     this.nombreReporte = 'Reporte Organigrama';
+    this.disabledComboDirAdm = true;
+    this.disabledComboUniOrg = true;
   }
 
   getAllOrganigrama() {
@@ -155,6 +159,10 @@ export class OrganigramaDetalleComponent implements OnInit {
     if (entidad !== undefined && entidad.length != 0) {
       this.daService.getListaDaByEntidad(entidad).subscribe((response) => {
         this.direccionesAdministrativas = response;
+        this.ddireccionAdministrativa = response[0];
+        this.getAllUnidadOrgByDa(this.ddireccionAdministrativa);
+        this.disabledComboDirAdm = false;
+        this.disabledComboUniOrg = false;
         if (this.direccionesAdministrativas.length == 0) {
           this.direccionesAdministrativas = undefined;
           this.unidadesOrganizacionales = undefined;
@@ -178,7 +186,9 @@ export class OrganigramaDetalleComponent implements OnInit {
         this.uoService
           .getAllUnidadOrganizacionalByDa(direccionAdministrativa.idda)
           .subscribe((response) => {
+            this.dunidadOrganizacional = response[0];
             this.unidadesOrganizacionales = response;
+            this.getAllOrganigramaByUnidadOrg();
             //this.mostrarBotonNuevo = true;
           });
          } else {
