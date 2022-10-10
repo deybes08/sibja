@@ -227,7 +227,7 @@ export class ListarPermisosComponent implements OnInit {
         this.crnogramaCompletado= true;
       }else{
         this.crnogramaCompletado= false;
-      }      
+      }     
 
     });
   }

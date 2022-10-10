@@ -86,6 +86,16 @@ public class PermisoEspecialRestCtrl {
 
         return permisoEspecialService.findAtendidos(usuario.getIdusuario());
     }
+    
+    @GetMapping("/permisoEspecial/revision/{tipo}/{inicio}/{fin}")
+    public Page<PermisoEspecial> revisionPendientes(@PathVariable String tipo, @PathVariable String inicio, @PathVariable String fin) {
+        if("TODOS".equals(tipo)){
+            tipo = "%";
+        }
+        PermisoEspecial permiso = new PermisoEspecial();        
+        return permisoEspecialService.findByEstadoJustificacion(tipo, inicio, fin, PageRequest.of(0, 10));
+                
+    }
 
     @GetMapping("/permisoEspecial/{id}")
     public ResponseEntity<?> show(@PathVariable Long id) {

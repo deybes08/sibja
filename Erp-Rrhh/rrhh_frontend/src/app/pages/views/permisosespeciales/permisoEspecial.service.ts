@@ -58,5 +58,8 @@ export class PermisoEspecialService {
     return this.http.get<any>(`${this.host}/reporte/${id}`, httpOptionsPDF);
   }
 
+  getAllPermisoEspecialporTipo(tipo: string, inicio:string, fin:string): Observable<any> {
+    return this.http.get<any>(`${this.host}/revision/${tipo}/${inicio}/${fin}`);
+  }
 
 }
