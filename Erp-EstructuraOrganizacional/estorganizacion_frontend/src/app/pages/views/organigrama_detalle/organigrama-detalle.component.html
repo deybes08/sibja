@@ -32,7 +32,9 @@
                 <label class="col-md-8 col-form-label p-l-5 p-r-5">DIRECCION ADMINISTRATIVA</label>
                 <select class="form-control small p-l-5 p-r-5" name="direccionAdministrativa"
                     [(ngModel)]="ddireccionAdministrativa"
-                    (ngModelChange)="(getAllUnidadOrgByDa(ddireccionAdministrativa))">
+                    (ngModelChange)="(getAllUnidadOrgByDa(ddireccionAdministrativa))"
+                    [disabled]="disabledComboDirAdm"
+                >
                     <option *ngFor="let direccionAdministrativa of direccionesAdministrativas"
                         [ngValue]="direccionAdministrativa">{{direccionAdministrativa.descripcion}}</option>
                 </select>
@@ -41,7 +43,9 @@
                 <label class="col-md-8 col-form-label p-l-5 p-r-5">UNIDAD ORGANIZACIONAL</label>
                 <select class="form-control small p-l-5 p-r-5" name="unidadOrganizacional"
                     [(ngModel)]="dunidadOrganizacional"
-                    (ngModelChange)="getAllOrganigramaByUnidadOrg()">
+                    (ngModelChange)="getAllOrganigramaByUnidadOrg()"
+                    [disabled]="disabledComboUniOrg"
+                >
                     <option *ngFor="let unidadOrganizacional of unidadesOrganizacionales"
                         [ngValue]="unidadOrganizacional">{{unidadOrganizacional.descripcion}}</option>
                 </select>

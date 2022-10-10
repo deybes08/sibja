@@ -359,8 +359,8 @@ group by organigrama, unidad_organizacional, categoria, escala_salarial, puesto,
 	</columnHeader>
 	<detail>
 		<band height="22">
-			<textField>
-				<reportElement x="10" y="0" width="69" height="22" uuid="c17122d0-8e67-4df1-96e0-11fdaa19dc49">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="10" y="0" width="69" height="22" uuid="c17122d0-8e67-4df1-96e0-11fdaa19dc49">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dddaf96e-7f81-45f8-b67f-0142330be8f2"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -373,8 +373,8 @@ group by organigrama, unidad_organizacional, categoria, escala_salarial, puesto,
 				</textElement>
 				<textFieldExpression><![CDATA[$F{categoria}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="79" y="0" width="61" height="22" uuid="57f1f763-8688-47b2-8028-963b1c633e72">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="79" y="0" width="61" height="22" uuid="57f1f763-8688-47b2-8028-963b1c633e72">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dddaf96e-7f81-45f8-b67f-0142330be8f2"/>
 				</reportElement>
 				<box>
@@ -386,8 +386,8 @@ group by organigrama, unidad_organizacional, categoria, escala_salarial, puesto,
 				</textElement>
 				<textFieldExpression><![CDATA[$F{escala_salarial}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
-				<reportElement x="140" y="0" width="170" height="22" uuid="22c74fe4-accd-4547-a934-0d89e449b889">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="140" y="0" width="170" height="22" uuid="22c74fe4-accd-4547-a934-0d89e449b889">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dddaf96e-7f81-45f8-b67f-0142330be8f2"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -402,8 +402,8 @@ group by organigrama, unidad_organizacional, categoria, escala_salarial, puesto,
 				</textElement>
 				<textFieldExpression><![CDATA[$F{puesto}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
-				<reportElement x="310" y="0" width="183" height="22" uuid="cc3eca35-d2d2-4b76-b128-08ab279f9d55">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="310" y="0" width="183" height="22" uuid="cc3eca35-d2d2-4b76-b128-08ab279f9d55">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dddaf96e-7f81-45f8-b67f-0142330be8f2"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -417,8 +417,8 @@ group by organigrama, unidad_organizacional, categoria, escala_salarial, puesto,
 				</textElement>
 				<textFieldExpression><![CDATA[$F{cargo}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="493" y="0" width="86" height="22" uuid="cd417f80-cdc6-4cd2-b121-129198ec8441">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="493" y="0" width="86" height="22" uuid="cd417f80-cdc6-4cd2-b121-129198ec8441">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="dddaf96e-7f81-45f8-b67f-0142330be8f2"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 				</reportElement>
@@ -433,8 +433,8 @@ group by organigrama, unidad_organizacional, categoria, escala_salarial, puesto,
 				</textElement>
 				<textFieldExpression><![CDATA[$F{haber_basico}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="-11" y="0" width="21" height="22" uuid="72783233-dd19-4e42-a3b9-20724ac0923a">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="-11" y="0" width="21" height="22" uuid="72783233-dd19-4e42-a3b9-20724ac0923a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>

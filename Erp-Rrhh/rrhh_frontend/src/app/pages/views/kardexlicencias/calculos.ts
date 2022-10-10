@@ -73,4 +73,33 @@ export const desabilitarFechas = (markDisabled: (date: NgbDate) => boolean) => {
   return config.markDisabled = markDisabled;
 };
 
+export const calcularDiferenciaEntreHoras = (hora_termino: any, hora_inicio: any) => {
+
+  const formatoHora = /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/;
+
+  // Si algún valor no tiene formato correcto se sale
+  if (!(hora_inicio.match(formatoHora)
+    && hora_termino.match(formatoHora))) {
+    return;
+  }
+
+  // Calcula los minutos de cada hora
+  const minutos_inicio = hora_inicio.split(':')
+    .reduce((p, c) => parseInt(p, 0) * 60 + parseInt(c, 0));
+  const minutos_termino = hora_termino.split(':')
+    .reduce((p, c) => parseInt(p, 0) * 60 + parseInt(c, 0));
+
+  // Si la hora final es anterior a la hora inicial sale
+  if (minutos_termino < minutos_inicio) { return; }
+
+  // Diferencia de minutos
+  const diferencia = minutos_termino - minutos_inicio;
+
+  // Cálculo de horas y minutos de la diferencia
+  const horas = Math.floor(diferencia / 60);
+  const minutos = diferencia % 60;
+
+  return { horas, minutos };
+};
+
 
