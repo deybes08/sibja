@@ -169,7 +169,7 @@ public class MemorandumDesignacionRestCtrl {
             }
 
             if (asignacionMunicipioActual.getMunicipio().getIdMunicipio() != null) {
-                idMedico = asignacionMunicipioActual.getMunicipio().getIdMunicipio();
+                idMunicipio = asignacionMunicipioActual.getMunicipio().getIdMunicipio();
             }
             System.out.println(idMedico);
             System.out.println(idMunicipio);

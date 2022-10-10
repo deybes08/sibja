@@ -119,6 +119,8 @@ public class EmpleadoRestCtrl {
             administrativo = administrativoService.findEmpleadoAdministrativo(nombre, PageRequest.of(0, 10));
         }
         return administrativo;
+        
+        
     }
 
     @GetMapping("/empleado/medico/page/{page}/{nombre}")
