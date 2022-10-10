@@ -258,7 +258,7 @@ inner join estructura_organizacional.entidad e on e.identidad = da.identidad]]>
 	</columnHeader>
 	<detail>
 		<band height="22" splitType="Stretch">
-			<textField textAdjust="ScaleFont">
+			<textField textAdjust="StretchHeight">
 				<reportElement stretchType="ElementGroupHeight" x="-11" y="0" width="91" height="22" uuid="3605d87d-261f-4dfd-b18c-472188b0e620">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a810ba36-ac4f-4860-9372-407a658899d0"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
