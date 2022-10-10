@@ -1,0 +1,244 @@
+<panel title="{{ tituloPanel }}">
+    <div class="panel-body">
+      <div class="input-group row">
+        <div class="col-xs-12 col-md-12 col-lg-2">
+          <div class="form-group">
+            <label class="font-weight-bold">Filtrar por estado: </label>
+            <select
+              class="form-control"
+              [(ngModel)]="parametrosBusqueda.estado"
+            >
+              <option [ngValue]="'TODOS'">TODOS</option>
+              <option [ngValue]="'PENDIENTE'">SOLICITADO</option>
+              <option [ngValue]="'AUTORIZADO'">AUTORIZADO</option>
+              <option [ngValue]="'NO AUTORIZADO'">NO AUTORIZADO</option>
+            </select>
+          </div>
+        </div>
+        <div class="col-xs-12 col-md-12 col-lg-2">
+          <div class="form-group">
+            <label class="font-weight-bold">Desde:</label>
+            <input
+              type="date"
+              class="form-control"
+              [(ngModel)]="parametrosBusqueda.fechaInicio"
+            >
+          </div>
+        </div>
+        <div class="col-xs-12 col-md-12 col-lg-2">
+          <div class="form-group">
+            <label class="font-weight-bold">Hasta:</label>
+            <input
+              type="date"
+              class="form-control"
+              [(ngModel)]="parametrosBusqueda.fechaFin"
+            >
+          </div>
+        </div>
+        <div class="col-xs-12 col-md-12 col-lg-4">
+          <div class="form-group">
+            <button
+              class="btn btn-primary mt-lg-4 mt-md-4 mt-xs-1"
+              type="button"
+              title="BUSCAR"
+              (click)="buscarRegistros(parametrosBusqueda)"
+              style="width: 125px"
+            >
+              <i class="fa fa-search"> Buscar</i>
+            </button>            
+          </div>
+        </div>
+      </div>
+      <div class="row pt-2">
+        <div class="col-md-12">
+          <div class="alert alert-info" *ngIf="cargando">
+            <p><span class="spinner align-bottom"></span></p>
+            <p class="text text-center text-blue"><b>CARGANDO INFORMACIÓN ...</b></p>
+          </div>
+        </div>
+      </div>
+      <div data-scrollbar="true" data-height="280px" class="pt-2">
+        <div class="table-responsive">
+          <div class="alert alert-info" *ngIf="permisos?.length === 0 && !cargando">
+            <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
+          </div>
+          <div class="text-left" *ngIf="permisos?.length > 0">
+            <b>Total registros:</b> {{total}}
+          </div>
+          <hr class="mb-0" *ngIf="permisos?.length > 0"/>
+          <table class="table table-hover table-striped" *ngIf="permisos?.length > 0">
+            <thead>
+              <tr>
+                <th class="align-middle">Nro.</th>
+                <th class="align-middle">Personal</th>
+                <th class="text-center align-middle">Fecha de Solicitud</th>
+                <th class="text-center align-middle">Fecha de Permiso</th>
+                <th class="text-center align-middle">Cantidad de Horas</th>
+                <th class="text-center align-middle">Nro. CITE</th>
+                <th class="text-center align-middle">Hoja de Ruta</th>
+                <th class="text-center align-middle">Estado</th>
+                <th class="text-center align-middle">Acciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let permiso of permisos; let i = index">
+                <td>{{i + 1}}</td>
+                <td class="align-middle">
+                    {{permiso.filePersonal.empleado.nroDocumento}} <br>
+                    {{permiso.filePersonal.empleado.nombres}}
+                    {{permiso.filePersonal.empleado.primerApellido}}
+                    {{permiso.filePersonal.empleado.segundoApellido}}
+                </td>
+                <td class="text-center align-middle">{{permiso.fechaSolicitud | date: 'dd-MM-yyyy' }}</td>
+                <td class="text-center align-middle">{{permiso.fechaInicio | date: 'dd-MM-yyyy' }}</td>
+                <td class="text-center align-middle">{{permiso.cantidadHoras }}</td>
+                <td class="text-center align-middle">{{permiso.cite }}</td>
+                <td class="text-center align-middle">{{permiso.hr }}</td>
+                <td class="text-center align-middle">
+                  <span class="btn btn-sm btn-warning"
+                        *ngIf="permiso.estadoJustificacion === 'PENDIENTE'">{{permiso.estadoJustificacion}}</span>
+                  <span class="btn btn-sm btn-lime"
+                        *ngIf="permiso.estadoJustificacion === 'AUTORIZADO' || permiso.estadoJustificacion == 'APROBADO'">{{permiso.estadoJustificacion}}</span>
+                  <span class="btn btn-sm btn-danger"
+                        *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion == 'NO APROBADO'">{{permiso.estadoJustificacion}}</span>
+                </td>
+                <td class="text-center align-middle">                    
+                    <button
+                        class="btn btn-sm btn-success"
+                        title="Autorizar/Rechazar"
+                        (click)="autorizarRechazar(permiso, autorizar_rechazar)"
+                        [disabled]="permiso.estadoJustificacion === 'AUTORIZADO'"
+                    >
+                        <i class="fa fa-search"></i>
+                    </button>       
+                    <a href="javascript:void(0)" class="btn btn-sm btn-info ml-1" (click)="imprimir(permiso, reporteModal)"><i class="fa fa-print"></i></a>          
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <ngb-pagination
+            class="d-flex justify-content-center table-responsive"
+            *ngIf="permisos?.length > 0"
+            (pageChange)="cambioPagina($event)"
+            [collectionSize]="totalElements"
+            [(page)]="currenPage"
+            [pageSize]="itemsPage"
+            [maxSize]="10"
+            [rotate]="true"
+            [boundaryLinks]="true"
+          >
+            <ng-template ngbPaginationPrevious>Anterior</ng-template>
+            <ng-template ngbPaginationNext>Siguiente</ng-template>
+          </ngb-pagination>
+        </div>
+      </div>
+    </div>
+  </panel>
+  
+  <ng-template #autorizar_rechazar let-c="close" let-d="dismiss">
+    <div class="modal-header bg-info">
+      <h4 class="modal-title text-white">Autorizar/Rechazar</h4>
+    </div>
+    <div class="modal-body">
+      <div class="row">
+        <div class="col-lg-6">
+          <label class="font-weight-bold mr-2">Nro. Documento: </label> <span>{{ permisoElegido.filePersonal.empleado.nroDocumento }}</span> <br>
+          <label class="font-weight-bold mr-2">Nombre Completo: </label> <span>{{ permisoElegido.filePersonal.empleado.nombres }} {{ permisoElegido.filePersonal.empleado.primerApellido }} {{ permisoElegido.filePersonal.empleado.segundoApellido }}</span> <br>
+          <label class="font-weight-bold mr-2">Fecha de Permiso: </label> <span>{{ permisoElegido.fechaInicio | date: 'dd-MM-yyyy'}}</span> <br>
+          <label class="font-weight-bold mr-2">Cantidad de Horas: </label> <span>{{ permisoElegido.cantidadHoras }}</span> <br>
+          <h4>Cronograma de Reposición:</h4>
+          <div class="table-responsive">
+            <table class="table table-striped table-bordered table-sm">
+              <tr>
+                  <th class="text-center align-middle">Nro.</th>
+                  <th class="text-center align-middle">Fecha</th>
+                  <th class="text-center align-middle">Horas a reponer</th>
+              </tr>
+              <tr *ngFor="let item of permisosCronograma; let i = index">
+                  <td class="text-center align-middle">{{i + 1}}</td>
+                  <td class="text-center align-middle">{{item.fecha}}</td>
+                  <td class="text-center align-middle">{{item.cantidadHora}}</td>
+              </tr>
+            </table>
+          </div> 
+        </div>
+        <div class="col-lg-6">
+          
+          <form #autorizarForm="ngForm">
+            <div class="col-12">
+      
+              <div class="form-group">
+                <label class="font-weight-bold">Estado de la solicitud:</label>
+                <select
+                  class="form-control"
+                  [(ngModel)]="estado"
+                  name="estado"
+                  #est="ngModel"
+                  [ngClass]="{'is-invalid': est.invalid && est.touched || est.invalid && autorizarForm.submitted,
+                    'is-valid': est.valid && est.touched || est.valid && autorizarForm.submitted}"
+                  required
+                >
+                  <option [value]="'AUTORIZADO'" selected>AUTORIZADO</option>
+                  <option [value]="'NO AUTORIZADO'">RECHAZADO</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="font-weight-bold">Motivo del rechazo:</label> <span *ngIf="estado !== 'AUTORIZADO'" class="text-danger ml-2">Campo obligatorio</span>
+                <textarea
+                  [disabled]="estado === 'AUTORIZADO'"
+                  [(ngModel)]="observacion"
+                  #obs="ngModel"
+                  name="observacion"
+                  class="form-control"
+                  placeholder="Descripción breve del motivo del rechazo de la solicitud"
+                  [ngClass]="{'is-invalid': obs.invalid && obs.touched || obs.invalid && autorizarForm.submitted,
+                    'is-valid': obs.valid && obs.touched || obs.valid && autorizarForm.submitted}"
+                  required
+                ></textarea>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button
+        class="btn btn-success"
+        *ngIf="estado === 'AUTORIZADO'"
+        [disabled]="autorizarForm.invalid"
+        (click)="crearRevision()"
+      >
+        <i class="fas fa-check"></i> Autorizar solicitud
+      </button>
+      <button
+        class="btn btn-danger"
+        *ngIf="estado !== 'AUTORIZADO'"
+        [disabled]="autorizarForm.invalid"
+        (click)="crearRevision()"
+      >
+        <i class="fas fa-ban"></i> Rechazar solicitud
+      </button>
+  
+      <button class="btn btn-default" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+    </div>
+  </ng-template>
+  
+<!-- modal reporte-->
+<ng-template #reporteModal let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <button class="btn btn-default" (click)="closeCite()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info" *ngIf="cargando">
+            <span class="spinner align-bottom"></span> <br>
+            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>      
+            </div>
+        <div id="pdfvizualizador">
+        </div>
+    </div>  
+    <div class="modal-footer">        
+        <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+</ng-template>
+<!-- fin modal reporte-->

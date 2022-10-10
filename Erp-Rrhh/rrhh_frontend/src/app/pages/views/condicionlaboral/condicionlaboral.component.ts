@@ -129,6 +129,12 @@ export class CondicionlaboralComponent implements OnInit {
 
     this.getAllEntidad();
     this.getInfraestrurasActivos();
+
+    this.tipo = 'contrato';
+    this.opcionCombos(this.tipo);
+    
+
+
   }
 
   getEmpleado(idempleado) {
@@ -201,6 +207,8 @@ export class CondicionlaboralComponent implements OnInit {
     this.tipoContratoService.getAllTipoContrato()
     .subscribe((response) => {
       this.tipoContratos = response;
+      this.tipoContrato = this.tipoContratos[0];
+      this.getContratos();
     });
   }
 
@@ -212,7 +220,7 @@ export class CondicionlaboralComponent implements OnInit {
   }
 
   getContratos() {
-
+    console.table(this.tipoContrato);
     this.mostrarCombos();
 
     this.condicionLaboralService.getContratoByTipoContratoAndFilePersonal(

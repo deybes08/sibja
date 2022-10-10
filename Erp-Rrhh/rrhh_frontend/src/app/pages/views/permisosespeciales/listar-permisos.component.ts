@@ -7,6 +7,8 @@ import { CronogramaReposicionPermisoService } from './cronogramaReposicionPermis
 import { fecha, formatdatepicker } from '../../../config/constantes';
 import { CronogramaReposicionPermiso } from '../../../entities/CronogramaReposicionPermiso';
 import {desabilitarFechas, getCongiguracionCalendario, getDiaSemana, getFechaInicio} from '../kardexlicencias/calculos';
+import {catchError} from 'rxjs/operators';
+import {throwError} from 'rxjs';
 
 @Component({
   selector: 'app-listar-permisos',
@@ -20,6 +22,7 @@ export class ListarPermisosComponent implements OnInit {
   permisosAtendidos: PermisoEspecial;
   mes: Number;
   modalOptions: NgbModalOptions;
+  modalOptionsReporte: NgbModalOptions;
   tituloModalNuevo: string;
   fechaMinima: string;
   horaMinima: Number;
@@ -47,6 +50,9 @@ export class ListarPermisosComponent implements OnInit {
   tituloModalCite: string; 
   valorCite: string;
   hr: string;
+  reporteUrl:string;
+  cargando: boolean;
+  meses: any;
 
   constructor(
     private permisoEspecialService: PermisoEspecialService,
@@ -60,6 +66,12 @@ export class ListarPermisosComponent implements OnInit {
       backdropClass: 'customBackdrop',
       keyboard: false,
       size: 'lg'
+    };
+    this.modalOptionsReporte = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'xl'
     };
     config.outsideDays = 'hidden'; // se ocultan los días que no pertenencen al mes
     const hoy = new Date();
@@ -81,6 +93,8 @@ export class ListarPermisosComponent implements OnInit {
     this.horasValidasPermiso=true;
     this.totalHorasCronograma=0;
     this.horasValidasCronograma= true;    
+    this.reporteUrl = '';
+    this.validarMesActual();
   }
 
   getAllPermisoEspecial(mes) {
@@ -168,7 +182,36 @@ export class ListarPermisosComponent implements OnInit {
     });
   }
 
-  imprimir(item){
+  visualizarReporte() {   
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte); 
+  }
+
+  imprimir(item, reporteModal){
+    this.ngModal.open(reporteModal, this.modalOptionsReporte);
+    this.cargando = true;
+    this.permisoEspecialService.getReportePermisoEspecial(item.idJustificacion).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte();
+    });
+
+  }
+
+  closeReporte(): void {
+    this.ngModal.dismissAll();
 
   }
 
@@ -184,7 +227,7 @@ export class ListarPermisosComponent implements OnInit {
         this.crnogramaCompletado= true;
       }else{
         this.crnogramaCompletado= false;
-      }      
+      }     
 
     });
   }
@@ -211,6 +254,7 @@ export class ListarPermisosComponent implements OnInit {
 
   guardarCronograma(){ 
     const fechaIni: Date = this.valorFechaInicioCronograma ? new Date(Date.parse(formatdatepicker(this.valorFechaInicioCronograma))) : undefined;
+    fechaIni.setDate(fechaIni.getDate() + 1);
     let dataEnviar = { 
       permisoEspecial : {
           idJustificacion: this.idJustificacionCronograma,
@@ -327,5 +371,38 @@ export class ListarPermisosComponent implements OnInit {
     let valor = { day: new Date(fecha).getDate()+2, month: new Date(fecha).getMonth()+1, year: new Date(fecha).getFullYear() }; 
     return valor;    
   }
+
+  validarMesActual(){
+    this.meses = [];  
+    let catalogoMes = [
+      {id:1, valor:'ENERO'},
+      {id:2, valor:'FEBRERO'},
+      {id:3, valor:'MARZO'},
+      {id:4, valor:'ABRIL'},
+      {id:5, valor:'MAYO'},
+      {id:6, valor:'JUNIO'},
+      {id:7, valor:'JULIO'},
+      {id:8, valor:'AGOSTO'},
+      {id:9, valor:'SEPTIEMBRE'},
+      {id:10, valor:'OCTUBRE'},
+      {id:11, valor:'NOVIEMBRE'},
+      {id:12, valor:'DICIEMBRE'},
+    ];
+
+    for (let i = 0; i < catalogoMes.length; i++) {
+      if(this.mes==12){
+        if(this.mes===(i+1) || i==0){
+          const fila = catalogoMes[i];
+          this.meses.push(fila);
+        }
+      }else{
+        if(this.mes===(i+1) || this.mes===(i)){
+          const fila = catalogoMes[i];
+          this.meses.push(fila);
+        }
+      }
+    }  
+  }
+
 
 }

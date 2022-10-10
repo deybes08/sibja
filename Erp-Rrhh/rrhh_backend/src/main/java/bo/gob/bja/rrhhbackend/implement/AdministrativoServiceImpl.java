@@ -11,8 +11,8 @@ import bo.gob.bja.rrhhbackend.entities.Administrativo;
 import bo.gob.bja.rrhhbackend.services.IAdministrativoService;
 
 @Service
-public class AdministrativoServiceImpl implements IAdministrativoService{
-    
+public class AdministrativoServiceImpl implements IAdministrativoService {
+
     @Autowired
     private IAdministrativoDao administrativoDao;
 
@@ -31,4 +31,5 @@ public class AdministrativoServiceImpl implements IAdministrativoService{
     public Administrativo findById(Long id) {
         return administrativoDao.findById(id).orElse(null);
     }
+
 }
