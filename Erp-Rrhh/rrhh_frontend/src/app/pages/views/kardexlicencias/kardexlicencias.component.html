@@ -132,7 +132,7 @@
                 <i class="fa fa-eye"></i>
               </button>
               <button
-                *ngIf="permiso.estadoJustificacion === 'AUTORIZADO'"
+                *ngIf="permiso.estadoJustificacion === 'SOLICITADO'"
                 class="btn btn-sm btn-info m-l-1"
                 (click)="openModalReporte(permiso.idJustificacion, 'pdf', reportePermiso)"
                 title="Ver reporte"
@@ -194,6 +194,7 @@
               {{ tipo.tipoPermiso | uppercase }}
             </option>
           </select>
+          <pre>{{ tipoPermiso | json }}</pre>
           <div class="pt-2">
             <div class="alert alert-info" *ngIf="tipoPermiso">
               <strong>{{ tipoPermiso.tipoPermiso }}: </strong>
@@ -214,7 +215,7 @@
       </div>
       <div class="form-group row" id="fechas">
         <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Fecha de inicio</label>
-        <div class="col-md-3  p-l-5 p-r-5">
+        <div class="col-md-3 p-l-5 p-r-5">
           <div class="input-group">
             <input
               [disabled]="tipoPermiso?.unidadTiempo !== 'DIAS'"
@@ -268,10 +269,9 @@
           </div>
         </div>
       </div>
-
       <div class="form-group row" id="horas">
         <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Hora de inicio</label>
-        <div class="col-md-3  p-l-5 p-r-5">
+        <div class="col-md-3 p-l-5 p-r-5">
           <input
             [disabled]="tipoPermiso?.unidadTiempo !== 'HORAS'"
             type="time"
