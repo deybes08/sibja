@@ -1,16 +1,14 @@
-package bo.gob.bja.bancarizacion.entitiesSecondary;
+package bo.gob.bja.bancarizacion.entitiesDtos;
 
 import java.io.Serializable;
 import java.time.LocalDate;
 
 import javax.persistence.Column;
-import javax.persistence.Entity;
 import javax.persistence.Id;
 
 import lombok.Data;
 
 @Data
-@Entity
 public class ControlesObservadosDTO implements Serializable {
 
 	private static final long serialVersionUID = 1L;

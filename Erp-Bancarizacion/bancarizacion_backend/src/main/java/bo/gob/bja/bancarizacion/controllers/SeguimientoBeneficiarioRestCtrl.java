@@ -1,6 +1,5 @@
 package bo.gob.bja.bancarizacion.controllers;
 
-import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -14,43 +13,24 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.bancarizacion.entitiesSecondary.CorresponsabilidadesBeneficiarioDTO;
-import bo.gob.bja.bancarizacion.services.ISeguimientoBeneficiarioService;
+import bo.gob.bja.bancarizacion.entitiesDtos.CorresponsabilidadesBeneficiarioDTO;
+import bo.gob.bja.bancarizacion.services.IKardexBeneficiarioService;
 
 @RestController
 @RequestMapping("/api")
 public class SeguimientoBeneficiarioRestCtrl {
 
     @Autowired
-    private ISeguimientoBeneficiarioService seguimientoBeneficiarioService;
+    private IKardexBeneficiarioService kardexBeneficiarioService;
     
     @GetMapping("/seguimientoBeneficiario/findAllCorresponsabilidadBeneficiario/{idbeneficiario}")
     public ResponseEntity<?> findAllCorresponsabilidadBeneficiario(@PathVariable Long idbeneficiario){
         
-    	List<CorresponsabilidadesBeneficiarioDTO> corresponsabilidades = new ArrayList<>();
+    	List<CorresponsabilidadesBeneficiarioDTO> corresponsabilidades = null;
         Map<String, Object> response = new HashMap<>();
-
+           	
         try {
-        	for(CorresponsabilidadesBeneficiarioDTO corresponsabilidad : seguimientoBeneficiarioService.findAllCorresponsabilidadBeneficiario(idbeneficiario)) {
-        		
-        		CorresponsabilidadesBeneficiarioDTO corres = new CorresponsabilidadesBeneficiarioDTO();
-        		
-        		corres.setId(corresponsabilidad.getId());
-        		corres.setFechaInscripcion(corresponsabilidad.getFechaInscripcion());
-        	    corres.setCodigoBeneficiario(corresponsabilidad.getCodigoBeneficiario());
-        	    corres.setFechaUltimaMenstruacion(corresponsabilidad.getFechaUltimaMenstruacion());
-        	    corres.setFechaNacimiento(corresponsabilidad.getFechaNacimiento());
-        	    corres.setNombreCompleto(corresponsabilidad.getNombreCompleto());
-        	    corres.setIdEstablecimiento(corresponsabilidad.getIdEstablecimiento());
-        	    corres.setEstablecimiento(corresponsabilidad.getEstablecimiento());
-        	    corres.setTipo(corresponsabilidad.getTipo());      	    
-        		
-        	    corres.setControlesActivadosPagados(seguimientoBeneficiarioService.findAllControlesActivadosPagadosAbono(corresponsabilidad.getId()));
-        	    corres.setControlesObservados(seguimientoBeneficiarioService.findAllControlesObservadosAbono(corresponsabilidad.getId()));
-        		
-        		corresponsabilidades.add(corres);
-        	}
-        	
+        	corresponsabilidades = kardexBeneficiarioService.findAllKardexBeneficiario(idbeneficiario); 
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la busqueda en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));

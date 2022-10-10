@@ -1,16 +1,14 @@
-package bo.gob.bja.bancarizacion.entitiesSecondary;
+package bo.gob.bja.bancarizacion.entitiesDtos;
 
 import java.io.Serializable;
 import java.time.LocalDate;
 
 import javax.persistence.Column;
-import javax.persistence.Entity;
 import javax.persistence.Id;
 
 import lombok.Data;
 
 @Data
-@Entity
 public class ControlesBeneficiarioDTO implements Serializable {
 
 	private static final long serialVersionUID = 1L;
@@ -30,5 +28,6 @@ public class ControlesBeneficiarioDTO implements Serializable {
     @Column(name = "FechaPago")
 	private LocalDate fechaPago;     
     @Column(name = "IdActivacion")
-	private Integer idActivacion;       
+	private Integer idActivacion;
+	private String tipoPago;
     }
