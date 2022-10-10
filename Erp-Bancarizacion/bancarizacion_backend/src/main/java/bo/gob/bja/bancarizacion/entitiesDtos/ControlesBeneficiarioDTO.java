@@ -5,6 +5,7 @@ import java.time.LocalDate;
 
 import javax.persistence.Column;
 import javax.persistence.Id;
+import javax.persistence.PrePersist;
 
 import lombok.Data;
 
@@ -15,19 +16,13 @@ public class ControlesBeneficiarioDTO implements Serializable {
 	
 	@Id
 	private Long codigoTransferencia;
-    @Column(name = "IdTitular")
 	private Long idTitular;    
-    @Column(name = "IdControl")
 	private Long idControl;    
-    @Column(name = "CodigoControl")
 	private String codigoControl;
-    @Column(name = "Monto")
 	private Integer monto;        
-    @Column(name = "FechaSolicitud")
 	private LocalDate fechaSolicitud;       
-    @Column(name = "FechaPago")
 	private LocalDate fechaPago;     
-    @Column(name = "IdActivacion")
 	private Integer idActivacion;
 	private String tipoPago;
+    
     }

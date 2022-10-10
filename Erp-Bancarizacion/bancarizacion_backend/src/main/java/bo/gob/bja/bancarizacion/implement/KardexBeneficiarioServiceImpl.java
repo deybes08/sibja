@@ -1,5 +1,7 @@
 package bo.gob.bja.bancarizacion.implement;
 
+import static org.hamcrest.CoreMatchers.nullValue;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -10,6 +12,7 @@ import javax.persistence.Column;
 
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -59,16 +62,17 @@ public class KardexBeneficiarioServiceImpl implements IKardexBeneficiarioService
 			
 			for( Object[] control : kardexBeneficiario ) {
 				if( idcorresponsabilidad.equals(control[0].toString()) ) {					
-					ControlesBeneficiarioDTO controles = new ControlesBeneficiarioDTO();
-					controles.setCodigoTransferencia(Long.parseLong(kardex[9].toString()));
-					controles.setIdTitular(Long.parseLong(kardex[10].toString()));
-					controles.setIdControl(Long.parseLong(kardex[11].toString()));
-					controles.setCodigoControl(kardex[12].toString());
-					controles.setMonto(Integer.parseInt(kardex[13].toString()));
-					controles.setFechaSolicitud(LocalDate.parse(kardex[14].toString()));
-					controles.setFechaPago(LocalDate.parse(kardex[15].toString()));
-					controles.setIdActivacion(Integer.parseInt(kardex[16].toString()));
-					controles.setTipoPago(kardex[17].toString());		
+					ControlesBeneficiarioDTO controles = new ControlesBeneficiarioDTO();		
+
+					controles.setCodigoTransferencia(Long.parseLong(control[9].toString()));
+					controles.setIdTitular(Long.parseLong(control[10].toString()));
+					controles.setIdControl(Long.parseLong(control[11].toString()));
+					controles.setCodigoControl(control[12].toString());
+					controles.setMonto(Integer.parseInt(control[13].toString()));
+					controles.setFechaSolicitud(LocalDate.parse(control[14].toString()));
+					controles.setFechaPago(LocalDate.parse(control[15].toString()));
+					controles.setIdActivacion(Integer.parseInt(control[16].toString()));
+					controles.setTipoPago(control[17].toString());		
 					ControlesBeneficiarioDTO.add(controles);
 				}	
 			}

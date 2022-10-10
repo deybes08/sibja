@@ -16,21 +16,13 @@ public class CorresponsabilidadesBeneficiarioDTO implements Serializable {
 	private static final long serialVersionUID = 1L;
 	
 	@Id  
-    @Column(name = "idCorresponsabilidad")
-    private Long idCorresponsabilidad;                     
-    @Column(name = "FechaInscripcion")
+    private Long idCorresponsabilidad;            
     private LocalDate fechaInscripcion;       
-    @Column(name = "CodigoBeneficiario")
     private String codigoBeneficiario;     
-    @Column(name = "FechaUltimaMenstruacion")
     private LocalDate fechaUltimaMenstruacion;
-    @Column(name = "FechaNacimiento")
     private LocalDate fechaNacimiento;        
-    @Column(name = "NombreCompleto")
     private String nombreCompleto;          
-    @Column(name = "IdEstablecimiento")
     private Long idEstablecimiento;          
-    @Column(name = "Establecimiento")
     private String establecimiento;          
     private String tipo;                   
     
