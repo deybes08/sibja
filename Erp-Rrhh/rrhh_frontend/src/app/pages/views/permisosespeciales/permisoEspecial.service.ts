@@ -5,7 +5,7 @@ import {catchError, map, tap} from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { PermisoEspecial } from '../../../entities/PermisoEspecial';
-
+import {httpOptionsPDF} from '../../../config/constantes';
 
 @Injectable({
   providedIn: 'root'
@@ -54,5 +54,12 @@ export class PermisoEspecialService {
     );
   }
 
+  getReportePermisoEspecial(id:number): Observable<any> {
+    return this.http.get<any>(`${this.host}/reporte/${id}`, httpOptionsPDF);
+  }
+
+  getAllPermisoEspecialporTipo(tipo: string, inicio:string, fin:string): Observable<any> {
+    return this.http.get<any>(`${this.host}/revision/${tipo}/${inicio}/${fin}`);
+  }
 
 }

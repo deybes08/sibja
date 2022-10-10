@@ -31,6 +31,11 @@ public class InfraestructuraRestCtrl {
     public List<Infraestructura> index(){
         return infraestructuraService.findAll();
     }
+    
+    @GetMapping("/infraestructura/medicos")
+    public List<Infraestructura> medicos(){
+        return infraestructuraService.findAllMedicos();
+    }
 
     @GetMapping("/infraestructura/activos")
     public List<Infraestructura> infraestrurasActivos(){

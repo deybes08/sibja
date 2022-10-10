@@ -11,14 +11,14 @@ import bo.gob.bja.rrhhbackend.entities.Infraestructura;
 import bo.gob.bja.rrhhbackend.services.IInfraestructuraService;
 
 @Service
-public class InfraestructuraServiceImpl implements IInfraestructuraService{
-    
+public class InfraestructuraServiceImpl implements IInfraestructuraService {
+
     @Autowired
     private IInfraestructuraDao infraestructuraDao;
-    
+
     @Override
     @Transactional(readOnly = true)
-    public List<Infraestructura> findAll(){
+    public List<Infraestructura> findAll() {
         return (List<Infraestructura>) infraestructuraDao.findAll();
     }
 
@@ -43,5 +43,10 @@ public class InfraestructuraServiceImpl implements IInfraestructuraService{
     @Override
     public List<Infraestructura> findByEstadoTrue() {
         return infraestructuraDao.findByEstadoTrue();
+    }
+
+    @Override
+    public List<Infraestructura> findAllMedicos() {
+        return infraestructuraDao.findAllMedicos();
     }
 }
