@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Blank_A4" pageWidth="612" pageHeight="792" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a4eb806f-557d-4782-aba8-e83603e54354">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="283"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="706"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="id_escala_salarial" class="java.lang.Long"/>
+	<parameter name="url_logo_isquierdo" class="java.lang.String"/>
+	<parameter name="url_logo_derecho" class="java.lang.String"/>
+	<parameter name="url_pie_pagina" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[SELECT eS.denominacion,
+	of2.codigo AS codigo_organo_financiador,
+	of2.descripcion,
+	ff.codigo,
+	ff.fuente_financiamiento,
+	(select sum(des.cantidad_item)
+		from estructura_organizacional.detalle_escala_salarial des
+		where des.id_escala_salarial = $P{id_escala_salarial} ) as cantidad_item ,
+	(select sum((des2.haber_basico * des2.cantidad_item)) as total
+		FROM estructura_organizacional.detalle_escala_salarial des2 
+		WHERE 
+	 		des2.id_escala_salarial = $P{id_escala_salarial} ) as total_mensual,
+	(select (sum((des2.haber_basico * des2.cantidad_item))) * 12 as total
+		FROM estructura_organizacional.detalle_escala_salarial des2 
+		WHERE 
+	 		des2.id_escala_salarial = $P{id_escala_salarial} ) as total_anual,
+	g.gestion 
+FROM estructura_organizacional.escala_salarial es
+	inner join estructura_organizacional.organo_financiador of2 ON 
+	 of2.id_organo_financiador = es.id_organo_financiador 
+	inner join estructura_organizacional.fuente_financiamiento ff ON 
+	 ff.id_fuente_financiamiento = of2.id_fuente_financiamiento
+	inner join nucleo.gestion g on g.id_gestion = es.id_gestion 
+WHERE 
+	 es.id_escala_salarial = $P{id_escala_salarial}
+group by (eS.denominacion, of2.codigo, of2.descripcion, ff.codigo, ff.fuente_financiamiento, g.gestion)]]>
+	</queryString>
+	<field name="denominacion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="denominacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="denominacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="escala_salarial"/>
+	</field>
+	<field name="codigo_organo_financiador" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codigo_organo_financiador"/>
+		<property name="com.jaspersoft.studio.field.label" value="codigo_organo_financiador"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organo_financiador"/>
+	</field>
+	<field name="descripcion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.label" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organo_financiador"/>
+	</field>
+	<field name="codigo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="codigo"/>
+		<property name="com.jaspersoft.studio.field.label" value="codigo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fuente_financiamiento"/>
+	</field>
+	<field name="fuente_financiamiento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="fuente_financiamiento"/>
+		<property name="com.jaspersoft.studio.field.label" value="fuente_financiamiento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="fuente_financiamiento"/>
+	</field>
+	<field name="cantidad_item" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="cantidad_item"/>
+		<property name="com.jaspersoft.studio.field.label" value="cantidad_item"/>
+	</field>
+	<field name="total_mensual" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_mensual"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_mensual"/>
+	</field>
+	<field name="total_anual" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="total_anual"/>
+		<property name="com.jaspersoft.studio.field.label" value="total_anual"/>
+	</field>
+	<field name="gestion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="gestion"/>
+		<property name="com.jaspersoft.studio.field.label" value="gestion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="gestion"/>
+	</field>
+	<background>
+		<band height="752" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+			<image>
+				<reportElement x="0" y="480" width="572" height="272" uuid="71b37b42-f61d-4113-9b6a-9b9f77827aab"/>
+				<imageExpression><![CDATA[$P{url_pie_pagina}]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<title>
+		<band height="122" splitType="Stretch">
+			<textField textAdjust="StretchHeight">
+				<reportElement x="130" y="8" width="300" height="21" uuid="e162f528-cd8a-4265-8d21-764a1ac854dd"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial" size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{denominacion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="130" y="36" width="300" height="20" uuid="fa6e3028-0061-4c92-a77d-cedef6dc4fbc"/>
+				<textElement textAlignment="Center">
+					<font fontName="Arial"/>
+				</textElement>
+				<text><![CDATA[(Expresado en Bolivianos)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="30" y="84" width="110" height="10" uuid="a2ec91bb-30cb-4426-8ee4-fd6c4bd9d13b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ENTIDAD:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="30" y="95" width="110" height="10" uuid="5b42f5d9-b7e6-4db0-b204-336e49f17481">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FTE. FINANCIAMIENTO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="30" y="106" width="110" height="10" uuid="c9845152-f1d4-4b0c-b7fb-73b193dde043">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[ORG. FINANCIADOR:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="141" y="84" width="20" height="10" uuid="d8b3336a-e40d-43b7-a63b-6218793ed8f1">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[046]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="174" y="84" width="180" height="10" uuid="e1f57b4e-7a2d-4b52-926e-01d8790fcad2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<text><![CDATA[PROGRAMA BONO JUANA AZURDUY]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="141" y="95" width="20" height="10" uuid="078e49eb-1e9a-40d2-97b1-303ab90d03bc">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="174" y="95" width="366" height="10" uuid="80b2f499-69c7-4e89-81d9-4d77d1b5e5b1">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fuente_financiamiento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="141" y="106" width="20" height="10" uuid="4b01ad2a-5b6e-411c-bdf0-6bfb5617b32d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{codigo_organo_financiador}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="174" y="106" width="366" height="10" uuid="df1e81a0-e42b-4e16-9235-32e6914464b7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="7"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="30" y="0" width="70" height="36" uuid="5e7bc4b9-e9fe-4200-b94d-bb3915895bd5"/>
+				<imageExpression><![CDATA[$P{url_logo_isquierdo}]]></imageExpression>
+			</image>
+			<image>
+				<reportElement x="470" y="0" width="70" height="36" uuid="ba404c68-6a4e-4d14-aa9e-ea150276d9d2">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA[$P{url_logo_derecho}]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="29" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="80" y="12" width="50" height="17" forecolor="#363434" backcolor="#4D9EF0" uuid="3d1c04d9-df98-455a-ae11-993c423c0cf3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nivel Escala Salarial]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="130" y="12" width="236" height="17" forecolor="#363434" backcolor="#4D9EF0" uuid="3cc4862d-7613-4d5e-af64-4f92d490dc0e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DENOMINACION DEL PUESTO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="366" y="12" width="34" height="17" forecolor="#363434" backcolor="#4D9EF0" uuid="f4f9fbcf-42a0-4e74-985b-1a24e0788e54">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cantidad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="400" y="12" width="70" height="17" forecolor="#363434" backcolor="#4D9EF0" uuid="5faa80ed-5852-4b53-b7ab-474b6e8b4716">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[SUELDO MENSUAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="470" y="12" width="70" height="17" forecolor="#363434" backcolor="#4D9EF0" uuid="aa8a9d31-ce2f-4006-b0ef-3eb2f030456b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[COSTO MENSUAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="366" y="2" width="34" height="10" forecolor="#363434" backcolor="#4D9EF0" uuid="a664d2e3-5a17-4390-b156-65814a167546">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="30" y="12" width="50" height="17" forecolor="#363434" backcolor="#4D9EF0" uuid="d230d084-29c4-4ca4-aeae-61a9e196bbb7">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#363434"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CATEGORIA]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="10" splitType="Stretch">
+			<subreport>
+				<reportElement x="30" y="0" width="510" height="10" uuid="076b234e-bfdd-4f26-ba66-e4f1b73aefbd">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<subreportParameter name="id_escala_salarial">
+					<subreportParameterExpression><![CDATA[$P{id_escala_salarial}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["recursos/reportes/escala_salarial/detalle_categoria.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement x="376" y="0" width="100" height="10" uuid="6b4863df-ff16-4cb5-b156-c79e560ed403">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="903d8c3d-0c3c-4cd0-bfe6-1cad979fec0c"/>
+				</reportElement>
+				<text><![CDATA[cantidad_item]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="347" y="0" width="100" height="10" uuid="cd3d9a64-7550-4c7f-aaf3-b97148da4fe1">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6e6957f6-33f2-4868-8462-447053a03940"/>
+				</reportElement>
+				<text><![CDATA[total_mensual]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="366" y="0" width="100" height="10" uuid="52b52d85-c63d-4407-b04e-3d61ceaa9bcc">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="51244a4d-fdc9-4783-92e8-47e4baf93eed"/>
+				</reportElement>
+				<text><![CDATA[total_anual]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="48" splitType="Stretch">
+			<staticText>
+				<reportElement x="31" y="0" width="335" height="10" uuid="ca1bd2d4-06ae-4508-adfe-bda9f9db0f21">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[		TOTAL NUMERO DE ITEMS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="31" y="10" width="335" height="10" uuid="0d5ecadd-65e3-4c37-a6ca-7c20dca6dff2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[		TOTAL COSTO MENSUAL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="31" y="20" width="335" height="10" uuid="cfe16b8d-29cf-42f9-b0f6-19ad7f197f79">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement>
+					<font fontName="Arial" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[		TOTAL COSTO ANUAL]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="366" y="0" width="34" height="10" uuid="edfb1619-4c6e-421c-b50e-17494435e6d8">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="903d8c3d-0c3c-4cd0-bfe6-1cad979fec0c"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="5">
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cantidad_item}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,###.00#;#,###.00#">
+				<reportElement x="470" y="10" width="70" height="10" uuid="687cf8d5-a6ab-4e36-99d7-84be3bf770f4">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6e6957f6-33f2-4868-8462-447053a03940"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="5">
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_mensual}]]></textFieldExpression>
+			</textField>
+			<textField pattern="#,###.00#">
+				<reportElement x="470" y="20" width="70" height="10" uuid="3a4824bf-ab60-4fb0-afb4-4c304c333739">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="51244a4d-fdc9-4783-92e8-47e4baf93eed"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="5">
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{total_anual}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="30" y="38" width="40" height="10" uuid="dc910922-7bd7-488c-9ce5-ee56e8ec16f9">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="Arial" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[GESTIÓN:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="70" y="38" width="30" height="10" uuid="e6d534ed-822a-4335-a57d-62f8a8cb667f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Right">
+					<font fontName="Arial" size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{gestion}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

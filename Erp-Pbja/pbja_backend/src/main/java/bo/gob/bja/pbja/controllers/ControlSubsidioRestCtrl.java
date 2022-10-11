@@ -144,59 +144,60 @@ public class ControlSubsidioRestCtrl {
         LocalDate pFechaDesde = LocalDate.now();
         LocalDate pFechaHasta = LocalDate.now();
 
-        if((pFechaFum.plusMonths(5).isBefore(pFechaControl) || pFechaFum.plusMonths(5).isEqual(pFechaControl))
-        && (pFechaFum.plusMonths(6).isAfter(pFechaControl))){
+        if((pFechaFum.plusWeeks(16).isBefore(pFechaControl) || pFechaFum.plusWeeks(16).isEqual(pFechaControl))
+        && (pFechaFum.plusWeeks(20).isAfter(pFechaControl))){
             nroPaquete = 1;
             mesGestacion = 5;
-            pFechaDesde = pFechaFum.plusMonths(5);
-            pFechaHasta = pFechaFum.plusMonths(6);
-            pFechaHasta = pFechaHasta.minusDays(1);
+            pFechaDesde = pFechaFum.plusWeeks(16);
+            pFechaDesde = pFechaDesde.plusDays(1);
+            pFechaHasta = pFechaFum.plusWeeks(20);
         }
-        else if((pFechaFum.plusMonths(6).isBefore(pFechaControl) || pFechaFum.plusMonths(6).isEqual(pFechaControl))
-                && (pFechaFum.plusMonths(7).isAfter(pFechaControl))){
+        else if((pFechaFum.plusWeeks(20).isBefore(pFechaControl) || pFechaFum.plusWeeks(20).isEqual(pFechaControl))
+                && (pFechaFum.plusWeeks(24).isAfter(pFechaControl))){
                     nroPaquete = 2;
                     mesGestacion = 6;
-                    pFechaDesde = pFechaFum.plusMonths(6);
-                    pFechaHasta = pFechaFum.plusMonths(7);
-                    pFechaHasta = pFechaHasta.minusDays(1);
+                    pFechaDesde = pFechaFum.plusWeeks(20);
+                    pFechaDesde = pFechaDesde.plusDays(1);
+                    pFechaHasta = pFechaFum.plusWeeks(24);
         }
-        else if((pFechaFum.plusMonths(7).isBefore(pFechaControl) || pFechaFum.plusMonths(7).isEqual(pFechaControl))
-                && (pFechaFum.plusMonths(8).isAfter(pFechaControl))){
+        else if((pFechaFum.plusWeeks(24).isBefore(pFechaControl) || pFechaFum.plusWeeks(24).isEqual(pFechaControl))
+                && (pFechaFum.plusWeeks(28).isAfter(pFechaControl))){
                     nroPaquete = 3;
                     mesGestacion = 7;
-                    pFechaDesde = pFechaFum.plusMonths(7);
-                    pFechaHasta = pFechaFum.plusMonths(8);
-                    pFechaHasta = pFechaHasta.minusDays(1);
+                    pFechaDesde = pFechaFum.plusWeeks(24);
+                    pFechaDesde = pFechaDesde.plusDays(1);
+                    pFechaHasta = pFechaFum.plusWeeks(28);
         }
-        else if((pFechaFum.plusMonths(8).isBefore(pFechaControl) || pFechaFum.plusMonths(8).isEqual(pFechaControl))
-                && (pFechaFum.plusMonths(9).isAfter(pFechaControl))){
+        else if((pFechaFum.plusWeeks(28).isBefore(pFechaControl) || pFechaFum.plusWeeks(28).isEqual(pFechaControl))
+                && (pFechaFum.plusWeeks(32).isAfter(pFechaControl))){
                     nroPaquete = 4;
                     mesGestacion = 8;
-                    pFechaDesde = pFechaFum.plusMonths(8);
-                    pFechaHasta = pFechaFum.plusMonths(9);
-                    pFechaHasta = pFechaHasta.minusDays(1);
+                    pFechaDesde = pFechaFum.plusWeeks(28);
+                    pFechaDesde = pFechaDesde.plusDays(1);
+                    pFechaHasta = pFechaFum.plusWeeks(32);
         }
-        else if((pFechaFum.plusMonths(9).isBefore(pFechaControl) || pFechaFum.plusMonths(9).isEqual(pFechaControl))
-                && (pFechaFum.plusMonths(10).isAfter(pFechaControl))){
+        else if((pFechaFum.plusWeeks(32).isBefore(pFechaControl) || pFechaFum.plusWeeks(32).isEqual(pFechaControl))
+                && (pFechaFum.plusWeeks(36).isAfter(pFechaControl))){
                     nroPaquete = 4;
                     mesGestacion = 9;
-                    pFechaDesde = pFechaFum.plusMonths(9);
-                    pFechaHasta = pFechaFum.plusMonths(10);
-                    pFechaHasta = pFechaHasta.minusDays(1);
+                    pFechaDesde = pFechaFum.plusWeeks(32);
+                    pFechaDesde = pFechaDesde.plusDays(1);
+                    pFechaHasta = pFechaFum.plusWeeks(36);
         }
-        else if(pFechaFum.plusMonths(10).isBefore(pFechaControl) || pFechaFum.plusMonths(10).isEqual(pFechaControl)){
+        else if(pFechaFum.plusWeeks(36).isBefore(pFechaControl) || pFechaFum.plusWeeks(36).isEqual(pFechaControl)
+                && (pFechaFum.plusWeeks(40).isAfter(pFechaControl))){
                     nroPaquete = 4;
-                    pFechaDesde = pFechaFum.plusMonths(10);
-                    pFechaHasta = pFechaFum.plusMonths(11);
-                    pFechaHasta = pFechaHasta.minusDays(1);
-
-                    Integer xMeses = 10;
-                    while(!((pFechaFum.plusMonths(xMeses).isBefore(pFechaControl) || pFechaFum.plusMonths(xMeses).isEqual(pFechaControl))
-                            && (pFechaFum.plusMonths(xMeses+1).isAfter(pFechaControl)))){
-                                xMeses++;
-                    }
-                    xMeses--;
-                    mesGestacion = xMeses;
+                    mesGestacion = 10;
+                    pFechaDesde = pFechaFum.plusWeeks(36);
+                    pFechaDesde = pFechaDesde.plusDays(1);
+                    pFechaHasta = pFechaFum.plusWeeks(40);
+        }
+        else if(pFechaFum.plusWeeks(40).isBefore(pFechaControl) || pFechaFum.plusWeeks(40).isEqual(pFechaControl)){
+                    nroPaquete = 4;
+                    mesGestacion = 11;
+                    pFechaDesde = pFechaFum.plusWeeks(40);
+                    pFechaDesde = pFechaDesde.plusDays(1);
+                    pFechaHasta = pFechaFum.plusWeeks(44);
         }
         else{
             nroPaquete = 0;
@@ -207,6 +208,70 @@ public class ControlSubsidioRestCtrl {
             response.put("mensaje", "No está en su Quinto mes de Gestación");
             return new ResponseEntity<Map<String, Object>>(response,HttpStatus.OK);
         }
+
+        // if((pFechaFum.plusMonths(5).isBefore(pFechaControl) || pFechaFum.plusMonths(5).isEqual(pFechaControl))
+        // && (pFechaFum.plusMonths(6).isAfter(pFechaControl))){
+        //     nroPaquete = 1;
+        //     mesGestacion = 5;
+        //     pFechaDesde = pFechaFum.plusMonths(5);
+        //     pFechaHasta = pFechaFum.plusMonths(6);
+        //     pFechaHasta = pFechaHasta.minusDays(1);
+        // }
+        // else if((pFechaFum.plusMonths(6).isBefore(pFechaControl) || pFechaFum.plusMonths(6).isEqual(pFechaControl))
+        //         && (pFechaFum.plusMonths(7).isAfter(pFechaControl))){
+        //             nroPaquete = 2;
+        //             mesGestacion = 6;
+        //             pFechaDesde = pFechaFum.plusMonths(6);
+        //             pFechaHasta = pFechaFum.plusMonths(7);
+        //             pFechaHasta = pFechaHasta.minusDays(1);
+        // }
+        // else if((pFechaFum.plusMonths(7).isBefore(pFechaControl) || pFechaFum.plusMonths(7).isEqual(pFechaControl))
+        //         && (pFechaFum.plusMonths(8).isAfter(pFechaControl))){
+        //             nroPaquete = 3;
+        //             mesGestacion = 7;
+        //             pFechaDesde = pFechaFum.plusMonths(7);
+        //             pFechaHasta = pFechaFum.plusMonths(8);
+        //             pFechaHasta = pFechaHasta.minusDays(1);
+        // }
+        // else if((pFechaFum.plusMonths(8).isBefore(pFechaControl) || pFechaFum.plusMonths(8).isEqual(pFechaControl))
+        //         && (pFechaFum.plusMonths(9).isAfter(pFechaControl))){
+        //             nroPaquete = 4;
+        //             mesGestacion = 8;
+        //             pFechaDesde = pFechaFum.plusMonths(8);
+        //             pFechaHasta = pFechaFum.plusMonths(9);
+        //             pFechaHasta = pFechaHasta.minusDays(1);
+        // }
+        // else if((pFechaFum.plusMonths(9).isBefore(pFechaControl) || pFechaFum.plusMonths(9).isEqual(pFechaControl))
+        //         && (pFechaFum.plusMonths(10).isAfter(pFechaControl))){
+        //             nroPaquete = 4;
+        //             mesGestacion = 9;
+        //             pFechaDesde = pFechaFum.plusMonths(9);
+        //             pFechaHasta = pFechaFum.plusMonths(10);
+        //             pFechaHasta = pFechaHasta.minusDays(1);
+        // }
+        // else if(pFechaFum.plusMonths(10).isBefore(pFechaControl) || pFechaFum.plusMonths(10).isEqual(pFechaControl)){
+        //             nroPaquete = 4;
+        //             pFechaDesde = pFechaFum.plusMonths(10);
+        //             pFechaHasta = pFechaFum.plusMonths(11);
+        //             pFechaHasta = pFechaHasta.minusDays(1);
+
+        //             Integer xMeses = 10;
+        //             while(!((pFechaFum.plusMonths(xMeses).isBefore(pFechaControl) || pFechaFum.plusMonths(xMeses).isEqual(pFechaControl))
+        //                     && (pFechaFum.plusMonths(xMeses+1).isAfter(pFechaControl)))){
+        //                         xMeses++;
+        //             }
+        //             xMeses--;
+        //             mesGestacion = xMeses;
+        // }
+        // else{
+        //     nroPaquete = 0;
+        //     mesGestacion = 0;
+        //     pFechaDesde = LocalDate.now();
+        //     pFechaHasta = LocalDate.now();
+
+        //     response.put("mensaje", "No está en su Quinto mes de Gestación");
+        //     return new ResponseEntity<Map<String, Object>>(response,HttpStatus.OK);
+        // }
 
         response.put("mensaje", "OK");
         response.put("nroPaquete", nroPaquete);
@@ -226,18 +291,54 @@ public class ControlSubsidioRestCtrl {
         LocalDate pFechaDesde = LocalDate.now();
         LocalDate pFechaHasta = LocalDate.now();
 
-        for (int i = 5; i < 9; i++) {
-            pFechaDesde = pFechaFum.plusMonths(i);
-            pFechaHasta = pFechaFum.plusMonths(i+1);
-            pFechaHasta = pFechaHasta.minusDays(1);
-            
-            auxRango = new RangoFechaPaquete();
-            auxRango.setNumeroPaquete(i-4);
+        pFechaDesde = pFechaFum.plusWeeks(16);
+        pFechaDesde = pFechaDesde.plusDays(1);
+        pFechaHasta = pFechaFum.plusWeeks(20);
+        auxRango = new RangoFechaPaquete();
+        auxRango.setNumeroPaquete(1);
+        auxRango.setFechaDesde(pFechaDesde.toString());
+        auxRango.setFechaHasta(pFechaHasta.toString());
+        ltCronograma.add(auxRango);
 
-            auxRango.setFechaDesde(pFechaDesde.toString());
-            auxRango.setFechaHasta(pFechaHasta.toString());
-            ltCronograma.add(auxRango);
-        }
+        pFechaDesde = pFechaFum.plusWeeks(20);
+        pFechaDesde = pFechaDesde.plusDays(1);
+        pFechaHasta = pFechaFum.plusWeeks(24);
+        auxRango = new RangoFechaPaquete();
+        auxRango.setNumeroPaquete(2);
+        auxRango.setFechaDesde(pFechaDesde.toString());
+        auxRango.setFechaHasta(pFechaHasta.toString());
+        ltCronograma.add(auxRango);
+
+        pFechaDesde = pFechaFum.plusWeeks(24);
+        pFechaDesde = pFechaDesde.plusDays(1);
+        pFechaHasta = pFechaFum.plusWeeks(28);
+        auxRango = new RangoFechaPaquete();
+        auxRango.setNumeroPaquete(3);
+        auxRango.setFechaDesde(pFechaDesde.toString());
+        auxRango.setFechaHasta(pFechaHasta.toString());
+        ltCronograma.add(auxRango);
+
+        pFechaDesde = pFechaFum.plusWeeks(28);
+        pFechaDesde = pFechaDesde.plusDays(1);
+        pFechaHasta = pFechaFum.plusWeeks(44);//semana 11
+        auxRango = new RangoFechaPaquete();
+        auxRango.setNumeroPaquete(4);
+        auxRango.setFechaDesde(pFechaDesde.toString());
+        auxRango.setFechaHasta(pFechaHasta.toString());
+        ltCronograma.add(auxRango);
+
+        // for (int i = 5; i < 9; i++) {
+        //     pFechaDesde = pFechaFum.plusMonths(i);
+        //     pFechaHasta = pFechaFum.plusMonths(i+1);
+        //     pFechaHasta = pFechaHasta.minusDays(1);
+            
+        //     auxRango = new RangoFechaPaquete();
+        //     auxRango.setNumeroPaquete(i-4);
+
+        //     auxRango.setFechaDesde(pFechaDesde.toString());
+        //     auxRango.setFechaHasta(pFechaHasta.toString());
+        //     ltCronograma.add(auxRango);
+        // }
 
         return ltCronograma;
     }

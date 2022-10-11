@@ -9,23 +9,7 @@
             </div>
             <div class="panel-body bg-purple-transparent-1">
               <div class="row">
-                <div class="col-md-4">
-                  <b>
-                    <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                    <label>
-                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.primerApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.segundoApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.nombres}}
-                    </label>
-                  </b>
-                </div>
-                <div class="col-md-4">
-                  <b>
-                    <label class="text-info mr-2">FECHA NACIMEINTO:</label>
-                    <label>
-                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.fechaNacimiento}}
-                    </label>
-                  </b>
-                </div>
-                <div class="col-md-4">
+                <div class="col-md-3">
                   <b>
                     <label class="text-info mr-2">NRO. DOCUMENTO:</label>
                     <label>
@@ -33,7 +17,22 @@
                     </label>
                   </b>
                 </div>
-
+                <div class="col-md-6">
+                  <b>
+                    <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                    <label>
+                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.primerApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.segundoApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.nombres}}
+                    </label>
+                  </b>
+                </div>
+                <div class="col-md-3">
+                  <b>
+                    <label class="text-info mr-2">FECHA NACIMEINTO:</label>
+                    <label>
+                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}
+                    </label>
+                  </b>
+                </div>
               </div>
             </div>
         </div>
@@ -70,7 +69,8 @@
               'is-valid':complemento?.valid}"
               (ngModelChange)="buscarBeneficiario.complemento = $event.toUpperCase()">
             <input 
-              class="form-control" placeholder="yyyy-mm-dd" ngbDatepicker 
+              type="date"
+              class="form-control" placeholder="dd/mm/yyyy" ngbDatepicker 
               #fechaN="ngbDatepicker" [minDate]="fechaLimitInicio" [maxDate]="fechaLimitFin"
               [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
               (click)="fechaN.toggle()" [disabled]="false" readonly>
@@ -86,10 +86,10 @@
         </div>
         <div class="col-md-3 text-right">
           <a
-          title="Historial de titulares" 
+          title="Historial de Personas Autorizadas" 
           class="btn btn-md btn-warning"
           (click)="verHistorialTitular(historialTutor)">
-              Historial de titulares
+              Historial de Personas Autorizadas
           </a>
         </div>
     </div>
@@ -133,7 +133,7 @@
                       <td>{{titular.beneficiario.primerApellido}}</td>
                       <td>{{titular.beneficiario.segundoApellido}}</td>
                       <td>{{titular.beneficiario.nombres}}</td>
-                      <td>{{titular.beneficiario.fechaNacimiento}}</td>
+                      <td>{{titular.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</td>
                       <td>{{titular.beneficiario.genero.descripcion}}</td>
                       <td>
                           <a
@@ -151,24 +151,6 @@
   </div>
 
 </panel>
-
-<!-- begin modal CALENDARIO -->
-<ng-template #calendario let-c="close" let-d="dismiss" >
-  <div class="modal-header">
-      <div class="col-md-10 text-left"><h4 class="modal-title">Fecha Nacimiento</h4></div>
-      <div class="col-md-2 text-right">
-        <button type="button" class="btn btn-danger" title="Cerrar y Limpiar" 
-        (click)="closeCalendario()"><i class="fa fa-times"></i></button>
-      </div>
-  </div>
-  <div class="modal-body">
-    <form #myForm="ngForm">
-      <mat-calendar (selectedChange)="cambioFecha($event)">
-      </mat-calendar>
-    </form>
-  </div>
-</ng-template>
-<!-- end modal -->
 
 <!-- NUEVO - EDICIÓN -->
 <ng-template #am let-c="close" let-d="dismiss" >
@@ -339,7 +321,8 @@
                 <div class="col-md-4">
                   <b class="text-danger">*</b><label for="nombres">Fecha Nacimiento</label>
                   <input
-                  type="text" [(ngModel)]="titular.beneficiario.fechaNacimiento"
+                  type="date" disabled="true"
+                  [(ngModel)]="titular.beneficiario.fechaNacimiento"
                   name="fechaNacimiento" class="form-control" #fechaNacimiento="ngModel"
                   [ngClass]="{'is-invalid': fechaNacimiento?.errors && (fechaNacimiento?.touched || fechaNacimiento?.dirty),
                   'is-valid':fechaNacimiento?.valid}" readonly
@@ -482,7 +465,7 @@
     [hidden]="!nuevo"
     [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
-      Asignar como titular
+      Asignar como Persona Autorizada
     </button>
 
     <button
@@ -491,7 +474,7 @@
     [hidden]="nuevo"
     [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
-      Asignar como titular
+      Asignar como Persona Autorizada
     </button>
 
     <button
@@ -507,7 +490,7 @@
 <!-- modal Historial -->
 <ng-template #historialTutor let-c="close" let-d="dismiss" >
   <div class="modal-header">
-    <h4 class="modal-title">Historial de Titulares</h4>
+    <h4 class="modal-title">Historial de Personas Autorizadas</h4>
   </div>
   <div class="modal-body">
     <form #myForm="ngForm">
@@ -518,12 +501,12 @@
           </div>
         </div>
         
-        <table class="table table-hover table-stripet" *ngIf="asignacionesTitularSuppvHistorial?.length>0">
+        <table class="table table-bordered" *ngIf="asignacionesTitularSuppvHistorial?.length>0">
             <thead>
                 <tr>
                     <th class="text-info">Nro.</th>
-                    <th colspan="2" class="text-center text-info">Datos Subsidio</th>
-                    <th colspan="6" class="text-center text-info">Datos personales de los Tutores</th>
+                    <th colspan="2" class="text-center text-info" style="background-color: #423131;">Datos Subsidio</th>
+                    <th colspan="6" class="text-center text-info" style="background-color: #474747;">Datos personales de los Tutores</th>
                     <th class="text-info">Estado</th>
                     <th class="text-info">Opciones</th>
                 </tr>
@@ -545,12 +528,12 @@
                 <tr *ngFor="let asignacionTitularSuppvHistorial of asignacionesTitularSuppvHistorial; let i = index " >
                     <td>{{i + 1}}</td>
                     <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.numeroEmbarazo}}</b></td>
-                    <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.fechaUltimaMenstruacion}}</b></td>
+                    <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.fechaUltimaMenstruacion | date:'dd/MM/yyyy'}}</b></td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nroDocumento}}</td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.primerApellido}}</td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.segundoApellido}}</td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nombres}}</td>
-                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.fechaNacimiento}}</td>
+                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.genero.descripcion}}</td>
                     <td>
                       <label 
