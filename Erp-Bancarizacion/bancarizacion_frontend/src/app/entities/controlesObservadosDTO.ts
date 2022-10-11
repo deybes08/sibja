@@ -1,7 +1,9 @@
 export class ControlesObservadosDTO {
     
+	idCorresponsabilidad: number;
     codigoTransferencia: number;
 	idTitular: number;
+	idControl: number;
 	codigoControl: string;	
 	monto: number;
 	idActivacion: number;

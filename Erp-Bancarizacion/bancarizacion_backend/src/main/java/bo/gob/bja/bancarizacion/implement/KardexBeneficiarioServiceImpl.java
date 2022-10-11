@@ -3,6 +3,7 @@ package bo.gob.bja.bancarizacion.implement;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.stream.Collectors;
 
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -27,18 +28,15 @@ public class KardexBeneficiarioServiceImpl implements IKardexBeneficiarioService
     @Transactional(readOnly = true)
 	public List<CorresponsabilidadesBeneficiarioDTO> findAllKardexBeneficiario(Long idbeneficiario) {	
 		
-	List<Object[]> kardexBeneficiario= personaDao.findAllKardexBeneficiario(idbeneficiario);		
-	
+	List<Object[]> kardexBeneficiario= personaDao.findAllKardexBeneficiario(idbeneficiario);			
 	String idcorresponsabilidad = " ";
 	
 	List<CorresponsabilidadesBeneficiarioDTO> corresponsabilidadesBeneficiarioDTO = new ArrayList<CorresponsabilidadesBeneficiarioDTO>(); 
 	
 	for( Object[] kardex : kardexBeneficiario ) {	
 		if( !idcorresponsabilidad.equals(kardex[0].toString()) ) {
-						
-			logger.info("es diferente");
+			
 			idcorresponsabilidad = kardex[0].toString();
-			logger.info(idcorresponsabilidad);
 			
 			CorresponsabilidadesBeneficiarioDTO corresponsabilidad = new CorresponsabilidadesBeneficiarioDTO();
 			corresponsabilidad.setIdCorresponsabilidad(Long.parseLong(kardex[0].toString()));
@@ -69,28 +67,28 @@ public class KardexBeneficiarioServiceImpl implements IKardexBeneficiarioService
 			}			
 			corresponsabilidad.setControlesBeneficiario(controlesBeneficiarioDTO);
 			
-			List<Object[]> observacionBeneficiario= personaDao.findAllControlesObservados(corresponsabilidad.getIdCorresponsabilidad());		
+			List<Object[]> observacionBeneficiario= personaDao.findAllControlesObservados(idbeneficiario);
 			List<ControlesObservadosDTO> controlesObservadosDTO = new ArrayList<ControlesObservadosDTO>(); 
 			for( Object[] observacion : observacionBeneficiario ) {	
-				ControlesObservadosDTO observado = new ControlesObservadosDTO();	
-				observado.setCodigoTransferencia(Long.parseLong(observacion[0].toString()));
-				observado.setIdTitular(Long.parseLong(observacion[1].toString()));
-				observado.setCodigoControl(observacion[2].toString());
-				observado.setMonto(Integer.parseInt(observacion[3].toString()));
-				observado.setIdActivacion(Integer.parseInt(observacion[4].toString()));
-				observado.setFechaSolicitud(LocalDate.parse(observacion[5].toString()));
-				observado.setObservacion(observacion[6].toString());
-				observado.setDescripcion(observacion[7].toString());				
-				controlesObservadosDTO.add(observado);
+				if( observacion[0] != null && idcorresponsabilidad.equals(observacion[0].toString()) ){ ///&& observacion[10].toString().equals("Abono")) {
+					ControlesObservadosDTO observado = new ControlesObservadosDTO();	
+					observado.setCodigoTransferencia(Long.parseLong(observacion[1].toString()));
+					observado.setIdTitular(Long.parseLong(observacion[2].toString()));
+					observado.setIdControl(Long.parseLong(observacion[3].toString()));
+					observado.setCodigoControl(observacion[4].toString());
+					observado.setMonto(Integer.parseInt(observacion[5].toString())); 
+					observado.setIdActivacion(Integer.parseInt(observacion[6].toString()));
+					observado.setObservacion(observacion[7].toString());
+					observado.setDescripcion(observacion[8].toString());		
+					observado.setFechaSolicitud(LocalDate.parse(observacion[9].toString()));
+					controlesObservadosDTO.add(observado);
+				}			
 			}
 						
 	    	corresponsabilidad.setControlesObservados(controlesObservadosDTO);
-	    	corresponsabilidadesBeneficiarioDTO.add(corresponsabilidad);
-			logger.info(corresponsabilidad.toString());
-			
-		}
-		
-	}		
+	    	corresponsabilidadesBeneficiarioDTO.add(corresponsabilidad);			
+		}		
+	}	
 		return corresponsabilidadesBeneficiarioDTO;		
 	}	
 }

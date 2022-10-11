@@ -185,26 +185,26 @@
                                   <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                               </div>
                               <table class="table table-hover table-stripet" *ngIf="corresponsabilidad.controlesObservados?.length>0">
-                                  <thead>
-                                      <tr>
-                                          <th>Nro.</th>
-                                          <th>Control</th>
-                                          <th>Fecha Solicitud</th>                      
-                                          <th>Monto</th>
-                                          <th>Observacion</th>  
-                                          <th>Descripcion Obs</th>  
-                                      </tr>
-                                  </thead>
-                                  <tbody>
-                                      <tr *ngFor="let control of corresponsabilidad.controlesObservados; let i = index">
-                                          <td>{{i + 1}}</td>
-                                          <td>{{control.codigoControl}}</td>
-                                          <td>{{control.fechaSolicitud}}</td>     
-                                          <td>{{control.monto}}</td>  
-                                          <td>{{control.observacion}}</td>  
-                                          <td>{{control.descripcion}}</td>     
-                                      </tr>  
-                                  </tbody>
+                                <thead>
+                                  <tr>
+                                      <th class="text-center">Nro.</th>
+                                      <th class="text-center">Control</th>
+                                      <th class="text-center">Fecha Activado</th>    
+                                      <th class="text-center">Activacion</th>                         
+                                      <th class="text-center">Monto</th>
+                                      <th class="text-center">Observacion</th>  
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let control of corresponsabilidad.controlesObservados; let i = index">
+                                        <td class="text-center">{{i + 1}}</td>
+                                        <td class="text-center">{{control.codigoControl}}</td>
+                                        <td class="text-center">{{control.fechaSolicitud}}</td>     
+                                        <td class="text-center">{{control.idActivacion}}</td> 
+                                        <td class="text-center">{{control.monto}}</td>  
+                                        <td class="text-center">{{control.observacion}} - {{control.descripcion}}</td>     
+                                    </tr>  
+                                </tbody>
                               </table>
                           </div>
                         </div>
@@ -290,26 +290,26 @@
                                   <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                               </div>
                               <table class="table table-hover table-stripet" *ngIf="corresponsabilidad.controlesObservados?.length>0">
-                                  <thead>
-                                      <tr>
-                                          <th>Nro.</th>
-                                          <th>Control</th>
-                                          <th>Fecha Solicitud</th>                           
-                                          <th>Monto</th>
-                                          <th>Observacion</th>  
-                                          <th>Descripcion Obs</th>  
-                                      </tr>
-                                  </thead>
-                                  <tbody>
-                                      <tr *ngFor="let control of corresponsabilidad.controlesObservados; let i = index">
-                                          <td>{{i + 1}}</td>
-                                          <td>{{control.codigoControl}}</td>
-                                          <td>{{control.fechaSolicitud}}</td>     
-                                          <td>{{control.monto}}</td>  
-                                          <td>{{control.observacion}}</td>  
-                                          <td>{{control.descripcion}}</td>     
-                                      </tr>  
-                                  </tbody>
+                                <thead>
+                                  <tr>
+                                      <th class="text-center">Nro.</th>
+                                      <th class="text-center">Control</th>
+                                      <th class="text-center">Fecha Activado</th>    
+                                      <th class="text-center">Activacion</th>                         
+                                      <th class="text-center">Monto</th>
+                                      <th class="text-center">Observacion</th>  
+                                  </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let control of corresponsabilidad.controlesObservados; let i = index">
+                                        <td class="text-center">{{i + 1}}</td>
+                                        <td class="text-center">{{control.codigoControl}}</td>
+                                        <td class="text-center">{{control.fechaSolicitud}}</td>     
+                                        <td class="text-center">{{control.idActivacion}}</td> 
+                                        <td class="text-center">{{control.monto}}</td>  
+                                        <td class="text-center">{{control.observacion}} - {{control.descripcion}}</td>     
+                                    </tr>  
+                                </tbody>
                               </table>
                           </div>
                         </div>
