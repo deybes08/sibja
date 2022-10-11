@@ -469,6 +469,7 @@
   </div>
 
   <div class="modal-body">
+    <pre>{{administrativo | json }}</pre>
     <div class="row">
       <p class="text text-danger">(*) Campos Obligatorios</p>
     </div>
@@ -591,7 +592,7 @@
           [compareWith]="compararGenero" 
           class="form-control small p-l-5 p-r-5" 
           name="genero"
-          [(ngModel)]="administrativo.idGenero" 
+          [(ngModel)]="administrativo.genero" 
           (ngModelChange)="verificarCampoTercerApellido()"
           #sexo="ngModel" 
           [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"

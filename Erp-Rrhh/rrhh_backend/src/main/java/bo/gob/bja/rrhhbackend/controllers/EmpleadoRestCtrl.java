@@ -410,7 +410,8 @@ public class EmpleadoRestCtrl {
                 nombreArchivo = uploadService.copiar(archivo);
             } catch (IOException e) {
                 response.put("mensaje", "Error al subir la imagen del empleado");
-                response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
+                //response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
+                response.put("error", e.getMessage().concat(": "));
                 return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
             }
 
