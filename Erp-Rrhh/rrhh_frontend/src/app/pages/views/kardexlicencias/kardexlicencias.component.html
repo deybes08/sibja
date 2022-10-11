@@ -114,14 +114,14 @@
             <td class="text-center align-middle">{{ permiso.motivo | uppercase }}</td>
             <td class="text-center align-middle">
               <span class="badge badge-info"
-                     *ngIf="permiso.estadoJustificacion === 'SOLICITADO'">{{permiso.estadoJustificacion}}</span>
+                    *ngIf="permiso.estadoJustificacion === 'SOLICITADO'">{{permiso.estadoJustificacion}}</span>
               <span class="badge badge-lime"
-                     *ngIf="permiso.estadoJustificacion === 'AUTORIZADO' || permiso.estadoJustificacion == 'APROBADO'">{{ permiso.estadoJustificacion }}</span>
+                    *ngIf="permiso.estadoJustificacion === 'AUTORIZADO' || permiso.estadoJustificacion == 'APROBADO'">{{ permiso.estadoJustificacion }}</span>
               <span class="badge badge-danger"
-                     *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion == 'NO APROBADO'">{{ permiso.estadoJustificacion }}</span>
+                    *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion == 'NO APROBADO'">{{ permiso.estadoJustificacion }}</span>
             </td>
             <td class="text-center align-middle">
-              <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-warning m-r-1" (click)="amPermisos(permiso, am)"><i class="fa fa-edit"></i></button>
+              <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-warning m-r-1" (click)="amPermisos(permiso, am, permiso.tipoPermiso)"><i class="fa fa-edit"></i></button>
               <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-danger" (click)="eliminarPermiso(permiso.idJustificacion)"><i class="fa fa-trash"></i></button>
               <button
                 *ngIf="permiso.estadoJustificacion === 'NO AUTORIZADO' || permiso.estadoJustificacion === 'NO APROBADO'"
@@ -268,6 +268,35 @@
           </div>
         </div>
       </div>
+
+      <div class="form-group row" *ngIf="tipoPermiso?.unidadTiempo === 'HORAS'">
+        <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Fecha de Solicitud</label>
+        <div class="col-md-3 p-l-5 p-r-5">
+          <div class="input-group">
+            <input
+              [disabled]="tipoPermiso?.unidadTiempo !== 'HORAS'"
+              class="form-control"
+              name="valorFechaSolicitudHora"
+              ngbDatepicker
+              [(ngModel)]="valorFechaSolicitudHora"
+              placeholder="yyyy-mm-dd"
+              #d="ngbDatepicker"
+              [markDisabled]="isDisabledFechaHora"
+              required #fechaHora="ngModel"
+              [ngClass]="{'is-invalid': fechaHora.invalid && fechaHora.touched || fechaHora.invalid && permisosForm.submitted,
+                      'is-valid': fechaHora.valid && fechaHora.touched || fechaHora.valid && permisosForm.submitted}"
+              (click)="d.toggle()"
+            >
+            <button
+              [disabled]="tipoPermiso?.unidadTiempo !== 'HORAS'"
+              class="btn btn-outline-primary"
+              (click)="d.toggle()"
+            >
+              <i class="fa fa-calendar"></i>
+            </button>
+          </div>
+        </div>
+      </div>
       <div class="form-group row" id="horas">
         <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Hora de inicio</label>
         <div class="col-md-3 p-l-5 p-r-5">
@@ -295,7 +324,6 @@
             name="horaTermino"
             placeholder="Ingrese fecha de término"
             required #horaTermino="ngModel"
-            (change)="validarDatos('horaTermino')"
             [ngClass]="{'is-invalid': horaTermino.invalid && horaTermino.touched || horaTermino.invalid && permisosForm.submitted,
                       'is-valid': horaTermino.valid && horaTermino.touched || horaTermino.valid && permisosForm.submitted}"
           />
@@ -312,10 +340,10 @@
   </div>
 
   <div class="modal-footer">
-    <button class="btn btn-success" (click)="guardarPermiso()" [hidden]="!nuevo"
+    <button class="btn btn-success" (click)="guardarPermiso(tipoPermiso)" [hidden]="!nuevo"
             [disabled]="permisosForm.invalid"><i class="fas fa-save"></i> Guardar
     </button>
-    <button class="btn btn-success" (click)="editarPermiso()" [hidden]="nuevo"
+    <button class="btn btn-success" (click)="editarPermiso(tipoPermiso)" [hidden]="nuevo"
             [disabled]="permisosForm.invalid"><i class="fas fa-save"></i> Guardar cambios
     </button>
 
@@ -331,62 +359,62 @@
     <div class="table-responsive">
       <table class="table table-condensed table-bordered">
         <thead>
-          <tr>
-            <th colspan="4">Solicitud</th>
-          </tr>
+        <tr>
+          <th colspan="4">Solicitud</th>
+        </tr>
         </thead>
         <tbody>
-          <tr>
-            <td class="bg-light" width="160">Funcionario</td>
-            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['solicitante'] }}</span></td>
-          </tr>
-          <tr>
-            <td class="bg-light">Usuario</td>
-            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['usuarioSolicitante'] }}</span></td>
-          </tr>
-          <tr>
-            <td class="bg-light">Tipo de Permiso</td>
-            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['tipoPermiso'] }}</span></td>
-          </tr>
-          <tr>
-            <td class="bg-light">Periodo</td>
-            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['periodo'] }}</span></td>
-          </tr>
-          <tr>
-            <td class="bg-light">Fecha Solicitud</td>
-            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['fechaSolicitud'] | date: 'dd-MM-yyyy' }}</span></td>
-          </tr>
-          <tr>
-            <td class="bg-light">Fecha Inicio</td>
-            <td><span class="text-black-lighter">{{ detallePermiso['fechaInicio'] | date: 'dd-MM-yyyy' }}</span></td>
-            <td class="bg-light">Fecha Fin</td>
-            <td><span class="text-black-lighter">{{ detallePermiso['fechaFin'] | date: 'dd-MM-yyyy' }}</span></td>
-          </tr>
-          <tr>
-            <td class="bg-light">Hora Inicio</td>
-            <td><span class="text-black-lighter">{{ detallePermiso['horaInicio'] }}</span></td>
-            <td class="bg-light">Hora Fin</td>
-            <td><span class="text-black-lighter">{{ detallePermiso['horaFin'] }}</span></td>
-          </tr>
-          <tr>
-            <th colspan="4">Dettalle del rechazo a la solicitud</th>
-          </tr>
-          <tr>
-            <td class="bg-light">Funcionario</td>
-            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['revisor'] }}</span></td>
-          </tr>
-          <tr>
-            <td class="bg-light">Usuario</td>
-            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['usuarioRevisor'] }}</span></td>
-          </tr>
-          <tr>
-            <td class="bg-light">Fecha Revisión</td>
-            <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['fechaRevision'] | date: 'dd-MM-yyyy' }}</span></td>
-          </tr>
-          <tr>
-            <td class="bg-light">Observación</td>
-            <td colspan="3"><span class="text-black-lighter text-justify">{{ detallePermiso['observacion'] | uppercase }}</span></td>
-          </tr>
+        <tr>
+          <td class="bg-light" width="160">Funcionario</td>
+          <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['solicitante'] }}</span></td>
+        </tr>
+        <tr>
+          <td class="bg-light">Usuario</td>
+          <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['usuarioSolicitante'] }}</span></td>
+        </tr>
+        <tr>
+          <td class="bg-light">Tipo de Permiso</td>
+          <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['tipoPermiso'] }}</span></td>
+        </tr>
+        <tr>
+          <td class="bg-light">Periodo</td>
+          <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['periodo'] }}</span></td>
+        </tr>
+        <tr>
+          <td class="bg-light">Fecha Solicitud</td>
+          <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['fechaSolicitud'] | date: 'dd-MM-yyyy' }}</span></td>
+        </tr>
+        <tr>
+          <td class="bg-light">Fecha Inicio</td>
+          <td><span class="text-black-lighter">{{ detallePermiso['fechaInicio'] | date: 'dd-MM-yyyy' }}</span></td>
+          <td class="bg-light">Fecha Fin</td>
+          <td><span class="text-black-lighter">{{ detallePermiso['fechaFin'] | date: 'dd-MM-yyyy' }}</span></td>
+        </tr>
+        <tr>
+          <td class="bg-light">Hora Inicio</td>
+          <td><span class="text-black-lighter">{{ detallePermiso['horaInicio'] }}</span></td>
+          <td class="bg-light">Hora Fin</td>
+          <td><span class="text-black-lighter">{{ detallePermiso['horaFin'] }}</span></td>
+        </tr>
+        <tr>
+          <th colspan="4">Dettalle del rechazo a la solicitud</th>
+        </tr>
+        <tr>
+          <td class="bg-light">Funcionario</td>
+          <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['revisor'] }}</span></td>
+        </tr>
+        <tr>
+          <td class="bg-light">Usuario</td>
+          <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['usuarioRevisor'] }}</span></td>
+        </tr>
+        <tr>
+          <td class="bg-light">Fecha Revisión</td>
+          <td colspan="3"><span class="text-black-lighter">{{ detallePermiso['fechaRevision'] | date: 'dd-MM-yyyy' }}</span></td>
+        </tr>
+        <tr>
+          <td class="bg-light">Observación</td>
+          <td colspan="3"><span class="text-black-lighter text-justify">{{ detallePermiso['observacion'] | uppercase }}</span></td>
+        </tr>
         </tbody>
       </table>
     </div>
