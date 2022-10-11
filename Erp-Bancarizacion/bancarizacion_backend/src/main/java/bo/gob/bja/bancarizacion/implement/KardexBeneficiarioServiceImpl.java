@@ -1,18 +1,11 @@
 package bo.gob.bja.bancarizacion.implement;
 
-import static org.hamcrest.CoreMatchers.nullValue;
-
 import java.time.LocalDate;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
-import java.util.stream.Collectors;
-
-import javax.persistence.Column;
 
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.lang.Nullable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,7 +31,7 @@ public class KardexBeneficiarioServiceImpl implements IKardexBeneficiarioService
 	
 	String idcorresponsabilidad = " ";
 	
-	List<CorresponsabilidadesBeneficiarioDTO> CorresponsabilidadesBeneficiarioDTO = new ArrayList<CorresponsabilidadesBeneficiarioDTO>(); 
+	List<CorresponsabilidadesBeneficiarioDTO> corresponsabilidadesBeneficiarioDTO = new ArrayList<CorresponsabilidadesBeneficiarioDTO>(); 
 	
 	for( Object[] kardex : kardexBeneficiario ) {	
 		if( !idcorresponsabilidad.equals(kardex[0].toString()) ) {
@@ -58,12 +51,10 @@ public class KardexBeneficiarioServiceImpl implements IKardexBeneficiarioService
 			corresponsabilidad.setEstablecimiento(kardex[7].toString());
 			corresponsabilidad.setTipo(kardex[8].toString());      
 			
-			List<ControlesBeneficiarioDTO> ControlesBeneficiarioDTO = new ArrayList<ControlesBeneficiarioDTO>(); 
-			
+			List<ControlesBeneficiarioDTO> controlesBeneficiarioDTO = new ArrayList<ControlesBeneficiarioDTO>(); 			
 			for( Object[] control : kardexBeneficiario ) {
 				if( idcorresponsabilidad.equals(control[0].toString()) ) {					
 					ControlesBeneficiarioDTO controles = new ControlesBeneficiarioDTO();		
-
 					controles.setCodigoTransferencia(Long.parseLong(control[9].toString()));
 					controles.setIdTitular(Long.parseLong(control[10].toString()));
 					controles.setIdControl(Long.parseLong(control[11].toString()));
@@ -73,25 +64,33 @@ public class KardexBeneficiarioServiceImpl implements IKardexBeneficiarioService
 					controles.setFechaPago(LocalDate.parse(control[15].toString()));
 					controles.setIdActivacion(Integer.parseInt(control[16].toString()));
 					controles.setTipoPago(control[17].toString());		
-					ControlesBeneficiarioDTO.add(controles);
+					controlesBeneficiarioDTO.add(controles);
 				}	
-			}
+			}			
+			corresponsabilidad.setControlesBeneficiario(controlesBeneficiarioDTO);
 			
-			corresponsabilidad.setControlesBeneficiario(ControlesBeneficiarioDTO);
-	    	corresponsabilidad.setControlesObservados(personaDao.findAllControlesObservadosAbono(corresponsabilidad.getIdCorresponsabilidad()));
-			CorresponsabilidadesBeneficiarioDTO.add(corresponsabilidad);
+			List<Object[]> observacionBeneficiario= personaDao.findAllControlesObservados(corresponsabilidad.getIdCorresponsabilidad());		
+			List<ControlesObservadosDTO> controlesObservadosDTO = new ArrayList<ControlesObservadosDTO>(); 
+			for( Object[] observacion : observacionBeneficiario ) {	
+				ControlesObservadosDTO observado = new ControlesObservadosDTO();	
+				observado.setCodigoTransferencia(Long.parseLong(observacion[0].toString()));
+				observado.setIdTitular(Long.parseLong(observacion[1].toString()));
+				observado.setCodigoControl(observacion[2].toString());
+				observado.setMonto(Integer.parseInt(observacion[3].toString()));
+				observado.setIdActivacion(Integer.parseInt(observacion[4].toString()));
+				observado.setFechaSolicitud(LocalDate.parse(observacion[5].toString()));
+				observado.setObservacion(observacion[6].toString());
+				observado.setDescripcion(observacion[7].toString());				
+				controlesObservadosDTO.add(observado);
+			}
+						
+	    	corresponsabilidad.setControlesObservados(controlesObservadosDTO);
+	    	corresponsabilidadesBeneficiarioDTO.add(corresponsabilidad);
 			logger.info(corresponsabilidad.toString());
 			
 		}
 		
 	}		
-		return CorresponsabilidadesBeneficiarioDTO;		
+		return corresponsabilidadesBeneficiarioDTO;		
 	}	
-	
-	@Override
-    @Transactional(readOnly = true)
-	public List<ControlesObservadosDTO> findAllControlesObservadosAbono(Long idcorresponsabilidad) {
-    	return personaDao.findAllControlesObservadosAbono(idcorresponsabilidad);
-	}
-
 }

@@ -3,9 +3,7 @@ package bo.gob.bja.bancarizacion.entitiesDtos;
 import java.io.Serializable;
 import java.time.LocalDate;
 
-import javax.persistence.Column;
 import javax.persistence.Id;
-import javax.persistence.PrePersist;
 
 import lombok.Data;
 

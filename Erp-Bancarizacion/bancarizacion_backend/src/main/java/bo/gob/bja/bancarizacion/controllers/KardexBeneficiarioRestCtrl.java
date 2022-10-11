@@ -18,12 +18,12 @@ import bo.gob.bja.bancarizacion.services.IKardexBeneficiarioService;
 
 @RestController
 @RequestMapping("/api")
-public class SeguimientoBeneficiarioRestCtrl {
+public class KardexBeneficiarioRestCtrl {
 
     @Autowired
     private IKardexBeneficiarioService kardexBeneficiarioService;
     
-    @GetMapping("/seguimientoBeneficiario/findAllCorresponsabilidadBeneficiario/{idbeneficiario}")
+    @GetMapping("/kardexBeneficiario/findAllCorresponsabilidadBeneficiario/{idbeneficiario}")
     public ResponseEntity<?> findAllCorresponsabilidadBeneficiario(@PathVariable Long idbeneficiario){
         
     	List<CorresponsabilidadesBeneficiarioDTO> corresponsabilidades = null;

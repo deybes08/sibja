@@ -10,7 +10,6 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.transaction.annotation.Transactional;
 
-import bo.gob.bja.bancarizacion.entitiesDtos.ControlesObservadosDTO;
 import bo.gob.bja.bancarizacion.entitiesSecondary.Persona;
 
 public interface IPersonaDao extends JpaRepository<Persona, Long>{
@@ -241,8 +240,9 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     Page<Persona> findAllPersonasBja(Pageable pageable, String busqueda);
     
     @Query(value = "select cast(coalesce(corm.id ,null,0) as bigint) as idCorresponsabilidad, cast(corm.FechaInscripcion as date) as FechaInscripcion, corm.CodigoBeneficiario, cast(corm.FechaUltimaMenstruacion  as date) as FechaUltimaMenstruacion,\n"
-    		+ "cast(m.FechaNacimiento  as date) as FechaNacimiento, m.NombreCompleto, es.Id as IdEstablecimiento, es.Nombre as Establecimiento, 'madre' as tipo, activado.codigoTransferencia, m.Id as idtitular, cm.Id as idControl, \n"
-    		+ "case when cm.NumeroControl < 5 then 'CPN0'+cast(cm.NumeroControl as varchar(1)) else 'CPP01' end as CodigoControl, activado.monto, a.FechaSolicitud, pagado.FechaPago, activado.idactivacion, pagado.tipoPago\n"
+    		+ "cast(m.FechaNacimiento  as date) as FechaNacimiento, m.NombreCompleto, es.Id as IdEstablecimiento, es.Nombre as Establecimiento, 'madre' as tipo, coalesce(activado.codigoTransferencia, null,0) as codigoTransferencia, m.Id as idtitular, \n"
+    		+ "cm.Id as idControl, case when cm.NumeroControl < 5 then 'CPN0'+cast(cm.NumeroControl as varchar(1)) else 'CPP01' end as CodigoControl, coalesce(activado.monto, null,0) as monto, coalesce(a.FechaSolicitud, null,'1970-01-01') as FechaSolicitud, \n"
+    		+ "coalesce(pagado.FechaPago, null,'1970-01-01') as FechaPago, coalesce(activado.idactivacion, null,0) as idactivacion , coalesce(pagado.tipoPago, null,' ') as tipoPago\n"
     		+ "from BJACENTRAL.dbo.Madres m\n"
     		+ "inner join BJACENTRAL.dbo.CorresponsabilidadMadres corm on corm.IdMadre = m.Id and corm.EstadoRegistro != 2	\n"
     		+ "inner join BJACENTRAL.dbo.ControlMadres cm on cm.IdCorresponsabilidadMadre=corm.id and cm.EstadoRegistro!=2\n"
@@ -278,8 +278,9 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "	((PesoKg >= 0 and TallaCm >= 0 and EstadoRegistro = 1) or (PesoKg  <0 and TallaCm  <0 and EstadoRegistro = 1)) ) )	)	\n"
     		+ "union \n"
     		+ "select cast(coalesce(corm.id ,null,0) as bigint) as idCorresponsabilidad, cast(corm.FechaInscripcion as date) as FechaInscripcion, corm.CodigoBeneficiario, cast(corm.FechaUltimaMenstruacion  as date) as FechaUltimaMenstruacion,\n"
-    		+ "cast(m.FechaNacimiento  as date) as FechaNacimiento, m.NombreCompleto, es.Id as IdEstablecimiento, es.Nombre as Establecimiento, 'madre' as tipo, activado.codigoTransferencia, m.Id as idtitular, cm.Id as idControl, \n"
-    		+ "case when cm.NumeroControl < 5 then 'CPN0'+cast(cm.NumeroControl as varchar(1)) else 'CPP01' end as CodigoControl, activado.monto, a.FechaSolicitud, pagado.FechaPago, activado.idactivacion, pagado.tipoPago\n"
+    		+ "cast(m.FechaNacimiento  as date) as FechaNacimiento, m.NombreCompleto, es.Id as IdEstablecimiento, es.Nombre as Establecimiento, 'madre' as tipo, coalesce(activado.codigoTransferencia, null,0) as codigoTransferencia, m.Id as idtitular, \n"
+    		+ "cm.Id as idControl, case when cm.NumeroControl < 5 then 'CPN0'+cast(cm.NumeroControl as varchar(1)) else 'CPP01' end as CodigoControl, coalesce(activado.monto, null,0) as monto, coalesce(a.FechaSolicitud, null,'1970-01-01') as FechaSolicitud, \n"
+    		+ "coalesce(pagado.FechaPago, null,'1970-01-01') as FechaPago, coalesce(activado.idactivacion, null,0) as idactivacion , coalesce(pagado.tipoPago, null,' ') as tipoPago\n"
     		+ "from BJACENTRAL.dbo.Tutores m\n"
     		+ "inner join BJACENTRAL.dbo.CorresponsabilidadMadres corm on corm.IdTutor = m.Id and corm.EstadoRegistro != 2	\n"
     		+ "inner join BJACENTRAL.dbo.ControlMadres cm on cm.IdCorresponsabilidadMadre=corm.id and cm.EstadoRegistro!=2\n"
@@ -314,10 +315,11 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "	 and exists(select 1 from BJACENTRAL..ControlMadres where IdCorresponsabilidadMadre = cm.IdCorresponsabilidadMadre and NumeroControl = 5 and \n"
     		+ "	 ((PesoKg >= 0 and TallaCm >= 0 and EstadoRegistro = 1) or (PesoKg  <0 and TallaCm  <0 and EstadoRegistro = 1)) ) )	)\n"
     		+ "union\n"
-    		+ "select  cast(coalesce(corm.id ,null,0) as bigint) as IdCorresponsabilidad, cast(corm.FechaInscripcion as date) as FechaInscripcion, corm.CodigoBeneficiario, cast(GETDATE()  as date) as FechaUltimaMenstruacion,\n"
+    		+ "select  cast(coalesce(corm.id ,null,0) as bigint) as IdCorresponsabilidad, cast(corm.FechaInscripcion as date) as FechaInscripcion, corm.CodigoBeneficiario, cast('1970-01-01'  as date) as FechaUltimaMenstruacion,\n"
     		+ "cast(m.FechaNacimiento  as date) as FechaNacimiento, CONCAT(m.PrimerApellido, ' ' , m.SegundoApellido, ' ' , m.PrimerNombre, ' ', m.SegundoNombre, ' ', m.TercerNombre, ' ', m.CuartoNombre)  as NombreCompleto, \n"
-    		+ "es.Id as IdEstablecimiento, es.Nombre as Establecimiento, 'menor' as tipo, activado.codigoTransferencia, familia.idTitular, cm.Id as idControl, case when cm.NumeroControl < 10 then 'CIS0'+cast(cm.NumeroControl as varchar(1)) \n"
-    		+ "else 'CIS'+cast(cm.NumeroControl as varchar(2)) end CodigoControl, activado.Monto, a.FechaSolicitud, pagado.FechaPago, activado.idactivacion, pagado.tipoPago\n"
+    		+ "es.Id as IdEstablecimiento, es.Nombre as Establecimiento, 'menor' as tipo, coalesce(activado.codigoTransferencia, null,0) as codigoTransferencia, familia.idTitular, cm.Id as idControl, \n"
+    		+ "case when cm.NumeroControl < 10 then 'CIS0'+cast(cm.NumeroControl as varchar(1)) else 'CIS'+cast(cm.NumeroControl as varchar(2)) end CodigoControl, coalesce(activado.monto, null,0) as monto,  \n"
+    		+ "coalesce(a.FechaSolicitud, null,'1970-01-01') as FechaSolicitud, coalesce(pagado.FechaPago, null,'1970-01-01') as FechaPago, coalesce(activado.idactivacion, null,0) as idactivacion , coalesce(pagado.tipoPago, null,' ') as tipoPago\n"
     		+ "from BJACENTRAL.dbo.Menores m\n"
     		+ "inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf1.IdMenor=m.Id and gf1.TipoGrupoFamiliar=2\n"
     		+ "inner join (\n"
@@ -384,5 +386,5 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
         		+ ") obs\n"
         		+ "inner join ( select  a.IdActivacion, a.FechaSolicitud from BJAEnlaceSintesis.dbo.Activacion a where IdActivacion>0  and not FechaSolicitud is null and a.tipo='Abono' group by a.IdActivacion,a.FechaSolicitud ) \n"
         		+ "act on act.IdActivacion=obs.idactivacion	" ,nativeQuery = true)
-        List<ControlesObservadosDTO> findAllControlesObservadosAbono(Long idcorresponsabilidad);
+        List<Object[]> findAllControlesObservados(Long idcorresponsabilidad);
 }
