@@ -7,4 +7,5 @@ export class PermisoEspecial extends Justificacion {
     completado: Boolean;
     hr: string;
     cite:string;
+    observacion:string;
 }

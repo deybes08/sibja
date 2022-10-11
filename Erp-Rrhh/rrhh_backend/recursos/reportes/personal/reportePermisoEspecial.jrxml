@@ -830,7 +830,7 @@ where pe.id_justificacion =  $P{idjustificacion}]]>
 					<subreportParameterExpression><![CDATA[$P{idjustificacion}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["/recursos/reportes/personal/cronograma.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["recursos/reportes/personal/cronograma.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="55">

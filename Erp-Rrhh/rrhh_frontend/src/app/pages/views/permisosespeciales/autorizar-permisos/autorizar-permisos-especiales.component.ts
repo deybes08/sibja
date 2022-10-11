@@ -5,8 +5,6 @@ import {LoginService} from '../../login/login.service';
 import {Permiso} from '../../../../entities/Permiso';
 import {tap} from 'rxjs/operators';
 import {NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
-import {RevisionPermisosService} from '../../revision-permisos/revision-permisos.service';
-import {RevisionPermiso} from '../../../../entities/RevisionPermiso';
 import swal from 'sweetalert2';
 import { PermisoEspecial } from '../../../../entities/PermisoEspecial';
 import { PermisoEspecialService } from '../../permisosespeciales/permisoEspecial.service'; 
@@ -45,12 +43,12 @@ export class AutorizarPermisosEspecialesComponent implements OnInit {
   reporteUrl:string;
 
   permisosCronograma: CronogramaReposicionPermiso;
+  permisoEspecial: PermisoEspecial;
 
   constructor(
     private ngModal: NgbModal,
     private loginService: LoginService,
     private permisoService: PermisoEspecialService,
-    private revisionPermisoService: RevisionPermisosService,
     private permisoEspecialService: PermisoEspecialService,
     private cronogramaReposicionPermisoService: CronogramaReposicionPermisoService
   ) {
@@ -71,13 +69,18 @@ export class AutorizarPermisosEspecialesComponent implements OnInit {
 
   ngOnInit() {
     this.tituloPanel = 'AUTORIZAR PERMISOS ESPECIALES (8 Hrs.)';
-    this.parametrosBusqueda = new ParametrosBusquesdaPermisos(TipoEstado.TODOS, '2022-01-01', fecha(new Date()),
+    let mes = new Date().getMonth()+1;
+    let anio = new Date().getFullYear();
+    let d = new Date(anio, mes, 0);
+
+    this.parametrosBusqueda = new ParametrosBusquesdaPermisos(TipoEstado.TODOS, `${anio}-${mes}-01`, `${anio}-${mes}-${d.getDate()}`,
       '08:00', '16:30', this.loginService.usuario.idusuario);
     this.cargando = false;
     this.pagina = 0;
     this.estado = TipoEstado.AUTORIZADO;
     this.observacion = '';
     this.getAllPermisosUsuario(this.parametrosBusqueda);
+    this.permisoEspecial= new PermisoEspecial();
   }
 
   // Lista todos los permisos solicitados por el usuario logueado
@@ -127,20 +130,22 @@ export class AutorizarPermisosEspecialesComponent implements OnInit {
   }
 
   crearRevision() {
-    // this.dataEnviar['observacionSuperior'] = this.observacion;
-    // this.dataEnviar['aprobado'] = this.estado === 'AUTORIZADO';
-    // this.revisionPermisoService.createRevisionPermiso(this.dataEnviar, this.estado).subscribe((data: RevisionPermiso) => {
-    //   if (this.estado === 'AUTORIZADO') {
-    //     swal.fire('Permiso Autorizado', 'La solicitud del permiso ha sido autorizado correctamente', 'success');
-    //   } else {
-    //     swal.fire('Permiso Rechazado', 'La solicitud del permiso ha sido rechazado', 'warning');
-    //   }
-    //   this.dataEnviar = {};
-    //   this.getAllPermisosUsuario(this.parametrosBusqueda);
-    //   this.close();
-    // }, error => {
-    //   console.log('Ha ocurrido un error', error);
-    // });
+    console.log(this.observacion, this.estado);
+    this.permisoEspecial.observacion= this.observacion;
+    this.permisoEspecial.estadoJustificacion= this.estado;
+
+    this.permisoEspecialService.revisarPermisoEspecial(this.permisoEspecial, this.permisoElegido.idJustificacion).subscribe((data) => {
+      if (this.estado === 'AUTORIZADO') {
+        swal.fire('Permiso Autorizado', 'La solicitud del permiso ha sido autorizado correctamente', 'success');
+      } else {
+        swal.fire('Permiso Rechazado', 'La solicitud del permiso ha sido rechazado', 'warning');
+      }
+
+      this.getAllPermisosUsuario(this.parametrosBusqueda);
+      this.close();
+    }, error => {
+      console.log('Ha ocurrido un error', error);
+    });
   }
 
   close(): void {
