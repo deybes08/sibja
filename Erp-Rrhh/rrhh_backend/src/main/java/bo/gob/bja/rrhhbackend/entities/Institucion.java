@@ -20,7 +20,7 @@ public class Institucion implements Serializable{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_institucion")
     private Long idInstitucion;
-    @Column(length = 50, nullable = false)
+    @Column(length = 150, nullable = false)
     private String institucion;
     private String pais;
     @Column(length = 50, nullable = false)
