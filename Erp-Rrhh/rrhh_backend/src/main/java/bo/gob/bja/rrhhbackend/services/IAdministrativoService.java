@@ -4,7 +4,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import bo.gob.bja.rrhhbackend.entities.Administrativo;
-import bo.gob.bja.rrhhbackend.entitiesSecondary.AdministrativoDTO;
+import bo.gob.bja.rrhhbackend.dto.AdministrativoDTO;
 
 public interface IAdministrativoService {
 

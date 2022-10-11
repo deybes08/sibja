@@ -1,4 +1,4 @@
-package bo.gob.bja.rrhhbackend.entitiesSecondary;
+package bo.gob.bja.rrhhbackend.dto;
 
 import java.io.Serializable;
 import java.time.LocalDate;
@@ -44,4 +44,5 @@ public class MedicoDTO implements Serializable{
     private String genero;
     @Column(name = "tipo_documento")
     private String tipoDocumento;
+    private Long id_file_personal;
 }
