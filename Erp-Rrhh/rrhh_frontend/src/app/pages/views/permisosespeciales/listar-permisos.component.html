@@ -107,28 +107,23 @@
                             <tr>
                                 <th>Nro.</th>
                                 <th>Fecha de Permiso</th>
-                                <th>Cantidad de Horas</th>
-                                <th>Revisado Superior</th>
-                                <th>Revisado RRHH</th>                                
-                                <th>Acciones</th>
+                                <th class="text-center">Cantidad de Horas</th>
+                                <th>Hoja de Ruta</th>
+                                <th>Cite</th>
+                                <th>Revisado RRHH</th>  
                             </tr>
                         </thead>
                         <tbody>
                             <tr *ngFor="let item of permisosAtendidos; let i = index">
                                 <td>{{i + 1}}</td>
                                 <td>{{item.fechaInicio}}</td>
-                                <td>{{item.cantidadHoras}}</td> 
-                                <td>                                    
-                                    <span *ngIf="item.aprobadoSuperior" class="btn btn-sm btn-success"><i class="fa fa-check"></i> APROBADO</span>
-                                    <span *ngIf="!item.aprobadoSuperior" class="btn btn-sm btn-warning"><i class="fa fa-ban"></i> PENDIENTE</span>
-                                </td>
+                                <td class="text-center">{{item.cantidadHoras}}</td> 
+                                <td>{{item.hr}}</td>
+                                <td>{{item.cite}}</td>
                                 <td>
-                                    <span *ngIf="item.aprobadoRrhh" class="btn btn-sm btn-success"><i class="fa fa-check"></i> APROBADO</span>
-                                    <span *ngIf="!item.aprobadoRrhh" class="btn btn-sm btn-warning"><i class="fa fa-ban"></i> PENDIENTE</span>
-                                </td>                               
-                                <td> 
-                                    <a href="javascript:void(0)" class="btn btn-sm btn-info" (click)="imprimir(item)"><i class="fa fa-print"></i></a>
-                                </td>
+                                    <span *ngIf="item.aprobadoRrhh" class="btn btn-sm btn-success"><i class="fa fa-check"></i> AUTORIZADO</span>
+                                    <span *ngIf="!item.aprobadoRrhh" class="btn btn-sm btn-warning"><i class="fa fa-ban"></i> NO AUTORIZADO</span>
+                                </td>    
                             </tr>
                         </tbody>
                     </table>

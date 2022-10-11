@@ -27,7 +27,7 @@ public interface IPermisoEspecialDao extends JpaRepository<PermisoEspecial, Long
             + "from rrhh.permiso_especial p join rrhh.justificacion j using(id_justificacion)\n"
             + "join rrhh.file_personal fp using(id_file_personal) join nucleo.persona p2 using(idpersona) \n"
             + "join seguridad.usuario u using(idpersona)\n"
-            + "where j.estado_justificacion = 'REVISADO' \n"
+            + "where j.estado_justificacion = 'AUTORIZADO' or j.estado_justificacion = 'NO AUTORIZADO' \n"
             + "and u.idusuario = ?1 and estado_registro ", nativeQuery = true)
     List<PermisoEspecial> findAtendidos(Long id);
 

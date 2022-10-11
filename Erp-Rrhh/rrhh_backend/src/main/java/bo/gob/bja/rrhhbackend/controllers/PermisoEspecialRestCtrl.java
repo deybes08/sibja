@@ -266,8 +266,8 @@ public class PermisoEspecialRestCtrl {
         
         if("AUTORIZADO".equals(permisoEspecial.getEstadoJustificacion())){
             observacion= "";
-            permisoEspecial.setAprobadoRrhh(Boolean.TRUE);
-            permisoEspecial.setAprobadoSuperior(Boolean.TRUE);
+            permisoEspecialActual.setAprobadoRrhh(Boolean.TRUE);
+            permisoEspecialActual.setAprobadoSuperior(Boolean.TRUE);
         }
         
         try {
