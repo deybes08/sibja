@@ -20,8 +20,6 @@ import swal from 'sweetalert2';
 import { RecindirCondicionLaboral } from '../../../entities/recindircondicionlaboral';
 import { Planta } from '../../../entities/planta';
 
-
-import { PaginadorService } from '../../../components/paginador/paginador.service';
 import { environment } from '../../../../environments/environment';
 import { InfraestructuraService } from '../infraestructura/infraestructura.service';
 import { Infraestructura } from '../../../entities/infraestructura';
@@ -130,21 +128,15 @@ export class CondicionlaboralComponent implements OnInit {
     this.getAllEntidad();
     this.getInfraestrurasActivos();
 
-    this.tipo = 'contrato';
-    this.opcionCombos(this.tipo);
-    
-
 
   }
 
   getEmpleado(idempleado) {
-    this.empleadoService.getEmpleado(idempleado).subscribe((response) => {
-      
+    this.empleadoService.getEmpleado(idempleado).subscribe((response) => {      
       this.empleado = response;
-
       this.condicionLaboralService.getFilePersonal(this.empleado).subscribe((filepersonal) => {
         this.filePersonal = filepersonal;
-        this.getCondicionLaboral();
+        this.getCondicionLaboral();   
       });
     });
   }
@@ -155,6 +147,9 @@ export class CondicionlaboralComponent implements OnInit {
 
       if( this.condicionLaboral !== null ) {
         if( this.condicionLaboral.tipo == 'CONTRATO') {
+          
+          this.tipo = 'contrato';          
+
           this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
           .subscribe((response) => {
             this.contratoInformacion = response;
@@ -163,6 +158,8 @@ export class CondicionlaboralComponent implements OnInit {
             this.verInactivo = false; 
           });
         } else {
+          this.tipo = 'planta';
+
           this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
           .subscribe((response) => {
             this.plantaInformacion = response;
@@ -181,6 +178,9 @@ export class CondicionlaboralComponent implements OnInit {
         this.verItem = false;
         this.verInactivo = true;
       }
+
+      this.opcionCombos(this.tipo);  
+
     });
   }
 
@@ -220,7 +220,6 @@ export class CondicionlaboralComponent implements OnInit {
   }
 
   getContratos() {
-    console.table(this.tipoContrato);
     this.mostrarCombos();
 
     this.condicionLaboralService.getContratoByTipoContratoAndFilePersonal(
