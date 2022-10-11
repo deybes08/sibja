@@ -228,18 +228,18 @@
                 <br>PERFIL EMPLEADO
             </a>
         </div>
-      <div class="row">
-        <div class="col-12">
-          <div class="alert alert-info" *ngIf="cargandoReporte">
-            <span class="spinner align-bottom"></span> <br>
-            <p class="text text-center text-blue"><b>GENERANDO EL REPORTE ...</b></p>
-          </div>
-          <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
-            <div id="pdfvizualizador">
+        <div class="row">
+            <div class="col-12">
+            <div class="alert alert-info" *ngIf="cargandoReporte">
+                <span class="spinner align-bottom"></span> <br>
+                <p class="text text-center text-blue"><b>GENERANDO EL REPORTE ...</b></p>
             </div>
-          </div>
+            <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+                <div id="pdfvizualizador">
+                </div>
+            </div>
+            </div>
         </div>
-      </div>
     </div>
     <div class="modal-footer">
         <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>

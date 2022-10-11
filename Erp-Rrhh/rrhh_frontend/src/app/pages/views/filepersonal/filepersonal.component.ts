@@ -172,8 +172,8 @@ export class FilepersonalComponent implements OnInit {
     }
   };
 
-  verFilePersonal(empleado: Empleado, tipo: string) {
-    this.parametrosReporteFile =  new ParametrosReporteFilePersonal(tipo, empleado.filePersonal.idFilePersonal, this.loginService.usuario.usuario, empleado.foto);
+  verFilePersonal(empleado: any, tipo: string) {
+    this.parametrosReporteFile =  new ParametrosReporteFilePersonal(tipo, empleado.id_file_personal, this.loginService.usuario.usuario, empleado.foto);
     if (tipo === 'pdf') {
       this.deletehijo();
     } else {
