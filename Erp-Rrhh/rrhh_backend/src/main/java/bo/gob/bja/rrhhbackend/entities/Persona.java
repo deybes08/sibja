@@ -49,7 +49,7 @@ public class Persona implements Serializable {
     @Column (length = 200)
     private String foto;
     @Column(length = 8)
-    private String telefono;
+    private Integer telefono;
     @Column (length = 8)
     private Integer celular;
     @Column (length = 150)

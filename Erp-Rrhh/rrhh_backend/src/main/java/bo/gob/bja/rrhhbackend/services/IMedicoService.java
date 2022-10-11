@@ -4,6 +4,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import bo.gob.bja.rrhhbackend.entities.Medico;
+import bo.gob.bja.rrhhbackend.entitiesSecondary.MedicoDTO;
 
 public interface IMedicoService {
 
@@ -12,4 +13,6 @@ public interface IMedicoService {
     public Medico save(Medico medico);
     
     public Page<Medico> findEmpleadoMedico(String nombre, Pageable pageable);
+    
+    public Page<MedicoDTO> listarMedicos(String nombre, Pageable pageable);
 }
