@@ -4,7 +4,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
 import bo.gob.bja.rrhhbackend.entities.Medico;
-import bo.gob.bja.rrhhbackend.entitiesSecondary.MedicoDTO;
+import bo.gob.bja.rrhhbackend.dto.MedicoDTO;
 
 public interface IMedicoService {
 

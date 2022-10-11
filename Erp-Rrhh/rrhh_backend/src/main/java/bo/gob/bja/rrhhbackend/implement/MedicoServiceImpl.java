@@ -7,9 +7,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.rrhhbackend.dao.IMedicoDao;
-import bo.gob.bja.rrhhbackend.daoSecondary.IMedicoDTODao;
+import bo.gob.bja.rrhhbackend.dao.IMedicoDTODao;
 import bo.gob.bja.rrhhbackend.entities.Medico;
-import bo.gob.bja.rrhhbackend.entitiesSecondary.MedicoDTO;
+import bo.gob.bja.rrhhbackend.dto.MedicoDTO;
 import bo.gob.bja.rrhhbackend.services.IMedicoService;
 
 @Service
