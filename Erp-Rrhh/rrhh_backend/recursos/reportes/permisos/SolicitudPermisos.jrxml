@@ -12,7 +12,6 @@
 	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
-	<property name="com.jaspersoft.studio.viewer.zoom" value="70%"/>
 	<parameter name="id_justificacion" class="java.lang.Long"/>
 	<parameter name="logo1" class="java.lang.String"/>
 	<parameter name="logo2" class="java.lang.String"/>
@@ -452,14 +451,14 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				<text><![CDATA[año]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="7" y="315" width="128" height="10" uuid="10e62bc0-646d-438d-a362-a55e82c3c93a"/>
+				<reportElement x="13" y="316" width="128" height="10" uuid="10e62bc0-646d-438d-a362-a55e82c3c93a"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[FIRMA FUNCIONARIO]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="177" y="315" width="128" height="10" uuid="1d9fcc02-4422-405d-9bc3-cf29b097737e"/>
+				<reportElement x="178" y="316" width="128" height="10" uuid="1d9fcc02-4422-405d-9bc3-cf29b097737e"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
@@ -661,13 +660,13 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</reportElement>
 			</line>
 			<rectangle>
-				<reportElement x="7" y="255" width="128" height="60" uuid="3682f136-1dc8-49ae-800d-1f8c5376ea53"/>
+				<reportElement x="7" y="255" width="141" height="60" uuid="3682f136-1dc8-49ae-800d-1f8c5376ea53"/>
 				<graphicElement>
 					<pen lineWidth="0.5"/>
 				</graphicElement>
 			</rectangle>
 			<rectangle>
-				<reportElement x="177" y="255" width="128" height="60" uuid="ee8a159c-cce3-457f-83dd-346c239d0181"/>
+				<reportElement x="161" y="255" width="160" height="60" uuid="ee8a159c-cce3-457f-83dd-346c239d0181"/>
 				<graphicElement>
 					<pen lineWidth="0.5"/>
 				</graphicElement>
@@ -1348,14 +1347,14 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				<text><![CDATA[año]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="7" y="695" width="128" height="10" uuid="a5750e3c-6208-4e7e-b044-c3bb3e5ed278"/>
+				<reportElement x="13" y="696" width="128" height="10" uuid="a5750e3c-6208-4e7e-b044-c3bb3e5ed278"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[FIRMA FUNCIONARIO]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="177" y="695" width="128" height="10" uuid="203d859f-9685-42d4-9215-f4843f050ef3"/>
+				<reportElement x="178" y="696" width="128" height="10" uuid="203d859f-9685-42d4-9215-f4843f050ef3"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
@@ -1557,13 +1556,13 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</reportElement>
 			</line>
 			<rectangle>
-				<reportElement x="7" y="635" width="128" height="60" uuid="eab3bb33-9678-484b-8b23-c37ae488e09b"/>
+				<reportElement x="7" y="635" width="141" height="60" uuid="eab3bb33-9678-484b-8b23-c37ae488e09b"/>
 				<graphicElement>
 					<pen lineWidth="0.5"/>
 				</graphicElement>
 			</rectangle>
 			<rectangle>
-				<reportElement x="177" y="635" width="128" height="60" uuid="209af3a4-9e5a-4c01-ae75-ecc8820ac76b"/>
+				<reportElement x="161" y="635" width="160" height="60" uuid="209af3a4-9e5a-4c01-ae75-ecc8820ac76b"/>
 				<graphicElement>
 					<pen lineWidth="0.5"/>
 				</graphicElement>
