@@ -248,5 +248,42 @@ public class PermisoEspecialRestCtrl {
             logger.error(e.toString());
         }
     }
+    
+    @PutMapping("/permisoEspecial/autorizar/{id}")
+    public ResponseEntity<?> autorizar(@RequestBody PermisoEspecial permisoEspecial, @PathVariable Long id) {
+
+        PermisoEspecial permisoEspecialActual = permisoEspecialService.findById(id);
+
+        PermisoEspecial permisoEspecialUpdate;
+        Map<String, Object> response = new HashMap<>();
+
+        if (permisoEspecialActual == null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        }
+        
+        String observacion = permisoEspecial.getObservacion();
+        
+        if("AUTORIZADO".equals(permisoEspecial.getEstadoJustificacion())){
+            observacion= "";
+            permisoEspecial.setAprobadoRrhh(Boolean.TRUE);
+            permisoEspecial.setAprobadoSuperior(Boolean.TRUE);
+        }
+        
+        try {
+            permisoEspecialActual.setObservacion(observacion);
+            permisoEspecialActual.setEstadoJustificacion(permisoEspecial.getEstadoJustificacion());
+
+            permisoEspecialUpdate = permisoEspecialService.save(permisoEspecialActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("permisoEspecial", permisoEspecialUpdate);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
 
 }

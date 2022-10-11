@@ -45,12 +45,12 @@ export class AutorizarPermisosEspecialesComponent implements OnInit {
   reporteUrl:string;
 
   permisosCronograma: CronogramaReposicionPermiso;
+  permisoEspecial: PermisoEspecial;
 
   constructor(
     private ngModal: NgbModal,
     private loginService: LoginService,
     private permisoService: PermisoEspecialService,
-    private revisionPermisoService: RevisionPermisosService,
     private permisoEspecialService: PermisoEspecialService,
     private cronogramaReposicionPermisoService: CronogramaReposicionPermisoService
   ) {
@@ -78,6 +78,7 @@ export class AutorizarPermisosEspecialesComponent implements OnInit {
     this.estado = TipoEstado.AUTORIZADO;
     this.observacion = '';
     this.getAllPermisosUsuario(this.parametrosBusqueda);
+    this.permisoEspecial= new PermisoEspecial();
   }
 
   // Lista todos los permisos solicitados por el usuario logueado
@@ -127,20 +128,22 @@ export class AutorizarPermisosEspecialesComponent implements OnInit {
   }
 
   crearRevision() {
-    // this.dataEnviar['observacionSuperior'] = this.observacion;
-    // this.dataEnviar['aprobado'] = this.estado === 'AUTORIZADO';
-    // this.revisionPermisoService.createRevisionPermiso(this.dataEnviar, this.estado).subscribe((data: RevisionPermiso) => {
-    //   if (this.estado === 'AUTORIZADO') {
-    //     swal.fire('Permiso Autorizado', 'La solicitud del permiso ha sido autorizado correctamente', 'success');
-    //   } else {
-    //     swal.fire('Permiso Rechazado', 'La solicitud del permiso ha sido rechazado', 'warning');
-    //   }
-    //   this.dataEnviar = {};
-    //   this.getAllPermisosUsuario(this.parametrosBusqueda);
-    //   this.close();
-    // }, error => {
-    //   console.log('Ha ocurrido un error', error);
-    // });
+    console.log(this.observacion, this.estado);
+    this.permisoEspecial.observacion= this.observacion;
+    this.permisoEspecial.estadoJustificacion= this.estado;
+
+    this.permisoEspecialService.revisarPermisoEspecial(this.permisoEspecial, this.permisoElegido.idJustificacion).subscribe((data) => {
+      if (this.estado === 'AUTORIZADO') {
+        swal.fire('Permiso Autorizado', 'La solicitud del permiso ha sido autorizado correctamente', 'success');
+      } else {
+        swal.fire('Permiso Rechazado', 'La solicitud del permiso ha sido rechazado', 'warning');
+      }
+
+      this.getAllPermisosUsuario(this.parametrosBusqueda);
+      this.close();
+    }, error => {
+      console.log('Ha ocurrido un error', error);
+    });
   }
 
   close(): void {

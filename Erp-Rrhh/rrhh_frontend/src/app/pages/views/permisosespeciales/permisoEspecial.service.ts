@@ -62,4 +62,14 @@ export class PermisoEspecialService {
     return this.http.get<any>(`${this.host}/revision/${tipo}/${inicio}/${fin}`);
   }
 
+  revisarPermisoEspecial(permisoEspecial, id): Observable<any> {
+    return this.http.put<any>(`${this.host}/autorizar/${id}`, permisoEspecial).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
 }

@@ -47,6 +47,7 @@ public class PermisoEspecial extends Justificacion {
 
     private String cite;
     private String hr;
+    private String observacion;
     
     @PrePersist
     public void prePersist() {
