@@ -146,13 +146,12 @@ export class EmpleadoComponent implements OnInit {
   }
 
   amAdministrativo(administrativo, amAdmin) {
-    this.ngModal.open(amAdmin, this.modalOptions);
-    
     if (administrativo !== undefined) {
       
       this.titulo = "Edicion de Registro";
 
       this.empleadoService.getEmpleado(administrativo.idpersona).subscribe((response) => {
+        this.ngModal.open(amAdmin, this.modalOptions);
         this.administrativo = response;
         this.nuevo = false;
         
@@ -174,22 +173,27 @@ export class EmpleadoComponent implements OnInit {
     }
   }
 
-  amMedico(medico, amMedico) {
-    this.ngModal.open(amMedico, this.modalOptions);
+  amMedico(medico, amMedico) {    
     
     if (medico !== undefined) {
 
       this.titulo = "Edicion de Registro";
-      this.medico = medico;
-      this.nuevo = false;
-      this.verDescripcionMunicipio = false;
 
-      if (medico.extension != "") {
-        this.mostrarCampos = true;
-      } else {
-        this.mostrarCampos = false;
-      }
-      this.verificarCampoTercerApellidoMedico();
+      this.empleadoService.getEmpleado(medico.idpersona).subscribe((response) => {
+        this.ngModal.open(amMedico, this.modalOptions);
+        this.medico = response;
+        this.nuevo = false;
+        this.verDescripcionMunicipio = false;
+
+        if (medico.extension != "") {
+          this.mostrarCampos = true;
+        } else {
+          this.mostrarCampos = false;
+        }
+        this.verificarCampoTercerApellidoMedico();
+      });
+
+      
     } else {
       this.titulo = "Nuevo Registro";
       this.medico = new Medico();
@@ -423,10 +427,12 @@ export class EmpleadoComponent implements OnInit {
   }
 
   modalSubirFotoMedico(medico, modalSubir) {
-    this.ngModal.open(modalSubir, this.modalOptions);
-    this.medico = medico;
-    this.titulo = "Subir Foto";
-    this.progreso = 0;
+    this.empleadoService.getEmpleado(medico.idpersona).subscribe((response) => {
+      this.ngModal.open(modalSubir, this.modalOptions);
+      this.medico = response;
+      this.titulo = "Subir Foto";
+      this.progreso = 0;
+    });
   }
 
   seleccionarFoto(event) {
