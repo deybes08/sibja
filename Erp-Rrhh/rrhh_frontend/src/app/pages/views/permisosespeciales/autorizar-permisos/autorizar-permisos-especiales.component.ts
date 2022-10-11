@@ -5,8 +5,6 @@ import {LoginService} from '../../login/login.service';
 import {Permiso} from '../../../../entities/Permiso';
 import {tap} from 'rxjs/operators';
 import {NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
-import {RevisionPermisosService} from '../../revision-permisos/revision-permisos.service';
-import {RevisionPermiso} from '../../../../entities/RevisionPermiso';
 import swal from 'sweetalert2';
 import { PermisoEspecial } from '../../../../entities/PermisoEspecial';
 import { PermisoEspecialService } from '../../permisosespeciales/permisoEspecial.service'; 
@@ -71,7 +69,11 @@ export class AutorizarPermisosEspecialesComponent implements OnInit {
 
   ngOnInit() {
     this.tituloPanel = 'AUTORIZAR PERMISOS ESPECIALES (8 Hrs.)';
-    this.parametrosBusqueda = new ParametrosBusquesdaPermisos(TipoEstado.TODOS, '2022-01-01', fecha(new Date()),
+    let mes = new Date().getMonth()+1;
+    let anio = new Date().getFullYear();
+    let d = new Date(anio, mes, 0);
+
+    this.parametrosBusqueda = new ParametrosBusquesdaPermisos(TipoEstado.TODOS, `${anio}-${mes}-01`, `${anio}-${mes}-${d.getDate()}`,
       '08:00', '16:30', this.loginService.usuario.idusuario);
     this.cargando = false;
     this.pagina = 0;
