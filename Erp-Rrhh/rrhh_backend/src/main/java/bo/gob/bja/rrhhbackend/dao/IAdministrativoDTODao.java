@@ -1,6 +1,6 @@
-package bo.gob.bja.rrhhbackend.daoSecondary;
+package bo.gob.bja.rrhhbackend.dao;
 
-import bo.gob.bja.rrhhbackend.entitiesSecondary.AdministrativoDTO;
+import bo.gob.bja.rrhhbackend.dto.AdministrativoDTO;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;

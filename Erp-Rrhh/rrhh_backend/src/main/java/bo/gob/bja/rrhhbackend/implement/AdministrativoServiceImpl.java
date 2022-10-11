@@ -7,9 +7,9 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.rrhhbackend.dao.IAdministrativoDao;
-import bo.gob.bja.rrhhbackend.daoSecondary.IAdministrativoDTODao;
+import bo.gob.bja.rrhhbackend.dao.IAdministrativoDTODao;
 import bo.gob.bja.rrhhbackend.entities.Administrativo;
-import bo.gob.bja.rrhhbackend.entitiesSecondary.AdministrativoDTO;
+import bo.gob.bja.rrhhbackend.dto.AdministrativoDTO;
 import bo.gob.bja.rrhhbackend.services.IAdministrativoService;
 
 @Service
