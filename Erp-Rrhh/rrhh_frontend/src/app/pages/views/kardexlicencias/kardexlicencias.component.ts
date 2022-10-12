@@ -1,4 +1,3 @@
-import {HttpEventType} from '@angular/common/http';
 import {Component, OnInit} from '@angular/core';
 import {Router} from '@angular/router';
 import {NgbCalendar, NgbDate, NgbDatepickerConfig, NgbDateStruct, NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
@@ -368,6 +367,8 @@ export class KardexlicenciasComponent implements OnInit {
         this.close();
         this.getAllPermisosUsuario(this.parametrosBusqueda);
       });
+    }, e => {
+      swal.fire('Horas permitidas', mensajes['hora_termino'].hora_maxima, 'error');
     });
   }
 
@@ -399,6 +400,8 @@ export class KardexlicenciasComponent implements OnInit {
         this.close();
         this.getAllPermisosUsuario(this.parametrosBusqueda);
       });
+    }, e => {
+      swal.fire('Horas permitidas', mensajes['hora_termino'].hora_maxima, 'error');
     });
   }
 
@@ -530,7 +533,6 @@ export class KardexlicenciasComponent implements OnInit {
 
   visualizarReporte() {
     if (this.parametrosReporte.tipo === 'pdf') {
-
       const reporte = document.createElement('embed');
       reporte.setAttribute('style', 'display:block;');
       reporte.src = this.reporteUrl;

@@ -13,8 +13,7 @@
 	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
 	<parameter name="id_justificacion" class="java.lang.Long"/>
-	<parameter name="logo1" class="java.lang.String"/>
-	<parameter name="logo2" class="java.lang.String"/>
+	<parameter name="cabecera" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[SELECT pe.primer_apellido,
        pe.segundo_apellido,
@@ -133,75 +132,6 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</reportElement>
 			</rectangle>
 			<staticText>
-				<reportElement x="148" y="10" width="186" height="12" uuid="541d2762-7702-481f-b2a4-b6596ff50ed3">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Arial" size="10" isBold="true"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[MINISTERIO DE SALUD]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="96" y="19" width="290" height="14" uuid="88ccee8f-dd3b-4479-9196-1f637240ad4a">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Arial" size="10" isBold="false"/>
-					<paragraph lineSpacing="Single" lineSpacingSize="1.0"/>
-				</textElement>
-				<text><![CDATA[DIRECCION GENERAL DE ASUNTOS ADMINISTRATIVOS]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="145" y="30" width="192" height="13" uuid="88d51959-7e35-4b78-ab69-08865e5316a1">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Arial" size="9" isBold="false"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[UNIDAD DE RECURSOS HUMANOS]]></text>
-			</staticText>
-			<staticText>
-				<reportElement key="" x="210" y="40" width="62" height="17" uuid="2c9e698e-4d99-445f-a393-fc236f91b6b3">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Arial" size="10" isBold="true"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[F.C.P. 1]]></text>
-			</staticText>
-			<staticText>
-				<reportElement key="" x="154" y="57" width="174" height="10" uuid="e7c8605b-1368-4660-b494-378cfa45c732">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Arial" size="6"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[FORMULARIO DE CONTROL DE PERSONAL]]></text>
-			</staticText>
-			<staticText>
-				<reportElement key="" x="0" y="68" width="483" height="14" uuid="62535203-772e-47ac-afd4-aac8ac912580"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Arial" size="10" isBold="true"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[FORMULARIO DE SOLICITUD DE PERMISO EN HORARIOS DE TRABAJO]]></text>
-			</staticText>
-			<staticText>
-				<reportElement key="" x="352" y="49" width="50" height="12" uuid="be98494a-a253-4ab7-a4dd-fea29e9e14f3"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle" rotation="None">
-					<font fontName="Arial" size="6" isBold="true"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[NRO SISTEMA:]]></text>
-			</staticText>
-			<rectangle>
-				<reportElement x="405" y="48" width="13" height="12" uuid="c852aada-76f0-4649-8410-a4d876208426"/>
-			</rectangle>
-			<staticText>
 				<reportElement x="3" y="87" width="120" height="10" uuid="a44d9614-9a89-4bb8-a12f-d07f93ff3720">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -305,7 +235,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[MOTIVO:]]></text>
 			</staticText>
@@ -379,7 +309,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				<text><![CDATA[DE:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="156" y="230" width="193" height="10" uuid="6e8d169d-3e74-4df5-ba22-1e83c03db35a">
+				<reportElement x="156" y="230" width="154" height="10" uuid="6e8d169d-3e74-4df5-ba22-1e83c03db35a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -392,10 +322,10 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_solicitud},"MMMM")]]></textFieldExpression>
+				<textFieldExpression><![CDATA[UPPER(DATEFORMAT($F{fecha_solicitud},"MMMM"))]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="351" y="230" width="34" height="10" uuid="8f19ac99-93da-4b3f-b573-01426b7347cf">
+				<reportElement x="315" y="230" width="34" height="10" uuid="8f19ac99-93da-4b3f-b573-01426b7347cf">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -404,7 +334,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				<text><![CDATA[AÑO:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="387" y="230" width="78" height="10" uuid="5210cc39-785c-4de5-ba86-a3d01462ee38">
+				<reportElement x="351" y="230" width="56" height="10" uuid="5210cc39-785c-4de5-ba86-a3d01462ee38">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -431,7 +361,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				<text><![CDATA[día]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="240" y="242" width="24" height="7" uuid="8718c48c-8099-4fa2-9262-e5135961d0f6">
+				<reportElement x="219" y="242" width="24" height="7" uuid="8718c48c-8099-4fa2-9262-e5135961d0f6">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -441,7 +371,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				<text><![CDATA[mes]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="413" y="242" width="24" height="7" uuid="c53fb6ad-f9ee-4ac0-a2b0-cd123f9fdcc3">
+				<reportElement x="367" y="242" width="24" height="7" uuid="c53fb6ad-f9ee-4ac0-a2b0-cd123f9fdcc3">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -465,7 +395,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				<text><![CDATA[JEFE DE REPARTICION]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="348" y="315" width="128" height="10" uuid="4e8c273c-51ef-4060-a539-fce0f4eadd27">
+				<reportElement x="349" y="330" width="128" height="10" uuid="4e8c273c-51ef-4060-a539-fce0f4eadd27">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -604,28 +534,6 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 					<text><![CDATA[Fecha]]></text>
 				</staticText>
 			</frame>
-			<image>
-				<reportElement x="5" y="6" width="61" height="64" uuid="63ec8e45-0a8c-44cb-8718-b17e99c08de0"/>
-				<imageExpression><![CDATA[$P{logo1}]]></imageExpression>
-			</image>
-			<rectangle>
-				<reportElement x="418" y="48" width="13" height="12" uuid="7f62b91f-f6e8-4cf3-a779-fe08dca7f957"/>
-			</rectangle>
-			<rectangle>
-				<reportElement x="431" y="48" width="13" height="12" uuid="3ef5be44-6c93-4b0c-8d10-955585f528e3"/>
-			</rectangle>
-			<rectangle>
-				<reportElement x="444" y="48" width="13" height="12" uuid="dcd6473d-4ca2-4d7f-8623-5afc9737e1be"/>
-			</rectangle>
-			<rectangle>
-				<reportElement x="457" y="48" width="13" height="12" uuid="288d4238-5e71-489a-be4e-1bf41aba937a"/>
-			</rectangle>
-			<image>
-				<reportElement x="413" y="6" width="61" height="63" uuid="24ff10b8-6fd9-4771-a573-61c90fe24407">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<imageExpression><![CDATA[$P{logo2}]]></imageExpression>
-			</image>
 			<textField>
 				<reportElement x="126" y="87" width="140" height="10" uuid="b02594eb-a7c6-4af3-82cb-bbcd4fd29a7b">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -1029,75 +937,6 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</reportElement>
 			</rectangle>
 			<staticText>
-				<reportElement x="148" y="390" width="186" height="12" uuid="38ee44ad-63c9-410e-b7b0-2f16dd2498d3">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Arial" size="10" isBold="true"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[MINISTERIO DE SALUD]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="96" y="399" width="290" height="14" uuid="731f558a-5bd5-4002-98d0-ff03d575bff0">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Arial" size="10" isBold="false"/>
-					<paragraph lineSpacing="Single" lineSpacingSize="1.0"/>
-				</textElement>
-				<text><![CDATA[DIRECCION GENERAL DE ASUNTOS ADMINISTRATIVOS]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="145" y="410" width="192" height="13" uuid="2de99171-b696-4aee-beef-f52fa84a7b40">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Arial" size="9" isBold="false"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[UNIDAD DE RECURSOS HUMANOS]]></text>
-			</staticText>
-			<staticText>
-				<reportElement key="" x="210" y="420" width="62" height="17" uuid="5f3a29c3-947f-4559-ab01-e6e07c8d8b3c">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Arial" size="10" isBold="true"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[F.C.P. 1]]></text>
-			</staticText>
-			<staticText>
-				<reportElement key="" x="154" y="437" width="174" height="10" uuid="762de61b-0d4d-42e3-aa50-3b01d71d3f43">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Arial" size="6"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[FORMULARIO DE CONTROL DE PERSONAL]]></text>
-			</staticText>
-			<staticText>
-				<reportElement key="" x="0" y="448" width="483" height="14" uuid="e9d04265-fa36-4127-8a0c-e0e05889d5e7"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
-					<font fontName="Arial" size="10" isBold="true"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[FORMULARIO DE SOLICITUD DE PERMISO EN HORARIOS DE TRABAJO]]></text>
-			</staticText>
-			<staticText>
-				<reportElement key="" x="352" y="429" width="50" height="12" uuid="68895e48-eb25-4e2c-a0a6-33b3ada1eb56"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle" rotation="None">
-					<font fontName="Arial" size="6" isBold="true"/>
-					<paragraph lineSpacing="Single"/>
-				</textElement>
-				<text><![CDATA[NRO SISTEMA:]]></text>
-			</staticText>
-			<rectangle>
-				<reportElement x="405" y="428" width="13" height="12" uuid="f90f662f-89f6-4ba4-bffb-4690a8dac088"/>
-			</rectangle>
-			<staticText>
 				<reportElement x="3" y="467" width="120" height="10" uuid="f26b83a4-dc41-4ce0-8254-de9136e20a78">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -1201,7 +1040,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial" size="8"/>
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[MOTIVO:]]></text>
 			</staticText>
@@ -1275,7 +1114,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				<text><![CDATA[DE:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="156" y="610" width="193" height="10" uuid="4995d94e-de48-452c-84be-12b8de1c30f0">
+				<reportElement x="156" y="610" width="154" height="10" uuid="4995d94e-de48-452c-84be-12b8de1c30f0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -1288,10 +1127,10 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_solicitud},"MMMM")]]></textFieldExpression>
+				<textFieldExpression><![CDATA[UPPER(DATEFORMAT($F{fecha_solicitud},"MMMM"))]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="351" y="610" width="34" height="10" uuid="67a4693c-c382-42c1-850f-3e520be5c038">
+				<reportElement x="315" y="610" width="34" height="10" uuid="67a4693c-c382-42c1-850f-3e520be5c038">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -1300,7 +1139,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				<text><![CDATA[AÑO:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="387" y="610" width="78" height="10" uuid="a770b6e6-5e40-4311-818e-470343df9600">
+				<reportElement x="351" y="610" width="56" height="10" uuid="a770b6e6-5e40-4311-818e-470343df9600">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
@@ -1327,7 +1166,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				<text><![CDATA[día]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="240" y="622" width="24" height="7" uuid="8ce4e750-8f86-4327-929d-db52c5a85e17">
+				<reportElement x="219" y="622" width="24" height="7" uuid="8ce4e750-8f86-4327-929d-db52c5a85e17">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -1337,7 +1176,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				<text><![CDATA[mes]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="413" y="622" width="24" height="7" uuid="5607491d-57b5-4f55-9ee6-fae7e8bacce7">
+				<reportElement x="367" y="622" width="24" height="7" uuid="5607491d-57b5-4f55-9ee6-fae7e8bacce7">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -1361,7 +1200,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				<text><![CDATA[JEFE DE REPARTICION]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="348" y="695" width="128" height="10" uuid="7be99c19-2d93-409f-8920-c109239fa78c">
+				<reportElement x="349" y="710" width="128" height="10" uuid="7be99c19-2d93-409f-8920-c109239fa78c">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -1500,28 +1339,6 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 					<text><![CDATA[Fecha]]></text>
 				</staticText>
 			</frame>
-			<image>
-				<reportElement x="5" y="386" width="61" height="64" uuid="556312b5-0acf-4d7e-b05d-aff01dc1b4ef"/>
-				<imageExpression><![CDATA[$P{logo1}]]></imageExpression>
-			</image>
-			<rectangle>
-				<reportElement x="418" y="428" width="13" height="12" uuid="8f3a4f65-3565-42de-9cd6-1b655b8c99a7"/>
-			</rectangle>
-			<rectangle>
-				<reportElement x="431" y="428" width="13" height="12" uuid="36580215-f5e1-447f-903e-ae649f265597"/>
-			</rectangle>
-			<rectangle>
-				<reportElement x="444" y="428" width="13" height="12" uuid="3e21a678-0e78-45b5-9a39-1e128fb482da"/>
-			</rectangle>
-			<rectangle>
-				<reportElement x="457" y="428" width="13" height="12" uuid="f009788d-49ef-458b-8117-adf9434da7a7"/>
-			</rectangle>
-			<image>
-				<reportElement x="413" y="386" width="61" height="63" uuid="437971be-1f0f-4816-9202-bb428aad244b">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<imageExpression><![CDATA[$P{logo2}]]></imageExpression>
-			</image>
 			<textField>
 				<reportElement x="126" y="467" width="140" height="10" uuid="52549fcf-88d2-4938-99d8-fb834cf6572f">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -1919,6 +1736,14 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</textElement>
 				<textFieldExpression><![CDATA[""]]></textFieldExpression>
 			</textField>
+			<image scaleImage="FillFrame">
+				<reportElement x="2" y="5" width="478" height="75" uuid="5aea0843-69d2-4011-b33b-441459a1f986"/>
+				<imageExpression><![CDATA[$P{cabecera}]]></imageExpression>
+			</image>
+			<image scaleImage="FillFrame">
+				<reportElement x="2" y="385" width="478" height="75" uuid="d4d1db35-e689-495a-9ea0-46b3aca48408"/>
+				<imageExpression><![CDATA[$P{cabecera}]]></imageExpression>
+			</image>
 		</band>
 	</detail>
 </jasperReport>

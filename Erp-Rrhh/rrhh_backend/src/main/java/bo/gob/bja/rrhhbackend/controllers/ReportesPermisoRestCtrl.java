@@ -48,15 +48,17 @@ public class ReportesPermisoRestCtrl {
     @PostMapping("/permiso/reporte/solicitud")
     public void reporteSolicitudPermiso(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte) throws JRException, IOException, SQLException {
 
-        Path dirlogo1 = Paths.get(rutalogo).resolve("minsadep.png").toAbsolutePath();
-        Path dirlogo2 = Paths.get(rutalogo).resolve("redirh.png").toAbsolutePath();
+        /*Path dirlogo1 = Paths.get(rutalogo).resolve("minsadep.png").toAbsolutePath();
+        Path dirlogo2 = Paths.get(rutalogo).resolve("redirh.png").toAbsolutePath();*/
+        Path dircabecera = Paths.get(rutalogo).resolve("cabecera.png").toAbsolutePath();
     	Path reporte = Paths.get(rutareporte + "/permisos").resolve("SolicitudPermisos.jrxml").toAbsolutePath();
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
         Map<String, Object> datos =  new HashMap<>();
-        datos.put("logo1", dirlogo1.toString());
-        datos.put("logo2", dirlogo2.toString());
+        /*datos.put("logo1", dirlogo1.toString());
+        datos.put("logo2", dirlogo2.toString());*/
+        datos.put("cabecera", dircabecera.toString());
         datos.put("id_justificacion", parametrosReporte.getId_justificacion());
         datos.put("format", parametrosReporte.getTipo()); 
 

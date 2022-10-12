@@ -6,7 +6,7 @@
         <button
           href="javascript:void(0)"
           class="btn btn-md btn-lime"
-          (click)="amPermisos(undefined,am)"
+          (click)="amPermisos(undefined, am, undefined)"
         >
           <i class="fa fa-plus"></i> Solicitar permiso
         </button>
@@ -271,7 +271,7 @@
 
       <div class="form-group row" *ngIf="tipoPermiso?.unidadTiempo === 'HORAS'">
         <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Fecha de Solicitud</label>
-        <div class="col-md-3 p-l-5 p-r-5">
+        <div class="col-md-5 p-l-5 p-r-5">
           <div class="input-group">
             <input
               [disabled]="tipoPermiso?.unidadTiempo !== 'HORAS'"

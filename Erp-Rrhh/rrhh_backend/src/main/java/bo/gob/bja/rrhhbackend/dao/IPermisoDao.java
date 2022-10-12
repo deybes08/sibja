@@ -139,4 +139,20 @@ public interface IPermisoDao extends JpaRepository<Permiso, Long> {
             "  AND file_personal.idpersona = persona.idpersona\n" +
             "  AND persona.idpersona = usuario.idpersona", nativeQuery = true)
     Page<Permiso> listarTodos(Pageable pageable, String valor, String estado, String inicio, String fin);
+
+    @Query(value = "select j.fecha_solicitud,\n" +
+            "       lp.cantidad_maxima,\n" +
+            "       p.hora_inicio,\n" +
+            "       p.hora_termino,\n" +
+            "       tp.tipo_permiso,\n" +
+            "       tp.id_limite_permitido\n" +
+            "from rrhh.permiso p\n" +
+            "         inner join rrhh.justificacion j on j.id_justificacion = p.id_justificacion\n" +
+            "         inner join rrhh.limite_permitido lp on p.id_limite_permitido = lp.id_limite_permitido\n" +
+            "         inner join rrhh.tipo_permiso tp on lp.id_limite_permitido = tp.id_limite_permitido\n" +
+            "where id_file_personal = :idFile\n" +
+            "  and lp.unidad_tiempo = 'HORAS'\n" +
+            "  and tp.id_limite_permitido = :idLimite\n" +
+            "  and (extract(month from j.fecha_solicitud) = :mes);", nativeQuery = true)
+    List<Object[]> permisosAnterioresHoras(Long idFile, Long idLimite, Integer mes);
 }
