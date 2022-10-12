@@ -13,8 +13,8 @@
               (change)="getUnidadesOrganizacionales(parametrosReportePersonal.idInfraestructura)"
             >
               <option value="undefined" disabled>Seleccione una opción</option>
-              <option value="0" selected>TODOS</option>
-              <option *ngFor="let item of infraestructuras" [value]="item.idInfraestructura">{{ item.descripcion }}</option>
+              <option value="0" selected>TODOS</option>         
+              <option *ngFor="let item of infraestructuras" [value]="item.idInfraestructura">{{ item.descripcion }}</option>                  
             </select>
           </div>
         </div>

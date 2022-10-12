@@ -11,6 +11,8 @@ import { EntidadService } from "../entidad/entidad.service";
 import { UnidadOrganizacionalService } from "./unidadorganizacional.service";
 import { PaginadorService } from "../../../components/paginador/paginador.service";
 import { FormControl } from "@angular/forms";
+import { InfraestructuraService } from "../infraestructura/infraestructura.service";
+import { Infraestructura } from "../../../entities/Infraestructura";
 
 @Component({
   selector: "app-unidadorganizacional",
@@ -23,16 +25,18 @@ export class UnidadorganizacionalComponent implements OnInit {
   entidades: Entidad[];
   direccionesAdministrativas: DireccionAdministrativa[];
   direccionAdministrativa: DireccionAdministrativa;
+  dunidadOrganizacional: UnidadOrganizacional;
+  ddireccionesAdministrativas: DireccionAdministrativa;
+  infraestructuras: Infraestructura[];
+
   total: number;
   modalOptions: NgbModalOptions;
   titulo: String;
   nuevo: Boolean;
   tituloPanel: String = "UNIDADES ORGANIZACIONALES";
   denominacion: string;
-  ddireccionesAdministrativas: DireccionAdministrativa;
   entidadpru: string;
   mostrarBotonNuevo: boolean = false;
-  dunidadOrganizacional: UnidadOrganizacional;
   estadoBoton: Boolean;
   startDate = new FormControl(new Date());
   endDate = new FormControl(new Date());
@@ -55,8 +59,7 @@ export class UnidadorganizacionalComponent implements OnInit {
     private daService: DireccionAdministrativaService,
     private entidadService: EntidadService,
     private uoService: UnidadOrganizacionalService,
-    private activateRoute: ActivatedRoute,
-    private paginadorService: PaginadorService
+    private infraestructuraService: InfraestructuraService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -69,6 +72,7 @@ export class UnidadorganizacionalComponent implements OnInit {
     this.getAllEntidades();
     this.estadoBoton = true;
     this.buscar = '';
+    this.getallInfraestructuraActivos();
   }
 
   getBuscarUnidadOrganizacional() {
@@ -196,6 +200,20 @@ export class UnidadorganizacionalComponent implements OnInit {
           });
       }
     });
+  }
+
+
+  getallInfraestructuraActivos() {
+    this.infraestructuraService.getAllInfraestructuraActivos()
+      .subscribe((response) => {
+        this.infraestructuras = response;
+      })
+  }
+
+  compararInfraestructura(o1: Infraestructura, o2: Infraestructura): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idInfraestructura === o2.idInfraestructura;
   }
 
   close(): void {

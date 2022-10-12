@@ -72,10 +72,11 @@
               <th>Nro.</th>
               <th class="text-center">Foto</th>
               <th>Empleado</th>
-              <th>Genero</th>
               <th>Email</th>
-              <th>Teléfono</th>
+              <th>Dirección</th>
               <th>Celular</th>
+              <th>Nro. Contrato</th>
+              <th>Estado</th>
               <th>Opciones</th>
             </tr>
           </thead>
@@ -112,15 +113,18 @@
                 </div>
                 <div class="mb-2px text-gray-500">
                     <span class="text-aqua">Fecha nacimiento:</span>
-                    {{ administrativo.fechaNacimiento }}
+                    {{ administrativo.fechaNacimiento | date:'dd-MM-yyyy' }}
                 </div>
               </td>
-
-              <td>{{administrativo.genero.descripcion}}</td>
               <td>{{administrativo.correoElectronico}}</td>
-              <td>{{administrativo.telefono}}</td>
-              <td>{{administrativo.celular}}</td>
-
+              <td>{{administrativo.direccion}}</td>
+              <td>{{administrativo.celular}}</td>              
+              <td>{{administrativo.nroContrato}}</td>
+              <td>
+                <span class="btn btn-lime btn-sm" *ngIf="administrativo.estado">ACTIVO</span>
+                <span class="btn btn-danger btn-sm" *ngIf="administrativo.estado==false">INACTIVO</span>
+                <span class="btn btn-secondary btn-sm" *ngIf="administrativo.estado==null">SIN COND. LABORAL</span>
+              </td>
               <td>
                 <div class="width-80">
                   <button 
@@ -164,12 +168,12 @@
             <tr>
               <th>Nro.</th>
               <th>Foto</th>
-              <th>Empleado</th>
-              <th>Genero</th>
+              <th>Médico</th>
               <th>Email</th>
-              <th>Teléfono</th>
-              <th>Celular</th>
-              <th>Matricula Profesional</th>
+              <th>Dirección</th>     
+              <th>Teléfono</th>         
+              <th>Item</th>
+              <th>Estado</th>
               <th>Opciones</th>
             </tr>
           </thead>
@@ -208,13 +212,15 @@
                 </div>
               </td>
 
-              <td>{{medico.genero.descripcion}}</td>
               <td>{{medico.correoElectronico}}</td>
-              <td>{{medico.telefono}}</td>
+              <td>{{medico.direccion}}</td>
               <td>{{medico.celular}}</td>
+              <td class="text-blue">{{medico.item}}</td>
 
               <td>
-                <b class="text-info">{{medico.matriculaColegioMedico}}</b>
+                <span class="btn btn-lime btn-sm" *ngIf="medico.estado">ACTIVO</span>
+                <span class="btn btn-danger btn-sm" *ngIf="medico.estado==false">INACTIVO</span>
+                <span class="btn btn-secondary btn-sm" *ngIf="medico.estado==null">SIN COND. LABORAL</span>
               </td>
 
               <td>

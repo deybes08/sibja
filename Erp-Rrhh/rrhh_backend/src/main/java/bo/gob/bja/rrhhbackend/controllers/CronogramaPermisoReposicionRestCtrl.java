@@ -4,6 +4,8 @@ import bo.gob.bja.rrhhbackend.entities.CronogramaReposicionPermiso;
 import bo.gob.bja.rrhhbackend.entities.PermisoEspecial;
 import bo.gob.bja.rrhhbackend.services.ICronogramaReposicionPermisoService;
 import bo.gob.bja.rrhhbackend.services.IPermisoEspecialService;
+import java.text.SimpleDateFormat;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -36,13 +38,12 @@ public class CronogramaPermisoReposicionRestCtrl {
 
     @PostMapping("/cronogramaReposicionPermiso")
     public ResponseEntity<?> create(@RequestBody CronogramaReposicionPermiso crogramaReposicion) {
-
+              
         Map<String, Object> response = new HashMap<>();
         Long idJustificacion = crogramaReposicion.getPermisoEspecial().getIdJustificacion();
-
-        if (verificaCompletado(idJustificacion)) {
-            CronogramaReposicionPermiso croogramaNew;
-
+        
+        if (verificaCompletado(idJustificacion, crogramaReposicion.getFecha())) {
+            CronogramaReposicionPermiso croogramaNew;            
             try {
                 crogramaReposicion.setEstadoRegistro(Boolean.TRUE);
                 croogramaNew = cronogramaPermisoReposicionService.save(crogramaReposicion);
@@ -52,7 +53,7 @@ public class CronogramaPermisoReposicionRestCtrl {
                 response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
                 return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
             }
-            if (verificaCompletado(idJustificacion)) {
+            if (verificaCompletado(idJustificacion, crogramaReposicion.getFecha())) {
                 PermisoEspecial permisoEspecialUpdate = permisoEspecialService.findById(idJustificacion);
                 permisoEspecialUpdate.setCompletado(Boolean.TRUE);
                 permisoEspecialService.save(permisoEspecialUpdate);
@@ -61,9 +62,10 @@ public class CronogramaPermisoReposicionRestCtrl {
             response.put("permisoEspecial", croogramaNew);
             return new ResponseEntity<>(response, HttpStatus.CREATED);
         } else {
-            response.put("mensaje", "El total de horas a reponer fue completado, no puede agregar màs horas");
+            //response.put("mensaje", "El total de horas a reponer fue completado, no puede agregar màs horas.");
+            response.put("mensaje", "No puede agregar la misma fecha al cronograma.");
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
-        }
+        }   
 
     }
 
@@ -90,18 +92,23 @@ public class CronogramaPermisoReposicionRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.OK);
 
     }
-
-    public Boolean verificaCompletado(Long id) {
+    
+    public Boolean verificaCompletado(Long id, Date fecha){
         PermisoEspecial permiso = permisoEspecialService.findById(id);
         List<CronogramaReposicionPermiso> cronograma = cronogramaPermisoReposicionService.findByIdJustificacion(id);
-
+        
+        String pattern = "yyyy-MM-dd";
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
+        String date = simpleDateFormat.format(fecha);
+        
         int totalHorasAlmacenadas = 0;
-        for (int i = 0; i < cronograma.size(); i++) {
+        for (int i = 0; i < cronograma.size(); i++) {            
+            
             totalHorasAlmacenadas += cronograma.get(i).getCantidadHora();
+            if( date.equals(cronograma.get(i).getFecha().toString())){
+                return false;
+            }
         }
-        if (totalHorasAlmacenadas <= permiso.getCantidadHoras()) {
-            return true;
-        }
-        return false;
+        return totalHorasAlmacenadas <= permiso.getCantidadHoras();
     }
 }

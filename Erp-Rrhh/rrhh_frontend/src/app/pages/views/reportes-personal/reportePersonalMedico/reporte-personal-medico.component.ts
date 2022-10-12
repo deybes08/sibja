@@ -59,7 +59,7 @@ export class ReportePersonalMedicoComponent implements OnInit {
   }
 
   getAllInfraestructura () {    
-    this.infraestructuraService.getAllInfraestructura().subscribe((data) => {
+    this.infraestructuraService.getAllInfraestructuraMedicos().subscribe((data) => {
       this.infraestructuras = data;
     });
   }

@@ -118,6 +118,8 @@ export class DetalleescalasalarialComponent implements OnInit {
     this.detalleEscalaSalariales = [];
     this.organoFinanciadores = [];
     this.escalaSalariales = [];
+    this.organoFinanciador = null;
+    this.escalaSalarial = null;
     this.organoFinaciadorService.getOrganoFinanciadorByFuenteFinanciamiento(fuenteFinanciamiento)
     .subscribe((response) => {
       this.organoFinanciadores = response;
@@ -127,6 +129,7 @@ export class DetalleescalasalarialComponent implements OnInit {
   getEscalaSalarial(gestion, organoFinanciador) {
     this.detalleEscalaSalariales = [];
     this.escalaSalariales = [];
+    this.escalaSalarial = null;
     this.detalleEscalaSalarialService.getEscalaSalarialByGestionAndOrganoFinanciador(gestion, organoFinanciador)
     .subscribe((response) => {
       this.escalaSalariales = response;
@@ -236,6 +239,9 @@ export class DetalleescalasalarialComponent implements OnInit {
 
   vaciarResultado(){
     this.detalleEscalaSalariales = [];
+    this.fuenteFinanciamiento = null;
+    this.organoFinanciador = null;
+    this.escalaSalarial = null;
   }
 
   compararCategoria(o1: Categoria, o2: Categoria): boolean {

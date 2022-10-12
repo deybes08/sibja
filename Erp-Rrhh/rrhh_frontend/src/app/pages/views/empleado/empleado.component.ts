@@ -146,22 +146,26 @@ export class EmpleadoComponent implements OnInit {
   }
 
   amAdministrativo(administrativo, amAdmin) {
-    this.ngModal.open(amAdmin, this.modalOptions);
-    
     if (administrativo !== undefined) {
       
       this.titulo = "Edicion de Registro";
-      this.administrativo = administrativo;
-      this.nuevo = false;
 
-      if (administrativo.extension != "") {
-        this.mostrarCampos = true;
-      } else {
-        this.mostrarCampos = false;
-      }
+      this.empleadoService.getEmpleado(administrativo.idpersona).subscribe((response) => {
+        this.ngModal.open(amAdmin, this.modalOptions);
+        this.administrativo = response;
+        this.nuevo = false;
+        
+        if (administrativo.extension != "") {
+          this.mostrarCampos = true;
+        } else {
+          this.mostrarCampos = false;
+        }
 
-      this.verificarCampoTercerApellido();
-      this.verDatoInfraestructura = false;
+        this.verificarCampoTercerApellido();
+        this.verDatoInfraestructura = false;
+
+      });   
+
     } else {
       this.titulo = "Nuevo Registro";
       this.administrativo = new Administrativo();
@@ -169,22 +173,27 @@ export class EmpleadoComponent implements OnInit {
     }
   }
 
-  amMedico(medico, amMedico) {
-    this.ngModal.open(amMedico, this.modalOptions);
+  amMedico(medico, amMedico) {    
     
     if (medico !== undefined) {
 
       this.titulo = "Edicion de Registro";
-      this.medico = medico;
-      this.nuevo = false;
-      this.verDescripcionMunicipio = false;
 
-      if (medico.extension != "") {
-        this.mostrarCampos = true;
-      } else {
-        this.mostrarCampos = false;
-      }
-      this.verificarCampoTercerApellidoMedico();
+      this.empleadoService.getEmpleado(medico.idpersona).subscribe((response) => {
+        this.ngModal.open(amMedico, this.modalOptions);
+        this.medico = response;
+        this.nuevo = false;
+        this.verDescripcionMunicipio = false;
+
+        if (medico.extension != "") {
+          this.mostrarCampos = true;
+        } else {
+          this.mostrarCampos = false;
+        }
+        this.verificarCampoTercerApellidoMedico();
+      });
+
+      
     } else {
       this.titulo = "Nuevo Registro";
       this.medico = new Medico();
@@ -407,18 +416,23 @@ export class EmpleadoComponent implements OnInit {
       this.verDescripcionMunicipio = true;
   }
 
-  modalSubir(administrativo, modalSubir) {
-    this.ngModal.open(modalSubir, this.modalOptions);
-    this.administrativo = administrativo;
-    this.titulo = "Subir Foto";
-    this.progreso = 0;
+  modalSubir(administrativo, modalSubir) {   
+    this.empleadoService.getEmpleado(administrativo.idpersona).subscribe((response) => {
+      this.administrativo = response;
+      this.ngModal.open(modalSubir, this.modalOptions);
+      this.titulo = "Subir Foto";
+      this.progreso = 0;
+    });
+    
   }
 
   modalSubirFotoMedico(medico, modalSubir) {
-    this.ngModal.open(modalSubir, this.modalOptions);
-    this.medico = medico;
-    this.titulo = "Subir Foto";
-    this.progreso = 0;
+    this.empleadoService.getEmpleado(medico.idpersona).subscribe((response) => {
+      this.ngModal.open(modalSubir, this.modalOptions);
+      this.medico = response;
+      this.titulo = "Subir Foto";
+      this.progreso = 0;
+    });
   }
 
   seleccionarFoto(event) {

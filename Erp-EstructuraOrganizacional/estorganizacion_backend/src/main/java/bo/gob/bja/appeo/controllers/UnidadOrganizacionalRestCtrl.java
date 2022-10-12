@@ -103,8 +103,8 @@ public class UnidadOrganizacionalRestCtrl {
             uoActual.setEstadoRegistro(uo.getEstadoRegistro());            
             uoActual.setDireccionAdministrativa(uo.getDireccionAdministrativa());
             uoActual.setSigla(uo.getSigla());
-            //uoActual.setPadre(uo.getPadre());
-            //uoActual.setHijos(uo.getHijos());
+            uoActual.setInfraestructura(uo.getInfraestructura());
+            
             uodUpdate = uoService.save(uoActual);            
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");

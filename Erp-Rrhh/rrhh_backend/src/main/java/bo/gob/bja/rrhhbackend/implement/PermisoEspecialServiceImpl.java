@@ -3,6 +3,7 @@ package bo.gob.bja.rrhhbackend.implement;
 import bo.gob.bja.rrhhbackend.dao.IPermisoEspecialDao;
 import bo.gob.bja.rrhhbackend.entities.PermisoEspecial;
 import bo.gob.bja.rrhhbackend.services.IPermisoEspecialService;
+import java.sql.Date;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -44,6 +45,11 @@ public class PermisoEspecialServiceImpl implements IPermisoEspecialService {
     @Transactional(readOnly = true)
     public List<PermisoEspecial> findAtendidos(Long id) {
         return permisoEspecialDao.findAtendidos(id);
+    }
+
+    @Override
+    public Page<PermisoEspecial> findByEstadoJustificacion(String estado, String inicio, String fin, Pageable page) {
+        return permisoEspecialDao.findByEstadoJustificacion(estado, inicio, fin, page);
     }
 
 }
