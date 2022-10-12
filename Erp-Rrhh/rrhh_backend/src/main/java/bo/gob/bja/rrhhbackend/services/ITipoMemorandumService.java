@@ -13,4 +13,6 @@ public interface ITipoMemorandumService {
     public TipoMemorandum save(TipoMemorandum tipoMemorandum);
 
     public void delete(Long id);
+
+    public List<TipoMemorandum> findTipoMemorandumByAdministrativos();
 }

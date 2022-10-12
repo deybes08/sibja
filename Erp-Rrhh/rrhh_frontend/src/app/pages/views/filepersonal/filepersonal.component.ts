@@ -53,6 +53,7 @@ export class FilepersonalComponent implements OnInit {
   cargandoReporte: boolean;
   parametrosReporteFile: ParametrosReporteFilePersonal;
   reporteUrl: string;
+  tipo: string;
 
    /*******Para paginador*******/
    itemsPage:number;
@@ -91,6 +92,7 @@ export class FilepersonalComponent implements OnInit {
     this.rutaCurso = '/curso';
     this.rutaCas = '/cas';
     this.rutaDocumento = '/documento';
+    this.tipo = 'administrativo';
 
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
 
@@ -116,8 +118,10 @@ export class FilepersonalComponent implements OnInit {
   getEmpleados(tipo){
 
     if(tipo == 'ADMINISTRATIVO') {
+      this.tipo = 'administrativo';
       this.getEmpleadoAdminstrativoByDescripcion();
     } else {
+      this.tipo = 'medico';
       this.getEmpleadoMedicoByDescripcion();
     }
   }
