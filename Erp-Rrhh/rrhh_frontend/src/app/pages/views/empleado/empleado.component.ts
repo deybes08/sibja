@@ -17,6 +17,8 @@ import { TipoDocumento } from '../../../entities/tipodocumento';
 import { GeneroService } from '../genero/genero.service';
 import { TipodocumentoService } from '../tipodocumento/tipodocumento.service';
 import { EmpleadoService } from './empleado.service';
+import {catchError} from 'rxjs/operators';
+import {throwError} from 'rxjs';
 
 @Component({
   selector: "app-empleado",
@@ -36,6 +38,7 @@ export class EmpleadoComponent implements OnInit {
 
   total: number;
   modalOptions: NgbModalOptions;
+  modalOptionsReporte: NgbModalOptions;
   titulo: String;
   nuevo: Boolean;
   mostrarCampos: Boolean;
@@ -66,6 +69,9 @@ export class EmpleadoComponent implements OnInit {
   estado:string;
   pageSize:number;
   /****************************/
+  reporteUrl:string;
+  cargando: boolean;
+  nombreReporte: string;
 
   filtroNumeros: RegExp = /^[0-9]/;
   estadoBoton: boolean;
@@ -92,6 +98,12 @@ export class EmpleadoComponent implements OnInit {
       backdropClass: "customBackdrop",
       keyboard: false,
       size: "xl",
+    };
+    this.modalOptionsReporte = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'xl'
     };
   }
 
@@ -124,6 +136,7 @@ export class EmpleadoComponent implements OnInit {
     this.buscar = '';
     this.estadoBoton = true;
     this.getEmpleados('ADMINISTRATIVO');
+    this.nombreReporte = this.tituloPanel;
   }
 
   getAllEmpleados() {
@@ -644,4 +657,83 @@ export class EmpleadoComponent implements OnInit {
   close(): void {
     this.ngModal.dismissAll();
   }
+
+  getCargarReporte(tipoPersonal, reporteModal, tipo){
+    if (tipo === 'pdf') {
+      this.ngModal.open(reporteModal, this.modalOptionsReporte);
+      this.deletehijo(tipo, tipoPersonal);
+    } else {
+      this.getReportePersonal(tipo, tipoPersonal);
+    }        
+  }
+
+  getReportePersonal(tipo, tipoPersonal){
+    this.cargando = true;
+    this.empleadoService.getReporteEmpleados(tipo, tipoPersonal).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/'+tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte(tipo);
+    });
+  }
+
+  deletehijo(tipo, tipoPersonal) {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReportePersonal(tipo, tipoPersonal);
+  }
+
+  visualizarReporte(tipo) {   
+    if (tipo === 'pdf') {
+
+      const reporte = document.createElement('embed');
+      reporte.setAttribute('style', 'display:block;');
+      reporte.src = this.reporteUrl;
+      reporte.type = 'application/pdf';
+      reporte.width = '100%';
+      reporte.height = '600px';
+      document.getElementById('pdfvizualizador').appendChild(reporte);
+    }
+
+    if (tipo === 'xlsx') {
+      const reporte = document.createElement('a');
+      reporte.setAttribute('style', 'display:none;');
+      document.body.appendChild(reporte);
+      reporte.href = this.reporteUrl;
+      reporte.download = this.nombreReporte + '.' + tipo;
+      reporte.click();
+    }
+  }
+
+  closeReporte(): void {
+    this.ngModal.dismissAll();
+  }
+
+  // reporte excel crudo
+  getCargarReporteExcel(tipo: string) {
+    this.cargando = true;    
+
+    this.empleadoService.getReporteEmpleadosExcel(tipo).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/' + tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte(tipo);
+    });
+    
+  }
+
 }
