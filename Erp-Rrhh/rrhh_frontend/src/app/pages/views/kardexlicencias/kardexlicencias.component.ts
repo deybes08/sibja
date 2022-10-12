@@ -20,12 +20,14 @@ import {ParametrosReporte} from '../../../parametros/ParametrosReporte';
 import {catchError} from 'rxjs/operators';
 import {throwError} from 'rxjs';
 import {
+  calcularHorasAcumuladas,
   desabilitarFechas,
   getCongiguracionCalendario,
   getDiaSemana,
   getFechaInicio,
   getTotalDiasMes
 } from './calculos';
+import {PermisoHorasDto} from '../../../entities/PermisoHorasDto';
 
 
 @Component({
@@ -66,6 +68,8 @@ export class KardexlicenciasComponent implements OnInit {
   reporteUrl: string;
   cargandoReporte: boolean;
   modalOptionsReporte: NgbModalOptions;
+  smsHoras: string;
+  isDisabledHoras: boolean;
 
   /********** calendar **************/
   date: { year: number, month: number };
@@ -144,6 +148,7 @@ export class KardexlicenciasComponent implements OnInit {
     this.detallePermiso = {};
     this.parametrosReporte = new ParametrosReporte();
     this.cargandoReporte = false;
+    this.smsHoras = '';
   }
 
   obtenerFechasPermitidas() {
@@ -436,15 +441,22 @@ export class KardexlicenciasComponent implements OnInit {
       this.obtenerFechasPermitidas();
       this.valorHoraInicioModal = undefined;
       this.valorHoraTerminoModal = undefined;
+      this.valorFechaSolicitudHora = undefined;
     } else {
       this.valorFechaInicioModal = undefined;
       this.valorFechaTerminoModal = undefined;
+      this.valorFechaSolicitudHora = getFechaInicio(this.calendar);
+      this.valorHoraInicioModal = undefined;
+      this.valorHoraTerminoModal = undefined;
+      this.motivo = '';
+      this.validarHorasAcumuladas();
     }
 
     this.isDisabledFechaHora = desabilitarFechas((date: NgbDate) => {
       // deshabilita los fines de semana, los dias anteriores a la fecha actual solo del mes actual
       return this.calendar.getWeekday(date) >= 6;
     });
+
   }
 
   amPermisos(permiso: Permiso, am, tipoPermiso: TipoPermiso) {
@@ -465,7 +477,8 @@ export class KardexlicenciasComponent implements OnInit {
       this.fechaSolicitud = permiso.fechaSolicitud;
       this.motivo =  permiso.motivo;
       this.nuevo = false;
-
+      // tslint:disable-next-line:no-unused-expression
+      tipoPermiso.unidadTiempo === 'HORAS' && this.validarHorasAcumuladas();
     } else {
 
       this.nuevo = true;
@@ -561,5 +574,18 @@ export class KardexlicenciasComponent implements OnInit {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
       : o1.idLimitePermitido === o2.idLimitePermitido;
+  }
+
+  validarHorasAcumuladas() {
+    this.permisoService.getPermisosAnteriores(this.filepersonal.idFilePersonal, this.tipoPermiso.idLimitePermitido, this.valorFechaSolicitudHora.month).subscribe((data: PermisoHorasDto[]) => {
+      const diff = calcularHorasAcumuladas(data);
+      if (diff >= this.tipoPermiso.cantidadMaxima * 60) {
+        this.smsHoras = 'Limite de horas permitidas superado para el mes solicitado';
+        this.isDisabledHoras = true;
+      } else {
+        this.smsHoras = '';
+        this.isDisabledHoras = false;
+      }
+    });
   }
 }

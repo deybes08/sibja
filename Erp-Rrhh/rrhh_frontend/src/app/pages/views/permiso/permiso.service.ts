@@ -8,6 +8,7 @@ import {ParametrosReporte} from '../../../parametros/ParametrosReporte';
 import {httpOptionsPDF} from '../../../config/constantes';
 import {ParametrosReporteSolicitudPermisos} from '../../../parametros/ParametrosReporteSolicitudPermisos';
 import {TipoEstado} from '../../../parametros/ParametrosBusquedaAutorizarPermisos';
+import {PermisoHorasDto} from '../../../entities/PermisoHorasDto';
 
 @Injectable({
   providedIn: 'root'
@@ -80,5 +81,9 @@ export class PermisoService {
       usuario: parametrosReporte.usuario,
       tipo: parametrosReporte.tipo
     }, httpOptionsPDF);
+  }
+
+  getPermisosAnteriores(idFile: number, idLimite: number, mes: number): Observable<PermisoHorasDto[]> {
+    return this.http.get<PermisoHorasDto[]>(`${this.host}/horas/${idFile}/${idLimite}/${mes}`);
   }
 }

@@ -153,6 +153,6 @@ public interface IPermisoDao extends JpaRepository<Permiso, Long> {
             "where id_file_personal = :idFile\n" +
             "  and lp.unidad_tiempo = 'HORAS'\n" +
             "  and tp.id_limite_permitido = :idLimite\n" +
-            "  and (extract(month from j.fecha_solicitud) = :mes);", nativeQuery = true)
+            "  and (extract(month from j.fecha_inicio) = :mes);", nativeQuery = true)
     List<Object[]> permisosAnterioresHoras(Long idFile, Long idLimite, Integer mes);
 }

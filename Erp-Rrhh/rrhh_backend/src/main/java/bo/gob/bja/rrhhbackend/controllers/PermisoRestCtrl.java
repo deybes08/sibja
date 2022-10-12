@@ -292,7 +292,7 @@ public class PermisoRestCtrl {
         return permisoService.listarTodos(PageRequest.of(page, 10), valor, estado, inicio, fin);
     }
 
-    @GetMapping("/permiso/horas/{idLimite}/{mes}")
+    @GetMapping("/permiso/horas/{idFile}/{idLimite}/{mes}")
     public List<PermisoHorasDTO> permisosAnterioresHoras(@PathVariable Long idFile, @PathVariable Long idLimite, @PathVariable Integer mes) {
         List<PermisoHorasDTO> permisosAnteriores = permisoService.permisosAnterioresHoras(idFile, idLimite, mes);
         return permisosAnteriores;
