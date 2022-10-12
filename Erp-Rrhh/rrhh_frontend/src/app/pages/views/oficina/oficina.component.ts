@@ -10,6 +10,7 @@ import swal from 'sweetalert2';
 import { InfraestructuraService } from '../infraestructura/infraestructura.service';
 import { Infraestructura } from '../../../entities/infraestructura';
 import { tap } from 'rxjs/operators';
+import { ParametrosReporteOficina } from '../../../parametros/ParametrosReporteOficina';
 
 @Component({
   selector: 'app-oficina',
@@ -18,6 +19,7 @@ import { tap } from 'rxjs/operators';
 })
 export class OficinaComponent implements OnInit {
 
+  parametrosReportePersonal: ParametrosReporteOficina =  new ParametrosReporteOficina();
   oficina: Oficina;
   oficinas: Oficina[];
   pisos: Piso[];
