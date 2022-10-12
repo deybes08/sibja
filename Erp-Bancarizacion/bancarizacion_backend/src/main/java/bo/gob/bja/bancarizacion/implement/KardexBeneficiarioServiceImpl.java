@@ -3,9 +3,7 @@ package bo.gob.bja.bancarizacion.implement;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.stream.Collectors;
 
-import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,8 +19,6 @@ public class KardexBeneficiarioServiceImpl implements IKardexBeneficiarioService
 	
 	@Autowired
 	private IPersonaDao personaDao;
-	
-    private static org.slf4j.Logger logger = LoggerFactory.getLogger(KardexBeneficiarioServiceImpl.class);
 
 	@Override
     @Transactional(readOnly = true)
