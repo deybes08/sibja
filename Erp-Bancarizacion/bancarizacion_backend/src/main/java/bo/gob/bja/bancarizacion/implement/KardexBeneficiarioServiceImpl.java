@@ -70,7 +70,7 @@ public class KardexBeneficiarioServiceImpl implements IKardexBeneficiarioService
 			List<Object[]> observacionBeneficiario= personaDao.findAllControlesObservados(idbeneficiario);
 			List<ControlesObservadosDTO> controlesObservadosDTO = new ArrayList<ControlesObservadosDTO>(); 
 			for( Object[] observacion : observacionBeneficiario ) {	
-				if( observacion[0] != null && idcorresponsabilidad.equals(observacion[0].toString()) ){ ///&& observacion[10].toString().equals("Abono")) {
+				if( observacion[0] != null && idcorresponsabilidad.equals(observacion[0].toString()) ){
 					ControlesObservadosDTO observado = new ControlesObservadosDTO();	
 					observado.setCodigoTransferencia(Long.parseLong(observacion[1].toString()));
 					observado.setIdTitular(Long.parseLong(observacion[2].toString()));
@@ -81,6 +81,7 @@ public class KardexBeneficiarioServiceImpl implements IKardexBeneficiarioService
 					observado.setObservacion(observacion[7].toString());
 					observado.setDescripcion(observacion[8].toString());		
 					observado.setFechaSolicitud(LocalDate.parse(observacion[9].toString()));
+					observado.setTipo(observacion[10].toString());
 					controlesObservadosDTO.add(observado);
 				}			
 			}

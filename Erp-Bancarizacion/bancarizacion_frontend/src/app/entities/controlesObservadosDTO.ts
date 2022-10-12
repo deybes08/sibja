@@ -10,4 +10,5 @@ export class ControlesObservadosDTO {
 	fechaSolicitud: Date;
 	observacion: string;
 	descripcion: string;
+	tipo: string;
 }
