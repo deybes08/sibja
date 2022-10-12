@@ -32,12 +32,18 @@ export class OficinaComponent implements OnInit {
   total: number;
   estadoBoton: boolean = true;
 
-  /*******Para paginador*******/
-  buscar: any;
-  paginas: number[];
-  botonActivoPaginador: number = 0;
+  buscar: any; 
   parametrosBusqueda: object = {};
-  /****************************/
+
+  /*******Para paginador*******/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+  estado:string;
+  pageSize:number;
+  /*****************************/
 
   constructor(private activateRoute: ActivatedRoute,  private ngModal: NgbModal,
     private paginadorService: PaginadorService, private oficinaService: OficinaService,
@@ -77,6 +83,7 @@ export class OficinaComponent implements OnInit {
     this.pisoService.getAllPiso(infraestructura)
     .subscribe((response) => {
       this.pisos = response;
+      this.getBuscarOficina('idPiso',this.pisos[0].idPiso,'busqueda', 0, true);
     });
   }
 
@@ -155,17 +162,21 @@ export class OficinaComponent implements OnInit {
         )
         .subscribe((response) => {
           this.oficinas = response.content as Oficina[];
-          this.total = response.numberOfElements;
+          this.total = response.totalElements;
 
-          this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-          this.paginas = this.paginadorService.ordenarPaginador(
-            pagina,
-            response.totalPages
-          );
-          this.paginas.reverse(); // Correccion para problema con Nginx
+          this.itemsPage = response.pageable.pageSize;
+          this.currenPage = response.pageable.pageNumber+1;
+          this.totalElements = response.totalElements;
+          this.totalPages = response.totalPages;
+
         });
     }
   }
+
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarOficina('idPiso',this.piso,'busqueda', this.pagina, true);
+  };
 
   close() {
     this.ngModal.dismissAll();
