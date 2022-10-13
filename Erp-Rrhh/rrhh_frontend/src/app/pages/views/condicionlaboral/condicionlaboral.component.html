@@ -459,7 +459,8 @@
                     class="form-control" 
                     placeholder="C-PBJA-4585" 
                     #nroContrato="ngModel"
-                    [ngClass]="{'is-invalid animated shake': nroContrato?.errors && (nroContrato?.touched || nroContrato?.dirty), 'is-valid':nroContrato?.valid}" 
+                    [ngClass]="{'is-invalid animated shake': nroContrato?.errors && (nroContrato?.touched || nroContrato?.dirty), 
+                    'is-valid':nroContrato?.valid}" 
                     (ngModelChange)="contrato.nroContrato = $event.toUpperCase()"  
                     required>
                     <div class="invalid-feedback">
