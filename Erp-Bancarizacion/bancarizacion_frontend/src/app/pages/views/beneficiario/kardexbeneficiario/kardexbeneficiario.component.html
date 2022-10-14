@@ -82,6 +82,9 @@
         <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario == '0'"><b>Cuenta Banco : </b>  Sin Cuenta Bancaria</label>
         <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != '0' && dpersonaBJA.abonoCuenta == 'NO'"><b>Cuenta Banco : </b>  {{dpersonaBJA.cuentaBancariaUsuario}}</label>
         <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != '0' && dpersonaBJA.abonoCuenta != 'NO'"><b>Cuenta Banco : </b>  {{dpersonaBJA.cuentaBancaria}}</label>
+
+        <label class="col-form-label col-xs-7 col-lg-6 p-b-5"><b class="text-danger"> Titular de Pago : </b>  {{dpersonaBJA.TitularPagoVigente}}</label>
+        <label class="col-form-label col-xs-7 col-lg-4 p-b-5"><b class="text-primary"> Tipo de Familia : </b>  {{dpersonaBJA.paraPodado}}</label>
         
       </div>
     </div>
@@ -129,7 +132,7 @@
             <ngb-panel cardClass="border-0 bg-gray text-white rounded-0 p-b-1" *ngFor="let corresponsabilidad of dcorresponsabilidadesMadresDTO">
               <ng-template ngbPanelHeader>
                 <button ngbPanelToggle class="btn btn-inverse bg-gray-900 d-block w-100 rounded-0 text-start border-0 py-10px px-3 text-left">
-                  <i class="fa fa-circle fa-fw text-blue me-2 fs-8px"></i> FINS: {{corresponsabilidad.fechaInscripcion}} - {{corresponsabilidad.establecimiento}}
+                  <i class="fa fa-circle fa-fw text-blue me-2 fs-8px"></i> FINS: {{corresponsabilidad.fechaInscripcion}} - {{corresponsabilidad.nombreCompleto}} - {{corresponsabilidad.establecimiento}}
                 </button>
               </ng-template>
               <ng-template ngbPanelContent>
@@ -149,7 +152,7 @@
                                           <th class="text-center">Fecha Activado</th>
                                           <th class="text-center">Fecha Pago</th>
                                           <th class="text-center">Activacion</th>
-                                          <th class="text-center">Tipo Act.</th>
+                                          <th class="text-center">Via Pago</th>
                                           <th class="text-center">Monto</th>  
                                       </tr>
                                   </thead>
@@ -199,8 +202,9 @@
                                 <tbody>
                                     <tr *ngFor="let control of corresponsabilidad.controlesObservados; let i = index">
                                         <td class="text-center">{{i + 1}}</td>
-                                        <td class="text-center">{{control.codigoControl}}</td>
-                                        <td class="text-center">{{control.fechaSolicitud}}</td>     
+                                        <td class="text-center">{{control.codigoControl}}</td>  
+                                        <td class="text-center" *ngIf="control.fechaSolicitud != '1970-01-01'">{{control.fechaSolicitud}}</td> 
+                                        <td class="text-center" *ngIf="control.fechaSolicitud == '1970-01-01'"> - </td> 
                                         <td class="text-center">{{control.idActivacion}}</td> 
                                         <td class="text-center">{{control.tipo}}</td> 
                                         <td class="text-center">{{control.monto}}</td>  
@@ -236,7 +240,7 @@
             <ngb-panel cardClass="border-0 bg-gray text-white rounded-0 p-b-1" *ngFor="let corresponsabilidad of dcorresponsabilidadesMenoresDTO">
               <ng-template ngbPanelHeader>
                 <button ngbPanelToggle class="btn btn-inverse bg-gray-900 d-block w-100 rounded-0 text-start border-0 py-10px px-3 text-left">
-                  <i class="fa fa-circle fa-fw text-blue me-2 fs-8px"></i>FN: {{corresponsabilidad.fechaNacimiento}} - {{corresponsabilidad.nombreCompleto}} - {{corresponsabilidad.establecimiento}}
+                  <i class="fa fa-circle fa-fw text-info me-2 fs-8px"></i>FN: {{corresponsabilidad.fechaNacimiento}} - {{corresponsabilidad.nombreCompleto}} - {{corresponsabilidad.establecimiento}}
                 </button>
               </ng-template>
               <ng-template ngbPanelContent>
@@ -256,7 +260,7 @@
                                       <th class="text-center">Fecha Activado</th>
                                       <th class="text-center">Fecha Pago</th>
                                       <th class="text-center">Activacion</th>
-                                      <th class="text-center">Tipo Act.</th>
+                                      <th class="text-center">Via Pago</th>
                                       <th class="text-center">Monto</th>  
                                     </tr>
                                   </thead>
@@ -307,7 +311,8 @@
                                     <tr *ngFor="let control of corresponsabilidad.controlesObservados; let i = index">
                                         <td class="text-center">{{i + 1}}</td>
                                         <td class="text-center">{{control.codigoControl}}</td>
-                                        <td class="text-center">{{control.fechaSolicitud}}</td>     
+                                        <td class="text-center" *ngIf="control.fechaSolicitud != '1970-01-01'">{{control.fechaSolicitud}}</td> 
+                                        <td class="text-center" *ngIf="control.fechaSolicitud == '1970-01-01'"> - </td> 
                                         <td class="text-center">{{control.idActivacion}}</td> 
                                         <td class="text-center">{{control.tipo}}</td> 
                                         <td class="text-center">{{control.monto}}</td>  
