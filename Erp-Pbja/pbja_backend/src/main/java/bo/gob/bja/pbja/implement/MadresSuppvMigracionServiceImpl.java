@@ -21,4 +21,10 @@ public class MadresSuppvMigracionServiceImpl implements IMadresSuppvMigracionSer
 	public List<MadresSuppvMigracion> buscaGestanteSuppvMigrado(Long id) {
     	return madresSuppvMigracionDao.buscaGestanteSuppvMigrado(id);
 	}
+
+	@Override
+    @Transactional
+    public int actualizaGestanteSuppvMigrado(Long idMadreSuppv, Long idMadre) {
+        return madresSuppvMigracionDao.actualizaGestanteSuppvMigrado(idMadreSuppv, idMadre);
+    }
 }

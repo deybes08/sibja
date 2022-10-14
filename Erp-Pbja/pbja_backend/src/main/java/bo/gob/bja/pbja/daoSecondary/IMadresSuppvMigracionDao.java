@@ -40,7 +40,16 @@ public interface IMadresSuppvMigracionDao extends JpaRepository<MadresSuppvMigra
         + "from dbo.CorresponsabilidadMadres x inner join dbo.CorresponsabilidadMadres_Detalle y \n"
         + "on x.Id = y.IdCorresponsabilidadMadre where x.IdTipoSalidaMadre != 9 \n"
         + ") cr on tb1.IdMadre = cr.IdMadre and tb1.FUM = cr.FechaUltimaMenstruacion \n"
-        + "where tb1.IdMadre = :id"
+        + "where tb1.IdMadre = :id order by tb1.NroPaquete"
         , nativeQuery = true)
         List<MadresSuppvMigracion> buscaGestanteSuppvMigrado(Long id);
+
+        @Query(value = "update [BJACENTRAL].[dbo].[Madres_SUPPV] \n" 
+		+ "set [Migrado] = 1 \n" 
+        + "where [Id] = :idMadreSuppv and [IdMadre] = :idMadre \n"
+        + "select count(*) from [BJACENTRAL].[dbo].[Madres_SUPPV] \n"
+        + "where [Id] = :idMadreSuppv and [IdMadre] = :idMadre \n"
+        + "and [Migrado] = 1"
+        , nativeQuery = true)
+        int actualizaGestanteSuppvMigrado(Long idMadreSuppv, Long idMadre);
 }
