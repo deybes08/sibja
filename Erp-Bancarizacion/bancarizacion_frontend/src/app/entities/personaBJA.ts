@@ -19,7 +19,7 @@ export class PersonaBJA {
     tipoCuenta: string;
     email: string;
     cuentaBancariaUsuario: string;
-    TitularPagoVigente: number;
+    titularPagoVigente: number;
     paraPodado: number;
 
  

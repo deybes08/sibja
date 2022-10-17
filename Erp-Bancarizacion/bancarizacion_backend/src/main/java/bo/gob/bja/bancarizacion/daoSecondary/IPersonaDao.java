@@ -271,7 +271,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "		 from BJACENTRAL.dbo.GruposFamiliares gf\n"
     		+ "		 inner join BJACENTRAL.dbo.CorresponsabilidadMadres corm on corm.IdMadre=gf.IdMadre and corm.EstadoRegistro!=2\n"
     		+ "		 inner join BJACENTRAL.dbo.Madres m on m.Id=gf.IdMadre and m.EstadoRegistro!=2\n"
-    		+ "		 where gf.EstadoRegistro!=2\n"
+    		+ "		 where gf.EstadoRegistro!=2 and corm.IdTipoSalidaMadre != 9\n"
     		+ "	  ) corm on corm.TipoGrupoFamiliar=1 and  corm.IdFamilia=familia.IdFamilia	\n"
     		+ "	inner join BJACENTRAL.dbo.ControlMadres cm on cm.IdCorresponsabilidadMadre=corm.id and cm.EstadoRegistro!=2\n"
     		+ "	left join (\n"
@@ -314,7 +314,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "		union \n"
     		+ "		select IdFamilia,gf.IdTutor as idTitular from BJACENTRAL.dbo.GruposFamiliares gf where gf.TipoGrupoFamiliar=3 	and gf.IdTutor=:idbeneficiario and gf.EstadoRegistro!=2\n"
     		+ "	) familia on familia.IdFamilia=gf1.idFamilia\n"
-    		+ "	inner join BJACENTRAL.dbo.CorresponsabilidadMenores corm on corm.idMenor = m.Id 	and corm.EstadoRegistro != 2\n"
+    		+ "	inner join BJACENTRAL.dbo.CorresponsabilidadMenores corm on corm.idMenor = m.Id 	and corm.EstadoRegistro != 2  and corm.IdTipoSalidaMenor!=7 \n"
     		+ "	inner join BJACENTRAL.dbo.ControlMenores cm on cm.IdCorresponsabilidadMenor=corm.Id and cm.EstadoRegistro!=2 \n"
     		+ "	LEFT join (\n"
     		+ "		select  ab.IdCorresponsabilidad, ab.IdControl,   max(ab.CodigoTransferencia) as codigoTransferencia, ab.Monto, MAX(ab.IdActivacion) as idactivacion \n"
@@ -442,7 +442,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
         		+ "	) obs on obs.IdCorresponsabilidad=controles.IdCorresponsabilidad and obs.IdControl=controles.idControl		\n"
         		+ ") observados\n"
         		+ "left join BJAEnlaceSintesis.dbo.Activacion a  on observados.IdActivacion = a.IdActivacion\n"
-        		+ "where ( coalesce(a.tipo, null,' ')  = ' ' or controles.tipoPago = 'Abono')\n"
-        		+ "order by observados.IdCorresponsabilidad desc, observados.idControl, observados.idactivacion" ,nativeQuery = true)
+        		+ "where ( coalesce(a.tipo, null,' ')  = ' ' or a.tipo = 'Abono')\n"
+        		+ "order by observados.idactivacion desc, observados.IdCorresponsabilidad desc, observados.idControl" ,nativeQuery = true)
         List<Object[]> findAllControlesObservados(Long idbeneficiario); 
 }
