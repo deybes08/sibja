@@ -1,5 +1,6 @@
 package bo.gob.bja.pbja.implement;
 
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -24,7 +25,7 @@ public class MadresSuppvMigracionServiceImpl implements IMadresSuppvMigracionSer
 
 	@Override
     @Transactional
-    public int actualizaGestanteSuppvMigrado(Long idMadreSuppv, Long idMadre) {
-        return madresSuppvMigracionDao.actualizaGestanteSuppvMigrado(idMadreSuppv, idMadre);
+    public int actualizaGestanteSuppvMigrado(String fum, Long idMadre) {
+        return madresSuppvMigracionDao.actualizaGestanteSuppvMigrado(fum, idMadre);
     }
 }

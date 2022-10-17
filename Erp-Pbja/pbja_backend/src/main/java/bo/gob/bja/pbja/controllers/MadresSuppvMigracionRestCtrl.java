@@ -1,6 +1,7 @@
 package bo.gob.bja.pbja.controllers;
 
 import java.util.List;
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -29,14 +30,14 @@ public class MadresSuppvMigracionRestCtrl {
         return madresSuppvMigracionService.buscaGestanteSuppvMigrado(idMadre);
     }
 
-    @PutMapping("/madresSuppvMigracion/{idMadreSuppv}/{idMadre}")
-    public ResponseEntity<?> update(@PathVariable Long idMadreSuppv, @PathVariable Long idMadre) {
+    @PutMapping("/madresSuppvMigracion/{fum}/{idMadre}")
+    public ResponseEntity<?> update(@PathVariable String fum, @PathVariable Long idMadre) {
         
         Map<String, Object> response = new HashMap<>();
         int resp = 0;
 
         try {
-            resp = madresSuppvMigracionService.actualizaGestanteSuppvMigrado(idMadreSuppv,idMadre);
+            resp = madresSuppvMigracionService.actualizaGestanteSuppvMigrado(fum,idMadre);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));

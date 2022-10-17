@@ -19,8 +19,8 @@ export class MadresSuppvMigracionService {
     return this.http.get<MadresSuppvMigracion[]>(`${this.host}/buscaGestanteSuppv/${idMadre}`);
   }
 
-  updateGestanteSuppvMigrado(idMadreSuppv: Number, idMadre: Number): Observable<any> {
-    return this.http.put<any>(`${this.host}/${idMadreSuppv}/${idMadre}`, null).pipe(
+  updateGestanteSuppvMigrado(fum: Date, idMadre: Number): Observable<any> {
+    return this.http.put<any>(`${this.host}/${fum}/${idMadre}`, null).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Editar', e.error.mensaje, 'error');
