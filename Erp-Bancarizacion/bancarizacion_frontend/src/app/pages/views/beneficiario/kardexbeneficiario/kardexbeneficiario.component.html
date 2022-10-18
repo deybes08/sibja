@@ -196,7 +196,7 @@
                   <div class="col-md-12">
                     <panel title="CONTROLES OBSERVADOS" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5" noDate="true">
                         <div data-scrollbar="true" data-height="280px">
-                          <div class="table-responsive">              
+                          <div class="table-responsive overflow-auto" [ngClass]="{'height-sm': corresponsabilidad.controlesObservados?.length>7}">              
                               <div class="alert alert-info" *ngIf="corresponsabilidad.controlesObservados?.length == 0">
                                   <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                               </div>
@@ -305,7 +305,7 @@
                   <div class="col-md-12">
                     <panel title="CONTROLES OBSERVADOS" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5" noDate="true">
                         <div data-scrollbar="true" data-height="280px">
-                          <div class="table-responsive">              
+                          <div class="table-responsive overflow-auto" [ngClass]="{'height-sm': corresponsabilidad.controlesObservados?.length>7}">              
                               <div class="alert alert-info" *ngIf="corresponsabilidad.controlesObservados?.length == 0">
                                   <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                               </div>
