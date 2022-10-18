@@ -90,7 +90,7 @@
 
 
         <label class="col-form-label col-xs-7 col-lg-4 p-b-5"><b > Tipo : </b> 
-          <b class="text-success" *ngIf="dpersonaBJA.paraPodado == 1"> Familia </b>
+          <b class="text-success" *ngIf="dpersonaBJA.paraPodado == 0 || dpersonaBJA.paraPodado == 1"> Familia </b>
           <b class="text-primary" *ngIf="dpersonaBJA.paraPodado == 2"> Casa Hogar </b>
           <b class="text-info" *ngIf="dpersonaBJA.paraPodado == 3"> Centro de Acogida </b>
           <b class="text-warning" *ngIf="dpersonaBJA.paraPodado == 4"> Casa Cuna </b>
