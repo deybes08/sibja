@@ -173,7 +173,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "		union \n"
     		+ "		select IdFamilia,gf.IdTutor as idTitular from BJACENTRAL.dbo.GruposFamiliares gf where gf.TipoGrupoFamiliar=3 	and gf.IdTutor=:idbeneficiario and gf.EstadoRegistro!=2\n"
     		+ "	) familia on familia.IdFamilia=gf1.idFamilia\n"
-    		+ "	inner join BJACENTRAL.dbo.CorresponsabilidadMenores corm on corm.idMenor = m.Id 	and corm.EstadoRegistro != 2  and corm.IdTipoSalidaMenor!=7 \n"
+    		+ "	inner join BJACENTRAL.dbo.CorresponsabilidadMenores corm on corm.idMenor = m.Id 	and corm.EstadoRegistro != 2  and corm.IdTipoSalidaMenor!=7 \n" 
     		+ "	inner join BJACENTRAL.dbo.ControlMenores cm on cm.IdCorresponsabilidadMenor=corm.Id and cm.EstadoRegistro!=2 \n"
     		+ "	LEFT join (\n"
     		+ "		select  ab.IdCorresponsabilidad, ab.IdControl,   max(ab.CodigoTransferencia) as codigoTransferencia, ab.Monto, MAX(ab.IdActivacion) as idactivacion \n"
