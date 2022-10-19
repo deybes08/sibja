@@ -229,10 +229,6 @@ export class TableroControlComponent implements OnInit {
       this.dporcentajemontoPorCobrar = ((this.dmontoPorCobrar / this.dmontoActivado) * 100).toFixed(2);  
       this.dporcentajeAvance = ((this.dmontoPagado / this.dmontoActivado) * 100).toFixed(2);  
 
-      console.info('total activado', this.dmontoActivado)
-      console.info('total pagado', this.dmontoPagado)
-      console.info('total por cobrar', this.dmontoPorCobrar)
-
       this.donutChartDataActivacionPago = [
         { key: 'Total Activado', y : this.dactivacionPagos[0].totalActivado, 'color': '#00acac'},
         { key: 'Total Pagado', y : this.dactivacionPagos[0].totalPagado, 'color': '#32a932'}
