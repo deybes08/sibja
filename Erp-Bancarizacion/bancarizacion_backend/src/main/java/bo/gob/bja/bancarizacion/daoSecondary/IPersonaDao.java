@@ -31,7 +31,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "0 as TitularPagoVigente, 0 as paraPodado\n"
     		+ "from BJACENTRAL.dbo.Madres \n"
     		+ "where concat(replace(NombreCompleto, ' ', '%'),'*', DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    		+ "and EstadoRegistro !=2  and AbonoCuenta = :estado and not CodigoUnico is null and CodigoUnico > 0 \n"
+    		+ "and EstadoRegistro !=2  and AbonoCuenta = :estado and not CodigoUnico is null \n"
     		+ "union all \n"
     		+ "select cast(coalesce(t.Id,null,0) as bigint) as Id, cast(coalesce(t.NombreCompleto,null,'') as text) as NombreCompleto, cast(coalesce(t.DocumentoIdentidad,null,'') as text) as DocumentoIdentidad, \n"
     		+ "coalesce(cast(REPLACE(t.CuentaBancaria,'-','') as bigint),null,0) as CuentaBancaria, cast(coalesce(t.CodigoUnico,null,0) as bigint) CodigoUnico, cast(coalesce(t.PrimerNombre,null,'') as text) as PrimerNombre, \n"
@@ -51,19 +51,19 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "from BJACENTRAL.dbo.Tutores t \n"
     		+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 \n"
     		+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    		+ "and t.EstadoRegistro !=2 and t.AbonoCuenta = :estado and not t.CodigoUnico is null and t.CodigoUnico > 0 and t.Sexo = 'F'" ,
+    		+ "and t.EstadoRegistro !=2 and t.AbonoCuenta = :estado and not t.CodigoUnico is null and t.Sexo = 'F'" ,
     		countQuery = "select count(mt.id)\n"
     				+ "from (\n"
     				+ "select cast(Id as bigint) as Id\n"
     				+ "from BJACENTRAL.dbo.Madres \n"
     				+ "where concat(replace(NombreCompleto, ' ', '%'),'*', DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    				+ "and EstadoRegistro !=2  and AbonoCuenta = :estado and not CodigoUnico is null and CodigoUnico > 0 \n"
+    				+ "and EstadoRegistro !=2  and AbonoCuenta = :estado and not CodigoUnico is null \n"
     				+ "union all \n"
     				+ "select cast(t.id as bigint) as Id \n"
     				+ "from BJACENTRAL.dbo.Tutores t \n"
     				+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 \n"
     				+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    				+ "and t.EstadoRegistro !=2 and t.AbonoCuenta = :estado and not t.CodigoUnico is null and t.CodigoUnico > 0 and t.Sexo = 'F'"
+    				+ "and t.EstadoRegistro !=2 and t.AbonoCuenta = :estado and not t.CodigoUnico is null and t.Sexo = 'F'"
     				+ ") mt",
     		nativeQuery = true)
     Page<Persona> findAllPersonasSinAbonoCuenta(Pageable pageable, String busqueda, String estado);
@@ -85,7 +85,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "0 as TitularPagoVigente, 0 as paraPodado\n"
     		+ "from BJACENTRAL.dbo.Madres \n"
     		+ "where concat(replace(NombreCompleto, ' ', '%'),'*', DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    		+ "and EstadoRegistro !=2  and AbonoCuenta = :estado and not CodigoUnico is null and CodigoUnico > 0 and DepartamentoBancarizacion=:departamento\n"
+    		+ "and EstadoRegistro !=2  and AbonoCuenta = :estado and not CodigoUnico is null and DepartamentoBancarizacion=:departamento\n"
     		+ "union all \n"
     		+ "select cast(coalesce(t.Id,null,0) as bigint) as Id, cast(coalesce(t.NombreCompleto,null,'') as text) as NombreCompleto, cast(coalesce(t.DocumentoIdentidad,null,'') as text) as DocumentoIdentidad, \n"
     		+ "coalesce(cast(REPLACE(t.CuentaBancaria,'-','') as bigint),null,0) as CuentaBancaria, cast(coalesce(t.CodigoUnico,null,0) as bigint) CodigoUnico, cast(coalesce(t.PrimerNombre,null,'') as text) as PrimerNombre, \n"
@@ -105,19 +105,19 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "from BJACENTRAL.dbo.Tutores t \n"
     		+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 \n"
     		+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    		+ "and t.EstadoRegistro !=2 and t.AbonoCuenta = :estado and not t.CodigoUnico is null and t.CodigoUnico > 0 and t.Sexo = 'F' and t.DepartamentoBancarizacion=:departamento" ,
+    		+ "and t.EstadoRegistro !=2 and t.AbonoCuenta = :estado and not t.CodigoUnico is null and t.Sexo = 'F' and t.DepartamentoBancarizacion=:departamento" ,
     		countQuery = "select count(mt.id)\n"
     				+ "from (\n"
     				+ "select cast(Id as bigint) as Id\n"
     				+ "from BJACENTRAL.dbo.Madres \n"
     				+ "where concat(replace(NombreCompleto, ' ', '%'),'*', DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    				+ "and EstadoRegistro !=2  and AbonoCuenta = :estado and not CodigoUnico is null and CodigoUnico > 0 and DepartamentoBancarizacion=:departamento\n"
+    				+ "and EstadoRegistro !=2  and AbonoCuenta = :estado and not CodigoUnico is null and DepartamentoBancarizacion=:departamento\n"
     				+ "union all \n"
     				+ "select cast(t.id as bigint) as Id \n"
     				+ "from BJACENTRAL.dbo.Tutores t \n"
     				+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 \n"
     				+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    				+ "and t.EstadoRegistro !=2 and t.AbonoCuenta = :estado and not t.CodigoUnico is null and t.CodigoUnico > 0 and t.Sexo = 'F' and t.DepartamentoBancarizacion=:departamento"
+    				+ "and t.EstadoRegistro !=2 and t.AbonoCuenta = :estado and not t.CodigoUnico is null and t.Sexo = 'F' and t.DepartamentoBancarizacion=:departamento"
     				+ ") mt",
     		nativeQuery = true)
     Page<Persona> findAllPersonasSinAbonoCuentaDepartamento(Pageable pageable, String busqueda, String estado, String departamento);
@@ -169,7 +169,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ " 0 as TitularPagoVigente, 0 as paraPodado\n"
     		+ "from BJACENTRAL.dbo.Madres \n"
     		+ "where concat(replace(NombreCompleto, ' ', '%'),'*', DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    		+ "and EstadoRegistro !=2 and not CodigoUnico is null and CodigoUnico > 0	\n"
+    		+ "and EstadoRegistro !=2 and not CodigoUnico is null \n"
     		+ "union all \n"
     		+ "select cast(coalesce(t.Id,null,0) as bigint) as Id, cast(coalesce(t.NombreCompleto,null,'') as text) as NombreCompleto, cast(coalesce(t.DocumentoIdentidad,null,'') as text) as DocumentoIdentidad, \n"
     		+ "coalesce(cast(REPLACE(t.CuentaBancaria,'-','') as bigint),null,0) as CuentaBancaria, cast(coalesce(t.CodigoUnico,null,0) as bigint) CodigoUnico, cast(coalesce(t.PrimerNombre,null,'') as text) as PrimerNombre, \n"
@@ -189,7 +189,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "from BJACENTRAL.dbo.Tutores t \n"
     		+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 \n"
     		+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    		+ "and t.EstadoRegistro !=2 and not t.CodigoUnico is null and t.CodigoUnico > 0 and t.Sexo = 'F'",
+    		+ "and t.EstadoRegistro !=2 and not t.CodigoUnico is null and t.Sexo = 'F'",
     		nativeQuery = true)
     Persona findByPersonaBja(String busqueda);
     
@@ -213,7 +213,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdMadre  = m.Id and gf.EstadoRegistro !=2\n"
     		+ "inner join BJACENTRAL.dbo.Familias f on f.id = gf.IdFamilia and f.EstadoRegistro !=2\n"
     		+ "where concat(replace(m.NombreCompleto, ' ', '%'),'*', m.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    		+ "and m.EstadoRegistro !=2 and not m.CodigoUnico is null and m.CodigoUnico > 0\n"
+    		+ "and m.EstadoRegistro !=2 and not m.CodigoUnico is null \n"
     		+ "union all \n"
     		+ "select cast(coalesce(t.Id,null,0) as bigint) as Id, cast(coalesce(t.NombreCompleto,null,'') as text) as NombreCompleto, cast(coalesce(t.DocumentoIdentidad,null,'') as text) as DocumentoIdentidad, \n"
     		+ "coalesce(cast(REPLACE(t.CuentaBancaria,'-','') as bigint),null,0) as CuentaBancaria, cast(coalesce(t.CodigoUnico,null,0) as bigint) CodigoUnico, cast(coalesce(t.PrimerNombre,null,'') as text) as PrimerNombre, \n"
@@ -234,19 +234,19 @@ public interface IPersonaDao extends JpaRepository<Persona, Long>{
     		+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 and gf.EstadoRegistro !=2\n"
     		+ "inner join BJACENTRAL.dbo.Familias f on f.id = gf.IdFamilia and f.EstadoRegistro !=2\n"
     		+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    		+ "and t.EstadoRegistro !=2 and not t.CodigoUnico is null and t.CodigoUnico > 0 and t.Sexo = 'F'",
+    		+ "and t.EstadoRegistro !=2 and not t.CodigoUnico is null and t.Sexo = 'F'",
     		countQuery = "select count(mt.id)\n"
     				+ "from (\n"
     				+ "select cast(m.Id as bigint) as Id\n"
     				+ "from BJACENTRAL.dbo.Madres m\n"
     				+ "where concat(replace(m.NombreCompleto, ' ', '%'),'*', m.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    				+ "and m.EstadoRegistro !=2 and not m.CodigoUnico is null and m.CodigoUnico > 0	\n"
+    				+ "and m.EstadoRegistro !=2 and not m.CodigoUnico is null \n"
     				+ "union all \n"
     				+ "select cast(t.Id as bigint) as Id\n"
     				+ "from BJACENTRAL.dbo.Tutores t \n"
     				+ "inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdTutor = t.id and gf.IdTipoParentesco = 1 and gf.TitularPagoVigente = 1 \n"
     				+ "where concat(replace(t.NombreCompleto, ' ', '%'),'*', t.DocumentoIdentidad)  like concat('%',replace(:busqueda, ' ', '%'),'%')\n"
-    				+ "and t.EstadoRegistro !=2 and not t.CodigoUnico is null and t.CodigoUnico > 0 and t.Sexo = 'F'\n"
+    				+ "and t.EstadoRegistro !=2 and not t.CodigoUnico is null and t.Sexo = 'F'\n"
     				+ ") mt",
     		nativeQuery = true)
     Page<Persona> findAllPersonasBja(Pageable pageable, String busqueda);
