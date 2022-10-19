@@ -312,10 +312,10 @@ export class VerificacionbeneficiarioComponent implements OnInit {
 
   updateBeneficiarioEstadistico(form): void {
     if (form.form.valid) {  
-      if(this.dbeneficiario.cuentaBanco.toString().length == 14)
+      if(this.dbeneficiario.cuentaBancoEstadistico.toString().length == 14)
       {
-        this.dbeneficiario.cuentaBanco = this.dbeneficiario.cuentaBanco;
-        this.dbeneficiario.cuentaBancoInformatico = this.dbeneficiario.cuentaBancoInformatico;
+        this.dbeneficiario.cuentaBanco = this.dbeneficiario.cuentaBancoEstadistico;
+        this.dbeneficiario.cuentaBancoInformatico = this.dbeneficiario.cuentaBancoEstadistico;
         this.dbeneficiario.usuarioUpdate = this.dusuario.usuario;
   
         this.dseguimiento.usuario = this.dusuario.usuario;

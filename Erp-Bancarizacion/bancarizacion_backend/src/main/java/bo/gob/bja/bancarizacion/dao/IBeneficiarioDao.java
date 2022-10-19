@@ -19,5 +19,5 @@ public interface IBeneficiarioDao  extends JpaRepository<Beneficiario, Long>{
     @Query(value = "select * \n"
     		+ "from bancarizacion.beneficiario \n"
     		+ "where observacion is not null and concat(nombrecompleto ,'%', documentoidentidad) like CONCAT('%',replace(:busqueda, '*', '%'),'%')  ", nativeQuery = true)
-    Page<Beneficiario> findAllBeneficiariosObservados(Pageable pageable, String busqueda);
+    Page<Beneficiario> findAllBeneficiariosObservados(Pageable pageable, String busqueda);    
 }

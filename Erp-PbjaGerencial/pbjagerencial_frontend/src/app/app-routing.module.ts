@@ -21,18 +21,16 @@ import { SeguimientoActPagMunicipioComponent } from './pages/views/seguimientoAc
 import { SeguimientoActPagRedSaludComponent } from './pages/views/seguimientoActPag/seguimientoActPagRedSalud/seguimientoActPagRedSalud.component';
 import { SeguimientoActPagEstablecimientoComponent } from './pages/views/seguimientoActPag/seguimientoActPagEstablecimiento/seguimientoActPagEstablecimiento.component';
 import { TableroControlComponent } from './pages/views/tableroControl/tableroControl.component';
-import { SeguimientobeneficiarioComponent } from './pages/views/seguimientobeneficiario/seguimientobeneficiario.component';
-
-
+import { KardexbeneficiarioComponent } from './pages/views/kardexbeneficiario/kardexbeneficiario.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'usuario', component: UsuarioComponent, canActivate:[AuthGuard], data: { title: 'Usuario' } },
   { path: 'perfil', component: PerfilusuarioComponent, canActivate:[AuthGuard], data: { title: 'Perfil Usuario' } },
   { path: 'home', component: HomeComponent, canActivate:[AuthGuard], data: {title: 'Home' } },  
-  ///tablero de control
+
   { path: 'tableroControl', component : TableroControlComponent, canActivate:[AuthGuard], data: { title: 'Tablero Control' } },
-  //monitoreo de pagos disgragado//
+
   { path: 'monitoreoPagoNacional', component: MonitoreoPagoNacionalComponent, canActivate:[AuthGuard], data: { title: 'Monitoreo Pago Nacional' } },
   { path: 'monitoreoPagoDepartamento', component: MonitoreoPagoDepartamentoComponent, canActivate:[AuthGuard], data: { title: 'Monitoreo Pago por Departamentos' } },
   { path: 'monitoreoPagoProvincia', component: MonitoreoPagoProvinciaComponent, canActivate:[AuthGuard], data: { title: 'Monitoreo Pago por Provincia' } },
@@ -40,17 +38,17 @@ const routes: Routes = [
   { path: 'monitoreoPagoRedSalud', component: MonitoreoPagoRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Monitoreo Pago por Red Salud' } },
   { path: 'monitoreoPagoEstablecimiento', component: MonitoreoPagoEstablecimientoComponent, canActivate:[AuthGuard], data: { title: 'Monitoreo Pago por Establecimiento' } },
   { path: 'monitoreoPagoMedico', component: MonitoreoPagoMedicoComponent, canActivate:[AuthGuard], data: { title: 'Monitoreo Pago por Medico' } },
-  //seguimiento activacion pagos
+
   { path: 'seguimientoActPagGeneral', component: SeguimientoActPagGeneralComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Activacion Pago General' } },
   { path: 'seguimientoActPagDepartamento', component: SeguimientoActPagDepartamentoComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Activacion Pago Departamento' } },
   { path: 'seguimientoActPagProvincia', component: SeguimientoActPagProvinciaComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Activacion Pago Provincia' } },
   { path: 'seguimientoActPagMunicipio', component: SeguimientoActPagMunicipioComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Activacion Pago Municipio' } },
   { path: 'seguimientoActPagRedSalud', component: SeguimientoActPagRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Activacion Pago Red Salud' } },
   { path: 'seguimientoActPagEstablecimiento', component: SeguimientoActPagEstablecimientoComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Ativacion Pago Establecimiento' } },
-  //planificacion
+
   { path: 'planificacionDepartamento', component: PlanificacionComponent, canActivate:[AuthGuard], data: { title: 'Planificacion por Departamento ' } },
-  //seguimiento Benficiario
-  { path: 'seguimientobeneficiario', component: SeguimientobeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Beneficiario ' } }
+
+  { path: 'kardexbeneficiario', component: KardexbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Kardex Beneficiario ' } }
 ];
 
 @NgModule({
