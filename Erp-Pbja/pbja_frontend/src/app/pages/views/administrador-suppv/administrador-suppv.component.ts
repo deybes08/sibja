@@ -1,3 +1,4 @@
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { Variable } from '@angular/compiler/src/render3/r3_ast';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
@@ -87,7 +88,7 @@ export class AdministradorSuppvComponent implements OnInit {
   verBotonTitularSuppv: boolean = true;
   verSuspencionSubsidio: boolean = true;
   verFumRango: boolean = true;
-  sinCentroSaludVisible: boolean = true;
+  verHistoricoVisible: boolean = false;
   
   modalOptions: NgbModalOptions;
   modalOptionsGrande: NgbModalOptions;
@@ -320,21 +321,14 @@ export class AdministradorSuppvComponent implements OnInit {
     .subscribe((response) => { 
       this.madresSuppvMigraciones = response;
 
-      var resp = false;
       if(response.length > 0){
         var auxMigrado = this.madresSuppvMigraciones[0];
         var auxMasMigrado = this.madresSuppvMigraciones.filter(aux => aux.fum != auxMigrado.fum).length;
         if(auxMasMigrado == 0){
 
-          var noEncontrados = 0;
-          this.madresSuppvMigraciones.forEach(element => {
-            if(element.permitido == 'NO'){
-              noEncontrados++;
-            }
-          });
+          var noEncontrados = this.madresSuppvMigraciones.filter(aux => aux.permitido == 'NO').length;
           if(noEncontrados == 0){
             if(this.madresSuppvMigraciones[0].idCorresponsabilidadMadre != null){
-              resp = false
               this.crearSubsidioMigrado(this.madresSuppvMigraciones);
             }
             else{
@@ -345,34 +339,62 @@ export class AdministradorSuppvComponent implements OnInit {
                 element.tallaCm = 153.4;
                 element.embarazo = "ÚNICO";
               });
-              resp = false
               this.crearSubsidioMigrado(this.madresSuppvMigraciones);
             }
           }
           else{
-            //mostrar en una tabla decir que no se migrara por errores
-            resp = true;
-            swal.fire({
-              title: 'Mensaje',
-              html:
-              `<b>No se puede migrar porque existe observaciones en los registros.</b>`,
-              icon: 'success',
-              confirmButtonColor: '#3085d6',
-              confirmButtonText: 'Si'
-            })
-            .then((result) => {
-  
+            this.paqueteHabilitadoService.getPaqueteHabilitadoBeneficiario(this.beneficiarioCondicion.beneficiario.idpersona)
+            .subscribe((response) => {
+              this.paqueteHabilitados = response;
+
+              if(response.length == 0){//no existe ningun subsidio
+                //mostrar en una tabla decir que no se migrara por errores
+                swal.fire({
+                  title: 'Mensaje',
+                  html:
+                  `<b>No se puede migrar porque existe observaciones en los registros.</b>`,
+                  icon: 'success',
+                  confirmButtonColor: '#3085d6',
+                  confirmButtonText: 'Si'
+                })
+                .then((result) => {
+      
+                });
+
+                this.verBeneficiariaTitularSuppv = true;
+                this.verDatosTitularSuppv = true;
+                this.verTitularSuppv = false;
+                this.verBotonTitularSuppv= true;
+        
+                this.verControlesSUPPV = true;
+        
+                this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+              }
+              else{//existe por lo menos 1 subsidio
+                this.verControlesSUPPV = false;
+        
+                var ltDuplicados = new Array();
+                this.paqueteHabilitados.forEach(element => {
+                  ltDuplicados.push(element.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString());
+                });
+                this.nroEmbarazosLista = ltDuplicados.filter((item,index)=>{
+                  return ltDuplicados.indexOf(item) === index;
+                });
+                this.totalEmbarazo = this.nroEmbarazosLista.length;
+                var mayorEmbarazo = this.nroEmbarazosLista[this.nroEmbarazosLista.length - 1];
+                this.nroEmbarazoLista = mayorEmbarazo.toString();
+                this.getEmabarazo(mayorEmbarazo);
+              }
             });
+            
           }
         }
         else{
-          //hay diferencia y solo mostramos para que elija
+          //hay diferencia y migramos uno por uno
           this.madresSuppvMigraciones = this.madresSuppvMigraciones
               .filter(aux => aux.fum == auxMigrado.fum && aux.permitido == 'SI');
           if(this.madresSuppvMigraciones != undefined){
-            resp = false;
             if(this.madresSuppvMigraciones[0].idCorresponsabilidadMadre != null){
-              resp = false
               this.crearSubsidioMigrado(this.madresSuppvMigraciones);
             }
             else{
@@ -383,26 +405,10 @@ export class AdministradorSuppvComponent implements OnInit {
                 element.tallaCm = 153.4;
                 element.embarazo = "ÚNICO";
               });
-              resp = false
               this.crearSubsidioMigrado(this.madresSuppvMigraciones);
             }
           }
-          else{
-            resp = true;
-          }
         }
-
-        if(resp){
-          this.verBeneficiariaTitularSuppv = true;
-          this.verDatosTitularSuppv = true;
-          this.verTitularSuppv = false;
-          this.verBotonTitularSuppv= true;
-  
-          this.verControlesSUPPV = true;
-  
-          this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
-        }
-        
       }
       else{
         this.paqueteHabilitadoService.getPaqueteHabilitadoBeneficiario(this.beneficiarioCondicion.beneficiario.idpersona)
@@ -1886,7 +1892,72 @@ export class AdministradorSuppvComponent implements OnInit {
     }
   }
 
+  verDatosHistoricos(){
+    this.verHistoricoVisible = true;
+    this.corresponsabilidadesSuppv = [];
+
+    this.madresSuppvMigraciones = [];
+    this.madresSuppvMigracionService.getbuscaGestanteSuppvMigrado(this.beneficiarioCondicion.beneficiario.idBeneficiarioMigrado)
+    .subscribe((response) => { 
+      this.madresSuppvMigraciones = response;
+
+      if(response.length > 0){
+        var auxMigrado = this.madresSuppvMigraciones[0];
+        var auxMasMigrado = this.madresSuppvMigraciones.filter(aux => aux.fum != auxMigrado.fum).length;
+        if(auxMasMigrado == 0){
+
+          var noEncontrados = this.madresSuppvMigraciones.filter(aux => aux.permitido == 'NO').length;
+          if(noEncontrados == 0){
+            if(this.madresSuppvMigraciones[0].idCorresponsabilidadMadre != null){
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+            }
+            else{
+              //La estatura promedio de las mujeres en Bolivia es 153,4 centímetros (cm). La talla aumentó 1,2 centímetros 
+              //comparando los registros de entre 2008 y 2016. Las más altas están en Santa Cruz, 
+              //después se ubican las nacidas en Beni y Tarija.
+              this.madresSuppvMigraciones.forEach(element => {
+                element.tallaCm = 153.4;
+                element.embarazo = "ÚNICO";
+              });
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+            }
+          }
+        }
+        else{
+          //hay diferencia y solo mostramos para que elija
+          this.madresSuppvMigraciones = this.madresSuppvMigraciones
+              .filter(aux => aux.fum == auxMigrado.fum && aux.permitido == 'SI');
+          if(this.madresSuppvMigraciones != undefined){
+            if(this.madresSuppvMigraciones[0].idCorresponsabilidadMadre != null){
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+            }
+            else{
+              //La estatura promedio de las mujeres en Bolivia es 153,4 centímetros (cm). La talla aumentó 1,2 centímetros 
+              //comparando los registros de entre 2008 y 2016. Las más altas están en Santa Cruz, 
+              //después se ubican las nacidas en Beni y Tarija.
+              this.madresSuppvMigraciones.forEach(element => {
+                element.tallaCm = 153.4;
+                element.embarazo = "ÚNICO";
+              });
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+            }
+          }
+        }
+      }
+    });
+
+    this.verBeneficiariaTitularSuppv = true;
+    this.verDatosTitularSuppv = true;
+    this.verTitularSuppv = false;
+    this.verBotonTitularSuppv= true;
+
+    this.verControlesSUPPV = true;
+
+    this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+  }
+
   verificaEmbarazoBJA(control){
+    this.verHistoricoVisible = false;
     var auxNroConcluso = this.paqueteHabilitados.filter(
       paqueteHabilitado => paqueteHabilitado.controlSubsidio.primeraHabilitacion == true 
       && paqueteHabilitado.controlSubsidio.subsidio.fechaConclusion != undefined).length;
@@ -1904,12 +1975,46 @@ export class AdministradorSuppvComponent implements OnInit {
       }
     }
     else {
+      this.verNuevosRegistros();
       swal.fire(
         "Alerta!!",
         `<b>Mensaje:</b> : Existen Subsidios que no fueron Finalizados`,
         "warning"
       );
     }
+  }
+
+  verNuevosRegistros(){
+    this.paqueteHabilitadoService.getPaqueteHabilitadoBeneficiario(this.beneficiarioCondicion.beneficiario.idpersona)
+    .subscribe((response) => {
+      this.paqueteHabilitados = response;
+
+      if(response.length == 0){//no existe ningun subsidio
+        this.verBeneficiariaTitularSuppv = true;
+        this.verDatosTitularSuppv = true;
+        this.verTitularSuppv = false;
+        this.verBotonTitularSuppv= true;
+
+        this.verControlesSUPPV = true;
+
+        this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+      }
+      else{//existe por lo menos 1 subsidio
+        this.verControlesSUPPV = false;
+
+        var ltDuplicados = new Array();
+        this.paqueteHabilitados.forEach(element => {
+          ltDuplicados.push(element.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString());
+        });
+        this.nroEmbarazosLista = ltDuplicados.filter((item,index)=>{
+          return ltDuplicados.indexOf(item) === index;
+        });
+        this.totalEmbarazo = this.nroEmbarazosLista.length;
+        var mayorEmbarazo = this.nroEmbarazosLista[this.nroEmbarazosLista.length - 1];
+        this.nroEmbarazoLista = mayorEmbarazo.toString();
+        this.getEmabarazo(mayorEmbarazo);
+      }
+    });
   }
 
   verDatosGestante(mdVerGestante) {
