@@ -168,7 +168,7 @@ public class BeneficiarioRestCtrl {
 			BeneficiarioActual.setUsuarioUpdate(beneficiario.getUsuarioUpdate());
 			BeneficiarioActual.setObservado(beneficiario.getObservado());
 			
-			BeneficiarioActual.setSeguimientos(beneficiario.getSeguimientos());
+			BeneficiarioActual.setSeguimientos(beneficiario.getSeguimientos()); 
 			BeneficiarioUpdate = beneficiarioService.save(BeneficiarioActual);
 						
 			if(beneficiario.getUsuarioEstadistico() != null && beneficiario.getVerificado() == true ) {

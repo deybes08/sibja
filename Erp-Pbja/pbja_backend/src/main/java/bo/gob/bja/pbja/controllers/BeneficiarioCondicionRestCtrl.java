@@ -57,10 +57,19 @@ public class BeneficiarioCondicionRestCtrl {
     public ResponseEntity<?> create(@RequestBody BeneficiarioCondicion beneficiarioCondicion) {
 
         BeneficiarioCondicion beneficiarioCondicionNew = null;
+        BeneficiarioCondicion beneficiarioCondicionAux = null;
         Map<String, Object> response = new HashMap<>();
 
         try {
-            beneficiarioCondicionNew = beneficiarioCondicionService.save(beneficiarioCondicion);
+            beneficiarioCondicionAux = beneficiarioCondicionService.devBeneficiarioCondicionIdpersona(
+                beneficiarioCondicion.getBeneficiario().getIdpersona(), beneficiarioCondicion.getTipoBeneficiario().getDescripcion());
+            if(beneficiarioCondicionAux != null){
+                beneficiarioCondicionNew = beneficiarioCondicionAux;
+            }
+            else{
+                beneficiarioCondicionNew = beneficiarioCondicionService.save(beneficiarioCondicion);    
+            }
+            
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));

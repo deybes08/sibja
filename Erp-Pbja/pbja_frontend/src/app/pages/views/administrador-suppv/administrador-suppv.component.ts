@@ -1,3 +1,4 @@
+import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { Variable } from '@angular/compiler/src/render3/r3_ast';
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
@@ -11,6 +12,7 @@ import { Beneficiario } from '../../../entities/beneficiario';
 import { BeneficiarioCondicion } from '../../../entities/BeneficiarioCondicion';
 import { Causa } from '../../../entities/causa.';
 import { CausaAutorizacionSubsidio } from '../../../entities/CausaAutorizacionSubsidio';
+import { CentroSalud } from '../../../entities/CentroSalud';
 import { ControlSubsidio } from '../../../entities/ControlSubsidio';
 import { DetalleAutorizacionTitularSubsidio } from '../../../entities/DetalleAutorizacionTitularSubsidio';
 import { DetalleCausa } from '../../../entities/DetalleCausa';
@@ -29,6 +31,7 @@ import { TipoDocumento } from '../../../entities/tipodocumento';
 import { TipoEmbarazo } from '../../../entities/TipoEmbarazo';
 import { Titular } from '../../../entities/titular';
 import { CorresponsabilidadSuppv } from '../../../entitiesSecondary/CorresponsabilidadSuppv';
+import { MadresSuppvMigracion } from '../../../entitiesSecondary/MadresSuppvMigracion';
 import { RangoFechaPaquete } from '../../../parametros/RangoFechaPaquete';
 import { AsignacionCentroSaludService } from '../asignacion-centro-salud/asignacion-centro-salud.service';
 import { AsignacionTitularSuppvService } from '../asignacion-titular-suppv/asignacion-titular-suppv.service';
@@ -42,6 +45,7 @@ import { DetalleCausaService } from '../detalle-causa/detalle-causa.service';
 import { DetallePaqueteService } from '../detalle-paquete/detalle-paquete.service';
 import { EmbarazoService } from '../embarazo/embarazo.service';
 import { GeneroService } from '../genero/genero.service';
+import { MadresSuppvMigracionService } from '../madres-suppv-migracion/madres-suppv-migracion.service';
 import { PaisService } from '../pais/pais.service';
 import { PaqueteHabilitadoService } from '../paquete-habilitado/paquete-habilitado.service';
 import { PaqueteService } from '../paquete/paquete.service';
@@ -84,6 +88,7 @@ export class AdministradorSuppvComponent implements OnInit {
   verBotonTitularSuppv: boolean = true;
   verSuspencionSubsidio: boolean = true;
   verFumRango: boolean = true;
+  verHistoricoVisible: boolean = false;
   
   modalOptions: NgbModalOptions;
   modalOptionsGrande: NgbModalOptions;
@@ -115,6 +120,8 @@ export class AdministradorSuppvComponent implements OnInit {
   edadPersona: string;
   menorDeEdadMensaje: string = '';
   tipoArea: string;
+  listFumTabla: Date[] = [];
+  listGrupoTabla: number[] = [];
 
   /*******Para control de los 4 controles*******/
   colorHabilitado1: string="panel panel-success";
@@ -178,6 +185,8 @@ export class AdministradorSuppvComponent implements OnInit {
   detalleCausa: DetalleCausa;
   suspencionSubsidio: SuspencionSubsidio;
   detalleAutorizacionTitularSubsidio: DetalleAutorizacionTitularSubsidio;
+  asignacionCentroSalud: AsignacionCentroSalud;
+  madresSuppvMigracion: MadresSuppvMigracion;
 
   tiposEmbarazo: TipoEmbarazo[];
   detallePaquetes: DetallePaquete[];
@@ -193,6 +202,7 @@ export class AdministradorSuppvComponent implements OnInit {
   causaAutorizacionSubsidios: CausaAutorizacionSubsidio[];
   tipoAreas: TipoArea[];
   asignacionesCentroSalud: AsignacionCentroSalud[];
+  madresSuppvMigraciones: MadresSuppvMigracion[];
 
   constructor(private ngModal: NgbModal
     , private detallePaqueteService: DetallePaqueteService
@@ -220,6 +230,7 @@ export class AdministradorSuppvComponent implements OnInit {
     , private activateRoute: ActivatedRoute
     , private tipoAreaService: TipoAreaService
     , private asignacionCentroSaludService: AsignacionCentroSaludService
+    , private madresSuppvMigracionService: MadresSuppvMigracionService
     ) {
     //'sm' | 'lg' | 'xl'
       this.modalOptions = {
@@ -302,36 +313,135 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   getAllPaqueteHabilitado(){
-    this.paqueteHabilitadoService.getPaqueteHabilitadoBeneficiario(this.beneficiarioCondicion.beneficiario.idpersona)
-    .subscribe((response) => {                            
-      this.paqueteHabilitados = response;
-      this.nroEmbarazosLista = [];
-      this.nroEmbarazoLista = undefined;
+    this.nroEmbarazosLista = [];
+    this.nroEmbarazoLista = undefined;
 
-      if(response.length == 0){//no existe ningun subsidio
-        this.verBeneficiariaTitularSuppv = true;
-        this.verDatosTitularSuppv = true;
-        this.verTitularSuppv = false;
-        this.verBotonTitularSuppv= true;
+    this.madresSuppvMigraciones = [];
+    this.madresSuppvMigracionService.getbuscaGestanteSuppvMigrado(this.beneficiarioCondicion.beneficiario.idBeneficiarioMigrado)
+    .subscribe((response) => { 
+      this.madresSuppvMigraciones = response;
 
-        this.verControlesSUPPV = true;
+      if(response.length > 0){
+        var auxMigrado = this.madresSuppvMigraciones[0];
+        var auxMasMigrado = this.madresSuppvMigraciones.filter(aux => aux.fum != auxMigrado.fum).length;
+        if(auxMasMigrado == 0){
 
-        this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+          var noEncontrados = this.madresSuppvMigraciones.filter(aux => aux.permitido == 'NO').length;
+          if(noEncontrados == 0){
+            if(this.madresSuppvMigraciones[0].idCorresponsabilidadMadre != null){
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+            }
+            else{
+              //La estatura promedio de las mujeres en Bolivia es 153,4 centímetros (cm). La talla aumentó 1,2 centímetros 
+              //comparando los registros de entre 2008 y 2016. Las más altas están en Santa Cruz, 
+              //después se ubican las nacidas en Beni y Tarija.
+              this.madresSuppvMigraciones.forEach(element => {
+                element.tallaCm = 153.4;
+                element.embarazo = "ÚNICO";
+              });
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+            }
+          }
+          else{
+            this.paqueteHabilitadoService.getPaqueteHabilitadoBeneficiario(this.beneficiarioCondicion.beneficiario.idpersona)
+            .subscribe((response) => {
+              this.paqueteHabilitados = response;
+
+              if(response.length == 0){//no existe ningun subsidio
+                //mostrar en una tabla decir que no se migrara por errores
+                swal.fire({
+                  title: 'Mensaje',
+                  html:
+                  `<b>No se puede migrar porque existe observaciones en los registros.</b>`,
+                  icon: 'success',
+                  confirmButtonColor: '#3085d6',
+                  confirmButtonText: 'Si'
+                })
+                .then((result) => {
+      
+                });
+
+                this.verBeneficiariaTitularSuppv = true;
+                this.verDatosTitularSuppv = true;
+                this.verTitularSuppv = false;
+                this.verBotonTitularSuppv= true;
+        
+                this.verControlesSUPPV = true;
+        
+                this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+              }
+              else{//existe por lo menos 1 subsidio
+                this.verControlesSUPPV = false;
+        
+                var ltDuplicados = new Array();
+                this.paqueteHabilitados.forEach(element => {
+                  ltDuplicados.push(element.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString());
+                });
+                this.nroEmbarazosLista = ltDuplicados.filter((item,index)=>{
+                  return ltDuplicados.indexOf(item) === index;
+                });
+                this.totalEmbarazo = this.nroEmbarazosLista.length;
+                var mayorEmbarazo = this.nroEmbarazosLista[this.nroEmbarazosLista.length - 1];
+                this.nroEmbarazoLista = mayorEmbarazo.toString();
+                this.getEmabarazo(mayorEmbarazo);
+              }
+            });
+            
+          }
+        }
+        else{
+          //hay diferencia y migramos uno por uno
+          this.madresSuppvMigraciones = this.madresSuppvMigraciones
+              .filter(aux => aux.fum == auxMigrado.fum && aux.permitido == 'SI');
+          if(this.madresSuppvMigraciones != undefined){
+            if(this.madresSuppvMigraciones[0].idCorresponsabilidadMadre != null){
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+            }
+            else{
+              //La estatura promedio de las mujeres en Bolivia es 153,4 centímetros (cm). La talla aumentó 1,2 centímetros 
+              //comparando los registros de entre 2008 y 2016. Las más altas están en Santa Cruz, 
+              //después se ubican las nacidas en Beni y Tarija.
+              this.madresSuppvMigraciones.forEach(element => {
+                element.tallaCm = 153.4;
+                element.embarazo = "ÚNICO";
+              });
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+            }
+          }
+        }
       }
-      else{//existe por lo menos 1 subsidio
-        this.verControlesSUPPV = false;
+      else{
+        this.paqueteHabilitadoService.getPaqueteHabilitadoBeneficiario(this.beneficiarioCondicion.beneficiario.idpersona)
+        .subscribe((response) => {
+          this.paqueteHabilitados = response;
 
-        var ltDuplicados = new Array();
-        this.paqueteHabilitados.forEach(element => {
-          ltDuplicados.push(element.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString());
+          if(response.length == 0){//no existe ningun subsidio
+            this.verBeneficiariaTitularSuppv = true;
+            this.verDatosTitularSuppv = true;
+            this.verTitularSuppv = false;
+            this.verBotonTitularSuppv= true;
+    
+            this.verControlesSUPPV = true;
+    
+            this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+          }
+          else{//existe por lo menos 1 subsidio
+            this.verControlesSUPPV = false;
+    
+            var ltDuplicados = new Array();
+            this.paqueteHabilitados.forEach(element => {
+              ltDuplicados.push(element.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString());
+            });
+            this.nroEmbarazosLista = ltDuplicados.filter((item,index)=>{
+              return ltDuplicados.indexOf(item) === index;
+            });
+            this.totalEmbarazo = this.nroEmbarazosLista.length;
+            var mayorEmbarazo = this.nroEmbarazosLista[this.nroEmbarazosLista.length - 1];
+            this.nroEmbarazoLista = mayorEmbarazo.toString();
+            this.getEmabarazo(mayorEmbarazo);
+          }
         });
-        this.nroEmbarazosLista = ltDuplicados.filter((item,index)=>{
-          return ltDuplicados.indexOf(item) === index;
-        });
-        this.totalEmbarazo = this.nroEmbarazosLista.length;
-        var mayorEmbarazo = this.nroEmbarazosLista[this.nroEmbarazosLista.length - 1];
-        this.nroEmbarazoLista = mayorEmbarazo.toString();
-        this.getEmabarazo(mayorEmbarazo);
+        
       }
     });
   }
@@ -403,6 +513,591 @@ export class AdministradorSuppvComponent implements OnInit {
 
   }
 
+  crearSubsidioMigrado(madresSuppvMigraciones){
+    this.paqueteHabilitadoNuevoEdicion = new PaqueteHabilitado();
+    this.paqueteHabilitadoNuevoEdicion.controlSubsidio = new ControlSubsidio();
+    this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio = new Subsidio();
+    this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo = new Embarazo();
+
+    var nroRegistrosMadresSuppv = madresSuppvMigraciones.length;
+    var nroRegistrosMadresSuppvRegistrados = 0;
+    var nroPaquetePrimero = 1;
+    while(madresSuppvMigraciones.filter(aux => aux.nroPaquete == nroPaquetePrimero)[0] == undefined && nroPaquetePrimero < 5){
+      nroPaquetePrimero++;
+    }
+    var auxConLlenado = madresSuppvMigraciones.filter(aux => aux.nroPaquete == nroPaquetePrimero)[0];
+    this.asignacionCentroSaludService.getMedicoByCentrosSalud(auxConLlenado.documentoIdentidadMedico,auxConLlenado.codigoEstablecimiento)
+    .subscribe((response) => { 
+      if(response.length > 0){
+        this.asignacionCentroSalud = response[0];
+        this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud = this.asignacionCentroSalud;
+      }
+      else{
+        this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud = null;
+      }
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.beneficiarioCondicion = this.beneficiarioCondicion;
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo = auxConLlenado.nroEmbarazo;
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimaMenstruacion = auxConLlenado.fum;
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.fechaUltimoParto = auxConLlenado.fup;
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.aro = auxConLlenado.aro;
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla = auxConLlenado.tallaCm;
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.tipoEmbarazo = 
+          this.tiposEmbarazo.filter(tipoEmbarazo => tipoEmbarazo.descripcion == auxConLlenado.embarazo)[0];
+
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.tipoArea = 
+            this.tipoAreas.filter(tipoArea => tipoArea.descripcion == auxConLlenado.tipoPaquete)[0];
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.idCorresponsabilidadMigrado = auxConLlenado.idCorresponsabilidadMadre;
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.idMadreSuppvMigrado = auxConLlenado.idMadreSuppv;
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.fechaHabilitacion = auxConLlenado.fechaControlMedico;
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.estado = true;
+
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl = auxConLlenado.fechaControlMedico;
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.primeraHabilitacion = true;
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.estado = true;
+      this.paqueteHabilitadoNuevoEdicion.controlSubsidio.estadoControlSubsidio = 'HABILITADO';
+
+      this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv = auxConLlenado.nroFormulario;
+      this.paqueteHabilitadoNuevoEdicion.numeroPaquete = auxConLlenado.nroPaquete;
+      this.paqueteHabilitadoNuevoEdicion.fechaVigente = auxConLlenado.fechaVigencia;
+
+      this.embarazoService.createEmbarazo(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo)
+      .subscribe((response) => {
+        this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo = response.embarazo;
+        this.subsidioService.createSubsidio(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio)
+        .subscribe((response) => {
+          this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio = response.subsidio;
+          this.asignarTitularPrimerPaqueteMigrado();
+          var auxDocumentoIdentidadMedico = "";
+          var auxCodigoEstablecimiento = "";
+              
+          //se construye los paquetes que perdio y se registra el primer paquete
+          switch (this.paqueteHabilitadoNuevoEdicion.numeroPaquete) {
+            case 1:
+              this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitadoNuevoEdicion.controlSubsidio)
+              .subscribe((response) => {
+                this.paqueteHabilitadoNuevoEdicion.controlSubsidio = response.controlSubsidio;
+                
+                this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoNuevoEdicion)
+                .subscribe((response) => {
+                  this.paqueteHabilitado = response.paqueteHabilitado;
+                  nroRegistrosMadresSuppvRegistrados++;
+
+                  //recorro todos los paquetes, menos el primero
+                  if(nroRegistrosMadresSuppvRegistrados < nroRegistrosMadresSuppv){
+                    nroPaquetePrimero = 2;
+                    auxConLlenado = new MadresSuppvMigracion();
+                    this.paqueteHabilitado2 = new PaqueteHabilitado();
+                    this.paqueteHabilitado2.controlSubsidio = new ControlSubsidio();
+                    this.paqueteHabilitado2.controlSubsidio.subsidio = this.paqueteHabilitado.controlSubsidio.subsidio;
+                    this.paqueteHabilitado2.controlSubsidio.primeraHabilitacion = false;
+                    this.paqueteHabilitado2.controlSubsidio.estado = true;
+  
+                    auxConLlenado = madresSuppvMigraciones.filter(aux => aux.nroPaquete == nroPaquetePrimero)[0];
+                    if(auxConLlenado != undefined){
+                      this.paqueteHabilitado2.controlSubsidio.estadoControlSubsidio = 'HABILITADO';
+                      this.paqueteHabilitado2.controlSubsidio.fechaControl = auxConLlenado.fechaControlMedico;
+                      this.paqueteHabilitado2.numeroFormularioSuppv = auxConLlenado.nroFormulario;
+                      this.paqueteHabilitado2.numeroPaquete = auxConLlenado.nroPaquete;
+                      this.paqueteHabilitado2.fechaVigente = auxConLlenado.fechaVigencia;
+                      this.paqueteHabilitado2.asignacionCentroSalud = null;
+  
+                      auxDocumentoIdentidadMedico = auxConLlenado.documentoIdentidadMedico;
+                      auxCodigoEstablecimiento = auxConLlenado.codigoEstablecimiento;
+                      nroRegistrosMadresSuppvRegistrados++;
+                    }
+                    else{
+                      this.paqueteHabilitado2.controlSubsidio.fechaControl = null;
+                      this.paqueteHabilitado2.controlSubsidio.estadoControlSubsidio = 'INHABILITADO';
+                      this.paqueteHabilitado2.numeroFormularioSuppv = this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv;
+                      this.paqueteHabilitado2.numeroPaquete = nroPaquetePrimero;
+                      this.paqueteHabilitado2.fechaVigente = null;
+                      this.paqueteHabilitado2.asignacionCentroSalud = null;
+  
+                      auxDocumentoIdentidadMedico = "1";
+                      auxCodigoEstablecimiento = "1";
+                    }
+  
+                    this.asignacionCentroSaludService.getMedicoByCentrosSalud(auxDocumentoIdentidadMedico,auxCodigoEstablecimiento)
+                    .subscribe((response) => { 
+                      if(response.length > 0){
+                        this.asignacionCentroSalud = response[0];
+                        this.paqueteHabilitado2.asignacionCentroSalud = this.asignacionCentroSalud;
+                      }
+  
+                      this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitado2.controlSubsidio)
+                      .subscribe((response) => {
+                        this.paqueteHabilitado2.controlSubsidio = response.controlSubsidio;
+                        this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitado2)
+                        .subscribe((response) => {
+                          this.paqueteHabilitado2 = response.paqueteHabilitado;
+  
+                          if(nroRegistrosMadresSuppvRegistrados < nroRegistrosMadresSuppv){
+                            nroPaquetePrimero = 3;
+                            auxConLlenado = new MadresSuppvMigracion();
+                            this.paqueteHabilitado3 = new PaqueteHabilitado();
+                            this.paqueteHabilitado3.controlSubsidio = new ControlSubsidio();
+                            this.paqueteHabilitado3.controlSubsidio.subsidio = this.paqueteHabilitado.controlSubsidio.subsidio;
+                            this.paqueteHabilitado3.controlSubsidio.primeraHabilitacion = false;
+                            this.paqueteHabilitado3.controlSubsidio.estado = true;
+    
+                            auxConLlenado = madresSuppvMigraciones.filter(aux => aux.nroPaquete == nroPaquetePrimero)[0];
+                            if(auxConLlenado != undefined){
+                              this.paqueteHabilitado3.controlSubsidio.estadoControlSubsidio = 'HABILITADO';
+                              this.paqueteHabilitado3.controlSubsidio.fechaControl = auxConLlenado.fechaControlMedico;
+                              this.paqueteHabilitado3.numeroFormularioSuppv = auxConLlenado.nroFormulario;
+                              this.paqueteHabilitado3.numeroPaquete = auxConLlenado.nroPaquete;
+                              this.paqueteHabilitado3.fechaVigente = auxConLlenado.fechaVigencia;
+                              this.paqueteHabilitado3.asignacionCentroSalud = null;
+    
+                              auxDocumentoIdentidadMedico = auxConLlenado.documentoIdentidadMedico;
+                              auxCodigoEstablecimiento = auxConLlenado.codigoEstablecimiento;
+                              nroRegistrosMadresSuppvRegistrados++;
+                            }
+                            else{
+                              this.paqueteHabilitado3.controlSubsidio.fechaControl = null;
+                              this.paqueteHabilitado3.controlSubsidio.estadoControlSubsidio = 'INHABILITADO';
+                              this.paqueteHabilitado3.numeroFormularioSuppv = this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv;
+                              this.paqueteHabilitado3.numeroPaquete = nroPaquetePrimero;
+                              this.paqueteHabilitado3.fechaVigente = null;
+                              this.paqueteHabilitado3.asignacionCentroSalud = null;
+                              
+                              auxDocumentoIdentidadMedico = "1";
+                              auxCodigoEstablecimiento = "1";
+                            }
+    
+                            this.asignacionCentroSaludService.getMedicoByCentrosSalud(auxDocumentoIdentidadMedico,auxCodigoEstablecimiento)
+                            .subscribe((response) => { 
+                              if(response.length > 0){
+                                this.asignacionCentroSalud = response[0];
+                                this.paqueteHabilitado3.asignacionCentroSalud = this.asignacionCentroSalud;
+                              }
+                              
+                              this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitado3.controlSubsidio)
+                              .subscribe((response) => {
+                                this.paqueteHabilitado3.controlSubsidio = response.controlSubsidio;
+                                this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitado3)
+                                .subscribe((response) => {
+                                  this.paqueteHabilitado3 = response.paqueteHabilitado;
+    
+                                  if(nroRegistrosMadresSuppvRegistrados < nroRegistrosMadresSuppv){
+                                    nroPaquetePrimero = 4;
+                                    auxConLlenado = new MadresSuppvMigracion();
+                                    this.paqueteHabilitado4 = new PaqueteHabilitado();
+                                    this.paqueteHabilitado4.controlSubsidio = new ControlSubsidio();
+                                    this.paqueteHabilitado4.controlSubsidio.subsidio = this.paqueteHabilitado.controlSubsidio.subsidio;
+                                    this.paqueteHabilitado4.controlSubsidio.primeraHabilitacion = false;
+                                    this.paqueteHabilitado4.controlSubsidio.estado = true;
+                                    
+                                    auxConLlenado = madresSuppvMigraciones.filter(aux => aux.nroPaquete == nroPaquetePrimero)[0];
+                                    if(auxConLlenado != undefined){
+                                      this.paqueteHabilitado4.controlSubsidio.estadoControlSubsidio = 'HABILITADO';
+                                      this.paqueteHabilitado4.controlSubsidio.fechaControl = auxConLlenado.fechaControlMedico;
+                                      this.paqueteHabilitado4.numeroFormularioSuppv = auxConLlenado.nroFormulario;
+                                      this.paqueteHabilitado4.numeroPaquete = auxConLlenado.nroPaquete;
+                                      this.paqueteHabilitado4.fechaVigente = auxConLlenado.fechaVigencia;
+                                      this.paqueteHabilitado4.asignacionCentroSalud = null;
+      
+                                      auxDocumentoIdentidadMedico = auxConLlenado.documentoIdentidadMedico;
+                                      auxCodigoEstablecimiento = auxConLlenado.codigoEstablecimiento;
+                                    }
+                                    else{
+                                      this.paqueteHabilitado4.controlSubsidio.fechaControl = null;
+                                      this.paqueteHabilitado4.controlSubsidio.estadoControlSubsidio = 'INHABILITADO';
+                                      this.paqueteHabilitado4.numeroFormularioSuppv = this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv;
+                                      this.paqueteHabilitado4.numeroPaquete = nroPaquetePrimero;
+                                      this.paqueteHabilitado4.fechaVigente = null;
+                                      this.paqueteHabilitado4.asignacionCentroSalud = null;
+      
+                                      auxDocumentoIdentidadMedico = "1";
+                                      auxCodigoEstablecimiento = "1";
+                                    }
+      
+                                    this.asignacionCentroSaludService.getMedicoByCentrosSalud(auxDocumentoIdentidadMedico,auxCodigoEstablecimiento)
+                                    .subscribe((response) => { 
+                                      if(response.length > 0){
+                                        this.asignacionCentroSalud = response[0];
+                                        this.paqueteHabilitado4.asignacionCentroSalud = this.asignacionCentroSalud;
+                                      }
+                                      this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitado4.controlSubsidio)
+                                      .subscribe((response) => {
+                                        this.paqueteHabilitado4.controlSubsidio = response.controlSubsidio;
+                                        this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitado4)
+                                        .subscribe((response) => {
+                                          this.paqueteHabilitado4 = response.paqueteHabilitado;
+                                          
+                                          this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
+                                        });
+                                      });
+      
+                                    });
+
+                                  }
+                                  else{
+                                    this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
+                                  }
+
+                                });
+                              });
+    
+                            });
+
+                          }
+                          else{
+                            this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
+                          }
+  
+                        });
+                      });
+  
+                    });
+
+                  }
+                  else{
+                    this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
+                  }
+
+                });
+              });
+              break;
+            case 2:
+              this.paqueteHabilitado = new PaqueteHabilitado();
+              this.paqueteHabilitado.controlSubsidio = new ControlSubsidio();
+              this.paqueteHabilitado.controlSubsidio.subsidio = this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio;
+              this.paqueteHabilitado.controlSubsidio.fechaControl = null;
+              this.paqueteHabilitado.controlSubsidio.primeraHabilitacion = false;
+              this.paqueteHabilitado.controlSubsidio.estadoControlSubsidio = 'INHABILITADO';
+              this.paqueteHabilitado.controlSubsidio.estado = true;
+              this.paqueteHabilitado.numeroFormularioSuppv = this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv;
+              this.paqueteHabilitado.numeroPaquete = 1;
+
+              this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitado.controlSubsidio)
+              .subscribe((response) => {
+                this.paqueteHabilitado.controlSubsidio = response.controlSubsidio;
+                this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitado)
+                .subscribe((response) => {
+                  this.paqueteHabilitado = response.paqueteHabilitado;
+
+                  this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitadoNuevoEdicion.controlSubsidio)
+                  .subscribe((response) => {
+                    this.paqueteHabilitadoNuevoEdicion.controlSubsidio = response.controlSubsidio;
+
+                    this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoNuevoEdicion)
+                    .subscribe((response) => {
+                      this.paqueteHabilitado2 = response.paqueteHabilitado;
+                      nroRegistrosMadresSuppvRegistrados++;
+
+                      //recorro todos los paquetes, menos el primero
+                      if(nroRegistrosMadresSuppvRegistrados < nroRegistrosMadresSuppv){
+                        nroPaquetePrimero = 3;
+                        auxConLlenado = new MadresSuppvMigracion();
+                        this.paqueteHabilitado3 = new PaqueteHabilitado();
+                        this.paqueteHabilitado3.controlSubsidio = new ControlSubsidio();
+                        this.paqueteHabilitado3.controlSubsidio.subsidio = this.paqueteHabilitado.controlSubsidio.subsidio;
+                        this.paqueteHabilitado3.controlSubsidio.primeraHabilitacion = false;
+                        this.paqueteHabilitado3.controlSubsidio.estado = true;
+  
+                        auxConLlenado = madresSuppvMigraciones.filter(aux => aux.nroPaquete == nroPaquetePrimero)[0];
+                        if(auxConLlenado != undefined){
+                          this.paqueteHabilitado3.controlSubsidio.estadoControlSubsidio = 'HABILITADO';
+                          this.paqueteHabilitado3.controlSubsidio.fechaControl = auxConLlenado.fechaControlMedico;
+                          this.paqueteHabilitado3.numeroFormularioSuppv = auxConLlenado.nroFormulario;
+                          this.paqueteHabilitado3.numeroPaquete = auxConLlenado.nroPaquete;
+                          this.paqueteHabilitado3.fechaVigente = auxConLlenado.fechaVigencia;
+                          this.paqueteHabilitado3.asignacionCentroSalud = null;
+  
+                          auxDocumentoIdentidadMedico = auxConLlenado.documentoIdentidadMedico;
+                          auxCodigoEstablecimiento = auxConLlenado.codigoEstablecimiento;
+                          nroRegistrosMadresSuppvRegistrados++;
+                        }
+                        else{
+                          this.paqueteHabilitado3.controlSubsidio.fechaControl = null;
+                          this.paqueteHabilitado3.controlSubsidio.estadoControlSubsidio = 'INHABILITADO';
+                          this.paqueteHabilitado3.numeroFormularioSuppv = this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv;
+                          this.paqueteHabilitado3.numeroPaquete = nroPaquetePrimero;
+                          this.paqueteHabilitado3.fechaVigente = null;
+                          this.paqueteHabilitado3.asignacionCentroSalud = null;
+  
+                          auxDocumentoIdentidadMedico = "1";
+                          auxCodigoEstablecimiento = "1";
+                        }
+                        this.asignacionCentroSaludService.getMedicoByCentrosSalud(auxDocumentoIdentidadMedico,auxCodigoEstablecimiento)
+                        .subscribe((response) => { 
+                          if(response.length > 0){
+                            this.asignacionCentroSalud = response[0];
+                            this.paqueteHabilitado3.asignacionCentroSalud = this.asignacionCentroSalud;
+                          }
+                          
+                          this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitado3.controlSubsidio)
+                          .subscribe((response) => {
+                            this.paqueteHabilitado3.controlSubsidio = response.controlSubsidio;
+                            this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitado3)
+                            .subscribe((response) => {
+                              this.paqueteHabilitado3 = response.paqueteHabilitado;
+  
+                              if(nroRegistrosMadresSuppvRegistrados < nroRegistrosMadresSuppv){
+                                nroPaquetePrimero = 4;
+                                auxConLlenado = new MadresSuppvMigracion();
+                                this.paqueteHabilitado4 = new PaqueteHabilitado();
+                                this.paqueteHabilitado4.controlSubsidio = new ControlSubsidio();
+                                this.paqueteHabilitado4.controlSubsidio.subsidio = this.paqueteHabilitado.controlSubsidio.subsidio;
+                                this.paqueteHabilitado4.controlSubsidio.primeraHabilitacion = false;
+                                this.paqueteHabilitado4.controlSubsidio.estado = true;
+                                
+                                auxConLlenado = madresSuppvMigraciones.filter(aux => aux.nroPaquete == nroPaquetePrimero)[0];
+                                if(auxConLlenado != undefined){
+                                  this.paqueteHabilitado4.controlSubsidio.estadoControlSubsidio = 'HABILITADO';
+                                  this.paqueteHabilitado4.controlSubsidio.fechaControl = auxConLlenado.fechaControlMedico;
+                                  this.paqueteHabilitado4.numeroFormularioSuppv = auxConLlenado.nroFormulario;
+                                  this.paqueteHabilitado4.numeroPaquete = auxConLlenado.nroPaquete;
+                                  this.paqueteHabilitado4.fechaVigente = auxConLlenado.fechaVigencia;
+                                  this.paqueteHabilitado4.asignacionCentroSalud = null;
+    
+                                  auxDocumentoIdentidadMedico = auxConLlenado.documentoIdentidadMedico;
+                                  auxCodigoEstablecimiento = auxConLlenado.codigoEstablecimiento;
+                                }
+                                else{
+                                  this.paqueteHabilitado4.controlSubsidio.fechaControl = null;
+                                  this.paqueteHabilitado4.controlSubsidio.estadoControlSubsidio = 'INHABILITADO';
+                                  this.paqueteHabilitado4.numeroFormularioSuppv = this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv;
+                                  this.paqueteHabilitado4.numeroPaquete = nroPaquetePrimero;
+                                  this.paqueteHabilitado4.fechaVigente = null;
+                                  this.paqueteHabilitado4.asignacionCentroSalud = null;
+    
+                                  auxDocumentoIdentidadMedico = "1";
+                                  auxCodigoEstablecimiento = "1";
+                                }
+    
+                                this.asignacionCentroSaludService.getMedicoByCentrosSalud(auxDocumentoIdentidadMedico,auxCodigoEstablecimiento)
+                                .subscribe((response) => { 
+                                  if(response.length > 0){
+                                    this.asignacionCentroSalud = response[0];
+                                    this.paqueteHabilitado4.asignacionCentroSalud = this.asignacionCentroSalud;
+                                  }
+                                  this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitado4.controlSubsidio)
+                                  .subscribe((response) => {
+                                    this.paqueteHabilitado4.controlSubsidio = response.controlSubsidio;
+                                    this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitado4)
+                                    .subscribe((response) => {
+                                      this.paqueteHabilitado4 = response.paqueteHabilitado;
+                                      
+                                      this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
+                                    });
+                                  });
+                                  
+                                });
+
+                              }
+                              else{
+                                this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
+                              }
+                            });
+                          });
+  
+                        });
+
+                      }
+                      else{
+                        this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
+                      }
+
+                    });
+                  });
+
+                });
+              });
+
+              break;
+            case 3:
+              this.paqueteHabilitado = new PaqueteHabilitado();
+              this.paqueteHabilitado.controlSubsidio = new ControlSubsidio();
+              this.paqueteHabilitado.controlSubsidio.subsidio = this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio;
+              this.paqueteHabilitado.controlSubsidio.fechaControl = null;
+              this.paqueteHabilitado.controlSubsidio.primeraHabilitacion = false;
+              this.paqueteHabilitado.controlSubsidio.estadoControlSubsidio = 'INHABILITADO';
+              this.paqueteHabilitado.controlSubsidio.estado = true;
+              this.paqueteHabilitado.numeroFormularioSuppv = this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv;
+              this.paqueteHabilitado.numeroPaquete = 1;
+
+              this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitado.controlSubsidio)
+              .subscribe((response) => {
+                this.paqueteHabilitado.controlSubsidio = response.controlSubsidio;
+                this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitado)
+                .subscribe((response) => {
+                  this.paqueteHabilitado = response.paqueteHabilitado;
+
+                  this.paqueteHabilitado2 = new PaqueteHabilitado();
+                  this.paqueteHabilitado2.controlSubsidio = new ControlSubsidio();
+                  this.paqueteHabilitado2.controlSubsidio.subsidio = this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio;
+                  this.paqueteHabilitado2.controlSubsidio.fechaControl = null;
+                  this.paqueteHabilitado2.controlSubsidio.primeraHabilitacion = false;
+                  this.paqueteHabilitado2.controlSubsidio.estadoControlSubsidio = 'INHABILITADO';
+                  this.paqueteHabilitado2.controlSubsidio.estado = true;
+                  this.paqueteHabilitado2.numeroFormularioSuppv = this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv;
+                  this.paqueteHabilitado2.numeroPaquete = 2;
+
+                  this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitado2.controlSubsidio)
+                  .subscribe((response) => {
+                    this.paqueteHabilitado2.controlSubsidio = response.controlSubsidio;
+                    this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitado2)
+                    .subscribe((response) => {
+                      this.paqueteHabilitado2 = response.paqueteHabilitado;
+
+                      this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitadoNuevoEdicion.controlSubsidio)
+                      .subscribe((response) => {
+                        this.paqueteHabilitadoNuevoEdicion.controlSubsidio = response.controlSubsidio;
+                        
+                        this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoNuevoEdicion)
+                        .subscribe((response) => {
+                          this.paqueteHabilitado3 = response.paqueteHabilitado;
+                          nroRegistrosMadresSuppvRegistrados++;
+
+                          //recorro todos los paquetes, menos el primero
+                          if(nroRegistrosMadresSuppvRegistrados < nroRegistrosMadresSuppv){
+                            nroPaquetePrimero = 4;
+                            auxConLlenado = new MadresSuppvMigracion();
+                            this.paqueteHabilitado4 = new PaqueteHabilitado();
+                            this.paqueteHabilitado4.controlSubsidio = new ControlSubsidio();
+                            this.paqueteHabilitado4.controlSubsidio.subsidio = this.paqueteHabilitado.controlSubsidio.subsidio;
+                            this.paqueteHabilitado4.controlSubsidio.primeraHabilitacion = false;
+                            this.paqueteHabilitado4.controlSubsidio.estado = true;
+                            
+                            auxConLlenado = madresSuppvMigraciones.filter(aux => aux.nroPaquete == nroPaquetePrimero)[0];
+                            if(auxConLlenado != undefined){
+                              this.paqueteHabilitado4.controlSubsidio.estadoControlSubsidio = 'HABILITADO';
+                              this.paqueteHabilitado4.controlSubsidio.fechaControl = auxConLlenado.fechaControlMedico;
+                              this.paqueteHabilitado4.numeroFormularioSuppv = auxConLlenado.nroFormulario;
+                              this.paqueteHabilitado4.numeroPaquete = auxConLlenado.nroPaquete;
+                              this.paqueteHabilitado4.fechaVigente = auxConLlenado.fechaVigencia;
+                              this.paqueteHabilitado4.asignacionCentroSalud = null;
+  
+                              auxDocumentoIdentidadMedico = auxConLlenado.documentoIdentidadMedico;
+                              auxCodigoEstablecimiento = auxConLlenado.codigoEstablecimiento;
+                            }
+                            else{
+                              this.paqueteHabilitado4.controlSubsidio.fechaControl = null;
+                              this.paqueteHabilitado4.controlSubsidio.estadoControlSubsidio = 'INHABILITADO';
+                              this.paqueteHabilitado4.numeroFormularioSuppv = this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv;
+                              this.paqueteHabilitado4.numeroPaquete = nroPaquetePrimero;
+                              this.paqueteHabilitado4.fechaVigente = null;
+                              this.paqueteHabilitado4.asignacionCentroSalud = null;
+  
+                              auxDocumentoIdentidadMedico = "1";
+                              auxCodigoEstablecimiento = "1";
+                            }
+  
+                            this.asignacionCentroSaludService.getMedicoByCentrosSalud(auxDocumentoIdentidadMedico,auxCodigoEstablecimiento)
+                            .subscribe((response) => { 
+                              if(response.length > 0){
+                                this.asignacionCentroSalud = response[0];
+                                this.paqueteHabilitado4.asignacionCentroSalud = this.asignacionCentroSalud;
+                              }
+                              this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitado4.controlSubsidio)
+                              .subscribe((response) => {
+                                this.paqueteHabilitado4.controlSubsidio = response.controlSubsidio;
+                                this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitado4)
+                                .subscribe((response) => {
+                                  this.paqueteHabilitado4 = response.paqueteHabilitado;
+                                  
+                                  this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
+                                });
+                              });
+                              
+                            });
+
+                          }
+                          else{
+                            this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
+                          }
+                        });
+                      });
+
+                    });
+                  });
+                });
+              });
+
+              break;
+            case 4:
+              this.paqueteHabilitado = new PaqueteHabilitado();
+              this.paqueteHabilitado.controlSubsidio = new ControlSubsidio();
+              this.paqueteHabilitado.controlSubsidio.subsidio = this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio;
+              this.paqueteHabilitado.controlSubsidio.fechaControl = null;
+              this.paqueteHabilitado.controlSubsidio.primeraHabilitacion = false;
+              this.paqueteHabilitado.controlSubsidio.estadoControlSubsidio = 'INHABILITADO';
+              this.paqueteHabilitado.controlSubsidio.estado = true;
+              this.paqueteHabilitado.numeroFormularioSuppv = this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv;
+              this.paqueteHabilitado.numeroPaquete = 1;
+
+              this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitado.controlSubsidio)
+              .subscribe((response) => {
+                this.paqueteHabilitado.controlSubsidio = response.controlSubsidio;
+                this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitado)
+                .subscribe((response) => {
+                  this.paqueteHabilitado = response.paqueteHabilitado;
+
+                  this.paqueteHabilitado2 = new PaqueteHabilitado();
+                  this.paqueteHabilitado2.controlSubsidio = new ControlSubsidio();
+                  this.paqueteHabilitado2.controlSubsidio.subsidio = this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio;
+                  this.paqueteHabilitado2.controlSubsidio.fechaControl = null;
+                  this.paqueteHabilitado2.controlSubsidio.primeraHabilitacion = false;
+                  this.paqueteHabilitado2.controlSubsidio.estadoControlSubsidio = 'INHABILITADO';
+                  this.paqueteHabilitado2.controlSubsidio.estado = true;
+                  this.paqueteHabilitado2.numeroFormularioSuppv = this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv;
+                  this.paqueteHabilitado2.numeroPaquete = 2;
+
+                  this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitado2.controlSubsidio)
+                  .subscribe((response) => {
+                    this.paqueteHabilitado2.controlSubsidio = response.controlSubsidio;
+                    this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitado2)
+                    .subscribe((response) => {
+                      this.paqueteHabilitado2 = response.paqueteHabilitado;
+
+                      this.paqueteHabilitado3 = new PaqueteHabilitado();
+                      this.paqueteHabilitado3.controlSubsidio = new ControlSubsidio();
+                      this.paqueteHabilitado3.controlSubsidio.subsidio = this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio;
+                      this.paqueteHabilitado3.controlSubsidio.fechaControl = null;
+                      this.paqueteHabilitado3.controlSubsidio.primeraHabilitacion = false;
+                      this.paqueteHabilitado3.controlSubsidio.estadoControlSubsidio = 'INHABILITADO';
+                      this.paqueteHabilitado3.controlSubsidio.estado = true;
+                      this.paqueteHabilitado3.numeroFormularioSuppv = this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv;
+                      this.paqueteHabilitado3.numeroPaquete = 3;
+
+                      this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitado3.controlSubsidio)
+                      .subscribe((response) => {
+                        this.paqueteHabilitado3.controlSubsidio = response.controlSubsidio;
+                        this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitado3)
+                        .subscribe((response) => {
+                          this.paqueteHabilitado3 = response.paqueteHabilitado;
+
+                          this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitadoNuevoEdicion.controlSubsidio)
+                          .subscribe((response) => {
+                            this.paqueteHabilitadoNuevoEdicion.controlSubsidio = response.controlSubsidio;
+                            
+                            this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoNuevoEdicion)
+                            .subscribe((response) => {                                    
+                              this.paqueteHabilitado4 = response.paqueteHabilitado;
+                              
+                              this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
+                              
+                            });
+                          });
+
+                        });
+                      });
+                    });
+                  });
+                });
+              });
+
+              break;
+          }
+
+        });
+      });
+
+    });
+  }
+
   amPaqueteEdicion(nro, amPaquete){
     if(this.asignacionTitularSuppv != undefined){
       this.paqueteventana = amPaquete;
@@ -450,13 +1145,21 @@ export class AdministradorSuppvComponent implements OnInit {
           this.fechaHastaVigenciaNuevoEdicion = this.fechaHastaVigencia;
   
           if(this.paqueteHabilitado.idPaqueteHabilitado != undefined){
-            this.titulomodal = 'Edición De Registro';
+            this.titulomodal = 'Edición de Registro';
             this.paqueteHabilitadoNuevoEdicion = this.paqueteHabilitado;
             this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv = nroFoum;
   
             var fechaAux = new Date(this.paqueteHabilitado.controlSubsidio.fechaControl + ' 00:00:00');
             this.fechaControlMedico = { year: Number(fechaAux.getFullYear()), month: Number(fechaAux.getMonth()) + 1, day: Number(fechaAux.getDate()) };
-  
+            
+            if(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud != null){
+              var auxPos = this.asignacionesCentroSalud.filter(
+                x => x.idAsignacionCentrosalud == this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud.idAsignacionCentrosalud).length;
+              if(auxPos == 0){
+                this.asignacionesCentroSalud.push(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud);
+              }
+            }
+            
             this.nuevo = false;
           }else{
             this.titulomodal = 'Nuevo Registro';
@@ -508,13 +1211,21 @@ export class AdministradorSuppvComponent implements OnInit {
           this.fechaHastaVigenciaNuevoEdicion = this.fechaHastaVigencia2;
   
           if(this.paqueteHabilitado2.idPaqueteHabilitado != undefined){
-            this.titulomodal = 'Edición De Registro';
+            this.titulomodal = 'Edición de Registro';
             this.paqueteHabilitadoNuevoEdicion = this.paqueteHabilitado2;
             this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv = nroFoum;
   
             var fechaAux = new Date(this.paqueteHabilitado2.controlSubsidio.fechaControl + ' 00:00:00');
             this.fechaControlMedico = { year: Number(fechaAux.getFullYear()), month: Number(fechaAux.getMonth()) + 1, day: Number(fechaAux.getDate()) };
-  
+            
+            if(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud != null){
+              var auxPos = this.asignacionesCentroSalud.filter(
+                x => x.idAsignacionCentrosalud == this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud.idAsignacionCentrosalud).length;
+                if(auxPos == 0){
+                  this.asignacionesCentroSalud.push(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud);
+                }
+            }
+
             this.nuevo = false;
           }else{
             this.titulomodal = 'Nuevo Registro';
@@ -565,13 +1276,21 @@ export class AdministradorSuppvComponent implements OnInit {
           this.fechaHastaVigenciaNuevoEdicion = this.fechaHastaVigencia3;
   
           if(this.paqueteHabilitado3.idPaqueteHabilitado != undefined){
-            this.titulomodal = 'Edición De Registro';
+            this.titulomodal = 'Edición de Registro';
             this.paqueteHabilitadoNuevoEdicion = this.paqueteHabilitado3;
             this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv = nroFoum;
   
             var fechaAux = new Date(this.paqueteHabilitado3.controlSubsidio.fechaControl + ' 00:00:00');
             this.fechaControlMedico = { year: Number(fechaAux.getFullYear()), month: Number(fechaAux.getMonth()) + 1, day: Number(fechaAux.getDate()) };
-  
+            
+            if(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud != null){
+              var auxPos = this.asignacionesCentroSalud.filter(
+                x => x.idAsignacionCentrosalud == this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud.idAsignacionCentrosalud).length;
+                if(auxPos == 0){
+                  this.asignacionesCentroSalud.push(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud);
+                }
+            }
+
             this.nuevo = false;
           }else{
             this.titulomodal = 'Nuevo Registro';
@@ -622,13 +1341,21 @@ export class AdministradorSuppvComponent implements OnInit {
           this.fechaHastaVigenciaNuevoEdicion = this.fechaHastaVigencia4;
   
           if(this.paqueteHabilitado4.idPaqueteHabilitado != undefined){
-            this.titulomodal = 'Edición De Registro';
+            this.titulomodal = 'Edición de Registro';
             this.paqueteHabilitadoNuevoEdicion = this.paqueteHabilitado4;
             this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv = nroFoum;
   
             var fechaAux = new Date(this.paqueteHabilitado4.controlSubsidio.fechaControl + ' 00:00:00');
             this.fechaControlMedico = { year: Number(fechaAux.getFullYear()), month: Number(fechaAux.getMonth()) + 1, day: Number(fechaAux.getDate()) };
-  
+            
+            if(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud != null){
+              var auxPos = this.asignacionesCentroSalud.filter(
+                x => x.idAsignacionCentrosalud == this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud.idAsignacionCentrosalud).length;
+                if(auxPos == 0){
+                  this.asignacionesCentroSalud.push(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud);
+                }
+            }
+
             this.nuevo = false;
           }else{
             this.titulomodal = 'Nuevo Registro';
@@ -1165,7 +1892,72 @@ export class AdministradorSuppvComponent implements OnInit {
     }
   }
 
+  verDatosHistoricos(){
+    this.verHistoricoVisible = true;
+    this.corresponsabilidadesSuppv = [];
+
+    this.madresSuppvMigraciones = [];
+    this.madresSuppvMigracionService.getbuscaGestanteSuppvMigrado(this.beneficiarioCondicion.beneficiario.idBeneficiarioMigrado)
+    .subscribe((response) => { 
+      this.madresSuppvMigraciones = response;
+
+      if(response.length > 0){
+        var auxMigrado = this.madresSuppvMigraciones[0];
+        var auxMasMigrado = this.madresSuppvMigraciones.filter(aux => aux.fum != auxMigrado.fum).length;
+        if(auxMasMigrado == 0){
+
+          var noEncontrados = this.madresSuppvMigraciones.filter(aux => aux.permitido == 'NO').length;
+          if(noEncontrados == 0){
+            if(this.madresSuppvMigraciones[0].idCorresponsabilidadMadre != null){
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+            }
+            else{
+              //La estatura promedio de las mujeres en Bolivia es 153,4 centímetros (cm). La talla aumentó 1,2 centímetros 
+              //comparando los registros de entre 2008 y 2016. Las más altas están en Santa Cruz, 
+              //después se ubican las nacidas en Beni y Tarija.
+              this.madresSuppvMigraciones.forEach(element => {
+                element.tallaCm = 153.4;
+                element.embarazo = "ÚNICO";
+              });
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+            }
+          }
+        }
+        else{
+          //hay diferencia y solo mostramos para que elija
+          this.madresSuppvMigraciones = this.madresSuppvMigraciones
+              .filter(aux => aux.fum == auxMigrado.fum && aux.permitido == 'SI');
+          if(this.madresSuppvMigraciones != undefined){
+            if(this.madresSuppvMigraciones[0].idCorresponsabilidadMadre != null){
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+            }
+            else{
+              //La estatura promedio de las mujeres en Bolivia es 153,4 centímetros (cm). La talla aumentó 1,2 centímetros 
+              //comparando los registros de entre 2008 y 2016. Las más altas están en Santa Cruz, 
+              //después se ubican las nacidas en Beni y Tarija.
+              this.madresSuppvMigraciones.forEach(element => {
+                element.tallaCm = 153.4;
+                element.embarazo = "ÚNICO";
+              });
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+            }
+          }
+        }
+      }
+    });
+
+    this.verBeneficiariaTitularSuppv = true;
+    this.verDatosTitularSuppv = true;
+    this.verTitularSuppv = false;
+    this.verBotonTitularSuppv= true;
+
+    this.verControlesSUPPV = true;
+
+    this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+  }
+
   verificaEmbarazoBJA(control){
+    this.verHistoricoVisible = false;
     var auxNroConcluso = this.paqueteHabilitados.filter(
       paqueteHabilitado => paqueteHabilitado.controlSubsidio.primeraHabilitacion == true 
       && paqueteHabilitado.controlSubsidio.subsidio.fechaConclusion != undefined).length;
@@ -1173,22 +1965,78 @@ export class AdministradorSuppvComponent implements OnInit {
     var auxNroTotal = this.paqueteHabilitados.filter(
       paqueteHabilitado => paqueteHabilitado.controlSubsidio.primeraHabilitacion == true).length;
 
-    if(auxNroConcluso == auxNroTotal){
-      if(control == 'VERIFICAR'){
-        this.verControlesSUPPV = true;
-        this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+    if(auxNroTotal > 0){
+      if(auxNroConcluso == auxNroTotal){
+        if(control == 'VERIFICAR'){
+          this.verControlesSUPPV = true;
+          this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+        }
+        else {
+          this.verControlesSUPPV = false;
+        }
       }
       else {
-        this.verControlesSUPPV = false;
+        this.verNuevosRegistros();
+        swal.fire(
+          "Alerta!!",
+          `<b>Mensaje:</b> : Existen Subsidios que no fueron Finalizados`,
+          "warning"
+        );
       }
     }
-    else {
-      swal.fire(
-        "Alerta!!",
-        `<b>Mensaje:</b> : Existen Subsidios que no fueron Finalizados`,
-        "warning"
-      );
+    else{
+      this.verBeneficiariaTitularSuppv = true;
+      this.verDatosTitularSuppv = true;
+      this.verTitularSuppv = false;
+      this.verBotonTitularSuppv= true;
+
+      this.verControlesSUPPV = true;
     }
+  }
+
+  verNuevosRegistros(){
+    this.paqueteHabilitadoService.getPaqueteHabilitadoBeneficiario(this.beneficiarioCondicion.beneficiario.idpersona)
+    .subscribe((response) => {
+      this.paqueteHabilitados = response;
+
+      if(response.length == 0){//no existe ningun subsidio
+        swal.fire({
+          title: 'Mensaje',
+          html:
+          `<b>No existe registros de S.U.P.P.V. en el sistema.</b>`,
+          icon: 'success',
+          confirmButtonColor: '#3085d6',
+          confirmButtonText: 'Si'
+        })
+        .then((result) => {
+
+        });
+
+        this.verBeneficiariaTitularSuppv = true;
+        this.verDatosTitularSuppv = true;
+        this.verTitularSuppv = false;
+        this.verBotonTitularSuppv= true;
+
+        this.verControlesSUPPV = true;
+
+        this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+      }
+      else{//existe por lo menos 1 subsidio
+        this.verControlesSUPPV = false;
+
+        var ltDuplicados = new Array();
+        this.paqueteHabilitados.forEach(element => {
+          ltDuplicados.push(element.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString());
+        });
+        this.nroEmbarazosLista = ltDuplicados.filter((item,index)=>{
+          return ltDuplicados.indexOf(item) === index;
+        });
+        this.totalEmbarazo = this.nroEmbarazosLista.length;
+        var mayorEmbarazo = this.nroEmbarazosLista[this.nroEmbarazosLista.length - 1];
+        this.nroEmbarazoLista = mayorEmbarazo.toString();
+        this.getEmabarazo(mayorEmbarazo);
+      }
+    });
   }
 
   verDatosGestante(mdVerGestante) {
@@ -1452,7 +2300,7 @@ export class AdministradorSuppvComponent implements OnInit {
             && this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo < 15){
             //parametro tentativo de la TALLA
             if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla > 70
-              && this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla < 250){
+              && this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla < 280){
 
                 var nroEmbarazoDuplicado = this.nroEmbarazosLista.filter(
                   c => c == this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString());
@@ -1487,9 +2335,9 @@ export class AdministradorSuppvComponent implements OnInit {
                                 .subscribe((response) => {
                                   this.paqueteHabilitado = response.paqueteHabilitado;
 
-                                  if(this.menorDeEdadMensaje != 'BENEFICIARIA MENOR DE EDAD'){
+                                  //if(this.menorDeEdadMensaje != 'BENEFICIARIA MENOR DE EDAD'){
                                     this.asignarTitularPrimerPaquete();
-                                  }
+                                  //}
                                   this.getAllPaqueteHabilitado();
                                   this.close();
                                   this.mostrarMensajeRegistroControles(response.paqueteHabilitado.numeroFormularioSuppv, response.mensaje);
@@ -1523,9 +2371,9 @@ export class AdministradorSuppvComponent implements OnInit {
                                     .subscribe((response) => {
                                       this.paqueteHabilitado2 = response.paqueteHabilitado;
                                       
-                                      if(this.menorDeEdadMensaje != 'BENEFICIARIA MENOR DE EDAD'){
+                                      //if(this.menorDeEdadMensaje != 'BENEFICIARIA MENOR DE EDAD'){
                                         this.asignarTitularPrimerPaquete();
-                                      }
+                                      //}
                                       this.getAllPaqueteHabilitado();
                                       this.close();
                                       this.mostrarMensajeRegistroControles(response.paqueteHabilitado.numeroFormularioSuppv, response.mensaje);
@@ -1580,9 +2428,9 @@ export class AdministradorSuppvComponent implements OnInit {
                                         .subscribe((response) => {
                                           this.paqueteHabilitado3 = response.paqueteHabilitado;
                                           
-                                          if(this.menorDeEdadMensaje != 'BENEFICIARIA MENOR DE EDAD'){
+                                          //if(this.menorDeEdadMensaje != 'BENEFICIARIA MENOR DE EDAD'){
                                             this.asignarTitularPrimerPaquete();
-                                          }
+                                          //}
                                           this.getAllPaqueteHabilitado();
                                           this.close();
                                           this.mostrarMensajeRegistroControles(response.paqueteHabilitado.numeroFormularioSuppv, response.mensaje);
@@ -1658,9 +2506,9 @@ export class AdministradorSuppvComponent implements OnInit {
                                             .subscribe((response) => {                                    
                                               this.paqueteHabilitado4 = response.paqueteHabilitado;
 
-                                              if(this.menorDeEdadMensaje != 'BENEFICIARIA MENOR DE EDAD'){
+                                              //if(this.menorDeEdadMensaje != 'BENEFICIARIA MENOR DE EDAD'){
                                                 this.asignarTitularPrimerPaquete();
-                                              }
+                                              //}
                                               this.getAllPaqueteHabilitado();
                                               this.close();
                                               this.mostrarMensajeRegistroControles(response.paqueteHabilitado.numeroFormularioSuppv, response.mensaje);
@@ -1841,6 +2689,7 @@ export class AdministradorSuppvComponent implements OnInit {
     this.ngModal.dismissAll();
     this.verControlFechaMedico = false;
     this.nuevo = false;
+    this.getCentrosSaludbyMendico();
   }
 
   sinFechaFUP(){
@@ -2260,5 +3109,40 @@ export class AdministradorSuppvComponent implements OnInit {
     });
   }
 
-  
+  asignarTitularPrimerPaqueteMigrado() {
+    this.titular.beneficiario = this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.beneficiarioCondicion.beneficiario;
+    this.titularService.createTitular(this.titular)
+    .subscribe((response) => {
+      this.titular = response.titular;
+
+      var beneficiarioCondicion = new BeneficiarioCondicion();
+      beneficiarioCondicion.beneficiario = this.titular.beneficiario;
+      beneficiarioCondicion.estado = true;
+      beneficiarioCondicion.tipoBeneficiario = this.tipoBeneficiario;
+
+      this.beneficiarioCondicionService.createBeneficiarioCondicion(beneficiarioCondicion)
+      .subscribe((response) => {
+        
+        this.asignacionTitularSuppv = new AsignacionTitularSuppv();
+        this.asignacionTitularSuppv.titular = this.titular;
+        this.asignacionTitularSuppv.subsidio = this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio;
+        this.asignacionTitularSuppv.estado = true;
+        
+        this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppv)
+        .subscribe((response) => {
+
+        });
+      });
+    });
+  }
+
+  updateGestanteSuppvMigrado(fum, idMadre){
+    this.madresSuppvMigracionService.updateGestanteSuppvMigrado(fum, idMadre)
+    .subscribe((response) => {
+      if(response.mensaje == 'OK'){
+        this.getAllPaqueteHabilitado();
+      }
+    });
+  }
+
 }

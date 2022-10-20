@@ -7,8 +7,9 @@ import bo.gob.bja.pbjaGerencial.entitiesSecondary.PresupuestoActivacion;
 
 public interface IPresupuestoActivacionDao  extends JpaRepository<PresupuestoActivacion, Integer> {
 	
-    @Query(value = "select * \n"
+    @Query(value = "select pa.* \n"
     + "from BJACENTRAL.dbo.PresupuestoActivacion pa  \n"
-    + "where cast(pa.IdDepartamento as varchar) = :depto and year(GETDATE()) = pa.Gestion", nativeQuery = true)
+    + "left join BJACENTRAL.dbo.Departamentos d on d.Id =pa.IdDepartamento \n"
+    + "where coalesce(d.Codigo,null,'0') = :depto and year(GETDATE()) = pa.Gestion", nativeQuery = true)
     PresupuestoActivacion findbyPresupuestoDepartamento(String depto);
 }

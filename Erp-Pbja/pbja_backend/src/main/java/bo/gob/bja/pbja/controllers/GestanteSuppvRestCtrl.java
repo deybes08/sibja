@@ -37,12 +37,18 @@ public class GestanteSuppvRestCtrl {
         List<GestanteSuppv> gestantes;
         Map<String, Object> response = new HashMap<>();
 
+        System.out.println("-------------------------------------------");
+        System.out.println(documentoDos);
+        System.out.println(nacimientoDos);
         try {
             gestantes = gestanteSuppvService.buscaDatosPersonaGestanteBja(documentoDos, fechaNacimiento);
+            System.out.println(gestantes);
             if(gestantes.size() == 0){
                 gestantes = gestanteSuppvService.buscaDatosPersonaGestanteBjaPic(documentoDos, fechaNacimiento);
+                System.out.println(gestantes);
                 if(gestantes.size() == 0){
                     gestantes = gestanteSuppvService.buscaDatosPersonaTitularGestantePic(documentoDos, fechaNacimiento);
+                    System.out.println(gestantes);
                 }
             }
         } catch (DataAccessException e) {

@@ -4,7 +4,7 @@
   <select header class="col-xs-3 col-sm-3 col-md-2 col-xl-2 p-l-5 p-r-5 p-0 m-r-5" style="position: absolute !important; margin-left: 220px !important;" [(ngModel)]="departamento" name="departamento" 
   (ngModelChange)="getFiltroDepto(departamento);" *ngIf="ddepartamentos.length > 1">
   <option value="undefined" selected *ngIf="ddepartamentos.length == 9">Todos</option>
-  <option *ngFor="let dato of ddepartamentos" [value]="dato.id_antiguo">{{dato.descripcion}}</option>
+  <option *ngFor="let dato of ddepartamentos" [value]="dato.codigo">{{dato.descripcion}}</option>
   </select>
 
   <span header class="label label-warning m-r-10 text-left" *ngIf="ddepartamentos.length == 1"> <i class="fa fa-home h5 m-0"></i> <strong class="h6"> {{ddepartamentoUsuario.descripcion}}</strong> </span>

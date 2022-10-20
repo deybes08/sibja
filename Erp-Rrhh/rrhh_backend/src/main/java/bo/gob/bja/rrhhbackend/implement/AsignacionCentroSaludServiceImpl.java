@@ -56,4 +56,10 @@ public class AsignacionCentroSaludServiceImpl implements IAsignacionCentroSaludS
     public List<AsignacionCentroSalud> bajaCentrosDeSaludPorIdMunicipio(Long idMunicipio, Long idPersona) {
         return asignacionCentroSaludSaludDao.bajaCentrosDeSaludPorIdMunicipio(idMunicipio, idPersona);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<AsignacionCentroSalud> findMedicoCentrosSalud(String documentoMedico, String codigoEstablecimiento) {
+        return asignacionCentroSaludSaludDao.findMedicoCentrosSalud(documentoMedico, codigoEstablecimiento);
+    }
 }
