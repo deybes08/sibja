@@ -1965,22 +1965,32 @@ export class AdministradorSuppvComponent implements OnInit {
     var auxNroTotal = this.paqueteHabilitados.filter(
       paqueteHabilitado => paqueteHabilitado.controlSubsidio.primeraHabilitacion == true).length;
 
-    if(auxNroConcluso == auxNroTotal){
-      if(control == 'VERIFICAR'){
-        this.verControlesSUPPV = true;
-        this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+    if(auxNroTotal > 0){
+      if(auxNroConcluso == auxNroTotal){
+        if(control == 'VERIFICAR'){
+          this.verControlesSUPPV = true;
+          this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+        }
+        else {
+          this.verControlesSUPPV = false;
+        }
       }
       else {
-        this.verControlesSUPPV = false;
+        this.verNuevosRegistros();
+        swal.fire(
+          "Alerta!!",
+          `<b>Mensaje:</b> : Existen Subsidios que no fueron Finalizados`,
+          "warning"
+        );
       }
     }
-    else {
-      this.verNuevosRegistros();
-      swal.fire(
-        "Alerta!!",
-        `<b>Mensaje:</b> : Existen Subsidios que no fueron Finalizados`,
-        "warning"
-      );
+    else{
+      this.verBeneficiariaTitularSuppv = true;
+      this.verDatosTitularSuppv = true;
+      this.verTitularSuppv = false;
+      this.verBotonTitularSuppv= true;
+
+      this.verControlesSUPPV = true;
     }
   }
 
@@ -1990,6 +2000,18 @@ export class AdministradorSuppvComponent implements OnInit {
       this.paqueteHabilitados = response;
 
       if(response.length == 0){//no existe ningun subsidio
+        swal.fire({
+          title: 'Mensaje',
+          html:
+          `<b>No existe registros de S.U.P.P.V. en el sistema.</b>`,
+          icon: 'success',
+          confirmButtonColor: '#3085d6',
+          confirmButtonText: 'Si'
+        })
+        .then((result) => {
+
+        });
+
         this.verBeneficiariaTitularSuppv = true;
         this.verDatosTitularSuppv = true;
         this.verTitularSuppv = false;
