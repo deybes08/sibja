@@ -7,13 +7,13 @@ import { PersonaBJA } from '../../../../entities/personaBJA';
 import { Seguimiento } from '../../../../entities/seguimiento';
 import { PersonaBJAService } from '../../personaBJA/personaBJA.service';
 import { BeneficiarioService } from '../beneficiario.service';
-import { SeguimientobeneficiarioService } from './seguimientobeneficiario.service';
+import { KardexbeneficiarioService } from './kardexbeneficiario.service';
 
 @Component({
-  selector: 'app-seguimientobeneficiario',
-  templateUrl: './seguimientobeneficiario.component.html'
+  selector: 'app-kardexbeneficiario',
+  templateUrl: './kardexbeneficiario.component.html'
 })
-export class SeguimientobeneficiarioComponent implements OnInit {
+export class KardexbeneficiarioComponent implements OnInit {
 
   dbeneficiario: Beneficiario;
   dpersonasBJA: PersonaBJA[];
@@ -46,7 +46,7 @@ export class SeguimientobeneficiarioComponent implements OnInit {
 
 
   constructor(private beneficiarioService: BeneficiarioService, private ngModal:NgbModal, private personaBjaService: PersonaBJAService,
-    private seguimientobeneficiarioService: SeguimientobeneficiarioService) {
+    private kardexbeneficiarioService: KardexbeneficiarioService) {
     this.modalOptions = {
       backdrop: 'static',
       size:'lg',
@@ -103,7 +103,7 @@ export class SeguimientobeneficiarioComponent implements OnInit {
 
   getfindAllCorresponsabilidadBeneficiario(idbeneficiario){
     this.cargacorres = true;
-    this.seguimientobeneficiarioService.getfindAllCorresponsabilidadBeneficiario(idbeneficiario)
+    this.kardexbeneficiarioService.getfindAllCorresponsabilidadBeneficiario(idbeneficiario)
     .subscribe((response) => {
       this.cargacorres = false;
       this.dcorresponsabilidadesMadresDTO = response.Corresponsabilidad.filter((dat) => dat.tipo !== 'menor');

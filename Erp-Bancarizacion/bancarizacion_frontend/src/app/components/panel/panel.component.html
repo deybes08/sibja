@@ -4,7 +4,7 @@
   <div class="panel-heading">
     <h4 class="panel-title" *ngIf="this.title">{{ title }}</h4>
     <label class="col-3 panel-title text-right p-0 p-r-5">
-      <h5 class="m-0">{{ dfechaactual }}</h5>
+      <h5 class="m-0" *ngIf="!this.noDate">{{ dfechaactual }}</h5>
     </label>
 
     <ng-content select="[header]"></ng-content>

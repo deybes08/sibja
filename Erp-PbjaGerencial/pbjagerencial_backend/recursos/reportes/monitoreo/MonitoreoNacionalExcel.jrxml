@@ -96,6 +96,7 @@ AS
 		  and isnull(ab.CodigoBeneficiario,'') != ''		
 		  and ab.CodigoTransferencia>0
 	   and convert(date, mta.FechaPago,120) between  $P{fechaInicio} and  $P{fechaFin}
+	and ab.CodigoTransferencia != 271632861
 	GROUP BY dep.codigo,dep.[Descripcion]
 ),
 

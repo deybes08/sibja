@@ -30,7 +30,7 @@ public interface IActivacionPagosDTODao extends JpaRepository<ActivacionPagosDTO
 			+ "inner join BJACENTRAL.dbo.Provincias pro on pro.Id =mun.IdProvincia and pro.EstadoRegistro!=2\n"
 			+ "inner join BJACENTRAL.dbo.Departamentos dep on dep.id=pro.Iddepartamento and dep.EstadoRegistro!=2\n"
 			+ "where bp.[Fecha de Pago] between :fechaInicio  and :fechaFin and a.Tipo='madre'\n"
-			+ "and cast(dep.Id as varchar) like concat('%',:depto,'%')\n"
+			+ "and cast(dep.Codigo as varchar) like concat('%',:depto,'%')\n"
 			+ "group by bp.[Fecha de Pago],bp.[Codigo de Control]  		\n"
 			+ "UNION ALL	\n"
 			+ "select  CAST(Datediff(s, '1970-01-01', bp.[Fecha de Pago]) AS BIGINT) as Fecha,\n"
@@ -49,7 +49,7 @@ public interface IActivacionPagosDTODao extends JpaRepository<ActivacionPagosDTO
 			+ "inner join BJACENTRAL.dbo.Provincias pro on pro.Id =mun.IdProvincia and pro.EstadoRegistro!=2\n"
 			+ "inner join BJACENTRAL.dbo.Departamentos dep on dep.id=pro.Iddepartamento and dep.EstadoRegistro!=2\n"
 			+ "where bp.[Fecha de Pago] between :fechaInicio  and :fechaFin and a.Tipo='menor'\n"
-			+ "and cast(dep.Id as varchar) like concat('%',:depto,'%') \n"
+			+ "and cast(dep.Codigo as varchar) like concat('%',:depto,'%') \n"
 			+ "group by bp.[Fecha de Pago],bp.[Codigo de Control]  ) pago \n"
 			+ "GROUP BY Fecha \n"
 			+ "ORDER BY Fecha", nativeQuery = true)
