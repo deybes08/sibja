@@ -19,6 +19,10 @@ export class TipomemorandumService {
     return this.http.get<TipoMemorandum[]>(this.host);
   }
 
+  getAllTipoMemorandumAdministrativo(): Observable<TipoMemorandum[]> {
+    return this.http.get<TipoMemorandum[]>(`${this.host}/administrativo`);
+  }
+
   createTipoMemorandum(tipoMemorandum: TipoMemorandum): Observable<any> {
     return this.http.post<any>(this.host, tipoMemorandum).pipe(
       catchError(e => {

@@ -111,10 +111,16 @@ export class MemorandumComponent implements OnInit {
     this.activateRoute.params.subscribe(
       (params: Params) => {
         this.getEmpleado(params.idempleado);
+
+        if(params.tipo === 'administrativo') {
+          this.getAllTipoMemorandumsAdministrativo();
+        } else if (params.tipo === 'medico') {
+          this.getAllTipoMemorandums();
+        }
       }
     );
 
-    this.getAllTipoMemorandums();
+    
 
     this.ruta = '/filepersonal';
     this.buscar = '';
@@ -129,9 +135,17 @@ export class MemorandumComponent implements OnInit {
     });
   }
 
+  getAllTipoMemorandumsAdministrativo() {
+    this.tipoMemorandumService.getAllTipoMemorandumAdministrativo()
+    .subscribe((response) => {
+      this.tipoMemorandums = response;
+    });
+  }
+
   getEmpleado(idempleado) {
     this.empleadoService.getEmpleado(idempleado).subscribe((response) => {
       this.empleado = response;
+
       this.condicionLaboralService.getFilePersonal(this.empleado).subscribe((filepersonal) => {
         this.filePersonal = filepersonal;
         this.getCondicionLaboral();
