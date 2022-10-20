@@ -111,28 +111,35 @@
                 <div class="panel-body">
                 <div class="row">
                     <div class="table-responsive">
-                        <div class="alert alert-info" *ngIf="madresSuppvMigraciones?.length == 0">
+                        <div class="col-md-12 alert alert-info" *ngIf="madresSuppvMigraciones?.length == 0">
                             <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                         </div>
                         <table class="table table-hover table-stripet" *ngIf="madresSuppvMigraciones?.length>0">
                             <thead>
                                 <tr>
-                                    <th>permitido</th>
-                                    <th>nroEmbarazo</th>
-                                    <th>fum</th>
-                                    <th>fup</th>
-                                    <th>tallaCm</th>
-                                    <th>embarazo</th>
-                                    <th>aro</th>
-                                    <th>tipoPaquete</th>
-                                    <th>nroPaquete</th>
-                                    <th>nroFormulario</th>
-                                    <th>fechaControlMedico</th>
-                                    <th>fechaVigencia</th>
+                                    <th colspan="12">
+                                        <div class="alert alert-info">
+                                            <p class="text text-center"><b>MIGRANDO LOS REGISTROS</b></p>
+                                        </div>
+                                    </th>
+                                </tr>
+                                <tr>
+                                    <th>Permitido</th>
+                                    <th>Nro. Embarazo</th>
+                                    <th>FUM</th>
+                                    <th>FUP</th>
+                                    <th>Talla</th>
+                                    <th>Embarazo</th>
+                                    <th>ARO</th>
+                                    <th>Tipo Paquete</th>
+                                    <th>Nro. Paquete</th>
+                                    <th>Formulario</th>
+                                    <th>Fecha Control Médico</th>
+                                    <th>Fecha Vigencia</th>
                                 </tr>
                             </thead>
                             <tbody>
-                                <tr *ngFor="let madresSuppvMigracion of madresSuppvMigraciones; let i = index " >
+                                <tr *ngFor="let madresSuppvMigracion of madresSuppvMigraciones; let i = index" >
                                     <td>{{ madresSuppvMigracion.permitido }}</td>
                                     <td>{{ madresSuppvMigracion.nroEmbarazo }}</td>
                                     <td>{{ madresSuppvMigracion.fum | date:'dd/MM/yyyy'}}</td>
@@ -145,7 +152,6 @@
                                     <td>{{ madresSuppvMigracion.nroFormulario }}</td>
                                     <td>{{ madresSuppvMigracion.fechaControlMedico | date:'dd/MM/yyyy'}}</td>
                                     <td>{{ madresSuppvMigracion.fechaVigencia | date:'dd/MM/yyyy'}}</td>
-                                    
                                 </tr>
                             </tbody>
                         </table>
@@ -1376,9 +1382,10 @@
                             class="form-control" 
                             name="establecimientoSalud"
                             [(ngModel)]="paqueteHabilitadoNuevoEdicion.asignacionCentroSalud"
-                            [compareWith]="compararAsignacionCentroSalud"
-                            >
-                                <option *ngFor="let _item of asignacionesCentroSalud" [ngValue]="_item">{{_item.centroSalud.nombreCentroSalud}}</option>
+                            [compareWith]="compararAsignacionCentroSalud">
+                                <option *ngFor="let _item of asignacionesCentroSalud" [ngValue]="_item">
+                                    {{_item.centroSalud.nombreCentroSalud}}
+                                </option>
                             </select>
                         </div>
                         <div class="col-md-12">

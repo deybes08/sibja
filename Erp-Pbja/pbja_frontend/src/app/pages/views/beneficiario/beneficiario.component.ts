@@ -138,33 +138,34 @@ export class BeneficiarioComponent implements OnInit {
         this.carga = true;
         this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario).subscribe((response) => { 
           
-          if(response.length > 0){
-            this.carga = false;
-            this.beneficiarios = response;
+        if(response.length > 0){
+          this.carga = false;
+          this.beneficiarios = response;
 
-            this.tutoresSubsidioAsignados = new Array<TutorSubsidioAsignados>();
-            var tutorSubsidioAsignados = new TutorSubsidioAsignados();
-            this.beneficiarios.forEach(element => {
-              tutorSubsidioAsignados.beneficiario = element;
-              this.asignacionTitularSuppvService.getAsignacionTitularSuppvIdBeneficiario(element.idpersona)
-              .subscribe((response) => {
-                tutorSubsidioAsignados.asignacionSuppv = response;
+          this.tutoresSubsidioAsignados = new Array<TutorSubsidioAsignados>();
+          var tutorSubsidioAsignados = new TutorSubsidioAsignados();
+          this.beneficiarios.forEach(element => {
+            tutorSubsidioAsignados.beneficiario = element;
+            this.asignacionTitularSuppvService.getAsignacionTitularSuppvIdBeneficiario(element.idpersona)
+            .subscribe((response) => {
+              tutorSubsidioAsignados.asignacionSuppv = response;
 
-                this.tutoresSubsidioAsignados.push(tutorSubsidioAsignados);
-                
-              });
+              this.tutoresSubsidioAsignados.push(tutorSubsidioAsignados);
+              
             });
+          });
 
-            this.total = response.length
-            this.verTablaBeneficiarios = true;
-            this.verTablaGestantes = false;
-          } else {
-            this.total = 0;
-            this.getBuscarBeneficiario();
-            this.verTablaBeneficiarios = false;
-            this.verTablaGestantes = true;
-          }          
-        });
+          this.total = response.length
+          this.verTablaBeneficiarios = true;
+          this.verTablaGestantes = false;
+        } 
+        else {
+          this.total = 0;
+          this.getBuscarBeneficiario();
+          this.verTablaBeneficiarios = false;
+          this.verTablaGestantes = true;
+        }          
+      });
     }
     else {
       swal.fire(

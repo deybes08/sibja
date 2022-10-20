@@ -11,6 +11,7 @@ import { Beneficiario } from '../../../entities/beneficiario';
 import { BeneficiarioCondicion } from '../../../entities/BeneficiarioCondicion';
 import { Causa } from '../../../entities/causa.';
 import { CausaAutorizacionSubsidio } from '../../../entities/CausaAutorizacionSubsidio';
+import { CentroSalud } from '../../../entities/CentroSalud';
 import { ControlSubsidio } from '../../../entities/ControlSubsidio';
 import { DetalleAutorizacionTitularSubsidio } from '../../../entities/DetalleAutorizacionTitularSubsidio';
 import { DetalleCausa } from '../../../entities/DetalleCausa';
@@ -86,6 +87,7 @@ export class AdministradorSuppvComponent implements OnInit {
   verBotonTitularSuppv: boolean = true;
   verSuspencionSubsidio: boolean = true;
   verFumRango: boolean = true;
+  sinCentroSaludVisible: boolean = true;
   
   modalOptions: NgbModalOptions;
   modalOptionsGrande: NgbModalOptions;
@@ -117,6 +119,8 @@ export class AdministradorSuppvComponent implements OnInit {
   edadPersona: string;
   menorDeEdadMensaje: string = '';
   tipoArea: string;
+  listFumTabla: Date[] = [];
+  listGrupoTabla: number[] = [];
 
   /*******Para control de los 4 controles*******/
   colorHabilitado1: string="panel panel-success";
@@ -308,63 +312,97 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   getAllPaqueteHabilitado(){
-    this.paqueteHabilitadoService.getPaqueteHabilitadoBeneficiario(this.beneficiarioCondicion.beneficiario.idpersona)
-    .subscribe((response) => {                            
-      this.paqueteHabilitados = response;
-      this.nroEmbarazosLista = [];
-      this.nroEmbarazoLista = undefined;
+    this.nroEmbarazosLista = [];
+    this.nroEmbarazoLista = undefined;
 
-      if(response.length == 0){//no existe ningun subsidio
-        this.madresSuppvMigraciones = [];
-        this.madresSuppvMigracionService.getbuscaGestanteSuppvMigrado(this.beneficiarioCondicion.beneficiario.idBeneficiarioMigrado)
-        .subscribe((response) => { 
-          this.madresSuppvMigraciones = response;
+    this.madresSuppvMigraciones = [];
+    this.madresSuppvMigracionService.getbuscaGestanteSuppvMigrado(this.beneficiarioCondicion.beneficiario.idBeneficiarioMigrado)
+    .subscribe((response) => { 
+      this.madresSuppvMigraciones = response;
 
-          var resp = false;
-          if(response.length > 0){
-            var auxMigrado = this.madresSuppvMigraciones[0];
-            var auxMasMigrado = this.madresSuppvMigraciones.filter(aux => aux.fum != auxMigrado.fum).length;
-            if(auxMasMigrado == 0){
-              if(this.madresSuppvMigraciones[0].permitido = 'SI'){
-                if(this.madresSuppvMigraciones[0].idCorresponsabilidadMadre != null){
-                  resp = false
-                  this.crearSubsidioMigrado(this.madresSuppvMigraciones);
-                }
-                else{
-                  //La estatura promedio de las mujeres en Bolivia es 153,4 centímetros (cm). La talla aumentó 1,2 centímetros 
-                  //comparando los registros de entre 2008 y 2016. Las más altas están en Santa Cruz, 
-                  //después se ubican las nacidas en Beni y Tarija.
-                  this.madresSuppvMigraciones.forEach(element => {
-                    element.tallaCm = 153.4;
-                    element.embarazo = "ÚNICO";
-                  });
-                  resp = false
-                  this.crearSubsidioMigrado(this.madresSuppvMigraciones);
-                }
-              }
-              else{
-                //mostrar en una tabla decir que no se migrara por errores
-                resp = true;
-              }
+      var resp = false;
+      if(response.length > 0){
+        var auxMigrado = this.madresSuppvMigraciones[0];
+        var auxMasMigrado = this.madresSuppvMigraciones.filter(aux => aux.fum != auxMigrado.fum).length;
+        if(auxMasMigrado == 0){
+          if(this.madresSuppvMigraciones[0].permitido == 'SI'){
+            if(this.madresSuppvMigraciones[0].idCorresponsabilidadMadre != null){
+              resp = false
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
             }
             else{
-              //hay diferencia y solo mostramos para que elija
-              resp = true;
+              //La estatura promedio de las mujeres en Bolivia es 153,4 centímetros (cm). La talla aumentó 1,2 centímetros 
+              //comparando los registros de entre 2008 y 2016. Las más altas están en Santa Cruz, 
+              //después se ubican las nacidas en Beni y Tarija.
+              this.madresSuppvMigraciones.forEach(element => {
+                element.tallaCm = 153.4;
+                element.embarazo = "ÚNICO";
+              });
+              resp = false
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
             }
-
-            if(resp){
-              this.verBeneficiariaTitularSuppv = true;
-              this.verDatosTitularSuppv = true;
-              this.verTitularSuppv = false;
-              this.verBotonTitularSuppv= true;
-      
-              this.verControlesSUPPV = true;
-      
-              this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
-            }
-            
           }
           else{
+            //mostrar en una tabla decir que no se migrara por errores
+            resp = true;
+            swal.fire({
+              title: 'Mensaje',
+              html:
+              `<b>No se puede migrar porque no esta permitido.</b>`,
+              icon: 'success',
+              confirmButtonColor: '#3085d6',
+              confirmButtonText: 'Si'
+            })
+            .then((result) => {
+  
+            });
+          }
+        }
+        else{
+          //hay diferencia y solo mostramos para que elija
+          this.madresSuppvMigraciones = this.madresSuppvMigraciones
+              .filter(aux => aux.fum == auxMigrado.fum && aux.permitido == 'SI');
+          if(this.madresSuppvMigraciones != undefined){
+            resp = false;
+            if(this.madresSuppvMigraciones[0].idCorresponsabilidadMadre != null){
+              resp = false
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+            }
+            else{
+              //La estatura promedio de las mujeres en Bolivia es 153,4 centímetros (cm). La talla aumentó 1,2 centímetros 
+              //comparando los registros de entre 2008 y 2016. Las más altas están en Santa Cruz, 
+              //después se ubican las nacidas en Beni y Tarija.
+              this.madresSuppvMigraciones.forEach(element => {
+                element.tallaCm = 153.4;
+                element.embarazo = "ÚNICO";
+              });
+              resp = false
+              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+            }
+          }
+          else{
+            resp = true;
+          }
+        }
+
+        if(resp){
+          this.verBeneficiariaTitularSuppv = true;
+          this.verDatosTitularSuppv = true;
+          this.verTitularSuppv = false;
+          this.verBotonTitularSuppv= true;
+  
+          this.verControlesSUPPV = true;
+  
+          this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+        }
+        
+      }
+      else{
+        this.paqueteHabilitadoService.getPaqueteHabilitadoBeneficiario(this.beneficiarioCondicion.beneficiario.idpersona)
+        .subscribe((response) => {
+          this.paqueteHabilitados = response;
+
+          if(response.length == 0){//no existe ningun subsidio
             this.verBeneficiariaTitularSuppv = true;
             this.verDatosTitularSuppv = true;
             this.verTitularSuppv = false;
@@ -374,22 +412,23 @@ export class AdministradorSuppvComponent implements OnInit {
     
             this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
           }
+          else{//existe por lo menos 1 subsidio
+            this.verControlesSUPPV = false;
+    
+            var ltDuplicados = new Array();
+            this.paqueteHabilitados.forEach(element => {
+              ltDuplicados.push(element.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString());
+            });
+            this.nroEmbarazosLista = ltDuplicados.filter((item,index)=>{
+              return ltDuplicados.indexOf(item) === index;
+            });
+            this.totalEmbarazo = this.nroEmbarazosLista.length;
+            var mayorEmbarazo = this.nroEmbarazosLista[this.nroEmbarazosLista.length - 1];
+            this.nroEmbarazoLista = mayorEmbarazo.toString();
+            this.getEmabarazo(mayorEmbarazo);
+          }
         });
-      }
-      else{//existe por lo menos 1 subsidio
-        this.verControlesSUPPV = false;
-
-        var ltDuplicados = new Array();
-        this.paqueteHabilitados.forEach(element => {
-          ltDuplicados.push(element.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString());
-        });
-        this.nroEmbarazosLista = ltDuplicados.filter((item,index)=>{
-          return ltDuplicados.indexOf(item) === index;
-        });
-        this.totalEmbarazo = this.nroEmbarazosLista.length;
-        var mayorEmbarazo = this.nroEmbarazosLista[this.nroEmbarazosLista.length - 1];
-        this.nroEmbarazoLista = mayorEmbarazo.toString();
-        this.getEmabarazo(mayorEmbarazo);
+        
       }
     });
   }
@@ -674,7 +713,6 @@ export class AdministradorSuppvComponent implements OnInit {
                                           this.paqueteHabilitado4 = response.paqueteHabilitado;
                                           
                                           this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
-                                          this.getAllPaqueteHabilitado();
                                         });
                                       });
       
@@ -683,7 +721,6 @@ export class AdministradorSuppvComponent implements OnInit {
                                   }
                                   else{
                                     this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
-                                    this.getAllPaqueteHabilitado();
                                   }
 
                                 });
@@ -694,7 +731,6 @@ export class AdministradorSuppvComponent implements OnInit {
                           }
                           else{
                             this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
-                            this.getAllPaqueteHabilitado();
                           }
   
                         });
@@ -705,7 +741,6 @@ export class AdministradorSuppvComponent implements OnInit {
                   }
                   else{
                     this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
-                    this.getAllPaqueteHabilitado();
                   }
 
                 });
@@ -833,7 +868,6 @@ export class AdministradorSuppvComponent implements OnInit {
                                       this.paqueteHabilitado4 = response.paqueteHabilitado;
                                       
                                       this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
-                                      this.getAllPaqueteHabilitado();
                                     });
                                   });
                                   
@@ -842,7 +876,6 @@ export class AdministradorSuppvComponent implements OnInit {
                               }
                               else{
                                 this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
-                                this.getAllPaqueteHabilitado();
                               }
                             });
                           });
@@ -852,7 +885,6 @@ export class AdministradorSuppvComponent implements OnInit {
                       }
                       else{
                         this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
-                        this.getAllPaqueteHabilitado();
                       }
 
                     });
@@ -954,7 +986,6 @@ export class AdministradorSuppvComponent implements OnInit {
                                   this.paqueteHabilitado4 = response.paqueteHabilitado;
                                   
                                   this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
-                                  this.getAllPaqueteHabilitado();
                                 });
                               });
                               
@@ -963,7 +994,6 @@ export class AdministradorSuppvComponent implements OnInit {
                           }
                           else{
                             this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
-                            this.getAllPaqueteHabilitado();
                           }
                         });
                       });
@@ -1035,7 +1065,7 @@ export class AdministradorSuppvComponent implements OnInit {
                               this.paqueteHabilitado4 = response.paqueteHabilitado;
                               
                               this.updateGestanteSuppvMigrado(auxConLlenado.fum, auxConLlenado.idMadre);
-                              this.getAllPaqueteHabilitado();
+                              
                             });
                           });
 
@@ -1102,13 +1132,21 @@ export class AdministradorSuppvComponent implements OnInit {
           this.fechaHastaVigenciaNuevoEdicion = this.fechaHastaVigencia;
   
           if(this.paqueteHabilitado.idPaqueteHabilitado != undefined){
-            this.titulomodal = 'Edición De Registro';
+            this.titulomodal = 'Edición de Registro';
             this.paqueteHabilitadoNuevoEdicion = this.paqueteHabilitado;
             this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv = nroFoum;
   
             var fechaAux = new Date(this.paqueteHabilitado.controlSubsidio.fechaControl + ' 00:00:00');
             this.fechaControlMedico = { year: Number(fechaAux.getFullYear()), month: Number(fechaAux.getMonth()) + 1, day: Number(fechaAux.getDate()) };
-  
+            
+            if(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud != null){
+              var auxPos = this.asignacionesCentroSalud.filter(
+                x => x.idAsignacionCentrosalud == this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud.idAsignacionCentrosalud).length;
+              if(auxPos == 0){
+                this.asignacionesCentroSalud.push(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud);
+              }
+            }
+            
             this.nuevo = false;
           }else{
             this.titulomodal = 'Nuevo Registro';
@@ -1160,13 +1198,21 @@ export class AdministradorSuppvComponent implements OnInit {
           this.fechaHastaVigenciaNuevoEdicion = this.fechaHastaVigencia2;
   
           if(this.paqueteHabilitado2.idPaqueteHabilitado != undefined){
-            this.titulomodal = 'Edición De Registro';
+            this.titulomodal = 'Edición de Registro';
             this.paqueteHabilitadoNuevoEdicion = this.paqueteHabilitado2;
             this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv = nroFoum;
   
             var fechaAux = new Date(this.paqueteHabilitado2.controlSubsidio.fechaControl + ' 00:00:00');
             this.fechaControlMedico = { year: Number(fechaAux.getFullYear()), month: Number(fechaAux.getMonth()) + 1, day: Number(fechaAux.getDate()) };
-  
+            
+            if(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud != null){
+              var auxPos = this.asignacionesCentroSalud.filter(
+                x => x.idAsignacionCentrosalud == this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud.idAsignacionCentrosalud).length;
+                if(auxPos == 0){
+                  this.asignacionesCentroSalud.push(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud);
+                }
+            }
+
             this.nuevo = false;
           }else{
             this.titulomodal = 'Nuevo Registro';
@@ -1217,13 +1263,21 @@ export class AdministradorSuppvComponent implements OnInit {
           this.fechaHastaVigenciaNuevoEdicion = this.fechaHastaVigencia3;
   
           if(this.paqueteHabilitado3.idPaqueteHabilitado != undefined){
-            this.titulomodal = 'Edición De Registro';
+            this.titulomodal = 'Edición de Registro';
             this.paqueteHabilitadoNuevoEdicion = this.paqueteHabilitado3;
             this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv = nroFoum;
   
             var fechaAux = new Date(this.paqueteHabilitado3.controlSubsidio.fechaControl + ' 00:00:00');
             this.fechaControlMedico = { year: Number(fechaAux.getFullYear()), month: Number(fechaAux.getMonth()) + 1, day: Number(fechaAux.getDate()) };
-  
+            
+            if(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud != null){
+              var auxPos = this.asignacionesCentroSalud.filter(
+                x => x.idAsignacionCentrosalud == this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud.idAsignacionCentrosalud).length;
+                if(auxPos == 0){
+                  this.asignacionesCentroSalud.push(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud);
+                }
+            }
+
             this.nuevo = false;
           }else{
             this.titulomodal = 'Nuevo Registro';
@@ -1274,13 +1328,21 @@ export class AdministradorSuppvComponent implements OnInit {
           this.fechaHastaVigenciaNuevoEdicion = this.fechaHastaVigencia4;
   
           if(this.paqueteHabilitado4.idPaqueteHabilitado != undefined){
-            this.titulomodal = 'Edición De Registro';
+            this.titulomodal = 'Edición de Registro';
             this.paqueteHabilitadoNuevoEdicion = this.paqueteHabilitado4;
             this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv = nroFoum;
   
             var fechaAux = new Date(this.paqueteHabilitado4.controlSubsidio.fechaControl + ' 00:00:00');
             this.fechaControlMedico = { year: Number(fechaAux.getFullYear()), month: Number(fechaAux.getMonth()) + 1, day: Number(fechaAux.getDate()) };
-  
+            
+            if(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud != null){
+              var auxPos = this.asignacionesCentroSalud.filter(
+                x => x.idAsignacionCentrosalud == this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud.idAsignacionCentrosalud).length;
+                if(auxPos == 0){
+                  this.asignacionesCentroSalud.push(this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud);
+                }
+            }
+
             this.nuevo = false;
           }else{
             this.titulomodal = 'Nuevo Registro';
@@ -2493,6 +2555,7 @@ export class AdministradorSuppvComponent implements OnInit {
     this.ngModal.dismissAll();
     this.verControlFechaMedico = false;
     this.nuevo = false;
+    this.getCentrosSaludbyMendico();
   }
 
   sinFechaFUP(){
@@ -2943,6 +3006,7 @@ export class AdministradorSuppvComponent implements OnInit {
     this.madresSuppvMigracionService.updateGestanteSuppvMigrado(fum, idMadre)
     .subscribe((response) => {
       if(response.mensaje == 'OK'){
+        this.getAllPaqueteHabilitado();
       }
     });
   }
