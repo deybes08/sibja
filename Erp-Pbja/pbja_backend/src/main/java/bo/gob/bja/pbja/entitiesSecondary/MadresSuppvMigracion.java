@@ -27,6 +27,8 @@ public class MadresSuppvMigracion implements Serializable {
     private Long idMadreSuppv;
     @Column(name = "Permitido")
     private String permitido;
+    @Column(name = "Causa")
+    private String causa;
     @Column(name = "NroEmbarazo")
     private int nroEmbarazo;
     @Column(name = "FUM")

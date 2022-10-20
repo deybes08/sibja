@@ -325,7 +325,14 @@ export class AdministradorSuppvComponent implements OnInit {
         var auxMigrado = this.madresSuppvMigraciones[0];
         var auxMasMigrado = this.madresSuppvMigraciones.filter(aux => aux.fum != auxMigrado.fum).length;
         if(auxMasMigrado == 0){
-          if(this.madresSuppvMigraciones[0].permitido == 'SI'){
+
+          var noEncontrados = 0;
+          this.madresSuppvMigraciones.forEach(element => {
+            if(element.permitido == 'NO'){
+              noEncontrados++;
+            }
+          });
+          if(noEncontrados == 0){
             if(this.madresSuppvMigraciones[0].idCorresponsabilidadMadre != null){
               resp = false
               this.crearSubsidioMigrado(this.madresSuppvMigraciones);
@@ -348,7 +355,7 @@ export class AdministradorSuppvComponent implements OnInit {
             swal.fire({
               title: 'Mensaje',
               html:
-              `<b>No se puede migrar porque no esta permitido.</b>`,
+              `<b>No se puede migrar porque existe observaciones en los registros.</b>`,
               icon: 'success',
               confirmButtonColor: '#3085d6',
               confirmButtonText: 'Si'

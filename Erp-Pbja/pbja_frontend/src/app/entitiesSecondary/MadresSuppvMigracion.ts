@@ -5,6 +5,7 @@ export class MadresSuppvMigracion {
     idMadreSuppv: number;
     
     permitido: string;
+    causa: string;
     nroEmbarazo: number;
     fum: Date;
     aro: boolean;

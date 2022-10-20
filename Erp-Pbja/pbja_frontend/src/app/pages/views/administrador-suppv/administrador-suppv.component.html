@@ -106,62 +106,66 @@
                 </a>
             </div>
             <p>
-            <div class="panel panel-warning">
-                <div class="panel-heading">Historial de SUPPV del sistema WARA</div>
-                <div class="panel-body">
-                <div class="row">
-                    <div class="table-responsive">
-                        <div class="col-md-12 alert alert-info" *ngIf="madresSuppvMigraciones?.length == 0">
-                            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
-                        </div>
-                        <table class="table table-hover table-stripet" *ngIf="madresSuppvMigraciones?.length>0">
-                            <thead>
-                                <tr>
-                                    <th colspan="12">
-                                        <div class="alert alert-info">
-                                            <p class="text text-center"><b>MIGRANDO LOS REGISTROS</b></p>
-                                        </div>
-                                    </th>
-                                </tr>
-                                <tr>
-                                    <th>Permitido</th>
-                                    <th>Nro. Embarazo</th>
-                                    <th>FUM</th>
-                                    <th>FUP</th>
-                                    <th>Talla</th>
-                                    <th>Embarazo</th>
-                                    <th>ARO</th>
-                                    <th>Tipo Paquete</th>
-                                    <th>Nro. Paquete</th>
-                                    <th>Formulario</th>
-                                    <th>Fecha Control Médico</th>
-                                    <th>Fecha Vigencia</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr *ngFor="let madresSuppvMigracion of madresSuppvMigraciones; let i = index" >
-                                    <td>{{ madresSuppvMigracion.permitido }}</td>
-                                    <td>{{ madresSuppvMigracion.nroEmbarazo }}</td>
-                                    <td>{{ madresSuppvMigracion.fum | date:'dd/MM/yyyy'}}</td>
-                                    <td>{{ madresSuppvMigracion.fup | date:'dd/MM/yyyy'}}</td>
-                                    <td>{{ madresSuppvMigracion.tallaCm }}</td>
-                                    <td>{{ madresSuppvMigracion.embarazo }}</td>
-                                    <td>{{ madresSuppvMigracion.aro }}</td>
-                                    <td>{{ madresSuppvMigracion.tipoPaquete }}</td>
-                                    <td>{{ madresSuppvMigracion.nroPaquete }}</td>
-                                    <td>{{ madresSuppvMigracion.nroFormulario }}</td>
-                                    <td>{{ madresSuppvMigracion.fechaControlMedico | date:'dd/MM/yyyy'}}</td>
-                                    <td>{{ madresSuppvMigracion.fechaVigencia | date:'dd/MM/yyyy'}}</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                <div class="table-responsive">
+                    <div class="col-md-12 alert alert-info" *ngIf="madresSuppvMigraciones?.length == 0">
+                        <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                     </div>
+                    <table class="table table-bordered" *ngIf="madresSuppvMigraciones?.length>0">
+                        <thead>
+                            <tr class="alert alert-info">
+                                <th colspan="13">
+                                    <div>
+                                        <p class="text text-center"><b>DATOS RECUPERADOS DEL ANTIGUO SISTEMA</b></p>
+                                    </div>
+                                </th>
+                            </tr>
+                            <tr style="background-color: #64635f70">
+                                <th>Permitido</th>
+                                <th>Causa</th>
+                                <th>Nro. Embarazo</th>
+                                <th>FUM</th>
+                                <th>FUP</th>
+                                <th>Talla</th>
+                                <th>Embarazo</th>
+                                <th>ARO</th>
+                                <th>Tipo Paquete</th>
+                                <th>Nro. Paquete</th>
+                                <th>Formulario</th>
+                                <th>Fecha Control Médico</th>
+                                <th>Fecha Vigencia</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let madresSuppvMigracion of madresSuppvMigraciones; let i = index" >
+                                <td>
+                                    <label class="label label-success" *ngIf="madresSuppvMigracion.permitido == 'SI'">SI</label>
+                                    <label class="label label-danger" *ngIf="madresSuppvMigracion.permitido == 'NO'">NO</label>
+                                </td>
+                                <td>
+                                    <label *ngIf="madresSuppvMigracion.permitido == 'SI'">{{ madresSuppvMigracion.causa }}</label>
+                                    <label class="label label-danger" *ngIf="madresSuppvMigracion.permitido == 'NO'">{{ madresSuppvMigracion.causa }}</label>
+                                </td>
+                                <td>{{ madresSuppvMigracion.nroEmbarazo }}</td>
+                                <td>{{ madresSuppvMigracion.fum | date:'dd/MM/yyyy'}}</td>
+                                <td>{{ madresSuppvMigracion.fup | date:'dd/MM/yyyy'}}</td>
+                                <td>{{ madresSuppvMigracion.tallaCm }}</td>
+                                <td>{{ madresSuppvMigracion.embarazo }}</td>
+                                <td>
+                                    <label *ngIf="madresSuppvMigracion.aro">SI</label>
+                                    <label *ngIf="!madresSuppvMigracion.aro">NO</label>
+                                </td>
+                                <td>{{ madresSuppvMigracion.tipoPaquete }}</td>
+                                <td>{{ madresSuppvMigracion.nroPaquete }}</td>
+                                <td>{{ madresSuppvMigracion.nroFormulario }}</td>
+                                <td>{{ madresSuppvMigracion.fechaControlMedico | date:'dd/MM/yyyy'}}</td>
+                                <td>{{ madresSuppvMigracion.fechaVigencia | date:'dd/MM/yyyy'}}</td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-                </div>
-            </div>
             <p>
             <div class="panel panel-primary">
-                <div class="panel-heading">Corresponsabilidades resistradas en el BJA</div>
+                <div class="panel-heading">CORRESPONSABILIDADES REGISTRADAS EN EL BJA</div>
                 <div class="panel-body">
                 <div class="row">
                     <div class="table-responsive">
@@ -1382,11 +1386,14 @@
                             class="form-control" 
                             name="establecimientoSalud"
                             [(ngModel)]="paqueteHabilitadoNuevoEdicion.asignacionCentroSalud"
-                            [compareWith]="compararAsignacionCentroSalud">
+                            [compareWith]="compararAsignacionCentroSalud" required>
                                 <option *ngFor="let _item of asignacionesCentroSalud" [ngValue]="_item">
                                     {{_item.centroSalud.nombreCentroSalud}}
                                 </option>
                             </select>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="establecimientoSalud?.errors?.required">Campo requerido</strong>
+                            </div>
                         </div>
                         <div class="col-md-12">
                             <b class="text-danger">*</b><label for="numeroFormularioSuppv">Nro Formulario</label>
@@ -1409,15 +1416,11 @@
                                 <b class="text-danger">La fecha Actual, no se encuentra en el Rango permitido</b>
                         </div>
                         <div class="col-md-12" [hidden]="verFumRango">
-                            <div class="row">
-                                <b class="text-danger">*</b>
-                                <label for="fechaControl">Fecha Control Médico</label>
-                            </div>
+                            <b class="text-danger">*</b><label for="fechaControl">Fecha Control Médico</label>
                             <div class="input-group">
                                 <input
                                 type="date" 
                                 class="form-control" 
-                                placeholder="yyyy-mm-dd" 
                                 ngbDatepicker 
                                 name="fechaN"
                                 #fechaN="ngbDatepicker" 
@@ -1427,7 +1430,7 @@
                                 (click)="fechaN.toggle()" 
                                 [disabled]="false"
                                 (ngModelChange)="calcularVigenciaPaquete()" 
-                                readonly>
+                                readonly required>
                                 <span class="input-group-append">
                                     <button 
                                     class="btn btn-primary fa fa-calendar" 
