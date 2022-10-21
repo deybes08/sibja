@@ -28,7 +28,7 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
                         + "cs.fecha_control as fecha_limite_del, ph.fecha_vigente as fecha_limite_al, m.descripcion as municipio, \n"
                         + "p.nro_documento as beneficiario_documento_identidad, p.complemento as beneficiario_complemento, \n"
                         + "case p.extension when 'LP' then 'LA PAZ' when 'OR' then 'ORURO' when 'CH' then 'CHUQUISACA' when 'CB' then 'COCHABAMBA' when 'PT' then 'POTOSI' \n"
-                        + "when 'TJ' then 'TARIJA' when 'SC' then 'SANTA CRUZ' when 'BE' then 'BENI' when 'PD' then 'PANDO' end as beneficiario_expedido, \n"
+                        + "when 'TJ' then 'TARIJA' when 'SC' then 'SANTA CRUZ' when 'BE' then 'BENI' when 'PD' then 'PANDO' else '' end as beneficiario_expedido, \n"
                         + "p.nombres as beneficiario_nombres, p.primer_apellido as beneficiario_primer_apellido, p.segundo_apellido as beneficiario_segundo_apellido, \n"
                         + "p.tercer_apellido as beneficiario_tercer_apellido, p.fecha_nacimiento as beneficiario_fecha_nacimiento, \n"
                         + "titular.nro_documento as persona_autorizada_documento_identidad, titular.fecha_nacimiento as persona_autorizada_fecha_nacimiento, \n"

@@ -7,6 +7,7 @@ import { Beneficiario } from "../../../entities/beneficiario";
 import { BeneficiarioCondicion } from "../../../entities/BeneficiarioCondicion";
 import { Genero } from "../../../entities/genero";
 import { Pais } from "../../../entities/Pais";
+import { SucursalSedem } from "../../../entities/SucursalSedem";
 import { TipoBeneficiario } from "../../../entities/TipoBeneficiario";
 import { TipoDocumento } from "../../../entities/tipodocumento";
 import { CorresponsabilidadSuppv } from "../../../entitiesSecondary/CorresponsabilidadSuppv";
@@ -47,6 +48,7 @@ export class BeneficiarioComponent implements OnInit {
   tutoresSubsidioAsignados: TutorSubsidioAsignados[];
   tutorSubsidioAsignados: TutorSubsidioAsignados;
   asignacionTitularSuppv: AsignacionTitularSuppv;
+  sucursalesSedem: SucursalSedem[];
 
   tituloPanel: string = "BENEFICIARIOS";
   tituloModalTitular: string = "ASIGNAR TITULAR";
@@ -113,6 +115,7 @@ export class BeneficiarioComponent implements OnInit {
     this.getAllGenero();
     this.getAllPais();
     this.getAllTipoBeneficiarios();
+    this.getAllSucursalSedem();
   }
 
   getBuscarBeneficiario() {
@@ -379,5 +382,12 @@ export class BeneficiarioComponent implements OnInit {
       edadCadena = edadCadena + ' y ' + meses.toString() + ' mes';
     }
     return edadCadena;
+  }
+
+  getAllSucursalSedem() {
+    this.beneficiarioService.getAllSucursalSedem().subscribe((response) => {
+      this.sucursalesSedem = response;
+      console.log('Sucursales:', this.sucursalesSedem);
+    });
   }
 }

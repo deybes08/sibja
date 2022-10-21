@@ -20,6 +20,6 @@ public class MemorandumDesignacion extends Memorandum{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_infraestructura")
     private Infraestructura infraestructura;
-    @Column(name = "nro_documento_designacion")
+    @Column(name = "activo")
     private Boolean activo;
 }
