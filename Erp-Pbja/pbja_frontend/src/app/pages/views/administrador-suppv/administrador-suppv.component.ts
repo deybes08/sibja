@@ -576,7 +576,6 @@ export class AdministradorSuppvComponent implements OnInit {
               this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitadoNuevoEdicion.controlSubsidio)
               .subscribe((response) => {
                 this.paqueteHabilitadoNuevoEdicion.controlSubsidio = response.controlSubsidio;
-                
                 this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoNuevoEdicion)
                 .subscribe((response) => {
                   this.paqueteHabilitado = response.paqueteHabilitado;
