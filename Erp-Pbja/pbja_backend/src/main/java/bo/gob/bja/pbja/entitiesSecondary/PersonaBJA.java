@@ -2,7 +2,6 @@ package bo.gob.bja.pbja.entitiesSecondary;
 
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -38,7 +37,7 @@ public class PersonaBJA implements Serializable{
     @Column(name = "TercerApellido")
     private String tercerApellido;
     @Column(name = "FechaNacimiento")
-    private LocalDateTime fechaNacimiento;
+    private LocalDate fechaNacimiento;
 
     @Column(name = "Complemento")
     private String complemento;

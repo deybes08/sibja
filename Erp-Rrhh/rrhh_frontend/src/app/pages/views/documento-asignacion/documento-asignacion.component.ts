@@ -1,7 +1,7 @@
 import { THIS_EXPR } from '@angular/compiler/src/output/output_ast';
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { tap } from 'rxjs/operators';
+import { catchError, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { DocumentoAsignacion } from '../../../entities/DocumentoAsignacion';
@@ -20,6 +20,9 @@ import { MemorandumService } from '../memorandum/memorandum.service';
 import { MunicipioService } from '../municipio/municipio.service';
 import { AsignacionCentroSaludService } from '../asignacion-centro-salud/asignacion-centro-salud.service';
 import { DocumentoAsignacionService } from './documento-asignacion.service';
+import { ReportePersonalService } from '../reportes-personal/reporte-personal.service';
+import { ReportesService } from '../reportes/reportes.service';
+import { throwError } from 'rxjs';
 
 @Component({
   selector: 'app-documento-asignacion',
@@ -53,6 +56,9 @@ export class DocumentoAsignacionComponent implements OnInit {
   verFormularioRegistro: Boolean = false;
   verCentrosAsignados: Boolean = false;
   modalOptions: NgbModalOptions;
+  modalOptionsPdf: NgbModalOptions;
+  cargandoReporte: Boolean = false;
+  reporteUrl: string;
 
   /*******Para paginador documento asginacion*******/
   itemsPage:number;
@@ -86,11 +92,19 @@ export class DocumentoAsignacionComponent implements OnInit {
     private condicionLaboralService: CondicionlaboralService,
     private municipioService: MunicipioService,
     private centroSaludService: CentroSaludService,
-    private asignacionCentroSaludService: AsignacionCentroSaludService
+    private asignacionCentroSaludService: AsignacionCentroSaludService,
+    private reporteService: ReportesService
   ) { 
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'xl'
+    };
+
+    this.modalOptionsPdf = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
       keyboard: false,
       size: 'xl'
     };
@@ -346,5 +360,45 @@ export class DocumentoAsignacionComponent implements OnInit {
   cancelar() {
     this.verDetalleAsignacion = true;
     this.verFormularioRegistro = false;
+  }
+
+  getCargarReporte(mPdf, idPersona) {
+    this.ngModal.open(mPdf, this.modalOptionsPdf);
+    this.cargandoReporte = true;
+    this.deletehijo(idPersona);
+  }
+
+  deletehijo(idPersona) {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteAsignacionEstablecimientoSalud(idPersona);
+  }
+
+  getReporteAsignacionEstablecimientoSalud(idPersona) {
+    
+    this.reporteService.getReporteAsignacionPdf(idPersona).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
+  }
+
+  visualizarReporte() {
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte);
   }
 }

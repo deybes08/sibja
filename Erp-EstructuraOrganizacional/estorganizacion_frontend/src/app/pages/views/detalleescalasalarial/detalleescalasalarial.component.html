@@ -9,20 +9,28 @@
             <div class="col-md-4"></div>
             <div class="col-md-4"></div>
             <div class="col-md-4 text-right">
-                <button href="javascript:void(0)" [disabled]="!estadoBoton" [hidden]="!escalaSalarial || escalaSalarial.estado=='VIGENTE' || escalaSalarial.estado=='APROBADO' || escalaSalarial.estado=='ANULADO'" class="btn btn-md btn-primary"
-                    (click)="amDetalleEscalaSalarial(undefined,am,escalaSalarial)"><i class="fa fa-plus"></i></button>
+                <button 
+                href="javascript:void(0)" 
+                [disabled]="!estadoBoton" 
+                [hidden]="!escalaSalarial || escalaSalarial.estado=='VIGENTE' || escalaSalarial.estado=='APROBADO' || escalaSalarial.estado=='ANULADO'" 
+                class="btn btn-md btn-primary"
+                (click)="amDetalleEscalaSalarial(undefined,am,escalaSalarial)">
+                    <i class="fa fa-plus"></i>
+                </button>
             </div>
         </div>
 
         <div class="row mb-2">
-            <div class="col-md-2">
+            <div class="col-md-1">
                 <label>GESTION:</label>
                 <select 
                 class="form-control" 
                 name="da" 
                 [(ngModel)]="gestion"
                 (ngModelChange)="vaciarResultado()">
-                    <option *ngFor="let gestion of gestiones" [ngValue]="gestion">{{gestion.gestion}}</option>
+                    <option *ngFor="let gestion of gestiones" [ngValue]="gestion">
+                        {{gestion.gestion}}
+                    </option>
                 </select>
             </div>
 
@@ -34,7 +42,9 @@
                 [(ngModel)]="fuenteFinanciamiento" 
                 (ngModelChange)="(getOrganoFinanciadorByfuenteFinanciamiento(fuenteFinanciamiento))"
                 [disabled]="!gestion">
-                    <option *ngFor="let fuenteFinanciamiento of fuenteFinanciamientos" [ngValue]="fuenteFinanciamiento">{{fuenteFinanciamiento.fuenteFinanciamiento}}</option>
+                    <option *ngFor="let fuenteFinanciamiento of fuenteFinanciamientos" [ngValue]="fuenteFinanciamiento">
+                        {{fuenteFinanciamiento.fuenteFinanciamiento}}
+                    </option>
                 </select>
             </div>
 
@@ -46,11 +56,13 @@
                 [(ngModel)]="organoFinanciador" 
                 (ngModelChange)="(getEscalaSalarial(gestion, organoFinanciador))"
                 [disabled]="!gestion">
-                    <option *ngFor="let organoFinanciador of organoFinanciadores" [ngValue]="organoFinanciador">{{organoFinanciador.descripcion}}</option>
+                    <option *ngFor="let organoFinanciador of organoFinanciadores" [ngValue]="organoFinanciador">
+                        {{organoFinanciador.descripcion}}
+                    </option>
                 </select>
             </div>
 
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <label>ESCALA SALARIAL:</label>
                 <select 
                 class="form-control" 
@@ -64,6 +76,16 @@
                         {{escalaSalarial.denominacion + " [" + escalaSalarial.estado + "] -" + " [" + (escalaSalarial.eventual?'EVENTUAL':'ITEM') + "]"}}
                     </option>
                 </select>
+            </div>
+
+            <div class="col-md-2">
+                <button 
+                class="btn btn-info mt-4" 
+                (click)="getCargarReporte(mPdf)"
+                [disabled]="!escalaSalarial">
+                    <i class="fas fa-file-pdf"></i> 
+                    Imprimir
+                </button>
             </div>
         </div>
 
@@ -100,8 +122,22 @@
                                 <label class="label label-danger" *ngIf="escalaSalarial.estado=='ANULADO'">ANULADO</label>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" [hidden]="escalaSalarial.estado!='BORRADOR'" title="EIDTAR REGISTRO" (click)="amDetalleEscalaSalarial(detalleEscalaSalarial, am, escalaSalarial)"><i class="fa fa-edit"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="escalaSalarial.estado!='BORRADOR'" title="ANULAR" (click)="anularEscalaSalarial(escalaSalarial)"><i class="fa fa-trash"></i></a>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-warning mr-1" 
+                                [hidden]="escalaSalarial.estado!='BORRADOR'" 
+                                title="EIDTAR REGISTRO" 
+                                (click)="amDetalleEscalaSalarial(detalleEscalaSalarial, am, escalaSalarial)">
+                                    <i class="fa fa-edit"></i>
+                                </a>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-danger" 
+                                [hidden]="escalaSalarial.estado!='BORRADOR'" 
+                                title="ANULAR" 
+                                (click)="anularEscalaSalarial(escalaSalarial)">
+                                    <i class="fa fa-trash"></i>
+                                </a>
                             </td>
                         </tr>
                     </tbody>
@@ -167,34 +203,110 @@
                 </div>
             </div>
             <div class="row">
-                <b class="text-danger">*</b><label for="institucion">Nivel Escala Salarial</label>
-                <input type="number" [(ngModel)]="detalleEscalaSalarial.nivelEscalaSalarial" name="nivelEscalaSalarial" class="form-control" placeholder="Nivel Escala Salarial" #nivelEscalaSalarial="ngModel"
-                    [ngClass]="{'is-invalid': nivelEscalaSalarial?.errors && (nivelEscalaSalarial?.touched || nivelEscalaSalarial?.dirty), 'is-valid':nivelEscalaSalarial?.valid}" required>
+                <b class="text-danger">*</b>
+                <label for="institucion">Nivel Escala Salarial</label>
+                <input 
+                type="number" 
+                [(ngModel)]="detalleEscalaSalarial.nivelEscalaSalarial" 
+                name="nivelEscalaSalarial" 
+                class="form-control" 
+                placeholder="Nivel Escala Salarial" 
+                #nivelEscalaSalarial="ngModel"
+                [ngClass]="{'is-invalid': nivelEscalaSalarial?.errors && (nivelEscalaSalarial?.touched || nivelEscalaSalarial?.dirty), 'is-valid':nivelEscalaSalarial?.valid}" 
+                required>
                 <div class="invalid-feedback">
-                    <strong *ngIf="nivelEscalaSalarial?.errors?.required">Campo requerido</strong>
+                    <strong *ngIf="nivelEscalaSalarial?.errors?.required">
+                        Campo requerido
+                    </strong>
                 </div>
             </div>
             <div class="row">
-                <b class="text-danger">*</b><label for="institucion">Haber Básica:</label>
-                <input type="number" [(ngModel)]="detalleEscalaSalarial.haberBasico" name="haberBasico" class="form-control" placeholder="Haber Básico" #haberBasico="ngModel"
-                    [ngClass]="{'is-invalid': haberBasico?.errors && (haberBasico?.touched || haberBasico?.dirty), 'is-valid':haberBasico?.valid}" required>
+                <b class="text-danger">*</b>
+                <label for="institucion">Haber Básica:</label>
+                <input 
+                type="number" 
+                [(ngModel)]="detalleEscalaSalarial.haberBasico" 
+                name="haberBasico" 
+                class="form-control" 
+                placeholder="Haber Básico" 
+                #haberBasico="ngModel"
+                [ngClass]="{'is-invalid': haberBasico?.errors && (haberBasico?.touched || haberBasico?.dirty), 'is-valid':haberBasico?.valid}" 
+                required>
                 <div class="invalid-feedback">
-                    <strong *ngIf="haberBasico?.errors?.required">Campo requerido</strong>
+                    <strong *ngIf="haberBasico?.errors?.required">
+                        Campo requerido
+                    </strong>
                 </div>
             </div>
             <div class="row">
-                <b class="text-danger">*</b><label for="institucion">Catindad:</label>
-                <input type="number" [(ngModel)]="detalleEscalaSalarial.cantidadItem" name="cantidadItem" class="form-control" placeholder="Catidad Ítem" #cantidadItem="ngModel"
-                    [ngClass]="{'is-invalid': cantidadItem?.errors && (cantidadItem?.touched || cantidadItem?.dirty), 'is-valid':cantidadItem?.valid}" required>
+                <b class="text-danger">*</b>
+                <label for="institucion">Catindad:</label>
+                <input 
+                type="number" 
+                [(ngModel)]="detalleEscalaSalarial.cantidadItem" 
+                name="cantidadItem" 
+                class="form-control" 
+                placeholder="Catidad Ítem" 
+                #cantidadItem="ngModel"
+                [ngClass]="{'is-invalid': cantidadItem?.errors && (cantidadItem?.touched || cantidadItem?.dirty), 'is-valid':cantidadItem?.valid}" 
+                required>
                 <div class="invalid-feedback">
-                    <strong *ngIf="cantidadItem?.errors?.required">Campo requerido</strong>
+                    <strong *ngIf="cantidadItem?.errors?.required">
+                        Campo requerido
+                    </strong>
                 </div>
             </div>
         </form>
     </div>
     <div class="modal-footer">
-        <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
-        <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i> Guardar Cambios</button>
-        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+        <button 
+        class="btn btn-success" 
+        (click)="create()" 
+        [hidden]="!nuevo" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-check"></i> 
+            Guardar
+        </button>
+        <button 
+        class="btn btn-warning" 
+        (click)="update()" 
+        [hidden]="nuevo" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i> 
+            Guardar Cambios
+        </button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
+    </div>
+</ng-template>
+
+<ng-template #mPdf let-c="close" let-d="dismiss">
+    <div class="modal-header bg-info">
+        <h4 class="modal-title text-white">{{ tituloReporte }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="cargandoReporte">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b>GENERANDO EL REPORTE ...</b>
+            </span>          
+        </div>
+        
+        <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+            <div id="pdfvizualizador">
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
     </div>
 </ng-template>

@@ -68,6 +68,7 @@ export class BeneficiarioComponent implements OnInit {
   modalOptions: NgbModalOptions;
   pipe: DatePipe;
   edadPersona: string;
+  menorDeEdadMensaje: string = '';
   bloquearDatosPrioritarios: boolean= true;
   bloquearDatosPrioritariosTipoDocumento: boolean= true;
   mostrarComplemento: boolean;
@@ -177,6 +178,7 @@ export class BeneficiarioComponent implements OnInit {
   verificarGestante(gestante, verificar) {
     this.gestanteSuppv = gestante;
     this.asignarValor();
+    
     var pEdad = this.calculoEdad(this.gestanteSuppv.fechaNacimiento);
     this.edadPersona = pEdad;
     this.ngModal.open(verificar, this.modalOptions);
@@ -206,7 +208,7 @@ export class BeneficiarioComponent implements OnInit {
     this.beneficiario.complemento = this.gestanteSuppv.complemento;
     this.beneficiario.defuncion = this.gestanteSuppv.defuncion;
     this.beneficiario.nroDocumento = this.gestanteSuppv.documentoIdentidad;
-    this.beneficiario.correoElectronico = this.gestanteSuppv.email;
+    this.beneficiario.correoElectronico = this.gestanteSuppv.email == null?"":this.gestanteSuppv.email;
     this.beneficiario.fechaNacimiento = this.gestanteSuppv.fechaNacimiento;
     this.beneficiario.primerApellido = this.gestanteSuppv.primerApellido;
     this.beneficiario.segundoApellido = this.gestanteSuppv.segundoApellido;
@@ -240,7 +242,6 @@ export class BeneficiarioComponent implements OnInit {
       this.estadoBoton = false;
 
       this.beneficiario.correoElectronico = '';
-      
       this.beneficiarioService.createBeneficiario(this.beneficiario)
       .subscribe((response) => {
         this.beneficiario = response.beneficiario;
@@ -324,7 +325,7 @@ export class BeneficiarioComponent implements OnInit {
       if(this.beneficiario.nroDocumento.indexOf("e-") != -1 
         || this.beneficiario.nroDocumento.indexOf("E-") != -1){
         this.beneficiario.tipoDocumento = this.tipoDocumentos.filter(tipo => tipo.tipoDocumento == 'CEDULA DE IDENTIDAD')[0];
-
+        this.beneficiario.extension = "";
         this.mostrarComplemento = false;
         this.mostrarExtension = false;
       }
@@ -336,9 +337,11 @@ export class BeneficiarioComponent implements OnInit {
           }
           else{
             this.mostrarExtension = false;
+            this.beneficiario.extension = "QR";
           }
         }
         else{
+          this.beneficiario.extension = "";
           this.mostrarExtension = false;
           this.beneficiario.extension = null;
         }
@@ -346,6 +349,7 @@ export class BeneficiarioComponent implements OnInit {
     } else {
       this.mostrarComplemento = false;
       this.mostrarExtension = false;
+      this.beneficiario.extension = "";
     }
   }
 
@@ -358,6 +362,15 @@ export class BeneficiarioComponent implements OnInit {
     var meses = Math.floor(meses_1/30);
     
     var edadCadena = anios.toString() + ' años';
+    if(anios < 18){
+      this.menorDeEdadMensaje = 'BENEFICIARIA MENOR DE EDAD';
+    }
+    else if(anios > 35){
+      this.menorDeEdadMensaje = 'BENEFICIARIA MAYOR DE EDAD';
+    }
+    else{
+      this.menorDeEdadMensaje = '';
+    }
     if(meses > 1){
       edadCadena = edadCadena + ' y ' + meses.toString() + ' meses';
     }    

@@ -1,10 +1,9 @@
 package bo.gob.bja.appeo.entities;
 
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
+
 import javax.persistence.Column;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
@@ -13,14 +12,17 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
-import javax.persistence.OneToMany;
 import javax.persistence.PrePersist;
 import javax.persistence.PreUpdate;
 import javax.persistence.Table;
 import javax.servlet.http.HttpServletRequest;
-import lombok.Data;
+
 import org.springframework.web.context.request.RequestContextHolder;
 import org.springframework.web.context.request.ServletRequestAttributes;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import lombok.Data;
 
 @Entity
 @Table(name="unidad_organizacional", schema = "estructura_organizacional")
@@ -66,15 +68,11 @@ public class UnidadOrganizacional implements Serializable{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idda",nullable = false)
     private DireccionAdministrativa direccionAdministrativa;
-    
-    /*@JsonIgnoreProperties(value={"unidadorganizacional", "hibernateLazyInitializer", "handler"}, allowSetters=true)
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_padre",nullable = true)
-    private UnidadOrganizacional padre; 
-    
-    @JsonIgnoreProperties(value={"unidadorganizacional", "hibernateLazyInitializer", "handler"}, allowSetters=true)
-    @OneToMany(fetch = FetchType.LAZY, mappedBy = "padre")
-    private List<UnidadOrganizacional> hijos;*/
+    @JoinColumn(name = "id_infraestructura", nullable = false)
+    private Infraestructura infraestructura;
   
     @PrePersist
     public void prePersist() {

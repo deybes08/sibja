@@ -6,6 +6,8 @@ import {environment} from '../../../../environments/environment';
 import {Permiso} from '../../../entities/Permiso';
 import {ParametrosReporte} from '../../../parametros/ParametrosReporte';
 import {httpOptionsPDF} from '../../../config/constantes';
+import {ParametrosReporteSolicitudPermisos} from '../../../parametros/ParametrosReporteSolicitudPermisos';
+import {TipoEstado} from '../../../parametros/ParametrosBusquedaAutorizarPermisos';
 
 @Injectable({
   providedIn: 'root'
@@ -62,7 +64,21 @@ export class PermisoService {
     return this.http.get<any>(`${this.host}/listar/${pagina}/${estado}/${inicio}/${fin}/${idusuario}`);
   }
 
+  listarTodosLosPermisos(pagina: number, valor: string, estado: string, inicio: string, fin: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/listar-todos/${pagina}/${valor}/${estado}/${inicio}/${fin}`);
+  }
+
   getReporteSolicitudPermiso(parametrosReporte: ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/reporte/solicitud`, parametrosReporte, httpOptionsPDF);
+  }
+
+  getReporteListaSolicitudPermiso(parametrosReporte: ParametrosReporteSolicitudPermisos): Observable<any> {
+    return this.http.post<any>(`${this.host}/reporte/lista/solicitud`, {
+      estado: parametrosReporte.estado === TipoEstado.TODOS ? '*' : parametrosReporte.estado,
+      fecha_inicio: parametrosReporte.fecha_inicio,
+      fecha_fin: parametrosReporte.fecha_fin,
+      usuario: parametrosReporte.usuario,
+      tipo: parametrosReporte.tipo
+    }, httpOptionsPDF);
   }
 }

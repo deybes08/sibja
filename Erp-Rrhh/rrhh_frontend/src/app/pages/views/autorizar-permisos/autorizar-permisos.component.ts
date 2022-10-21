@@ -1,14 +1,16 @@
-import { Component, OnInit } from '@angular/core';
-import {ParametrosBusquesdaPermisos, TipoEstado} from '../../../parametros/ParametrosBusquesdaPermisos';
-import {fecha, mensajes} from '../../../config/constantes';
+import {Component, OnInit} from '@angular/core';
+import {fecha} from '../../../config/constantes';
 import {LoginService} from '../login/login.service';
 import {Permiso} from '../../../entities/Permiso';
 import {PermisoService} from '../permiso/permiso.service';
-import {tap} from 'rxjs/operators';
+import {catchError, tap} from 'rxjs/operators';
 import {NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
 import {RevisionPermisosService} from '../revision-permisos/revision-permisos.service';
 import {RevisionPermiso} from '../../../entities/RevisionPermiso';
 import swal from 'sweetalert2';
+import {ParametrosBusquedaAutorizarPermisos, TipoEstado} from '../../../parametros/ParametrosBusquedaAutorizarPermisos';
+import {ParametrosReporteSolicitudPermisos} from '../../../parametros/ParametrosReporteSolicitudPermisos';
+import {throwError} from 'rxjs';
 
 @Component({
   selector: 'app-autorizar-permisos',
@@ -18,7 +20,7 @@ import swal from 'sweetalert2';
 export class AutorizarPermisosComponent implements OnInit {
 
   tituloPanel: string;
-  parametrosBusqueda: ParametrosBusquesdaPermisos;
+  parametrosBusqueda: ParametrosBusquedaAutorizarPermisos;
   cargando: boolean;
   permisos: Permiso[];
   total: number;
@@ -27,6 +29,10 @@ export class AutorizarPermisosComponent implements OnInit {
   estado: TipoEstado;
   observacion: string;
   dataEnviar: {};
+  modalOptionsReporte: NgbModalOptions;
+  cargandoReporte: boolean;
+  parametros: ParametrosReporteSolicitudPermisos;
+  reporteUrl: string;
 
   /********** paginador **************/
   itemsPage: number;
@@ -50,30 +56,42 @@ export class AutorizarPermisosComponent implements OnInit {
       size: 'md',
       centered: true
     };
+    this.modalOptionsReporte = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      centered: true,
+      size: 'xl'
+    };
   }
 
   ngOnInit() {
     this.tituloPanel = 'AUTORIZAR PERMISOS SOLICITADOS';
-    this.parametrosBusqueda = new ParametrosBusquesdaPermisos(TipoEstado.TODOS, '2022-01-01', fecha(new Date()),
-      '08:00', '16:30', this.loginService.usuario.idusuario);
+    this.parametrosBusqueda = new ParametrosBusquedaAutorizarPermisos(TipoEstado.TODOS, '2022-01-01', fecha(new Date()),
+      '08:00', '16:30', this.loginService.usuario.idusuario, ' ');
     this.cargando = false;
     this.pagina = 0;
     this.estado = TipoEstado.AUTORIZADO;
     this.observacion = '';
-    this.getAllPermisosUsuario(this.parametrosBusqueda);
+    this.getAllPermisos(this.parametrosBusqueda);
+    this.cargandoReporte = false;
+    this.parametros = new ParametrosReporteSolicitudPermisos(TipoEstado.TODOS, '2022-01-01', fecha(new Date()), 'pdf',
+      this.loginService.usuario.usuario);
+    this.reporteUrl = '';
   }
 
   // Lista todos los permisos solicitados por el usuario logueado
-  getAllPermisosUsuario(parametros: ParametrosBusquesdaPermisos) {
-    const { estado, fechaInicio, fechaFin, horaInicio, horaFin, idusuario } = parametros;
+  getAllPermisos(parametros: ParametrosBusquedaAutorizarPermisos) {
+    const { estado, fechaInicio, fechaFin, horaInicio, horaFin, idusuario, valor } = parametros;
     const _estado = estado === TipoEstado.TODOS ? '*' : estado;
     this.cargando = true;
-    this.permisoService.listarPermisosUsuario(this.pagina, _estado, fechaInicio, fechaFin, idusuario)
+    this.permisoService.listarTodosLosPermisos(this.pagina, valor, _estado, fechaInicio, fechaFin)
       .pipe(
         tap(response => {
           (response.content as Permiso[]).forEach(permiso => {});
         })
       ).subscribe((data) => {
+      console.log('permisos', data);
       this.permisos = data.content as Permiso[];
       this.total = data.totalElements;
       this.itemsPage = data.pageable.pageSize;
@@ -90,17 +108,18 @@ export class AutorizarPermisosComponent implements OnInit {
     this.parametrosBusqueda.fechaFin = fecha(new Date());
     this.parametrosBusqueda.horaInicio = '08:00';
     this.parametrosBusqueda.horaFin = '16:30';
+    this.parametrosBusqueda.valor = ' ';
 
-    this.getAllPermisosUsuario(this.parametrosBusqueda);
+    this.getAllPermisos(this.parametrosBusqueda);
   }
 
-  buscarRegistros(parametros: ParametrosBusquesdaPermisos) {
-    this.getAllPermisosUsuario(parametros);
+  buscarRegistros(parametros: ParametrosBusquedaAutorizarPermisos) {
+    this.getAllPermisos(parametros);
   }
 
   cambioPagina(event) {
     this.pagina = event - 1;
-    this.getAllPermisosUsuario(this.parametrosBusqueda);
+    this.getAllPermisos(this.parametrosBusqueda);
   }
 
   autorizarRechazar(permiso: Permiso, autorizar_rechazar) {
@@ -132,11 +151,78 @@ export class AutorizarPermisosComponent implements OnInit {
         swal.fire('Permiso Rechazado', 'La solicitud del permiso ha sido rechazado', 'warning');
       }
       this.dataEnviar = {};
-      this.getAllPermisosUsuario(this.parametrosBusqueda);
+      this.getAllPermisos(this.parametrosBusqueda);
       this.close();
     }, error => {
       console.log('Ha ocurrido un error', error);
     });
+  }
+
+  // Metodos para reportes
+  openModalReporte(reporte) {
+    this.vaciarParametros();
+    this.ngModal.open(reporte, this.modalOptionsReporte);
+  }
+
+  getCargarReporte(tipo: string) {
+    this.parametros.tipo = tipo;
+    if (tipo === 'pdf') {
+      this.deletehijo();
+    } else {
+
+      this.getReporteListaSolicitudParmisos();
+    }
+  }
+
+  getReporteListaSolicitudParmisos() {
+    this.cargandoReporte = true;
+    this.permisoService.getReporteListaSolicitudPermiso(this.parametros).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      this.cargandoReporte = false;
+      const file = new Blob([data], {type: 'application/' + this.parametros.tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.visualizarReporte();
+    });
+  }
+
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteListaSolicitudParmisos();
+  }
+
+  visualizarReporte() {
+    if (this.parametros.tipo === 'pdf') {
+
+      const reporte = document.createElement('embed');
+      reporte.setAttribute('style', 'display:block;');
+      reporte.src = this.reporteUrl;
+      reporte.type = 'application/pdf';
+      reporte.width = '100%';
+      reporte.height = '600px';
+      document.getElementById('pdfvizualizador').appendChild(reporte);
+    }
+
+    if (this.parametros.tipo === 'xlsx') {
+      const reporte = document.createElement('a');
+      reporte.setAttribute('style', 'display:none;');
+      document.body.appendChild(reporte);
+      reporte.href = this.reporteUrl;
+      reporte.download = 'SolicitudPermisos.' + this.parametros.tipo;
+      reporte.click();
+    }
+
+  }
+
+  vaciarParametros() {
+    this.parametros = new ParametrosReporteSolicitudPermisos(TipoEstado.TODOS, '2022-01-01', fecha(new Date()), 'pdf',
+      this.loginService.usuario.usuario);
   }
 
   close(): void {

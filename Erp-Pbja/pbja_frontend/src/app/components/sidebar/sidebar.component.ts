@@ -204,10 +204,11 @@ export class SidebarComponent implements AfterViewChecked {
   }
 
   getCondicionLaboral(idFilePersonal) {
-    this.condicionlaboralService.getCondicionLaboral(idFilePersonal).subscribe((response) => {
-      this.doficina = response.oficina.descripcion;
-      this.dinfraestructura = response.oficina.piso.infraestructura.descripcion;
-    })
+    // this.condicionlaboralService.getCondicionLaboral(idFilePersonal).subscribe((response) => {
+    //   console.log(response);
+    //   this.doficina = response.oficina.descripcion;
+    //   this.dinfraestructura = response.oficina.piso.infraestructura.descripcion;
+    // })
   }
 
   getSistemasUsuario(){

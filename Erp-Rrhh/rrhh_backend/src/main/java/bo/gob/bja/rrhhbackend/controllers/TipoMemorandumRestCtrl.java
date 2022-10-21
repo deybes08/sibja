@@ -23,13 +23,18 @@ import bo.gob.bja.rrhhbackend.services.ITipoMemorandumService;
 @RestController
 @RequestMapping("/api")
 public class TipoMemorandumRestCtrl {
-   
+
     @Autowired
     private ITipoMemorandumService tipoMemorandumService;
     
     @GetMapping("/tipomemorandum")
     public List<TipoMemorandum> index(){
         return tipoMemorandumService.findAll();
+    }
+
+    @GetMapping("/tipomemorandum/administrativo")
+    public List<TipoMemorandum> listTipoMemorandumsAdminstrativo(){
+        return tipoMemorandumService.findTipoMemorandumByAdministrativos();
     }
 
     @GetMapping("/tipomemorandum/{id}")

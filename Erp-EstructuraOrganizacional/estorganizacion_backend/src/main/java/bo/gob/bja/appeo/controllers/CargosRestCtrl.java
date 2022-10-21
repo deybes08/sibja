@@ -103,7 +103,7 @@ public class CargosRestCtrl {
             return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
-        response.put("Cargo", cargoActual);
+        response.put("Cargo", cargoUpdate);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
     

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Blank_A4" pageWidth="588" pageHeight="842" columnWidth="588" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="18b9d314-63eb-42a7-9b41-0a134506eeb6">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="New Data Adapter"/>
+	<parameter name="idPersona" class="java.lang.Long" isForPrompting="false"/>
+	<parameter name="idDocumentoAsignacion" class="java.lang.Long" isForPrompting="false"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT da.nro_documento_asignacion,
+	da.id_documento_asignacion
+FROM rrhh.documento_asignacion da
+WHERE 
+	 da.idpersona = $P{idPersona} 
+ORDER BY da.fecha_asignacion DESC]]>
+	</queryString>
+	<field name="nro_documento_asignacion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nro_documento_asignacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="nro_documento_asignacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="documento_asignacion"/>
+	</field>
+	<field name="id_documento_asignacion" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_documento_asignacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_documento_asignacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="documento_asignacion"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="10" splitType="Stretch">
+			<textField>
+				<reportElement stretchType="ContainerHeight" x="-1" y="0" width="120" height="10" uuid="2e14a0c1-1512-45cc-b085-94a9f767b06e">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a26e8d8b-58a1-4a91-9250-365500917e76"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font size="7"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nro_documento_asignacion}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="119" y="0" width="469" height="10" uuid="8a4eba3e-92ff-4d0f-af54-cc774dddad7c">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<subreportParameter name="idDocumentoAsignacion">
+					<subreportParameterExpression><![CDATA[$F{id_documento_asignacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["recursos/reportes/asignacion_establecimiento_salud/detalleAsignacion.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>
