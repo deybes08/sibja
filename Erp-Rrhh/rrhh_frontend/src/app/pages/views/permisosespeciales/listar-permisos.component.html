@@ -54,12 +54,16 @@
                                 <td>{{i + 1}}</td>
                                 <td>{{item.fechaCreacion | date: 'yyyy-MM-dd HH:mm:ss'}}</td>
                                 <td>{{item.fechaInicio}}</td>
-                                <td>{{item.cantidadHoras}}</td>
+                                <td class="text-center">                                    
+                                    <span *ngIf="item.estadoJustificacion=='PENDIENTE'" class="btn btn-xs btn-default">{{item.cantidadHoras}}</span>
+                                    <span *ngIf="item.estadoJustificacion=='AUTORIZADO'" class="btn btn-xs btn-default">{{item.cantidadHoras}}</span>
+                                    <span *ngIf="item.estadoJustificacion=='NO AUTORIZADO'" class="text-muted">({{item.cantidadHoras}})</span>
+                                </td>
                                 <td>{{item.cite}}</td>
                                 <td>{{item.hr}}</td>
                                 <td>
                                     <span *ngIf="item.completado" class="text-success">
-                                        <span *ngIf="item.estadoJustificacion==''">Listo para revisión</span>
+                                        <span *ngIf="item.estadoJustificacion=='PENDIENTE' && item.completado">Listo para revisión</span>
                                         <span *ngIf="item.estadoJustificacion=='AUTORIZADO'" class="btn btn-sm btn-success"><i class="fa fa-check"></i> AUTORIZADO</span>
                                         <span *ngIf="item.estadoJustificacion=='NO AUTORIZADO'" class="btn btn-sm btn-warning"><i class="fa fa-ban"></i> NO AUTORIZADO</span>
                                     </span>
@@ -80,7 +84,7 @@
                         <tfoot>
                             <tr class="table-active">
                                 <th colspan="3" class="text-center">TOTAL HORAS:</th>
-                                <th>{{sumaHorasPermiso}}</th>
+                                <th class="text-center">{{sumaHorasPermiso}}</th>
                                 <th colspan="4"></th>
                             </tr>
                         </tfoot>
@@ -93,59 +97,7 @@
             </div>            
         </panel>
     </div>
-    <!-- <div class="col-md-6">
-        
-        <panel title="{{tituloPanelRight}}">            
-            <div class="panel-body">
-                <div class="row">
-
-                    <div class="col-md-12 text-left">                      
-
-                        <div class="note note-lime">
-                            <div class="note-icon"><i class="fa fa-calendar-check"></i></div>
-                            <div class="note-content">
-                                <h4><b>Permisos Revisados</b></h4>
-                                <p>Lista de permisos atendidos por su inmediato superior y el área de RRHH.</p>
-                            </div>
-                        </div>
-
-                    </div>
-
-                </div>
-                         
-                <div class="table-responsive" *ngIf="permisosAtendidos">
-                    <table class="table table-hover table-stripet table-bordered">
-                        <thead>
-                            <tr>
-                                <th>Nro.</th>
-                                <th>Fecha de Permiso</th>
-                                <th class="text-center">Cantidad de Horas</th>
-                                <th>Hoja de Ruta</th>
-                                <th>Cite</th>
-                                <th>Revisado RRHH</th>  
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr *ngFor="let item of permisosAtendidos; let i = index">
-                                <td>{{i + 1}}</td>
-                                <td>{{item.fechaInicio}}</td>
-                                <td class="text-center">{{item.cantidadHoras}}</td> 
-                                <td>{{item.hr}}</td>
-                                <td>{{item.cite}}</td>
-                                <td>
-                                    <span *ngIf="item.aprobadoRrhh" class="btn btn-sm btn-success"><i class="fa fa-check"></i> AUTORIZADO</span>
-                                    <span *ngIf="!item.aprobadoRrhh" class="btn btn-sm btn-warning"><i class="fa fa-ban"></i> NO AUTORIZADO</span>
-                                </td>    
-                            </tr>
-                        </tbody>
-                    </table>
-    
-                </div>
-            </div>
-        </panel>
-
-
-    </div> -->
+   
 </div>
 
 <!-- begin modal-->

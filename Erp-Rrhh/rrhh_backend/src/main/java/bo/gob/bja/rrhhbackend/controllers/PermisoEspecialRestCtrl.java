@@ -130,15 +130,17 @@ public class PermisoEspecialRestCtrl {
         Map<String, Object> response = new HashMap<>();
 
         LocalDate now = LocalDate.now();
-
         //        
-        Integer mes = permisoEspecial.getFechaInicio().getMonthValue();
+        Integer mes = permisoEspecial.getFechaInicio().getMonthValue();        
+        
         Page<PermisoEspecial> permisosAnteriores = permisoEspecialService.findAll(mes, usuario.getIdusuario(), PageRequest.of(0, 10));
         int totalHoras = 0;
         for (int i = 0; i < permisosAnteriores.getTotalElements(); i++) {
-            totalHoras = totalHoras + permisosAnteriores.getContent().get(i).getCantidadHoras();
+            if(!"NO AUTORIZADO".equals(permisosAnteriores.getContent().get(i).getEstadoJustificacion())){
+                totalHoras = totalHoras + permisosAnteriores.getContent().get(i).getCantidadHoras();
+            }
         }
-        int valorMaximo = 8 - totalHoras;
+        int valorMaximo = 8 - totalHoras;        
         //
 
         try {

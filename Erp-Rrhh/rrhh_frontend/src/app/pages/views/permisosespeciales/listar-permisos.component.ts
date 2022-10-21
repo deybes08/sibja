@@ -103,9 +103,11 @@ export class ListarPermisosComponent implements OnInit {
       this.totalPermisosPendientes = response.totalElements;
       this.sumaHorasPermiso = 0;
 
-      for (let i = 0; i < response.totalElements; i++) {
-        const fila = response.content[i].cantidadHoras;
-        this.sumaHorasPermiso+=fila;     
+      for (let i = 0; i < response.totalElements; i++) {       
+        const fila = response.content[i];
+        if(fila.estadoJustificacion!== "NO AUTORIZADO"){
+          this.sumaHorasPermiso+=fila.cantidadHoras;   
+        }          
       }   
 
       if(this.sumaHorasPermiso < 8 ){
