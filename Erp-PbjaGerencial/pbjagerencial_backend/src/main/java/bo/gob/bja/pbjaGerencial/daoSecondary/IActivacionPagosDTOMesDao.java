@@ -40,7 +40,7 @@ public interface IActivacionPagosDTOMesDao extends JpaRepository<ActivacionPagos
 			+ "	inner join BJACENTRAL.dbo.Municipios mun on mun.Id=es.IdMunicipio and mun.EstadoRegistro!=2\n"
 			+ "	inner join BJACENTRAL.dbo.Provincias pro on pro.Id =mun.IdProvincia and pro.EstadoRegistro!=2\n"
 			+ "	inner join BJACENTRAL.dbo.Departamentos dep on dep.id=pro.Iddepartamento and dep.EstadoRegistro!=2\n"
-			+ "	where cast(dep.Id as varchar) like concat('%',:depto,'%')\n"
+			+ "	where cast(dep.Codigo as varchar) like concat('%',:depto,'%')\n"
 			+ "	group by controles.IdActivacion,controles.codigo,controles.Monto,controles.cantidad) dep on dep.IdActivacion=act.IdActivacion\n"
 			+ "	group by act.mes,act.nrmes", nativeQuery = true)
 	List<ActivacionPagosDTOMes> listActivacionMesSintesis(Date fechaInicio, Date fechaFin, String depto);

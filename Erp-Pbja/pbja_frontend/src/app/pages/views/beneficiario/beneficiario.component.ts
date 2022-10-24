@@ -7,6 +7,7 @@ import { Beneficiario } from "../../../entities/beneficiario";
 import { BeneficiarioCondicion } from "../../../entities/BeneficiarioCondicion";
 import { Genero } from "../../../entities/genero";
 import { Pais } from "../../../entities/Pais";
+import { SucursalSedem } from "../../../entities/SucursalSedem";
 import { TipoBeneficiario } from "../../../entities/TipoBeneficiario";
 import { TipoDocumento } from "../../../entities/tipodocumento";
 import { CorresponsabilidadSuppv } from "../../../entitiesSecondary/CorresponsabilidadSuppv";
@@ -47,6 +48,7 @@ export class BeneficiarioComponent implements OnInit {
   tutoresSubsidioAsignados: TutorSubsidioAsignados[];
   tutorSubsidioAsignados: TutorSubsidioAsignados;
   asignacionTitularSuppv: AsignacionTitularSuppv;
+  sucursalesSedem: SucursalSedem[];
 
   tituloPanel: string = "BENEFICIARIOS";
   tituloModalTitular: string = "ASIGNAR TITULAR";
@@ -113,6 +115,7 @@ export class BeneficiarioComponent implements OnInit {
     this.getAllGenero();
     this.getAllPais();
     this.getAllTipoBeneficiarios();
+    this.getAllSucursalSedem();
   }
 
   getBuscarBeneficiario() {
@@ -138,33 +141,34 @@ export class BeneficiarioComponent implements OnInit {
         this.carga = true;
         this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario).subscribe((response) => { 
           
-          if(response.length > 0){
-            this.carga = false;
-            this.beneficiarios = response;
+        if(response.length > 0){
+          this.carga = false;
+          this.beneficiarios = response;
 
-            this.tutoresSubsidioAsignados = new Array<TutorSubsidioAsignados>();
-            var tutorSubsidioAsignados = new TutorSubsidioAsignados();
-            this.beneficiarios.forEach(element => {
-              tutorSubsidioAsignados.beneficiario = element;
-              this.asignacionTitularSuppvService.getAsignacionTitularSuppvIdBeneficiario(element.idpersona)
-              .subscribe((response) => {
-                tutorSubsidioAsignados.asignacionSuppv = response;
+          this.tutoresSubsidioAsignados = new Array<TutorSubsidioAsignados>();
+          var tutorSubsidioAsignados = new TutorSubsidioAsignados();
+          this.beneficiarios.forEach(element => {
+            tutorSubsidioAsignados.beneficiario = element;
+            this.asignacionTitularSuppvService.getAsignacionTitularSuppvIdBeneficiario(element.idpersona)
+            .subscribe((response) => {
+              tutorSubsidioAsignados.asignacionSuppv = response;
 
-                this.tutoresSubsidioAsignados.push(tutorSubsidioAsignados);
-                
-              });
+              this.tutoresSubsidioAsignados.push(tutorSubsidioAsignados);
+              
             });
+          });
 
-            this.total = response.length
-            this.verTablaBeneficiarios = true;
-            this.verTablaGestantes = false;
-          } else {
-            this.total = 0;
-            this.getBuscarBeneficiario();
-            this.verTablaBeneficiarios = false;
-            this.verTablaGestantes = true;
-          }          
-        });
+          this.total = response.length
+          this.verTablaBeneficiarios = true;
+          this.verTablaGestantes = false;
+        } 
+        else {
+          this.total = 0;
+          this.getBuscarBeneficiario();
+          this.verTablaBeneficiarios = false;
+          this.verTablaGestantes = true;
+        }          
+      });
     }
     else {
       swal.fire(
@@ -378,5 +382,12 @@ export class BeneficiarioComponent implements OnInit {
       edadCadena = edadCadena + ' y ' + meses.toString() + ' mes';
     }
     return edadCadena;
+  }
+
+  getAllSucursalSedem() {
+    this.beneficiarioService.getAllSucursalSedem().subscribe((response) => {
+      this.sucursalesSedem = response;
+      console.log('Sucursales:', this.sucursalesSedem);
+    });
   }
 }

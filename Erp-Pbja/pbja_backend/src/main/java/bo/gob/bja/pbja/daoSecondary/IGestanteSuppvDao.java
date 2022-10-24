@@ -41,7 +41,7 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
         + "where cm.Id = cr.Id and (co.PesoKg != 0 and co.TallaCm != 0) \n"
         + "and co.NumeroControl not in (5,6))) = convert(date,cm.FechaControlReal) \n"
         + "and DateDiff(Month, cr.FechaUltimaMenstruacion, GETDATE() + 1) > 5 \n"
-        + "and ma.DocumentoIdentidad = :documento and ma.FechaNacimiento = :nacimiento"
+        + "and ma.DocumentoIdentidad = :documento and cast(ma.FechaNacimiento as date) = :nacimiento"
         , nativeQuery = true)
         List<GestanteSuppv> buscaDatosPersonaGestanteBja(String documento, Date nacimiento);
 
@@ -78,7 +78,7 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
         + "on cm1.id = co1.IdCorresponsabilidadMenor \n"
         + "where cm1.Id = cr.Id and (co1.PesoKg != 0 and co1.TallaCm != 0) ) \n"
         + ") = convert(date,cm.FechaControlReal)) \n"
-        + "and ma.DocumentoIdentidad = :documento and ma.FechaNacimiento = :nacimiento"
+        + "and ma.DocumentoIdentidad = :documento and cast(ma.FechaNacimiento as date) = :nacimiento"
         , nativeQuery = true)
         List<GestanteSuppv> buscaDatosPersonaGestanteBjaPic(String documento, Date nacimiento);
 
@@ -119,7 +119,7 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
         + "on cm1.id = co1.IdCorresponsabilidadMenor \n"
         + "where cm1.Id = cr.Id and (co1.PesoKg != 0 and co1.TallaCm != 0)) \n"
         + ") = convert(date,cm.FechaControlReal)) \n"
-        + "and tu.DocumentoIdentidad = :documento and tu.FechaNacimiento = :nacimiento"
+        + "and tu.DocumentoIdentidad = :documento and cast(tu.FechaNacimiento as date) = :nacimiento"
         , nativeQuery = true)
         List<GestanteSuppv> buscaDatosPersonaTitularGestantePic(String documento, Date nacimiento);
 
@@ -153,7 +153,7 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
     + "on fa.Id = gf.IdFamilia inner join BJACENTRAL.dbo.Tutores tu \n"
     + "on gf.IdTutor = tu.Id where fa.EstadoRegistro != 2 and gf.EstadoRegistro != 2 and tu.EstadoRegistro != 2 \n"
     + "and tu.Sexo = 'F' and gf.TitularPagoVigente = 1 \n"
-    + "and tu.DocumentoIdentidad = :documento and tu.FechaNacimiento = :nacimiento \n"
+    + "and tu.DocumentoIdentidad = :documento and cast(tu.FechaNacimiento as date) = :nacimiento \n"
     + ") xtb left join [BJACENTRAL].[dbo].Departamentos dep \n"
     + "on xtb.IdLugarExpedido = dep.Id"
     , nativeQuery = true)

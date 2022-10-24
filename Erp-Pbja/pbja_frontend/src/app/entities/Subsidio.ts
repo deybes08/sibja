@@ -8,6 +8,7 @@ export class Subsidio{
     estado: boolean;
     subsidioCompleto: boolean;
     idCorresponsabilidadMigrado: number;
+    idMadreSuppvMigrado: number;
     
     embarazo: Embarazo;
     tipoArea: TipoArea;

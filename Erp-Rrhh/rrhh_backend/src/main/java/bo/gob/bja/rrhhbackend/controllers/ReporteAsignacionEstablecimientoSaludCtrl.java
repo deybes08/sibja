@@ -73,7 +73,7 @@ public class ReporteAsignacionEstablecimientoSaludCtrl {
         if (empleado.getFoto() != null) {
             imguser = Paths.get(rutauploads).resolve("photo/" + empleado.getFoto()).toAbsolutePath();
         } else {
-            imguser = Paths.get(rutauploads).resolve("photo/user.png").toAbsolutePath();
+            imguser = Paths.get(rutauploads).resolve("user.png").toAbsolutePath();
         }
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
         Path reporte = Paths.get(rutareporte + "/asignacion_establecimiento_salud").resolve("DocumentoAsignacion.jrxml").toAbsolutePath();

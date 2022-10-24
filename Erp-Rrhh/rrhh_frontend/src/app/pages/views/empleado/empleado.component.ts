@@ -170,6 +170,7 @@ export class EmpleadoComponent implements OnInit {
       this.titulo = "Nuevo Registro";
       this.administrativo = new Administrativo();
       this.nuevo = true;
+      this.ngModal.open(amAdmin, this.modalOptions);
     }
   }
 
@@ -198,6 +199,7 @@ export class EmpleadoComponent implements OnInit {
       this.titulo = "Nuevo Registro";
       this.medico = new Medico();
       this.nuevo = true;
+      this.ngModal.open(amMedico, this.modalOptions);
     }
   }
 

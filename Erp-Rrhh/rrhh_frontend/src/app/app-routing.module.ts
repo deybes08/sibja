@@ -65,7 +65,7 @@ const routes: Routes = [
   { path: 'fuentefinanciamiento', component: FuentefinanciamientoComponent, canActivate: [AuthGuard], data: { title: 'Fuente Financiamiento' } },
   { path: 'tipocontrato', component: TipocontratoComponent, canActivate: [AuthGuard], data: { title: 'Tipo Contrato' } },
   { path: 'tipomemorandum', component: TipomemorandumComponent, canActivate: [AuthGuard], data: { title: 'Tipo Memorandum' } },
-  { path: 'memorandum/:idempleado', component: MemorandumComponent, canActivate: [AuthGuard], data: { title: 'Memorandum' } },
+  { path: 'memorandum/:idempleado/:tipo', component: MemorandumComponent, canActivate: [AuthGuard], data: { title: 'Memorandum' } },
   { path: 'institucion', component: InstitucionComponent, canActivate: [AuthGuard], data: { title: 'Institucion' } },
   { path: 'centroformacion', component: CentroformacionComponent, canActivate: [AuthGuard], data: { title: 'Centro Formacion' } },
   { path: 'titulo/:idempleado', component: TituloComponent, data: { title: 'Titulo' } },

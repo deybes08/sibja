@@ -53,6 +53,9 @@ public class Subsidio implements Serializable{
     @Column(name = "id_corresponsabilidad_migrado")
     private Long idCorresponsabilidadMigrado;
 
+    @Column(name = "id_madre_suppv_migrado")
+    private Long idMadreSuppvMigrado;
+
     @PrePersist
     public void prePersist() {
         subsidioCompleto = false;

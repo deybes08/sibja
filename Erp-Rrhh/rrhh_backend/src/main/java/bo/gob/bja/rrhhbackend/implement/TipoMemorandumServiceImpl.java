@@ -39,4 +39,9 @@ public class TipoMemorandumServiceImpl implements ITipoMemorandumService{
     public void delete(Long id) {
         tipoMemorandumDao.deleteById(id);
     }
+
+    @Override
+    public List<TipoMemorandum> findTipoMemorandumByAdministrativos() {
+        return tipoMemorandumDao.findTipoMemorandumByAdministrativos();
+    }
 }

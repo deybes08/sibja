@@ -495,13 +495,11 @@
   <div class="modal-body">
     <form #myForm="ngForm">
       <div class="row">
-        <div class="col-md-12">
+        <div class="table-responsive">
           <div class="alert alert-info" *ngIf="asignacionesTitularSuppvHistorial?.length == 0">
             <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
           </div>
-        </div>
-        
-        <table class="table table-bordered" *ngIf="asignacionesTitularSuppvHistorial?.length>0">
+          <table class="table table-bordered" *ngIf="asignacionesTitularSuppvHistorial?.length>0">
             <thead>
                 <tr>
                     <th class="text-info">Nro.</th>
@@ -522,7 +520,7 @@
                   <th>Genero</th>
                   <th ></th>
                   <th ></th>
-              </tr>
+                </tr>
             </thead>
             <tbody>
                 <tr *ngFor="let asignacionTitularSuppvHistorial of asignacionesTitularSuppvHistorial; let i = index " >
@@ -559,9 +557,9 @@
                     </td>
                 </tr>
             </tbody>
-        </table>
+          </table>
+        </div>
       </div>
-
     </form>
   </div>
   <div class="modal-footer">

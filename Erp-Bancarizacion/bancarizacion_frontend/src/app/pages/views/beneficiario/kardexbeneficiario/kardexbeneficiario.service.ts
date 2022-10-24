@@ -6,9 +6,9 @@ import { environment } from '../../../../../environments/environment';
 @Injectable({
     providedIn: 'root'
 })
-export class SeguimientobeneficiarioService {
+export class KardexbeneficiarioService {
 
-    private host = `${environment.host}/api/seguimientoBeneficiario`;
+    private host = `${environment.host}/api/kardexBeneficiario`;
 
     constructor(private http: HttpClient) { }
 
