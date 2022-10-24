@@ -22,7 +22,9 @@ import org.springframework.web.bind.annotation.RestController;
 import bo.gob.bja.rrhhbackend.entities.Oficina;
 import bo.gob.bja.rrhhbackend.entities.ParametroReporteOficina;
 import bo.gob.bja.rrhhbackend.entities.Piso;
+import bo.gob.bja.rrhhbackend.entities.Usuario;
 import bo.gob.bja.rrhhbackend.services.IOficinaService;
+import bo.gob.bja.rrhhbackend.services.IUsuarioService;
 import java.io.File;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -45,15 +47,20 @@ import net.sf.jasperreports.export.SimpleXlsxReportConfiguration;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.util.ResourceUtils;
 
 @RestController
 @RequestMapping("/api")
 public class OficinaRestCtrl {
-    
+
     @Autowired
     private IOficinaService oficinaService;
     
+    @Autowired
+    private IUsuarioService usuarioService;
+
     @Autowired
     @Qualifier("primaryDataSource")
     private DataSource primaryDataSource;
@@ -65,25 +72,25 @@ public class OficinaRestCtrl {
     private String rutareporte;
 
     private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReportePersonalRestCtrl.class);
-    
+
     @GetMapping("/oficina")
-    public List<Oficina> index(){
+    public List<Oficina> index() {
         return oficinaService.findAll();
     }
 
     @GetMapping("/oficina/vigentes/{piso}")
-    public List<Oficina> listaOficinaVigentes(@PathVariable Piso piso){
+    public List<Oficina> listaOficinaVigentes(@PathVariable Piso piso) {
         return oficinaService.findByPisoAndEstadoTrue(piso);
     }
 
     @GetMapping("/oficina/{page}/{piso}")
-    public Page<Oficina> index(@PathVariable Integer page, @PathVariable Piso piso){
+    public Page<Oficina> index(@PathVariable Integer page, @PathVariable Piso piso) {
         return oficinaService.findByPisoAndEstadoTrue(piso, PageRequest.of(page, 10));
     }
 
     @GetMapping("/oficina/{id}")
-    public ResponseEntity<?> show(@PathVariable Long id){
-        
+    public ResponseEntity<?> show(@PathVariable Long id) {
+
         Oficina oficina = null;
         Map<String, Object> response = new HashMap<>();
 
@@ -92,12 +99,12 @@ public class OficinaRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        if (oficina==null) {
+        if (oficina == null) {
             response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
+        }
 
         return new ResponseEntity<Oficina>(oficina, HttpStatus.OK);
     }
@@ -113,7 +120,7 @@ public class OficinaRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("oficina", oficinaNew);
@@ -122,15 +129,15 @@ public class OficinaRestCtrl {
 
     @PutMapping("/oficina/{id}")
     public ResponseEntity<?> update(@RequestBody Oficina oficina, @PathVariable Long id) {
-        
+
         Oficina oficinaActual = oficinaService.findById(id);
         Oficina oficinaUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
-        if (oficinaActual==null) {
+        if (oficinaActual == null) {
             response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
+        }
 
         try {
             oficinaActual.setDescripcion(oficina.getDescripcion());
@@ -141,7 +148,7 @@ public class OficinaRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
@@ -157,21 +164,27 @@ public class OficinaRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al eliminar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
-        
+
     }
-    
+
     @PostMapping("/oficina/reporte")
     public void reportePersonalMedico(HttpServletResponse response, @RequestBody ParametroReporteOficina parametroReporteOficina) throws JRException, IOException, SQLException {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
 
+        System.out.println("id infra: "+ parametroReporteOficina.getIdInfraestructura());
+        System.out.println("id piso: "+ parametroReporteOficina.getIdPiso());
+        System.out.println("tipo: "+ parametroReporteOficina.getTipo());
+        
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
-        Path reporte = Paths.get(rutareporte + "/personal").resolve("reporteOficinas.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte + "/oficinas").resolve("reporteOficinas.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -181,9 +194,9 @@ public class OficinaRestCtrl {
         datos.put("dirmagua", dirmagua.toString());
         datos.put("dirlogopie", dirlogopie.toString());
         datos.put("format", parametroReporteOficina.getTipo());
-        datos.put("usuario", parametroReporteOficina.getUsuario());
-        datos.put("idinfraestructura", parametroReporteOficina.getIdInfraestructura());
-        datos.put("idpiso", parametroReporteOficina.getIdPiso());
+        datos.put("usuario", usuario.getUsuario());
+        datos.put("idInfraestructura", parametroReporteOficina.getIdInfraestructura());
+        datos.put("idPiso", parametroReporteOficina.getIdPiso());
 
         System.out.println("datos" + datos);
 
@@ -220,7 +233,7 @@ public class OficinaRestCtrl {
             logger.error("Error");
             logger.error(e.toString());
         }
+
     }
-    
-    
+
 }

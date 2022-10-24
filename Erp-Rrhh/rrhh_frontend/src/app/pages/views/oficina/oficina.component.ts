@@ -11,6 +11,8 @@ import { InfraestructuraService } from '../infraestructura/infraestructura.servi
 import { Infraestructura } from '../../../entities/infraestructura';
 import { tap } from 'rxjs/operators';
 import { ParametrosReporteOficina } from '../../../parametros/ParametrosReporteOficina';
+import {catchError} from 'rxjs/operators';
+import {throwError} from 'rxjs';
 
 @Component({
   selector: 'app-oficina',
@@ -19,7 +21,7 @@ import { ParametrosReporteOficina } from '../../../parametros/ParametrosReporteO
 })
 export class OficinaComponent implements OnInit {
 
-  parametrosReportePersonal: ParametrosReporteOficina =  new ParametrosReporteOficina();
+  parametrosReporteOficina: ParametrosReporteOficina =  new ParametrosReporteOficina();
   oficina: Oficina;
   oficinas: Oficina[];
   pisos: Piso[];
@@ -27,6 +29,7 @@ export class OficinaComponent implements OnInit {
   infraestructuras: Infraestructura[];
   infraestructura: Infraestructura;
   modalOptions: NgbModalOptions;
+  modalOptionsReporte: NgbModalOptions;
   tituloPanel: string = "OFICINAS";
 
   titulomodal: string;
@@ -46,6 +49,9 @@ export class OficinaComponent implements OnInit {
   estado:string;
   pageSize:number;
   /*****************************/
+  reporteUrl:string;
+  cargando: boolean;
+  nombreReporte: string;
 
   constructor(private activateRoute: ActivatedRoute,  private ngModal: NgbModal,
     private paginadorService: PaginadorService, private oficinaService: OficinaService,
@@ -54,6 +60,12 @@ export class OficinaComponent implements OnInit {
         backdrop: 'static',
         backdropClass: 'customBackdrop',
         keyboard: false
+      };
+      this.modalOptionsReporte = {
+        backdrop: 'static',
+        backdropClass: 'customBackdrop',
+        keyboard: false,
+        size: 'xl'
       };
   }
 
@@ -82,6 +94,7 @@ export class OficinaComponent implements OnInit {
   }
 
   getAllPiso(infraestructura) {
+    console.log(infraestructura);
     this.pisoService.getAllPiso(infraestructura)
     .subscribe((response) => {
       this.pisos = response;
@@ -152,6 +165,7 @@ export class OficinaComponent implements OnInit {
 
     if (disparador != "disparador") {
       this.parametrosBusqueda[clave] = valor;
+      this.parametrosReporteOficina.idPiso= valor;
     }
 
     if (ejecutarBusqueda == true) {
@@ -181,6 +195,67 @@ export class OficinaComponent implements OnInit {
   };
 
   close() {
+    this.ngModal.dismissAll();
+  }
+
+  getCargarReporte(reporteModal, tipo){
+    console.log(tipo);
+    this.parametrosReporteOficina.tipo = tipo;
+    if (tipo === 'pdf') {
+      this.ngModal.open(reporteModal, this.modalOptionsReporte);
+      this.deletehijo();
+    } else {
+      this.getReporte(tipo);
+    }        
+  }
+
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporte(this.parametrosReporteOficina.tipo);
+  }
+
+  getReporte(tipo){
+    this.cargando = true;
+    console.log(this.parametrosReporteOficina);
+    this.oficinaService.getReporte(this.parametrosReporteOficina).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/'+tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte(tipo);
+    });
+  }
+
+  visualizarReporte(tipo) {   
+    if (tipo === 'pdf') {
+      const reporte = document.createElement('embed');
+      reporte.setAttribute('style', 'display:block;');
+      reporte.src = this.reporteUrl;
+      reporte.type = 'application/pdf';
+      reporte.width = '100%';
+      reporte.height = '600px';
+      document.getElementById('pdfvizualizador').appendChild(reporte);
+    }
+
+    if (tipo === 'xlsx') {
+      const reporte = document.createElement('a');
+      reporte.setAttribute('style', 'display:none;');
+      document.body.appendChild(reporte);
+      reporte.href = this.reporteUrl;
+      reporte.download = this.nombreReporte + '.' + tipo;
+      reporte.click();
+    }
+  }
+
+  closeReporte(): void {
     this.ngModal.dismissAll();
   }
 

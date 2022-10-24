@@ -16,11 +16,11 @@
 	<parameter name="usuario" class="java.lang.String"/>
 	<parameter name="dirmagua" class="java.lang.String"/>
 	<parameter name="dirlogopie" class="java.lang.String"/>
-	<parameter name="idpiso" class="java.lang.Long"/>
+	<parameter name="idPiso" class="java.lang.Long"/>
 	<queryString language="SQL">
 		<![CDATA[select o.*, i.id_infraestructura,  i.descripcion as infraestrucura, p.nombre as piso
 from rrhh.oficina o join rrhh.piso p on p.id_piso = o.id_piso join rrhh.infraestructura i on i.id_infraestructura = p.id_infraestructura 
-where o.estado and i.id_infraestructura =  $P{idInfraestructura}  and p.id_piso =  $P{idpiso} 
+where o.estado and i.id_infraestructura =  $P{idInfraestructura}  and p.id_piso =  $P{idPiso} 
 order by i.descripcion, p.nombre]]>
 	</queryString>
 	<field name="id_oficina" class="java.lang.Long">

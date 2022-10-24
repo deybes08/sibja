@@ -4,37 +4,38 @@
             <div class="col-md-2 text-left">
                 Total {{total}}
             </div>
+            
             <div class="col-md-3">
-                <label for="infraestructura">Infraestructura</label>
+                <label for="idInfraestructura">Infraestructura</label>
                 <select 
                 class="form-control small p-l-5 p-r-5" 
-                name="infraestructura" 
-                [(ngModel)]="infraestructura" 
-                (ngModelChange)="(getAllPiso(infraestructura))">
+                name="idInfraestructura" 
+                [(ngModel)]="parametrosReporteOficina.idInfraestructura" 
+                (ngModelChange)="(getAllPiso(parametrosReporteOficina))">
                     <option 
                     *ngFor="let infraestructura of infraestructuras" 
-                    [ngValue]="infraestructura">
+                    [ngValue]="infraestructura.idInfraestructura">
                         {{infraestructura.descripcion}}
                     </option>
                 </select>  
             </div>
             <div class="col-md-3">
-                <label for="piso">Piso</label>
+                <label for="idPiso">Piso</label>
                 <select 
                 class="form-control small p-l-5 p-r-5" 
-                name="piso" 
-                [(ngModel)]="piso" 
-                (ngModelChange)="(getBuscarOficina('idPiso',piso.idPiso,'busqueda', 0, true))">
+                name="idPiso" 
+                [(ngModel)]="parametrosReporteOficina.idPiso" 
+                (ngModelChange)="(getBuscarOficina('idPiso',parametrosReporteOficina.idPiso,'busqueda', 0, true))">
                     <option 
                     *ngFor="let piso of pisos" 
-                    [ngValue]="piso">
+                    [ngValue]="piso.idPiso">
                         {{piso.nombre}}
                     </option>
                 </select>  
             </div>
             <div class="col-md-4 text-right">
-                <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte(tipoPersonal, reporteModal,'pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
-                <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte(tipoPersonal, reporteModal, 'xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
+                <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte(reporteModal,'pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
+                <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte(reporteModal, 'xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
                 <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button>
 
                 <button 
@@ -159,3 +160,22 @@
         </button>
     </div>
 </ng-template>
+
+<!-- modal reporte-->
+<ng-template #reporteModal let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info" *ngIf="cargando">
+            <span class="spinner align-bottom"></span> <br>
+            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>      
+          </div>
+        <div id="pdfvizualizador">
+        </div>
+    </div>  
+    <div class="modal-footer">        
+        <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+  </ng-template>
+  <!-- fin modal reporte-->

@@ -76,6 +76,6 @@ export class OficinaService {
   }
 
   getReporte(parametros: any): Observable<any> {
-    return this.http.post<any>(`${this.host}/reporte`, parametros,httpOptionsPDF);
+    return this.http.post<any>(`${this.host}/reporte`, parametros, httpOptionsPDF);
   } 
 }
