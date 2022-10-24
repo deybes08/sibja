@@ -391,22 +391,71 @@ export class AdministradorSuppvComponent implements OnInit {
         }
         else{
           //hay diferencia y migramos uno por uno
-          this.madresSuppvMigraciones = this.madresSuppvMigraciones
-              .filter(aux => aux.fum == auxMigrado.fum && aux.permitido == 'SI');
-          if(this.madresSuppvMigraciones != undefined){
-            if(this.madresSuppvMigraciones[0].idCorresponsabilidadMadre != null){
-              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+          var auxResp = this.madresSuppvMigraciones.filter(aux => aux.permitido == 'SI');
+          if(auxResp.length > 0){
+            var auxMigrado = auxResp[0];
+            this.madresSuppvMigraciones = this.madresSuppvMigraciones.filter(aux => aux.fum == auxMigrado.fum);
+            if(this.madresSuppvMigraciones.length > 0){
+              if(this.madresSuppvMigraciones[0].idCorresponsabilidadMadre != null){
+                this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+              }
+              else{
+                //La estatura promedio de las mujeres en Bolivia es 153,4 centímetros (cm). La talla aumentó 1,2 centímetros 
+                //comparando los registros de entre 2008 y 2016. Las más altas están en Santa Cruz, 
+                //después se ubican las nacidas en Beni y Tarija.
+                this.madresSuppvMigraciones.forEach(element => {
+                  element.tallaCm = 153.4;
+                  element.embarazo = "ÚNICO";
+                });
+                this.crearSubsidioMigrado(this.madresSuppvMigraciones);
+              }
             }
-            else{
-              //La estatura promedio de las mujeres en Bolivia es 153,4 centímetros (cm). La talla aumentó 1,2 centímetros 
-              //comparando los registros de entre 2008 y 2016. Las más altas están en Santa Cruz, 
-              //después se ubican las nacidas en Beni y Tarija.
-              this.madresSuppvMigraciones.forEach(element => {
-                element.tallaCm = 153.4;
-                element.embarazo = "ÚNICO";
-              });
-              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
-            }
+          }
+          else{
+            this.paqueteHabilitadoService.getPaqueteHabilitadoBeneficiario(this.beneficiarioCondicion.beneficiario.idpersona)
+            .subscribe((response) => {
+              this.paqueteHabilitados = response;
+
+              if(response.length == 0){//no existe ningun subsidio
+                //mostrar en una tabla decir que no se migrara por errores
+                swal.fire({
+                  title: 'Mensaje',
+                  html:
+                  `<b>No se puede migrar porque existe observaciones en los registros.</b>`,
+                  icon: 'success',
+                  confirmButtonColor: '#3085d6',
+                  confirmButtonText: 'Si'
+                })
+                .then((result) => {
+      
+                });
+
+                this.verBeneficiariaTitularSuppv = true;
+                this.verDatosTitularSuppv = true;
+                this.verTitularSuppv = false;
+                this.verBotonTitularSuppv= true;
+        
+                this.verControlesSUPPV = true;
+        
+                this.buscarCorresponsabilidad(this.beneficiarioCondicion.beneficiario);
+              }
+              else{//existe por lo menos 1 subsidio
+                this.verControlesSUPPV = false;
+        
+                var ltDuplicados = new Array();
+                this.paqueteHabilitados.forEach(element => {
+                  ltDuplicados.push(element.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString());
+                });
+                this.nroEmbarazosLista = ltDuplicados.filter((item,index)=>{
+                  return ltDuplicados.indexOf(item) === index;
+                });
+                this.totalEmbarazo = this.nroEmbarazosLista.length;
+                var mayorEmbarazo = this.nroEmbarazosLista[this.nroEmbarazosLista.length - 1];
+                this.nroEmbarazoLista = mayorEmbarazo.toString();
+                this.getEmabarazo(mayorEmbarazo);
+              }
+            });
+
           }
         }
       }
@@ -3144,4 +3193,10 @@ export class AdministradorSuppvComponent implements OnInit {
     });
   }
 
+  // verPruebaSedem(){
+  //   this.madresSuppvMigracionService.getPruebaSedem()
+  //   .subscribe((response) => {
+  //     console.log(response);
+  //   });
+  // }
 }
