@@ -6,10 +6,13 @@ import bo.gob.bja.rrhhbackend.services.ICronogramaReposicionPermisoService;
 import bo.gob.bja.rrhhbackend.services.IPermisoEspecialService;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import static java.util.function.Predicate.isEqual;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
@@ -44,18 +47,23 @@ public class CronogramaPermisoReposicionRestCtrl {
         Long idJustificacion = crogramaReposicion.getPermisoEspecial().getIdJustificacion();
         PermisoEspecial permisoSolicitado = permisoEspecialService.findById(idJustificacion);
                
-
-        System.out.println("fecha sol: "+ permisoSolicitado.getFechaSolicitud());
+        
+        
+        System.out.println("fecha sol: "+ permisoSolicitado.getFechaInicio());
         System.out.println("fecha que repondra: "+ crogramaReposicion.getFecha());
         
-        if ( verificaCompletado(idJustificacion, crogramaReposicion.getFecha())) {
+        LocalDate fechaSol = permisoSolicitado.getFechaInicio();
+        
+        LocalDate fecRep = LocalDate.ofInstant(crogramaReposicion.getFecha().toInstant(), ZoneId.systemDefault());
+        
+        
+        if ( verificaCompletado(idJustificacion, crogramaReposicion.getFecha())) {            
             
-            
-            if( permisoSolicitado.getFechaSolicitud().toString() == crogramaReposicion.getFecha().toString() ){
+            if( fechaSol.compareTo(fecRep)==0 ){
                 response.put("mensaje", "No puede agregar la misma fecha de solicitud.");
                 return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
             }else{
-                CronogramaReposicionPermiso croogramaNew;            
+                CronogramaReposicionPermiso croogramaNew;
                 try {
                     crogramaReposicion.setEstadoRegistro(Boolean.TRUE);
                     croogramaNew = cronogramaPermisoReposicionService.save(crogramaReposicion);
