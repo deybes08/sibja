@@ -176,10 +176,6 @@ public class OficinaRestCtrl {
     public void reportePersonalMedico(HttpServletResponse response, @RequestBody ParametroReporteOficina parametroReporteOficina) throws JRException, IOException, SQLException {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
-
-        System.out.println("id infra: "+ parametroReporteOficina.getIdInfraestructura());
-        System.out.println("id piso: "+ parametroReporteOficina.getIdPiso());
-        System.out.println("tipo: "+ parametroReporteOficina.getTipo());
         
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
@@ -197,8 +193,6 @@ public class OficinaRestCtrl {
         datos.put("usuario", usuario.getUsuario());
         datos.put("idInfraestructura", parametroReporteOficina.getIdInfraestructura());
         datos.put("idPiso", parametroReporteOficina.getIdPiso());
-
-        System.out.println("datos" + datos);
 
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
