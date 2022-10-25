@@ -109,7 +109,7 @@
                         </div>
                         <div class="stats-content">
                             <div class="stats-title text-white-lighter text-center">
-                                <h4>No se encotro un Contrato o Item</h4>
+                                <h4>No se encontró un Contrato o Item</h4>
                             </div>
                             <div class="stats-number m-b-5">
                                 ACTIVO
@@ -213,16 +213,16 @@
                 </table>
 
                 <ngb-pagination 
-                class="d-flex justify-content-center table-responsive" 
-                *ngIf="memorandums?.length>0" 
-                (pageChange)="cambioPagina($event)" 
-                [collectionSize]="totalElements" 
-                [(page)]="currenPage"
-                [pageSize]="itemsPage" 
-                [maxSize]="10" 
-                [rotate]="true" 
-                [boundaryLinks]="true"
-                >
+                    class="d-flex justify-content-center table-responsive" 
+                    *ngIf="memorandums?.length>0" 
+                    (pageChange)="cambioPagina($event)" 
+                    [collectionSize]="totalElements" 
+                    [(page)]="currenPage"
+                    [pageSize]="itemsPage" 
+                    [maxSize]="10" 
+                    [rotate]="true" 
+                    [boundaryLinks]="true"
+                    >
                     <ng-template ngbPaginationPrevious>Anterior</ng-template>
                     <ng-template ngbPaginationNext>Siguiente</ng-template>
                 </ngb-pagination>
@@ -256,22 +256,32 @@
                                 >
                                     <i class="fa fa-person-booth"></i>
                                 </button>
+
+                                <button 
+                                class="btn btn-warning" 
+                                type="button" 
+                                title="EDITAR ASIGNACIÓN"
+                                (click)="amMemorandumDesignacion(memorandumDesignacion, amDesignacion)"
+                                >
+                                    <i class="fa fa-edit"></i>
+                                </button>
+
                             </td>
                         </tr>
                     </tbody>
                 </table>
 
                 <ngb-pagination 
-                class="d-flex justify-content-center table-responsive" 
-                *ngIf="memorandumsDesignacion?.length>0" 
-                (pageChange)="cambioPagina($event)" 
-                [collectionSize]="totalElements" 
-                [(page)]="currenPage"
-                [pageSize]="itemsPage" 
-                [maxSize]="10" 
-                [rotate]="true" 
-                [boundaryLinks]="true"
-                >
+                    class="d-flex justify-content-center table-responsive" 
+                    *ngIf="memorandumsDesignacion?.length>0" 
+                    (pageChange)="cambioPagina($event)" 
+                    [collectionSize]="totalElements" 
+                    [(page)]="currenPage"
+                    [pageSize]="itemsPage" 
+                    [maxSize]="10" 
+                    [rotate]="true" 
+                    [boundaryLinks]="true"
+                    >
                     <ng-template ngbPaginationPrevious>Anterior</ng-template>
                     <ng-template ngbPaginationNext>Siguiente</ng-template>
                 </ngb-pagination>
@@ -345,17 +355,17 @@
     </div>
     <div class="modal-footer">
         <button 
-        class="btn btn-success" 
-        (click)="create()" 
-        [disabled]="myForm.invalid">
-            <i class="fas fa-check"></i> 
-            Guardar
-        </button>
+            class="btn btn-success" 
+            (click)="create()" 
+            [disabled]="myForm.invalid">
+                <i class="fas fa-check"></i> 
+                Guardar
+        </button>        
         <button 
-        class="btn btn-danger" 
-        (click)="close()">
-            <i class="fas fa-times"></i> 
-            Cerrar
+            class="btn btn-danger" 
+            (click)="close()">
+                <i class="fas fa-times"></i> 
+                Cerrar
         </button>
     </div>
 </ng-template>
@@ -453,17 +463,26 @@
     </div>
     <div class="modal-footer">
         <button 
-        class="btn btn-success" 
-        (click)="createMemorandumDesignacion()" 
-        [disabled]="myForm.invalid">
-            <i class="fas fa-check"></i> 
-            Guardar
+            *ngIf="!editarMemorandum"
+            class="btn btn-success" 
+            (click)="createMemorandumDesignacion()" 
+            [disabled]="myForm.invalid">
+                <i class="fas fa-check"></i> 
+                Guardar
         </button>
         <button 
-        class="btn btn-danger" 
-        (click)="close()">
-            <i class="fas fa-times"></i> 
-            Cerrar
+            *ngIf="editarMemorandum"
+            class="btn btn-warning" 
+            (click)="updateMemorandumDesignacion()" 
+            [disabled]="myForm.invalid">
+                <i class="fas fa-edit"></i> 
+                Editar
+        </button>
+        <button 
+            class="btn btn-danger" 
+            (click)="close()">
+                <i class="fas fa-times"></i> 
+                Cerrar
         </button>
     </div>
 </ng-template>

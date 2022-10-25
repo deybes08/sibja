@@ -30,7 +30,7 @@ export class OficinaComponent implements OnInit {
   infraestructura: Infraestructura;
   modalOptions: NgbModalOptions;
   modalOptionsReporte: NgbModalOptions;
-  tituloPanel: string = "OFICINAS";
+  tituloPanel: string = "ÁREAS";
 
   titulomodal: string;
   nuevo: boolean;
