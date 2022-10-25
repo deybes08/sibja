@@ -413,7 +413,6 @@ export class AdministradorSuppvComponent implements OnInit {
         }
         else{
           //hay diferencia y migramos uno por uno
-<<<<<<< HEAD
           var auxResp = this.madresSuppvMigraciones.filter(aux => aux.permitido == 'SI');
           if(auxResp.length > 0){
             var auxMigrado = auxResp[0];
@@ -432,23 +431,6 @@ export class AdministradorSuppvComponent implements OnInit {
                 });
                 this.crearSubsidioMigrado(this.madresSuppvMigraciones);
               }
-=======
-          this.madresSuppvMigraciones = this.madresSuppvMigraciones
-              .filter(aux => aux.fum == auxMigrado.fum && aux.permitido == 'SI');
-          if(this.madresSuppvMigraciones != undefined){
-            if(this.madresSuppvMigraciones[0].idCorresponsabilidadMadre != null){
-              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
-            }
-            else{
-              //La estatura promedio de las mujeres en Bolivia es 153,4 centímetros (cm). La talla aumentó 1,2 centímetros
-              //comparando los registros de entre 2008 y 2016. Las más altas están en Santa Cruz,
-              //después se ubican las nacidas en Beni y Tarija.
-              this.madresSuppvMigraciones.forEach(element => {
-                element.tallaCm = 153.4;
-                element.embarazo = "ÚNICO";
-              });
-              this.crearSubsidioMigrado(this.madresSuppvMigraciones);
->>>>>>> f75064f8268a8d0fe2381aefe11813bd3c0628ef
             }
           }
           else{
@@ -665,10 +647,6 @@ export class AdministradorSuppvComponent implements OnInit {
               this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitadoNuevoEdicion.controlSubsidio)
               .subscribe((response) => {
                 this.paqueteHabilitadoNuevoEdicion.controlSubsidio = response.controlSubsidio;
-<<<<<<< HEAD
-=======
-
->>>>>>> f75064f8268a8d0fe2381aefe11813bd3c0628ef
                 this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoNuevoEdicion)
                 .subscribe((response) => {
                   this.paqueteHabilitado = response.paqueteHabilitado;
@@ -3237,7 +3215,6 @@ export class AdministradorSuppvComponent implements OnInit {
     });
   }
 
-<<<<<<< HEAD
   // verPruebaSedem(){
   //   this.madresSuppvMigracionService.getPruebaSedem()
   //   .subscribe((response) => {
@@ -3254,7 +3231,6 @@ export class AdministradorSuppvComponent implements OnInit {
       this.titulomodal = 'PAQUETES RECOGIDOS EN SEDEM';
     });
   }
-=======
   openModalReporte(idPersona: number, reportesubsidio) {
     console.log('ID: ', idPersona);
     this.cargandoReporte = true;
@@ -3288,5 +3264,4 @@ export class AdministradorSuppvComponent implements OnInit {
     document.getElementById('pdfvizualizador').appendChild(reporte);
   }
 
->>>>>>> f75064f8268a8d0fe2381aefe11813bd3c0628ef
 }
