@@ -2,17 +2,17 @@
     <div class="panel-body">
         <div class="row">
             <div class="col-md-3 text-center">
-                <img 
-                *ngIf="empleado?.foto" 
+                <img
+                *ngIf="empleado?.foto"
                 src="{{rutaImagen+empleado.foto}}"
-                alt="{{empleado.foto}}" 
-                class="img-thumbnail rounded mx-auto" 
+                alt="{{empleado.foto}}"
+                class="img-thumbnail rounded mx-auto"
                 style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
-    
-                <img  
-                *ngIf="!empleado?.foto" 
+
+                <img
+                *ngIf="!empleado?.foto"
                 src="{{rutaImagenDefault}}"
-                class="img-thumbnail rounded" 
+                class="img-thumbnail rounded"
                 style="width: 150px;">
             </div>
             <div class="col-md-4 text-left">
@@ -20,9 +20,9 @@
                     <b>
                         <label class="text-info mr-2">NOMBRE COMPLETO:</label>
                         <label>
-                            {{empleado.primerApellido + " " + 
+                            {{empleado.primerApellido + " " +
                             (empleado.segundoApellido!=null?empleado.segundoApellido:'') + " " +
-                            (empleado.tercerApellido!=null?empleado.tercerApellido:'') + " " + 
+                            (empleado.tercerApellido!=null?empleado.tercerApellido:'') + " " +
                             empleado.nombres}}
                         </label>
                     </b>
@@ -129,18 +129,18 @@
             <div class="col-md-4 text-left">Total {{total}}</div>
             <div class="col-md-4">
                 <div class="input-group">
-                    <input 
-                    type="text" 
-                    class="form-control" 
-                    name="buscar" 
-                    (keyup.enter)="getBuscarCurso()" 
-                    [(ngModel)]="buscar" 
+                    <input
+                    type="text"
+                    class="form-control"
+                    name="buscar"
+                    (keyup.enter)="getBuscarCurso()"
+                    [(ngModel)]="buscar"
                     (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
-                        <button 
-                        class="btn btn-info" 
-                        type="button" 
-                        title="BUSCAR" 
+                        <button
+                        class="btn btn-info"
+                        type="button"
+                        title="BUSCAR"
                         (click)="getBuscarCurso()">
                             <i class="fa fa-search"></i>
                         </button>
@@ -148,37 +148,42 @@
                 </div>
             </div>
             <div class="col-md-4 text-right">
-                <a 
-                class="btn btn-dark text-white mr-1" 
-                title="TITULO" 
+                <a
+                class="btn btn-dark text-white mr-1"
+                title="TITULO"
                 [routerLink]="[rutaTitulo, empleado.idpersona]">
                     <i class="fas fa-address-book"> TITULO</i>
                 </a>
-
-                <a 
-                class="btn btn-dark text-white mr-1" 
-                title="CAS" 
+                <a
+                  class="btn btn-primary text-white mr-1"
+                  title="CURSOS"
+                  [routerLink]="[rutaCurso, empleado.idpersona]">
+                  <i class="fas fa-list-alt"> CURSOS</i>
+                </a>
+                <a
+                class="btn btn-dark text-white mr-1"
+                title="CAS"
                 [routerLink]="[rutaCas, empleado.idpersona]">
                     <i class="fas fa-address-card"> CAS</i>
                 </a>
 
-                <a 
-                class="btn btn-dark text-white mr-1" 
-                title="DOCUMENTOS" 
+                <a
+                class="btn btn-dark text-white mr-1"
+                title="DOCUMENTOS"
                 [routerLink]="[rutaDocumento, empleado.idpersona]">
                     <i class="fas fa-folder"> REQUISITOS</i>
                 </a>
 
-                <a 
-                title="VOLVER A FILE PERSONAL" 
-                class="btn btn-md btn-black mr-1" 
+                <a
+                title="VOLVER A FILE PERSONAL"
+                class="btn btn-md btn-black mr-1"
                 [routerLink]="[ruta]">
                     <i class="fa fa-arrow-left"></i>
                 </a>
 
-                <a 
-                title="NUEVO REGISTRO TITULO" 
-                class="btn btn-md btn-primary" 
+                <a
+                title="NUEVO REGISTRO TITULO"
+                class="btn btn-md btn-primary"
                 (click)="amCurso(undefined,am)">
                     <i class="fa fa-plus"></i>
                 </a>
@@ -214,29 +219,29 @@
                                 <label class="label label-danger" *ngIf="curso.estado=='ANULADO'" >ANULADO</label>
                             </td>
                             <td>
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-warning mr-1" 
-                                [hidden]="curso.estado!='ENTREGADO'" 
-                                title="EDITAR CURSO" 
+                                <a
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-warning mr-1"
+                                [hidden]="curso.estado!='ENTREGADO'"
+                                title="EDITAR CURSO"
                                 (click)="amCurso(curso,am)">
                                     <i class="fa fa-edit"></i>
                                 </a>
 
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-success mr-1" 
-                                [hidden]="curso.estado!='ENTREGADO'" 
-                                title="VERIFICAR CURSO" 
+                                <a
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-success mr-1"
+                                [hidden]="curso.estado!='ENTREGADO'"
+                                title="VERIFICAR CURSO"
                                 (click)="verificarCurso(curso)">
                                     <i class="fa fa-check"></i>
                                 </a>
 
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-danger" 
-                                [hidden]="curso.estado=='ANULADO' || curso.estado=='VERIFICADO'" 
-                                title="ANULAR REGISTRO" 
+                                <a
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-danger"
+                                [hidden]="curso.estado=='ANULADO' || curso.estado=='VERIFICADO'"
+                                title="ANULAR REGISTRO"
                                 (click)="anularCurso(curso)">
                                     <i class="fa fa-trash"></i>
                                 </a>
@@ -245,15 +250,15 @@
                     </tbody>
                 </table>
             </div>
-            <ngb-pagination 
-            class="d-flex justify-content-center table-responsive" 
-            *ngIf="cursos?.length>0" 
-            (pageChange)="cambioPagina($event)" 
-            [collectionSize]="totalElements" 
+            <ngb-pagination
+            class="d-flex justify-content-center table-responsive"
+            *ngIf="cursos?.length>0"
+            (pageChange)="cambioPagina($event)"
+            [collectionSize]="totalElements"
             [(page)]="currenPage"
-            [pageSize]="itemsPage" 
-            [maxSize]="10" 
-            [rotate]="true" 
+            [pageSize]="itemsPage"
+            [maxSize]="10"
+            [rotate]="true"
             [boundaryLinks]="true"
             >
                 <ng-template ngbPaginationPrevious>Anterior</ng-template>
@@ -277,15 +282,15 @@
                     <div>
                         <b class="text-danger">*</b><label for="fecharealizada">Fecha Realizada</label>
                     </div>
-                    <input 
-                    [matDatepicker]="miDatepicker" 
-                    class="form-control" 
-                    [(ngModel)]="curso.fecharealizada" 
-                    name="fecharealizada" 
-                    style="display: inline; width:auto" 
+                    <input
+                    [matDatepicker]="miDatepicker"
+                    class="form-control"
+                    [(ngModel)]="curso.fecharealizada"
+                    name="fecharealizada"
+                    style="display: inline; width:auto"
                     #fecharealizada="ngModel"
-                    [ngClass]="{'is-invalid': fecharealizada?.errors && (fecharealizada?.touched || fecharealizada?.dirty), 'is-valid':fecharealizada?.valid}" 
-                    readonly 
+                    [ngClass]="{'is-invalid': fecharealizada?.errors && (fecharealizada?.touched || fecharealizada?.dirty), 'is-valid':fecharealizada?.valid}"
+                    readonly
                     required>
                     <mat-datepicker-toggle [for]="miDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
                     <mat-datepicker #miDatepicker></mat-datepicker>

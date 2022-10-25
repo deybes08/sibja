@@ -40,6 +40,7 @@ export class CasComponent implements OnInit {
   rutaCurso: string = '/curso';
   rutaTitulo: string = '/titulo';
   rutaDocumento: string = '/documento';
+  rutaCas: string = '/cas';
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
   verContrato: Boolean = false;
@@ -51,7 +52,7 @@ export class CasComponent implements OnInit {
   currenPage:number;
   totalElements:number;
   totalPages:number;
-  pagina:number=0;  
+  pagina:number=0;
 
   buscar:string;
   estado:string;
@@ -59,13 +60,13 @@ export class CasComponent implements OnInit {
   /*****************************/
 
   constructor(
-    private activateRoute: ActivatedRoute, 
+    private activateRoute: ActivatedRoute,
     private empleadoService: EmpleadoService,
-    private condicionLaboralService: CondicionlaboralService, 
+    private condicionLaboralService: CondicionlaboralService,
     private ngModal: NgbModal,
-    private paginadorService: PaginadorService, 
+    private paginadorService: PaginadorService,
     private casService: CasService
-  ) { 
+  ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
@@ -106,7 +107,7 @@ export class CasComponent implements OnInit {
             this.contratoInformacion = response;
             this.verContrato = true;
             this.verItem = false;
-            this.verInactivo = false; 
+            this.verInactivo = false;
           });
         } else {
           this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
@@ -182,7 +183,7 @@ export class CasComponent implements OnInit {
   getBuscarCas() {
     this.casService
     .getAllCasByCodigo(
-      this.pagina, 
+      this.pagina,
       this.filePersonal.idFilePersonal,
       this.buscar == '' ? '*' : this.buscar
       )
@@ -214,7 +215,7 @@ export class CasComponent implements OnInit {
   }
 
   cambioPagina(event) {
-    this.pagina = event-1; 
+    this.pagina = event-1;
     this.getBuscarCas();
   };
 
