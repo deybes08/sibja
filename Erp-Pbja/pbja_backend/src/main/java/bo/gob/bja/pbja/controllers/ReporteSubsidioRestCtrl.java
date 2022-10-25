@@ -46,6 +46,10 @@ public class ReporteSubsidioRestCtrl {
         Path dirlogo1 = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirlogo2 = Paths.get(rutalogo).resolve("logoSubsidio.png").toAbsolutePath();
         Path dirlogo3 = Paths.get(rutalogo).resolve("logoMinSalud.png").toAbsolutePath();
+        Path dirlogo4 = Paths.get(rutalogo).resolve("5.png").toAbsolutePath();
+        Path dirlogo5 = Paths.get(rutalogo).resolve("6.png").toAbsolutePath();
+        Path dirlogo6 = Paths.get(rutalogo).resolve("7.png").toAbsolutePath();
+        Path dirlogo7 = Paths.get(rutalogo).resolve("8.png").toAbsolutePath();
 
         Path reporte = Paths.get(rutareporte + "/subsidio").resolve("FormularioSubsidio.jrxml").toAbsolutePath();
         File file = ResourceUtils.getFile(reporte.toString());
@@ -57,7 +61,11 @@ public class ReporteSubsidioRestCtrl {
         datos.put("logoSubsidio", dirlogo2.toString());
         datos.put("logoMin", dirlogo3.toString());
         datos.put("isVisible", false);
-        datos.put("format", "pdf");
+        datos.put("format", dirlogo4.toString());
+        datos.put("img5", dirlogo4.toString());
+        datos.put("img6", dirlogo5.toString());
+        datos.put("img7", dirlogo6.toString());
+        datos.put("img8", dirlogo7.toString());
 
         String tipo = "pdf";
 

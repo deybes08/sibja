@@ -19,6 +19,10 @@
 	<parameter name="isVisible" class="java.lang.Boolean" isForPrompting="false">
 		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
 	</parameter>
+	<parameter name="img5" class="java.lang.String"/>
+	<parameter name="img6" class="java.lang.String"/>
+	<parameter name="img7" class="java.lang.String"/>
+	<parameter name="img8" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[select per.telefono,
        per.direccion,
@@ -339,7 +343,7 @@ where b.idpersona = $P{idpersona}
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="10" isBold="true"/>
+					<font fontName="Arial" size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[BONO JUANA AZURDUY]]></text>
 			</staticText>
@@ -348,7 +352,7 @@ where b.idpersona = $P{idpersona}
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="8" isBold="false"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[FORMULARIO ÚNICO DEL SUBSIDIO UNIVERSAL PRENATAL POR LA VIDA]]></text>
 			</staticText>
@@ -357,7 +361,7 @@ where b.idpersona = $P{idpersona}
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="10" isBold="false"/>
+					<font fontName="Arial" size="10" isBold="false"/>
 				</textElement>
 				<text><![CDATA[CORRELATIVO FORMULARIO]]></text>
 			</staticText>
@@ -1628,7 +1632,7 @@ where b.idpersona = $P{idpersona}
 				</graphicElement>
 			</line>
 			<subreport>
-				<reportElement x="452" y="4" width="143" height="330" uuid="45447132-9bbf-4723-be66-264d8e9239a1">
+				<reportElement x="452" y="4" width="143" height="330" uuid="5075e05a-bdae-40c2-88a7-407ca775c2e2">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -1639,12 +1643,15 @@ where b.idpersona = $P{idpersona}
 				</subreportParameter>
 				<subreportParameter name="beneficiaria">
 					<subreportParameterExpression><![CDATA[$F{nombres} + " " + $F{primer_apellido} + " " + $F{segundo_apellido}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="img5">
+					<subreportParameterExpression><![CDATA[$P{img5}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
 				<subreportExpression><![CDATA["recursos/reportes/subsidio/Paquete1.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport>
-				<reportElement x="304" y="4" width="143" height="330" uuid="a472d17d-e7c0-4058-89c0-3ee5987662fb">
+				<reportElement x="304" y="4" width="143" height="330" uuid="97a4b2a1-5ff0-488e-be9c-e5a5294b3dfd">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -1655,12 +1662,15 @@ where b.idpersona = $P{idpersona}
 				</subreportParameter>
 				<subreportParameter name="beneficiaria">
 					<subreportParameterExpression><![CDATA[$F{nombres} + " " + $F{primer_apellido} + " " + $F{segundo_apellido}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="img6">
+					<subreportParameterExpression><![CDATA[$P{img6}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
 				<subreportExpression><![CDATA["recursos/reportes/subsidio/Paquete2.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport>
-				<reportElement x="156" y="4" width="143" height="330" uuid="9853bc34-e166-44fb-9d93-62286cec6661">
+				<reportElement x="156" y="4" width="143" height="330" uuid="3635876f-d05f-4b74-8f07-2e379a19e9c7">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -1671,12 +1681,15 @@ where b.idpersona = $P{idpersona}
 				</subreportParameter>
 				<subreportParameter name="beneficiaria">
 					<subreportParameterExpression><![CDATA[$F{nombres} + " " + $F{primer_apellido} + " " + $F{segundo_apellido}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="img7">
+					<subreportParameterExpression><![CDATA[$P{img7}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
 				<subreportExpression><![CDATA["recursos/reportes/subsidio/Paquete3.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport>
-				<reportElement x="8" y="4" width="143" height="330" uuid="5468b92b-8100-48fe-9115-39b1707a0ef2">
+				<reportElement x="8" y="4" width="143" height="330" uuid="c772c8bf-c990-435f-9dd2-6842c235273f">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -1687,6 +1700,9 @@ where b.idpersona = $P{idpersona}
 				</subreportParameter>
 				<subreportParameter name="beneficiaria">
 					<subreportParameterExpression><![CDATA[$F{nombres} + " " + $F{primer_apellido} + " " + $F{segundo_apellido}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="img8">
+					<subreportParameterExpression><![CDATA[$P{img8}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
 				<subreportExpression><![CDATA["recursos/reportes/subsidio/Paquete4.jasper"]]></subreportExpression>

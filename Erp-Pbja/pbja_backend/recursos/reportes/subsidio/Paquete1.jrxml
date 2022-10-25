@@ -14,6 +14,7 @@
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
 	<parameter name="idBeneficiario" class="java.lang.Long"/>
 	<parameter name="beneficiaria" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="img5" class="java.lang.String" isForPrompting="false"/>
 	<queryString language="SQL">
 		<![CDATA[SELECT ph.*,
 	cs.*,
@@ -124,7 +125,7 @@ WHERE
 					<bottomPen lineWidth="0.2"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[FECHA DE CONTROL MÉDICO]]></text>
 			</staticText>
@@ -137,7 +138,7 @@ WHERE
 					<bottomPen lineWidth="0.2"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[FECHA DE HABILITACIÓN]]></text>
 			</staticText>
@@ -150,7 +151,7 @@ WHERE
 					<bottomPen lineWidth="0.2"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[FECHA DE RECOJO]]></text>
 			</staticText>
@@ -159,14 +160,14 @@ WHERE
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
-				<imageExpression><![CDATA["C:/Users/luis.oros.BJA/Downloads/5.png"]]></imageExpression>
+				<imageExpression><![CDATA[$P{img5}]]></imageExpression>
 			</image>
 			<staticText>
 				<reportElement x="14" y="108" width="116" height="10" uuid="6ecaeb06-a022-4341-b1c9-b1054b86250d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="8" isBold="false"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[1ra Entrega]]></text>
 			</staticText>
@@ -175,7 +176,7 @@ WHERE
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="6" isBold="false"/>
+					<font fontName="Arial" size="6" isBold="false"/>
 				</textElement>
 				<text><![CDATA[FIRMA DEL MÉDICO]]></text>
 			</staticText>
@@ -187,7 +188,7 @@ WHERE
 					<bottomPen lineWidth="0.4"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="6" isBold="false"/>
+					<font fontName="Arial" size="6" isBold="false"/>
 				</textElement>
 				<text><![CDATA[SELLO DEL MÉDICO]]></text>
 			</staticText>
@@ -202,7 +203,7 @@ WHERE
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="8" isBold="true"/>
+					<font fontName="Arial" size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[CORRELATIVO FORMULARIO]]></text>
 			</staticText>
@@ -211,7 +212,7 @@ WHERE
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<imageExpression><![CDATA["C:/Users/luis.oros.BJA/Downloads/5.png"]]></imageExpression>
+				<imageExpression><![CDATA[$P{img5}]]></imageExpression>
 			</image>
 			<staticText>
 				<reportElement x="0" y="190" width="143" height="10" uuid="fd2a9971-0c29-4a02-833e-3d4c8ec68347">
@@ -225,7 +226,7 @@ WHERE
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="7" isBold="false"/>
+					<font fontName="Arial" size="7" isBold="false"/>
 					<paragraph leftIndent="0"/>
 				</textElement>
 				<text><![CDATA[BENEFICIRIA:]]></text>
@@ -239,7 +240,7 @@ WHERE
 					<topPen lineWidth="0.4"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="4"/>
+					<font fontName="Arial" size="4"/>
 				</textElement>
 				<textFieldExpression><![CDATA[UPPER("NOTA: EL EXTRAVÍO DEL TICKET INHABILITA EL RECOJO DEL SUBSIDIO UNIVERSAL PRENATAL POR LA VIDA")]]></textFieldExpression>
 			</textField>
@@ -253,7 +254,7 @@ WHERE
 					<bottomPen lineWidth="0.4"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="7"/>
+					<font fontName="Arial" size="7"/>
 				</textElement>
 				<textFieldExpression><![CDATA[UPPER("FECHA DE RECOJO")]]></textFieldExpression>
 			</textField>
@@ -268,7 +269,7 @@ WHERE
 					<bottomPen lineWidth="0.4"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="7"/>
+					<font fontName="Arial" size="7"/>
 				</textElement>
 				<textFieldExpression><![CDATA[UPPER("FECHA DE VIGENCIA")]]></textFieldExpression>
 			</textField>
@@ -283,7 +284,7 @@ WHERE
 					<topPen lineWidth="0.4"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="7"/>
+					<font fontName="Arial" size="7"/>
 					<paragraph leftIndent="0"/>
 				</textElement>
 				<textFieldExpression><![CDATA[UPPER("PUNTO SEDEM:")]]></textFieldExpression>
@@ -299,7 +300,7 @@ WHERE
 					<topPen lineWidth="0.4"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="7"/>
+					<font fontName="Arial" size="7"/>
 					<paragraph leftIndent="0"/>
 				</textElement>
 				<textFieldExpression><![CDATA[UPPER("CENTRO DE SALUD:")]]></textFieldExpression>
@@ -404,7 +405,7 @@ WHERE
 					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="7" isBold="false"/>
+					<font fontName="Arial" size="7" isBold="false"/>
 					<paragraph leftIndent="1"/>
 				</textElement>
 				<text><![CDATA[HASTA:]]></text>
@@ -414,7 +415,7 @@ WHERE
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="15" isBold="true"/>
+					<font fontName="Arial" size="15" isBold="true"/>
 				</textElement>
 				<text><![CDATA[100959]]></text>
 			</staticText>
@@ -423,7 +424,7 @@ WHERE
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="15" isBold="true"/>
+					<font fontName="Arial" size="15" isBold="true"/>
 				</textElement>
 				<text><![CDATA[N°]]></text>
 			</staticText>
