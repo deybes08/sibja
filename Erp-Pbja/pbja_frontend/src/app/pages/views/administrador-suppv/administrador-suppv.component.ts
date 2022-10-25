@@ -31,11 +31,14 @@ import { TipoDocumento } from '../../../entities/tipodocumento';
 import { TipoEmbarazo } from '../../../entities/TipoEmbarazo';
 import { Titular } from '../../../entities/titular';
 import { CorresponsabilidadSuppv } from '../../../entitiesSecondary/CorresponsabilidadSuppv';
+import { ItemSedem } from '../../../entitiesSecondary/itemSedem';
 import { MadresSuppvMigracion } from '../../../entitiesSecondary/MadresSuppvMigracion';
+import { PruebaSedem } from '../../../entitiesSecondary/pruebaSedem';
 import { RangoFechaPaquete } from '../../../parametros/RangoFechaPaquete';
 import { AsignacionCentroSaludService } from '../asignacion-centro-salud/asignacion-centro-salud.service';
 import { AsignacionTitularSuppvService } from '../asignacion-titular-suppv/asignacion-titular-suppv.service';
 import { BeneficiarioCondicionService } from '../beneficiario-condicion/beneficiario-condicion.service';
+import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { CausaAutorizacionSubsidioService } from '../causa-autorizacion-subsidio/causa-autorizacion-subsidio.service';
 import { CausaService } from '../causa/causa.service';
 import { ControlSubsidioService } from '../control-subsidio/control-subsidio.service';
@@ -187,6 +190,8 @@ export class AdministradorSuppvComponent implements OnInit {
   detalleAutorizacionTitularSubsidio: DetalleAutorizacionTitularSubsidio;
   asignacionCentroSalud: AsignacionCentroSalud;
   madresSuppvMigracion: MadresSuppvMigracion;
+  pruebaSedems: PruebaSedem[];
+  itemSedem: ItemSedem;
 
   tiposEmbarazo: TipoEmbarazo[];
   detallePaquetes: DetallePaquete[];
@@ -231,6 +236,7 @@ export class AdministradorSuppvComponent implements OnInit {
     , private tipoAreaService: TipoAreaService
     , private asignacionCentroSaludService: AsignacionCentroSaludService
     , private madresSuppvMigracionService: MadresSuppvMigracionService
+    , private beneficiarioService: BeneficiarioService
     ) {
     //'sm' | 'lg' | 'xl'
       this.modalOptions = {
@@ -3199,4 +3205,14 @@ export class AdministradorSuppvComponent implements OnInit {
   //     console.log(response);
   //   });
   // }
+
+  getAllSucursalSedem(pruebaSedemUno) {
+    console.log(this.beneficiarioCondicion.beneficiario);
+    this.beneficiarioService.getAllSucursalSedem(this.beneficiarioCondicion.beneficiario.nroDocumento).subscribe((response) => {
+      this.pruebaSedems = response;
+      
+      this.ngModal.open(pruebaSedemUno, this.modalOptionsGrande);
+      this.titulomodal = 'PAQUETES RECOGIDOS EN SEDEM';
+    });
+  }
 }

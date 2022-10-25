@@ -115,7 +115,7 @@ export class BeneficiarioComponent implements OnInit {
     this.getAllGenero();
     this.getAllPais();
     this.getAllTipoBeneficiarios();
-    this.getAllSucursalSedem();
+    //this.getAllSucursalSedem();
   }
 
   getBuscarBeneficiario() {
@@ -388,9 +388,11 @@ export class BeneficiarioComponent implements OnInit {
     return edadCadena;
   }
 
-  getAllSucursalSedem() {
-    this.beneficiarioService.getAllSucursalSedem().subscribe((response) => {
-      this.sucursalesSedem = response;
+  getAllSucursalSedem(documento) {
+    console.log("----------------------");
+    this.beneficiarioService.getAllSucursalSedem(documento).subscribe((response) => {
+      //this.sucursalesSedem = response;
+      console.log(response);
     });
   }
 }
