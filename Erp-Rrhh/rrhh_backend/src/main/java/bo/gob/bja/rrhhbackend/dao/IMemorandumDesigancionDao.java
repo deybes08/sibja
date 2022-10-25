@@ -6,6 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
 import bo.gob.bja.rrhhbackend.entities.MemorandumDesignacion;
+import java.util.List;
 
 public interface IMemorandumDesigancionDao extends JpaRepository<MemorandumDesignacion, Long> {
 
@@ -17,18 +18,27 @@ public interface IMemorandumDesigancionDao extends JpaRepository<MemorandumDesig
             + "inner join rrhh.file_personal fp on fp.id_file_personal = cl.id_file_personal \n"
             + "where upper(m.nro_memorandum) like concat('%', :nroMemorandum, '%') \n"
             + "and m.id_tipo_memorandum = :idTipoMemorandum and fp.id_file_personal = :idFilePersonal"
-            + " order by m.fecha_registro desc",
+            + " order by m.id_memorandum desc",
             countQuery = "select count(md.*) \n"
             + "from rrhh.memorandum_designacion md \n"
             + "inner join rrhh.memorandum m on md.id_memorandum = m.id_memorandum \n"
-            + "inner join rrhh.tipo_memorandum tm on tm.id_tipo_memorandum = m.id_tipo_memorandum \n"
+            + "inner join rrhh.tipo_memorandum tm on tm.id_tipo_mem7orandum = m.id_tipo_memorandum \n"
             + "inner join rrhh.condicion_laboral cl on cl.id_condicion_laboral = m.id_condicion_laboral \n"
             + "inner join rrhh.file_personal fp on fp.id_file_personal = cl.id_file_personal \n"
             + "where upper(m.nro_memorandum) like concat('%', :nroMemorandum, '%') \n"
             + "and m.id_tipo_memorandum = :idTipoMemorandum and fp.id_file_personal = :idFilePersonal",
-             nativeQuery = true)
+            nativeQuery = true)
     Page<MemorandumDesignacion> findByTipoMemorandumDesignacionAndFilePersonal(Long idTipoMemorandum, Long idFilePersonal,
             String nroMemorandum, Pageable pageable);
 
     MemorandumDesignacion findByEmpleadoIdpersonaAndActivoTrue(Long idPersona);
+
+    @Query(value = " update rrhh.memorandum m set memorandum_activo = false\n"
+            + "from rrhh.memorandum_designacion md, rrhh.condicion_laboral cl \n"
+            + "where cl.id_file_personal = :id_file_personal and m.id_tipo_memorandum = 1\n"
+            + "and cl.id_condicion_laboral = m.id_condicion_laboral \n"
+            + "and md.id_memorandum = m.id_memorandum\n"
+            + "returning * ", nativeQuery = true)
+    List<MemorandumDesignacion> bajaMemorandum(Long id_file_personal);
+
 }

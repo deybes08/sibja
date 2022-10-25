@@ -368,8 +368,7 @@ export class MemorandumComponent implements OnInit {
     });
   }
 
-  designacionMunicipio(memorandumDesignacion, asignar) {
-    console.log(memorandumDesignacion, asignar);
+  designacionMunicipio(memorandumDesignacion, asignar) {  
     if ( this.condicionLaboral !== null ) {
       this.memorandumDesignacion = memorandumDesignacion;
       this.ngModal.open(asignar, this.modalOptionsAsignar);

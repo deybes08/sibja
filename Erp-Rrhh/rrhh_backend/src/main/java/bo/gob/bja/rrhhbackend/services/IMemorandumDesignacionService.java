@@ -19,4 +19,6 @@ public interface IMemorandumDesignacionService {
     String nroMemorandum, Pageable pageable);
 
     public MemorandumDesignacion findByEmpleadoIdpersonaAndActivoTrue(Long idPersona);
+    
+    public List<MemorandumDesignacion> bajaMemorandum(Long id_file_personal);
 }
