@@ -57,12 +57,12 @@
                                 (click)="verificaEmbarazoBJA('VERIFICAR')">
                                     NUEVO
                                 </a>
-                                <!-- <a
+                                <a
                                 class="btn btn-success btn-sm mr-1"
-                                title="VERIFICAR NUEVO EMBARAZO"
-                                (click)="verPruebaSedem()">
+                                title="RETORNA PAQUETES RECOGIDOS"
+                                (click)="getAllSucursalSedem(pruebaSedemUno)">
                                     SEDEM
-                                </a> -->
+                                </a>
                             </div>
                         </div>
                     </div>
@@ -2413,5 +2413,52 @@
             <i class="fas fa-times"></i>
             Cerrar
         </button>
+    </div>
+</ng-template>
+
+
+
+<!-- modal SUBSIDIO FINALIZADO-->
+<ng-template #pruebaSedemUno let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+        <h4 class="modal-title">{{ titulomodal }}</h4>
+    </div>
+    <div class="modal-body">
+        
+        <table class="table table-bordered" *ngIf="pruebaSedems.Object?.length>0">
+            <thead>
+                
+                <tr style="background-color: #64635f70">
+                    <th>NroPaquete</th>
+                    <th>FechaEntrega</th>
+                    <th>NroFormulario</th>
+                    <th>TipoSubsidio</th>
+                    <th>TipoPuntoDistribucion</th>
+                    <th>NomSucursal</th>
+                    <th>Direccion</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr *ngFor="let itemSedem of pruebaSedems.Object; let i = index " >
+                    <td>{{ itemSedem.NroPaquete}}</td>                    
+                    <td>{{ itemSedem.FechaEntrega | date:'dd/MM/yyyy HH:mm'}}</td>
+                    <td>{{ itemSedem.NroFormulario }}</td>
+                    <td>{{ itemSedem.TipoSubsidio}}</td>
+                    <td>{{ itemSedem.TipoPuntoDistribucion }}</td>
+                    <td>{{ itemSedem.NomSucursal }}</td>
+                    <td>{{ itemSedem.Direccion }}</td>
+                    
+                </tr>
+            </tbody>
+        </table>
+        <div class="modal-footer">
+                    
+            <button
+            class="btn btn-danger"
+            (click)="close()">
+                <i class="fas fa-times"></i>
+                Cerrar
+            </button>
+        </div>
     </div>
 </ng-template>

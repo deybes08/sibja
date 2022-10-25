@@ -1,4 +1,4 @@
-export class itemSedem {
+export class ItemSedem {
 
     FechaEntrega: string;
     NroFormulario: string;
@@ -11,6 +11,4 @@ export class itemSedem {
     TipoPuntoDistribucion: string;
     NroTicket: string;
     NroDistribucion: string;
-    Persona: string;
-    Cedula: string;
 }
