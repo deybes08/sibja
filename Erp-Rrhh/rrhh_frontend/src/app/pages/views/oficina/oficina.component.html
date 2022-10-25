@@ -4,40 +4,45 @@
             <div class="col-md-2 text-left">
                 Total {{total}}
             </div>
-            <div class="col-md-4">
-                <label for="infraestructura">Infraestructura</label>
+            
+            <div class="col-md-3">
+                <label for="idInfraestructura">Infraestructura</label>
                 <select 
                 class="form-control small p-l-5 p-r-5" 
-                name="infraestructura" 
-                [(ngModel)]="infraestructura" 
-                (ngModelChange)="(getAllPiso(infraestructura))">
+                name="idInfraestructura" 
+                [(ngModel)]="parametrosReporteOficina.idInfraestructura" 
+                (ngModelChange)="(getAllPiso(parametrosReporteOficina))">
                     <option 
                     *ngFor="let infraestructura of infraestructuras" 
-                    [ngValue]="infraestructura">
+                    [ngValue]="infraestructura.idInfraestructura">
                         {{infraestructura.descripcion}}
                     </option>
                 </select>  
             </div>
-            <div class="col-md-4">
-                <label for="piso">Piso</label>
+            <div class="col-md-3">
+                <label for="idPiso">Piso</label>
                 <select 
                 class="form-control small p-l-5 p-r-5" 
-                name="piso" 
-                [(ngModel)]="piso" 
-                (ngModelChange)="(getBuscarOficina('idPiso',piso.idPiso,'busqueda', 0, true))">
+                name="idPiso" 
+                [(ngModel)]="parametrosReporteOficina.idPiso" 
+                (ngModelChange)="(getBuscarOficina('idPiso',parametrosReporteOficina.idPiso,'busqueda', 0, true))">
                     <option 
                     *ngFor="let piso of pisos" 
-                    [ngValue]="piso">
+                    [ngValue]="piso.idPiso">
                         {{piso.nombre}}
                     </option>
                 </select>  
             </div>
-            <div class="col-md-2 text-right">
+            <div class="col-md-4 text-right">
+                <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte(reporteModal,'pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
+                <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte(reporteModal, 'xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
+                <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button>
+
                 <button 
                 [disabled]="estadoBoton == false" 
                 [hidden]="!piso" 
                 href="javascript:void(0)" 
-                class="btn btn-md btn-primary mt-4" 
+                class="btn btn-md btn-primary m-l-5" 
                 (click)="amOficina(undefined,am)">
                     <i class="fa fa-plus"></i>
                 </button>
@@ -53,7 +58,7 @@
                     <thead>
                         <tr>
                             <th>Nro.</th>
-                            <th>Oficina</th>
+                            <th>Área</th>
                             <th>Opciones</th>
                         </tr>
                     </thead>
@@ -81,13 +86,20 @@
                     </tbody>
                 </table>
             </div>
-            <div class="paginador" *ngFor="let pagina of paginas;">
-                <div 
-                [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
-                (click)="getAllOficina('idPiso', piso.idPiso, 'paginador', pagina-1, true)">
-                    {{pagina}}
-                </div>
-            </div>
+            <ngb-pagination 
+                class="d-flex justify-content-center table-responsive" 
+                *ngIf="oficinas?.length>0" 
+                (pageChange)="cambioPagina($event)" 
+                [collectionSize]="totalElements" 
+                [(page)]="currenPage"
+                [pageSize]="itemsPage" 
+                [maxSize]="10" 
+                [rotate]="true" 
+                [boundaryLinks]="true"
+                >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+            </ngb-pagination>
         </div>
     </div>
 </panel>
@@ -104,7 +116,7 @@
             <div class="form-row">
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b>
-                    <label for="descripcion">Oficina</label>
+                    <label for="descripcion">Área</label>
                     <input 
                     type="text" 
                     [(ngModel)]="oficina.descripcion" 
@@ -148,3 +160,22 @@
         </button>
     </div>
 </ng-template>
+
+<!-- modal reporte-->
+<ng-template #reporteModal let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info" *ngIf="cargando">
+            <span class="spinner align-bottom"></span> <br>
+            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>      
+          </div>
+        <div id="pdfvizualizador">
+        </div>
+    </div>  
+    <div class="modal-footer">        
+        <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+  </ng-template>
+  <!-- fin modal reporte-->

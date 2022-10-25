@@ -80,6 +80,16 @@ export class MemorandumService {
     );
   }
 
+  updateMemorandumDesignacion(memorandumDesignacion: MemorandumDesigancion): Observable<any> {
+    return this.http.put<any>(`${this.hostDesignacion}/${memorandumDesignacion.idMemorandum}`, memorandumDesignacion).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   getMemorandumDesignacionByTipoMemorandum(page: number, idTipoMemorandum: number, idFilePersonal: number, buscar: string): Observable<any> {
     return this.http.get(`${this.hostDesignacion}/page/${page}/${idTipoMemorandum}/${idFilePersonal}/${buscar}`).pipe(
       tap((response: any) => {
