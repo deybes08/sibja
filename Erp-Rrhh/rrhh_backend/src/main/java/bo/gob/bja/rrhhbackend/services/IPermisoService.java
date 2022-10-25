@@ -4,6 +4,7 @@ import java.util.List;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import bo.gob.bja.rrhhbackend.dto.PermisoHorasDTO;
 import bo.gob.bja.rrhhbackend.entities.Permiso;
 
 import org.springframework.data.domain.Page;
@@ -38,4 +39,5 @@ public interface IPermisoService {
     public Page<Permiso> listaDePermisosPorUsuario(Pageable pageable, String estado, String inicio, String fin, Long idusuario);
     public Page<Permiso> listarTodos(Pageable pageable, String valor, String estado, String inicio, String fin);
 
+    public List<PermisoHorasDTO> permisosAnterioresHoras(Long idFile, Long idLimite, Integer mes);
 }

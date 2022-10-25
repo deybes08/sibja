@@ -52,8 +52,8 @@ where id_file_personal = $P{idFilePersonal}  and cl.estado = true limit 1]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{tipo}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="10" y="14" width="170" height="22" uuid="672d4e89-90a8-441f-9c12-6edddbd12b85">
+			<textField textAdjust="ScaleFont">
+				<reportElement stretchType="ElementGroupHeight" x="10" y="14" width="170" height="22" uuid="672d4e89-90a8-441f-9c12-6edddbd12b85">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>

@@ -41,6 +41,7 @@ export class CursoComponent implements OnInit {
   total: number;
   rutaCas: string = '/cas';
   rutaTitulo: string = '/titulo';
+  rutaCurso: string = '/curso';
   rutaDocumento: string = '/documento';
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
@@ -53,7 +54,7 @@ export class CursoComponent implements OnInit {
   currenPage:number;
   totalElements:number;
   totalPages:number;
-  pagina:number=0;  
+  pagina:number=0;
 
   buscar:string;
   estado:string;
@@ -105,7 +106,7 @@ export class CursoComponent implements OnInit {
             this.contratoInformacion = response;
             this.verContrato = true;
             this.verItem = false;
-            this.verInactivo = false; 
+            this.verInactivo = false;
           });
         } else {
           this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
@@ -163,8 +164,8 @@ export class CursoComponent implements OnInit {
   getBuscarCurso() {
     this.cursoService
     .getAllCursoByCurso(
-      this.pagina, 
-      this.filePersonal.idFilePersonal, 
+      this.pagina,
+      this.filePersonal.idFilePersonal,
       this.buscar == '' ? '*' : this.buscar
       )
     .pipe(
@@ -234,7 +235,7 @@ export class CursoComponent implements OnInit {
   }
 
   cambioPagina(event) {
-    this.pagina = event-1; 
+    this.pagina = event-1;
     this.getBuscarCurso();
   };
 

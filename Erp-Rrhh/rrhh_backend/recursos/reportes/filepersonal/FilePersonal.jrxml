@@ -402,7 +402,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				<textFieldExpression><![CDATA[CONCATENATE($F{nombres}, " ", $F{primer_apellido}, " ", $F{segundo_apellido})]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement mode="Opaque" x="120" y="88" width="237" height="20" backcolor="#FAFAFA" uuid="89c3ac96-b052-4085-aba1-cdf12649f714">
+				<reportElement mode="Opaque" x="120" y="88" width="59" height="20" backcolor="#FAFAFA" uuid="89c3ac96-b052-4085-aba1-cdf12649f714">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
 				<box>
@@ -416,7 +416,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 					<font fontName="Arial" size="8"/>
 					<paragraph leftIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[CONCATENATE($F{nro_documento}, " ", $F{extension})]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{nro_documento}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement mode="Opaque" x="120" y="110" width="237" height="20" backcolor="#FAFAFA" uuid="40f19f2c-afbe-4f93-8b0b-85b326531f1d">
@@ -486,8 +486,10 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{correo_electronico} == null ? "" : $F{correo_electronico}]]></textFieldExpression>
 			</textField>
-			<image>
-				<reportElement x="436" y="44" width="89" height="88" uuid="9433d096-3367-4dc2-bd2f-c9d84882ce8e"/>
+			<image scaleImage="FillFrame">
+				<reportElement stretchType="ContainerHeight" x="436" y="44" width="89" height="82" uuid="9433d096-3367-4dc2-bd2f-c9d84882ce8e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
 				<imageExpression><![CDATA[$P{imguser}]]></imageExpression>
 			</image>
 			<staticText>
@@ -505,6 +507,74 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
 				<subreportExpression><![CDATA["recursos/reportes/filepersonal/CondicionLaboralDetalle.jasper"]]></subreportExpression>
 			</subreport>
+			<staticText>
+				<reportElement mode="Opaque" x="179" y="88" width="72" height="20" backcolor="#FFC300" uuid="d6ac9b2d-c72f-4da6-ad9c-5866c54dbd19">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+					<paragraph rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Complemento:]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Opaque" x="251" y="88" width="29" height="20" backcolor="#FAFAFA" uuid="71a60896-bc77-4ad4-951b-3095b70deabc">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" markup="html">
+					<font fontName="Arial" size="8"/>
+					<paragraph leftIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{complemento} == null ? "" : $F{complemento}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="280" y="88" width="49" height="20" backcolor="#FFC300" uuid="147fb85c-8f61-41f4-a79b-f07a2ed920e0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+					<paragraph rightIndent="3"/>
+				</textElement>
+				<text><![CDATA[Extensión:]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Opaque" x="329" y="88" width="28" height="20" backcolor="#FAFAFA" uuid="e433579c-b5ae-4024-b7b0-54777a8535be">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle" markup="html">
+					<font fontName="Arial" size="8"/>
+					<paragraph leftIndent="3"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{extension} == null ?  ""  : $F{extension}]]></textFieldExpression>
+			</textField>
 		</band>
 	</columnHeader>
 	<detail>

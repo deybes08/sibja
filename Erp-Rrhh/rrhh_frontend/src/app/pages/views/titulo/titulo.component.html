@@ -2,17 +2,17 @@
     <div class="panel-body">
         <div class="row">
             <div class="col-md-3 text-center">
-                <img 
-                *ngIf="empleado?.foto" 
+                <img
+                *ngIf="empleado?.foto"
                 src="{{rutaImagen+empleado.foto}}"
-                alt="{{empleado.foto}}" 
-                class="img-thumbnail rounded mx-auto" 
+                alt="{{empleado.foto}}"
+                class="img-thumbnail rounded mx-auto"
                 style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
-    
-                <img  
-                *ngIf="!empleado?.foto" 
+
+                <img
+                *ngIf="!empleado?.foto"
                 src="{{rutaImagenDefault}}"
-                class="img-thumbnail rounded" 
+                class="img-thumbnail rounded"
                 style="width: 150px;">
             </div>
             <div class="col-md-4 text-left">
@@ -20,9 +20,9 @@
                     <b>
                         <label class="text-info mr-2">NOMBRE COMPLETO:</label>
                         <label>
-                            {{empleado.primerApellido + " " + 
+                            {{empleado.primerApellido + " " +
                             (empleado.segundoApellido!=null?empleado.segundoApellido:'') + " " +
-                            (empleado.tercerApellido!=null?empleado.tercerApellido:'') + " " + 
+                            (empleado.tercerApellido!=null?empleado.tercerApellido:'') + " " +
                             empleado.nombres}}
                         </label>
                     </b>
@@ -125,23 +125,23 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="row p-b-5 mt-2 mb-2">
             <div class="col-md-4 text-left">Total {{total}}</div>
             <div class="col-md-4">
                 <div class="input-group">
-                    <input 
-                    type="text" 
-                    class="form-control" 
-                    name="buscar" 
-                    (keyup.enter)="getBuscarTitulo()" 
-                    [(ngModel)]="buscar" 
+                    <input
+                    type="text"
+                    class="form-control"
+                    name="buscar"
+                    (keyup.enter)="getBuscarTitulo()"
+                    [(ngModel)]="buscar"
                     (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
-                        <button 
-                        class="btn btn-info" 
-                        type="button" 
-                        title="BUSCAR" 
+                        <button
+                        class="btn btn-info"
+                        type="button"
+                        title="BUSCAR"
                         (click)="getBuscarTitulo()">
                             <i class="fa fa-search"></i>
                         </button>
@@ -149,37 +149,43 @@
                 </div>
             </div>
             <div class="col-md-4 text-right">
-                <a 
-                class="btn btn-dark text-white mr-1" 
-                title="CURSOS" 
+                <a
+                  class="btn btn-primary text-white mr-1"
+                  title="TITULOS"
+                  [routerLink]="[rutaTitulo, empleado.idpersona]">
+                  <i class="fas fa-address-book"> TITULOS</i>
+                </a>
+                <a
+                class="btn btn-dark text-white mr-1"
+                title="CURSOS"
                 [routerLink]="[rutaCurso, empleado.idpersona]">
                     <i class="fas fa-list-alt"> CURSOS</i>
                 </a>
 
-                <a 
-                class="btn btn-dark text-white mr-1" 
-                title="CAS" 
+                <a
+                class="btn btn-dark text-white mr-1"
+                title="CAS"
                 [routerLink]="[rutaCas, empleado.idpersona]">
                     <i class="fas fa-address-card"> CAS</i>
                 </a>
 
-                <a 
-                class="btn btn-dark text-white mr-1" 
-                title="DOCUMENTOS" 
+                <a
+                class="btn btn-dark text-white mr-1"
+                title="DOCUMENTOS"
                 [routerLink]="[rutaDocumento, empleado.idpersona]">
                     <i class="fas fa-folder"> REQUISITOS</i>
                 </a>
 
-                <a  
-                title="VOLVER A FILE PERSONAL" 
-                class="btn btn-md btn-black mr-1" 
+                <a
+                title="VOLVER A FILE PERSONAL"
+                class="btn btn-md btn-black mr-1"
                 [routerLink]="[ruta]">
                     <i class="fa fa-arrow-left"></i>
                 </a>
 
-                <a  
-                title="NUEVO REGISTRO TITULO" 
-                class="btn btn-md btn-primary" 
+                <a
+                title="NUEVO REGISTRO TITULO"
+                class="btn btn-md btn-primary"
                 (click)="amTitulo(undefined,am)">
                     <i class="fa fa-plus"></i>
                 </a>
@@ -217,29 +223,29 @@
                                 <label class="label label-danger" *ngIf="titulo.estado=='ANULADO'" >ANULADO</label>
                             </td>
                             <td>
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-warning mr-1" 
-                                [hidden]="titulo.estado!='ENTREGADO'" 
-                                title="EDITAR REGISTRO" 
+                                <a
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-warning mr-1"
+                                [hidden]="titulo.estado!='ENTREGADO'"
+                                title="EDITAR REGISTRO"
                                 (click)="amTitulo(titulo,am)">
                                     <i class="fa fa-edit"></i>
                                 </a>
 
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-success mr-1" 
-                                [hidden]="titulo.estado!='ENTREGADO'" 
-                                title="VERIFICAR TITULO" 
+                                <a
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-success mr-1"
+                                [hidden]="titulo.estado!='ENTREGADO'"
+                                title="VERIFICAR TITULO"
                                 (click)="verificarTitulo(titulo)">
                                     <i class="fa fa-check"></i>
                                 </a>
 
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-danger" 
-                                [hidden]="titulo.estado=='ANULADO' || titulo.estado=='VERIFICADO'" 
-                                title="ANULAR REGISTRO" 
+                                <a
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-danger"
+                                [hidden]="titulo.estado=='ANULADO' || titulo.estado=='VERIFICADO'"
+                                title="ANULAR REGISTRO"
                                 (click)="anularTitulo(titulo)">
                                     <i class="fa fa-trash"></i>
                                 </a>
@@ -248,15 +254,15 @@
                     </tbody>
                 </table>
             </div>
-            <ngb-pagination 
-            class="d-flex justify-content-center table-responsive" 
-            *ngIf="titulos?.length>0" 
-            (pageChange)="cambioPagina($event)" 
-            [collectionSize]="totalElements" 
+            <ngb-pagination
+            class="d-flex justify-content-center table-responsive"
+            *ngIf="titulos?.length>0"
+            (pageChange)="cambioPagina($event)"
+            [collectionSize]="totalElements"
             [(page)]="currenPage"
-            [pageSize]="itemsPage" 
-            [maxSize]="10" 
-            [rotate]="true" 
+            [pageSize]="itemsPage"
+            [maxSize]="10"
+            [rotate]="true"
             [boundaryLinks]="true"
             >
                 <ng-template ngbPaginationPrevious>Anterior</ng-template>
@@ -279,16 +285,16 @@
                 <div class="form-group col-md-6">
                     <b class="text-danger">*</b>
                     <label for="ci">Nro. Título</label>
-                    <input 
-                    type="text" 
-                    [(ngModel)]="titulo.numerotitulo" 
-                    name="numerotitulo" 
-                    class="form-control" 
-                    placeholder="Nro. Título" 
-                    minlength="4" 
+                    <input
+                    type="text"
+                    [(ngModel)]="titulo.numerotitulo"
+                    name="numerotitulo"
+                    class="form-control"
+                    placeholder="Nro. Título"
+                    minlength="4"
                     #numerotitulo="ngModel"
-                    [ngClass]="{'is-invalid': numerotitulo?.errors && (numerotitulo?.touched || numerotitulo?.dirty), 'is-valid':numerotitulo?.valid}" 
-                    (ngModelChange)="titulo.numerotitulo = $event.toUpperCase()" 
+                    [ngClass]="{'is-invalid': numerotitulo?.errors && (numerotitulo?.touched || numerotitulo?.dirty), 'is-valid':numerotitulo?.valid}"
+                    (ngModelChange)="titulo.numerotitulo = $event.toUpperCase()"
                     required>
 
                     <div class="invalid-feedback">
@@ -303,16 +309,16 @@
                 <div class="form-group col-md-6">
                     <b class="text-danger">*</b>
                     <label for="centroFormacion">Centro de Formación</label>
-                    <select 
-                    [compareWith]="comprarCentroFormacion" 
-                    name="centroFormacion" 
-                    class="form-control" 
-                    [(ngModel)]="titulo.centroFormacion" 
+                    <select
+                    [compareWith]="comprarCentroFormacion"
+                    name="centroFormacion"
+                    class="form-control"
+                    [(ngModel)]="titulo.centroFormacion"
                     #centroF="ngModel"
-                    [ngClass]="{'is-invalid': centroF?.errors && (centroF?.touched || centroF?.dirty), 'is-valid':centroF?.valid}" 
+                    [ngClass]="{'is-invalid': centroF?.errors && (centroF?.touched || centroF?.dirty), 'is-valid':centroF?.valid}"
                     required>
-                        <option 
-                        *ngFor="let centroFormacion of centroFormaciones" 
+                        <option
+                        *ngFor="let centroFormacion of centroFormaciones"
                         [ngValue]="centroFormacion">
                             {{centroFormacion.centroFormacion}}
                         </option>
@@ -327,16 +333,16 @@
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b>
                     <label for="titulo">Título</label>
-                    <input 
-                    type="text" 
-                    [(ngModel)]="titulo.titulo" 
-                    name="titulo" 
-                    class="form-control"  
-                    placeholder="Título" 
-                    minlength="6"  
+                    <input
+                    type="text"
+                    [(ngModel)]="titulo.titulo"
+                    name="titulo"
+                    class="form-control"
+                    placeholder="Título"
+                    minlength="6"
                     #titu="ngModel"
-                    [ngClass]="{'is-invalid': titu?.errors && (titu?.touched || titu?.dirty), 'is-valid':titu?.valid}" 
-                    (ngModelChange)="titulo.titulo = $event.toUpperCase()" 
+                    [ngClass]="{'is-invalid': titu?.errors && (titu?.touched || titu?.dirty), 'is-valid':titu?.valid}"
+                    (ngModelChange)="titulo.titulo = $event.toUpperCase()"
                     required>
                     <div class="invalid-feedback">
                         <strong *ngIf="titu?.errors?.required">Campo requerido</strong>
@@ -352,15 +358,15 @@
                         <b class="text-danger">*</b>
                         <label for="fechanacimiento">Fecha Obtenida</label>
                     </div>
-                    <input 
-                    [matDatepicker]="miDatepicker" 
-                    class="form-control" 
-                    [(ngModel)]="titulo.fechaobtenida" 
-                    name="fechaobtenida" 
-                    style="display: inline; width:auto" 
+                    <input
+                    [matDatepicker]="miDatepicker"
+                    class="form-control"
+                    [(ngModel)]="titulo.fechaobtenida"
+                    name="fechaobtenida"
+                    style="display: inline; width:auto"
                     #fechaobtenida="ngModel"
-                    [ngClass]="{'is-invalid': fechaobtenida?.errors && (fechaobtenida?.touched || fechaobtenida?.dirty), 'is-valid':fechaobtenida?.valid}" 
-                    readonly 
+                    [ngClass]="{'is-invalid': fechaobtenida?.errors && (fechaobtenida?.touched || fechaobtenida?.dirty), 'is-valid':fechaobtenida?.valid}"
+                    readonly
                     required>
                     <mat-datepicker-toggle [for]="miDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
                     <mat-datepicker #miDatepicker></mat-datepicker>
@@ -371,12 +377,12 @@
                 <div class="form-group col-md-6">
                     <b class="text-danger">*</b>
                     <label for="gradoestudio">Grado Estudio</label>
-                    <select 
-                    name="gradoestudio" 
-                    class="form-control" 
-                    [(ngModel)]="titulo.gradoestudio" 
+                    <select
+                    name="gradoestudio"
+                    class="form-control"
+                    [(ngModel)]="titulo.gradoestudio"
                     #gradoestudio="ngModel"
-                    [ngClass]="{'is-invalid': gradoestudio?.errors && (gradoestudio?.touched || gradoestudio?.dirty), 'is-valid':gradoestudio?.valid}" 
+                    [ngClass]="{'is-invalid': gradoestudio?.errors && (gradoestudio?.touched || gradoestudio?.dirty), 'is-valid':gradoestudio?.valid}"
                     required>
                         <option value="BACHILLER">BACHILLER</option>
                         <option value="TEC. MEDIO">TEC. MEDIO</option>
@@ -393,28 +399,28 @@
         </form>
     </div>
     <div class="modal-footer">
-        <button 
-        class="btn btn-success" 
-        (click)="create()" 
-        [hidden]="!nuevo" 
+        <button
+        class="btn btn-success"
+        (click)="create()"
+        [hidden]="!nuevo"
         [disabled]="myForm.invalid">
-            <i class="fas fa-check"></i> 
+            <i class="fas fa-check"></i>
             Guardar
         </button>
 
-        <button 
-        class="btn btn-warning" 
-        (click)="update()" 
-        [hidden]="nuevo" 
+        <button
+        class="btn btn-warning"
+        (click)="update()"
+        [hidden]="nuevo"
         [disabled]="myForm.invalid">
             <i class="fas fa-save"></i>
             Guardar Cambios
         </button>
 
-        <button 
-        class="btn btn-danger" 
+        <button
+        class="btn btn-danger"
         (click)="close()">
-            <i class="fas fa-times"></i> 
+            <i class="fas fa-times"></i>
             Cerrar
         </button>
     </div>

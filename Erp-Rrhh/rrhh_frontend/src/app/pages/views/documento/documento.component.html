@@ -2,17 +2,17 @@
     <div class="panel-body">
         <div class="row mb-3">
             <div class="col-md-3 text-center">
-                <img 
-                *ngIf="empleado?.foto" 
+                <img
+                *ngIf="empleado?.foto"
                 src="{{rutaImagen+empleado.foto}}"
-                alt="{{empleado.foto}}" 
-                class="img-thumbnail rounded mx-auto" 
+                alt="{{empleado.foto}}"
+                class="img-thumbnail rounded mx-auto"
                 style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
-    
-                <img  
-                *ngIf="!empleado?.foto" 
+
+                <img
+                *ngIf="!empleado?.foto"
                 src="{{rutaImagenDefault}}"
-                class="img-thumbnail rounded" 
+                class="img-thumbnail rounded"
                 style="width: 150px;">
             </div>
             <div class="col-md-4 text-left">
@@ -20,9 +20,9 @@
                     <b>
                         <label class="text-info mr-2">NOMBRE COMPLETO:</label>
                         <label>
-                            {{empleado.primerApellido + " " + 
+                            {{empleado.primerApellido + " " +
                             (empleado.segundoApellido!=null?empleado.segundoApellido:'') + " " +
-                            (empleado.tercerApellido!=null?empleado.tercerApellido:'') + " " + 
+                            (empleado.tercerApellido!=null?empleado.tercerApellido:'') + " " +
                             empleado.nombres}}
                         </label>
                     </b>
@@ -126,7 +126,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="row p-b-5 mt-3 mb-3">
             <div class="col-md-4 text-left">Total {{total}}</div>
             <div class="col-md-4">
@@ -149,38 +149,41 @@
                 </div>
             </div>
             <div class="col-md-4 text-right">
-                <a 
-                class="btn btn-dark text-white mr-1" 
-                title="CURSOS" 
-                [routerLink]="[rutaCurso, empleado.idpersona]">
-                    <i class="fas fa-list-alt"> CURSOS</i>
-                </a>
-
-                <a 
-                class="btn btn-dark text-white mr-1" 
-                title="TITULO" 
+                <a
+                class="btn btn-dark text-white mr-1"
+                title="TITULO"
                 [routerLink]="[rutaTitulo, empleado.idpersona]">
                     <i class="fas fa-address-book"> TITULO</i>
                 </a>
-
-                <a 
-                class="btn btn-dark text-white mr-1" 
-                title="CAS" 
+                <a
+                class="btn btn-dark text-white mr-1"
+                title="CURSOS"
+                [routerLink]="[rutaCurso, empleado.idpersona]">
+                    <i class="fas fa-list-alt"> CURSOS</i>
+                </a>
+                <a
+                class="btn btn-dark text-white mr-1"
+                title="CAS"
                 [routerLink]="[rutaCas, empleado.idpersona]">
                     <i class="fas fa-address-card"> CAS</i>
                 </a>
-
-                <a 
-                title="VOLVER A FILE PERSONAL" 
-                class="btn btn-md btn-black mr-1" 
+                <a
+                  class="btn btn-primary text-white mr-1"
+                  title="DOCUMENTOS"
+                  [routerLink]="[rutaDocumento, empleado.idpersona]">
+                  <i class="fas fa-folder"> REQUISITOS</i>
+                </a>
+                <a
+                title="VOLVER A FILE PERSONAL"
+                class="btn btn-md btn-black mr-1"
                 [routerLink]="[ruta]">
                     <i class="fa fa-arrow-left"></i>
                 </a>
 
-                <button 
-                title="NUEVO REGISTRO REQUISITO PRESENTADO" 
-                class="btn btn-md btn-primary" 
-                [disabled]="gestion.estado != 'VIGENTE'" 
+                <button
+                title="NUEVO REGISTRO REQUISITO PRESENTADO"
+                class="btn btn-md btn-primary"
+                [disabled]="gestion.estado != 'VIGENTE'"
                 (click)="agregarDetalleRequisito(modalVerificacion)">
                     <i class="fa fa-plus"></i>
                 </button>
@@ -205,29 +208,29 @@
                             <td>{{i + 1}}</td>
                             <td>{{requisitoVerificado.detalleRequisito.requisito.descripcion}}</td>
                             <td class="text-center">
-                                <label 
-                                class="label label-success" 
+                                <label
+                                class="label label-success"
                                 *ngIf="requisitoVerificado.estado">
                                     ACTIVO
                                 </label>
-                                <label 
-                                class="label label-danger" 
+                                <label
+                                class="label label-danger"
                                 *ngIf="!requisitoVerificado.estado">
                                     INACTIVO
                                 </label>
                             </td>
                             <td class="text-center">
-                                <a 
-                                href="javascript:void(0)" 
+                                <a
+                                href="javascript:void(0)"
                                 class="btn btn-sm btn-success mr-1"
                                 (click)="darAlta(requisitoVerificado)"
                                 *ngIf="!requisitoVerificado.estado  && gestion.estado=='VIGENTE'">
                                     <i class="fa fa-thumbs-up"></i>
                                 </a>
 
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-danger" 
+                                <a
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-danger"
                                 (click)="darBaja(requisitoVerificado)"
                                 *ngIf="requisitoVerificado.estado && gestion.estado=='VIGENTE'">
                                     <i class="fa fa-thumbs-down"></i>
@@ -236,16 +239,16 @@
                         </tr>
                     </tbody>
                 </table>
-                
-                <ngb-pagination 
-                class="d-flex justify-content-center table-responsive" 
-                *ngIf="requisitosVerificados?.length>0" 
-                (pageChange)="cambioPagina($event)" 
-                [collectionSize]="totalElements" 
+
+                <ngb-pagination
+                class="d-flex justify-content-center table-responsive"
+                *ngIf="requisitosVerificados?.length>0"
+                (pageChange)="cambioPagina($event)"
+                [collectionSize]="totalElements"
                 [(page)]="currenPage"
-                [pageSize]="itemsPage" 
-                [maxSize]="10" 
-                [rotate]="true" 
+                [pageSize]="itemsPage"
+                [maxSize]="10"
+                [rotate]="true"
                 [boundaryLinks]="true"
                 >
                     <ng-template ngbPaginationPrevious>Anterior</ng-template>
@@ -272,7 +275,7 @@
                 [(ngModel)]="verificacionRequisito.detalleRequisito"
                 title="Detalle Requisito"
                 #requisit="ngModel"
-                [ngClass]="{'is-invalid': requisit?.errors && (requisit?.touched || requisit?.dirty), 'is-valid':requisit?.valid}" 
+                [ngClass]="{'is-invalid': requisit?.errors && (requisit?.touched || requisit?.dirty), 'is-valid':requisit?.valid}"
                 required
                 >
                     <option value="undefined" disabled selected>Requisito</option>
@@ -281,9 +284,9 @@
                     </option>
                 </select>
                 <span class="input-group-append">
-                    <button 
-                    class="btn btn-primary" 
-                    type="button" 
+                    <button
+                    class="btn btn-primary"
+                    type="button"
                     title="AGREGAR"
                     (click)="create()"
                     [disabled]="validarForm.invalid">
@@ -312,13 +315,13 @@
                             <td>{{detalleRequisitoAsignado.detalleRequisito.requisito.abreviatura}}</td>
                             <td>{{detalleRequisitoAsignado.detalleRequisito.requisito.descripcion}}</td>
                             <td class="text-center">
-                                <label 
-                                class="label label-success" 
+                                <label
+                                class="label label-success"
                                 *ngIf="detalleRequisitoAsignado.estado">
                                     ACTIVO
                                 </label>
-                                <label 
-                                class="label label-danger" 
+                                <label
+                                class="label label-danger"
                                 *ngIf="!detalleRequisitoAsignado.estado">
                                     INACTIVO
                                 </label>
@@ -330,10 +333,10 @@
         </form>
     </div>
     <div class="modal-footer">
-        <button 
-        class="btn btn-danger" 
+        <button
+        class="btn btn-danger"
         (click)="close()">
-            <i class="fas fa-times"></i> 
+            <i class="fas fa-times"></i>
             Cerrar
         </button>
     </div>
