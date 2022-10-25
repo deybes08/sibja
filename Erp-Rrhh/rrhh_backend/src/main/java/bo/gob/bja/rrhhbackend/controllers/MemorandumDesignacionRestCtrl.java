@@ -24,6 +24,7 @@ import bo.gob.bja.rrhhbackend.entities.MemorandumDesignacion;
 import bo.gob.bja.rrhhbackend.services.IAsignacionCentroSaludService;
 import bo.gob.bja.rrhhbackend.services.IAsignacionMunicipioService;
 import bo.gob.bja.rrhhbackend.services.IMemorandumDesignacionService;
+import bo.gob.bja.rrhhbackend.services.IMemorandumService;
 
 @RestController
 @RequestMapping("/api")
@@ -31,7 +32,7 @@ public class MemorandumDesignacionRestCtrl {
 
     @Autowired
     private IMemorandumDesignacionService memorandumDesignacionService;
-
+    
     @Autowired
     private IAsignacionMunicipioService asignacionMunicipioService;
 
@@ -49,13 +50,13 @@ public class MemorandumDesignacionRestCtrl {
     }
 
     @GetMapping("/memorandumDesignacion/page/{page}/{idTipoMemorandum}/{idFilePersonal}/{nroMemorandum}")
-    public Page<MemorandumDesignacion> findMemorandumDesignacion(@PathVariable Integer page, @PathVariable Long idTipoMemorandum,
-            @PathVariable String nroMemorandum, @PathVariable Long idFilePersonal) {
+    public Page<MemorandumDesignacion> findMemorandumDesignacion(@PathVariable Integer page, @PathVariable Long idTipoMemorandum, @PathVariable String nroMemorandum, @PathVariable Long idFilePersonal) {
+        
         if (nroMemorandum.equals("*")) {
             nroMemorandum = "%";
         }
-        return memorandumDesignacionService.findByTipoMemorandumDesignacionAndFilePersonal(idTipoMemorandum, idFilePersonal, nroMemorandum.toUpperCase(),
-                PageRequest.of(page, 12));
+        
+        return memorandumDesignacionService.findByTipoMemorandumDesignacionAndFilePersonal(idTipoMemorandum, idFilePersonal, nroMemorandum.toUpperCase(),PageRequest.of(page, 12));
     }
 
     @GetMapping("/memorandumDesignacion/{id}")
@@ -85,7 +86,12 @@ public class MemorandumDesignacionRestCtrl {
         MemorandumDesignacion memorandumDesignacionNew = null;
         Map<String, Object> response = new HashMap<>();
 
+        Long id_file_personal = memorandumDesignacion.getCondicionLaboral().getFilePersonal().getIdFilePersonal();
+        
+        memorandumDesignacionService.bajaMemorandum(id_file_personal);
+        
         try {
+            memorandumDesignacion.setMemorandumActivo(Boolean.TRUE);
             memorandumDesignacionNew = memorandumDesignacionService.save(memorandumDesignacion);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");

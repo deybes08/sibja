@@ -4,11 +4,15 @@ import bo.gob.bja.rrhhbackend.entities.CronogramaReposicionPermiso;
 import bo.gob.bja.rrhhbackend.entities.PermisoEspecial;
 import bo.gob.bja.rrhhbackend.services.ICronogramaReposicionPermisoService;
 import bo.gob.bja.rrhhbackend.services.IPermisoEspecialService;
+import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
+import java.time.ZoneId;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import static java.util.function.Predicate.isEqual;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
@@ -37,36 +41,51 @@ public class CronogramaPermisoReposicionRestCtrl {
     }
 
     @PostMapping("/cronogramaReposicionPermiso")
-    public ResponseEntity<?> create(@RequestBody CronogramaReposicionPermiso crogramaReposicion) {
+    public ResponseEntity<?> create(@RequestBody CronogramaReposicionPermiso crogramaReposicion) throws ParseException {
               
         Map<String, Object> response = new HashMap<>();
         Long idJustificacion = crogramaReposicion.getPermisoEspecial().getIdJustificacion();
+        PermisoEspecial permisoSolicitado = permisoEspecialService.findById(idJustificacion);
+               
         
-        if (verificaCompletado(idJustificacion, crogramaReposicion.getFecha())) {
-            CronogramaReposicionPermiso croogramaNew;            
-            try {
-                crogramaReposicion.setEstadoRegistro(Boolean.TRUE);
-                croogramaNew = cronogramaPermisoReposicionService.save(crogramaReposicion);
+        
+        System.out.println("fecha sol: "+ permisoSolicitado.getFechaInicio());
+        System.out.println("fecha que repondra: "+ crogramaReposicion.getFecha());
+        
+        LocalDate fechaSol = permisoSolicitado.getFechaInicio();
+        
+        LocalDate fecRep = LocalDate.ofInstant(crogramaReposicion.getFecha().toInstant(), ZoneId.systemDefault());
+        
+        
+        if ( verificaCompletado(idJustificacion, crogramaReposicion.getFecha())) {            
+            
+            if( fechaSol.compareTo(fecRep)==0 ){
+                response.put("mensaje", "No puede agregar la misma fecha de solicitud.");
+                return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+            }else{
+                CronogramaReposicionPermiso croogramaNew;
+                try {
+                    crogramaReposicion.setEstadoRegistro(Boolean.TRUE);
+                    croogramaNew = cronogramaPermisoReposicionService.save(crogramaReposicion);
 
-            } catch (DataAccessException e) {
-                response.put("mensaje", "Error al realizar la consulta en la base de datos");
-                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-                return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-            }
-            if (verificaCompletado(idJustificacion, crogramaReposicion.getFecha())) {
-                PermisoEspecial permisoEspecialUpdate = permisoEspecialService.findById(idJustificacion);
-                permisoEspecialUpdate.setCompletado(Boolean.TRUE);
-                permisoEspecialService.save(permisoEspecialUpdate);
-            }
-            response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-            response.put("permisoEspecial", croogramaNew);
-            return new ResponseEntity<>(response, HttpStatus.CREATED);
-        } else {
-            //response.put("mensaje", "El total de horas a reponer fue completado, no puede agregar màs horas.");
+                } catch (DataAccessException e) {
+                    response.put("mensaje", "Error al realizar la consulta en la base de datos");
+                    response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                    return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+                }
+                if (verificaCompletado(idJustificacion, crogramaReposicion.getFecha())) {
+                    PermisoEspecial permisoEspecialUpdate = permisoEspecialService.findById(idJustificacion);
+                    permisoEspecialUpdate.setCompletado(Boolean.TRUE);
+                    permisoEspecialService.save(permisoEspecialUpdate);
+                }
+                response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+                response.put("permisoEspecial", croogramaNew);
+                return new ResponseEntity<>(response, HttpStatus.CREATED);
+            }            
+        } else {            
             response.put("mensaje", "No puede agregar la misma fecha al cronograma.");
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }   
-
     }
 
     @DeleteMapping("/cronogramaReposicionPermiso/{id}")

@@ -8,6 +8,7 @@ import { Administrativo } from '../../../entities/Administrativo';
 import { Empleado } from '../../../entities/empleado';
 import { Medico } from '../../../entities/Medico';
 import { LoginService } from '../login/login.service';
+import {httpOptionsPDF} from '../../../config/constantes';
 
 @Injectable({
   providedIn: 'root'
@@ -214,4 +215,13 @@ export class EmpleadoService {
   getEmpleadoMedicoByDescripcion(buscar: string, page: number): Observable<any> {
     return this.http.get<any>(`${this.host}/medico/page/${page}/${buscar}`);
   }
+
+  getReporteEmpleados(tipo: string, personal: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/reporte/${tipo}/${personal}`, httpOptionsPDF);
+  } 
+
+  getReporteEmpleadosExcel(tipo: string): Observable<any> {
+    return this.http.post<any>(`${this.host}/reporte/excel`, httpOptionsPDF);
+  } 
+
 }

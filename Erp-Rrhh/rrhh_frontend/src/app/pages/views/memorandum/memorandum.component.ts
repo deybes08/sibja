@@ -80,6 +80,7 @@ export class MemorandumComponent implements OnInit {
   estado:string;
   pageSize:number;
   /*****************************/
+  editarMemorandum : Boolean= false;
 
   constructor(
     private empleadoService: EmpleadoService, 
@@ -268,10 +269,20 @@ export class MemorandumComponent implements OnInit {
 
   amMemorandumDesignacion(memorandumDesignacion, amMemorandumDesignacion) {
     if ( this.condicionLaboral !== null ) {
-      this.memorandumDesignacion = new MemorandumDesigancion();
-      this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
-      this.titulo = 'Nuevo Registro';
-      this.memorandum = new Memorandum();
+      if(memorandumDesignacion!=undefined){
+        this.editarMemorandum = true;
+        this.memorandumDesignacion = memorandumDesignacion;
+        this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
+        this.titulo = 'Editar Registro';
+        this.memorandum = new Memorandum();
+      }else{
+        this.editarMemorandum = false;
+        this.memorandumDesignacion = new MemorandumDesigancion();
+        this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
+        this.titulo = 'Nuevo Registro';
+        this.memorandum = new Memorandum();
+      }
+      
     } else {
       swal.fire('Alerta', `<b>No puede realizar un registro, por que no tiene un Item o contrato VIGENTE</b>`, 'warning');
     }
@@ -344,7 +355,20 @@ export class MemorandumComponent implements OnInit {
     });
   }
 
-  designacionMunicipio(memorandumDesignacion, asignar) {
+  updateMemorandumDesignacion(): void {
+    this.memorandumDesignacion.tipoMemorandum = this.tipoMemorandum;
+    this.memorandumDesignacion.condicionLaboral = this.condicionLaboral;
+    this.memorandumDesignacion.empleado = this.empleado;
+    
+    this.memorandumService.createMemorandumDesignacion(this.memorandumDesignacion)
+    .subscribe((response) => {
+      this.ngModal.dismissAll();
+      this.getTipoListaMemorandums();
+      swal.fire('Registro editado', `<b>${response.memorandumDesignacion.nroMemoraundum}</b> : ${response.mensaje}`, 'success');
+    });
+  }
+
+  designacionMunicipio(memorandumDesignacion, asignar) {  
     if ( this.condicionLaboral !== null ) {
       this.memorandumDesignacion = memorandumDesignacion;
       this.ngModal.open(asignar, this.modalOptionsAsignar);
