@@ -266,16 +266,16 @@
                 </table>
 
                 <ngb-pagination 
-                class="d-flex justify-content-center table-responsive" 
-                *ngIf="plantas?.length>0" 
-                (pageChange)="cambioPaginaPlanta($event)" 
-                [collectionSize]="totalElements" 
-                [(page)]="currenPage"
-                [pageSize]="itemsPage" 
-                [maxSize]="10" 
-                [rotate]="true" 
-                [boundaryLinks]="true"
-                >
+                    class="d-flex justify-content-center table-responsive" 
+                    *ngIf="plantas?.length>0" 
+                    (pageChange)="cambioPaginaPlanta($event)" 
+                    [collectionSize]="totalElements" 
+                    [(page)]="currenPage"
+                    [pageSize]="itemsPage" 
+                    [maxSize]="10" 
+                    [rotate]="true" 
+                    [boundaryLinks]="true"
+                    >
                     <ng-template ngbPaginationPrevious>Anterior</ng-template>
                     <ng-template ngbPaginationNext>Siguiente</ng-template>
                 </ngb-pagination>
@@ -315,8 +315,16 @@
                                 <a 
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-danger" 
-                                title="DAR BAJA ITEM" 
+                                title="DAR BAJA" 
                                 (click)="amRecindir(amrecindir, 'contrato')" 
+                                [hidden]="!contrato.estado">
+                                    <i class="fa fa-arrow-circle-down"></i>
+                                </a>
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-warning ml-1" 
+                                title="EDITAR" 
+                                (click)="amContrato(contrato,tipoContrato,am)" 
                                 [hidden]="!contrato.estado">
                                     <i class="fa fa-arrow-circle-down"></i>
                                 </a>
@@ -326,16 +334,16 @@
                 </table>
 
                 <ngb-pagination 
-                class="d-flex justify-content-center table-responsive" 
-                *ngIf="contratos?.length>0" 
-                (pageChange)="cambioPaginaContrato($event)" 
-                [collectionSize]="totalElements" 
-                [(page)]="currenPage"
-                [pageSize]="itemsPage" 
-                [maxSize]="10" 
-                [rotate]="true" 
-                [boundaryLinks]="true"
-                >
+                    class="d-flex justify-content-center table-responsive" 
+                    *ngIf="contratos?.length>0" 
+                    (pageChange)="cambioPaginaContrato($event)" 
+                    [collectionSize]="totalElements" 
+                    [(page)]="currenPage"
+                    [pageSize]="itemsPage" 
+                    [maxSize]="10" 
+                    [rotate]="true" 
+                    [boundaryLinks]="true"
+                    >
                     <ng-template ngbPaginationPrevious>Anterior</ng-template>
                     <ng-template ngbPaginationNext>Siguiente</ng-template>
                 </ngb-pagination>
@@ -441,7 +449,7 @@
 <!--Inicio Modal Contrato-->
 <ng-template #am let-c="close" let-d="dismiss" >
     <div class="modal-header bg-info text-white">
-        <h4 class="modal-title">{{ titulo }}</h4>
+        <h4 class="modal-title">{{ titulo }} </h4>
     </div>
     <div class="modal-body">
         <div class="row">
@@ -471,19 +479,19 @@
                     <b class="text-danger">*</b>
                     <label><b>Infraestructura</b></label>
                     <select
-                    class="form-control small p-l-5 p-r-5"
-                    name="infraestructura"
-                    [(ngModel)]="infraestructura"
-                    #infraEs="ngModel"
-                    (ngModelChange)="getAllPiso()"
-                    [ngClass]="{'is-invalid animated shake': infraEs?.errors && (infraEs?.touched || infraEs?.dirty), 'is-valid':infraEs?.valid}"
-                    required>
-                        <option
-                        *ngFor="let infraestructura of infraestructuras"
-                        [ngValue]="infraestructura"
-                        >
-                            {{ infraestructura.descripcion }}
-                        </option>
+                        class="form-control small p-l-5 p-r-5"
+                        name="infraestructura"
+                        [(ngModel)]="infraestructura"
+                        (ngModelChange)="getAllPiso()"
+                        [compareWith]="compararInfraestructura" 
+                        [ngClass]="{'is-invalid animated shake': infraEs?.errors && (infraEs?.touched || infraEs?.dirty), 'is-valid':infraEs?.valid}"
+                        required>
+                            <option
+                            *ngFor="let infraestructura of infraestructuras"
+                            [ngValue]="infraestructura"
+                            >
+                                {{ infraestructura.descripcion }}
+                            </option>
                     </select>
                     <div class="invalid-feedback">
                         <strong *ngIf="detalle?.errors?.required">Campo requerido</strong>
@@ -493,31 +501,33 @@
                     <b class="text-danger">*</b>
                     <label><b>Piso</b></label>
                     <select
-                    class="form-control small p-l-5 p-r-5"
-                    name="piso"
-                    [(ngModel)]="piso"
-                    (ngModelChange)="getAllOficina()"
-                    #pisoTrab="ngModel"
-                    [ngClass]="{'is-invalid animated shake': pisoTrab?.errors && (pisoTrab?.touched || pisoTrab?.dirty), 'is-valid':pisoTrab?.valid}"
-                    required>
-                        <option
-                        *ngFor="let piso of pisos"
-                        [ngValue]="piso"
-                        >
-                            {{ piso.nombre }}
-                        </option>
+                        class="form-control small p-l-5 p-r-5"
+                        name="piso"
+                        [(ngModel)]="piso"
+                        (ngModelChange)="getAllOficina()"
+                        [compareWith]="compararPiso"
+                        #pisoTrab="ngModel"
+                        [ngClass]="{'is-invalid animated shake': pisoTrab?.errors && (pisoTrab?.touched || pisoTrab?.dirty), 'is-valid':pisoTrab?.valid}"
+                        required>
+                            <option
+                                *ngFor="let piso of pisos"
+                                [ngValue]="piso"
+                            >
+                                {{ piso.nombre }}
+                            </option>
                     </select>
                     <div class="invalid-feedback">
                         <strong *ngIf="pisoTrab?.errors?.required">Campo requerido</strong>
                     </div>
                 </div>
-                <div class="fom-group col-md-12">
+                <div class="fom-group col-md-12 mt-3">
                     <b class="text-danger">*</b>
                     <label><b>Oficina</b></label>
                     <select
                     class="form-control small p-l-5 p-r-5"
                     name="oficina"
                     [(ngModel)]="contrato.oficina"
+                    [compareWith]="compararOficina"
                     #oficina="ngModel"
                     [ngClass]="{'is-invalid animated shake': oficina?.errors && (oficina?.touched || oficina?.dirty), 'is-valid':oficina?.valid}"
                     required>
@@ -532,12 +542,14 @@
                         <strong *ngIf="oficina?.errors?.required">Campo requerido</strong>
                     </div>
                 </div>
-                <div class="form-group col-md-12 mt-2">
-                    <b class="text-info">Cargo - Nro. Item</b>
+                <div class="form-group col-md-12 mt-2" *ngIf="nuevo">
+                    <b class="text-info">Cargo - Nro. Item</b>                    
+                    
                     <select 
                     class="form-control small p-l-5 p-r-5" 
-                    name="unidadOrganizacional" 
+                    name="organigramaDetalle" 
                     [(ngModel)]="contrato.organigramaDetalle" 
+                    [compareWith]="compararItem"
                     #detalle="ngModel" 
                     [ngClass]="{'is-invalid animated shake': detalle?.errors && (detalle?.touched || detalle?.dirty), 'is-valid':detalle?.valid}"
                     (ngModelChange)="cargarDatos(contrato)"  
@@ -552,13 +564,13 @@
                         <strong *ngIf="detalle?.errors?.required">Campo requerido</strong>
                     </div>
                 </div>
-
                 <div class="form-group col-md-12 card bg-purple-transparent-1" *ngIf="verDetalle">
                     <div class="row mt-2">
                         <div class="col-md-12 text-center">
                             <h4 class="text-center">INFORMACIÓN DEL CARGO</h4>
                         </div>
                     </div>
+                    
                     <div class="row mb-1 mt-2">
                         <div class="col-md-8">
                             <b class="text-info"> UNIDAD ORGANIZACIONAL: </b>
@@ -575,7 +587,7 @@
                             {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.categorias.descripcion }}
                         </div>
                         <div class="col-md-4">
-                            <b class="text-info"> PUETO: </b> 
+                            <b class="text-info"> PUESTO: </b> 
                             {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.puestos.descripcion }} 
                         </div>
                         <div class="col-md-4">
@@ -587,6 +599,45 @@
                         <div class="col-md-12">
                             <b class="text-info"> HABER BÁSICO: </b>
                             {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.haberBasico + ' Bs.' }}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group col-md-12 card bg-purple-transparent-1 mt-2" *ngIf="verDetalleEditar">
+                    <div class="row mt-2">
+                        <div class="col-md-12 text-center">
+                            <h4 class="text-center">INFORMACIÓN DEL CARGO: {{ detalleOrg.cargos.descripcion }}</h4>
+                        </div>
+                    </div>
+                    
+                    <div class="row mb-1 mt-2">
+                        <div class="col-md-8">
+                            <b class="text-info"> UNIDAD ORGANIZACIONAL: </b>
+                            {{ detalleOrg.unidadorganizacional.descripcion }}
+                        </div>
+                        <div class="col-md-4">
+                            <b class="text-info"> GESTIÓN: </b>
+                            {{ detalleOrg.detalleEscalaSalarial.escalaSalarial.gestion.gestion }}
+                        </div>
+                    </div>
+                    <div class="row mb-1">
+                        <div class="col-md-4">
+                            <b class="text-info"> CATEGORIA: </b>
+                            {{ detalleOrg.detalleEscalaSalarial.categorias.descripcion }}
+                        </div>
+                        <div class="col-md-4">
+                            <b class="text-info"> PUESTO: </b> 
+                            {{ detalleOrg.detalleEscalaSalarial.puestos.descripcion }} 
+                        </div>
+                        <div class="col-md-4">
+                            <b class="text-info"> NIVEL ESCALA SALARIAL: </b>
+                            {{ detalleOrg.detalleEscalaSalarial.nivelEscalaSalarial }}
+                        </div>
+                    </div>
+                    <div class="row mb-2">
+                        <div class="col-md-12">
+                            <b class="text-info"> HABER BÁSICO: </b>
+                            {{ detalleOrg.detalleEscalaSalarial.haberBasico + ' Bs.' }}
                         </div>
                     </div>
                 </div>
@@ -643,13 +694,21 @@
 
     <div class="modal-footer">
         <button 
-        class="btn btn-success" 
-        (click)="createContrato(tipocontrato)" 
-        [disabled]="myForm.invalid">
-            <i class="fas fa-check"></i> 
-            Guardar
+            *ngIf="nuevo"
+            class="btn btn-success"
+            (click)="createContrato(tipocontrato)" 
+            [disabled]="myForm.invalid">
+                <i class="fas fa-check"></i> 
+                Guardar
         </button>
-
+        <button 
+            *ngIf="!nuevo"
+            class="btn btn-warning"
+            (click)="editContrato(tipocontrato)" 
+            [disabled]="myForm.invalid">
+                <i class="fas fa-edit"></i> 
+                Editar
+        </button>
         <button 
         class="btn btn-danger" 
         (click)="close()">

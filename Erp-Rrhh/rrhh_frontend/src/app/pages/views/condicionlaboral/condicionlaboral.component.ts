@@ -47,6 +47,7 @@ export class CondicionlaboralComponent implements OnInit {
   unidadOrganizacional: UnidadOrganizacional;
   organigramaDetalles: OrganigramaDetalle[];
   organigramaDetalleInformacion: OrganigramaDetalle;
+  organigramaDetalle: OrganigramaDetalle;
   fuenteFinanciamiento: FuenteFinanciamiento;
   recindirCondicionLaboral: RecindirCondicionLaboral = new RecindirCondicionLaboral();
   tipoContrato: TipoContrato;
@@ -76,9 +77,11 @@ export class CondicionlaboralComponent implements OnInit {
   total: number;
   tipo: string;
   verDetalle: Boolean = false;
+  verDetalleEditar: Boolean = false;
   verContrato: Boolean = false;
   verItem: Boolean = false;
   verInactivo: Boolean = false;
+  detalleOrg; OrganigramaDetalle;
 
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
@@ -320,15 +323,42 @@ export class CondicionlaboralComponent implements OnInit {
   }
 
   amContrato (contrato, tipoContrato, am) {
+    if(contrato==undefined){
+      this.tipoContrato = tipoContrato;
+      this.ngModal.open(am, this.modalOptions);
+      this.titulo = 'Nuevo Registro';
+      this.contrato = new Contrato();
+      this.nuevo = true;
 
-    this.tipoContrato = tipoContrato;
-    this.ngModal.open(am, this.modalOptions);
-    this.titulo = 'Nuevo Registro';
-    this.contrato = new Contrato();
-    this.nuevo = true;
+      this.getDetalleOrganigrama(); 
+    }else{
+            
+      this.tipoContrato = tipoContrato;
+      this.ngModal.open(am, this.modalOptions);
+      this.titulo = 'Editar Registro';      
+      this.nuevo = false;
 
-    this.getDetalleOrganigrama();
+      this.unidadOrganizacional = contrato.organigramaDetalle.unidadorganizacional;
+      this.getDetalleOrganigrama();
+
+      this.contrato = contrato;            
+      this.infraestructura = contrato.oficina.piso.infraestructura;
+      this.piso = contrato.oficina.piso;      
+      
+      this.getAllPiso();
+      this.getAllOficina();     
+      
+      this.condicionLaboralService.getDetalleOrganigramaById(contrato.organigramaDetalle.idorganigramadetalle)
+        .subscribe((response) => {
+          this.detalleOrg = response;
+          console.log(response);
+          this.verDetalleEditar = true;
+        });
+
+    }
+    
   }
+
 
   getDetalleOrganigrama() {
 
@@ -340,7 +370,7 @@ export class CondicionlaboralComponent implements OnInit {
     } else {
       this.condicionLaboralService.getDetalleOrganigramaEventual(this.unidadOrganizacional)
       .subscribe((response) => {                  
-        this.organigramaDetalles = response;           
+        this.organigramaDetalles = response;   
       })
     }
     
@@ -360,6 +390,24 @@ export class CondicionlaboralComponent implements OnInit {
       this.botonNuevoPlanta = false;
       this.botonNuevoContrato = false;
       swal.fire('Nuevo Registro', `<b>${response.contrato.tipo}</b> : ${response.mensaje}`, 'success');
+      this.getCondicionLaboral();
+    });
+  }
+
+  editContrato(): void {
+    this.contrato.tipoContrato = this.tipoContrato;
+    this.contrato.filePersonal = this.filePersonal;
+    this.contrato.tipo = 'CONTRATO';
+    this.contrato.estado = true;
+    
+    this.condicionLaboralService.editContrato(this.contrato)
+    .subscribe((response) => {
+      this.ngModal.dismissAll();
+      this.getCondicionLaboral();
+      this.getContratos();
+      this.botonNuevoPlanta = false;
+      this.botonNuevoContrato = false;
+      swal.fire('Registro Editado', `<b>${response.contrato.tipo}</b> : ${response.mensaje}`, 'success');
       this.getCondicionLaboral();
     });
   }
@@ -460,4 +508,29 @@ export class CondicionlaboralComponent implements OnInit {
   close(): void {
     this.ngModal.dismissAll();
   }
+
+  compararInfraestructura(o1: Infraestructura, o2: Infraestructura): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idInfraestructura === o2.idInfraestructura;
+  }
+
+  compararPiso(o1: Piso, o2: Piso): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idPiso === o2.idPiso;
+  }
+
+  compararOficina(o1: Oficina, o2: Oficina): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idOficina === o2.idOficina;
+  }
+
+  compararItem(o1: OrganigramaDetalle, o2: OrganigramaDetalle): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idorganigramadetalle === o2.idorganigramadetalle;
+  }
+
 }

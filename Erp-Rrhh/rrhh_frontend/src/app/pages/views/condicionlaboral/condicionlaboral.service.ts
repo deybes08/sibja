@@ -92,6 +92,16 @@ export class CondicionlaboralService {
     );
   }
 
+  editContrato(contrato: Contrato): Observable<any> {
+    return this.http.put<any>(`${this.host}/contrato/${contrato.idCondicionLaboral}`, contrato).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.error, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   getAllEntidad(): Observable<Entidad[]> {
     return this.http.get<Entidad[]>(`${this.host_eo}entidad`);
   }
