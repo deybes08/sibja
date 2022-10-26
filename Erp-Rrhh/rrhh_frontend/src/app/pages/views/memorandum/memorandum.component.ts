@@ -138,6 +138,7 @@ export class MemorandumComponent implements OnInit {
     this.buscar = '';
     this.getAllDepartamentosActivos();
     this.getInfraestruturasActivas();
+
   }
 
   getAllTipoMemorandums() {
