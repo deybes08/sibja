@@ -12,5 +12,6 @@ export class ParametrosReporte {
     fechaFin: string;
     usuario: string;
     medico: string;
+    idactivacion: string;
 
 }

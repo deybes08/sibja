@@ -1,0 +1,44 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import Swal from 'sweetalert2';
+import { environment } from '../../../../environments/environment';
+import { httpOptionsPDF } from '../../../config/constantes';
+import { ParametrosReporte } from '../../../entities/parametrosReporte';
+
+@Injectable({
+    providedIn: 'root'
+})
+export class ActivacionService {
+
+private host = `${environment.host}/api/activacion`;
+  
+    constructor(private http: HttpClient) { }
+
+    getTipoActivacion(tipo:string): Observable<any> {
+        return this.http.get<any>(`${this.host}/tipoActivacion/${tipo}`);
+    }
+
+    getObservacionesPorActivacion(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/observacionesActivacion`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+        })
+    );
+    }
+
+    /*Excel bruto*/
+
+    getObservacionesPorActivacionExcel(parametrosReporte:ParametrosReporte): Observable<any> {
+        return this.http.post<any>(`${this.host}/observacionesActivacionExcel`,parametrosReporte,httpOptionsPDF).pipe(
+          catchError(e=>{
+            console.log(e.error.mensaje);
+            Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+            return throwError(e);
+          })
+        );
+      }
+}
