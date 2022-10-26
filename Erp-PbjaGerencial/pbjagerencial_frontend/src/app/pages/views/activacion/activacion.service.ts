@@ -16,8 +16,8 @@ private host = `${environment.host}/api/activacion`;
   
     constructor(private http: HttpClient) { }
 
-    getTipoActivacion(tipo:string): Observable<any> {
-        return this.http.get<any>(`${this.host}/tipoActivacion/${tipo}`);
+    getTipoActivacion(tipo:string, gestion:string): Observable<any> {
+        return this.http.get<any>(`${this.host}/tipoActivacion/${tipo}/${gestion}`);
     }
 
     getObservacionesPorActivacion(parametrosReporte:ParametrosReporte): Observable<any> {

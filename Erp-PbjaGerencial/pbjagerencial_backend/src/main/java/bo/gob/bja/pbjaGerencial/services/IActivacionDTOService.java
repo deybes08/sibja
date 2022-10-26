@@ -6,5 +6,5 @@ import bo.gob.bja.pbjaGerencial.entitiesSecondary.Activacion;
 
 public interface IActivacionDTOService {
 
-	public List<Activacion> listTipoActivacion(String  tipo);
+	public List<Activacion> listTipoActivacion(String  tipo, String  gestion);
 }

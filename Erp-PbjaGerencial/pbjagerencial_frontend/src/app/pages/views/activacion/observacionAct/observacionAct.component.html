@@ -1,35 +1,44 @@
 <!-- begin panel -->
-<panel title="{{tituloPanel}}" class="m-b-0">
-  <div class="panel-body p-5">
+<panel title="{{tituloPanel}}" panelClass="m-0" bodyClass="p-5">
       <div class="row p-b-5">
 
-          <div class="col-md-2"> 
-            <div class="input-group">
-              <label class="col-form-label text-right p-r-5">Tipo Activacion : </label>
-              <select class="form-control" [(ngModel)]="dactivacion" name="dactivacion" 
-              (ngModelChange)="getTipoActivacion(dato.id)">
-                <option value="undefined" selected>Todos</option>
-                <option *ngFor="let dato of dtipoactivacions" [value]="dato.id>{{dato.desc}}</option>
-              </select>
-            </div>
-          </div>  
+        <div class="col-md-2"> 
+          <div class="input-group">
+            <label class="col-form-label text-right p-r-5">Gestion : </label>
+            <select class="form-control" [(ngModel)]="dgestion" name="dgestion" >
+              <option value="undefined" selected>Todos</option>
+              <option *ngFor="let dato of dgestions" [value]="dato.id">{{dato.desc}}</option>
+            </select>
+          </div>
+        </div>  
 
-          <div class="col-md-2"> 
-            <div class="input-group">
-              <label class="col-form-label text-right p-r-5">Activacion : </label>
-              <select class="form-control" [(ngModel)]="dactivacion" name="departamento" 
-              (ngModelChange)="dparametrosReporte.idactivacion = dactivacion.id">
-                <option value="undefined" selected>Todos</option>
-                <option *ngFor="let dato of dactivacions" [ngValue]="dato">{{dato.observaciones}}</option>
-              </select>
-            </div>
-          </div>  
-          
-          <div class="col-md-6 text-right">
-            <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>   
-            <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
-            <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button>
-          </div>   
+        <div class="col-md-3"> 
+          <div class="input-group">
+            <label class="col-form-label text-right p-r-5">Tipo Activacion : </label>
+            <select class="form-control" [(ngModel)]="dtipoactivacion" name="dtipoactivacion" 
+            (ngModelChange)="getTipoActivacion()">
+              <option value="undefined" selected>Todos</option>
+              <option *ngFor="let dato of dtipoactivacions" [value]="dato.id">{{dato.desc}}</option>
+            </select>
+          </div>
+        </div>  
+
+        <div class="col-md-3"> 
+          <div class="input-group">
+            <label class="col-form-label text-right p-r-5">Activacion : </label>
+            <select class="form-control" [(ngModel)]="dactivacion" name="dactivacion" 
+            (ngModelChange)="dparametrosReporte.idactivacion = dactivacion.idActivacion">
+              <option value="undefined" selected>Todos</option>
+              <option *ngFor="let dato of dactivacions" [ngValue]="dato">{{dato.tipoActivacion}}</option>
+            </select>
+          </div>
+        </div>  
+        
+        <div class="col-md-4 text-right">
+          <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>   
+          <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
+          <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button>
+        </div>   
 
       </div>
 
@@ -43,9 +52,6 @@
         </div> 
         <div id="pdfvizualizador"></div>
 
-      </div>
-
-</div> 
-          
+      </div>   
 </panel>
 <!-- end panel --> 

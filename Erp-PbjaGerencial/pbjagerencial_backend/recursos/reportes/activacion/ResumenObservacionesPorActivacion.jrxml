@@ -9,14 +9,14 @@
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
 	<parameter name="dirlogo" class="java.lang.String"/>
 	<parameter name="usuario" class="java.lang.String"/>
-	<parameter name="idActivacion" class="java.lang.Long"/>
+	<parameter name="idActivacion" class="java.lang.Integer"/>
 	<parameter name="dirmagua" class="java.lang.String"/>
 	<parameter name="dirlogopie" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[Select * from BJAEnlaceSintesis.dbo.Activacion a
  where a.IdActivacion= $P{idActivacion}]]>
 	</queryString>
-	<field name="IdActivacion" class="java.lang.Long">
+	<field name="IdActivacion" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="IdActivacion"/>
 		<property name="com.jaspersoft.studio.field.label" value="IdActivacion"/>
 	</field>

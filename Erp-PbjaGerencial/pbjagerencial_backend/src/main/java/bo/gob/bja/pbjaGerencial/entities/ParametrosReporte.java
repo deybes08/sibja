@@ -17,6 +17,6 @@ public class ParametrosReporte{
     private String fechaFin;
     private String usuario;
     private String medico;
-    private String idactivacion;
+    private Integer idactivacion;
 
 }

@@ -60,9 +60,9 @@ public class ActivacionRestCtrl {
     
     private static org.slf4j.Logger logger = LoggerFactory.getLogger(SeguimientoActPagRestCtrl.class);
 	      
-	    @GetMapping("/activacion/tipoActivacion/{tipo}")
-	    public List<Activacion> tipoActivacion(@PathVariable String tipo){
-	        return activacionDTOService.listTipoActivacion(tipo);
+	    @GetMapping("/activacion/tipoActivacion/{tipo}/{gestion}")
+	    public List<Activacion> tipoActivacion(@PathVariable String tipo, @PathVariable String gestion){
+	        return activacionDTOService.listTipoActivacion(tipo, gestion);
 	    }
 
 	    @PostMapping("/activacion/observacionesActivacion")
@@ -71,7 +71,7 @@ public class ActivacionRestCtrl {
 	        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
 	        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
 	        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
-	        Path reporte = Paths.get(rutareporte+"/activacion").resolve("ResumenObservacionesPorActivacion.jrxml").toAbsolutePath();
+	        Path reporte = Paths.get(rutareporte+"/activacion").resolve("ResumenObservacionesPorActivacion.jrxml").toAbsolutePath(); 
 
 	        File file = ResourceUtils.getFile(reporte.toString());
 	        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -82,7 +82,7 @@ public class ActivacionRestCtrl {
 	        datos.put("dirlogopie", dirlogopie.toString());
 	        datos.put("format", parametrosReporte.getTipo());        
 	        datos.put("usuario", parametrosReporte.getUsuario());
-	        datos.put("idActivacion", Integer.parseInt(parametrosReporte.getIdactivacion()));
+	        datos.put("idActivacion", parametrosReporte.getIdactivacion());
 	            
 	        try (Connection conexion = secondaryDataSource.getConnection();){
 	        	

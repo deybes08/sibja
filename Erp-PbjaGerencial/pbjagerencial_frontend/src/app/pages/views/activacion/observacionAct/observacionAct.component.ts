@@ -31,23 +31,30 @@ export class ObservacionActComponent implements OnInit {
   dtipoactivacions = [];
   dtipoactivacion: string;
 
+  dgestions = [];
+  dgestion: string;
+
   constructor(private activacionService: ActivacionService, private loginService : LoginService,private usuarioService: UsuarioService) {
 
     }
 
   ngOnInit() {   
     this.dtipoactivacions = [{id:'Sintesis',desc:'Activacion por Sintesis'},{id:'Abono',desc:'Activacion por Abono'}];
+    this.dgestions = [{id:'2021',desc:'2021'},{id:'2022',desc:'2022'}];
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
   }
 
-  getTipoActivacion(dtipoactivacion) { 
-    this.activacionService.getTipoActivacion(dtipoactivacion)
+  getTipoActivacion() { 
+    console.info('tipoactivacion', this.dtipoactivacion);
+    console.info('gestion', this.dgestion);
+    this.activacionService.getTipoActivacion(this.dtipoactivacion, this.dgestion)
     .subscribe((response) => {
       this.dactivacions = response;
     });
   }
 
   getCargarReporte(tipo:string){
+    console.info(this.dparametrosReporte);
     this.dparametrosReporte.tipo = tipo;
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);

@@ -17,7 +17,7 @@ public class ActivacionDTOServiceImpl implements IActivacionDTOService{
 	
     @Override
     @Transactional(readOnly = true)
-	public List<Activacion> listTipoActivacion(String tipo) {
-		return (List<Activacion>) activacionDTODao.listTipoActivacion(tipo);
+	public List<Activacion> listTipoActivacion(String tipo, String  gestion) {
+		return (List<Activacion>) activacionDTODao.listTipoActivacion(tipo, gestion);
 	}
 }
