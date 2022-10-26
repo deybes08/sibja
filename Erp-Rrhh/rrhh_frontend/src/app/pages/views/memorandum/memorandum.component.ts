@@ -65,6 +65,7 @@ export class MemorandumComponent implements OnInit {
   verMemorandums: Boolean = false;
   modalOptions: NgbModalOptions;
   modalOptionsAsignar: NgbModalOptions;
+  modalOptionsReporteAsignar: NgbModalOptions;
 
   rutaImagen: string = `${environment.host}/api/uploads/img/`;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
@@ -105,6 +106,12 @@ export class MemorandumComponent implements OnInit {
       backdropClass: 'customBackdrop',
       keyboard: false,
       size: 'lg'
+    }
+    this.modalOptionsReporteAsignar = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'xl'
     }
   }
 
@@ -390,13 +397,15 @@ export class MemorandumComponent implements OnInit {
     this.asignacionMunicipio = new AsignacionMunicipio();
     this.asignacionMunicipio.memorandumDesignacion = this.memorandumDesignacion;
     this.asignacionMunicipio.activo = true;
+
     this.asignacionMunicipio.municipio = this.municipio;
 
     this.memorandumService.createAsignacionMunicipio(this.asignacionMunicipio)
     .subscribe((response) => {
+      
       this.getMunicipiosDisponiblesForAsignacion();
       this.getMunicipiosByMemorandum();
-      swal.fire('Nuevo Registro', `<b>${this.municipio.descripcion}</b> : ${response.mensaje}`, 'success');
+      swal.fire('Nuevo Registro', `<b>${this.asignacionMunicipio.municipio.descripcion}</b> : ${response.mensaje}`, 'success');
     });
   }
 
@@ -445,6 +454,19 @@ export class MemorandumComponent implements OnInit {
   }
 
   close(): void {
+    this.departamento= new Departamento();
+    this.provincia= new Provincia();
+    this.municipio= new Municipio();
+    this.ngModal.dismissAll();
+  }
+
+  reporte(memorandumDesignacion, reporteAsignar){
+    console.log(memorandumDesignacion);
+    this.ngModal.open(reporteAsignar, this.modalOptionsReporteAsignar);
+    this.titulo = 'Reporte de Asignación de Municipios';
+  }
+
+  closeReporteModal(): void {
     this.ngModal.dismissAll();
   }
 }

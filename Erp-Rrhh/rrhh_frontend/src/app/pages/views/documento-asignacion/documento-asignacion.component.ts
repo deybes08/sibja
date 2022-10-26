@@ -136,7 +136,7 @@ export class DocumentoAsignacionComponent implements OnInit {
 
   asignacionCentroSaludMedico(medico, modalAsignacion) {
     this.medico = medico;
-    this.titulomodal = `Asignación de centros de salud al medico: ${this.medico.nombres + this.medico.primerApellido + ' ' + (this.medico.segundoApellido!=''?this.medico.segundoApellido:'')}`;
+    this.titulomodal = `Asignación de centros de salud al médico: ${this.medico.nombres + this.medico.primerApellido + ' ' + (this.medico.segundoApellido!=''?this.medico.segundoApellido:'')}`;
     this.ngModal.open(modalAsignacion, this.modalOptions);
     this.getBuscarDocumentacionAsignacion();
     this.getMemorandumDesignacionActivo();
@@ -209,7 +209,7 @@ export class DocumentoAsignacionComponent implements OnInit {
   }
 
   create(): void {
-    console.log('ingreso al metodo de creacion de asignacion');
+    console.log('ingreso al método de creación de asignacion');
     this.documentoAsignacion.medico = this.medico;
     this.documentoAsignacionService.createDocumentoAsignacion(this.documentoAsignacion)
     .subscribe((response) => {

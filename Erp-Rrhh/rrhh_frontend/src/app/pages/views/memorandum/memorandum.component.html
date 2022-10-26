@@ -254,24 +254,31 @@
                             </td>
                             <td>
                                 <button 
-                                class="btn btn-purple" 
-                                type="button" 
-                                title="ASIGNAR MUNICIPIOS"
-                                (click)="designacionMunicipio(memorandumDesignacion, asignar)"
-                                >
-                                    <i class="fa fa-person-booth"></i>
+                                    class="btn btn-purple" 
+                                    type="button" 
+                                    title="ASIGNAR MUNICIPIOS"
+                                    (click)="designacionMunicipio(memorandumDesignacion, asignar)"
+                                    >
+                                        <i class="fa fa-person-booth"></i>
                                 </button>
 
                                 <button 
-                                *ngIf="memorandumDesignacion.memorandumActivo"
-                                class="btn btn-warning" 
-                                type="button" 
-                                title="EDITAR ASIGNACIÓN"
-                                (click)="amMemorandumDesignacion(memorandumDesignacion, amDesignacion)"
-                                >
-                                    <i class="fa fa-edit"></i>
+                                    *ngIf="memorandumDesignacion.memorandumActivo"
+                                    class="btn btn-warning" 
+                                    type="button" 
+                                    title="EDITAR ASIGNACIÓN"
+                                    (click)="amMemorandumDesignacion(memorandumDesignacion, amDesignacion)"
+                                    >
+                                        <i class="fa fa-edit"></i>
                                 </button>
-
+                                <button
+                                    class="btn btn-info ml-2" 
+                                    type="button" 
+                                    title="VER REPORTE"
+                                    (click)="reporte(memorandumDesignacion, reporteAsignar)"
+                                    >
+                                        <i class="fa fa-print"></i>
+                                </button>
                             </td>
                         </tr>
                     </tbody>
@@ -346,7 +353,7 @@
             </div>
             <div class="col-md-12 p-l-5 p-r-5">
                 <mat-form-field appearance="standard">
-                <mat-label>Fecha de Recepcion</mat-label>
+                <mat-label>Fecha de Inicio Laboral</mat-label>
                 <input 
                 matInput [matDatepicker]="picker1" 
                 [(ngModel)]="memorandum.fechaRecepcion" 
@@ -621,3 +628,25 @@
     </div>
 </ng-template>
 <!-- Fin Modal Asignación Municipio -->
+
+
+<!-- Modal Reporte Asignación Municipio -->
+<ng-template #reporteAsignar let-c="close" let-d="dismiss" >
+    <div class="modal-header bg-info text-white">
+        <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="closeReporteModal()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin Modal Reporte Asignación Municipio -->
