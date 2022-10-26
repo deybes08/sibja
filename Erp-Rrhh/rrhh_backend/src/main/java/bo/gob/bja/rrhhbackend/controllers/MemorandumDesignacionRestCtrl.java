@@ -24,7 +24,25 @@ import bo.gob.bja.rrhhbackend.entities.MemorandumDesignacion;
 import bo.gob.bja.rrhhbackend.services.IAsignacionCentroSaludService;
 import bo.gob.bja.rrhhbackend.services.IAsignacionMunicipioService;
 import bo.gob.bja.rrhhbackend.services.IMemorandumDesignacionService;
-import bo.gob.bja.rrhhbackend.services.IMemorandumService;
+import java.io.File;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.sql.Connection;
+import java.sql.SQLException;
+import javax.servlet.http.HttpServletResponse;
+import javax.sql.DataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.util.ResourceUtils;
 
 @RestController
 @RequestMapping("/api")
@@ -38,6 +56,18 @@ public class MemorandumDesignacionRestCtrl {
 
     @Autowired
     private IAsignacionCentroSaludService asignacionCentroSaludService;
+    
+    @Autowired
+    @Qualifier("primaryDataSource")
+    private DataSource primaryDataSource;
+    
+    @Value("${ruta.logo}")
+    private String rutalogo;
+
+    @Value("${ruta.reporte}")
+    private String rutareporte;
+
+    private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReportePersonalRestCtrl.class);
 
     @GetMapping("/memorandumDesignacion")
     public List<MemorandumDesignacion> index() {
@@ -177,8 +207,6 @@ public class MemorandumDesignacionRestCtrl {
             if (asignacionMunicipioActual.getMunicipio().getIdMunicipio() != null) {
                 idMunicipio = asignacionMunicipioActual.getMunicipio().getIdMunicipio();
             }
-            System.out.println(idMedico);
-            System.out.println(idMunicipio);
 
             asignacionCentroSaludService.bajaCentrosDeSaludPorIdMunicipio(idMunicipio, idMedico);
             //
@@ -199,5 +227,42 @@ public class MemorandumDesignacionRestCtrl {
     @GetMapping("/memorandumDesignacion/municipiosAsignados/{idMemorandum}")
     public List<AsignacionMunicipio> municipiosAsignados(@PathVariable Long idMemorandum) {
         return asignacionMunicipioService.findMunicipiosAsignadosMemorandum(idMemorandum);
+    }
+    
+    @GetMapping("/memorandumDesignacion/reporte/{id}")
+    public void reporte(HttpServletResponse response, @PathVariable Long id) throws JRException, IOException, SQLException {
+
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
+        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
+        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte + "/asignaciones_municipios").resolve("reporteAsignacionMunicipios.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("dirmagua", dirmagua.toString());
+        datos.put("dirlogopie", dirlogopie.toString());
+        datos.put("format", "pdf");
+        datos.put("usuario", "us");
+        datos.put("idpersona", id);
+        datos.put("tipo", "pdf");
+
+        System.out.println("datos" + datos);
+
+        try ( Connection conexion = primaryDataSource.getConnection();) {
+
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
+            response.setContentType("application/x-pdf");
+            response.setHeader("Content-disposition", "inline; filename=reportePermisoEspecial.pdf");
+            OutputStream outStream = response.getOutputStream();
+            JasperExportManager.exportReportToPdfStream(jasperPrint, outStream);
+
+        } catch (JRException | SQLException e) {
+            e.printStackTrace();
+            logger.error("Error");
+            logger.error(e.toString());
+        }
     }
 }

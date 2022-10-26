@@ -24,6 +24,8 @@ import { MunicipioService } from '../municipio/municipio.service';
 import { Provincia } from '../../../entities/Provincia';
 import { Municipio } from '../../../entities/Municipio';
 import { AsignacionMunicipio } from '../../../entities/AsignacionMunicipio';
+import {catchError} from 'rxjs/operators';
+import {throwError} from 'rxjs';
 
 @Component({
   selector: 'app-memorandum',
@@ -82,6 +84,8 @@ export class MemorandumComponent implements OnInit {
   pageSize:number;
   /*****************************/
   editarMemorandum : Boolean= false;
+  reporteUrl:string;
+  cargando: boolean;
 
   constructor(
     private empleadoService: EmpleadoService, 
@@ -461,9 +465,33 @@ export class MemorandumComponent implements OnInit {
   }
 
   reporte(memorandumDesignacion, reporteAsignar){
-    console.log(memorandumDesignacion);
     this.ngModal.open(reporteAsignar, this.modalOptionsReporteAsignar);
     this.titulo = 'Reporte de Asignación de Municipios';
+
+    this.cargando = true;
+    this.memorandumService.getReporteAsignacion(memorandumDesignacion.empleado.idpersona ).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte();
+    });
+
+  }
+
+  visualizarReporte() {   
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte); 
   }
 
   closeReporteModal(): void {

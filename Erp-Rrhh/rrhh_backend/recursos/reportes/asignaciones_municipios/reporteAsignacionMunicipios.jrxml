@@ -1,0 +1,829 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reporteAsignacionMunicipio" pageWidth="612" pageHeight="792" columnWidth="556" leftMargin="28" rightMargin="28" topMargin="28" bottomMargin="28" uuid="96c6c665-4bf6-447a-8308-e0ceedd853bc">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.report.description" value=""/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="358"/>
+	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="637"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="456"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="534"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LOCAL"/>
+	<subDataset name="Dataset1" uuid="09f4c048-f929-43da-919a-e336938a14d4">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Desarrollo"/>
+		<queryString language="SQL">
+			<![CDATA[select * from rrhh."_v_personal_medico"]]>
+		</queryString>
+		<field name="codigo_departamento" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="codigo_departamento"/>
+			<property name="com.jaspersoft.studio.field.label" value="codigo_departamento"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="departamento"/>
+		</field>
+		<field name="departamento" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="departamento"/>
+			<property name="com.jaspersoft.studio.field.label" value="departamento"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="departamento"/>
+		</field>
+		<field name="codigo_municipio" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="codigo_municipio"/>
+			<property name="com.jaspersoft.studio.field.label" value="codigo_municipio"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
+		</field>
+		<field name="municipio" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="municipio"/>
+			<property name="com.jaspersoft.studio.field.label" value="municipio"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
+		</field>
+		<field name="codigo" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="codigo"/>
+			<property name="com.jaspersoft.studio.field.label" value="codigo"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="centro_salud"/>
+		</field>
+		<field name="nombre_centro_salud" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="nombre_centro_salud"/>
+			<property name="com.jaspersoft.studio.field.label" value="nombre_centro_salud"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="centro_salud"/>
+		</field>
+		<field name="item" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="item"/>
+			<property name="com.jaspersoft.studio.field.label" value="item"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="v_acefalos"/>
+		</field>
+		<field name="nro_documento_asignacion" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="nro_documento_asignacion"/>
+			<property name="com.jaspersoft.studio.field.label" value="nro_documento_asignacion"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="documento_asignacion"/>
+		</field>
+		<field name="nro_documento" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="nro_documento"/>
+			<property name="com.jaspersoft.studio.field.label" value="nro_documento"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+		</field>
+		<field name="complemento" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="complemento"/>
+			<property name="com.jaspersoft.studio.field.label" value="complemento"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+		</field>
+		<field name="extension" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="extension"/>
+			<property name="com.jaspersoft.studio.field.label" value="extension"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+		</field>
+		<field name="nombres" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="nombres"/>
+			<property name="com.jaspersoft.studio.field.label" value="nombres"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+		</field>
+		<field name="primer_apellido" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="primer_apellido"/>
+			<property name="com.jaspersoft.studio.field.label" value="primer_apellido"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+		</field>
+		<field name="segundo_apellido" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="segundo_apellido"/>
+			<property name="com.jaspersoft.studio.field.label" value="segundo_apellido"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+		</field>
+		<field name="telefono" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="telefono"/>
+			<property name="com.jaspersoft.studio.field.label" value="telefono"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+		</field>
+		<field name="tipo" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="tipo"/>
+			<property name="com.jaspersoft.studio.field.label" value="tipo"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="v_acefalos"/>
+		</field>
+		<group name="codigo_departamento">
+			<groupExpression><![CDATA[$F{codigo_departamento}]]></groupExpression>
+		</group>
+		<group name="codigo_municipio">
+			<groupExpression><![CDATA[$F{codigo_municipio}]]></groupExpression>
+		</group>
+		<group name="codigo">
+			<groupExpression><![CDATA[$F{codigo}]]></groupExpression>
+		</group>
+	</subDataset>
+	<subDataset name="detalleMunicipioPersona" uuid="318a3fb6-c6fa-43f0-ac2e-1665162bf3a8">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BaseDesarrolloPostgres"/>
+		<parameter name="idpersona" class="java.lang.Long">
+			<defaultValueExpression><![CDATA[413L]]></defaultValueExpression>
+		</parameter>
+		<queryString language="SQL">
+			<![CDATA[select m.id_memorandum, m.idpersona, m.id_condicion_laboral, m2.id_municipio, m2.codigo as codigo_municipio, m2.descripcion as municipio, p.descripcion  as provincia, d.descripcion as departamento
+from rrhh.memorandum m join rrhh.memorandum_designacion md using(id_memorandum) join rrhh.asignacion_municipio am using(id_memorandum)
+join nucleo.municipio m2 using(id_municipio) join nucleo.provincia p using(id_provincia) join nucleo.departamento d using(id_departamento)
+where m.idpersona = $P{idpersona}]]>
+		</queryString>
+		<field name="id_memorandum" class="java.lang.Long">
+			<property name="com.jaspersoft.studio.field.name" value="id_memorandum"/>
+			<property name="com.jaspersoft.studio.field.label" value="id_memorandum"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+		</field>
+		<field name="idpersona" class="java.lang.Long">
+			<property name="com.jaspersoft.studio.field.name" value="idpersona"/>
+			<property name="com.jaspersoft.studio.field.label" value="idpersona"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+		</field>
+		<field name="id_condicion_laboral" class="java.lang.Long">
+			<property name="com.jaspersoft.studio.field.name" value="id_condicion_laboral"/>
+			<property name="com.jaspersoft.studio.field.label" value="id_condicion_laboral"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+		</field>
+		<field name="id_municipio" class="java.lang.Long">
+			<property name="com.jaspersoft.studio.field.name" value="id_municipio"/>
+			<property name="com.jaspersoft.studio.field.label" value="id_municipio"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
+		</field>
+		<field name="codigo_municipio" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="codigo_municipio"/>
+			<property name="com.jaspersoft.studio.field.label" value="codigo_municipio"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
+		</field>
+		<field name="municipio" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="municipio"/>
+			<property name="com.jaspersoft.studio.field.label" value="municipio"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
+		</field>
+		<field name="provincia" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="provincia"/>
+			<property name="com.jaspersoft.studio.field.label" value="provincia"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="provincia"/>
+		</field>
+		<field name="departamento" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="departamento"/>
+			<property name="com.jaspersoft.studio.field.label" value="departamento"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="departamento"/>
+		</field>
+	</subDataset>
+	<subDataset name="DataAle" uuid="aac51414-7e7a-4a29-a6a2-f615323cb9cc">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BaseDesarrolloPostgres"/>
+		<queryString language="SQL">
+			<![CDATA[select m.id_memorandum, m.idpersona, m.id_condicion_laboral, m2.id_municipio, m2.codigo as codigo_municipio, m2.descripcion as municipio, p.descripcion  as provincia, d.descripcion as departamento
+from rrhh.memorandum m join rrhh.memorandum_designacion md using(id_memorandum) join rrhh.asignacion_municipio am using(id_memorandum)
+join nucleo.municipio m2 using(id_municipio) join nucleo.provincia p using(id_provincia) join nucleo.departamento d using(id_departamento)
+where m.idpersona = 413]]>
+		</queryString>
+		<field name="id_memorandum" class="java.lang.Long">
+			<property name="com.jaspersoft.studio.field.name" value="id_memorandum"/>
+			<property name="com.jaspersoft.studio.field.label" value="id_memorandum"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+		</field>
+		<field name="idpersona" class="java.lang.Long">
+			<property name="com.jaspersoft.studio.field.name" value="idpersona"/>
+			<property name="com.jaspersoft.studio.field.label" value="idpersona"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+		</field>
+		<field name="id_condicion_laboral" class="java.lang.Long">
+			<property name="com.jaspersoft.studio.field.name" value="id_condicion_laboral"/>
+			<property name="com.jaspersoft.studio.field.label" value="id_condicion_laboral"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+		</field>
+		<field name="id_municipio" class="java.lang.Long">
+			<property name="com.jaspersoft.studio.field.name" value="id_municipio"/>
+			<property name="com.jaspersoft.studio.field.label" value="id_municipio"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
+		</field>
+		<field name="codigo_municipio" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="codigo_municipio"/>
+			<property name="com.jaspersoft.studio.field.label" value="codigo_municipio"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
+		</field>
+		<field name="municipio" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="municipio"/>
+			<property name="com.jaspersoft.studio.field.label" value="municipio"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
+		</field>
+		<field name="provincia" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="provincia"/>
+			<property name="com.jaspersoft.studio.field.label" value="provincia"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="provincia"/>
+		</field>
+		<field name="departamento" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="departamento"/>
+			<property name="com.jaspersoft.studio.field.label" value="departamento"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="departamento"/>
+		</field>
+	</subDataset>
+	<subDataset name="cronograma" uuid="c77a2488-9142-4013-816d-d2953659f6d2">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LOCAL"/>
+		<queryString language="SQL">
+			<![CDATA[select * 
+from rrhh.permiso_especial p join rrhh.cronograma_reposicion_permiso crp
+on p.id_justificacion = crp.id_justificacion 
+where p.id_justificacion = 1]]>
+		</queryString>
+	</subDataset>
+	<subDataset name="Dataset2" uuid="20c263af-c313-4331-869f-76897d1badc4">
+		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LOCAL"/>
+		<parameter name="idJustificacion" class="java.lang.Long"/>
+		<queryString language="SQL">
+			<![CDATA[select crp.id_cronograma, crp.fecha, crp.cantidad_hora, ('16:30'::TIME + make_interval(hours => crp.cantidad_hora))::time as hora_salid,
+crp.fecha_creacion, crp.usuario_creacion 
+from rrhh.permiso_especial p join rrhh.cronograma_reposicion_permiso crp
+on p.id_justificacion = crp.id_justificacion 
+where p.id_justificacion =  $P{idJustificacion}]]>
+		</queryString>
+		<field name="id_cronograma" class="java.lang.Long">
+			<property name="com.jaspersoft.studio.field.name" value="id_cronograma"/>
+			<property name="com.jaspersoft.studio.field.label" value="id_cronograma"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_reposicion_permiso"/>
+		</field>
+		<field name="fecha" class="java.sql.Date">
+			<property name="com.jaspersoft.studio.field.name" value="fecha"/>
+			<property name="com.jaspersoft.studio.field.label" value="fecha"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_reposicion_permiso"/>
+		</field>
+		<field name="cantidad_hora" class="java.lang.Integer">
+			<property name="com.jaspersoft.studio.field.name" value="cantidad_hora"/>
+			<property name="com.jaspersoft.studio.field.label" value="cantidad_hora"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_reposicion_permiso"/>
+		</field>
+		<field name="hora_salid" class="java.sql.Time">
+			<property name="com.jaspersoft.studio.field.name" value="hora_salid"/>
+			<property name="com.jaspersoft.studio.field.label" value="hora_salid"/>
+		</field>
+		<field name="fecha_creacion" class="java.sql.Timestamp">
+			<property name="com.jaspersoft.studio.field.name" value="fecha_creacion"/>
+			<property name="com.jaspersoft.studio.field.label" value="fecha_creacion"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_reposicion_permiso"/>
+		</field>
+		<field name="usuario_creacion" class="java.lang.String">
+			<property name="com.jaspersoft.studio.field.name" value="usuario_creacion"/>
+			<property name="com.jaspersoft.studio.field.label" value="usuario_creacion"/>
+			<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_reposicion_permiso"/>
+		</field>
+	</subDataset>
+	<parameter name="dirlogo" class="java.lang.String"/>
+	<parameter name="usuario" class="java.lang.String"/>
+	<parameter name="dirmagua" class="java.lang.String"/>
+	<parameter name="dirlogopie" class="java.lang.String"/>
+	<parameter name="idpersona" class="java.lang.Long"/>
+	<queryString language="SQL">
+		<![CDATA[select p.*,m.*, od.*, cl.*, c.descripcion as cargo, uo.descripcion as unidad_organizacional
+from nucleo.persona p 
+join rrhh.file_personal fp on fp.idpersona = p.idpersona 
+join rrhh.condicion_laboral cl on cl.idorganigramadetalle = fp.id_file_personal 
+join rrhh.memorandum m on m.idpersona  = p.idpersona  
+join rrhh.memorandum_designacion md on md.id_memorandum = m.id_memorandum 
+join estructura_organizacional.organigrama_detalle od on od.idorganigramadetalle = cl.idorganigramadetalle 
+join estructura_organizacional.cargos c on od.idcargo = c.idcargo 
+join estructura_organizacional.unidad_organizacional uo on uo.iduo = od.iduo 
+where p.idpersona=  $P{idpersona} 
+and cl.estado]]>
+	</queryString>
+	<field name="type_class" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="type_class"/>
+		<property name="com.jaspersoft.studio.field.label" value="type_class"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="idpersona" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="idpersona"/>
+		<property name="com.jaspersoft.studio.field.label" value="idpersona"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="complemento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="complemento"/>
+		<property name="com.jaspersoft.studio.field.label" value="complemento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="correo_electronico" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="correo_electronico"/>
+		<property name="com.jaspersoft.studio.field.label" value="correo_electronico"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="foto" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="foto"/>
+		<property name="com.jaspersoft.studio.field.label" value="foto"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="nombres" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombres"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombres"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="nro_documento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nro_documento"/>
+		<property name="com.jaspersoft.studio.field.label" value="nro_documento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="primer_apellido" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="primer_apellido"/>
+		<property name="com.jaspersoft.studio.field.label" value="primer_apellido"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="segundo_apellido" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="segundo_apellido"/>
+		<property name="com.jaspersoft.studio.field.label" value="segundo_apellido"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="id_tipo_documento" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_tipo_documento"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_tipo_documento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="id_genero" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_genero"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_genero"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="celular" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="celular"/>
+		<property name="com.jaspersoft.studio.field.label" value="celular"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="direccion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="direccion"/>
+		<property name="com.jaspersoft.studio.field.label" value="direccion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="telefono" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="telefono"/>
+		<property name="com.jaspersoft.studio.field.label" value="telefono"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="fecha_nacimiento" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_nacimiento"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_nacimiento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="tipo_sangre" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tipo_sangre"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipo_sangre"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="extension" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="extension"/>
+		<property name="com.jaspersoft.studio.field.label" value="extension"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="tercer_apellido" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tercer_apellido"/>
+		<property name="com.jaspersoft.studio.field.label" value="tercer_apellido"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="id_memorandum" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_memorandum"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_memorandum"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="fecha_recepcion" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_recepcion"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_recepcion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="fecha_registro" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_registro"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_registro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="nombre_archivo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre_archivo"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre_archivo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="nro_memorandum" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nro_memorandum"/>
+		<property name="com.jaspersoft.studio.field.label" value="nro_memorandum"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="resumen" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="resumen"/>
+		<property name="com.jaspersoft.studio.field.label" value="resumen"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="id_condicion_laboral" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_condicion_laboral"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_condicion_laboral"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="COLUMN_26" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="idpersona"/>
+		<property name="com.jaspersoft.studio.field.label" value="idpersona"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="id_tipo_memorandum" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_tipo_memorandum"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_tipo_memorandum"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="memorandum_activo" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="memorandum_activo"/>
+		<property name="com.jaspersoft.studio.field.label" value="memorandum_activo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="idorganigramadetalle" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="idorganigramadetalle"/>
+		<property name="com.jaspersoft.studio.field.label" value="idorganigramadetalle"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="descripcion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.label" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="estado" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="estado_registro" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="estado_registro"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado_registro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="fecha_creacion" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_creacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_creacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="fecha_fin" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_fin"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_fin"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="fecha_inicio" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_inicio"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_inicio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="fecha_modificacion" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_modificacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_modificacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="host_creacion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="host_creacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="host_creacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="host_modificacion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="host_modificacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="host_modificacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="item" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="item"/>
+		<property name="com.jaspersoft.studio.field.label" value="item"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="permitir_consultoria" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="permitir_consultoria"/>
+		<property name="com.jaspersoft.studio.field.label" value="permitir_consultoria"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="usuario_creacion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="usuario_creacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="usuario_creacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="usuario_modificacion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="usuario_modificacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="usuario_modificacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="idcargo" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="idcargo"/>
+		<property name="com.jaspersoft.studio.field.label" value="idcargo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="id_detalle_escala_salarial" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_detalle_escala_salarial"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_detalle_escala_salarial"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="idorganigrama" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="idorganigrama"/>
+		<property name="com.jaspersoft.studio.field.label" value="idorganigrama"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="iduo" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="iduo"/>
+		<property name="com.jaspersoft.studio.field.label" value="iduo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
+	</field>
+	<field name="COLUMN_47" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_condicion_laboral"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_condicion_laboral"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
+	</field>
+	<field name="COLUMN_48" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
+	</field>
+	<field name="tipo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tipo"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
+	</field>
+	<field name="id_file_personal" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_file_personal"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_file_personal"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
+	</field>
+	<field name="COLUMN_51" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="idorganigramadetalle"/>
+		<property name="com.jaspersoft.studio.field.label" value="idorganigramadetalle"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
+	</field>
+	<field name="cargo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cargo"/>
+		<property name="com.jaspersoft.studio.field.label" value="cargo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cargos"/>
+	</field>
+	<field name="unidad_organizacional" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="unidad_organizacional"/>
+		<property name="com.jaspersoft.studio.field.label" value="unidad_organizacional"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="unidad_organizacional"/>
+	</field>
+	<variable name="contador" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
+		<initialValueExpression><![CDATA[1]]></initialValueExpression>
+	</variable>
+	<pageHeader>
+		<band height="30">
+			<frame>
+				<reportElement x="0" y="0" width="556" height="30" uuid="d5b5fecb-494a-453c-bd82-0d42f0fb620b"/>
+				<box leftPadding="0">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textField evaluationTime="Master">
+					<reportElement x="460" y="20" width="96" height="10" uuid="75d1b47d-0e2c-49f9-99e9-da68234deff6">
+						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="cm"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="5"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA[""]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="460" y="10" width="96" height="10" uuid="1860a958-626c-453c-95b0-2db0b4a1ae10">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="5"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Usuario: " + $P{usuario}]]></textFieldExpression>
+				</textField>
+				<textField pattern="MMMMM dd, yyyy">
+					<reportElement x="460" y="0" width="96" height="10" uuid="3bb1d7ad-47c5-44ab-80d7-dd030b992d00">
+						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="cm"/>
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="5"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Fecha y Hora : " +  DAY(new java.util.Date())+"/"+MONTH(new java.util.Date())+"/"+YEAR(new java.util.Date())     + " " +  HOUR(new java.util.Date())+":"+ MINUTE(new java.util.Date())]]></textFieldExpression>
+				</textField>
+				<image scaleImage="FillFrame" vAlign="Middle" isLazy="true">
+					<reportElement positionType="Float" x="3" y="3" width="70" height="25" uuid="03aef959-6451-4299-88a0-982fa352b43b">
+						<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<imageExpression><![CDATA[$P{dirlogo}]]></imageExpression>
+				</image>
+				<textField>
+					<reportElement x="74" y="0" width="386" height="30" uuid="ba4dee87-759a-40a6-81bb-57cd364ca9d0">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box>
+						<leftPen lineWidth="1.0"/>
+						<rightPen lineWidth="1.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["ASIGNACIÓN DE MUNICIPIOS"]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="130" splitType="Stretch">
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField>
+				<reportElement x="123" y="22" width="353" height="15" uuid="9e513e28-4299-4d69-9a43-545bdcf4284d">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombres}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="123" y="5" width="177" height="15" uuid="0210a655-7cd4-4c95-bb98-b6cae989ecf3">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{primer_apellido}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="5" width="120" height="15" uuid="b1aaedd6-a931-4a51-8312-0645dad2fc94"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial"/>
+				</textElement>
+				<text><![CDATA[APELLIDO PATERNO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="308" y="5" width="68" height="15" uuid="0effb65a-f16a-4ee8-8d49-93c335e629f1"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial"/>
+				</textElement>
+				<text><![CDATA[MATERNO:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="22" width="120" height="15" uuid="e5ab9257-c394-411a-9164-e4ce80d0f411"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial"/>
+				</textElement>
+				<text><![CDATA[NOMBRES:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="380" y="5" width="176" height="15" uuid="ef39f593-91c1-4172-87f7-58f9b71de8fd">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{segundo_apellido}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="41" width="120" height="15" uuid="3c8167de-5392-48a9-8432-3db7819c2b50"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial"/>
+				</textElement>
+				<text><![CDATA[CARGO]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="123" y="41" width="177" height="15" uuid="b35e1ac0-00ad-465b-a19a-287f0e115f24">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cargo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="60" y="90" width="420" height="20" uuid="09067f55-47a0-458b-843d-bfbe6b517ccd"/>
+				<box>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<text><![CDATA[Detalle de Asignación]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="308" y="41" width="68" height="15" uuid="3a9cb6f8-2143-4002-a0f5-a6d3d8096677"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial"/>
+				</textElement>
+				<text><![CDATA[ITEM:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="59" width="120" height="15" uuid="0649a4f6-2cb1-492e-9f22-60c9cf9dc830"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial"/>
+				</textElement>
+				<text><![CDATA[COORDINACIÓN]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="380" y="41" width="176" height="15" uuid="2f1aad64-8961-4372-bfc6-c317c2cfb6be">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{item}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="123" y="59" width="432" height="15" uuid="4fc1e9da-6d6a-44fd-a7ec-e801865020cf">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{unidad_organizacional}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="-1" y="84" width="556" height="1" uuid="6c41a242-709b-47e1-8699-876cc0947802">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+			</line>
+			<subreport>
+				<reportElement x="60" y="111" width="420" height="18" uuid="48123f8f-0217-48b6-b3e6-5eed78ad55d8"/>
+				<subreportParameter name="id_memorandum">
+					<subreportParameterExpression><![CDATA[$F{id_memorandum}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["recursos/reportes/asignaciones_municipios/detalleMunicipios.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>
