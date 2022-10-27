@@ -139,7 +139,9 @@ public class CondicionLaboralCtrl {
     public ResponseEntity<?> create(@RequestBody Contrato contrato) {
         Contrato contratonew = null;
         Map<String, Object> response = new HashMap<>();
-
+        
+        LocalDate hoy = LocalDate.now();
+        contrato.setFechaIngreso(hoy);
         try {
             contratonew = contratoService.save(contrato);
         } catch (DataAccessException e) {
@@ -188,7 +190,10 @@ public class CondicionLaboralCtrl {
     public ResponseEntity<?> createPlanta(@RequestBody Planta planta) {
         Planta plantaNew = null;
         Map<String, Object> response = new HashMap<>();
-
+        
+        LocalDate hoy = LocalDate.now();
+        planta.setFechaIngreso(hoy);
+        
         try {
             plantaNew = plantaService.save(planta);
         } catch (DataAccessException e) {

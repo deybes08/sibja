@@ -146,7 +146,7 @@
                     (keyup.enter)="getBuscarDocumentacionAsignacion()" 
                     [(ngModel)]="buscarAsignacion" 
                     (ngModelChange)="buscar = $event.toUpperCase()"
-                    placeholder="Buscar. . .">
+                    placeholder="Buscar...">
                     <span class="input-group-append">
                         <button 
                         class="btn btn-info" 
@@ -196,9 +196,9 @@
                                     <b class="text-info">{{ documentoAsignacion.nroDocumentoAsignacion}}</b>
                                 </td>
 
-                                <td>
-                                    <label class="label label-success" *ngIf="documentoAsignacion.activo">VIGENTE</label>
-                                    <label class="label label-danger" *ngIf="!documentoAsignacion.activo">CERRADO</label>
+                                <td>                                    
+                                    <label class="label label-success" *ngIf="documentoAsignacion.activo">ACTIVO</label>
+                                    <label class="label label-danger" *ngIf="!documentoAsignacion.activo">INACTIVO</label>
                                 </td>
                 
                                 <td class="text-center">
@@ -305,34 +305,35 @@
             <!-- Asignación de centros de salud -->
             <div [hidden]="!verCentrosAsignados">
                 <form #myForm="ngForm">
-                    <div class="row">
-                        <div class="input-group">
+                    <div class="row" *ngIf="!documentoAsignacion.cerrado">
+                        <div class="col-md-3">
                             <select
-                            class="form-control small p-l-5 p-r-5"
-                            name="municipio"
-                            [(ngModel)]="municipio"
-                            (ngModelChange)="getCentroSaludDisponibles()"
-                            [disabled] = "!documentoAsignacion.activo"
-                            title="MUNICIPIO"
-                            #muni="ngModel"
-                            [ngClass]="{'is-invalid': muni?.errors && (muni?.touched || muni?.dirty), 'is-valid':muni?.valid}"
-                            required
+                                class="form-control small p-l-5 p-r-5"
+                                name="municipio"
+                                [(ngModel)]="municipio"
+                                (ngModelChange)="getCentroSaludDisponibles()"
+                                [disabled] = "!documentoAsignacion.activo"
+                                title="MUNICIPIO"
+                                #muni="ngModel"
+                                [ngClass]="{'is-invalid': muni?.errors && (muni?.touched || muni?.dirty), 'is-valid':muni?.valid}"
+                                required
                             >
                                 <option value="undefined" disabled selected>Municipio</option>
                                 <option *ngFor="let municipio of municipios" [ngValue]="municipio">
                                     {{ municipio.descripcion }}
                                 </option>
                             </select>
-    
+                        </div>
+                        <div class="col-md-3">
                             <select
-                            class="form-control small p-l-5 p-r-5"
-                            name="centroSalud"
-                            [(ngModel)]="asignacionCentroSalud.centroSalud"
-                            title="CENTRO DE SALUD"
-                            [disabled] = "!documentoAsignacion.activo"
-                            #cs="ngModel"
-                            [ngClass]="{'is-invalid': cs?.errors && (cs?.touched || cs?.dirty), 'is-valid':cs?.valid}"
-                            required
+                                class="form-control small p-l-5 p-r-5"
+                                name="centroSalud"
+                                [(ngModel)]="asignacionCentroSalud.centroSalud"
+                                title="CENTRO DE SALUD"
+                                [disabled] = "!documentoAsignacion.activo"
+                                #cs="ngModel"
+                                [ngClass]="{'is-invalid': cs?.errors && (cs?.touched || cs?.dirty), 'is-valid':cs?.valid}"
+                                required
                             >
                                 <option 
                                 value="undefined" 
@@ -345,7 +346,8 @@
                                     {{ centroSalud.nombreCentroSalud }}
                                 </option>
                             </select>
-    
+                        </div>
+                        <div class="col-md-3">
                             <button 
                             class="btn btn-primary" 
                             (click)="createTrabajoCentroSalud()"
@@ -360,7 +362,32 @@
                                 <i class="fas fa-arrow-left"></i> 
                                 Volver
                             </button>
+                        </div>    
+                        <div class="col-md-3 text-right">
+                            <button 
+                            class="btn btn-default" 
+                            (click)="finalizarAsignacion()">
+                                <i class="fas fa-check"></i> 
+                                Finalizar Asignación
+                            </button>
                         </div>
+    
+                    </div>
+                    <div class="row" *ngIf="documentoAsignacion.cerrado">
+                        <div class="col-md-10">
+                            <div class="alert alert-warning">
+                                <h5>La asignación de centros de salud para el memorandum actual, se encuentra cerrada.</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-2 text-right">
+                            <button 
+                                class="btn btn-black" 
+                                (click)="volver()">
+                                <i class="fas fa-arrow-left"></i> 
+                                Volver
+                            </button>
+                        </div>                        
+                        
                     </div>
                 </form>
 
@@ -415,7 +442,7 @@
                                     <label class="label label-danger" *ngIf="!asignacion.activo">INACTIVO</label>
                                 </td>
                 
-                                <td class="text-center" *ngIf="documentoAsignacion.activo">
+                                <td class="text-center" *ngIf="documentoAsignacion.activo && !documentoAsignacion.cerrado">
                                     <button 
                                     href="javascript:void(0)" 
                                     class="btn btn-sm btn-danger" 
@@ -435,7 +462,7 @@
     </div>
     <div class="modal-footer">
         <button 
-        class="btn btn-danger" 
+        class="btn btn-default" 
         (click)="closeAsignacion()">
             <i class="fas fa-times"></i> 
             Cerrar

@@ -244,6 +244,7 @@
                         <tr>
                             <th>Nro.</th>
                             <th>Cargo</th>
+                            <th>Fecha Ingreso</th>
                             <th>Fecha Finalización</th>
                             <th>Estado</th>
                             <th>Obciones</th>
@@ -253,6 +254,7 @@
                         <tr *ngFor="let planta of plantas; let i = index">
                             <td>{{i + 1}}</td>
                             <td>{{planta.organigramaDetalle.cargos.descripcion}}</td>
+                            <td>{{planta.fechaIngresod}}</td>
                             <td>{{planta.fechaFinalizacion}}</td>
                             <td>
                                 <label class="label label-danger" *ngIf="!planta.estado" >INACTIVO</label>
@@ -287,7 +289,7 @@
                         <tr>
                             <th>Nro.</th>
                             <th>Nro. Contrato</th>
-                            <th>Fecha Inicio</th>
+                            <th>Fecha Ingreso</th>
                             <th>Fecha Fin</th>
                             <th>Cargo</th>
                             <th>Infraestructura</th>

@@ -250,7 +250,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.verDetalleAsignacion = false;
     this.verCentrosAsignados = true;
     this.getAsignacionCentroSalud();
-    this.getCentroSaludDisponibles()
+    this.getCentroSaludDisponibles();
   }
 
   createTrabajoCentroSalud(): void {
@@ -400,5 +400,31 @@ export class DocumentoAsignacionComponent implements OnInit {
     reporte.width = '100%';
     reporte.height = '600px';
     document.getElementById('pdfvizualizador').appendChild(reporte);
+  }
+
+  finalizarAsignacion(){
+    console.log(this.documentoAsignacion.idDocumentoAsignacion);
+    swal.fire({
+      title: 'Estás seguro?',
+      text: 'Si continua, NO podrá asignar más centros de salud al memorandum actual',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, Continuar!'
+    })
+    .then((result) => {
+      if (result.value) {
+       
+        this.documentoAsignacionService.finalizarAsignacion(this.documentoAsignacion)
+        .subscribe((response) => {
+          swal.fire('Se finalizó la asignación de centros de salud', `${response.mensaje}`, 'success');
+          //this.detalleDocumentoAsignacion(this.documentoAsignacion);
+          this.closeAsignacion();
+        });
+
+      }
+    });
+
   }
 }
