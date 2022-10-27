@@ -67,6 +67,8 @@ export class FilepersonalComponent implements OnInit {
    pageSize:number;
    /****************************/
 
+  rutaExperienciaLaboral: any;
+
   constructor(
     private empleadoService: EmpleadoService,
     private ngModal: NgbModal,
@@ -93,6 +95,7 @@ export class FilepersonalComponent implements OnInit {
     this.rutaCas = '/cas';
     this.rutaDocumento = '/documento';
     this.tipo = 'administrativo';
+    this.rutaExperienciaLaboral = '/experiencialaboral';
 
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
 

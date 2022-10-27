@@ -126,8 +126,7 @@
             </div>
         </div>
 
-        <div class="row p-b-5 mt-2 mb-2">
-            <div class="col-md-4 text-left">Total {{total}}</div>
+        <div class="row p-b-5 mt-4 mb-2">
             <div class="col-md-4">
                 <div class="input-group">
                     <input
@@ -148,7 +147,7 @@
                     </span>
                 </div>
             </div>
-            <div class="col-md-4 text-right">
+            <div class="col-md-8 text-right">
                 <a
                   class="btn btn-primary text-white mr-1"
                   title="TITULOS"
@@ -168,7 +167,12 @@
                 [routerLink]="[rutaCas, empleado.idpersona]">
                     <i class="fas fa-address-card"> CAS</i>
                 </a>
-
+                <a
+                  class="btn btn-dark text-white mr-1"
+                  title="CURSOS"
+                  [routerLink]="[rutaExperienciaLaboral, empleado.idpersona]">
+                  <i class="fas fa-trophy"> EXPERIENCIA LABORAL</i>
+                </a>
                 <a
                 class="btn btn-dark text-white mr-1"
                 title="DOCUMENTOS"
@@ -191,6 +195,7 @@
                 </a>
             </div>
         </div>
+        <hr class="pb-0 mb-0">
         <div data-scrollbar="true" data-height="280px">
             <div class="table-responsive">
                 <div class="alert alert-info" *ngIf="titulos?.length == 0">
@@ -199,14 +204,14 @@
                 <table class="table table-hover table-stripet" *ngIf="titulos?.length>0">
                     <thead>
                         <tr>
-                            <th>Nro.</th>
-                            <th>Nro. Titulo</th>
-                            <th>Titulo</th>
-                            <th>Fecha Obtenida</th>
-                            <th>Grado Estudio</th>
-                            <th>Centro Formación</th>
-                            <th>Estado</th>
-                            <th>Opciones</th>
+                            <th class="align-middle">Nro.</th>
+                            <th class="align-middle">Nro. Titulo</th>
+                            <th class="align-middle">Titulo</th>
+                            <th class="align-middle">Fecha Obtenida</th>
+                            <th class="align-middle">Grado Estudio</th>
+                            <th class="align-middle">Centro Formación</th>
+                            <th class="align-middle">Estado</th>
+                            <th class="align-middle">Opciones</th>
                         </tr>
                     </thead>
                     <tbody>

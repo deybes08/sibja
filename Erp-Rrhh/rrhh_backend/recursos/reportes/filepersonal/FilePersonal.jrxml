@@ -410,7 +410,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle" markup="html">
 					<font fontName="Arial" size="8"/>
@@ -514,7 +514,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</reportElement>
 				<box>
 					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
@@ -533,7 +533,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
 				<textElement verticalAlignment="Middle" markup="html">
 					<font fontName="Arial" size="8"/>
@@ -548,7 +548,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</reportElement>
 				<box>
 					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
@@ -626,6 +626,16 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
 				<subreportExpression><![CDATA["recursos/reportes/filepersonal/Requisitos.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="20">
+			<subreport>
+				<reportElement x="-11" y="0" width="591" height="20" uuid="bd3dff76-7150-44c4-801f-ad0198230d64"/>
+				<subreportParameter name="idFilePersonal">
+					<subreportParameterExpression><![CDATA[$P{idFilePersonal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["recursos/reportes/filepersonal/ExperienciaLaboral.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

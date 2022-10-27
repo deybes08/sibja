@@ -127,8 +127,7 @@
             </div>
         </div>
 
-        <div class="row p-b-5 mt-3 mb-3">
-            <div class="col-md-4 text-left">Total {{total}}</div>
+        <div class="row p-b-5 mt-4 mb-3">
             <div class="col-md-4">
                 <div class="input-group">
                     <select
@@ -148,7 +147,7 @@
                     </select>
                 </div>
             </div>
-            <div class="col-md-4 text-right">
+            <div class="col-md-8 text-right">
                 <a
                 class="btn btn-dark text-white mr-1"
                 title="TITULO"
@@ -166,6 +165,12 @@
                 title="CAS"
                 [routerLink]="[rutaCas, empleado.idpersona]">
                     <i class="fas fa-address-card"> CAS</i>
+                </a>
+                <a
+                  class="btn btn-dark text-white mr-1"
+                  title="CURSOS"
+                  [routerLink]="[rutaExperienciaLaboral, empleado.idpersona]">
+                  <i class="fas fa-trophy"> EXPERIENCIA LABORAL</i>
                 </a>
                 <a
                   class="btn btn-primary text-white mr-1"
@@ -189,6 +194,7 @@
                 </button>
             </div>
         </div>
+        <hr class="pb-0 mb-0">
         <div data-scrollbar="true" data-height="280px">
             <div class="table-responsive">
                 <div class="alert alert-info" *ngIf="requisitosVerificados?.length == 0">
@@ -197,10 +203,10 @@
                 <table class="table table-hover table-stripet" *ngIf="requisitosVerificados?.length>0">
                 <thead>
                         <tr>
-                            <th>Nro.</th>
-                            <th>Requisito</th>
-                            <th class="text-center">Estado</th>
-                            <th class="text-center">Opciones</th>
+                            <th class="align-middle">Nro.</th>
+                            <th class="align-middle">Requisito</th>
+                            <th class="text-center align-middle">Estado</th>
+                            <th class="text-center align-middle">Opciones</th>
                         </tr>
                     </thead>
                     <tbody>
