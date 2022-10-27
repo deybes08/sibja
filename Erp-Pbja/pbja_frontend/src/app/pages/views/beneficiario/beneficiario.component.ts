@@ -390,7 +390,7 @@ export class BeneficiarioComponent implements OnInit {
 
   getAllSucursalSedem(documento) {
     console.log("----------------------");
-    this.beneficiarioService.getAllSucursalSedem(documento).subscribe((response) => {
+    this.beneficiarioService.getPaqueteRecogidoSedem(documento).subscribe((response) => {
       //this.sucursalesSedem = response;
       console.log(response);
     });

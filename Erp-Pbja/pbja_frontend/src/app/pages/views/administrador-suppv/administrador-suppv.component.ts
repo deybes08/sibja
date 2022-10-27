@@ -3206,13 +3206,44 @@ export class AdministradorSuppvComponent implements OnInit {
   //   });
   // }
 
-  getAllSucursalSedem(pruebaSedemUno) {
-    console.log(this.beneficiarioCondicion.beneficiario);
-    this.beneficiarioService.getAllSucursalSedem(this.beneficiarioCondicion.beneficiario.nroDocumento).subscribe((response) => {
+  getPaqueteRecogidoSedem(pruebaSedemUno) {
+    this.beneficiarioService.getPaqueteRecogidoSedem(this.beneficiarioCondicion.beneficiario.nroDocumento)
+    .subscribe((response) => {
       this.pruebaSedems = response;
+      console.log(response);
       
       this.ngModal.open(pruebaSedemUno, this.modalOptionsGrande);
       this.titulomodal = 'PAQUETES RECOGIDOS EN SEDEM';
+    });
+  }
+
+
+  getServicio1() {
+    this.beneficiarioService.getServicio1()
+    .subscribe((response) => {
+      //this.pruebaSedems = response;
+      console.log(response);
+    });
+  }
+  getServicio2() {
+    this.beneficiarioService.getServicio2()
+    .subscribe((response) => {
+      //this.pruebaSedems = response;
+      console.log(response);
+    });
+  }
+  getServicio3() {
+    this.beneficiarioService.getServicio3()
+    .subscribe((response) => {
+      //this.pruebaSedems = response;
+      console.log(response);
+    });
+  }
+  getServicio4() {
+    this.beneficiarioService.getServicio4()
+    .subscribe((response) => {
+      //this.pruebaSedems = response;
+      console.log(response);
     });
   }
 }
