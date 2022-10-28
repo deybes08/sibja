@@ -66,7 +66,6 @@ import { TipomemorandumComponent } from './pages/views/tipomemorandum/tipomemora
 import { MemorandumComponent } from './pages/views/memorandum/memorandum.component';
 import { InstitucionComponent } from './pages/views/institucion/institucion.component';
 import { TituloComponent } from './pages/views/titulo/titulo.component';
-import { CentroformacionComponent } from './pages/views/centroformacion/centroformacion.component';
 import { CursoComponent } from './pages/views/curso/curso.component';
 import { CasComponent } from './pages/views/cas/cas.component';
 import { DocumentoComponent } from './pages/views/documento/documento.component';
@@ -83,6 +82,7 @@ import { AutorizarPermisosComponent } from './pages/views/autorizar-permisos/aut
 import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar-permisos.component';
 import { ReporteGeneralComponent } from './pages/views/reportes-personal/reporteGeneral/reporte-general.component';
 import {AutorizarPermisosEspecialesComponent} from './pages/views/permisosespeciales/autorizar-permisos/autorizar-permisos-especiales.component';
+import { ModalidadComponent } from './pages/views/modalidad/modalidad.component';
 
 @NgModule({
   declarations: [
@@ -118,7 +118,6 @@ import {AutorizarPermisosEspecialesComponent} from './pages/views/permisosespeci
     MemorandumComponent,
     InstitucionComponent,
     TituloComponent,
-    CentroformacionComponent,
     CursoComponent,
     CasComponent,
     DocumentoComponent,
@@ -133,7 +132,8 @@ import {AutorizarPermisosEspecialesComponent} from './pages/views/permisosespeci
     ReporteAcefaliasComponent,
     AutorizarPermisosComponent,
     ReporteGeneralComponent,
-    AutorizarPermisosEspecialesComponent
+    AutorizarPermisosEspecialesComponent,
+    ModalidadComponent
   ],
   imports: [
     AppRoutingModule,

@@ -90,7 +90,8 @@ public class TituloRestCtrl {
         } 
 
         try {
-            tituloActual.setCentroFormacion(titulo.getCentroFormacion());
+            tituloActual.setInstitucion(titulo.getInstitucion());
+            tituloActual.setModalidad(titulo.getModalidad());
             tituloActual.setFechaobtenida(titulo.getFechaobtenida());
             tituloActual.setGradoestudio(titulo.getGradoestudio());
             tituloActual.setNumerotitulo(titulo.getNumerotitulo());

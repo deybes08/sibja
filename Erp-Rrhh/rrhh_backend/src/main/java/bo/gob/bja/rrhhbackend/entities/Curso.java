@@ -34,12 +34,20 @@ public class Curso implements Serializable{
     @Column(length = 100,name = "tipo_participacion", nullable = false)
     private String tipoParticipacion;
     private String estado;
+    @Column(name = "fecha_realizada")
     private LocalDate fechaRealizada;
+    @Column(name = "carga_horaria")
+    private Integer cargaHoraria;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_institucion")
     private Institucion institucion;
+
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_parametrica")
+	private Modalidad modalidad;
 
     @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)

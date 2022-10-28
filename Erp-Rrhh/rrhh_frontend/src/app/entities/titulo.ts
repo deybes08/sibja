@@ -1,5 +1,5 @@
-import { CentroFormacion } from './centroformacion';
 import { FilePersonal } from './filepersonal';
+import { Institucion } from './institucion';
 
 export class Titulo {
 
@@ -12,5 +12,5 @@ export class Titulo {
     estado: string;
 
     filePersonal: FilePersonal;
-    centroFormacion: CentroFormacion;
+    institucion: Institucion;
 }

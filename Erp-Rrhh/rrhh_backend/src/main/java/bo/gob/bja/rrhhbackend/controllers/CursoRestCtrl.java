@@ -94,6 +94,9 @@ public class CursoRestCtrl {
             cursoActual.setTematica(curso.getTematica());
             cursoActual.setTipoCurso(curso.getTipoCurso());
             cursoActual.setEstado(curso.getEstado());
+            cursoActual.setModalidad(curso.getModalidad());
+            cursoActual.setCargaHoraria(curso.getCargaHoraria());
+
             cursoUpdate = cursoService.save(cursoActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");

@@ -22,7 +22,6 @@ import { TipocontratoComponent } from './pages/views/tipocontrato/tipocontrato.c
 import { TipomemorandumComponent } from './pages/views/tipomemorandum/tipomemorandum.component';
 import { MemorandumComponent } from './pages/views/memorandum/memorandum.component';
 import { InstitucionComponent } from './pages/views/institucion/institucion.component';
-import { CentroformacionComponent } from './pages/views/centroformacion/centroformacion.component';
 import { TituloComponent } from './pages/views/titulo/titulo.component';
 import { CursoComponent } from './pages/views/curso/curso.component';
 import { CasComponent } from './pages/views/cas/cas.component';
@@ -39,6 +38,7 @@ import { ReporteAcefaliasComponent } from './pages/views/reportes-personal/repor
 import { AutorizarPermisosComponent } from './pages/views/autorizar-permisos/autorizar-permisos.component';
 import { ReporteGeneralComponent } from './pages/views/reportes-personal/reporteGeneral/reporte-general.component';
 import { AutorizarPermisosEspecialesComponent } from './pages/views/permisosespeciales/autorizar-permisos/autorizar-permisos-especiales.component';
+import { ModalidadComponent } from './pages/views/modalidad/modalidad.component';
 
 // Home
 
@@ -67,7 +67,6 @@ const routes: Routes = [
   { path: 'tipomemorandum', component: TipomemorandumComponent, canActivate: [AuthGuard], data: { title: 'Tipo Memorandum' } },
   { path: 'memorandum/:idempleado/:tipo', component: MemorandumComponent, canActivate: [AuthGuard], data: { title: 'Memorandum' } },
   { path: 'institucion', component: InstitucionComponent, canActivate: [AuthGuard], data: { title: 'Institucion' } },
-  { path: 'centroformacion', component: CentroformacionComponent, canActivate: [AuthGuard], data: { title: 'Centro Formacion' } },
   { path: 'titulo/:idempleado', component: TituloComponent, data: { title: 'Titulo' } },
   { path: 'curso/:idempleado', component: CursoComponent, data: { title: 'Curso' } },
   { path: 'cas/:idempleado', component: CasComponent, data: { title: 'Cas' } },
@@ -83,7 +82,8 @@ const routes: Routes = [
   { path: 'acefalias', component: ReporteAcefaliasComponent, canActivate: [AuthGuard], data: { title: 'Acefalias' } },
   { path: 'autorizarPermisos', component: AutorizarPermisosComponent, canActivate: [AuthGuard], data: { title: 'Autorizar permisos inmediato superior' } },
   { path: 'listadoGeneralAcefalias', component: ReporteGeneralComponent, canActivate: [AuthGuard], data: { title: 'Reporte General Acefalías' } },
-  { path: 'autorizarPermisosEspeciales', component: AutorizarPermisosEspecialesComponent, canActivate: [AuthGuard], data: { title: 'Autorizar Permisos Especiales' } }
+  { path: 'autorizarPermisosEspeciales', component: AutorizarPermisosEspecialesComponent, canActivate: [AuthGuard], data: { title: 'Autorizar Permisos Especiales' } },
+  { path: 'modalidad', component: ModalidadComponent, canActivate: [AuthGuard], data: { title: 'Modalidad' } }
 ];
 
 @NgModule({

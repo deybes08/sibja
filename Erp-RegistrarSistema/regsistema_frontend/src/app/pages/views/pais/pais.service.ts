@@ -15,6 +15,10 @@ export class PaisService {
 
   constructor(private http: HttpClient) { }
 
+  getAllPaisHabilitados(): Observable<Pais[]> {
+    return this.http.get<Pais[]>(`${this.host}/habilitados`);
+  }
+
   getFindPais(page: number, buscar: string): Observable<any> {
     return this.http.get(`${this.host}/page/${page}/${buscar}`).pipe(
       tap((response: any) => {

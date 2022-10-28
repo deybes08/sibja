@@ -204,6 +204,7 @@
                             <th>Titulo</th>
                             <th>Fecha Obtenida</th>
                             <th>Grado Estudio</th>
+                            <th>Modalidad</th>
                             <th>Centro Formación</th>
                             <th>Estado</th>
                             <th>Opciones</th>
@@ -216,7 +217,8 @@
                             <td>{{titulo.titulo}}</td>
                             <td>{{titulo.fechaobtenida}}</td>
                             <td>{{titulo.gradoestudio}}</td>
-                            <td>{{titulo.centroFormacion.centroFormacion}}</td>
+                            <td>{{titulo.modalidad.descripcion}}</td>
+                            <td>{{titulo.institucion.institucion}}</td>
                             <td>
                                 <label class="label label-default" *ngIf="titulo.estado=='ENTREGADO'" >ENTREGADO</label>
                                 <label class="label label-success" *ngIf="titulo.estado=='VERIFICADO'" >VERIFICADO</label>
@@ -282,7 +284,7 @@
         </div>
         <form #myForm="ngForm">
             <div class="form-row">
-                <div class="form-group col-md-6">
+                <div class="form-group col-md-12">
                     <b class="text-danger">*</b>
                     <label for="ci">Nro. Título</label>
                     <input
@@ -306,29 +308,8 @@
                         </strong>
                     </div>
                 </div>
-                <div class="form-group col-md-6">
-                    <b class="text-danger">*</b>
-                    <label for="centroFormacion">Centro de Formación</label>
-                    <select
-                    [compareWith]="comprarCentroFormacion"
-                    name="centroFormacion"
-                    class="form-control"
-                    [(ngModel)]="titulo.centroFormacion"
-                    #centroF="ngModel"
-                    [ngClass]="{'is-invalid': centroF?.errors && (centroF?.touched || centroF?.dirty), 'is-valid':centroF?.valid}"
-                    required>
-                        <option
-                        *ngFor="let centroFormacion of centroFormaciones"
-                        [ngValue]="centroFormacion">
-                            {{centroFormacion.centroFormacion}}
-                        </option>
-                    </select>
-
-                    <div class="invalid-feedback">
-                        <strong *ngIf="centroFormacion?.errors?.required">Campo requerido</strong>
-                    </div>
-                </div>
             </div>
+
             <div class="form-row">
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b>
@@ -352,6 +333,55 @@
                     </div>
                 </div>
             </div>
+
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label for="institucion">Centro de Formación</label>
+                    <select
+                    [compareWith]="comprarInstitucion"
+                    name="institucion"
+                    class="form-control"
+                    [(ngModel)]="titulo.institucion"
+                    #institucion="ngModel"
+                    [ngClass]="{'is-invalid': institucion?.errors && (institucion?.touched || institucion?.dirty), 'is-valid':institucion?.valid}"
+                    required>
+                        <option
+                        *ngFor="let institucion of instituciones"
+                        [ngValue]="institucion">
+                            {{institucion.institucion}}
+                        </option>
+                    </select>
+
+                    <div class="invalid-feedback">
+                        <strong *ngIf="institucion?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+            </div>
+
+            <div class="from-row">
+                <b class="text-danger">*</b>
+                    <label for="institucion">Modalidad</label>
+                    <select
+                    [compareWith]="comprarModalidad"
+                    name="modalidad"
+                    class="form-control"
+                    [(ngModel)]="titulo.modalidad"
+                    #modalidad="ngModel"
+                    [ngClass]="{'is-invalid': modalidad?.errors && (modalidad?.touched || modalidad?.dirty), 'is-valid':modalidad?.valid}"
+                    required>
+                        <option
+                        *ngFor="let modalidad of modalidades"
+                        [ngValue]="modalidad">
+                            {{modalidad.descripcion}}
+                        </option>
+                    </select>
+
+                    <div class="invalid-feedback">
+                        <strong *ngIf="modalidad?.errors?.required">Campo requerido</strong>
+                    </div>
+            </div>
+            
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <div>
@@ -387,7 +417,7 @@
                         <option value="BACHILLER">BACHILLER</option>
                         <option value="TEC. MEDIO">TEC. MEDIO</option>
                         <option value="TEC. SUPERIOR">TEC. SUPERIOR</option>
-                        <option value="LICENCIADO">LICENCIADO</option>
+                        <option value="LICENCIATURA">LICENCIATURA</option>
                         <option value="MAGISTER">MAGISTER</option>
                         <option value="DOCTORADO">DOCTORADO</option>
                     </select>

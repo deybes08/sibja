@@ -9,6 +9,7 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.Inheritance;
 import javax.persistence.InheritanceType;
+import javax.persistence.PrePersist;
 import javax.persistence.Table;
 
 import lombok.Data;
@@ -30,4 +31,9 @@ public class Parametricas implements Serializable{
     @Column(nullable = false, length = 50)
     private String descripcion;
     private Boolean estado;
+
+    @PrePersist
+    public void prePersist() {
+        estado = true;
+    }
 }

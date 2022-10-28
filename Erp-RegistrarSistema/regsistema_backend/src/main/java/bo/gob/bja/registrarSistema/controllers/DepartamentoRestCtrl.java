@@ -19,8 +19,6 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.registrarSistema.entities.Departamento;
 import bo.gob.bja.registrarSistema.services.IDepartamentoService;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 
 @RestController
 @RequestMapping("/api")

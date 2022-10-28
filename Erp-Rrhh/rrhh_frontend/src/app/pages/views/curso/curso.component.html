@@ -200,7 +200,9 @@
                             <th>Nro.</th>
                             <th>Tematica</th>
                             <th>Tipo Curso</th>
-                            <th>Tipo Participación</th>
+                            <th>Modalidad</th>
+                            <th class="text-right">Carga Horia</th>
+                            <th class="text-center">Tipo Participación</th>
                             <th>Institución</th>
                             <th>Estado</th>
                             <th>Opciones</th>
@@ -211,7 +213,9 @@
                             <td>{{i + 1}}</td>
                             <td>{{curso.tematica}}</td>
                             <td>{{curso.tipoCurso}}</td>
-                            <td>{{curso.tipoParticipacion}}</td>
+                            <td>{{curso.modalidad.descripcion}}</td>
+                            <td class="text-right">{{curso.cargaHoraria}}</td>
+                            <td class="text-center">{{curso.tipoParticipacion}}</td>
                             <td>{{curso.institucion.institucion}}</td>
                             <td>
                                 <label class="label label-default" *ngIf="curso.estado=='ENTREGADO'" >ENTREGADO</label>
@@ -280,7 +284,8 @@
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <div>
-                        <b class="text-danger">*</b><label for="fecharealizada">Fecha Realizada</label>
+                        <b class="text-danger">*</b>
+                        <label for="fecharealizada">Fecha Realizada</label>
                     </div>
                     <input
                     [matDatepicker]="miDatepicker"
@@ -294,16 +299,44 @@
                     required>
                     <mat-datepicker-toggle [for]="miDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
                     <mat-datepicker #miDatepicker></mat-datepicker>
+                </div>
+                <div class="from-row col-md-6">
+                    <b class="text-danger">*</b>
+                    <label for="institucion">Modalidad</label>
+                    <select
+                    [compareWith]="comprarModalidad"
+                    name="modalidad"
+                    class="form-control"
+                    [(ngModel)]="curso.modalidad"
+                    #modalidad="ngModel"
+                    [ngClass]="{'is-invalid': modalidad?.errors && (modalidad?.touched || modalidad?.dirty), 'is-valid':modalidad?.valid}"
+                    required>
+                        <option
+                        *ngFor="let modalidad of modalidades"
+                        [ngValue]="modalidad">
+                            {{modalidad.descripcion}}
+                        </option>
+                    </select>
+
                     <div class="invalid-feedback">
-                        <strong *ngIf="fecharealiada?.errors?.required">Campo requerido</strong>
+                        <strong *ngIf="modalidad?.errors?.required">Campo requerido</strong>
                     </div>
                 </div>
             </div>
             <div class="form-row">
-                <div class="form-group col-md-6">
-                    <b class="text-danger">*</b><label for="tematica">Tematica</label>
-                    <input type="text" [(ngModel)]="curso.tematica" name="tematica" class="form-control" placeholder="Tematica" minlength="4" #tematica="ngModel"
-                    [ngClass]="{'is-invalid': tematica?.errors && (tematica?.touched || tematica?.dirty), 'is-valid':tematica?.valid}" (ngModelChange)="curso.tematica = $event.toUpperCase()" required>
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label for="tematica">Tematica</label>
+                    <input type="text" 
+                    [(ngModel)]="curso.tematica" 
+                    name="tematica" 
+                    class="form-control" 
+                    placeholder="Tematica" 
+                    minlength="4" 
+                    #tematica="ngModel"
+                    [ngClass]="{'is-invalid': tematica?.errors && (tematica?.touched || tematica?.dirty), 'is-valid':tematica?.valid}" 
+                    (ngModelChange)="curso.tematica = $event.toUpperCase()" 
+                    required>
                     <div class="invalid-feedback">
                         <strong *ngIf="tematica?.errors?.required">Campo requerido</strong>
                         <strong *ngIf="tematica?.errors?.minlength">
@@ -311,16 +344,39 @@
                         </strong>
                     </div>
                 </div>
+            </div>
+            <div class="form-row">
                 <div class="form-group col-md-6">
-                    <b class="text-danger">*</b><label for="tipocurso">Tipo Curso</label>
-                    <select name="tipocurso" class="form-control" [(ngModel)]="curso.tipoCurso" #tipocurso="ngModel"
-                    [ngClass]="{'is-invalid': tipocurso?.errors && (tipocurso?.touched || tipocurso?.dirty), 'is-valid':tipocurso?.valid}" required>
+                    <b class="text-danger">*</b>
+                    <label for="tipocurso">Tipo Curso</label>
+                    <select 
+                    name="tipocurso" 
+                    class="form-control" 
+                    [(ngModel)]="curso.tipoCurso" 
+                    #tipocurso="ngModel"
+                    [ngClass]="{'is-invalid': tipocurso?.errors && (tipocurso?.touched || tipocurso?.dirty), 'is-valid':tipocurso?.valid}" 
+                    required>
                         <option value="CAPACITACION">CAPACITACION</option>
                         <option value="CURSO">CURSO</option>
                         <option value="TALLERES">TALLERES</option>
                     </select>
                     <div class="invalid-feedback">
                         <strong *ngIf="tipocurso?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+                <div class="form-group col-md-6">
+                    <b class="text-danger">*</b>
+                    <label for="tematica">Carga Horaria</label>
+                    <input type="number" 
+                    [(ngModel)]="curso.cargaHoraria" 
+                    name="cargaHoraria" 
+                    class="form-control" 
+                    placeholder="Ej.: 8" 
+                    #cargaHoraria="ngModel"
+                    [ngClass]="{'is-invalid': cargaHoraria?.errors && (cargaHoraria?.touched || cargaHoraria?.dirty), 'is-valid':cargaHoraria?.valid}"
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="cargaHoraria?.errors?.required">Campo requerido</strong>
                     </div>
                 </div>
             </div>
@@ -351,8 +407,27 @@
         </form>
     </div>
     <div class="modal-footer">
-        <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
-        <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
-        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+        <button 
+        class="btn btn-success" 
+        (click)="create()" 
+        [hidden]="!nuevo" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-check"></i> 
+            Guardar
+        </button>
+        <button 
+        class="btn btn-warning" 
+        (click)="update()" 
+        [hidden]="nuevo" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i>
+            Guardar Cambios
+        </button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
     </div>
 </ng-template>
