@@ -350,7 +350,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<text><![CDATA[DATOS PERSONALES]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="120" y="22" width="237" height="20" backcolor="#FAFAFA" uuid="32e1ca53-4866-435a-84cb-72178fd7ec7f">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -367,7 +367,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<textFieldExpression><![CDATA[CONCATENATE($F{nombres}, " ", $F{primer_apellido}, " ", $F{segundo_apellido})]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="120" y="44" width="237" height="20" backcolor="#FAFAFA" uuid="340c31ba-1fa8-40cc-bf6e-7892412de1bb">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -384,7 +384,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{fecha_nacimiento} == null ? "" : DATEFORMAT($F{fecha_nacimiento}, "dd-MM-yyyy")]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="120" y="66" width="237" height="20" backcolor="#FAFAFA" uuid="d172674d-df8f-44f4-91c3-8bf7e300f3c6">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -401,7 +401,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<textFieldExpression><![CDATA[CONCATENATE($F{nombres}, " ", $F{primer_apellido}, " ", $F{segundo_apellido})]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="120" y="88" width="59" height="20" backcolor="#FAFAFA" uuid="89c3ac96-b052-4085-aba1-cdf12649f714">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -418,7 +418,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{nro_documento}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="120" y="110" width="237" height="20" backcolor="#FAFAFA" uuid="40f19f2c-afbe-4f93-8b0b-85b326531f1d">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -435,7 +435,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{direccion} == null ? "" : $F{direccion}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="120" y="132" width="237" height="20" backcolor="#FAFAFA" uuid="8c861165-b3a3-4d08-bf39-079022e9a9fd">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -452,7 +452,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{telefono} == null ? "" : $F{telefono}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="120" y="154" width="237" height="20" backcolor="#FAFAFA" uuid="f95aaab6-72b5-4c8c-b3d8-ec22f21a116d">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -469,7 +469,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{celular} == null ? "" : $F{celular}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="120" y="176" width="237" height="20" backcolor="#FAFAFA" uuid="5f3fbabb-8414-4ad4-8928-8cb33339ad6d">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -524,7 +524,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<text><![CDATA[Complemento:]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="251" y="88" width="29" height="20" backcolor="#FAFAFA" uuid="71a60896-bc77-4ad4-951b-3095b70deabc">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -558,7 +558,7 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<text><![CDATA[Extensión:]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="329" y="88" width="28" height="20" backcolor="#FAFAFA" uuid="e433579c-b5ae-4024-b7b0-54777a8535be">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>

@@ -274,7 +274,7 @@ order by rrhh.experiencia_laboral.fecha_inicio desc]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{contador}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="22" y="2" width="142" height="20" backcolor="#FAFAFA" uuid="f060abe3-d1a3-46e1-8a9f-49a58c4301cf">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -292,7 +292,7 @@ order by rrhh.experiencia_laboral.fecha_inicio desc]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{nombre_cargo}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="164" y="2" width="138" height="20" backcolor="#FAFAFA" uuid="ad1a3626-ecb8-458f-9638-e415969710a0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -311,7 +311,7 @@ order by rrhh.experiencia_laboral.fecha_inicio desc]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{institucion}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="302" y="2" width="80" height="20" backcolor="#FAFAFA" uuid="73ce5b6d-1319-4ee5-8bbe-e0bebf8f9e8a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -329,7 +329,7 @@ order by rrhh.experiencia_laboral.fecha_inicio desc]]>
 				</textElement>
 				<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_inicio}, "dd-MM-yyyy")]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="382" y="2" width="91" height="20" backcolor="#FAFAFA" uuid="d0db2c9b-775b-41cd-8025-f82c6ad7edd6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -347,7 +347,7 @@ order by rrhh.experiencia_laboral.fecha_inicio desc]]>
 				</textElement>
 				<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_conclusion}, "dd-MM-yyyy")]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="473" y="2" width="77" height="20" backcolor="#FAFAFA" uuid="293491ad-a1ff-4434-a160-652245f8f67d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -365,7 +365,7 @@ order by rrhh.experiencia_laboral.fecha_inicio desc]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{duracion_contrato}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="550" y="2" width="41" height="20" backcolor="#FAFAFA" uuid="b73f5ad3-1ab7-47aa-9305-be4b38b98e8b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>

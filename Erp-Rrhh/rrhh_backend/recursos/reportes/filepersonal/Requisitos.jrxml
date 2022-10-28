@@ -165,7 +165,7 @@ and dr.id_gestion = 1 and dr.estado = true]]>
 	<detail>
 		<band height="22" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="22" y="2" width="148" height="20" backcolor="#FAFAFA" uuid="3148cfac-8b27-4650-8218-8d8f08cee1ff">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -182,7 +182,7 @@ and dr.id_gestion = 1 and dr.estado = true]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{abreviatura}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="170" y="2" width="352" height="20" backcolor="#FAFAFA" uuid="c3bfa37e-a52b-465b-aec5-9859dc456708">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -200,7 +200,7 @@ and dr.id_gestion = 1 and dr.estado = true]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="522" y="2" width="69" height="20" backcolor="#FAFAFA" uuid="c8b4b1e3-90c4-41ed-a1af-b96318ba3af0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>

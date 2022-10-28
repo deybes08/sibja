@@ -218,7 +218,7 @@ where id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{contador}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="22" y="2" width="142" height="20" backcolor="#FAFAFA" uuid="f060abe3-d1a3-46e1-8a9f-49a58c4301cf">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -236,7 +236,7 @@ where id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{cargo}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="164" y="2" width="126" height="20" backcolor="#FAFAFA" uuid="ad1a3626-ecb8-458f-9638-e415969710a0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -255,7 +255,7 @@ where id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{tipo}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="290" y="2" width="58" height="20" backcolor="#FAFAFA" uuid="73ce5b6d-1319-4ee5-8bbe-e0bebf8f9e8a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -273,7 +273,7 @@ where id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{item}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="348" y="2" width="91" height="20" backcolor="#FAFAFA" uuid="d0db2c9b-775b-41cd-8025-f82c6ad7edd6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -291,7 +291,7 @@ where id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_inicio}, "dd-MM-yyyy")]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="530" y="2" width="62" height="20" backcolor="#FAFAFA" uuid="b73f5ad3-1ab7-47aa-9305-be4b38b98e8b">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -309,7 +309,7 @@ where id_file_personal = $P{idFilePersonal}]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{estado} == true ? "VIGENTE" : "NO VIGENTE"]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="439" y="2" width="91" height="20" backcolor="#FAFAFA" uuid="32b95ca1-ea90-4f03-8483-d0e2b36e185c">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>

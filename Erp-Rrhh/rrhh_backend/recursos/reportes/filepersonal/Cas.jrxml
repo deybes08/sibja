@@ -258,7 +258,7 @@ order by id_cas desc]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$V{contador}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="22" y="2" width="91" height="20" backcolor="#FAFAFA" uuid="ddda7fc7-fe01-464b-8aa0-91ed9fb49c49">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -276,7 +276,7 @@ order by id_cas desc]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{nro_tramite}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="113" y="2" width="130" height="20" backcolor="#FAFAFA" uuid="e2544d3e-2d85-41ed-ad94-28566f7cc1e3">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -294,7 +294,7 @@ order by id_cas desc]]>
 				</textElement>
 				<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_tramite}, "dd-MM-yyyy")]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="243" y="2" width="80" height="20" backcolor="#FAFAFA" uuid="745e6d4a-8774-4e3f-844b-cdd404bd6bef">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -312,7 +312,7 @@ order by id_cas desc]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{codigo}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="323" y="2" width="70" height="20" backcolor="#FAFAFA" uuid="ce510c6e-e8ee-4a47-ba0b-0b9c17dcfb03">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -330,7 +330,7 @@ order by id_cas desc]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{anio}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="393" y="2" width="70" height="20" backcolor="#FAFAFA" uuid="815d39ba-e487-4173-a8f0-56aa60f7a795">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -348,7 +348,7 @@ order by id_cas desc]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{mes}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="463" y="2" width="60" height="20" backcolor="#FAFAFA" uuid="eb5e3c0d-0c94-44ea-8042-643f220d78fa">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -366,7 +366,7 @@ order by id_cas desc]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{dias}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="523" y="2" width="69" height="20" backcolor="#FAFAFA" uuid="b62c9b38-7c0f-4e02-af0f-e79f7f048df9">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
