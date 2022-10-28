@@ -15,6 +15,7 @@ import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import java.time.LocalDate;
 
 import lombok.Data;
 
@@ -43,4 +44,8 @@ public class CondicionLaboral implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idorganigramadetalle" )
     private OrganigramaDetalle organigramaDetalle;
+    
+    
+    @Column(name = "fecha_ingreso")
+    private LocalDate fechaIngreso;
 }

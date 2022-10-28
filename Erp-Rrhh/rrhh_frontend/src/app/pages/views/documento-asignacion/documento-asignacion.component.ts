@@ -20,9 +20,10 @@ import { MemorandumService } from '../memorandum/memorandum.service';
 import { MunicipioService } from '../municipio/municipio.service';
 import { AsignacionCentroSaludService } from '../asignacion-centro-salud/asignacion-centro-salud.service';
 import { DocumentoAsignacionService } from './documento-asignacion.service';
-import { ReportePersonalService } from '../reportes-personal/reporte-personal.service';
 import { ReportesService } from '../reportes/reportes.service';
 import { throwError } from 'rxjs';
+import { InfraestructuraService } from '../infraestructura/infraestructura.service';
+import { ReportePersonalService } from '../reportes-personal/reporte-personal.service';
 
 @Component({
   selector: 'app-documento-asignacion',
@@ -57,6 +58,7 @@ export class DocumentoAsignacionComponent implements OnInit {
   verCentrosAsignados: Boolean = false;
   modalOptions: NgbModalOptions;
   modalOptionsPdf: NgbModalOptions;
+  modalOptionsReporte: NgbModalOptions;
   cargandoReporte: Boolean = false;
   reporteUrl: string;
 
@@ -83,6 +85,11 @@ export class DocumentoAsignacionComponent implements OnInit {
   estadoAsignacion:string;
   pageSizeAsignacion:number;
   /****************************/
+  infraestructuras: any;
+  unidades: any;
+  iduo: number;
+  cargando: boolean;
+  nombreReporte: string;
 
   constructor(
     private ngModal: NgbModal,
@@ -93,7 +100,9 @@ export class DocumentoAsignacionComponent implements OnInit {
     private municipioService: MunicipioService,
     private centroSaludService: CentroSaludService,
     private asignacionCentroSaludService: AsignacionCentroSaludService,
-    private reporteService: ReportesService
+    private reporteService: ReportesService,
+    private reporteServicePersonal: ReportePersonalService,
+    private infraestructuraService: InfraestructuraService
   ) { 
     this.modalOptions = {
       backdrop: 'static',
@@ -101,8 +110,13 @@ export class DocumentoAsignacionComponent implements OnInit {
       keyboard: false,
       size: 'xl'
     };
-
     this.modalOptionsPdf = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: 'xl'
+    };
+    this.modalOptionsReporte = {
       backdrop: "static",
       backdropClass: "customBackdrop",
       keyboard: false,
@@ -111,10 +125,10 @@ export class DocumentoAsignacionComponent implements OnInit {
   }
 
   ngOnInit() {
-
-    this.buscar = '';
-    this.getEmpleadoMedicoByDescripcion();
+    this.buscar = '';    
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
+    this.getAllInfraestructura();
+    this.getUnidadesOrganizacionales(1);
   }
 
   getEmpleadoMedicoByDescripcion() {
@@ -136,7 +150,7 @@ export class DocumentoAsignacionComponent implements OnInit {
 
   asignacionCentroSaludMedico(medico, modalAsignacion) {
     this.medico = medico;
-    this.titulomodal = `Asignación de centros de salud al medico: ${this.medico.nombres + this.medico.primerApellido + ' ' + (this.medico.segundoApellido!=''?this.medico.segundoApellido:'')}`;
+    this.titulomodal = `Asignación de centros de salud al médico: ${this.medico.nombres + this.medico.primerApellido + ' ' + (this.medico.segundoApellido!=''?this.medico.segundoApellido:'')}`;
     this.ngModal.open(modalAsignacion, this.modalOptions);
     this.getBuscarDocumentacionAsignacion();
     this.getMemorandumDesignacionActivo();
@@ -209,7 +223,7 @@ export class DocumentoAsignacionComponent implements OnInit {
   }
 
   create(): void {
-    console.log('ingreso al metodo de creacion de asignacion');
+    console.log('ingreso al método de creación de asignacion');
     this.documentoAsignacion.medico = this.medico;
     this.documentoAsignacionService.createDocumentoAsignacion(this.documentoAsignacion)
     .subscribe((response) => {
@@ -250,7 +264,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.verDetalleAsignacion = false;
     this.verCentrosAsignados = true;
     this.getAsignacionCentroSalud();
-    this.getCentroSaludDisponibles()
+    this.getCentroSaludDisponibles();
   }
 
   createTrabajoCentroSalud(): void {
@@ -401,4 +415,121 @@ export class DocumentoAsignacionComponent implements OnInit {
     reporte.height = '600px';
     document.getElementById('pdfvizualizador').appendChild(reporte);
   }
+
+  finalizarAsignacion(){
+    console.log(this.documentoAsignacion.idDocumentoAsignacion);
+    swal.fire({
+      title: 'Estás seguro?',
+      text: 'Si continua, NO podrá asignar más centros de salud al memorandum actual',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, Continuar!'
+    })
+    .then((result) => {
+      if (result.value) {
+       
+        this.documentoAsignacionService.finalizarAsignacion(this.documentoAsignacion)
+        .subscribe((response) => {
+          swal.fire('Se finalizó la asignación de centros de salud', `${response.mensaje}`, 'success');
+          this.closeAsignacion();
+        });
+
+      }
+    });
+
+  }
+
+  getAllInfraestructura () {
+    this.infraestructuraService.getAllInfraestructura().subscribe((data) => {
+      this.infraestructuras = data;
+    });
+  }
+
+  getUnidadesOrganizacionales (id) {    
+    this.reporteServicePersonal.getUnidadesOrganizacionales(id).subscribe((data) => {
+      this.unidades = data;
+      this.iduo = this.unidades[0].iduo;     
+      this.getEmpleadoMedico();
+    });
+  }
+
+  getEmpleadoMedico(){
+    if(this.iduo!=2){
+      this.medicos = [];
+      this.empleadoService.getEmpleadoMedicoInfraestructura(this.buscar == '' ? '*' : this.buscar, this.pagina, this.iduo)
+      .subscribe((response) => {
+        this.medicos = response.content;
+        this.total = response.totalElements;
+        this.itemsPage = response.pageable.pageSize;
+        this.currenPage = response.pageable.pageNumber+1;
+        this.totalElements = response.totalElements;
+        this.totalPages = response.totalPages;
+      });
+    }else{
+      this.getEmpleadoMedicoByDescripcion();
+    }    
+  }
+
+  //////////////////////
+  getCargarReporteMedico(tipoPersonal, reporteModal, tipo){
+    if (tipo === 'pdf') {
+      this.ngModal.open(reporteModal, this.modalOptionsReporte);
+      this.deletehijoMedico(tipo, tipoPersonal);
+    } else {
+      this.getReportePersonal(tipo, tipoPersonal);
+    }        
+  }
+
+  getReportePersonal(tipo, tipoPersonal){
+    this.cargando = true;
+    this.empleadoService.getReporteMedicosCoordinacion(tipo, this.iduo).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/'+tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporteMedico(tipo);
+    });
+  }
+
+  deletehijoMedico(tipo, tipoPersonal) {
+    const removetag = document.getElementById('pdfvizualizadorMedico');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReportePersonal(tipo, tipoPersonal);
+  }
+
+  visualizarReporteMedico(tipo) {   
+    if (tipo === 'pdf') {
+
+      const reporte = document.createElement('embed');
+      reporte.setAttribute('style', 'display:block;');
+      reporte.src = this.reporteUrl;
+      reporte.type = 'application/pdf';
+      reporte.width = '100%';
+      reporte.height = '600px';
+      document.getElementById('pdfvizualizadorMedico').appendChild(reporte);
+    }
+
+    if (tipo === 'xlsx') {
+      const reporte = document.createElement('a');
+      reporte.setAttribute('style', 'display:none;');
+      document.body.appendChild(reporte);
+      reporte.href = this.reporteUrl;
+      reporte.download = this.nombreReporte + '.' + tipo;
+      reporte.click();
+    }
+  }
+
+  closeReporte(): void {
+    this.ngModal.dismissAll();
+  }
+
 }

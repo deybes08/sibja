@@ -45,6 +45,8 @@ public class DocumentoAsignacion implements Serializable{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idpersona")
     private Medico medico;
+    
+    private Boolean cerrado;
 
     /********************AUDITORIA********************************/
     @Column(columnDefinition = "boolean default true", nullable = false, name = "estado_registro")

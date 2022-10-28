@@ -15,4 +15,6 @@ public class Planta extends CondicionLaboral{
     
     @Column(name = "fecha_finalizacion")
     private LocalDate fechaFinalizacion;
+    
+    
 }

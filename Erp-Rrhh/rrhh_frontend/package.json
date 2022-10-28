@@ -28,6 +28,7 @@
     "@ngx-loading-bar/core": "^4.2.0",
     "@ngx-loading-bar/router": "^4.2.0",
     "@sweetalert2/ngx-sweetalert2": "^7.0.1",
+    "@types/geojson": "7946.0.8",
     "angular-mat-datepicker": "0.0.2",
     "bootstrap": "^4.3.1",
     "core-js": "^3.1.4",
@@ -67,5 +68,8 @@
     "ts-node": "^8.3.0",
     "tslint": "^5.18.0",
     "typescript": "3.5.3"
+  },
+  "resolutions": {
+    "@types/geojson": "7946.0.8"
   }
 }

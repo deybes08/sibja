@@ -36,7 +36,7 @@
                     <b>
                         <label class="text-info mr-2">NRO. DOCUMENTO:</label>
                         <label>
-                            {{empleado.nroDocumento}}
+                            {{empleado.nroDocumento}} {{empleado.complemento}}
                         </label>
                     </b>
                 </div>
@@ -243,7 +243,7 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let memorandumDesignacion of memorandumsDesignacion; let i = index" [ngClass]="{'table-lime': memorandumDesignacion.memorandumActivo}">
+                        <tr *ngFor="let memorandumDesignacion of memorandumsDesignacion; let i = index" [ngClass]="{'table-lime': memorandumDesignacion.memorandumActivo}">                            
                             <td>{{i + 1}}</td>
                             <td>{{memorandumDesignacion.fechaRegistro}}</td>
                             <td>{{memorandumDesignacion.nroMemorandum}}</td>
@@ -254,24 +254,31 @@
                             </td>
                             <td>
                                 <button 
-                                class="btn btn-purple" 
-                                type="button" 
-                                title="ASIGNAR MUNICIPIOS"
-                                (click)="designacionMunicipio(memorandumDesignacion, asignar)"
-                                >
-                                    <i class="fa fa-person-booth"></i>
+                                    class="btn btn-purple" 
+                                    type="button" 
+                                    title="ASIGNAR MUNICIPIOS"
+                                    (click)="designacionMunicipio(memorandumDesignacion, asignar)"
+                                    >
+                                        <i class="fa fa-person-booth"></i>
                                 </button>
 
                                 <button 
-                                *ngIf="memorandumDesignacion.memorandumActivo"
-                                class="btn btn-warning" 
-                                type="button" 
-                                title="EDITAR ASIGNACIÓN"
-                                (click)="amMemorandumDesignacion(memorandumDesignacion, amDesignacion)"
-                                >
-                                    <i class="fa fa-edit"></i>
+                                    *ngIf="memorandumDesignacion.memorandumActivo"
+                                    class="btn btn-warning ml-2" 
+                                    type="button" 
+                                    title="EDITAR ASIGNACIÓN"
+                                    (click)="amMemorandumDesignacion(memorandumDesignacion, amDesignacion)"
+                                    >
+                                        <i class="fa fa-edit"></i>
                                 </button>
-
+                                <button
+                                    class="btn btn-info ml-2" 
+                                    type="button" 
+                                    title="VER REPORTE"
+                                    (click)="reporte(memorandumDesignacion, reporteAsignar)"
+                                    >
+                                        <i class="fa fa-print"></i>
+                                </button>
                             </td>
                         </tr>
                     </tbody>
@@ -346,7 +353,7 @@
             </div>
             <div class="col-md-12 p-l-5 p-r-5">
                 <mat-form-field appearance="standard">
-                <mat-label>Fecha de Recepcion</mat-label>
+                <mat-label>Fecha de Inicio Laboral</mat-label>
                 <input 
                 matInput [matDatepicker]="picker1" 
                 [(ngModel)]="memorandum.fechaRecepcion" 
@@ -409,7 +416,7 @@
             <div class="form-row">
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b>
-                    <label for="nroMemroandum">Infraestructura</label>
+                    <label for="nroMemroandum">Coordinación</label>
                     <select
                     class="form-control small p-l-5 p-r-5"
                     name="infraestructura"
@@ -567,7 +574,7 @@
                     <thead>
                         <tr>
                             <th>Nro.</th>
-                            <th>codigo</th>
+                            <th>Código</th>
                             <th>Departamento</th>
                             <th>Provincia</th>
                             <th>Municipio</th>
@@ -621,3 +628,28 @@
     </div>
 </ng-template>
 <!-- Fin Modal Asignación Municipio -->
+
+
+<!-- Modal Reporte Asignación Municipio -->
+<ng-template #reporteAsignar let-c="close" let-d="dismiss" >
+    <div class="modal-header bg-info text-white">
+        <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info" *ngIf="cargando">
+            <span class="spinner align-bottom"></span> <br>
+            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>      
+          </div>
+        <div id="pdfvizualizador">
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="closeReporteModal()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin Modal Reporte Asignación Municipio -->

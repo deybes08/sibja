@@ -136,4 +136,5 @@ public class OrganigramaDetalleRestCtrl {
     public List<OrganigramaDetalle> listaDetalleUnidadOrganizacionalEventual(@PathVariable Long iduo) {
         return organigramadetService.findDetalleByUnidadOrganizacionalEventual(iduo);
     }
+    
 }
