@@ -7,13 +7,13 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatSortModule, MatTableModule, MatInputModule, MatNativeDateModule, MAT_DATE_LOCALE} from '@angular/material';
-
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatMomentDateModule } from '@angular/material-moment-adapter';
 
 import { MatButtonModule } from '@angular/material/button';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
+
 import * as global from './config/globals';
 
 // Main Component
@@ -153,9 +153,6 @@ import {AutorizarPermisosEspecialesComponent} from './pages/views/permisosespeci
     MatDatepickerModule,
     MatNativeDateModule,
     MatMomentDateModule,
-    MatInputModule,
-
-    MatInputModule,
     MatButtonModule,
     MatFormFieldModule,
     MatSelectModule,
@@ -163,7 +160,6 @@ import {AutorizarPermisosEspecialesComponent} from './pages/views/permisosespeci
     MatFormFieldModule,
     MatNativeDateModule,
     MatInputModule
-
   ],
   providers: [
     Title,

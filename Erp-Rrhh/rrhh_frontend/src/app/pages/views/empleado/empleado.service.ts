@@ -224,4 +224,17 @@ export class EmpleadoService {
     return this.http.post<any>(`${this.host}/reporte/excel`, httpOptionsPDF);
   } 
 
+  getEmpleadoMedicoInfraestructura(buscar: string, page: number, id:number): Observable<any> {
+    return this.http.get<any>(`${this.host}/medico/infraestructura/${page}/${buscar}/${id}`);
+  }
+
+  getEmpleadoAdministrativoInfraestructura(buscar: string, page: number, id:number): Observable<any> {
+    return this.http.get<any>(`${this.host}/administrativo/infraestructura/${page}/${buscar}/${id}`);
+  }
+
+  
+  getReporteMedicosCoordinacion(tipo: string, id:number): Observable<any> {
+    return this.http.get<any>(`${this.host}/reporte/medico/${tipo}/${id}`, httpOptionsPDF);
+  }
+
 }

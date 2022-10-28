@@ -8,7 +8,6 @@ import { throwError } from 'rxjs';
 import swal from 'sweetalert2';
 import { DocumentoAsignacion } from '../../../entities/DocumentoAsignacion';
 
-
 @Injectable({
   providedIn: 'root'
 })
@@ -74,4 +73,5 @@ export class DocumentoAsignacionService {
       })
     );
   }
+
 }

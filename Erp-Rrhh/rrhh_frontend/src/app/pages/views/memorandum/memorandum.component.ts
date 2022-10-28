@@ -470,7 +470,7 @@ export class MemorandumComponent implements OnInit {
     this.titulo = 'Reporte de Asignación de Municipios';
 
     this.cargando = true;
-    this.memorandumService.getReporteAsignacion(memorandumDesignacion.empleado.idpersona ).pipe(
+    this.memorandumService.getReporteAsignacion(memorandumDesignacion.idMemorandum ).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;

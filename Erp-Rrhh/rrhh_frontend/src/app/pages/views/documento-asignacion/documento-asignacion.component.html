@@ -1,10 +1,28 @@
 <panel title="{{tituloPanel}}">
     <div class="panel-body">
         <div class="row p-b-5 mb-3">
-            <div class="col-md-2 text-left">
+            <div class="col-md-1 text-left">
                 <b>Total: {{total}}</b>
             </div>
-            <div class="col-md-10">
+            <div class="col-md-5">
+                <div class="input-group">
+                    <label class="col-form-label text-right p-r-5">Unidad Organizacional:</label>
+                    <select
+                      name="iduo"
+                      id="iduo"
+                      class="form form-control"
+                      [(ngModel)]="iduo"
+                      (change)="getEmpleadoMedico(iduo)"
+                    >
+                        <option value="undefined" disabled>Seleccione una opción</option>
+                        <option *ngFor="let item of unidades" [value]="item.iduo">
+                            <span *ngIf="item.iduo==2">TODOS</span>
+                            <span *ngIf="item.iduo!=2">{{ item.descripcion }}</span>                            
+                        </option>
+                    </select>
+                  </div>
+            </div>
+            <div class="col-md-3">
                 <div class="input-group">
                     <input 
                     type="text" 
@@ -24,6 +42,11 @@
                         </button>
                     </span>
                 </div>
+            </div>
+            <div class="col-md-3 text-right">
+                <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporteMedico(tipoPersonal, reporteModal,'pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
+                <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporteMedico(tipoPersonal, reporteModal, 'xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
+                <!-- <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteMedico('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button> -->
             </div>
         </div>
 
@@ -499,3 +522,22 @@
     </div>
 </ng-template>
 <!-- Fin Modal Reporte Asignacion Establecimiento de Salud -->
+
+<!-- modal reporte Medicos-->
+<ng-template #reporteModal let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info" *ngIf="cargando">
+            <span class="spinner align-bottom"></span> <br>
+            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>      
+          </div>
+        <div id="pdfvizualizadorMedico">
+        </div>
+    </div>  
+    <div class="modal-footer">        
+        <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+  </ng-template>
+  <!-- fin modal reporte Medicos-->

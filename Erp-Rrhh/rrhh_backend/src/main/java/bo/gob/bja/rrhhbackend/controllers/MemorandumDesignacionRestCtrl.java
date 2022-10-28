@@ -246,7 +246,7 @@ public class MemorandumDesignacionRestCtrl {
         datos.put("dirlogopie", dirlogopie.toString());
         datos.put("format", "pdf");
         datos.put("usuario", "us");
-        datos.put("idpersona", id);
+        datos.put("idmemorandum", id);
         datos.put("tipo", "pdf");
 
         System.out.println("datos" + datos);
