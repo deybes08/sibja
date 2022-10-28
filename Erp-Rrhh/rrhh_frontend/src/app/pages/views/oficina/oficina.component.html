@@ -34,30 +34,9 @@
                 </select>  
             </div>
             <div class="col-md-4 text-right">
-                <button 
-                class="btn btn-danger m-l-5" 
-                type="button" 
-                (click)="getCargarReporte(reporteModal,'pdf')" 
-                title="Generar Pdf">
-                    <i class="fa fa-file-pdf"></i> 
-                    Pdf 
-                </button>
-                <button 
-                class="btn btn-success m-l-5" 
-                type="button" 
-                (click)="getCargarReporte(reporteModal, 'xlsx')" 
-                title="Generar Excel con Formato">
-                    <i class="fa fa-file-excel"></i> 
-                    Excel 
-                </button>
-                <button 
-                class="btn btn-outline-success m-l-5" 
-                type="button" 
-                (click)="getCargarReporteExcel('xlsx')" 
-                title="Generar Excel sin Formato">
-                    <i class="fa fa-file-excel"></i> 
-                    Excel 
-                </button>
+                <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte(reporteModal,'pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
+                <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte(reporteModal, 'xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
+                <!-- <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button> -->
 
                 <button 
                 [disabled]="estadoBoton == false" 
