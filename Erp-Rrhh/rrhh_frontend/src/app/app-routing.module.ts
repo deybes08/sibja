@@ -38,12 +38,8 @@ import { ReporteAcefaliasComponent } from './pages/views/reportes-personal/repor
 import { AutorizarPermisosComponent } from './pages/views/autorizar-permisos/autorizar-permisos.component';
 import { ReporteGeneralComponent } from './pages/views/reportes-personal/reporteGeneral/reporte-general.component';
 import { AutorizarPermisosEspecialesComponent } from './pages/views/permisosespeciales/autorizar-permisos/autorizar-permisos-especiales.component';
-<<<<<<< HEAD
 import { ModalidadComponent } from './pages/views/modalidad/modalidad.component';
 import { ExperienciaLaboralComponent } from './pages/views/experiencia-laboral/experiencia-laboral.component';
-=======
-import {ExperienciaLaboralComponent} from './pages/views/experiencia-laboral/experiencia-laboral.component';
->>>>>>> ramaUnir
 
 // Home
 
