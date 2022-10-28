@@ -618,16 +618,6 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				<subreportExpression><![CDATA["recursos/reportes/filepersonal/Cas.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="21">
-			<subreport>
-				<reportElement x="-11" y="1" width="591" height="20" uuid="9fa8e899-4c29-450e-8a60-dfafdfab6093"/>
-				<subreportParameter name="idFilePersonal">
-					<subreportParameterExpression><![CDATA[$P{idFilePersonal}]]></subreportParameterExpression>
-				</subreportParameter>
-				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["recursos/reportes/filepersonal/Requisitos.jasper"]]></subreportExpression>
-			</subreport>
-		</band>
 		<band height="20">
 			<subreport>
 				<reportElement x="-11" y="0" width="591" height="20" uuid="bd3dff76-7150-44c4-801f-ad0198230d64"/>
@@ -636,6 +626,16 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
 				<subreportExpression><![CDATA["recursos/reportes/filepersonal/ExperienciaLaboral.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="21">
+			<subreport>
+				<reportElement x="-11" y="1" width="591" height="20" uuid="9fa8e899-4c29-450e-8a60-dfafdfab6093"/>
+				<subreportParameter name="idFilePersonal">
+					<subreportParameterExpression><![CDATA[$P{idFilePersonal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["recursos/reportes/filepersonal/Requisitos.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

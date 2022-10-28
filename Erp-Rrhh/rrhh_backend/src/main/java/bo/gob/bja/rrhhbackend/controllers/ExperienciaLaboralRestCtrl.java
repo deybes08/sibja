@@ -86,7 +86,7 @@ public class ExperienciaLaboralRestCtrl {
             experienciaLaboralActual.setFechaInicio(experienciaLaboral.getFechaInicio());
             experienciaLaboralActual.setFechaConclusion(experienciaLaboral.getFechaConclusion());
             experienciaLaboralActual.setNombreCargo(experienciaLaboral.getNombreCargo());
-            experienciaLaboralActual.setDesripcion(experienciaLaboral.getDesripcion());
+            experienciaLaboralActual.setDescripcion(experienciaLaboral.getDescripcion());
             experienciaLaboralUpdate = experienciaLaboralService.save(experienciaLaboralActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");

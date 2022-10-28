@@ -33,8 +33,8 @@ public class ExperienciaLaboral implements Serializable {
     @Column(length = 50, name = "folio", nullable = true)
     private String folio;
 
-    @Column(length = 150, name = "descripcion", nullable = true)
-    private String desripcion;
+    @Column(length = 255, name = "descripcion", nullable = true)
+    private String descripcion;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
