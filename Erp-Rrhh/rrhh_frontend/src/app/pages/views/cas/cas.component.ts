@@ -40,6 +40,7 @@ export class CasComponent implements OnInit {
   rutaCurso: string = '/curso';
   rutaTitulo: string = '/titulo';
   rutaDocumento: string = '/documento';
+  rutaExperienciaLaboral:  string = '/experiencialaboral';
   rutaCas: string = '/cas';
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;

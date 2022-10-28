@@ -125,14 +125,26 @@ public interface IPermisoDao extends JpaRepository<Permiso, Long> {
             @Param("idusuario") Long idusuario
     );
 
-    @Query(value = "SELECT distinct persona.nro_documento, persona.nombres, persona.primer_apellido, persona.segundo_apellido, justificacion.*, permiso.*\n" +
+    @Query(value = "SELECT distinct persona.nro_documento,\n" +
+            "                persona.nombres,\n" +
+            "                persona.primer_apellido,\n" +
+            "                persona.segundo_apellido,\n" +
+            "                justificacion.*,\n" +
+            "                permiso.concepto,\n" +
+            "                permiso.hora_inicio,\n" +
+            "                permiso.hora_termino,\n" +
+            "                permiso.motivo,\n" +
+            "                permiso.id_limite_permitido\n" +
             "FROM rrhh.permiso,\n" +
             "     rrhh.justificacion,\n" +
             "     rrhh.file_personal,\n" +
             "     nucleo.persona,\n" +
             "     seguridad.usuario\n" +
-            "WHERE (UPPER(persona.nombres) ilike '%'|| replace(:valor, ' ', '%') ||'%' or UPPER(persona.primer_apellido) ilike '%'|| replace(:valor, ' ', '%') ||'%' or UPPER(persona.segundo_apellido) ilike '%'|| replace(:valor, ' ', '%') ||'%' or persona.nro_documento ilike '%'|| replace(:valor, ' ', '%')||'%')\n" +
-            "AND UPPER(justificacion.estado_justificacion) like UPPER(replace(trim(:estado), '*', '%') || '%')\n" +
+            "WHERE (UPPER(persona.nombres) ilike '%' || replace(:valor, ' ', '%') || '%' or\n" +
+            "       UPPER(persona.primer_apellido) ilike '%' || replace(:valor, ' ', '%') || '%' or\n" +
+            "       UPPER(persona.segundo_apellido) ilike '%' || replace(:valor, ' ', '%') || '%' or\n" +
+            "       persona.nro_documento ilike '%' || replace(:valor, ' ', '%') || '%')\n" +
+            "  AND UPPER(justificacion.estado_justificacion) like UPPER(replace(trim(:estado), '*', '%') || '%')\n" +
             "  AND (justificacion.fecha_solicitud BETWEEN date(:inicio) AND date(:fin))\n" +
             "  AND permiso.id_justificacion = justificacion.id_justificacion\n" +
             "  AND justificacion.id_file_personal = file_personal.id_file_personal\n" +

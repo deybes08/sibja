@@ -14,22 +14,26 @@
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
 	<parameter name="idBeneficiario" class="java.lang.Long"/>
 	<parameter name="beneficiaria" class="java.lang.String" isForPrompting="false"/>
+	<parameter name="img7" class="java.lang.String" isForPrompting="false"/>
 	<queryString language="SQL">
 		<![CDATA[SELECT ph.*,
 	cs.*,
-	s.fecha_habilitacion
+	s.fecha_habilitacion,
+	csl.nombre_centro_salud
 FROM subsidio.paquete_habilitado ph
-	inner join subsidio.control_subsidio cs ON 
-	 ph.idcontrolsubsidio = cs.id_control_subsidio 
-	inner join subsidio.subsidio s ON 
-	 cs.idsubsidio = s.id_subsidio 
-	inner join nucleo_bono.embarazo e ON 
-	 s.idinscripcion = e.id_inscripcion 
-	inner join nucleo_bono.beneficiario_condicion bc ON 
-	 e.id_beneficiario_condicion = bc.id_beneficiario_condicion 
-	inner join nucleo_bono.beneficiario b ON 
-	 bc.idpersona = b.idpersona 
-WHERE 
+	inner join subsidio.control_subsidio cs ON
+	 ph.idcontrolsubsidio = cs.id_control_subsidio
+	inner join subsidio.subsidio s ON
+	 cs.idsubsidio = s.id_subsidio
+	inner join nucleo_bono.embarazo e ON
+	 s.idinscripcion = e.id_inscripcion
+	inner join nucleo_bono.beneficiario_condicion bc ON
+	 e.id_beneficiario_condicion = bc.id_beneficiario_condicion
+	inner join nucleo_bono.beneficiario b ON
+	 bc.idpersona = b.idpersona
+    inner join rrhh.asignacion_centro_salud acs on ph.id_asignacion_centrosalud = acs.id_asignacion_centrosalud
+inner join nucleo.centro_salud csl on acs.id_centro_salud = csl.id_centro_salud
+WHERE
 	 bc.idpersona = $P{idBeneficiario} 
 	 AND ph.numero_paquete = 3]]>
 	</queryString>
@@ -98,6 +102,11 @@ WHERE
 		<property name="com.jaspersoft.studio.field.label" value="fecha_habilitacion"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="subsidio"/>
 	</field>
+	<field name="nombre_centro_salud" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre_centro_salud"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre_centro_salud"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="centro_salud"/>
+	</field>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
@@ -117,49 +126,11 @@ WHERE
 				</reportElement>
 			</rectangle>
 			<staticText>
-				<reportElement x="0" y="1" width="143" height="10" uuid="5152c64d-b632-4ea6-8932-2a4edaafc156">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box>
-					<bottomPen lineWidth="0.2"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[FECHA DE CONTROL MÉDICO]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="0" y="24" width="143" height="10" uuid="e210f61a-70c5-4969-9ba0-690d0eec6bc8">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.2"/>
-					<bottomPen lineWidth="0.2"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[FECHA DE HABILITACIÓN]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="0" y="47" width="143" height="10" uuid="0e9833cb-b69b-4d4e-b3c1-b828272c4b0e">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.2"/>
-					<bottomPen lineWidth="0.2"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[FECHA DE RECOJO]]></text>
-			</staticText>
-			<staticText>
 				<reportElement x="14" y="108" width="116" height="10" uuid="6ecaeb06-a022-4341-b1c9-b1054b86250d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="8" isBold="false"/>
+					<font fontName="Arial" size="8" isBold="false"/>
 				</textElement>
 				<text><![CDATA[3ra Entrega]]></text>
 			</staticText>
@@ -168,7 +139,7 @@ WHERE
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="6" isBold="false"/>
+					<font fontName="Arial" size="6" isBold="false"/>
 				</textElement>
 				<text><![CDATA[FIRMA DEL MÉDICO]]></text>
 			</staticText>
@@ -180,41 +151,9 @@ WHERE
 					<bottomPen lineWidth="0.4"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="6" isBold="false"/>
+					<font fontName="Arial" size="6" isBold="false"/>
 				</textElement>
 				<text><![CDATA[SELLO DEL MÉDICO]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="0" y="79" width="143" height="10" uuid="1bd8bdad-4e42-4b17-bdc8-65f53f1e889b">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[CORRELATIVO FORMULARIO]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="0" y="190" width="143" height="10" uuid="fd2a9971-0c29-4a02-833e-3d4c8ec68347">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="7" isBold="false"/>
-					<paragraph leftIndent="0"/>
-				</textElement>
-				<text><![CDATA[BENEFICIRIA:]]></text>
 			</staticText>
 			<textField>
 				<reportElement x="0" y="309" width="143" height="20" uuid="e275ccac-acf6-4e62-b89c-e0ce21d78e38">
@@ -225,70 +164,9 @@ WHERE
 					<topPen lineWidth="0.4"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="4"/>
+					<font fontName="Arial" size="4"/>
 				</textElement>
 				<textFieldExpression><![CDATA[UPPER("NOTA: EL EXTRAVÍO DEL TICKET INHABILITA EL RECOJO DEL SUBSIDIO UNIVERSAL PRENATAL POR LA VIDA")]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="0" y="283" width="143" height="10" uuid="76c2b0ee-63c3-4aa3-8116-ceac9653b519">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.4"/>
-					<bottomPen lineWidth="0.4"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="7"/>
-				</textElement>
-				<textFieldExpression><![CDATA[UPPER("FECHA DE RECOJO")]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="0" y="260" width="143" height="10" uuid="bc019187-f491-4d00-9022-a2a04c1a4609">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.4"/>
-					<bottomPen lineWidth="0.4"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="7"/>
-				</textElement>
-				<textFieldExpression><![CDATA[UPPER("FECHA DE VIGENCIA")]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="ScaleFont">
-				<reportElement x="1" y="236" width="142" height="10" uuid="1631ccd1-8cd9-4126-b2db-980395c24c43">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.4"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="7"/>
-					<paragraph leftIndent="0"/>
-				</textElement>
-				<textFieldExpression><![CDATA[UPPER("PUNTO SEDEM:")]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="ScaleFont">
-				<reportElement x="0" y="213" width="143" height="10" uuid="0e64e40f-4123-466e-97bc-3c060bd0f026">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.4"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="7"/>
-					<paragraph leftIndent="0"/>
-				</textElement>
-				<textFieldExpression><![CDATA[UPPER("CENTRO DE SALUD:")]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="0" y="11" width="143" height="13" uuid="6c65cd72-63e8-47de-b964-7cec860e89f2">
@@ -364,7 +242,7 @@ WHERE
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
-				<imageExpression><![CDATA["C:/Users/luis.oros.BJA/Downloads/7.png"]]></imageExpression>
+				<imageExpression><![CDATA[$P{img7}]]></imageExpression>
 			</image>
 			<image scaleImage="FillFrame">
 				<reportElement x="1" y="59" width="10" height="10" uuid="cb58e4ef-8976-4956-89ab-c95f20d6ba66">
@@ -373,29 +251,10 @@ WHERE
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
-				<imageExpression><![CDATA["C:/Users/luis.oros.BJA/Downloads/7.png"]]></imageExpression>
+				<imageExpression><![CDATA[$P{img7}]]></imageExpression>
 			</image>
-			<staticText>
-				<reportElement x="0" y="270" width="30" height="13" uuid="e55dde20-a4dd-4868-9489-8778945ec951">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.1"/>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="7" isBold="false"/>
-					<paragraph leftIndent="1"/>
-				</textElement>
-				<text><![CDATA[HASTA:]]></text>
-			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="30" y="270" width="113" height="13" uuid="e3ca9a85-0390-4cfe-803f-8b45085fc148">
+				<reportElement x="0" y="270" width="143" height="13" uuid="e3ca9a85-0390-4cfe-803f-8b45085fc148">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="021dcf66-5634-453c-b8ed-7b208277fc8e"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -407,7 +266,7 @@ WHERE
 					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="7"/>
 					<paragraph leftIndent="3"/>
 				</textElement>
@@ -418,7 +277,7 @@ WHERE
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="15" isBold="true"/>
+					<font fontName="Arial" size="15" isBold="true"/>
 				</textElement>
 				<text><![CDATA[100959]]></text>
 			</staticText>
@@ -427,10 +286,161 @@ WHERE
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font fontName="Arial Narrow" size="15" isBold="true"/>
+					<font fontName="Arial" size="15" isBold="true"/>
 				</textElement>
 				<text><![CDATA[N°]]></text>
 			</staticText>
+			<staticText>
+				<reportElement x="0" y="1" width="143" height="10" uuid="f77c9ef9-9ffc-4098-bab8-ff1120f73a2d">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="0.2"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA DE CONTROL MÉDICO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="24" width="143" height="10" uuid="ae7a18b3-4b19-407c-8bc8-0c307fbafbf3">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.2"/>
+					<bottomPen lineWidth="0.2"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA DE HABILITACIÓN]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="47" width="143" height="10" uuid="4f06eb9e-5d54-465c-8b7e-14a617b5486c">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.2"/>
+					<bottomPen lineWidth="0.2"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[FECHA DE RECOJO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="79" width="143" height="10" uuid="0ddd7ef4-9856-443d-87b1-d92749b7d942">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true"/>
+				</textElement>
+				<text><![CDATA[CORRELATIVO FORMULARIO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="190" width="143" height="10" uuid="c6280c08-ff6c-4fa9-8021-f122fd23e04f">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<text><![CDATA[BENEFICIRIA:]]></text>
+			</staticText>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="0" y="213" width="143" height="10" uuid="795bfb74-97f6-496e-8e3c-3e79526dd819">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.4"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true"/>
+					<paragraph leftIndent="1"/>
+				</textElement>
+				<textFieldExpression><![CDATA[UPPER("CENTRO DE SALUD:")]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="ScaleFont">
+				<reportElement x="1" y="236" width="142" height="10" uuid="0da05b98-34f2-4d5d-992f-65710ac3bacd">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.4"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true"/>
+					<paragraph leftIndent="0"/>
+				</textElement>
+				<textFieldExpression><![CDATA[UPPER("PUNTO SEDEM:")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="260" width="143" height="10" uuid="21187d75-83a7-4b59-a486-8f27d177c32c">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.4"/>
+					<bottomPen lineWidth="0.4"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[UPPER("FECHA DE VIGENCIA")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="0" y="283" width="143" height="10" uuid="cfe5ede5-1808-4225-b0de-7d67d92f2fdb">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.4"/>
+					<bottomPen lineWidth="0.4"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="7" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[UPPER("FECHA DE RECOJO")]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="223" width="143" height="13" uuid="8dd501d0-de84-4260-9de9-2b55f8eb2455">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="021dcf66-5634-453c-b8ed-7b208277fc8e"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+					<paragraph leftIndent="0"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombre_centro_salud}]]></textFieldExpression>
+			</textField>
 		</band>
 	</columnHeader>
 </jasperReport>

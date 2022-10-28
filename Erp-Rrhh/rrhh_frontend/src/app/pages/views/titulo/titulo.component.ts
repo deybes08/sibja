@@ -42,10 +42,11 @@ export class TituloComponent implements OnInit {
   titulomodal: String;
   nuevo: boolean;
   total: number;
-  rutaCurso: string = "/curso";
-  rutaTitulo: string = "/titulo";
-  rutaCas: string = "/cas";
-  rutaDocumento: string = "/documento";
+  rutaCurso: string = '/curso';
+  rutaTitulo: string = '/titulo';
+  rutaCas: string = '/cas';
+  rutaDocumento: string = '/documento';
+  rutaExperienciaLaboral:  string = '/experiencialaboral';
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
   verContrato: Boolean = false;

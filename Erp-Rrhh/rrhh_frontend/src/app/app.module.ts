@@ -83,6 +83,7 @@ import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar
 import { ReporteGeneralComponent } from './pages/views/reportes-personal/reporteGeneral/reporte-general.component';
 import {AutorizarPermisosEspecialesComponent} from './pages/views/permisosespeciales/autorizar-permisos/autorizar-permisos-especiales.component';
 import { ModalidadComponent } from './pages/views/modalidad/modalidad.component';
+import { ExperienciaLaboralComponent } from './pages/views/experiencia-laboral/experiencia-laboral.component';
 
 @NgModule({
   declarations: [
@@ -133,7 +134,8 @@ import { ModalidadComponent } from './pages/views/modalidad/modalidad.component'
     AutorizarPermisosComponent,
     ReporteGeneralComponent,
     AutorizarPermisosEspecialesComponent,
-    ModalidadComponent
+    ModalidadComponent,
+    ExperienciaLaboralComponent
   ],
   imports: [
     AppRoutingModule,
