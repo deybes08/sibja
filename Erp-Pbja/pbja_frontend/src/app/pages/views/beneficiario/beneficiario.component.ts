@@ -246,6 +246,10 @@ export class BeneficiarioComponent implements OnInit {
       this.estadoBoton = false;
 
       this.beneficiario.correoElectronico = '';
+      if(this.beneficiario.tercerApellido == null){
+        this.beneficiario.tercerApellido = "";
+      }
+      console.log(this.beneficiario);
       this.beneficiarioService.createBeneficiario(this.beneficiario)
       .subscribe((response) => {
         this.beneficiario = response.beneficiario;
@@ -387,7 +391,6 @@ export class BeneficiarioComponent implements OnInit {
   getAllSucursalSedem() {
     this.beneficiarioService.getAllSucursalSedem().subscribe((response) => {
       this.sucursalesSedem = response;
-      console.log('Sucursales:', this.sucursalesSedem);
     });
   }
 }
