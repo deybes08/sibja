@@ -10,6 +10,9 @@ import swal from 'sweetalert2';
 import { InfraestructuraService } from '../infraestructura/infraestructura.service';
 import { Infraestructura } from '../../../entities/infraestructura';
 import { tap } from 'rxjs/operators';
+import { ParametrosReporteOficina } from '../../../parametros/ParametrosReporteOficina';
+import {catchError} from 'rxjs/operators';
+import {throwError} from 'rxjs';
 
 @Component({
   selector: 'app-oficina',
@@ -18,6 +21,7 @@ import { tap } from 'rxjs/operators';
 })
 export class OficinaComponent implements OnInit {
 
+  parametrosReporteOficina: ParametrosReporteOficina =  new ParametrosReporteOficina();
   oficina: Oficina;
   oficinas: Oficina[];
   pisos: Piso[];
@@ -25,19 +29,29 @@ export class OficinaComponent implements OnInit {
   infraestructuras: Infraestructura[];
   infraestructura: Infraestructura;
   modalOptions: NgbModalOptions;
-  tituloPanel: string = "OFICINAS";
+  modalOptionsReporte: NgbModalOptions;
+  tituloPanel: string = "ÁREAS";
 
   titulomodal: string;
   nuevo: boolean;
   total: number;
   estadoBoton: boolean = true;
 
-  /*******Para paginador*******/
-  buscar: any;
-  paginas: number[];
-  botonActivoPaginador: number = 0;
+  buscar: any; 
   parametrosBusqueda: object = {};
-  /****************************/
+
+  /*******Para paginador*******/
+  itemsPage:number;
+  currenPage:number;
+  totalElements:number;
+  totalPages:number;
+  pagina:number=0;  
+  estado:string;
+  pageSize:number;
+  /*****************************/
+  reporteUrl:string;
+  cargando: boolean;
+  nombreReporte: string;
 
   constructor(private activateRoute: ActivatedRoute,  private ngModal: NgbModal,
     private paginadorService: PaginadorService, private oficinaService: OficinaService,
@@ -46,6 +60,12 @@ export class OficinaComponent implements OnInit {
         backdrop: 'static',
         backdropClass: 'customBackdrop',
         keyboard: false
+      };
+      this.modalOptionsReporte = {
+        backdrop: 'static',
+        backdropClass: 'customBackdrop',
+        keyboard: false,
+        size: 'xl'
       };
   }
 
@@ -74,9 +94,11 @@ export class OficinaComponent implements OnInit {
   }
 
   getAllPiso(infraestructura) {
+    console.log(infraestructura);
     this.pisoService.getAllPiso(infraestructura)
     .subscribe((response) => {
       this.pisos = response;
+      this.getBuscarOficina('idPiso',this.pisos[0].idPiso,'busqueda', 0, true);
     });
   }
 
@@ -143,6 +165,7 @@ export class OficinaComponent implements OnInit {
 
     if (disparador != "disparador") {
       this.parametrosBusqueda[clave] = valor;
+      this.parametrosReporteOficina.idPiso= valor;
     }
 
     if (ejecutarBusqueda == true) {
@@ -155,19 +178,84 @@ export class OficinaComponent implements OnInit {
         )
         .subscribe((response) => {
           this.oficinas = response.content as Oficina[];
-          this.total = response.numberOfElements;
+          this.total = response.totalElements;
 
-          this.botonActivoPaginador = pagina + 1; //Correccion para diferencia entre numeracion de paginador y numero de ruta
-          this.paginas = this.paginadorService.ordenarPaginador(
-            pagina,
-            response.totalPages
-          );
-          this.paginas.reverse(); // Correccion para problema con Nginx
+          this.itemsPage = response.pageable.pageSize;
+          this.currenPage = response.pageable.pageNumber+1;
+          this.totalElements = response.totalElements;
+          this.totalPages = response.totalPages;
+
         });
     }
   }
 
+  cambioPagina(event) {
+    this.pagina = event-1; 
+    this.getBuscarOficina('idPiso',this.piso,'busqueda', this.pagina, true);
+  };
+
   close() {
+    this.ngModal.dismissAll();
+  }
+
+  getCargarReporte(reporteModal, tipo){
+    console.log(tipo);
+    this.parametrosReporteOficina.tipo = tipo;
+    if (tipo === 'pdf') {
+      this.ngModal.open(reporteModal, this.modalOptionsReporte);
+      this.deletehijo();
+    } else {
+      this.getReporte(tipo);
+    }        
+  }
+
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporte(this.parametrosReporteOficina.tipo);
+  }
+
+  getReporte(tipo){
+    this.cargando = true;
+    console.log(this.parametrosReporteOficina);
+    this.oficinaService.getReporte(this.parametrosReporteOficina).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/'+tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte(tipo);
+    });
+  }
+
+  visualizarReporte(tipo) {   
+    if (tipo === 'pdf') {
+      const reporte = document.createElement('embed');
+      reporte.setAttribute('style', 'display:block;');
+      reporte.src = this.reporteUrl;
+      reporte.type = 'application/pdf';
+      reporte.width = '100%';
+      reporte.height = '600px';
+      document.getElementById('pdfvizualizador').appendChild(reporte);
+    }
+
+    if (tipo === 'xlsx') {
+      const reporte = document.createElement('a');
+      reporte.setAttribute('style', 'display:none;');
+      document.body.appendChild(reporte);
+      reporte.href = this.reporteUrl;
+      reporte.download = this.nombreReporte + '.' + tipo;
+      reporte.click();
+    }
+  }
+
+  closeReporte(): void {
     this.ngModal.dismissAll();
   }
 

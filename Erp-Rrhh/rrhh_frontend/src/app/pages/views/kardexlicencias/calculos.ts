@@ -1,4 +1,5 @@
 import {NgbCalendar, NgbDate, NgbDatepickerConfig, NgbDateStruct} from '@ng-bootstrap/ng-bootstrap';
+import {PermisoHorasDto} from '../../../entities/PermisoHorasDto';
 
 const config = new NgbDatepickerConfig();
 
@@ -73,9 +74,9 @@ export const desabilitarFechas = (markDisabled: (date: NgbDate) => boolean) => {
   return config.markDisabled = markDisabled;
 };
 
-export const calcularDiferenciaEntreHoras = (hora_termino: any, hora_inicio: any) => {
+export const calcularDiferenciaEntreHoras = (hora_termino: any, hora_inicio: any): number => {
 
-  const formatoHora = /^([01]?[0-9]|2[0-3]):[0-5][0-9]$/;
+  const formatoHora = /^([01]?[0-9]|2[0-3]):[0-5][0-9]:[0-5][0-9]$/;
 
   // Si algún valor no tiene formato correcto se sale
   if (!(hora_inicio.match(formatoHora)
@@ -99,7 +100,15 @@ export const calcularDiferenciaEntreHoras = (hora_termino: any, hora_inicio: any
   const horas = Math.floor(diferencia / 60);
   const minutos = diferencia % 60;
 
-  return { horas, minutos };
+  // return { horas, minutos };
+  return diferencia;
 };
 
+export const calcularHorasAcumuladas = (permisos: PermisoHorasDto[]) => {
+  let diif = 0;
+  permisos.forEach(permiso => {
+    diif += calcularDiferenciaEntreHoras(permiso.hora_termino, permiso.hora_inicio);
+  });
 
+  return diif / 60;
+};

@@ -6,6 +6,7 @@ import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { Oficina } from '../../../entities/oficina';
 import { Piso } from '../../../entities/piso';
+import {httpOptionsPDF} from '../../../config/constantes';
 
 @Injectable({
   providedIn: 'root'
@@ -73,4 +74,8 @@ export class OficinaService {
   getAllOficinasByPiso(piso: Piso): Observable<Oficina[]> {
     return this.http.get<Oficina[]>(`${this.host}/vigentes/${piso.idPiso}`);
   }
+
+  getReporte(parametros: any): Observable<any> {
+    return this.http.post<any>(`${this.host}/reporte`, parametros, httpOptionsPDF);
+  } 
 }

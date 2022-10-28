@@ -6,7 +6,7 @@
         <button
           href="javascript:void(0)"
           class="btn btn-md btn-lime"
-          (click)="amPermisos(undefined,am, undefined)"
+          (click)="amPermisos(undefined, am, undefined)"
         >
           <i class="fa fa-plus"></i> Solicitar permiso
         </button>
@@ -271,7 +271,7 @@
 
       <div class="form-group row" *ngIf="tipoPermiso?.unidadTiempo === 'HORAS'">
         <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Fecha de Solicitud</label>
-        <div class="col-md-3 p-l-5 p-r-5">
+        <div class="col-md-5 p-l-5 p-r-5">
           <div class="input-group">
             <input
               [disabled]="tipoPermiso?.unidadTiempo !== 'HORAS'"
@@ -286,6 +286,7 @@
               [ngClass]="{'is-invalid': fechaHora.invalid && fechaHora.touched || fechaHora.invalid && permisosForm.submitted,
                       'is-valid': fechaHora.valid && fechaHora.touched || fechaHora.valid && permisosForm.submitted}"
               (click)="d.toggle()"
+              (ngModelChange)="validarHorasAcumuladas()"
             >
             <button
               [disabled]="tipoPermiso?.unidadTiempo !== 'HORAS'"
@@ -296,12 +297,15 @@
             </button>
           </div>
         </div>
+        <div class="col-md-5" *ngIf="smsHoras.length > 0">
+          <div class="alert alert-danger"><strong>Aviso: </strong>{{ smsHoras }}</div>
+        </div>
       </div>
       <div class="form-group row" id="horas">
         <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Hora de inicio</label>
         <div class="col-md-3 p-l-5 p-r-5">
           <input
-            [disabled]="tipoPermiso?.unidadTiempo !== 'HORAS'"
+            [disabled]="tipoPermiso?.unidadTiempo !== 'HORAS' || isDisabledHoras"
             type="time"
             class="form-control"
             [(ngModel)]="valorHoraInicioModal"
@@ -317,7 +321,7 @@
         <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Hora de término</label>
         <div class="col-md-3 p-l-5 p-r-5">
           <input
-            [disabled]="tipoPermiso?.unidadTiempo !== 'HORAS'"
+            [disabled]="tipoPermiso?.unidadTiempo !== 'HORAS' || isDisabledHoras"
             type="time"
             class="form-control"
             [(ngModel)]="valorHoraTerminoModal"
@@ -341,10 +345,10 @@
 
   <div class="modal-footer">
     <button class="btn btn-success" (click)="guardarPermiso(tipoPermiso)" [hidden]="!nuevo"
-            [disabled]="permisosForm.invalid"><i class="fas fa-save"></i> Guardar
+            [disabled]="permisosForm.invalid || smsHoras.length > 0"><i class="fas fa-save"></i> Guardar
     </button>
     <button class="btn btn-success" (click)="editarPermiso(tipoPermiso)" [hidden]="nuevo"
-            [disabled]="permisosForm.invalid"><i class="fas fa-save"></i> Guardar cambios
+            [disabled]="permisosForm.invalid || smsHoras.length > 0"><i class="fas fa-save"></i> Guardar cambios
     </button>
 
     <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>

@@ -49,6 +49,7 @@ public class ReporteAsignacionEstablecimientoSaludCtrl {
 
     @Value("${ruta.logo}")
     private String rutalogo;
+    
     @Value("${ruta.uploads}")
     private String rutauploads;
 

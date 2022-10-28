@@ -1,53 +1,44 @@
 <panel title="{{tituloPanel}}" >
-  <div class="panel-body">
-    <div class="row">
-      
-      <div class="col-md-11">
-        <div class="panel panel-info">
-            <div class="panel-heading">
-              <b>Datos Generales de la beneficiaria del Subsidio</b>
+  <div class="row bg-purple-transparent-1">
+    <div class="col-md-1">
+        <img src="{{rutaImagenDefault}}" class="img-thumbnail rounded mx-auto d-block" style="width: 70px;">
+    </div>
+    <div class="col-md-11 ">
+        <div class="row">
+            <div class="col-md-10">
+                <b>Beneficiaria del S.U.P.P.V.</b>
+                <h5 class="text-success">
+                    <b>{{subsidio.embarazo.beneficiarioCondicion.beneficiario.primerApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.segundoApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.nombres}}</b>
+                </h5>
+                <div class="row">
+                    <div class="col-md-3"><b>Nro. Documento:</b> {{subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento}}</div>
+                    <div class="col-md-3"><b>Nacimiento:</b> {{subsidio.embarazo.beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</div>
+                    <div class="col-md-3"><b>Celular:</b> {{ subsidio.embarazo.beneficiarioCondicion.beneficiario.celular}}</div>
+                </div>
             </div>
-            <div class="panel-body bg-purple-transparent-1">
-              <div class="row">
-                <div class="col-md-3">
-                  <b>
-                    <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                    <label>
-                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento}}
-                    </label>
-                  </b>
-                </div>
-                <div class="col-md-6">
-                  <b>
-                    <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                    <label>
-                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.primerApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.segundoApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.nombres}}
-                    </label>
-                  </b>
-                </div>
-                <div class="col-md-3">
-                  <b>
-                    <label class="text-info mr-2">FECHA NACIMEINTO:</label>
-                    <label>
-                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}
-                    </label>
-                  </b>
-                </div>
-              </div>
+            <div class="col-md-2">
+                <p class="card-text" *ngIf="menorDeEdadMensaje.length != 0" 
+                style="background-color:blue;color:white;font-size:10pt; font-family:Verdana;text-align:center;">
+                    <b>{{ menorDeEdadMensaje}}</b>
+                </p>
             </div>
         </div>
-      </div>
-      <div class="col-md-1 text-right">
-        <a 
-        href="javascript:void(0)" 
-        title="VOLVER AL ADMINISTRADOR DE BENEFICIARIOS" 
-        class="btn btn-md btn-black" 
-        [routerLink]="[ruta, subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]">
-            <i class="fa fa-arrow-left"></i>
-        </a>
-      </div>
+        <div class="row">
+            <div class="col-md-12 text-right">
+              <a 
+              href="javascript:void(0)" 
+              title="VOLVER AL ADMINISTRADOR DE BENEFICIARIOS" 
+              class="btn btn-md btn-black" 
+              [routerLink]="[ruta, subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]">
+                  <i class="fa fa-arrow-left"></i>
+              </a>
+            </div>
+        </div>
     </div>
+</div>
 
+  <div class="panel-body">
+    
     <!-- parametros de busqueda -->
     <div class="row">
         <div class="col-md-3 text-left">Total encontrados {{total}}</div>

@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from 'sweetalert2';
+import { environment } from '../../../../environments/environment';
 import { Beneficiario } from '../../../entities/beneficiario';
 import { Genero } from '../../../entities/genero';
 import { Persona } from '../../../entities/persona';
@@ -87,6 +88,8 @@ export class TitularSuppvComponent implements OnInit {
   detalleAutorizacionTitularSubsidio: DetalleAutorizacionTitularSubsidio;
 
   formatdatepicker = formatdatepicker;
+  rutaImagenDefault: string = `${environment.host_rrhh}/image/user.png`;
+  menorDeEdadMensaje: string = '';
 
   filtroNumeros: RegExp = /^[0-9]/;
   date = new Date();
@@ -924,6 +927,15 @@ export class TitularSuppvComponent implements OnInit {
     //var dias = meses_1 % 30; 
     
     var edadCadena = anios.toString() + ' años';
+    if(anios < 18){
+      this.menorDeEdadMensaje = 'BENEFICIARIA MENOR DE EDAD';
+    }
+    else if(anios > 35){
+      this.menorDeEdadMensaje = 'BENEFICIARIA MAYOR DE EDAD';
+    }
+    else{
+      this.menorDeEdadMensaje = '';
+    }
     if(meses > 1){
       edadCadena = edadCadena + ' y ' + meses.toString() + ' meses';
     }    
