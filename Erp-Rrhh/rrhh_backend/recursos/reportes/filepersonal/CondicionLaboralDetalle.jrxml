@@ -45,14 +45,14 @@ where id_file_personal = $P{idFilePersonal}  and cl.estado = true limit 1]]>
 	</background>
 	<detail>
 		<band height="50" splitType="Stretch">
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="45" y="6" width="100" height="10" uuid="dd8d147b-da5a-482c-bc38-7dc58d881529"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{tipo}]]></textFieldExpression>
 			</textField>
-			<textField textAdjust="ScaleFont">
+			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement stretchType="ElementGroupHeight" x="10" y="14" width="170" height="22" uuid="672d4e89-90a8-441f-9c12-6edddbd12b85">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -62,7 +62,7 @@ where id_file_personal = $P{idFilePersonal}  and cl.estado = true limit 1]]>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{cargo}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="45" y="36" width="100" height="10" uuid="4c4f47bb-6724-4e55-b439-d01907736788"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="8"/>
