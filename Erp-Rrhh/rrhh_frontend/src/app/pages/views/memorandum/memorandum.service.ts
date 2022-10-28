@@ -8,6 +8,7 @@ import { AsignacionMunicipio } from '../../../entities/AsignacionMunicipio';
 import { Medico } from '../../../entities/Medico';
 import { Memorandum } from '../../../entities/memorandum';
 import { MemorandumDesigancion } from '../../../entities/MemorandumDesigancion';
+import {httpOptionsPDF} from '../../../config/constantes';
 
 @Injectable({
   providedIn: 'root'
@@ -134,4 +135,9 @@ export class MemorandumService {
   getMemorandumDesignacionActivo(medico: Medico): Observable<MemorandumDesigancion> {
     return this.http.get<MemorandumDesigancion>(`${this.hostDesignacion}/activo/${medico.idpersona}`);
   }
+
+  getReporteAsignacion(id:number): Observable<any> {
+    return this.http.get<any>(`${this.hostDesignacion}/reporte/${id}`, httpOptionsPDF);
+  }
+
 }

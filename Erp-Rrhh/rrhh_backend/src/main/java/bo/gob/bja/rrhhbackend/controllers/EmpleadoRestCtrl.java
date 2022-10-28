@@ -27,7 +27,6 @@ import bo.gob.bja.rrhhbackend.entities.FilePersonal;
 import bo.gob.bja.rrhhbackend.entities.Medico;
 import bo.gob.bja.rrhhbackend.dto.AdministrativoDTO;
 import bo.gob.bja.rrhhbackend.dto.MedicoDTO;
-import bo.gob.bja.rrhhbackend.entities.ParametrosReportePersonal;
 import bo.gob.bja.rrhhbackend.entities.Usuario;
 import bo.gob.bja.rrhhbackend.services.IAdministrativoService;
 import bo.gob.bja.rrhhbackend.services.IEmpleadoService;
@@ -639,5 +638,95 @@ public class EmpleadoRestCtrl {
             logger.error(e.toString());
         }
     }
+    
+    @GetMapping("/empleado/medico/infraestructura/{page}/{nombre}/{id}")
+    public Page<MedicoDTO> EmpleadosMedicosInfraestructura(@PathVariable Integer page, @PathVariable String nombre, @PathVariable Long id) {
+
+        Page<MedicoDTO> medico = medicoService.listarMedicosInfraestructura(nombre, PageRequest.of(page, 10), id);
+
+        if (medico.isEmpty() && page != 0) {
+            medico = medicoService.listarMedicosInfraestructura(nombre, PageRequest.of(0, 10), id);
+        }
+
+        return medico;
+    }
+    
+    @GetMapping("/empleado/administrativo/infraestructura/{page}/{nombre}/{id}")
+    public Page<AdministrativoDTO> EmpleadosAdministrativosInfraestructura(@PathVariable Integer page, @PathVariable String nombre, @PathVariable Long id) {
+
+        Page<AdministrativoDTO> administrativo = administrativoService.listarAdministrativosInfraestructura(nombre, PageRequest.of(page, 10), id);
+
+        if (administrativo.isEmpty() && page != 0) {
+            administrativo = administrativoService.listarAdministrativosInfraestructura(nombre, PageRequest.of(page, 10), id);
+        }
+
+        return administrativo;
+    }
+    
+    //reporte Medicos
+    @GetMapping("/empleado/reporte/medico/{tipo}/{iduo}")
+    public void reporteMedico(HttpServletResponse response, @PathVariable Long iduo, @PathVariable String tipo) throws JRException, IOException, SQLException {
+        
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
+        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
+        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
+        
+        Path reporte = Paths.get(rutareporte + "/personal").resolve("reporteEmpleadoMedicosCoordinacion.jrxml").toAbsolutePath();      
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+        
+        String id= iduo.toString();
+        if(iduo == 2){
+            id= "%";
+        }        
+        Map<String, Object> datos = new HashMap<>();
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("dirmagua", dirmagua.toString());
+        datos.put("dirlogopie", dirlogopie.toString());
+        datos.put("format", tipo);
+        datos.put("usuario", usuario.getUsuario());
+        datos.put("iduo", id);
+
+        System.out.println("datos" + datos);
+
+        try ( Connection conexion = primaryDataSource.getConnection();) {
+
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
+
+            if (tipo.equals("pdf")) {
+                response.setContentType("application/x-pdf");
+            } else {
+                response.setContentType("application/vnd.ms-excel");
+            }
+            
+            response.setHeader("Content-disposition", "inline; filename=reporteEmpleadoMedicosCoordinacion." + tipo);           
+
+            OutputStream outStream = response.getOutputStream();
+
+            if (tipo.equals("pdf")) {
+                JasperExportManager.exportReportToPdfStream(jasperPrint, outStream);
+            }
+            if (tipo.equals("xlsx")) {
+                JRXlsxExporter exporter = new JRXlsxExporter();
+                exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+                exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+                SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+                configuration.setOnePagePerSheet(true);
+                configuration.setDetectCellType(true);
+                exporter.setConfiguration(configuration);
+                exporter.exportReport();
+            }
+
+        } catch (JRException | SQLException e) {
+            e.printStackTrace();
+            logger.error("Error");
+            logger.error(e.toString());
+        }
+    }
+    //
     
 }

@@ -131,4 +131,30 @@ public class DocumentoAsignacionRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
     }
+    
+    @PutMapping("/documentoAsignacion/finalizarAsignacion/{id}")
+    public ResponseEntity<?> finalizarAsignacion(@RequestBody DocumentoAsignacion asignacionCentroSalud, @PathVariable Long id) {
+        
+        DocumentoAsignacion documentoAsignacionActual = documentoAsignacionService.findById(id);
+        DocumentoAsignacion documentoAsignacionUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (documentoAsignacionActual==null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        try {
+            documentoAsignacionActual.setCerrado(Boolean.TRUE);
+            documentoAsignacionUpdate = documentoAsignacionService.save(documentoAsignacionActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("documentoAsignacion", documentoAsignacionUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
 }

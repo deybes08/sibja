@@ -24,6 +24,8 @@ import { MunicipioService } from '../municipio/municipio.service';
 import { Provincia } from '../../../entities/Provincia';
 import { Municipio } from '../../../entities/Municipio';
 import { AsignacionMunicipio } from '../../../entities/AsignacionMunicipio';
+import {catchError} from 'rxjs/operators';
+import {throwError} from 'rxjs';
 
 @Component({
   selector: 'app-memorandum',
@@ -65,6 +67,7 @@ export class MemorandumComponent implements OnInit {
   verMemorandums: Boolean = false;
   modalOptions: NgbModalOptions;
   modalOptionsAsignar: NgbModalOptions;
+  modalOptionsReporteAsignar: NgbModalOptions;
 
   rutaImagen: string = `${environment.host}/api/uploads/img/`;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
@@ -81,6 +84,8 @@ export class MemorandumComponent implements OnInit {
   pageSize:number;
   /*****************************/
   editarMemorandum : Boolean= false;
+  reporteUrl:string;
+  cargando: boolean;
 
   constructor(
     private empleadoService: EmpleadoService, 
@@ -106,6 +111,12 @@ export class MemorandumComponent implements OnInit {
       keyboard: false,
       size: 'lg'
     }
+    this.modalOptionsReporteAsignar = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'xl'
+    }
   }
 
   ngOnInit() {
@@ -127,6 +138,7 @@ export class MemorandumComponent implements OnInit {
     this.buscar = '';
     this.getAllDepartamentosActivos();
     this.getInfraestruturasActivas();
+
   }
 
   getAllTipoMemorandums() {
@@ -390,13 +402,15 @@ export class MemorandumComponent implements OnInit {
     this.asignacionMunicipio = new AsignacionMunicipio();
     this.asignacionMunicipio.memorandumDesignacion = this.memorandumDesignacion;
     this.asignacionMunicipio.activo = true;
+
     this.asignacionMunicipio.municipio = this.municipio;
 
     this.memorandumService.createAsignacionMunicipio(this.asignacionMunicipio)
     .subscribe((response) => {
+      
       this.getMunicipiosDisponiblesForAsignacion();
       this.getMunicipiosByMemorandum();
-      swal.fire('Nuevo Registro', `<b>${this.municipio.descripcion}</b> : ${response.mensaje}`, 'success');
+      swal.fire('Nuevo Registro', `<b>${this.asignacionMunicipio.municipio.descripcion}</b> : ${response.mensaje}`, 'success');
     });
   }
 
@@ -445,6 +459,43 @@ export class MemorandumComponent implements OnInit {
   }
 
   close(): void {
+    this.departamento= new Departamento();
+    this.provincia= new Provincia();
+    this.municipio= new Municipio();
+    this.ngModal.dismissAll();
+  }
+
+  reporte(memorandumDesignacion, reporteAsignar){
+    this.ngModal.open(reporteAsignar, this.modalOptionsReporteAsignar);
+    this.titulo = 'Reporte de Asignación de Municipios';
+
+    this.cargando = true;
+    this.memorandumService.getReporteAsignacion(memorandumDesignacion.idMemorandum ).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte();
+    });
+
+  }
+
+  visualizarReporte() {   
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte); 
+  }
+
+  closeReporteModal(): void {
     this.ngModal.dismissAll();
   }
 }

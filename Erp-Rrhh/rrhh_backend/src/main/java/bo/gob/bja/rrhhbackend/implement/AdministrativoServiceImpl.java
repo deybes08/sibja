@@ -41,6 +41,12 @@ public class AdministrativoServiceImpl implements IAdministrativoService {
     public Page<AdministrativoDTO> listarAdministrativos(String nombre, Pageable pageable) {
         return administrativoDTODao.listarAdministrativos(nombre, pageable);
     }
+
+    @Override
+    public Page<AdministrativoDTO> listarAdministrativosInfraestructura(String nombre, Pageable pageable, Long iduo) {
+        return  administrativoDTODao.listarAdministrativosInfraestructura(nombre, pageable, iduo);
+    }
+  
         
 
 }

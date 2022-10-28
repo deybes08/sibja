@@ -8,7 +8,8 @@ export class DocumentoAsignacion {
     activo: boolean;
 
     medico: Medico;
-
+    cerrado: Boolean;
+    
     // Campos auditoria
     estadoRegistro: Boolean;    
     usuarioCreacion: string;
