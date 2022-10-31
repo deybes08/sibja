@@ -131,10 +131,10 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.getUnidadesOrganizacionales(1);
   }
 
-  getEmpleadoMedicoByDescripcion() {
+  buscarEmpleado() {
 
     this.medicos = [];
-
+    console.log(this.buscar);
     this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
     .subscribe((response) => {
       this.medicos = response.content;
@@ -363,7 +363,7 @@ export class DocumentoAsignacionComponent implements OnInit {
 
   cambioPagina(event) {
     this.pagina = event-1; 
-    this.getEmpleadoMedicoByDescripcion();
+    this.buscarEmpleado();
   };
 
   cambioPaginaAsignacion(event) {
@@ -458,6 +458,7 @@ export class DocumentoAsignacionComponent implements OnInit {
   getEmpleadoMedico(){
     if(this.iduo!=2){
       this.medicos = [];
+      this.buscar= '';
       this.empleadoService.getEmpleadoMedicoInfraestructura(this.buscar == '' ? '*' : this.buscar, this.pagina, this.iduo)
       .subscribe((response) => {
         this.medicos = response.content;
@@ -468,7 +469,7 @@ export class DocumentoAsignacionComponent implements OnInit {
         this.totalPages = response.totalPages;
       });
     }else{
-      this.getEmpleadoMedicoByDescripcion();
+      this.buscarEmpleado();
     }    
   }
 

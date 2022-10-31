@@ -31,13 +31,13 @@
                     placeholder="Nombre..."
                     [(ngModel)]="buscar"
                     (ngModelChange)="buscar = $event.toUpperCase()"
-                    (keyup.enter)="getEmpleadoMedicoByDescripcion()">
+                    (keyup.enter)="buscarEmpleado()">
                     <span class="input-group-append">
                         <button 
                         class="btn btn-info" 
                         type="button" 
                         title="BUSCAR"
-                        (click)="getEmpleadoMedicoByDescripcion()">
+                        (click)="buscarEmpleado()">
                             <i class="fa fa-search"> Buscar</i>
                         </button>
                     </span>
