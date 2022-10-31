@@ -76,7 +76,9 @@
                         </div>
                         <div class="stats-content">
                             <div class="stats-title text-white-lighter text-center">
-                                <h4><b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b></h4>
+                                <h4>
+                                    <b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b>
+                                </h4>
                             </div>
                             <div class="stats-number text-center m-b-5">
                                 {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
@@ -148,10 +150,10 @@
             </div>
             <div class="col-md-8 text-right">
                 <a
-                  class="btn btn-dark text-white mr-1"
-                  title="TITULO"
-                  [routerLink]="[rutaTitulo, empleado.idpersona]">
-                  <i class="fas fa-address-book"> TITULO</i>
+                class="btn btn-dark text-white mr-1"
+                title="TITULO"
+                [routerLink]="[rutaTitulo, empleado.idpersona]">
+                    <i class="fas fa-address-book"> TITULO</i>
                 </a>
                 <a
                 class="btn btn-dark text-white mr-1"
@@ -160,16 +162,16 @@
                     <i class="fas fa-list-alt"> CURSOS</i>
                 </a>
                 <a
-                  class="btn btn-primary text-white mr-1"
-                  title="CAS"
-                  [routerLink]="[rutaCas, empleado.idpersona]">
-                  <i class="fas fa-address-card"> CAS</i>
+                class="btn btn-primary text-white mr-1"
+                title="CAS"
+                [routerLink]="[rutaCas, empleado.idpersona]">
+                    <i class="fas fa-address-card"> CAS</i>
                 </a>
                 <a
-                  class="btn btn-dark text-white mr-1"
-                  title="CURSOS"
-                  [routerLink]="[rutaExperienciaLaboral, empleado.idpersona]">
-                  <i class="fas fa-trophy"> EXPERIENCIA LABORAL</i>
+                class="btn btn-dark text-white mr-1"
+                title="CURSOS"
+                [routerLink]="[rutaExperienciaLaboral, empleado.idpersona]">
+                    <i class="fas fa-trophy"> EXPERIENCIA LABORAL</i>
                 </a>
                 <a
                 class="btn btn-dark text-white mr-1"
@@ -228,8 +230,21 @@
                                 <label class="label label-danger" *ngIf="!cas.estado" >PASADO</label>
                             </td>
                             <td>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="cas.estado" title="EDITAR CURSO" (click)="amCas(cas,am)"><i class="fa fa-edit"></i></a>
-                                <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="ANULAR REGISTRO" (click)="deleteCas(cas)"><i class="fa fa-trash"></i></a>
+                                <button 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-warning" 
+                                [hidden]="cas.estado" 
+                                title="EDITAR CURSO" 
+                                (click)="amCas(cas,am)">
+                                    <i class="fa fa-edit"></i>
+                                </button>
+                                <button 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-danger" 
+                                title="ANULAR REGISTRO" 
+                                (click)="deleteCas(cas)">
+                                    <i class="fa fa-trash"></i>
+                                </button>
                             </td>
                         </tr>
                     </tbody>
@@ -264,9 +279,19 @@
     <form #myForm="ngForm">
         <div class="form-row">
             <div class="form-group col-md-6">
-                <b class="text-danger">*</b><label for="numerotramite">Número Tramite</label>
-                <input type="text" [(ngModel)]="cas.nroTramite" name="nroTramite" class="form-control" placeholder="Nro. Tramite" minlength="4" #numerotramite="ngModel"
-                [ngClass]="{'is-invalid': numerotramite?.errors && (numerotramite?.touched || numerotramite?.dirty), 'is-valid':numerotramite?.valid}" (ngModelChange)="cas.numerotramite = $event.toUpperCase()" required>
+                <b class="text-danger">*</b>
+                <label for="numerotramite">Número Tramite</label>
+                <input 
+                type="text" 
+                [(ngModel)]="cas.nroTramite" 
+                name="nroTramite" 
+                class="form-control" 
+                placeholder="Nro. Tramite" 
+                minlength="4" 
+                #numerotramite="ngModel"
+                [ngClass]="{'is-invalid': numerotramite?.errors && (numerotramite?.touched || numerotramite?.dirty), 'is-valid':numerotramite?.valid}" 
+                (ngModelChange)="cas.numerotramite = $event.toUpperCase()" 
+                required>
                 <div class="invalid-feedback">
                   <strong *ngIf="numerotramite?.errors?.required">Campo requerido</strong>
                   <strong *ngIf="numerotramite?.errors?.minlength">
@@ -275,11 +300,18 @@
                 </div>
             </div>
             <div class="form-group col-md-6">
-                <div>
-                    <b class="text-danger">*</b><label for="numerotramite">Fecha Realizada</label>
-                </div>
-                <input [matDatepicker]="miDatepicker" class="form-control" [(ngModel)]="cas.fechaTramite" name="fecha" style="display: inline; width:auto" #fecha="ngModel"
-                [ngClass]="{'is-invalid': fecha?.errors && (fecha?.touched || fecha?.dirty), 'is-valid':fecha?.valid}" readonly required>
+                <b class="text-danger">*</b>
+                <label for="numerotramite">Fecha Realizada</label>
+                <input 
+                [matDatepicker]="miDatepicker" 
+                class="form-control" 
+                [(ngModel)]="cas.fechaTramite" 
+                name="fecha" 
+                style="display: inline; width:80%" 
+                #fecha="ngModel"
+                [ngClass]="{'is-invalid': fecha?.errors && (fecha?.touched || fecha?.dirty), 'is-valid':fecha?.valid}" 
+                readonly 
+                required>
                 <mat-datepicker-toggle [for]="miDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
                 <mat-datepicker #miDatepicker></mat-datepicker>
                 <div class="invalid-feedback">
@@ -289,17 +321,33 @@
         </div>
         <div class="form-row">
             <div class="form-group col-md-6">
-            <b class="text-danger">*</b><label for="anio">Años</label>
-            <input type="number" [(ngModel)]="cas.anio" name="anio" class="form-control" placeholder="Año" #anio="ngModel"
-            [ngClass]="{'is-invalid': anio?.errors && (anio?.touched || anio?.dirty), 'is-valid':anio?.valid}" required>
+            <b class="text-danger">*</b>
+            <label for="anio">Años</label>
+            <input 
+            type="number" 
+            [(ngModel)]="cas.anio" 
+            name="anio" 
+            class="form-control" 
+            placeholder="Año" 
+            #anio="ngModel"
+            [ngClass]="{'is-invalid': anio?.errors && (anio?.touched || anio?.dirty), 'is-valid':anio?.valid}" 
+            required>
             <div class="invalid-feedback">
                 <strong *ngIf="anio?.errors?.required">Campo requerido</strong>
             </div>
             </div>
             <div class="form-group col-md-6">
-                <b class="text-danger">*</b><label for="mes">Meses</label>
-                <input type="number" [(ngModel)]="cas.mes" name="mes" class="form-control" placeholder="Mes" #mes="ngModel"
-                [ngClass]="{'is-invalid': mes?.errors && (mes?.touched || mes?.dirty), 'is-valid':mes?.valid}" required>
+                <b class="text-danger">*</b>
+                <label for="mes">Meses</label>
+                <input 
+                type="number" 
+                [(ngModel)]="cas.mes" 
+                name="mes" 
+                class="form-control" 
+                placeholder="Mes" 
+                #mes="ngModel"
+                [ngClass]="{'is-invalid': mes?.errors && (mes?.touched || mes?.dirty), 'is-valid':mes?.valid}" 
+                required>
                 <div class="invalid-feedback">
                     <strong *ngIf="mes?.errors?.required">Campo requerido</strong>
                 </div>
@@ -307,17 +355,35 @@
         </div>
         <div class="form-row">
             <div class="form-group col-md-6">
-                <b class="text-danger">*</b><label for="mes">Dias</label>
-                <input type="number" [(ngModel)]="cas.dias" name="dias" class="form-control" placeholder="Dias" #dias="ngModel"
-                [ngClass]="{'is-invalid': dias?.errors && (dias?.touched || dias?.dirty), 'is-valid':dias?.valid}" required>
+                <b class="text-danger">*</b>
+                <label for="mes">Dias</label>
+                <input 
+                type="number" 
+                [(ngModel)]="cas.dias" 
+                name="dias" 
+                class="form-control" 
+                placeholder="Dias" 
+                #dias="ngModel"
+                [ngClass]="{'is-invalid': dias?.errors && (dias?.touched || dias?.dirty), 'is-valid':dias?.valid}" 
+                required>
                 <div class="invalid-feedback">
                     <strong *ngIf="dias?.errors?.required">Campo requerido</strong>
                 </div>
             </div>
             <div class="form-group col-md-6">
-                <b class="text-danger">*</b><label for="codigo">Código</label>
-                <input type="text" [(ngModel)]="cas.codigo" name="codigo" class="form-control" placeholder="Código" minlength="4" #codigo="ngModel"
-                [ngClass]="{'is-invalid': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}" (ngModelChange)="cas.codigo = $event.toUpperCase()" required>
+                <b class="text-danger">*</b>
+                <label for="codigo">Código</label>
+                <input 
+                type="text" 
+                [(ngModel)]="cas.codigo" 
+                name="codigo" 
+                class="form-control" 
+                placeholder="Código" 
+                minlength="4" 
+                #codigo="ngModel"
+                [ngClass]="{'is-invalid': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}" 
+                (ngModelChange)="cas.codigo = $event.toUpperCase()" 
+                required>
                 <div class="invalid-feedback">
                   <strong *ngIf="codigo?.errors?.required">Campo requerido</strong>
                   <strong *ngIf="codigo?.errors?.minlength">
@@ -329,8 +395,27 @@
     </form>
     </div>
     <div class="modal-footer">
-    <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
-    <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
-    <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+        <button 
+        class="btn btn-success" 
+        (click)="create()" 
+        [hidden]="!nuevo" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-check"></i> 
+            Guardar
+        </button>
+        <button 
+        class="btn btn-warning" 
+        (click)="update()" 
+        [hidden]="nuevo" 
+        [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i>
+            Guardar Cambios
+        </button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
     </div>
 </ng-template>

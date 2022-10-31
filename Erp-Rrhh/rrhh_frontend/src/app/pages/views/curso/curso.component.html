@@ -76,7 +76,9 @@
                         </div>
                         <div class="stats-content">
                             <div class="stats-title text-white-lighter text-center">
-                                <h4><b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b></h4>
+                                <h4>
+                                    <b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b>
+                                </h4>
                             </div>
                             <div class="stats-number text-center m-b-5">
                                 {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
@@ -154,10 +156,10 @@
                     <i class="fas fa-address-book"> TITULO</i>
                 </a>
                 <a
-                  class="btn btn-primary text-white mr-1"
-                  title="CURSOS"
-                  [routerLink]="[rutaCurso, empleado.idpersona]">
-                  <i class="fas fa-list-alt"> CURSOS</i>
+                class="btn btn-primary text-white mr-1"
+                title="CURSOS"
+                [routerLink]="[rutaCurso, empleado.idpersona]">
+                    <i class="fas fa-list-alt"> CURSOS</i>
                 </a>
                 <a
                 class="btn btn-dark text-white mr-1"
@@ -166,10 +168,10 @@
                     <i class="fas fa-address-card"> CAS</i>
                 </a>
                 <a
-                  class="btn btn-dark text-white mr-1"
-                  title="CURSOS"
-                  [routerLink]="[rutaExperienciaLaboral, empleado.idpersona]">
-                  <i class="fas fa-trophy"> EXPERIENCIA LABORAL</i>
+                class="btn btn-dark text-white mr-1"
+                title="CURSOS"
+                [routerLink]="[rutaExperienciaLaboral, empleado.idpersona]">
+                    <i class="fas fa-trophy"> EXPERIENCIA LABORAL</i>
                 </a>
                 <a
                 class="btn btn-dark text-white mr-1"
@@ -202,7 +204,6 @@
                 <table class="table table-hover table-stripet" *ngIf="cursos?.length>0">
                     <thead>
                         <tr>
-<<<<<<< HEAD
                             <th>Nro.</th>
                             <th>Tematica</th>
                             <th>Tipo Curso</th>
@@ -212,15 +213,6 @@
                             <th>Institución</th>
                             <th>Estado</th>
                             <th>Opciones</th>
-=======
-                            <th class="align-middle">Nro.</th>
-                            <th class="align-middle">Tematica</th>
-                            <th class="align-middle">Tipo Curso</th>
-                            <th class="align-middle">Tipo Participación</th>
-                            <th class="align-middle">Institución</th>
-                            <th class="align-middle">Estado</th>
-                            <th class="align-middle">Opciones</th>
->>>>>>> ramaUnir
                         </tr>
                     </thead>
                     <tbody>
@@ -305,9 +297,9 @@
                     <input
                     [matDatepicker]="miDatepicker"
                     class="form-control"
-                    [(ngModel)]="curso.fecharealizada"
+                    [(ngModel)]="curso.fechaRealizada"
                     name="fecharealizada"
-                    style="display: inline; width:auto"
+                    style="display: inline; width:80%"
                     #fecharealizada="ngModel"
                     [ngClass]="{'is-invalid': fecharealizada?.errors && (fecharealizada?.touched || fecharealizada?.dirty), 'is-valid':fecharealizada?.valid}"
                     readonly
@@ -398,8 +390,13 @@
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <b class="text-danger">*</b><label for="tipoparticipacion">Tipo Participación</label>
-                    <select name="tipoparticipacion" class="form-control" [(ngModel)]="curso.tipoParticipacion" #tipoparticipacion="ngModel"
-                    [ngClass]="{'is-invalid': tipoparticipacion?.errors && (tipoparticipacion?.touched || tipoparticipacion?.dirty), 'is-valid':tipoparticipacion?.valid}" required>
+                    <select 
+                    name="tipoparticipacion" 
+                    class="form-control" 
+                    [(ngModel)]="curso.tipoParticipacion" 
+                    #tipoparticipacion="ngModel"
+                    [ngClass]="{'is-invalid': tipoparticipacion?.errors && (tipoparticipacion?.touched || tipoparticipacion?.dirty), 'is-valid':tipoparticipacion?.valid}" 
+                    required>
                         <option value="AUDIENCIA">AUDIENCIA</option>
                         <option value="ORGANIZADOR">ORGANIZADOR</option>
                         <option value="EXPOSITOR">EXPOSITOR</option>
@@ -410,8 +407,14 @@
                 </div>
                 <div class="form-group col-md-6">
                     <b class="text-danger">*</b><label for="institucion">Institución</label>
-                    <select [compareWith]="compararInstitucion" name="institucion" class="form-control" [(ngModel)]="curso.institucion" #institucion="ngModel"
-                    [ngClass]="{'is-invalid': institucion?.errors && (institucion?.touched || institucion?.dirty), 'is-valid':institucion?.valid}" required>
+                    <select 
+                    [compareWith]="compararInstitucion" 
+                    name="institucion" 
+                    class="form-control" 
+                    [(ngModel)]="curso.institucion" 
+                    #institucion="ngModel"
+                    [ngClass]="{'is-invalid': institucion?.errors && (institucion?.touched || institucion?.dirty), 'is-valid':institucion?.valid}" 
+                    required>
                         <option *ngFor="let institucion of instituciones" [ngValue]="institucion">{{institucion.institucion}}</option>
                     </select>
                     <div class="invalid-feedback">

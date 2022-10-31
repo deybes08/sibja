@@ -180,6 +180,15 @@ export class CursoComponent implements OnInit {
     });
   }
 
+  update(): void {
+    this.cursoService.updateCurso(this.curso)
+    .subscribe((response) => {
+      this.close();
+      this.getBuscarCurso();
+      swal.fire('Actualizacion', `<b>${response.curso.tematica}</b> : ${response.mensaje}`, 'success');
+    });
+  }
+
   getBuscarCurso() {
     this.cursoService
       .getAllCursoByCurso(

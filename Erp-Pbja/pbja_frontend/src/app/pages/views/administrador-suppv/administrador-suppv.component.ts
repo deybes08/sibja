@@ -3215,16 +3215,6 @@ export class AdministradorSuppvComponent implements OnInit {
     });
   }
 
-<<<<<<< HEAD
-  // verPruebaSedem(){
-  //   this.madresSuppvMigracionService.getPruebaSedem()
-  //   .subscribe((response) => {
-  //     console.log(response);
-  //   });
-  // }
-
-=======
->>>>>>> ramaUnir
   getAllSucursalSedem(pruebaSedemUno) {
     console.log(this.beneficiarioCondicion.beneficiario);
     this.beneficiarioService.getAllSucursalSedem(this.beneficiarioCondicion.beneficiario.nroDocumento).subscribe((response) => {
@@ -3266,8 +3256,4 @@ export class AdministradorSuppvComponent implements OnInit {
     reporte.height = '600px';
     document.getElementById('pdfvizualizador').appendChild(reporte);
   }
-<<<<<<< HEAD
-
-=======
->>>>>>> ramaUnir
 }
