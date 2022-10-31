@@ -12,7 +12,7 @@
                         <button 
                         class="btn btn-info" 
                         type="button">
-                            <i class="fa fa-search"></i>
+                            <i class="fa fa-search"> Buscar</i>
                         </button>
                     </span>
                 </div>
@@ -22,7 +22,7 @@
                 href="javascript:void(0)" 
                 class="btn btn-md btn-primary" 
                 (click)="amInfraestructura(undefined,am)">
-                    <i class="fa fa-plus"></i>
+                    <i class="fa fa-plus"> Nuevo</i>
                 </a>
             </div>
         </div>
@@ -32,11 +32,11 @@
                 <table class="table table-hover table-stripet">
                     <thead class="bg-light text-black">
                         <tr>
-                            <th>Nro.</th>
-                            <th>Descripción</th>
-                            <th>Latitud</th>
-                            <th>Longitud</th>
-                            <th>Opciones</th>
+                            <th>NRO.</th>
+                            <th>DESCRIPCION</th>
+                            <th>LATITUD</th>
+                            <th>LONGITUD</th>
+                            <th class="text-center">OPCIONES</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -45,19 +45,19 @@
                             <td>{{infraestructura.descripcion}}</td>
                             <td>{{infraestructura.latitud}}</td>
                             <td>{{infraestructura.longitud}}</td>
-                            <td>
+                            <td class="text-center">
                                 <a 
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-warning mr-1"
                                 (click)="amInfraestructura(infraestructura,am)">
-                                    <i class="fa fa-edit"></i>
+                                    <i class="fa fa-edit"> Editar</i>
                                 </a>
 
                                 <a 
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-danger"
                                 (click)="delete(infraestructura)">
-                                    <i class="fa fa-trash"></i>
+                                    <i class="fa fa-trash"> Eliminar</i>
                                 </a>
                             </td>
                         </tr>

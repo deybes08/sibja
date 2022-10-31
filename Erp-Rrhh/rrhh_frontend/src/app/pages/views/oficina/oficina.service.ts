@@ -2,12 +2,11 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
-import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { Oficina } from '../../../entities/oficina';
 import { Piso } from '../../../entities/piso';
 import {httpOptionsPDF} from '../../../config/constantes';
-
+import swal from 'sweetalert2';
 @Injectable({
   providedIn: 'root'
 })
@@ -51,25 +50,22 @@ export class OficinaService {
     );
   }
 
-  getAllOficinaByPiso(page: number, parametrosBusqueda: object): Observable<any> {
-    /***************extraer variables del objeto******************/
-    let idPiso = parametrosBusqueda["idPiso"];
-    /*************************************************************/
-    return this.http.get(`${this.host}/${page}/${idPiso}`).pipe(
+  getAllOficinaByPiso(page: number, piso: Piso): Observable<any> {
+    return this.http.get(`${this.host}/${page}/${piso.idPiso}`).pipe(
       tap((response: any) => {
-        (response.content as Oficina[]).forEach(titulo => {});
+        (response.content as Oficina[]).forEach(oficina => {});
       }),
       map((response: any) => {
-        (response.content as Oficina[]).map(titulo => {
-          return titulo;
+        (response.content as Oficina[]).map(oficina => {
+          return oficina;
         });
         return response;
       }),
       tap(response => {
-        (response.content as Oficina[]).forEach(titulo => {});
+        (response.content as Oficina[]).forEach(oficina => {});
       })
     );
-  }
+  };
 
   getAllOficinasByPiso(piso: Piso): Observable<Oficina[]> {
     return this.http.get<Oficina[]>(`${this.host}/vigentes/${piso.idPiso}`);

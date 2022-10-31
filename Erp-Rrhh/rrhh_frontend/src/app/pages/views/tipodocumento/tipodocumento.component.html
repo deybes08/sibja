@@ -17,7 +17,7 @@
                         type="button" 
                         title="BUSCAR" 
                         (click)="getAllTipoDocumentos()">
-                          <i class="fa fa-search"></i>
+                          <i class="fa fa-search"> Buscar</i>
                         </button>
                     </span>
                 </div>
@@ -29,7 +29,7 @@
                 class="btn btn-md btn-primary"  
                 [disabled]="estadoBoton == false" 
                 (click)="amTipoDocumento(undefined,am)">
-                  <i class="fa fa-plus"></i>
+                  <i class="fa fa-plus"> Nuevo</i>
                 </button>
             </div>
         </div>
@@ -44,9 +44,9 @@
               <table class="table table-hover table-stripet" *ngIf="tipoDocumentos?.length>0">
                   <thead class="bg-light text-black">
                       <tr>
-                          <th>Nro.</th>
-                          <th>Tipo Documento</th>
-                          <th>Opciones</th>
+                          <th>NRO.</th>
+                          <th>TIPO DOCUMENTO</th>
+                          <th class="text-center">OPCIONES</th>
                       </tr>
                   </thead>
                   <tbody>
@@ -55,21 +55,21 @@
                           <td>
                             <b class="text-info">{{tipoDocumento.tipoDocumento}}</b>
                           </td>
-                          <td>
+                          <td class="text-center">
                               <button 
                               href="javascript:void(0)" 
                               class="btn btn-sm btn-warning mr-1" 
                               title="EDITAR REGISTRO"  
                               [disabled]="estadoBoton == false" 
                               (click)="amTipoDocumento(tipoDocumento,am)">
-                                <i class="fa fa-edit"></i>
+                                <i class="fa fa-edit"> Editar</i>
                               </button>
                               <a 
                               href="javascript:void(0)" 
                               class="btn btn-sm btn-danger" 
                               title="ELIMINAR REGISTRO" 
                               (click)="delete(tipoDocumento)">
-                                <i class="fa fa-trash"></i>
+                                <i class="fa fa-trash"> Eliminar</i>
                               </a>
                           </td>
                       </tr>

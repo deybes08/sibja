@@ -30,7 +30,7 @@
                 (click)="agregarDetalleRequisito(addDetalleRequisito)"
                 [disabled]="gestion.estado != 'VIGENTE'"
                 >
-                    <i class="fa fa-plus"></i>
+                    <i class="fa fa-plus"> Nuevo</i>
                 </button>
             </div>
         </div>
@@ -40,14 +40,15 @@
                 <div class="alert alert-info" *ngIf="detalleRequisitos?.length == 0">
                     <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                 </div>
+                
                 <table class="table table-hover table-stripet" *ngIf="detalleRequisitos?.length>0">
-                <thead>
+                    <thead class="bg-light text-black">
                         <tr>
-                            <th>Nro.</th>
-                            <th>Abreviatura</th>
-                            <th>Descripcion</th>
-                            <th>Estado</th>
-                            <th>Opciones</th>
+                            <th>NRO.</th>
+                            <th>ABREVIATURA</th>
+                            <th>DESCRIPCION</th>
+                            <th>ESTADO</th>
+                            <th class="text-center">OPCIONES</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -55,25 +56,26 @@
                             <td>{{i + 1}}</td>
                             <td>{{detalleRequisito.requisito.abreviatura}}</td>
                             <td>{{detalleRequisito.requisito.descripcion}}</td>
-                            <td class="text-center">
-                                <label 
-                                class="label label-success" 
+                            <td>
+                                <span 
+                                class="badge badge-green"
                                 *ngIf="detalleRequisito.estado">
                                     ACTIVO
-                                </label>
-                                <label 
-                                class="label label-danger" 
+                                </span>
+
+                                <span 
+                                class="badge badge-red"
                                 *ngIf="!detalleRequisito.estado">
                                     INACTIVO
-                                </label>
+                                </span>
                             </td>
-                            <td>
+                            <td class="text-center">
                                 <a 
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-success mr-1"
                                 (click)="darAlta(detalleRequisito)"
                                 *ngIf="!detalleRequisito.estado">
-                                    <i class="fa fa-thumbs-up"></i>
+                                    <i class="fa fa-thumbs-up"> Dar de alta</i>
                                 </a>
 
                                 <a 
@@ -81,7 +83,7 @@
                                 class="btn btn-sm btn-danger" 
                                 (click)="darBaja(detalleRequisito)"
                                 *ngIf="detalleRequisito.estado">
-                                    <i class="fa fa-thumbs-down"></i>
+                                    <i class="fa fa-thumbs-down"> Dar de baja</i>
                                 </a>
                             </td>
                         </tr>

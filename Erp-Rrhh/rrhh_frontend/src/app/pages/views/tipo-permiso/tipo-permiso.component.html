@@ -13,47 +13,45 @@
       <div class="table-responsive">
         <div class="row input-group">
           <div class="col-md-7 col-sm-12 col-xs-12 mt-4">
-            <span *ngIf="tipoPermisos?.length > 0"><b>Total registros:</b> {{total}}</span>
+            <span *ngIf="tipoPermisos?.length > 0">
+              <b>Total registros:</b> {{total}}</span>
           </div>
           <div class="col-md-5 col-sm-12 col-xs-12">
             <div class="input-group">
               <input
-                type="text"
-                [(ngModel)]="pBusqueda"
-                class="form-control"
-                (keydown.enter)="getAllTipoPermisosPaginados(pBusqueda, pagina)"
-                (ngModelChange)="pBusqueda.length === 0 && getAllTipoPermisosPaginados(pBusqueda, pagina)"
+              type="text"
+              [(ngModel)]="pBusqueda"
+              class="form-control"
+              (keydown.enter)="getAllTipoPermisosPaginados(pBusqueda, pagina)"
+              (ngModelChange)="pBusqueda.length === 0 && getAllTipoPermisosPaginados(pBusqueda, pagina)"
               >
               <div class="input-group-append">
                 <button
-                  type="button"
-                  class="btn btn-primary mr-1"
-                  data-toggle="dropdown"
-                  [disabled]="pBusqueda.length === 0"
-                  (click)="getAllTipoPermisosPaginados(pBusqueda, pagina)"
+                type="button"
+                class="btn btn-primary mr-1"
+                data-toggle="dropdown"
+                [disabled]="pBusqueda.length === 0"
+                (click)="getAllTipoPermisosPaginados(pBusqueda, pagina)"
                 >
                   <span class="text-white"><i class="fa fa-search"></i> Buscar</span>
                 </button>
                 <button
-                  href="javascript:void(0)"
-                  class="btn btn-md btn-lime"
-                  (click)="amTipoPermisos(undefined, am)"
+                href="javascript:void(0)"
+                class="btn btn-md btn-lime"
+                (click)="amTipoPermisos(undefined, am)"
                 >
                   <i class="fa fa-plus"></i> Nuevo
                 </button>
               </div>
             </div>
           </div>
-<!--          <div class="col-md-2 col-sm-12 col-xs-12 text-xs-left text-md-left text-lg-right pull-right">-->
-<!--            -->
-<!--          </div>-->
         </div>
         <div class="alert alert-info mt-2"  *ngIf="tipoPermisos?.length === 0">
           <p class="text text-center"><b>NO EXISTEN REGISTROS</b></p>
         </div>
         <hr class="mb-0" *ngIf="tipoPermisos?.length > 0"/>
         <table class="table table-hover table-stripet" *ngIf="tipoPermisos?.length > 0">
-          <thead>
+          <thead class="bg-light text-black">
             <tr>
               <th class="text-center align-middle">Nro.</th>
               <th class="align-middle">Tipo Permiso</th>
@@ -76,8 +74,16 @@
                 <label class="label label-danger" *ngIf="!tipo.estado">INACTIVO</label>
               </td>
               <td class="text-center align-middle">
-                <button class="btn btn-sm btn-warning m-r-1" (click)="amTipoPermisos(tipo, am)"><i class="fa fa-edit"></i></button>
-                <button class="btn btn-sm btn-danger" (click)="eliminarTipoPermiso(tipo.idLimitePermitido)"><i class="fa fa-trash"></i></button>
+                <button 
+                class="btn btn-sm btn-warning m-r-1" 
+                (click)="amTipoPermisos(tipo, am)">
+                  <i class="fa fa-edit"></i>
+                </button>
+                <button 
+                class="btn btn-sm btn-danger" 
+                (click)="eliminarTipoPermiso(tipo.idLimitePermitido)">
+                  <i class="fa fa-trash"></i>
+                </button>
               </td>
             </tr>
           </tbody>
@@ -132,14 +138,14 @@
         </label>
         <div class="col-md-9">
           <textarea
-            class="form-control"
-            name="descripcion"
-            [(ngModel)]="objTipoPermisoClonado.descripcion"
-            placeholder="Ingrese una descripcion del tipo de permiso que requiere registras u actualizar"
-            #descripcion="ngModel"
-            [ngClass]="{'is-invalid': descripcion.invalid && descripcion.touched || descripcion.invalid && myForm.submitted,
-                    'is-valid': descripcion.valid && descripcion.touched || descripcion.valid && myForm.submitted}"
-            required
+          class="form-control"
+          name="descripcion"
+          [(ngModel)]="objTipoPermisoClonado.descripcion"
+          placeholder="Ingrese una descripcion del tipo de permiso que requiere registras u actualizar"
+          #descripcion="ngModel"
+          [ngClass]="{'is-invalid': descripcion.invalid && descripcion.touched || descripcion.invalid && myForm.submitted,
+                  'is-valid': descripcion.valid && descripcion.touched || descripcion.valid && myForm.submitted}"
+          required
           ></textarea>
         </div>
       </div>
@@ -149,13 +155,13 @@
         </label>
         <div class="col-md-3">
           <select
-            class="form-control"
-            name="unidad"
-            #unidad="ngModel"
-            [(ngModel)]="objTipoPermisoClonado.unidadTiempo"
-            [ngClass]="{'is-invalid': unidad.invalid && unidad.touched || unidad.invalid && myForm.submitted,
-                    'is-valid': unidad.valid && unidad.touched || unidad.valid && myForm.submitted}"
-            required
+          class="form-control"
+          name="unidad"
+          #unidad="ngModel"
+          [(ngModel)]="objTipoPermisoClonado.unidadTiempo"
+          [ngClass]="{'is-invalid': unidad.invalid && unidad.touched || unidad.invalid && myForm.submitted,
+                  'is-valid': unidad.valid && unidad.touched || unidad.valid && myForm.submitted}"
+          required
           >
             <option value="undefined" selected disabled>Seleccione una opción</option>
             <option [ngValue]="'DIAS'">DIAS</option>
@@ -167,16 +173,16 @@
         </label>
         <div class="col-md-3">
           <input
-            type="number"
-            class="form-control"
-            name="maximo"
-            min="1"
-            #maximo="ngModel"
-            [(ngModel)]="objTipoPermisoClonado.cantidadMaxima"
-            [ngClass]="{'is-invalid': maximo.invalid && maximo.touched || maximo.invalid && myForm.submitted,
-                    'is-valid': maximo.valid && maximo.touched || maximo.valid && myForm.submitted}"
-            required
-            (ngModelChange)="validar(objTipoPermisoClonado.cantidadMaxima)"
+          type="number"
+          class="form-control"
+          name="maximo"
+          min="1"
+          #maximo="ngModel"
+          [(ngModel)]="objTipoPermisoClonado.cantidadMaxima"
+          [ngClass]="{'is-invalid': maximo.invalid && maximo.touched || maximo.invalid && myForm.submitted,
+                  'is-valid': maximo.valid && maximo.touched || maximo.valid && myForm.submitted}"
+          required
+          (ngModelChange)="validar(objTipoPermisoClonado.cantidadMaxima)"
           >
         </div>
       </div>
@@ -186,16 +192,15 @@
         </label>
         <div class="col-md-6">
           <select
-            class="form-control"
-            name="estado"
-            #estado="ngModel"
-            [(ngModel)]="objTipoPermisoClonado.estado"
-            [ngClass]="{'is-invalid': estado.invalid && estado.touched || estado.invalid && myForm.submitted,
-                    'is-valid': estado.valid && estado.touched || estado.valid && myForm.submitted}"
-            required
-            disabled
+          class="form-control"
+          name="estado"
+          #estado="ngModel"
+          [(ngModel)]="objTipoPermisoClonado.estado"
+          [ngClass]="{'is-invalid': estado.invalid && estado.touched || estado.invalid && myForm.submitted,
+                  'is-valid': estado.valid && estado.touched || estado.valid && myForm.submitted}"
+          required
+          disabled
           >
-<!--            <option value="undefined" selected disabled>Seleccione una opción</option>-->
             <option [ngValue]="true">ACTIVO</option>
             <option [ngValue]="false">INACTIVO</option>
           </select>
@@ -205,19 +210,19 @@
   </div>
   <div class="modal-footer">
     <button
-      class="btn btn-success"
-      [disabled]="myForm.invalid"
-      [hidden]="!nuevo"
-      (click)="crearTipoPermiso(objTipoPermisoClonado)"
+    class="btn btn-success"
+    [disabled]="myForm.invalid"
+    [hidden]="!nuevo"
+    (click)="crearTipoPermiso(objTipoPermisoClonado)"
     >
       <i class="fas fa-check"></i>
       Guardar
     </button>
     <button
-      class="btn btn-success"
-      [disabled]="myForm.invalid"
-      [hidden]="nuevo"
-      (click)="actualizarTipoPermiso(objTipoPermisoClonado)"
+    class="btn btn-success"
+    [disabled]="myForm.invalid"
+    [hidden]="nuevo"
+    (click)="actualizarTipoPermiso(objTipoPermisoClonado)"
     >
       <i class="fas fa-save"></i>
       Guardar cambios
