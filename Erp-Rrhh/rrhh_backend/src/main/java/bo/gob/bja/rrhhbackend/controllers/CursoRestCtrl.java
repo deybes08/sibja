@@ -97,6 +97,7 @@ public class CursoRestCtrl {
             cursoActual.setModalidad(curso.getModalidad());
             cursoActual.setCargaHoraria(curso.getCargaHoraria());
             cursoActual.setFechaRealizada(curso.getFechaRealizada());
+            cursoActual.setPais(curso.getPais());
 
             cursoUpdate = cursoService.save(cursoActual);
         } catch (DataAccessException e) {

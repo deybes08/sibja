@@ -46,7 +46,6 @@
                   <tr>
                     <th>NRO.</th>
                     <th>INSTITUCION</th>
-                    <th>PAIS</th>
                     <th>CONDICION</th>
                     <th class="text-center">OPCIONES</th>
                   </tr>
@@ -57,7 +56,6 @@
                           <td>
                             <b class="text-info">{{institucion.institucion}}</b>
                           </td>
-                          <td>{{institucion.pais.descripcionPais}}</td>
                           <td>
                             <span 
                             class="badge badge-info"
@@ -135,28 +133,6 @@
             required>
             <div class="invalid-feedback">
               <strong *ngIf="institu?.errors?.required">
-                Campo requerido
-              </strong>
-            </div>
-          </div>
-          <div class="form-group col-md-12">
-            <b class="text-danger">*</b>
-            <label for="pais">Pais</label>
-            <select
-            class="form-control small p-l-5 p-r-5"
-            name="pais"
-            [compareWith]="compararPais"
-            #pais="ngModel"
-            [(ngModel)]="institucion.pais"
-            [ngClass]="{'is-invalid': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
-            required
-            >
-              <option *ngFor="let pais of paises" [ngValue]="pais">
-                {{ pais.descripcionPais }}
-              </option>
-            </select>
-            <div class="invalid-feedback">
-              <strong *ngIf="pais?.errors?.required">
                 Campo requerido
               </strong>
             </div>

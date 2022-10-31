@@ -107,7 +107,6 @@ public class InstitucionRestCtrl {
         try {
             institucionActual.setInstitucion(institucion.getInstitucion());
             institucionActual.setCentroFormacion(institucion.getCentroFormacion());
-            institucionActual.setPais(institucion.getPais());
 
             institucionUpdate = institucionService.save(institucionActual);
         } catch (DataAccessException e) {

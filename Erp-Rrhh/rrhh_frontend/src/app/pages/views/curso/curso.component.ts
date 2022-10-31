@@ -17,6 +17,8 @@ import { CondicionLaboral } from "../../../entities/condicionlaboral";
 import { OrganigramaDetalle } from "../../../entities/organigramadetalle";
 import { Modalidad } from "../../../entities/Modalidad";
 import { ModalidadService } from "../modalidad/modalidad.service";
+import { Pais } from "../../../entities/Pais";
+import { PaisService } from "../pais/pais.service";
 
 @Component({
   selector: "app-curso",
@@ -34,6 +36,7 @@ export class CursoComponent implements OnInit {
   plantaInformacion: CondicionLaboral;
   itemInformacion: OrganigramaDetalle;
   modalidades: Modalidad[];
+  paises: Pais[];
 
   modalOptions: NgbModalOptions;
   ruta: String = "/filepersonal";
@@ -59,7 +62,7 @@ export class CursoComponent implements OnInit {
   totalPages: number;
   pagina: number = 0;
 
-  buscar: string;
+  buscar: string = '';
   estado: string;
   pageSize: number;
   /*****************************/
@@ -71,7 +74,8 @@ export class CursoComponent implements OnInit {
     private ngModal: NgbModal,
     private institucionService: InstitucionService,
     private cursoService: CursoService,
-    private modalidadService: ModalidadService
+    private modalidadService: ModalidadService,
+    private paisService: PaisService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -87,8 +91,8 @@ export class CursoComponent implements OnInit {
     });
 
     this.getAllInstituciones();
-    this.buscar = "";
     this.getModalidadActivos();
+    this.getAllPaisesHabilitados();
   }
 
   getEmpleado(idempleado) {
@@ -264,6 +268,13 @@ export class CursoComponent implements OnInit {
     });
   }
 
+  getAllPaisesHabilitados() {
+    this.paisService.getAllPaisHabilitados()
+    .subscribe((response) => {
+      this.paises = response;
+    });
+  }
+
   compararInstitucion(o1: Institucion, o2: Institucion): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
@@ -274,6 +285,12 @@ export class CursoComponent implements OnInit {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
       : o1.idParametrica === o2.idParametrica;
+  }
+
+  compararPais(o1: Pais, o2: Pais): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idPais === o2.idPais;
   }
 
   cambioPagina(event) {

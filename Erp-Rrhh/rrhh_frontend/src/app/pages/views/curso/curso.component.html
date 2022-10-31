@@ -201,18 +201,19 @@
                 <div class="alert alert-info" *ngIf="cursos?.length == 0">
                     <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                 </div>
-                <table class="table table-hover table-stripet" *ngIf="cursos?.length>0">
-                    <thead>
+                <table class="table table-hover table-stripet mt-3" *ngIf="cursos?.length>0">
+                    <thead class="bg-light text-black">
                         <tr>
-                            <th>Nro.</th>
-                            <th>Tematica</th>
-                            <th>Tipo Curso</th>
-                            <th>Modalidad</th>
-                            <th class="text-right">Carga Horia</th>
-                            <th class="text-center">Tipo Participación</th>
-                            <th>Institución</th>
-                            <th>Estado</th>
-                            <th>Opciones</th>
+                            <th>NRO.</th>
+                            <th>TEMATICA</th>
+                            <th>TIPO CURSO</th>
+                            <th>MODALIDAD</th>
+                            <th>PAIS</th>
+                            <th class="text-right">CARGA HORARIA</th>
+                            <th class="text-center">TIPO PARTICIPACION</th>
+                            <th>INSTITUCION</th>
+                            <th>ESTADO</th>
+                            <th>OPCIONES</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -221,6 +222,7 @@
                             <td>{{curso.tematica}}</td>
                             <td>{{curso.tipoCurso}}</td>
                             <td>{{curso.modalidad.descripcion}}</td>
+                            <td>{{curso.pais.descripcionPais}}</td>
                             <td class="text-right">{{curso.cargaHoraria}}</td>
                             <td class="text-center">{{curso.tipoParticipacion}}</td>
                             <td>{{curso.institucion.institucion}}</td>
@@ -307,6 +309,8 @@
                     <mat-datepicker-toggle [for]="miDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
                     <mat-datepicker #miDatepicker></mat-datepicker>
                 </div>
+            </div>
+            <div class="form-row">
                 <div class="from-row col-md-6">
                     <b class="text-danger">*</b>
                     <label for="institucion">Modalidad</label>
@@ -327,6 +331,28 @@
 
                     <div class="invalid-feedback">
                         <strong *ngIf="modalidad?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+                <div class="from-row col-md-6">
+                    <b class="text-danger">*</b>
+                    <label for="pais">Pais</label>
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="pais"
+                    [compareWith]="compararPais"
+                    #pais="ngModel"
+                    [(ngModel)]="curso.pais"
+                    [ngClass]="{'is-invalid': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
+                    required
+                    >
+                    <option *ngFor="let pais of paises" [ngValue]="pais">
+                        {{ pais.descripcionPais }}
+                    </option>
+                    </select>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="pais?.errors?.required">
+                            Campo requerido
+                        </strong>
                     </div>
                 </div>
             </div>

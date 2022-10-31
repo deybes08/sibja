@@ -17,6 +17,8 @@ import { InstitucionService } from "../institucion/institucion.service";
 import { Institucion } from "../../../entities/institucion";
 import { ModalidadService } from "../modalidad/modalidad.service";
 import { Modalidad } from "../../../entities/Modalidad";
+import { PaisService } from "../pais/pais.service";
+import { Pais } from "../../../entities/Pais";
 
 @Component({
   selector: "app-titulo",
@@ -36,6 +38,7 @@ export class TituloComponent implements OnInit {
   condicionLaboral: CondicionLaboral;
   instituciones: Institucion[];
   modalidades: Modalidad[];
+  paises: Pais[];
 
   tituloPanel: String = "TITULOS";
   ruta: String = "/filepersonal";
@@ -72,7 +75,8 @@ export class TituloComponent implements OnInit {
     private ngModal: NgbModal,
     private tituloService: TituloService,
     private institucionService: InstitucionService,
-    private modalidadService: ModalidadService
+    private modalidadService: ModalidadService,
+    private paisService: PaisService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -91,6 +95,7 @@ export class TituloComponent implements OnInit {
     this.buscar = "";
     this.getInstitucionesCentroFormacion();
     this.getModalidadActivos();
+    this.getAllPaisesHabilitados();
   }
 
   getBuscarTitulo() {
@@ -270,6 +275,13 @@ export class TituloComponent implements OnInit {
     });
   }
 
+  getAllPaisesHabilitados() {
+    this.paisService.getAllPaisHabilitados()
+    .subscribe((response) => {
+      this.paises = response;
+    });
+  }
+
   comprarInstitucion(o1: Institucion, o2: Institucion): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
@@ -280,6 +292,12 @@ export class TituloComponent implements OnInit {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
       : o1.idParametrica === o2.idParametrica;
+  }
+
+  comprarPais(o1: Pais, o2: Pais): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idPais === o2.idPais;
   }
 
   cambioPagina(event) {

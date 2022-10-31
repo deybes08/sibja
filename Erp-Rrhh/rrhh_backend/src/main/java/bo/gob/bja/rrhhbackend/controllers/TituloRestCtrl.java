@@ -96,6 +96,7 @@ public class TituloRestCtrl {
             tituloActual.setGradoestudio(titulo.getGradoestudio());
             tituloActual.setNumerotitulo(titulo.getNumerotitulo());
             tituloActual.setTitulo(titulo.getTitulo());
+            tituloActual.setPais(titulo.getPais());
             
             tituloUpdate = tituloService.save(titulo);
         } catch (DataAccessException e) {

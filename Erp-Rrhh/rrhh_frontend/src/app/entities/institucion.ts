@@ -6,6 +6,4 @@ export class Institucion {
     institucion: string;
     ciudad: string;
     centroFormacion: Boolean;
-
-    pais: Pais;
 }
