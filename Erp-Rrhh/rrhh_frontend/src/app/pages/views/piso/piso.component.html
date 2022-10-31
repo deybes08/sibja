@@ -25,7 +25,9 @@
                 href="javascript:void(0)" 
                 class="btn btn-md btn-primary" 
                 (click)="amPiso(undefined,am)">
-                    <i class="fa fa-plus"> Nuevo</i>
+                    <i class="fa fa-plus"> 
+                        <span class="d-none d-lg-inline ml-1">Nuevo</span>
+                    </i>
                 </a>
             </div>
         </div>
@@ -49,13 +51,17 @@
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-warning mr-1" 
                                 (click)="amPiso(piso,am)">
-                                    <i class="fa fa-edit"> Editar</i>
+                                    <i class="fa fa-edit"> 
+                                        <span class="d-none d-lg-inline ml-1">Editar</span>
+                                    </i>
                                 </a>
                                 <a 
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-danger" 
                                 (click)="delete(piso)">
-                                    <i class="fa fa-trash"> Eliminar</i>
+                                    <i class="fa fa-trash"> 
+                                        <span class="d-none d-lg-inline ml-1">Editar</span>
+                                    </i>
                                 </a>
                             </td>
                         </tr>

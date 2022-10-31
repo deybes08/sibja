@@ -17,7 +17,9 @@
             type="button" 
             title="BUSCAR" 
             (click)="getAllGeneros()">
-              <i class="fa fa-search"> Buscar</i>
+              <i class="fa fa-search"> 
+                <span class="d-none d-lg-inline ml-1">Buscar</span>
+              </i>
             </button>
           </span>
         </div>
@@ -28,7 +30,9 @@
           title="NUEVO REGISTRO" 
           class="btn btn-md btn-primary" 
           (click)="amGenero(undefined,am)">
-            <i class="fa fa-plus"> Nuevo</i>
+            <i class="fa fa-plus"> 
+              <span class="d-none d-lg-inline ml-1">Nuevo</span>
+            </i>
           </a>
       </div>
     </div>
@@ -58,14 +62,18 @@
                 class="btn btn-sm btn-warning mr-1" 
                 title="EDITAR REGISTRO" 
                 (click)="amGenero(genero,am)">
-                  <i class="fa fa-edit"> Editar</i>
+                  <i class="fa fa-edit"> 
+                    <span class="d-none d-lg-inline ml-1">Editar</span>
+                  </i>
                 </a>
                 <a 
                 href="javascript:void(0)" 
                 class="btn btn-sm btn-danger" 
                 title="ELIMINAR REGISTRO" 
                 (click)="delete(genero)">
-                  <i class="fa fa-trash"> Eliminar</i>
+                  <i class="fa fa-trash"> 
+                    <span class="d-none d-lg-inline ml-1">Anular</span>
+                  </i>
                 </a>
               </td>
             </tr>

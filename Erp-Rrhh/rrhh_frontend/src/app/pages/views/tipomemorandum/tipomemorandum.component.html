@@ -15,7 +15,9 @@
               class="btn btn-info" 
               type="button" 
               title="BUSCAR" >
-                <i class="fa fa-search"> Buscar</i>
+                <i class="fa fa-search"> 
+                  <span class="d-none d-lg-inline ml-1">Buscar</span>
+                </i>
               </button>
           </span>
         </div>
@@ -26,7 +28,9 @@
         [disabled]="estadoBoton == false" 
         class="btn btn-md btn-primary" 
         (click)="amTipoMemorandum(undefined,am)">
-          <i class="fa fa-plus"> Nuevo</i>
+          <i class="fa fa-plus"> 
+            <span class="d-none d-lg-inline ml-1">Nuevo</span>
+          </i>
         </button>
       </div>
     </div>
@@ -56,14 +60,18 @@
                   class="btn btn-sm btn-warning mr-1" 
                   title="EDITAR REGISTRO" 
                   (click)="amTipoMemorandum(tipoMemorandum,am)">
-                    <i class="fa fa-edit"> Editar</i>
+                    <i class="fa fa-edit"> 
+                      <span class="d-none d-lg-inline ml-1">Editar</span>
+                    </i>
                   </a>
                   <a 
                   href="javascript:void(0)" 
                   class="btn btn-sm btn-danger" 
                   title="ELIMINAR REGISTRO" 
                   (click)="delete(tipoMemorandum)">
-                    <i class="fa fa-trash"> Eliminar</i>
+                    <i class="fa fa-trash"> 
+                      <span class="d-none d-lg-inline ml-1">Editar</span>
+                    </i>
                   </a>
                 </td>
               </tr>

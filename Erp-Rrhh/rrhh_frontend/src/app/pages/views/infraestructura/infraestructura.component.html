@@ -12,7 +12,9 @@
                         <button 
                         class="btn btn-info" 
                         type="button">
-                            <i class="fa fa-search"> Buscar</i>
+                            <i class="fa fa-search"> 
+                                <span class="d-none d-lg-inline ml-1">Buscar</span>
+                            </i>
                         </button>
                     </span>
                 </div>
@@ -22,7 +24,9 @@
                 href="javascript:void(0)" 
                 class="btn btn-md btn-primary" 
                 (click)="amInfraestructura(undefined,am)">
-                    <i class="fa fa-plus"> Nuevo</i>
+                    <i class="fa fa-plus"> 
+                        <span class="d-none d-lg-inline ml-1">Nuevo</span>
+                    </i>
                 </a>
             </div>
         </div>
@@ -50,14 +54,18 @@
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-warning mr-1"
                                 (click)="amInfraestructura(infraestructura,am)">
-                                    <i class="fa fa-edit"> Editar</i>
+                                    <i class="fa fa-edit"> 
+                                        <span class="d-none d-lg-inline ml-1">Editar</span>
+                                    </i>
                                 </a>
 
                                 <a 
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-danger"
                                 (click)="delete(infraestructura)">
-                                    <i class="fa fa-trash"> Eliminar</i>
+                                    <i class="fa fa-trash"> 
+                                        <span class="d-none d-lg-inline ml-1">Editar</span>
+                                    </i>
                                 </a>
                             </td>
                         </tr>

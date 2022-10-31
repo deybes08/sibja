@@ -39,16 +39,18 @@
                 type="button" 
                 (click)="getCargarReporte(reporteModal,'pdf')" 
                 title="Generar Pdf">
-                    <i class="fa fa-file-pdf"></i> 
-                    Pdf 
+                    <i class="fa fa-file-pdf"> 
+                        <span class="d-none d-lg-inline ml-1">Pdf</span>
+                    </i>
                 </button>
                 <button 
                 class="btn btn-success m-l-5" 
                 type="button" 
                 (click)="getCargarReporte(reporteModal, 'xlsx')" 
                 title="Generar Excel con Formato">
-                    <i class="fa fa-file-excel"></i> 
-                    Excel 
+                    <i class="fa fa-file-excel"> 
+                        <span class="d-none d-lg-inline ml-1">Excel</span>
+                    </i>
                 </button>
                 <button 
                 [disabled]="estadoBoton == false" 
@@ -56,7 +58,9 @@
                 href="javascript:void(0)" 
                 class="btn btn-md btn-primary m-l-5" 
                 (click)="amOficina(undefined,am)">
-                    <i class="fa fa-plus"> Nuevo</i>
+                    <i class="fa fa-plus"> 
+                        <span class="d-none d-lg-inline ml-1">Nuevo</span>
+                    </i>
                 </button>
             </div>
         </div>
@@ -84,14 +88,18 @@
                                 class="btn btn-sm btn-warning mr-1" 
                                 title="EDITAR CURSO" 
                                 (click)="amOficina(oficina,am)">
-                                    <i class="fa fa-edit"> Editar</i>
+                                    <i class="fa fa-edit"> 
+                                        <span class="d-none d-lg-inline ml-1">Editar</span>
+                                    </i>
                                 </a>
                                 <a 
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-danger" 
                                 title="ANULAR REGISTRO" 
                                 (click)="delete(oficina)">
-                                    <i class="fa fa-trash"> Eliminar</i>
+                                    <i class="fa fa-trash"> 
+                                        <span class="d-none d-lg-inline ml-1">Eliminar</span>
+                                    </i>
                                 </a>
                             </td>
                         </tr>

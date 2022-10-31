@@ -17,7 +17,9 @@
                         type="button" 
                         title="BUSCAR" 
                         (click)="getAllTipoDocumentos()">
-                          <i class="fa fa-search"> Buscar</i>
+                          <i class="fa fa-search"> 
+                            <span class="d-none d-lg-inline ml-1">Buscar</span>
+                          </i>
                         </button>
                     </span>
                 </div>
@@ -29,7 +31,9 @@
                 class="btn btn-md btn-primary"  
                 [disabled]="estadoBoton == false" 
                 (click)="amTipoDocumento(undefined,am)">
-                  <i class="fa fa-plus"> Nuevo</i>
+                  <i class="fa fa-plus"> 
+                    <span class="d-none d-lg-inline ml-1">Nuevo</span>
+                  </i>
                 </button>
             </div>
         </div>
@@ -62,14 +66,18 @@
                               title="EDITAR REGISTRO"  
                               [disabled]="estadoBoton == false" 
                               (click)="amTipoDocumento(tipoDocumento,am)">
-                                <i class="fa fa-edit"> Editar</i>
+                                <i class="fa fa-edit"> 
+                                  <span class="d-none d-lg-inline ml-1">Editar</span>
+                                </i>
                               </button>
                               <a 
                               href="javascript:void(0)" 
                               class="btn btn-sm btn-danger" 
                               title="ELIMINAR REGISTRO" 
                               (click)="delete(tipoDocumento)">
-                                <i class="fa fa-trash"> Eliminar</i>
+                                <i class="fa fa-trash"> 
+                                  <span class="d-none d-lg-inline ml-1">Eliminar</span>
+                                </i>
                               </a>
                           </td>
                       </tr>
