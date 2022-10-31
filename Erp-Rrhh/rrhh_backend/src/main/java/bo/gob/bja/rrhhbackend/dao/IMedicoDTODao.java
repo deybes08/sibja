@@ -12,4 +12,11 @@ public interface IMedicoDTODao extends JpaRepository<MedicoDTO, Long> {
             countQuery = "select count(*) from rrhh.f_buscador_medicos(?1) ",
             nativeQuery = true)
     Page<MedicoDTO> listarMedicos(String nombre, Pageable pageable);
+
+    @Query(value = " select * \n"
+            + "from rrhh.f_buscador_medicos(:nombre) \n"
+            + "where iduo = :iduo ",
+            countQuery = "select count(*) from rrhh.f_buscador_medicos(:nombre) where iduo = :iduo ",
+            nativeQuery = true)
+    Page<MedicoDTO> listarMedicosInfraestructura(String nombre, Pageable pageable, Long iduo);
 }

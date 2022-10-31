@@ -38,7 +38,14 @@ public class MedicoServiceImpl implements IMedicoService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Page<MedicoDTO> listarMedicos(String nombre, Pageable pageable) {
         return medicoDTODao.listarMedicos(nombre, pageable);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Page<MedicoDTO> listarMedicosInfraestructura(String nombre, Pageable pageable, Long iduo) {
+        return medicoDTODao.listarMedicosInfraestructura(nombre, pageable, iduo);
     }
 }

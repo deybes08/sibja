@@ -47,4 +47,5 @@ public class AdministrativoDTO implements Serializable {
     @Column(name = "tipo_documento")
     private String tipoDocumento;
     private Long id_file_personal;
+    private Long iduo;
 }

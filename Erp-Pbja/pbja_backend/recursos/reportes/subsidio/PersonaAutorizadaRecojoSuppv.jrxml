@@ -1,17 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="PersonaAutorizadaRecojoSuppv" pageWidth="612" pageHeight="792" columnWidth="612" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="5c994a31-ff27-48af-bbc7-fcb406a2e19f">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="PersonaAutorizadaRecojoSuppv" pageWidth="592" pageHeight="792" columnWidth="592" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="5c994a31-ff27-48af-bbc7-fcb406a2e19f">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LocalSubsidio"/>
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.unit." value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
 	<parameter name="id_subsidio" class="java.lang.Long"/>
 	<parameter name="isVisible" class="java.lang.Boolean" isForPrompting="false">
 		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
@@ -116,7 +107,7 @@ where s.id_subsidio = $P{id_subsidio}]]>
 	<columnHeader>
 		<band height="15" splitType="Stretch">
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="0" width="590" height="15" forecolor="#FFFFFF" backcolor="#030000" uuid="4aa28d34-ef83-403e-a3b6-b17e06e7d25f">
+				<reportElement mode="Opaque" x="0" y="0" width="592" height="15" forecolor="#FFFFFF" backcolor="#030000" uuid="4aa28d34-ef83-403e-a3b6-b17e06e7d25f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -129,8 +120,9 @@ where s.id_subsidio = $P{id_subsidio}]]>
 	<detail>
 		<band height="140" splitType="Stretch">
 			<staticText>
-				<reportElement x="0" y="2" width="41" height="6" uuid="cdb7a1f0-1e4d-4aa6-a705-1b1a2e0f0e5a">
+				<reportElement x="2" y="2" width="41" height="6" uuid="cdb7a1f0-1e4d-4aa6-a705-1b1a2e0f0e5a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Arial" size="5" isBold="false"/>
@@ -138,8 +130,9 @@ where s.id_subsidio = $P{id_subsidio}]]>
 				<text><![CDATA[NOMBRES]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="0" y="22" width="71" height="6" uuid="a2985540-a419-4bd3-b55e-8a1bbe9c44d8">
+				<reportElement x="2" y="22" width="71" height="6" uuid="a2985540-a419-4bd3-b55e-8a1bbe9c44d8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Arial" size="5" isBold="false"/>
@@ -147,8 +140,9 @@ where s.id_subsidio = $P{id_subsidio}]]>
 				<text><![CDATA[PRIMER APELLIDO]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="0" y="42" width="91" height="6" uuid="1e536fff-fa6f-4c0b-95ff-8ab0d64447bd">
+				<reportElement x="2" y="42" width="91" height="6" uuid="1e536fff-fa6f-4c0b-95ff-8ab0d64447bd">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Arial" size="5" isBold="false"/>
@@ -156,8 +150,9 @@ where s.id_subsidio = $P{id_subsidio}]]>
 				<text><![CDATA[SEGUNDO APELLIDO]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="0" y="62" width="91" height="6" uuid="697a8acf-2121-4142-9079-4f536509d21f">
+				<reportElement x="2" y="62" width="91" height="6" uuid="697a8acf-2121-4142-9079-4f536509d21f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Arial" size="5" isBold="false"/>
@@ -165,8 +160,9 @@ where s.id_subsidio = $P{id_subsidio}]]>
 				<text><![CDATA[APELLIDO DE CASADA]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="0" y="82" width="91" height="6" uuid="66516c40-9323-431d-994e-d603211e31fb">
+				<reportElement x="2" y="82" width="91" height="6" uuid="66516c40-9323-431d-994e-d603211e31fb">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Arial" size="5" isBold="false"/>
@@ -174,8 +170,9 @@ where s.id_subsidio = $P{id_subsidio}]]>
 				<text><![CDATA[DIRECCION]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="0" y="102" width="91" height="6" uuid="ea80b09c-2097-4551-866e-54163c1ae132">
+				<reportElement x="2" y="102" width="91" height="6" uuid="ea80b09c-2097-4551-866e-54163c1ae132">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
 					<font fontName="Arial" size="5" isBold="false"/>
@@ -479,12 +476,12 @@ where s.id_subsidio = $P{id_subsidio}]]>
 				</textElement>
 			</textField>
 			<staticText>
-				<reportElement x="232" y="87" width="188" height="10" uuid="da52bfd0-29f3-4391-b097-d7b953467f0b">
+				<reportElement x="232" y="87" width="203" height="10" uuid="da52bfd0-29f3-4391-b097-d7b953467f0b">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font fontName="Arial" size="8" isBold="true"/>
+					<font fontName="SansSerif" size="7" isBold="true"/>
 					<paragraph leftIndent="0"/>
 				</textElement>
 				<text><![CDATA[Causa para autorización de Recojo de S.U.P.P.V:]]></text>
@@ -1037,11 +1034,12 @@ where s.id_subsidio = $P{id_subsidio}]]>
 				<textFieldExpression><![CDATA[$F{anio_fec}.charAt( 3 )]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="0" y="9" width="221" height="12" uuid="7dae9c2e-11da-4c3c-b8f1-d10ac12bc788">
+				<reportElement x="2" y="9" width="221" height="12" uuid="7dae9c2e-11da-4c3c-b8f1-d10ac12bc788">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="021dcf66-5634-453c-b8ed-7b208277fc8e"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<box>
 					<topPen lineWidth="0.7" lineStyle="Solid" lineColor="#000000"/>
@@ -1056,11 +1054,12 @@ where s.id_subsidio = $P{id_subsidio}]]>
 				<textFieldExpression><![CDATA[$F{nombres}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="0" y="29" width="221" height="12" uuid="73e65853-95ed-4e3f-9433-2e115c95d18a">
+				<reportElement x="2" y="29" width="221" height="12" uuid="73e65853-95ed-4e3f-9433-2e115c95d18a">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="021dcf66-5634-453c-b8ed-7b208277fc8e"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<box>
 					<topPen lineWidth="0.7" lineStyle="Solid" lineColor="#000000"/>
@@ -1075,11 +1074,12 @@ where s.id_subsidio = $P{id_subsidio}]]>
 				<textFieldExpression><![CDATA[$F{primer_apellido}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="0" y="49" width="221" height="12" uuid="2487f6ad-9f71-411d-b413-b4622dba5410">
+				<reportElement x="2" y="49" width="221" height="12" uuid="2487f6ad-9f71-411d-b413-b4622dba5410">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="021dcf66-5634-453c-b8ed-7b208277fc8e"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<box>
 					<topPen lineWidth="0.7" lineStyle="Solid" lineColor="#000000"/>
@@ -1094,11 +1094,12 @@ where s.id_subsidio = $P{id_subsidio}]]>
 				<textFieldExpression><![CDATA[$F{segundo_apellido}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="0" y="69" width="221" height="12" uuid="03701461-429c-4e43-830c-8fddbb351e48">
+				<reportElement x="2" y="69" width="221" height="12" uuid="03701461-429c-4e43-830c-8fddbb351e48">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="021dcf66-5634-453c-b8ed-7b208277fc8e"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<box>
 					<topPen lineWidth="0.7" lineStyle="Solid" lineColor="#000000"/>
@@ -1113,11 +1114,12 @@ where s.id_subsidio = $P{id_subsidio}]]>
 				<textFieldExpression><![CDATA[$F{tercer_apellido} == null ? "" : $F{tercer_apellido}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="0" y="89" width="221" height="12" uuid="f7615a7c-e2e1-4e3a-8510-e4fde3c38485">
+				<reportElement x="2" y="89" width="221" height="12" uuid="f7615a7c-e2e1-4e3a-8510-e4fde3c38485">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="021dcf66-5634-453c-b8ed-7b208277fc8e"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<box>
 					<topPen lineWidth="0.7" lineStyle="Solid" lineColor="#000000"/>
@@ -1132,11 +1134,12 @@ where s.id_subsidio = $P{id_subsidio}]]>
 				<textFieldExpression><![CDATA[$F{direccion} == null ? "" : $F{direccion}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="0" y="109" width="221" height="12" uuid="f3af8d8d-2959-4e93-921b-5dbab2069ed6">
+				<reportElement x="2" y="109" width="221" height="12" uuid="f3af8d8d-2959-4e93-921b-5dbab2069ed6">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="021dcf66-5634-453c-b8ed-7b208277fc8e"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<box>
 					<topPen lineWidth="0.7" lineStyle="Solid" lineColor="#000000"/>
@@ -1151,7 +1154,7 @@ where s.id_subsidio = $P{id_subsidio}]]>
 				<textFieldExpression><![CDATA[$F{celular} == null ? "" : $F{celular}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement mode="Opaque" x="0" y="125" width="590" height="15" forecolor="#FFFFFF" backcolor="#030000" uuid="7bcaa3ba-5500-4b51-a7c5-902174c9e6d0">
+				<reportElement mode="Opaque" x="0" y="125" width="592" height="15" forecolor="#FFFFFF" backcolor="#030000" uuid="7bcaa3ba-5500-4b51-a7c5-902174c9e6d0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>

@@ -1,10 +1,28 @@
 <panel title="{{tituloPanel}}">
     <div class="panel-body">
         <div class="row p-b-5 mb-3">
-            <div class="col-md-2 text-left">
+            <div class="col-md-1 text-left">
                 <b>Total: {{total}}</b>
             </div>
-            <div class="col-md-10">
+            <div class="col-md-5">
+                <div class="input-group">
+                    <label class="col-form-label text-right p-r-5">Unidad Organizacional:</label>
+                    <select
+                      name="iduo"
+                      id="iduo"
+                      class="form form-control"
+                      [(ngModel)]="iduo"
+                      (change)="getEmpleadoMedico()"
+                    >
+                        <option value="undefined" disabled>Seleccione una opción</option>
+                        <option *ngFor="let item of unidades" [value]="item.iduo">
+                            <span *ngIf="item.iduo==2">TODOS</span>
+                            <span *ngIf="item.iduo!=2">{{ item.descripcion }}</span>                            
+                        </option>
+                    </select>
+                  </div>
+            </div>
+            <div class="col-md-3">
                 <div class="input-group">
                     <input 
                     type="text" 
@@ -24,6 +42,11 @@
                         </button>
                     </span>
                 </div>
+            </div>
+            <div class="col-md-3 text-right">
+                <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporteMedico('MEDICO', reporteModal,'pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
+                <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporteMedico('MEDICO', reporteModal, 'xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
+                <!-- <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteMedico('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button> -->
             </div>
         </div>
 
@@ -146,7 +169,7 @@
                     (keyup.enter)="getBuscarDocumentacionAsignacion()" 
                     [(ngModel)]="buscarAsignacion" 
                     (ngModelChange)="buscar = $event.toUpperCase()"
-                    placeholder="Buscar. . .">
+                    placeholder="Buscar...">
                     <span class="input-group-append">
                         <button 
                         class="btn btn-info" 
@@ -196,9 +219,9 @@
                                     <b class="text-info">{{ documentoAsignacion.nroDocumentoAsignacion}}</b>
                                 </td>
 
-                                <td>
-                                    <label class="label label-success" *ngIf="documentoAsignacion.activo">VIGENTE</label>
-                                    <label class="label label-danger" *ngIf="!documentoAsignacion.activo">CERRADO</label>
+                                <td>                                    
+                                    <label class="label label-success" *ngIf="documentoAsignacion.activo">ACTIVO</label>
+                                    <label class="label label-danger" *ngIf="!documentoAsignacion.activo">INACTIVO</label>
                                 </td>
                 
                                 <td class="text-center">
@@ -305,34 +328,35 @@
             <!-- Asignación de centros de salud -->
             <div [hidden]="!verCentrosAsignados">
                 <form #myForm="ngForm">
-                    <div class="row">
-                        <div class="input-group">
+                    <div class="row" *ngIf="!documentoAsignacion.cerrado">
+                        <div class="col-md-3">
                             <select
-                            class="form-control small p-l-5 p-r-5"
-                            name="municipio"
-                            [(ngModel)]="municipio"
-                            (ngModelChange)="getCentroSaludDisponibles()"
-                            [disabled] = "!documentoAsignacion.activo"
-                            title="MUNICIPIO"
-                            #muni="ngModel"
-                            [ngClass]="{'is-invalid': muni?.errors && (muni?.touched || muni?.dirty), 'is-valid':muni?.valid}"
-                            required
+                                class="form-control small p-l-5 p-r-5"
+                                name="municipio"
+                                [(ngModel)]="municipio"
+                                (ngModelChange)="getCentroSaludDisponibles()"
+                                [disabled] = "!documentoAsignacion.activo"
+                                title="MUNICIPIO"
+                                #muni="ngModel"
+                                [ngClass]="{'is-invalid': muni?.errors && (muni?.touched || muni?.dirty), 'is-valid':muni?.valid}"
+                                required
                             >
                                 <option value="undefined" disabled selected>Municipio</option>
                                 <option *ngFor="let municipio of municipios" [ngValue]="municipio">
                                     {{ municipio.descripcion }}
                                 </option>
                             </select>
-    
+                        </div>
+                        <div class="col-md-3">
                             <select
-                            class="form-control small p-l-5 p-r-5"
-                            name="centroSalud"
-                            [(ngModel)]="asignacionCentroSalud.centroSalud"
-                            title="CENTRO DE SALUD"
-                            [disabled] = "!documentoAsignacion.activo"
-                            #cs="ngModel"
-                            [ngClass]="{'is-invalid': cs?.errors && (cs?.touched || cs?.dirty), 'is-valid':cs?.valid}"
-                            required
+                                class="form-control small p-l-5 p-r-5"
+                                name="centroSalud"
+                                [(ngModel)]="asignacionCentroSalud.centroSalud"
+                                title="CENTRO DE SALUD"
+                                [disabled] = "!documentoAsignacion.activo"
+                                #cs="ngModel"
+                                [ngClass]="{'is-invalid': cs?.errors && (cs?.touched || cs?.dirty), 'is-valid':cs?.valid}"
+                                required
                             >
                                 <option 
                                 value="undefined" 
@@ -345,7 +369,8 @@
                                     {{ centroSalud.nombreCentroSalud }}
                                 </option>
                             </select>
-    
+                        </div>
+                        <div class="col-md-3">
                             <button 
                             class="btn btn-primary" 
                             (click)="createTrabajoCentroSalud()"
@@ -360,7 +385,32 @@
                                 <i class="fas fa-arrow-left"></i> 
                                 Volver
                             </button>
+                        </div>    
+                        <div class="col-md-3 text-right">
+                            <button 
+                            class="btn btn-default" 
+                            (click)="finalizarAsignacion()">
+                                <i class="fas fa-check"></i> 
+                                Finalizar Asignación
+                            </button>
                         </div>
+    
+                    </div>
+                    <div class="row" *ngIf="documentoAsignacion.cerrado">
+                        <div class="col-md-10">
+                            <div class="alert alert-warning">
+                                <h5>La asignación de centros de salud para el memorandum actual, se encuentra cerrada.</h5>
+                            </div>
+                        </div>
+                        <div class="col-md-2 text-right">
+                            <button 
+                                class="btn btn-black" 
+                                (click)="volver()">
+                                <i class="fas fa-arrow-left"></i> 
+                                Volver
+                            </button>
+                        </div>                        
+                        
                     </div>
                 </form>
 
@@ -411,11 +461,11 @@
                                 </td>
 
                                 <td>
-                                    <label class="label label-success" *ngIf="asignacion.activo">VIGENTE</label>
-                                    <label class="label label-danger" *ngIf="!asignacion.activo">CERRADO</label>
+                                    <label class="label label-success" *ngIf="asignacion.activo">ACTIVO</label>
+                                    <label class="label label-danger" *ngIf="!asignacion.activo">INACTIVO</label>
                                 </td>
                 
-                                <td class="text-center" *ngIf="documentoAsignacion.activo">
+                                <td class="text-center" *ngIf="documentoAsignacion.activo && !documentoAsignacion.cerrado">
                                     <button 
                                     href="javascript:void(0)" 
                                     class="btn btn-sm btn-danger" 
@@ -435,7 +485,7 @@
     </div>
     <div class="modal-footer">
         <button 
-        class="btn btn-danger" 
+        class="btn btn-default" 
         (click)="closeAsignacion()">
             <i class="fas fa-times"></i> 
             Cerrar
@@ -472,3 +522,22 @@
     </div>
 </ng-template>
 <!-- Fin Modal Reporte Asignacion Establecimiento de Salud -->
+
+<!-- modal reporte Medicos-->
+<ng-template #reporteModal let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info" *ngIf="cargando">
+            <span class="spinner align-bottom"></span> <br>
+            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>      
+          </div>
+        <div id="pdfvizualizadorMedico">
+        </div>
+    </div>  
+    <div class="modal-footer">        
+        <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+  </ng-template>
+  <!-- fin modal reporte Medicos-->

@@ -8,7 +8,6 @@ import { throwError } from 'rxjs';
 import swal from 'sweetalert2';
 import { DocumentoAsignacion } from '../../../entities/DocumentoAsignacion';
 
-
 @Injectable({
   providedIn: 'root'
 })
@@ -64,4 +63,15 @@ export class DocumentoAsignacionService {
       })
     );
   }
+
+  finalizarAsignacion(documentoAsignacion: DocumentoAsignacion): Observable<any> {
+    return this.http.put<any>(`${this.host}/finalizarAsignacion/${documentoAsignacion.idDocumentoAsignacion}`, documentoAsignacion).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
 }
