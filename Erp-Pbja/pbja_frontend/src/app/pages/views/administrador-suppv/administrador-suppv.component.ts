@@ -330,7 +330,6 @@ export class AdministradorSuppvComponent implements OnInit {
     this.getAllGenero();
     this.getAllcausaAutorizacionSubsidios();
     this.getAllParentescos();
-
     this.cargandoReporte = false;
   }
 
@@ -2808,7 +2807,7 @@ export class AdministradorSuppvComponent implements OnInit {
         this.fechaLimitFin = { year: Number(fechaActual.getFullYear())
         , month: Number(fechaActual.getMonth())+1, day: Number(fechaActual.getDate()) };
 
-        this.titulomodal = 'Causa de salida del Subsidio';
+        this.titulomodal = 'Causa de Suspención';
         this.nuevo = true;
 
         this.ngModal.open(suspencion, this.modalOptionsMediano);
@@ -2908,7 +2907,7 @@ export class AdministradorSuppvComponent implements OnInit {
         , month: Number(fechaActual.getMonth())+1, day: Number(fechaActual.getDate()) };
 
 
-        this.titulomodal = 'Finalizar Subsidio';
+        this.titulomodal = 'Finalizar';
         this.nuevo = true;
 
         this.ngModal.open(finalizado, this.modalOptions);
@@ -3214,51 +3213,6 @@ export class AdministradorSuppvComponent implements OnInit {
     });
   }
 
-  getPaqueteRecogidoSedem(pruebaSedemUno) {
-    this.beneficiarioService.getPaqueteRecogidoSedem(this.beneficiarioCondicion.beneficiario.nroDocumento)
-    .subscribe((response) => {});
-  }
-
-  // getAllSucursalSedem(pruebaSedemUno) {
-  //   console.log(this.beneficiarioCondicion.beneficiario);
-  //   this.beneficiarioService.getAllSucursalSedem(this.beneficiarioCondicion.beneficiario.nroDocumento).subscribe((response) => {
-  //     this.pruebaSedems = response;
-  //     console.log(response);
-      
-  //     this.ngModal.open(pruebaSedemUno, this.modalOptionsGrande);
-  //     this.titulomodal = 'PAQUETES RECOGIDOS EN SEDEM';
-  //   });
-  // }
-
-
-  getServicio1() {
-    this.beneficiarioService.getServicio1()
-    .subscribe((response) => {
-      //this.pruebaSedems = response;
-      console.log(response);
-    });
-  }
-  getServicio2() {
-    this.beneficiarioService.getServicio2()
-    .subscribe((response) => {
-      //this.pruebaSedems = response;
-      console.log(response);
-    });
-  }
-  getServicio3() {
-    this.beneficiarioService.getServicio3()
-    .subscribe((response) => {
-      //this.pruebaSedems = response;
-      console.log(response);
-    });
-  }
-  getServicio4() {
-    this.beneficiarioService.getServicio4()
-    .subscribe((response) => {
-      //this.pruebaSedems = response;
-      console.log(response);
-    });
-  }
   openModalReporte(idPersona: number, reportesubsidio) {
     console.log('ID: ', idPersona);
     this.cargandoReporte = true;
@@ -3291,4 +3245,14 @@ export class AdministradorSuppvComponent implements OnInit {
     reporte.height = '600px';
     document.getElementById('pdfvizualizador').appendChild(reporte);
   }
+
+  getPaqueteRecogidoSedem(pruebaSedemUno) {
+    this.beneficiarioService.getPaqueteRecogidoSedem(this.beneficiarioCondicion.beneficiario.nroDocumento)
+    .subscribe((response) => {
+      this.pruebaSedems = response;
+      this.ngModal.open(pruebaSedemUno, this.modalOptionsGrande);
+      this.titulomodal = 'PAQUETES RECOGIDOS EN SEDEM';
+    });
+  }
+
 }

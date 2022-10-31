@@ -491,16 +491,15 @@
             <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
           </div>
           <table class="table table-bordered" *ngIf="asignacionesTitularSuppvHistorial?.length>0">
-            <thead>
+            <thead style="background-color: #c5c4c4;">
                 <tr>
-                    <th class="text-info">Nro.</th>
-                    <th colspan="2" class="text-center text-info" style="background-color: #423131;">Datos Subsidio</th>
-                    <th colspan="6" class="text-center text-info" style="background-color: #474747;">Datos personales de los Tutores</th>
-                    <th class="text-info">Estado</th>
-                    <th class="text-info">Opciones</th>
+                    <th rowspan="2" class="text-blue" valign="top">Nro.</th>
+                    <th colspan="2" class="text-center text-blue">Datos Subsidio</th>
+                    <th colspan="6" class="text-center text-blue">Datos personales de los Tutores</th>
+                    <th rowspan="2" class="text-blue" valign="top">Estado</th>
+                    <th rowspan="2" class="text-blue" valign="top">Opciones</th>
                 </tr>
                 <tr>
-                  <th ></th>
                   <th>Número Embarazo</th>
                   <th>F.U.M.</th>
                   <th>Número Documento</th>
@@ -509,8 +508,6 @@
                   <th>Nombres</th>
                   <th>Fecha Nacimiento</th>
                   <th>Genero</th>
-                  <th ></th>
-                  <th ></th>
                 </tr>
             </thead>
             <tbody>
