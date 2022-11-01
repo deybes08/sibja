@@ -6,10 +6,12 @@
         <div class="col-md-11 ">
             <div class="row">
                 <div class="col-md-8">
-                    <b>Beneficiaria del S.U.P.P.V.</b>
-                    <h5 class="text-success">
-                        <b>{{beneficiarioCondicion.beneficiario.primerApellido + " " + beneficiarioCondicion.beneficiario.segundoApellido + " " + beneficiarioCondicion.beneficiario.nombres}}</b>
-                    </h5>
+                    <div class="input-group">
+                        <b>Nombre de la Beneficiaria:</b> 
+                        <h4 class="text-success">
+                            {{beneficiarioCondicion.beneficiario.primerApellido + " " + beneficiarioCondicion.beneficiario.segundoApellido + " " + beneficiarioCondicion.beneficiario.nombres}}
+                        </h4>
+                    </div>
                     <div class="row">
                         <div class="col-md-3"><b>Nro. Documento:</b> {{ beneficiarioCondicion.beneficiario.nroDocumento}}</div>
                         <div class="col-md-3"><b>Nacimiento:</b> {{ beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</div>
@@ -203,14 +205,13 @@
             <div class="row" [hidden]="!verControlesHabilitados">
                 <div class="col-md-12">
                     <div class="row">
-
                         <div class="col-md-5">
                             <div class="panel panel-info">
                                 <div class="panel-heading">
                                     <div class="col-md-12">
                                         <div class="row">
-                                            <div class="col-md-11"><b>Paquetes del S.U.P.P.V. Registrados</b></div>
-                                            <div class="col-md-1"><h2>{{totalEmbarazo}}</h2></div>
+                                            <div class="col-md-11"><b>Paquetes del S.U.P.P.V. Registrados:</b></div>
+                                            <div class="col-md-1"><h2 style="color:rgb(0, 0, 0);">{{totalEmbarazo}}</h2></div>
                                         </div>
                                     </div>
                                 </div>
@@ -259,6 +260,7 @@
                                                 <div class="col-md-6"><b>Tipo Paquete:</b> {{ tipoArea }}</div>
                                                 <div class="col-md-6"><b>Habilitación:</b> {{vistaHabilitacion | date:'dd/MM/yyyy'}}</div>
                                             </div>
+                                            <p></p>
                                             <div class="row">
                                                 <div class="col-md-12 text-right">
                                                     <a
@@ -278,20 +280,13 @@
                                                 </div>
                                             </div>
                                         </div>
-
                                         <div class="col-md-12" [hidden]="verSuspencionSubsidio">
                                             <div class="row">
-                                                <div class="col-md-12"><b>Tipo Paquete:</b> {{ tipoArea }}</div>
+                                                <div class="col-md-4"><b>Tipo Paquete:</b> {{ tipoArea }}</div>
+                                                <div class="col-md-4"><b>Habilitación:</b> {{vistaHabilitacion | date:'dd/MM/yyyy'}}</div>
+                                                <div class="col-md-4"><b>Conclución:</b> {{vistaConclusion | date:'dd/MM/yyyy'}}</div>
                                             </div>
-                                            <div class="row">
-                                                <div class="col-md-6"><b>Habilitación:</b> {{vistaHabilitacion | date:'dd/MM/yyyy'}}</div>
-                                                <div class="col-md-6"><b>Conclución:</b> {{vistaConclusion | date:'dd/MM/yyyy'}}</div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="col-md-12 text-center">
-                                                    <label class="text-danger text-center"><h5>{{detalleCausa.causa.descripcion}}</h5></label>
-                                                </div>
-                                            </div>
+                                            <h5 class="text-danger text-center">{{detalleCausa.causa.descripcion}}</h5>
                                         </div>
                                     </div>
                                 </div>
@@ -423,120 +418,144 @@
                                             </div>
                                         </div>
                                     </div>
-
                                 </div>
                                 <div class="panel-body {{chFondo4}}">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label>Nro Formulario</label>
-                                        <input
-                                        type="text"
-                                        [(ngModel)]="paqueteHabilitado4.numeroFormularioSuppv"
-                                        readonly
-                                        name="numeroFormularioSuppv4"
-                                        class="form-control"
-                                        #numeroFormularioSuppv4="ngModel">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label>Fecha Control Médico</label>
-                                        <input
-                                        type="date"
-                                        [(ngModel)]="paqueteHabilitado4.controlSubsidio.fechaControl"
-                                        name="fechaControl4"
-                                        class="form-control"
-                                        #fechaControl4="ngModel"
-                                        readonly>
-                                    </div>
-                                    
-                                    <div class="col-md-12 mt-2">
-                                        <label>Fecha de Recojo</label>
-                                        <input
-                                        type="date"
-                                        name="fechaRecojo2" class="form-control" readonly>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="card-accordion">
-                                            <ngb-accordion #acc="ngbAccordion" [closeOthers]="true">
-                                                <ngb-panel cardClass="{{chFondo4}}">
-                                                    <ng-template ngbPanelHeader>
-                                                        <div class="col-md-12 text-center">
-                                                            <button ngbPanelToggle 
-                                                            style="background-color:rgb(245, 242, 242);color:black;border: 0;">
-                                                                <b>Detalle del Paquete <i class="fa fa-check-circle"></i></b> 
-                                                            </button>
-                                                        </div>
-                                                    </ng-template>
-                                                    <ng-template ngbPanelContent>
-                                                        <div class="row">
-                                                            <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado4.asignacionCentroSalud">
-                                                                <label>Usuario Registró</label>
-                                                                <input
-                                                                type="text"
-                                                                name="usuarioRegistro"
-                                                                class="form-control"
-                                                                [(ngModel)]="paqueteHabilitado4.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' ' +
-                                                                paqueteHabilitado4.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' +
-                                                                paqueteHabilitado4.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido"
-                                                                readonly>
-                                                            </div>
-                        
-                                                            <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado4.asignacionCentroSalud">
-                                                                <label>Establecimiento de salud</label>
-                                                                <input
-                                                                type="text"
-                                                                name="usuarioRegistro"
-                                                                class="form-control"
-                                                                [(ngModel)]="paqueteHabilitado4.asignacionCentroSalud.centroSalud.nombreCentroSalud"
-                                                                readonly>
-                                                            </div>
-                        
-                                                            <div class="col-md-12 mt-3">
-                                                                <div class="row">
-                                                                    <div class="col-md-12 text-center">
-                                                                        <label><b>Rango de Habilitación del Paquete</b></label>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <label>DEL</label>
-                                                                        <input
-                                                                        type="date"
-                                                                        [(ngModel)]="fechaDesde4"
-                                                                        name="delFecha"
-                                                                        class="form-control"
-                                                                        #delFecha="ngModel"
-                                                                        readonly>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <label>AL</label>
-                                                                        <input
-                                                                        type="date"
-                                                                        [(ngModel)]="fechaHasta4"
-                                                                        name="alFecha"
-                                                                        class="form-control"
-                                                                        #alFecha="ngModel"
-                                                                        readonly>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                        
-                                                            <div class="col-md-12 mt-2">
-                                                                <label>Fecha límite de recojo del paquete</label>
-                                                                <input
-                                                                type="date"
-                                                                [(ngModel)]="paqueteHabilitado4.fechaVigente"
-                                                                name="fechaVigente"
-                                                                class="form-control"
-                                                                readonly>
-                                                            </div>
-                                                        </div>
-                                                    </ng-template>
-                                                </ngb-panel>
-                                            </ngb-accordion>
+                                    <div class="row" *ngIf="colorHabilitado4 == 'bg-gray' || chFondo4 == ''">
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <div class="col-md-12 text-center">
+                                                    <label><b>Rango de Habilitación del Paquete</b></label>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label>DEL</label>
+                                                    <input
+                                                    type="date"
+                                                    [(ngModel)]="fechaDesde4"
+                                                    name="delFecha"
+                                                    class="form-control"
+                                                    #delFecha="ngModel"
+                                                    readonly>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label>AL</label>
+                                                    <input
+                                                    type="date"
+                                                    [(ngModel)]="fechaHasta4"
+                                                    name="alFecha"
+                                                    class="form-control"
+                                                    #alFecha="ngModel"
+                                                    readonly>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                    
-                                </div>
+                                    <div class="row" *ngIf="colorHabilitado4 != 'bg-gray' && chFondo4 != ''">
+                                        <div class="col-md-6">
+                                            <label>Nro Formulario</label>
+                                            <input
+                                            type="text"
+                                            [(ngModel)]="paqueteHabilitado4.numeroFormularioSuppv"
+                                            readonly
+                                            name="numeroFormularioSuppv4"
+                                            class="form-control"
+                                            #numeroFormularioSuppv4="ngModel">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label>Fecha Control Médico</label>
+                                            <input
+                                            type="date"
+                                            [(ngModel)]="paqueteHabilitado4.controlSubsidio.fechaControl"
+                                            name="fechaControl4"
+                                            class="form-control"
+                                            #fechaControl4="ngModel"
+                                            readonly>
+                                        </div>
+                                        <div class="col-md-6 mt-2">
+                                            <label>Fecha límite de recojo</label>
+                                            <input
+                                            type="date"
+                                            [(ngModel)]="paqueteHabilitado4.fechaVigente"
+                                            name="fechaVigente"
+                                            class="form-control"
+                                            readonly>
+                                        </div>
+                                        <div class="col-md-6 mt-2">
+                                            <label>Fecha de Recojo</label>
+                                            <input
+                                            type="date"
+                                            name="fechaRecojo2" class="form-control" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-2" *ngIf="colorHabilitado4 != 'bg-gray' && chFondo4 != ''">
+                                        <div class="col-md-12">
+                                            <div class="card-accordion">
+                                                <ngb-accordion #acc="ngbAccordion" [closeOthers]="true">
+                                                    <ngb-panel cardClass="{{chFondo4}}">
+                                                        <ng-template ngbPanelHeader>
+                                                            <div class="col-md-12 text-center">
+                                                                <button ngbPanelToggle 
+                                                                style="background-color:rgb(245, 242, 242);color:black;border: 0;">
+                                                                    <b>Detalle del Paquete <i class="fa fa-check-circle"></i></b> 
+                                                                </button>
+                                                            </div>
+                                                        </ng-template>
+                                                        <ng-template ngbPanelContent>
+                                                            <div class="row">
+                                                                <div class="col-md-12">
+                                                                    <div class="row">
+                                                                        <div class="col-md-12 text-center">
+                                                                            <label><b>Rango de Habilitación del Paquete</b></label>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <label>DEL</label>
+                                                                            <input
+                                                                            type="date"
+                                                                            [(ngModel)]="fechaDesde4"
+                                                                            name="delFecha"
+                                                                            class="form-control"
+                                                                            #delFecha="ngModel"
+                                                                            readonly>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <label>AL</label>
+                                                                            <input
+                                                                            type="date"
+                                                                            [(ngModel)]="fechaHasta4"
+                                                                            name="alFecha"
+                                                                            class="form-control"
+                                                                            #alFecha="ngModel"
+                                                                            readonly>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado4.asignacionCentroSalud">
+                                                                    <label>Establecimiento de salud</label>
+                                                                    <input
+                                                                    type="text"
+                                                                    name="usuarioRegistro"
+                                                                    class="form-control"
+                                                                    [(ngModel)]="paqueteHabilitado4.asignacionCentroSalud.centroSalud.nombreCentroSalud"
+                                                                    readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado4.asignacionCentroSalud">
+                                                                    <label>Usuario Registró</label>
+                                                                    <input
+                                                                    type="text"
+                                                                    name="usuarioRegistro"
+                                                                    class="form-control"
+                                                                    [(ngModel)]="paqueteHabilitado4.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' ' +
+                                                                    paqueteHabilitado4.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' +
+                                                                    paqueteHabilitado4.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido"
+                                                                    readonly>
+                                                                </div>
+                                                            </div>
+                                                        </ng-template>
+                                                    </ngb-panel>
+                                                </ngb-accordion>
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -571,121 +590,144 @@
                                             </div>
                                         </div>
                                     </div>
-
                                 </div>
                                 <div class="panel-body {{chFondo3}}">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label>Nro Formulario</label>
-                                        <input
-                                        type="text"
-                                        [(ngModel)]="paqueteHabilitado3.numeroFormularioSuppv"
-                                        readonly
-                                        name="numeroFormularioSuppv3"
-                                        class="form-control"
-                                        #numeroFormularioSuppv3="ngModel">
-                                    </div>
-
-                                    <div class="col-md-6">
-                                        <label>Fecha Control Médico</label>
-                                        <input
-                                        type="date"
-                                        [(ngModel)]="paqueteHabilitado3.controlSubsidio.fechaControl"
-                                        name="fechaControl3"
-                                        class="form-control"
-                                        #fechaControl3="ngModel"
-                                        readonly>
-                                    </div>
-
-                                    <div class="col-md-12 mt-2">
-                                        <label>Fecha de Recojo</label>
-                                        <input
-                                        type="date"
-                                        name="fechaRecojo2" class="form-control" readonly>
-                                    </div>
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="card-accordion">
-                                            <ngb-accordion #acc="ngbAccordion" [closeOthers]="true">
-                                                <ngb-panel cardClass="{{chFondo3}}">
-                                                    <ng-template ngbPanelHeader>
-                                                        <div class="col-md-12 text-center">
-                                                            <button ngbPanelToggle 
-                                                            style="background-color:rgb(245, 242, 242);color:black;border: 0;">
-                                                                <b>Detalle del Paquete <i class="fa fa-check-circle"></i></b> 
-                                                            </button>
-                                                        </div>
-                                                    </ng-template>
-                                                    <ng-template ngbPanelContent>
-                                                        <div class="row">
-                                                            <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado3.asignacionCentroSalud">
-                                                                <label>Usuario Registró</label>
-                                                                <input
-                                                                type="text"
-                                                                name="usuarioRegistro"
-                                                                class="form-control"
-                                                                [(ngModel)]="paqueteHabilitado3.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' ' +
-                                                                paqueteHabilitado3.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' +
-                                                                paqueteHabilitado3.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido"
-                                                                readonly>
-                                                            </div>
-                        
-                                                            <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado3.asignacionCentroSalud">
-                                                                <label>Establecimiento de salud</label>
-                                                                <input
-                                                                type="text"
-                                                                name="usuarioRegistro"
-                                                                class="form-control"
-                                                                [(ngModel)]="paqueteHabilitado3.asignacionCentroSalud.centroSalud.nombreCentroSalud"
-                                                                readonly>
-                                                            </div>
-                        
-                                                            <div class="col-md-12 mt-3">
-                                                                <div class="row">
-                                                                    <div class="col-md-12 text-center">
-                                                                        <label><b>Rango de Habilitación del Paquete</b></label>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <label>DEL</label>
-                                                                        <input
-                                                                        type="date"
-                                                                        [(ngModel)]="fechaDesde3"
-                                                                        name="delFecha"
-                                                                        class="form-control"
-                                                                        #delFecha="ngModel"
-                                                                        readonly>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <label>AL</label>
-                                                                        <input
-                                                                        type="date"
-                                                                        [(ngModel)]="fechaHasta3"
-                                                                        name="alFecha"
-                                                                        class="form-control"
-                                                                        #alFecha="ngModel"
-                                                                        readonly>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                        
-                                                            <div class="col-md-12 mt-2">
-                                                                <label>Fecha límite de recojo del paquete</label>
-                                                                <input
-                                                                type="date"
-                                                                [(ngModel)]="paqueteHabilitado3.fechaVigente"
-                                                                name="fechaVigente"
-                                                                class="form-control"
-                                                                readonly>
-                                                            </div>
-                                                        </div>
-                                                    </ng-template>
-                                                </ngb-panel>
-                                            </ngb-accordion>
+                                    <div class="row" *ngIf="colorHabilitado3 == 'bg-gray' || chFondo3 == ''">
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <div class="col-md-12 text-center">
+                                                    <label><b>Rango de Habilitación del Paquete</b></label>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label>DEL</label>
+                                                    <input
+                                                    type="date"
+                                                    [(ngModel)]="fechaDesde3"
+                                                    name="delFecha"
+                                                    class="form-control"
+                                                    #delFecha="ngModel"
+                                                    readonly>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label>AL</label>
+                                                    <input
+                                                    type="date"
+                                                    [(ngModel)]="fechaHasta3"
+                                                    name="alFecha"
+                                                    class="form-control"
+                                                    #alFecha="ngModel"
+                                                    readonly>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                    
-                                </div>
+                                    <div class="row" *ngIf="colorHabilitado3 != 'bg-gray' && chFondo3 != ''">
+                                        <div class="col-md-6">
+                                            <label>Nro Formulario</label>
+                                            <input
+                                            type="text"
+                                            [(ngModel)]="paqueteHabilitado3.numeroFormularioSuppv"
+                                            readonly
+                                            name="numeroFormularioSuppv3"
+                                            class="form-control"
+                                            #numeroFormularioSuppv3="ngModel">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label>Fecha Control Médico</label>
+                                            <input
+                                            type="date"
+                                            [(ngModel)]="paqueteHabilitado3.controlSubsidio.fechaControl"
+                                            name="fechaControl3"
+                                            class="form-control"
+                                            #fechaControl3="ngModel"
+                                            readonly>
+                                        </div>
+                                        <div class="col-md-6 mt-2">
+                                            <label>Fecha límite de recojo</label>
+                                            <input
+                                            type="date"
+                                            [(ngModel)]="paqueteHabilitado3.fechaVigente"
+                                            name="fechaVigente"
+                                            class="form-control"
+                                            readonly>
+                                        </div>
+                                        <div class="col-md-6 mt-2">
+                                            <label>Fecha de Recojo</label>
+                                            <input
+                                            type="date"
+                                            name="fechaRecojo2" class="form-control" readonly>
+                                        </div>
+                                    </div>
+                                    <div class="row mt-2" *ngIf="colorHabilitado3 != 'bg-gray' && chFondo3 != ''">
+                                        <div class="col-md-12">
+                                            <div class="card-accordion">
+                                                <ngb-accordion #acc="ngbAccordion" [closeOthers]="true">
+                                                    <ngb-panel cardClass="{{chFondo3}}">
+                                                        <ng-template ngbPanelHeader>
+                                                            <div class="col-md-12 text-center">
+                                                                <button ngbPanelToggle 
+                                                                style="background-color:rgb(245, 242, 242);color:black;border: 0;">
+                                                                    <b>Detalle del Paquete <i class="fa fa-check-circle"></i></b> 
+                                                                </button>
+                                                            </div>
+                                                        </ng-template>
+                                                        <ng-template ngbPanelContent>
+                                                            <div class="row">
+                                                                <div class="col-md-12">
+                                                                    <div class="row">
+                                                                        <div class="col-md-12 text-center">
+                                                                            <label><b>Rango de Habilitación del Paquete</b></label>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <label>DEL</label>
+                                                                            <input
+                                                                            type="date"
+                                                                            [(ngModel)]="fechaDesde3"
+                                                                            name="delFecha"
+                                                                            class="form-control"
+                                                                            #delFecha="ngModel"
+                                                                            readonly>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <label>AL</label>
+                                                                            <input
+                                                                            type="date"
+                                                                            [(ngModel)]="fechaHasta3"
+                                                                            name="alFecha"
+                                                                            class="form-control"
+                                                                            #alFecha="ngModel"
+                                                                            readonly>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado3.asignacionCentroSalud">
+                                                                    <label>Establecimiento de salud</label>
+                                                                    <input
+                                                                    type="text"
+                                                                    name="usuarioRegistro"
+                                                                    class="form-control"
+                                                                    [(ngModel)]="paqueteHabilitado3.asignacionCentroSalud.centroSalud.nombreCentroSalud"
+                                                                    readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado3.asignacionCentroSalud">
+                                                                    <label>Usuario Registró</label>
+                                                                    <input
+                                                                    type="text"
+                                                                    name="usuarioRegistro"
+                                                                    class="form-control"
+                                                                    [(ngModel)]="paqueteHabilitado3.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' ' +
+                                                                    paqueteHabilitado3.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' +
+                                                                    paqueteHabilitado3.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido"
+                                                                    readonly>
+                                                                </div>
+                                                            </div>
+                                                        </ng-template>
+                                                    </ngb-panel>
+                                                </ngb-accordion>
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -722,9 +764,37 @@
                                         </div>
                                     </div>
                                 </div>
-
                                 <div class="panel-body {{chFondo2}}">
-                                    <div class="row">
+                                    <div class="row" *ngIf="colorHabilitado2 == 'bg-gray' || chFondo2 == ''">
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <div class="col-md-12 text-center">
+                                                    <label><b>Rango de Habilitación del Paquete</b></label>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label>DEL</label>
+                                                    <input
+                                                    type="date"
+                                                    [(ngModel)]="fechaDesde2"
+                                                    name="delFecha"
+                                                    class="form-control"
+                                                    #delFecha="ngModel"
+                                                    readonly>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label>AL</label>
+                                                    <input
+                                                    type="date"
+                                                    [(ngModel)]="fechaHasta2"
+                                                    name="alFecha"
+                                                    class="form-control"
+                                                    #alFecha="ngModel"
+                                                    readonly>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="row" *ngIf="colorHabilitado2 != 'bg-gray' && chFondo2 != ''">
                                         <div class="col-md-6">
                                             <label>Nro Formulario</label>
                                             <input
@@ -745,14 +815,23 @@
                                             #fechaControl2="ngModel"
                                             readonly>
                                         </div>
-                                        <div class="col-md-12 mt-2">
+                                        <div class="col-md-6 mt-2">
+                                            <label>Fecha límite de recojo</label>
+                                            <input
+                                            type="date"
+                                            [(ngModel)]="paqueteHabilitado2.fechaVigente"
+                                            name="fechaVigente"
+                                            class="form-control"
+                                            readonly>
+                                        </div>
+                                        <div class="col-md-6 mt-2">
                                             <label>Fecha de Recojo</label>
                                             <input
                                             type="date"
                                             name="fechaRecojo2" class="form-control" readonly>
                                         </div>
                                     </div>
-                                    <div class="row">
+                                    <div class="row mt-2" *ngIf="colorHabilitado2 != 'bg-gray' && chFondo2 != ''">
                                         <div class="col-md-12">
                                             <div class="card-accordion">
                                                 <ngb-accordion #acc="ngbAccordion" [closeOthers]="true">
@@ -767,29 +846,7 @@
                                                         </ng-template>
                                                         <ng-template ngbPanelContent>
                                                             <div class="row">
-                                                                <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado2.asignacionCentroSalud">
-                                                                    <label>Usuario Registró</label>
-                                                                    <input
-                                                                    type="text"
-                                                                    name="usuarioRegistro"
-                                                                    class="form-control"
-                                                                    [(ngModel)]="paqueteHabilitado2.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' ' +
-                                                                    paqueteHabilitado2.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' +
-                                                                    paqueteHabilitado2.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido"
-                                                                    readonly>
-                                                                </div>
-                            
-                                                                <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado2.asignacionCentroSalud">
-                                                                    <label>Establecimiento de salud</label>
-                                                                    <input
-                                                                    type="text"
-                                                                    name="usuarioRegistro"
-                                                                    class="form-control"
-                                                                    [(ngModel)]="paqueteHabilitado2.asignacionCentroSalud.centroSalud.nombreCentroSalud"
-                                                                    readonly>
-                                                                </div>
-                            
-                                                                <div class="col-md-12 mt-3">
+                                                                <div class="col-md-12">
                                                                     <div class="row">
                                                                         <div class="col-md-12 text-center">
                                                                             <label><b>Rango de Habilitación del Paquete</b></label>
@@ -816,14 +873,24 @@
                                                                         </div>
                                                                     </div>
                                                                 </div>
-                            
-                                                                <div class="col-md-12 mt-2">
-                                                                    <label>Fecha límite de recojo del paquete</label>
+                                                                <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado2.asignacionCentroSalud">
+                                                                    <label>Establecimiento de salud</label>
                                                                     <input
-                                                                    type="date"
-                                                                    [(ngModel)]="paqueteHabilitado2.fechaVigente"
-                                                                    name="fechaVigente"
+                                                                    type="text"
+                                                                    name="usuarioRegistro"
                                                                     class="form-control"
+                                                                    [(ngModel)]="paqueteHabilitado2.asignacionCentroSalud.centroSalud.nombreCentroSalud"
+                                                                    readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado2.asignacionCentroSalud">
+                                                                    <label>Usuario Registró</label>
+                                                                    <input
+                                                                    type="text"
+                                                                    name="usuarioRegistro"
+                                                                    class="form-control"
+                                                                    [(ngModel)]="paqueteHabilitado2.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' ' +
+                                                                    paqueteHabilitado2.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' +
+                                                                    paqueteHabilitado2.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido"
                                                                     readonly>
                                                                 </div>
                                                             </div>
@@ -869,126 +936,150 @@
                                             </div>
                                         </div>
                                     </div>
-
                                 </div>
                                 <div class="panel-body {{chFondo1}}">
-                                <div class="row">
-                                    <div class="col-md-6">
-                                        <label>Nro Formulario</label>
-                                        <input
-                                        type="text"
-                                        [(ngModel)]="paqueteHabilitado.numeroFormularioSuppv"
-                                        readonly
-                                        name="numeroFormularioSuppv"
-                                        class="form-control"
-                                        #numeroFormularioSuppv="ngModel">
-                                    </div>
-                                    <div class="col-md-6">
-                                        <label>Fecha Control Médico</label>
-                                        <input
-                                        type="date"
-                                        [(ngModel)]="paqueteHabilitado.controlSubsidio.fechaControl"
-                                        name="fechaControl1"
-                                        class="form-control"
-                                        #fechaControl1="ngModel"
-                                        readonly>
-                                    </div>
-                                    <div class="col-md-12 mt-2">
-                                        <label>Fecha de Recojo</label>
-                                        <input
-                                        type="date"
-                                        name="fechaRecojo2" class="form-control" readonly>
-                                    </div>               
-                                </div>
-                                <div class="row">
-                                    <div class="col-md-12">
-                                        <div class="card-accordion">
-                                            <ngb-accordion #acc="ngbAccordion" [closeOthers]="true">
-                                                <ngb-panel cardClass="{{chFondo1}}">
-                                                    <ng-template ngbPanelHeader>
-                                                        <div class="col-md-12 text-center">
-                                                            <button ngbPanelToggle 
-                                                            style="background-color:rgb(245, 242, 242);color:black;border: 0;">
-                                                                <b>Detalle del Paquete <i class="fa fa-check-circle"></i></b> 
-                                                            </button>
-                                                        </div>
-                                                    </ng-template>
-                                                    <ng-template ngbPanelContent>
-                                                        <div class="row">
-                                                            <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado.asignacionCentroSalud">
-                                                                <label>Usuario Registró</label>
-                                                                <input
-                                                                type="text"
-                                                                name="usuarioRegistro"
-                                                                class="form-control"
-                                                                [(ngModel)]="paqueteHabilitado.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' ' +
-                                                                paqueteHabilitado.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' +
-                                                                paqueteHabilitado.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido"
-                                                                readonly>
-                                                            </div>
-                        
-                                                            <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado.asignacionCentroSalud">
-                                                                <label>Establecimiento de salud</label>
-                                                                <input
-                                                                type="text"
-                                                                name="usuarioRegistro"
-                                                                class="form-control"
-                                                                [(ngModel)]="paqueteHabilitado.asignacionCentroSalud.centroSalud.nombreCentroSalud"
-                                                                readonly>
-                                                            </div>
-                        
-                                                            <div class="col-md-12 mt-3">
-                                                                <div class="row">
-                                                                    <div class="col-md-12 text-center">
-                                                                        <label><b>Rango de Habilitación del Paquete</b></label>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <label>DEL</label>
-                                                                        <input
-                                                                        type="date"
-                                                                        [(ngModel)]="fechaDesde"
-                                                                        name="delFecha"
-                                                                        class="form-control"
-                                                                        #delFecha="ngModel"
-                                                                        readonly>
-                                                                    </div>
-                                                                    <div class="col-md-6">
-                                                                        <label>AL</label>
-                                                                        <input
-                                                                        type="date"
-                                                                        [(ngModel)]="fechaHasta"
-                                                                        name="alFecha"
-                                                                        class="form-control"
-                                                                        #alFecha="ngModel"
-                                                                        readonly>
-                                                                    </div>
-                                                                </div>
-                                                            </div>
-                        
-                                                            <div class="col-md-12 mt-2">
-                                                                <label>Fecha límite de recojo del paquete</label>
-                                                                <input
-                                                                type="date"
-                                                                [(ngModel)]="paqueteHabilitado.fechaVigente"
-                                                                name="fechaVigente"
-                                                                class="form-control"
-                                                                readonly>
-                                                            </div>
-                                                        </div>
-                                                    </ng-template>
-                                                </ngb-panel>
-                                            </ngb-accordion>
+                                    <div class="row" *ngIf="colorHabilitado1 == 'bg-gray' || chFondo1 == ''">
+                                        <div class="col-md-12">
+                                            <div class="row">
+                                                <div class="col-md-12 text-center">
+                                                    <label><b>Rango de Habilitación del Paquete</b></label>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label>DEL</label>
+                                                    <input
+                                                    type="date"
+                                                    [(ngModel)]="fechaDesde"
+                                                    name="delFecha"
+                                                    class="form-control"
+                                                    #delFecha="ngModel"
+                                                    readonly>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <label>AL</label>
+                                                    <input
+                                                    type="date"
+                                                    [(ngModel)]="fechaHasta"
+                                                    name="alFecha"
+                                                    class="form-control"
+                                                    #alFecha="ngModel"
+                                                    readonly>
+                                                </div>
+                                            </div>
                                         </div>
                                     </div>
-                                    
-                                </div>
+                                    <div class="row" *ngIf="colorHabilitado1 != 'bg-gray' && chFondo1 != ''">
+                                        <div class="col-md-6">
+                                            <label>Nro Formulario</label>
+                                            <input
+                                            type="text"
+                                            [(ngModel)]="paqueteHabilitado.numeroFormularioSuppv"
+                                            readonly
+                                            name="numeroFormularioSuppv"
+                                            class="form-control"
+                                            #numeroFormularioSuppv="ngModel">
+                                        </div>
+                                        <div class="col-md-6">
+                                            <label>Fecha Control Médico</label>
+                                            <input
+                                            type="date"
+                                            [(ngModel)]="paqueteHabilitado.controlSubsidio.fechaControl"
+                                            name="fechaControl1"
+                                            class="form-control"
+                                            #fechaControl1="ngModel"
+                                            readonly>
+                                        </div>
+                                        <div class="col-md-6 mt-2">
+                                            <label>Fecha límite de recojo</label>
+                                            <input
+                                            type="date"
+                                            [(ngModel)]="paqueteHabilitado.fechaVigente"
+                                            name="fechaVigente"
+                                            class="form-control"
+                                            readonly>
+                                        </div>
+                                        <div class="col-md-6 mt-2">
+                                            <label>Fecha de Recojo</label>
+                                            <input
+                                            type="date"
+                                            name="fechaRecojo2" class="form-control" readonly>
+                                        </div>               
+                                    </div>
+                                    <div class="row mt-2" *ngIf="colorHabilitado1 != 'bg-gray' && chFondo1 != ''">
+                                        <div class="col-md-12">
+                                            <div class="card-accordion">
+                                                <ngb-accordion #acc="ngbAccordion" [closeOthers]="true">
+                                                    <ngb-panel cardClass="{{chFondo1}}">
+                                                        <ng-template ngbPanelHeader>
+                                                            <div class="col-md-12 text-center">
+                                                                <button ngbPanelToggle 
+                                                                style="background-color:rgb(245, 242, 242);color:black;border: 0;">
+                                                                    <b>Detalle del Paquete <i class="fa fa-check-circle"></i></b> 
+                                                                </button>
+                                                            </div>
+                                                        </ng-template>
+                                                        <ng-template ngbPanelContent>
+                                                            <div class="row">
+                                                                <div class="col-md-12">
+                                                                    <div class="row">
+                                                                        <div class="col-md-12 text-center">
+                                                                            <label><b>Rango de Habilitación del Paquete</b></label>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <label>DEL</label>
+                                                                            <input
+                                                                            type="date"
+                                                                            [(ngModel)]="fechaDesde"
+                                                                            name="delFecha"
+                                                                            class="form-control"
+                                                                            #delFecha="ngModel"
+                                                                            readonly>
+                                                                        </div>
+                                                                        <div class="col-md-6">
+                                                                            <label>AL</label>
+                                                                            <input
+                                                                            type="date"
+                                                                            [(ngModel)]="fechaHasta"
+                                                                            name="alFecha"
+                                                                            class="form-control"
+                                                                            #alFecha="ngModel"
+                                                                            readonly>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado.asignacionCentroSalud">
+                                                                    <label>Establecimiento de salud</label>
+                                                                    <input
+                                                                    type="text"
+                                                                    name="usuarioRegistro"
+                                                                    class="form-control"
+                                                                    [(ngModel)]="paqueteHabilitado.asignacionCentroSalud.centroSalud.nombreCentroSalud"
+                                                                    readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="paqueteHabilitado.asignacionCentroSalud">
+                                                                    <label>Usuario Registró</label>
+                                                                    <input
+                                                                    type="text"
+                                                                    name="usuarioRegistro"
+                                                                    class="form-control"
+                                                                    [(ngModel)]="paqueteHabilitado.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' ' +
+                                                                    paqueteHabilitado.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' +
+                                                                    paqueteHabilitado.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido"
+                                                                    readonly>
+                                                                </div>
+                                                            </div>
+                                                        </ng-template>
+                                                    </ngb-panel>
+                                                </ngb-accordion>
+                                            </div>
+                                        </div>
+                                        
+                                    </div>
                                 </div>
                             </div>
                         </div>
                         <!-- Fin paquete Nro. 1 -->
 
                     </div>
-
                 </div>
             </div>
         </div>

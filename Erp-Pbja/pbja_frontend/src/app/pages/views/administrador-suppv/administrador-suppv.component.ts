@@ -3133,9 +3133,11 @@ export class AdministradorSuppvComponent implements OnInit {
   calcularVigenciaPaquete() {
     var aux = new Date(String(formatdatepicker(this.fechaControlMedico)) + ' 00:00:00');
     aux.setDate(aux.getDate() + this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.tipoArea.diasLimiteRecojo);
-    this.paqueteHabilitadoNuevoEdicion.fechaVigente = aux.getFullYear().toString()
-        + "-" + (((aux.getMonth() + 1) > 10) ? (aux.getMonth() + 1).toString() : "0" + (aux.getMonth() + 1).toString())
-        + "-" + ((aux.getDate() > 10) ? aux.getDate().toString() : "0" + aux.getDate().toString());
+
+    this.paqueteHabilitadoNuevoEdicion.fechaVigente = 
+      aux.getFullYear().toString()
+      + "-" + (((aux.getMonth() + 1) >= 10) ? (aux.getMonth() + 1).toString() : "0" + (aux.getMonth() + 1).toString())
+      + "-" + ((aux.getDate() > 10) ? aux.getDate().toString() : "0" + aux.getDate().toString());
   }
 
   asignarTitularPrimerPaquete() {
