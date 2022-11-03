@@ -1,5 +1,6 @@
 import {Institucion} from './institucion';
 import {FilePersonal} from './filepersonal';
+import {ReferenciaPersonal} from './ReferenciaPersonal';
 
 export class ExperienciaLaboral {
 
@@ -12,5 +13,6 @@ export class ExperienciaLaboral {
   descripcion: string;
   institucion: Institucion;
   filePersonal: FilePersonal;
+  referenciaPersonal?: ReferenciaPersonal;
 
 }

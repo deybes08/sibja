@@ -1,0 +1,11 @@
+.boton {
+  font-weight: inherit;
+  font-family: inherit;
+}
+.boton-agregar {
+  margin-left: 15px;
+  text-shadow: none;
+  line-height: 14px;
+  margin-top: -6px;
+  float: right;
+}

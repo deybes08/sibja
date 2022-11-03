@@ -9,6 +9,8 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.awt.*;
+import java.awt.image.BufferedImage;
 import java.util.List;
 
 @Service
@@ -45,6 +47,18 @@ public class ExperienciaLaboralServiceImpl implements IExperienciaLaboralService
     @Transactional(readOnly = true)
     public Page<ExperienciaLaboral> findByExperienciaLaboralAndFilePersonal(String nombreCargo, Long idFilePersonal, Pageable pageable) {
         return experienciaLaboralDao.findByExperienciaLaboralAndFilePersonal(nombreCargo, idFilePersonal, pageable);
+    }
+
+    @Override
+    public BufferedImage redimension(BufferedImage imagen, int width, int height) {
+        int w = imagen.getWidth();
+        int h = imagen.getHeight();
+        BufferedImage imagenRedimensionada = new BufferedImage(width, height, imagen.getType());
+        Graphics2D g = imagenRedimensionada.createGraphics();
+        g.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g.drawImage(imagen, 0, 0, width, height, 0, 0, w, h, null);
+        g.dispose();
+        return imagenRedimensionada;
     }
 
 }
