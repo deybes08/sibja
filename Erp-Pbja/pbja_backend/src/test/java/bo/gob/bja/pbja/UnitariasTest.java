@@ -26,102 +26,102 @@ import java.time.LocalDate;
 @SpringBootTest(classes=PbjaApplication.class)
 public class UnitariasTest extends AbstractTestNGSpringContextTests{
 	
-	@Autowired	
-	private WebApplicationContext webApplicationContext;
+	// @Autowired	
+	// private WebApplicationContext webApplicationContext;
 	
-	private MockMvc mockMvc;
+	// private MockMvc mockMvc;
 	
-	@Autowired
-    private ITipoFamiliaService tipoFamiliaService;
+	// @Autowired
+    // private ITipoFamiliaService tipoFamiliaService;
 
-	@Autowired
-    private IDetalleCausaService detalleCausaService;
+	// @Autowired
+    // private IDetalleCausaService detalleCausaService;
 
-	@Autowired
-    private ISuspencionSubsidioService suspencionSubsidioService;
+	// @Autowired
+    // private ISuspencionSubsidioService suspencionSubsidioService;
 
-	@Autowired
-    private ICausaService causaService;
+	// @Autowired
+    // private ICausaService causaService;
 
-	@BeforeClass
-	public void setup()
-	{
-		mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
-	}
+	// @BeforeClass
+	// public void setup()
+	// {
+	// 	mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
+	// }
 	
-	@Test
-	public void contextLoads() throws Exception {
+	// @Test
+	// public void contextLoads() throws Exception {
 		
-		TipoFamilia tf=new TipoFamilia();
-		tf.setDescripcionTipoFamilia("familia");
-		tf.setEstado(true);
-		tipoFamiliaService.save(tf);
+	// 	TipoFamilia tf=new TipoFamilia();
+	// 	tf.setDescripcionTipoFamilia("familia");
+	// 	tf.setEstado(true);
+	// 	tipoFamiliaService.save(tf);
 		
-		Long id=tf.getIdTipoFamilia();
-		String descripcion=tf.getDescripcionTipoFamilia();	
-		System.out.println("Tipo familia id "+id);
-		assertTrue(descripcion!=null);
+	// 	Long id=tf.getIdTipoFamilia();
+	// 	String descripcion=tf.getDescripcionTipoFamilia();	
+	// 	System.out.println("Tipo familia id "+id);
+	// 	assertTrue(descripcion!=null);
 
-		tf=tipoFamiliaService.findById(id);
-		System.out.println("buscar por id "+tf);
-		assertNotNull(tf);
-		assertEquals(id,tf.getIdTipoFamilia());
-		assertEquals("familia",tf.getDescripcionTipoFamilia());
+	// 	tf=tipoFamiliaService.findById(id);
+	// 	System.out.println("buscar por id "+tf);
+	// 	assertNotNull(tf);
+	// 	assertEquals(id,tf.getIdTipoFamilia());
+	// 	assertEquals("familia",tf.getDescripcionTipoFamilia());
 				
-	}
+	// }
 
-	@Test
-	public void unitariaTestCausa() throws Exception {
+	// @Test
+	// public void unitariaTestCausa() throws Exception {
 		
-		Causa c=new Causa();
-		c.setDescripcion("OTROS");
-		c.setEstado(true);
-		causaService.save(c);
+	// 	Causa c=new Causa();
+	// 	c.setDescripcion("OTROS");
+	// 	c.setEstado(true);
+	// 	causaService.save(c);
 		
 		
-		Long id=c.getIdParametrica();
-		String descripcionCausa=c.getDescripcion();	
-		System.out.println("Causa id "+id);
-		assertTrue(descripcionCausa!=null);
+	// 	Long id=c.getIdParametrica();
+	// 	String descripcionCausa=c.getDescripcion();	
+	// 	System.out.println("Causa id "+id);
+	// 	assertTrue(descripcionCausa!=null);
 
-		c=causaService.findById(id);
-		System.out.println("buscar por id "+c);
-		assertNotNull(c);
-		assertEquals(id,c.getIdParametrica());
-		assertEquals("OTROS",c.getDescripcion());
+	// 	c=causaService.findById(id);
+	// 	System.out.println("buscar por id "+c);
+	// 	assertNotNull(c);
+	// 	assertEquals(id,c.getIdParametrica());
+	// 	assertEquals("OTROS",c.getDescripcion());
 				
-	}
+	// }
 
-	@Test
-	public void unitariaTestDetalle() throws Exception {
-		Causa c=new Causa();
-		c=causaService.findById(7L);
-		Subsidio s=new Subsidio();
-		s=null;
+	// @Test
+	// public void unitariaTestDetalle() throws Exception {
+	// 	Causa c=new Causa();
+	// 	c=causaService.findById(7L);
+	// 	Subsidio s=new Subsidio();
+	// 	s=null;
 	
-		SuspencionSubsidio ss=new SuspencionSubsidio();
-		ss.setComprobanteCausal("comprobante3");
-		LocalDate fecha = LocalDate.now();
-		ss.setFechaSuspencion(fecha);
-		ss.setSubsidio(s);
-		suspencionSubsidioService.save(ss);
+	// 	SuspencionSubsidio ss=new SuspencionSubsidio();
+	// 	ss.setComprobanteCausal("comprobante3");
+	// 	LocalDate fecha = LocalDate.now();
+	// 	ss.setFechaSuspencion(fecha);
+	// 	ss.setSubsidio(s);
+	// 	suspencionSubsidioService.save(ss);
 
-		DetalleCausa dc=new DetalleCausa();
-		dc.setCausa(c);
-		dc.setSuspencionSubsidio(ss);
-		detalleCausaService.save(dc);
+	// 	DetalleCausa dc=new DetalleCausa();
+	// 	dc.setCausa(c);
+	// 	dc.setSuspencionSubsidio(ss);
+	// 	detalleCausaService.save(dc);
 		
-		Long id=dc.getIdDetalleCausa();
-		Causa ca=dc.getCausa();	
-		System.out.println("DetalleCausa id "+id);
-		assertNotNull(ca);
+	// 	Long id=dc.getIdDetalleCausa();
+	// 	Causa ca=dc.getCausa();	
+	// 	System.out.println("DetalleCausa id "+id);
+	// 	assertNotNull(ca);
 
-		DetalleCausa dc1=new DetalleCausa();
-		dc1=detalleCausaService.findById(id);
-		System.out.println("buscar por id "+dc1.getIdDetalleCausa());
-		assertNotNull(dc1);
-		assertEquals(id,dc1.getIdDetalleCausa());
+	// 	DetalleCausa dc1=new DetalleCausa();
+	// 	dc1=detalleCausaService.findById(id);
+	// 	System.out.println("buscar por id "+dc1.getIdDetalleCausa());
+	// 	assertNotNull(dc1);
+	// 	assertEquals(id,dc1.getIdDetalleCausa());
 								
-	}
+	// }
 		
 }

@@ -4,7 +4,7 @@
             <div class="col-md-2 text-left">
                 Total: {{total}}
             </div>
-            <div class="col-md-10">
+            <div class="col-md-8">
                 <div class="input-group">
                     <select
                     class="form-control small p-l-5 p-r-5"
@@ -64,6 +64,15 @@
                     </span>
                 </div>
             </div>
+            <div class="col-md-2">
+                <a
+                class="btn bg-purple btn-sm mr-1"
+                title="Actualizar Puntos de Distribución"
+                (click)="actualizarPuntosSedem()">
+                    SEDEM
+                </a>
+                <b style="color: white ;background-color: #2824e4">{{mensajeCompletado}}</b>
+            </div>
         </div>
 
         <div data-scrollbar="true" data-height="280px">
@@ -75,9 +84,9 @@
                     <thead>
                         <tr>
                             <th>Nro.</th>
-                            <th>Codigo</th>
+                            <th>Código</th>
+                            <th>Código Punto Distribución</th>
                             <th>Tipo punto de distribución</th>
-                            <th>Punto distribución</th>
                             <th>Dirección</th>
                             <th>Estado</th>
                             <th>Opciones</th>
@@ -90,7 +99,7 @@
                                 <b class="text-info">{{ puntoDistribucion.codigo }}</b>
                             </td>
                             <td>
-                                {{ puntoDistribucion.tipoPuntoDistribucion.descripcionTipoPuntoDistribucion }}
+                                <b class="text-danger">{{ puntoDistribucion.codigoPuntoDistribucion }}</b>
                             </td>
                             <td>{{ puntoDistribucion.nombre }}</td>
                             <td>{{ puntoDistribucion.direccion }}</td>

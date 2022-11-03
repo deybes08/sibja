@@ -9,7 +9,6 @@ import { BuscarBeneficiario } from '../../../parametros/BuscarBeneficiario';
 import { formatdatepicker } from '../../../config/constantes';
 import { SucursalSedem } from '../../../entities/SucursalSedem';
 import { keySedem } from '../../../config/constantes';
-import { PruebaSedem } from '../../../entitiesSecondary/pruebaSedem';
 @Injectable({
   providedIn: 'root'
 })

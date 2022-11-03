@@ -149,4 +149,25 @@ public class MunicipioRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
     }
+
+    @GetMapping("/municipio/codigo/{codigoMunicipio}")
+    public ResponseEntity<?> findByCodigoAndEstadoTrue(@PathVariable String codigoMunicipio){
+
+        Municipio municipio = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            municipio = municipioService.findByCodigoAndEstadoTrue(codigoMunicipio);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        if (municipio == null) {
+            response.put("mensaje", "El Código: ".concat(codigoMunicipio.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        return new ResponseEntity<Municipio>(municipio, HttpStatus.OK);
+    }
 }

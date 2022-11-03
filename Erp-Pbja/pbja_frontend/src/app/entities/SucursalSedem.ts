@@ -1,24 +1,17 @@
 export class SucursalSedem {
 
-    Codigo: string;
-    Nombre: string;
-    Direccion: string;
-    Estado: boolean;
-    Departamento: string;
+    idSucursalSedem: number;
     idGenUbicacion: number;
-    Estadodepto: boolean;
-    Coddepto: string;
-    Municipio: string;
-    Idmunicipio: number;
-    Estadomun: boolean;
-    Codmunicipio: string;
-    Provincia: string;
-    Idprovincia: number;
-    Estadoprov: boolean;
-    Codprovincia: string;
-    Tipopuntodistribucion: string;
-    Idtipopuntodistribucion: number;
-    lat: number;
-    Lon: number;
-    Centraldelivery: boolean;
+    codDepto: string;
+    departamento: string;
+    codProvincia: string;
+    provincia: string;
+    codMunicipio: string;
+    municipio: string;
+    codigoPuntoDistribucion: string;
+    nombre: string;    
+    direccion: string; 
+    lon: string;
+    lat: string;
+    estado: boolean;
 }

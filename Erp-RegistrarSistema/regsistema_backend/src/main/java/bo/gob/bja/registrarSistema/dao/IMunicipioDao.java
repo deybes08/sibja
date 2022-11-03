@@ -52,4 +52,7 @@ public interface IMunicipioDao extends JpaRepository<Municipio, Long> {
                         + "                                and arm.id_red_salud = :idRedSalud) \n"
                         + "and m.id_provincia = :idProvincia and m.estado = true", nativeQuery = true)
         List<Municipio> findMunicipiosLibresByRedSaludAndProvincia(Long idProvincia, Long idRedSalud);
+
+        
+        Municipio findByCodigoAndEstadoTrue(String codigoMunicipio);
 }

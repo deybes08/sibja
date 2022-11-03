@@ -33,7 +33,7 @@ import { Titular } from '../../../entities/titular';
 import { CorresponsabilidadSuppv } from '../../../entitiesSecondary/CorresponsabilidadSuppv';
 import { ItemSedem } from '../../../entitiesSecondary/itemSedem';
 import { MadresSuppvMigracion } from '../../../entitiesSecondary/MadresSuppvMigracion';
-import { PruebaSedem } from '../../../entitiesSecondary/pruebaSedem';
+import { RespuestaSedem } from '../../../entitiesSecondary/respuestaSedem';
 import { RangoFechaPaquete } from '../../../parametros/RangoFechaPaquete';
 import { AsignacionCentroSaludService } from '../asignacion-centro-salud/asignacion-centro-salud.service';
 import { AsignacionTitularSuppvService } from '../asignacion-titular-suppv/asignacion-titular-suppv.service';
@@ -192,7 +192,7 @@ export class AdministradorSuppvComponent implements OnInit {
   detalleAutorizacionTitularSubsidio: DetalleAutorizacionTitularSubsidio;
   asignacionCentroSalud: AsignacionCentroSalud;
   madresSuppvMigracion: MadresSuppvMigracion;
-  pruebaSedems: PruebaSedem[];
+  respuestaSedem: RespuestaSedem;
   itemSedem: ItemSedem;
 
   tiposEmbarazo: TipoEmbarazo[];
@@ -3251,7 +3251,7 @@ export class AdministradorSuppvComponent implements OnInit {
   getPaqueteRecogidoSedem(pruebaSedemUno) {
     this.beneficiarioService.getPaqueteRecogidoSedem(this.beneficiarioCondicion.beneficiario.nroDocumento)
     .subscribe((response) => {
-      this.pruebaSedems = response;
+      this.respuestaSedem = response;
       this.ngModal.open(pruebaSedemUno, this.modalOptionsGrande);
       this.titulomodal = 'PAQUETES RECOGIDOS EN SEDEM';
     });

@@ -68,4 +68,9 @@ public class MunicipioServiceImpl implements IMunicipioService{
     public List<Municipio> findMunicipiosLibresByRedSaludAndProvincia(Long idProvincia, Long idRedSalud) {
         return municipioDao.findMunicipiosLibresByRedSaludAndProvincia(idProvincia, idRedSalud);
     }
+
+    @Override
+    public Municipio findByCodigoAndEstadoTrue(String codigoMunicipio) {
+        return municipioDao.findByCodigoAndEstadoTrue(codigoMunicipio);
+    }
 }

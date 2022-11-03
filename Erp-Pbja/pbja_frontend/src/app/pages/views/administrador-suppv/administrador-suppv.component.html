@@ -2513,7 +2513,7 @@
     </div>
     <div class="modal-body">
         
-        <table class="table table-bordered" *ngIf="pruebaSedems.Object?.length>0">
+        <table class="table table-bordered" *ngIf="respuestaSedem.Object?.length>0">
             <thead>
                 
                 <tr style="background-color: #64635f70">
@@ -2527,7 +2527,7 @@
                 </tr>
             </thead>
             <tbody>
-                <tr *ngFor="let itemSedem of pruebaSedems.Object; let i = index " >
+                <tr *ngFor="let itemSedem of respuestaSedem.Object; let i = index " >
                     <td>{{ itemSedem.NroFormulario }}</td>
                     <td>{{ itemSedem.NroPaquete}}</td>                    
                     <td>{{ itemSedem.FechaEntrega | date:'dd/MM/yyyy'}}</td>

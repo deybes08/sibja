@@ -29,7 +29,13 @@ public class PuntoDistribucionSedem implements Serializable{
     private Long idPuntoDistribucionSedem;
     private String direccion;
     private String codigo;
+    @Column(name = "codigo_punto_distribucion")
+    private String codigoPuntoDistribucion;
     private String nombre;
+    @Column(length = 20, nullable = true)
+    private String longitud;
+    @Column(length = 20, nullable = true)
+    private String latitud;
     private Boolean estado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
