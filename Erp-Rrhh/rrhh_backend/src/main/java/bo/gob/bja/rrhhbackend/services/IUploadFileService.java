@@ -15,4 +15,5 @@ public interface IUploadFileService {
 	public String copiarArchivo(MultipartFile archivo) throws IOException;
 	public boolean eliminar(String nombreFoto);
 	public Path getPath(String nombreFoto);
+	public boolean eliminarArchivos(String nombreFoto, String carpeta);
 }

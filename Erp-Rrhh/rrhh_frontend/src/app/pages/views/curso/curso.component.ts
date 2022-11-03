@@ -1,7 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { ActivatedRoute, Params } from "@angular/router";
 import { NgbModal, NgbModalOptions } from "@ng-bootstrap/ng-bootstrap";
-import { tap } from "rxjs/operators";
+import {delay, finalize, tap} from 'rxjs/operators';
 import { PaginadorService } from "../../../components/paginador/paginador.service";
 import { Curso } from "../../../entities/curso";
 import { Empleado } from "../../../entities/empleado";
@@ -17,11 +17,14 @@ import { CondicionLaboral } from "../../../entities/condicionlaboral";
 import { OrganigramaDetalle } from "../../../entities/organigramadetalle";
 import { Modalidad } from "../../../entities/Modalidad";
 import { ModalidadService } from "../modalidad/modalidad.service";
+import {getArchivoTamanioUnidad, getTamanioArchivo, validarTipoArchivo} from '../experiencia-laboral/CalculosUploadFile';
+import {HttpEventType} from '@angular/common/http';
+import {Titulo} from '../../../entities/titulo';
 
 @Component({
   selector: "app-curso",
   templateUrl: "./curso.component.html",
-  styleUrls: ["../../../components/paginador/paginador.component.css"],
+  styleUrls: ["../../../app.component.css"],
 })
 export class CursoComponent implements OnInit {
   curso: Curso;
@@ -64,6 +67,15 @@ export class CursoComponent implements OnInit {
   pageSize: number;
   /*****************************/
 
+  /*********** Cargar Archivos **************/
+  modalUploadOptions: NgbModalOptions;
+  progreso: number;
+  archivos: any[] = [];
+  idCurso: number;
+  cargando: boolean;
+  estaDesabilitado: boolean;
+  smsArchivoNoValido: string;
+
   constructor(
     private activateRoute: ActivatedRoute,
     private empleadoService: EmpleadoService,
@@ -78,6 +90,14 @@ export class CursoComponent implements OnInit {
       backdropClass: "customBackdrop",
       keyboard: false,
     };
+
+    this.modalUploadOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      centered: true,
+      size: 'xl'
+    };
   }
 
   ngOnInit() {
@@ -89,6 +109,10 @@ export class CursoComponent implements OnInit {
     this.getAllInstituciones();
     this.buscar = "";
     this.getModalidadActivos();
+
+    this.progreso = 0;
+    this.estaDesabilitado = false;
+    this.smsArchivoNoValido = '';
   }
 
   getEmpleado(idempleado) {
@@ -274,5 +298,81 @@ export class CursoComponent implements OnInit {
 
   close(): void {
     this.ngModal.dismissAll();
+  }
+
+  /// METDOS PARA SUBIR RESPALDO ////
+
+  seleccionarArchivo(event) {
+    this.smsArchivoNoValido = '';
+    const reader = new FileReader();
+    if (event.target.files && event.target.files.length) {
+      if (!validarTipoArchivo(event.target.files[0])) {
+        this.smsArchivoNoValido = 'El tipo de archivo no esta permitido';
+        // return;
+      }
+      const { name, size, type } = event.target.files[0];
+      const [file] = event.target.files;
+      reader.readAsDataURL(file);
+      reader.onload = () => {
+        this.archivos.push({
+          nombre: name,
+          tamanio: getTamanioArchivo(size) + ' ' + getArchivoTamanioUnidad(size),
+          tipo: type,
+          progreso: 0,
+          img: this.smsArchivoNoValido.length > 0 ? '' :  reader.result as string,
+          archivo: event.target.files[0],
+          error: this.smsArchivoNoValido
+        });
+      };
+    }
+  }
+
+  iniciarCarga() {
+    this.cargando = true;
+    this.estaDesabilitado = true;
+    this.cursoService.subirRespaldo(this.archivos[0].archivo, this.idCurso).pipe(
+      delay(2000),
+      finalize(() => {
+        // Do some work after complete...
+        this.cargando = false;
+        // this.archivos = [];
+        // this.idExperienciaLaboral = null;
+        // this.progreso = 0;
+        // this.getBuscarExperienciaLaboral();
+      })
+    )
+      .subscribe((event) => {
+        if (event.type === HttpEventType.UploadProgress) {
+          this.progreso = Math.round((event.loaded / event.total) * 100);
+        } else if (event.type === HttpEventType.Response) {
+          const response: any = event.body;
+          // this.ngModal.dismissAll();
+          swal.fire(
+            'El archivo se subio correctamente',
+            `<b>mensaje</b> : ${response.mensaje}`,
+            'success'
+          ).then(() => this.ngModal.dismissAll());
+        }
+      });
+  }
+
+  cancelarCarga(index: number) {
+    this.archivos.splice(index, 1);
+    this.progreso = 0;
+    this.smsArchivoNoValido = '';
+  }
+
+  cancelarTodasLasCargar() {
+    this.archivos.splice(0, this.archivos.length);
+    this.smsArchivoNoValido = '';
+  }
+
+  modalUpload (curso: Curso, subirArchivo) {
+    this.ngModal.open(subirArchivo, this.modalUploadOptions);
+    this.idCurso =  curso.idCurso;
+    this.archivos = [];
+    this.progreso = 0;
+    this.estaDesabilitado = false;
+    this.smsArchivoNoValido = '';
   }
 }

@@ -139,6 +139,7 @@ public class ExperienciaLaboralRestCtrl {
 
         ExperienciaLaboral experienciaLaboralActual = experienciaLaboralService.findById(idExperienciaLaboral);
         ExperienciaLaboral experienciaLaboralUpdate;
+        String experiencialaboralruta = null;
         Map<String, Object> response = new HashMap<>();
 
         if (experienciaLaboralActual == null) {
@@ -157,7 +158,7 @@ public class ExperienciaLaboralRestCtrl {
                 }
             }
 
-            String experiencialaboralruta = UUID.randomUUID().toString() + ".jpg";
+            experiencialaboralruta = UUID.randomUUID().toString() + ".jpg";
             Path rutaArchivo = Paths.get(rutaarchivos + "/experiencia").resolve(experiencialaboralruta).toAbsolutePath();
 
             try {
@@ -183,8 +184,8 @@ public class ExperienciaLaboralRestCtrl {
             return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
-            response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
             response.put("experiencia-laboral", experienciaLaboralUpdate);
+            response.put("mensaje", "Has subido correctamente la imagen: " + experiencialaboralruta);
             return new ResponseEntity<>(response, HttpStatus.CREATED);
         }
     }

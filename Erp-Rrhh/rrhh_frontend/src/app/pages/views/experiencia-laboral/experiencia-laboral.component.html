@@ -216,7 +216,7 @@
             </tr>
           </thead>
           <tbody *ngFor="let experiencia of experienciaLaborales; let i = index">
-            <tr class="">
+            <tr [ngClass]="botonVerReferencias[i] ? 'bg-yellow-transparent-2' : ''">
               <td class="text-center align-middle">
                 <button (click)="botonVerReferencias[i] = !botonVerReferencias[i];" class="btn btn-xs btn-default mr-1">
                   <i [ngClass]="!botonVerReferencias[i] ? 'fa fa-plus': 'fa fa-minus'"></i>
@@ -263,6 +263,7 @@
                 <a
                   class="btn btn-sm btn-primary"
                   href="javascript:void(0)"
+                  title="SUBIR RESPALDO"
                   (click)="modalUpload(experiencia, subirArchivo)">
                   <i class="fa fa-upload"></i>
                 </a>
