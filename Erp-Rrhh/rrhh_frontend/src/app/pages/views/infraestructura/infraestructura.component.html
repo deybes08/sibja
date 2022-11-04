@@ -38,6 +38,7 @@
                         <tr>
                             <th>NRO.</th>
                             <th>DESCRIPCION</th>
+                            <th>DEPARTAMENTO</th>
                             <th>LATITUD</th>
                             <th>LONGITUD</th>
                             <th class="text-center">OPCIONES</th>
@@ -47,6 +48,7 @@
                         <tr *ngFor="let infraestructura of dinfraestructuras; let i = index">
                             <td>{{i + 1}}</td>
                             <td>{{infraestructura.descripcion}}</td>
+                            <td>{{infraestructura.departamento.descripcion}}</td>
                             <td>{{infraestructura.latitud}}</td>
                             <td>{{infraestructura.longitud}}</td>
                             <td class="text-center">
@@ -101,6 +103,29 @@
                     required>
                     <div class="invalid-feedback">
                         <strong *ngIf="descripcion?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
+                </div>
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label for="departamento">Departamento</label>
+                    <select
+                    [compareWith]="compararDepartamento"
+                    name="departamento"
+                    class="form-control"
+                    [(ngModel)]="dinfraestructura.departamento"
+                    #departamento="ngModel"
+                    [ngClass]="{'is-invalid': departamento?.errors && (departamento?.touched || departamento?.dirty), 'is-valid':departamento?.valid}"
+                    required>
+                        <option
+                        *ngFor="let departamento of departamentos"
+                        [ngValue]="departamento">
+                            {{departamento.descripcion}}
+                        </option>
+                    </select>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="departamento?.errors?.required">
                             Campo requerido
                         </strong>
                     </div>
