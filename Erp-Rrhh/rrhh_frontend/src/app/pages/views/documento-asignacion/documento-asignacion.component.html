@@ -31,13 +31,13 @@
                     placeholder="Nombre..."
                     [(ngModel)]="buscar"
                     (ngModelChange)="buscar = $event.toUpperCase()"
-                    (keyup.enter)="getEmpleadoMedicoByDescripcion()">
+                    (keyup.enter)="buscarEmpleado()">
                     <span class="input-group-append">
                         <button 
                         class="btn btn-info" 
                         type="button" 
                         title="BUSCAR"
-                        (click)="getEmpleadoMedicoByDescripcion()">
+                        (click)="buscarEmpleado()">
                             <i class="fa fa-search"> Buscar</i>
                         </button>
                     </span>
@@ -94,7 +94,7 @@
                                 </div>
                                 <div class="mb-2px text-gray-500">
                                     <span class="text-aqua">Nro. Documento:</span>
-                                    {{ medico.nroDocumento }}
+                                    {{ medico.nroDocumento }} {{ medico.complemento }}
                                 </div>
                                 <div class="mb-2px text-gray-500">
                                     <span class="text-aqua">Fecha nacimiento:</span>
