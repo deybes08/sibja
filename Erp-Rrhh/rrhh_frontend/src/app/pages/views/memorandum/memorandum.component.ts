@@ -135,8 +135,7 @@ export class MemorandumComponent implements OnInit {
     
 
     this.ruta = '/filepersonal';
-    this.buscar = '';
-    this.getAllDepartamentosActivos();
+    this.buscar = '';    
     this.getInfraestruturasActivas();
 
   }
@@ -300,10 +299,12 @@ export class MemorandumComponent implements OnInit {
     }
   }
 
-  getAllDepartamentosActivos() {
-    this.departamentoService.getAllDepartamentosActivos()
+  getAllDepartamentosActivos(id) {
+    this.departamentoService.getAllDepartamentosInfraestructura(id)
     .subscribe((response) => {
       this.departamentos = response;
+      this.departamento= response[0];
+      this.getAllProvinciasByDepartamentoActivos();
     });
   }
 
@@ -313,6 +314,8 @@ export class MemorandumComponent implements OnInit {
     this.provinciaService.getAllProvinciasActivos(this.departamento)
     .subscribe((response) => {
       this.provincias = response;
+      this.provincia= response[0];
+      this.getMunicipiosDisponiblesForAsignacion();
     });
   }
 
@@ -322,6 +325,7 @@ export class MemorandumComponent implements OnInit {
     this.municipioService.getAllMunicipiosLibres(this.memorandumDesignacion, this.provincia)
     .subscribe((response) => {
       this.municipios = response;
+      this.municipio= response[0];
     });
   }
 
@@ -382,6 +386,9 @@ export class MemorandumComponent implements OnInit {
 
   designacionMunicipio(memorandumDesignacion, asignar) {  
     if ( this.condicionLaboral !== null ) {
+
+      this.getAllDepartamentosActivos(memorandumDesignacion.infraestructura.idInfraestructura);
+
       this.memorandumDesignacion = memorandumDesignacion;
       this.ngModal.open(asignar, this.modalOptionsAsignar);
       this.titulo = 'Asignación de Municipios';
