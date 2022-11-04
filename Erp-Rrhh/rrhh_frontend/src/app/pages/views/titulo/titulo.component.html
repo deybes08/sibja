@@ -254,11 +254,17 @@
 
                                 <a
                                 href="javascript:void(0)"
-                                class="btn btn-sm btn-danger"
+                                class="btn btn-sm btn-danger mr-1"
                                 [hidden]="titulo.estado=='ANULADO' || titulo.estado=='VERIFICADO'"
                                 title="ANULAR REGISTRO"
                                 (click)="anularTitulo(titulo)">
                                     <i class="fa fa-trash"></i>
+                                </a>
+                                <a
+                                  class="btn btn-sm btn-primary"
+                                  href="javascript:void(0)"
+                                  (click)="modalUpload(titulo, subirArchivo)">
+                                  <i class="fa fa-upload"></i>
                                 </a>
                             </td>
                         </tr>
@@ -414,7 +420,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <div>
@@ -488,3 +494,145 @@
         </button>
     </div>
 </ng-template>
+
+<ng-template #subirArchivo let-c="close" let-d="dismiss">
+  <div class="panel panel-inverse">
+    <div class="panel-heading">
+      <h4 class="panel-title">SUBIR ARCHIVO DE RESPALDO</h4>
+      <div class="panel-heading-btn">
+        <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-danger" (click)="close()"><i class="fa fa-times"></i></a>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="note note-yellow m-b-15">
+        <div class="note-icon f-s-20">
+          <i class="fa fa-lightbulb fa-2x"></i>
+        </div>
+        <div class="note-content">
+          <h4 class="m-t-5 m-b-5 p-b-2">Nota</h4>
+          <ul class="m-b-5 p-l-25">
+            <li>El tamaño máximo de archivo para cargas es <strong>5 MB</strong></li>
+            <li>Solo archivos de imagen (<strong>JPG, JPEG, BMP</strong>) están permitidos.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row fileupload-buttonbar">
+        <div class="col-xl-7">
+          <button class="btn btn-primary fileinput-button m-r-3 boton" [disabled]="archivos.length >= 1">
+            <i class="fa fa-fw fa-plus"></i>
+            <span>Agregar archivos...</span>
+            <input
+              type="file"
+              accept=".jpg,.jpeg"
+              name="files[]"
+              multiple=""
+              (change)="seleccionarArchivo($event)"
+              [disabled]="archivos.length >= 1"
+            />
+          </button>
+          <!--<button type="submit" class="btn btn-primary boton start m-r-3">
+            <i class="fa fa-fw fa-upload"></i>
+            <span>Iniciar</span>
+          </button>-->
+          <!--<button
+            class="btn btn-default cancel width-100 boton p-r-20"
+          >
+            <i class="fa fa-trash fa-fw text-muted"></i>
+            <span>Cancelar</span>
+          </button>-->
+          <button
+            class="btn btn-default cancel width-100 boton p-r-20 mr-2"
+            (click)="cancelarTodasLasCargar()"
+            [disabled]="progreso === 100"
+          >
+            <i class="fa fa-fw fa-trash"></i>
+            <span>Eliminar</span>
+          </button>
+          <!-- The global file processing state -->
+          <span class="fileupload-process"></span>
+        </div>
+        <!-- The global progress state -->
+        <div class="col-xl-5 fileupload-progress fade d-none d-xl-block">
+          <!-- The global progress bar -->
+          <div class="progress progress-striped active m-b-0" aria-valuenow="0">
+            <div class="progress-bar progress-bar-success" style="width:0%;"></div>
+          </div>
+          <!-- The extended global progress state -->
+          <div class="progress-extended">&nbsp;</div>
+        </div>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-condensed text-nowrap mb-0">
+        <thead>
+        <tr>
+          <th width="10%">VISTA PREVIA</th>
+          <th>INFORMACIÓN DEL ARCHIVO</th>
+          <th>PROGRESO DE CARGA</th>
+          <th width="1%"></th>
+        </tr>
+        </thead>
+        <tbody class="files">
+        <tr *ngIf="archivos.length == 0">
+          <td colspan="4" class="text-center text-muted p-t-30 p-b-30">
+            <div class="m-b-10"><i class="fa fa-file fa-3x"></i></div>
+            <div>Ningún archivo seleccionado</div>
+          </td>
+        </tr>
+        <tr class="template-upload fade show in" *ngFor="let archivo of archivos; let i = index ">
+          <td>
+              <span class="preview">
+                <img [src]="archivo.img" alt="" width="100" height="80">
+              </span>
+          </td>
+          <td>
+            <div class="bg-light rounded p-10 mb-2">
+              <dl class="m-b-0">
+                <dt class="text-inverse">Nombre del archivo:</dt>
+                <dd class="name">{{ archivo.nombre }}</dd>
+                <dt class="text-inverse m-t-10">Tamaño del archivo:</dt>
+                <dd class="size">{{ archivo.tamanio }}</dd>
+                <dt class="text-danger m-t-10" *ngIf="archivo.error"><span class="label label-danger mr-2">Error: </span> {{ smsArchivoNoValido }}</dt>
+              </dl>
+            </div>
+            <strong class="error text-danger h-auto d-block text-left"></strong>
+          </td>
+          <td>
+            <dl>
+              <dt class="text-inverse m-t-3">Progreso:</dt>
+              <dd class="m-t-5">
+                <div class="progress progress-sm progress-striped active rounded-corner"><div class="progress-bar progress-bar-primary" [ngStyle]="{'width.%': progreso, 'min-width': '40px'}">{{ progreso }}%</div></div>
+              </dd>
+            </dl>
+          </td>
+          <td nowrap="">
+
+            <button
+              class="btn btn-primary start width-100 p-r-20 m-r-3 boton"
+              (click)="iniciarCarga()"
+              [disabled]="estaDesabilitado || archivo.error"
+            >
+              <i class="fa fa-upload fa-fw" *ngIf="!cargando"></i>
+              <i class="fa fa-spinner fa-spin " *ngIf="cargando"> </i>
+              <span *ngIf="!cargando"> Iniciar</span>
+              <span *ngIf="cargando"> Subiendo</span>
+            </button>
+
+
+            <button
+              class="btn btn-default cancel width-100 boton p-r-20"
+              (click)="cancelarCarga(i)"
+              [disabled]="progreso === 100"
+            >
+              <i class="fa fa-trash fa-fw text-muted"></i>
+              <span>Cancelar</span>
+            </button>
+
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ng-template>
+

@@ -12,7 +12,8 @@ public interface IExperienciaLaboralDao extends JpaRepository<ExperienciaLaboral
     @Query(value = "select * \n"
             +"from rrhh.experiencia_laboral join rrhh.file_personal using(id_file_personal) \n"
             +"where (replace(upper(experiencia_laboral.nombre_cargo), ' ', '')) like concat('%',replace(replace(upper(:nombre_cargo),' ',''), '*', '%'), '%') \n"
-            +"and id_file_personal=:idFilePersonal",
+            +"and id_file_personal=:idFilePersonal \n" +
+            "order by rrhh.experiencia_laboral.fecha_inicio desc",
             countQuery = "select count(*) \n"
                     +"from rrhh.experiencia_laboral join rrhh.file_personal using(id_file_personal) \n"
                     +"where (replace(upper(experiencia_laboral.nombre_cargo), ' ', '')) like concat('%',replace(replace(upper(:nombre_cargo),' ',''), '*', '%'), '%') \n"

@@ -1,9 +1,10 @@
 import { Injectable } from '@angular/core';
 import {environment} from '../../../../environments/environment';
-import {HttpClient} from '@angular/common/http';
-import {Observable} from 'rxjs';
+import {HttpClient, HttpEvent, HttpRequest} from '@angular/common/http';
+import {Observable, throwError} from 'rxjs';
 import {ExperienciaLaboral} from '../../../entities/ExperienciaLaboral';
-import {map, tap} from 'rxjs/operators';
+import {catchError, map, tap} from 'rxjs/operators';
+import swal from 'sweetalert2';
 
 @Injectable({
   providedIn: 'root'
@@ -47,6 +48,21 @@ export class ExperienciaLaboralService {
       }),
       tap(response => {
         (response.content as ExperienciaLaboral[]).forEach(experiencia => {});
+      })
+    );
+  }
+
+  subirRespaldo(archivo: File, idExperienciaLaboral: number): Observable<HttpEvent<{}>> {
+    const formData =  new FormData();
+    formData.append('respaldo', archivo);
+    formData.append('idExperienciaLaboral', idExperienciaLaboral.toString());
+    const request = new HttpRequest('PUT', `${this.host}/respaldo/`, formData, { reportProgress: true });
+
+    return this.http.request(request).pipe(
+      catchError((e) => {
+        console.error(e.error.message);
+        swal.fire('Error al Subir el Archivo ', e.error.message, 'error');
+        return throwError(e);
       })
     );
   }

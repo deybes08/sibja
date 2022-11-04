@@ -1,26 +1,26 @@
 package bo.gob.bja.rrhhbackend.controllers;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
+import bo.gob.bja.rrhhbackend.entities.Titulo;
+import bo.gob.bja.rrhhbackend.services.IUploadFileService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import bo.gob.bja.rrhhbackend.entities.Curso;
 import bo.gob.bja.rrhhbackend.services.ICursoService;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api")
@@ -28,6 +28,9 @@ public class CursoRestCtrl {
     
     @Autowired
     private ICursoService cursoService;
+
+    @Autowired
+    private IUploadFileService uploadService;
     
     @GetMapping("/curso")
     public List<Curso> index(){
@@ -125,5 +128,39 @@ public class CursoRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
+    }
+
+    @PostMapping("/curso/respaldo")
+    public ResponseEntity<?> uploadResplado(@RequestParam MultipartFile respaldo, @RequestParam Long idCurso) {
+
+        Map<String, Object> response = new HashMap<>();
+
+        Curso curso = cursoService.findById(idCurso);
+
+        if (!respaldo.isEmpty()) {
+
+            String nombreArchivo = null;
+            try {
+                nombreArchivo = UUID.randomUUID().toString();
+                Path rutaArchivo = uploadService.getPath("cursos/" + nombreArchivo + ".jpg");
+                System.out.println(rutaArchivo.toString());
+                Files.copy(respaldo.getInputStream(), rutaArchivo);
+            } catch (IOException e) {
+                response.put("mensaje", "Error al subir la imagen del empleado");
+                response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+
+            String nombreArchivoAnterior = curso.getRutaResplado();
+            System.out.println("nombre" + nombreArchivoAnterior);
+            uploadService.eliminarArchivos(nombreArchivoAnterior, "titulos");
+            curso.setRutaResplado(nombreArchivo);
+            cursoService.save(curso);
+
+            response.put("titulo", curso);
+            response.put("mensaje", "Has subido correctamente la imagen: " + nombreArchivo);
+        }
+
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 }

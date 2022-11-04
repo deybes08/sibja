@@ -39,6 +39,9 @@ public class Curso implements Serializable{
     @Column(name = "carga_horaria")
     private Integer cargaHoraria;
 
+    @Column(length = 255, name = "ruta_respaldo", nullable = true)
+    private String rutaResplado;
+
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_institucion")

@@ -6,6 +6,7 @@ import lombok.Data;
 import javax.persistence.*;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.List;
 
 @Entity
 @Table(name = "experiencia_laboral", schema = "rrhh")
@@ -36,6 +37,10 @@ public class ExperienciaLaboral implements Serializable {
     @Column(length = 255, name = "descripcion", nullable = true)
     private String descripcion;
 
+
+    @Column(length = 255, name = "ruta_respaldo", nullable = true)
+    private String rutaResplado;
+
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_institucion")
@@ -46,4 +51,8 @@ public class ExperienciaLaboral implements Serializable {
     @JoinColumn(name = "id_file_personal")
     private FilePersonal filePersonal;
 
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "idExperienciaLaboral", cascade = CascadeType.ALL)
+    // @JoinColumn(name = "id_experiencia_laboral")
+    private List<ReferenciaPersonal> referenciaPersonal;
 }

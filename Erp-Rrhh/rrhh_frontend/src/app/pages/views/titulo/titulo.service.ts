@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import {HttpClient, HttpEvent, HttpRequest} from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
@@ -12,7 +12,7 @@ import { Titulo } from '../../../entities/titulo';
 export class TituloService {
 
   private host = `${environment.host}/api/titulo`;
-  
+
   constructor(private http: HttpClient) { }
 
   getAllTitulos(): Observable<Titulo[]> {
@@ -62,6 +62,21 @@ export class TituloService {
       }),
       tap(response => {
         (response.content as Titulo[]).forEach(titulo => {});
+      })
+    );
+  }
+
+  subirRespaldo(archivo: File, idTitulo: number): Observable<HttpEvent<{}>> {
+    const formData =  new FormData();
+    formData.append('respaldo', archivo);
+    formData.append('idTitulo', idTitulo.toString());
+    const request = new HttpRequest('POST', `${this.host}/respaldo/`, formData, { reportProgress: true });
+
+    return this.http.request(request).pipe(
+      catchError((e) => {
+        console.error(e.error.message);
+        swal.fire('Error al Subir el Archivo ', e.error.message, 'error');
+        return throwError(e);
       })
     );
   }
