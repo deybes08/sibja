@@ -61,6 +61,7 @@ export class DocumentoComponent implements OnInit {
   verInactivo: Boolean = false;
   titulo: string;
   estadoBoton: boolean;
+  tipo: string;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -94,6 +95,7 @@ export class DocumentoComponent implements OnInit {
   ngOnInit() {
     this.activateRoute.params.subscribe(
       (params: Params) => {
+        this.tipo = params.tipo;
         this.getEmpleado(params.idempleado);
       }
     );

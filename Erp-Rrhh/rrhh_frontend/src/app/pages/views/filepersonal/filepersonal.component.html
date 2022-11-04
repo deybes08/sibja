@@ -195,14 +195,14 @@
         <div class="container text-center">
             <a
             class="btn btn-dark text-white mr-2 mb-2"
-            [routerLink]="[rutaTitulo, empleado.idpersona]"
+            [routerLink]="[rutaTitulo, empleado.idpersona, tipo]"
             (click)="close()">
                 <i class="fas fa-address-book fa-5x"></i>
                 <br>TITULOS
             </a>
             <a
             class="btn btn-dark text-white mr-2 mb-2"
-            [routerLink]="[rutaCurso, empleado.idpersona]"
+            [routerLink]="[rutaCurso, empleado.idpersona, tipo]"
             (click)="close()">
                 <i class="fas fa-list-alt fa-5x"></i>
                 <br>CURSOS
@@ -210,20 +210,22 @@
             <a
             class="btn btn-dark text-white mr-2 mb-2"
             [routerLink]="[rutaCas, empleado.idpersona]"
-            (click)="close()">
+            (click)="close()"
+            [hidden]="tipoPersonal=='ADMINISTRATIVO'">
                 <i class="fas fa-address-card fa-5x"></i>
                 <br>CAS
             </a>
             <a
-              class="btn btn-dark text-white mr-2 mb-2"
-              [routerLink]="[rutaExperienciaLaboral, empleado.idpersona]"
-              (click)="close()">
-              <i class="fas fa-trophy fa-5x"></i>
-              <br>EXPERIENCIA
+            class="btn btn-dark text-white mr-2 mb-2"
+            [routerLink]="[rutaExperienciaLaboral, empleado.idpersona, tipo]"
+            (click)="close()"
+            >
+                <i class="fas fa-trophy fa-5x"></i>
+                <br>EXPERIENCIA
             </a>
             <a
             class="btn btn-dark text-white mr-2 mb-2"
-            [routerLink]="[rutaDocumento, empleado.idpersona]"
+            [routerLink]="[rutaDocumento, empleado.idpersona, tipo]"
             (click)="close()">
                 <i class="fas fa-folder fa-5x"></i>
                 <br>REQUISITOS

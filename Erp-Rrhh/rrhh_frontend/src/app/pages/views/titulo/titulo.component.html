@@ -149,34 +149,36 @@
             </div>
             <div class="col-md-8 text-right">
                 <a
-                  class="btn btn-primary text-white mr-1"
-                  title="TITULOS"
-                  [routerLink]="[rutaTitulo, empleado.idpersona]">
-                  <i class="fas fa-address-book"> TITULOS</i>
+                class="btn btn-primary text-white mr-1"
+                title="TITULOS"
+                [routerLink]="[rutaTitulo, empleado.idpersona, tipo]">
+                    <i class="fas fa-address-book"> TITULOS</i>
                 </a>
                 <a
                 class="btn btn-dark text-white mr-1"
                 title="CURSOS"
-                [routerLink]="[rutaCurso, empleado.idpersona]">
+                [routerLink]="[rutaCurso, empleado.idpersona, tipo]">
                     <i class="fas fa-list-alt"> CURSOS</i>
                 </a>
-
+                
                 <a
                 class="btn btn-dark text-white mr-1"
                 title="CAS"
-                [routerLink]="[rutaCas, empleado.idpersona]">
+                [routerLink]="[rutaCas, empleado.idpersona]"
+                [hidden]="tipo=='administrativo'">
                     <i class="fas fa-address-card"> CAS</i>
                 </a>
                 <a
-                  class="btn btn-dark text-white mr-1"
-                  title="CURSOS"
-                  [routerLink]="[rutaExperienciaLaboral, empleado.idpersona]">
-                  <i class="fas fa-trophy"> EXPERIENCIA LABORAL</i>
+                class="btn btn-dark text-white mr-1"
+                title="CURSOS"
+                [routerLink]="[rutaExperienciaLaboral, empleado.idpersona, tipo]">
+                    <i class="fas fa-trophy"> EXPERIENCIA LABORAL</i>
                 </a>
+                
                 <a
                 class="btn btn-dark text-white mr-1"
                 title="DOCUMENTOS"
-                [routerLink]="[rutaDocumento, empleado.idpersona]">
+                [routerLink]="[rutaDocumento, empleado.idpersona, tipo]">
                     <i class="fas fa-folder"> REQUISITOS</i>
                 </a>
 

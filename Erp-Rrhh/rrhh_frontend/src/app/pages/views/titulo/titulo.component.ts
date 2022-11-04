@@ -55,6 +55,7 @@ export class TituloComponent implements OnInit {
   verContrato: Boolean = false;
   verItem: Boolean = false;
   verInactivo: Boolean = false;
+  tipo: string;
 
   /*******Para paginador*******/
   itemsPage: number;
@@ -86,6 +87,12 @@ export class TituloComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.activateRoute.params.subscribe(
+      (params: Params) => {
+        this.tipo = params.tipo;
+      }
+    );
+
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
 
     this.activateRoute.params.subscribe((params: Params) => {

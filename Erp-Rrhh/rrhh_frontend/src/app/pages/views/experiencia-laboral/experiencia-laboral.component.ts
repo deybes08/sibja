@@ -44,6 +44,7 @@ export class ExperienciaLaboralComponent implements OnInit {
   nuevo: boolean;
   valorFechaInicioModal: NgbDateStruct;
   valorFechaTerminoModal: NgbDateStruct;
+  tipo: string;
 
   ruta: String = '/filepersonal';
   rutaCas: string = '/cas';
@@ -83,6 +84,12 @@ export class ExperienciaLaboralComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.activateRoute.params.subscribe(
+      (params: Params) => {
+        this.tipo = params.tipo;
+      }
+    );
+
     this.tituloPanel = 'EXPERIENCIA LABORAL';
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
     this.rutaImagenDefault = `${environment.host}/image/user.png`;
