@@ -162,5 +162,10 @@ public class DepartamentoRestCtrl {
     public List<Departamento> departamentosSinAsignar(@PathVariable Long idusuario){
         return departamentoService.departamentoSinAsignar(idusuario);
     }
+    
+    @GetMapping("/departamento/infraestructura/{id}")
+    public List<Departamento> departamentoActivos(@PathVariable Long id){
+        return departamentoService.departamentoInfraestructura(id);
+    }
 
 }

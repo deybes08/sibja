@@ -39,7 +39,7 @@
           <b>
             <label class="text-info mr-2">NRO. DOCUMENTO:</label>
             <label>
-              {{ empleado.nroDocumento }}
+              {{ empleado.nroDocumento }} {{empleado.complemento}}
             </label>
           </b>
         </div>
@@ -152,31 +152,32 @@
         <a
           class="btn btn-dark text-white mr-1"
           title="TITULO"
-          [routerLink]="[rutaTitulo, empleado.idpersona]">
+          [routerLink]="[rutaTitulo, empleado.idpersona, tipo]">
           <i class="fas fa-address-book"> TITULO</i>
         </a>
         <a
           class="btn btn-dark text-white mr-1"
           title="CURSOS"
-          [routerLink]="[rutaCurso, empleado.idpersona]">
+          [routerLink]="[rutaCurso, empleado.idpersona, tipo]">
           <i class="fas fa-list-alt"> CURSOS</i>
         </a>
         <a
           class="btn btn-dark text-white mr-1"
           title="CAS"
-          [routerLink]="[rutaCas, empleado.idpersona]">
+          [routerLink]="[rutaCas, empleado.idpersona]"
+          [hidden]="tipo=='administrativo'">
           <i class="fas fa-address-card"> CAS</i>
         </a>
         <a
           class="btn btn-primary text-white mr-1"
           title="CURSOS"
-          [routerLink]="[rutaExperienciaLaboral, empleado.idpersona]">
+          [routerLink]="[rutaExperienciaLaboral, empleado.idpersona, tipo]">
           <i class="fas fa-trophy"> EXPERIENCIA LABORAL</i>
         </a>
         <a
           class="btn btn-dark text-white mr-1"
           title="DOCUMENTOS"
-          [routerLink]="[rutaDocumento, empleado.idpersona]">
+          [routerLink]="[rutaDocumento, empleado.idpersona, tipo]">
           <i class="fas fa-folder"> REQUISITOS</i>
         </a>
 
@@ -202,62 +203,66 @@
         <div class="alert alert-info" *ngIf="experienciaLaborales?.length == 0">
           <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
         </div>
-        <table class="table table-hover table-stripet" *ngIf="experienciaLaborales?.length>0">
+        <table class="table" *ngIf="experienciaLaborales?.length > 0">
           <thead>
-          <tr>
-            <th class="text-center align-middle">Nro.</th>
-            <th class="align-middle">Nombre del cargo</th>
-            <th class="align-middle">Intitución</th>
-            <th class="text-center align-middle">Fecha de Inicio</th>
-            <th class="text-center align-middle">Fecha de Conclusión</th>
-            <th class="text-center width-150 align-middle">Duración de Contrato: meses</th>
-            <th class="text-center align-middle">Folio</th>
-            <th class="text-center align-middle">Opciones</th>
-          </tr>
+            <tr>
+              <th class="text-center align-middle">NRO.</th>
+              <th class="align-middle">CARGO</th>
+              <th class="align-middle">INSTITUCION</th>
+              <th class="text-center align-middle">FECHA INICIO</th>
+              <th class="text-center align-middle">FECHA CONCLUSION</th>
+              <th class="text-center width-150 align-middle">DURACION (MESES)</th>
+              <th class="text-center align-middle">FOLIO</th>
+              <th class="text-center align-middle">OPCIONES</th>
+            </tr>
           </thead>
-          <tbody>
-          <tr *ngFor="let experiencia of experienciaLaborales; let i = index " >
-            <td class="text-center align-middle">{{ i + 1 }}</td>
-            <td class="text-left align-middle">{{ experiencia.nombreCargo | uppercase }}</td>
-            <td class="text-left align-middle">{{ experiencia.institucion.institucion | uppercase }}</td>
-            <td class="text-center align-middle">{{ experiencia.fechaInicio }}</td>
-            <td class="text-center align-middle">{{ experiencia.fechaConclusion }}</td>
-            <td class="text-center align-middle">{{ experiencia.duracionContrato }}</td>
-            <td class="text-center align-middle">{{ experiencia.folio | uppercase }}</td>
-            <!--<td>
-              <label class="label label-default" *ngIf="curso.estado=='ENTREGADO'" >ENTREGADO</label>
-              <label class="label label-success" *ngIf="curso.estado=='VERIFICADO'" >VERIFICADO</label>
-              <label class="label label-danger" *ngIf="curso.estado=='ANULADO'" >ANULADO</label>
-            </td>-->
-            <td class="text-center align-middle">
-              <a
-                href="javascript:void(0)"
-                class="btn btn-sm btn-warning mr-1"
-                title="EDITAR EXPERIENCIA LABORAL"
-                (click)="amExperienciaLaboral(experiencia, am)"
-              >
-                <i class="fa fa-edit"></i>
-              </a>
+          <tbody *ngFor="let experiencia of experienciaLaborales; let i = index">
+            <tr [ngClass]="botonVerReferencias[i] ? 'bg-yellow-transparent-2' : ''">
+              <td class="text-center align-middle">
+                <button (click)="botonVerReferencias[i] = !botonVerReferencias[i];" class="btn btn-xs btn-default mr-1">
+                  <i [ngClass]="!botonVerReferencias[i] ? 'fa fa-plus': 'fa fa-minus'"></i>
+                </button> {{ i + 1 }}
+              </td>
+              <td class="text-left align-middle">{{ experiencia.nombreCargo | uppercase }}</td>
+              <td class="text-left align-middle">{{ experiencia.institucion.institucion | uppercase }}</td>
+              <td class="text-center align-middle">{{ experiencia.fechaInicio }}</td>
+              <td class="text-center align-middle">{{ experiencia.fechaConclusion }}</td>
+              <td class="text-center align-middle">{{ experiencia.duracionContrato }}</td>
+              <td class="text-center align-middle">{{ experiencia.folio | uppercase }}</td>
+              <td class="text-center align-middle">
+                <a
+                  href="javascript:void(0)"
+                  class="btn btn-sm btn-warning mr-1"
+                  title="EDITAR EXPERIENCIA LABORAL"
+                  (click)="amExperienciaLaboral(experiencia, am)"
+                >
+                  <i class="fa fa-edit"></i>
+                </a>
 
-              <!--<a
-                href="javascript:void(0)"
-                class="btn btn-sm btn-success mr-1"
-                [hidden]="curso.estado!='ENTREGADO'"
-                title="VERIFICAR CURSO"
-                (click)="verificarCurso(curso)">
-                <i class="fa fa-check"></i>
-              </a>-->
-
-              <a
-                href="javascript:void(0)"
-                class="btn btn-sm btn-danger"
-                title="ANULAR REGISTRO"
-                (click)="eliminarRegistro(experiencia.idExperienciaLaboral)"
-              >
-                <i class="fa fa-trash"></i>
-              </a>
-            </td>
-          </tr>
+                <a
+                  href="javascript:void(0)"
+                  class="btn btn-sm btn-danger mr-1"
+                  title="ANULAR REGISTRO"
+                  (click)="eliminarRegistro(experiencia)"
+                >
+                  <i class="fa fa-trash"></i>
+                </a>
+                <a
+                  class="btn btn-sm btn-primary"
+                  href="javascript:void(0)"
+                  title="SUBIR RESPALDO"
+                  (click)="modalUpload(experiencia, subirArchivo)">
+                  <i class="fa fa-upload"></i>
+                </a>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="8" class="child-table" [ngClass]="botonVerReferencias[i] ? '' : 'border-0'">
+                <ng-template [ngIf]="botonVerReferencias[i]" >
+                  <app-referencia-personal [referencias]="experiencia.referenciaPersonal" [experienciaLaboral]="experiencia"></app-referencia-personal>
+                </ng-template>
+              </td>
+            </tr>
           </tbody>
         </table>
       </div>
@@ -429,5 +434,136 @@
       <i class="fas fa-save"></i> Guardar cambios
     </button>
     <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+  </div>
+</ng-template>
+
+<ng-template #subirArchivo let-c="close" let-d="dismiss">
+  <div class="panel panel-inverse">
+    <div class="panel-heading">
+      <h4 class="panel-title">SUBIR ARCHIVO DE RESPALDO</h4>
+      <div class="panel-heading-btn">
+        <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-danger" (click)="close()"><i class="fa fa-times"></i></a>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="note note-yellow m-b-15">
+        <div class="note-icon f-s-20">
+          <i class="fa fa-lightbulb fa-2x"></i>
+        </div>
+        <div class="note-content">
+          <h4 class="m-t-5 m-b-5 p-b-2">Nota</h4>
+          <ul class="m-b-5 p-l-25">
+            <li>El tamaño máximo de archivo para cargas es <strong>5 MB</strong></li>
+            <li>Solo archivos de imagen (<strong>JPG, JPEG, BMP</strong>) están permitidos.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row fileupload-buttonbar">
+        <div class="col-xl-7">
+          <button class="btn btn-primary fileinput-button m-r-3 boton" [disabled]="archivos.length >= 1">
+            <i class="fa fa-fw fa-plus"></i>
+            <span>Agregar archivos...</span>
+            <input
+              type="file"
+              accept=".jpg,.jpeg"
+              name="files[]"
+              multiple=""
+              (change)="seleccionarArchivo($event)"
+              [disabled]="archivos.length >= 1"
+            />
+          </button>
+          <button
+            class="btn btn-default cancel width-100 boton p-r-20 mr-2"
+            (click)="cancelarTodasLasCargar()"
+            [disabled]="progreso === 100"
+          >
+            <i class="fa fa-fw fa-trash"></i>
+            <span>Eliminar</span>
+          </button>
+          <!-- The global file processing state -->
+          <span class="fileupload-process"></span>
+        </div>
+        <!-- The global progress state -->
+        <div class="col-xl-5 fileupload-progress fade d-none d-xl-block">
+          <!-- The global progress bar -->
+          <div class="progress progress-striped active m-b-0" aria-valuenow="0">
+            <div class="progress-bar progress-bar-success" style="width:0%;"></div>
+          </div>
+          <!-- The extended global progress state -->
+          <div class="progress-extended">&nbsp;</div>
+        </div>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-condensed text-nowrap mb-0">
+        <thead>
+        <tr>
+          <th width="10%">VISTA PREVIA</th>
+          <th>INFORMACIÓN DEL ARCHIVO</th>
+          <th>PROGRESO DE CARGA</th>
+          <th width="1%"></th>
+        </tr>
+        </thead>
+        <tbody class="files">
+          <tr *ngIf="archivos.length == 0">
+            <td colspan="4" class="text-center text-muted p-t-30 p-b-30">
+              <div class="m-b-10"><i class="fa fa-file fa-3x"></i></div>
+              <div>Ningún archivo seleccionado</div>
+            </td>
+          </tr>
+          <tr class="template-upload fade show in" *ngFor="let archivo of archivos; let i = index ">
+            <td>
+              <span class="preview">
+                <img [src]="archivo.img" alt="" width="100" height="80">
+              </span>
+            </td>
+            <td>
+              <div class="bg-light rounded p-10 mb-2">
+                <dl class="m-b-0">
+                  <dt class="text-inverse">Nombre del archivo:</dt>
+                  <dd class="name">{{ archivo.nombre }}</dd>
+                  <dt class="text-inverse m-t-10">Tamaño del archivo:</dt>
+                  <dd class="size">{{ archivo.tamanio }}</dd>
+                  <dt class="text-danger m-t-10" *ngIf="archivo.error"><span class="label label-danger mr-2">Error: </span> {{ smsArchivoNoValido }}</dt>
+                </dl>
+              </div>
+              <strong class="error text-danger h-auto d-block text-left"></strong>
+            </td>
+            <td>
+              <dl>
+                <dt class="text-inverse m-t-3">Progreso:</dt>
+                <dd class="m-t-5">
+                  <div class="progress progress-sm progress-striped active rounded-corner"><div class="progress-bar progress-bar-primary" [ngStyle]="{'width.%': progreso, 'min-width': '40px'}">{{ progreso }}%</div></div>
+                </dd>
+              </dl>
+            </td>
+            <td nowrap="">
+
+              <button
+                class="btn btn-primary start width-100 p-r-20 m-r-3 boton"
+                (click)="iniciarCarga()"
+                [disabled]="estaDesabilitado || archivo.error"
+              >
+                <i class="fa fa-upload fa-fw" *ngIf="!cargando"></i>
+                <i class="fa fa-spinner fa-spin " *ngIf="cargando"> </i>
+                <span *ngIf="!cargando"> Iniciar</span>
+                <span *ngIf="cargando"> Subiendo</span>
+              </button>
+
+
+              <button
+                class="btn btn-default cancel width-100 boton p-r-20"
+                (click)="cancelarCarga(i)"
+                [disabled]="progreso === 100"
+              >
+                <i class="fa fa-trash fa-fw text-muted"></i>
+                <span>Cancelar</span>
+              </button>
+
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </ng-template>

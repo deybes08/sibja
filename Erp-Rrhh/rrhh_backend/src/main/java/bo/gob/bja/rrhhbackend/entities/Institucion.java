@@ -31,9 +31,4 @@ public class Institucion implements Serializable{
     private String institucion;
     @Column(name = "centro_formacion")
     private Boolean centroFormacion;
-
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_pais")
-    private Pais pais;
 }

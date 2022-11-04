@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="titulos" pageWidth="593" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="593" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isSummaryWithPageHeaderAndFooter="true" uuid="bbcd38cc-8949-46b5-976c-cc5171bdb237">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LocalSubsidio"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BackupDeybes"/>
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
@@ -14,18 +14,13 @@
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
 	<parameter name="idFilePersonal" class="java.lang.Long"/>
 	<queryString>
-		<![CDATA[select *
+		<![CDATA[select experiencia_laboral.*, i.*
 from rrhh.experiencia_laboral
          join rrhh.file_personal using (id_file_personal)
 inner join rrhh.institucion i on i.id_institucion = experiencia_laboral.id_institucion
 where id_file_personal = $P{idFilePersonal} 
 order by rrhh.experiencia_laboral.fecha_inicio desc]]>
 	</queryString>
-	<field name="id_file_personal" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="id_file_personal"/>
-		<property name="com.jaspersoft.studio.field.label" value="id_file_personal"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="experiencia_laboral"/>
-	</field>
 	<field name="id_experiencia_laboral" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_experiencia_laboral"/>
 		<property name="com.jaspersoft.studio.field.label" value="id_experiencia_laboral"/>
@@ -61,29 +56,24 @@ order by rrhh.experiencia_laboral.fecha_inicio desc]]>
 		<property name="com.jaspersoft.studio.field.label" value="nombre_cargo"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="experiencia_laboral"/>
 	</field>
+	<field name="id_file_personal" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_file_personal"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_file_personal"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="experiencia_laboral"/>
+	</field>
 	<field name="id_institucion" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_institucion"/>
 		<property name="com.jaspersoft.studio.field.label" value="id_institucion"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="experiencia_laboral"/>
 	</field>
-	<field name="fecha_creacion" class="java.sql.Date">
-		<property name="com.jaspersoft.studio.field.name" value="fecha_creacion"/>
-		<property name="com.jaspersoft.studio.field.label" value="fecha_creacion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="file_personal"/>
+	<field name="ruta_respaldo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="ruta_respaldo"/>
+		<property name="com.jaspersoft.studio.field.label" value="ruta_respaldo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="experiencia_laboral"/>
 	</field>
-	<field name="idpersona" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="idpersona"/>
-		<property name="com.jaspersoft.studio.field.label" value="idpersona"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="file_personal"/>
-	</field>
-	<field name="COLUMN_12" class="java.lang.Long">
+	<field name="COLUMN_11" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_institucion"/>
 		<property name="com.jaspersoft.studio.field.label" value="id_institucion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="institucion"/>
-	</field>
-	<field name="ciudad" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="ciudad"/>
-		<property name="com.jaspersoft.studio.field.label" value="ciudad"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="institucion"/>
 	</field>
 	<field name="institucion" class="java.lang.String">
@@ -91,14 +81,14 @@ order by rrhh.experiencia_laboral.fecha_inicio desc]]>
 		<property name="com.jaspersoft.studio.field.label" value="institucion"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="institucion"/>
 	</field>
-	<field name="pais" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="pais"/>
-		<property name="com.jaspersoft.studio.field.label" value="pais"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="institucion"/>
-	</field>
 	<field name="centro_formacion" class="java.lang.Boolean">
 		<property name="com.jaspersoft.studio.field.name" value="centro_formacion"/>
 		<property name="com.jaspersoft.studio.field.label" value="centro_formacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="institucion"/>
+	</field>
+	<field name="id_pais" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_pais"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_pais"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="institucion"/>
 	</field>
 	<variable name="contador" class="java.lang.Integer">

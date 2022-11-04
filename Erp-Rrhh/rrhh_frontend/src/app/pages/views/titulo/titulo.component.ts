@@ -9,7 +9,7 @@ import { CondicionlaboralService } from "../condicionlaboral/condicionlaboral.se
 import { EmpleadoService } from "../empleado/empleado.service";
 import { TituloService } from "./titulo.service";
 import swal from "sweetalert2";
-import { tap } from "rxjs/operators";
+import {delay, finalize, tap} from 'rxjs/operators';
 import { environment } from "../../../../environments/environment";
 import { CondicionLaboral } from "../../../entities/condicionlaboral";
 import { OrganigramaDetalle } from "../../../entities/organigramadetalle";
@@ -17,11 +17,15 @@ import { InstitucionService } from "../institucion/institucion.service";
 import { Institucion } from "../../../entities/institucion";
 import { ModalidadService } from "../modalidad/modalidad.service";
 import { Modalidad } from "../../../entities/Modalidad";
+import { PaisService } from "../pais/pais.service";
+import { Pais } from "../../../entities/Pais";
+import {getArchivoTamanioUnidad, getTamanioArchivo, validarTipoArchivo} from '../experiencia-laboral/CalculosUploadFile';
+import {HttpEventType} from '@angular/common/http';
 
 @Component({
   selector: "app-titulo",
   templateUrl: "./titulo.component.html",
-  styleUrls: ["../../../components/paginador/paginador.component.css"],
+  styleUrls: ["titulo.component.css"],
 })
 export class TituloComponent implements OnInit {
   empleado: Empleado = new Empleado();
@@ -36,6 +40,7 @@ export class TituloComponent implements OnInit {
   condicionLaboral: CondicionLaboral;
   instituciones: Institucion[];
   modalidades: Modalidad[];
+  paises: Pais[];
 
   tituloPanel: String = "TITULOS";
   ruta: String = "/filepersonal";
@@ -52,6 +57,7 @@ export class TituloComponent implements OnInit {
   verContrato: Boolean = false;
   verItem: Boolean = false;
   verInactivo: Boolean = false;
+  tipo: string;
 
   /*******Para paginador*******/
   itemsPage: number;
@@ -65,6 +71,15 @@ export class TituloComponent implements OnInit {
   pageSize: number;
   /*****************************/
 
+  /*********** Cargar Archivos **************/
+  modalUploadOptions: NgbModalOptions;
+  progreso: number;
+  archivos: any[] = [];
+  idTitulo: number;
+  cargando: boolean;
+  estaDesabilitado: boolean;
+  smsArchivoNoValido: string;
+
   constructor(
     private activateRoute: ActivatedRoute,
     private empleadoService: EmpleadoService,
@@ -72,25 +87,45 @@ export class TituloComponent implements OnInit {
     private ngModal: NgbModal,
     private tituloService: TituloService,
     private institucionService: InstitucionService,
-    private modalidadService: ModalidadService
+    private modalidadService: ModalidadService,
+    private paisService: PaisService
   ) {
     this.modalOptions = {
       backdrop: "static",
       backdropClass: "customBackdrop",
       keyboard: false,
     };
+
+    this.modalUploadOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      centered: true,
+      size: 'xl'
+    };
   }
 
   ngOnInit() {
+    this.activateRoute.params.subscribe(
+      (params: Params) => {
+        this.tipo = params.tipo;
+      }
+    );
+
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
 
     this.activateRoute.params.subscribe((params: Params) => {
       this.getEmpleado(params.idempleado);
     });
-    
+
     this.buscar = "";
     this.getInstitucionesCentroFormacion();
     this.getModalidadActivos();
+    this.getAllPaisesHabilitados();
+
+    this.progreso = 0;
+    this.estaDesabilitado = false;
+    this.smsArchivoNoValido = '';
   }
 
   getBuscarTitulo() {
@@ -270,6 +305,13 @@ export class TituloComponent implements OnInit {
     });
   }
 
+  getAllPaisesHabilitados() {
+    this.paisService.getAllPaisHabilitados()
+    .subscribe((response) => {
+      this.paises = response;
+    });
+  }
+
   comprarInstitucion(o1: Institucion, o2: Institucion): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
@@ -282,6 +324,12 @@ export class TituloComponent implements OnInit {
       : o1.idParametrica === o2.idParametrica;
   }
 
+  comprarPais(o1: Pais, o2: Pais): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idPais === o2.idPais;
+  }
+
   cambioPagina(event) {
     this.pagina = event - 1;
     this.getBuscarTitulo();
@@ -289,5 +337,81 @@ export class TituloComponent implements OnInit {
 
   close(): void {
     this.ngModal.dismissAll();
+  }
+
+  /// METDOS PARA SUBIR RESPALDO ////
+
+  seleccionarArchivo(event) {
+    this.smsArchivoNoValido = '';
+    const reader = new FileReader();
+    if (event.target.files && event.target.files.length) {
+      if (!validarTipoArchivo(event.target.files[0])) {
+        this.smsArchivoNoValido = 'El tipo de archivo no esta permitido';
+        // return;
+      }
+      const { name, size, type } = event.target.files[0];
+      const [file] = event.target.files;
+      reader.readAsDataURL(file);
+      reader.onload = () => {
+        this.archivos.push({
+          nombre: name,
+          tamanio: getTamanioArchivo(size) + ' ' + getArchivoTamanioUnidad(size),
+          tipo: type,
+          progreso: 0,
+          img: this.smsArchivoNoValido.length > 0 ? '' :  reader.result as string,
+          archivo: event.target.files[0],
+          error: this.smsArchivoNoValido
+        });
+      };
+    }
+  }
+
+  iniciarCarga() {
+    this.cargando = true;
+    this.estaDesabilitado = true;
+    this.tituloService.subirRespaldo(this.archivos[0].archivo, this.idTitulo).pipe(
+      delay(2000),
+      finalize(() => {
+        // Do some work after complete...
+        this.cargando = false;
+        // this.archivos = [];
+        // this.idExperienciaLaboral = null;
+        // this.progreso = 0;
+        // this.getBuscarExperienciaLaboral();
+      })
+    )
+      .subscribe((event) => {
+        if (event.type === HttpEventType.UploadProgress) {
+          this.progreso = Math.round((event.loaded / event.total) * 100);
+        } else if (event.type === HttpEventType.Response) {
+          const response: any = event.body;
+          // this.ngModal.dismissAll();
+          swal.fire(
+            'El archivo se subio correctamente',
+            `<b>mensaje</b> : ${response.mensaje}`,
+            'success'
+          ).then(() => this.ngModal.dismissAll());
+        }
+      });
+  }
+
+  cancelarCarga(index: number) {
+    this.archivos.splice(index, 1);
+    this.progreso = 0;
+    this.smsArchivoNoValido = '';
+  }
+
+  cancelarTodasLasCargar() {
+    this.archivos.splice(0, this.archivos.length);
+    this.smsArchivoNoValido = '';
+  }
+
+  modalUpload (titulo: Titulo, subirArchivo) {
+    this.ngModal.open(subirArchivo, this.modalUploadOptions);
+    this.idTitulo =  titulo.idTitulo;
+    this.archivos = [];
+    this.progreso = 0;
+    this.estaDesabilitado = false;
+    this.smsArchivoNoValido = '';
   }
 }

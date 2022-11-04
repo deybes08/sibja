@@ -1,18 +1,15 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { PaginadorService } from '../../../components/paginador/paginador.service';
+import { throwError } from 'rxjs';
+import { catchError, tap } from 'rxjs/operators';
+import swal from 'sweetalert2';
+import { Infraestructura } from '../../../entities/infraestructura';
 import { Oficina } from '../../../entities/oficina';
 import { Piso } from '../../../entities/piso';
+import { ParametrosReporteOficina } from '../../../parametros/ParametrosReporteOficina';
+import { InfraestructuraService } from '../infraestructura/infraestructura.service';
 import { PisoService } from '../piso/piso.service';
 import { OficinaService } from './oficina.service';
-import swal from 'sweetalert2';
-import { InfraestructuraService } from '../infraestructura/infraestructura.service';
-import { Infraestructura } from '../../../entities/infraestructura';
-import { tap } from 'rxjs/operators';
-import { ParametrosReporteOficina } from '../../../parametros/ParametrosReporteOficina';
-import {catchError} from 'rxjs/operators';
-import {throwError} from 'rxjs';
 
 @Component({
   selector: 'app-oficina',
@@ -28,16 +25,14 @@ export class OficinaComponent implements OnInit {
   piso: Piso;
   infraestructuras: Infraestructura[];
   infraestructura: Infraestructura;
+
   modalOptions: NgbModalOptions;
   modalOptionsReporte: NgbModalOptions;
   tituloPanel: string = "ÁREAS";
-
   titulomodal: string;
   nuevo: boolean;
   total: number;
   estadoBoton: boolean = true;
-
-  buscar: any; 
   parametrosBusqueda: object = {};
 
   /*******Para paginador*******/
@@ -45,28 +40,34 @@ export class OficinaComponent implements OnInit {
   currenPage:number;
   totalElements:number;
   totalPages:number;
-  pagina:number=0;  
+  pagina:number=0;
+
+  buscar:string = '';
   estado:string;
   pageSize:number;
   /*****************************/
+
   reporteUrl:string;
   cargando: boolean;
   nombreReporte: string;
 
-  constructor(private activateRoute: ActivatedRoute,  private ngModal: NgbModal,
-    private paginadorService: PaginadorService, private oficinaService: OficinaService,
-    private pisoService: PisoService, private infraestructuraService: InfraestructuraService) {
-      this.modalOptions = {
-        backdrop: 'static',
-        backdropClass: 'customBackdrop',
-        keyboard: false
-      };
-      this.modalOptionsReporte = {
-        backdrop: 'static',
-        backdropClass: 'customBackdrop',
-        keyboard: false,
-        size: 'xl'
-      };
+  constructor(
+    private ngModal: NgbModal, 
+    private oficinaService: OficinaService,
+    private pisoService: PisoService, 
+    private infraestructuraService: InfraestructuraService
+  ) {
+    this.modalOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false
+    };
+    this.modalOptionsReporte = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'xl'
+    };
   }
 
   ngOnInit() {
@@ -93,12 +94,13 @@ export class OficinaComponent implements OnInit {
     });
   }
 
-  getAllPiso(infraestructura) {
-    console.log(infraestructura);
-    this.pisoService.getAllPiso(infraestructura)
+  getAllPiso() {
+    this.oficinas = [];
+    this.pisos = [];
+
+    this.pisoService.getAllPiso(this.infraestructura)
     .subscribe((response) => {
       this.pisos = response;
-      this.getBuscarOficina('idPiso',this.pisos[0].idPiso,'busqueda', 0, true);
     });
   }
 
@@ -109,7 +111,7 @@ export class OficinaComponent implements OnInit {
       this.oficina.estado = true;
       this.oficinaService.createOficina(this.oficina)
       .subscribe((response) => {
-        this.getBuscarOficina('idPiso',this.piso.idPiso,'busqueda', 0, true)
+        this.getBuscarOficina()
         this.close();
         
         swal.fire({
@@ -132,7 +134,7 @@ export class OficinaComponent implements OnInit {
   update(): void {
     this.oficinaService.updateOficina(this.oficina)
     .subscribe((response) => {
-      this.getBuscarOficina('idPiso',this.piso.idPiso,'busqueda', 0, true)
+      this.getBuscarOficina()
       this.close();
       swal.fire('Actualizacion', `<b>${response.oficina.descripcion}</b> : ${response.mensaje}`, 'success');
     });
@@ -154,44 +156,34 @@ export class OficinaComponent implements OnInit {
         this.oficina.estado = false;
         this.oficinaService.updateOficina(oficina)
         .subscribe((response) => {
-          this.getBuscarOficina('idPiso',this.piso.idPiso,'busqueda', 0, true)
+          this.getBuscarOficina()
           swal.fire('Eliminado!', `${response.mensaje}`, 'success');
         });
       }
     });
   }
 
-  getBuscarOficina(clave, valor, disparador, pagina, ejecutarBusqueda) {
+  getBuscarOficina() {
+    this.oficinaService.getAllOficinaByPiso(
+      this.pagina, this.piso)
+    .pipe(
+      tap(response => {
+        (response.content as Oficina[]).forEach(oficina => {});
+      })
+    ).subscribe(response => {
+      this.oficinas = response.content as Oficina[];
+      this.total = response.totalElements;
 
-    if (disparador != "disparador") {
-      this.parametrosBusqueda[clave] = valor;
-      this.parametrosReporteOficina.idPiso= valor;
-    }
-
-    if (ejecutarBusqueda == true) {
-      this.oficinaService
-        .getAllOficinaByPiso(pagina, this.parametrosBusqueda)
-        .pipe(
-          tap((response) => {
-            (response.content as Oficina[]).forEach((oficina) => {});
-          })
-        )
-        .subscribe((response) => {
-          this.oficinas = response.content as Oficina[];
-          this.total = response.totalElements;
-
-          this.itemsPage = response.pageable.pageSize;
-          this.currenPage = response.pageable.pageNumber+1;
-          this.totalElements = response.totalElements;
-          this.totalPages = response.totalPages;
-
-        });
-    }
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
   cambioPagina(event) {
     this.pagina = event-1; 
-    this.getBuscarOficina('idPiso',this.piso,'busqueda', this.pagina, true);
+    this.getBuscarOficina();
   };
 
   close() {
@@ -258,5 +250,4 @@ export class OficinaComponent implements OnInit {
   closeReporte(): void {
     this.ngModal.dismissAll();
   }
-
 }

@@ -4,6 +4,7 @@ import bo.gob.bja.rrhhbackend.entities.ExperienciaLaboral;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
+import java.awt.image.BufferedImage;
 import java.util.List;
 
 public interface IExperienciaLaboralService {
@@ -17,5 +18,7 @@ public interface IExperienciaLaboralService {
     public void delete(Long id);
 
     public Page<ExperienciaLaboral> findByExperienciaLaboralAndFilePersonal(String nombreCargo, Long idFilePersonal, Pageable pageable);
+
+    public BufferedImage redimension(BufferedImage imagen, int width, int height);
 
 }

@@ -20,7 +20,9 @@
                         type="button" 
                         title="BUSCAR" 
                         (click)="getBuscarModalidad()">
-                            <i class="fa fa-search"> Buscar</i>
+                            <i class="fa fa-search"> 
+                                <span class="d-none d-lg-inline ml-1">Buscar</span>
+                            </i>
                         </button>
                     </span>
                 </div>
@@ -31,7 +33,9 @@
                 title="NUEVO REGISTRO" 
                 class="btn btn-md btn-blue" 
                 (click)="amModalidad(undefined,am)">
-                    <i class="fa fa-plus"> Nuevo</i>
+                    <i class="fa fa-plus"> 
+                        <span class="d-none d-lg-inline ml-1">Nuevo</span>
+                    </i>
                 </button>
             </div>
         </div>
@@ -83,7 +87,9 @@
                             class="btn btn-sm btn-warning mr-1" 
                             title="EDITAR REGISTRO" 
                             (click)="amModalidad(modalidad,am)">
-                                <i class="fa fa-edit"> Editar</i>
+                                <i class="fa fa-edit"> 
+                                    <span class="d-none d-lg-inline ml-1">Editar</span>
+                                </i>
                             </a>
                             <a 
                             href="javascript:void(0)" 
@@ -91,7 +97,9 @@
                             title="DAR DE BAJA EL REGISTRO" 
                             (click)="deshabilitarModalidad(modalidad)"
                             [hidden]="!modalidad.estado">
-                                <i class="fa fa-trash"> DAR DE BAJA</i>
+                                <i class="fa fa-trash"> 
+                                    <span class="d-none d-lg-inline ml-1">DAR DE BAJA</span>
+                                </i>
                             </a>
                             <a 
                             href="javascript:void(0)" 
@@ -99,7 +107,9 @@
                             title="DAR DE ALTA EL REGISTRO" 
                             (click)="habilitarModalidad(modalidad)"
                             [hidden]="modalidad.estado">
-                                <i class="fa fa-check"> DAR DE ALTA</i>
+                                <i class="fa fa-check"> 
+                                    <span class="d-none d-lg-inline ml-1">DAR DE ALTA</span> 
+                                </i>
                             </a>
                         </td>
                     </tr>

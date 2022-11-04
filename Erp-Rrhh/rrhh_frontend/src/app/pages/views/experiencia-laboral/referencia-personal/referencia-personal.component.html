@@ -1,0 +1,143 @@
+  <div [ngClass]="referencias?.length === 0 ? 'p-t-10 m-b-0' : 'p-t-2'">
+  <div class="alert alert-info mb-3" *ngIf="referencias?.length === 0">
+    No existe registros
+    <button
+      type="button"
+      class="boton-agregar btn btn-success boton"
+      (click)="amReferenciaPersonal(undefined, am)"
+    >
+      <i class="fa fa-plus"></i> Agregar referencia personal
+    </button>
+  </div>
+  <table class="table table-hover table-striped" *ngIf="referencias?.length > 0">
+    <thead>
+      <tr><th colspan="8" class="bg-black-lighter text-white boton">Referencias Personales</th></tr>
+      <tr>
+        <th>Nro.</th>
+        <th>Nombre supervisor</th>
+        <th>Cargo supervisor</th>
+        <th>Correo electrónico</th>
+        <th>Teléfono</th>
+        <th class="text-center">Opciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let referencia of referencias; let i = index">
+        <td>{{ i + 1 }}</td>
+        <td>{{ referencia.nombreSupervisor }}</td>
+        <td>{{ referencia.cargoSupervisor }}</td>
+        <td>{{ referencia.correoElectronico }}</td>
+        <td>{{ referencia.telefono }}</td>
+        <td class="text-center">
+          <a
+            href="javascript:void(0)"
+            class="btn btn-sm btn-warning mr-1"
+            title="EDITAR REFERENCIA PERSONAL"
+            (click)="amReferenciaPersonal(referencia, am)"
+          >
+            <i class="fa fa-edit"></i>
+          </a>
+          <a
+            href="javascript:void(0)"
+            class="btn btn-sm btn-danger mr-1"
+            title="ANULAR REGISTRO"
+            (click)="eliminarRegistro(referencia.idReferenciaPersonal)"
+          >
+            <i class="fa fa-trash"></i>
+          </a>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+<ng-template #am let-c="close" let-d="dismiss">
+  <div class="modal-header bg-info text-white">
+    <h4 class="modal-title">{{ tituloModal }}</h4>
+  </div>
+  <div class="modal-body">
+    <p>Todos los campos con <span class="text-danger">(*)</span> son obligatorios</p>
+    <form class="form-horizontal form-bordered" name="referencia" #referenciaForm="ngForm">
+      <div class="form-group row">
+        <label class="col-md-3 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Nombre del supervisor: </label>
+        <div class="col-md-6 p-l-5 p-r-5">
+          <input
+            type="text"
+            class="form-control"
+            name="nombre"
+            #nombresupervisor="ngModel"
+            [(ngModel)]="objReferenciaPersonalClonado.nombreSupervisor"
+            [ngClass]="{'is-invalid': nombresupervisor.invalid && nombresupervisor.touched || nombresupervisor.invalid && referenciaForm.submitted,
+            'is-valid': nombresupervisor.valid && nombresupervisor.touched || nombresupervisor.valid && referenciaForm.submitted}"
+            (ngModelChange)="objReferenciaPersonalClonado.nombreSupervisor = $event.toUpperCase()"
+            required
+          />
+        </div>
+      </div>
+      <div class="form-group row">
+        <label class="col-md-3 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Cargo del supervisor: </label>
+        <div class="col-md-6 p-l-5 p-r-5">
+          <input
+            type="text"
+            class="form-control"
+            name="cargo"
+            #cargosupervisor="ngModel"
+            [(ngModel)]="objReferenciaPersonalClonado.cargoSupervisor"
+            [ngClass]="{'is-invalid': cargosupervisor.invalid && cargosupervisor.touched || cargosupervisor.invalid && referenciaForm.submitted,
+            'is-valid': cargosupervisor.valid && cargosupervisor.touched || cargosupervisor.valid && referenciaForm.submitted}"
+            (ngModelChange)="objReferenciaPersonalClonado.cargoSupervisor = $event.toUpperCase()"
+            required
+          />
+        </div>
+      </div>
+      <div class="form-group row">
+        <label class="col-md-3 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Correo electrónico:</label>
+        <div class="col-md-3 p-l-5 p-r-5">
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control"
+              name="correo"
+              min="0"
+              [value]="1"
+              [(ngModel)]="objReferenciaPersonalClonado.correoElectronico"
+              required #correoelectronico="ngModel"
+              [ngClass]="{'is-invalid': correoelectronico.invalid && correoelectronico.touched || correoelectronico.invalid && referenciaForm.submitted,
+                    'is-valid': correoelectronico.valid && correoelectronico.touched || correoelectronico.valid && referenciaForm.submitted}"
+            >
+          </div>
+        </div>
+        <label class="col-md-2 col-form-label p-l-5 p-r-5 pr-5">Télefono</label>
+        <div class="col-md-3 p-l-5 p-r-5">
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control"
+              name="folio"
+              [(ngModel)]="objReferenciaPersonalClonado.telefono"
+            >
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <!--Botones-->
+  <div class="modal-footer">
+    <button
+      class="btn btn-success boton"
+      [disabled]="referenciaForm.invalid" [hidden]="!nuevo"
+      (click)="guardarRegistro(objReferenciaPersonalClonado)"
+    >
+      <i class="fas fa-save"></i> Guardar
+    </button>
+    <button
+      class="btn btn-success boton"
+      [disabled]="referenciaForm.invalid" [hidden]="nuevo"
+      (click)="editarRegistro(objReferenciaPersonalClonado)"
+    >
+      <i class="fas fa-save"></i> Guardar cambios
+    </button>
+    <button class="btn btn-danger boton" (click)="close()"><i class="fas fa-times"></i> Cancelar</button>
+  </div>
+</ng-template>

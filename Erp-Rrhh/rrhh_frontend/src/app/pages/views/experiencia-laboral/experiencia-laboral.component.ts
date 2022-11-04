@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {Empleado} from '../../../entities/empleado';
 import {EmpleadoService} from '../empleado/empleado.service';
 import {environment} from '../../../../environments/environment';
@@ -7,8 +7,7 @@ import {CondicionlaboralService} from '../condicionlaboral/condicionlaboral.serv
 import {FilePersonal} from '../../../entities/filepersonal';
 import {CondicionLaboral} from '../../../entities/condicionlaboral';
 import {OrganigramaDetalle} from '../../../entities/organigramadetalle';
-import {tap} from 'rxjs/operators';
-import {Curso} from '../../../entities/curso';
+import {delay, finalize, map, tap} from 'rxjs/operators';
 import {ExperienciaLaboralService} from './experiencia-laboral.service';
 import {ExperienciaLaboral} from '../../../entities/ExperienciaLaboral';
 import {NgbDate, NgbDateStruct, NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
@@ -16,11 +15,15 @@ import {InstitucionService} from '../institucion/institucion.service';
 import {Institucion} from '../../../entities/institucion';
 import {formatdatepicker} from '../../../config/constantes';
 import swal from 'sweetalert2';
+import {HttpEventType} from '@angular/common/http';
+import {getArchivoTamanioUnidad, getTamanioArchivo, validarTipoArchivo} from './CalculosUploadFile';
+import {ReferenciaPersonalService} from './referencia-personal/referencia-personal.service';
+import {ReferenciaPersonal} from '../../../entities/ReferenciaPersonal';
 
 @Component({
   selector: 'app-experiencia-laboral',
   templateUrl: './experiencia-laboral.component.html',
-  styleUrls: []
+  styleUrls: ['experiencia-laboral.component.css']
 })
 export class ExperienciaLaboralComponent implements OnInit {
 
@@ -44,6 +47,7 @@ export class ExperienciaLaboralComponent implements OnInit {
   nuevo: boolean;
   valorFechaInicioModal: NgbDateStruct;
   valorFechaTerminoModal: NgbDateStruct;
+  tipo: string;
 
   ruta: String = '/filepersonal';
   rutaCas: string = '/cas';
@@ -51,6 +55,8 @@ export class ExperienciaLaboralComponent implements OnInit {
   rutaCurso: string = '/curso';
   rutaExperienciaLaboral:  string = '/experiencialaboral';
   rutaDocumento: string = '/documento';
+  botonVerReferencias: boolean[];
+  referencias: ReferenciaPersonal[];
 
   /*******Para paginador*******/
   itemsPage: number;
@@ -65,13 +71,23 @@ export class ExperienciaLaboralComponent implements OnInit {
   pageSize: number;
   /*****************************/
 
+  /*********** Cargar Archivos **************/
+  modalUploadOptions: NgbModalOptions;
+  progreso: number;
+  archivos: any[] = [];
+  idExperienciaLaboral: number;
+  cargando: boolean;
+  estaDesabilitado: boolean;
+  smsArchivoNoValido: string;
+
   constructor(
     private activateRoute: ActivatedRoute,
     private empleadoService: EmpleadoService,
     private condicionLaboralService: CondicionlaboralService,
     private experienciaLaboralSerivice: ExperienciaLaboralService,
     private ngModal: NgbModal,
-    private institucionService: InstitucionService
+    private institucionService: InstitucionService,
+    private _referenciaPersonalService: ReferenciaPersonalService
   ) {
     this.modalOptions = {
       backdrop: 'static',
@@ -80,9 +96,23 @@ export class ExperienciaLaboralComponent implements OnInit {
       size: 'lg',
       centered: true
     };
+
+    this.modalUploadOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      centered: true,
+      size: 'xl'
+    };
   }
 
   ngOnInit() {
+    this.activateRoute.params.subscribe(
+      (params: Params) => {
+        this.tipo = params.tipo;
+      }
+    );
+
     this.tituloPanel = 'EXPERIENCIA LABORAL';
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
     this.rutaImagenDefault = `${environment.host}/image/user.png`;
@@ -93,6 +123,11 @@ export class ExperienciaLaboralComponent implements OnInit {
     );
     this.pagina = 0;
     this.buscar = '';
+    this.cargando = false;
+    this.progreso = 0;
+    this.estaDesabilitado = false;
+    this.smsArchivoNoValido = '';
+    this.botonVerReferencias = [false];
     this.getAllInstituciones();
   }
 
@@ -181,7 +216,7 @@ export class ExperienciaLaboralComponent implements OnInit {
       this.valorFechaInicioModal = new NgbDate(fechaIni.getFullYear(), fechaIni.getMonth() + 1, fechaIni.getDate() + 1);
       this.valorFechaTerminoModal = new NgbDate(fechaFin.getFullYear(), fechaFin.getMonth() + 1, fechaFin.getDate() + 1);
     } else {
-      this.titulomodal = 'Registrar experiencia laboral';
+      this.titulomodal = 'Nuevo registro';
       this.experienciaLaboral = new ExperienciaLaboral();
       this.nuevo = true;
     }
@@ -242,7 +277,7 @@ export class ExperienciaLaboralComponent implements OnInit {
     });
   }
 
-  eliminarRegistro(id: number) {
+  eliminarRegistro(experiencia: ExperienciaLaboral) {
     swal.fire({
       title: 'Esta seguro?',
       text: '¡No podrás revertir esto!',
@@ -253,8 +288,9 @@ export class ExperienciaLaboralComponent implements OnInit {
       confirmButtonText: 'Si, eliminalo!'
     }).then((result) => {
       if (result.value) {
-        this.experienciaLaboralSerivice.delete(id).subscribe((data) => {
+        this.experienciaLaboralSerivice.delete(experiencia.idExperienciaLaboral).subscribe((data) => {
           swal.fire('Eliminado!', `${data.mensaje}`, 'success');
+          // this._referenciaPersonalService.delete(experiencia.referenciaPersonal[0].idReferenciaPersonal).subscribe(() => {});
           this.getBuscarExperienciaLaboral();
         });
       }
@@ -274,4 +310,84 @@ export class ExperienciaLaboralComponent implements OnInit {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined ? false : o1.idInstitucion === o2.idInstitucion;
   }
 
+  modalUpload (experienciaLaboral: ExperienciaLaboral, subirArchivo) {
+    this.ngModal.open(subirArchivo, this.modalUploadOptions);
+    this.idExperienciaLaboral =  experienciaLaboral.idExperienciaLaboral;
+    this.archivos = [];
+    this.progreso = 0;
+    this.estaDesabilitado = false;
+    this.smsArchivoNoValido = '';
+  }
+
+  seleccionarArchivo(event) {
+    this.smsArchivoNoValido = '';
+    const reader = new FileReader();
+    if (event.target.files && event.target.files.length) {
+      if (!validarTipoArchivo(event.target.files[0])) {
+        this.smsArchivoNoValido = 'El tipo de archivo no esta permitido';
+        // return;
+      }
+      const { name, size, type } = event.target.files[0];
+      const [file] = event.target.files;
+      reader.readAsDataURL(file);
+      reader.onload = () => {
+        this.archivos.push({
+          nombre: name,
+          tamanio: getTamanioArchivo(size) + ' ' + getArchivoTamanioUnidad(size),
+          tipo: type,
+          progreso: 0,
+          img: this.smsArchivoNoValido.length > 0 ? '' :  reader.result as string,
+          archivo: event.target.files[0],
+          error: this.smsArchivoNoValido
+        });
+      };
+    }
+  }
+
+  iniciarCarga() {
+    this.cargando = true;
+    this.estaDesabilitado = true;
+    this.experienciaLaboralSerivice.subirRespaldo(this.archivos[0].archivo, this.idExperienciaLaboral).pipe(
+      delay(2000),
+      finalize(() => {
+        // Do some work after complete...
+        this.cargando = false;
+        // this.archivos = [];
+        // this.idExperienciaLaboral = null;
+        // this.progreso = 0;
+        // this.getBuscarExperienciaLaboral();
+      })
+    )
+      .subscribe((event) => {
+        if (event.type === HttpEventType.UploadProgress) {
+          this.progreso = Math.round((event.loaded / event.total) * 100);
+        } else if (event.type === HttpEventType.Response) {
+          const response: any = event.body;
+          // this.ngModal.dismissAll();
+          swal.fire(
+            'El archivo se subio correctamente',
+            `<b>mensaje</b> : ${response.mensaje}`,
+            'success'
+          ).then(() => this.ngModal.dismissAll());
+        }
+      });
+  }
+
+  cancelarCarga(index: number) {
+    this.archivos.splice(index, 1);
+    this.progreso = 0;
+    this.smsArchivoNoValido = '';
+  }
+
+  cancelarTodasLasCargar() {
+    this.archivos.splice(0, this.archivos.length);
+    this.smsArchivoNoValido = '';
+  }
+
+  getReferencias(id: number) {
+    this.referencias = [];
+    this._referenciaPersonalService.findByIdExperienciaLaboral(id).subscribe((data: ReferenciaPersonal[]) => {
+      this.referencias = data;
+    });
+  }
 }

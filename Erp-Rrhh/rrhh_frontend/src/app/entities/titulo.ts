@@ -1,5 +1,6 @@
 import { FilePersonal } from './filepersonal';
 import { Institucion } from './institucion';
+import { Pais } from './Pais';
 
 export class Titulo {
 
@@ -13,4 +14,5 @@ export class Titulo {
 
     filePersonal: FilePersonal;
     institucion: Institucion;
+    pais: Pais;
 }

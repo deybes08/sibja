@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="titulos" pageWidth="593" pageHeight="792" whenNoDataType="AllSectionsNoDetail" columnWidth="593" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="bbcd38cc-8949-46b5-976c-cc5171bdb237">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataSourcePbja"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BackupDeybes"/>
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
@@ -14,9 +14,10 @@
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
 	<parameter name="idFilePersonal" class="java.lang.Long"/>
 	<queryString>
-		<![CDATA[select t.*, cf.centro_formacion from rrhh.titulo t
-inner join rrhh.centro_formacion cf on cf.id_centro_formacion = t.id_centro_cormacion
-where id_file_personal = $P{idFilePersonal} 
+		<![CDATA[select t.*, i.institucion from rrhh.titulo t
+--inner join rrhh.centro_formacion cf on cf.id_centro_formacion = t.id_centro_cormacion
+inner join rrhh.institucion i on t.id_institucion = i.id_institucion
+where t.id_file_personal = $P{idFilePersonal} 
 order by fechaobtenida desc]]>
 	</queryString>
 	<field name="id_titulo" class="java.lang.Long">
@@ -64,15 +65,25 @@ order by fechaobtenida desc]]>
 		<property name="com.jaspersoft.studio.field.label" value="id_file_personal"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="titulo"/>
 	</field>
-	<field name="id_centro_cormacion" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="id_centro_cormacion"/>
-		<property name="com.jaspersoft.studio.field.label" value="id_centro_cormacion"/>
+	<field name="id_institucion" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_institucion"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_institucion"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="titulo"/>
 	</field>
-	<field name="centro_formacion" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="centro_formacion"/>
-		<property name="com.jaspersoft.studio.field.label" value="centro_formacion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="centro_formacion"/>
+	<field name="id_parametrica" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_parametrica"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_parametrica"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="titulo"/>
+	</field>
+	<field name="id_pais" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_pais"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_pais"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="titulo"/>
+	</field>
+	<field name="institucion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="institucion"/>
+		<property name="com.jaspersoft.studio.field.label" value="institucion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="institucion"/>
 	</field>
 	<variable name="contador" class="java.lang.Integer">
 		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
@@ -186,7 +197,7 @@ order by fechaobtenida desc]]>
 					<font fontName="Arial" size="8"/>
 					<paragraph leftIndent="3"/>
 				</textElement>
-				<text><![CDATA[Folio]]></text>
+				<text><![CDATA[Número título]]></text>
 			</staticText>
 			<staticText>
 				<reportElement mode="Opaque" x="531" y="36" width="61" height="20" backcolor="#FFC300" uuid="ef63e408-f297-4dab-8bd8-c660f944f634">
@@ -278,7 +289,7 @@ order by fechaobtenida desc]]>
 					<font fontName="Arial" size="8"/>
 					<paragraph leftIndent="3"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{centro_formacion}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{institucion}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="ScaleFont" isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="302" y="2" width="80" height="20" backcolor="#FAFAFA" uuid="73ce5b6d-1319-4ee5-8bbe-e0bebf8f9e8a">

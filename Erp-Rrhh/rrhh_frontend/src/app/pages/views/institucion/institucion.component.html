@@ -18,7 +18,9 @@
                         class="btn btn-info" 
                         type="button" 
                         title="BUSCAR" >
-                          <i class="fa fa-search"> Buscar</i>
+                          <i class="fa fa-search"> 
+                            <span class="d-none d-lg-inline ml-1">Buscar</span>
+                          </i>
                         </button>
                     </span>
                 </div>
@@ -29,7 +31,9 @@
                 title="NUEVO REGISTRO" 
                 class="btn btn-md btn-primary" 
                 (click)="amInstitucion(undefined,am)">
-                  <i class="fa fa-plus"> Nuevo</i>
+                  <i class="fa fa-plus"> 
+                    <span class="d-none d-lg-inline ml-1">Nuevo</span>
+                  </i>
                 </button>
             </div>
         </div>
@@ -46,7 +50,6 @@
                   <tr>
                     <th>NRO.</th>
                     <th>INSTITUCION</th>
-                    <th>PAIS</th>
                     <th>CONDICION</th>
                     <th class="text-center">OPCIONES</th>
                   </tr>
@@ -57,7 +60,6 @@
                           <td>
                             <b class="text-info">{{institucion.institucion}}</b>
                           </td>
-                          <td>{{institucion.pais.descripcionPais}}</td>
                           <td>
                             <span 
                             class="badge badge-info"
@@ -77,14 +79,18 @@
                               class="btn btn-sm btn-warning mr-1" 
                               title="EDITAR REGISTRO" 
                               (click)="amInstitucion(institucion,am)">
-                                <i class="fa fa-edit"> Editar</i>
+                                <i class="fa fa-edit"> 
+                                  <span class="d-none d-lg-inline ml-1">Editar</span>
+                                </i>
                               </a>
                               <a 
                               href="javascript:void(0)" 
                               class="btn btn-sm btn-danger" 
                               title="ELIMINAR REGISTRO" 
                               (click)="delete(institucion)">
-                                <i class="fa fa-trash"> Eliminar</i>
+                                <i class="fa fa-trash"> 
+                                  <span class="d-none d-lg-inline ml-1">Eliminar</span>
+                                </i>
                               </a>
                           </td>
                       </tr>
@@ -135,28 +141,6 @@
             required>
             <div class="invalid-feedback">
               <strong *ngIf="institu?.errors?.required">
-                Campo requerido
-              </strong>
-            </div>
-          </div>
-          <div class="form-group col-md-12">
-            <b class="text-danger">*</b>
-            <label for="pais">Pais</label>
-            <select
-            class="form-control small p-l-5 p-r-5"
-            name="pais"
-            [compareWith]="compararPais"
-            #pais="ngModel"
-            [(ngModel)]="institucion.pais"
-            [ngClass]="{'is-invalid': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
-            required
-            >
-              <option *ngFor="let pais of paises" [ngValue]="pais">
-                {{ pais.descripcionPais }}
-              </option>
-            </select>
-            <div class="invalid-feedback">
-              <strong *ngIf="pais?.errors?.required">
                 Campo requerido
               </strong>
             </div>

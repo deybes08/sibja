@@ -68,10 +68,10 @@ const routes: Routes = [
   { path: 'tipomemorandum', component: TipomemorandumComponent, canActivate: [AuthGuard], data: { title: 'Tipo Memorandum' } },
   { path: 'memorandum/:idempleado/:tipo', component: MemorandumComponent, canActivate: [AuthGuard], data: { title: 'Memorandum' } },
   { path: 'institucion', component: InstitucionComponent, canActivate: [AuthGuard], data: { title: 'Institucion' } },
-  { path: 'titulo/:idempleado', component: TituloComponent, data: { title: 'Titulo' } },
-  { path: 'curso/:idempleado', component: CursoComponent, data: { title: 'Curso' } },
+  { path: 'titulo/:idempleado/:tipo', component: TituloComponent, data: { title: 'Titulo' } },
+  { path: 'curso/:idempleado/:tipo', component: CursoComponent, data: { title: 'Curso' } },
   { path: 'cas/:idempleado', component: CasComponent, data: { title: 'Cas' } },
-  { path: 'documento/:idempleado', component: DocumentoComponent, data: { title: 'Documento' } },
+  { path: 'documento/:idempleado/:tipo', component: DocumentoComponent, data: { title: 'Documento' } },
   { path: 'requisito', component: RequisitoComponent, canActivate: [AuthGuard], data: { title: 'Requisito' } },
   { path: 'oficina', component: OficinaComponent, canActivate: [AuthGuard], data: { title: 'Oficina' } },
   { path: 'detalleRequisitos', component: DetalleRequisitoComponent, canActivate: [AuthGuard], data: { title: 'Detalle Requisitos' } },
@@ -85,7 +85,7 @@ const routes: Routes = [
   { path: 'listadoGeneralAcefalias', component: ReporteGeneralComponent, canActivate: [AuthGuard], data: { title: 'Reporte General Acefalías' } },
   { path: 'autorizarPermisosEspeciales', component: AutorizarPermisosEspecialesComponent, canActivate: [AuthGuard], data: { title: 'Autorizar Permisos Especiales' } },
   { path: 'modalidad', component: ModalidadComponent, canActivate: [AuthGuard], data: { title: 'Modalidad' } },
-  { path: 'experiencialaboral/:idempleado', component: ExperienciaLaboralComponent, data: { title: 'Experiencia Laboral' } }
+  { path: 'experiencialaboral/:idempleado/:tipo', component: ExperienciaLaboralComponent, data: { title: 'Experiencia Laboral' } }
 ];
 
 @NgModule({

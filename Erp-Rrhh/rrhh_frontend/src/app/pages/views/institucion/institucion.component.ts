@@ -16,8 +16,6 @@ export class InstitucionComponent implements OnInit {
   tituloPanel: string = "INSTITUCIONES";
   instituciones: Institucion[];
   institucion: Institucion;
-  paises: Pais[];
-  pais: Pais;
 
   total: number;
   modalOptions: NgbModalOptions;
@@ -39,8 +37,7 @@ export class InstitucionComponent implements OnInit {
 
   constructor(
     private institucionService: InstitucionService, 
-    private ngModal:NgbModal,
-    private paisService: PaisService
+    private ngModal:NgbModal
   ) {
     this.modalOptions= {
       backdrop: 'static',
@@ -52,7 +49,6 @@ export class InstitucionComponent implements OnInit {
   ngOnInit() {
     this.estadoBoton = true;
     this.getBuscarInstitucion();
-    this.getAllPaisesHabilitados();
   }
 
   getBuscarInstitucion() {
@@ -70,13 +66,6 @@ export class InstitucionComponent implements OnInit {
       this.currenPage = response.pageable.pageNumber+1;
       this.totalElements = response.totalElements;
       this.totalPages = response.totalPages;
-    });
-  }
-
-  getAllPaisesHabilitados() {
-    this.paisService.getAllPaisHabilitados()
-    .subscribe((response) => {
-      this.paises = response;
     });
   }
 
