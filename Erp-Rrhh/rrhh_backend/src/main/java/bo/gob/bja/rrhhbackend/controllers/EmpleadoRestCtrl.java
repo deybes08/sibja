@@ -155,7 +155,7 @@ public class EmpleadoRestCtrl {
 
     @GetMapping("/empleado/administrativo/page/{page}/{nombre}")
     public Page<AdministrativoDTO> EmpleadosAdministrativos(@PathVariable Integer page, @PathVariable String nombre) {
-
+        
         Page<AdministrativoDTO> administrativo = administrativoService.listarAdministrativos(nombre, PageRequest.of(page, 10));
 
         if (administrativo.isEmpty() && page != 0) {
@@ -167,7 +167,7 @@ public class EmpleadoRestCtrl {
 
     @GetMapping("/empleado/medico/page/{page}/{nombre}")
     public Page<MedicoDTO> EmpleadosMedicos(@PathVariable Integer page, @PathVariable String nombre) {
-
+        System.out.println("nombre: "+nombre);
         Page<MedicoDTO> medico = medicoService.listarMedicos(nombre, PageRequest.of(page, 10));
 
         if (medico.isEmpty() && page != 0) {

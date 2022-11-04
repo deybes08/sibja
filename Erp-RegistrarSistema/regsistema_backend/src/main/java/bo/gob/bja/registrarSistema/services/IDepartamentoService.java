@@ -23,4 +23,6 @@ public interface IDepartamentoService {
     public Departamento departamentosBaseTrabajo(Long idusuario);
 
     public List<Departamento> departamentoSinAsignar(Long idusuario);
+    
+    public List<Departamento> departamentoInfraestructura(Long id);
 }

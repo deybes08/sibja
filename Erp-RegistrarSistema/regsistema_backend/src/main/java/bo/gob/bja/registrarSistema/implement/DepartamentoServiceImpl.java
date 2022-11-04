@@ -11,14 +11,14 @@ import bo.gob.bja.registrarSistema.entities.Departamento;
 import bo.gob.bja.registrarSistema.services.IDepartamentoService;
 
 @Service
-public class DepartamentoServiceImpl implements IDepartamentoService{
-    
+public class DepartamentoServiceImpl implements IDepartamentoService {
+
     @Autowired
     private IDepartamentoDao departamentoDao;
-    
+
     @Override
     @Transactional(readOnly = true)
-    public List<Departamento> findAll(){
+    public List<Departamento> findAll() {
         return (List<Departamento>) departamentoDao.findAll();
     }
 
@@ -42,7 +42,7 @@ public class DepartamentoServiceImpl implements IDepartamentoService{
 
     @Override
     @Transactional(readOnly = true)
-    public List<Departamento> findByDepartamentos(String buscarDepartamento){
+    public List<Departamento> findByDepartamentos(String buscarDepartamento) {
         return (List<Departamento>) departamentoDao.findByDepartamentos(buscarDepartamento);
     }
 
@@ -51,20 +51,27 @@ public class DepartamentoServiceImpl implements IDepartamentoService{
         return departamentoDao.findByEstadoTrue();
     }
 
-	@Override
+    @Override
     @Transactional(readOnly = true)
-	public List<Departamento> departamentosAsignados(Long idusuario) {
+    public List<Departamento> departamentosAsignados(Long idusuario) {
         return (List<Departamento>) departamentoDao.departamentosAsignados(idusuario);
-	}
+    }
 
-	@Override
+    @Override
     @Transactional(readOnly = true)
-	public Departamento departamentosBaseTrabajo(Long idusuario) {
+    public Departamento departamentosBaseTrabajo(Long idusuario) {
         return departamentoDao.departamentosBaseTrabajo(idusuario);
-	}
+    }
 
     @Override
     public List<Departamento> departamentoSinAsignar(Long idusuario) {
         return departamentoDao.departamentoSinAsignar(idusuario);
     }
+
+    @Override
+    public List<Departamento> departamentoInfraestructura(Long id) {
+        return departamentoDao.departamentoInfraestructura(id);
+    }
+    
+    
 }
