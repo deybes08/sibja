@@ -37,8 +37,8 @@ public class EntregaPaquete implements Serializable{
 
     @Column(name = "nro_distribucion")
     private Long nroDistribucion;
-    @Column(name = "es_brigada")
-    private boolean esbrigada;
+    @Column(name = "entregado_brigada")
+    private Boolean entregadoBrigada;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
@@ -50,9 +50,4 @@ public class EntregaPaquete implements Serializable{
     @JoinColumn(name = "idPuntoDistribucionSedem")
     private PuntoDistribucionSedem puntoDistribucionSedem;
 
-    // @PrePersist
-    // public void prePersist() {
-    //     fechaEntrega = LocalDate.now();
-    //     horaEntrega = LocalTime.now();
-    // }
 }

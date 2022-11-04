@@ -6,4 +6,5 @@ import bo.gob.bja.pbja.entities.SucursalSedem;
 
 public interface ISucursalSedemDao extends JpaRepository<SucursalSedem, Long>{
     
+    SucursalSedem findByCodigoPuntoDistribucion(String codigo);
 }

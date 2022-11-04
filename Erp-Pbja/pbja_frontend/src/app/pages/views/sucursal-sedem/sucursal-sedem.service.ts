@@ -56,4 +56,14 @@ export class SucursalSedemService {
   getConsultaSucursalSedem(): Observable<any> {
     return this.http.get<any>(`${this.hostSedem}`, {headers: {passport: this.keySedem}});
   }
+
+  getSucursalSedemPorCodigoPuntoDistribucion(codigo: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/codigoPuntoDistribucion/${codigo}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        return throwError(e);
+      })
+    );
+  }
+
 }

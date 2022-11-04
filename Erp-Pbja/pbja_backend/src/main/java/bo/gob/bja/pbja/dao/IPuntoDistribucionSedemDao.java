@@ -9,4 +9,6 @@ import bo.gob.bja.pbja.entities.PuntoDistribucionSedem;
 public interface IPuntoDistribucionSedemDao extends JpaRepository<PuntoDistribucionSedem, Long>{
     
     Page<PuntoDistribucionSedem> findByMunicipioIdMunicipio(Long idMunicipio, Pageable pageable);
+
+    PuntoDistribucionSedem findByCodigoPuntoDistribucion(String codigo);
 }

@@ -36,6 +36,7 @@ export class PuntoDistribucionComponent implements OnInit {
   tituloPanel: string = 'PUNTOS DE DISTRIBUCION';
   verComboProvincia: Boolean = true;
   verComboMunicipio: Boolean = true;
+  verBotonSedem: Boolean = true;
   total: number = 0;
   modalOptions: NgbModalOptions;
   titulo: string;
@@ -240,6 +241,8 @@ export class PuntoDistribucionComponent implements OnInit {
   }
 
   actualizarPuntosSedem(){
+    this.verBotonSedem = false;
+
     this.sucursalSedemService.getConsultaSucursalSedem()
     .subscribe((response) => {
       this.respuestaSedem = response;
@@ -262,31 +265,98 @@ export class PuntoDistribucionComponent implements OnInit {
         sucursal.nombre = element.Nombre;
         sucursal.provincia = element.Provincia;
 
-        this.sucursalSedemService.createSucursalSedem(sucursal)
+        this.sucursalSedemService.getSucursalSedemPorCodigoPuntoDistribucion(sucursal.codigoPuntoDistribucion)
         .subscribe((response) => {
-          sucursal = response.sucursalSedem;
-          this.sucursalSedems.push(sucursal);
 
-          var punto = new PuntoDistribucionSedem();
-          punto.codigoPuntoDistribucion = sucursal.codigoPuntoDistribucion;
-          punto.direccion = sucursal.direccion;
-          punto.estado = sucursal.estado;
-          punto.nombre = sucursal.nombre;
-          punto.latitud = sucursal.lat;
-          punto.longitud = sucursal.lon;
-          punto.tipoPuntoDistribucion = this.tipoPuntoDistribuciones[0];
-
-          this.municipioService.getMunicipioPorCodigo(element.Codmunicipio)
-          .subscribe((response) => {
-            punto.municipio = response;
-  
-            this.puntoDistribucionService.createPuntoDistribucion(punto)
+          if(response.mensaje != 'OK'){
+            this.sucursalSedemService.createSucursalSedem(sucursal)
             .subscribe((response) => {
-              punto = response;
-              
+              sucursal = response.sucursalSedem;
+              this.sucursalSedems.push(sucursal);
+    
+              var punto = new PuntoDistribucionSedem();
+              punto.codigoPuntoDistribucion = sucursal.codigoPuntoDistribucion;
+              punto.direccion = sucursal.direccion;
+              punto.estado = sucursal.estado;
+              punto.nombre = sucursal.nombre;
+              punto.latitud = sucursal.lat;
+              punto.longitud = sucursal.lon;
+              punto.tipoPuntoDistribucion = this.tipoPuntoDistribuciones[0];
+    
+              this.municipioService.getMunicipioPorCodigo(element.Codmunicipio)
+              .subscribe((response) => {
+                punto.municipio = response;
+      
+                this.puntoDistribucionService.createPuntoDistribucion(punto)
+                .subscribe((response) => {
+                  punto = response;
+                  
+                  nro++;
+                  if(this.respuestaSedem.Object.length == nro){
+                    this.mensajeCompletado = 'COMPLETADO';
+                    this.verBotonSedem = true;
+                  }
+                  else{
+                    if(this.mensajeCompletado.length < 5){
+                      this.mensajeCompletado = this.mensajeCompletado + '.';
+                    }
+                    else{
+                      this.mensajeCompletado = '.';
+                    }
+                  }
+
+                });
+              });
+    
+            });
+
+          }
+          else{
+            if(response.sucursalSedem.estado != sucursal.estado){
+              sucursal = response.sucursalSedem;
+              this.sucursalSedemService.updateSucursalSedem(sucursal)
+              .subscribe((response) => {
+                this.sucursalSedems.push(sucursal);
+
+                var punto = new PuntoDistribucionSedem();
+                punto.codigoPuntoDistribucion = sucursal.codigoPuntoDistribucion;
+                punto.direccion = sucursal.direccion;
+                punto.estado = sucursal.estado;
+                punto.nombre = sucursal.nombre;
+                punto.latitud = sucursal.lat;
+                punto.longitud = sucursal.lon;
+                punto.tipoPuntoDistribucion = this.tipoPuntoDistribuciones[0];
+
+                this.puntoDistribucionService.updatePuntoDistribucionPorCodigo(punto)
+                .subscribe((response) => {
+                  punto = response.puntoDistribucion;
+
+                  nro++;
+                  if(this.respuestaSedem.Object.length == nro){
+                    this.mensajeCompletado = 'COMPLETADO';
+                    this.verBotonSedem = true;
+                  }
+                  else{
+                    if(this.mensajeCompletado.length < 5){
+                      this.mensajeCompletado = this.mensajeCompletado + '.';
+                    }
+                    else{
+                      this.mensajeCompletado = '.';
+                    }
+                  }
+
+                });
+
+              });
+            }
+            else{
+              sucursal = response.sucursalSedem;
+              console.log("sin cambios " + sucursal.codigoPuntoDistribucion);
+              this.sucursalSedems.push(sucursal);
               nro++;
               if(this.respuestaSedem.Object.length == nro){
                 this.mensajeCompletado = 'COMPLETADO';
+                this.verBotonSedem = true;
               }
               else{
                 if(this.mensajeCompletado.length < 5){
@@ -296,13 +366,13 @@ export class PuntoDistribucionComponent implements OnInit {
                   this.mensajeCompletado = '.';
                 }
               }
-            });
-          });
-
+            }
+            
+          }
         });
 
       });
-      
+
       swal.fire({
         title: 'Actualizar Registro',
         html:

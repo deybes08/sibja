@@ -127,4 +127,28 @@ public class SucursalSedemRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
     }
+
+    @GetMapping("/sucursalSedem/codigoPuntoDistribucion/{codigo}")
+    public ResponseEntity<?> findByCodigoPuntoDistribucion(@PathVariable String codigo){
+
+        SucursalSedem sucursalSedem = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            sucursalSedem = sucursalSedemService.findByCodigoPuntoDistribucion(codigo);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        if (sucursalSedem == null) {
+            response.put("mensaje", "El Código: ".concat(codigo.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+        } 
+
+        response.put("mensaje", "OK");
+        response.put("sucursalSedem", sucursalSedem);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+    }
+
 }

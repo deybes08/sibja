@@ -56,4 +56,16 @@ export class PuntoDistribucionService {
       })
     );
   }
+
+  updatePuntoDistribucionPorCodigo(puntoDistribucion: PuntoDistribucionSedem):Observable<any>{
+    return this.http.put<any>(`${this.host}/${puntoDistribucion.codigoPuntoDistribucion}`, puntoDistribucion).pipe(
+      catchError(e=>{
+        if(e.status == 400){
+          return throwError(e);
+        }
+        console.error(e.error.mensaje);
+        return throwError(e);
+      })
+    );
+  }
 }

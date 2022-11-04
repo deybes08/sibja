@@ -13,4 +13,6 @@ public interface ISucursalSedemService {
     public SucursalSedem save(SucursalSedem TipoPuntoDistribucion);
 
     public void delete(Long id);
+
+    public SucursalSedem findByCodigoPuntoDistribucion(String codigo);
 }

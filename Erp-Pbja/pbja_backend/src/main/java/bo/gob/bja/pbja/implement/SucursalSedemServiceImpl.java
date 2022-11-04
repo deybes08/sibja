@@ -41,4 +41,9 @@ public class SucursalSedemServiceImpl implements ISucursalSedemService{
     public void delete(Long id) {
         sucursalSedemDao.deleteById(id);
     }
+
+    @Override
+    public SucursalSedem findByCodigoPuntoDistribucion(String codigo) {
+        return sucursalSedemDao.findByCodigoPuntoDistribucion(codigo);
+    }
 }

@@ -89,7 +89,7 @@ public class EntregaPaqueteRestCtrl {
             entregaPaqueteActual.setFechaEntrega(entregaPaquete.getFechaEntrega());
             entregaPaqueteActual.setHoraEntrega(entregaPaquete.getHoraEntrega());
             entregaPaqueteActual.setNroDistribucion(entregaPaquete.getNroDistribucion());
-            entregaPaqueteActual.setEsBrigada(entregaPaquete.getEsBrigada());
+            entregaPaqueteActual.setEntregadoBrigada(entregaPaquete.getEntregadoBrigada());
             entregaPaqueteActual.setPaqueteHabilitado(entregaPaquete.getPaqueteHabilitado());
             entregaPaqueteActual.setPuntoDistribucionSedem(entregaPaquete.getPuntoDistribucionSedem());
 
