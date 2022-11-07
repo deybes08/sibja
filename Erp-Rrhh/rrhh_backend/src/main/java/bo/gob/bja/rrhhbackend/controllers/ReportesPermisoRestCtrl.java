@@ -50,7 +50,7 @@ public class ReportesPermisoRestCtrl {
 
         /*Path dirlogo1 = Paths.get(rutalogo).resolve("minsadep.png").toAbsolutePath();
         Path dirlogo2 = Paths.get(rutalogo).resolve("redirh.png").toAbsolutePath();*/
-        Path dircabecera = Paths.get(rutalogo).resolve("cabecera.png").toAbsolutePath();
+        Path dircabecera = Paths.get(rutalogo).resolve("cabecera-ultm.png").toAbsolutePath();
     	Path reporte = Paths.get(rutareporte + "/permisos").resolve("SolicitudPermisos.jrxml").toAbsolutePath();
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());

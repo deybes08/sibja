@@ -7,12 +7,14 @@ import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicLong;
 
 import bo.gob.bja.rrhhbackend.dto.PermisoHorasDTO;
-import bo.gob.bja.rrhhbackend.entities.FilePersonal;
-import bo.gob.bja.rrhhbackend.entities.Usuario;
-import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
-import bo.gob.bja.rrhhbackend.services.IUsuarioService;
+import bo.gob.bja.rrhhbackend.entities.*;
+import bo.gob.bja.rrhhbackend.services.*;
+import bo.gob.bja.rrhhbackend.utils.Utils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
@@ -31,9 +33,6 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.rrhhbackend.entities.Permiso;
-import bo.gob.bja.rrhhbackend.services.IPermisoService;
-
 @RestController
 @RequestMapping("/api")
 public class PermisoRestCtrl {
@@ -46,6 +45,12 @@ public class PermisoRestCtrl {
 
     @Autowired
     private IFilePersonalService fllePersonalService;
+
+    @Autowired
+    private ICorrelativoService correlativoService;
+
+    @Autowired
+    private IGestionService gestionService;
     
     @GetMapping("/permiso")
     public List<Permiso> index(){
@@ -116,7 +121,7 @@ public class PermisoRestCtrl {
     /****************************************************************/
 
     @PostMapping("/permiso")
-    public ResponseEntity<?> create(@RequestBody Permiso permiso) {
+    public synchronized ResponseEntity<?> create(@RequestBody Permiso permiso) {
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
@@ -124,13 +129,26 @@ public class PermisoRestCtrl {
 
         Integer cantidadHorasMaximo = permiso.getTipoPermiso().getCantidadMaxima();
         String unidadTiempo = permiso.getTipoPermiso().getUnidadTiempo();
+        String textQRCode = "";
 
         Permiso permisonew = null;
         Map<String, Object> response = new HashMap<>();
 
         if (!permiso.getTipoPermiso().getUnidadTiempo().equals("HORAS")) {
             try {
+                Gestion gestion = obtenerGestionActual();
+                Integer contador = obtenerContador();
+                Integer nro_correlativo = Utils.generarCorrelativo(Integer.parseInt(gestion.getGestion()), contador);
+                Correlativo correlativo = new Correlativo();
+                correlativo.setGestion(gestion);
+                correlativo.setNombre("permisos");
+                correlativo.setContador(nro_correlativo);
+                correlativoService.save(correlativo);
                 permiso.setFechaSolicitud(LocalDate.now());
+                permiso.setCorrelativo(correlativo);
+                permiso.setNroFormulario(Utils.generarCodigoCorrelativo(gestion.getGestion(), nro_correlativo));
+                textQRCode = "Nro. Fromulario: " + permiso.getNroFormulario() + "\nFuncionario: " + permiso.getFilePersonal().getEmpleado().getNombres() + " " + permiso.getFilePersonal().getEmpleado().getPrimerApellido() + " " + permiso.getFilePersonal().getEmpleado().getSegundoApellido() + " ";
+                permiso.setBarCode(Utils.generarByteQRCode(textQRCode, 250, 250));
                 permisonew = permisoService.save(permiso);
             } catch (DataAccessException e) {
                 response.put("mensaje", "Error al realizar la consulta en la base de datos");
@@ -143,7 +161,19 @@ public class PermisoRestCtrl {
             Integer verificar = verificarHorasAcumuladas(cantidadHorasMaximo, filePersonal.getIdFilePersonal(), permiso.getTipoPermiso().getIdLimitePermitido(), mes, permiso);
             if (verificar == -1 || verificar == 0) {
                 try {
+                    Gestion gestion = obtenerGestionActual();
+                    Integer contador = obtenerContador();
+                    Integer nro_correlativo = Utils.generarCorrelativo(Integer.parseInt(gestion.getGestion()), contador);
+                    Correlativo correlativo = new Correlativo();
+                    correlativo.setGestion(gestion);
+                    correlativo.setNombre("permisos");
+                    correlativo.setContador(nro_correlativo);
+                    correlativoService.save(correlativo);
                     permiso.setFechaSolicitud(LocalDate.now());
+                    permiso.setCorrelativo(correlativo);
+                    permiso.setNroFormulario(Utils.generarCodigoCorrelativo(gestion.getGestion(), nro_correlativo));
+                    textQRCode = "Nro. Fromulario: " + permiso.getNroFormulario() + "\nFuncioanrio: " + permiso.getFilePersonal().getEmpleado().getNombres() + " " + permiso.getFilePersonal().getEmpleado().getPrimerApellido() + " " + permiso.getFilePersonal().getEmpleado().getSegundoApellido() + " ";
+                    permiso.setBarCode(Utils.generarByteQRCode(textQRCode, 250, 250));
                     permisonew = permisoService.save(permiso);
                 } catch (DataAccessException e) {
                     response.put("mensaje", "Error al realizar la consulta en la base de datos");
@@ -317,5 +347,17 @@ public class PermisoRestCtrl {
         // horasAcumuladas = LocalTime.parse(hrsAcumuladas);
         horasAcumuladas = LocalTime.of(horas, minutos);
         return horasAcumuladas.compareTo(horaPermitidaMaxima);
+    }
+
+    public Gestion obtenerGestionActual() {
+        Gestion gestionActual;
+        gestionActual = gestionService.obtenerGestionVigente();
+        return gestionActual;
+    }
+
+
+    @GetMapping("/permiso/contador")
+    public Integer obtenerContador() {
+        return correlativoService.obtenerContadorPorTipoNombre("permisos");
     }
 }

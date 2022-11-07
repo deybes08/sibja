@@ -91,7 +91,6 @@ export class AutorizarPermisosComponent implements OnInit {
           (response.content as Permiso[]).forEach(permiso => {});
         })
       ).subscribe((data) => {
-      console.log('permisos', data);
       this.permisos = data.content as Permiso[];
       this.total = data.totalElements;
       this.itemsPage = data.pageable.pageSize;

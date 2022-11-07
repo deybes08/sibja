@@ -7,6 +7,7 @@ export class Justificacion {
   fechaInicio: Date;
   fechaTermino: Date;
   estadoJustificacion: string;
+  nroFormulario?: string;
 
   filePersonal: FilePersonal;
 
