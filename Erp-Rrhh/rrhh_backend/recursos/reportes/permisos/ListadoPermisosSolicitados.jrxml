@@ -17,7 +17,11 @@
 	nucleo.persona.nombres,
 	nucleo.persona.primer_apellido,
 	nucleo.persona.segundo_apellido,
-	justificacion.*,
+	justificacion.estado_justificacion,
+	justificacion.fecha_inicio,
+	justificacion.fecha_solicitud,
+	justificacion.fecha_termino,
+	justificacion.nro_formulario,
 	permiso.*
 FROM rrhh.permiso,
 	rrhh.justificacion,
@@ -54,11 +58,6 @@ WHERE
 		<property name="com.jaspersoft.studio.field.label" value="segundo_apellido"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
 	</field>
-	<field name="id_justificacion" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="id_justificacion"/>
-		<property name="com.jaspersoft.studio.field.label" value="id_justificacion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="justificacion"/>
-	</field>
 	<field name="estado_justificacion" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="estado_justificacion"/>
 		<property name="com.jaspersoft.studio.field.label" value="estado_justificacion"/>
@@ -84,16 +83,6 @@ WHERE
 		<property name="com.jaspersoft.studio.field.label" value="nro_formulario"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="justificacion"/>
 	</field>
-	<field name="id_correlativo" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="id_correlativo"/>
-		<property name="com.jaspersoft.studio.field.label" value="id_correlativo"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="justificacion"/>
-	</field>
-	<field name="id_file_personal" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="id_file_personal"/>
-		<property name="com.jaspersoft.studio.field.label" value="id_file_personal"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="justificacion"/>
-	</field>
 	<field name="concepto" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="concepto"/>
 		<property name="com.jaspersoft.studio.field.label" value="concepto"/>
@@ -114,7 +103,7 @@ WHERE
 		<property name="com.jaspersoft.studio.field.label" value="motivo"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="permiso"/>
 	</field>
-	<field name="COLUMN_17" class="java.lang.Long">
+	<field name="id_justificacion" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_justificacion"/>
 		<property name="com.jaspersoft.studio.field.label" value="id_justificacion"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="permiso"/>
