@@ -6,6 +6,8 @@ export class EntregaPaquete {
     idEntregaPaquete: number;
     fechaEntrega: Date;
     horaEntrega: Time;
+    nroDistribucion: number;
+    entregadoBrigada: boolean;
     
     paqueteHabilitado: PaqueteHabilitado;
     puntoDistribucionSedem: PuntoDistribucionSedem;

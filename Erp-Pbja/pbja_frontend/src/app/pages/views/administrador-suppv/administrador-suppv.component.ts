@@ -62,6 +62,10 @@ import { TipoEmbarazoService } from '../tipo-embarazo/tipo-embarazo.service';
 import { TitularSuppvService } from '../titular-suppv/titular-suppv.service';
 import {catchError} from 'rxjs/operators';
 import {throwError} from 'rxjs';
+import { PaqueteEntregadoSedemService } from '../paquete-entregado-sedem/paquete-entregado-sedem.service';
+import { PaqueteEntregadoSedem } from '../../../entities/PaqueteEntregadoSedem';
+import { EntregaPaquete } from '../../../entities/EntregaPaquete';
+import { time } from 'console';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -210,6 +214,7 @@ export class AdministradorSuppvComponent implements OnInit {
   tipoAreas: TipoArea[];
   asignacionesCentroSalud: AsignacionCentroSalud[];
   madresSuppvMigraciones: MadresSuppvMigracion[];
+  paqueteEntregadoSedems: PaqueteEntregadoSedem[];
 
   cargandoReporte: boolean;
   modalOptionsReporte: NgbModalOptions;
@@ -243,6 +248,7 @@ export class AdministradorSuppvComponent implements OnInit {
     , private asignacionCentroSaludService: AsignacionCentroSaludService
     , private madresSuppvMigracionService: MadresSuppvMigracionService
     , private beneficiarioService: BeneficiarioService
+    , private paqueteEntregadoSedemService: PaqueteEntregadoSedemService
     ) {
     //'sm' | 'lg' | 'xl'
       this.modalOptions = {
@@ -3249,9 +3255,55 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   getPaqueteRecogidoSedem(pruebaSedemUno) {
-    this.beneficiarioService.getPaqueteRecogidoSedem(this.beneficiarioCondicion.beneficiario.nroDocumento)
+    this.paqueteEntregadoSedemService.getConsultaPaqueteEntregadoSedem(this.beneficiarioCondicion.beneficiario.nroDocumento)
     .subscribe((response) => {
       this.respuestaSedem = response;
+      this.paqueteEntregadoSedems = [];
+
+      this.respuestaSedem.Object.forEach(element => {
+        this.paqueteEntregadoSedemService.getPaqueteEntregadoSedemPorNroDistribucion(element.NroDistribucion)
+        .subscribe((response) => {
+          if(response.mensaje != "OK"){
+            var auxPaqueteEntregadoSedem = new PaqueteEntregadoSedem();
+        
+            auxPaqueteEntregadoSedem.documentoIdentidadBeneficiaria = this.beneficiarioCondicion.beneficiario.nroDocumento;
+            auxPaqueteEntregadoSedem.beneficiaria = this.beneficiarioCondicion.beneficiario.primerApellido + " " + 
+              this.beneficiarioCondicion.beneficiario.segundoApellido + " " + 
+              this.beneficiarioCondicion.beneficiario.nombres;
+    
+            auxPaqueteEntregadoSedem.codigoPaqueteHabilitado = element.NroTicket;
+            auxPaqueteEntregadoSedem.codigoPuntoDistribucion = "";
+            auxPaqueteEntregadoSedem.entregadoBrigada = false;
+            auxPaqueteEntregadoSedem.fechaEntrega = element.FechaEntrega;
+            auxPaqueteEntregadoSedem.mesGestacion = element.NroPaquete;
+            auxPaqueteEntregadoSedem.nroDistribucion = element.NroDistribucion;
+            auxPaqueteEntregadoSedem.nroFormulario = element.NroFormulario;
+            auxPaqueteEntregadoSedem.tipoSubsidio = element.TipoPuntoDistribucion;
+
+            var auxEntregaPaquete = new EntregaPaquete();
+            auxEntregaPaquete.entregadoBrigada = false;
+            var ausDat = new Date(element.FechaEntrega);
+            auxEntregaPaquete.fechaEntrega = ausDat;
+            //auxEntregaPaquete.horaEntrega = ausDat;
+            auxEntregaPaquete.nroDistribucion = element.NroDistribucion;
+
+            auxEntregaPaquete.paqueteHabilitado = element.NroPaquete;
+            //auxEntregaPaquete.puntoDistribucionSedem = null;
+    
+            this.paqueteEntregadoSedemService.createPaqueteEntregadoSedem(auxPaqueteEntregadoSedem)
+            .subscribe((response) => {
+              this.paqueteEntregadoSedems.push(response.paqueteEntregadoSedem);
+            });
+
+          }
+          else{
+            this.paqueteEntregadoSedems.push(response.paqueteEntregadoSedem);
+          }
+        });
+
+      });
+      console.log(this.paqueteEntregadoSedems);
+
       this.ngModal.open(pruebaSedemUno, this.modalOptionsGrande);
       this.titulomodal = 'PAQUETES RECOGIDOS EN SEDEM';
     });
