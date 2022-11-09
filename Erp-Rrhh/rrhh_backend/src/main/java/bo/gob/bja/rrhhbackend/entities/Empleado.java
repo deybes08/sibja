@@ -26,6 +26,4 @@ public class Empleado extends Persona{
 	@OneToOne(fetch = FetchType.LAZY, mappedBy = "empleado", cascade = CascadeType.ALL)
     private FilePersonal filePersonal;
     
-    @Column(name = "condicion_laboral")
-    private Boolean condicionLaboral;
 }
