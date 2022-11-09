@@ -13,4 +13,6 @@ public interface IEntregaPaqueteService {
     public EntregaPaquete save(EntregaPaquete entregaPaquete);
 
     public void delete(Long id);
+
+    public EntregaPaquete findByPaqueteHabilitado(Long idPaqueteHabilitado);
 }

@@ -86,7 +86,7 @@
                             <th>Nro.</th>
                             <th>Código</th>
                             <th>Código Punto Distribución</th>
-                            <th>Tipo punto de distribución</th>
+                            <th>Nombre</th>
                             <th>Dirección</th>
                             <th>Estado</th>
                             <th>Opciones</th>
@@ -95,12 +95,8 @@
                     <tbody>
                         <tr *ngFor="let puntoDistribucion of puntosDistribucionSedem; let i = index " >
                             <td>{{i + 1}}</td>
-                            <td>
-                                <b class="text-info">{{ puntoDistribucion.codigo }}</b>
-                            </td>
-                            <td>
-                                <b class="text-danger">{{ puntoDistribucion.codigoPuntoDistribucion }}</b>
-                            </td>
+                            <td><b class="text-info">{{ puntoDistribucion.codigo }}</b></td>
+                            <td><b class="text-danger">{{ puntoDistribucion.codigoPuntoDistribucion }}</b></td>                            
                             <td>{{ puntoDistribucion.nombre }}</td>
                             <td>{{ puntoDistribucion.direccion }}</td>
                             <td>

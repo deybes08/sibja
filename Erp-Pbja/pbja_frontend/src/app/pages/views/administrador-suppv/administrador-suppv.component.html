@@ -48,7 +48,7 @@
                     <a
                     class="btn bg-purple btn-sm mr-1"
                     title="RETORNA PAQUETES RECOGIDOS"
-                    (click)="getPaqueteRecogidoSedem(pruebaSedemUno)">
+                    (click)="getPaqueteRecogidoSedem(ventanaSedemUno)">
                         SEDEM
                     </a>
                     <a
@@ -69,7 +69,7 @@
     </div>
 
     <div class="panel-body">
-<!-- NUEVO Y SU EMBARAZO ESTA REGISTRADO EN EL ISALLAVI II -->
+        <!-- NUEVO Y SU EMBARAZO ESTA REGISTRADO EN EL ISALLAVI II -->
         <div data-scrollbar="true" data-height="280px" [hidden]="!verControlesSUPPV">
             <div class="col-md-12 text-right">
                 <a
@@ -200,7 +200,7 @@
             </div>
         </div>
 
-<!-- SE MUESTRA LA LISTA DE SUPPV EN EL NUEVO SISTEMA -->
+        <!-- SE MUESTRA LA LISTA DE SUPPV EN EL NUEVO SISTEMA -->
         <div data-scrollbar="true" data-height="280px" [hidden]="verControlesSUPPV">
             <div class="row" [hidden]="!verControlesHabilitados">
                 <div class="col-md-12">
@@ -470,8 +470,8 @@
                                             #fechaControl4="ngModel"
                                             readonly>
                                         </div>
-                                        <div class="col-md-6 mt-2">
-                                            <label>Fecha límite de recojo</label>
+                                        <div class="col-md-12 mt-2" *ngIf="entregaPaquete4.fechaEntrega == ''">
+                                            <label>Fecha límite de Recojo</label>
                                             <input
                                             type="date"
                                             [(ngModel)]="paqueteHabilitado4.fechaVigente"
@@ -479,11 +479,15 @@
                                             class="form-control"
                                             readonly>
                                         </div>
-                                        <div class="col-md-6 mt-2">
-                                            <label>Fecha de Recojo</label>
+                                        <div class="col-md-12 mt-2" *ngIf="entregaPaquete4.fechaEntrega != ''">
+                                            <b><label class="text-blue">Fecha de Recojo</label></b>
                                             <input
                                             type="date"
-                                            name="fechaRecojo2" class="form-control" readonly>
+                                            [(ngModel)]="entregaPaquete4.fechaEntrega"
+                                            readonly
+                                            name="fechaEntrega"
+                                            class="form-control bg-blue-transparent-5"
+                                            #fechaEntrega="ngModel">
                                         </div>
                                     </div>
                                     <div class="row mt-2" *ngIf="colorHabilitado4 != 'bg-gray' && chFondo4 != ''">
@@ -547,6 +551,46 @@
                                                                     paqueteHabilitado4.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' +
                                                                     paqueteHabilitado4.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido"
                                                                     readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete4.fechaEntrega != ''">
+                                                                    <label>Fecha límite de Recojo</label>
+                                                                    <input
+                                                                    type="date"
+                                                                    [(ngModel)]="paqueteHabilitado4.fechaVigente"
+                                                                    name="fechaVigente"
+                                                                    class="form-control"
+                                                                    readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete4.fechaEntrega != ''">
+                                                                    <label>Fecha y Hora de Recojo</label>
+                                                                    <div class="input-group">
+                                                                        <input
+                                                                        type="date"
+                                                                        [(ngModel)]="entregaPaquete4.fechaEntrega"
+                                                                        readonly
+                                                                        name="fechaEntrega"
+                                                                        class="form-control"
+                                                                        #fechaEntrega="ngModel">
+                                                                        <input
+                                                                        type="time"
+                                                                        [(ngModel)]="entregaPaquete4.horaEntrega"
+                                                                        readonly
+                                                                        name="horaEntrega"
+                                                                        class="form-control"
+                                                                        #horaEntrega="ngModel">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete4.fechaEntrega != '' && entregaPaquete4.puntoDistribucionSedem">
+                                                                    <label>Punto de Distribución</label>
+                                                                    <input
+                                                                    type="text"
+                                                                    name="nombre"
+                                                                    class="form-control"
+                                                                    [(ngModel)]="entregaPaquete4.puntoDistribucionSedem.nombre"
+                                                                    readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete4.fechaEntrega != '' && entregaPaquete4.entregadoBrigada == true">
+                                                                    <b><h5 class="text-blue">Se Recogió en Brigada</h5></b>
                                                                 </div>
                                                             </div>
                                                         </ng-template>
@@ -642,8 +686,8 @@
                                             #fechaControl3="ngModel"
                                             readonly>
                                         </div>
-                                        <div class="col-md-6 mt-2">
-                                            <label>Fecha límite de recojo</label>
+                                        <div class="col-md-12 mt-2" *ngIf="entregaPaquete3.fechaEntrega == ''">
+                                            <label>Fecha límite de Recojo</label>
                                             <input
                                             type="date"
                                             [(ngModel)]="paqueteHabilitado3.fechaVigente"
@@ -651,11 +695,15 @@
                                             class="form-control"
                                             readonly>
                                         </div>
-                                        <div class="col-md-6 mt-2">
-                                            <label>Fecha de Recojo</label>
+                                        <div class="col-md-12 mt-2" *ngIf="entregaPaquete3.fechaEntrega != ''">
+                                            <b><label class="text-blue">Fecha de Recojo</label></b>
                                             <input
                                             type="date"
-                                            name="fechaRecojo2" class="form-control" readonly>
+                                            [(ngModel)]="entregaPaquete3.fechaEntrega"
+                                            readonly
+                                            name="fechaEntrega"
+                                            class="form-control bg-blue-transparent-5"
+                                            #fechaEntrega="ngModel">
                                         </div>
                                     </div>
                                     <div class="row mt-2" *ngIf="colorHabilitado3 != 'bg-gray' && chFondo3 != ''">
@@ -719,6 +767,46 @@
                                                                     paqueteHabilitado3.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' +
                                                                     paqueteHabilitado3.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido"
                                                                     readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete3.fechaEntrega != ''">
+                                                                    <label>Fecha límite de Recojo</label>
+                                                                    <input
+                                                                    type="date"
+                                                                    [(ngModel)]="paqueteHabilitado3.fechaVigente"
+                                                                    name="fechaVigente"
+                                                                    class="form-control"
+                                                                    readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete3.fechaEntrega != ''">
+                                                                    <label>Fecha y Hora de Recojo</label>
+                                                                    <div class="input-group">
+                                                                        <input
+                                                                        type="date"
+                                                                        [(ngModel)]="entregaPaquete3.fechaEntrega"
+                                                                        readonly
+                                                                        name="fechaEntrega"
+                                                                        class="form-control"
+                                                                        #fechaEntrega="ngModel">
+                                                                        <input
+                                                                        type="time"
+                                                                        [(ngModel)]="entregaPaquete3.horaEntrega"
+                                                                        readonly
+                                                                        name="horaEntrega"
+                                                                        class="form-control"
+                                                                        #horaEntrega="ngModel">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete3.fechaEntrega != '' && entregaPaquete3.puntoDistribucionSedem">
+                                                                    <label>Punto de Distribución</label>
+                                                                    <input
+                                                                    type="text"
+                                                                    name="nombre"
+                                                                    class="form-control"
+                                                                    [(ngModel)]="entregaPaquete3.puntoDistribucionSedem.nombre"
+                                                                    readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete3.fechaEntrega != '' && entregaPaquete3.entregadoBrigada == true">
+                                                                    <b><h5 class="text-blue">Se Recogió en Brigada</h5></b>
                                                                 </div>
                                                             </div>
                                                         </ng-template>
@@ -815,8 +903,8 @@
                                             #fechaControl2="ngModel"
                                             readonly>
                                         </div>
-                                        <div class="col-md-6 mt-2">
-                                            <label>Fecha límite de recojo</label>
+                                        <div class="col-md-12 mt-2" *ngIf="entregaPaquete2.fechaEntrega == ''">
+                                            <label>Fecha límite de Recojo</label>
                                             <input
                                             type="date"
                                             [(ngModel)]="paqueteHabilitado2.fechaVigente"
@@ -824,11 +912,15 @@
                                             class="form-control"
                                             readonly>
                                         </div>
-                                        <div class="col-md-6 mt-2">
-                                            <label>Fecha de Recojo</label>
+                                        <div class="col-md-12 mt-2" *ngIf="entregaPaquete2.fechaEntrega != ''">
+                                            <b><label class="text-blue">Fecha de Recojo</label></b>
                                             <input
                                             type="date"
-                                            name="fechaRecojo2" class="form-control" readonly>
+                                            [(ngModel)]="entregaPaquete2.fechaEntrega"
+                                            readonly
+                                            name="fechaEntrega"
+                                            class="form-control bg-blue-transparent-5"
+                                            #fechaEntrega="ngModel">
                                         </div>
                                     </div>
                                     <div class="row mt-2" *ngIf="colorHabilitado2 != 'bg-gray' && chFondo2 != ''">
@@ -892,6 +984,46 @@
                                                                     paqueteHabilitado2.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' +
                                                                     paqueteHabilitado2.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido"
                                                                     readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete2.fechaEntrega != ''">
+                                                                    <label>Fecha límite de Recojo</label>
+                                                                    <input
+                                                                    type="date"
+                                                                    [(ngModel)]="paqueteHabilitado2.fechaVigente"
+                                                                    name="fechaVigente"
+                                                                    class="form-control"
+                                                                    readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete2.fechaEntrega != ''">
+                                                                    <label>Fecha y Hora de Recojo</label>
+                                                                    <div class="input-group">
+                                                                        <input
+                                                                        type="date"
+                                                                        [(ngModel)]="entregaPaquete2.fechaEntrega"
+                                                                        readonly
+                                                                        name="fechaEntrega"
+                                                                        class="form-control"
+                                                                        #fechaEntrega="ngModel">
+                                                                        <input
+                                                                        type="time"
+                                                                        [(ngModel)]="entregaPaquete2.horaEntrega"
+                                                                        readonly
+                                                                        name="horaEntrega"
+                                                                        class="form-control"
+                                                                        #horaEntrega="ngModel">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete2.fechaEntrega != '' && entregaPaquete2.puntoDistribucionSedem">
+                                                                    <label>Punto de Distribución</label>
+                                                                    <input
+                                                                    type="text"
+                                                                    name="nombre"
+                                                                    class="form-control"
+                                                                    [(ngModel)]="entregaPaquete2.puntoDistribucionSedem.nombre"
+                                                                    readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete2.fechaEntrega != '' && entregaPaquete2.entregadoBrigada == true">
+                                                                    <b><h5 class="text-blue">Se Recogió en Brigada</h5></b>
                                                                 </div>
                                                             </div>
                                                         </ng-template>
@@ -988,8 +1120,8 @@
                                             #fechaControl1="ngModel"
                                             readonly>
                                         </div>
-                                        <div class="col-md-6 mt-2">
-                                            <label>Fecha límite de recojo</label>
+                                        <div class="col-md-12 mt-2" *ngIf="entregaPaquete.fechaEntrega == ''">
+                                            <label>Fecha límite de Recojo</label>
                                             <input
                                             type="date"
                                             [(ngModel)]="paqueteHabilitado.fechaVigente"
@@ -997,11 +1129,15 @@
                                             class="form-control"
                                             readonly>
                                         </div>
-                                        <div class="col-md-6 mt-2">
-                                            <label>Fecha de Recojo</label>
+                                        <div class="col-md-12 mt-2" *ngIf="entregaPaquete.fechaEntrega != ''">
+                                            <b><label class="text-blue">Fecha de Recojo</label></b>
                                             <input
                                             type="date"
-                                            name="fechaRecojo2" class="form-control" readonly>
+                                            [(ngModel)]="entregaPaquete.fechaEntrega"
+                                            readonly
+                                            name="fechaEntrega"
+                                            class="form-control bg-blue-transparent-5"
+                                            #fechaEntrega="ngModel">
                                         </div>               
                                     </div>
                                     <div class="row mt-2" *ngIf="colorHabilitado1 != 'bg-gray' && chFondo1 != ''">
@@ -1065,6 +1201,46 @@
                                                                     paqueteHabilitado.asignacionCentroSalud.documentoAsignacion.medico.primerApellido + ' ' +
                                                                     paqueteHabilitado.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido"
                                                                     readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete.fechaEntrega != ''">
+                                                                    <label>Fecha límite de Recojo</label>
+                                                                    <input
+                                                                    type="date"
+                                                                    [(ngModel)]="paqueteHabilitado.fechaVigente"
+                                                                    name="fechaVigente"
+                                                                    class="form-control"
+                                                                    readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete.fechaEntrega != ''">
+                                                                    <label>Fecha y Hora de Recojo</label>
+                                                                    <div class="input-group">
+                                                                        <input
+                                                                        type="date"
+                                                                        [(ngModel)]="entregaPaquete.fechaEntrega"
+                                                                        readonly
+                                                                        name="fechaEntrega"
+                                                                        class="form-control"
+                                                                        #fechaEntrega="ngModel">
+                                                                        <input
+                                                                        type="time"
+                                                                        [(ngModel)]="entregaPaquete.horaEntrega"
+                                                                        readonly
+                                                                        name="horaEntrega"
+                                                                        class="form-control"
+                                                                        #horaEntrega="ngModel">
+                                                                    </div>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete.fechaEntrega != '' && entregaPaquete.puntoDistribucionSedem">
+                                                                    <label>Punto de Distribución</label>
+                                                                    <input
+                                                                    type="text"
+                                                                    name="nombre"
+                                                                    class="form-control"
+                                                                    [(ngModel)]="entregaPaquete.puntoDistribucionSedem.nombre"
+                                                                    readonly>
+                                                                </div>
+                                                                <div class="col-md-12 mt-2" *ngIf="entregaPaquete.fechaEntrega != '' && entregaPaquete.entregadoBrigada == true">
+                                                                    <b><h5 class="text-blue">Se Recogió en Brigada</h5></b>
                                                                 </div>
                                                             </div>
                                                         </ng-template>
@@ -2506,45 +2682,42 @@
 
 
 
-<!-- modal PRUEBA A SERVICIO SEDEM-->
-<ng-template #pruebaSedemUno let-c="close" let-d="dismiss" >
+<!-- modal CONSULTA POR CI AL SERVICIO SEDEM-->
+<ng-template #ventanaSedemUno let-c="close" let-d="dismiss" >
     <div class="modal-header">
         <h4 class="modal-title">{{ titulomodal }}</h4>
     </div>
     <div class="modal-body">
-        
-        <table class="table table-bordered" *ngIf="respuestaSedem.Object?.length>0">
-            <thead>
-                
-                <tr style="background-color: #64635f70">
-                    <th>Nro. Formulario</th>
-                    <th>Mes Gestación</th>
-                    <th>Fecha Entrega</th>
-                    <th>Hora Entrega</th>
-                    <th>Punto Distribucion</th>
-                    <th>Nombre Sucursal</th>
-                    <th>Dirección</th>
-                </tr>
-            </thead>
-            <tbody>
-                <tr *ngFor="let itemSedem of respuestaSedem.Object; let i = index " >
-                    <td>{{ itemSedem.NroFormulario }}</td>
-                    <td>{{ itemSedem.NroPaquete}}</td>                    
-                    <td>{{ itemSedem.FechaEntrega | date:'dd/MM/yyyy'}}</td>
-                    <td>{{ itemSedem.FechaEntrega | date:'HH:mm:ss'}}</td>
-                    <td>{{ itemSedem.TipoPuntoDistribucion }}</td>
-                    <td>{{ itemSedem.NomSucursal }}</td>
-                    <td>{{ itemSedem.Direccion }}</td>
-                </tr>
-            </tbody>
-        </table>
+        <div class="table-responsive">
+            <div class="col-md-12 alert alert-info" *ngIf="respuestaSedem.Object?.length == 0">
+                <p class="text text-center"><b>NO EXISTE REGISTROS PARA MOSTRAR</b></p>
+            </div>
+            <table class="table table-bordered" *ngIf="respuestaSedem.Object?.length>0">
+                <thead>
+                    <tr style="background-color: #64635f70">
+                        <th>Nro. Formulario</th>
+                        <th>Mes Gestación</th>
+                        <th>Fecha Entrega</th>
+                        <th>Hora Entrega</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let itemSedem of respuestaSedem.Object; let i = index " >
+                        <td>{{ itemSedem.NroFormulario }}</td>
+                        <td>{{ itemSedem.MesGestacion}}</td>                    
+                        <td>{{ itemSedem.FechaEntrega | date:'dd/MM/yyyy'}}</td>
+                        <td>{{ itemSedem.FechaEntrega | date:'HH:mm:ss'}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
         <div class="modal-footer">
-                    
             <button
-            class="btn btn-danger"
-            (click)="close()">
+            class="btn btn-primary"
+            (click)="closeInteroperabilidad()">
                 <i class="fas fa-times"></i>
-                Cerrar
+                Cerrar y Guardar
             </button>
         </div>
     </div>

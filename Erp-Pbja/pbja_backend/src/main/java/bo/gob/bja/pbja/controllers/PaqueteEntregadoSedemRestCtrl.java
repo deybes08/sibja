@@ -94,7 +94,7 @@ public class PaqueteEntregadoSedemRestCtrl {
             paqueteEntregadoSedemActual.setMesGestacion(paqueteEntregadoSedem.getMesGestacion());
             paqueteEntregadoSedemActual.setFechaEntrega(paqueteEntregadoSedem.getFechaEntrega());
             paqueteEntregadoSedemActual.setTipoSubsidio(paqueteEntregadoSedem.getTipoSubsidio());
-            paqueteEntregadoSedemActual.setEntregadoBrigada(paqueteEntregadoSedem.getEntregadoBrigada());
+            paqueteEntregadoSedemActual.setEsBrigada(paqueteEntregadoSedem.getEsBrigada());
             paqueteEntregadoSedemActual.setCodigoPuntoDistribucion(paqueteEntregadoSedem.getCodigoPuntoDistribucion());
 
             paqueteEntregadoSedemUpdate = paqueteEntregadoSedemService.save(paqueteEntregadoSedemActual);

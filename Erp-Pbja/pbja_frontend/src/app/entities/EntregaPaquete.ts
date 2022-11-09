@@ -4,8 +4,9 @@ import { PuntoDistribucionSedem } from "./PuntoDistribucionSedem";
 
 export class EntregaPaquete {
     idEntregaPaquete: number;
-    fechaEntrega: Date;
-    horaEntrega: Time;
+    fechaEntrega: string;
+    horaEntrega: string;
+
     nroDistribucion: number;
     entregadoBrigada: boolean;
     

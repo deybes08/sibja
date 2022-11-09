@@ -98,7 +98,6 @@ public class SucursalSedemRestCtrl {
             sucursalSedemActual.setDireccion(sucursalSedem.getDireccion());
             sucursalSedemActual.setLon(sucursalSedem.getLon());
             sucursalSedemActual.setLat(sucursalSedem.getLat());
-            sucursalSedemActual.setEstado(sucursalSedem.getEstado());
 
             sucursalSedemUpdate = sucursalSedemService.save(sucursalSedemActual);
         } catch (DataAccessException e) {

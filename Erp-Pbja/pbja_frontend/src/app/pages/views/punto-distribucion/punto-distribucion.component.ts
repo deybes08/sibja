@@ -254,10 +254,9 @@ export class PuntoDistribucionComponent implements OnInit {
         sucursal.codDepto = element.Coddepto;
         sucursal.codMunicipio = element.Codmunicipio;
         sucursal.codProvincia = element.Codprovincia;
-        sucursal.codigoPuntoDistribucion = element.Codigo;
+        sucursal.codigoPuntoDistribucion = element.CodigoPuntoDistribucion;
         sucursal.departamento = element.Departamento;
         sucursal.direccion = element.Direccion;
-        sucursal.estado = element.Estado;
         sucursal.idGenUbicacion = element.idGenUbicacion;
         sucursal.lat = element.lat;
         sucursal.lon = element.Lon;
@@ -277,10 +276,10 @@ export class PuntoDistribucionComponent implements OnInit {
               var punto = new PuntoDistribucionSedem();
               punto.codigoPuntoDistribucion = sucursal.codigoPuntoDistribucion;
               punto.direccion = sucursal.direccion;
-              punto.estado = sucursal.estado;
               punto.nombre = sucursal.nombre;
               punto.latitud = sucursal.lat;
               punto.longitud = sucursal.lon;
+              punto.estado = true;
               punto.tipoPuntoDistribucion = this.tipoPuntoDistribuciones[0];
     
               this.municipioService.getMunicipioPorCodigo(element.Codmunicipio)
@@ -312,59 +311,20 @@ export class PuntoDistribucionComponent implements OnInit {
 
           }
           else{
-            if(response.sucursalSedem.estado != sucursal.estado){
-              sucursal = response.sucursalSedem;
-              this.sucursalSedemService.updateSucursalSedem(sucursal)
-              .subscribe((response) => {
-                this.sucursalSedems.push(sucursal);
-
-                var punto = new PuntoDistribucionSedem();
-                punto.codigoPuntoDistribucion = sucursal.codigoPuntoDistribucion;
-                punto.direccion = sucursal.direccion;
-                punto.estado = sucursal.estado;
-                punto.nombre = sucursal.nombre;
-                punto.latitud = sucursal.lat;
-                punto.longitud = sucursal.lon;
-                punto.tipoPuntoDistribucion = this.tipoPuntoDistribuciones[0];
-
-                this.puntoDistribucionService.updatePuntoDistribucionPorCodigo(punto)
-                .subscribe((response) => {
-                  punto = response.puntoDistribucion;
-
-                  nro++;
-                  if(this.respuestaSedem.Object.length == nro){
-                    this.mensajeCompletado = 'COMPLETADO';
-                    this.verBotonSedem = true;
-                  }
-                  else{
-                    if(this.mensajeCompletado.length < 5){
-                      this.mensajeCompletado = this.mensajeCompletado + '.';
-                    }
-                    else{
-                      this.mensajeCompletado = '.';
-                    }
-                  }
-
-                });
-
-              });
+            sucursal = response.sucursalSedem;
+            console.log("sin cambios " + sucursal.codigoPuntoDistribucion);
+            this.sucursalSedems.push(sucursal);
+            nro++;
+            if(this.respuestaSedem.Object.length == nro){
+              this.mensajeCompletado = 'COMPLETADO';
+              this.verBotonSedem = true;
             }
             else{
-              sucursal = response.sucursalSedem;
-              console.log("sin cambios " + sucursal.codigoPuntoDistribucion);
-              this.sucursalSedems.push(sucursal);
-              nro++;
-              if(this.respuestaSedem.Object.length == nro){
-                this.mensajeCompletado = 'COMPLETADO';
-                this.verBotonSedem = true;
+              if(this.mensajeCompletado.length < 5){
+                this.mensajeCompletado = this.mensajeCompletado + '.';
               }
               else{
-                if(this.mensajeCompletado.length < 5){
-                  this.mensajeCompletado = this.mensajeCompletado + '.';
-                }
-                else{
-                  this.mensajeCompletado = '.';
-                }
+                this.mensajeCompletado = '.';
               }
             }
             

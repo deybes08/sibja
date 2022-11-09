@@ -1,6 +1,7 @@
 export class PaqueteEntregadoSedem {
 
     idPaqueteEntregadoSedem: number;
+
     nroDistribucion: number;
     documentoIdentidadBeneficiaria: string;
     beneficiaria: string;
@@ -9,6 +10,6 @@ export class PaqueteEntregadoSedem {
     mesGestacion: number;
     fechaEntrega: string;
     tipoSubsidio: string;
-    entregadoBrigada: boolean;    
+    esBrigada: boolean;    
     codigoPuntoDistribucion: string; 
 }

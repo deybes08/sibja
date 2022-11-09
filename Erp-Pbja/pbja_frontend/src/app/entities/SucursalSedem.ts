@@ -1,6 +1,7 @@
 export class SucursalSedem {
 
     idSucursalSedem: number;
+    
     idGenUbicacion: number;
     codDepto: string;
     departamento: string;
@@ -13,5 +14,4 @@ export class SucursalSedem {
     direccion: string; 
     lon: string;
     lat: string;
-    estado: boolean;
 }

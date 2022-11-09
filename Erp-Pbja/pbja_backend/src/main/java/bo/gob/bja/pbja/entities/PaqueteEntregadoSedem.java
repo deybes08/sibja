@@ -24,7 +24,7 @@ public class PaqueteEntregadoSedem implements Serializable{
     @Column(name = "id_paquete_entregado_sedem")
     private Long idPaqueteEntregadoSedem;
 
-    @Column(name = "Nro_distribucion")
+    @Column(name = "nro_distribucion")
     private Long nroDistribucion;
     @Column(name = "documento_identidad_beneficiaria")
     private String documentoIdentidadBeneficiaria;
@@ -39,8 +39,8 @@ public class PaqueteEntregadoSedem implements Serializable{
     private LocalDateTime fechaEntrega;
     @Column(name = "tipo_subsidio")
     private String tipoSubsidio;
-    @Column(name = "entregado_brigada")
-    private Boolean entregadoBrigada;
+    @Column(name = "es_brigada")
+    private Boolean esBrigada;
     @Column(name = "codigo_punto_distribucion")
     private String codigoPuntoDistribucion;
 }

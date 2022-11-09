@@ -68,4 +68,13 @@ export class PuntoDistribucionService {
       })
     );
   }
+
+  getPuntoDistribucion(codigoPuntoDistribucion: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/codigoPuntoDistribucion/${codigoPuntoDistribucion}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        return throwError(e);
+      })
+    );
+  }
 }

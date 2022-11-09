@@ -42,6 +42,4 @@ public class SucursalSedem implements Serializable {
     private String lon;
     @Column(length = 20, nullable = true)
     private String lat;
-
-    private Boolean estado;
 }
