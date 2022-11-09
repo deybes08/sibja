@@ -594,6 +594,7 @@ public class EmpleadoRestCtrl {
     /*reportes excel sin formato*/
     @PostMapping("/empleado/reporte/excel/{tipoPersonal}")
     public void reportePersonalMedicoExcel(HttpServletResponse response, @PathVariable String tipoPersonal) throws JRException, IOException, SQLException {
+                 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
       

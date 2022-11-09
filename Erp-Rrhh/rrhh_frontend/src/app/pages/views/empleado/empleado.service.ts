@@ -220,8 +220,8 @@ export class EmpleadoService {
     return this.http.get<any>(`${this.host}/reporte/${tipo}/${personal}`, httpOptionsPDF);
   } 
 
-  getReporteEmpleadosExcel(tipo: string): Observable<any> {
-    return this.http.post<any>(`${this.host}/reporte/excel`, httpOptionsPDF);
+  getReporteEmpleadosExcel(personal: string): Observable<any> { 
+    return this.http.post<any>(`${this.host}/reporte/excel/${personal}`, httpOptionsPDF);
   } 
 
   getEmpleadoMedicoInfraestructura(buscar: string, page: number, id:number): Observable<any> {

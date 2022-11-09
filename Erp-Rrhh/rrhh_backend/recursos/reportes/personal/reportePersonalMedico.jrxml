@@ -244,7 +244,8 @@ where m.idpersona = 413]]>
         END AS tipo,
     c.descripcion AS cargo,
     uo.descripcion AS unidad_organizacional,
-    i.descripcion as infraestructura
+    i.descripcion as infraestructura,    
+     md.nro_memorandum 
    FROM rrhh.documento_asignacion da
      JOIN rrhh.medico m USING (idpersona)
      JOIN nucleo.persona p USING (idpersona)
@@ -256,6 +257,7 @@ where m.idpersona = 413]]>
      JOIN estructura_organizacional.cargos c ON c.idcargo = od.idcargo
      JOIN estructura_organizacional.unidad_organizacional uo ON uo.iduo = od.iduo
      join rrhh.infraestructura i on i.id_infraestructura = uo.id_infraestructura 
+     join rrhh.memorandum md on md.idpersona = m.idpersona 
   WHERE od.item::text <> 'N/C'::text and uo.iduo::varchar ilike  $P{iduo} 
    and da.activo and da.estado_registro and cl.estado and od.estado_registro and od.estado = 'VIGENTE'
   and c.estado_registro and uo.estado = 1 and uo.estado_registro
@@ -379,6 +381,11 @@ where m.idpersona = 413]]>
 		<property name="com.jaspersoft.studio.field.name" value="infraestructura"/>
 		<property name="com.jaspersoft.studio.field.label" value="infraestructura"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="infraestructura"/>
+	</field>
+	<field name="nro_memorandum" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nro_memorandum"/>
+		<property name="com.jaspersoft.studio.field.label" value="nro_memorandum"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
 	</field>
 	<variable name="contador" class="java.lang.Integer" calculation="Count">
 		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
@@ -787,7 +794,7 @@ where m.idpersona = 413]]>
 +"ITEM:  "+$F{item}+"\n"+
 "CARGO: "+$F{cargo} +"\n"+
 "UNIDAD: "+$F{unidad_organizacional} +"\n"+
-"NRO- MEMORANDUM: " + $F{nro_documento_asignacion}]]></textFieldExpression>
+"NRO- MEMORANDUM: " +$F{nro_memorandum}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="390" y="0" width="166" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="d9f3b9fb-ae58-457a-a512-1879a8ac4dda">
