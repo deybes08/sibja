@@ -79,7 +79,6 @@
               <th>Email</th>
               <th>Dirección</th>
               <th>Celular</th>
-              <th>Nro. Contrato</th>
               <th>Estado</th>
               <th>Opciones</th>
             </tr>
@@ -122,8 +121,7 @@
               </td>
               <td>{{administrativo.correoElectronico}}</td>
               <td>{{administrativo.direccion}}</td>
-              <td>{{administrativo.celular}}</td>              
-              <td>{{administrativo.nroContrato}}</td>
+              <td>{{administrativo.celular}}</td>         
               <td>
                 <span class="btn btn-lime btn-sm" *ngIf="administrativo.estado">ACTIVO</span>
                 <span class="btn btn-danger btn-sm" *ngIf="administrativo.estado==false">INACTIVO</span>
