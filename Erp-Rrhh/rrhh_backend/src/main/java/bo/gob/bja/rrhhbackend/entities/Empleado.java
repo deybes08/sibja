@@ -25,4 +25,5 @@ public class Empleado extends Persona{
     @JsonIgnoreProperties(value={"empleado", "hibernateLazyInitializer", "handler"}, allowSetters=true)
 	@OneToOne(fetch = FetchType.LAZY, mappedBy = "empleado", cascade = CascadeType.ALL)
     private FilePersonal filePersonal;
+    
 }

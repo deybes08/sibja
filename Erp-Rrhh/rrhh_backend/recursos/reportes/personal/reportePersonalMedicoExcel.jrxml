@@ -41,7 +41,7 @@
 	</style>
 	<parameter name="iduo" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[ SELECT da.id_documento_asignacion,
+		<![CDATA[SELECT da.id_documento_asignacion,
     m.idpersona, fp.id_file_personal, cl.id_condicion_laboral, cl.idorganigramadetalle,  p.nro_documento, p.complemento,
     p.extension, p3.tipo_documento, p.nombres, p.primer_apellido, p.segundo_apellido, COALESCE(p.fecha_nacimiento::character varying, ''::character varying) AS fecha_nacimiento,
     COALESCE(p.telefono, 0) AS telefono, COALESCE(p.celular, 0) AS celular, COALESCE(p.direccion, ''::character varying) AS direccion,
@@ -53,7 +53,8 @@
     coalesce(c.descripcion, '') AS cargo, coalesce(i.descripcion, '') as infraestructura, coalesce(uo.descripcion, '') AS unidad_organizacional, 
     uo.iduo, coalesce(me.id_memorandum::varchar, '') as id_memorandum, coalesce(m2.id_municipio::varchar, '') as id_municipio, coalesce(m2.codigo, '') as codigo_municipio, coalesce(m2.descripcion, '') as municipio, 
     coalesce(cs.id_centro_salud::varchar, '') as id_centro_salud, coalesce(cs.codigo, '') as  codigo, coalesce(cs.nombre_centro_salud, '') as nombre_centro_salud	,
-da.nro_documento_asignacion 
+da.nro_documento_asignacion ,
+ mm.nro_memorandum 
   FROM 
      rrhh.documento_asignacion da
      JOIN rrhh.medico m USING (idpersona)
@@ -73,22 +74,9 @@ da.nro_documento_asignacion
 	 left join rrhh.asignacion_centro_salud acs on acs.id_documento_asignacion = da.id_documento_asignacion 
 	 left join nucleo.centro_salud cs on cs.id_centro_salud = acs.id_centro_salud 
 	 left join rrhh.infraestructura i on i.id_infraestructura = uo.id_infraestructura
+	 join rrhh.memorandum mm on mm.idpersona = m.idpersona 
 where uo.iduo::VARCHAR ilike  $P{iduo}  and od.item::text <> 'N/C'::text
-ORDER BY uo.descripcion, i.descripcion, p.primer_apellido, p.segundo_apellido, p.nombres;
-
-
-
-
-
-
-
-
-
-
-
-
-
-]]>
+ORDER BY uo.descripcion, i.descripcion, p.primer_apellido, p.segundo_apellido, p.nombres;]]>
 	</queryString>
 	<field name="id_documento_asignacion" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_documento_asignacion"/>
@@ -242,6 +230,11 @@ ORDER BY uo.descripcion, i.descripcion, p.primer_apellido, p.segundo_apellido, p
 		<property name="com.jaspersoft.studio.field.name" value="nro_documento_asignacion"/>
 		<property name="com.jaspersoft.studio.field.label" value="nro_documento_asignacion"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="documento_asignacion"/>
+	</field>
+	<field name="nro_memorandum" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nro_memorandum"/>
+		<property name="com.jaspersoft.studio.field.label" value="nro_memorandum"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
 	</field>
 	<variable name="contador" class="java.lang.Integer" calculation="Count">
 		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
@@ -722,7 +715,7 @@ ORDER BY uo.descripcion, i.descripcion, p.primer_apellido, p.segundo_apellido, p
 					<font size="6" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="2"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nro_documento_asignacion}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{nro_memorandum}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="RelativeToBandHeight" mode="Transparent" x="392" y="0" width="48" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="70444e39-6890-404d-8017-419a9d091e90">

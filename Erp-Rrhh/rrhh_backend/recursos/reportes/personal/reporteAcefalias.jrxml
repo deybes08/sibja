@@ -13,7 +13,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LOCAL"/>
 	<style name="acefalos">
 		<conditionalStyle>
-			<conditionExpression><![CDATA[$F{id_condicion_laboral}== null]]></conditionExpression>
+			<conditionExpression><![CDATA[ $F{estado}== null || $F{estado} ==false]]></conditionExpression>
 			<style forecolor="#FF0905"/>
 		</conditionalStyle>
 	</style>
@@ -227,7 +227,7 @@ where m.idpersona = 413]]>
 		<![CDATA[select * from rrhh.f_reporte_acefalias(
 		 $P{iduo} , $P{idInfraestructura} ,  $P{condicionLaboral} 
 )  
-where id_condicion_laboral isnull]]>
+where estado = false or estado is null]]>
 	</queryString>
 	<field name="infraestructura" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="infraestructura"/>
@@ -272,6 +272,10 @@ where id_condicion_laboral isnull]]>
 		<property name="com.jaspersoft.studio.field.name" value="id_condicion_laboral"/>
 		<property name="com.jaspersoft.studio.field.label" value="id_condicion_laboral"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
+	</field>
+	<field name="estado" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
 	</field>
 	<field name="nro_documento" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="nro_documento"/>
