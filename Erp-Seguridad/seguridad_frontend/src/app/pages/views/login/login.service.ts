@@ -69,7 +69,7 @@ export class LoginService {
 
     let httpHeaders = new HttpHeaders({
       'Content-Type':'application/x-www-form-urlencoded',
-      'Authorization':'Basic ' + btoa("ssoadmin" +':'+"insanedevil")});
+      'Authorization':'Basic ' + btoa("ssoadmin" +':'+"n48oS94CbEt5cLdzjK3Bv52K")});
 
 
     return this.http.post<any>(this.host, params.toString(), {headers: httpHeaders}).pipe(

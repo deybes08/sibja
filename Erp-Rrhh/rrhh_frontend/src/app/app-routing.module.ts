@@ -86,7 +86,7 @@ const routes: Routes = [
   { path: 'listadoGeneralAcefalias', component: ReporteGeneralComponent, canActivate: [AuthGuard], data: { title: 'Reporte General Acefalías' } },
   { path: 'autorizarPermisosEspeciales', component: AutorizarPermisosEspecialesComponent, canActivate: [AuthGuard], data: { title: 'Autorizar Permisos Especiales' } },
   { path: 'modalidad', component: ModalidadComponent, canActivate: [AuthGuard], data: { title: 'Modalidad' } },
-  { path: 'experiencialaboral/:idempleado', component: ExperienciaLaboralComponent, data: { title: 'Experiencia Laboral' } },
+  { path: 'experiencialaboral/:idempleado/:tipo', component: ExperienciaLaboralComponent, data: { title: 'Experiencia Laboral' } },
   { path: 'gestorarchivos/:idempleado', component: GestorArchivosComponent, data: { title: 'Gestor de Archivos' } }
 ];
 

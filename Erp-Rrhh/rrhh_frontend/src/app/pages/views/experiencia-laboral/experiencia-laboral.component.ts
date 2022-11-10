@@ -262,7 +262,8 @@ export class ExperienciaLaboralComponent implements OnInit {
       fechaInicio: fechaIni,
       fechaConclusion: fechaFin,
       duracionContrato: experienciaLaboral.duracionContrato,
-      descripcion: experienciaLaboral.descripcion
+      descripcion: experienciaLaboral.descripcion,
+      rutaResplado: experienciaLaboral.rutaResplado
     };
     this.experienciaLaboralSerivice.update(experienciaLaboral.idExperienciaLaboral, dataEnviar).subscribe((data: ExperienciaLaboral) => {
       swal.fire({

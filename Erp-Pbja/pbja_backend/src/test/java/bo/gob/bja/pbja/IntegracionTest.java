@@ -64,7 +64,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	}
 
 	/*******************************DetalleCausa****************************/
-	
+	/*
 	@Test
 	public void indexDetalleCausa() throws Exception {
 		Causa c=new Causa();
@@ -237,7 +237,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	}
 
 	/*********************SuspencionSubsidio*************************/
-
+/*
 	@Test
 	public void indexSuspencionSubsidio() throws Exception {
 	Subsidio s=new Subsidio();s=null;
@@ -347,7 +347,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	}
 
 	/*********************Subsidio*************************/
-
+/*
 	@Test
 	public void indexSubsidio() throws Exception {
 	
@@ -470,7 +470,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	}
 
 	/*********************ControlSubsidio*************************/
-
+/*
 	@Test
 	public void indexControlSubsidio() throws Exception {
 	
@@ -610,7 +610,7 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 	}
 
 	/*********************PaqueteHabilitado*************************/
-
+/*
 	@Autowired
     private IPaqueteHabilitadoService paqueteHabilitadoService;
 
@@ -772,5 +772,5 @@ public class IntegracionTest extends AbstractTestNGSpringContextTests{
 					.andExpect(status().isOk())
 					.andDo(MockMvcResultHandlers.print());
 	}
-
+*/
 }

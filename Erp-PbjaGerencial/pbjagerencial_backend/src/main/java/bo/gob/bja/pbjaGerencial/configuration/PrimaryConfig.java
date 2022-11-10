@@ -21,7 +21,7 @@ import org.springframework.transaction.annotation.EnableTransactionManagement;
 @EnableJpaRepositories(
         entityManagerFactoryRef = "entityManagerFactoryPrimary",
         transactionManagerRef = "transactionManagerPrimary",
-        basePackages = {"bo.gob.bja.pbjaGerencial.dao"}// La posición de la capa Dao
+        basePackages = {"bo.gob.bja.pbjaGerencial.dao"}
 )
 
 public class PrimaryConfig {
@@ -40,7 +40,7 @@ public class PrimaryConfig {
         return builder
                 .dataSource(primaryDataSource)
                 .properties(vendorProperties)
-                .packages("bo.gob.bja.pbjaGerencial.entities")// La ubicación de la clase de entidad
+                .packages("bo.gob.bja.pbjaGerencial.entities")
                 .persistenceUnit("primaryPersistenceUnit")
                 .build();
     }
