@@ -5,6 +5,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import Swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { UnidadOrganizacional } from '../../../entities/unidadorganizacional';
+import {httpOptionsPDF} from '../../../config/constantes';
 
 @Injectable({
     providedIn: 'root'
@@ -73,5 +74,9 @@ import { UnidadOrganizacional } from '../../../entities/unidadorganizacional';
     getAllUnidadOrganizacionalByDa(idda: number):Observable<any>{
         return this.http.get<any>(`${this.host}/da/${idda}`);
     }
+
+    getReporte(tipo: string, id: number): Observable<any> {
+      return this.http.get<any>(`${this.host}/reporte/${tipo}/${id}`, httpOptionsPDF);
+    } 
 
   }
