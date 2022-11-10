@@ -159,7 +159,7 @@ export class EmpleadoComponent implements OnInit {
   }
 
   amAdministrativo(administrativo, amAdmin) {
-    console.log(administrativo);
+    this.documentoYaExiste = false;
     if (administrativo !== undefined) {
       
       this.titulo = "Edicion de Registro";
@@ -189,7 +189,7 @@ export class EmpleadoComponent implements OnInit {
   }
 
   amMedico(medico, amMedico) {    
-    
+    this.documentoYaExiste = false;
     if (medico !== undefined) {
 
       this.titulo = "Edicion de Registro";

@@ -695,6 +695,7 @@
           name="tipoS" 
           [(ngModel)]="administrativo.tipoSangre"
           >
+            <option [ngValue]="''"></option>
             <option [ngValue]="'ORH(+)'">ORH(+)</option>
             <option [ngValue]="'O(-)'">O(-)</option>
             <option [ngValue]="'A(+)'">A(+)</option>
@@ -1206,7 +1207,7 @@
           class="form-control"
           placeholder="Ej.: M-102" #matriculaColegioMedico="ngModel"
           [ngClass]="{'is-invalid animated shake': matriculaColegioMedico?.errors && (matriculaColegioMedico?.touched || matriculaColegioMedico?.dirty), 'is-valid':matriculaColegioMedico?.valid}"
-          required>
+          >
 
           <div class="invalid-feedback">
             <strong *ngIf="matriculaColegioMedico?.errors?.required">
