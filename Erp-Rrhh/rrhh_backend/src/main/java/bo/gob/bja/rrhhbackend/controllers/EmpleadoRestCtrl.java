@@ -26,6 +26,7 @@ import bo.gob.bja.rrhhbackend.entities.Empleado;
 import bo.gob.bja.rrhhbackend.entities.FilePersonal;
 import bo.gob.bja.rrhhbackend.entities.Medico;
 import bo.gob.bja.rrhhbackend.dto.AdministrativoDTO;
+import bo.gob.bja.rrhhbackend.dto.MedicoAsignacionDTO;
 import bo.gob.bja.rrhhbackend.dto.MedicoDTO;
 import bo.gob.bja.rrhhbackend.entities.Usuario;
 import bo.gob.bja.rrhhbackend.services.IAdministrativoService;
@@ -594,6 +595,7 @@ public class EmpleadoRestCtrl {
     /*reportes excel sin formato*/
     @PostMapping("/empleado/reporte/excel/{tipoPersonal}")
     public void reportePersonalMedicoExcel(HttpServletResponse response, @PathVariable String tipoPersonal) throws JRException, IOException, SQLException {
+                 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
       
@@ -640,12 +642,12 @@ public class EmpleadoRestCtrl {
     }
     
     @GetMapping("/empleado/medico/infraestructura/{page}/{nombre}/{id}")
-    public Page<MedicoDTO> EmpleadosMedicosInfraestructura(@PathVariable Integer page, @PathVariable String nombre, @PathVariable Long id) {
+    public Page<MedicoAsignacionDTO> EmpleadosMedicosInfraestructura(@PathVariable Integer page, @PathVariable String nombre, @PathVariable Long id) {
 
-        Page<MedicoDTO> medico = medicoService.listarMedicosInfraestructura(nombre, PageRequest.of(page, 10), id);
+        Page<MedicoAsignacionDTO> medico = medicoService.listarMedicosInfraestructuraAsignacion(nombre, PageRequest.of(page, 10), id);
 
         if (medico.isEmpty() && page != 0) {
-            medico = medicoService.listarMedicosInfraestructura(nombre, PageRequest.of(0, 10), id);
+            medico = medicoService.listarMedicosInfraestructuraAsignacion(nombre, PageRequest.of(0, 10), id);
         }
 
         return medico;
@@ -728,5 +730,6 @@ public class EmpleadoRestCtrl {
         }
     }
     //
+    
     
 }

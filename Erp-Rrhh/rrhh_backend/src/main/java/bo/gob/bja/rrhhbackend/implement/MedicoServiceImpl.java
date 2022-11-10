@@ -1,5 +1,6 @@
 package bo.gob.bja.rrhhbackend.implement;
 
+import bo.gob.bja.rrhhbackend.dao.IMedicoAsignacionDTODao;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -8,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.rrhhbackend.dao.IMedicoDao;
 import bo.gob.bja.rrhhbackend.dao.IMedicoDTODao;
+import bo.gob.bja.rrhhbackend.dto.MedicoAsignacionDTO;
 import bo.gob.bja.rrhhbackend.entities.Medico;
 import bo.gob.bja.rrhhbackend.dto.MedicoDTO;
 import bo.gob.bja.rrhhbackend.services.IMedicoService;
@@ -20,7 +22,10 @@ public class MedicoServiceImpl implements IMedicoService {
 
     @Autowired
     private IMedicoDTODao medicoDTODao;
-
+    
+     @Autowired
+    private IMedicoAsignacionDTODao medicoAsignacionDTODao;
+     
     @Override
     @Transactional(readOnly = true)
     public Page<Medico> findEmpleadoMedico(String nombre, Pageable pageable) {
@@ -45,7 +50,7 @@ public class MedicoServiceImpl implements IMedicoService {
 
     @Override
     @Transactional(readOnly = true)
-    public Page<MedicoDTO> listarMedicosInfraestructura(String nombre, Pageable pageable, Long iduo) {
-        return medicoDTODao.listarMedicosInfraestructura(nombre, pageable, iduo);
+    public Page<MedicoAsignacionDTO> listarMedicosInfraestructuraAsignacion(String nombre, Pageable pageable, Long iduo) {
+        return medicoAsignacionDTODao.listarMedicosInfraestructuraAsignacion(nombre, pageable, iduo);
     }
 }

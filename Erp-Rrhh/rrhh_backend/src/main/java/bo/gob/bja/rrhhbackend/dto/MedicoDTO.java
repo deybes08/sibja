@@ -39,11 +39,9 @@ public class MedicoDTO implements Serializable{
     private Long idTipoDocumento;
     @Column(name = "id_genero")
     private Long idGenero;
-    private String item;
     private String estado;
     private String genero;
     @Column(name = "tipo_documento")
     private String tipoDocumento;
-    private Long id_file_personal;
-    private Long iduo;
+    private Long id_file_personal;    
 }

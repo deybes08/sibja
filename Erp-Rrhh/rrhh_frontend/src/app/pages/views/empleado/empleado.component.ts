@@ -671,6 +671,7 @@ export class EmpleadoComponent implements OnInit {
   }
 
   getReportePersonal(tipo, tipoPersonal){
+    console.log(tipo);
     this.cargando = true;
     this.empleadoService.getReporteEmpleados(tipo, tipoPersonal).pipe(
       catchError(e => {
@@ -695,7 +696,7 @@ export class EmpleadoComponent implements OnInit {
   }
 
   visualizarReporte(tipo) {   
-    if (tipo === 'pdf') {
+    if (tipo == 'pdf') {
 
       const reporte = document.createElement('embed');
       reporte.setAttribute('style', 'display:block;');
@@ -711,7 +712,7 @@ export class EmpleadoComponent implements OnInit {
       reporte.setAttribute('style', 'display:none;');
       document.body.appendChild(reporte);
       reporte.href = this.reporteUrl;
-      reporte.download = this.nombreReporte + '.' + tipo;
+      reporte.download = this.nombreReporte + '.' + 'xlsx';
       reporte.click();
     }
   }
@@ -721,20 +722,23 @@ export class EmpleadoComponent implements OnInit {
   }
 
   // reporte excel crudo
-  getCargarReporteExcel(tipo: string) {
+  getCargarReporteExcel(tipoPersonal: string) {
+
+    console.log(tipoPersonal);
+
     this.cargando = true;    
 
-    this.empleadoService.getReporteEmpleadosExcel(tipo).pipe(
+    this.empleadoService.getReporteEmpleadosExcel(tipoPersonal).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
         return throwError(e);
       })
     ).subscribe(data => {
-      const file = new Blob([data], {type: 'application/' + tipo});
+      const file = new Blob([data], {type: 'application/' + 'xlsx'});
       this.reporteUrl = window.URL.createObjectURL(file);
       this.cargando = false;
-      this.visualizarReporte(tipo);
+      this.visualizarReporte('xlsx');
     });
     
   }
