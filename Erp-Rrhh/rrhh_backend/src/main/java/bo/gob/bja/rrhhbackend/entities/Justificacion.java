@@ -3,18 +3,7 @@ package bo.gob.bja.rrhhbackend.entities;
 import java.io.Serializable;
 import java.time.LocalDate;
 
-import javax.persistence.Column;
-import javax.persistence.Entity;
-import javax.persistence.FetchType;
-import javax.persistence.GeneratedValue;
-import javax.persistence.GenerationType;
-import javax.persistence.Id;
-import javax.persistence.Inheritance;
-import javax.persistence.InheritanceType;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
-import javax.persistence.PrePersist;
-import javax.persistence.Table;
+import javax.persistence.*;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
@@ -40,11 +29,20 @@ public class Justificacion implements Serializable{
     private LocalDate fechaTermino;
     @Column(length = 20,name = "estado_justificacion", nullable = false)
     private String estadoJustificacion;
+    @Column(length = 10, name = "nro_formulario", nullable = false)
+    private String nroFormulario;
+    @Column(name = "bar_code", nullable = true)
+    private byte[] barCode;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_file_personal")
     private FilePersonal filePersonal;
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "id_correlativo", nullable = true)
+    private Correlativo correlativo;
 
     @PrePersist
     public void prePersist() {

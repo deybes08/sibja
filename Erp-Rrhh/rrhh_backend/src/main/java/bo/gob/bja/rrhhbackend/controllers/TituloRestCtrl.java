@@ -1,6 +1,7 @@
 package bo.gob.bja.rrhhbackend.controllers;
 
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -10,9 +11,11 @@ import java.util.UUID;
 
 import bo.gob.bja.rrhhbackend.services.IUploadFileService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,8 +23,6 @@ import org.springframework.web.bind.annotation.*;
 import bo.gob.bja.rrhhbackend.entities.Titulo;
 import bo.gob.bja.rrhhbackend.services.ITituloService;
 import org.springframework.web.multipart.MultipartFile;
-
-import javax.annotation.Resource;
 
 @RestController
 @RequestMapping("/api")
@@ -143,7 +144,6 @@ public class TituloRestCtrl {
             try {
                 nombreArchivo = UUID.randomUUID().toString();
                 Path rutaArchivo = uploadService.getPath("titulos/" + nombreArchivo + ".jpg");
-                System.out.println(rutaArchivo.toString());
                 Files.copy(respaldo.getInputStream(), rutaArchivo);
             } catch (IOException e) {
                 response.put("mensaje", "Error al subir la imagen del empleado");
@@ -152,7 +152,6 @@ public class TituloRestCtrl {
             }
 
             String nombreArchivoAnterior = titulo.getPdf();
-            System.out.println("nombre" + nombreArchivoAnterior);
             uploadService.eliminarArchivos(nombreArchivoAnterior, "titulos");
             titulo.setPdf(nombreArchivo);
             tituloService.save(titulo);
@@ -164,4 +163,25 @@ public class TituloRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
+    @GetMapping("/titulo/filepersonal/{idFilePersonal}")
+    public List<Titulo> findByFilePersonal(@PathVariable Long idFilePersonal) {
+        return tituloService.findByIdPersona(idFilePersonal);
+    }
+
+    @GetMapping("/titulo/uploads/{nombreArchivo:.+}")
+    public ResponseEntity<Resource> cargarRecurso(@PathVariable String nombreArchivo) {
+
+        Resource recurso = null;
+
+        try {
+            recurso = uploadService.cargarRecurso(nombreArchivo, "titulos");
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+        }
+
+        HttpHeaders cabecera = new HttpHeaders();
+        cabecera.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + recurso.getFilename() + "\"");
+
+        return new ResponseEntity<Resource>(recurso, cabecera, HttpStatus.OK);
+    }
 }

@@ -221,7 +221,7 @@ where m.idpersona = 413]]>
 		<![CDATA[select * from rrhh.f_reporte_acefalias(
 		 $P{iduo} , $P{idInfraestructura} ,  $P{condicionLaboral} 
 )  
-where id_condicion_laboral isnull]]>
+where estado = false or estado is null]]>
 	</queryString>
 	<field name="infraestructura" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="infraestructura"/>
@@ -258,6 +258,10 @@ where id_condicion_laboral isnull]]>
 	<field name="id_condicion_laboral" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_condicion_laboral"/>
 		<property name="com.jaspersoft.studio.field.label" value="id_condicion_laboral"/>
+	</field>
+	<field name="estado" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
 	</field>
 	<field name="nro_documento" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="nro_documento"/>
@@ -561,7 +565,8 @@ where id_condicion_laboral isnull]]>
 					<font size="5" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nro_documento} +" "+$F{complemento}+" "+$F{extension}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[IF($F{estado} == null || $F{estado} ==false,
+ "ACEFALIA", $F{nro_documento} +" "+$F{complemento}+" "+$F{extension})]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="226" y="0" width="44" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="338d5d73-34c9-4ddd-a23c-d8e6d880b529">
@@ -666,7 +671,8 @@ where id_condicion_laboral isnull]]>
 					<font size="5" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nombres}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[IF($F{estado} == null || $F{estado} ==false,
+ "ACEFALIA", $F{nombres} )]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="117" y="0" width="49" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="0657123d-38a1-4213-9ef4-135df7c90bc8">
@@ -687,7 +693,8 @@ where id_condicion_laboral isnull]]>
 					<font size="5" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{primer_apellido}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[IF($F{estado} == null || $F{estado} ==false,
+ "ACEFALIA", $F{primer_apellido})]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="166" y="0" width="60" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="eada55c9-7788-4dc6-b345-13451a47f46d">
@@ -708,7 +715,8 @@ where id_condicion_laboral isnull]]>
 					<font size="5" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{segundo_apellido}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[IF($F{estado} == null || $F{estado} ==false,
+ "ACEFALIA", $F{segundo_apellido})]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="450" y="0" width="60" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="6ad8c85e-653b-47b6-9b13-dec4d556d318">

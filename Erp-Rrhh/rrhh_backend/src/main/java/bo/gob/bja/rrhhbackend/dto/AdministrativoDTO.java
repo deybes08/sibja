@@ -40,12 +40,9 @@ public class AdministrativoDTO implements Serializable {
     private Long idTipoDocumento;
     @Column(name = "id_genero")
     private Long idGenero;
-    @Column(name = "nro_contrato")
-    private String nroContrato;
-    private String estado;
+    private Boolean estado;
     private String genero;
     @Column(name = "tipo_documento")
     private String tipoDocumento;
     private Long id_file_personal;
-    private Long iduo;
 }

@@ -13,7 +13,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LOCAL"/>
 	<style name="acefalos">
 		<conditionalStyle>
-			<conditionExpression><![CDATA[$F{id_condicion_laboral}== null]]></conditionExpression>
+			<conditionExpression><![CDATA[$F{estado} == null || $F{estado} ==false]]></conditionExpression>
 			<style forecolor="#FF0905"/>
 		</conditionalStyle>
 	</style>
@@ -271,6 +271,10 @@ where m.idpersona = 413]]>
 		<property name="com.jaspersoft.studio.field.name" value="id_condicion_laboral"/>
 		<property name="com.jaspersoft.studio.field.label" value="id_condicion_laboral"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
+	</field>
+	<field name="estado" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="estado"/>
+		<property name="com.jaspersoft.studio.field.label" value="estado"/>
 	</field>
 	<field name="nro_documento" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="nro_documento"/>
@@ -644,7 +648,7 @@ where m.idpersona = 413]]>
 					<font size="5" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[IF($F{id_condicion_laboral} == null ,
+				<textFieldExpression><![CDATA[IF($F{estado} == null || $F{estado} ==false,
  "ACEFALIA","NRO. CARNET: "+$F{nro_documento} +" "+$F{complemento}+" "+$F{extension}+"\n"+"NOMBRE: " + $F{nombres}+" "+$F{primer_apellido}+" "+$F{segundo_apellido} )]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">

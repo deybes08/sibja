@@ -1,3 +1,4 @@
+import { Activacion } from './../entities/activacion';
 import { NgbDateStruct } from "@ng-bootstrap/ng-bootstrap";
 import { ParametrosReporte } from "../entities/parametrosReporte";
 
@@ -141,6 +142,12 @@ export const verificadorFiltroReporte = function(parametrosReporte:ParametrosRep
     }else{
         nuevoParametroReporte.medico = parametrosReporte.medico;
     }    
+
+    if (parametrosReporte.idactivacion === undefined){
+        nuevoParametroReporte.idactivacion = 0;
+    }else{
+        nuevoParametroReporte.idactivacion = parametrosReporte.idactivacion;
+    }
 
     return nuevoParametroReporte;
 };

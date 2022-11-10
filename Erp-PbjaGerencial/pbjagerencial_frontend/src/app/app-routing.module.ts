@@ -22,6 +22,7 @@ import { SeguimientoActPagRedSaludComponent } from './pages/views/seguimientoAct
 import { SeguimientoActPagEstablecimientoComponent } from './pages/views/seguimientoActPag/seguimientoActPagEstablecimiento/seguimientoActPagEstablecimiento.component';
 import { TableroControlComponent } from './pages/views/tableroControl/tableroControl.component';
 import { KardexbeneficiarioComponent } from './pages/views/kardexbeneficiario/kardexbeneficiario.component';
+import { ObservacionActComponent } from './pages/views/activacion/observacionAct/observacionAct.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -48,7 +49,8 @@ const routes: Routes = [
 
   { path: 'planificacionDepartamento', component: PlanificacionComponent, canActivate:[AuthGuard], data: { title: 'Planificacion por Departamento ' } },
 
-  { path: 'kardexbeneficiario', component: KardexbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Kardex Beneficiario ' } }
+  { path: 'kardexbeneficiario', component: KardexbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Kardex Beneficiario ' } },
+  { path: 'observacionActivacion', component: ObservacionActComponent, canActivate:[AuthGuard], data: { title: 'Observacion Activacion ' } }
 ];
 
 @NgModule({

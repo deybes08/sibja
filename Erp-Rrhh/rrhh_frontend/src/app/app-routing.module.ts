@@ -40,6 +40,7 @@ import { ReporteGeneralComponent } from './pages/views/reportes-personal/reporte
 import { AutorizarPermisosEspecialesComponent } from './pages/views/permisosespeciales/autorizar-permisos/autorizar-permisos-especiales.component';
 import { ModalidadComponent } from './pages/views/modalidad/modalidad.component';
 import { ExperienciaLaboralComponent } from './pages/views/experiencia-laboral/experiencia-laboral.component';
+import {GestorArchivosComponent} from './pages/views/gestor-archivos/gestor-archivos.component';
 
 // Home
 
@@ -85,7 +86,8 @@ const routes: Routes = [
   { path: 'listadoGeneralAcefalias', component: ReporteGeneralComponent, canActivate: [AuthGuard], data: { title: 'Reporte General Acefalías' } },
   { path: 'autorizarPermisosEspeciales', component: AutorizarPermisosEspecialesComponent, canActivate: [AuthGuard], data: { title: 'Autorizar Permisos Especiales' } },
   { path: 'modalidad', component: ModalidadComponent, canActivate: [AuthGuard], data: { title: 'Modalidad' } },
-  { path: 'experiencialaboral/:idempleado/:tipo', component: ExperienciaLaboralComponent, data: { title: 'Experiencia Laboral' } }
+  { path: 'experiencialaboral/:idempleado', component: ExperienciaLaboralComponent, data: { title: 'Experiencia Laboral' } },
+  { path: 'gestorarchivos/:idempleado', component: GestorArchivosComponent, data: { title: 'Gestor de Archivos' } }
 ];
 
 @NgModule({

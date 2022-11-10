@@ -13,4 +13,6 @@ public interface IGestionService {
     public Gestion save(Gestion gestion);
 
     public void delete(Long id);
+
+    public Gestion obtenerGestionVigente();
 }

@@ -32,7 +32,7 @@ export class KardexbeneficiarioComponent implements OnInit {
   buscar:string;
 
   /*******imagen******/
-  host=`${environment.host}/api/beneficiario/mostrararchivo/`;
+  host=`${environment.host_bancarizacion}/api/beneficiario/mostrararchivo/`;
   imagen1 : boolean;
   imagen2 : boolean;
 

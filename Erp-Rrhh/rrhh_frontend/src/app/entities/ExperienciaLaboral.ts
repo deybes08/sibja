@@ -11,6 +11,7 @@ export class ExperienciaLaboral {
   duracionContrato: number;
   folio: string;
   descripcion: string;
+  rutaResplado?: string;
   institucion: Institucion;
   filePersonal: FilePersonal;
   referenciaPersonal?: ReferenciaPersonal;

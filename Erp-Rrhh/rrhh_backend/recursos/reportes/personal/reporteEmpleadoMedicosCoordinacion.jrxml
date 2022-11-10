@@ -217,7 +217,7 @@ where m.idpersona = 413]]>
 	<parameter name="iduo" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[select *, uo.descripcion as unidad_org
-from rrhh.f_buscador_medicos('*') a
+from rrhh.f_buscador_medicos_asignaciones('*') a
 join estructura_organizacional.unidad_organizacional uo on uo.iduo = a.iduo
 where a.iduo::varchar ilike  $P{iduo} 
 order by uo.descripcion]]>
@@ -756,7 +756,7 @@ order by uo.descripcion]]>
 					<font size="5" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nombres}+" "+$F{primer_apellido}+" "+$F{segundo_apellido} ]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{nombres}+" "+$F{primer_apellido}+" "+$F{segundo_apellido}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="120" y="0" width="80" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="338d5d73-34c9-4ddd-a23c-d8e6d880b529">

@@ -19,10 +19,11 @@ import lombok.Data;
 @DiscriminatorValue("EMPLEADO")
 public class Empleado extends Persona{
 
-    @Column(unique = true, nullable = false, length = 20)
+    @Column(nullable = false, length = 20)
     private Integer codigo;
 
     @JsonIgnoreProperties(value={"empleado", "hibernateLazyInitializer", "handler"}, allowSetters=true)
 	@OneToOne(fetch = FetchType.LAZY, mappedBy = "empleado", cascade = CascadeType.ALL)
     private FilePersonal filePersonal;
+    
 }

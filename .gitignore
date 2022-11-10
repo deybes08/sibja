@@ -2,5 +2,12 @@
 .vscode
 
 
+Erp-Seguridad/seguridad_backend/src/main/java/bo/gob/bja/seguridad/SeguridadApplication.java
 Erp-RegistrarSistema/regsistema_backend/src/main/java/bo/gob/bja/registrarSistema/RegistrarSistemaApplication.java
-
+Erp-Rrhh/rrhh_backend/src/main/java/bo/gob/bja/rrhhbackend/RrhhApplication.java
+Erp-Pbja/pbja_backend/src/main/java/bo/gob/bja/pbja/PbjaApplication.java
+Erp-Buzon/buzon_backend/src/main/java/bo/gob/bja/buzon/BuzonApplication.java
+Erp-Bancarizacion/bancarizacion_backend/src/main/java/bo/gob/bja/bancarizacion/BancarizacionApplication.java
+Erp-Reloj/reloj_backend/src/main/java/bo/gob/bja/appReloj/RelogApplication.java
+Erp-PbjaGerencial/pbjagerencial_backend/src/main/java/bo/gob/bja/pbjaGerencial/PbjaGerencialApplication.java
+Erp-EstructuraOrganizacional/estorganizacion_backend/src/main/java/bo/gob/bja/appeo/EstOrganizacionApplication.java

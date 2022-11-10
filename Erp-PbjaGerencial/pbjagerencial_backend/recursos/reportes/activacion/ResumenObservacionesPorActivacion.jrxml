@@ -1,0 +1,364 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ResumenObservacionesPorIdActivacion" pageWidth="612" pageHeight="792" columnWidth="556" leftMargin="28" rightMargin="28" topMargin="28" bottomMargin="28" uuid="96c6c665-4bf6-447a-8308-e0ceedd853bc">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SERVER_REPORTES"/>
+	<property name="com.jaspersoft.studio.report.description" value=""/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<parameter name="dirlogo" class="java.lang.String"/>
+	<parameter name="usuario" class="java.lang.String"/>
+	<parameter name="idActivacion" class="java.lang.Integer"/>
+	<parameter name="dirmagua" class="java.lang.String"/>
+	<parameter name="dirlogopie" class="java.lang.String"/>
+	<queryString language="SQL">
+		<![CDATA[Select * from BJAEnlaceSintesis.dbo.Activacion a
+ where a.IdActivacion= $P{idActivacion}]]>
+	</queryString>
+	<field name="IdActivacion" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="IdActivacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="IdActivacion"/>
+	</field>
+	<field name="FechaRegistro" class="java.sql.Timestamp">
+		<property name="com.jaspersoft.studio.field.name" value="FechaRegistro"/>
+		<property name="com.jaspersoft.studio.field.label" value="FechaRegistro"/>
+	</field>
+	<field name="FechaDesde" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="FechaDesde"/>
+		<property name="com.jaspersoft.studio.field.label" value="FechaDesde"/>
+	</field>
+	<field name="FechaHasta" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="FechaHasta"/>
+		<property name="com.jaspersoft.studio.field.label" value="FechaHasta"/>
+	</field>
+	<field name="Observaciones" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Observaciones"/>
+		<property name="com.jaspersoft.studio.field.label" value="Observaciones"/>
+	</field>
+	<field name="NumeroActivacionMensual" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="NumeroActivacionMensual"/>
+		<property name="com.jaspersoft.studio.field.label" value="NumeroActivacionMensual"/>
+	</field>
+	<field name="FechaMigracion" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="FechaMigracion"/>
+		<property name="com.jaspersoft.studio.field.label" value="FechaMigracion"/>
+	</field>
+	<field name="MesActivacion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="MesActivacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="MesActivacion"/>
+	</field>
+	<field name="TipoActivacion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="TipoActivacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="TipoActivacion"/>
+	</field>
+	<field name="FechaSolicitud" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="FechaSolicitud"/>
+		<property name="com.jaspersoft.studio.field.label" value="FechaSolicitud"/>
+	</field>
+	<field name="Monto_Total_Solicitado" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="Monto_Total_Solicitado"/>
+		<property name="com.jaspersoft.studio.field.label" value="Monto_Total_Solicitado"/>
+	</field>
+	<field name="Gestion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="Gestion"/>
+		<property name="com.jaspersoft.studio.field.label" value="Gestion"/>
+	</field>
+	<field name="tipo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tipo"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipo"/>
+	</field>
+	<variable name="contador" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
+		<initialValueExpression><![CDATA[1]]></initialValueExpression>
+	</variable>
+	<background>
+		<band height="736" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+			<image scaleImage="RealSize" hAlign="Center" isLazy="true">
+				<reportElement positionType="Float" mode="Opaque" x="16" y="154" width="521" height="453" uuid="697111fb-2369-4779-a1de-343d722782e3">
+					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<imageExpression><![CDATA[$P{dirmagua}]]></imageExpression>
+			</image>
+			<image scaleImage="FillFrame" vAlign="Middle">
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="-2" y="633" width="560" height="103" uuid="541da480-e52b-442c-b62a-c4200d4c419d">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<imageExpression><![CDATA[$P{dirlogopie}]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<pageHeader>
+		<band height="84">
+			<frame>
+				<reportElement x="0" y="0" width="556" height="30" uuid="d5b5fecb-494a-453c-bd82-0d42f0fb620b"/>
+				<box leftPadding="0">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textField evaluationTime="Master">
+					<reportElement x="460" y="20" width="96" height="10" uuid="75d1b47d-0e2c-49f9-99e9-da68234deff6">
+						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="cm"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="5"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Página: "+$V{MASTER_CURRENT_PAGE}+" de "+$V{MASTER_TOTAL_PAGES}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement x="460" y="10" width="96" height="10" uuid="1860a958-626c-453c-95b0-2db0b4a1ae10">
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="5"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Usuario: " + $P{usuario}]]></textFieldExpression>
+				</textField>
+				<textField pattern="MMMMM dd, yyyy">
+					<reportElement x="460" y="0" width="96" height="10" uuid="3bb1d7ad-47c5-44ab-80d7-dd030b992d00">
+						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="cm"/>
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="5"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Fecha y Hora : " +  DAY(new java.util.Date())+"/"+MONTH(new java.util.Date())+"/"+YEAR(new java.util.Date())     + " " +  HOUR(new java.util.Date())+":"+ MINUTE(new java.util.Date())]]></textFieldExpression>
+				</textField>
+				<image scaleImage="FillFrame" vAlign="Middle" isLazy="true">
+					<reportElement positionType="Float" x="3" y="3" width="70" height="25" uuid="03aef959-6451-4299-88a0-982fa352b43b">
+						<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<imageExpression><![CDATA[$P{dirlogo}]]></imageExpression>
+				</image>
+				<textField>
+					<reportElement x="74" y="0" width="386" height="30" uuid="ba4dee87-759a-40a6-81bb-57cd364ca9d0">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box>
+						<leftPen lineWidth="1.0"/>
+						<rightPen lineWidth="1.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["RESUMEN DE OBSERVACIONES POR ACTIVACION"]]></textFieldExpression>
+				</textField>
+			</frame>
+			<textField>
+				<reportElement x="510" y="52" width="42" height="15" uuid="5fe223d9-97b2-44b2-a0d9-8a8d3e0b13d6">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{Gestion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="310" y="52" width="80" height="15" uuid="cb041b7e-63bb-420a-94d1-7c27fd204ad0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<text><![CDATA[Forma de Pago:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="161" y="35" width="188" height="15" uuid="40616389-6e9a-422f-b5d3-a5d59e4ab62d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{Observaciones}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="112" y="35" width="39" height="15" uuid="7f5c99ae-c18a-48b1-ba9c-91c380d9511d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<text><![CDATA[Nombre:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="80" y="35" width="18" height="15" uuid="19d8225b-4747-47f3-8a44-853cd24a0b98">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{MesActivacion}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="390" y="52" width="80" height="15" uuid="8c65485d-0746-4ef0-9856-02aaf8815c73">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{tipo}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="470" y="52" width="37" height="15" uuid="6454b71f-ab1f-4180-bcde-e58365822c44">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<text><![CDATA[Gestion]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="3" y="35" width="76" height="15" uuid="e5765daf-88c2-420f-bf0b-5349f8fdf2b5">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<text><![CDATA[Mes Activacion:]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="4" y="52" width="75" height="15" uuid="da957563-1ee3-4ebb-a387-ce66b5cb35bf">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<text><![CDATA[Fecha Solicitud:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="81" y="52" width="70" height="15" uuid="3406cc6f-f72d-475e-9978-db2ec294c4f2">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{FechaSolicitud}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="152" y="52" width="83" height="15" uuid="618dca57-13a9-4502-af1a-9bd075fc4a1b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<text><![CDATA[Fecha Migracion:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="235" y="52" width="70" height="15" uuid="7bb56dfb-08b3-40f6-9327-41ed74613950">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{MesActivacion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="69" width="75" height="15" uuid="d5dd3e63-56e9-4603-b731-23401d2b779b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<text><![CDATA[Monto Solicitado:]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="81" y="69" width="100" height="15" uuid="674bcea7-7e16-413e-932d-d907aafdd008">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{Monto_Total_Solicitado}]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="217" splitType="Stretch">
+			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
+			<subreport overflowType="Stretch">
+				<reportElement stretchType="RelativeToTallestObject" mode="Transparent" x="0" y="13" width="560" height="30" uuid="cb6de1ad-426c-4c94-976d-116072c895b7"/>
+				<subreportParameter name="idActivacion">
+					<subreportParameterExpression><![CDATA[$F{IdActivacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["recursos/reportes/activacion/ObservacionesTitulares1PorIdActivacion.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement x="30" y="0" width="320" height="14" uuid="b5b794ff-369a-4ad2-845d-431059621694">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font fontName="SansSerif" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["TITULARES DE PAGO AFECTADOS "]]></textFieldExpression>
+			</textField>
+			<break>
+				<reportElement positionType="Float" x="0" y="50" width="99" height="1" uuid="50ff3a47-4acc-4a45-9d17-e84d6c1e9763"/>
+			</break>
+			<textField>
+				<reportElement positionType="Float" x="30" y="60" width="320" height="15" uuid="77160f88-1ae0-401c-b279-4658009ca382">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CANTIDAD DE BENEFICIARIOS AFECTADOS "]]></textFieldExpression>
+			</textField>
+			<subreport overflowType="Stretch">
+				<reportElement positionType="Float" x="0" y="80" width="564" height="40" uuid="ca275045-2877-47e0-8d1b-ffe4ca43eda3"/>
+				<subreportParameter name="idActivacion">
+					<subreportParameterExpression><![CDATA[$F{IdActivacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["recursos/reportes/activacion/ObservacionesBeneficiosPorIdActivacion.jasper"]]></subreportExpression>
+			</subreport>
+			<break>
+				<reportElement positionType="Float" x="0" y="130" width="98" height="1" uuid="7e072202-dc1a-4782-955e-863cfdc03263"/>
+			</break>
+			<textField>
+				<reportElement positionType="Float" x="30" y="140" width="320" height="15" uuid="76b29993-86dd-41d2-98a6-f20a2859a6eb">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CANTIDAD DE CONTROLES AFECTADOS"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="0" y="155" width="560" height="45" uuid="3b3f93fa-356a-41be-a2fe-0a90992a5f74"/>
+				<subreportParameter name="idActivacion">
+					<subreportParameterExpression><![CDATA[$F{IdActivacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["recursos/reportes/activacion/ObservacionesControlesPorIdActivacion.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="36">
+			<textField>
+				<reportElement x="0" y="0" width="556" height="36" uuid="625f952c-ac04-496a-b6ea-e2853b558f55"/>
+				<textElement textAlignment="Center">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA["2022 Año de la Revolución Cultural para la Despatriarcalización con una Vida Libre de Violencia Contra las Mujeres"+"\n\n"+"Dirección: Zona Central, calle Corneta Mamani entre 20 de Octubre Telf: (591-2) 2426965 - 2417313" +"\n"+"www.bja.gob.bo"+"\n"+"La Paz - Bolivia"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

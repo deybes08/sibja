@@ -2,11 +2,14 @@ package bo.gob.bja.rrhhbackend.controllers;
 
 import bo.gob.bja.rrhhbackend.entities.ExperienciaLaboral;
 import bo.gob.bja.rrhhbackend.services.IExperienciaLaboralService;
+import bo.gob.bja.rrhhbackend.services.IUploadFileService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +19,8 @@ import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.net.MalformedURLException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.HashMap;
@@ -29,6 +34,9 @@ public class ExperienciaLaboralRestCtrl {
 
     @Autowired
     private IExperienciaLaboralService experienciaLaboralService;
+
+    @Autowired
+    private IUploadFileService uploadService;
 
     @Value("uploads")
     String rutaarchivos;
@@ -137,56 +145,54 @@ public class ExperienciaLaboralRestCtrl {
     @PutMapping("/experiencia-laboral/respaldo")
     public ResponseEntity<?> updateRespaldo(@RequestParam MultipartFile respaldo, @RequestParam Long idExperienciaLaboral) {
 
-        ExperienciaLaboral experienciaLaboralActual = experienciaLaboralService.findById(idExperienciaLaboral);
-        ExperienciaLaboral experienciaLaboralUpdate;
-        String experiencialaboralruta = null;
+        ExperienciaLaboral experienciaLaboral = experienciaLaboralService.findById(idExperienciaLaboral);
         Map<String, Object> response = new HashMap<>();
 
-        if (experienciaLaboralActual == null) {
-            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(idExperienciaLaboral.toString()).concat(" no existe en la Base de Datos"));
-            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
-        }
+        if (!respaldo.isEmpty()) {
 
-        if(!respaldo.isEmpty()) {
-            String nombreArchivoAnterior = experienciaLaboralActual.getRutaResplado();
-
-            if (nombreArchivoAnterior != null && nombreArchivoAnterior.length() > 0) {
-                Path rutaArchivoAnterior = Paths.get(rutaarchivos + "/experiencia").resolve(nombreArchivoAnterior).toAbsolutePath();
-                File archivoAnterior = rutaArchivoAnterior.toFile();
-                if (archivoAnterior.exists() && archivoAnterior.canRead()) {
-                    archivoAnterior.delete();
-                }
-            }
-
-            experiencialaboralruta = UUID.randomUUID().toString() + ".jpg";
-            Path rutaArchivo = Paths.get(rutaarchivos + "/experiencia").resolve(experiencialaboralruta).toAbsolutePath();
-
+            String nombreArchivo = null;
             try {
-                //Files.copy(extractobancario.getInputStream(), rutaArchivo);
-
-                BufferedImage imagen = ImageIO.read(respaldo.getInputStream());
-                BufferedImage imagenRedimensionada = experienciaLaboralService.redimension(imagen, 1024, 768);
-                ImageIO.write(imagenRedimensionada, "jpg", new File(rutaArchivo.toString()));
-
+                nombreArchivo = UUID.randomUUID().toString();
+                Path rutaArchivo = uploadService.getPath("experiencia/" + nombreArchivo + ".jpg");
+                Files.copy(respaldo.getInputStream(), rutaArchivo);
             } catch (IOException e) {
-                response.put("mensaje", "Error al subir el archivo de respaldo");
-                response.put("error", e.getMessage());
-                return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+                response.put("mensaje", "Error al subir la imagen del empleado");
+                response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
             }
 
-            experienciaLaboralActual.setRutaResplado(experiencialaboralruta);
-        }
-        try {
-            experienciaLaboralUpdate = experienciaLaboralService.save(experienciaLaboralActual);
-        } catch (DataAccessException e) {
-            response.put("mensaje", "Error al actualizar en la base de datos");
-            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            String nombreArchivoAnterior = experienciaLaboral.getRutaResplado();
+            uploadService.eliminarArchivos(nombreArchivoAnterior, "titulos");
+            experienciaLaboral.setRutaResplado(nombreArchivo);
+            experienciaLaboralService.save(experienciaLaboral);
+
+            response.put("experiencia-laboral", experienciaLaboral);
+            response.put("mensaje", "Has subido correctamente la imagen: " + nombreArchivo);
         }
 
-            response.put("experiencia-laboral", experienciaLaboralUpdate);
-            response.put("mensaje", "Has subido correctamente la imagen: " + experiencialaboralruta);
-            return new ResponseEntity<>(response, HttpStatus.CREATED);
-        }
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
+
+    @GetMapping("/experiencia-laboral/filepersonal/{idPersona}")
+    public List<ExperienciaLaboral> findByIdPersona(@PathVariable Long idPersona) {
+        return experienciaLaboralService.findByIdPersona(idPersona);
+    }
+
+    @GetMapping("/experiencia-laboral/uploads/{nombreArchivo:.+}")
+    public ResponseEntity<Resource> cargarRecurso(@PathVariable String nombreArchivo) {
+
+        Resource recurso = null;
+
+        try {
+            recurso = uploadService.cargarRecurso(nombreArchivo, "experiencia");
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+        }
+
+        HttpHeaders cabecera = new HttpHeaders();
+        cabecera.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + recurso.getFilename() + "\"");
+
+        return new ResponseEntity<Resource>(recurso, cabecera, HttpStatus.OK);
+    }
+}
 

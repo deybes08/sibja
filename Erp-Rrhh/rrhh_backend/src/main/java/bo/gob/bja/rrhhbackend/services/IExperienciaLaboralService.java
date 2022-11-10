@@ -21,4 +21,6 @@ public interface IExperienciaLaboralService {
 
     public BufferedImage redimension(BufferedImage imagen, int width, int height);
 
+    public List<ExperienciaLaboral> findByIdPersona(Long idPersona);
+
 }

@@ -18,4 +18,6 @@ public interface ICursoService {
     public void delete(Long id);
 
     public Page<Curso> findByCursoAndFilePersonal(String tematica, Long idFilePersonal, Pageable pageable);
+
+    public List<Curso> findByIdPersona(Long idPersona);
 }

@@ -41,7 +41,7 @@
       <div class="col-md-4 text-right">
         <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte(tipoPersonal, reporteModal,'pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
         <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte(tipoPersonal, reporteModal, 'xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
-        <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button>
+        <!-- <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel(tipoPersonal)" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel {{tipoPersonal}}</button> -->
 
         <button 
         href="javascript:void(0)" 
@@ -79,7 +79,6 @@
               <th>Email</th>
               <th>Dirección</th>
               <th>Celular</th>
-              <th>Nro. Contrato</th>
               <th>Estado</th>
               <th>Opciones</th>
             </tr>
@@ -122,8 +121,7 @@
               </td>
               <td>{{administrativo.correoElectronico}}</td>
               <td>{{administrativo.direccion}}</td>
-              <td>{{administrativo.celular}}</td>              
-              <td>{{administrativo.nroContrato}}</td>
+              <td>{{administrativo.celular}}</td>         
               <td>
                 <span class="btn btn-lime btn-sm" *ngIf="administrativo.estado">ACTIVO</span>
                 <span class="btn btn-danger btn-sm" *ngIf="administrativo.estado==false">INACTIVO</span>

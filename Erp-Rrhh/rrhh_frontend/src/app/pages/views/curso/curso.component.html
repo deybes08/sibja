@@ -155,8 +155,18 @@
                     [routerLink]="[rutaDocumento, empleado.idpersona, tipo]">
                     <i class="fas fa-folder"> REQUISITOS</i>
                 </a>
-
-                <a title="VOLVER A FILE PERSONAL" class="btn btn-md btn-black mr-1" [routerLink]="[ruta]">
+                <button
+                title="VER ARCHIVOS CARGADOS"
+                class="btn btn-md btn-black mr-1"
+                [routerLink]="[rutaArchivos, empleado.idpersona]"
+                [disabled]="cursos?.length === 0"
+                >
+                    <i class="fa fa-file"> GESTOR ARCHIVOS</i>
+                </button>
+                <a
+                title="VOLVER A FILE PERSONAL"
+                class="btn btn-md btn-black mr-1"
+                [routerLink]="[ruta]">
                     <i class="fa fa-arrow-left"></i>
                 </a>
 
