@@ -54,6 +54,7 @@ export class ExperienciaLaboralComponent implements OnInit {
   rutaCurso: string = '/curso';
   rutaExperienciaLaboral:  string = '/experiencialaboral';
   rutaDocumento: string = '/documento';
+  rutaArchivos: string = '/gestorarchivos';
   botonVerReferencias: boolean[];
   referencias: ReferenciaPersonal[];
 

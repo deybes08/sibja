@@ -10,6 +10,7 @@ export class Curso {
     tipoParticipacion: string;
     estado: string;
     fechaRealizada: Date;
+    rutaResplado: string;
 
     institucion: Institucion;
     filePersonal: FilePersonal;

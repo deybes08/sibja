@@ -47,4 +47,9 @@ public class ICursoServiceImpl implements ICursoService{
     public Page<Curso> findByCursoAndFilePersonal(String tematica, Long idFilePersonal, Pageable pageable) {
         return cursoDao.findByCursoAndFilePersonal(tematica, idFilePersonal, pageable);
     }
+
+    @Override
+    public List<Curso> findByIdPersona(Long idPersona) {
+        return cursoDao.findByIdPersona(idPersona);
+    }
 }

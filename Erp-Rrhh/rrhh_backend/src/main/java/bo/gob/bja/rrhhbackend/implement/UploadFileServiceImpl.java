@@ -119,4 +119,24 @@ public class UploadFileServiceImpl implements IUploadFileService{
 
 		return false;
 	}
+
+	@Override
+	public Resource cargarRecurso(String nombreArchivo, String carpeta) throws MalformedURLException {
+
+		Path rutaArchivo = getPath(carpeta + "/").resolve(nombreArchivo);
+		log.info(rutaArchivo.toString());
+		System.out.println("rutaArchivo" + rutaArchivo);
+
+		Resource recurso = new UrlResource(rutaArchivo.toUri());
+
+		if(!recurso.exists() && !recurso.isReadable()) {
+			rutaArchivo = Paths.get("src/main/resources/static/image").resolve("user.png").toAbsolutePath();
+
+			recurso = new UrlResource(rutaArchivo.toUri());
+
+			log.error("Error no se pudo cargar la imagen: " + nombreArchivo);
+
+		}
+		return recurso;
+	}
 }

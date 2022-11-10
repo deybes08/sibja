@@ -80,4 +80,7 @@ export class TituloService {
       })
     );
   }
+  obtenerTitulosDelFilepersonal(idPersona: number): Observable<Titulo[]> {
+      return this.http.get<Titulo[]>(`${this.host}/filepersonal/${idPersona}`);
+  }
 }

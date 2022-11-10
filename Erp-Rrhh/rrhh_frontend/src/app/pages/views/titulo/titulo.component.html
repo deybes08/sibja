@@ -180,6 +180,15 @@
                     <i class="fas fa-folder"> REQUISITOS</i>
                 </a>
 
+                <button
+                  title="VER ARCHIVOS CARGADOS"
+                  class="btn btn-md btn-black mr-1"
+                  [routerLink]="[rutaArchivos, empleado.idpersona]"
+                  [disabled]="titulos?.length === 0"
+                >
+                  <i class="fa fa-file"> GESTOR ARCHIVOS</i>
+                </button>
+
                 <a
                 title="VOLVER A FILE PERSONAL"
                 class="btn btn-md btn-black mr-1"

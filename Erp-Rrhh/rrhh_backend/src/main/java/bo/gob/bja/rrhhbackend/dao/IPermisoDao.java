@@ -105,7 +105,13 @@ public interface IPermisoDao extends JpaRepository<Permiso, Long> {
     Page<Permiso> findByFilePersonalEmpleadoIdpersonaAndEstadoJustificacionAndEstadoJustificacionNotAndFechaInicioGreaterThanEqualAndFechaTerminoLessThanEqualAndHoraInicioGreaterThanEqualAndHoraTerminoLessThanEqual(
     Long idusuario, String estado, String estadoEliminado, LocalDate fechaInicio, LocalDate fechaTermino, LocalTime horaInicio, LocalTime horaTermino, Pageable pageable);
 
-    @Query(value = "SELECT distinct justificacion.*, permiso.* FROM rrhh.permiso,\n" +
+    @Query(value = "SELECT distinct justificacion.*," +
+            "permiso.concepto, \n" +
+            "permiso.hora_inicio, \n" +
+            "permiso.hora_termino, \n" +
+            "permiso.motivo, \n" +
+            "permiso.id_limite_permitido\n" +
+            "FROM rrhh.permiso,\n" +
             "     rrhh.justificacion,\n" +
             "     rrhh.file_personal,\n" +
             "     nucleo.persona,\n" +
