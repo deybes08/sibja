@@ -19,10 +19,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.pbja.dto.BeneficiarioHabilitado;
 import bo.gob.bja.pbja.entities.Beneficiario;
 import bo.gob.bja.pbja.services.IBeneficiarioService;
-import bo.gob.bja.pbja.services.IPaqueteService;
 
 @RestController
 @RequestMapping("/api")
@@ -30,9 +28,6 @@ public class BeneficiarioRestCtrl {
 
     @Autowired
     private IBeneficiarioService beneficiarioService;
-
-    @Autowired
-    private IPaqueteService paqueteService;
 
     @Value("${ruta.archivos}")
     private String rutaarchivos;

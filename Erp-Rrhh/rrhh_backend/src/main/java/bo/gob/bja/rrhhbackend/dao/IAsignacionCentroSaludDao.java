@@ -22,4 +22,19 @@ public interface IAsignacionCentroSaludDao extends JpaRepository<AsignacionCentr
             + "inner join nucleo.centro_salud cs on cs.id_centro_salud = acs.id_centro_salud \n"
             + "where da.idpersona = :idPersona and acs.activo = true", nativeQuery = true)
     List<AsignacionCentroSalud> findCentrosSaludAsignadosMedico(Long idPersona);
+
+    @Query(value = "update rrhh.asignacion_centro_salud acs set activo = false\n"
+            + "from nucleo.centro_salud cs, rrhh.documento_asignacion da\n"
+            + "where id_municipio = :idMunicipio and da.idpersona = :idPersona\n"
+            + "and cs.id_centro_salud = acs.id_centro_salud \n"
+            + "and da.id_documento_asignacion = acs.id_documento_asignacion returning acs.*  ", nativeQuery = true)
+    List<AsignacionCentroSalud> bajaCentrosDeSaludPorIdMunicipio(Long idMunicipio, Long idPersona);
+
+    @Query(value = "select acs.* from rrhh.asignacion_centro_salud acs inner join nucleo.centro_salud cs \n"
+            + "on acs.id_centro_salud = cs.id_centro_salud inner join rrhh.documento_asignacion da \n"
+            + "on acs.id_documento_asignacion = da.id_documento_asignacion inner join nucleo.persona p \n"
+            + "on da.idpersona = p.idpersona \n"
+            + "where p.nro_documento = :documentoMedico and cs.codigo = :codigoEstablecimiento"
+            , nativeQuery = true)
+    List<AsignacionCentroSalud> findMedicoCentrosSalud(String documentoMedico, String codigoEstablecimiento);
 }

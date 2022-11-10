@@ -14,7 +14,6 @@ export class ReportePersonalService {
 
   private hostUo = `${environment.host_eo}/api/uo`;
 
-
   constructor(private http: HttpClient) { }
  
   getReportePersonalMedico(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
@@ -40,5 +39,25 @@ export class ReportePersonalService {
   getAllUnidadesOrganizacionales(id: number): Observable<any> {
     return this.http.get<any>(`${this.hostUo}/`);
   }
+
+  getReportePersonal(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
+    return this.http.post<any>(`${this.host}`, parametrosReportePersonal, httpOptionsPDF);
+  }
+
+  getReportePersonalExcel(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
+    return this.http.post<any>(`${this.host}/excel`, parametrosReportePersonal, httpOptionsPDF);
+  }  
+
+  getUnidadesInfraestructura(id: number): Observable<any> {
+    return this.http.get<any>(`${this.hostUo}/inf/${id}`);
+  }
+
+  getReportePersonalAcefalias(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
+    return this.http.post<any>(`${this.host}/reporteAcefalias`, parametrosReportePersonal, httpOptionsPDF);
+  }
+
+  getReportePersonalAcefaliasExcel(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
+    return this.http.post<any>(`${this.host}/reporteAcefalias/excel`, parametrosReportePersonal, httpOptionsPDF);
+  }  
 
  }

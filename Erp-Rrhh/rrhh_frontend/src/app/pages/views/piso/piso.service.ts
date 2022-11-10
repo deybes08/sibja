@@ -22,6 +22,7 @@ export class PisoService {
   getAllPiso(infraestructura:Infraestructura):Observable<Piso[]>{
     return this.http.get<Piso[]>(`${this.host}/infraestructura/${infraestructura.idInfraestructura}`);
   }
+
  
   getAllPisoByUsuario(idusuario:number):Observable<Piso[]>{
     return this.http.get<Piso[]>(`${this.host}/usuario/${idusuario}`)

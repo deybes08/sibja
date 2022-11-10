@@ -6,6 +6,8 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -30,6 +32,26 @@ public class InstitucionRestCtrl {
     @GetMapping("/institucion")
     public List<Institucion> index(){
         return institucionService.findAll();
+    }
+
+    @GetMapping("/institucion/page/{page}/{descripcion}")
+    public Page<Institucion> findByDescripcion(@PathVariable Integer page, @PathVariable String descripcion){
+
+        if( descripcion.equals("*") ){
+            descripcion = "%";
+        }
+
+        Page<Institucion> institucion = institucionService.findByDescripcion(descripcion, PageRequest.of(page, 10));
+
+        if (institucion.isEmpty() && page != 0) {
+            institucion = institucionService.findByDescripcion(descripcion, PageRequest.of(0, 10));
+        }
+        return institucion;
+    }
+
+    @GetMapping("/institucion/centroFormacion")
+    public List<Institucion> centroFormacion(){
+        return institucionService.findByCentroFormacionTrue();
     }
 
     @GetMapping("/institucion/{id}")
@@ -83,8 +105,9 @@ public class InstitucionRestCtrl {
         } 
 
         try {
-            institucionActual.setCiudad(institucion.getCiudad());
-            institucionActual.setInstitucion(institucion.getInstitucion());;
+            institucionActual.setInstitucion(institucion.getInstitucion());
+            institucionActual.setCentroFormacion(institucion.getCentroFormacion());
+
             institucionUpdate = institucionService.save(institucionActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");

@@ -22,7 +22,6 @@ import { TipocontratoComponent } from './pages/views/tipocontrato/tipocontrato.c
 import { TipomemorandumComponent } from './pages/views/tipomemorandum/tipomemorandum.component';
 import { MemorandumComponent } from './pages/views/memorandum/memorandum.component';
 import { InstitucionComponent } from './pages/views/institucion/institucion.component';
-import { CentroformacionComponent } from './pages/views/centroformacion/centroformacion.component';
 import { TituloComponent } from './pages/views/titulo/titulo.component';
 import { CursoComponent } from './pages/views/curso/curso.component';
 import { CasComponent } from './pages/views/cas/cas.component';
@@ -37,6 +36,10 @@ import { ReportePersonalAdministrativoComponent } from './pages/views/reportes-p
 import { ReportePersonalMedicoComponent } from './pages/views/reportes-personal/reportePersonalMedico/reporte-personal-medico.component';
 import { ReporteAcefaliasComponent } from './pages/views/reportes-personal/reporteAcefalias/reporte-acefalias.component';
 import { AutorizarPermisosComponent } from './pages/views/autorizar-permisos/autorizar-permisos.component';
+import { ReporteGeneralComponent } from './pages/views/reportes-personal/reporteGeneral/reporte-general.component';
+import { AutorizarPermisosEspecialesComponent } from './pages/views/permisosespeciales/autorizar-permisos/autorizar-permisos-especiales.component';
+import { ModalidadComponent } from './pages/views/modalidad/modalidad.component';
+import { ExperienciaLaboralComponent } from './pages/views/experiencia-laboral/experiencia-laboral.component';
 
 // Home
 
@@ -63,13 +66,12 @@ const routes: Routes = [
   { path: 'fuentefinanciamiento', component: FuentefinanciamientoComponent, canActivate: [AuthGuard], data: { title: 'Fuente Financiamiento' } },
   { path: 'tipocontrato', component: TipocontratoComponent, canActivate: [AuthGuard], data: { title: 'Tipo Contrato' } },
   { path: 'tipomemorandum', component: TipomemorandumComponent, canActivate: [AuthGuard], data: { title: 'Tipo Memorandum' } },
-  { path: 'memorandum/:idempleado', component: MemorandumComponent, canActivate: [AuthGuard], data: { title: 'Memorandum' } },
+  { path: 'memorandum/:idempleado/:tipo', component: MemorandumComponent, canActivate: [AuthGuard], data: { title: 'Memorandum' } },
   { path: 'institucion', component: InstitucionComponent, canActivate: [AuthGuard], data: { title: 'Institucion' } },
-  { path: 'centroformacion', component: CentroformacionComponent, canActivate: [AuthGuard], data: { title: 'Centro Formacion' } },
-  { path: 'titulo/:idempleado', component: TituloComponent, data: { title: 'Titulo' } },
-  { path: 'curso/:idempleado', component: CursoComponent, data: { title: 'Curso' } },
+  { path: 'titulo/:idempleado/:tipo', component: TituloComponent, data: { title: 'Titulo' } },
+  { path: 'curso/:idempleado/:tipo', component: CursoComponent, data: { title: 'Curso' } },
   { path: 'cas/:idempleado', component: CasComponent, data: { title: 'Cas' } },
-  { path: 'documento/:idempleado', component: DocumentoComponent, data: { title: 'Documento' } },
+  { path: 'documento/:idempleado/:tipo', component: DocumentoComponent, data: { title: 'Documento' } },
   { path: 'requisito', component: RequisitoComponent, canActivate: [AuthGuard], data: { title: 'Requisito' } },
   { path: 'oficina', component: OficinaComponent, canActivate: [AuthGuard], data: { title: 'Oficina' } },
   { path: 'detalleRequisitos', component: DetalleRequisitoComponent, canActivate: [AuthGuard], data: { title: 'Detalle Requisitos' } },
@@ -79,7 +81,11 @@ const routes: Routes = [
   { path: 'reportePersonalAdministrativo', component: ReportePersonalAdministrativoComponent, canActivate: [AuthGuard], data: { title: 'Personal Administrativo' } },
   { path: 'reportePersonalMedico', component: ReportePersonalMedicoComponent, canActivate: [AuthGuard], data: { title: 'Personal Médico' } },
   { path: 'acefalias', component: ReporteAcefaliasComponent, canActivate: [AuthGuard], data: { title: 'Acefalias' } },
-  { path: 'autorizarPermisos', component: AutorizarPermisosComponent, canActivate: [AuthGuard], data: { title: 'Autorizar permisos inmediato superior' } }
+  { path: 'autorizarPermisos', component: AutorizarPermisosComponent, canActivate: [AuthGuard], data: { title: 'Autorizar permisos inmediato superior' } },
+  { path: 'listadoGeneralAcefalias', component: ReporteGeneralComponent, canActivate: [AuthGuard], data: { title: 'Reporte General Acefalías' } },
+  { path: 'autorizarPermisosEspeciales', component: AutorizarPermisosEspecialesComponent, canActivate: [AuthGuard], data: { title: 'Autorizar Permisos Especiales' } },
+  { path: 'modalidad', component: ModalidadComponent, canActivate: [AuthGuard], data: { title: 'Modalidad' } },
+  { path: 'experiencialaboral/:idempleado/:tipo', component: ExperienciaLaboralComponent, data: { title: 'Experiencia Laboral' } }
 ];
 
 @NgModule({

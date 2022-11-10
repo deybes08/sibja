@@ -86,7 +86,7 @@ public class PaqueteHabilitadoRestCtrl {
 
         System.out.println("PaqueteHabilitado:" + paqueteHabilitado);
 
-        if( paqueteHabilitado.getNumeroFormularioSuppv() != "" ) {
+        if( paqueteHabilitado.getNumeroFormularioSuppv() != "" && paqueteHabilitado.getControlSubsidio().getFechaControl() != null) {
             paqueteHabilitado.setFechaVigente(paqueteHabilitado.getControlSubsidio().getFechaControl()
                 .plusDays(paqueteHabilitado.getControlSubsidio().getSubsidio().getTipoArea().getDiasLimiteRecojo()));
         }

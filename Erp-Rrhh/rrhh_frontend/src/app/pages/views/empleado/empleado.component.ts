@@ -17,6 +17,8 @@ import { TipoDocumento } from '../../../entities/tipodocumento';
 import { GeneroService } from '../genero/genero.service';
 import { TipodocumentoService } from '../tipodocumento/tipodocumento.service';
 import { EmpleadoService } from './empleado.service';
+import {catchError} from 'rxjs/operators';
+import {throwError} from 'rxjs';
 
 @Component({
   selector: "app-empleado",
@@ -36,6 +38,7 @@ export class EmpleadoComponent implements OnInit {
 
   total: number;
   modalOptions: NgbModalOptions;
+  modalOptionsReporte: NgbModalOptions;
   titulo: String;
   nuevo: Boolean;
   mostrarCampos: Boolean;
@@ -66,6 +69,9 @@ export class EmpleadoComponent implements OnInit {
   estado:string;
   pageSize:number;
   /****************************/
+  reporteUrl:string;
+  cargando: boolean;
+  nombreReporte: string;
 
   filtroNumeros: RegExp = /^[0-9]/;
   estadoBoton: boolean;
@@ -92,6 +98,12 @@ export class EmpleadoComponent implements OnInit {
       backdropClass: "customBackdrop",
       keyboard: false,
       size: "xl",
+    };
+    this.modalOptionsReporte = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'xl'
     };
   }
 
@@ -124,6 +136,7 @@ export class EmpleadoComponent implements OnInit {
     this.buscar = '';
     this.estadoBoton = true;
     this.getEmpleados('ADMINISTRATIVO');
+    this.nombreReporte = this.tituloPanel;
   }
 
   getAllEmpleados() {
@@ -146,49 +159,61 @@ export class EmpleadoComponent implements OnInit {
   }
 
   amAdministrativo(administrativo, amAdmin) {
-    this.ngModal.open(amAdmin, this.modalOptions);
-    
+    console.log(administrativo);
     if (administrativo !== undefined) {
       
       this.titulo = "Edicion de Registro";
-      this.administrativo = administrativo;
-      this.nuevo = false;
 
-      if (administrativo.extension != "") {
-        this.mostrarCampos = true;
-      } else {
-        this.mostrarCampos = false;
-      }
+      this.empleadoService.getEmpleado(administrativo.idpersona).subscribe((response) => {
+        this.ngModal.open(amAdmin, this.modalOptions);
+        this.administrativo = response;
+        this.nuevo = false;
+        
+        if (administrativo.extension != "") {
+          this.mostrarCampos = true;
+        } else {
+          this.mostrarCampos = false;
+        }
 
-      this.verificarCampoTercerApellido();
-      this.verDatoInfraestructura = false;
+        this.verificarCampoTercerApellido();
+        this.verDatoInfraestructura = false;
+
+      });   
+
     } else {
       this.titulo = "Nuevo Registro";
       this.administrativo = new Administrativo();
       this.nuevo = true;
+      this.ngModal.open(amAdmin, this.modalOptions);
     }
   }
 
-  amMedico(medico, amMedico) {
-    this.ngModal.open(amMedico, this.modalOptions);
+  amMedico(medico, amMedico) {    
     
     if (medico !== undefined) {
 
       this.titulo = "Edicion de Registro";
-      this.medico = medico;
-      this.nuevo = false;
-      this.verDescripcionMunicipio = false;
 
-      if (medico.extension != "") {
-        this.mostrarCampos = true;
-      } else {
-        this.mostrarCampos = false;
-      }
-      this.verificarCampoTercerApellidoMedico();
+      this.empleadoService.getEmpleado(medico.idpersona).subscribe((response) => {
+        this.ngModal.open(amMedico, this.modalOptions);
+        this.medico = response;
+        this.nuevo = false;
+        this.verDescripcionMunicipio = false;
+
+        if (medico.extension != "") {
+          this.mostrarCampos = true;
+        } else {
+          this.mostrarCampos = false;
+        }
+        this.verificarCampoTercerApellidoMedico();
+      });
+
+      
     } else {
       this.titulo = "Nuevo Registro";
       this.medico = new Medico();
       this.nuevo = true;
+      this.ngModal.open(amMedico, this.modalOptions);
     }
   }
 
@@ -407,18 +432,23 @@ export class EmpleadoComponent implements OnInit {
       this.verDescripcionMunicipio = true;
   }
 
-  modalSubir(administrativo, modalSubir) {
-    this.ngModal.open(modalSubir, this.modalOptions);
-    this.administrativo = administrativo;
-    this.titulo = "Subir Foto";
-    this.progreso = 0;
+  modalSubir(administrativo, modalSubir) {   
+    this.empleadoService.getEmpleado(administrativo.idpersona).subscribe((response) => {
+      this.administrativo = response;
+      this.ngModal.open(modalSubir, this.modalOptions);
+      this.titulo = "Subir Foto";
+      this.progreso = 0;
+    });
+    
   }
 
   modalSubirFotoMedico(medico, modalSubir) {
-    this.ngModal.open(modalSubir, this.modalOptions);
-    this.medico = medico;
-    this.titulo = "Subir Foto";
-    this.progreso = 0;
+    this.empleadoService.getEmpleado(medico.idpersona).subscribe((response) => {
+      this.ngModal.open(modalSubir, this.modalOptions);
+      this.medico = response;
+      this.titulo = "Subir Foto";
+      this.progreso = 0;
+    });
   }
 
   seleccionarFoto(event) {
@@ -630,4 +660,83 @@ export class EmpleadoComponent implements OnInit {
   close(): void {
     this.ngModal.dismissAll();
   }
+
+  getCargarReporte(tipoPersonal, reporteModal, tipo){
+    if (tipo === 'pdf') {
+      this.ngModal.open(reporteModal, this.modalOptionsReporte);
+      this.deletehijo(tipo, tipoPersonal);
+    } else {
+      this.getReportePersonal(tipo, tipoPersonal);
+    }        
+  }
+
+  getReportePersonal(tipo, tipoPersonal){
+    this.cargando = true;
+    this.empleadoService.getReporteEmpleados(tipo, tipoPersonal).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/'+tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte(tipo);
+    });
+  }
+
+  deletehijo(tipo, tipoPersonal) {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReportePersonal(tipo, tipoPersonal);
+  }
+
+  visualizarReporte(tipo) {   
+    if (tipo === 'pdf') {
+
+      const reporte = document.createElement('embed');
+      reporte.setAttribute('style', 'display:block;');
+      reporte.src = this.reporteUrl;
+      reporte.type = 'application/pdf';
+      reporte.width = '100%';
+      reporte.height = '600px';
+      document.getElementById('pdfvizualizador').appendChild(reporte);
+    }
+
+    if (tipo === 'xlsx') {
+      const reporte = document.createElement('a');
+      reporte.setAttribute('style', 'display:none;');
+      document.body.appendChild(reporte);
+      reporte.href = this.reporteUrl;
+      reporte.download = this.nombreReporte + '.' + tipo;
+      reporte.click();
+    }
+  }
+
+  closeReporte(): void {
+    this.ngModal.dismissAll();
+  }
+
+  // reporte excel crudo
+  getCargarReporteExcel(tipo: string) {
+    this.cargando = true;    
+
+    this.empleadoService.getReporteEmpleadosExcel(tipo).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/' + tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte(tipo);
+    });
+    
+  }
+
 }

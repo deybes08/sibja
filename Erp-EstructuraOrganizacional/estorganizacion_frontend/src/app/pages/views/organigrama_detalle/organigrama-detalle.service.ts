@@ -7,12 +7,15 @@ import { environment } from '../../../../environments/environment';
 import { Organigrama } from '../../../entities/organigrama';
 import { OrganigramaDetalle } from '../../../entities/organigramadetalle';
 import { UnidadOrganizacional } from '../../../entities/unidadorganizacional';
+import {ParametrosReporteOrgGral} from '../../../parametros/ParametrosReporteOrgGral';
+import {httpOptionsPDF} from '../../../config/constantes';
 
 @Injectable({
   providedIn: "root",
 })
 export class OrganigramaDetalleService {
   private host = `${environment.host_local}/api/organigramaDetalle`;
+  private hostRep = `${environment.host_local}/api`;
 
   constructor(private http: HttpClient) {}
 
@@ -84,4 +87,21 @@ export class OrganigramaDetalleService {
         })
       );
   }
+
+  getReporteOrganigramaGral(parametrosReporte: ParametrosReporteOrgGral): Observable<any> {
+    return this.http.post<any>(`${this.hostRep}/organigrama/reporte-general`, parametrosReporte, httpOptionsPDF);
+  }
+
+  getReporteOrganigramaEspecifico(parametrosReporte: ParametrosReporteOrgGral): Observable<any> {
+    return this.http.post<any>(`${this.hostRep}/organigrama/reporte-especifico`, parametrosReporte, httpOptionsPDF);
+  }
+
+  getReporteOrganigramaGralExcel(parametrosReporte: ParametrosReporteOrgGral): Observable<any> {
+    return this.http.post<any>(`${this.hostRep}/organigrama/reportegral-excel`, parametrosReporte, httpOptionsPDF);
+  }
+
+  getReporteOrganigramaEspecificoExcel(parametrosReporte: ParametrosReporteOrgGral): Observable<any> {
+    return this.http.post<any>(`${this.hostRep}/organigrama/reporte-especifico-excel`, parametrosReporte, httpOptionsPDF);
+  }
+
 }

@@ -2,10 +2,17 @@ package bo.gob.bja.rrhhbackend.controllers;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.time.temporal.ChronoUnit;
+import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import bo.gob.bja.rrhhbackend.dto.PermisoHorasDTO;
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
+import bo.gob.bja.rrhhbackend.entities.Usuario;
+import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
+import bo.gob.bja.rrhhbackend.services.IUsuarioService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
@@ -13,6 +20,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -31,6 +40,12 @@ public class PermisoRestCtrl {
     
     @Autowired
     private IPermisoService permisoService;
+
+    @Autowired
+    private IUsuarioService usuarioService;
+
+    @Autowired
+    private IFilePersonalService fllePersonalService;
     
     @GetMapping("/permiso")
     public List<Permiso> index(){
@@ -102,17 +117,44 @@ public class PermisoRestCtrl {
 
     @PostMapping("/permiso")
     public ResponseEntity<?> create(@RequestBody Permiso permiso) {
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        FilePersonal filePersonal = fllePersonalService.findbyIdUsuario(usuario.getIdusuario());
+
+        Integer cantidadHorasMaximo = permiso.getTipoPermiso().getCantidadMaxima();
+        String unidadTiempo = permiso.getTipoPermiso().getUnidadTiempo();
+
         Permiso permisonew = null;
         Map<String, Object> response = new HashMap<>();
 
-        try {
-            System.out.printf("permiso", permiso);
-            permiso.setFechaSolicitud(LocalDate.now());
-            permisonew = permisoService.save(permiso);
-        } catch (DataAccessException e) {
-            response.put("mensaje", "Error al realizar la consulta en la base de datos");
-            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        if (!permiso.getTipoPermiso().getUnidadTiempo().equals("HORAS")) {
+            try {
+                permiso.setFechaSolicitud(LocalDate.now());
+                permisonew = permisoService.save(permiso);
+            } catch (DataAccessException e) {
+                response.put("mensaje", "Error al realizar la consulta en la base de datos");
+                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+
+        } else {
+            Integer mes = permiso.getFechaInicio().getMonthValue();
+            Integer verificar = verificarHorasAcumuladas(cantidadHorasMaximo, filePersonal.getIdFilePersonal(), permiso.getTipoPermiso().getIdLimitePermitido(), mes, permiso);
+            if (verificar == -1 || verificar == 0) {
+                try {
+                    permiso.setFechaSolicitud(LocalDate.now());
+                    permisonew = permisoService.save(permiso);
+                } catch (DataAccessException e) {
+                    response.put("mensaje", "Error al realizar la consulta en la base de datos");
+                    response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                    return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+                }
+            } else {
+                response.put("mensaje", "Limite de horas permitidas superado para el mes solicitado");
+                response.put("verificar", verificar);
+                return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+            }
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("permiso", permisonew);
@@ -121,7 +163,13 @@ public class PermisoRestCtrl {
 
     @PutMapping("/permiso/{id}")
     public ResponseEntity<?> update(@RequestBody Permiso permiso, @PathVariable Long id) {
-        
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        FilePersonal filePersonal = fllePersonalService.findbyIdUsuario(usuario.getIdusuario());
+
+        Integer cantidadHorasMaximo = permiso.getTipoPermiso().getCantidadMaxima();
+
         Permiso permisoActual = permisoService.findById(id);
         Permiso permisoUpdate = null;
         Map<String, Object> response = new HashMap<>();
@@ -129,24 +177,52 @@ public class PermisoRestCtrl {
         if (permisoActual==null) {
             response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
-
-        try {
-            permisoActual.setConcepto(permiso.getConcepto());
-            permisoActual.setEstadoJustificacion(permiso.getEstadoJustificacion());
-            permisoActual.setFechaInicio(permiso.getFechaInicio());
-            permisoActual.setFechaSolicitud(permiso.getFechaSolicitud());
-            permisoActual.setFechaTermino(permiso.getFechaTermino());
-            permisoActual.setHoraInicio(permiso.getHoraInicio());
-            permisoActual.setHoraTermino(permiso.getHoraTermino());
-            permisoActual.setMotivo(permiso.getMotivo());
-            permisoActual.setTipoPermiso(permiso.getTipoPermiso());
-            permisoUpdate = permisoService.save(permisoActual);
-        } catch (DataAccessException e) {
-            response.put("mensaje", "Error al actualizar en la base de datos");
-            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
         }
+
+        if (!permiso.getTipoPermiso().getUnidadTiempo().equals("HORAS")) {
+            try {
+                permisoActual.setConcepto(permiso.getConcepto());
+                permisoActual.setEstadoJustificacion(permiso.getEstadoJustificacion());
+                permisoActual.setFechaInicio(permiso.getFechaInicio());
+                permisoActual.setFechaSolicitud(permiso.getFechaSolicitud());
+                permisoActual.setFechaTermino(permiso.getFechaTermino());
+                permisoActual.setHoraInicio(permiso.getHoraInicio());
+                permisoActual.setHoraTermino(permiso.getHoraTermino());
+                permisoActual.setMotivo(permiso.getMotivo());
+                permisoActual.setTipoPermiso(permiso.getTipoPermiso());
+                permisoUpdate = permisoService.save(permisoActual);
+            } catch (DataAccessException e) {
+                response.put("mensaje", "Error al actualizar en la base de datos");
+                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+        } else {
+            Integer mes = permiso.getFechaInicio().getMonthValue();
+            Integer verificar = verificarHorasAcumuladas(cantidadHorasMaximo, filePersonal.getIdFilePersonal(), permiso.getTipoPermiso().getIdLimitePermitido(), mes, permiso);
+            if (verificar == -1 || verificar == 0) {
+                try {
+                    permisoActual.setConcepto(permiso.getConcepto());
+                    permisoActual.setEstadoJustificacion(permiso.getEstadoJustificacion());
+                    permisoActual.setFechaInicio(permiso.getFechaInicio());
+                    permisoActual.setFechaSolicitud(permiso.getFechaSolicitud());
+                    permisoActual.setFechaTermino(permiso.getFechaTermino());
+                    permisoActual.setHoraInicio(permiso.getHoraInicio());
+                    permisoActual.setHoraTermino(permiso.getHoraTermino());
+                    permisoActual.setMotivo(permiso.getMotivo());
+                    permisoActual.setTipoPermiso(permiso.getTipoPermiso());
+                    permisoUpdate = permisoService.save(permisoActual);
+                } catch (DataAccessException e) {
+                    response.put("mensaje", "Error al actualizar en la base de datos");
+                    response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                    return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+                }
+            } else {
+                response.put("mensaje", "Limite de horas permitidas superado para el mes solicitado");
+                response.put("verificar", verificar);
+                return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+            }
+        }
+
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         response.put("permiso", permisoUpdate);
@@ -196,13 +272,50 @@ public class PermisoRestCtrl {
 
     @GetMapping("/permiso/listar/{page}/{estado}/{inicio}/{fin}/{idusuario}")
     public Page<Permiso> listaDePermisosPorUsuario(
-            @PathVariable("page") Integer page,
-            @PathVariable("estado") String estado,
-            @PathVariable("inicio") String inicio,
-            @PathVariable("fin") String fin,
-            @PathVariable("idusuario") Long idusuario
+            @PathVariable Integer page,
+            @PathVariable String estado,
+            @PathVariable String inicio,
+            @PathVariable String fin,
+            @PathVariable Long idusuario
     ) {
         return permisoService.listaDePermisosPorUsuario(PageRequest.of(page, 10), estado, inicio, fin, idusuario);
     }
 
+    @GetMapping("/permiso/listar-todos/{page}/{valor}/{estado}/{inicio}/{fin}")
+    public Page<Permiso> listarTodos(
+            @PathVariable Integer page,
+            @PathVariable String valor,
+            @PathVariable String estado,
+            @PathVariable String inicio,
+            @PathVariable String fin
+    ) {
+        return permisoService.listarTodos(PageRequest.of(page, 10), valor, estado, inicio, fin);
+    }
+
+    @GetMapping("/permiso/horas/{idFile}/{idLimite}/{mes}")
+    public List<PermisoHorasDTO> permisosAnterioresHoras(@PathVariable Long idFile, @PathVariable Long idLimite, @PathVariable Integer mes) {
+        List<PermisoHorasDTO> permisosAnteriores = permisoService.permisosAnterioresHoras(idFile, idLimite, mes);
+        return permisosAnteriores;
+    }
+
+
+    public Integer verificarHorasAcumuladas(Integer cantidadHorasMaximo, Long ifFile, Long idLimite, Integer mes, Permiso perm) {
+        Calendar calendar = Calendar.getInstance();
+        LocalTime horaPermitidaMaxima = LocalTime.of(cantidadHorasMaximo, 0);
+        // int horaPermitida = cantidadHorasMaximo * 60;
+        LocalTime horasAcumuladas;
+        int diff = (int) ChronoUnit.MINUTES.between(perm.getHoraTermino(), perm.getHoraInicio());
+        List<PermisoHorasDTO> permisosAnteriores = permisoService.permisosAnterioresHoras(ifFile, idLimite, mes);
+        if (permisosAnteriores.size() > 0) {
+            for (PermisoHorasDTO per : permisosAnteriores) {
+                diff += ChronoUnit.MINUTES.between(per.getHora_termino(), per.getHora_inicio());
+            }
+        }
+        int horas = Math.abs(diff / 60);
+        int minutos = Math.abs(diff % 60);
+        // String hrsAcumuladas = horas < 10 ? "0" + horas + ":" + minutos : horas + ":" + minutos;
+        // horasAcumuladas = LocalTime.parse(hrsAcumuladas);
+        horasAcumuladas = LocalTime.of(horas, minutos);
+        return horasAcumuladas.compareTo(horaPermitidaMaxima);
+    }
 }

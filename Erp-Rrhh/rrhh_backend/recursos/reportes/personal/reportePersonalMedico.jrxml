@@ -211,7 +211,7 @@ where m.idpersona = 413]]>
 		</field>
 	</subDataset>
 	<parameter name="dirlogo" class="java.lang.String"/>
-	<parameter name="unidadOrganizacional" class="java.lang.String"/>
+	<parameter name="idInfraestructura" class="java.lang.String"/>
 	<parameter name="usuario" class="java.lang.String"/>
 	<parameter name="dirmagua" class="java.lang.String"/>
 	<parameter name="dirlogopie" class="java.lang.String"/>
@@ -243,7 +243,8 @@ where m.idpersona = 413]]>
             ELSE cl.tipo
         END AS tipo,
     c.descripcion AS cargo,
-    uo.descripcion AS unidad_organizacional
+    uo.descripcion AS unidad_organizacional,
+    i.descripcion as infraestructura
    FROM rrhh.documento_asignacion da
      JOIN rrhh.medico m USING (idpersona)
      JOIN nucleo.persona p USING (idpersona)
@@ -254,8 +255,11 @@ where m.idpersona = 413]]>
      JOIN estructura_organizacional.organigrama_detalle od ON od.idorganigramadetalle = cl.idorganigramadetalle
      JOIN estructura_organizacional.cargos c ON c.idcargo = od.idcargo
      JOIN estructura_organizacional.unidad_organizacional uo ON uo.iduo = od.iduo
-  WHERE od.item::text <> 'N/C'::text and uo.iduo::varchar ilike $P{iduo}
-  ORDER BY p.primer_apellido, p.segundo_apellido, p.nombres;]]>
+     join rrhh.infraestructura i on i.id_infraestructura = uo.id_infraestructura 
+  WHERE od.item::text <> 'N/C'::text and uo.iduo::varchar ilike  $P{iduo} 
+   and da.activo and da.estado_registro and cl.estado and od.estado_registro and od.estado = 'VIGENTE'
+  and c.estado_registro and uo.estado = 1 and uo.estado_registro
+  ORDER by i.descripcion, uo.descripcion, p.primer_apellido, p.segundo_apellido, p.nombres;]]>
 	</queryString>
 	<field name="id_documento_asignacion" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_documento_asignacion"/>
@@ -320,27 +324,22 @@ where m.idpersona = 413]]>
 	<field name="fecha_nacimiento" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="fecha_nacimiento"/>
 		<property name="com.jaspersoft.studio.field.label" value="fecha_nacimiento"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="_v_personal_medico"/>
 	</field>
 	<field name="telefono" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="telefono"/>
 		<property name="com.jaspersoft.studio.field.label" value="telefono"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="_v_personal_medico"/>
 	</field>
 	<field name="celular" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="celular"/>
 		<property name="com.jaspersoft.studio.field.label" value="celular"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="_v_personal_medico"/>
 	</field>
 	<field name="direccion" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="direccion"/>
 		<property name="com.jaspersoft.studio.field.label" value="direccion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="_v_personal_medico"/>
 	</field>
 	<field name="correo_electronico" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="correo_electronico"/>
 		<property name="com.jaspersoft.studio.field.label" value="correo_electronico"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="_v_personal_medico"/>
 	</field>
 	<field name="nro_documento_asignacion" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="nro_documento_asignacion"/>
@@ -365,7 +364,6 @@ where m.idpersona = 413]]>
 	<field name="tipo" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="tipo"/>
 		<property name="com.jaspersoft.studio.field.label" value="tipo"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="_v_personal_medico"/>
 	</field>
 	<field name="cargo" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="cargo"/>
@@ -377,10 +375,71 @@ where m.idpersona = 413]]>
 		<property name="com.jaspersoft.studio.field.label" value="unidad_organizacional"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="unidad_organizacional"/>
 	</field>
+	<field name="infraestructura" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="infraestructura"/>
+		<property name="com.jaspersoft.studio.field.label" value="infraestructura"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="infraestructura"/>
+	</field>
 	<variable name="contador" class="java.lang.Integer" calculation="Count">
 		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
 		<initialValueExpression><![CDATA[1]]></initialValueExpression>
 	</variable>
+	<group name="Group1">
+		<groupExpression><![CDATA[$F{infraestructura}]]></groupExpression>
+		<groupHeader>
+			<band height="10">
+				<textField textAdjust="StretchHeight" pattern="#,###">
+					<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="1" y="0" width="555" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="868c2561-a4c6-492e-8d04-ff2650a4081f">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box topPadding="3" leftPadding="3" bottomPadding="3" rightPadding="3">
+						<pen lineWidth="0.25"/>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="9" isBold="false"/>
+						<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{infraestructura}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<group name="Group2">
+		<groupExpression><![CDATA[$F{unidad_organizacional}]]></groupExpression>
+		<groupHeader>
+			<band height="10">
+				<textField textAdjust="StretchHeight" pattern="#,###">
+					<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="1" y="0" width="555" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="b712e8b2-79b9-4881-b9f4-c4fc49108595">
+						<property name="com.jaspersoft.studio.unit.y" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box topPadding="3" leftPadding="3" bottomPadding="3" rightPadding="3">
+						<pen lineWidth="0.25"/>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="7" isBold="false"/>
+						<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{unidad_organizacional}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
 	<background>
 		<band height="736" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="cm"/>
@@ -506,8 +565,7 @@ where m.idpersona = 413]]>
 					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["LISTA DE PERSONAL MÉDICO\n"+
-$F{unidad_organizacional} ]]></textFieldExpression>
+					<textFieldExpression><![CDATA["LISTA DE PERSONAL MÉDICO"]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>
@@ -685,6 +743,27 @@ $F{unidad_organizacional} ]]></textFieldExpression>
 				<textFieldExpression><![CDATA[$V{contador}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="226" y="0" width="330" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="c683ed27-10c3-4021-9d51-ffa197d6c489">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="3" leftPadding="3" bottomPadding="3" rightPadding="3">
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="5" isBold="false"/>
+					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="19" y="0" width="207" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="fd706e48-70d1-4aba-93df-bd328a9fc62a">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -710,56 +789,37 @@ $F{unidad_organizacional} ]]></textFieldExpression>
 "UNIDAD: "+$F{unidad_organizacional} +"\n"+
 "NRO- MEMORANDUM: " + $F{nro_documento_asignacion}]]></textFieldExpression>
 			</textField>
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="390" y="0" width="166" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="d9f3b9fb-ae58-457a-a512-1879a8ac4dda">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="3" leftPadding="3" bottomPadding="3" rightPadding="3">
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="5" isBold="false"/>
+					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
 			<subreport>
-				<reportElement x="227" y="0" width="328" height="10" uuid="7cdceaee-7a18-4283-b005-d1fae669ca51"/>
+				<reportElement x="226" y="0" width="330" height="10" uuid="7cdceaee-7a18-4283-b005-d1fae669ca51">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
 				<subreportParameter name="idpersona">
 					<subreportParameterExpression><![CDATA[$F{idpersona}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
 				<subreportExpression><![CDATA["recursos/reportes/personal/detalleMunicipios.jasper"]]></subreportExpression>
 			</subreport>
-			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="226" y="0" width="330" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="ccf0ef9b-2e46-49c8-bef7-350d94fc9639">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box topPadding="3" leftPadding="3" bottomPadding="3" rightPadding="3">
-					<pen lineWidth="0.25"/>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font size="5" isBold="false"/>
-					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
-				</textElement>
-				<textFieldExpression><![CDATA[""]]></textFieldExpression>
-			</textField>
-			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="390" y="0" width="166" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="54f88fff-66d6-48fb-8ffa-869d38543d98">
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
-					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<box topPadding="3" leftPadding="3" bottomPadding="3" rightPadding="3">
-					<pen lineWidth="0.25"/>
-					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Left" verticalAlignment="Middle">
-					<font size="5" isBold="false"/>
-					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
-				</textElement>
-				<textFieldExpression><![CDATA[""]]></textFieldExpression>
-			</textField>
 		</band>
 	</detail>
 	<pageFooter>

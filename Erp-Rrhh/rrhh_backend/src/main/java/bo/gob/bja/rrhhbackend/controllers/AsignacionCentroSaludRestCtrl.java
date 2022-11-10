@@ -134,4 +134,9 @@ public class AsignacionCentroSaludRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
     }
+
+    @GetMapping("/asignacionCentroSalud/BuscaMedicoCentrosSalud/{documentoMedico}/{codigoEstablecimiento}")
+    public List<AsignacionCentroSalud> findMedicoCentrosSalud(@PathVariable String documentoMedico, @PathVariable String codigoEstablecimiento){
+        return asignacionCentroSaludService.findMedicoCentrosSalud(documentoMedico, codigoEstablecimiento);
+    }
 }

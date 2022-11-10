@@ -45,6 +45,10 @@ public class PermisoEspecial extends Justificacion {
     @Column(length = 40, name = "host_modificacion")
     private String hostModificacion;
 
+    private String cite;
+    private String hr;
+    private String observacion;
+    
     @PrePersist
     public void prePersist() {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())

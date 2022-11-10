@@ -36,7 +36,7 @@
                     <b>
                         <label class="text-info mr-2">NRO. DOCUMENTO:</label>
                         <label>
-                            {{empleado.nroDocumento}}
+                            {{empleado.nroDocumento}} {{empleado.complemento}}
                         </label>
                     </b>
                 </div>
@@ -109,7 +109,7 @@
                         </div>
                         <div class="stats-content">
                             <div class="stats-title text-white-lighter text-center">
-                                <h4>No se encotro un Contrato o Item</h4>
+                                <h4>No se encontró un Contrato o Item</h4>
                             </div>
                             <div class="stats-number m-b-5">
                                 ACTIVO
@@ -188,7 +188,7 @@
                     </span>
             </div>
         </div>
-        <div class="alert alert-info" *ngIf="memorandums?.length == 0">
+        <div class="alert alert-info" *ngIf="memorandums?.length == 0 && verMemorandums">
             <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
         </div>
         <div data-scrollbar="true" data-height="280px" *ngIf="verMemorandums">
@@ -213,16 +213,16 @@
                 </table>
 
                 <ngb-pagination 
-                class="d-flex justify-content-center table-responsive" 
-                *ngIf="memorandums?.length>0" 
-                (pageChange)="cambioPagina($event)" 
-                [collectionSize]="totalElements" 
-                [(page)]="currenPage"
-                [pageSize]="itemsPage" 
-                [maxSize]="10" 
-                [rotate]="true" 
-                [boundaryLinks]="true"
-                >
+                    class="d-flex justify-content-center table-responsive" 
+                    *ngIf="memorandums?.length>0" 
+                    (pageChange)="cambioPagina($event)" 
+                    [collectionSize]="totalElements" 
+                    [(page)]="currenPage"
+                    [pageSize]="itemsPage" 
+                    [maxSize]="10" 
+                    [rotate]="true" 
+                    [boundaryLinks]="true"
+                    >
                     <ng-template ngbPaginationPrevious>Anterior</ng-template>
                     <ng-template ngbPaginationNext>Siguiente</ng-template>
                 </ngb-pagination>
@@ -230,7 +230,7 @@
         </div>
 
         <div data-scrollbar="true" data-height="280px" *ngIf="verMemorandumsDesignacion">
-            <div class="table-responsive">
+            <div class="table-responsive">                
                 <table class="table table-hover xs" *ngIf="memorandumsDesignacion?.length > 0">
                     <thead>
                         <tr>
@@ -238,23 +238,46 @@
                             <th>Fecha Registro</th>
                             <th>Nro. Memorandum</th>
                             <th>Resumen</th>
+                            <th>Estado</th>
                             <th>Opciones</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let memorandumDesignacion of memorandumsDesignacion; let i = index">
+                        <tr *ngFor="let memorandumDesignacion of memorandumsDesignacion; let i = index" [ngClass]="{'table-lime': memorandumDesignacion.memorandumActivo}">                            
                             <td>{{i + 1}}</td>
                             <td>{{memorandumDesignacion.fechaRegistro}}</td>
                             <td>{{memorandumDesignacion.nroMemorandum}}</td>
                             <td>{{memorandumDesignacion.resumen}}</td>
                             <td>
+                                <span class="btn btn-warning btn-xs" *ngIf="!memorandumDesignacion.memorandumActivo">INACTIVO</span>
+                                <span class="btn btn-success btn-xs" *ngIf="memorandumDesignacion.memorandumActivo">ACTIVO</span>
+                            </td>
+                            <td>
                                 <button 
-                                class="btn btn-purple" 
-                                type="button" 
-                                title="ASIGNAR MUNICIPIOS"
-                                (click)="designacionMunicipio(memorandumDesignacion, asignar)"
-                                >
-                                    <i class="fa fa-person-booth"></i>
+                                    class="btn btn-purple" 
+                                    type="button" 
+                                    title="ASIGNAR MUNICIPIOS"
+                                    (click)="designacionMunicipio(memorandumDesignacion, asignar)"
+                                    >
+                                        <i class="fa fa-person-booth"></i>
+                                </button>
+
+                                <button 
+                                    *ngIf="memorandumDesignacion.memorandumActivo"
+                                    class="btn btn-warning ml-2" 
+                                    type="button" 
+                                    title="EDITAR ASIGNACIÓN"
+                                    (click)="amMemorandumDesignacion(memorandumDesignacion, amDesignacion)"
+                                    >
+                                        <i class="fa fa-edit"></i>
+                                </button>
+                                <button
+                                    class="btn btn-info ml-2" 
+                                    type="button" 
+                                    title="VER REPORTE"
+                                    (click)="reporte(memorandumDesignacion, reporteAsignar)"
+                                    >
+                                        <i class="fa fa-print"></i>
                                 </button>
                             </td>
                         </tr>
@@ -262,16 +285,16 @@
                 </table>
 
                 <ngb-pagination 
-                class="d-flex justify-content-center table-responsive" 
-                *ngIf="memorandumsDesignacion?.length>0" 
-                (pageChange)="cambioPagina($event)" 
-                [collectionSize]="totalElements" 
-                [(page)]="currenPage"
-                [pageSize]="itemsPage" 
-                [maxSize]="10" 
-                [rotate]="true" 
-                [boundaryLinks]="true"
-                >
+                    class="d-flex justify-content-center table-responsive" 
+                    *ngIf="memorandumsDesignacion?.length>0" 
+                    (pageChange)="cambioPagina($event)" 
+                    [collectionSize]="totalElements" 
+                    [(page)]="currenPage"
+                    [pageSize]="itemsPage" 
+                    [maxSize]="10" 
+                    [rotate]="true" 
+                    [boundaryLinks]="true"
+                    >
                     <ng-template ngbPaginationPrevious>Anterior</ng-template>
                     <ng-template ngbPaginationNext>Siguiente</ng-template>
                 </ngb-pagination>
@@ -330,7 +353,7 @@
             </div>
             <div class="col-md-12 p-l-5 p-r-5">
                 <mat-form-field appearance="standard">
-                <mat-label>Fecha de Recepcion</mat-label>
+                <mat-label>Fecha de Inicio Laboral</mat-label>
                 <input 
                 matInput [matDatepicker]="picker1" 
                 [(ngModel)]="memorandum.fechaRecepcion" 
@@ -345,17 +368,17 @@
     </div>
     <div class="modal-footer">
         <button 
-        class="btn btn-success" 
-        (click)="create()" 
-        [disabled]="myForm.invalid">
-            <i class="fas fa-check"></i> 
-            Guardar
-        </button>
+            class="btn btn-success" 
+            (click)="create()" 
+            [disabled]="myForm.invalid">
+                <i class="fas fa-check"></i> 
+                Guardar
+        </button>        
         <button 
-        class="btn btn-danger" 
-        (click)="close()">
-            <i class="fas fa-times"></i> 
-            Cerrar
+            class="btn btn-danger" 
+            (click)="close()">
+                <i class="fas fa-times"></i> 
+                Cerrar
         </button>
     </div>
 </ng-template>
@@ -393,7 +416,7 @@
             <div class="form-row">
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b>
-                    <label for="nroMemroandum">Infraestructura</label>
+                    <label for="nroMemroandum">Coordinación</label>
                     <select
                     class="form-control small p-l-5 p-r-5"
                     name="infraestructura"
@@ -453,17 +476,26 @@
     </div>
     <div class="modal-footer">
         <button 
-        class="btn btn-success" 
-        (click)="createMemorandumDesignacion()" 
-        [disabled]="myForm.invalid">
-            <i class="fas fa-check"></i> 
-            Guardar
+            *ngIf="!editarMemorandum"
+            class="btn btn-success" 
+            (click)="createMemorandumDesignacion()" 
+            [disabled]="myForm.invalid">
+                <i class="fas fa-check"></i> 
+                Guardar
         </button>
         <button 
-        class="btn btn-danger" 
-        (click)="close()">
-            <i class="fas fa-times"></i> 
-            Cerrar
+            *ngIf="editarMemorandum"
+            class="btn btn-warning" 
+            (click)="updateMemorandumDesignacion()" 
+            [disabled]="myForm.invalid">
+                <i class="fas fa-edit"></i> 
+                Editar
+        </button>
+        <button 
+            class="btn btn-danger" 
+            (click)="close()">
+                <i class="fas fa-times"></i> 
+                Cerrar
         </button>
     </div>
 </ng-template>
@@ -528,9 +560,8 @@
                 class="btn btn-primary mt-1" 
                 (click)="createAsignacionMunicipio()"
                 [hidden]="!municipio.descripcion">
-                    <i class="fas fa-plus fa-lg"> Agregar municipio de:
-                        <br><br><b class="text-yellow">{{ municipio.descripcion }}</b>
-                    </i> 
+                    <i class="fas fa-plus fa-lg"> Agregar municipio de:</i> <br>
+                    <b class="text-yellow">{{ municipio.descripcion }}</b>
                 </button>
             </div>
         </div>
@@ -543,7 +574,7 @@
                     <thead>
                         <tr>
                             <th>Nro.</th>
-                            <th>codigo</th>
+                            <th>Código</th>
                             <th>Departamento</th>
                             <th>Provincia</th>
                             <th>Municipio</th>
@@ -597,3 +628,28 @@
     </div>
 </ng-template>
 <!-- Fin Modal Asignación Municipio -->
+
+
+<!-- Modal Reporte Asignación Municipio -->
+<ng-template #reporteAsignar let-c="close" let-d="dismiss" >
+    <div class="modal-header bg-info text-white">
+        <h4 class="modal-title">{{ titulo }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info" *ngIf="cargando">
+            <span class="spinner align-bottom"></span> <br>
+            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>      
+          </div>
+        <div id="pdfvizualizador">
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="closeReporteModal()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin Modal Reporte Asignación Municipio -->

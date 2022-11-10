@@ -7,13 +7,13 @@ import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
 import { NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatSortModule, MatTableModule, MatInputModule, MatNativeDateModule, MAT_DATE_LOCALE} from '@angular/material';
-
 import { MatDatepickerModule } from '@angular/material/datepicker';
 import { MatMomentDateModule } from '@angular/material-moment-adapter';
 
 import { MatButtonModule } from '@angular/material/button';
 import {MatFormFieldModule} from '@angular/material/form-field';
 import { MatSelectModule } from '@angular/material/select';
+
 import * as global from './config/globals';
 
 // Main Component
@@ -66,7 +66,6 @@ import { TipomemorandumComponent } from './pages/views/tipomemorandum/tipomemora
 import { MemorandumComponent } from './pages/views/memorandum/memorandum.component';
 import { InstitucionComponent } from './pages/views/institucion/institucion.component';
 import { TituloComponent } from './pages/views/titulo/titulo.component';
-import { CentroformacionComponent } from './pages/views/centroformacion/centroformacion.component';
 import { CursoComponent } from './pages/views/curso/curso.component';
 import { CasComponent } from './pages/views/cas/cas.component';
 import { DocumentoComponent } from './pages/views/documento/documento.component';
@@ -81,6 +80,11 @@ import { ReportePersonalMedicoComponent } from './pages/views/reportes-personal/
 import { ReportePersonalAdministrativoComponent } from './pages/views/reportes-personal/reportePersonalAdministrativo/reporte-personal-administrativo.component';
 import { AutorizarPermisosComponent } from './pages/views/autorizar-permisos/autorizar-permisos.component';
 import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar-permisos.component';
+import { ReporteGeneralComponent } from './pages/views/reportes-personal/reporteGeneral/reporte-general.component';
+import {AutorizarPermisosEspecialesComponent} from './pages/views/permisosespeciales/autorizar-permisos/autorizar-permisos-especiales.component';
+import { ModalidadComponent } from './pages/views/modalidad/modalidad.component';
+import { ExperienciaLaboralComponent } from './pages/views/experiencia-laboral/experiencia-laboral.component';
+import { ReferenciaPersonalComponent } from './pages/views/experiencia-laboral/referencia-personal/referencia-personal.component';
 
 @NgModule({
   declarations: [
@@ -116,7 +120,6 @@ import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar
     MemorandumComponent,
     InstitucionComponent,
     TituloComponent,
-    CentroformacionComponent,
     CursoComponent,
     CasComponent,
     DocumentoComponent,
@@ -129,7 +132,12 @@ import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar
     ReportePersonalMedicoComponent,
     ReportePersonalAdministrativoComponent,
     ReporteAcefaliasComponent,
-    AutorizarPermisosComponent
+    AutorizarPermisosComponent,
+    ReporteGeneralComponent,
+    AutorizarPermisosEspecialesComponent,
+    ModalidadComponent,
+    ExperienciaLaboralComponent,
+    ReferenciaPersonalComponent
   ],
   imports: [
     AppRoutingModule,
@@ -149,9 +157,6 @@ import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar
     MatDatepickerModule,
     MatNativeDateModule,
     MatMomentDateModule,
-    MatInputModule,
-
-    MatInputModule,
     MatButtonModule,
     MatFormFieldModule,
     MatSelectModule,
@@ -159,7 +164,6 @@ import { ListarPermisosComponent } from './pages/views/permisosespeciales/listar
     MatFormFieldModule,
     MatNativeDateModule,
     MatInputModule
-
   ],
   providers: [
     Title,

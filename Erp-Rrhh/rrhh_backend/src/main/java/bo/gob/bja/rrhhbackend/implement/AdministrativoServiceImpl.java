@@ -7,14 +7,19 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.rrhhbackend.dao.IAdministrativoDao;
+import bo.gob.bja.rrhhbackend.dao.IAdministrativoDTODao;
 import bo.gob.bja.rrhhbackend.entities.Administrativo;
+import bo.gob.bja.rrhhbackend.dto.AdministrativoDTO;
 import bo.gob.bja.rrhhbackend.services.IAdministrativoService;
 
 @Service
-public class AdministrativoServiceImpl implements IAdministrativoService{
-    
+public class AdministrativoServiceImpl implements IAdministrativoService {
+
     @Autowired
     private IAdministrativoDao administrativoDao;
+    
+    @Autowired
+    private IAdministrativoDTODao administrativoDTODao;
 
     @Override
     @Transactional(readOnly = true)
@@ -31,4 +36,17 @@ public class AdministrativoServiceImpl implements IAdministrativoService{
     public Administrativo findById(Long id) {
         return administrativoDao.findById(id).orElse(null);
     }
+
+    @Override
+    public Page<AdministrativoDTO> listarAdministrativos(String nombre, Pageable pageable) {
+        return administrativoDTODao.listarAdministrativos(nombre, pageable);
+    }
+
+    @Override
+    public Page<AdministrativoDTO> listarAdministrativosInfraestructura(String nombre, Pageable pageable, Long iduo) {
+        return  administrativoDTODao.listarAdministrativosInfraestructura(nombre, pageable, iduo);
+    }
+  
+        
+
 }

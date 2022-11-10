@@ -40,6 +40,16 @@ public class Titulo implements Serializable{
 
     @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_centro_cormacion")
-	private CentroFormacion centroFormacion;
+    @JoinColumn(name = "id_institucion")
+	private Institucion institucion;
+
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_parametrica")
+	private Modalidad modalidad;
+
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_pais")
+	private Pais pais;
 }

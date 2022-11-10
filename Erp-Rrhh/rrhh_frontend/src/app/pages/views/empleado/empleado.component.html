@@ -39,10 +39,14 @@
       </div>
 
       <div class="col-md-4 text-right">
+        <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte(tipoPersonal, reporteModal,'pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
+        <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte(tipoPersonal, reporteModal, 'xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
+        <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button>
+
         <button 
         href="javascript:void(0)" 
         title="NUEVO REGISTRO" 
-        class="btn btn-md btn-primary"
+        class="btn btn-md btn-primary m-l-5"
         [disabled]="estadoBoton == false" 
         (click)="amAdministrativo(undefined, amAdmin)"
         *ngIf="tipoPersonal==='ADMINISTRATIVO'">
@@ -52,7 +56,7 @@
         <button 
         href="javascript:void(0)" 
         title="NUEVO REGISTRO" 
-        class="btn btn-md btn-primary"
+        class="btn btn-md btn-primary m-l-5"
         [disabled]="estadoBoton == false" 
         (click)="amMedico(undefined, amMedic)"
         *ngIf="tipoPersonal==='MEDICO'">
@@ -72,10 +76,11 @@
               <th>Nro.</th>
               <th class="text-center">Foto</th>
               <th>Empleado</th>
-              <th>Genero</th>
               <th>Email</th>
-              <th>Teléfono</th>
+              <th>Dirección</th>
               <th>Celular</th>
+              <th>Nro. Contrato</th>
+              <th>Estado</th>
               <th>Opciones</th>
             </tr>
           </thead>
@@ -108,19 +113,22 @@
                 </div>
                 <div class="mb-2px text-gray-500">
                     <span class="text-aqua">Nro. Documento:</span>
-                    {{ administrativo.nroDocumento }}
+                    {{ administrativo.nroDocumento }} {{ administrativo.complemento }}
                 </div>
                 <div class="mb-2px text-gray-500">
                     <span class="text-aqua">Fecha nacimiento:</span>
-                    {{ administrativo.fechaNacimiento }}
+                    {{ administrativo.fechaNacimiento | date:'dd-MM-yyyy' }}
                 </div>
               </td>
-
-              <td>{{administrativo.genero.descripcion}}</td>
               <td>{{administrativo.correoElectronico}}</td>
-              <td>{{administrativo.telefono}}</td>
-              <td>{{administrativo.celular}}</td>
-
+              <td>{{administrativo.direccion}}</td>
+              <td>{{administrativo.celular}}</td>              
+              <td>{{administrativo.nroContrato}}</td>
+              <td>
+                <span class="btn btn-lime btn-sm" *ngIf="administrativo.estado">ACTIVO</span>
+                <span class="btn btn-danger btn-sm" *ngIf="administrativo.estado==false">INACTIVO</span>
+                <span class="btn btn-secondary btn-sm" *ngIf="administrativo.estado==null">SIN COND. LABORAL</span>
+              </td>
               <td>
                 <div class="width-80">
                   <button 
@@ -164,12 +172,12 @@
             <tr>
               <th>Nro.</th>
               <th>Foto</th>
-              <th>Empleado</th>
-              <th>Genero</th>
+              <th>Médico</th>
               <th>Email</th>
-              <th>Teléfono</th>
-              <th>Celular</th>
-              <th>Matricula Profesional</th>
+              <th>Dirección</th>     
+              <th>Teléfono</th>         
+              <th>Item</th>
+              <th>Estado</th>
               <th>Opciones</th>
             </tr>
           </thead>
@@ -200,7 +208,7 @@
                 </div>
                 <div class="mb-2px text-gray-500">
                     <span class="text-aqua">Nro. Documento:</span>
-                    {{ medico.nroDocumento }}
+                    {{ medico.nroDocumento }} {{ medico.complemento }}
                 </div>
                 <div class="mb-2px text-gray-500">
                     <span class="text-aqua">Fecha nacimiento:</span>
@@ -208,13 +216,15 @@
                 </div>
               </td>
 
-              <td>{{medico.genero.descripcion}}</td>
               <td>{{medico.correoElectronico}}</td>
-              <td>{{medico.telefono}}</td>
+              <td>{{medico.direccion}}</td>
               <td>{{medico.celular}}</td>
+              <td class="text-blue">{{medico.item}}</td>
 
               <td>
-                <b class="text-info">{{medico.matriculaColegioMedico}}</b>
+                <span class="btn btn-lime btn-sm" *ngIf="medico.estado">ACTIVO</span>
+                <span class="btn btn-danger btn-sm" *ngIf="medico.estado==false">INACTIVO</span>
+                <span class="btn btn-secondary btn-sm" *ngIf="medico.estado==null">SIN COND. LABORAL</span>
               </td>
 
               <td>
@@ -1239,3 +1249,22 @@
   </div>
 </ng-template>
 <!-- Fin Modal Registro Empleado Medico -->
+
+<!-- modal reporte-->
+<ng-template #reporteModal let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="modal-body">
+      <div class="alert alert-info" *ngIf="cargando">
+          <span class="spinner align-bottom"></span> <br>
+          <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>      
+        </div>
+      <div id="pdfvizualizador">
+      </div>
+  </div>  
+  <div class="modal-footer">        
+      <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i> Cerrar</button>
+  </div>
+</ng-template>
+<!-- fin modal reporte-->

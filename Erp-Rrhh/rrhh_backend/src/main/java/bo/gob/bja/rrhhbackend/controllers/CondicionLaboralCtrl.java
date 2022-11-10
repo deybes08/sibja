@@ -30,6 +30,7 @@ import bo.gob.bja.rrhhbackend.services.IContratoService;
 import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
 import bo.gob.bja.rrhhbackend.services.IPlantaService;
 import bo.gob.bja.rrhhbackend.services.IRecindirCondicionLaboralService;
+import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 @RequestMapping("/api")
@@ -138,7 +139,9 @@ public class CondicionLaboralCtrl {
     public ResponseEntity<?> create(@RequestBody Contrato contrato) {
         Contrato contratonew = null;
         Map<String, Object> response = new HashMap<>();
-
+        
+        LocalDate hoy = LocalDate.now();
+        contrato.setFechaIngreso(hoy);
         try {
             contratonew = contratoService.save(contrato);
         } catch (DataAccessException e) {
@@ -150,12 +153,47 @@ public class CondicionLaboralCtrl {
         response.put("contrato", contratonew);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
+    
+    @PutMapping("/condicionlaboral/contrato/{id}")
+    public ResponseEntity<?> update(@RequestBody Contrato contrato, @PathVariable Long id) {
+    
+        Contrato contratoActual = contratoService.findById(id);
+        Contrato contratoUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+        
+        if (contratoActual==null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        try {
+            contratoActual.setNroContrato(contrato.getNroContrato());
+            contratoActual.setFechaInicio(contrato.getFechaInicio());
+            contratoActual.setFechaFin(contrato.getFechaFin());
+            contratoActual.setOrganigramaDetalle(contrato.getOrganigramaDetalle());
+            contratoActual.setOficina(contrato.getOficina());
+            
+            contratoUpdate = contratoService.save(contratoActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("contrato", contratoUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+    
 
     @PostMapping("/condicionlaboral/planta")
     public ResponseEntity<?> createPlanta(@RequestBody Planta planta) {
         Planta plantaNew = null;
         Map<String, Object> response = new HashMap<>();
-
+        
+        LocalDate hoy = LocalDate.now();
+        planta.setFechaIngreso(hoy);
+        
         try {
             plantaNew = plantaService.save(planta);
         } catch (DataAccessException e) {

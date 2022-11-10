@@ -5,8 +5,8 @@ import {ReportePersonalService} from '../reporte-personal.service';
 import {catchError} from 'rxjs/operators';
 import swal from 'sweetalert2';
 import {throwError} from 'rxjs';
-import {UsuarioService} from '../../usuario/usuario.service';
 import {ParametrosReportePersonal} from '../../../../parametros/ParamentrosReportePersonal';
+import { InfraestructuraService } from '../../infraestructura/infraestructura.service';
 
 @Component({
   selector: 'app-reporte-personal-medico',
@@ -25,11 +25,12 @@ export class ReportePersonalMedicoComponent implements OnInit {
   reporteUrl: string; 
   dptosUsuario: any;
   unidades: any;
+  infraestructuras: any;
 
   constructor(
     private loginService: LoginService,
-    private reporteService: ReportePersonalService,
-    private usuarioService: UsuarioService
+    private reporteService: ReportePersonalService,    
+    private infraestructuraService: InfraestructuraService
   ) {
     
   }
@@ -38,23 +39,28 @@ export class ReportePersonalMedicoComponent implements OnInit {
     this.tituloPanel = 'Reporte del Personal Médico';
     this.deshabilitar = false;
     this.cargando = false;
-    this.parametrosReportePersonal.iduo = 12;
+    this.parametrosReportePersonal.iduo = '0';
+    this.parametrosReportePersonal.idInfraestructura = '0';
     this.nombreReporte = this.tituloPanel;
     this.reporteUrl = '';
-    this.getUnidadesOrganizacionales(1);
+    this.getAllInfraestructura();
 
   }
 
-  // getAllDepartamentosUsuario () {
-  //   const { idusuario } = this.loginService.usuario;
-  //   this.usuarioService.getAllDepartamentosUsuario(idusuario).subscribe((data) => {
-  //     this.dptosUsuario = data.departamentos;
-  //   });
-  // }
-
   getUnidadesOrganizacionales (id) {    
-    this.reporteService.getUnidadesOrganizacionales(id).subscribe((data) => {
+    this.reporteService.getUnidadesInfraestructura(id).subscribe((data) => {
       this.unidades = data;
+      if(this.parametrosReportePersonal.idInfraestructura=='0'){
+        this.parametrosReportePersonal.iduo = '0';
+      }else{
+        this.parametrosReportePersonal.iduo = this.unidades[0].iduo;
+      }      
+    });
+  }
+
+  getAllInfraestructura () {    
+    this.infraestructuraService.getAllInfraestructuraMedicos().subscribe((data) => {
+      this.infraestructuras = data;
     });
   }
 

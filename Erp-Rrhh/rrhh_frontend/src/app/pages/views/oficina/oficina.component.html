@@ -4,13 +4,14 @@
             <div class="col-md-2 text-left">
                 Total {{total}}
             </div>
-            <div class="col-md-4">
+            
+            <div class="col-md-3">
                 <label for="infraestructura">Infraestructura</label>
                 <select 
                 class="form-control small p-l-5 p-r-5" 
                 name="infraestructura" 
                 [(ngModel)]="infraestructura" 
-                (ngModelChange)="(getAllPiso(infraestructura))">
+                (ngModelChange)="getAllPiso()">
                     <option 
                     *ngFor="let infraestructura of infraestructuras" 
                     [ngValue]="infraestructura">
@@ -18,13 +19,13 @@
                     </option>
                 </select>  
             </div>
-            <div class="col-md-4">
+            <div class="col-md-3">
                 <label for="piso">Piso</label>
                 <select 
                 class="form-control small p-l-5 p-r-5" 
                 name="piso" 
                 [(ngModel)]="piso" 
-                (ngModelChange)="(getBuscarOficina('idPiso',piso.idPiso,'busqueda', 0, true))">
+                (ngModelChange)="getBuscarOficina()">
                     <option 
                     *ngFor="let piso of pisos" 
                     [ngValue]="piso">
@@ -32,14 +33,34 @@
                     </option>
                 </select>  
             </div>
-            <div class="col-md-2 text-right">
+            <div class="col-md-4 text-right">
+                <button 
+                class="btn btn-danger m-l-5" 
+                type="button" 
+                (click)="getCargarReporte(reporteModal,'pdf')" 
+                title="Generar Pdf">
+                    <i class="fa fa-file-pdf"> 
+                        <span class="d-none d-lg-inline ml-1">Pdf</span>
+                    </i>
+                </button>
+                <button 
+                class="btn btn-success m-l-5" 
+                type="button" 
+                (click)="getCargarReporte(reporteModal, 'xlsx')" 
+                title="Generar Excel con Formato">
+                    <i class="fa fa-file-excel"> 
+                        <span class="d-none d-lg-inline ml-1">Excel</span>
+                    </i>
+                </button>
                 <button 
                 [disabled]="estadoBoton == false" 
                 [hidden]="!piso" 
                 href="javascript:void(0)" 
-                class="btn btn-md btn-primary mt-4" 
+                class="btn btn-md btn-primary m-l-5" 
                 (click)="amOficina(undefined,am)">
-                    <i class="fa fa-plus"></i>
+                    <i class="fa fa-plus"> 
+                        <span class="d-none d-lg-inline ml-1">Nuevo</span>
+                    </i>
                 </button>
             </div>
         </div>
@@ -52,49 +73,60 @@
                 <table class="table table-hover table-stripet" *ngIf="oficinas?.length>0">
                     <thead>
                         <tr>
-                            <th>Nro.</th>
-                            <th>Oficina</th>
-                            <th>Opciones</th>
+                            <th>NRO.</th>
+                            <th>ÁREA</th>
+                            <th class="text-center">OPCIONES</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let oficina of oficinas; let i = index " >
                             <td>{{i + 1}}</td>
                             <td>{{oficina.descripcion}}</td>
-                            <td>
+                            <td class="text-center">
                                 <a 
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-warning mr-1" 
                                 title="EDITAR CURSO" 
                                 (click)="amOficina(oficina,am)">
-                                    <i class="fa fa-edit"></i>
+                                    <i class="fa fa-edit"> 
+                                        <span class="d-none d-lg-inline ml-1">Editar</span>
+                                    </i>
                                 </a>
                                 <a 
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-danger" 
                                 title="ANULAR REGISTRO" 
                                 (click)="delete(oficina)">
-                                    <i class="fa fa-trash"></i>
+                                    <i class="fa fa-trash"> 
+                                        <span class="d-none d-lg-inline ml-1">Eliminar</span>
+                                    </i>
                                 </a>
                             </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <div class="paginador" *ngFor="let pagina of paginas;">
-                <div 
-                [ngClass]="pagina == botonActivoPaginador ? 'paginaActiva': 'paginas'"
-                (click)="getAllOficina('idPiso', piso.idPiso, 'paginador', pagina-1, true)">
-                    {{pagina}}
-                </div>
-            </div>
+            <ngb-pagination 
+                class="d-flex justify-content-center table-responsive" 
+                *ngIf="oficinas?.length>0" 
+                (pageChange)="cambioPagina($event)" 
+                [collectionSize]="totalElements" 
+                [(page)]="currenPage"
+                [pageSize]="itemsPage" 
+                [maxSize]="10" 
+                [rotate]="true" 
+                [boundaryLinks]="true"
+                >
+                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                    <ng-template ngbPaginationNext>Siguiente</ng-template>
+            </ngb-pagination>
         </div>
     </div>
 </panel>
 
 <ng-template #am let-c="close" let-d="dismiss" >
     <div class="modal-header bg-info text-white">
-        <h4 class="modal-title">{{ titulo }}</h4>
+        <h4 class="modal-title">{{ titulomodal }}</h4>
     </div>
     <div class="modal-body">
         <div class="row">
@@ -104,7 +136,7 @@
             <div class="form-row">
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b>
-                    <label for="descripcion">Oficina</label>
+                    <label for="descripcion">Área</label>
                     <input 
                     type="text" 
                     [(ngModel)]="oficina.descripcion" 
@@ -113,7 +145,8 @@
                     placeholder="Oficina" 
                     #descripcion="ngModel"
                     [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}" 
-                    (ngModelChange)="oficina.descripcion = $event.toUpperCase()"  required>
+                    (ngModelChange)="oficina.descripcion = $event.toUpperCase()"  
+                    required>
                     <div class="invalid-feedback">
                         <strong *ngIf="descripcion?.errors?.required">
                             Campo requerido
@@ -148,3 +181,22 @@
         </button>
     </div>
 </ng-template>
+
+<!-- modal reporte-->
+<ng-template #reporteModal let-c="close" let-d="dismiss">
+    <div class="modal-header">
+        <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info" *ngIf="cargando">
+            <span class="spinner align-bottom"></span> <br>
+            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>      
+        </div>
+        <div id="pdfvizualizador">
+        </div>
+    </div>  
+    <div class="modal-footer">        
+        <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+</ng-template>
+<!-- fin modal reporte-->

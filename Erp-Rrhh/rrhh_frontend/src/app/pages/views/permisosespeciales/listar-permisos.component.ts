@@ -1,11 +1,14 @@
 import { Component, OnInit } from '@angular/core';
-import {NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
+import {NgbCalendar, NgbDate, NgbDatepickerConfig, NgbDateStruct, NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
 import swal from 'sweetalert2';
 import { PermisoEspecial } from '../../../entities/PermisoEspecial';
 import { PermisoEspecialService } from './permisoEspecial.service'; 
 import { CronogramaReposicionPermisoService } from './cronogramaReposicionPermiso.service'; 
-import { fecha } from '../../../config/constantes';
+import { fecha, formatdatepicker } from '../../../config/constantes';
 import { CronogramaReposicionPermiso } from '../../../entities/CronogramaReposicionPermiso';
+import {desabilitarFechas, getCongiguracionCalendario, getDiaSemana, getFechaInicio} from '../kardexlicencias/calculos';
+import {catchError} from 'rxjs/operators';
+import {throwError} from 'rxjs';
 
 @Component({
   selector: 'app-listar-permisos',
@@ -19,11 +22,12 @@ export class ListarPermisosComponent implements OnInit {
   permisosAtendidos: PermisoEspecial;
   mes: Number;
   modalOptions: NgbModalOptions;
+  modalOptionsReporte: NgbModalOptions;
   tituloModalNuevo: string;
   fechaMinima: string;
   horaMinima: Number;
   valorHoraPermisoModal:Number;
-  valorFechaInicioModal:string;
+  valorFechaInicioModal:NgbDateStruct;
   tituloModalCronograma: string;
   permisoHabilitado:Boolean;
   permisoHabilitadoAtendidos:Boolean;
@@ -31,18 +35,31 @@ export class ListarPermisosComponent implements OnInit {
   permisosCronograma: CronogramaReposicionPermiso;
   idJustificacionCronograma:number;
   valorHoraPermisoCronograma:Number;
-  valorFechaInicioCronograma:string;
+  valorFechaInicioCronograma:NgbDateStruct;
   totalPermisosPendientes:number;
   sumaHorasPermiso: number;
   horasValidasPermiso: Boolean;
   totalHorasCronograma:Number;
   horasValidasCronograma: Boolean;
   crnogramaCompletado:Boolean;
+  isDisabledPermiso;
+  isDisabledCronograma;
+  dateSelect: NgbDateStruct;
+  minDateCronograma: NgbDateStruct;
+  permisoElegidoCite: PermisoEspecial;
+  tituloModalCite: string; 
+  valorCite: string;
+  hr: string;
+  reporteUrl:string;
+  cargando: boolean;
+  meses: any;
 
   constructor(
     private permisoEspecialService: PermisoEspecialService,
     private cronogramaReposicionPermisoService: CronogramaReposicionPermisoService,
-    private ngModal: NgbModal
+    private ngModal: NgbModal,
+    private calendar: NgbCalendar,
+    private config: NgbDatepickerConfig
   ) {
     this.modalOptions = {
       backdrop: 'static',
@@ -50,6 +67,16 @@ export class ListarPermisosComponent implements OnInit {
       keyboard: false,
       size: 'lg'
     };
+    this.modalOptionsReporte = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'xl'
+    };
+    config.outsideDays = 'hidden'; // se ocultan los días que no pertenencen al mes
+    const hoy = new Date();
+    this.dateSelect = new NgbDate(hoy.getFullYear(), hoy.getMonth() + 1, hoy.getDate() + 1);
+    config.minDate = { year: hoy.getFullYear(), month: hoy.getMonth() + 1, day: hoy.getDay() };
   }
 
   ngOnInit() {
@@ -59,14 +86,15 @@ export class ListarPermisosComponent implements OnInit {
     this.getAllPermisoEspecialAtendidos();
     this.fechaMinima = fecha(new Date(Date.now()+1));
     this.horaMinima= 1;
-    this.valorHoraPermisoModal= 1;
-    this.valorFechaInicioModal= fecha(new Date(Date.now()+1));   
+    this.valorHoraPermisoModal= 1;  
     this.permisoHabilitado = false;
     this.permisoHabilitadoAtendidos= false;
     this.totalPermisosPendientes=0;
     this.horasValidasPermiso=true;
     this.totalHorasCronograma=0;
-    this.horasValidasCronograma= true;
+    this.horasValidasCronograma= true;    
+    this.reporteUrl = '';
+    this.validarMesActual();
   }
 
   getAllPermisoEspecial(mes) {
@@ -75,9 +103,11 @@ export class ListarPermisosComponent implements OnInit {
       this.totalPermisosPendientes = response.totalElements;
       this.sumaHorasPermiso = 0;
 
-      for (let i = 0; i < response.totalElements; i++) {
-        const fila = response.content[i].cantidadHoras;
-        this.sumaHorasPermiso+=fila;     
+      for (let i = 0; i < response.totalElements; i++) {       
+        const fila = response.content[i];
+        if(fila.estadoJustificacion!== "NO AUTORIZADO"){
+          this.sumaHorasPermiso+=fila.cantidadHoras;   
+        }          
       }   
 
       if(this.sumaHorasPermiso < 8 ){
@@ -102,10 +132,10 @@ export class ListarPermisosComponent implements OnInit {
     });
   }
 
-  amPermiso(permiso: PermisoEspecial, am) {
+  amPermiso(permiso: PermisoEspecial, am) {    
     this.ngModal.open(am, this.modalOptions);    
     this.tituloModalNuevo = `Nueva Solicitud de Permiso | Horas Disponibles: ${8-Number(this.sumaHorasPermiso)}`;
-
+    this.validarFecheroPermiso();
   }
 
   close(): void {
@@ -114,9 +144,10 @@ export class ListarPermisosComponent implements OnInit {
   }
 
   guardarPermiso() {
+    const fechaIni: Date = this.valorFechaInicioModal ? new Date(Date.parse(formatdatepicker(this.valorFechaInicioModal))) : undefined;
     let dataEnviar = { 
-      fechaInicio: this.valorFechaInicioModal,
-      fechaTermino: this.valorFechaInicioModal,      
+      fechaInicio: fechaIni,
+      fechaTermino: fechaIni,      
       cantidadHoras : this.valorHoraPermisoModal 
     }
     this.permisoEspecialService.createPermisoEspecial(dataEnviar).subscribe((data) => {
@@ -131,10 +162,6 @@ export class ListarPermisosComponent implements OnInit {
         this.getAllPermisoEspecial(this.mes);
       });
     });
-  }
-
-  editarPendiente(item){
-
   }
 
   borrarPendiente(item) {
@@ -157,7 +184,36 @@ export class ListarPermisosComponent implements OnInit {
     });
   }
 
-  imprimir(item){
+  visualizarReporte() {   
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte); 
+  }
+
+  imprimir(item, reporteModal){
+    this.ngModal.open(reporteModal, this.modalOptionsReporte);
+    this.cargando = true;
+    this.permisoEspecialService.getReportePermisoEspecial(item.idJustificacion).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte();
+    });
+
+  }
+
+  closeReporte(): void {
+    this.ngModal.dismissAll();
 
   }
 
@@ -173,7 +229,7 @@ export class ListarPermisosComponent implements OnInit {
         this.crnogramaCompletado= true;
       }else{
         this.crnogramaCompletado= false;
-      }      
+      }     
 
     });
   }
@@ -182,11 +238,14 @@ export class ListarPermisosComponent implements OnInit {
     this.ngModal.open(cronogramaModal, this.modalOptions); 
     this.permisoElegido = permiso;
     this.crnogramaCompletado= this.permisoElegido.completado;
-    this.valorFechaInicioCronograma = (this.permisoElegido.fechaInicio).toString();
     this.valorHoraPermisoCronograma = 1;
     this.tituloModalCronograma= `Cronograma de Reposición de Permisos`; 
     this.idJustificacionCronograma = permiso.idJustificacion;
+      
+    this.valorFechaInicioCronograma = this.calcularFechaInicial(permiso.fechaInicio);
+
     this.getAllCronogramaReposicionPermiso(this.idJustificacionCronograma);
+    this.validarFecheroCronograma(permiso.fechaInicio);
   }
 
   closeCronograma(): void {
@@ -196,19 +255,21 @@ export class ListarPermisosComponent implements OnInit {
   }
 
   guardarCronograma(){ 
+    const fechaIni: Date = this.valorFechaInicioCronograma ? new Date(Date.parse(formatdatepicker(this.valorFechaInicioCronograma))) : undefined;
+    fechaIni.setDate(fechaIni.getDate() + 1);
     let dataEnviar = { 
       permisoEspecial : {
           idJustificacion: this.idJustificacionCronograma,
-          fechaInicio: this.valorFechaInicioCronograma,
-          fechaTermino: this.valorFechaInicioCronograma
+          fechaInicio: fechaIni,
+          fechaTermino: fechaIni
       },
-      fecha : this.valorFechaInicioCronograma,
+      fecha : fechaIni,
       cantidadHora : this.valorHoraPermisoCronograma 
     }
     this.cronogramaReposicionPermisoService.createCronograma(dataEnviar).subscribe((data) => {
       swal.fire({
         title: 'Nuevo Registro',
-        html: `<b>Crnograma</b>: Se registró correctamente`,
+        html: `<b>Cronograma</b>: Se registró correctamente`,
         icon: 'success',
         confirmButtonColor: '#3085d6',
         confirmButtonText: 'Si'
@@ -254,5 +315,96 @@ export class ListarPermisosComponent implements OnInit {
       this.horasValidasCronograma= false;
     }    
   }
+
+  validarFecheroPermiso(){
+    this.isDisabledPermiso = desabilitarFechas((date: NgbDate) => {
+      // deshabilita los fines de semana, los dias anteriores a la fecha actual solo del mes actual
+      return this.calendar.getWeekday(date) >= 6
+        || date.day < this.dateSelect.day && date.month === this.dateSelect.month
+        || date.month < this.dateSelect.month && date.year === this.valorFechaInicioModal.year;
+    });
+  }  
+
+  validarFecheroCronograma(fechaInicio: Date){    
+    const fn = { day: new Date(fechaInicio).getDay(), month: new Date(fechaInicio).getMonth(), year: new Date(fechaInicio).getFullYear()};
+    this.minDateCronograma = getCongiguracionCalendario(fn).minDate;
+    
+    this.isDisabledCronograma = desabilitarFechas((date: NgbDate) => {
+      // deshabilita los fines de semana, los dias anteriores a la fecha actual solo del mes actual
+      return this.calendar.getWeekday(date) >= 6
+        || date.day < this.dateSelect.day && date.month === this.dateSelect.month
+        || date.month < this.dateSelect.month && date.year === this.valorFechaInicioCronograma.year;
+    });
+  }
+  
+  cite(permiso: PermisoEspecial, citeModal){
+    this.ngModal.open(citeModal, this.modalOptions); 
+    this.permisoElegidoCite = permiso;
+    this.hr= this.permisoElegidoCite.hr;
+    this.valorCite= this.permisoElegidoCite.cite;
+    this.tituloModalCite= `Actualización de HR y CITE`; 
+  }
+
+  closeCite(): void {
+    this.ngModal.dismissAll();
+    this.getAllPermisoEspecial(this.mes);
+  }
+
+  guardarCite(){
+    let dataEnviar = {
+      hr: this.hr,
+      cite: this.valorCite      
+    }
+    this.permisoEspecialService.updatePermiso(dataEnviar, this.permisoElegidoCite.idJustificacion).subscribe((data) => {
+      swal.fire({
+        title: 'Registro Actualizado',
+        html: `<b>La información</b>: Se registró correctamente`,
+        icon: 'success',
+        confirmButtonColor: '#3085d6',
+        confirmButtonText: 'Si'
+      }).then(() => {
+        this.ngModal.dismissAll();
+        this.getAllPermisoEspecial(this.mes);
+      });
+    });
+  }
+
+  calcularFechaInicial(fecha: Date){
+    let valor = { day: new Date(fecha).getDate()+2, month: new Date(fecha).getMonth()+1, year: new Date(fecha).getFullYear() }; 
+    return valor;    
+  }
+
+  validarMesActual(){
+    this.meses = [];  
+    let catalogoMes = [
+      {id:1, valor:'ENERO'},
+      {id:2, valor:'FEBRERO'},
+      {id:3, valor:'MARZO'},
+      {id:4, valor:'ABRIL'},
+      {id:5, valor:'MAYO'},
+      {id:6, valor:'JUNIO'},
+      {id:7, valor:'JULIO'},
+      {id:8, valor:'AGOSTO'},
+      {id:9, valor:'SEPTIEMBRE'},
+      {id:10, valor:'OCTUBRE'},
+      {id:11, valor:'NOVIEMBRE'},
+      {id:12, valor:'DICIEMBRE'},
+    ];
+
+    for (let i = 0; i < catalogoMes.length; i++) {
+      if(this.mes==12){
+        if(this.mes===(i+1) || i==0){
+          const fila = catalogoMes[i];
+          this.meses.push(fila);
+        }
+      }else{
+        if(this.mes===(i+1) || this.mes===(i)){
+          const fila = catalogoMes[i];
+          this.meses.push(fila);
+        }
+      }
+    }  
+  }
+
 
 }

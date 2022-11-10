@@ -37,7 +37,6 @@ export class TipomemorandumComponent implements OnInit {
     this.tipoMemorandumService.getAllTipoMemorandum()
     .subscribe((response) => {
       this.tipoMemorandums = response;
-      this.total = this.tipoMemorandums.length;
     });
   }
 

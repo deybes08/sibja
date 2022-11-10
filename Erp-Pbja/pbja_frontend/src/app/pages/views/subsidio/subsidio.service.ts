@@ -5,6 +5,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { Subsidio } from '../../../entities/Subsidio';
+import {httpOptionsPDF} from '../../../config/constantes';
 
 @Injectable({
   providedIn: 'root'
@@ -57,5 +58,9 @@ export class SubsidioService {
         return throwError(e);
       })
     );
+  }
+
+  getReporteSubsidio(idPersona: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/reporte/${idPersona}`, httpOptionsPDF);
   }
 }

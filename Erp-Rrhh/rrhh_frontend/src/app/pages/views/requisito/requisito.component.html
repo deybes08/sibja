@@ -2,7 +2,7 @@
   <div class="panel-body">
     <div class="row p-b-5">
       <div class="col-md-4 text-left">
-        Total {{total}}
+        <b>Total: {{total}}</b> 
       </div>
       <div class="col-md-4">
         <div class="input-group">
@@ -21,7 +21,9 @@
             title="BUSCAR"
             (click)="getBuscarRequisito()"
             >
-              <i class="fa fa-search"></i>
+              <i class="fa fa-search"> 
+                <span class="d-none d-lg-inline ml-1">Buscar</span>
+              </i>
             </button>
           </span>
         </div>
@@ -32,7 +34,9 @@
         title="NUEVO REGISTRO" 
         class="btn btn-md btn-primary" 
         (click)="amRequisito(undefined,am)">
-          <i class="fa fa-plus"></i>
+          <i class="fa fa-plus"> 
+            <span class="d-none d-lg-inline ml-1">Nuevo</span>
+          </i>
         </button>
       </div>
     </div>
@@ -45,13 +49,13 @@
           </p>
         </div>
         <table class="table table-hover table-stripet" *ngIf="requisitos?.length>0">
-          <thead>
-            <tr>
-              <th>Nro.</th>
-              <th>Requisito</th>
-              <th>Abreviatura</th>
-              <th>Estado</th>
-              <th>Opciones</th>
+          <thead class="bg-light text-black">
+              <tr>
+              <th>NRO.</th>
+              <th>REQUISITO</th>
+              <th>ABREVIATURA</th>
+              <th>ESTADO</th>
+              <th class="text-center">OPCIONES</th>
             </tr>
           </thead>
           <tbody>
@@ -62,27 +66,28 @@
               </td>
               <td>{{requisito.abreviatura}}</td>
               <td>
-                <label 
-                class="label label-success" 
-                *ngIf="requisito.estado" 
-                >
-                  ACTIVO
-                </label>
-                <label 
-                class="label label-danger" 
-                *ngIf="!requisito.estado" 
-                >
-                  INACTIVO
-                </label>
+                <span 
+                class="badge badge-green"
+                *ngIf="requisito.estado">
+                    ACTIVO
+                </span>
+
+                <span 
+                class="badge badge-red"
+                *ngIf="!requisito.estado">
+                    INACTIVO
+                </span>
               </td>
-              <td>
+              <td class="text-center">
                 <a 
                 href="javascript:void(0)" 
                 class="btn btn-sm btn-warning mr-1" 
                 [hidden]="!requisito.estado" 
                 title="EDITAR REGISTRO" 
                 (click)="amRequisito(requisito,am)">
-                  <i class="fa fa-edit"></i>
+                  <i class="fa fa-edit"> 
+                    <span class="d-none d-lg-inline ml-1">Editar</span>
+                  </i>
                 </a>
                 <a 
                 href="javascript:void(0)" 
@@ -90,7 +95,9 @@
                 [hidden]="requisito.estado" 
                 title="ACTIVAR REQUISITO" 
                 (click)="activarRequisito(requisito)">
-                  <i class="fa fa-check"></i>
+                  <i class="fa fa-check"> 
+                    <span class="d-none d-lg-inline ml-1">Activar</span>
+                  </i>
                 </a>
                 <a 
                 href="javascript:void(0)" 
@@ -98,7 +105,9 @@
                 [hidden]="!requisito.estado" 
                 title="ANULAR REQUISITO" 
                 (click)="anularRequisito(requisito)">
-                  <i class="fa fa-trash"></i>
+                  <i class="fa fa-trash"> 
+                    <span class="d-none d-lg-inline ml-1">Anular</span>
+                  </i>
                 </a>
               </td>
             </tr>

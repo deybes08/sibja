@@ -20,7 +20,8 @@ FROM rrhh.memorandum m
 	join nucleo.provincia p USING(id_provincia) 
 	join nucleo.departamento d USING(id_departamento) 
 WHERE 
-	 m.idpersona = $P{idpersona}]]>
+	 m.idpersona = $P{idpersona}
+	 and am.activo and m2.estado and p.estado and d.estado]]>
 	</queryString>
 	<field name="id_memorandum" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_memorandum"/>
@@ -66,7 +67,7 @@ WHERE
 		<band height="11" splitType="Stretch">
 			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement stretchType="RelativeToBandHeight" x="163" y="0" width="166" height="11" uuid="8e8e5a08-4f5c-494b-bc0b-6f07b0b9e219">
+				<reportElement stretchType="RelativeToBandHeight" x="164" y="0" width="166" height="11" uuid="8e8e5a08-4f5c-494b-bc0b-6f07b0b9e219">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -96,7 +97,7 @@ WHERE
 				<textFieldExpression><![CDATA[$F{codigo_municipio}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight">
-				<reportElement stretchType="RelativeToBandHeight" x="50" y="0" width="113" height="11" uuid="8bcd93d2-1acb-4e5f-a3a6-86a054c55ecc">
+				<reportElement stretchType="RelativeToBandHeight" x="50" y="0" width="114" height="11" uuid="8bcd93d2-1acb-4e5f-a3a6-86a054c55ecc">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>

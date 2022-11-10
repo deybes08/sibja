@@ -1,19 +1,26 @@
 <panel title="{{tituloPanel}}">
     <div class="panel-body">
         <div class="row p-b-5">
-            <div class="col-md-4 text-left">Total {{total}}</div>
+            <div class="col-md-4 text-left">
+              <b>Total: {{total}}</b>  
+            </div>
             <div class="col-md-4">
                 <div class="input-group">
                     <input 
                     type="text" 
                     class="form-control" 
-                    name="buscar" >
+                    name="buscar" 
+                    [(ngModel)]="buscar"
+                    (keyup.enter)="getBuscarInstitucion()"
+                    (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
                         <button 
                         class="btn btn-info" 
                         type="button" 
                         title="BUSCAR" >
-                          <i class="fa fa-search"></i>
+                          <i class="fa fa-search"> 
+                            <span class="d-none d-lg-inline ml-1">Buscar</span>
+                          </i>
                         </button>
                     </span>
                 </div>
@@ -24,7 +31,9 @@
                 title="NUEVO REGISTRO" 
                 class="btn btn-md btn-primary" 
                 (click)="amInstitucion(undefined,am)">
-                  <i class="fa fa-plus"></i>
+                  <i class="fa fa-plus"> 
+                    <span class="d-none d-lg-inline ml-1">Nuevo</span>
+                  </i>
                 </button>
             </div>
         </div>
@@ -36,15 +45,14 @@
                     <b>NO EXISTE REGISTROS</b>
                   </p>
               </div>
-              <table class="table table-hover table-stripet" *ngIf="instituciones?.length>0">
-                  <thead>
-                      <tr>
-                          <th>Nro.</th>
-                          <th>Institucion</th>
-                          <th>Pais</th>
-                          <th>Ciudad</th>
-                          <th>Opciones</th>
-                      </tr>
+              <table class="table table-hover table-stripet mt-3" *ngIf="instituciones?.length>0">
+                <thead class="bg-light text-black">
+                  <tr>
+                    <th>NRO.</th>
+                    <th>INSTITUCION</th>
+                    <th>CONDICION</th>
+                    <th class="text-center">OPCIONES</th>
+                  </tr>
                   </thead>
                   <tbody>
                       <tr *ngFor="let institucion of instituciones; let i = index " >
@@ -52,27 +60,57 @@
                           <td>
                             <b class="text-info">{{institucion.institucion}}</b>
                           </td>
-                          <td>{{institucion.pais}}</td>
-                          <td>{{institucion.ciudad}}</td>
                           <td>
+                            <span 
+                            class="badge badge-info"
+                            *ngIf="!institucion.centroFormacion">
+                                INSTITUCION
+                            </span>
+
+                            <span 
+                            class="badge badge-info"
+                            *ngIf="institucion.centroFormacion">
+                                INSTITUCION Y CENTRO DE FORMACION
+                            </span>
+                          </td>
+                          <td class="text-center">
                               <a 
                               href="javascript:void(0)" 
                               class="btn btn-sm btn-warning mr-1" 
                               title="EDITAR REGISTRO" 
                               (click)="amInstitucion(institucion,am)">
-                                <i class="fa fa-edit"></i>
+                                <i class="fa fa-edit"> 
+                                  <span class="d-none d-lg-inline ml-1">Editar</span>
+                                </i>
                               </a>
                               <a 
                               href="javascript:void(0)" 
                               class="btn btn-sm btn-danger" 
                               title="ELIMINAR REGISTRO" 
                               (click)="delete(institucion)">
-                                <i class="fa fa-trash"></i>
+                                <i class="fa fa-trash"> 
+                                  <span class="d-none d-lg-inline ml-1">Eliminar</span>
+                                </i>
                               </a>
                           </td>
                       </tr>
                   </tbody>
               </table>
+
+              <ngb-pagination
+              class="d-flex justify-content-center table-responsive"
+              *ngIf="instituciones?.length>0"
+              (pageChange)="cambioPagina($event)"
+              [collectionSize]="totalElements"
+              [(page)]="currenPage"
+              [pageSize]="itemsPage"
+              [maxSize]="10"
+              [rotate]="true"
+              [boundaryLinks]="true"
+              >
+                  <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                  <ng-template ngbPaginationNext>Siguiente</ng-template>
+              </ngb-pagination>
           </div>
         </div>
     </div>
@@ -107,42 +145,20 @@
               </strong>
             </div>
           </div>
-          <div class="form-group col-md-12">
-            <b class="text-danger">*</b>
-            <label for="pais">Pais</label>
-            <input 
-            type="text" 
-            [(ngModel)]="institucion.pais" 
-            name="pais" 
-            class="form-control" 
-            placeholder="Pais" 
-            #pais="ngModel"
-            [ngClass]="{'is-invalid': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}" 
-            (ngModelChange)="institucion.pais = $event.toUpperCase()"  
-            required>
-            <div class="invalid-feedback">
-              <strong *ngIf="pais?.errors?.required">
-                Campo requerido
-              </strong>
-            </div>
-          </div>
-          <div class="form-group col-md-12">
-            <b class="text-danger">*</b>
-            <label for="ciudad">Ciudad</label>
-            <input 
-            type="text" 
-            [(ngModel)]="institucion.ciudad" 
-            name="ciudad" 
-            class="form-control" 
-            placeholder="Ciudad" 
-            #ciudad="ngModel"
-            [ngClass]="{'is-invalid': ciudad?.errors && (ciudad?.touched || ciudad?.dirty), 'is-valid':ciudad?.valid}" 
-            (ngModelChange)="institucion.ciudad = $event.toUpperCase()"  
-            required>
-            <div class="invalid-feedback">
-              <strong *ngIf="ciudad?.errors?.required">
-                Campo requerido
-              </strong>
+          <div class="form-row">
+            <div class="form-group col-md-12">
+              <div>
+                  <label>Es centro de formación</label>
+              </div>
+              <div class="switcher">
+                  <input 
+                  type="checkbox" 
+                  name="centroFormacion" 
+                  id="centroFormacion" 
+                  [(ngModel)]="institucion.centroFormacion"
+                  >
+                  <label for="centroFormacion"></label>
+              </div>
             </div>
           </div>
         </div>
@@ -172,5 +188,5 @@
         Cerrar
       </button>
     </div>
-  </ng-template>
+</ng-template>
 

@@ -1,28 +1,22 @@
-<panel title="{{tituloPanel}}" >
+<panel title="{{tituloPanel}}">
     <div class="panel-body">
         <div class="row">
             <div class="col-md-3 text-center">
-                <img 
-                *ngIf="empleado?.foto" 
-                src="{{rutaImagen+empleado.foto}}"
-                alt="{{empleado.foto}}" 
-                class="img-thumbnail rounded mx-auto" 
-                style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
-    
-                <img  
-                *ngIf="!empleado?.foto" 
-                src="{{rutaImagenDefault}}"
-                class="img-thumbnail rounded" 
-                style="width: 150px;">
+                <img *ngIf="empleado?.foto" src="{{rutaImagen+empleado.foto}}" alt="{{empleado.foto}}"
+                    class="img-thumbnail rounded mx-auto"
+                    style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
+
+                <img *ngIf="!empleado?.foto" src="{{rutaImagenDefault}}" class="img-thumbnail rounded"
+                    style="width: 150px;">
             </div>
             <div class="col-md-4 text-left">
                 <div class="row">
                     <b>
                         <label class="text-info mr-2">NOMBRE COMPLETO:</label>
                         <label>
-                            {{empleado.primerApellido + " " + 
+                            {{empleado.primerApellido + " " +
                             (empleado.segundoApellido!=null?empleado.segundoApellido:'') + " " +
-                            (empleado.tercerApellido!=null?empleado.tercerApellido:'') + " " + 
+                            (empleado.tercerApellido!=null?empleado.tercerApellido:'') + " " +
                             empleado.nombres}}
                         </label>
                     </b>
@@ -38,8 +32,8 @@
                 <div class="row">
                     <b>
                         <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                        <label>
-                            {{empleado.nroDocumento}}
+                        <label> 
+                            {{empleado.nroDocumento}} {{empleado.complemento}}
                         </label>
                     </b>
                 </div>
@@ -76,13 +70,16 @@
                         </div>
                         <div class="stats-content">
                             <div class="stats-title text-white-lighter text-center">
-                                <h4><b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b></h4>
+                                <h4>
+                                    <b>{{ contratoInformacion.tipoContrato.tipoContrato + ' : ' +
+                                        contratoInformacion.nroContrato }}</b>
+                                </h4>
                             </div>
                             <div class="stats-number text-center m-b-5">
                                 {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
                             </div>
                             <div class="stats-desc text-white-lighter text-center mt-1">
-                                <h5>{{ contratoInformacion.fechaInicio + '  -  ' + contratoInformacion.fechaFin }}</h5>
+                                <h5>{{ contratoInformacion.fechaInicio + ' - ' + contratoInformacion.fechaFin }}</h5>
                             </div>
                         </div>
                     </div>
@@ -125,137 +122,115 @@
                 </div>
             </div>
         </div>
-        <div class="row p-b-5 mt-2 mb-2">
-            <div class="col-md-4 text-left">Total {{total}}</div>
+        <div class="row p-b-5 mt-4 mb-2">
             <div class="col-md-4">
                 <div class="input-group">
-                    <input 
-                    type="text" 
-                    class="form-control" 
-                    name="buscar" 
-                    (keyup.enter)="getBuscarCurso()" 
-                    [(ngModel)]="buscar" 
-                    (ngModelChange)="buscar = $event.toUpperCase()">
+                    <input type="text" class="form-control" name="buscar" (keyup.enter)="getBuscarCurso()"
+                        [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
-                        <button 
-                        class="btn btn-info" 
-                        type="button" 
-                        title="BUSCAR" 
-                        (click)="getBuscarCurso()">
+                        <button class="btn btn-info" type="button" title="BUSCAR" (click)="getBuscarCurso()">
                             <i class="fa fa-search"></i>
                         </button>
                     </span>
                 </div>
             </div>
-            <div class="col-md-4 text-right">
-                <a 
-                class="btn btn-dark text-white mr-1" 
-                title="TITULO" 
-                [routerLink]="[rutaTitulo, empleado.idpersona]">
+            <div class="col-md-8 text-right">
+                <a class="btn btn-dark text-white mr-1" title="TITULO"
+                    [routerLink]="[rutaTitulo, empleado.idpersona, tipo]">
                     <i class="fas fa-address-book"> TITULO</i>
                 </a>
-
-                <a 
-                class="btn btn-dark text-white mr-1" 
-                title="CAS" 
-                [routerLink]="[rutaCas, empleado.idpersona]">
+                <a class="btn btn-primary text-white mr-1" title="CURSOS"
+                    [routerLink]="[rutaCurso, empleado.idpersona, tipo]">
+                    <i class="fas fa-list-alt"> CURSOS</i>
+                </a>
+                <a class="btn btn-dark text-white mr-1" title="CAS" [routerLink]="[rutaCas, empleado.idpersona]"
+                    [hidden]="tipo=='administrativo'">
                     <i class="fas fa-address-card"> CAS</i>
                 </a>
-
-                <a 
-                class="btn btn-dark text-white mr-1" 
-                title="DOCUMENTOS" 
-                [routerLink]="[rutaDocumento, empleado.idpersona]">
+                <a class="btn btn-dark text-white mr-1" title="CURSOS"
+                    [routerLink]="[rutaExperienciaLaboral, empleado.idpersona, tipo]">
+                    <i class="fas fa-trophy"> EXPERIENCIA LABORAL</i>
+                </a>
+                <a class="btn btn-dark text-white mr-1" title="DOCUMENTOS"
+                    [routerLink]="[rutaDocumento, empleado.idpersona, tipo]">
                     <i class="fas fa-folder"> REQUISITOS</i>
                 </a>
 
-                <a 
-                title="VOLVER A FILE PERSONAL" 
-                class="btn btn-md btn-black mr-1" 
-                [routerLink]="[ruta]">
+                <a title="VOLVER A FILE PERSONAL" class="btn btn-md btn-black mr-1" [routerLink]="[ruta]">
                     <i class="fa fa-arrow-left"></i>
                 </a>
 
-                <a 
-                title="NUEVO REGISTRO TITULO" 
-                class="btn btn-md btn-primary" 
-                (click)="amCurso(undefined,am)">
+                <a title="NUEVO REGISTRO TITULO" class="btn btn-md btn-primary" (click)="amCurso(undefined,am)">
                     <i class="fa fa-plus"></i>
                 </a>
             </div>
         </div>
+        <hr class="pb-0 mb-0">
         <div data-scrollbar="true" data-height="280px">
             <div class="table-responsive">
                 <div class="alert alert-info" *ngIf="cursos?.length == 0">
                     <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
                 </div>
-                <table class="table table-hover table-stripet" *ngIf="cursos?.length>0">
-                    <thead>
+                <table class="table table-hover table-stripet mt-3" *ngIf="cursos?.length>0">
+                    <thead class="bg-light text-black">
                         <tr>
-                            <th>Nro.</th>
-                            <th>Tematica</th>
-                            <th>Tipo Curso</th>
-                            <th>Tipo Participación</th>
-                            <th>Institución</th>
-                            <th>Estado</th>
-                            <th>Opciones</th>
+                            <th>NRO.</th>
+                            <th>TEMATICA</th>
+                            <th>TIPO CURSO</th>
+                            <th>MODALIDAD</th>
+                            <th>PAIS</th>
+                            <th class="text-right">CARGA HORARIA</th>
+                            <th class="text-center">TIPO PARTICIPACION</th>
+                            <th>INSTITUCION</th>
+                            <th>ESTADO</th>
+                            <th>OPCIONES</th>
                         </tr>
                     </thead>
                     <tbody>
-                        <tr *ngFor="let curso of cursos; let i = index " >
+                        <tr *ngFor="let curso of cursos; let i = index ">
                             <td>{{i + 1}}</td>
                             <td>{{curso.tematica}}</td>
                             <td>{{curso.tipoCurso}}</td>
-                            <td>{{curso.tipoParticipacion}}</td>
+                            <td>{{curso.modalidad.descripcion}}</td>
+                            <td>{{curso.pais.descripcionPais}}</td>
+                            <td class="text-right">{{curso.cargaHoraria}}</td>
+                            <td class="text-center">{{curso.tipoParticipacion}}</td>
                             <td>{{curso.institucion.institucion}}</td>
                             <td>
-                                <label class="label label-default" *ngIf="curso.estado=='ENTREGADO'" >ENTREGADO</label>
-                                <label class="label label-success" *ngIf="curso.estado=='VERIFICADO'" >VERIFICADO</label>
-                                <label class="label label-danger" *ngIf="curso.estado=='ANULADO'" >ANULADO</label>
+                                <label class="label label-default" *ngIf="curso.estado=='ENTREGADO'">ENTREGADO</label>
+                                <label class="label label-success" *ngIf="curso.estado=='VERIFICADO'">VERIFICADO</label>
+                                <label class="label label-danger" *ngIf="curso.estado=='ANULADO'">ANULADO</label>
                             </td>
                             <td>
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-warning mr-1" 
-                                [hidden]="curso.estado!='ENTREGADO'" 
-                                title="EDITAR CURSO" 
-                                (click)="amCurso(curso,am)">
+                                <a href="javascript:void(0)" class="btn btn-sm btn-warning mr-1"
+                                    [hidden]="curso.estado!='ENTREGADO'" title="EDITAR CURSO"
+                                    (click)="amCurso(curso,am)">
                                     <i class="fa fa-edit"></i>
                                 </a>
 
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-success mr-1" 
-                                [hidden]="curso.estado!='ENTREGADO'" 
-                                title="VERIFICAR CURSO" 
-                                (click)="verificarCurso(curso)">
+                                <a href="javascript:void(0)" class="btn btn-sm btn-success mr-1"
+                                    [hidden]="curso.estado!='ENTREGADO'" title="VERIFICAR CURSO"
+                                    (click)="verificarCurso(curso)">
                                     <i class="fa fa-check"></i>
                                 </a>
 
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-danger" 
-                                [hidden]="curso.estado=='ANULADO' || curso.estado=='VERIFICADO'" 
-                                title="ANULAR REGISTRO" 
-                                (click)="anularCurso(curso)">
+                                <a href="javascript:void(0)" class="btn btn-sm btn-danger mr-1"
+                                    [hidden]="curso.estado=='ANULADO' || curso.estado=='VERIFICADO'"
+                                    title="ANULAR REGISTRO" (click)="anularCurso(curso)">
                                     <i class="fa fa-trash"></i>
+                                </a>
+                                <a class="btn btn-sm btn-primary" href="javascript:void(0)"
+                                    (click)="modalUpload(curso, subirArchivo)">
+                                    <i class="fa fa-upload"></i>
                                 </a>
                             </td>
                         </tr>
                     </tbody>
                 </table>
             </div>
-            <ngb-pagination 
-            class="d-flex justify-content-center table-responsive" 
-            *ngIf="cursos?.length>0" 
-            (pageChange)="cambioPagina($event)" 
-            [collectionSize]="totalElements" 
-            [(page)]="currenPage"
-            [pageSize]="itemsPage" 
-            [maxSize]="10" 
-            [rotate]="true" 
-            [boundaryLinks]="true"
-            >
+            <ngb-pagination class="d-flex justify-content-center table-responsive" *ngIf="cursos?.length>0"
+                (pageChange)="cambioPagina($event)" [collectionSize]="totalElements" [(page)]="currenPage"
+                [pageSize]="itemsPage" [maxSize]="10" [rotate]="true" [boundaryLinks]="true">
                 <ng-template ngbPaginationPrevious>Anterior</ng-template>
                 <ng-template ngbPaginationNext>Siguiente</ng-template>
             </ngb-pagination>
@@ -263,7 +238,7 @@
     </div>
 </panel>
 
-<ng-template #am let-c="close" let-d="dismiss" >
+<ng-template #am let-c="close" let-d="dismiss">
     <div class="modal-header bg-info text-white">
         <h4 class="modal-title">{{ titulomodal }}</h4>
     </div>
@@ -275,41 +250,75 @@
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <div>
-                        <b class="text-danger">*</b><label for="fecharealizada">Fecha Realizada</label>
+                        <b class="text-danger">*</b>
+                        <label for="fecharealizada">Fecha Realizada</label>
                     </div>
-                    <input 
-                    [matDatepicker]="miDatepicker" 
-                    class="form-control" 
-                    [(ngModel)]="curso.fecharealizada" 
-                    name="fecharealizada" 
-                    style="display: inline; width:auto" 
-                    #fecharealizada="ngModel"
-                    [ngClass]="{'is-invalid': fecharealizada?.errors && (fecharealizada?.touched || fecharealizada?.dirty), 'is-valid':fecharealizada?.valid}" 
-                    readonly 
-                    required>
+                    <input [matDatepicker]="miDatepicker" class="form-control" [(ngModel)]="curso.fechaRealizada"
+                        name="fecharealizada" style="display: inline; width:80%" #fecharealizada="ngModel"
+                        [ngClass]="{'is-invalid': fecharealizada?.errors && (fecharealizada?.touched || fecharealizada?.dirty), 'is-valid':fecharealizada?.valid}"
+                        readonly required>
                     <mat-datepicker-toggle [for]="miDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
                     <mat-datepicker #miDatepicker></mat-datepicker>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="from-row col-md-6">
+                    <b class="text-danger">*</b>
+                    <label for="institucion">Modalidad</label>
+                    <select [compareWith]="comprarModalidad" name="modalidad" class="form-control"
+                        [(ngModel)]="curso.modalidad" #modalidad="ngModel"
+                        [ngClass]="{'is-invalid': modalidad?.errors && (modalidad?.touched || modalidad?.dirty), 'is-valid':modalidad?.valid}"
+                        required>
+                        <option *ngFor="let modalidad of modalidades" [ngValue]="modalidad">
+                            {{modalidad.descripcion}}
+                        </option>
+                    </select>
+
                     <div class="invalid-feedback">
-                        <strong *ngIf="fecharealiada?.errors?.required">Campo requerido</strong>
+                        <strong *ngIf="modalidad?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+                <div class="from-row col-md-6">
+                    <b class="text-danger">*</b>
+                    <label for="pais">Pais</label>
+                    <select class="form-control small p-l-5 p-r-5" name="pais" [compareWith]="compararPais"
+                        #pais="ngModel" [(ngModel)]="curso.pais"
+                        [ngClass]="{'is-invalid': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
+                        required>
+                        <option *ngFor="let pais of paises" [ngValue]="pais">
+                            {{ pais.descripcionPais }}
+                        </option>
+                    </select>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="pais?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label for="tematica">Tematica</label>
+                    <input type="text" [(ngModel)]="curso.tematica" name="tematica" class="form-control"
+                        placeholder="Tematica" minlength="4" #tematica="ngModel"
+                        [ngClass]="{'is-invalid': tematica?.errors && (tematica?.touched || tematica?.dirty), 'is-valid':tematica?.valid}"
+                        (ngModelChange)="curso.tematica = $event.toUpperCase()" required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="tematica?.errors?.required">Campo requerido</strong>
+                        <strong *ngIf="tematica?.errors?.minlength">
+                            Se requiere {{tematica?.errors?.minlength.requiredLength}} caracteres.
+                        </strong>
                     </div>
                 </div>
             </div>
             <div class="form-row">
                 <div class="form-group col-md-6">
-                    <b class="text-danger">*</b><label for="tematica">Tematica</label>
-                    <input type="text" [(ngModel)]="curso.tematica" name="tematica" class="form-control" placeholder="Tematica" minlength="4" #tematica="ngModel"
-                    [ngClass]="{'is-invalid': tematica?.errors && (tematica?.touched || tematica?.dirty), 'is-valid':tematica?.valid}" (ngModelChange)="curso.tematica = $event.toUpperCase()" required>
-                    <div class="invalid-feedback">
-                        <strong *ngIf="tematica?.errors?.required">Campo requerido</strong>
-                        <strong *ngIf="tematica?.errors?.minlength">
-                        Se requiere {{tematica?.errors?.minlength.requiredLength}} caracteres.
-                        </strong>
-                    </div>
-                </div>
-                <div class="form-group col-md-6">
-                    <b class="text-danger">*</b><label for="tipocurso">Tipo Curso</label>
+                    <b class="text-danger">*</b>
+                    <label for="tipocurso">Tipo Curso</label>
                     <select name="tipocurso" class="form-control" [(ngModel)]="curso.tipoCurso" #tipocurso="ngModel"
-                    [ngClass]="{'is-invalid': tipocurso?.errors && (tipocurso?.touched || tipocurso?.dirty), 'is-valid':tipocurso?.valid}" required>
+                        [ngClass]="{'is-invalid': tipocurso?.errors && (tipocurso?.touched || tipocurso?.dirty), 'is-valid':tipocurso?.valid}"
+                        required>
                         <option value="CAPACITACION">CAPACITACION</option>
                         <option value="CURSO">CURSO</option>
                         <option value="TALLERES">TALLERES</option>
@@ -318,12 +327,25 @@
                         <strong *ngIf="tipocurso?.errors?.required">Campo requerido</strong>
                     </div>
                 </div>
+                <div class="form-group col-md-6">
+                    <b class="text-danger">*</b>
+                    <label for="tematica">Carga Horaria</label>
+                    <input type="number" [(ngModel)]="curso.cargaHoraria" name="cargaHoraria" class="form-control"
+                        placeholder="Ej.: 8" #cargaHoraria="ngModel"
+                        [ngClass]="{'is-invalid': cargaHoraria?.errors && (cargaHoraria?.touched || cargaHoraria?.dirty), 'is-valid':cargaHoraria?.valid}"
+                        required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="cargaHoraria?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
             </div>
             <div class="form-row">
                 <div class="form-group col-md-6">
                     <b class="text-danger">*</b><label for="tipoparticipacion">Tipo Participación</label>
-                    <select name="tipoparticipacion" class="form-control" [(ngModel)]="curso.tipoParticipacion" #tipoparticipacion="ngModel"
-                    [ngClass]="{'is-invalid': tipoparticipacion?.errors && (tipoparticipacion?.touched || tipoparticipacion?.dirty), 'is-valid':tipoparticipacion?.valid}" required>
+                    <select name="tipoparticipacion" class="form-control" [(ngModel)]="curso.tipoParticipacion"
+                        #tipoparticipacion="ngModel"
+                        [ngClass]="{'is-invalid': tipoparticipacion?.errors && (tipoparticipacion?.touched || tipoparticipacion?.dirty), 'is-valid':tipoparticipacion?.valid}"
+                        required>
                         <option value="AUDIENCIA">AUDIENCIA</option>
                         <option value="ORGANIZADOR">ORGANIZADOR</option>
                         <option value="EXPOSITOR">EXPOSITOR</option>
@@ -334,20 +356,154 @@
                 </div>
                 <div class="form-group col-md-6">
                     <b class="text-danger">*</b><label for="institucion">Institución</label>
-                    <select [compareWith]="compararInstitucion" name="institucion" class="form-control" [(ngModel)]="curso.institucion" #institucion="ngModel"
-                    [ngClass]="{'is-invalid': institucion?.errors && (institucion?.touched || institucion?.dirty), 'is-valid':institucion?.valid}" required>
-                        <option *ngFor="let institucion of instituciones" [ngValue]="institucion">{{institucion.institucion}}</option>
+                    <select [compareWith]="compararInstitucion" name="institucion" class="form-control"
+                        [(ngModel)]="curso.institucion" #institucion="ngModel"
+                        [ngClass]="{'is-invalid': institucion?.errors && (institucion?.touched || institucion?.dirty), 'is-valid':institucion?.valid}"
+                        required>
+                        <option *ngFor="let institucion of instituciones" [ngValue]="institucion">
+                            {{institucion.institucion}}</option>
                     </select>
                     <div class="invalid-feedback">
-                    <strong *ngIf="institucion?.errors?.required">Campo requerido</strong>
+                        <strong *ngIf="institucion?.errors?.required">Campo requerido</strong>
                     </div>
                 </div>
             </div>
         </form>
     </div>
     <div class="modal-footer">
-        <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid"><i class="fas fa-check"></i> Guardar</button>
-        <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid"><i class="fas fa-save"></i>Guardar Cambios</button>
-        <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+        <button class="btn btn-success" (click)="create()" [hidden]="!nuevo" [disabled]="myForm.invalid">
+            <i class="fas fa-check"></i>
+            Guardar
+        </button>
+        <button class="btn btn-warning" (click)="update()" [hidden]="nuevo" [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i>
+            Guardar Cambios
+        </button>
+        <button class="btn btn-danger" (click)="close()">
+            <i class="fas fa-times"></i>
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+
+
+<ng-template #subirArchivo let-c="close" let-d="dismiss">
+    <div class="panel panel-inverse">
+        <div class="panel-heading">
+            <h4 class="panel-title">SUBIR ARCHIVO DE RESPALDO</h4>
+            <div class="panel-heading-btn">
+                <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-danger" (click)="close()"><i
+                        class="fa fa-times"></i></a>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="note note-yellow m-b-15">
+                <div class="note-icon f-s-20">
+                    <i class="fa fa-lightbulb fa-2x"></i>
+                </div>
+                <div class="note-content">
+                    <h4 class="m-t-5 m-b-5 p-b-2">Nota</h4>
+                    <ul class="m-b-5 p-l-25">
+                        <li>El tamaño máximo de archivo para cargas es <strong>5 MB</strong></li>
+                        <li>Solo archivos de imagen (<strong>JPG, JPEG, BMP</strong>) están permitidos.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="row fileupload-buttonbar">
+                <div class="col-xl-7">
+                    <button class="btn btn-primary fileinput-button m-r-3 boton" [disabled]="archivos.length >= 1">
+                        <i class="fa fa-fw fa-plus"></i>
+                        <span>Agregar archivos...</span>
+                        <input type="file" accept=".jpg,.jpeg" name="files[]" multiple=""
+                            (change)="seleccionarArchivo($event)" [disabled]="archivos.length >= 1" />
+                    </button>
+                    <button class="btn btn-default cancel width-100 boton p-r-20 mr-2"
+                        (click)="cancelarTodasLasCargar()" [disabled]="progreso === 100">
+                        <i class="fa fa-fw fa-trash"></i>
+                        <span>Eliminar</span>
+                    </button>
+                    <!-- The global file processing state -->
+                    <span class="fileupload-process"></span>
+                </div>
+                <!-- The global progress state -->
+                <div class="col-xl-5 fileupload-progress fade d-none d-xl-block">
+                    <!-- The global progress bar -->
+                    <div class="progress progress-striped active m-b-0" aria-valuenow="0">
+                        <div class="progress-bar progress-bar-success" style="width:0%;"></div>
+                    </div>
+                    <!-- The extended global progress state -->
+                    <div class="progress-extended">&nbsp;</div>
+                </div>
+            </div>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-condensed text-nowrap mb-0">
+                <thead>
+                    <tr>
+                        <th width="10%">VISTA PREVIA</th>
+                        <th>INFORMACIÓN DEL ARCHIVO</th>
+                        <th>PROGRESO DE CARGA</th>
+                        <th width="1%"></th>
+                    </tr>
+                </thead>
+                <tbody class="files">
+                    <tr *ngIf="archivos.length == 0">
+                        <td colspan="4" class="text-center text-muted p-t-30 p-b-30">
+                            <div class="m-b-10"><i class="fa fa-file fa-3x"></i></div>
+                            <div>Ningún archivo seleccionado</div>
+                        </td>
+                    </tr>
+                    <tr class="template-upload fade show in" *ngFor="let archivo of archivos; let i = index ">
+                        <td>
+                            <span class="preview">
+                                <img [src]="archivo.img" alt="" width="100" height="80">
+                            </span>
+                        </td>
+                        <td>
+                            <div class="bg-light rounded p-10 mb-2">
+                                <dl class="m-b-0">
+                                    <dt class="text-inverse">Nombre del archivo:</dt>
+                                    <dd class="name">{{ archivo.nombre }}</dd>
+                                    <dt class="text-inverse m-t-10">Tamaño del archivo:</dt>
+                                    <dd class="size">{{ archivo.tamanio }}</dd>
+                                    <dt class="text-danger m-t-10" *ngIf="archivo.error"><span
+                                            class="label label-danger mr-2">Error: </span> {{ smsArchivoNoValido }}</dt>
+                                </dl>
+                            </div>
+                            <strong class="error text-danger h-auto d-block text-left"></strong>
+                        </td>
+                        <td>
+                            <dl>
+                                <dt class="text-inverse m-t-3">Progreso:</dt>
+                                <dd class="m-t-5">
+                                    <div class="progress progress-sm progress-striped active rounded-corner">
+                                        <div class="progress-bar progress-bar-primary"
+                                            [ngStyle]="{'width.%': progreso, 'min-width': '40px'}">{{ progreso }}%</div>
+                                    </div>
+                                </dd>
+                            </dl>
+                        </td>
+                        <td nowrap="">
+
+                            <button class="btn btn-primary start width-100 p-r-20 m-r-3 boton" (click)="iniciarCarga()"
+                                [disabled]="estaDesabilitado || archivo.error">
+                                <i class="fa fa-upload fa-fw" *ngIf="!cargando"></i>
+                                <i class="fa fa-spinner fa-spin " *ngIf="cargando"> </i>
+                                <span *ngIf="!cargando"> Iniciar</span>
+                                <span *ngIf="cargando"> Subiendo</span>
+                            </button>
+
+
+                            <button class="btn btn-default cancel width-100 boton p-r-20" (click)="cancelarCarga(i)"
+                                [disabled]="progreso === 100">
+                                <i class="fa fa-trash fa-fw text-muted"></i>
+                                <span>Cancelar</span>
+                            </button>
+
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </ng-template>

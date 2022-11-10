@@ -1,9 +1,11 @@
 package bo.gob.bja.rrhhbackend.implement;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import bo.gob.bja.rrhhbackend.dto.PermisoHorasDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -87,5 +89,30 @@ public class PermisoServiceImpl implements IPermisoService{
     @Transactional(readOnly = true)
     public Page<Permiso> listaDePermisosPorUsuario(Pageable pageable, String estado, String inicio, String fin, Long idusuario) {
         return permisoDao.listaDePermisosPorUsuario(pageable, estado, inicio, fin, idusuario);
+    }
+
+    @Override
+    public Page<Permiso> listarTodos(Pageable pageable, String valor, String estado, String inicio, String fin) {
+        return permisoDao.listarTodos(pageable, valor, estado, inicio, fin);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<PermisoHorasDTO> permisosAnterioresHoras(Long idFile, Long idLimite, Integer mes) {
+        List<Object[]> datos = permisoDao.permisosAnterioresHoras(idFile, idLimite, mes);
+        List<PermisoHorasDTO> permisosAnteriores = new ArrayList<>();
+
+        for(Object[] objeto: datos) {
+            PermisoHorasDTO permisoHoras =  new PermisoHorasDTO();
+            permisoHoras.setFecha_solicitud(objeto[0].toString());
+            permisoHoras.setCantidad_maxima(Integer.parseInt(objeto[1].toString()));
+            permisoHoras.setHora_inicio(LocalTime.parse(objeto[2].toString()));
+            permisoHoras.setHora_termino(LocalTime.parse(objeto[3].toString()));
+            permisoHoras.setTipo_permiso(objeto[4].toString());
+            permisoHoras.setId_limite_permitido(Long.parseLong(objeto[5].toString()));
+
+            permisosAnteriores.add(permisoHoras);
+        }
+        return permisosAnteriores;
     }
 }

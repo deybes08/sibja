@@ -6,7 +6,7 @@
             </div>
 
             <div class="col-md-2">
-                <select 
+                <select
                 name="tipoPersonal"
                 class="form form-control"
                 [(ngModel)]="tipoPersonal"
@@ -20,17 +20,17 @@
 
             <div class="col-md-4">
                 <div class="input-group">
-                    <input type="text" 
-                    class="form-control" 
-                    name="buscar" 
-                    (keyup.enter)="getEmpleados(tipoPersonal)" 
-                    [(ngModel)]="buscar" 
+                    <input type="text"
+                    class="form-control"
+                    name="buscar"
+                    (keyup.enter)="getEmpleados(tipoPersonal)"
+                    [(ngModel)]="buscar"
                     (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
-                        <button 
-                        class="btn btn-info" 
-                        type="button" 
-                        title="BUSCAR" 
+                        <button
+                        class="btn btn-info"
+                        type="button"
+                        title="BUSCAR"
                         (click)="getEmpleados(tipoPersonal)">
                             <i class="fa fa-search"></i>
                         </button>
@@ -44,31 +44,31 @@
                 <div class="row">
                     <div class="col-auto container justify-content-center mt-2">
                         <h5 class="text-success">
-                            <b>{{" " + administrativo.primerApellido + " " + 
+                            <b>{{" " + administrativo.primerApellido + " " +
                                 (administrativo.segundoApellido!=null?administrativo.segundoApellido:'') + " " +
-                                (administrativo.tercerApellido!=null?administrativo.tercerApellido:'') + " " + 
+                                (administrativo.tercerApellido!=null?administrativo.tercerApellido:'') + " " +
                                 administrativo.nombres}}</b>
                         </h5>
                     </div>
                 </div>
                 <div class="row container justify-content-center mb-2">
                     <div class="col-auto justify-content-center">
-                        <img 
-                        *ngIf="administrativo?.foto" 
-                        src="{{rutaImagen+administrativo.foto}}" 
-                        alt="{{administrativo.foto}}" 
-                        class="img-thumbnail rounded mx-auto d-block" 
+                        <img
+                        *ngIf="administrativo?.foto"
+                        src="{{rutaImagen+administrativo.foto}}"
+                        alt="{{administrativo.foto}}"
+                        class="img-thumbnail rounded mx-auto d-block"
                         style="width: auto; height: auto;max-width: 120px;max-height: 115px">
 
-                        <img 
-                        *ngIf="!administrativo?.foto" 
-                        src="{{rutaImagenDefault}}" 
-                        class="img-thumbnail rounded mx-auto d-block" 
+                        <img
+                        *ngIf="!administrativo?.foto"
+                        src="{{rutaImagenDefault}}"
+                        class="img-thumbnail rounded mx-auto d-block"
                         style="width: 110px;">
                     </div>
-                    
+
                     <div class="col-auto">
-                        <p class="card-text"><b>Nro. Documento:</b>{{" " + administrativo.nroDocumento}}</p>
+                        <p class="card-text"><b>Nro. Documento:</b>{{" " + administrativo.nroDocumento}} {{ administrativo.complemento}} </p>
                         <p class="card-text"><b>Fecha Nacimiento:</b>{{" " + administrativo.fechaNacimiento}}</p>
                         <p class="card-text"><b>Tipo Sangre:</b>{{" " + administrativo.tipoSangre}}</p>
                         <p class="card-text"><b>Celular:</b>{{" " + administrativo.celular}}</p>
@@ -76,20 +76,20 @@
                 </div>
                 <div class="row container justify-content-center mb-2">
                     <div class="col-auto">
-                        <a 
-                        class="btn btn-primary btn-sm mr-1" 
+                        <a
+                        class="btn btn-primary btn-sm mr-1"
                         [routerLink]="[ruta, administrativo.idpersona]">
                             Condición Laboral
                         </a>
 
-                        <a 
-                        class="btn btn-info btn-sm mr-1" 
-                        [routerLink]="[rutaMemorandum, administrativo.idpersona]">
+                        <a
+                        class="btn btn-info btn-sm mr-1"
+                        [routerLink]="[rutaMemorandum, administrativo.idpersona, tipo]">
                             Memorandum
                         </a>
 
-                        <a 
-                        class="btn btn-dark text-white btn-sm" 
+                        <a
+                        class="btn btn-dark text-white btn-sm"
                         (click)="amOpciones(am, administrativo)">
                             File Personal
                         </a>
@@ -97,15 +97,15 @@
                 </div>
             </div>
 
-            <ngb-pagination 
-            class="d-flex justify-content-center table-responsive" 
-            *ngIf="administrativos?.length>0" 
-            (pageChange)="cambioPagina($event)" 
-            [collectionSize]="totalElements" 
+            <ngb-pagination
+            class="d-flex justify-content-center table-responsive"
+            *ngIf="administrativos?.length>0"
+            (pageChange)="cambioPagina($event)"
+            [collectionSize]="totalElements"
             [(page)]="currenPage"
-            [pageSize]="itemsPage" 
-            [maxSize]="10" 
-            [rotate]="true" 
+            [pageSize]="itemsPage"
+            [maxSize]="10"
+            [rotate]="true"
             [boundaryLinks]="true"
             >
                 <ng-template ngbPaginationPrevious>Anterior</ng-template>
@@ -124,22 +124,22 @@
                 </div>
                 <div class="row container justify-content-center mb-2">
                     <div class="col-auto justify-content-center">
-                        <img 
-                        *ngIf="medico?.foto" 
-                        src="{{rutaImagen+medico.foto}}" 
-                        alt="{{medico.foto}}" 
-                        class="img-thumbnail rounded mx-auto d-block" 
+                        <img
+                        *ngIf="medico?.foto"
+                        src="{{rutaImagen+medico.foto}}"
+                        alt="{{medico.foto}}"
+                        class="img-thumbnail rounded mx-auto d-block"
                         style="width: auto; height: auto;max-width: 120px;max-height: 115px">
 
-                        <img 
-                        *ngIf="!medico?.foto" 
-                        src="{{rutaImagenDefault}}" 
-                        class="img-thumbnail rounded mx-auto d-block" 
+                        <img
+                        *ngIf="!medico?.foto"
+                        src="{{rutaImagenDefault}}"
+                        class="img-thumbnail rounded mx-auto d-block"
                         style="width: 110px;">
                     </div>
-                    
+
                     <div class="col-auto">
-                        <p class="card-text"><b>Nro. Documento:</b>{{" " + medico.nroDocumento}}</p>
+                        <p class="card-text"><b>Nro. Documento:</b>{{" " + medico.nroDocumento}} {{medico.complemento}}</p>
                         <p class="card-text"><b>Fecha Nacimiento:</b>{{" " + medico.fechaNacimiento}}</p>
                         <p class="card-text"><b>Tipo Sangre:</b>{{" " + medico.tipoSangre}}</p>
                         <p class="card-text"><b>Celular:</b>{{" " + medico.celular}}</p>
@@ -147,20 +147,20 @@
                 </div>
                 <div class="row container justify-content-center mb-2">
                     <div class="col-auto">
-                        <a 
-                        class="btn btn-primary btn-sm mr-1" 
+                        <a
+                        class="btn btn-primary btn-sm mr-1"
                         [routerLink]="[ruta, medico.idpersona]">
                             Condición Laboral
                         </a>
 
-                        <a 
-                        class="btn btn-info btn-sm mr-1" 
-                        [routerLink]="[rutaMemorandum, medico.idpersona]">
+                        <a
+                        class="btn btn-info btn-sm mr-1"
+                        [routerLink]="[rutaMemorandum, medico.idpersona, tipo]">
                             Memorandum
                         </a>
 
-                        <a 
-                        class="btn btn-dark text-white btn-sm" 
+                        <a
+                        class="btn btn-dark text-white btn-sm"
                         (click)="amOpciones(am, medico)">
                             File Personal
                         </a>
@@ -168,15 +168,15 @@
                 </div>
             </div>
 
-            <ngb-pagination 
-            class="d-flex justify-content-center table-responsive" 
-            *ngIf="medicos?.length>0" 
-            (pageChange)="cambioPagina($event)" 
-            [collectionSize]="totalElements" 
+            <ngb-pagination
+            class="d-flex justify-content-center table-responsive"
+            *ngIf="medicos?.length>0"
+            (pageChange)="cambioPagina($event)"
+            [collectionSize]="totalElements"
             [(page)]="currenPage"
-            [pageSize]="itemsPage" 
-            [maxSize]="10" 
-            [rotate]="true" 
+            [pageSize]="itemsPage"
+            [maxSize]="10"
+            [rotate]="true"
             [boundaryLinks]="true"
             >
                 <ng-template ngbPaginationPrevious>Anterior</ng-template>
@@ -193,40 +193,61 @@
     </div>
     <div class="modal-body">
         <div class="container text-center">
-            <a 
-            class="btn btn-dark text-white mr-2 mb-2" 
-            [routerLink]="[rutaTitulo, empleado.idpersona]" 
+            <a
+            class="btn btn-dark text-white mr-2 mb-2"
+            [routerLink]="[rutaTitulo, empleado.idpersona, tipo]"
             (click)="close()">
                 <i class="fas fa-address-book fa-5x"></i>
                 <br>TITULOS
             </a>
-            <a 
-            class="btn btn-dark text-white mr-2 mb-2" 
-            [routerLink]="[rutaCurso, empleado.idpersona]" 
+            <a
+            class="btn btn-dark text-white mr-2 mb-2"
+            [routerLink]="[rutaCurso, empleado.idpersona, tipo]"
             (click)="close()">
                 <i class="fas fa-list-alt fa-5x"></i>
                 <br>CURSOS
             </a>
-            <a 
-            class="btn btn-dark text-white mr-2 mb-2" 
-            [routerLink]="[rutaCas, empleado.idpersona]" 
-            (click)="close()">
+            <a
+            class="btn btn-dark text-white mr-2 mb-2"
+            [routerLink]="[rutaCas, empleado.idpersona]"
+            (click)="close()"
+            [hidden]="tipoPersonal=='ADMINISTRATIVO'">
                 <i class="fas fa-address-card fa-5x"></i>
                 <br>CAS
             </a>
-            <a 
-            class="btn btn-dark text-white mr-2 mb-2" 
-            [routerLink]="[rutaDocumento, empleado.idpersona]" 
+            <a
+            class="btn btn-dark text-white mr-2 mb-2"
+            [routerLink]="[rutaExperienciaLaboral, empleado.idpersona, tipo]"
+            (click)="close()"
+            >
+                <i class="fas fa-trophy fa-5x"></i>
+                <br>EXPERIENCIA
+            </a>
+            <a
+            class="btn btn-dark text-white mr-2 mb-2"
+            [routerLink]="[rutaDocumento, empleado.idpersona, tipo]"
             (click)="close()">
                 <i class="fas fa-folder fa-5x"></i>
                 <br>REQUISITOS
             </a>
-            <a 
-            class="btn btn-dark text-white mr-2 mb-2" 
-            (click)="amOpciones(am)">
+            <a
+            class="btn btn-dark text-white mr-2 mb-2"
+            (click)="verFilePersonal(empleado, 'pdf')">
                 <i class="fas fa-file-pdf fa-5x"></i>
                 <br>PERFIL EMPLEADO
             </a>
+        </div>
+        <div class="row">
+            <div class="col-12">
+            <div class="alert alert-info" *ngIf="cargandoReporte">
+                <span class="spinner align-bottom"></span> <br>
+                <p class="text text-center text-blue"><b>GENERANDO EL REPORTE ...</b></p>
+            </div>
+            <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+                <div id="pdfvizualizador">
+                </div>
+            </div>
+            </div>
         </div>
     </div>
     <div class="modal-footer">

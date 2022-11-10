@@ -104,4 +104,19 @@ public class UploadFileServiceImpl implements IUploadFileService{
 	public Path getPath(String nombreFoto) {
 		return Paths.get(DIRECTORIO_UPLOAD).resolve(nombreFoto).toAbsolutePath();
     }
+
+	@Override
+	public boolean eliminarArchivos(String nombreFoto, String carpeta) {
+		if(nombreFoto !=null && nombreFoto.length() >0) {
+			Path rutaArchAnterior = getPath(carpeta + "/").resolve(nombreFoto);
+			System.out.println("ruta-anterior" + rutaArchAnterior);
+			File archivoAnterior = rutaArchAnterior.toFile();
+			if(archivoAnterior.exists() && archivoAnterior.canRead()) {
+				archivoAnterior.delete();
+				return true;
+			}
+		}
+
+		return false;
+	}
 }

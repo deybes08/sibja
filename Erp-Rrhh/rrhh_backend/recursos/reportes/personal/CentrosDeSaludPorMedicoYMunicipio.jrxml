@@ -1,14 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="CentrosDeSaludPorMedicoYMunicipio" pageWidth="166" pageHeight="50" columnWidth="166" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="9e134ce3-4104-4e4f-96a0-1f6b675b8746">
-	<property name="com.jaspersoft.studio.data.sql.tables">
-		<![CDATA[cnJoaC5kb2N1bWVudG9fYXNpZ25hY2lvbiAsMjM5LDMyNiw2YjZlY2M5YS03Y2I5LTQ3YzgtODU1
-OS0zZGI5MjAwNzlkMDQ7bnVjbGVvLmNlbnRyb19zYWx1ZCAsMTUsMzY1LGNjNDljZGMwLTI0MTct
-NGI1Yi1iY2FmLWEyNDRmMzA0YWNkOTtycmhoLmFzaWduYWNpb25fY2VudHJvX3NhbHVkICwxNSwx
-NSxiOTNlOWNmNS0xNGVjLTQ0OGItYmM0MC1jY2VhMmVkZGY4NGE7bnVjbGVvLm11bmljaXBpbyAs
-MTUsNjY0LDZjMDQxYmZhLWQ3NmYtNGU2Yy1hNGRhLWZkOGRiMTI5ZThhOTs=]]>
-	</property>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BaseDesarrolloPostgres"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LOCAL"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
@@ -30,7 +24,10 @@ FROM rrhh.documento_asignacion da
 	join nucleo.municipio m USING(id_municipio) 
 WHERE 
 	 m.id_municipio = $P{idMunicipio}  
-	 AND da.idpersona =  $P{idPersona}]]>
+	 AND da.idpersona =  $P{idPersona}	 
+	 AND da.estado_registro = true AND da.activo = true
+ 	 AND acs.activo = true AND acs.estado_registro = true
+ 	 AND cs.estado = true AND m.estado = true]]>
 	</queryString>
 	<field name="id_centro_salud" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_centro_salud"/>

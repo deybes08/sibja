@@ -31,6 +31,11 @@ public class InfraestructuraRestCtrl {
     public List<Infraestructura> index(){
         return infraestructuraService.findAll();
     }
+    
+    @GetMapping("/infraestructura/medicos")
+    public List<Infraestructura> medicos(){
+        return infraestructuraService.findAllMedicos();
+    }
 
     @GetMapping("/infraestructura/activos")
     public List<Infraestructura> infraestrurasActivos(){
@@ -91,6 +96,8 @@ public class InfraestructuraRestCtrl {
             infraestructuraActual.setDescripcion(infraestructura.getDescripcion());
             infraestructuraActual.setLatitud(infraestructura.getLatitud());
             infraestructuraActual.setLongitud(infraestructura.getLongitud());
+            infraestructuraActual.setDepartamento(infraestructura.getDepartamento());
+
             infraestructuraUpdate = infraestructuraService.save(infraestructuraActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");

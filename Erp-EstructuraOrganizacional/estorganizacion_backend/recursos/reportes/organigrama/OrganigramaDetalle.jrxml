@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="OrganigramaDetalle" pageWidth="500" pageHeight="22" columnWidth="500" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="654a60a5-7e80-41c3-bbca-dcbd74ba6f2d">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataSourcePbja"/>
+	<parameter name="idOrganigrama" class="java.lang.Long"/>
+	<parameter name="idUnidadOrganizacional" class="java.lang.Long"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT uo.descripcion AS unidad_organizacional,
+	cat.descripcion AS categoria,
+	des.nivel_escala_salarial AS escala_salarial,
+	p.descripcion AS puesto,
+	c.descripcion AS cargo,
+	des.haber_basico AS haber_basico
+FROM estructura_organizacional.organigrama org
+	inner join estructura_organizacional.organigrama_detalle od ON 
+	 org.idorganigrama = od.idorganigrama 
+	inner join estructura_organizacional.unidad_organizacional uo ON 
+	 uo.iduo = od.iduo 
+	inner join estructura_organizacional.detalle_escala_salarial des ON 
+	 des.id_detalle_escala_salarial = od.id_detalle_escala_salarial 
+	inner join estructura_organizacional.categorias cat ON 
+	 cat.idcategoria = des.idcategoria 
+	inner join estructura_organizacional.cargos c ON 
+	 c.idcargo = od.idcargo 
+	inner join estructura_organizacional.puestos p ON 
+	 p.idpuesto = des.idpuesto 
+WHERE 
+	 org.idorganigrama =  $P{idOrganigrama} 
+	 AND uo.iduo =  $P{idUnidadOrganizacional} 
+GROUP BY uo.descripcion,
+	cat.descripcion,
+	des.nivel_escala_salarial,
+	p.descripcion,
+	c.descripcion,
+	des.haber_basico]]>
+	</queryString>
+	<field name="unidad_organizacional" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="unidad_organizacional"/>
+		<property name="com.jaspersoft.studio.field.label" value="unidad_organizacional"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="unidad_organizacional"/>
+	</field>
+	<field name="categoria" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="categoria"/>
+		<property name="com.jaspersoft.studio.field.label" value="categoria"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="categorias"/>
+	</field>
+	<field name="escala_salarial" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="escala_salarial"/>
+		<property name="com.jaspersoft.studio.field.label" value="escala_salarial"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="detalle_escala_salarial"/>
+	</field>
+	<field name="puesto" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="puesto"/>
+		<property name="com.jaspersoft.studio.field.label" value="puesto"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="puestos"/>
+	</field>
+	<field name="cargo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cargo"/>
+		<property name="com.jaspersoft.studio.field.label" value="cargo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cargos"/>
+	</field>
+	<field name="haber_basico" class="java.math.BigDecimal">
+		<property name="com.jaspersoft.studio.field.name" value="haber_basico"/>
+		<property name="com.jaspersoft.studio.field.label" value="haber_basico"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="detalle_escala_salarial"/>
+	</field>
+	<variable name="contador" class="java.lang.Integer">
+		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<variable name="total" class="java.lang.Integer" calculation="Sum">
+		<variableExpression><![CDATA[$F{haber_basico}]]></variableExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="18" splitType="Stretch">
+			<property name="com.jaspersoft.studio.layout"/>
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="68" height="18" uuid="e065579b-ea5e-464f-8d19-2a85b5dfeeee">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{categoria}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="68" y="0" width="62" height="18" uuid="7745a774-8fdf-468b-8896-ae1083e3fe5f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{escala_salarial}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="130" y="0" width="21" height="18" uuid="44bd06ea-b8aa-4618-87ef-2ba81f36f466">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{contador}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="151" y="0" width="131" height="18" uuid="bd48c063-a462-4e92-8adb-d17822e131f0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box padding="3">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{puesto}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="282" y="0" width="131" height="18" uuid="a35d99f1-5f6a-475d-addd-b22b19028d1b"/>
+				<box padding="3">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cargo}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="413" y="0" width="87" height="18" uuid="2cc8c67f-7593-435f-b01b-9d7fb398ee70"/>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="3">
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{haber_basico}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

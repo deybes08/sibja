@@ -4,7 +4,9 @@ import * as L from 'leaflet';
 import { icon, latLng, Map, MapOptions, Marker, tileLayer } from 'leaflet';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
+import { Departamento } from '../../../entities/departamento';
 import { Infraestructura } from '../../../entities/infraestructura';
+import { DepartamentoService } from '../departamento/departamento.service';
 import { InfraestructuraService } from './infraestructura.service';
 
 @Component({
@@ -16,6 +18,8 @@ export class InfraestructuraComponent implements OnInit {
 
   dinfraestructura: Infraestructura;
   dinfraestructuras: Infraestructura[];
+  departamentos: Departamento[];
+
   total: number = 0;
   modalOptions:NgbModalOptions;
   titulo:String;
@@ -27,7 +31,11 @@ export class InfraestructuraComponent implements OnInit {
   mapOptions: MapOptions;
   marcador:Marker = new Marker([0,0]);
 
-  constructor(private infraestructuraService: InfraestructuraService, private ngModal: NgbModal) { 
+  constructor(
+    private departamentoService: DepartamentoService,
+    private infraestructuraService: InfraestructuraService, 
+    private ngModal: NgbModal
+  ) { 
     this.modalOptions = {
       backdrop:'static',
       backdropClass:'customBackdrop',
@@ -52,6 +60,8 @@ export class InfraestructuraComponent implements OnInit {
           })
       ],
     };
+
+    this.getAllDepartamentosActivos();
   }
 
   onMapReady(map: Map) {
@@ -144,6 +154,19 @@ export class InfraestructuraComponent implements OnInit {
       this.ngModal.dismissAll();
       swal.fire('Actualizacion Infraestructura', `<b>${response.infraestructura.descripcion}</b> : ${response.mensaje}`, 'success');
     });
+  }
+
+  getAllDepartamentosActivos() {
+    this.departamentoService.getAllDepartamentosActivos()
+    .subscribe((response) => {
+      this.departamentos = response;
+    });
+  }
+
+  compararDepartamento(o1: Departamento, o2: Departamento): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idDepartamento === o2.idDepartamento;
   }
 
   close() {

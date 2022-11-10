@@ -1,0 +1,209 @@
+<panel title="{{title}}">
+    <div class="panel-body">
+        <div class="row p-b-5">
+            <div class="col-md-4 text-left">
+                <b>Total: {{total}}</b>
+            </div>
+
+            <div class="col-md-4">
+                <div class="input-group">
+                    <input 
+                    type="text" 
+                    class="form-control" 
+                    name="buscar" 
+                    [(ngModel)]="buscar"
+                    (keyup.enter)="getBuscarModalidad()"
+                    (ngModelChange)="buscar = $event.toUpperCase()">
+                    <span class="input-group-append">
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        title="BUSCAR" 
+                        (click)="getBuscarModalidad()">
+                            <i class="fa fa-search"> 
+                                <span class="d-none d-lg-inline ml-1">Buscar</span>
+                            </i>
+                        </button>
+                    </span>
+                </div>
+            </div>
+
+            <div class="col-md-4 text-right">
+                <button 
+                title="NUEVO REGISTRO" 
+                class="btn btn-md btn-blue" 
+                (click)="amModalidad(undefined,am)">
+                    <i class="fa fa-plus"> 
+                        <span class="d-none d-lg-inline ml-1">Nuevo</span>
+                    </i>
+                </button>
+            </div>
+        </div>
+
+        <div data-scrollbar="true" data-height="280px">
+            <div class="table-responsive">
+                <div class="alert alert-info" *ngIf="modalidades?.length == 0">
+                    <p class="text text-center">
+                        <b>NO EXISTE REGISTROS</b>
+                    </p>
+                </div>
+            </div>
+
+            <table class="table table-hover table-stripet mt-3" *ngIf="modalidades?.length>0">
+                <thead class="bg-light text-black">
+                    <tr>
+                        <th class="text-right">NRO.</th>
+                        <th class="text-center">ABREVIATURA</th>
+                        <th>MODALIDAD</th>
+                        <th>ESTADO</th>
+                        <th class="text-center">OPCIONES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let modalidad of modalidades; let i = index " >
+                        <td class="text-right">{{i + 1}}</td>
+                        <td class="text-center">
+                            {{ modalidad.abreviatura }}
+                        </td>
+                        <td>
+                            <b class="text-info">{{modalidad.descripcion}}</b>
+                        </td>
+                        <td>
+                            <span 
+                            class="badge badge-success"
+                            *ngIf="modalidad.estado">
+                                HABILITADO
+                            </span>
+
+                            <span 
+                            class="badge badge-danger"
+                            *ngIf="!modalidad.estado">
+                                NO HABILITADO
+                            </span>
+                        </td>
+                        <td class="text-center">
+                            <a 
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-warning mr-1" 
+                            title="EDITAR REGISTRO" 
+                            (click)="amModalidad(modalidad,am)">
+                                <i class="fa fa-edit"> 
+                                    <span class="d-none d-lg-inline ml-1">Editar</span>
+                                </i>
+                            </a>
+                            <a 
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-danger" 
+                            title="DAR DE BAJA EL REGISTRO" 
+                            (click)="deshabilitarModalidad(modalidad)"
+                            [hidden]="!modalidad.estado">
+                                <i class="fa fa-trash"> 
+                                    <span class="d-none d-lg-inline ml-1">DAR DE BAJA</span>
+                                </i>
+                            </a>
+                            <a 
+                            href="javascript:void(0)" 
+                            class="btn btn-sm btn-green" 
+                            title="DAR DE ALTA EL REGISTRO" 
+                            (click)="habilitarModalidad(modalidad)"
+                            [hidden]="modalidad.estado">
+                                <i class="fa fa-check"> 
+                                    <span class="d-none d-lg-inline ml-1">DAR DE ALTA</span> 
+                                </i>
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <ngb-pagination
+            class="d-flex justify-content-center table-responsive"
+            *ngIf="modalidades?.length>0"
+            (pageChange)="cambioPagina($event)"
+            [collectionSize]="totalElements"
+            [(page)]="currenPage"
+            [pageSize]="itemsPage"
+            [maxSize]="10"
+            [rotate]="true"
+            [boundaryLinks]="true"
+            >
+                <ng-template ngbPaginationPrevious>Anterior</ng-template>
+                <ng-template ngbPaginationNext>Siguiente</ng-template>
+            </ngb-pagination>
+        </div>
+    </div>
+</panel>
+
+<ng-template #am let-c="close" let-d="dismiss" >
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title">{{ tituloModal }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <p class="text text-danger">(*) Campos Obligatorios</p>
+        </div>
+        <form #myForm="ngForm">
+            <div class="form-row">
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b><label for="pais">Abreviatura</label>
+                    <input
+                    type="text" 
+                    [(ngModel)]="modalidad.abreviatura"
+                    name="abreviatura" 
+                    class="form-control" 
+                    placeholder="Ej.: MP"
+                    #abreviatura="ngModel"
+                    [ngClass]="{'is-invalid': abreviatura?.errors && (abreviatura?.touched || abreviatura?.dirty), 'is-valid':abreviatura?.valid}"
+                    (ngModelChange)="modalidad.abreviatura = $event.toUpperCase()"  
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="abreviatura?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b><label for="pais">Modalidad de Estudio</label>
+                    <input
+                    type="text" 
+                    [(ngModel)]="modalidad.descripcion"
+                    name="descripcion" 
+                    class="form-control" 
+                    placeholder="Ej.: Presencial"
+                    #descripcion="ngModel"
+                    [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}"
+                    (ngModelChange)="modalidad.descripcion = $event.toUpperCase()"  
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button
+        class="btn btn-success"
+        (click)="create()"
+        [hidden]="!nuevo"
+        [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i>
+            Guardar
+        </button>
+    
+        <button
+        class="btn btn-warning"
+        (click)="update()"
+        [hidden]="nuevo"
+        [disabled]="myForm.invalid">
+            <i class="fas fa-save"></i>
+            Guardar Cambios
+        </button>
+    
+        <button
+        class="btn btn-danger"
+        (click)="close()">
+            <i class="fas fa-times"></i>
+            Cerrar
+        </button>
+    </div>
+</ng-template>

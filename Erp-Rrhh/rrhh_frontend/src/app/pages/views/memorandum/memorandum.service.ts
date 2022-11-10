@@ -8,6 +8,7 @@ import { AsignacionMunicipio } from '../../../entities/AsignacionMunicipio';
 import { Medico } from '../../../entities/Medico';
 import { Memorandum } from '../../../entities/memorandum';
 import { MemorandumDesigancion } from '../../../entities/MemorandumDesigancion';
+import {httpOptionsPDF} from '../../../config/constantes';
 
 @Injectable({
   providedIn: 'root'
@@ -80,6 +81,16 @@ export class MemorandumService {
     );
   }
 
+  updateMemorandumDesignacion(memorandumDesignacion: MemorandumDesigancion): Observable<any> {
+    return this.http.put<any>(`${this.hostDesignacion}/${memorandumDesignacion.idMemorandum}`, memorandumDesignacion).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   getMemorandumDesignacionByTipoMemorandum(page: number, idTipoMemorandum: number, idFilePersonal: number, buscar: string): Observable<any> {
     return this.http.get(`${this.hostDesignacion}/page/${page}/${idTipoMemorandum}/${idFilePersonal}/${buscar}`).pipe(
       tap((response: any) => {
@@ -124,4 +135,9 @@ export class MemorandumService {
   getMemorandumDesignacionActivo(medico: Medico): Observable<MemorandumDesigancion> {
     return this.http.get<MemorandumDesigancion>(`${this.hostDesignacion}/activo/${medico.idpersona}`);
   }
+
+  getReporteAsignacion(id:number): Observable<any> {
+    return this.http.get<any>(`${this.hostDesignacion}/reporte/${id}`, httpOptionsPDF);
+  }
+
 }

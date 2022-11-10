@@ -5,19 +5,23 @@ import { catchError, map, tap } from 'rxjs/operators';
 import Swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { Cargo } from '../../../entities/cargo';
+import {ParametrosReporteOrgGral} from '../../../parametros/ParametrosReporteOrgGral';
+import {httpOptionsPDF} from '../../../config/constantes';
+import {ParametrosReporteCargos} from '../../../parametros/ParametrosReporteCargos';
 
 @Injectable({
     providedIn: 'root'
   })
   export class CargoService {
     private host = `${environment.host_local}/api/cargos`;
-    
+  private hostRep = `${environment.host_local}/api`;
+
     constructor(private http: HttpClient) { }
-  
+
     getAllCargos(): Observable<Cargo[]> {
       return this.http.get<Cargo[]>(this.host);
     }
-  
+
     getCargo(idcargo: number):Observable<any>{
       return this.http.get<any>(`${this.host}/${idcargo}`);
     }
@@ -39,17 +43,17 @@ import { Cargo } from '../../../entities/cargo';
         })
       );
     }
-    
-    createCargo(cargo: Cargo): Observable<any>{          
+
+    createCargo(cargo: Cargo): Observable<any>{
       return this.http.post<any>(this.host, cargo).pipe(
         catchError(e => {
           console.log(e.error.mensaje);
           Swal.fire('Error al Crear', e.error.mensaje, 'error');
-          return throwError(e);     
+          return throwError(e);
         })
       );
     }
-  
+
     updateCargo(cargo: Cargo):Observable<any> {
       return this.http.put<any>(`${this.host}/${cargo.idcargo}`,cargo).pipe(
         catchError(e => {
@@ -59,7 +63,7 @@ import { Cargo } from '../../../entities/cargo';
         })
       );
     }
-  
+
     deleteCargo(cargo: Cargo):Observable<any> {
       return this.http.put<any>(`${this.host}/${cargo.idcargo}`, cargo).pipe(
         catchError(e => {
@@ -69,6 +73,12 @@ import { Cargo } from '../../../entities/cargo';
         })
       );
     }
-      
+
+  getReporteCargos(parametrosReporte: ParametrosReporteCargos): Observable<any> {
+    return this.http.post<any>(`${this.hostRep}/reporte/cargos`, parametrosReporte, httpOptionsPDF);
   }
-  
+
+  getReporteCargosExcel(parametrosReporte: ParametrosReporteCargos): Observable<any> {
+    return this.http.post<any>(`${this.hostRep}/reporte/cargos-excel`, parametrosReporte, httpOptionsPDF);
+  }
+}

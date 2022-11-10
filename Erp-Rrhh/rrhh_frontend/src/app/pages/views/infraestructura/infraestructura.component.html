@@ -12,7 +12,9 @@
                         <button 
                         class="btn btn-info" 
                         type="button">
-                            <i class="fa fa-search"></i>
+                            <i class="fa fa-search"> 
+                                <span class="d-none d-lg-inline ml-1">Buscar</span>
+                            </i>
                         </button>
                     </span>
                 </div>
@@ -22,7 +24,9 @@
                 href="javascript:void(0)" 
                 class="btn btn-md btn-primary" 
                 (click)="amInfraestructura(undefined,am)">
-                    <i class="fa fa-plus"></i>
+                    <i class="fa fa-plus"> 
+                        <span class="d-none d-lg-inline ml-1">Nuevo</span>
+                    </i>
                 </a>
             </div>
         </div>
@@ -32,32 +36,38 @@
                 <table class="table table-hover table-stripet">
                     <thead class="bg-light text-black">
                         <tr>
-                            <th>Nro.</th>
-                            <th>Descripción</th>
-                            <th>Latitud</th>
-                            <th>Longitud</th>
-                            <th>Opciones</th>
+                            <th>NRO.</th>
+                            <th>DESCRIPCION</th>
+                            <th>DEPARTAMENTO</th>
+                            <th>LATITUD</th>
+                            <th>LONGITUD</th>
+                            <th class="text-center">OPCIONES</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let infraestructura of dinfraestructuras; let i = index">
                             <td>{{i + 1}}</td>
                             <td>{{infraestructura.descripcion}}</td>
+                            <td>{{infraestructura.departamento.descripcion}}</td>
                             <td>{{infraestructura.latitud}}</td>
                             <td>{{infraestructura.longitud}}</td>
-                            <td>
+                            <td class="text-center">
                                 <a 
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-warning mr-1"
                                 (click)="amInfraestructura(infraestructura,am)">
-                                    <i class="fa fa-edit"></i>
+                                    <i class="fa fa-edit"> 
+                                        <span class="d-none d-lg-inline ml-1">Editar</span>
+                                    </i>
                                 </a>
 
                                 <a 
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-danger"
                                 (click)="delete(infraestructura)">
-                                    <i class="fa fa-trash"></i>
+                                    <i class="fa fa-trash"> 
+                                        <span class="d-none d-lg-inline ml-1">Editar</span>
+                                    </i>
                                 </a>
                             </td>
                         </tr>
@@ -93,6 +103,29 @@
                     required>
                     <div class="invalid-feedback">
                         <strong *ngIf="descripcion?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
+                </div>
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label for="departamento">Departamento</label>
+                    <select
+                    [compareWith]="compararDepartamento"
+                    name="departamento"
+                    class="form-control"
+                    [(ngModel)]="dinfraestructura.departamento"
+                    #departamento="ngModel"
+                    [ngClass]="{'is-invalid': departamento?.errors && (departamento?.touched || departamento?.dirty), 'is-valid':departamento?.valid}"
+                    required>
+                        <option
+                        *ngFor="let departamento of departamentos"
+                        [ngValue]="departamento">
+                            {{departamento.descripcion}}
+                        </option>
+                    </select>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="departamento?.errors?.required">
                             Campo requerido
                         </strong>
                     </div>

@@ -1,88 +1,73 @@
 <panel title="{{ tituloPanel }}" class="m-b-0">
-    <div class="panel-body p-5">
-      <div class="row p-b-5">
-        
-        <div class="col-md-2">
-          <div class="input-group">
-            <label for="dpto" class="col-form-label text-right p-r-5">Condición Laboral:</label>
-            <select
-              name="condicionLaboral"
-              class="form form-control"
-              [(ngModel)]="parametrosReporte.condicionLaboral"
-            >
-              <option value="undefined" disabled selected>Seleccione una opción</option>
-              <option value="TODOS" selected>TODOS</option>
-              <option value="PLANTA">PLANTA</option>
-              <option value="CONTRATO">CONTRATO</option>
-              <option value="ACEFALIAS">ACEFALIAS</option>
-            </select>
-          </div>
+  <div class="panel-body p-5">
+    <div class="row p-b-5">
+      
+      <div class="col-md-3">
+        <div class="input-group">
+          <label class="col-form-label text-right p-r-5">Infraestructura:</label>
+          <select
+            name="iduo"
+            id="iduo"
+            class="form form-control"
+            [(ngModel)]="parametrosReportePersonal.idInfraestructura"
+            (change)="getUnidadesOrganizacionales(parametrosReportePersonal.idInfraestructura)"
+          >
+            <option value="undefined" disabled>Seleccione una opción</option>
+            <option value="0" selected>TODOS</option>
+            <option *ngFor="let item of infraestructuras" [value]="item.idInfraestructura">{{ item.descripcion }}</option>
+          </select>
         </div>
-        <div class="col-md-2">
-          <div class="input-group">
-            <label for="dpto" class="col-form-label text-right p-r-5">Departamentos:</label>
-            <select
-              name="dpto"
-              id="dpto"
-              class="form form-control"
-              [(ngModel)]="parametrosReporte.departamento"
-            >
-              <option value="undefined" disabled selected>Seleccione un departamento</option>
-              <option value="0" selected>TODOS</option>
-              <option *ngFor="let dpto of dptosUsuario" [value]="dpto.idDepartamento">{{ dpto.descripcion }}</option>
-            </select>
-          </div>
+      </div>
+      <div class="col-md-3">
+        <div class="input-group">
+          <label class="col-form-label text-right p-r-5">Unidad Organizacional:</label>
+          <select
+            name="iduo"
+            id="iduo"
+            class="form form-control"
+            [(ngModel)]="parametrosReportePersonal.iduo"
+          >
+            <option value="undefined" disabled>Seleccione una opción</option>
+            <option value="0" selected>TODOS</option>
+            <option *ngFor="let item of unidades" [value]="item.iduo">{{ item.descripcion }}</option>
+          </select>
         </div>
-        <div class="col-md-2">
-          <div class="input-group">
-            <label for="dpto" class="col-form-label text-right p-r-5">Provincia:</label>
-            <select
-              name="dpto"
-              id="dpto"
-              class="form form-control"
-              [(ngModel)]="parametrosReporte.provincia"
-            >
-              <option value="undefined" disabled selected>Seleccione una provincia</option>
-              <option value="0" selected>TODOS</option>
-              <option *ngFor="let dpto of dptosUsuario" [value]="dpto.idDepartamento">{{ dpto.descripcion }}</option>
-            </select>
-          </div>
+      </div>
+      <div class="col-md-3">
+        <div class="input-group">
+          <label class="col-form-label text-right p-r-5">Condición Laboral:</label>
+          <select
+            name="condicionLaboral"
+            id="condicionLaboral"
+            class="form form-control"
+            [(ngModel)]="parametrosReportePersonal.condicionLaboral"            
+          >            
+            <option value="0" selected>TODOS</option>
+            <option value="PLANTA">PLANTA</option>
+            <option value="N/C">CONTRATO</option>
+          </select>
         </div>
-        <div class="col-md-2">
-          <div class="input-group">
-            <label for="dpto" class="col-form-label text-right p-r-5">Municipio:</label>
-            <select
-              name="dpto"
-              id="dpto"
-              class="form form-control"
-              [(ngModel)]="parametrosReporte.municipio"
-            >
-              <option value="undefined" disabled selected>Seleccione un municipio</option>
-              <option value="0" selected>TODOS</option>
-              <option *ngFor="let dpto of dptosUsuario" [value]="dpto.idDepartamento">{{ dpto.descripcion }}</option>
-            </select>
-          </div>
-        </div>
-        <div class="col-md-4 text-right">
-          <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
-          <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
-          <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button>
-        </div>
+      </div>
+      <div class="col-md-3 text-right">
+        <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
+        <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
+        <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button>
       </div>
     </div>
-  
-    <hr class="m-5"/>
-  
-    <div class="row-fluid p-t-10" data-scrollbar="true" data-height="280px">
-      <div class="alert alert-info" *ngIf="cargando">
-        <span class="spinner align-bottom"></span> <br>
-        <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>
-  
-      </div>
-  
-      <div id="pdfvizualizador">
-      </div>
-  
+  </div>
+
+  <hr class="m-5"/>
+
+  <div class="row-fluid p-t-10" data-scrollbar="true" data-height="280px">
+    <div class="alert alert-info" *ngIf="cargando">
+      <span class="spinner align-bottom"></span> <br>
+      <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>
+
     </div>
-  
-  </panel>
+
+    <div id="pdfvizualizador">
+    </div>
+
+  </div>
+
+</panel>

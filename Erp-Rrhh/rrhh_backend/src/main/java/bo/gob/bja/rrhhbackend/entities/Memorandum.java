@@ -61,4 +61,6 @@ public class Memorandum implements Serializable{
     public void prePersist() {
         fechaRegistro = LocalDate.now();
     }
+    
+    private Boolean memorandumActivo;
 }

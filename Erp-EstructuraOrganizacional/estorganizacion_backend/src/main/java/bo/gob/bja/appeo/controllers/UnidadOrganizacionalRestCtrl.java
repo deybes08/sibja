@@ -103,8 +103,8 @@ public class UnidadOrganizacionalRestCtrl {
             uoActual.setEstadoRegistro(uo.getEstadoRegistro());            
             uoActual.setDireccionAdministrativa(uo.getDireccionAdministrativa());
             uoActual.setSigla(uo.getSigla());
-            //uoActual.setPadre(uo.getPadre());
-            //uoActual.setHijos(uo.getHijos());
+            uoActual.setInfraestructura(uo.getInfraestructura());
+            
             uodUpdate = uoService.save(uoActual);            
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
@@ -114,6 +114,11 @@ public class UnidadOrganizacionalRestCtrl {
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         response.put("unidadOrganizacional", uodUpdate);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+    
+    @GetMapping("/uo/inf/{id}")
+    public List<UnidadOrganizacional> findByIdInfraestructura(@PathVariable Long id){         
+        return uoService.findByIdInfraestructura(id);
     }
     
 }

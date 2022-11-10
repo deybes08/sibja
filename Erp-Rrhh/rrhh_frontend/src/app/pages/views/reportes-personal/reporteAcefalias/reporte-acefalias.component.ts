@@ -5,8 +5,8 @@ import {ReportePersonalService} from '../reporte-personal.service';
 import {catchError} from 'rxjs/operators';
 import swal from 'sweetalert2';
 import {throwError} from 'rxjs';
-import {UsuarioService} from '../../usuario/usuario.service';
 import {ParametrosReportePersonal} from '../../../../parametros/ParamentrosReportePersonal';
+import { InfraestructuraService } from '../../infraestructura/infraestructura.service';
 
 @Component({
   selector: 'app-reporte-acefalias',
@@ -14,8 +14,6 @@ import {ParametrosReportePersonal} from '../../../../parametros/ParamentrosRepor
   styles: []
 })
 export class ReporteAcefaliasComponent implements OnInit {
-
-  
   tituloPanel: string;
   fechainicio: NgbDateStruct;
   fechafin: NgbDateStruct;
@@ -25,33 +23,47 @@ export class ReporteAcefaliasComponent implements OnInit {
   nombreReporte: string;
   reporteUrl: string; 
   dptosUsuario: any;
+  infraestructuras: any;
+  unidades: any;
 
   constructor(
     private loginService: LoginService,
     private reporteService: ReportePersonalService,
-    private usuarioService: UsuarioService
+    private infraestructuraService: InfraestructuraService
   ) {
     
   }
 
   ngOnInit() {
-    this.tituloPanel = 'Reporte del Personal';
+    this.tituloPanel = 'Reporte de Acefalias';
     this.deshabilitar = false;
     this.cargando = false;
-    this.parametrosReportePersonal.iduo = 12;
-    this.nombreReporte = 'Reporte por Centros de Salud';
+    this.parametrosReportePersonal.iduo = '0';
+    this.parametrosReportePersonal.idInfraestructura= '0';
+    this.parametrosReportePersonal.condicionLaboral= '0';
+    this.nombreReporte = this.tituloPanel;
     this.reporteUrl = '';
-    this.getAllDepartamentosUsuario();
-
+    this.getAllInfraestructura();
+    
   }
 
-  getAllDepartamentosUsuario () {
-    const { idusuario } = this.loginService.usuario;
-    this.usuarioService.getAllDepartamentosUsuario(idusuario).subscribe((data) => {
-      this.dptosUsuario = data.departamentos;
+  getUnidadesOrganizacionales (id) {    
+    this.reporteService.getUnidadesInfraestructura(id).subscribe((data) => {
+      this.unidades = data;
+      if(this.parametrosReportePersonal.idInfraestructura=='0'){
+        this.parametrosReportePersonal.iduo = '0';
+      }else{
+        this.parametrosReportePersonal.iduo = this.unidades[0].iduo;
+      }      
     });
   }
 
+  getAllInfraestructura () {    
+    this.infraestructuraService.getAllInfraestructura().subscribe((data) => {
+      this.infraestructuras = data;
+    });
+  }
+  
   getCargarReporte(tipo: string) {
     this.parametrosReportePersonal.tipo = tipo;
     this.parametrosReportePersonal.usuario = this.loginService.usuario.usuario;
@@ -73,7 +85,8 @@ export class ReporteAcefaliasComponent implements OnInit {
   }
 
   getReportePersonal() {   
-    this.reporteService.getReportePersonalMedico(this.parametrosReportePersonal).pipe(
+    
+    this.reporteService.getReportePersonalAcefalias(this.parametrosReportePersonal).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
@@ -93,7 +106,7 @@ export class ReporteAcefaliasComponent implements OnInit {
     this.cargando = true;
     this.parametrosReportePersonal.tipo = tipo;
 
-    this.reporteService.getReportePersonalMedicoExcel(this.parametrosReportePersonal).pipe(
+    this.reporteService.getReportePersonalAcefaliasExcel(this.parametrosReportePersonal).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;

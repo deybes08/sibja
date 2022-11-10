@@ -25,7 +25,9 @@
                 href="javascript:void(0)" 
                 class="btn btn-md btn-primary" 
                 (click)="amPiso(undefined,am)">
-                    <i class="fa fa-plus"></i>
+                    <i class="fa fa-plus"> 
+                        <span class="d-none d-lg-inline ml-1">Nuevo</span>
+                    </i>
                 </a>
             </div>
         </div>
@@ -35,27 +37,31 @@
                 <table class="table table-hover table-stripet">
                     <thead class="bg-light text-black">
                         <tr>
-                            <th>Nro.</th>
-                            <th>Nombre</th>
-                            <th>Opciones</th>
+                            <th>NRO.</th>
+                            <th>PISO</th>
+                            <th class="text-center">OPCIONES</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr *ngFor="let piso of dpisos; let i = index">
                             <td>{{i + 1}}</td>
                             <td>{{piso.nombre}}</td>
-                            <td>
+                            <td class="text-center">
                                 <a 
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-warning mr-1" 
                                 (click)="amPiso(piso,am)">
-                                    <i class="fa fa-edit"></i>
+                                    <i class="fa fa-edit"> 
+                                        <span class="d-none d-lg-inline ml-1">Editar</span>
+                                    </i>
                                 </a>
                                 <a 
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-danger" 
                                 (click)="delete(piso)">
-                                    <i class="fa fa-trash"></i>
+                                    <i class="fa fa-trash"> 
+                                        <span class="d-none d-lg-inline ml-1">Editar</span>
+                                    </i>
                                 </a>
                             </td>
                         </tr>

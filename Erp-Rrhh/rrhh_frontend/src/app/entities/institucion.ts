@@ -1,7 +1,9 @@
+import { Pais } from "./Pais";
+
 export class Institucion {
 
     idInstitucion: number; 
     institucion: string;
-    pais: string;
     ciudad: string;
+    centroFormacion: Boolean;
 }

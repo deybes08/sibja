@@ -47,16 +47,22 @@ public class PersonaRestCtrl {
     public List<Persona> index(){
         return personaService.findAll();
     }
-    
+
     @GetMapping("/persona/page/{page}/{nombre}")
     public Page<Persona> index(@PathVariable Integer page, @PathVariable String nombre){
 
-        if(nombre.isEmpty()){
-            nombre="";
+        if( nombre.equals("*") ){
+            nombre = "%";
         }
-        
-        return personaService.findPersona(nombre, PageRequest.of(page, 10));
+
+        Page<Persona> persona = personaService.findPersona(nombre, PageRequest.of(page, 10));
+
+        if (persona.isEmpty() && page != 0) {
+            persona = personaService.findPersona(nombre, PageRequest.of(0, 10));
+        }
+        return persona;
     }
+
 
 
     @GetMapping("/persona/buscar/{buscar}")

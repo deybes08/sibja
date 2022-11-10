@@ -1,7 +1,9 @@
   export class ParametrosReportePersonal {
     tipo: string;
     usuario: string;
-    iduo: Number;
+    iduo: string;
     unidadOrganizacional: string;
+    condicionLaboral: string;
+    idInfraestructura: string;
   }
   

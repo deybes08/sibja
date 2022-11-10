@@ -24,8 +24,9 @@
                     placeholder="Complemento"
                     >
                     <input 
+                    type="date"
                     class="form-control" 
-                    placeholder="yyyy-mm-dd" 
+                    placeholder="dd/mm/yyyy" 
                     ngbDatepicker 
                     #fechaN="ngbDatepicker" 
                     [minDate]="fechaLimitInicio"
@@ -92,7 +93,7 @@
                                 (gestante.primerApellido + ' ' + gestante.segundoApellido!=null?gestante.segundoApellido:'') + ' ' +
                                 (gestante.tercerApellido!=null?gestante.tercerApellido:'')}}
                             </td>
-                            <td>{{ gestante.fechaNacimiento }}</td>
+                            <td>{{ gestante.fechaNacimiento | date:'dd/MM/yyyy'}}</td>
                             <td>{{ gestante.celular }}</td>
                             <td>{{ gestante.email }}</td>
                             <td>
@@ -143,7 +144,7 @@
                                 (tutorSubsidioAsignados.beneficiario.segundoApellido!=null?tutorSubsidioAsignados.beneficiario.segundoApellido:'') + ' ' +
                                 (tutorSubsidioAsignados.beneficiario.tercerApellido!=null?tutorSubsidioAsignados.beneficiario.tercerApellido:'') }}
                             </td>
-                            <td>{{ tutorSubsidioAsignados.beneficiario.fechaNacimiento }}</td>
+                            <td>{{ tutorSubsidioAsignados.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</td>
                             <td>{{ tutorSubsidioAsignados.beneficiario.genero.descripcion }}</td>
                             <td>{{ tutorSubsidioAsignados.beneficiario.celular }}</td>
                             <td>
@@ -395,7 +396,7 @@
                             <div class="col-md-6">
                                 <label for="celular">Fecha Nacimiento(yyyy-mm-dd)</label>
                                 <input 
-                                type="text" 
+                                type="date" 
                                 [(ngModel)]="beneficiario.fechaNacimiento" 
                                 name="fechaNacimiento" 
                                 class="form-control"
@@ -413,9 +414,20 @@
                                 'is-valid':edad?.valid}" 
                                 readonly>
                             </div>
+                            <div class="col-md-6" *ngIf="menorDeEdadMensaje.length != 0">
+                                <label for="edad">Mensaje</label>
+                                <input
+                                type="text" 
+                                style="background-color:blue;color:white;font-size:12pt; font-family:Verdana;text-align:center;"
+                                [(ngModel)]="menorDeEdadMensaje"
+                                name="menorDeEdad" 
+                                class="form-control" #menorDeEdad="ngModel"
+                                readonly>
                             </div>
+
                         </div>
-                        </div>
+                    </div>
+                    </div>
                 </div>
             </div>
         
