@@ -57,7 +57,7 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
     public ResourceServerTokenServices tokenService() {
         RemoteTokenServices tokenServices = new RemoteTokenServices();
         tokenServices.setClientId("ssoadmin");
-        tokenServices.setClientSecret("insanedevil");
+        tokenServices.setClientSecret("n48oS94CbEt5cLdzjK3Bv52K");
 
         String[] profiles = environment.getActiveProfiles();
         String endpoint = "";
@@ -67,7 +67,7 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
                 endpoint = "http://localhost:8780/app-seguridad/oauth/check_token";
                 break;
             case "pre":
-                endpoint = "https://desarrollo.bja.gob.bo:8780/app-seguridad/oauth/check_token";
+                endpoint = "http://desarrollo.bja.gob.bo:8780/app-seguridad/oauth/check_token";
                 break;
             case "prod":
                 endpoint = "https://sibja.bja.gob.bo:8780/app-seguridad/oauth/check_token";
