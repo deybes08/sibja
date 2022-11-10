@@ -121,7 +121,7 @@ export class TableroControlComponent implements OnInit {
       let iddepto = '0';
 
       if(this.ddepartamentos.length == 1 || (this.ddepartamentos.length > 1 && this.ddepartamentos.length < 9)){
-        iddepto = this.ddepartamentoUsuario.id_antiguo;
+        iddepto = this.ddepartamentoUsuario.codigo;
 
         this.departamento = iddepto;
       }
