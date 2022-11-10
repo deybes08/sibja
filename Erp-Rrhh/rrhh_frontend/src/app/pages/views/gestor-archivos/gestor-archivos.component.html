@@ -23,7 +23,7 @@
     <!-- begin image -->
     <div class="row">
       <ng-container *ngFor="let titulo of titulos; let i = index">
-        <div class="image titulos col-2" *ngIf="grupos.titulos || grupos.todos">
+        <div class="image titulos col-lg-2 col-md-6" *ngIf="grupos.titulos || grupos.todos">
           <div class="image-inner">
             <a href="{{ rutaArchivoTitulos + titulo.pdf + '.jpg'}}" data-lightbox="titulos">
               <img src="{{ rutaArchivoTitulos + titulo.pdf + '.jpg' }}" alt="" />
@@ -51,7 +51,7 @@
         </div>
       </ng-container>
       <ng-container *ngFor="let curso of cursos; let i = index">
-        <div class="image cursos col-2" *ngIf="grupos.cursos || grupos.todos">
+        <div class="image cursos col-lg-2 col-md-6" *ngIf="grupos.cursos || grupos.todos">
           <div class="image-inner">
             <a href="{{ rutaArchivoCursos + curso.rutaResplado + '.jpg' }}" data-lightbox="cursos">
               <img src="{{ rutaArchivoCursos + curso.rutaResplado + '.jpg' }}" alt="{{ curso.rutaResplado }}" />
@@ -79,7 +79,7 @@
         </div>
       </ng-container>
       <ng-container *ngFor="let experiencia of experiencias; let i = index">
-        <div class="image titulos col-2" *ngIf="grupos.experiencialaboral || grupos.todos">
+        <div class="image titulos col-lg-2 col-md-6" *ngIf="grupos.experiencialaboral || grupos.todos">
           <div class="image-inner">
             <a href="{{ rutaArchivoExperienciaLaboral + experiencia.rutaResplado + '.jpg'}}" data-lightbox="titulos">
               <img src="{{ rutaArchivoExperienciaLaboral + experiencia.rutaResplado + '.jpg' }}" alt="" />
