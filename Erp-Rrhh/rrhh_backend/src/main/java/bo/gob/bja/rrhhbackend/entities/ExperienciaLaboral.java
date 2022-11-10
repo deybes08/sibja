@@ -53,6 +53,5 @@ public class ExperienciaLaboral implements Serializable {
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "idExperienciaLaboral", cascade = CascadeType.ALL)
-    // @JoinColumn(name = "id_experiencia_laboral")
     private List<ReferenciaPersonal> referenciaPersonal;
 }
