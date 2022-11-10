@@ -56,7 +56,6 @@ export class GestorArchivosComponent implements OnInit {
     this.getAllTitulos(this.idEmpleado);
     this.getAllCursos(this.idEmpleado);
     this.getAllExperienciaLaboral(this.idEmpleado);
-    console.log('rutaRetorno', this.rutaRetorno);
   }
 
   getAllTitulos(idEmpleado: number) {
@@ -74,7 +73,6 @@ export class GestorArchivosComponent implements OnInit {
   getAllExperienciaLaboral(idEmpleado: number) {
     this._experienciaLaboralService.obtenerExperienciasDelFilepersonal(idEmpleado).subscribe((data: ExperienciaLaboral[]) => {
       this.experiencias = data;
-      console.log('expe', data);
     });
   }
 
