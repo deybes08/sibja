@@ -16,4 +16,6 @@ public interface IUploadFileService {
 	public boolean eliminar(String nombreFoto);
 	public Path getPath(String nombreFoto);
 	public boolean eliminarArchivos(String nombreFoto, String carpeta);
+
+	public Resource cargarRecurso(String nombreArchivo, String carpeta) throws MalformedURLException;
 }

@@ -39,4 +39,9 @@ public class GestionServiceImpl implements IGestionService{
     public void delete(Long id) {
         gestionDao.deleteById(id);
     }
+
+    @Override
+    public Gestion obtenerGestionVigente() {
+        return gestionDao.obtenerGestionVigente();
+    }
 }

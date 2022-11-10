@@ -4,7 +4,7 @@
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="217"/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="777"/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LocalSubsidio"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BackupDeybes"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
@@ -27,6 +27,8 @@
        j.fecha_inicio,
        j.fecha_termino,
        j.estado_justificacion,
+       j.nro_formulario,
+       j.bar_code,
        lp.unidad_tiempo,
        lp.cantidad_maxima,
        c.nro_contrato,
@@ -100,6 +102,16 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 	<field name="estado_justificacion" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="estado_justificacion"/>
 		<property name="com.jaspersoft.studio.field.label" value="estado_justificacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="justificacion"/>
+	</field>
+	<field name="nro_formulario" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nro_formulario"/>
+		<property name="com.jaspersoft.studio.field.label" value="nro_formulario"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="justificacion"/>
+	</field>
+	<field name="bar_code" class="byte[]">
+		<property name="com.jaspersoft.studio.field.name" value="bar_code"/>
+		<property name="com.jaspersoft.studio.field.label" value="bar_code"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="justificacion"/>
 	</field>
 	<field name="unidad_tiempo" class="java.lang.String">
@@ -1743,6 +1755,76 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 			<image scaleImage="FillFrame">
 				<reportElement x="2" y="385" width="478" height="75" uuid="d4d1db35-e689-495a-9ea0-46b3aca48408"/>
 				<imageExpression><![CDATA[$P{cabecera}]]></imageExpression>
+			</image>
+			<staticText>
+				<reportElement x="334" y="53" width="82" height="10" uuid="7270d9b5-df7d-46dd-8cb6-1ed310fb04c3">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NRO. FORMULARIO:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="420" y="53" width="40" height="10" uuid="83ddfb46-0ca8-48fe-b546-6e9c3ee787fe">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nro_formulario}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="334" y="433" width="82" height="10" uuid="749c6292-fd09-4933-87b2-96767485d572">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NRO. FORMULARIO:]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="420" y="433" width="40" height="10" uuid="17509af7-bb64-489b-8050-cf964ad62a27">
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.1"/>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8" isBold="true"/>
+					<paragraph leftIndent="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nro_formulario}]]></textFieldExpression>
+			</textField>
+			<image>
+				<reportElement x="1" y="326" width="50" height="50" uuid="dc58016c-2123-4bb9-9f04-0494a6ebea6d">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA[$F{bar_code}]]></imageExpression>
+			</image>
+			<image>
+				<reportElement x="1" y="706" width="50" height="50" uuid="5940d597-ec54-4ac6-b9ba-3c1976f9275b">
+					<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<imageExpression><![CDATA[$F{bar_code}]]></imageExpression>
 			</image>
 		</band>
 	</detail>

@@ -18,4 +18,6 @@ public interface ITituloService {
     public void delete(Long id);
 
     public Page<Titulo> findByTituloAndFilePersonal(String titulo, Long idFilePersonal, Pageable pageable);
+
+    public List<Titulo> findByIdPersona(Long idFilePersonal);
 }

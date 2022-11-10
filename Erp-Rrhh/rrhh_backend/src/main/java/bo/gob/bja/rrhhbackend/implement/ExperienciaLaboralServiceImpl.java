@@ -61,4 +61,9 @@ public class ExperienciaLaboralServiceImpl implements IExperienciaLaboralService
         return imagenRedimensionada;
     }
 
+    @Override
+    public List<ExperienciaLaboral> findByIdPersona(Long idPersona) {
+        return experienciaLaboralDao.findByIdPersona(idPersona) ;
+    }
+
 }

@@ -85,7 +85,8 @@
         <table class="table table-hover table-striped" *ngIf="permisos?.length > 0">
           <thead>
             <tr>
-              <th class="align-middle">Nro.</th>
+              <th class="text-center align-middle">Nro.</th>
+              <th class="align-middle text-center">Nro. Formulario</th>
               <th class="align-middle">Funcionario</th>
               <th class="align-middle">Concepto</th>
               <th class="text-center align-middle">Fecha de Solicitud</th>
@@ -100,7 +101,8 @@
           </thead>
           <tbody>
             <tr *ngFor="let permiso of permisos; let i = index">
-              <td>{{i + 1}}</td>
+              <td class="align-middle text-center">{{i + 1}}</td>
+              <td class="text-center align-middle font-weight-bold">{{ permiso.nroFormulario }}</td>
               <td class="align-middle">
                 <div class="width-200">
                   <div class="font-weight-bold text-blue">{{ permiso.filePersonal['empleado'].nombres + ' ' + permiso.filePersonal['empleado'].primerApellido }}</div>

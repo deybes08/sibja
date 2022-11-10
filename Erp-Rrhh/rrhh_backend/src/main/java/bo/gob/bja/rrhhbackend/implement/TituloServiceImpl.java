@@ -47,4 +47,12 @@ public class TituloServiceImpl implements ITituloService{
     public Page<Titulo> findByTituloAndFilePersonal(String titulo, Long idFilePersonal, Pageable pageable) {
         return tituloDao.findByTituloAndFilePersonal(titulo, idFilePersonal, pageable);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<Titulo> findByIdPersona(Long idFilePersonal) {
+        return tituloDao.findByIdPersona(idFilePersonal);
+    }
+
+
 }
