@@ -49,7 +49,8 @@ export class TituloComponent implements OnInit {
   rutaTitulo: string = '/titulo';
   rutaCas: string = '/cas';
   rutaDocumento: string = '/documento';
-  rutaExperienciaLaboral:  string = '/experiencialaboral';
+  rutaExperienciaLaboral: string = '/experiencialaboral';
+  rutaArchivos: string = '/gestorarchivos';
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
   verContrato: Boolean = false;

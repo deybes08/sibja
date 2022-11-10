@@ -66,4 +66,8 @@ export class ExperienciaLaboralService {
       })
     );
   }
+
+  obtenerExperienciasDelFilepersonal(idPersona: number): Observable<ExperienciaLaboral[]> {
+    return this.http.get<ExperienciaLaboral[]>(`${this.host}/filepersonal/${idPersona}`);
+  }
 }

@@ -80,4 +80,8 @@ export class CursoService {
       })
     );
   }
+
+  obtenerCursosDelFilepersonal(idPersona: number): Observable<Curso[]> {
+      return this.http.get<Curso[]>(`${this.host}/filepersonal/${idPersona}`);
+  }
 }
