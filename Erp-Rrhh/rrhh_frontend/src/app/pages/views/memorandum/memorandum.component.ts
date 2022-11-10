@@ -283,6 +283,9 @@ export class MemorandumComponent implements OnInit {
       if(memorandumDesignacion!=undefined){
         this.editarMemorandum = true;
         this.memorandumDesignacion = memorandumDesignacion;
+        
+        console.log(this.memorandumDesignacion.infraestructura.idInfraestructura);
+
         this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
         this.titulo = 'Editar Registro';
         this.memorandum = new Memorandum();
@@ -304,7 +307,7 @@ export class MemorandumComponent implements OnInit {
     .subscribe((response) => {
       this.departamentos = response;
       this.departamento= response[0];
-      this.getAllProvinciasByDepartamentoActivos();
+      this.getMunicipiosDisponiblesForAsignacion();
     });
   }
 
@@ -319,10 +322,12 @@ export class MemorandumComponent implements OnInit {
     });
   }
 
+
+
   getMunicipiosDisponiblesForAsignacion() {
     this.municipios = [];
     this.municipio = new Municipio();
-    this.municipioService.getAllMunicipiosLibres(this.memorandumDesignacion, this.provincia)
+    this.municipioService.getAllMunicipiosLibres(this.memorandumDesignacion, this.departamento)
     .subscribe((response) => {
       this.municipios = response;
       this.municipio= response[0];

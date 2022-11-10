@@ -507,20 +507,9 @@
         <h4 class="modal-title">{{ titulo }}</h4>
     </div>
     <div class="modal-body">
-        <!-- <div class="row">   
 
-            {{provincia.idProvincia}}
-
-            <input list="menace" name="menace">    
-            <datalist id="menace" (change)="mnVuln?.menaceActif?.menace.id = $event.target.value; updateMenaceProcessus()" >
-                <option *ngFor="let menace of provincias" [selected]="menace.id === mnVuln?.menaceActif?.menace.id">{{menace.descripcion}} </option>  
-            </datalist>
-
-
-
-        </div> -->
         <div class="row">
-            <div class="col-md-2">
+            <div class="col-md-3">
                 <label>Departamento</label>
                 <select
                 class="form-control small p-l-5 p-r-5"
@@ -536,7 +525,7 @@
                     </option>
                 </select>
             </div>
-            <div class="col-md-3">
+            <!-- <div class="col-md-3">
                 <label>Provincia</label>
                 <select
                 class="form-control small p-l-5 p-r-5"
@@ -551,9 +540,9 @@
                         {{ provincia.descripcion }}
                     </option>
                 </select>
-            </div>
-            <div class="col-md-3">
-                <label>Municipio</label>
+            </div> -->
+            <div class="col-md-5">
+                <label>Municipio (Provincia)</label>
                 <select
                 class="form-control small p-l-5 p-r-5"
                 name="municipio"
