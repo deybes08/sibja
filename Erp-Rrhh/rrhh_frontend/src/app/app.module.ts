@@ -86,6 +86,7 @@ import { ModalidadComponent } from './pages/views/modalidad/modalidad.component'
 import { ExperienciaLaboralComponent } from './pages/views/experiencia-laboral/experiencia-laboral.component';
 import { ReferenciaPersonalComponent } from './pages/views/experiencia-laboral/referencia-personal/referencia-personal.component';
 import { GestorArchivosComponent } from './pages/views/gestor-archivos/gestor-archivos.component';
+import { NzSelectModule } from 'ng-zorro-antd/select';
 
 @NgModule({
   declarations: [
@@ -165,7 +166,8 @@ import { GestorArchivosComponent } from './pages/views/gestor-archivos/gestor-ar
     LeafletModule,
     MatFormFieldModule,
     MatNativeDateModule,
-    MatInputModule
+    MatInputModule,
+    NzSelectModule
   ],
   providers: [
     Title,

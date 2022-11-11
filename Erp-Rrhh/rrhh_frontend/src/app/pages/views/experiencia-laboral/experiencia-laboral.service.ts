@@ -5,6 +5,7 @@ import {Observable, throwError} from 'rxjs';
 import {ExperienciaLaboral} from '../../../entities/ExperienciaLaboral';
 import {catchError, map, tap} from 'rxjs/operators';
 import swal from 'sweetalert2';
+import {httpOptionsPDF} from '../../../config/constantes';
 
 @Injectable({
   providedIn: 'root'
@@ -70,4 +71,9 @@ export class ExperienciaLaboralService {
   obtenerExperienciasDelFilepersonal(idPersona: number): Observable<ExperienciaLaboral[]> {
     return this.http.get<ExperienciaLaboral[]>(`${this.host}/filepersonal/${idPersona}`);
   }
+
+  getReporteRespaldos(parametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/respaldos`, parametrosReporte, httpOptionsPDF);
+  }
+
 }
