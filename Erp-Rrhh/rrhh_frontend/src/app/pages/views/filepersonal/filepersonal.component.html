@@ -69,7 +69,7 @@
 
                     <div class="col-auto">
                         <p class="card-text"><b>Nro. Documento:</b>{{" " + administrativo.nroDocumento}} {{ administrativo.complemento}} </p>
-                        <p class="card-text"><b>Fecha Nacimiento:</b>{{" " + administrativo.fechaNacimiento}}</p>
+                        <p class="card-text"><b>Fecha Nacimiento:</b>{{  administrativo.fechaNacimiento!=null ? administrativo.fechaNacimiento : '' }} </p>
                         <p class="card-text"><b>Tipo Sangre:</b>{{" " + administrativo.tipoSangre}}</p>
                         <p class="card-text"><b>Celular:</b>{{" " + administrativo.celular}}</p>
                     </div>
@@ -140,7 +140,7 @@
 
                     <div class="col-auto">
                         <p class="card-text"><b>Nro. Documento:</b>{{" " + medico.nroDocumento}} {{medico.complemento}}</p>
-                        <p class="card-text"><b>Fecha Nacimiento:</b>{{" " + medico.fechaNacimiento}}</p>
+                        <p class="card-text"><b>Fecha Nacimiento:</b>{{  medico.fechaNacimiento!=null ? medico.fechaNacimiento : '' }}</p>
                         <p class="card-text"><b>Tipo Sangre:</b>{{" " + medico.tipoSangre}}</p>
                         <p class="card-text"><b>Celular:</b>{{" " + medico.celular}}</p>
                     </div>
