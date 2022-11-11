@@ -51,5 +51,7 @@ public class GestanteSuppv implements Serializable{
     @Column(name = "Tipo")
     private String tipo;
     @Column(name = "CodigoUnico")
-    private Long codigoUnico;  
+    private Long codigoUnico;
+    @Column(name = "LocalidadNacimiento")
+    private String localidadNacimiento;
 }

@@ -115,7 +115,6 @@ export class BeneficiarioComponent implements OnInit {
     this.getAllGenero();
     this.getAllPais();
     this.getAllTipoBeneficiarios();
-    //this.getAllSucursalSedem();
   }
 
   getBuscarBeneficiario() {
@@ -133,19 +132,21 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   getBeneficiario() {
+    this.beneficiarios = [];
+    this.tutoresSubsidioAsignados = new Array<TutorSubsidioAsignados>();
+    this.verTablaGestantes = false;
+    this.verTablaBeneficiarios = false;
+    this.gestantesSuppv = [];
+    this.tutoresSubsidioAsignados = [];
+
     if (this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != "") {
-        this.verTablaGestantes = false;
-        this.verTablaBeneficiarios = false;
-        this.gestantesSuppv = [];
-        this.tutoresSubsidioAsignados = [];
-        this.carga = true;
-        this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario).subscribe((response) => { 
-          
+      this.carga = true;
+      this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario)
+      .subscribe((response) => { 
         if(response.length > 0){
           this.carga = false;
           this.beneficiarios = response;
-
-          this.tutoresSubsidioAsignados = new Array<TutorSubsidioAsignados>();
+          
           var tutorSubsidioAsignados = new TutorSubsidioAsignados();
           this.beneficiarios.forEach(element => {
             tutorSubsidioAsignados.beneficiario = element;
@@ -223,11 +224,39 @@ export class BeneficiarioComponent implements OnInit {
       this.gestanteSuppv.segundoNombre +
       " " +
       this.gestanteSuppv.tercerNombre;
+    this.beneficiario.direccion = this.gestanteSuppv.localidadNacimiento == null?"":this.gestanteSuppv.localidadNacimiento;
     this.beneficiario.tipoMigrado = this.gestanteSuppv.tipo;
     this.beneficiario.codigoUnicoMigrado = this.gestanteSuppv.codigoUnico;
     this.beneficiario.idBeneficiarioMigrado = this.gestanteSuppv.id;
     this.beneficiario.genero = this.generos.filter(genero => genero.descripcion == "FEMENINO")[0];
     this.beneficiario.pais = this.paises.filter(pais => pais.descripcionPais == "BOLIVIA")[0];
+
+    switch (this.gestanteSuppv.expedido) {
+      case 'QR':
+        this.beneficiario.tipoDocumento = 
+          this.tipoDocumentos.filter(persona => persona.tipoDocumento == 'CEDULA DE IDENTIDAD CODIGO QR')[0];
+        break;
+      case 'EXT':
+        this.beneficiario.tipoDocumento = 
+          this.tipoDocumentos.filter(persona => persona.tipoDocumento == 'CEDULA DE IDENTIDAD EXTRANJERA')[0];
+        break;
+      case 'CH':
+      case 'LP':
+      case 'CB':
+      case 'OR':
+      case 'PT':
+      case 'TJ':
+      case 'SC':
+      case 'BE':
+      case 'PD':
+        this.beneficiario.tipoDocumento = 
+          this.tipoDocumentos.filter(persona => persona.tipoDocumento == 'CEDULA DE IDENTIDAD')[0];
+        this.beneficiario.extension = this.gestanteSuppv.expedido;
+        break;
+      default:
+        break;
+    }
+    this.validarCamposTipoDocumento(this.beneficiario.tipoDocumento);
   }
 
   buscarCorresponsabilidad(beneficiario){
@@ -249,7 +278,7 @@ export class BeneficiarioComponent implements OnInit {
       if(this.beneficiario.tercerApellido == null){
         this.beneficiario.tercerApellido = "";
       }
-      console.log(this.beneficiario);
+      
       this.beneficiarioService.createBeneficiario(this.beneficiario)
       .subscribe((response) => {
         this.beneficiario = response.beneficiario;
@@ -388,11 +417,4 @@ export class BeneficiarioComponent implements OnInit {
     return edadCadena;
   }
 
-  getAllSucursalSedem(documento) {
-    console.log("----------------------");
-    this.beneficiarioService.getPaqueteRecogidoSedem(documento).subscribe((response) => {
-      //this.sucursalesSedem = response;
-      console.log(response);
-    });
-  }
 }

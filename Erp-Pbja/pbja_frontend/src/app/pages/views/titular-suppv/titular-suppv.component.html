@@ -11,9 +11,14 @@
                     <b>{{subsidio.embarazo.beneficiarioCondicion.beneficiario.primerApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.segundoApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.nombres}}</b>
                 </h5>
                 <div class="row">
-                    <div class="col-md-3"><b>Nro. Documento:</b> {{subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento}}</div>
-                    <div class="col-md-3"><b>Nacimiento:</b> {{subsidio.embarazo.beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</div>
-                    <div class="col-md-3"><b>Celular:</b> {{ subsidio.embarazo.beneficiarioCondicion.beneficiario.celular}}</div>
+                  <div class="col-md-3" *ngIf="subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento == ''">
+                    <b>Nro. Documento:</b> {{ subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento}}
+                  </div>
+                  <div class="col-md-3" *ngIf="subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento != ''">
+                    <b>Nro. Documento:</b> {{ subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento}}
+                  </div>
+                  <div class="col-md-3"><b>Nacimiento:</b> {{subsidio.embarazo.beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</div>
+                  <div class="col-md-3"><b>Celular:</b> {{ subsidio.embarazo.beneficiarioCondicion.beneficiario.celular}}</div>
                 </div>
             </div>
             <div class="col-md-2">
@@ -515,7 +520,12 @@
                     <td>{{i + 1}}</td>
                     <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.numeroEmbarazo}}</b></td>
                     <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.fechaUltimaMenstruacion | date:'dd/MM/yyyy'}}</b></td>
-                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nroDocumento}}</td>
+                    <td *ngIf="subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento == ''">
+                      {{asignacionTitularSuppvHistorial.titular.beneficiario.nroDocumento}}
+                    </td>
+                    <td *ngIf="subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento != ''">
+                      {{asignacionTitularSuppvHistorial.titular.beneficiario.nroDocumento +"-"+ asignacionTitularSuppvHistorial.titular.beneficiario.complemento}}
+                    </td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.primerApellido}}</td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.segundoApellido}}</td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nombres}}</td>

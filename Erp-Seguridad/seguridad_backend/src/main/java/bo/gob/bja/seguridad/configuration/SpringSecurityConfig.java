@@ -40,7 +40,7 @@ public class SpringSecurityConfig extends WebSecurityConfigurerAdapter{
 
     @Override
     public void configure(HttpSecurity http) throws Exception{
-    	if(profile.equals("dev")) {
+    	if(profile.equals("dev") || profile.equals("pre")) {
             http.authorizeRequests()
             .anyRequest().authenticated()
             .and()

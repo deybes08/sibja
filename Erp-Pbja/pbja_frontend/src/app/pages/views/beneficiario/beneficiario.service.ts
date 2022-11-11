@@ -7,43 +7,17 @@ import { Beneficiario } from '../../../entities/beneficiario';
 import swal from 'sweetalert2';
 import { BuscarBeneficiario } from '../../../parametros/BuscarBeneficiario';
 import { formatdatepicker } from '../../../config/constantes';
-import { SucursalSedem } from '../../../entities/SucursalSedem';
-import { keySedem } from '../../../config/constantes';
 @Injectable({
   providedIn: 'root'
 })
 export class BeneficiarioService {
 
-  private hostSedem = `https://api-pruebas.sedem.gob.bo/apipedido//api/Bono/obtieneEntregaPaquete?pCI`;
-  private hostSedem1 = `https://api-pruebas.sedem.gob.bo/apipedido/api/Bono/obtieneSucursalCoordenada`;
-  private hostSedem2 = `https://api-pruebas.sedem.gob.bo/apipedido/api/Bono/obtieneDetallePaquete?pIdUbicacion=3`;
-  private hostSedem3 = `https://api-pruebas.sedem.gob.bo/apipedido//api/Bono/obtieneEntregaPaqueteFecha?pFecha=01/09/2022`;
-  private hostSedem4 = `https://api-pruebas.sedem.gob.bo/apipedido/api/Bono/obtieneRptEntregaByIdDistribuicion?pIdDistribucion=1375916`;
-  
   private host = `${environment.host}/api/beneficiario`;
   private host2 = `${environment.host}/api`;
-  private keySedem = keySedem;
 
   formatdatepicker = formatdatepicker;
 
   constructor(private http: HttpClient) { }
-
-  getPaqueteRecogidoSedem(documento: string): Observable<any> {
-    return this.http.get<any>(`${this.hostSedem}=${documento}`, {headers: {passport: this.keySedem}});
-  }
-  getServicio1(): Observable<any> {
-    return this.http.get<any>(`${this.hostSedem1}`, {headers: {passport: this.keySedem}});
-  }
-  getServicio2(): Observable<any> {
-    return this.http.get<any>(`${this.hostSedem2}`, {headers: {passport: this.keySedem}});
-  }
-  getServicio3(): Observable<any> {
-    return this.http.get<any>(`${this.hostSedem3}`, {headers: {passport: this.keySedem}});
-  }
-  getServicio4(): Observable<any> {
-    return this.http.get<any>(`${this.hostSedem4}`, {headers: {passport: this.keySedem}});
-  }
-
 
   getAllBeneficiario(): Observable<Beneficiario[]> {7
     return this.http.get<Beneficiario[]>(this.host);

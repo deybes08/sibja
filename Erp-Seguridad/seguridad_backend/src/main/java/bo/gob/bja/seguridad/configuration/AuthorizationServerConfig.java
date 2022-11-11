@@ -39,8 +39,8 @@ public class AuthorizationServerConfig extends AuthorizationServerConfigurerAdap
 
     @Override
     public void configure(ClientDetailsServiceConfigurer clients) throws Exception{
-        clients.inMemory().withClient("ssoadmin")//sistema de administracion sso
-        .secret(passwordEncoder.encode("insanedevil"))
+        clients.inMemory().withClient("ssoadmin")
+        .secret(passwordEncoder.encode("n48oS94CbEt5cLdzjK3Bv52K"))
         .scopes("read", "write")
         .authorizedGrantTypes("password","refresh_token")
         .accessTokenValiditySeconds(36000)

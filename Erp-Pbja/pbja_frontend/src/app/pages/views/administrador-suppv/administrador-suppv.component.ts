@@ -3300,7 +3300,6 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   openModalReporte(idPersona: number, reportesubsidio) {
-    console.log('ID: ', idPersona);
     this.cargandoReporte = true;
     this.ngModal.open(reportesubsidio, this.modalOptionsReporte);
     this.getCargarReporte(idPersona);
@@ -3333,78 +3332,88 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   getPaqueteRecogidoSedem(ventanaSedemUno) {
-    this.paqueteEntregadoSedemService.getConsultaPaqueteEntregadoSedem(this.beneficiarioCondicion.beneficiario.nroDocumento)
+    var auxDocumentoIdentidad = this.beneficiarioCondicion.beneficiario.nroDocumento;
+    if(this.beneficiarioCondicion.beneficiario.complemento != ""){
+      auxDocumentoIdentidad = this.beneficiarioCondicion.beneficiario.nroDocumento + "-" + this.beneficiarioCondicion.beneficiario.complemento;
+    }
+    this.paqueteEntregadoSedemService.getConsultaPaqueteEntregadoSedem(auxDocumentoIdentidad)
     .subscribe((response) => {
       this.respuestaSedem = response;
       this.paqueteEntregadoSedems = [];
 
-      this.respuestaSedem.Object.forEach(element => {
-        this.paqueteEntregadoSedemService.getPaqueteEntregadoSedemPorNroDistribucion(element.NroDistribucion)
-        .subscribe((response) => {
-          if(response.mensaje != "OK"){
-
-            var auxPaqueteEntregadoSedem = new PaqueteEntregadoSedem();
-            auxPaqueteEntregadoSedem.documentoIdentidadBeneficiaria = this.beneficiarioCondicion.beneficiario.nroDocumento;
-            auxPaqueteEntregadoSedem.beneficiaria = this.beneficiarioCondicion.beneficiario.primerApellido + " " + 
-              this.beneficiarioCondicion.beneficiario.segundoApellido + " " + 
-              this.beneficiarioCondicion.beneficiario.nombres;
-
-            auxPaqueteEntregadoSedem.codigoPaqueteHabilitado = element.CodigoPaqueteHabilitado;
-            auxPaqueteEntregadoSedem.fechaEntrega = element.FechaEntrega;
-            auxPaqueteEntregadoSedem.mesGestacion = element.MesGestacion;
-            auxPaqueteEntregadoSedem.nroDistribucion = element.NroDistribucion;
-            auxPaqueteEntregadoSedem.nroFormulario = element.NroFormulario;
-            auxPaqueteEntregadoSedem.tipoSubsidio = element.TipoSubsidio;
-            auxPaqueteEntregadoSedem.codigoPuntoDistribucion = element.CodigoPuntoDistribucion;
-            auxPaqueteEntregadoSedem.esBrigada = element.EsBrigada;
-            
-            this.paqueteEntregadoSedemService.createPaqueteEntregadoSedem(auxPaqueteEntregadoSedem)
-            .subscribe((response) => {
-              auxPaqueteEntregadoSedem = response.paqueteEntregadoSedem;
-              this.paqueteEntregadoSedems.push(auxPaqueteEntregadoSedem);
+      if(this.respuestaSedem.Object != null){
+        this.respuestaSedem.Object.forEach(element => {
+          this.paqueteEntregadoSedemService.getPaqueteEntregadoSedemPorNroDistribucion(element.NroDistribucion)
+          .subscribe((response) => {
+            if(response.mensaje != "OK"){
+  
+              var auxPaqueteEntregadoSedem = new PaqueteEntregadoSedem();
+              auxPaqueteEntregadoSedem.documentoIdentidadBeneficiaria = auxDocumentoIdentidad;
+              auxPaqueteEntregadoSedem.beneficiaria = this.beneficiarioCondicion.beneficiario.primerApellido + " " + 
+                this.beneficiarioCondicion.beneficiario.segundoApellido + " " + 
+                this.beneficiarioCondicion.beneficiario.nombres;
+  
+              auxPaqueteEntregadoSedem.codigoPaqueteHabilitado = element.CodigoPaqueteHabilitado;
+              auxPaqueteEntregadoSedem.fechaEntrega = element.FechaEntrega;
+              auxPaqueteEntregadoSedem.mesGestacion = element.MesGestacion;
+              auxPaqueteEntregadoSedem.nroDistribucion = element.NroDistribucion;
+              auxPaqueteEntregadoSedem.nroFormulario = element.NroFormulario;
+              auxPaqueteEntregadoSedem.tipoSubsidio = element.TipoSubsidio;
+              auxPaqueteEntregadoSedem.codigoPuntoDistribucion = element.CodigoPuntoDistribucion;
+              auxPaqueteEntregadoSedem.esBrigada = element.EsBrigada;
               
-              var auxEntregaPaqueteIgual = this.paqueteHabilitados.filter(paqueteHabilitado => 
-                paqueteHabilitado.numeroFormularioSuppv == auxPaqueteEntregadoSedem.nroFormulario
-                && paqueteHabilitado.numeroPaquete == (auxPaqueteEntregadoSedem.mesGestacion - 4))[0];
-
-              if(auxEntregaPaqueteIgual != undefined){
-                var auxEntregaPaquete = new EntregaPaquete();
-                auxEntregaPaquete.paqueteHabilitado = auxEntregaPaqueteIgual;
-                auxEntregaPaquete.nroDistribucion = element.NroDistribucion;
-                auxEntregaPaquete.fechaEntrega = element.FechaEntrega;
-                auxEntregaPaquete.horaEntrega = element.FechaEntrega;
-                auxEntregaPaquete.entregadoBrigada = element.EsBrigada;
-
-                this.puntoDistribucionService.getPuntoDistribucion(element.CodigoPuntoDistribucion)
-                .subscribe((response) => {
-                  if(response.mensaje == 'OK'){
-                    auxEntregaPaquete.puntoDistribucionSedem = response.puntoDistribucionSedem;
-                  }
-                  else{
-                    auxEntregaPaquete.puntoDistribucionSedem = null;
-                  }
-
-                  this.entregaPaqueteService.createEntregaPaquete(auxEntregaPaquete)
-                  .subscribe((response) => {
-
-                  });
-
-                });
+              this.paqueteEntregadoSedemService.createPaqueteEntregadoSedem(auxPaqueteEntregadoSedem)
+              .subscribe((response) => {
+                auxPaqueteEntregadoSedem = response.paqueteEntregadoSedem;
+                this.paqueteEntregadoSedems.push(auxPaqueteEntregadoSedem);
                 
-              }
-
-            });
-
-          }
-          else{
-            this.paqueteEntregadoSedems.push(response.paqueteEntregadoSedem);
-          }
+                var auxEntregaPaqueteIgual = this.paqueteHabilitados.filter(paqueteHabilitado => 
+                  paqueteHabilitado.numeroFormularioSuppv == auxPaqueteEntregadoSedem.nroFormulario
+                  && paqueteHabilitado.numeroPaquete == (auxPaqueteEntregadoSedem.mesGestacion - 4))[0];
+  
+                if(auxEntregaPaqueteIgual != undefined){
+                  var auxEntregaPaquete = new EntregaPaquete();
+                  auxEntregaPaquete.paqueteHabilitado = auxEntregaPaqueteIgual;
+                  auxEntregaPaquete.nroDistribucion = element.NroDistribucion;
+                  auxEntregaPaquete.fechaEntrega = element.FechaEntrega;
+                  auxEntregaPaquete.horaEntrega = element.FechaEntrega;
+                  auxEntregaPaquete.entregadoBrigada = element.EsBrigada;
+  
+                  this.puntoDistribucionService.getPuntoDistribucion(element.CodigoPuntoDistribucion)
+                  .subscribe((response) => {
+                    if(response.mensaje == 'OK'){
+                      auxEntregaPaquete.puntoDistribucionSedem = response.puntoDistribucionSedem;
+                    }
+                    else{
+                      auxEntregaPaquete.puntoDistribucionSedem = null;
+                    }
+  
+                    this.entregaPaqueteService.createEntregaPaquete(auxEntregaPaquete)
+                    .subscribe((response) => {
+  
+                    });
+  
+                  });
+                  
+                }
+  
+              });
+  
+            }
+            else{
+              this.paqueteEntregadoSedems.push(response.paqueteEntregadoSedem);
+            }
+          });
+  
         });
-
-      });
-
-      this.ngModal.open(ventanaSedemUno, this.modalOptionsMediano);
-      this.titulomodal = 'PAQUETES RECOGIDOS EN SEDEM';
+  
+        this.ngModal.open(ventanaSedemUno, this.modalOptionsMediano);
+        this.titulomodal = 'Consulta SEDEM';
+      }
+      else{
+        swal.fire('CUIDADO', `<b>${this.respuestaSedem.Mensaje.toUpperCase()}</b>`, 'warning');
+      }
+      
     });
   }
 
