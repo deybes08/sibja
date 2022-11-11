@@ -23,6 +23,6 @@ public interface ICursoDao extends JpaRepository<Curso, Long> {
 
     @Query(value = "select c.*, fp.idpersona from rrhh.curso c\n" +
             "inner join rrhh.file_personal fp on fp.id_file_personal = c.id_file_personal\n" +
-            "where fp.idpersona = :idPersona and c.ruta_respaldo is not null", nativeQuery = true)
+            "where fp.idpersona = :idPersona and c.ruta_respaldo is not null order by c.fecha_realizada desc", nativeQuery = true)
     List<Curso> findByIdPersona(Long idPersona);
 }

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Blank_Letter" pageWidth="612" pageHeight="792" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="2f18e41a-d93d-40b5-a9dd-2f3bb9bcb622">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BackupDeybes"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="ruta_imagenes" class="java.lang.String"/>
+	<parameter name="idFilePersonal" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[select exl.ruta_respaldo as archivo from rrhh.experiencia_laboral exl
+where exl.id_file_personal = $P{idFilePersonal}   and exl.ruta_respaldo is not null
+order by exl.fecha_inicio desc;]]>
+	</queryString>
+	<field name="archivo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="archivo"/>
+		<property name="com.jaspersoft.studio.field.label" value="archivo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="experiencia_laboral"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="752" splitType="Stretch">
+			<image scaleImage="FillFrame" hAlign="Center" vAlign="Middle">
+				<reportElement x="0" y="0" width="580" height="752" uuid="ddba8170-3b75-47c5-9d99-a78f2b6ff3a4"/>
+				<imageExpression><![CDATA[$P{ruta_imagenes} + $F{archivo} + ".jpg"]]></imageExpression>
+			</image>
+		</band>
+	</detail>
+</jasperReport>

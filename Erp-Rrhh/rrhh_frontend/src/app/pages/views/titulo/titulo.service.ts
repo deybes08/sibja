@@ -5,6 +5,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { Titulo } from '../../../entities/titulo';
+import {httpOptionsPDF} from '../../../config/constantes';
 
 @Injectable({
   providedIn: 'root'
@@ -82,5 +83,9 @@ export class TituloService {
   }
   obtenerTitulosDelFilepersonal(idPersona: number): Observable<Titulo[]> {
       return this.http.get<Titulo[]>(`${this.host}/filepersonal/${idPersona}`);
+  }
+
+  getReporteRespaldos(parametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/respaldos`, parametrosReporte, httpOptionsPDF);
   }
 }

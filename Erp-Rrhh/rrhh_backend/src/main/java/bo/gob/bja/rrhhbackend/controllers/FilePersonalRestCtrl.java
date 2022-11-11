@@ -26,4 +26,9 @@ public class FilePersonalRestCtrl {
     public List<FilePersonal> buscar2(@PathVariable Long idusuario){
         return filePersonalService.findFilePersonal(idusuario);
     }
+
+    @GetMapping("/filepersonal/bypersona/{idPersona}")
+    public FilePersonal findByIdPersona(@PathVariable Long idPersona){
+        return filePersonalService.findByIdPersona(idPersona);
+    }
 }

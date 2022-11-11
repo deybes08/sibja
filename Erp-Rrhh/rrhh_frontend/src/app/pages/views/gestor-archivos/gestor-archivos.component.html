@@ -7,6 +7,15 @@
     <i class="fa fa-arrow-left"></i>
     Volver atras
   </a>
+  <button
+    *ngIf="!grupos.todos"
+    title="VOLVER A FILE PERSONAL"
+    class="btn btn-md btn-danger pull-right mr-1 text-white boton"
+    (click)="openModalReporte(reporteRespaldo)"
+  >
+    <i class="fa fa-file-pdf"></i>
+    Generar PDF
+  </button>
   <div id="options" class="m-b-10">
       <span class="gallery-option-set" id="filter" data-option-key="filter">
           <a href="javascript:;" (click)="mostrar('todos')" [ngClass]="grupos.todos ? 'active' : ''"
@@ -91,3 +100,21 @@
     </div>
   </div>
 </div>
+
+<ng-template #reporteRespaldo let-c="close" let-d="dismiss">
+  <div class="modal-header bg-info">
+    <h4 class="modal-title text-white">Experiencia Laboral</h4>
+    <button type="button" class="close" (click)="close()" aria-hidden="true">×</button>
+  </div>
+  <div class="modal-body">
+    <div class="alert alert-info" *ngIf="cargandoReporte">
+      <span class="spinner align-bottom"></span> <br>
+      <p class="text text-center text-blue"><b>GENERANDO EL REPORTE ...</b></p>
+
+    </div>
+    <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+      <div id="pdfvizualizador">
+      </div>
+    </div>
+  </div>
+</ng-template>
