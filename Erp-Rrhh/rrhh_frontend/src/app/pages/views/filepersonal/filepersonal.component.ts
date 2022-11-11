@@ -87,7 +87,7 @@ export class FilepersonalComponent implements OnInit {
 
   ngOnInit() {
     this.recuperaTipoPersonal();
-    this.buscar = '';    
+    this.recuperarvalorBusqueda();
     this.ruta = '/condicionlaboral';
     this.rutaMemorandum = '/memorandum';
     this.rutaTitulo = '/titulo';
@@ -110,6 +110,24 @@ export class FilepersonalComponent implements OnInit {
     }else{
       this.tipoPersonal=localStorage.getItem('tp');
     }
+  }
+
+  recuperarvalorBusqueda(){
+    if(localStorage.getItem('vb')=='null' || localStorage.getItem('vb')==undefined){
+      this.buscar= 'ADMINISTRATIVO';
+    }else{
+      this.buscar=localStorage.getItem('vb');
+    }
+  }
+
+  limpiarBusqueda(){
+    this.buscar= '';
+    localStorage.setItem('vb', '');
+    this.getEmpleados(this.tipoPersonal);
+  }
+
+  agregarValorBusqueda(valor){
+    localStorage.setItem('vb', valor);
   }
 
   getAllEmpleados() {
