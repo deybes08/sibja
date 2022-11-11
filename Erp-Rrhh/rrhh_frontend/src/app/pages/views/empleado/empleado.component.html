@@ -173,8 +173,7 @@
               <th>Médico</th>
               <th>Email</th>
               <th>Dirección</th>     
-              <th>Teléfono</th>         
-              <th>Item</th>
+              <th>Teléfono</th>    
               <th>Estado</th>
               <th>Opciones</th>
             </tr>
@@ -217,8 +216,6 @@
               <td>{{medico.correoElectronico}}</td>
               <td>{{medico.direccion}}</td>
               <td>{{medico.celular}}</td>
-              <td class="text-blue">{{medico.item}}</td>
-
               <td>
                 <span class="btn btn-lime btn-sm" *ngIf="medico.estado">ACTIVO</span>
                 <span class="btn btn-danger btn-sm" *ngIf="medico.estado==false">INACTIVO</span>
