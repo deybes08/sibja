@@ -116,7 +116,7 @@
                 </div>
                 <div class="mb-2px text-gray-500">
                     <span class="text-aqua">Fecha nacimiento:</span>
-                    {{ administrativo.fechaNacimiento | date:'dd-MM-yyyy' }}
+                    {{  administrativo.fechaNacimiento!=null ? administrativo.fechaNacimiento : '' }}
                 </div>
               </td>
               <td>{{administrativo.correoElectronico}}</td>
@@ -173,8 +173,7 @@
               <th>Médico</th>
               <th>Email</th>
               <th>Dirección</th>     
-              <th>Teléfono</th>         
-              <th>Item</th>
+              <th>Teléfono</th>    
               <th>Estado</th>
               <th>Opciones</th>
             </tr>
@@ -206,19 +205,17 @@
                 </div>
                 <div class="mb-2px text-gray-500">
                     <span class="text-aqua">Nro. Documento:</span>
-                    {{ medico.nroDocumento }} {{ medico.complemento }}
+                    {{ medico.nroDocumento }} {{ medico.complemento }} 
                 </div>
                 <div class="mb-2px text-gray-500">
                     <span class="text-aqua">Fecha nacimiento:</span>
-                    {{ medico.fechaNacimiento }}
+                    {{  medico.fechaNacimiento!=null ? medico.fechaNacimiento : '' }}
                 </div>
               </td>
 
               <td>{{medico.correoElectronico}}</td>
               <td>{{medico.direccion}}</td>
               <td>{{medico.celular}}</td>
-              <td class="text-blue">{{medico.item}}</td>
-
               <td>
                 <span class="btn btn-lime btn-sm" *ngIf="medico.estado">ACTIVO</span>
                 <span class="btn btn-danger btn-sm" *ngIf="medico.estado==false">INACTIVO</span>

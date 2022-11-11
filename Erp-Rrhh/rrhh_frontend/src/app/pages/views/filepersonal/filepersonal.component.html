@@ -35,6 +35,15 @@
                             <i class="fa fa-search"></i>
                         </button>
                     </span>
+                    <span class="input-group-append">
+                        <button
+                        class="btn btn-default"
+                        type="button"
+                        title="LIMPIAR"
+                        (click)="limpiarBusqueda()">
+                            <i class="fa fa-times"></i>
+                        </button>
+                    </span>
                 </div>
             </div>
         </div>
@@ -69,28 +78,30 @@
 
                     <div class="col-auto">
                         <p class="card-text"><b>Nro. Documento:</b>{{" " + administrativo.nroDocumento}} {{ administrativo.complemento}} </p>
-                        <p class="card-text"><b>Fecha Nacimiento:</b>{{" " + administrativo.fechaNacimiento}}</p>
-                        <p class="card-text"><b>Tipo Sangre:</b>{{" " + administrativo.tipoSangre}}</p>
-                        <p class="card-text"><b>Celular:</b>{{" " + administrativo.celular}}</p>
+                        <p class="card-text"><b>Fecha Nacimiento:</b>{{" " +  administrativo.fechaNacimiento!=null ? administrativo.fechaNacimiento : '' }} </p>
+                        <p class="card-text"><b>Tipo Sangre:</b>{{" " + administrativo.tipoSangre !=null ? administrativo.tipoSangre : ''}}</p>
+                        <p class="card-text"><b>Celular:</b>{{" " + administrativo.celular !=null ? administrativo.celular : ''}}</p>
                     </div>
                 </div>
                 <div class="row container justify-content-center mb-2">
                     <div class="col-auto">
                         <a
                         class="btn btn-primary btn-sm mr-1"
+                        (click)="agregarValorBusqueda(administrativo.nroDocumento)"
                         [routerLink]="[ruta, administrativo.idpersona]">
                             Condición Laboral
                         </a>
 
                         <a
                         class="btn btn-info btn-sm mr-1"
+                        (click)="agregarValorBusqueda(administrativo.nroDocumento)"
                         [routerLink]="[rutaMemorandum, administrativo.idpersona, tipo]">
                             Memorandum
                         </a>
 
                         <a
                         class="btn btn-dark text-white btn-sm"
-                        (click)="amOpciones(am, administrativo)">
+                        (click)="amOpciones(am, administrativo); agregarValorBusqueda(administrativo.nroDocumento)">
                             File Personal
                         </a>
                     </div>
@@ -114,7 +125,7 @@
         </div>
 
         <div class="row mt-3" *ngIf="tipoPersonal == 'MEDICO'">
-            <div class="card card bg-purple-transparent-1 mb-2 mr-2" style="width: 25rem;" *ngFor="let medico of medicos">
+            <div class="card card bg-info-transparent-1 mb-2 mr-2" style="width: 25rem;" *ngFor="let medico of medicos">
                 <div class="row">
                     <div class="col-auto container justify-content-center mt-2">
                         <h5 class="text-success">
@@ -139,29 +150,31 @@
                     </div>
 
                     <div class="col-auto">
-                        <p class="card-text"><b>Nro. Documento:</b>{{" " + medico.nroDocumento}} {{medico.complemento}}</p>
-                        <p class="card-text"><b>Fecha Nacimiento:</b>{{" " + medico.fechaNacimiento}}</p>
-                        <p class="card-text"><b>Tipo Sangre:</b>{{" " + medico.tipoSangre}}</p>
-                        <p class="card-text"><b>Celular:</b>{{" " + medico.celular}}</p>
+                        <p class="card-text"><b>Nro. Documento:</b>{{' ' + medico.nroDocumento}} {{medico.complemento}}</p>
+                        <p class="card-text"><b>Fecha Nacimiento:</b>{{ ' '+ medico.fechaNacimiento!=null ? medico.fechaNacimiento : '' }}</p>
+                        <p class="card-text"><b>Tipo Sangre:</b>{{ ' ' + medico.tipoSangre!=null ? medico.tipoSangre : '' }}</p>
+                        <p class="card-text"><b>Celular:</b>{{' ' + medico.celular !=null ? medico.celular : ''}}</p>
                     </div>
                 </div>
                 <div class="row container justify-content-center mb-2">
                     <div class="col-auto">
                         <a
                         class="btn btn-primary btn-sm mr-1"
+                        (click)="agregarValorBusqueda(medico.nroDocumento)"
                         [routerLink]="[ruta, medico.idpersona]">
                             Condición Laboral
                         </a>
 
                         <a
                         class="btn btn-info btn-sm mr-1"
+                        (click)="agregarValorBusqueda(medico.nroDocumento)"
                         [routerLink]="[rutaMemorandum, medico.idpersona, tipo]">
                             Memorandum
                         </a>
 
                         <a
-                        class="btn btn-dark text-white btn-sm"
-                        (click)="amOpciones(am, medico)">
+                        class="btn btn-dark text-white btn-sm"                        
+                        (click)="amOpciones(am, medico); agregarValorBusqueda(medico.nroDocumento);">
                             File Personal
                         </a>
                     </div>

@@ -151,6 +151,7 @@ public class PermisoEspecialRestCtrl {
                 permisoEspecial.setAprobadoSuperior(Boolean.FALSE);
                 permisoEspecial.setCompletado(Boolean.FALSE);
                 permisoEspecial.setFilePersonal(filePersonal);
+                permisoEspecial.setNroFormulario("");
                 permisoEspecialNew = permisoEspecialService.save(permisoEspecial);
             } else {
                 response.put("mensaje", "Limite de horas permitidas superado para el mes solicitado");
