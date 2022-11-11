@@ -97,6 +97,7 @@ public class BeneficiarioRestCtrl {
             beneficiarioActual.setIdBeneficiarioMigrado(beneficiario.getIdBeneficiarioMigrado());
             beneficiarioActual.setCodigoUnicoMigrado(beneficiario.getCodigoUnicoMigrado());
             beneficiarioActual.setTercerApellido(beneficiario.getTercerApellido());
+            beneficiarioActual.setPioc(beneficiario.getPioc());
 
             beneficiarioUpdate = beneficiarioService.save(beneficiarioActual);
         } catch (DataAccessException e) {

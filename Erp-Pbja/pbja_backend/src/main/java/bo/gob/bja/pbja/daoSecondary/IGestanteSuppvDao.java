@@ -144,7 +144,7 @@ public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
     + ",case patindex('e-%',[DocumentoIdentidad]) when 0 then [IdLugarExpedido] when 1 then 2 end as IdLugarExpedido \n"
     + ",xtb.LocalidadNacimiento \n"
     + "from ( \n"
-    + "select 'GESTANTE' as tipo,ma.Id,ma.PrimerApellido,ma.SegundoApellido,ma.TercerApellido,ma.PrimerNombre,ma.SegundoNombre,ma.TercerNombre \n"
+    + "select 'MADRE' as tipo,ma.Id,ma.PrimerApellido,ma.SegundoApellido,ma.TercerApellido,ma.PrimerNombre,ma.SegundoNombre,ma.TercerNombre \n"
     + ",ma.[DocumentoIdentidad], ma.FechaNacimiento,ma.Defuncion,ma.Email,ma.Celular,ma.IdLugarExpedido,ma.CodigoUnico,ma.LocalidadNacimiento \n"
     + "from BJACENTRAL.dbo.Familias fa inner join BJACENTRAL.dbo.GruposFamiliares gf \n"
     + "on fa.Id = gf.IdFamilia inner join BJACENTRAL.dbo.Madres ma \n"

@@ -338,12 +338,11 @@
           </div>
         </div>
 
-        <div class="col-md-7">
+        <div class="col-md-8">
           <div class="panel panel-warning">
             <div class="panel-heading">Datos Complementários</div>
             <div class="panel-body">
               <div class="row">
-
                 <div class="col-md-4">
                   <label for="correoElectronico">Pais</label>
                   <select 
@@ -385,29 +384,47 @@
                   autocomplete="off"
                   (ngModelChange)="titular.beneficiario.celular = $event.toUpperCase()">
                 </div>
-
-                <div class="col-md-12">
-                  <label for="direccion">Dirección</label>
-                  <input
-                  type="text" 
-                  [disabled]="!bloquearDatos"
-                  [(ngModel)]="titular.beneficiario.direccion"
-                  name="direccion" 
-                  class="form-control" 
-                  #direccion="ngModel"
-                  [ngClass]="{'is-invalid animated shake': direccion?.errors && (direccion?.touched || direccion?.dirty),
-                  'is-valid':direccion?.valid}"
-                  autocomplete="off"
-                  (ngModelChange)="titular.beneficiario.direccion = $event.toUpperCase()"
-                  required>
-                </div>
-
               </div>
+              <p>
+              <div class="row">
+                  <div class="col-md-3">
+                      <label>Pueblo Indigena Originario Campesino (PIOC)</label>
+                  </div>
+                  <div class="col-md-2">
+                      <select 
+                      name="pioc" 
+                      [disabled]="!bloquearDatos"
+                      class="form-control" 
+                      [(ngModel)]="titular.beneficiario.pioc" 
+                      #pioc="ngModel">
+                          <option value="true">SI</option>
+                          <option value="false">NO</option>
+                      </select>
+                  </div>
+                  <div class="col-md-1">
+                      <b class="text-danger">*</b><label>Dirección</label>
+                  </div>
+                  <div class="col-md-6">
+                    <input
+                    type="text" 
+                    [disabled]="!bloquearDatos"
+                    [(ngModel)]="titular.beneficiario.direccion"
+                    name="direccion" 
+                    class="form-control" 
+                    #direccion="ngModel"
+                    [ngClass]="{'is-invalid animated shake': direccion?.errors && (direccion?.touched || direccion?.dirty),
+                    'is-valid':direccion?.valid}"
+                    autocomplete="off"
+                    (ngModelChange)="titular.beneficiario.direccion = $event.toUpperCase()"
+                    required>
+                  </div>
+              </div>
+
             </div>
           </div>
         </div>
 
-        <div class="col-md-5">
+        <div class="col-md-4">
           <div class="panel panel-info">
             <div class="panel-heading">Causa de la Autorización</div>
             <div class="panel-body">
@@ -451,6 +468,7 @@
             </div>
           </div>
         </div>
+
       </div>
     </form>
   </div>

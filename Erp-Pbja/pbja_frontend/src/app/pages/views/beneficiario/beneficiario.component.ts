@@ -230,6 +230,7 @@ export class BeneficiarioComponent implements OnInit {
     this.beneficiario.idBeneficiarioMigrado = this.gestanteSuppv.id;
     this.beneficiario.genero = this.generos.filter(genero => genero.descripcion == "FEMENINO")[0];
     this.beneficiario.pais = this.paises.filter(pais => pais.descripcionPais == "BOLIVIA")[0];
+    this.beneficiario.pioc = false;
 
     switch (this.gestanteSuppv.expedido) {
       case 'QR':

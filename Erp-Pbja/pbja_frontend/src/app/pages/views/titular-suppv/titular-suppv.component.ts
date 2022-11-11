@@ -321,6 +321,7 @@ export class TitularSuppvComponent implements OnInit {
         this.edadPersona = pEdad;
         this.validarCamposTipoDocumento(this.titular.beneficiario.tipoDocumento);
         this.titular.beneficiario.pais = this.paises.filter(pais => pais.descripcionPais == "BOLIVIA")[0];
+        this.titular.beneficiario.pioc = false;
         this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
 
         this.bloquearDatos = true;
@@ -365,6 +366,7 @@ export class TitularSuppvComponent implements OnInit {
       this.titular.beneficiario.idBeneficiarioMigrado = 0;
       this.titular.beneficiario.tipoMigrado = '';
       this.titular.beneficiario.tipoSangre = '';
+      this.titular.beneficiario.pioc = false;
 
       this.titular.beneficiario.genero = new Genero();
       this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();

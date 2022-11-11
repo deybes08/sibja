@@ -1,16 +1,24 @@
 <panel title="{{tituloPanel}}" >
-    <div class="row bg-purple-transparent-1">
+    <div class="row bg-purple-transparent-2">
         <div class="col-md-1">
             <img src="{{rutaImagenDefault}}" class="img-thumbnail rounded mx-auto d-block" style="width: 70px;">
         </div>
         <div class="col-md-11 ">
             <div class="row">
-                <div class="col-md-8">
-                    <div class="input-group">
-                        <b>Nombre de la Beneficiaria:</b> 
-                        <h4 class="text-success">
-                            {{beneficiarioCondicion.beneficiario.primerApellido + " " + beneficiarioCondicion.beneficiario.segundoApellido + " " + beneficiarioCondicion.beneficiario.nombres}}
-                        </h4>
+                <div class="col-md-12">
+                    <div class="row">
+                        <div class="col-md-8 input-group">
+                            <b>Nombre de la Beneficiaria:</b> 
+                            <h4 class="text-success">
+                                {{beneficiarioCondicion.beneficiario.primerApellido + " " + beneficiarioCondicion.beneficiario.segundoApellido + " " + beneficiarioCondicion.beneficiario.nombres}}
+                            </h4>
+                        </div>
+                        <div class="col-md-4">
+                            <p class="card-text" *ngIf="menorDeEdadMensaje.length != 0" 
+                            style="background-color:blue;color:white;font-size:10pt; font-family:Verdana;text-align:center;">
+                                <b>{{ menorDeEdadMensaje}}</b>
+                            </p>
+                        </div>
                     </div>
                     <div class="row">
                         <div class="col-md-3" *ngIf="beneficiarioCondicion.beneficiario.complemento == ''">
@@ -21,13 +29,10 @@
                         </div>
                         <div class="col-md-3"><b>Nacimiento:</b> {{ beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</div>
                         <div class="col-md-3"><b>Celular:</b> {{ beneficiarioCondicion.beneficiario.celular}}</div>
+                        <div class="col-md-3 input-group">
+                            <b>Total Embarazos SUPPV:</b><h3 class="text-blue">{{totalEmbarazo}}</h3>
+                        </div>
                     </div>
-                </div>
-                <div class="col-md-4">
-                    <p class="card-text" *ngIf="menorDeEdadMensaje.length != 0" 
-                    style="background-color:blue;color:white;font-size:10pt; font-family:Verdana;text-align:center;">
-                        <b>{{ menorDeEdadMensaje}}</b>
-                    </p>
                 </div>
             </div>
             <div class="row">
@@ -72,6 +77,8 @@
             </div>
         </div>
     </div>
+
+    
 
     <div class="panel-body">
         <!-- NUEVO Y SU EMBARAZO ESTA REGISTRADO EN EL ISALLAVI II -->
@@ -208,97 +215,94 @@
         <!-- SE MUESTRA LA LISTA DE SUPPV EN EL NUEVO SISTEMA -->
         <div data-scrollbar="true" data-height="280px" [hidden]="verControlesSUPPV">
             <div class="row" [hidden]="!verControlesHabilitados">
+                <div class="col-md-12 panel-body bg-purple-transparent-2">
+                    <div class="row">
+                        <div class="col-md-1"><label>Número Embarazo</label></div>
+                        <div class="col-md-1">
+                            <select 
+                            class="form-control small p-l-5 p-r-5" 
+                            name="nroEmbarazoLista" 
+                            [(ngModel)]="nroEmbarazoLista"
+                            (ngModelChange)="(getEmabarazo(nroEmbarazoLista))">
+                                <option 
+                                *ngFor="let _item of nroEmbarazosLista" 
+                                [ngValue]="_item">
+                                    {{_item}}
+                                </option>
+                            </select>
+                        </div>
+        
+                        <div class="col-md-2">
+                            <b>Departamento:</b> {{asignacionCentroSaludMostrar.centroSalud.municipio.provincia.departamento.descripcion}}
+                        </div>
+                        <div class="col-md-2">
+                            <b>Provincia:</b> {{asignacionCentroSaludMostrar.centroSalud.municipio.provincia.descripcion}}
+                        </div>
+                        <div class="col-md-2">
+                            <b>Municipio:</b> {{asignacionCentroSaludMostrar.centroSalud.municipio.descripcion}}
+                        </div>
+                        <div class="col-md-4">
+                            <b>Centro Salud:</b> {{asignacionCentroSaludMostrar.centroSalud.nombreCentroSalud}}
+                        </div>
+                    </div>
+                </div>
+                
                 <div class="col-md-12">
                     <div class="row">
-                        <div class="col-md-5">
-                            <div class="panel panel-info">
-                                <div class="panel-heading">
-                                    <div class="col-md-12">
-                                        <div class="row">
-                                            <div class="col-md-11"><b>Paquetes del S.U.P.P.V. Registrados:</b></div>
-                                            <div class="col-md-1"><h2 style="color:rgb(0, 0, 0);">{{totalEmbarazo}}</h2></div>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="panel-body bg-purple-transparent-1">
-                                    <div class="row">
-                                        <div class="col-md-2">
-                                            <label for="nroEmbarazoLista">Número Embarazo</label>
-                                        </div>
-                                        <div class="col-md-3">
-                                            <select 
-                                            class="form-control small p-l-5 p-r-5" 
-                                            name="nroEmbarazoLista" 
-                                            [(ngModel)]="nroEmbarazoLista"
-                                            (ngModelChange)="(getEmabarazo(nroEmbarazoLista))">
-                                                <option 
-                                                *ngFor="let _item of nroEmbarazosLista" 
-                                                [ngValue]="_item">
-                                                    {{_item}}
-                                                </option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-7">
-                                            <div class="row">
-                                                <div class="col-md-8"><b>F.U.M.:</b> {{vistaFUM | date:'dd/MM/yyyy' }}</div>
-                                                <div class="col-md-4"><b>Talla:</b> {{ vistaTalla }}</div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="col-md-8"><b>F.U.P:</b> {{ vistaFUP | date:'dd/MM/yyyy'}}</div>
-                                                <div class="col-md-4"><b>A.R.O.:</b> {{ vistaARO }}</div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="col-md-4">
+                        <div class="col-md-8">
                             <div class="panel panel-info">
                                 <div class="panel-heading">
                                     <b>Datos de la Inscripción</b>
                                 </div>
                                 <div class="panel-body bg-purple-transparent-1">
                                     <div class="row">
-                                        <div class="col-md-12" [hidden]="!verSuspencionSubsidio">
+                                        <div class="col-md-5">
                                             <div class="row">
-                                                <div class="col-md-6"><b>Tipo Paquete:</b> {{ tipoArea }}</div>
-                                                <div class="col-md-6"><b>Habilitación:</b> {{vistaHabilitacion | date:'dd/MM/yyyy'}}</div>
+                                                <div class="col-md-7"><b>FUM:</b> {{vistaFUM | date:'dd/MM/yyyy' }}</div>
+                                                <div class="col-md-5"><b>Talla:</b> {{ vistaTalla }}</div>
                                             </div>
-                                            <p></p>
                                             <div class="row">
-                                                <div class="col-md-12 text-right">
-                                                    <a
-                                                    href="javascript:void(0)"
-                                                    class="btn btn-sm btn-warning mr-1"
-                                                    title="Finalizar Subsidio"
-                                                    (click)="registrarFinalizacionSubsidio(finalizado, nroEmbarazoLista)">
-                                                        Finalizar
-                                                    </a>
-                                                    <a
-                                                    href="javascript:void(0)"
-                                                    class="btn btn-sm btn-danger mr-1"
-                                                    title="Registar la Suspención del Subsidio"
-                                                    (click)="registrarSuspencionSubsidio(suspencion,nroEmbarazoLista)">
-                                                        Suspender
-                                                    </a>
-                                                </div>
+                                                <div class="col-md-7"><b>FUP:</b> {{ vistaFUP | date:'dd/MM/yyyy'}}</div>
+                                                <div class="col-md-5"><b>ARO:</b> {{ vistaARO }}</div>
                                             </div>
                                         </div>
-                                        <div class="col-md-12" [hidden]="verSuspencionSubsidio">
+                                        <div class="col-md-4" [hidden]="!verSuspencionSubsidio">
                                             <div class="row">
-                                                <div class="col-md-4"><b>Tipo Paquete:</b> {{ tipoArea }}</div>
+                                                <div class="col-md-12"><b>Paquete:</b> {{ tipoArea }}</div>
+                                                <div class="col-md-12"><b>Habilitación:</b> {{vistaHabilitacion | date:'dd/MM/yyyy'}}</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-md-3" [hidden]="!verSuspencionSubsidio">
+                                            <a
+                                            href="javascript:void(0)"
+                                            class="btn btn-sm btn-warning mr-1"
+                                            title="Finalizar Subsidio"
+                                            (click)="registrarFinalizacionSubsidio(finalizado, nroEmbarazoLista)">
+                                                Finalizar
+                                            </a>
+                                            <a
+                                            href="javascript:void(0)"
+                                            class="btn btn-sm btn-danger mr-1"
+                                            title="Registar la Suspención del Subsidio"
+                                            (click)="registrarSuspencionSubsidio(suspencion,nroEmbarazoLista)">
+                                                Suspender
+                                            </a>
+                                        </div>
+
+                                        <div class="col-md-7" [hidden]="verSuspencionSubsidio">
+                                            <div class="row">
+                                                <div class="col-md-4"><b>Paquete:</b> {{ tipoArea }}</div>
                                                 <div class="col-md-4"><b>Habilitación:</b> {{vistaHabilitacion | date:'dd/MM/yyyy'}}</div>
                                                 <div class="col-md-4"><b>Conclución:</b> {{vistaConclusion | date:'dd/MM/yyyy'}}</div>
                                             </div>
                                             <h5 class="text-danger text-center">{{detalleCausa.causa.descripcion}}</h5>
                                         </div>
+
                                     </div>
                                 </div>
                             </div>
                         </div>
-
-                        <div class="col-md-3">
+                        <div class="col-md-4">
                             <!-- NO EXISTE TITULAR -->
                             <div class="panel bg-red-transparent-5" [hidden]="verTitularSuppv">
                                 <div class="panel-body">
@@ -1680,6 +1684,7 @@
                                     class="form-control"
                                     name="establecimientoSalud"
                                     [(ngModel)]="paqueteHabilitadoNuevoEdicion.asignacionCentroSalud"
+                                    (ngModelChange)="(verificaTransferencia())"
                                     [compareWith]="compararAsignacionCentroSalud" required>
                                         <option *ngFor="let _item of asignacionesCentroSalud" [ngValue]="_item">
                                             {{_item.centroSalud.nombreCentroSalud}}
@@ -2273,12 +2278,11 @@
             </div>
           </div>
 
-          <div class="col-md-7">
+          <div class="col-md-8">
             <div class="panel panel-warning">
               <div class="panel-heading">Datos Complementários</div>
               <div class="panel-body">
                 <div class="row">
-
                   <div class="col-md-4">
                     <label for="correoElectronico">Pais</label>
                     <select
@@ -2319,25 +2323,43 @@
                     'is-valid':celular?.valid}"
                     (ngModelChange)="asignacionTitularSuppv.titular.beneficiario.celular = $event.toUpperCase()">
                   </div>
-
-                  <div class="col-md-12">
-                    <label for="direccion">Dirección</label>
-                    <input
-                    type="text"
-                    disabled="true"
-                    [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.direccion"
-                    name="direccion" class="form-control" #direccion="ngModel"
-                    [ngClass]="{'is-invalid': direccion?.errors && (direccion?.touched || direccion?.dirty),
-                    'is-valid':direccion?.valid}"
-                    (ngModelChange)="asignacionTitularSuppv.titular.beneficiario.direccion = $event.toUpperCase()">
-                  </div>
-
                 </div>
+                <p>
+                <div class="row">
+                    <div class="col-md-3">
+                        <label>Pueblo Indigena Originario Campesino (PIOC)</label>
+                    </div>
+                    <div class="col-md-2">
+                        <select 
+                        name="pioc" 
+                        disabled="true"
+                        class="form-control" 
+                        [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.pioc" 
+                        #pioc="ngModel">
+                            <option value="true">SI</option>
+                            <option value="false">NO</option>
+                        </select>
+                    </div>
+                    <div class="col-md-1">
+                        <b class="text-danger">*</b><label>Dirección</label>
+                    </div>
+                    <div class="col-md-6">
+                        <input
+                        type="text"
+                        disabled="true"
+                        [(ngModel)]="asignacionTitularSuppv.titular.beneficiario.direccion"
+                        name="direccion" class="form-control" #direccion="ngModel"
+                        [ngClass]="{'is-invalid': direccion?.errors && (direccion?.touched || direccion?.dirty),
+                        'is-valid':direccion?.valid}"
+                        (ngModelChange)="asignacionTitularSuppv.titular.beneficiario.direccion = $event.toUpperCase()">
+                    </div>
+                </div>
+                    
               </div>
             </div>
           </div>
 
-          <div class="col-md-5">
+          <div class="col-md-4">
             <div class="panel panel-info">
               <div class="panel-heading">Causa de la Autorización</div>
               <div class="panel-body">
@@ -2645,20 +2667,46 @@
                     'is-valid':celular?.valid}"
                     (ngModelChange)="beneficiarioCondicion.beneficiario.celular = $event.toUpperCase()">
                   </div>
-
-                  <div class="col-md-12">
-                    <label for="direccion">Dirección</label>
-                    <input
-                    type="text"
-                    disabled="true"
-                    [(ngModel)]="beneficiarioCondicion.beneficiario.direccion"
-                    name="direccion" class="form-control" #direccion="ngModel"
-                    [ngClass]="{'is-invalid': direccion?.errors && (direccion?.touched || direccion?.dirty),
-                    'is-valid':direccion?.valid}"
-                    (ngModelChange)="beneficiarioCondicion.beneficiario.direccion = $event.toUpperCase()">
-                  </div>
-
                 </div>
+                <p>
+                <div class="row">
+                    <div class="col-md-2">
+                        <label>Pueblo Indigena Originario Campesino (PIOC)</label>
+                    </div>
+                    <div class="col-md-1">
+                        <select 
+                        name="pioc" 
+                        disabled="true"
+                        class="form-control" 
+                        [(ngModel)]="beneficiarioCondicion.beneficiario.pioc" 
+                        #pioc="ngModel">
+                            <option value="true">SI</option>
+                            <option value="false">NO</option>
+                        </select>
+                    </div>
+                    <div class="col-md-1">
+                        <b class="text-danger">*</b><label>Dirección</label>
+                    </div>
+                    <div class="col-md-8">
+                        <input 
+                        type="text" 
+                        disabled="true"
+                        [(ngModel)]="beneficiarioCondicion.beneficiario.direccion" 
+                        name="direccion" 
+                        class="form-control"
+                        #direccion="ngModel" 
+                        [ngClass]="{'is-invalid animated shake': direccion?.errors && (direccion?.touched || direccion?.dirty), 'is-valid':direccion?.valid}"
+                        autocomplete="off"
+                        (ngModelChange)="beneficiarioCondicion.beneficiario.direccion = $event.toUpperCase()"
+                        required>
+                        <div class="invalid-feedback">
+                            <strong *ngIf="direccion?.errors?.required">
+                                Campo requerido
+                            </strong>
+                        </div>
+                    </div>
+                </div>
+
               </div>
             </div>
           </div>
