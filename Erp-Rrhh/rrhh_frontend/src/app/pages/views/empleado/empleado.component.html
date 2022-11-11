@@ -116,7 +116,7 @@
                 </div>
                 <div class="mb-2px text-gray-500">
                     <span class="text-aqua">Fecha nacimiento:</span>
-                    {{ administrativo.fechaNacimiento | date:'dd-MM-yyyy' }}
+                    {{  administrativo.fechaNacimiento!=null ? administrativo.fechaNacimiento : '' }}
                 </div>
               </td>
               <td>{{administrativo.correoElectronico}}</td>
@@ -205,11 +205,11 @@
                 </div>
                 <div class="mb-2px text-gray-500">
                     <span class="text-aqua">Nro. Documento:</span>
-                    {{ medico.nroDocumento }} {{ medico.complemento }}
+                    {{ medico.nroDocumento }} {{ medico.complemento }} 
                 </div>
                 <div class="mb-2px text-gray-500">
                     <span class="text-aqua">Fecha nacimiento:</span>
-                    {{ medico.fechaNacimiento }}
+                    {{  medico.fechaNacimiento!=null ? medico.fechaNacimiento : '' }}
                 </div>
               </td>
 

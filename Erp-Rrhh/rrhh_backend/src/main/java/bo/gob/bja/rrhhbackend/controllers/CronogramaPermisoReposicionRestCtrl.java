@@ -12,7 +12,6 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import static java.util.function.Predicate.isEqual;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
@@ -47,17 +46,13 @@ public class CronogramaPermisoReposicionRestCtrl {
         Long idJustificacion = crogramaReposicion.getPermisoEspecial().getIdJustificacion();
         PermisoEspecial permisoSolicitado = permisoEspecialService.findById(idJustificacion);
                
-        
-        
         System.out.println("fecha sol: "+ permisoSolicitado.getFechaInicio());
         System.out.println("fecha que repondra: "+ crogramaReposicion.getFecha());
         
-        LocalDate fechaSol = permisoSolicitado.getFechaInicio();
-        
+        LocalDate fechaSol = permisoSolicitado.getFechaInicio();        
         LocalDate fecRep = LocalDate.ofInstant(crogramaReposicion.getFecha().toInstant(), ZoneId.systemDefault());
-        
-        
-        if ( verificaCompletado(idJustificacion, crogramaReposicion.getFecha())) {            
+                
+        if ( verificaMismaFecha(idJustificacion, crogramaReposicion.getFecha())) {            
             
             if( fechaSol.compareTo(fecRep)==0 ){
                 response.put("mensaje", "No puede agregar la misma fecha de solicitud.");
@@ -73,7 +68,7 @@ public class CronogramaPermisoReposicionRestCtrl {
                     response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
                     return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
                 }
-                if (verificaCompletado(idJustificacion, crogramaReposicion.getFecha())) {
+                if (verificaCompletado(idJustificacion)) {
                     PermisoEspecial permisoEspecialUpdate = permisoEspecialService.findById(idJustificacion);
                     permisoEspecialUpdate.setCompletado(Boolean.TRUE);
                     permisoEspecialService.save(permisoEspecialUpdate);
@@ -112,22 +107,35 @@ public class CronogramaPermisoReposicionRestCtrl {
 
     }
     
-    public Boolean verificaCompletado(Long id, Date fecha){
+    public Boolean verificaCompletado(Long id){
         PermisoEspecial permiso = permisoEspecialService.findById(id);
+        List<CronogramaReposicionPermiso> cronograma = cronogramaPermisoReposicionService.findByIdJustificacion(id);
+                
+        int totalHorasAlmacenadas = 0;
+        for (int i = 0; i < cronograma.size(); i++) {    
+            totalHorasAlmacenadas += cronograma.get(i).getCantidadHora();      
+        }
+        if( totalHorasAlmacenadas < permiso.getCantidadHoras()){
+            return false;
+        }else{
+            return true;
+        }
+        
+    }
+    
+    public Boolean verificaMismaFecha(Long id, Date fecha){
         List<CronogramaReposicionPermiso> cronograma = cronogramaPermisoReposicionService.findByIdJustificacion(id);
         
         String pattern = "yyyy-MM-dd";
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat(pattern);
         String date = simpleDateFormat.format(fecha);
         
-        int totalHorasAlmacenadas = 0;
         for (int i = 0; i < cronograma.size(); i++) {            
             
-            totalHorasAlmacenadas += cronograma.get(i).getCantidadHora();
             if( date.equals(cronograma.get(i).getFecha().toString())){
                 return false;
             }
         }
-        return totalHorasAlmacenadas <= permiso.getCantidadHoras();
+        return true;
     }
 }
