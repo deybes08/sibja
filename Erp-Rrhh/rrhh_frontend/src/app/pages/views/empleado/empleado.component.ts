@@ -108,7 +108,7 @@ export class EmpleadoComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.tipoPersonal = 'ADMINISTRATIVO';
+    this.recuperaTipoPersonal();
 
     this.getAllTipoDocumentos();
     this.getAllGenero();
@@ -135,8 +135,16 @@ export class EmpleadoComponent implements OnInit {
 
     this.buscar = '';
     this.estadoBoton = true;
-    this.getEmpleados('ADMINISTRATIVO');
+    this.getEmpleados(this.tipoPersonal);
     this.nombreReporte = this.tituloPanel;
+  }
+
+  recuperaTipoPersonal (){
+    if(localStorage.getItem('tp')=='null' || localStorage.getItem('tp')==undefined){
+      this.tipoPersonal = 'ADMINISTRATIVO';
+    }else{
+      this.tipoPersonal=localStorage.getItem('tp');
+    }
   }
 
   getAllEmpleados() {
@@ -539,7 +547,7 @@ export class EmpleadoComponent implements OnInit {
   }
 
   getEmpleados(tipo){
-
+    localStorage.setItem('tp', tipo);
     if(tipo == 'ADMINISTRATIVO') {
       this.getEmpleadoAdminstrativoByDescripcion();
     } else {

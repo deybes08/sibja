@@ -33,7 +33,7 @@ export class FilepersonalComponent implements OnInit {
 
   tipoPersonal: string;
   total: number;
-  tituloPanel: string = "ARCHIVOS PERSONALES";
+  tituloPanel: string = "FILE PERSONAL";
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
   titulo: string;
@@ -86,22 +86,30 @@ export class FilepersonalComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.buscar = '';
-    this.tipoPersonal = 'ADMINISTRATIVO';
+    this.recuperaTipoPersonal();
+    this.buscar = '';    
     this.ruta = '/condicionlaboral';
     this.rutaMemorandum = '/memorandum';
     this.rutaTitulo = '/titulo';
     this.rutaCurso = '/curso';
     this.rutaCas = '/cas';
-    this.rutaDocumento = '/documento';
-    this.tipo = 'administrativo';
+    this.rutaDocumento = '/documento';    
     this.rutaExperienciaLaboral = '/experiencialaboral';
 
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
 
-    this.getEmpleados('ADMINISTRATIVO');
+    this.getEmpleados(this.tipoPersonal);
     this.cargandoReporte = false;
 
+  }
+
+  recuperaTipoPersonal (){
+    if(localStorage.getItem('tp')=='null' || localStorage.getItem('tp')==undefined){
+      this.tipoPersonal= 'ADMINISTRATIVO';
+      //this.tipo = 'administrativo';
+    }else{
+      this.tipoPersonal=localStorage.getItem('tp');
+    }
   }
 
   getAllEmpleados() {
@@ -119,7 +127,7 @@ export class FilepersonalComponent implements OnInit {
   }
 
   getEmpleados(tipo){
-
+    localStorage.setItem('tp', tipo);
     if(tipo == 'ADMINISTRATIVO') {
       this.tipo = 'administrativo';
       this.getEmpleadoAdminstrativoByDescripcion();
