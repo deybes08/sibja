@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalle_municipio" pageWidth="352" pageHeight="842" columnWidth="352" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="14664203-52ff-4d58-8494-927e2b156a84">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="localhost_05"/>
+	<property name="com.jaspersoft.studio.data.sql.tables">
+		<![CDATA[cnJoaC5maWxlX3BlcnNvbmFsICwyMDQsMjgyLDgwNmEzY2JmLTNhMmMtNDdhMC04OTU3LWJhNWIx
+NmRmNDQ0ZDtycmhoLmNvbmRpY2lvbl9sYWJvcmFsICwzOTMsMjQxLDM4MDg2ZDQ5LTBhZGYtNDA0
+Ny1hZDc0LTJhNzA2ZmNkZTIzZjtycmhoLm1lbW9yYW5kdW1fZGVzaWduYWNpb24gLDgzNiwxNzIs
+M2JhM2RhZmUtZmQyYy00NGMzLTkwM2QtZTA0MGRjODU0NWZjO3JyaGguYXNpZ25hY2lvbl9tdW5p
+Y2lwaW8gLDYwNCwxNzIsNDYxZTMwMGYtNmRiYi00NmZlLTljY2MtNTc1YjMxZDljZmEyO3JyaGgu
+bWVtb3JhbmR1bSAsMTA3OCwxODcsNDY0NzAwMDAtZjI2OS00OWQyLTk2YWQtZWVjYjE3NDY5YjJh
+O251Y2xlby5wcm92aW5jaWEgLDIwNCwxNSw1ODFlMTUxYy00YzdlLTRhNDEtOTQyYi0yODQ5MzY3
+ZjA3N2U7bnVjbGVvLmRlcGFydGFtZW50byAsMTUsMTUsNTMwZTQwYmYtNjU0OC00Mzg1LTk4ZjQt
+ODNlMzA2YTk0MmM5O251Y2xlby5tdW5pY2lwaW8gLDM5MywxNSxkZTlkZDEyZC1mZDNkLTQ5Nzkt
+OGU2ZS1kMDQ2MTcwYzg3MTY7cnJoaC5lbXBsZWFkbyAsMTUsMjk1LDU2MGQzYjQ4LTQ4ZjUtNGZi
+Zi04MjExLWYyN2UwMTE1MDkwMzs=]]>
+	</property>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="idpersona" class="java.lang.Long"/>
+	<parameter name="id_memorandum" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[SELECT md.id_memorandum,
+	m.nro_memorandum,
+	md.activo,
+	m.fecha_registro,
+	e.idpersona,
+	d.descripcion AS departamento,
+	p.descripcion AS provincia,
+	m2.descripcion AS municipio
+FROM rrhh.memorandum m
+	inner join rrhh.memorandum_designacion md ON 
+	 md.id_memorandum = m.id_memorandum 
+	inner join rrhh.asignacion_municipio am ON 
+	 am.id_memorandum = md.id_memorandum 
+	inner join nucleo.municipio m2 ON 
+	 m2.id_municipio = am.id_municipio 
+	inner join nucleo.provincia p ON 
+	 p.id_provincia = m2.id_provincia 
+	inner join nucleo.departamento d ON 
+	 d.id_departamento = p.id_departamento 
+	inner join rrhh.condicion_laboral cl ON 
+	 cl.id_condicion_laboral = m.id_condicion_laboral 
+	inner join rrhh.file_personal fp ON 
+	 fp.id_file_personal = cl.id_file_personal 
+	inner join rrhh.empleado e ON 
+	 e.idpersona = fp.idpersona 
+WHERE 
+	 e.idpersona = 431 
+	 AND md.id_memorandum = 1027 
+ORDER BY md.activo DESC]]>
+	</queryString>
+	<field name="id_memorandum" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_memorandum"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_memorandum"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum_designacion"/>
+	</field>
+	<field name="nro_memorandum" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nro_memorandum"/>
+		<property name="com.jaspersoft.studio.field.label" value="nro_memorandum"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="activo" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="activo"/>
+		<property name="com.jaspersoft.studio.field.label" value="activo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum_designacion"/>
+	</field>
+	<field name="fecha_registro" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_registro"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_registro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="idpersona" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="idpersona"/>
+		<property name="com.jaspersoft.studio.field.label" value="idpersona"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="empleado"/>
+	</field>
+	<field name="departamento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="departamento"/>
+		<property name="com.jaspersoft.studio.field.label" value="departamento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="departamento"/>
+	</field>
+	<field name="provincia" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="provincia"/>
+		<property name="com.jaspersoft.studio.field.label" value="provincia"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="provincia"/>
+	</field>
+	<field name="municipio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="municipio"/>
+		<property name="com.jaspersoft.studio.field.label" value="municipio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="10" splitType="Stretch">
+			<textField>
+				<reportElement x="1" y="0" width="96" height="10" uuid="9868bf7f-797b-4009-8e08-35eeede5f5e5">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="29eb180f-5a16-45c0-b602-72d94371956c"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{departamento}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="97" y="0" width="106" height="10" uuid="7c96de78-3d6d-4742-83fa-a663a387a8a6">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="8cbe3dae-1514-4b4a-89a9-5b38606fd459"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{provincia}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="203" y="0" width="150" height="10" uuid="728b408e-07f1-4039-9961-a8602d1a3aa8">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d0fd458c-1cbc-408e-b624-0dd624c24f2c"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="7"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{municipio}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
