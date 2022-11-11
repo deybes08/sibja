@@ -21,4 +21,8 @@ export class FilePersonalService {
   getReporteFilePersonal(parametrosReporte: ParametrosReporteFilePersonal): Observable<any> {
     return this.http.post<any>(`${this.host}/reporte`, parametrosReporte, httpOptionsPDF);
   }
+
+  getFilePersonalByIdPersona(idPersona: number): Observable<FilePersonal> {
+    return this.http.get<FilePersonal>(`${this.host}/bypersona/${idPersona}`);
+  }
 }

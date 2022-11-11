@@ -8,6 +8,12 @@ import {ExperienciaLaboralService} from '../experiencia-laboral/experiencia-labo
 import {ExperienciaLaboral} from '../../../entities/ExperienciaLaboral';
 import {environment} from '../../../../environments/environment';
 import {Location} from '@angular/common';
+import {NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
+import {catchError} from 'rxjs/operators';
+import {throwError} from 'rxjs';
+import swal from 'sweetalert2';
+import {FilePersonalService} from '../filepersonal/file-personal.service';
+import {LoginService} from '../login/login.service';
 
 @Component({
   selector: 'app-gestor-archivos',
@@ -31,6 +37,15 @@ export class GestorArchivosComponent implements OnInit {
   rutaArchivoCursos: string;
   rutaArchivoExperienciaLaboral: string;
   rutaRetorno: string;
+  cargandoReporte: boolean;
+  modalOptionsReporte: NgbModalOptions;
+  reporteUrl: string;
+  idFilePersonal: number;
+  tipo: string;
+  parametrosReporte =  {
+    idFilePersonal: undefined,
+    tipo: 'pdf'
+  };
 
 
   constructor(
@@ -38,8 +53,19 @@ export class GestorArchivosComponent implements OnInit {
     private _titulosService: TituloService,
     private _cursosService: CursoService,
     private _experienciaLaboralService: ExperienciaLaboralService,
-    private _location: Location
+    private _location: Location,
+    private ngModal: NgbModal,
+    private _filePersonalService: FilePersonalService,
+    private _loginService: LoginService,
+    private _cursoService: CursoService
   ) {
+    this.modalOptionsReporte = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      centered: true,
+      size: 'xl'
+    };
   }
 
   ngOnInit() {
@@ -56,6 +82,15 @@ export class GestorArchivosComponent implements OnInit {
     this.getAllTitulos(this.idEmpleado);
     this.getAllCursos(this.idEmpleado);
     this.getAllExperienciaLaboral(this.idEmpleado);
+    this.obtenerFilePersonal();
+    this.cargandoReporte = false;
+    this.tipo = 'cursos';
+  }
+
+  obtenerFilePersonal() {
+    this._filePersonalService.getFilePersonalByIdPersona(this.idEmpleado).subscribe((data) => {
+      this.idFilePersonal = data.idFilePersonal;
+    });
   }
 
   getAllTitulos(idEmpleado: number) {
@@ -83,13 +118,89 @@ export class GestorArchivosComponent implements OnInit {
     this.grupos.experiencialaboral = (nombreGrupo === 'experiencialaboral') ? true : false;
 
     switch (nombreGrupo) {
-      case 'cursos':
+      case 'cursos': this.tipo = 'cursos';
+        break;
+      case 'titulos': this.tipo = 'titulos';
+        break;
+      case 'experiencialaboral': this.tipo = 'experiencialaboral';
         break;
     }
 
   }
 
+  openModalReporte(reporteRespaldo) {
+    this.cargandoReporte = true;
+    this.ngModal.open(reporteRespaldo, this.modalOptionsReporte);
+    switch (this.tipo) {
+      case 'cursos': this.getCargarReporteCursos();
+        break;
+      case 'titulos': this.getCargarReporteTitulos();
+        break;
+      case 'experiencialaboral': this.getCargarReporteExperiencias();
+        break;
+    }
+  }
+
+  getCargarReporteExperiencias() {
+    this.parametrosReporte.idFilePersonal = this.idFilePersonal;
+    this._experienciaLaboralService.getReporteRespaldos(this.parametrosReporte).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      this.cargandoReporte = false;
+      const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.visualizarReporte();
+    });
+  }
+
+  getCargarReporteCursos() {
+    this.parametrosReporte.idFilePersonal = this.idFilePersonal;
+    this._cursosService.getReporteRespaldos(this.parametrosReporte).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      this.cargandoReporte = false;
+      const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.visualizarReporte();
+    });
+  }
+
+  getCargarReporteTitulos() {
+    this.parametrosReporte.idFilePersonal = this.idFilePersonal;
+    this._titulosService.getReporteRespaldos(this.parametrosReporte).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      this.cargandoReporte = false;
+      const file = new Blob([data], {type: 'application/' + this.parametrosReporte.tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.visualizarReporte();
+    });
+  }
+
+  visualizarReporte() {
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte);
+  }
+
   volverAtras () {
     this._location.back();
+  }
+
+  close(): void {
+    this.ngModal.dismissAll();
   }
 }

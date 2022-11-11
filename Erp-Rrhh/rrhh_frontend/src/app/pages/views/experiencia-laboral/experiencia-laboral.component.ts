@@ -23,7 +23,10 @@ import {ReferenciaPersonal} from '../../../entities/ReferenciaPersonal';
 @Component({
   selector: 'app-experiencia-laboral',
   templateUrl: './experiencia-laboral.component.html',
-  styleUrls: ['experiencia-laboral.component.css']
+  styleUrls: ['experiencia-laboral.component.css'],
+  styles: [`nz-select {
+    width: 100%;
+  }`]
 })
 export class ExperienciaLaboralComponent implements OnInit {
 
