@@ -173,7 +173,7 @@
                 [(ngModel)]="tipoMemorandum" 
                 (ngModelChange)="getTipoListaMemorandums()"
                 >
-                    <option value="" selected disabled>Elegir Tipo de Memorandum</option>
+                    <option value="undefined" selected disabled>Elegir Tipo de Memorandum</option>
                     <option 
                     *ngFor="let tipoMemorandum of tipoMemorandums" 
                     [ngValue]="tipoMemorandum">

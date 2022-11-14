@@ -38,7 +38,7 @@ export class MemorandumComponent implements OnInit {
   filePersonal: FilePersonal;
   condicionLaboral: CondicionLaboral;
   tipoMemorandums: TipoMemorandum[];
-  tipoMemorandum: TipoMemorandum = new TipoMemorandum();
+  tipoMemorandum: TipoMemorandum ;
   memorandums: Memorandum[];
   memorandum: Memorandum;
   memorandumsDesignacion: MemorandumDesigancion[];
@@ -372,7 +372,7 @@ export class MemorandumComponent implements OnInit {
     .subscribe((response) => {
       this.ngModal.dismissAll();
       this.getTipoListaMemorandums();
-      swal.fire('Nuevo Registro', `<b>${response.memorandumDesignacion.nroMemoraundum}</b> : ${response.mensaje}`, 'success');
+      swal.fire('Nuevo Registro', `<b>${response.memorandumDesignacion.nroMemorandum}</b> : ${response.mensaje}`, 'success');
     });
   }
 
