@@ -143,13 +143,13 @@
                     <i class="fa fa-plus"></i>
                 </button>
 
-                <button 
+                <!-- <button 
                 href="javascript:void(0)" 
                 title="REPORTE DE MUNICIPIOS ASIGNADOS" 
                 class="btn btn-md btn-info mr-1"  
                 (click)="amMemorandum(undefined, am)">
                     <i class="fa fa-file-pdf"></i>
-                </button>
+                </button> -->
 
                 <a 
                 href="javascript:void(0)" 
@@ -160,41 +160,53 @@
                 </a>
             </div>
         </div>
-        <div class="row p-b-5">
 
-            <div class="input-group">
+        <pre>{{ tipoMemorandum | json }}</pre>     
+        
+        <div class="row p-b-5">
+            
+            <div class="col-md-6">
+                <label>Tipo de Memorandum</label>                      
                 <select 
                 class="form-control small p-l-5 p-r-5" 
                 name="tipoMemorandum" 
                 [(ngModel)]="tipoMemorandum" 
                 (ngModelChange)="getTipoListaMemorandums()"
                 >
+                    <option value="" selected disabled>Elegir Tipo de Memorandum</option>
                     <option 
                     *ngFor="let tipoMemorandum of tipoMemorandums" 
                     [ngValue]="tipoMemorandum">
                         {{tipoMemorandum.descripcion}}
                     </option>
                 </select>
-
-                <input 
-                type="text" 
-                class="form-control" 
-                name="buscar" 
-                placeholder="Nombre..."
-                [(ngModel)]="buscar"
-                (keyup.enter)="getTipoListaMemorandums()"
-                [disabled]="!tipoMemorandum">
-                    <span class="input-group-append">
-                        <button 
-                        class="btn btn-info" 
-                        type="button" 
-                        title="BUSCAR"
-                        (click)="getTipoListaMemorandums()"
-                        [disabled]="!tipoMemorandum">
-                            <i class="fa fa-search"></i>
-                        </button>
-                    </span>
             </div>
+            
+            <div class="col-md-6">
+                <label>Buscar</label>
+
+                <div class="input-group">  
+                    <input 
+                    type="text" 
+                    class="form-control" 
+                    name="buscar" 
+                    placeholder="Nombre..."
+                    [(ngModel)]="buscar"
+                    (keyup.enter)="getTipoListaMemorandums()"
+                    [disabled]="!tipoMemorandum">
+                        <span class="input-group-append">
+                            <button 
+                            class="btn btn-info" 
+                            type="button" 
+                            title="BUSCAR"
+                            (click)="getTipoListaMemorandums()"
+                            [disabled]="!tipoMemorandum">
+                                <i class="fa fa-search"></i>
+                            </button>
+                        </span>
+                </div>
+            </div>
+            
         </div>
         <div class="alert alert-info" *ngIf="memorandums?.length == 0 && verMemorandums">
             <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
