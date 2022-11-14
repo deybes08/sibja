@@ -46,7 +46,7 @@ export class EmpleadoComponent implements OnInit {
   verDescripcionMunicipio: Boolean = true;
   verDatoInfraestructura: Boolean = true;
   verTercerApellido: Boolean = true;
-  
+
   //progreso: number = 0;
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
@@ -63,7 +63,7 @@ export class EmpleadoComponent implements OnInit {
   currenPage:number;
   totalElements:number;
   totalPages:number;
-  pagina:number=0;  
+  pagina:number=0;
 
   buscar:string;
   estado:string;
@@ -159,16 +159,15 @@ export class EmpleadoComponent implements OnInit {
   }
 
   amAdministrativo(administrativo, amAdmin) {
-    console.log(administrativo);
     if (administrativo !== undefined) {
-      
+
       this.titulo = "Edicion de Registro";
 
       this.empleadoService.getEmpleado(administrativo.idpersona).subscribe((response) => {
         this.ngModal.open(amAdmin, this.modalOptions);
         this.administrativo = response;
         this.nuevo = false;
-        
+
         if (administrativo.extension != "") {
           this.mostrarCampos = true;
         } else {
@@ -178,7 +177,7 @@ export class EmpleadoComponent implements OnInit {
         this.verificarCampoTercerApellido();
         this.verDatoInfraestructura = false;
 
-      });   
+      });
 
     } else {
       this.titulo = "Nuevo Registro";
@@ -188,8 +187,8 @@ export class EmpleadoComponent implements OnInit {
     }
   }
 
-  amMedico(medico, amMedico) {    
-    
+  amMedico(medico, amMedico) {
+
     if (medico !== undefined) {
 
       this.titulo = "Edicion de Registro";
@@ -208,7 +207,7 @@ export class EmpleadoComponent implements OnInit {
         this.verificarCampoTercerApellidoMedico();
       });
 
-      
+
     } else {
       this.titulo = "Nuevo Registro";
       this.medico = new Medico();
@@ -263,7 +262,7 @@ export class EmpleadoComponent implements OnInit {
         let cadenaCodigo = "";
         this.empleadoService.getByIdTipoDocumento(this.administrativo.tipoDocumento.idTipoDocumento)
           .subscribe((response) => {
-            
+
             cadenaCodigo += (80000000 + response + 1).toString();
             this.administrativo.codigo = parseInt(cadenaCodigo);
           });
@@ -297,7 +296,7 @@ export class EmpleadoComponent implements OnInit {
         let cadenaCodigo = "";
         this.empleadoService.getByIdTipoDocumento(this.medico.tipoDocumento.idTipoDocumento)
           .subscribe((response) => {
-            
+
             cadenaCodigo += (80000000 + response + 1).toString();
             this.medico.codigo = parseInt(cadenaCodigo);
           });
@@ -323,7 +322,7 @@ export class EmpleadoComponent implements OnInit {
 
         this.empleadoService.getByIdTipoDocumento(this.administrativo.tipoDocumento.idTipoDocumento)
           .subscribe((response) => {
-            
+
             cadenaCodigo += (80000000 + response + 1).toString();
             this.administrativo.codigo = parseInt(cadenaCodigo);
           });
@@ -341,7 +340,7 @@ export class EmpleadoComponent implements OnInit {
       ) {
         this.administrativo.extension = "";
       }
-      
+
       this.empleadoService
         .createAdministrativo(this.administrativo)
         .subscribe((response) => {
@@ -374,7 +373,7 @@ export class EmpleadoComponent implements OnInit {
       ) {
         this.medico.extension = "";
       }
-      
+
       this.empleadoService
         .createMedico(this.medico)
         .subscribe((response) => {
@@ -432,14 +431,14 @@ export class EmpleadoComponent implements OnInit {
       this.verDescripcionMunicipio = true;
   }
 
-  modalSubir(administrativo, modalSubir) {   
+  modalSubir(administrativo, modalSubir) {
     this.empleadoService.getEmpleado(administrativo.idpersona).subscribe((response) => {
       this.administrativo = response;
       this.ngModal.open(modalSubir, this.modalOptions);
       this.titulo = "Subir Foto";
       this.progreso = 0;
     });
-    
+
   }
 
   modalSubirFotoMedico(medico, modalSubir) {
@@ -600,7 +599,7 @@ export class EmpleadoComponent implements OnInit {
   }
 
   cambioPagina(event) {
-    this.pagina = event-1; 
+    this.pagina = event-1;
 
     if( this.tipoPersonal === 'ADMINISTRATIVO') {
       this.getEmpleadoAdminstrativoByDescripcion();
@@ -667,11 +666,10 @@ export class EmpleadoComponent implements OnInit {
       this.deletehijo(tipo, tipoPersonal);
     } else {
       this.getReportePersonal(tipo, tipoPersonal);
-    }        
+    }
   }
 
   getReportePersonal(tipo, tipoPersonal){
-    console.log(tipo);
     this.cargando = true;
     this.empleadoService.getReporteEmpleados(tipo, tipoPersonal).pipe(
       catchError(e => {
@@ -695,7 +693,7 @@ export class EmpleadoComponent implements OnInit {
     this.getReportePersonal(tipo, tipoPersonal);
   }
 
-  visualizarReporte(tipo) {   
+  visualizarReporte(tipo) {
     if (tipo == 'pdf') {
 
       const reporte = document.createElement('embed');
@@ -724,9 +722,7 @@ export class EmpleadoComponent implements OnInit {
   // reporte excel crudo
   getCargarReporteExcel(tipoPersonal: string) {
 
-    console.log(tipoPersonal);
-
-    this.cargando = true;    
+    this.cargando = true;
 
     this.empleadoService.getReporteEmpleadosExcel(tipoPersonal).pipe(
       catchError(e => {
@@ -740,7 +736,7 @@ export class EmpleadoComponent implements OnInit {
       this.cargando = false;
       this.visualizarReporte('xlsx');
     });
-    
+
   }
 
 }
