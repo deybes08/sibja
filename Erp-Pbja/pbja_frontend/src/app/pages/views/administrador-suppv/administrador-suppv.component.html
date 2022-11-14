@@ -8,7 +8,7 @@
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-8 input-group">
-                            <b>Nombre de la Beneficiaria:</b> 
+                            <b>Nombre de la Beneficiaria: </b> 
                             <h4 class="text-success">
                                 {{beneficiarioCondicion.beneficiario.primerApellido + " " + beneficiarioCondicion.beneficiario.segundoApellido + " " + beneficiarioCondicion.beneficiario.nombres}}
                             </h4>
@@ -22,16 +22,13 @@
                     </div>
                     <div class="row">
                         <div class="col-md-3" *ngIf="beneficiarioCondicion.beneficiario.complemento == ''">
-                            <b>Nro. Documento:</b> {{ beneficiarioCondicion.beneficiario.nroDocumento}}
+                            <b>Nro. Documento: </b><label style="font-size:12pt;">{{beneficiarioCondicion.beneficiario.nroDocumento}}</label>
                         </div>
                         <div class="col-md-3" *ngIf="beneficiarioCondicion.beneficiario.complemento != ''">
-                            <b>Nro. Documento:</b> {{ beneficiarioCondicion.beneficiario.nroDocumento + "-" + beneficiarioCondicion.beneficiario.complemento}}
+                            <b>Nro. Documento: </b><label style="font-size:12pt;">{{ beneficiarioCondicion.beneficiario.nroDocumento + "-" + beneficiarioCondicion.beneficiario.complemento}}</label>
                         </div>
-                        <div class="col-md-3"><b>Nacimiento:</b> {{ beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</div>
-                        <div class="col-md-3"><b>Celular:</b> {{ beneficiarioCondicion.beneficiario.celular}}</div>
-                        <div class="col-md-3 input-group">
-                            <b>Total Embarazos SUPPV:</b><h3 class="text-blue">{{totalEmbarazo}}</h3>
-                        </div>
+                        <div class="col-md-3"><b>Nacimiento: </b><label style="font-size:12pt;">{{ beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</label></div>
+                        <div class="col-md-3"><b>Celular: </b><label style="font-size:12pt;">{{ beneficiarioCondicion.beneficiario.celular}}</label></div>
                     </div>
                 </div>
             </div>
@@ -215,48 +212,47 @@
         <!-- SE MUESTRA LA LISTA DE SUPPV EN EL NUEVO SISTEMA -->
         <div data-scrollbar="true" data-height="280px" [hidden]="verControlesSUPPV">
             <div class="row" [hidden]="!verControlesHabilitados">
-                <div class="col-md-12 panel-body bg-purple-transparent-2">
+                <div class="col-md-12">
                     <div class="row">
-                        <div class="col-md-1"><label>Número Embarazo</label></div>
+                        <div class="col-md-1">
+                            <b>Total: </b><label style="font-size:16pt;color:blue;">{{totalEmbarazo}}</label>
+                        </div>
+                        <div class="col-md-1">Número Embarazo</div>
                         <div class="col-md-1">
                             <select 
-                            class="form-control small p-l-5 p-r-5" 
+                            class="form-control" 
+                            style="font-size:12pt; font-family:Verdana;"
                             name="nroEmbarazoLista" 
                             [(ngModel)]="nroEmbarazoLista"
                             (ngModelChange)="(getEmabarazo(nroEmbarazoLista))">
-                                <option 
-                                *ngFor="let _item of nroEmbarazosLista" 
-                                [ngValue]="_item">
-                                    {{_item}}
-                                </option>
+                                <option *ngFor="let _item of nroEmbarazosLista" [ngValue]="_item">{{_item}}</option>
                             </select>
                         </div>
         
                         <div class="col-md-2">
-                            <b>Departamento:</b> {{asignacionCentroSaludMostrar.centroSalud.municipio.provincia.departamento.descripcion}}
+                            <b>Departamento: </b><label style="font-size:12pt;">{{asignacionCentroSaludMostrar.centroSalud.municipio.provincia.departamento.descripcion}}</label>
                         </div>
                         <div class="col-md-2">
-                            <b>Provincia:</b> {{asignacionCentroSaludMostrar.centroSalud.municipio.provincia.descripcion}}
+                            <b>Provincia: </b><label style="font-size:12pt;">{{asignacionCentroSaludMostrar.centroSalud.municipio.provincia.descripcion}}</label>
                         </div>
                         <div class="col-md-2">
-                            <b>Municipio:</b> {{asignacionCentroSaludMostrar.centroSalud.municipio.descripcion}}
+                            <b>Municipio: </b><label style="font-size:12pt;">{{asignacionCentroSaludMostrar.centroSalud.municipio.descripcion}}</label>
                         </div>
-                        <div class="col-md-4">
-                            <b>Centro Salud:</b> {{asignacionCentroSaludMostrar.centroSalud.nombreCentroSalud}}
+                        <div class="col-md-3">
+                            <b>Centro de Salud: </b><label style="font-size:12pt;">{{asignacionCentroSaludMostrar.centroSalud.nombreCentroSalud}}</label>
                         </div>
                     </div>
                 </div>
-                
-                <div class="col-md-12">
+                <div class="col-md-8">
                     <div class="row">
-                        <div class="col-md-8">
+                        <div class="col-md-12">
                             <div class="panel panel-info">
                                 <div class="panel-heading">
                                     <b>Datos de la Inscripción</b>
                                 </div>
                                 <div class="panel-body bg-purple-transparent-1">
                                     <div class="row">
-                                        <div class="col-md-5">
+                                        <div class="col-md-4">
                                             <div class="row">
                                                 <div class="col-md-7"><b>FUM:</b> {{vistaFUM | date:'dd/MM/yyyy' }}</div>
                                                 <div class="col-md-5"><b>Talla:</b> {{ vistaTalla }}</div>
@@ -272,7 +268,7 @@
                                                 <div class="col-md-12"><b>Habilitación:</b> {{vistaHabilitacion | date:'dd/MM/yyyy'}}</div>
                                             </div>
                                         </div>
-                                        <div class="col-md-3" [hidden]="!verSuspencionSubsidio">
+                                        <div class="col-md-4" [hidden]="!verSuspencionSubsidio">
                                             <a
                                             href="javascript:void(0)"
                                             class="btn btn-sm btn-warning mr-1"
@@ -288,107 +284,99 @@
                                                 Suspender
                                             </a>
                                         </div>
-
-                                        <div class="col-md-7" [hidden]="verSuspencionSubsidio">
+                                        <div class="col-md-8" [hidden]="verSuspencionSubsidio">
                                             <div class="row">
-                                                <div class="col-md-4"><b>Paquete:</b> {{ tipoArea }}</div>
-                                                <div class="col-md-4"><b>Habilitación:</b> {{vistaHabilitacion | date:'dd/MM/yyyy'}}</div>
-                                                <div class="col-md-4"><b>Conclución:</b> {{vistaConclusion | date:'dd/MM/yyyy'}}</div>
+                                                <div class="col-md-3"><b>Paquete:</b> {{ tipoArea }}</div>
+                                                <div class="col-md-3"><b>Habilitación:</b> {{vistaHabilitacion | date:'dd/MM/yyyy'}}</div>
+                                                <div class="col-md-3"><b>Conclución:</b> {{vistaConclusion | date:'dd/MM/yyyy'}}</div>
+                                                <div class="col-md-3"><h5 class="text-danger text-center">{{detalleCausa.causa.descripcion}}</h5></div>
                                             </div>
-                                            <h5 class="text-danger text-center">{{detalleCausa.causa.descripcion}}</h5>
                                         </div>
 
                                     </div>
                                 </div>
                             </div>
                         </div>
-                        <div class="col-md-4">
-                            <!-- NO EXISTE TITULAR -->
-                            <div class="panel bg-red-transparent-5" [hidden]="verTitularSuppv">
-                                <div class="panel-body">
-                                    <div class="row">
-                                        <div class="col-md-3">
-                                            <img src="{{rutaImagenDefault}}" class="img-thumbnail rounded mx-auto d-block" style="width: 70px;">
-                                        </div>
-                                        <div class="col-md-9">
-                                            <h5 class="text-success">
-                                                <b>Persona Autorizada</b>
-                                            </h5>
-                                            <b>No existe la Persona Autorizada</b>
-                                        </div>
-                                        <div class="col-md-12 text-right">
-                                            <button 
-                                            class="btn btn-success btn-sm mr-1" 
-                                            (click)="asignarTitular(0)">
-                                                Asignar Persona Autorizada
-                                            </button>
-                                        </div>
-                                    </div>
-                                    
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="row">
+                        <!-- NO EXISTE TITULAR -->
+                        <div class="col-md-12 bg-red-transparent-5" [hidden]="verTitularSuppv">
+                            <p>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <img src="{{rutaImagenDefault}}" class="img-thumbnail rounded mx-auto d-block" style="width: 70px;">
                                 </div>
-                                
+                                <div class="col-md-9">
+                                    <h5 class="text-success">
+                                        <b>Persona Autorizada</b>
+                                    </h5>
+                                    <b>No existe la Persona Autorizada</b>
+                                </div>
+                                <div class="col-md-12 text-right">
+                                    <button 
+                                    class="btn btn-success btn-sm mr-1" 
+                                    (click)="asignarTitular(0)">
+                                        Asignar Persona Autorizada
+                                    </button>
+                                </div>
                             </div>
-                            <!-- BENEFICIARIO TITULAR -->
-                            <div class="panel bg-purple-transparent-1" [hidden]="verBeneficiariaTitularSuppv">
-                                <div class="panel-body">
-                                    <div class="row">
-                                        <div class="col-md-3">
-                                            <img src="{{rutaImagenDefault}}" class="img-thumbnail rounded mx-auto d-block" style="width: 70px;">
-                                        </div>
-                                        <div class="col-md-9">
-                                            <h5 class="text-success">
-                                                <b>{{beneficiarioCondicion.beneficiario.primerApellido + " " + beneficiarioCondicion.beneficiario.segundoApellido + " " + beneficiarioCondicion.beneficiario.nombres}}</b>
-                                            </h5>
-                                            <b>La Persona Autorizada es la misma Gestante</b>
-                                        </div>
-                                        <div class="col-md-12 text-right">
-                                            <button 
-                                            class="btn btn-success btn-sm mr-1" 
-                                            [hidden]="verBotonTitularSuppv"
-                                            (click)="asignarTitular(1)">
-                                                Cambiar
-                                            </button>
-                                        </div>
-                                    </div>
-
+                        </div>
+                        <!-- BENEFICIARIO TITULAR -->
+                        <div class="col-md-12 bg-purple-transparent-1" [hidden]="verBeneficiariaTitularSuppv">
+                            <p>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <img src="{{rutaImagenDefault}}" class="img-thumbnail rounded mx-auto d-block" style="width: 70px;">
                                 </div>
-                                
+                                <div class="col-md-9">
+                                    <h5 class="text-success">
+                                        <b>{{beneficiarioCondicion.beneficiario.primerApellido + " " + beneficiarioCondicion.beneficiario.segundoApellido + " " + beneficiarioCondicion.beneficiario.nombres}}</b>
+                                    </h5>
+                                    <b>La Persona Autorizada es la misma Gestante</b>
+                                </div>
+                                <div class="col-md-12 text-right">
+                                    <button 
+                                    class="btn btn-success btn-sm mr-1" 
+                                    [hidden]="verBotonTitularSuppv"
+                                    (click)="asignarTitular(1)">
+                                        Cambiar
+                                    </button>
+                                </div>
                             </div>
-                            <!-- OTRO TITULAR QUE NO ES LA BENEFICIARIA -->
-                            <div class="panel bg-purple-transparent-1" [hidden]="verDatosTitularSuppv">
-                                <div class="panel-body">
-                                    <div class="row">
-                                        <div class="col-md-3">
-                                            <img src="{{rutaImagenDefault}}" class="img-thumbnail rounded mx-auto d-block" style="width: 70px;">
-                                        </div>
-                                        <div class="col-md-9">
-                                            <h5 class="text-success">
-                                                <b>{{titular.beneficiario.primerApellido + " " + titular.beneficiario.segundoApellido + " " + titular.beneficiario.nombres}}</b>
-                                            </h5>
-                                            <div class="row">
-                                                <div class="col-md-12"><b>Nro. Documento:</b> {{ titular.beneficiario.nroDocumento}}</div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="col-md-12"><b>Celular:</b> {{ titular.beneficiario.celular}}</div>
-                                            </div>
-                                        </div>
-                                        <div class="col-md-12 text-right">
-                                            <a 
-                                            class="btn btn-primary btn-sm mr-1"  
-                                            (click)="verDatosTitular(mdVerTitular)">
-                                                Datos Personales
-                                            </a>
-                                            <a
-                                            class="btn btn-success text-white btn-sm"
-                                            [hidden]="verBotonTitularSuppv"
-                                            (click)="asignarTitular(1)">
-                                                Cambiar
-                                            </a>
-                                        </div>
-                                    </div>
-                                    
+                        </div>
+                        <!-- OTRO TITULAR QUE NO ES LA BENEFICIARIA -->
+                        <div class="col-md-12 bg-purple-transparent-1" [hidden]="verDatosTitularSuppv">
+                            <p>
+                            <div class="row">
+                                <div class="col-md-3">
+                                    <img src="{{rutaImagenDefault}}" class="img-thumbnail rounded mx-auto d-block" style="width: 70px;">
                                 </div>
-                                
+                                <div class="col-md-9">
+                                    <h5 class="text-success">
+                                        <b>{{titular.beneficiario.primerApellido + " " + titular.beneficiario.segundoApellido + " " + titular.beneficiario.nombres}}</b>
+                                    </h5>
+                                    <div class="row">
+                                        <div class="col-md-12"><b>Nro. Documento:</b> {{ titular.beneficiario.nroDocumento}}</div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12"><b>Celular:</b> {{ titular.beneficiario.celular}}</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12 text-right">
+                                    <a 
+                                    class="btn btn-primary btn-sm mr-1"  
+                                    (click)="verDatosTitular(mdVerTitular)">
+                                        Datos Personales
+                                    </a>
+                                    <a
+                                    class="btn btn-success text-white btn-sm"
+                                    [hidden]="verBotonTitularSuppv"
+                                    (click)="asignarTitular(1)">
+                                        Cambiar
+                                    </a>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1388,19 +1376,17 @@
                                                     <div class="col-md-6">
                                                         <b class="text-danger">*</b><label>Embarazo</label>
                                                         <input
-                                                        type="text"
+                                                        type="number"
                                                         [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo"
                                                         name="numeroEmbarazo"
                                                         class="form-control"
                                                         #numeroEmbarazo="ngModel"
-                                                        [disabled]="verControlesModal"
-                                                        (ngModelChange)="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.numeroEmbarazo = $event.toUpperCase()"
-                                                        >
+                                                        [disabled]="verControlesModal">
                                                     </div>
                                                     <div class="col-md-6">
                                                         <b class="text-danger">*</b><label>Talla cm</label>
                                                         <input
-                                                        type="text"
+                                                        type="number"
                                                         [(ngModel)]="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla"
                                                         name="talla"
                                                         class="form-control"
@@ -1574,7 +1560,7 @@
                                     <div class="col-md-12">
                                         <b class="text-danger">*</b><label>Nro Formulario</label>
                                         <input
-                                        type="text"
+                                        type="number"
                                         [(ngModel)]="paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv"
                                         name="numeroFormularioSuppv"
                                         class="form-control"
@@ -1697,14 +1683,13 @@
                                 <div class="col-md-12">
                                     <b class="text-danger">*</b><label>Nro Formulario</label>
                                     <input
-                                    type="text"
+                                    type="number"
                                     [(ngModel)]="paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv"
                                     name="numeroFormularioSuppv"
                                     class="form-control"
                                     #numeroFormularioSuppv="ngModel"
                                     [ngClass]="{'is-invalid': numeroFormularioSuppv?.errors && (numeroFormularioSuppv?.touched || numeroFormularioSuppv?.dirty),
                                     'is-valid':numeroFormularioSuppv?.valid}"
-                                    (ngModelChange)="paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv = $event.toUpperCase()"
                                     required>
                                     <div class="invalid-feedback">
                                         <strong *ngIf="numeroFormularioSuppv?.errors?.required">Campo requerido</strong>
@@ -1778,6 +1763,48 @@
                                     #alFechaVigencia="ngModel"
                                     [disabled]="true">
                                 </div>
+
+                                <div class="col-md-12 bg-purple-transparent-3" *ngIf="verTransferencia" >
+                                    <div class="row">
+                                        <div class="col-md-12 mt-3 text-center">
+                                            <b>Datos Complementarios <label class="text-danger">
+                                                (Es necesario actualizar la dirección personal del beneficiario)</label>
+                                            </b>
+                                        </div>
+                                    </div>
+                                    <div class="row">
+                                        <div class="col-md-12 input-group">
+                                            <label for="delFecha">Pueblo Indigena Originario Campesino (PIOC): </label>
+                                            <select 
+                                            name="pioc" 
+                                            class="form-control" 
+                                            [(ngModel)]="beneficiarioCondicion.beneficiario.pioc" 
+                                            #pioc="ngModel">
+                                                <option value="true">SI</option>
+                                                <option value="false">NO</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-12">
+                                            <b class="text-danger">*</b><label>Dirección</label>
+                                            <input 
+                                            type="text" 
+                                            [(ngModel)]="beneficiarioCondicion.beneficiario.direccion" 
+                                            name="direccion" 
+                                            class="form-control"
+                                            #direccion="ngModel" 
+                                            [ngClass]="{'is-invalid animated shake': direccion?.errors && (direccion?.touched || direccion?.dirty), 'is-valid':direccion?.valid}"
+                                            autocomplete="off"
+                                            (ngModelChange)="beneficiarioCondicion.beneficiario.direccion = $event.toUpperCase()"
+                                            required>
+                                            <div class="invalid-feedback">
+                                                <strong *ngIf="direccion?.errors?.required">
+                                                    Campo requerido
+                                                </strong>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
                             </div>
                         </div>
                     </div>

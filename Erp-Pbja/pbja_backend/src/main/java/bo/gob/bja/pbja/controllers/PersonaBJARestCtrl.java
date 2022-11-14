@@ -57,7 +57,7 @@ public class PersonaBJARestCtrl {
             Integer contadorGestante = 0;
             for (PersonaBJA personaBJA : personas) {
                 switch (personaBJA.getTipo()) {
-                    case "GESTANTE":
+                    case "MADRE":
                         contadorGestante++;
                         break;
                     case "TITULAR":
@@ -75,7 +75,7 @@ public class PersonaBJARestCtrl {
 
             if(contadorGestante == 2){
                 response.put("mensaje", "Existe más de un registro del Documento ".concat(documento)
-                .concat(" como GESTANTE en la Base de Datos. Favor coordinar con su informático departamental, para su corrección."));
+                .concat(" como MADRE en la Base de Datos. Favor coordinar con su informático departamental, para su corrección."));
                 response.put("repetido", "si");
                 return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
             }

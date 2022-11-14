@@ -103,6 +103,7 @@ export class AdministradorSuppvComponent implements OnInit {
   verSuspencionSubsidio: boolean = true;
   verFumRango: boolean = true;
   verHistoricoVisible: boolean = false;
+  verTransferencia: boolean = false;
 
   modalOptions: NgbModalOptions;
   modalOptionsGrande: NgbModalOptions;
@@ -2789,74 +2790,79 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   createControl(): void {
-    console.log(this.paqueteHabilitadoNuevoEdicion);
-    // if(this.fechaControlMedico != undefined
-    //     && this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv != undefined
-    //     && this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud != undefined){
-    //   swal.fire({
-    //     title: 'Pregunta',
-    //     text: '¿Está seguro de habilitar el Paquete?',
-    //     icon: 'question',
-    //     showCancelButton: true,
-    //     confirmButtonColor: '#00acac',
-    //     cancelButtonColor: '#d33',
-    //     confirmButtonText: 'SI'
-    //   })
-    //   .then((result) => {
-    //     if(result.value){
+    if(this.fechaControlMedico != undefined
+        && this.paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv != undefined
+        && this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud != undefined){
+      swal.fire({
+        title: 'Pregunta',
+        text: '¿Está seguro de habilitar el Paquete?',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonColor: '#00acac',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'SI'
+      })
+      .then((result) => {
+        if(result.value){
 
-    //       this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl = formatdatepicker(this.fechaControlMedico);
-    //       this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitadoNuevoEdicion.controlSubsidio)
-    //       .subscribe((response) => {
-    //         this.paqueteHabilitadoNuevoEdicion.controlSubsidio = response.controlSubsidio;
+          if(this.verTransferencia){
+            this.beneficiarioService.updateBeneficiario(this.beneficiarioCondicion.beneficiario)
+            .subscribe((response) => {
 
-    //         this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoNuevoEdicion)
-    //         .subscribe((response) => {
-    //           this.paqueteHabilitadoNuevoEdicion = response.paqueteHabilitado;
-    //           switch (this.paqueteHabilitadoNuevoEdicion.numeroPaquete) {
-    //             case 1:
-    //               this.paqueteHabilitado = this.paqueteHabilitadoNuevoEdicion;
-    //               this.fechaDesdeVigencia = this.fechaDesdeVigenciaNuevoEdicion;
-    //               this.fechaHastaVigencia = this.fechaHastaVigenciaNuevoEdicion;
-    //               this.chFondo1 = this.colorHabilitadoFondo1;
-    //               break;
-    //             case 2:
-    //               this.paqueteHabilitado2 = this.paqueteHabilitadoNuevoEdicion;
-    //               this.fechaDesdeVigencia2 = this.fechaDesdeVigenciaNuevoEdicion;
-    //               this.fechaHastaVigencia2 = this.fechaHastaVigenciaNuevoEdicion;
-    //               this.chFondo2 = this.colorHabilitadoFondo2;
-    //               break;
-    //             case 3:
-    //               this.paqueteHabilitado3 = this.paqueteHabilitadoNuevoEdicion;
-    //               this.fechaDesdeVigencia3 = this.fechaDesdeVigenciaNuevoEdicion;
-    //               this.fechaHastaVigencia3 = this.fechaHastaVigenciaNuevoEdicion;
-    //               this.chFondo3 = this.colorHabilitadoFondo3;
-    //               break;
-    //             case 4:
-    //               this.paqueteHabilitado4 = this.paqueteHabilitadoNuevoEdicion;
-    //               this.fechaDesdeVigencia4 = this.fechaDesdeVigenciaNuevoEdicion;
-    //               this.fechaHastaVigencia4 = this.fechaHastaVigenciaNuevoEdicion;
-    //               this.chFondo4 = this.colorHabilitadoFondo4;
-    //               break;
-    //           }
-    //           this.close();
+            });
+          }
+          this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl = formatdatepicker(this.fechaControlMedico);
+          this.controlSubsidioService.createControlSubsidio(this.paqueteHabilitadoNuevoEdicion.controlSubsidio)
+          .subscribe((response) => {
+            this.paqueteHabilitadoNuevoEdicion.controlSubsidio = response.controlSubsidio;
 
-    //           this.mostrarMensajeRegistroControles(response.paqueteHabilitado.numeroFormularioSuppv, response.mensaje);
+            this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoNuevoEdicion)
+            .subscribe((response) => {
+              this.paqueteHabilitadoNuevoEdicion = response.paqueteHabilitado;
+              switch (this.paqueteHabilitadoNuevoEdicion.numeroPaquete) {
+                case 1:
+                  this.paqueteHabilitado = this.paqueteHabilitadoNuevoEdicion;
+                  this.fechaDesdeVigencia = this.fechaDesdeVigenciaNuevoEdicion;
+                  this.fechaHastaVigencia = this.fechaHastaVigenciaNuevoEdicion;
+                  this.chFondo1 = this.colorHabilitadoFondo1;
+                  break;
+                case 2:
+                  this.paqueteHabilitado2 = this.paqueteHabilitadoNuevoEdicion;
+                  this.fechaDesdeVigencia2 = this.fechaDesdeVigenciaNuevoEdicion;
+                  this.fechaHastaVigencia2 = this.fechaHastaVigenciaNuevoEdicion;
+                  this.chFondo2 = this.colorHabilitadoFondo2;
+                  break;
+                case 3:
+                  this.paqueteHabilitado3 = this.paqueteHabilitadoNuevoEdicion;
+                  this.fechaDesdeVigencia3 = this.fechaDesdeVigenciaNuevoEdicion;
+                  this.fechaHastaVigencia3 = this.fechaHastaVigenciaNuevoEdicion;
+                  this.chFondo3 = this.colorHabilitadoFondo3;
+                  break;
+                case 4:
+                  this.paqueteHabilitado4 = this.paqueteHabilitadoNuevoEdicion;
+                  this.fechaDesdeVigencia4 = this.fechaDesdeVigenciaNuevoEdicion;
+                  this.fechaHastaVigencia4 = this.fechaHastaVigenciaNuevoEdicion;
+                  this.chFondo4 = this.colorHabilitadoFondo4;
+                  break;
+              }
+              this.close();
 
-    //         });
-    //       });
+              this.mostrarMensajeRegistroControles(response.paqueteHabilitado.numeroFormularioSuppv, response.mensaje);
 
-    //     }
-    //   });
+            });
+          });
 
-    // }
-    // else {
-    //   swal.fire(
-    //     "Alerta!!",
-    //     `<b>Mensaje:</b> : Debe de llenar obligatoriamente, los campos con <b>*</b>`,
-    //     "warning"
-    //   );
-    // }
+        }
+      });
+
+    }
+    else {
+      swal.fire(
+        "Alerta!!",
+        `<b>Mensaje:</b> : Debe de llenar obligatoriamente, los campos con <b>*</b>`,
+        "warning"
+      );
+    }
 
   }
 
@@ -3454,6 +3460,11 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   verificaTransferencia(){
-    console.log("entro...");
+    if(this.asignacionCentroSaludMostrar.documentoAsignacion.medico.idpersona != this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud.documentoAsignacion.medico.idpersona){
+      this.beneficiarioCondicion.beneficiario.pioc = false;
+      this.beneficiarioCondicion.beneficiario.direccion = "";
+
+      this.verTransferencia = true;
+    }
   }
 }

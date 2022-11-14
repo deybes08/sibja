@@ -5,27 +5,31 @@
     </div>
     <div class="col-md-11 ">
         <div class="row">
-            <div class="col-md-10">
-                <b>Beneficiaria del S.U.P.P.V.</b>
-                <h5 class="text-success">
-                    <b>{{subsidio.embarazo.beneficiarioCondicion.beneficiario.primerApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.segundoApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.nombres}}</b>
-                </h5>
-                <div class="row">
-                  <div class="col-md-3" *ngIf="subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento == ''">
-                    <b>Nro. Documento:</b> {{ subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento}}
-                  </div>
-                  <div class="col-md-3" *ngIf="subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento != ''">
-                    <b>Nro. Documento:</b> {{ subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento}}
-                  </div>
-                  <div class="col-md-3"><b>Nacimiento:</b> {{subsidio.embarazo.beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</div>
-                  <div class="col-md-3"><b>Celular:</b> {{ subsidio.embarazo.beneficiarioCondicion.beneficiario.celular}}</div>
+            <div class="col-md-12">
+              <div class="row">
+                <div class="col-md-8 input-group">
+                  <b>Nombre de la Beneficiaria: </b>
+                  <h4 class="text-success">
+                      <b>{{subsidio.embarazo.beneficiarioCondicion.beneficiario.primerApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.segundoApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.nombres}}</b>
+                  </h4>
                 </div>
-            </div>
-            <div class="col-md-2">
-                <p class="card-text" *ngIf="menorDeEdadMensaje.length != 0" 
-                style="background-color:blue;color:white;font-size:10pt; font-family:Verdana;text-align:center;">
-                    <b>{{ menorDeEdadMensaje}}</b>
-                </p>
+                <div class="col-md-4">
+                  <p class="card-text" *ngIf="menorDeEdadMensaje.length != 0" 
+                  style="background-color:blue;color:white;font-size:10pt; font-family:Verdana;text-align:center;">
+                      <b>{{ menorDeEdadMensaje}}</b>
+                  </p>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-md-3" *ngIf="subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento == ''">
+                  <b>Nro. Documento: </b><label style="font-size:12pt;">{{ subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento}}</label>
+                </div>
+                <div class="col-md-3" *ngIf="subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento != ''">
+                  <b>Nro. Documento: </b><label style="font-size:12pt;">{{ subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento}}</label>
+                </div>
+                <div class="col-md-3"><b>Nacimiento: </b><label style="font-size:12pt;">{{subsidio.embarazo.beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</label></div>
+                <div class="col-md-3"><b>Celular: </b><label style="font-size:12pt;">{{ subsidio.embarazo.beneficiarioCondicion.beneficiario.celular}}</label></div>
+              </div>
             </div>
         </div>
         <div class="row">
@@ -50,12 +54,11 @@
         <div class="col-md-6">
           <div class="input-group">
             <input
-              type="text" [(ngModel)]="buscarBeneficiario.nroDocumento"
+              type="number" [(ngModel)]="buscarBeneficiario.nroDocumento"
               name="documentoB" class="form-control"
               placeholder="Documento Identidad" #documentoB="ngModel"
               [ngClass]="{'is-invalid': documentoB?.errors && (documentoB?.touched || documentoB?.dirty),
-              'is-valid':documentoB?.valid}" 
-              (ngModelChange)="buscarBeneficiario.nroDocumento = $event.toUpperCase()">
+              'is-valid':documentoB?.valid}">
             <h2> - </h2>
             <input
               type="text" [(ngModel)]="buscarBeneficiario.complemento"
