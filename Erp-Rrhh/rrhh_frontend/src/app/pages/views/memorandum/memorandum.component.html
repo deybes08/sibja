@@ -125,23 +125,31 @@
         <div class="row p-b-5">
             <div class="col-md-4 text-left">Total: {{total}}</div>
             <div class="col-md-8 text-right">
-                <a 
+                <button 
                 href="javascript:void(0)" 
                 title="NUEVO REGISTRO DE MEMORANDUM" 
-                class="btn btn-md btn-primary" 
+                class="btn btn-md btn-primary mr-1" 
                 [hidden]="!verMemorandums" 
                 (click)="amMemorandum(undefined, am)">
                     <i class="fa fa-plus"></i>
-                </a>
+                </button>
 
-                <a 
+                <button 
                 href="javascript:void(0)" 
                 title="NUEVO REGISTRO DE MEMORANDUM" 
-                class="btn btn-md btn-primary" 
+                class="btn btn-md btn-primary mr-1" 
                 [hidden]="!verMemorandumsDesignacion" 
                 (click)="amMemorandumDesignacion(undefined, amDesignacion)">
                     <i class="fa fa-plus"></i>
-                </a>
+                </button>
+
+                <button 
+                href="javascript:void(0)" 
+                title="REPORTE DE MUNICIPIOS ASIGNADOS" 
+                class="btn btn-md btn-info mr-1"  
+                (click)="amMemorandum(undefined, am)">
+                    <i class="fa fa-file-pdf"></i>
+                </button>
 
                 <a 
                 href="javascript:void(0)" 

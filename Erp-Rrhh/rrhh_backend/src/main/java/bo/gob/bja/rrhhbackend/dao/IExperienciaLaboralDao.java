@@ -23,6 +23,6 @@ public interface IExperienciaLaboralDao extends JpaRepository<ExperienciaLaboral
 
     @Query(value = "select el.*, fp.idpersona from rrhh.experiencia_laboral el\n" +
             "inner join rrhh.file_personal fp on fp.id_file_personal = el.id_file_personal\n" +
-            "where fp.idpersona = :idPersona and el.ruta_respaldo is not null;", nativeQuery = true)
+            "where fp.idpersona = :idPersona and el.ruta_respaldo is not null order by el.fecha_inicio desc;", nativeQuery = true)
     List<ExperienciaLaboral> findByIdPersona(Long idPersona);
 }
