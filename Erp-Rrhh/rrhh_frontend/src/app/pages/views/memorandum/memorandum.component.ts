@@ -26,6 +26,7 @@ import { Municipio } from '../../../entities/Municipio';
 import { AsignacionMunicipio } from '../../../entities/AsignacionMunicipio';
 import {catchError} from 'rxjs/operators';
 import {throwError} from 'rxjs';
+import { ReporteKardexMunicipioService } from '../reporte-kadex-municipio/reporte-kardex-municipio.service';
 
 @Component({
   selector: 'app-memorandum',
@@ -68,6 +69,8 @@ export class MemorandumComponent implements OnInit {
   modalOptions: NgbModalOptions;
   modalOptionsAsignar: NgbModalOptions;
   modalOptionsReporteAsignar: NgbModalOptions;
+  modalOptionsPdf: NgbModalOptions;
+  cargandoReporte: Boolean = false;
 
   rutaImagen: string = `${environment.host}/api/uploads/img/`;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
@@ -97,7 +100,8 @@ export class MemorandumComponent implements OnInit {
     private departamentoService: DepartamentoService,
     private infraestructuraService: InfraestructuraService,
     private provinciaService: ProvinciaService,
-    private municipioService: MunicipioService
+    private municipioService: MunicipioService,
+    private reporteKardexMunicipioService: ReporteKardexMunicipioService
   ) {
     this.modalOptions= {
       backdrop: 'static',
@@ -117,6 +121,12 @@ export class MemorandumComponent implements OnInit {
       keyboard: false,
       size: 'xl'
     }
+    this.modalOptionsPdf = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: 'xl'
+    };
   }
 
   ngOnInit() {
@@ -283,8 +293,6 @@ export class MemorandumComponent implements OnInit {
       if(memorandumDesignacion!=undefined){
         this.editarMemorandum = true;
         this.memorandumDesignacion = memorandumDesignacion;
-        
-        console.log(this.memorandumDesignacion.infraestructura.idInfraestructura);
 
         this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
         this.titulo = 'Editar Registro';
@@ -505,6 +513,36 @@ export class MemorandumComponent implements OnInit {
     reporte.width = '100%';
     reporte.height = '600px';
     document.getElementById('pdfvizualizador').appendChild(reporte); 
+  }
+
+  getCargarReporte(mPdf) {
+    this.ngModal.open(mPdf, this.modalOptionsPdf);
+    this.cargandoReporte = true;
+    this.deletehijo();
+  }
+
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteKardexAsignacionMunicipio();
+  }
+
+  getReporteKardexAsignacionMunicipio() {
+    
+    this.reporteKardexMunicipioService.postReporteEscalaSalarialPdf(this.empleado.idpersona).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
   }
 
   closeReporteModal(): void {

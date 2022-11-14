@@ -471,7 +471,6 @@ export class DocumentoAsignacionComponent implements OnInit {
     }    
   }
 
-  //////////////////////
   getCargarReporteMedico(tipoPersonal, reporteModal, tipo){
     if (tipo === 'pdf') {
       this.ngModal.open(reporteModal, this.modalOptionsReporte);
