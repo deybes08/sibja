@@ -71,6 +71,7 @@ export class MemorandumComponent implements OnInit {
   modalOptionsReporteAsignar: NgbModalOptions;
   modalOptionsPdf: NgbModalOptions;
   cargandoReporte: Boolean = false;
+  tituloReporte: string = 'Reporte de kardex de asignacion de municipios';
 
   rutaImagen: string = `${environment.host}/api/uploads/img/`;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
@@ -141,8 +142,6 @@ export class MemorandumComponent implements OnInit {
         }
       }
     );
-
-    
 
     this.ruta = '/filepersonal';
     this.buscar = '';    
