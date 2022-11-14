@@ -297,7 +297,7 @@
                             <th>Fecha Ingreso</th>
                             <th>Fecha Fin</th>
                             <th>Cargo</th>
-                            <th>Infraestructura</th>
+                            <th>Coordinación</th>
                             <th>Piso</th>
                             <th>Área</th>
                             <th>Estado</th>
@@ -484,7 +484,7 @@
                 </div>
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b>
-                    <label><b>Infraestructura</b></label>
+                    <label><b>Coordinación</b></label>
                     <select
                         class="form-control small p-l-5 p-r-5"
                         name="infraestructura"
@@ -561,7 +561,7 @@
                     [ngClass]="{'is-invalid animated shake': detalle?.errors && (detalle?.touched || detalle?.dirty), 'is-valid':detalle?.valid}"
                     (ngModelChange)="cargarDatos(contrato)"  
                     required>
-                        <option 
+                        <option
                         *ngFor="let organigramaDetalle of organigramaDetalles" 
                         [ngValue]="organigramaDetalle">
                             {{organigramaDetalle.cargos.descripcion + '  -  ' + organigramaDetalle.item}}
