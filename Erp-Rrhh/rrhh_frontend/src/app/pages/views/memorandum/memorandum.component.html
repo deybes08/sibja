@@ -271,9 +271,13 @@
                             <td>
                                 <span class="btn btn-warning btn-xs" *ngIf="!memorandumDesignacion.memorandumActivo">INACTIVO</span>
                                 <span class="btn btn-success btn-xs" *ngIf="memorandumDesignacion.memorandumActivo">ACTIVO</span>
+                                <br>
+                                <span class="btn btn-default btn-xs" *ngIf="memorandumDesignacion.cerrado">CERRADO</span>
+                                <span class="btn btn-default btn-xs" *ngIf="memorandumDesignacion.memorandumActivo && !memorandumDesignacion.cerrado">ABIERTO</span>
                             </td>
                             <td>
                                 <button 
+                                    *ngIf="memorandumDesignacion.memorandumActivo && !memorandumDesignacion.cerrado"
                                     class="btn btn-purple" 
                                     type="button" 
                                     title="ASIGNAR MUNICIPIOS"
@@ -283,7 +287,7 @@
                                 </button>
 
                                 <button 
-                                    *ngIf="memorandumDesignacion.memorandumActivo"
+                                    *ngIf="memorandumDesignacion.memorandumActivo && !memorandumDesignacion.cerrado"
                                     class="btn btn-warning ml-2" 
                                     type="button" 
                                     title="EDITAR ASIGNACIÓN"
@@ -496,6 +500,15 @@
     </div>
     <div class="modal-footer">
         <button 
+            *ngIf="editarMemorandum"
+            class="btn btn-default" 
+            (click)="cerrarMemo()" 
+            [disabled]="myForm.invalid">
+                <i class="fas fa-ban"></i> 
+                Cerrar Memorandum
+        </button>
+
+        <button 
             *ngIf="!editarMemorandum"
             class="btn btn-success" 
             (click)="createMemorandumDesignacion()" 
@@ -511,6 +524,7 @@
                 <i class="fas fa-edit"></i> 
                 Editar
         </button>
+        
         <button 
             class="btn btn-danger" 
             (click)="close()">

@@ -140,4 +140,8 @@ export class MemorandumService {
     return this.http.get<any>(`${this.hostDesignacion}/reporte/${id}`, httpOptionsPDF);
   }
 
+  cerrarAsignacionMunicipio(id: number): Observable<any> {
+    return this.http.get<any>(`${this.hostDesignacion}/cerrar/${id}`);
+  }
+
 }
