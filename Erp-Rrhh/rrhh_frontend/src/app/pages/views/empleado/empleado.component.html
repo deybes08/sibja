@@ -1075,6 +1075,7 @@
           name="tipoS" 
           [(ngModel)]="medico.tipoSangre"
           >
+            <option [ngValue]="''"></option>
             <option [ngValue]="'ORH(+)'">ORH(+)</option>
             <option [ngValue]="'O(-)'">O(-)</option>
             <option [ngValue]="'A(+)'">A(+)</option>
@@ -1195,7 +1196,6 @@
 
       <div class="form-row">
         <div class="form-group col-md-3">
-          <b class="text-danger">*</b>
           <label for="matriculaColegioMedico">Matricula profesional</label>
           <input 
           type="text" 

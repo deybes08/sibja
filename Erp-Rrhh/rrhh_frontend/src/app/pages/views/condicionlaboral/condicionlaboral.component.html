@@ -162,6 +162,7 @@
                 class="form-control" 
                 [(ngModel)]="tipo" 
                 (ngModelChange)="(opcionCombos(tipo))">
+                    <option value="undefined" disabled>Elegir Condición laboral</option>
                     <option value="contrato">CONTRATO</option>
                     <option value="planta">PLANTA</option>
                 </select>
@@ -173,6 +174,7 @@
                 name="tipoContrato" 
                 [(ngModel)]="tipoContrato" 
                 (ngModelChange)="(getContratos())">
+                    <option value="undefined" disabled>Elegir Condición laboral</option>
                     <option 
                     *ngFor="let tipoContrato of tipoContratos" 
                     [ngValue]="tipoContrato">
@@ -190,6 +192,7 @@
                 name="entidad" 
                 [(ngModel)]="entidad" 
                 (ngModelChange)="(getAllDasByEntidad(entidad))">
+                    <option value="undefined" disabled>Elegir Condición laboral</option>
                     <option 
                     *ngFor="let entidad of entidades" 
                     [ngValue]="entidad">
@@ -205,6 +208,7 @@
                 name="direccionAdministrativa" 
                 [(ngModel)]="direccionAdministrativa" 
                 (ngModelChange)="(getAllUnidadOrganizacionalByDa(direccionAdministrativa))">
+                    <option value="undefined" disabled>Elegir Condición laboral</option>
                     <option 
                     *ngFor="let direccionAdministrativa of direccionAdministrativas" 
                     [ngValue]="direccionAdministrativa">
@@ -220,6 +224,7 @@
                 name="unidadOrganizacional" 
                 [(ngModel)]="unidadOrganizacional" 
                 (ngModelChange)="(validarBotones(tipo, unidadOrganizacional))">
+                    <option value="undefined" disabled>Elegir Condición laboral</option>
                     <option 
                     *ngFor="let unidadOrganizacional of unidadesOrganizacionales" 
                     [ngValue]="unidadOrganizacional">
@@ -294,7 +299,7 @@
                             <th>Cargo</th>
                             <th>Infraestructura</th>
                             <th>Piso</th>
-                            <th>oficina</th>
+                            <th>Área</th>
                             <th>Estado</th>
                             <th>Obciones</th>
                         </tr>
@@ -524,7 +529,7 @@
                 </div>
                 <div class="fom-group col-md-12 mt-3">
                     <b class="text-danger">*</b>
-                    <label><b>Oficina</b></label>
+                    <label><b>Área</b></label>
                     <select
                     class="form-control small p-l-5 p-r-5"
                     name="oficina"
