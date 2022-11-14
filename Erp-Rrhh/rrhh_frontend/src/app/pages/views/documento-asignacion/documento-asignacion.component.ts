@@ -134,7 +134,6 @@ export class DocumentoAsignacionComponent implements OnInit {
   buscarEmpleado() {
 
     this.medicos = [];
-    console.log(this.buscar);
     this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
     .subscribe((response) => {
       this.medicos = response.content;
@@ -152,9 +151,10 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.medico = medico;
     this.titulomodal = `Asignación de centros de salud al médico: ${this.medico.nombres +' '+ this.medico.primerApellido + ' ' + (this.medico.segundoApellido!=''?this.medico.segundoApellido:'')}`;
     this.ngModal.open(modalAsignacion, this.modalOptions);
+
+    this.getEmpleado(medico);
     this.getBuscarDocumentacionAsignacion();
     this.getMemorandumDesignacionActivo();
-    this.getEmpleado(medico);
     this.getMunicipiosAsignados();
   }
 
@@ -214,7 +214,6 @@ export class DocumentoAsignacionComponent implements OnInit {
   nuevaAsignacion(){
     if ( this.condicionLaboral !== null ) {
       this.documentoAsignacion = new DocumentoAsignacion();
-      console.log('DocumentoAsignacion:', this.documentoAsignacion);
       this.verDetalleAsignacion = false;
       this.verFormularioRegistro = true;
     } else {
@@ -223,7 +222,6 @@ export class DocumentoAsignacionComponent implements OnInit {
   }
 
   create(): void {
-    console.log('ingreso al método de creación de asignacion');
     this.documentoAsignacion.medico = this.medico;
     this.documentoAsignacionService.createDocumentoAsignacion(this.documentoAsignacion)
     .subscribe((response) => {
@@ -263,6 +261,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.documentoAsignacion = documentoAsignacion;
     this.verDetalleAsignacion = false;
     this.verCentrosAsignados = true;
+    this.municipio = null;
     this.getAsignacionCentroSalud();
     this.getCentroSaludDisponibles();
   }
@@ -417,7 +416,6 @@ export class DocumentoAsignacionComponent implements OnInit {
   }
 
   finalizarAsignacion(){
-    console.log(this.documentoAsignacion.idDocumentoAsignacion);
     swal.fire({
       title: 'Estás seguro?',
       text: 'Si continua, NO podrá asignar más centros de salud al memorandum actual',
@@ -429,7 +427,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     })
     .then((result) => {
       if (result.value) {
-       
+      
         this.documentoAsignacionService.finalizarAsignacion(this.documentoAsignacion)
         .subscribe((response) => {
           swal.fire('Se finalizó la asignación de centros de salud', `${response.mensaje}`, 'success');
