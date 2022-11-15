@@ -34,10 +34,10 @@ export class ComisionestudioComponent implements OnInit {
   endDate     = new FormControl(new Date());
 
   constructor(private comisionEstudioService: ComisionestudioService, private ngModal:NgbModal, private loginService: LoginService,
-    private empleadoService: EmpleadoService, private vacacionService: VacacionService, private activateRoute: ActivatedRoute) { 
+    private empleadoService: EmpleadoService, private vacacionService: VacacionService, private activateRoute: ActivatedRoute) {
       this.modalOptions= {
         backdrop: 'static',
-        backdropClass: 'customBackdrop',      
+        backdropClass: 'customBackdrop',
         keyboard: false
       };
     }
@@ -83,8 +83,8 @@ export class ComisionestudioComponent implements OnInit {
   }
 
   amComisionEstudio(comisionEstudio, am){
-    this.ngModal.open(am, this.modalOptions);    
-    if (comisionEstudio !== undefined) {      
+    this.ngModal.open(am, this.modalOptions);
+    if (comisionEstudio !== undefined) {
       this.titulo = 'Edicion de Registro';
       this.comisionEstudio = comisionEstudio;
       this.nuevo = false;
@@ -99,7 +99,6 @@ export class ComisionestudioComponent implements OnInit {
     if ( this.estadoBoton == true){
       this.comisionEstudio.filePersonal = this.filePersonal;
       this.comisionEstudio.estadoJustificacion = "Solicitado";
-      console.log(this.comisionEstudio);
       this.comisionEstudioService.createComisionEstudio(this.comisionEstudio)
       .subscribe((response) => {
         this.close();
@@ -119,7 +118,7 @@ export class ComisionestudioComponent implements OnInit {
         this.getComisionEstudioByFilePersonal();
       });
     }
-    
+
   }
 
   update(): void {

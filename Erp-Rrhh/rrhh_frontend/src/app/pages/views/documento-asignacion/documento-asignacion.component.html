@@ -8,11 +8,11 @@
                 <div class="input-group">
                     <label class="col-form-label text-right p-r-5">Unidad Organizacional:</label>
                     <select
-                      name="iduo"
-                      id="iduo"
-                      class="form form-control"
-                      [(ngModel)]="iduo"
-                      (change)="getEmpleadoMedico()"
+                    name="iduo"
+                    id="iduo"
+                    class="form form-control"
+                    [(ngModel)]="iduo"
+                    (change)="getEmpleadoMedico()"
                     >
                         <option value="undefined" disabled>Seleccione una opción</option>
                         <option *ngFor="let item of unidades" [value]="item.iduo">
@@ -20,7 +20,7 @@
                             <span *ngIf="item.iduo!=2">{{ item.descripcion }}</span>                            
                         </option>
                     </select>
-                  </div>
+                </div>
             </div>
             <div class="col-md-3">
                 <div class="input-group">
@@ -124,7 +124,7 @@
                                 <button 
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-info ml-1" 
-                                title="ASIGNAR CENTRO DE SALUD"
+                                title="REPORTE DE CENTROS DE SALUD"
                                 [disabled]="estadoBoton == false" 
                                 (click)="getCargarReporte(mPdf, medico.idpersona)">
                                     <i class="fa fa-file-pdf"></i>
@@ -531,18 +531,18 @@
 <!-- modal reporte Medicos-->
 <ng-template #reporteModal let-c="close" let-d="dismiss">
     <div class="modal-header">
-      <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i></button>
+        <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i></button>
     </div>
     <div class="modal-body">
         <div class="alert alert-info" *ngIf="cargando">
             <span class="spinner align-bottom"></span> <br>
             <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>      
-          </div>
+        </div>
         <div id="pdfvizualizadorMedico">
         </div>
     </div>  
     <div class="modal-footer">        
         <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i> Cerrar</button>
     </div>
-  </ng-template>
-  <!-- fin modal reporte Medicos-->
+</ng-template>
+<!-- fin modal reporte Medicos-->

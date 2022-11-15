@@ -30,7 +30,7 @@ export class EmpleadoService {
 
   get notificarUpload(): EventEmitter<any> {
     return this._notificarUpload;
-  }  
+  }
 
   get notificarUploadMedico(): EventEmitter<any> {
     return this._notificarUploadMedico;
@@ -152,7 +152,6 @@ export class EmpleadoService {
     let formData = new FormData();
     formData.append('archivo', archivo);
     formData.append('id', id);
-    console.log("subiendo:"+formData);
 
     let httpHeaders = new HttpHeaders();
     let token = this.loginService.token;
@@ -172,7 +171,6 @@ export class EmpleadoService {
     let formData = new FormData();
     formData.append('archivo', archivo);
     formData.append('id', id);
-    console.log("subiendo:"+formData);
 
     let httpHeaders = new HttpHeaders();
     let token = this.loginService.token;
@@ -192,7 +190,6 @@ export class EmpleadoService {
     let formData = new FormData();
     formData.append('archivo', archivo);
     formData.append('id', id);
-    console.log("subiendo:"+formData);
 
     let httpHeaders = new HttpHeaders();
     let token = this.loginService.token;
@@ -218,11 +215,11 @@ export class EmpleadoService {
 
   getReporteEmpleados(tipo: string, personal: string): Observable<any> {
     return this.http.get<any>(`${this.host}/reporte/${tipo}/${personal}`, httpOptionsPDF);
-  } 
+  }
 
-  getReporteEmpleadosExcel(personal: string): Observable<any> { 
+  getReporteEmpleadosExcel(personal: string): Observable<any> {
     return this.http.post<any>(`${this.host}/reporte/excel/${personal}`, httpOptionsPDF);
-  } 
+  }
 
   getEmpleadoMedicoInfraestructura(buscar: string, page: number, id:number): Observable<any> {
     return this.http.get<any>(`${this.host}/medico/infraestructura/${page}/${buscar}/${id}`);
@@ -232,7 +229,7 @@ export class EmpleadoService {
     return this.http.get<any>(`${this.host}/administrativo/infraestructura/${page}/${buscar}/${id}`);
   }
 
-  
+
   getReporteMedicosCoordinacion(tipo: string, id:number): Observable<any> {
     return this.http.get<any>(`${this.host}/reporte/medico/${tipo}/${id}`, httpOptionsPDF);
   }

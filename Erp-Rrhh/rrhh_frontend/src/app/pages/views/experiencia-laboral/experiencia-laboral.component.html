@@ -354,6 +354,11 @@
               [nzValue]="option"
             ></nz-option>
           </nz-select>
+          <div class="invalid-feedback">
+            <strong *ngIf="concepto?.errors?.required">
+              Campo requerido
+            </strong>
+          </div>
         </div>
       </div>
       <div class="form-group row" id="fechas">

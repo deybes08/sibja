@@ -52,9 +52,9 @@ export class OficinaComponent implements OnInit {
   nombreReporte: string;
 
   constructor(
-    private ngModal: NgbModal, 
+    private ngModal: NgbModal,
     private oficinaService: OficinaService,
-    private pisoService: PisoService, 
+    private pisoService: PisoService,
     private infraestructuraService: InfraestructuraService
   ) {
     this.modalOptions = {
@@ -113,7 +113,7 @@ export class OficinaComponent implements OnInit {
       .subscribe((response) => {
         this.getBuscarOficina()
         this.close();
-        
+
         swal.fire({
           title: 'Nuevo Registro',
           html:
@@ -182,7 +182,7 @@ export class OficinaComponent implements OnInit {
   }
 
   cambioPagina(event) {
-    this.pagina = event-1; 
+    this.pagina = event-1;
     this.getBuscarOficina();
   };
 
@@ -191,14 +191,13 @@ export class OficinaComponent implements OnInit {
   }
 
   getCargarReporte(reporteModal, tipo){
-    console.log(tipo);
     this.parametrosReporteOficina.tipo = tipo;
     if (tipo === 'pdf') {
       this.ngModal.open(reporteModal, this.modalOptionsReporte);
       this.deletehijo();
     } else {
       this.getReporte(tipo);
-    }        
+    }
   }
 
   deletehijo() {
@@ -225,7 +224,7 @@ export class OficinaComponent implements OnInit {
     });
   }
 
-  visualizarReporte(tipo) {   
+  visualizarReporte(tipo) {
     if (tipo === 'pdf') {
       const reporte = document.createElement('embed');
       reporte.setAttribute('style', 'display:block;');

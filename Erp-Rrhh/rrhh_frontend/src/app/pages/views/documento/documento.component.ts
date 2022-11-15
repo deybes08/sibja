@@ -270,7 +270,6 @@ export class DocumentoComponent implements OnInit {
     this.documentoService.getRequisitosAsignadoByGestionAndFilePersonal(this.gestion, this.filePersonal)
     .subscribe((response) => {
       this.requisitosAsignados = response;
-      console.log('verificacionAsignado:', this.requisitosAsignados);
     });
   }
 

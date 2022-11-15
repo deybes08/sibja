@@ -114,7 +114,7 @@ export class FilepersonalComponent implements OnInit {
 
   recuperarvalorBusqueda(){
     if(localStorage.getItem('vb')=='null' || localStorage.getItem('vb')==undefined){
-      this.buscar= 'ADMINISTRATIVO';
+      this.buscar= '';
     }else{
       this.buscar=localStorage.getItem('vb');
     }
@@ -218,7 +218,6 @@ export class FilepersonalComponent implements OnInit {
 
   getCargarReporteFilePersonal() {
     this.cargandoReporte = true;
-    console.log('parametros', this.parametrosReporteFile);
     this.filePersonalService.getReporteFilePersonal(this.parametrosReporteFile).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');

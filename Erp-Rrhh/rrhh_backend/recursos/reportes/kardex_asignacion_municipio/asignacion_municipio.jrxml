@@ -5,7 +5,7 @@
 		<![CDATA[bnVjbGVvLnBlcnNvbmEgLDE1LDE1LGQ1YmJlODA0LTNlMzItNGJlNi04Yzg2LWM1NDkyNzBiNTYy
 Zjs=]]>
 	</property>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="localhost_05"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Desarrollo"/>
 	<parameter name="idpersona" class="java.lang.Long"/>
 	<parameter name="url_pie_pagina" class="java.lang.String"/>
 	<parameter name="url_logo_izquierda" class="java.lang.String"/>
@@ -56,7 +56,7 @@ WHERE
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" isBold="true"/>
 				</textElement>
-				<text><![CDATA[KARDEX DE ASIGNACION ESTABLECIMIENTOS DE SALUD]]></text>
+				<text><![CDATA[KARDEX DE ASIGNACION DE MUNICIPIOS]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="1" y="63" width="83" height="10" uuid="3ba7f5ef-5d1e-432f-abf5-363d7cfa61bb">

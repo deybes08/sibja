@@ -14,8 +14,6 @@ import javax.servlet.http.HttpServletResponse;
 import javax.sql.DataSource;
 
 import org.slf4j.LoggerFactory;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
@@ -26,9 +24,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.rrhhbackend.entities.Empleado;
-import bo.gob.bja.rrhhbackend.entities.Usuario;
 import bo.gob.bja.rrhhbackend.services.IEmpleadoService;
-import bo.gob.bja.rrhhbackend.services.IUsuarioService;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperExportManager;
@@ -56,16 +52,10 @@ public class ReporteAsignacionMunicipioRestCtrl {
     @Autowired
     private IEmpleadoService empleadoService;
 
-    @Autowired
-    private IUsuarioService usuarioService;
-
     private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReportesPermisoRestCtrl.class);
     
     @GetMapping("/reporte/asignacionMunicipio/{idPersona}")
     public void reporteFilePersonal(HttpServletResponse response, @PathVariable Long idPersona) throws JRException, IOException, SQLException {
-
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
-        Usuario usuario = usuarioService.findByUsuario(auth.getName());
         
         Empleado empleado = empleadoService.findById(idPersona);
 
@@ -82,8 +72,7 @@ public class ReporteAsignacionMunicipioRestCtrl {
         datos.put("url_pie_pagina", dirlogopie.toString());
         datos.put("url_logo_derecho", dirLogoDerecho.toString());
         datos.put("format", "pdf");
-        datos.put("usuario", usuario.getUsuario());
-        datos.put("idPersona", idPersona);
+        datos.put("idpersona", idPersona);
 
         try (Connection conexion = primaryDataSource.getConnection();) {
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);

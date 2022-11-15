@@ -26,6 +26,11 @@ import {HttpEventType} from '@angular/common/http';
   selector: "app-curso",
   templateUrl: "./curso.component.html",
   styleUrls: ["../../../app.component.css"],
+  styles: [
+    `nz-select {
+      width: 100%;
+    }`
+  ]
 })
 export class CursoComponent implements OnInit {
   curso: Curso;

@@ -12,46 +12,46 @@ import bo.gob.bja.registrarSistema.entities.Provincia;
 
 public interface IMunicipioDao extends JpaRepository<Municipio, Long> {
 
-    @Query(value = "select * \n"
-            + "from nucleo.municipio \n"
-            + "where id_provincia = ?2 and descripcion like concat('%' , replace(?1, '*', '%'), '%') \n"
-            + "order by municipio.codigo", countQuery = "select count(*) \n"
-            + "from nucleo.municipio \n"
-            + "where id_provincia = ?2 and descripcion like concat('%' , replace(?1, '*', '%'), '%')", nativeQuery = true)
-    Page<Municipio> findByDescripcionAndProvinciaOrderByDescripcionDesc(String descripcion, Provincia provincia,
-            Pageable pageable);
+        @Query(value = "select * \n"
+                        + "from nucleo.municipio \n"
+                        + "where id_provincia = ?2 and descripcion like concat('%' , replace(?1, '*', '%'), '%') \n"
+                        + "order by municipio.codigo", countQuery = "select count(*) \n"
+                                        + "from nucleo.municipio \n"
+                                        + "where id_provincia = ?2 and descripcion like concat('%' , replace(?1, '*', '%'), '%')", nativeQuery = true)
+        Page<Municipio> findByDescripcionAndProvinciaOrderByDescripcionDesc(String descripcion, Provincia provincia,
+                        Pageable pageable);
 
-    List<Municipio> findByProvinciaAndEstadoTrue(Provincia provincia);
+        List<Municipio> findByProvinciaAndEstadoTrue(Provincia provincia);
 
-    @Query(value = "select m.id_municipio, m.codigo,   m.descripcion || ' (' || p.descripcion || ')'  as descripcion ,  m.estado, m.idprovincia, m.id_provincia \n"
-            + "from nucleo.municipio m join nucleo.provincia p on m.id_provincia =p.id_provincia \n"
-            + "where not exists (select municipio.id_municipio \n"
-            + "					from nucleo.municipio \n"
-            + "					inner join rrhh.asignacion_municipio am \n"
-            + "					on municipio.id_municipio = am.id_municipio \n"
-            + "					inner join rrhh.memorandum_designacion md \n"
-            + "					on md.id_memorandum = am.id_memorandum \n"
-            + "					where am.id_memorandum = :idMemorandum \n"
-            + "					and m.id_municipio = municipio.id_municipio)\n"
-            + "and m.estado = true and p.id_departamento = :idDepartamento \n"
-            + "order by m.descripcion", nativeQuery = true)
-    List<Municipio> findMunicipiosLibrePorMemorandumAndProvincia(Long idMemorandum, Long idDepartamento);
+        @Query(value = "select m.id_municipio, m.codigo,   m.descripcion || ' (' || p.descripcion || ')'  as descripcion ,  m.estado, m.idprovincia, m.id_provincia \n"
+                        + "from nucleo.municipio m join nucleo.provincia p on m.id_provincia =p.id_provincia \n"
+                        + "where not exists (select municipio.id_municipio \n"
+                        + "					from nucleo.municipio \n"
+                        + "					inner join rrhh.asignacion_municipio am \n"
+                        + "					on municipio.id_municipio = am.id_municipio \n"
+                        + "					inner join rrhh.memorandum_designacion md \n"
+                        + "					on md.id_memorandum = am.id_memorandum \n"
+                        + "					where am.id_memorandum = :idMemorandum \n"
+                        + "					and m.id_municipio = municipio.id_municipio)\n"
+                        + "and m.estado = true and p.id_departamento = :idDepartamento \n"
+                        + "order by m.descripcion", nativeQuery = true)
+        List<Municipio> findMunicipiosLibrePorMemorandumAndProvincia(Long idMemorandum, Long idDepartamento);
 
-    @Query(value = "select m.* \n"
-            + "from rrhh.asignacion_municipio am \n"
-            + "inner join rrhh.memorandum_designacion md on md.id_memorandum = am.id_memorandum \n"
-            + "inner join rrhh.memorandum me on me.id_memorandum = md.id_memorandum \n"
-            + "inner join nucleo.municipio m on m.id_municipio = am.id_municipio \n"
-            + "where am.activo = true and me.idpersona = :idPersona", nativeQuery = true)
-    List<Municipio> findMunicipiosAsignadosAllMedico(Long idPersona);
+        @Query(value = "select m.* \n"
+                        + "from rrhh.asignacion_municipio am \n"
+                        + "inner join rrhh.memorandum_designacion md on md.id_memorandum = am.id_memorandum \n"
+                        + "inner join rrhh.memorandum me on me.id_memorandum = md.id_memorandum \n"
+                        + "inner join nucleo.municipio m on m.id_municipio = am.id_municipio \n"
+                        + "where am.activo = true and me.idpersona = :idPersona", nativeQuery = true)
+        List<Municipio> findMunicipiosAsignadosAllMedico(Long idPersona);
 
-    @Query(value = "select * \n"
-            + "from nucleo.municipio m \n"
-            + "where not exists (select * \n"
-            + "                                from nucleo.asignacion_redsalud_municipio arm \n"
-            + "                                where arm.id_municipio = m.id_municipio \n"
-            + "                                and arm.id_red_salud = :idRedSalud) \n"
-            + "and m.id_provincia = :idProvincia and m.estado = true", nativeQuery = true)
-    List<Municipio> findMunicipiosLibresByRedSaludAndProvincia(Long idProvincia, Long idRedSalud);
+        @Query(value = "select * \n"
+                        + "from nucleo.municipio m \n"
+                        + "where not exists (select * \n"
+                        + "                                from nucleo.asignacion_redsalud_municipio arm \n"
+                        + "                                where arm.id_municipio = m.id_municipio \n"
+                        + "                                and arm.id_red_salud = :idRedSalud) \n"
+                        + "and m.id_provincia = :idProvincia and m.estado = true", nativeQuery = true)
+        List<Municipio> findMunicipiosLibresByRedSaludAndProvincia(Long idProvincia, Long idRedSalud);
 
 }
