@@ -67,7 +67,7 @@ export class DocumentoAsignacionComponent implements OnInit {
   currenPage:number;
   totalElements:number;
   totalPages:number;
-  pagina:number=0;  
+  pagina:number=0;
 
   buscar:string;
   estado:string;
@@ -79,7 +79,7 @@ export class DocumentoAsignacionComponent implements OnInit {
   currenPageAsignacion:number;
   totalElementsAsignacion:number;
   totalPagesAsignacion:number;
-  paginaAsignacion:number=0;  
+  paginaAsignacion:number=0;
 
   buscarAsignacion:string = '';
   estadoAsignacion:string;
@@ -103,7 +103,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     private reporteService: ReportesService,
     private reporteServicePersonal: ReportePersonalService,
     private infraestructuraService: InfraestructuraService
-  ) { 
+  ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
@@ -125,7 +125,7 @@ export class DocumentoAsignacionComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.buscar = '';    
+    this.buscar = '';
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
     this.getAllInfraestructura();
     this.getUnidadesOrganizacionales(1);
@@ -361,12 +361,12 @@ export class DocumentoAsignacionComponent implements OnInit {
   }
 
   cambioPagina(event) {
-    this.pagina = event-1; 
+    this.pagina = event-1;
     this.buscarEmpleado();
   };
 
   cambioPaginaAsignacion(event) {
-    this.paginaAsignacion = event-1; 
+    this.paginaAsignacion = event-1;
     this.getBuscarDocumentacionAsignacion();
   };
 
@@ -390,7 +390,7 @@ export class DocumentoAsignacionComponent implements OnInit {
   }
 
   getReporteAsignacionEstablecimientoSalud(idPersona) {
-    
+
     this.reporteService.getReporteAsignacionPdf(idPersona).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
@@ -427,7 +427,6 @@ export class DocumentoAsignacionComponent implements OnInit {
     })
     .then((result) => {
       if (result.value) {
-      
         this.documentoAsignacionService.finalizarAsignacion(this.documentoAsignacion)
         .subscribe((response) => {
           swal.fire('Se finalizó la asignación de centros de salud', `${response.mensaje}`, 'success');
@@ -436,7 +435,6 @@ export class DocumentoAsignacionComponent implements OnInit {
 
       }
     });
-
   }
 
   getAllInfraestructura () {
@@ -445,10 +443,10 @@ export class DocumentoAsignacionComponent implements OnInit {
     });
   }
 
-  getUnidadesOrganizacionales (id) {    
+  getUnidadesOrganizacionales (id) {
     this.reporteServicePersonal.getUnidadesOrganizacionales(id).subscribe((data) => {
       this.unidades = data;
-      this.iduo = this.unidades[0].iduo;     
+      this.iduo = this.unidades[0].iduo;
       this.getEmpleadoMedico();
     });
   }
@@ -468,7 +466,7 @@ export class DocumentoAsignacionComponent implements OnInit {
       });
     }else{
       this.buscarEmpleado();
-    }    
+    }
   }
 
   getCargarReporteMedico(tipoPersonal, reporteModal, tipo){
@@ -477,7 +475,7 @@ export class DocumentoAsignacionComponent implements OnInit {
       this.deletehijoMedico(tipo, tipoPersonal);
     } else {
       this.getReportePersonal(tipo, tipoPersonal);
-    }        
+    }
   }
 
   getReportePersonal(tipo, tipoPersonal){
@@ -504,7 +502,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.getReportePersonal(tipo, tipoPersonal);
   }
 
-  visualizarReporteMedico(tipo) {   
+  visualizarReporteMedico(tipo) {
     if (tipo === 'pdf') {
 
       const reporte = document.createElement('embed');

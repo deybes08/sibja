@@ -42,7 +42,7 @@ inner join nucleo.persona pe ON pe.idpersona = fp.idpersona
 inner join rrhh.condicion_laboral cl on fp.id_file_personal = cl.id_file_personal
 inner join rrhh.contrato c on cl.id_condicion_laboral = c.id_condicion_laboral
 WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORIZADO')
-  AND j.id_justificacion = $P{id_justificacion}]]>
+  AND j.id_justificacion = $P{id_justificacion} AND cl.estado]]>
 	</queryString>
 	<field name="primer_apellido" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="primer_apellido"/>

@@ -1,635 +1,639 @@
 <panel title="{{tituloPanel}}">
-    <div class="panel-body">
+  <div class="panel-body">
+    <div class="row">
+      <div class="col-md-3 text-center">
+        <img
+          *ngIf="empleado?.foto"
+          src="{{rutaImagen+empleado.foto}}"
+          alt="{{empleado.foto}}"
+          class="img-thumbnail rounded mx-auto"
+          style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
+
+        <img
+          *ngIf="!empleado?.foto"
+          src="{{rutaImagenDefault}}"
+          class="img-thumbnail rounded"
+          style="width: 150px;">
+      </div>
+      <div class="col-md-4 text-left">
         <div class="row">
-            <div class="col-md-3 text-center">
-                <img 
-                *ngIf="empleado?.foto" 
-                src="{{rutaImagen+empleado.foto}}"
-                alt="{{empleado.foto}}" 
-                class="img-thumbnail rounded mx-auto" 
-                style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
-    
-                <img  
-                *ngIf="!empleado?.foto" 
-                src="{{rutaImagenDefault}}"
-                class="img-thumbnail rounded" 
-                style="width: 150px;">
-            </div>
-            <div class="col-md-4 text-left">
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                        <label>
-                            {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">FECHA NACIMEINTO:</label>
-                        <label>
-                            {{empleado.fechaNacimiento}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                        <label>
-                            {{empleado.nroDocumento}} {{empleado.complemento}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">TIPO SANGRE:</label>
-                        <label>
-                            {{empleado.tipoSangre}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">CORREO:</label>
-                        <label>
-                            {{empleado.correoElectronico}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">CELULAR:</label>
-                        <label>
-                            {{empleado.celular}}
-                        </label>
-                    </b>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div *ngIf="verContrato" class="text-center mt-3">
-                    <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
-                        <div class="stats-icon stats-icon-lg">
-                            <i class="fa fa-users fa-fw"></i>
-                        </div>
-                        <div class="stats-content">
-                            <div class="stats-title text-white-lighter text-center">
-                                <h4><b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b></h4>
-                            </div>
-                            <div class="stats-number text-center m-b-5">
-                                {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
-                            </div>
-                            <div class="stats-desc text-white-lighter text-center mt-1">
-                                <h5>{{ contratoInformacion.fechaInicio + '  -  ' + contratoInformacion.fechaFin }}</h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div *ngIf="verItem">
-                    <div class="widget widget-stats bg-gradient-green m-b-5">
-                        <div class="stats-icon stats-icon-lg">
-                            <i class="fa fa-users fa-fw"></i>
-                        </div>
-                        <div class="stats-content">
-                            <div class="stats-title text-white-lighter text-center">
-                                <h4><b>{{ 'ITEM: ' + itemInformacion.item }}</b></h4>
-                            </div>
-                            <div class="stats-number m-b-5 text-center">
-                                {{ plantaInformacion.organigramaDetalle.cargos.descripcion }}
-                            </div>
-                            <div class="stats-desc text-white-lighter mt-1 text-center">
-                                <h5>{{ plantaInformacion.organigramaDetalle.unidadorganizacional.descripcion }}</h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div *ngIf="verInactivo" class="text-center mt-3">
-                    <div class="widget widget-stats bg-gradient-orange-red m-b-5">
-                        <div class="stats-icon stats-icon-lg">
-                            <i class="fa fa-users fa-fw"></i>
-                        </div>
-                        <div class="stats-content">
-                            <div class="stats-title text-white-lighter text-center">
-                                <h4>No se encontró un Contrato o Item</h4>
-                            </div>
-                            <div class="stats-number m-b-5">
-                                ACTIVO
-                            </div>
-                            <div class="stats-desc text-white-lighter text-center mt-1">
-                                <h5>Registrado dentro el sistema para este empleado.</h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          <b>
+            <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+            <label>
+              {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
+            </label>
+          </b>
         </div>
-        <div class="row p-b-5">
-            <div class="col-md-4 text-left">Total: {{total}}</div>
-            <div class="col-md-8 text-right">
-                <button 
-                href="javascript:void(0)" 
-                title="NUEVO REGISTRO DE MEMORANDUM" 
-                class="btn btn-md btn-primary mr-1" 
-                [hidden]="!verMemorandums" 
-                (click)="amMemorandum(undefined, am)">
-                    <i class="fa fa-plus"></i>
-                </button>
-
-                <button 
-                href="javascript:void(0)" 
-                title="NUEVO REGISTRO DE MEMORANDUM" 
-                class="btn btn-md btn-primary mr-1" 
-                [hidden]="!verMemorandumsDesignacion" 
-                (click)="amMemorandumDesignacion(undefined, amDesignacion)">
-                    <i class="fa fa-plus"></i>
-                </button>
-
-                <button 
-                href="javascript:void(0)" 
-                title="REPORTE DE MUNICIPIOS ASIGNADOS" 
-                class="btn btn-md btn-info mr-1"  
-                (click)="getCargarReporte(mPdf)">
-                    <i class="fa fa-file-pdf"></i>
-                </button>
-
-                <a 
-                href="javascript:void(0)" 
-                title="VOLVER A FILE PERSONAL" 
-                class="btn btn-md btn-black" 
-                [routerLink]="[ruta]">
-                    <i class="fa fa-arrow-left"></i>
-                </a>
+        <div class="row">
+          <b>
+            <label class="text-info mr-2">FECHA NACIMEINTO:</label>
+            <label>
+              {{empleado.fechaNacimiento}}
+            </label>
+          </b>
+        </div>
+        <div class="row">
+          <b>
+            <label class="text-info mr-2">NRO. DOCUMENTO:</label>
+            <label>
+              {{empleado.nroDocumento}} {{empleado.complemento}}
+            </label>
+          </b>
+        </div>
+        <div class="row">
+          <b>
+            <label class="text-info mr-2">TIPO SANGRE:</label>
+            <label>
+              {{empleado.tipoSangre}}
+            </label>
+          </b>
+        </div>
+        <div class="row">
+          <b>
+            <label class="text-info mr-2">CORREO:</label>
+            <label>
+              {{empleado.correoElectronico}}
+            </label>
+          </b>
+        </div>
+        <div class="row">
+          <b>
+            <label class="text-info mr-2">CELULAR:</label>
+            <label>
+              {{empleado.celular}}
+            </label>
+          </b>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div *ngIf="verContrato" class="text-center mt-3">
+          <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
+            <div class="stats-icon stats-icon-lg">
+              <i class="fa fa-users fa-fw"></i>
             </div>
-        </div>
-        <div class="row p-b-5">
-
-            <div class="input-group">
-                <select 
-                class="form-control small p-l-5 p-r-5" 
-                name="tipoMemorandum" 
-                [(ngModel)]="tipoMemorandum" 
-                (ngModelChange)="getTipoListaMemorandums()"
-                >
-                    <option 
-                    *ngFor="let tipoMemorandum of tipoMemorandums" 
-                    [ngValue]="tipoMemorandum">
-                        {{tipoMemorandum.descripcion}}
-                    </option>
-                </select>
-
-                <input 
-                type="text" 
-                class="form-control" 
-                name="buscar" 
-                placeholder="Nombre..."
-                [(ngModel)]="buscar"
-                (keyup.enter)="getTipoListaMemorandums()"
-                [disabled]="!tipoMemorandum">
-                    <span class="input-group-append">
-                        <button 
-                        class="btn btn-info" 
-                        type="button" 
-                        title="BUSCAR"
-                        (click)="getTipoListaMemorandums()"
-                        [disabled]="!tipoMemorandum">
-                            <i class="fa fa-search"></i>
-                        </button>
-                    </span>
+            <div class="stats-content">
+              <div class="stats-title text-white-lighter text-center">
+                <h4><b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b></h4>
+              </div>
+              <div class="stats-number text-center m-b-5">
+                {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
+              </div>
+              <div class="stats-desc text-white-lighter text-center mt-1">
+                <h5>{{ contratoInformacion.fechaInicio + '  -  ' + contratoInformacion.fechaFin }}</h5>
+              </div>
             </div>
+          </div>
         </div>
-        <div class="alert alert-info" *ngIf="memorandums?.length == 0 && verMemorandums">
-            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
-        </div>
-        <div data-scrollbar="true" data-height="280px" *ngIf="verMemorandums">
-            <div class="table-responsive">
-                <table class="table table-hover xs" *ngIf="memorandums?.length > 0">
-                    <thead>
-                        <tr>
-                            <th>Nro.</th>
-                            <th>Fecha Registro</th>
-                            <th>Nro. Memorandum</th>
-                            <th>Resumen</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let memorandum of memorandums; let i = index">
-                            <td>{{i + 1}}</td>
-                            <td>{{memorandum.fechaRegistro}}</td>
-                            <td>{{memorandum.nroMemorandum}}</td>
-                            <td>{{memorandum.resumen}}</td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <ngb-pagination 
-                    class="d-flex justify-content-center table-responsive" 
-                    *ngIf="memorandums?.length>0" 
-                    (pageChange)="cambioPagina($event)" 
-                    [collectionSize]="totalElements" 
-                    [(page)]="currenPage"
-                    [pageSize]="itemsPage" 
-                    [maxSize]="10" 
-                    [rotate]="true" 
-                    [boundaryLinks]="true"
-                    >
-                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
-                    <ng-template ngbPaginationNext>Siguiente</ng-template>
-                </ngb-pagination>
+        <div *ngIf="verItem">
+          <div class="widget widget-stats bg-gradient-green m-b-5">
+            <div class="stats-icon stats-icon-lg">
+              <i class="fa fa-users fa-fw"></i>
             </div>
-        </div>
-
-        <div data-scrollbar="true" data-height="280px" *ngIf="verMemorandumsDesignacion">
-            <div class="table-responsive">                
-                <table class="table table-hover xs" *ngIf="memorandumsDesignacion?.length > 0">
-                    <thead>
-                        <tr>
-                            <th>Nro.</th>
-                            <th>Fecha Registro</th>
-                            <th>Nro. Memorandum</th>
-                            <th>Resumen</th>
-                            <th>Estado</th>
-                            <th>Opciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let memorandumDesignacion of memorandumsDesignacion; let i = index" [ngClass]="{'table-lime': memorandumDesignacion.memorandumActivo}">                            
-                            <td>{{i + 1}}</td>
-                            <td>{{memorandumDesignacion.fechaRegistro}}</td>
-                            <td>{{memorandumDesignacion.nroMemorandum}}</td>
-                            <td>{{memorandumDesignacion.resumen}}</td>
-                            <td>
-                                <span class="btn btn-warning btn-xs" *ngIf="!memorandumDesignacion.memorandumActivo">INACTIVO</span>
-                                <span class="btn btn-success btn-xs" *ngIf="memorandumDesignacion.memorandumActivo">ACTIVO</span>
-                            </td>
-                            <td>
-                                <button 
-                                    class="btn btn-purple" 
-                                    type="button" 
-                                    title="ASIGNAR MUNICIPIOS"
-                                    (click)="designacionMunicipio(memorandumDesignacion, asignar)"
-                                    >
-                                        <i class="fa fa-person-booth"></i>
-                                </button>
-
-                                <button 
-                                    *ngIf="memorandumDesignacion.memorandumActivo"
-                                    class="btn btn-warning ml-2" 
-                                    type="button" 
-                                    title="EDITAR ASIGNACIÓN"
-                                    (click)="amMemorandumDesignacion(memorandumDesignacion, amDesignacion)"
-                                    >
-                                        <i class="fa fa-edit"></i>
-                                </button>
-                                <button
-                                    class="btn btn-info ml-2" 
-                                    type="button" 
-                                    title="VER REPORTE"
-                                    (click)="reporte(memorandumDesignacion, reporteAsignar)"
-                                    >
-                                        <i class="fa fa-print"></i>
-                                </button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <ngb-pagination 
-                    class="d-flex justify-content-center table-responsive" 
-                    *ngIf="memorandumsDesignacion?.length>0" 
-                    (pageChange)="cambioPagina($event)" 
-                    [collectionSize]="totalElements" 
-                    [(page)]="currenPage"
-                    [pageSize]="itemsPage" 
-                    [maxSize]="10" 
-                    [rotate]="true" 
-                    [boundaryLinks]="true"
-                    >
-                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
-                    <ng-template ngbPaginationNext>Siguiente</ng-template>
-                </ngb-pagination>
+            <div class="stats-content">
+              <div class="stats-title text-white-lighter text-center">
+                <h4><b>{{ 'ITEM: ' + itemInformacion.item }}</b></h4>
+              </div>
+              <div class="stats-number m-b-5 text-center">
+                {{ plantaInformacion.organigramaDetalle.cargos.descripcion }}
+              </div>
+              <div class="stats-desc text-white-lighter mt-1 text-center">
+                <h5>{{ plantaInformacion.organigramaDetalle.unidadorganizacional.descripcion }}</h5>
+              </div>
             </div>
+          </div>
         </div>
+        <div *ngIf="verInactivo" class="text-center mt-3">
+          <div class="widget widget-stats bg-gradient-orange-red m-b-5">
+            <div class="stats-icon stats-icon-lg">
+              <i class="fa fa-users fa-fw"></i>
+            </div>
+            <div class="stats-content">
+              <div class="stats-title text-white-lighter text-center">
+                <h4>No se encontró un Contrato o Item</h4>
+              </div>
+              <div class="stats-number m-b-5">
+                ACTIVO
+              </div>
+              <div class="stats-desc text-white-lighter text-center mt-1">
+                <h5>Registrado dentro el sistema para este empleado.</h5>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
-</panel> 
+    <div class="row p-b-5">
+      <div class="col-md-4 text-left">Total: {{total}}</div>
+      <div class="col-md-8 text-right">
+        <button
+          href="javascript:void(0)"
+          title="NUEVO REGISTRO DE MEMORANDUM"
+          class="btn btn-md btn-primary mr-1"
+          [hidden]="!verMemorandums"
+          (click)="amMemorandum(undefined, am)">
+          <i class="fa fa-plus"></i>
+        </button>
+
+        <button
+          href="javascript:void(0)"
+          title="NUEVO REGISTRO DE MEMORANDUM"
+          class="btn btn-md btn-primary mr-1"
+          [hidden]="!verMemorandumsDesignacion"
+          (click)="amMemorandumDesignacion(undefined, amDesignacion)">
+          <i class="fa fa-plus"></i>
+        </button>
+
+        <a
+          href="javascript:void(0)"
+          title="VOLVER A FILE PERSONAL"
+          class="btn btn-md btn-black"
+          [routerLink]="[ruta]">
+          <i class="fa fa-arrow-left"></i>
+        </a>
+      </div>
+    </div>
+    <div class="row p-b-5">
+      <div class="col-md-6">
+        <label>Tipo de Memorandum</label>
+        <select
+          class="form-control small p-l-5 p-r-5"
+          name="tipoMemorandum"
+          [(ngModel)]="tipoMemorandum"
+          (ngModelChange)="getTipoListaMemorandums()"
+        >
+          <option value="undefined" selected disabled>Elegir Tipo de Memorandum</option>
+          <option
+            *ngFor="let tipoMemorandum of tipoMemorandums"
+            [ngValue]="tipoMemorandum">
+            {{tipoMemorandum.descripcion}}
+          </option>
+        </select>
+      </div>
+
+      <div class="col-md-6">
+        <label>Buscar</label>
+
+        <div class="input-group">
+          <input
+            type="text"
+            class="form-control"
+            name="buscar"
+            placeholder="Nombre..."
+            [(ngModel)]="buscar"
+            (keyup.enter)="getTipoListaMemorandums()"
+            [disabled]="!tipoMemorandum">
+            <span class="input-group-append">
+                <button
+                  class="btn btn-info"
+                  type="button"
+                  title="BUSCAR"
+                  (click)="getTipoListaMemorandums()"
+                  [disabled]="!tipoMemorandum">
+                    <i class="fa fa-search"></i>
+                </button>
+            </span>
+        </div>
+      </div>
+    </div>
+    <div class="alert alert-info" *ngIf="memorandums?.length == 0 && verMemorandums">
+      <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+    </div>
+    <div data-scrollbar="true" data-height="280px" *ngIf="verMemorandums">
+      <div class="table-responsive">
+        <table class="table table-hover xs" *ngIf="memorandums?.length > 0">
+          <thead>
+          <tr>
+            <th>Nro.</th>
+            <th>Fecha Registro</th>
+            <th>Nro. Memorandum</th>
+            <th>Resumen</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let memorandum of memorandums; let i = index">
+            <td>{{i + 1}}</td>
+            <td>{{memorandum.fechaRegistro}}</td>
+            <td>{{memorandum.nroMemorandum}}</td>
+            <td>{{memorandum.resumen}}</td>
+          </tr>
+          </tbody>
+        </table>
+
+        <ngb-pagination
+          class="d-flex justify-content-center table-responsive"
+          *ngIf="memorandums?.length>0"
+          (pageChange)="cambioPagina($event)"
+          [collectionSize]="totalElements"
+          [(page)]="currenPage"
+          [pageSize]="itemsPage"
+          [maxSize]="10"
+          [rotate]="true"
+          [boundaryLinks]="true"
+        >
+          <ng-template ngbPaginationPrevious>Anterior</ng-template>
+          <ng-template ngbPaginationNext>Siguiente</ng-template>
+        </ngb-pagination>
+      </div>
+    </div>
+
+    <div data-scrollbar="true" data-height="280px" *ngIf="verMemorandumsDesignacion">
+      <div class="table-responsive">
+        <table class="table table-hover xs" *ngIf="memorandumsDesignacion?.length > 0">
+          <thead>
+          <tr>
+            <th>Nro.</th>
+            <th>Fecha Registro</th>
+            <th>Nro. Memorandum</th>
+            <th>Resumen</th>
+            <th>Estado</th>
+            <th>Opciones</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let memorandumDesignacion of memorandumsDesignacion; let i = index" [ngClass]="{'table-lime': memorandumDesignacion.memorandumActivo}">
+            <td>{{i + 1}}</td>
+            <td>{{memorandumDesignacion.fechaRegistro}}</td>
+            <td>{{memorandumDesignacion.nroMemorandum}}</td>
+            <td>{{memorandumDesignacion.resumen}}</td>
+            <td>
+              <span class="btn btn-warning btn-xs" *ngIf="!memorandumDesignacion.memorandumActivo">INACTIVO</span>
+              <span class="btn btn-success btn-xs" *ngIf="memorandumDesignacion.memorandumActivo">ACTIVO</span>
+            </td>
+            <td>
+              <button
+                class="btn btn-purple"
+                type="button"
+                title="ASIGNAR MUNICIPIOS"
+                (click)="designacionMunicipio(memorandumDesignacion, asignar)"
+              >
+                <i class="fa fa-person-booth"></i>
+              </button>
+
+              <button
+                *ngIf="memorandumDesignacion.memorandumActivo"
+                class="btn btn-warning ml-2"
+                type="button"
+                title="EDITAR ASIGNACIÓN"
+                (click)="amMemorandumDesignacion(memorandumDesignacion, amDesignacion)"
+              >
+                <i class="fa fa-edit"></i>
+              </button>
+              <button
+                class="btn btn-info ml-2"
+                type="button"
+                title="VER REPORTE"
+                (click)="reporte(memorandumDesignacion, reporteAsignar)"
+              >
+                <i class="fa fa-print"></i>
+              </button>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+
+        <ngb-pagination
+          class="d-flex justify-content-center table-responsive"
+          *ngIf="memorandumsDesignacion?.length>0"
+          (pageChange)="cambioPagina($event)"
+          [collectionSize]="totalElements"
+          [(page)]="currenPage"
+          [pageSize]="itemsPage"
+          [maxSize]="10"
+          [rotate]="true"
+          [boundaryLinks]="true"
+        >
+          <ng-template ngbPaginationPrevious>Anterior</ng-template>
+          <ng-template ngbPaginationNext>Siguiente</ng-template>
+        </ngb-pagination>
+      </div>
+    </div>
+  </div>
+</panel>
 
 <!-- Modal Memorandum -->
 <ng-template #am let-c="close" let-d="dismiss" >
-    <div class="modal-header bg-info text-white">
-        <h4 class="modal-title">{{ titulo }}</h4>
+  <div class="modal-header bg-info text-white">
+    <h4 class="modal-title">{{ titulo }}</h4>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <p class="text text-danger">(*) Campos Obligatorios</p>
     </div>
-    <div class="modal-body">
-        <div class="row">
-            <p class="text text-danger">(*) Campos Obligatorios</p>
+    <form #myForm="ngForm">
+      <div class="form-row">
+        <div class="form-group col-md-12">
+          <b class="text-danger">*</b><label for="nroMemroandum">Nro. Memorandum</label>
+          <input
+            type="text"
+            [(ngModel)]="memorandum.nroMemorandum"
+            name="nroMemorandum"
+            class="form-control"
+            placeholder="Nro. Memorandum"
+            #nroMemorandum="ngModel"
+            [ngClass]="{'is-invalid': nroMemorandum?.errors && (nroMemorandum?.touched || nroMemorandum?.dirty), 'is-valid':nroMemorandum?.valid}"
+            required>
+          <div class="invalid-feedback">
+            <strong *ngIf="nroMemorandum?.errors?.required">
+              Campo requerido
+            </strong>
+          </div>
         </div>
-        <form #myForm="ngForm">
-            <div class="form-row">
-                <div class="form-group col-md-12">
-                    <b class="text-danger">*</b><label for="nroMemroandum">Nro. Memorandum</label>
-                    <input 
-                    type="text" 
-                    [(ngModel)]="memorandum.nroMemorandum" 
-                    name="nroMemorandum" 
-                    class="form-control" 
-                    placeholder="Nro. Memorandum" 
-                    #nroMemorandum="ngModel"
-                    [ngClass]="{'is-invalid': nroMemorandum?.errors && (nroMemorandum?.touched || nroMemorandum?.dirty), 'is-valid':nroMemorandum?.valid}"  
-                    required>
-                    <div class="invalid-feedback">
-                        <strong *ngIf="nroMemorandum?.errors?.required">
-                            Campo requerido
-                        </strong>
-                    </div>
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group col-md-12">
-                    <b class="text-danger">*</b><label for="resumen">Resumen</label>
-                    <textarea
-                    type="text" 
-                    [(ngModel)]="memorandum.resumen" 
-                    name="resumen" 
-                    class="form-control" 
-                    placeholder="resumen" 
-                    #resumen="ngModel"
-                    [ngClass]="{'is-invalid': resumen?.errors && (resumen?.touched || resumen?.dirty), 'is-valid':resumen?.valid}"  
-                    required></textarea>
-                    <div class="invalid-feedback">
-                        <strong *ngIf="resumen?.errors?.required">
-                            Campo requerido
-                        </strong>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-12 p-l-5 p-r-5">
-                <mat-form-field appearance="standard">
-                <mat-label>Fecha de Inicio Laboral</mat-label>
-                <input 
-                matInput [matDatepicker]="picker1" 
-                [(ngModel)]="memorandum.fechaRecepcion" 
-                name="fechaRecepcion" 
-                readonly 
-                required>
-                <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-                <mat-datepicker #picker1></mat-datepicker>
-                </mat-form-field>
-            </div>
-        </form>
-    </div>
-    <div class="modal-footer">
-        <button 
-            class="btn btn-success" 
-            (click)="create()" 
-            [disabled]="myForm.invalid">
-                <i class="fas fa-check"></i> 
-                Guardar
-        </button>        
-        <button 
-            class="btn btn-danger" 
-            (click)="close()">
-                <i class="fas fa-times"></i> 
-                Cerrar
-        </button>
-    </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-12">
+          <b class="text-danger">*</b><label for="resumen">Resumen</label>
+          <textarea
+            type="text"
+            [(ngModel)]="memorandum.resumen"
+            name="resumen"
+            class="form-control"
+            placeholder="resumen"
+            #resumen="ngModel"
+            [ngClass]="{'is-invalid': resumen?.errors && (resumen?.touched || resumen?.dirty), 'is-valid':resumen?.valid}"
+            required></textarea>
+          <div class="invalid-feedback">
+            <strong *ngIf="resumen?.errors?.required">
+              Campo requerido
+            </strong>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 p-l-5 p-r-5">
+        <mat-form-field appearance="standard">
+          <mat-label>Fecha de Inicio Laboral</mat-label>
+          <input
+            matInput [matDatepicker]="picker1"
+            [(ngModel)]="memorandum.fechaRecepcion"
+            name="fechaRecepcion"
+            readonly
+            required>
+          <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+          <mat-datepicker #picker1></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button
+      class="btn btn-success"
+      (click)="create()"
+      [disabled]="myForm.invalid">
+      <i class="fas fa-check"></i>
+      Guardar
+    </button>
+    <button
+      class="btn btn-danger"
+      (click)="close()">
+      <i class="fas fa-times"></i>
+      Cerrar
+    </button>
+  </div>
 </ng-template>
 <!-- Fin Modal Memorandum -->
 
 <!-- Modal Memorandum Designacion -->
 <ng-template #amDesignacion let-c="close" let-d="dismiss" >
-    <div class="modal-header bg-info text-white">
-        <h4 class="modal-title">{{ titulo }}</h4>
+  <div class="modal-header bg-info text-white">
+    <h4 class="modal-title">{{ titulo }}</h4>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <p class="text text-danger">(*) Campos Obligatorios</p>
     </div>
-    <div class="modal-body">
-        <div class="row">
-            <p class="text text-danger">(*) Campos Obligatorios</p>
+    <form #myForm="ngForm">
+      <div class="form-row">
+        <div class="form-group col-md-12">
+          <b class="text-danger">*</b><label for="nroMemroandum">Nro. Memorandum</label>
+          <input
+            type="text"
+            [(ngModel)]="memorandumDesignacion.nroMemorandum"
+            name="nroMemorandum"
+            class="form-control"
+            placeholder="Nro. Memorandum"
+            #nroMemorandum="ngModel"
+            [ngClass]="{'is-invalid animated shake': nroMemorandum?.errors && (nroMemorandum?.touched || nroMemorandum?.dirty), 'is-valid':nroMemorandum?.valid}"
+            required>
+          <div class="invalid-feedback">
+            <strong *ngIf="nroMemorandum?.errors?.required">
+              Campo requerido
+            </strong>
+          </div>
         </div>
-        <form #myForm="ngForm">
-            <div class="form-row">
-                <div class="form-group col-md-12">
-                    <b class="text-danger">*</b><label for="nroMemroandum">Nro. Memorandum</label>
-                    <input 
-                    type="text" 
-                    [(ngModel)]="memorandumDesignacion.nroMemorandum" 
-                    name="nroMemorandum" 
-                    class="form-control" 
-                    placeholder="Nro. Memorandum" 
-                    #nroMemorandum="ngModel"
-                    [ngClass]="{'is-invalid animated shake': nroMemorandum?.errors && (nroMemorandum?.touched || nroMemorandum?.dirty), 'is-valid':nroMemorandum?.valid}"  
-                    required>
-                    <div class="invalid-feedback">
-                        <strong *ngIf="nroMemorandum?.errors?.required">
-                            Campo requerido
-                        </strong>
-                    </div>
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group col-md-12">
-                    <b class="text-danger">*</b>
-                    <label for="nroMemroandum">Coordinación</label>
-                    <select
-                    class="form-control small p-l-5 p-r-5"
-                    name="infraestructura"
-                    [compareWith]="compararInfraestructura"
-                    [(ngModel)]="memorandumDesignacion.infraestructura"
-                    #infraestructura="ngModel"
-                    [ngClass]="{'is-invalid animated shake': infraestructura?.errors && (infraestructura?.touched || infraestructura?.dirty), 'is-valid':infraestructura?.valid}"  
-                    required
-                    >
-                        <option
-                        *ngFor="let infraestructura of infraestructuras"
-                        [ngValue]="infraestructura"
-                        >
-                            {{ infraestructura.descripcion }}
-                        </option>
-                    </select>
-                    <div class="invalid-feedback">
-                        <strong *ngIf="infraestructura?.errors?.required">
-                            Campo requerido
-                        </strong>
-                    </div>
-                </div>
-            </div>
-            <div class="form-row">
-                <div class="form-group col-md-12">
-                    <b class="text-danger">*</b><label for="resumen">Resumen</label>
-                    <textarea
-                    type="text" 
-                    [(ngModel)]="memorandumDesignacion.resumen" 
-                    name="resumen" 
-                    class="form-control" 
-                    placeholder="resumen" 
-                    #resumen="ngModel"
-                    [ngClass]="{'is-invalid animated shake': resumen?.errors && (resumen?.touched || resumen?.dirty), 'is-valid':resumen?.valid}"  
-                    required></textarea>
-                    <div class="invalid-feedback">
-                        <strong *ngIf="resumen?.errors?.required">
-                            Campo requerido
-                        </strong>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-12 p-l-5 p-r-5">
-                <mat-form-field appearance="standard">
-                <mat-label>Fecha de Recepcion</mat-label>
-                <input 
-                matInput [matDatepicker]="picker1" 
-                [(ngModel)]="memorandumDesignacion.fechaRecepcion" 
-                name="fechaRecepcion" 
-                readonly 
-                required>
-                <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
-                <mat-datepicker #picker1></mat-datepicker>
-                </mat-form-field>
-            </div>
-        </form>
-    </div>
-    <div class="modal-footer">
-        <button 
-            *ngIf="!editarMemorandum"
-            class="btn btn-success" 
-            (click)="createMemorandumDesignacion()" 
-            [disabled]="myForm.invalid">
-                <i class="fas fa-check"></i> 
-                Guardar
-        </button>
-        <button 
-            *ngIf="editarMemorandum"
-            class="btn btn-warning" 
-            (click)="updateMemorandumDesignacion()" 
-            [disabled]="myForm.invalid">
-                <i class="fas fa-edit"></i> 
-                Editar
-        </button>
-        <button 
-            class="btn btn-danger" 
-            (click)="close()">
-                <i class="fas fa-times"></i> 
-                Cerrar
-        </button>
-    </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-12">
+          <b class="text-danger">*</b>
+          <label for="nroMemroandum">Coordinación</label>
+          <select
+            class="form-control small p-l-5 p-r-5"
+            name="infraestructura"
+            [compareWith]="compararInfraestructura"
+            [(ngModel)]="memorandumDesignacion.infraestructura"
+            #infraestructura="ngModel"
+            [ngClass]="{'is-invalid animated shake': infraestructura?.errors && (infraestructura?.touched || infraestructura?.dirty), 'is-valid':infraestructura?.valid}"
+            required
+          >
+            <option
+              *ngFor="let infraestructura of infraestructuras"
+              [ngValue]="infraestructura"
+            >
+              {{ infraestructura.descripcion }}
+            </option>
+          </select>
+          <div class="invalid-feedback">
+            <strong *ngIf="infraestructura?.errors?.required">
+              Campo requerido
+            </strong>
+          </div>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group col-md-12">
+          <b class="text-danger">*</b><label for="resumen">Resumen</label>
+          <textarea
+            type="text"
+            [(ngModel)]="memorandumDesignacion.resumen"
+            name="resumen"
+            class="form-control"
+            placeholder="resumen"
+            #resumen="ngModel"
+            [ngClass]="{'is-invalid animated shake': resumen?.errors && (resumen?.touched || resumen?.dirty), 'is-valid':resumen?.valid}"
+            required></textarea>
+          <div class="invalid-feedback">
+            <strong *ngIf="resumen?.errors?.required">
+              Campo requerido
+            </strong>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-12 p-l-5 p-r-5">
+        <mat-form-field appearance="standard">
+          <mat-label>Fecha de Recepcion</mat-label>
+          <input
+            matInput [matDatepicker]="picker1"
+            [(ngModel)]="memorandumDesignacion.fechaRecepcion"
+            name="fechaRecepcion"
+            readonly
+            required>
+          <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+          <mat-datepicker #picker1></mat-datepicker>
+        </mat-form-field>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button
+      *ngIf="!editarMemorandum"
+      class="btn btn-success"
+      (click)="createMemorandumDesignacion()"
+      [disabled]="myForm.invalid">
+      <i class="fas fa-check"></i>
+      Guardar
+    </button>
+    <button
+      *ngIf="editarMemorandum"
+      class="btn btn-warning"
+      (click)="updateMemorandumDesignacion()"
+      [disabled]="myForm.invalid">
+      <i class="fas fa-edit"></i>
+      Editar
+    </button>
+    <button
+      class="btn btn-danger"
+      (click)="close()">
+      <i class="fas fa-times"></i>
+      Cerrar
+    </button>
+  </div>
 </ng-template>
 <!-- Fin Modal Memorandum Designacion -->
 
 <!-- Modal Asignación Municipio -->
 <ng-template #asignar let-c="close" let-d="dismiss" >
-    <div class="modal-header bg-info text-white">
-        <h4 class="modal-title">{{ titulo }}</h4>
-    </div>
-    <div class="modal-body">
+  <div class="modal-header bg-info text-white">
+    <h4 class="modal-title">{{ titulo }}</h4>
+  </div>
+  <div class="modal-body">
 
-        <div class="row">
-            <div class="col-md-3">
-                <label>Departamento</label>
-                <select
-                class="form-control small p-l-5 p-r-5"
-                name="departamento"
-                [(ngModel)]="departamento"
-                (ngModelChange)="getAllProvinciasByDepartamentoActivos()"
-                >
-                    <option
-                    *ngFor="let departamento of departamentos"
-                    [ngValue]="departamento"
-                    >
-                        {{ departamento.descripcion }}
-                    </option>
-                </select>
-            </div>
-            <!-- <div class="col-md-2">
-                
-            </div> -->
-            <div class="col-md-3">
-                <label>Municipio (Provincia)</label>
-                <select
-                class="form-control small p-l-5 p-r-5"
-                name="municipio"
-                [(ngModel)]="municipio"
-                >
-                    <option
-                    *ngFor="let municipio of municipios"
-                    [ngValue]="municipio"
-                    >
-                        {{ municipio.descripcion }}
-                    </option>
-                </select>
-            </div>
-            <div class="col-md-4">
-                <button 
-                class="btn btn-primary mt-1" 
-                (click)="createAsignacionMunicipio()"
-                [hidden]="!municipio.descripcion">
-                    <i class="fas fa-plus fa-lg"> Agregar municipio de:</i> <br>
-                    <b class="text-yellow">{{ municipio.descripcion }}</b>
-                </button>
-            </div>
-        </div>
-        <div data-scrollbar="true" data-height="280px">
-            <div class="table-responsive mt-3">
-                <div class="alert alert-info" *ngIf="asignacionesMemorandum?.length == 0">
-                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
-                </div>
-                <table class="table table-hover table-stripet" *ngIf="asignacionesMemorandum?.length>0">
-                    <thead>
-                        <tr>
-                            <th>Nro.</th>
-                            <th>Código</th>
-                            <th>Departamento</th>
-                            <th>Provincia</th>
-                            <th>Municipio</th>
-                            <th>Estado</th>
-                            <th>Opciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let asignacionMemorandum of asignacionesMemorandum; let i = index " >
-                            <td>{{i + 1}}</td>
-                            <td>{{ asignacionMemorandum.municipio.codigo }}</td>
-                            <td>{{ asignacionMemorandum.municipio.provincia.departamento.descripcion }}</td>
-                            <td>{{ asignacionMemorandum.municipio.provincia.descripcion }}</td>
-                            <td>{{ asignacionMemorandum.municipio.descripcion }}</td>
-                            <td>
-                                <label class="label label-success" *ngIf="asignacionMemorandum.activo" >ACTIVO</label>
-                                <label class="label label-danger" *ngIf="!asignacionMemorandum.activo" >INACTIVO</label>
-                            </td>
-                            <td>
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-success mr-1" 
-                                [hidden]="asignacionMemorandum.activo" 
-                                title="DAR DE ALTA EL REGISTRO" 
-                                (click)="darAlta(asignacionMemorandum)">
-                                    <i class="fa fa-check"></i>
-                                </a>
+    <div class="row">
+      <div class="col-md-3">
+        <label>Departamento</label>
+        <select
+          class="form-control small p-l-5 p-r-5"
+          name="departamento"
+          [(ngModel)]="departamento"
+          (ngModelChange)="getAllProvinciasByDepartamentoActivos()"
+        >
+          <option
+            *ngFor="let departamento of departamentos"
+            [ngValue]="departamento"
+          >
+            {{ departamento.descripcion }}
+          </option>
+        </select>
+      </div>
+      <!-- <div class="col-md-2">
 
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-danger" 
-                                [hidden]="!asignacionMemorandum.activo" 
-                                title="DAR DE BAJA EL REGISTRO" 
-                                (click)="darBaja(asignacionMemorandum)">
-                                    <i class="fa fa-trash"></i>
-                                </a>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-        </div>
-    </div>
-    <div class="modal-footer">
-        <button 
-        class="btn btn-danger" 
-        (click)="close()">
-            <i class="fas fa-times"></i> 
-            Cerrar
+      </div> -->
+      <div class="col-md-5">
+        <label>Municipio (Provincia)</label>
+        <nz-select
+          nzShowSearch
+          nzPlaceHolder="Seleccione una institución o centro de formación"
+          name="municipio"
+          [(ngModel)]="municipio"
+        >
+          <nz-option
+            *ngFor="let municipio of municipios"
+            [nzLabel]="municipio.descripcion"
+            [nzValue]="municipio"
+          ></nz-option>
+        </nz-select>
+      </div>
+      <div class="col-md-4">
+        <button
+          class="btn btn-primary mt-1"
+          (click)="createAsignacionMunicipio()"
+          [hidden]="!municipio.descripcion">
+          <i class="fas fa-plus fa-lg"> Agregar municipio de:</i> <br>
+          <b class="text-yellow">{{ municipio.descripcion }}</b>
         </button>
+      </div>
     </div>
+    <div data-scrollbar="true" data-height="280px">
+      <div class="table-responsive mt-3">
+        <div class="alert alert-info" *ngIf="asignacionesMemorandum?.length == 0">
+          <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+        </div>
+        <table class="table table-hover table-stripet" *ngIf="asignacionesMemorandum?.length>0">
+          <thead>
+          <tr>
+            <th>Nro.</th>
+            <th>Código</th>
+            <th>Departamento</th>
+            <th>Provincia</th>
+            <th>Municipio</th>
+            <th>Estado</th>
+            <th>Opciones</th>
+          </tr>
+          </thead>
+          <tbody>
+          <tr *ngFor="let asignacionMemorandum of asignacionesMemorandum; let i = index " >
+            <td>{{i + 1}}</td>
+            <td>{{ asignacionMemorandum.municipio.codigo }}</td>
+            <td>{{ asignacionMemorandum.municipio.provincia.departamento.descripcion }}</td>
+            <td>{{ asignacionMemorandum.municipio.provincia.descripcion }}</td>
+            <td>{{ asignacionMemorandum.municipio.descripcion }}</td>
+            <td>
+              <label class="label label-success" *ngIf="asignacionMemorandum.activo" >ACTIVO</label>
+              <label class="label label-danger" *ngIf="!asignacionMemorandum.activo" >INACTIVO</label>
+            </td>
+            <td>
+              <a
+                href="javascript:void(0)"
+                class="btn btn-sm btn-success mr-1"
+                [hidden]="asignacionMemorandum.activo"
+                title="DAR DE ALTA EL REGISTRO"
+                (click)="darAlta(asignacionMemorandum)">
+                <i class="fa fa-check"></i>
+              </a>
+
+              <a
+                href="javascript:void(0)"
+                class="btn btn-sm btn-danger"
+                [hidden]="!asignacionMemorandum.activo"
+                title="DAR DE BAJA EL REGISTRO"
+                (click)="darBaja(asignacionMemorandum)">
+                <i class="fa fa-trash"></i>
+              </a>
+            </td>
+          </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="modal-footer">
+    <button
+      class="btn btn-danger"
+      (click)="close()">
+      <i class="fas fa-times"></i>
+      Cerrar
+    </button>
+  </div>
 </ng-template>
 <!-- Fin Modal Asignación Municipio -->
 
 
 <!-- Modal Reporte Asignación Municipio -->
 <ng-template #reporteAsignar let-c="close" let-d="dismiss" >
-    <div class="modal-header bg-info text-white">
-        <h4 class="modal-title">{{ titulo }}</h4>
+  <div class="modal-header bg-info text-white">
+    <h4 class="modal-title">{{ titulo }}</h4>
+  </div>
+  <div class="modal-body">
+    <div class="alert alert-info" *ngIf="cargando">
+      <span class="spinner align-bottom"></span> <br>
+      <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>
     </div>
     <div class="modal-body">
         <div class="alert alert-info" *ngIf="cargando">
@@ -646,7 +650,17 @@
             <i class="fas fa-times"></i> 
             Cerrar
         </button>
+    <div id="pdfvizualizador">
     </div>
+  </div>
+  <div class="modal-footer">
+    <button
+      class="btn btn-danger"
+      (click)="closeReporteModal()">
+      <i class="fas fa-times"></i>
+      Cerrar
+    </button>
+  </div>
 </ng-template>
 <!-- Fin Modal Reporte Asignación Municipio -->
 
