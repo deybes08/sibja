@@ -1,20 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalle_municipio" pageWidth="352" pageHeight="842" columnWidth="352" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="14664203-52ff-4d58-8494-927e2b156a84">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="localhost_05"/>
-	<property name="com.jaspersoft.studio.data.sql.tables">
-		<![CDATA[cnJoaC5maWxlX3BlcnNvbmFsICwyMDQsMjgyLDgwNmEzY2JmLTNhMmMtNDdhMC04OTU3LWJhNWIx
-NmRmNDQ0ZDtycmhoLmNvbmRpY2lvbl9sYWJvcmFsICwzOTMsMjQxLDM4MDg2ZDQ5LTBhZGYtNDA0
-Ny1hZDc0LTJhNzA2ZmNkZTIzZjtycmhoLm1lbW9yYW5kdW1fZGVzaWduYWNpb24gLDgzNiwxNzIs
-M2JhM2RhZmUtZmQyYy00NGMzLTkwM2QtZTA0MGRjODU0NWZjO3JyaGguYXNpZ25hY2lvbl9tdW5p
-Y2lwaW8gLDYwNCwxNzIsNDYxZTMwMGYtNmRiYi00NmZlLTljY2MtNTc1YjMxZDljZmEyO3JyaGgu
-bWVtb3JhbmR1bSAsMTA3OCwxODcsNDY0NzAwMDAtZjI2OS00OWQyLTk2YWQtZWVjYjE3NDY5YjJh
-O251Y2xlby5wcm92aW5jaWEgLDIwNCwxNSw1ODFlMTUxYy00YzdlLTRhNDEtOTQyYi0yODQ5MzY3
-ZjA3N2U7bnVjbGVvLmRlcGFydGFtZW50byAsMTUsMTUsNTMwZTQwYmYtNjU0OC00Mzg1LTk4ZjQt
-ODNlMzA2YTk0MmM5O251Y2xlby5tdW5pY2lwaW8gLDM5MywxNSxkZTlkZDEyZC1mZDNkLTQ5Nzkt
-OGU2ZS1kMDQ2MTcwYzg3MTY7cnJoaC5lbXBsZWFkbyAsMTUsMjk1LDU2MGQzYjQ4LTQ4ZjUtNGZi
-Zi04MjExLWYyN2UwMTE1MDkwMzs=]]>
-	</property>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Desarrollo"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
@@ -53,8 +41,8 @@ FROM rrhh.memorandum m
 	inner join rrhh.empleado e ON 
 	 e.idpersona = fp.idpersona 
 WHERE 
-	 e.idpersona = 431 
-	 AND md.id_memorandum = 1027 
+	 e.idpersona =  $P{idpersona} 
+	 AND md.id_memorandum =  $P{id_memorandum} 
 ORDER BY md.activo DESC]]>
 	</queryString>
 	<field name="id_memorandum" class="java.lang.Long">

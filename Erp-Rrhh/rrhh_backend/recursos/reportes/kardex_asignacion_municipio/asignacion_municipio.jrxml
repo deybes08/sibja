@@ -5,7 +5,7 @@
 		<![CDATA[bnVjbGVvLnBlcnNvbmEgLDE1LDE1LGQ1YmJlODA0LTNlMzItNGJlNi04Yzg2LWM1NDkyNzBiNTYy
 Zjs=]]>
 	</property>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="localhost_05"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Desarrollo"/>
 	<parameter name="idpersona" class="java.lang.Long"/>
 	<parameter name="url_pie_pagina" class="java.lang.String"/>
 	<parameter name="url_logo_izquierda" class="java.lang.String"/>
