@@ -21,7 +21,7 @@ FROM rrhh.memorandum m
 	 e.idpersona = fp.idpersona 
 WHERE 
 	 e.idpersona =  $P{idpersona} 
-ORDER BY md.activo desc]]>
+ORDER BY  md.id_memorandum desc]]>
 	</queryString>
 	<field name="id_memorandum" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_memorandum"/>
