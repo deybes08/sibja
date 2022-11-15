@@ -10,7 +10,7 @@
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BackupDeybes"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LOCAL"/>
 	<subDataset name="Dataset1" uuid="09f4c048-f929-43da-919a-e336938a14d4">
 		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Desarrollo"/>
@@ -276,11 +276,7 @@ join rrhh.memorandum_designacion md on md.id_memorandum = m.id_memorandum
 join estructura_organizacional.organigrama_detalle od on od.idorganigramadetalle = cl.idorganigramadetalle 
 join estructura_organizacional.cargos c on od.idcargo = c.idcargo 
 join estructura_organizacional.unidad_organizacional uo on uo.iduo = od.iduo 
-<<<<<<< HEAD
 where m.id_memorandum =   $P{idmemorandum} 
-=======
-where m.id_memorandum =  $P{idmemorandum} 
->>>>>>> 1ba1476ccdbd44f79b9d434380ce5ed294b8f267
 and cl.estado = true]]>
 	</queryString>
 	<field name="type_class" class="java.lang.String">
@@ -518,39 +514,6 @@ and cl.estado = true]]>
 		<property name="com.jaspersoft.studio.field.label" value="iduo"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
 	</field>
-<<<<<<< HEAD
-=======
-	<field name="COLUMN_48" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="id_condicion_laboral"/>
-		<property name="com.jaspersoft.studio.field.label" value="id_condicion_laboral"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
-	</field>
-	<field name="COLUMN_49" class="java.lang.Boolean">
-		<property name="com.jaspersoft.studio.field.name" value="estado"/>
-		<property name="com.jaspersoft.studio.field.label" value="estado"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
-	</field>
-	<field name="tipo" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="tipo"/>
-		<property name="com.jaspersoft.studio.field.label" value="tipo"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
-	</field>
-	<field name="id_file_personal" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="id_file_personal"/>
-		<property name="com.jaspersoft.studio.field.label" value="id_file_personal"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
-	</field>
-	<field name="COLUMN_52" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="idorganigramadetalle"/>
-		<property name="com.jaspersoft.studio.field.label" value="idorganigramadetalle"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
-	</field>
-	<field name="fecha_ingreso" class="java.sql.Date">
-		<property name="com.jaspersoft.studio.field.name" value="fecha_ingreso"/>
-		<property name="com.jaspersoft.studio.field.label" value="fecha_ingreso"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
-	</field>
->>>>>>> 1ba1476ccdbd44f79b9d434380ce5ed294b8f267
 	<field name="cargo" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="cargo"/>
 		<property name="com.jaspersoft.studio.field.label" value="cargo"/>

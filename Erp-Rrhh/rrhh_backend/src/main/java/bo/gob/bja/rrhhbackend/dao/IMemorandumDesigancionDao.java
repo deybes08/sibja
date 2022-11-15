@@ -33,12 +33,7 @@ public interface IMemorandumDesigancionDao extends JpaRepository<MemorandumDesig
 
     MemorandumDesignacion findByEmpleadoIdpersonaAndActivoTrue(Long idPersona);
 
-    @Query(value = " update rrhh.memorandum m set memorandum_activo = false\n"
-            + "from rrhh.memorandum_designacion md, rrhh.condicion_laboral cl \n"
-            + "where cl.id_file_personal = :id_file_personal and m.id_tipo_memorandum = 1\n"
-            + "and cl.id_condicion_laboral = m.id_condicion_laboral \n"
-            + "and md.id_memorandum = m.id_memorandum\n"
-            + "returning * ", nativeQuery = true)
+    @Query(value = " select * from rrhh.f_baja_memorandum(:id_file_personal); ", nativeQuery = true)
     List<MemorandumDesignacion> bajaMemorandum(Long id_file_personal);
 
 }
