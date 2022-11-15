@@ -172,8 +172,8 @@ public class OficinaRestCtrl {
 
     }
 
-    @PostMapping("/oficina/reporte")
-    public void reportePersonalMedico(HttpServletResponse response, @RequestBody ParametroReporteOficina parametroReporteOficina) throws JRException, IOException, SQLException {
+    @GetMapping("/oficina/reporte/{idInfraestructura}/{idPiso}/{tipo}")
+    public void reportePersonalMedico(HttpServletResponse response, @PathVariable Long idInfraestructura, @PathVariable Long idPiso, @PathVariable String tipo) throws JRException, IOException, SQLException {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
         
@@ -189,29 +189,31 @@ public class OficinaRestCtrl {
         datos.put("dirlogo", dirlogo.toString());
         datos.put("dirmagua", dirmagua.toString());
         datos.put("dirlogopie", dirlogopie.toString());
-        datos.put("format", parametroReporteOficina.getTipo());
+        datos.put("format", tipo);
         datos.put("usuario", usuario.getUsuario());
-        datos.put("idInfraestructura", parametroReporteOficina.getIdInfraestructura());
-        datos.put("idPiso", parametroReporteOficina.getIdPiso());
-
+        datos.put("idInfraestructura", idInfraestructura);
+        datos.put("idPiso", idPiso);
+        
+        System.out.println("data" + datos);
+        
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
-            if (parametroReporteOficina.getTipo().equals("pdf")) {
+            if (tipo.equals("pdf")) {
                 response.setContentType("application/x-pdf");
             } else {
                 response.setContentType("application/vnd.ms-excel");
             }
 
-            response.setHeader("Content-disposition", "inline; filename=reporteOficinas." + parametroReporteOficina.getTipo());
+            response.setHeader("Content-disposition", "inline; filename=reporteOficinas." + tipo);
 
             OutputStream outStream = response.getOutputStream();
 
-            if (parametroReporteOficina.getTipo().equals("pdf")) {
+            if (tipo.equals("pdf")) {
                 JasperExportManager.exportReportToPdfStream(jasperPrint, outStream);
             }
-            if (parametroReporteOficina.getTipo().equals("xlsx")) {
+            if (tipo.equals("xlsx")) {
                 JRXlsxExporter exporter = new JRXlsxExporter();
                 exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
                 exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));

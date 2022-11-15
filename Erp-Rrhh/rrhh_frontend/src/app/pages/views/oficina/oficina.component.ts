@@ -211,8 +211,7 @@ export class OficinaComponent implements OnInit {
 
   getReporte(tipo){
     this.cargando = true;
-    console.log(this.parametrosReporteOficina);
-    this.oficinaService.getReporte(this.parametrosReporteOficina).pipe(
+    this.oficinaService.getReporte(this.infraestructura.idInfraestructura, this.piso.idPiso, tipo).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
