@@ -31,6 +31,8 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.time.LocalDate;
+
 import javax.servlet.http.HttpServletResponse;
 import javax.sql.DataSource;
 import net.sf.jasperreports.engine.JRException;
@@ -123,6 +125,8 @@ public class MemorandumDesignacionRestCtrl {
         try {
             memorandumDesignacion.setMemorandumActivo(Boolean.TRUE);
             memorandumDesignacion.setCerrado(Boolean.FALSE);
+            memorandumDesignacion.setFechaRegistro(LocalDate.now());
+
             memorandumDesignacionNew = memorandumDesignacionService.save(memorandumDesignacion);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
