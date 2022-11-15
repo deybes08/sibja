@@ -32,7 +32,7 @@
                 <div class="row">
                     <b>
                         <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                        <label> 
+                        <label>
                             {{empleado.nroDocumento}} {{empleado.complemento}}
                         </label>
                     </b>
@@ -291,14 +291,31 @@
                 <div class="from-row col-md-6">
                     <b class="text-danger">*</b>
                     <label for="pais">Pais</label>
-                    <select class="form-control small p-l-5 p-r-5" name="pais" [compareWith]="compararPais"
+                    <!--<select class="form-control small p-l-5 p-r-5" name="pais" [compareWith]="compararPais"
                         #pais="ngModel" [(ngModel)]="curso.pais"
                         [ngClass]="{'is-invalid': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
                         required>
                         <option *ngFor="let pais of paises" [ngValue]="pais">
                             {{ pais.descripcionPais }}
                         </option>
-                    </select>
+                    </select>-->
+                    <nz-select
+                        nzShowSearch
+                        nzPlaceHolder="Seleccione una opción"
+                        name="pais"
+                        [(ngModel)]="curso.pais"
+                        [compareWith]="compararPais"
+                        #pais="ngModel"
+                        [ngClass]="{'is-invalid': pais.invalid && pais.touched || pais.invalid && myForm.submitted,
+                              'is-valid': pais.valid && pais.touched || pais.valid && myForm.submitted}"
+                        required
+                    >
+                        <nz-option
+                            *ngFor="let pais of paises"
+                            [nzLabel]="pais.descripcionPais"
+                            [nzValue]="pais"
+                        ></nz-option>
+                    </nz-select>
                     <div class="invalid-feedback">
                         <strong *ngIf="pais?.errors?.required">
                             Campo requerido
@@ -366,13 +383,24 @@
                 </div>
                 <div class="form-group col-md-6">
                     <b class="text-danger">*</b><label for="institucion">Institución</label>
-                    <select [compareWith]="compararInstitucion" name="institucion" class="form-control"
-                        [(ngModel)]="curso.institucion" #institucion="ngModel"
-                        [ngClass]="{'is-invalid': institucion?.errors && (institucion?.touched || institucion?.dirty), 'is-valid':institucion?.valid}"
-                        required>
-                        <option *ngFor="let institucion of instituciones" [ngValue]="institucion">
-                            {{institucion.institucion}}</option>
-                    </select>
+                    <nz-select
+                        nzShowSearch
+                        nzPlaceHolder="Seleccione una institución o centro de formación"
+                        name="institucion"
+                        [(ngModel)]="curso.institucion"
+                        [compareWith]="compararInstitucion"
+                        #institucion="ngModel"
+                        [(ngModel)]="curso.institucion"
+                        [ngClass]="{'is-invalid': institucion.invalid && institucion.touched || institucion.invalid && myForm.submitted,
+                        'is-valid': institucion.valid && institucion.touched || institucion.valid && myForm.submitted}"
+                        required
+                    >
+                        <nz-option
+                            *ngFor="let option of instituciones"
+                            [nzLabel]="option.institucion"
+                            [nzValue]="option"
+                        ></nz-option>
+                    </nz-select>
                     <div class="invalid-feedback">
                         <strong *ngIf="institucion?.errors?.required">Campo requerido</strong>
                     </div>

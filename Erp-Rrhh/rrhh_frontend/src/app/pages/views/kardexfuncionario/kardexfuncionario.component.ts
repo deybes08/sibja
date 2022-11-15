@@ -17,7 +17,7 @@ export class KardexfuncionarioComponent implements OnInit {
   kardexAsistencias: KardexAsistencia[];
   total: number;
   tituloPanel: string = "KARDEX ASISTENCIAS";
-  loading: boolean = false; 
+  loading: boolean = false;
   fechaInicio:Date;
   fechaFin:Date;
   horaInicio:Time;
@@ -37,8 +37,6 @@ export class KardexfuncionarioComponent implements OnInit {
   }
 
   buscarMarcados(fechaInicio, fechaFin, horaInicio, horaFin) {
-    console.log(fechaInicio);
-    console.log(fechaFin);
     if(((fechaInicio!=null && fechaInicio!=='') || (fechaFin!=null && fechaFin!=='')) && (horaInicio==null || horaInicio==='') && (horaFin==null || horaFin==='')){
 
       if(fechaInicio==null || fechaInicio.length<10 || fechaFin==null || fechaFin.length<10){

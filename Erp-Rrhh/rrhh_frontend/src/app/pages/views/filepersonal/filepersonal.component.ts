@@ -218,7 +218,6 @@ export class FilepersonalComponent implements OnInit {
 
   getCargarReporteFilePersonal() {
     this.cargandoReporte = true;
-    console.log('parametros', this.parametrosReporteFile);
     this.filePersonalService.getReporteFilePersonal(this.parametrosReporteFile).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');

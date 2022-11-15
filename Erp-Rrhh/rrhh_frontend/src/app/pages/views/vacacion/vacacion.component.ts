@@ -28,10 +28,10 @@ export class VacacionComponent implements OnInit {
   estadoBoton: boolean;
 
   constructor(private vacacionService: VacacionService, private ngModal:NgbModal, private loginService: LoginService,
-    private empleadoService: EmpleadoService) { 
+    private empleadoService: EmpleadoService) {
     this.modalOptions= {
       backdrop: 'static',
-      backdropClass: 'customBackdrop',      
+      backdropClass: 'customBackdrop',
       keyboard: false
     };
   }
@@ -60,8 +60,8 @@ export class VacacionComponent implements OnInit {
   }
 
   amVacacion(vacacion, am){
-    this.ngModal.open(am, this.modalOptions);    
-    if (vacacion !== undefined) {      
+    this.ngModal.open(am, this.modalOptions);
+    if (vacacion !== undefined) {
       this.titulo = 'Edicion de Registro';
       this.vacacion = vacacion;
       this.nuevo = false;
@@ -78,7 +78,6 @@ export class VacacionComponent implements OnInit {
       this.vacacion.saldoActual = 0;
       this.vacacion.saldoAnterior = 0;
       this.vacacion.estadoJustificacion = "Realizado";
-      console.log(this.vacacion);
       this.vacacionService.createVacacion(this.vacacion)
       .subscribe((response) => {
         this.close();

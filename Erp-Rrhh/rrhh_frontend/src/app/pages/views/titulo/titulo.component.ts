@@ -26,6 +26,11 @@ import {HttpEventType} from '@angular/common/http';
   selector: "app-titulo",
   templateUrl: "./titulo.component.html",
   styleUrls: ["titulo.component.css"],
+  styles: [
+    `nz-select {
+      width: 100%;
+    }`
+  ]
 })
 export class TituloComponent implements OnInit {
   empleado: Empleado = new Empleado();
@@ -325,7 +330,7 @@ export class TituloComponent implements OnInit {
       : o1.idParametrica === o2.idParametrica;
   }
 
-  comprarPais(o1: Pais, o2: Pais): boolean {
+  compararPais(o1: Pais, o2: Pais): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
       : o1.idPais === o2.idPais;

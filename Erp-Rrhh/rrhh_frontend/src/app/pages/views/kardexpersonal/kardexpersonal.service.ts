@@ -27,7 +27,7 @@ export class KardexpersonalService {
       tap(response => {
         (response.content as KardexAsistencia[]).forEach(kardexAsistencia => {});
       })
-    );    
+    );
   }
 
   getKardexAsistenciaByCodigoAndFecha(page: number, codigo: number, fechaInicio: Date, fechaFin: Date): Observable<any> {
@@ -64,7 +64,7 @@ export class KardexpersonalService {
     );
   }
 
-  getKardexAsistenciaByCodigoAndFechaAndHora(page: number, codigo: number, fechaInicio: Date, fechaFin: Date, horaInicio: Date, horaFin: Date): Observable<any> {    
+  getKardexAsistenciaByCodigoAndFechaAndHora(page: number, codigo: number, fechaInicio: Date, fechaFin: Date, horaInicio: Date, horaFin: Date): Observable<any> {
     return this.http.get(`${this.host}/codigo/${page}/${codigo}/${fechaInicio}/${fechaFin}/${horaInicio}/${horaFin}`).pipe(
       tap((response: any) => {
         (response.content as KardexAsistencia[]).forEach(empleado => {});
@@ -82,7 +82,6 @@ export class KardexpersonalService {
   }
 
   getKardexAsistenciaByFecha(page: number, fechaInicio: Date, fechaFin: Date): Observable<any> {
-    console.log(`${this.host}/${page}/${fechaInicio}/${fechaFin}`);
     return this.http.get(`${this.host}/${page}/${fechaInicio}/${fechaFin}`).pipe(
       tap((response: any) => {
         (response.content as KardexAsistencia[]).forEach(kardexAsistencia => {});
