@@ -75,6 +75,7 @@ export class MemorandumComponent implements OnInit {
   modalOptionsPdf: NgbModalOptions;
   cargandoReporte: Boolean = false;
   tituloReporte: string = 'Reporte de kardex de asignacion de municipios';
+  tipo: string;
 
   rutaImagen: string = `${environment.host}/api/uploads/img/`;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
@@ -136,6 +137,7 @@ export class MemorandumComponent implements OnInit {
   ngOnInit() {
     this.activateRoute.params.subscribe(
       (params: Params) => {
+        this.tipo = params.tipo;
         this.getEmpleado(params.idempleado);
 
         if(params.tipo === 'administrativo') {

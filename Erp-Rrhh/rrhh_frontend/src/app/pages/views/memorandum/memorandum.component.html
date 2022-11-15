@@ -142,12 +142,13 @@
               (click)="amMemorandumDesignacion(undefined, amDesignacion)">
                   <i class="fa fa-plus"></i>
               </button>
-
+              
               <button 
               href="javascript:void(0)" 
               title="REPORTE DE MUNICIPIOS ASIGNADOS" 
               class="btn btn-md btn-info mr-1"  
-              (click)="getCargarReporte(mPdf)">
+              (click)="getCargarReporte(mPdf)"
+              [hidden]="tipo=='administrativo'">
                   <i class="fa fa-file-pdf"></i>
               </button>
 
@@ -555,23 +556,20 @@
                   </option>
               </select>
           </div>
-          <!-- <div class="col-md-2">
-              
-          </div> -->
-          <div class="col-md-3">
-              <label>Municipio (Provincia)</label>
-              <select
-              class="form-control small p-l-5 p-r-5"
+          <div class="col-md-5">
+            <label>Municipio (Provincia)</label>
+            <nz-select
+              nzShowSearch
+              nzPlaceHolder="Seleccione una institución o centro de formación"
               name="municipio"
               [(ngModel)]="municipio"
-              >
-                  <option
-                  *ngFor="let municipio of municipios"
-                  [ngValue]="municipio"
-                  >
-                      {{ municipio.descripcion }}
-                  </option>
-              </select>
+            >
+              <nz-option
+                *ngFor="let municipio of municipios"
+                [nzLabel]="municipio.descripcion"
+                [nzValue]="municipio"
+              ></nz-option>
+            </nz-select>
           </div>
           <div class="col-md-4">
               <button 
@@ -654,9 +652,9 @@
       <h4 class="modal-title">{{ titulo }}</h4>
   </div>
   <div class="modal-body">
-      <div class="alert alert-info" *ngIf="cargando">
-          <span class="spinner align-bottom"></span> <br>
-          <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>      
+        <div class="alert alert-info" *ngIf="cargando">
+            <span class="spinner align-bottom"></span> <br>
+            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>      
         </div>
       <div id="pdfvizualizador">
       </div>
@@ -670,3 +668,33 @@
       </button>
   </div>
 </ng-template>
+
+<!-- Modal reporte Asignacion -->
+<ng-template #mPdf let-c="close" let-d="dismiss">
+    <div class="modal-header bg-info">
+        <h4 class="modal-title text-white">{{ tituloReporte }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="cargandoReporte">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b>GENERANDO EL REPORTE ...</b>
+            </span>          
+        </div>
+        
+        <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+            <div id="pdfvizualizador">
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin reporte Asignacion -->
+
