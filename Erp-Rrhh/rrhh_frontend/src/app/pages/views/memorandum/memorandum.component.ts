@@ -511,4 +511,27 @@ export class MemorandumComponent implements OnInit {
   closeReporteModal(): void {
     this.ngModal.dismissAll();
   }
+
+  cerrarMemo(){
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `Si el memorandum se cierra, no podrá editarlo, ni agregar municipios`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, cerrar memorandum'
+    })
+    .then((result) => {
+      if (result.value) {
+        this.memorandumService.cerrarAsignacionMunicipio(this.memorandumDesignacion.idMemorandum)
+        .subscribe((response) => {
+          this.getMunicipiosByMemorandum();
+          this.getTipoListaMemorandums();
+          swal.fire('La alta fue exitosa!', `${response.mensaje}`, 'success');
+        });
+      }
+    });
+    this.close();
+  }
 }

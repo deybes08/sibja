@@ -13,10 +13,10 @@ public interface IDocumentoAsignacionDao extends JpaRepository<DocumentoAsignaci
     @Query(value = "select acs.* \n"
             + "from rrhh.documento_asignacion acs \n"
             + "where upper(acs.nro_documento_asignacion) like concat('%', :nroDocumentoAsignacion, '%') \n"
-            + "and acs.idpersona = :idPersona", countQuery = "select count(acs.*) \n"
+            + "and acs.idpersona = :idPersona order by acs.id_documento_asignacion desc", countQuery = "select count(acs.*) \n"
                     + "from rrhh.documento_asignacion acs \n"
                     + "where upper(acs.nro_documento_asignacion) like concat('%', :nroDocumentoAsignacion, '%') \n"
-                    + "and acs.idpersona = :idPersona", nativeQuery = true)
+                    + "and acs.idpersona = :idPersona order by acs.id_documento_asignacion desc", nativeQuery = true)
     Page<DocumentoAsignacion> findAsignacionByMemorandum(Long idPersona,
             String nroDocumentoAsignacion, Pageable pageable);
 

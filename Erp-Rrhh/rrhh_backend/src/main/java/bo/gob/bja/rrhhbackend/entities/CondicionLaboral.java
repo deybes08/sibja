@@ -48,4 +48,4 @@ public class CondicionLaboral implements Serializable {
     
     @Column(name = "fecha_ingreso")
     private LocalDate fechaIngreso;
-}
+    }
