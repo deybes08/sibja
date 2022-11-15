@@ -279,7 +279,7 @@
                     <div class="row">
                         <div class="col-md-4">
                             <mat-form-field appearance="standard" class="mt-3">
-                            <mat-label>Fecha de Inicio</mat-label>
+                            <mat-label>Fecha Recepción</mat-label>
                             <input 
                             matInput [matDatepicker]="picker1" 
                             [(ngModel)]="documentoAsignacion.fechaAsignacion" 
@@ -328,6 +328,11 @@
             <!-- Asignación de centros de salud -->
             <div [hidden]="!verCentrosAsignados">
                 <form #myForm="ngForm">
+                    <div class="row">
+                        <div class="col md-6 mb-2">
+                            <h5>Nro. Documento de asignación: {{documentoAsignacion.nroDocumentoAsignacion}}</h5>
+                        </div>                       
+                    </div>
                     <div class="row" *ngIf="!documentoAsignacion.cerrado">
                         <div class="col-md-3">
                             <select

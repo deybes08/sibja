@@ -63,4 +63,7 @@ public class Memorandum implements Serializable{
     }
     
     private Boolean memorandumActivo;
+    
+    private Boolean cerrado = false;
+    
 }

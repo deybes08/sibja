@@ -323,11 +323,16 @@ export class CondicionlaboralComponent implements OnInit {
   }
 
   amContrato (contrato, tipoContrato, am) {
+
     if(contrato==undefined){
+      this.infraestructura = undefined;
+      this.piso = undefined;
+      
       this.tipoContrato = tipoContrato;
       this.ngModal.open(am, this.modalOptions);
       this.titulo = 'Nuevo Registro';
       this.contrato = new Contrato();
+      this.contrato.organigramaDetalle = undefined;
       this.nuevo = true;
 
       this.getDetalleOrganigrama();
