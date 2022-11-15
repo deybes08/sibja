@@ -62,7 +62,6 @@
             </span>          
         </div>
 
-
         <div class="mt-3" data-scrollbar="true" data-height="280px" [hidden]="!verTablaGestantes">
             <div class="table-responsive">
                 <div class="alert alert-info mt-3" *ngIf="gestantesSuppv?.length == 0 && carga==false">
@@ -392,14 +391,13 @@
                             </div>
             
                             <div class="col-md-6">
-                                <label for="celular">Fecha Nacimiento(yyyy-mm-dd)</label>
+                                <label for="celular">Fecha Nacimiento</label>
                                 <input 
                                 type="date" 
                                 [(ngModel)]="beneficiario.fechaNacimiento" 
                                 name="fechaNacimiento" 
                                 class="form-control"
-                                disabled="true" 
-                                >
+                                disabled="true">
                             </div>
                             <div class="col-md-6">
                                 <label for="edad">Edad</label>

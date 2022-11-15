@@ -100,7 +100,7 @@ export class BeneficiarioComponent implements OnInit {
   ngOnInit() {
     this.buscarBeneficiario = new BuscarBeneficiario();
     this.buscarBeneficiario.nroDocumento = '';
-    this.buscarBeneficiario.fechaNacimiento = '';
+    this.buscarBeneficiario.fechaNacimiento = undefined;
     this.buscarBeneficiario.complemento = '';
     this.pipe = new DatePipe("en-US");
     this.estadoBoton = true;
@@ -139,7 +139,7 @@ export class BeneficiarioComponent implements OnInit {
     this.gestantesSuppv = [];
     this.tutoresSubsidioAsignados = [];
 
-    if (this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != "") {
+    if (this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != undefined) {
       this.carga = true;
       this.beneficiarioService.getBeneficiarioPostgres(this.buscarBeneficiario)
       .subscribe((response) => { 

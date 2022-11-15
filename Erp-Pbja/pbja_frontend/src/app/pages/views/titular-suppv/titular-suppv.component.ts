@@ -147,7 +147,7 @@ export class TitularSuppvComponent implements OnInit {
     
     this.buscarBeneficiario = new BuscarBeneficiario();
     this.buscarBeneficiario.nroDocumento = '';
-    this.buscarBeneficiario.fechaNacimiento = '';
+    this.buscarBeneficiario.fechaNacimiento = undefined;
     this.buscarBeneficiario.complemento = '';
     this.subsidio = new Subsidio();
     this.subsidio.embarazo = new Embarazo();
@@ -169,7 +169,6 @@ export class TitularSuppvComponent implements OnInit {
     this.getAllGenero();
     this.getAllPais();
     this.getAllTipoBeneficiarios();
-    //this.getAllParentescos();
     this.getAllcausaAutorizacionSubsidios();
   }
 
@@ -180,7 +179,7 @@ export class TitularSuppvComponent implements OnInit {
 
   buscaPersona(am){
     this.titulares = new Array<Titular>();
-    if(this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != ""){
+    if(this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != undefined){
       //verifico para las dos consultas      
       //verifica en postgres
       this.titularService.getTitular(this.buscarBeneficiario)
@@ -242,13 +241,6 @@ export class TitularSuppvComponent implements OnInit {
                           aux.beneficiario.complemento = element.complemento;        
                           aux.beneficiario.extension = element.expedido;
                           aux.beneficiario.fechaNacimiento = element.fechaNacimiento;
-
-                          // var auxNac = new Date(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl + ' 00:00:00');
-                          // auxNac.setDate(auxNac.getDate() + this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.tipoArea.diasLimiteRecojo);
-                          // this.fechaHastaVigenciaNuevoEdicion = auxNac.getFullYear().toString() 
-                          //     + "-" + (((auxNac.getMonth() + 1) > 10) ? (auxNac.getMonth() + 1).toString() : "0" + (auxNac.getMonth() + 1).toString())
-                          //     + "-" + ((auxNac.getDate() > 10) ? auxNac.getDate().toString() : "0" + auxNac.getDate().toString());
-
                           aux.beneficiario.defuncion = element.defuncion;
                           aux.beneficiario.correoElectronico = '';
                           if(element.email != null){
@@ -362,8 +354,8 @@ export class TitularSuppvComponent implements OnInit {
       this.titular.beneficiario = new Beneficiario();
       this.titular.beneficiario.nroDocumento = this.buscarBeneficiario.nroDocumento;
       this.titular.beneficiario.complemento = this.buscarBeneficiario.complemento;
-      console.log(this.buscarBeneficiario.fechaNacimiento);
-      this.titular.beneficiario.fechaNacimiento = new Date(formatdatepicker(this.buscarBeneficiario.fechaNacimiento));
+      var xxx = this.buscarBeneficiario.fechaNacimiento as any;
+      this.titular.beneficiario.fechaNacimiento = new Date(xxx.year, xxx.month-1,xxx.day);
       this.titular.beneficiario.correoElectronico = '';
       this.titular.beneficiario.segundoApellido = '';
       this.titular.beneficiario.tercerApellido = '';
@@ -994,11 +986,11 @@ export class TitularSuppvComponent implements OnInit {
     this.ngModal.open(calendario, this.modalOptionsCalendario);    
   }
   cambioFecha(date){
-    this.buscarBeneficiario.fechaNacimiento = this.pipe.transform(date, 'yyyy-MM-dd');
+    this.buscarBeneficiario.fechaNacimiento = date;//this.pipe.transform(date, 'yyyy-MM-dd');
     this.ngModal.dismissAll();
   }
   closeCalendario() {
-    this.buscarBeneficiario.fechaNacimiento = '';
+    this.buscarBeneficiario.fechaNacimiento = undefined;
     this.ngModal.dismissAll();
   }
   verHistorialTitular(historialTutor){

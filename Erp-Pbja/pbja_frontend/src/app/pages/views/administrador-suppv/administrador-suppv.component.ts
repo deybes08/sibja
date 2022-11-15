@@ -1627,6 +1627,10 @@ export class AdministradorSuppvComponent implements OnInit {
     this.chFondo2 = "";
     this.chFondo3 = "";
     this.chFondo4 = "";
+    this.colorHabilitado1 = 'panel panel-success';
+    this.colorHabilitado2 = 'panel panel-info';
+    this.colorHabilitado3 = 'panel panel-warning';
+    this.colorHabilitado4 = 'panel panel-primary';
 
     if(nroEmbarazoLista != ''){
       var ltControles = this.paqueteHabilitados
@@ -1732,17 +1736,15 @@ export class AdministradorSuppvComponent implements OnInit {
                   if(this.paqueteHabilitado.asignacionCentroSalud != null){
                     this.asignacionCentroSaludMostrar = this.paqueteHabilitado.asignacionCentroSalud;
                   }
+                  this.colorHabilitado1 = 'panel panel-success';
                   if(response.mensaje == 'OK'){
                     this.entregaPaquete = response.entregaPaquete;
                     
                     this.verBotonEditarPaquete1 = false;
                     this.verBotonEliminarPaquete1 = false;
                   }
-                  else{
-                    this.colorHabilitado1 = 'panel panel-success';
-                    if(this.paqueteHabilitado.controlSubsidio.primeraHabilitacion){
+                  else if(this.paqueteHabilitado.controlSubsidio.primeraHabilitacion){
                       this.verBotonEliminarPaquete1 = false;
-                    }
                   }
                 });
               }else{
@@ -1754,7 +1756,7 @@ export class AdministradorSuppvComponent implements OnInit {
               break;
             case 2:
               this.paqueteHabilitado2 = element;
-
+              
               this.chFondo2 = this.colorHabilitadoFondo2;
               if(this.paqueteHabilitado2.controlSubsidio.estadoControlSubsidio != 'INHABILITADO'){
 
@@ -1763,17 +1765,15 @@ export class AdministradorSuppvComponent implements OnInit {
                   if(this.paqueteHabilitado2.asignacionCentroSalud != null){
                     this.asignacionCentroSaludMostrar = this.paqueteHabilitado2.asignacionCentroSalud;
                   }
+                  this.colorHabilitado2 = 'panel panel-info';
                   if(response.mensaje == 'OK'){
                     this.entregaPaquete2 = response.entregaPaquete;
                     
                     this.verBotonEditarPaquete2 = false;
                     this.verBotonEliminarPaquete2 = false;
                   }
-                  else{
-                    this.colorHabilitado2 = 'panel panel-info';
-                    if(this.paqueteHabilitado2.controlSubsidio.primeraHabilitacion){
+                  else if(this.paqueteHabilitado2.controlSubsidio.primeraHabilitacion){
                       this.verBotonEliminarPaquete2 = false;
-                    }
                   }
                 });
               }else{
@@ -1794,17 +1794,15 @@ export class AdministradorSuppvComponent implements OnInit {
                   if(this.paqueteHabilitado3.asignacionCentroSalud != null){
                     this.asignacionCentroSaludMostrar = this.paqueteHabilitado3.asignacionCentroSalud;
                   }
+                  this.colorHabilitado3 = 'panel panel-warning';
                   if(response.mensaje == 'OK'){
                     this.entregaPaquete3 = response.entregaPaquete;
                     
                     this.verBotonEditarPaquete3 = false;
                     this.verBotonEliminarPaquete3 = false;
                   }
-                  else{
-                    this.colorHabilitado3 = 'panel panel-warning';
-                    if(this.paqueteHabilitado3.controlSubsidio.primeraHabilitacion){
+                  else if(this.paqueteHabilitado3.controlSubsidio.primeraHabilitacion){
                       this.verBotonEliminarPaquete3 = false;
-                    }
                   }
                 });
               }else{
@@ -1825,17 +1823,15 @@ export class AdministradorSuppvComponent implements OnInit {
                   if(this.paqueteHabilitado4.asignacionCentroSalud != null){
                     this.asignacionCentroSaludMostrar = this.paqueteHabilitado4.asignacionCentroSalud;
                   }
+                  this.colorHabilitado4 = 'panel panel-primary';
                   if(response.mensaje == 'OK'){
                     this.entregaPaquete4 = response.entregaPaquete;
                     
                     this.verBotonEditarPaquete4 = false;
                     this.verBotonEliminarPaquete4 = false;
                   }
-                  else{
-                    this.colorHabilitado4 = 'panel panel-primary';
-                    if(this.paqueteHabilitado4.controlSubsidio.primeraHabilitacion){
+                  else if(this.paqueteHabilitado4.controlSubsidio.primeraHabilitacion){
                       this.verBotonEliminarPaquete4 = false;
-                    }
                   }
                 });
               }else{
@@ -3460,7 +3456,8 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   verificaTransferencia(){
-    if(this.asignacionCentroSaludMostrar.documentoAsignacion.medico.idpersona != this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud.documentoAsignacion.medico.idpersona){
+    if(this.asignacionCentroSaludMostrar.documentoAsignacion.medico.idpersona != this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud.documentoAsignacion.medico.idpersona
+      && this.asignacionCentroSaludMostrar.centroSalud.idCentroSalud != this.paqueteHabilitadoNuevoEdicion.asignacionCentroSalud.centroSalud.idCentroSalud){
       this.beneficiarioCondicion.beneficiario.pioc = false;
       this.beneficiarioCondicion.beneficiario.direccion = "";
 
