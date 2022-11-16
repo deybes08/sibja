@@ -14,14 +14,14 @@ import bo.gob.bja.rrhhbackend.entities.Medico;
 import bo.gob.bja.rrhhbackend.services.IDocumentoAsignacionService;
 
 @Service
-public class DocumentoAsignacionServiceImpl implements IDocumentoAsignacionService{
-    
+public class DocumentoAsignacionServiceImpl implements IDocumentoAsignacionService {
+
     @Autowired
     private IDocumentoAsignacionDao documentoAsignacionDao;
-    
+
     @Override
     @Transactional(readOnly = true)
-    public List<DocumentoAsignacion> findAll(){
+    public List<DocumentoAsignacion> findAll() {
         return (List<DocumentoAsignacion>) documentoAsignacionDao.findAll();
     }
 
@@ -52,5 +52,10 @@ public class DocumentoAsignacionServiceImpl implements IDocumentoAsignacionServi
     @Override
     public DocumentoAsignacion findByActivoTrueAndMedico(Medico medico) {
         return documentoAsignacionDao.findByActivoTrueAndMedico(medico);
+    }
+
+    @Override
+    public List<DocumentoAsignacion> bajaCentrosSalud(Long idDocumentoAsignacion) {
+        return documentoAsignacionDao.bajaCentrosSalud(idDocumentoAsignacion);
     }
 }
