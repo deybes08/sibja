@@ -27,6 +27,7 @@ import { AsignacionMunicipio } from '../../../entities/AsignacionMunicipio';
 import {catchError} from 'rxjs/operators';
 import {throwError} from 'rxjs';
 import { ReporteKardexMunicipioService } from '../reporte-kadex-municipio/reporte-kardex-municipio.service';
+import {LoginService} from '../login/login.service';
 
 @Component({
   selector: 'app-memorandum',
@@ -276,15 +277,15 @@ export class MemorandumComponent implements OnInit {
       .subscribe((response) => {
         this.ngModal.dismissAll();
         this.getMemorandums();
-        swal.fire('Nuevo Registro', `<b>${response.memorandum.nroMemoraundum}</b> : ${response.mensaje}`, 'success');
+        swal.fire('Nuevo Registro', `<b>${response.memorandum.nroMemorandum}</b> : ${response.mensaje}`, 'success');
       });
   }
 
-  amMemorandum(memorandum, am) {
+  amMemorandum(memorandum, am) {   
     if ( this.condicionLaboral !== null ) {
       this.memorandum = memorandum;
       this.ngModal.open(am, this.modalOptions);
-      this.titulo = 'Nuevo Registro';
+      this.titulo = `Nuevo Memorandum - ${this.tipoMemorandum.descripcion}`;
       this.memorandum = new Memorandum();
     } else {
       swal.fire('Alerta', `<b>No puede realizar un registro, por que no tiene un Item o contrato VIGENTE</b>`, 'warning');
@@ -298,13 +299,13 @@ export class MemorandumComponent implements OnInit {
         this.memorandumDesignacion = memorandumDesignacion;
 
         this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
-        this.titulo = 'Editar Registro';
+        this.titulo = `Editar Memorandum - ${this.tipoMemorandum.descripcion}`;
         this.memorandum = new Memorandum();
       }else{
         this.editarMemorandum = false;
         this.memorandumDesignacion = new MemorandumDesigancion();
         this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
-        this.titulo = 'Nuevo Registro';
+        this.titulo = `Nuevo Memorandum - ${this.tipoMemorandum.descripcion}`;
         this.memorandum = new Memorandum();
       }
 
@@ -394,7 +395,7 @@ export class MemorandumComponent implements OnInit {
       .subscribe((response) => {
         this.ngModal.dismissAll();
         this.getTipoListaMemorandums();
-        swal.fire('Registro editado', `<b>${response.memorandumDesignacion.nroMemoraundum}</b> : ${response.mensaje}`, 'success');
+        swal.fire('Registro editado', `<b>${response.memorandumDesignacion.nroMemorandum}</b> : ${response.mensaje}`, 'success');
       });
   }
 
@@ -531,7 +532,7 @@ export class MemorandumComponent implements OnInit {
   }
 
   getReporteKardexAsignacionMunicipio() {
-    
+
     this.reporteKardexMunicipioService.postReporteEscalaSalarialPdf(this.empleado.idpersona).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');

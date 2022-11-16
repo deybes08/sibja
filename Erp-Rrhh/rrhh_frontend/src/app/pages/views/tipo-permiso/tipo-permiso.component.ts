@@ -90,11 +90,11 @@ export class TipoPermisoComponent implements OnInit {
   amTipoPermisos(tipoPermiso, am) {
     this.ngModal.open(am, this.modalOptions);
     if (tipoPermiso !== undefined) {
-      this.tituloModal = 'Editar registro';
+      this.tituloModal = 'Editar - Tipo de Permiso';
       this.objTipoPermisoClonado = JSON.parse(JSON.stringify(tipoPermiso));
       this.nuevo = false;
     } else {
-      this.tituloModal = 'Nuevo registro';
+      this.tituloModal = 'Nuevo - Tipo de Permiso';
       this.objTipoPermisoClonado = {};
       this.objTipoPermisoClonado.cantidadMaxima = 1;
       this.objTipoPermisoClonado.estado = true;

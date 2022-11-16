@@ -195,12 +195,12 @@ export class KardexlicenciasComponent implements OnInit {
 
     this.minDateFin = getCongiguracionCalendario(this.valorFechaInicioModal).minDate;
     this.valorFechaTerminoModal = this.valorFechaInicioModal;
-    this.isDisabledInicio = desabilitarFechas((date: NgbDate) => {
+    /*this.isDisabledInicio = desabilitarFechas((date: NgbDate) => {
       // deshabilita los fines de semana, los dias anteriores a la fecha actual solo del mes actual
       return this.calendar.getWeekday(date) >= 6
         || date.day < this.dateSelect.day && date.month === this.dateSelect.month
         || date.month < this.dateSelect.month && date.year === this.valorFechaInicioModal.year;
-    });
+    });*/
     this.isDisabledFin = desabilitarFechas((date: NgbDate) => {
       // deshabilita los fines de semana, los dias anteriores a la fecha actual solo del mes actual
       // y los dias posteriores a las fechas permitidas

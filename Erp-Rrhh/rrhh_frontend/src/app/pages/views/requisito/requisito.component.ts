@@ -67,11 +67,11 @@ export class RequisitoComponent implements OnInit {
   amRequisito(requisito, am){
     this.ngModal.open(am, this.modalOptions);
     if (requisito !== undefined) {
-      this.titulo = 'Edicion de Registro';
+      this.titulo = 'Editar Requisito';
       this.requisito = requisito;
       this.nuevo = false;
     } else {
-      this.titulo = 'Nuevo Registro';
+      this.titulo = 'Nuevo Requisito';
       this.requisito = new Requisito();
       this.nuevo = true;
     }

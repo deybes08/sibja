@@ -7,25 +7,25 @@
             </div>
 
             <div class="col-md-4">
-                <select 
-                class="form-control small p-l-5 p-r-5" 
-                name="infraestructura" 
-                [(ngModel)]="dinfraestructura" 
+                <select
+                class="form-control small p-l-5 p-r-5"
+                name="infraestructura"
+                [(ngModel)]="dinfraestructura"
                 (ngModelChange)="(getAllPiso(dinfraestructura))">
-                    <option 
-                    *ngFor="let infraestructura of dinfraestructuras" 
+                    <option
+                    *ngFor="let infraestructura of dinfraestructuras"
                     [ngValue]="infraestructura">
                         {{infraestructura.descripcion}}
                     </option>
-                </select>  
+                </select>
             </div>
             <div class="col-md-4 text-right">
-                <a 
-                *ngIf="dinfraestructura.descripcion" 
-                href="javascript:void(0)" 
-                class="btn btn-md btn-primary" 
+                <a
+                *ngIf="dinfraestructura.descripcion"
+                href="javascript:void(0)"
+                class="btn btn-md btn-primary"
                 (click)="amPiso(undefined,am)">
-                    <i class="fa fa-plus"> 
+                    <i class="fa fa-plus">
                         <span class="d-none d-lg-inline ml-1">Nuevo</span>
                     </i>
                 </a>
@@ -47,32 +47,32 @@
                             <td>{{i + 1}}</td>
                             <td>{{piso.nombre}}</td>
                             <td class="text-center">
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-warning mr-1" 
+                                <a
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-warning mr-1"
                                 (click)="amPiso(piso,am)">
-                                    <i class="fa fa-edit"> 
+                                    <i class="fa fa-edit">
                                         <span class="d-none d-lg-inline ml-1">Editar</span>
                                     </i>
                                 </a>
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-danger" 
+                                <a
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-danger"
                                 (click)="delete(piso)">
-                                    <i class="fa fa-trash"> 
-                                        <span class="d-none d-lg-inline ml-1">Editar</span>
+                                    <i class="fa fa-trash">
+                                        <span class="d-none d-lg-inline ml-1">Eliminar</span>
                                     </i>
                                 </a>
                             </td>
                         </tr>
-    
+
                     </tbody>
                 </table>
             </div>
         </div>
-    </div> 
+    </div>
 </panel>
-<!-- end panel -->   
+<!-- end panel -->
 
 <!-- begin modal -->
 <ng-template #am let-c="close" let-d="dismiss">
@@ -80,48 +80,48 @@
         <h4 class="modal-title">{{ titulo }}</h4>
     </div>
     <div class="modal-body">
-        <form class="form-horizontal form-bordered" name="piso" #pisoForm="ngForm"> 
+        <form class="form-horizontal form-bordered" name="piso" #pisoForm="ngForm">
             <div class="form-group row">
-                <label 
+                <label
                 class="col-md-2 col-form-label p-l-5 p-r-5">
                     <b class="text-danger">*</b>
                     Nombre
                 </label>
-                <div class="col-md-10  p-l-5 p-r-5"> 
-                    <input 
-                    type="text" 
-                    maxlength="50" 
-                    class="form-control" 
-                    [(ngModel)]="dpiso.nombre" 
-                    name="nombre" 
-                    placeholder="Ingrese nombre " 
-                    required 
+                <div class="col-md-10  p-l-5 p-r-5">
+                    <input
+                    type="text"
+                    maxlength="50"
+                    class="form-control"
+                    [(ngModel)]="dpiso.nombre"
+                    name="nombre"
+                    placeholder="Ingrese nombre "
+                    required
                     #nombre="ngModel"
                     [ngClass]="{'is-invalid': nombre.invalid && nombre.touched || nombre.invalid && pisoForm.submitted,
                     'is-valid': nombre.valid && nombre.touched || nombre.valid && pisoForm.submitted}"/>
-                </div> 
-            </div>  
+                </div>
+            </div>
         </form>
     </div>
     <div class="modal-footer">
-        <button 
-        class="btn btn-success" 
-        (click)="create(pisoForm)" 
+        <button
+        class="btn btn-success"
+        (click)="create(pisoForm)"
         [hidden]="!nuevo">
-            <i class="fas fa-save"></i> 
+            <i class="fas fa-save"></i>
             Guardar
         </button>
-        <button 
-        class="btn btn-warning" 
-        (click)="update(pisoForm)" 
+        <button
+        class="btn btn-warning"
+        (click)="update(pisoForm)"
         [hidden]="nuevo">
-            <i class="fas fa-save"></i> 
+            <i class="fas fa-save"></i>
             Guardar Cambios
         </button>
-        <button 
-        class="btn btn-danger" 
+        <button
+        class="btn btn-danger"
         (click)="close()">
-            <i class="fas fa-times"></i> 
+            <i class="fas fa-times"></i>
             Cancelar
         </button>
     </div>
