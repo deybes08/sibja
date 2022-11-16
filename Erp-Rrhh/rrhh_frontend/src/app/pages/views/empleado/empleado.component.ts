@@ -170,7 +170,7 @@ export class EmpleadoComponent implements OnInit {
     this.documentoYaExiste = false;
     if (administrativo !== undefined) {
 
-      this.titulo = "Edicion de Registro";
+      this.titulo = "Editar Empleado";
 
       this.empleadoService.getEmpleado(administrativo.idpersona).subscribe((response) => {
         this.ngModal.open(amAdmin, this.modalOptions);
@@ -189,7 +189,7 @@ export class EmpleadoComponent implements OnInit {
       });
 
     } else {
-      this.titulo = "Nuevo Registro";
+      this.titulo = "Nuevo Empleado";
       this.administrativo = new Administrativo();
       this.nuevo = true;
       this.ngModal.open(amAdmin, this.modalOptions);
@@ -200,7 +200,7 @@ export class EmpleadoComponent implements OnInit {
 
     if (medico !== undefined) {
 
-      this.titulo = "Edicion de Registro";
+      this.titulo = "Editar Médico";
 
       this.empleadoService.getEmpleado(medico.idpersona).subscribe((response) => {
         this.ngModal.open(amMedico, this.modalOptions);
@@ -216,7 +216,7 @@ export class EmpleadoComponent implements OnInit {
         this.verificarCampoTercerApellidoMedico();
       });
     } else {
-      this.titulo = "Nuevo Registro";
+      this.titulo = "Nuevo Médico";
       this.medico = new Medico();
       this.nuevo = true;
       this.ngModal.open(amMedico, this.modalOptions);

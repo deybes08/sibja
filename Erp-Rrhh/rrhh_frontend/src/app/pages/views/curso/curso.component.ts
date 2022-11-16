@@ -190,11 +190,11 @@ export class CursoComponent implements OnInit {
   amCurso(curso, am) {
     this.ngModal.open(am, this.modalOptions);
     if (curso !== undefined) {
-      this.titulomodal = "Edición De Registro";
+      this.titulomodal = "Ediar Curso";
       this.curso = curso;
       this.nuevo = false;
     } else {
-      this.titulomodal = "Nuevo Registro";
+      this.titulomodal = "Nuevo Curso";
       this.curso = new Curso();
       this.nuevo = true;
     }
