@@ -12,6 +12,7 @@
     title="VOLVER A FILE PERSONAL"
     class="btn btn-md btn-danger pull-right mr-1 text-white boton"
     (click)="openModalReporte(reporteRespaldo)"
+    [disabled]="(grupos.experiencialaboral && experiencias?.length === 0) || (grupos.cursos && cursos?.length === 0) || (grupos.titulos && titulos?.length === 0)"
   >
     <i class="fa fa-file-pdf"></i>
     Generar PDF
@@ -31,6 +32,16 @@
   <div id="gallery" class="gallery p-10">
     <!-- begin image -->
     <div class="row">
+      <div class="col-12 alert alert-info"
+           *ngIf="(grupos.experiencialaboral && experiencias?.length === 0) || (grupos.cursos && cursos?.length === 0) || (grupos.titulos && titulos?.length === 0)"
+      >
+        <i class="fa fa-info"></i> No existen archivos para mostrar
+      </div>
+      <div class="col-12 alert alert-info"
+           *ngIf="(grupos.todos && experiencias?.length === 0) && (grupos.todos && cursos?.length === 0) && (grupos.todos && titulos?.length === 0)"
+      >
+        <i class="fa fa-info"></i> No existen archivos para mostrar
+      </div>
       <ng-container *ngFor="let titulo of titulos; let i = index">
         <div class="image titulos col-lg-2 col-md-6" *ngIf="grupos.titulos || grupos.todos">
           <div class="image-inner">
