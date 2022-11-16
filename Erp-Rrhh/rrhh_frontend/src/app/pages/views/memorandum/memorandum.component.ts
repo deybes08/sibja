@@ -281,7 +281,7 @@ export class MemorandumComponent implements OnInit {
       });
   }
 
-  amMemorandum(memorandum, am) {
+  amMemorandum(memorandum, am) {   
     if ( this.condicionLaboral !== null ) {
       this.memorandum = memorandum;
       this.ngModal.open(am, this.modalOptions);
@@ -395,7 +395,7 @@ export class MemorandumComponent implements OnInit {
       .subscribe((response) => {
         this.ngModal.dismissAll();
         this.getTipoListaMemorandums();
-        swal.fire('Registro editado', `<b>${response.memorandumDesignacion.nroMemoraundum}</b> : ${response.mensaje}`, 'success');
+        swal.fire('Registro editado', `<b>${response.memorandumDesignacion.nroMemorandum}</b> : ${response.mensaje}`, 'success');
       });
   }
 
