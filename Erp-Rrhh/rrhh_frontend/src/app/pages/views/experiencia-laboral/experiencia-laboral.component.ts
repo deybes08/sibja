@@ -212,7 +212,7 @@ export class ExperienciaLaboralComponent implements OnInit {
   amExperienciaLaboral(experienciaLaboral: ExperienciaLaboral, am) {
     this.ngModal.open(am, this.modalOptions);
     if (experienciaLaboral !== undefined) {
-      this.titulomodal = 'Editar registro';
+      this.titulomodal = 'Editar Experiencia Laboral';
       this.experienciaLaboral = experienciaLaboral;
       this.nuevo = false;
       const fechaIni = new Date(experienciaLaboral.fechaInicio);
@@ -220,7 +220,7 @@ export class ExperienciaLaboralComponent implements OnInit {
       this.valorFechaInicioModal = new NgbDate(fechaIni.getFullYear(), fechaIni.getMonth() + 1, fechaIni.getDate() + 1);
       this.valorFechaTerminoModal = new NgbDate(fechaFin.getFullYear(), fechaFin.getMonth() + 1, fechaFin.getDate() + 1);
     } else {
-      this.titulomodal = 'Nuevo registro';
+      this.titulomodal = 'Nueva Experiencia Laboral';
       this.experienciaLaboral = new ExperienciaLaboral();
       this.nuevo = true;
     }

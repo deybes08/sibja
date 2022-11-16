@@ -36,12 +36,12 @@ export class InstitucionComponent implements OnInit {
   /*****************************/
 
   constructor(
-    private institucionService: InstitucionService, 
+    private institucionService: InstitucionService,
     private ngModal:NgbModal
   ) {
     this.modalOptions= {
       backdrop: 'static',
-      backdropClass: 'customBackdrop',      
+      backdropClass: 'customBackdrop',
       keyboard: false
     };
   }
@@ -70,13 +70,13 @@ export class InstitucionComponent implements OnInit {
   }
 
   amInstitucion(institucion, am){
-    this.ngModal.open(am, this.modalOptions);    
-    if (institucion !== undefined) {      
-      this.titulo = 'Edicion de Registro';
+    this.ngModal.open(am, this.modalOptions);
+    if (institucion !== undefined) {
+      this.titulo = 'Editar Institución';
       this.institucion = institucion;
       this.nuevo = false;
     } else {
-      this.titulo = 'Nuevo Registro';
+      this.titulo = 'Nueva Institución';
       this.institucion = new Institucion();
       this.nuevo = true;
     }
@@ -89,7 +89,7 @@ export class InstitucionComponent implements OnInit {
       .subscribe((response) => {
         this.close();
         this.getBuscarInstitucion();
-        
+
         swal.fire({
           title: 'Nuevo Registro',
           html:
@@ -105,7 +105,7 @@ export class InstitucionComponent implements OnInit {
         });
       });
     }
-    
+
   }
 
   update(): void {

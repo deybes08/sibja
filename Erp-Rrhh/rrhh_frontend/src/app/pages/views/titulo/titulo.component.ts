@@ -216,11 +216,11 @@ export class TituloComponent implements OnInit {
   amTitulo(titulo, am) {
     this.ngModal.open(am, this.modalOptions);
     if (titulo !== undefined) {
-      this.titulomodal = "Edición De Registro";
+      this.titulomodal = "Editar Título";
       this.titulo = titulo;
       this.nuevo = false;
     } else {
-      this.titulomodal = "Nuevo Registro";
+      this.titulomodal = "Nuevo Título";
       this.titulo = new Titulo();
       this.nuevo = true;
     }

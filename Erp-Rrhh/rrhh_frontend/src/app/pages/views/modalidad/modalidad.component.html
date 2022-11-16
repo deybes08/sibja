@@ -7,20 +7,20 @@
 
             <div class="col-md-4">
                 <div class="input-group">
-                    <input 
-                    type="text" 
-                    class="form-control" 
-                    name="buscar" 
+                    <input
+                    type="text"
+                    class="form-control"
+                    name="buscar"
                     [(ngModel)]="buscar"
                     (keyup.enter)="getBuscarModalidad()"
                     (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
-                        <button 
-                        class="btn btn-info" 
-                        type="button" 
-                        title="BUSCAR" 
+                        <button
+                        class="btn btn-info"
+                        type="button"
+                        title="BUSCAR"
                         (click)="getBuscarModalidad()">
-                            <i class="fa fa-search"> 
+                            <i class="fa fa-search">
                                 <span class="d-none d-lg-inline ml-1">Buscar</span>
                             </i>
                         </button>
@@ -29,11 +29,11 @@
             </div>
 
             <div class="col-md-4 text-right">
-                <button 
-                title="NUEVO REGISTRO" 
-                class="btn btn-md btn-blue" 
+                <button
+                title="NUEVO REGISTRO"
+                class="btn btn-md btn-blue"
                 (click)="amModalidad(undefined,am)">
-                    <i class="fa fa-plus"> 
+                    <i class="fa fa-plus">
                         <span class="d-none d-lg-inline ml-1">Nuevo</span>
                     </i>
                 </button>
@@ -69,46 +69,46 @@
                             <b class="text-info">{{modalidad.descripcion}}</b>
                         </td>
                         <td>
-                            <span 
+                            <span
                             class="badge badge-success"
                             *ngIf="modalidad.estado">
                                 HABILITADO
                             </span>
 
-                            <span 
+                            <span
                             class="badge badge-danger"
                             *ngIf="!modalidad.estado">
                                 NO HABILITADO
                             </span>
                         </td>
                         <td class="text-center">
-                            <a 
-                            href="javascript:void(0)" 
-                            class="btn btn-sm btn-warning mr-1" 
-                            title="EDITAR REGISTRO" 
+                            <a
+                            href="javascript:void(0)"
+                            class="btn btn-sm btn-warning mr-1"
+                            title="EDITAR REGISTRO"
                             (click)="amModalidad(modalidad,am)">
-                                <i class="fa fa-edit"> 
+                                <i class="fa fa-edit">
                                     <span class="d-none d-lg-inline ml-1">Editar</span>
                                 </i>
                             </a>
-                            <a 
-                            href="javascript:void(0)" 
-                            class="btn btn-sm btn-danger" 
-                            title="DAR DE BAJA EL REGISTRO" 
+                            <a
+                            href="javascript:void(0)"
+                            class="btn btn-sm btn-danger"
+                            title="DAR DE BAJA EL REGISTRO"
                             (click)="deshabilitarModalidad(modalidad)"
                             [hidden]="!modalidad.estado">
-                                <i class="fa fa-trash"> 
+                                <i class="fa fa-trash">
                                     <span class="d-none d-lg-inline ml-1">DAR DE BAJA</span>
                                 </i>
                             </a>
-                            <a 
-                            href="javascript:void(0)" 
-                            class="btn btn-sm btn-green" 
-                            title="DAR DE ALTA EL REGISTRO" 
+                            <a
+                            href="javascript:void(0)"
+                            class="btn btn-sm btn-green"
+                            title="DAR DE ALTA EL REGISTRO"
                             (click)="habilitarModalidad(modalidad)"
                             [hidden]="modalidad.estado">
-                                <i class="fa fa-check"> 
-                                    <span class="d-none d-lg-inline ml-1">DAR DE ALTA</span> 
+                                <i class="fa fa-check">
+                                    <span class="d-none d-lg-inline ml-1">DAR DE ALTA</span>
                                 </i>
                             </a>
                         </td>
@@ -135,7 +135,7 @@
 </panel>
 
 <ng-template #am let-c="close" let-d="dismiss" >
-    <div class="modal-header bg-dark text-white">
+    <div class="modal-header bg-info text-white">
         <h4 class="modal-title">{{ tituloModal }}</h4>
     </div>
     <div class="modal-body">
@@ -147,14 +147,14 @@
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b><label for="pais">Abreviatura</label>
                     <input
-                    type="text" 
+                    type="text"
                     [(ngModel)]="modalidad.abreviatura"
-                    name="abreviatura" 
-                    class="form-control" 
+                    name="abreviatura"
+                    class="form-control"
                     placeholder="Ej.: MP"
                     #abreviatura="ngModel"
                     [ngClass]="{'is-invalid': abreviatura?.errors && (abreviatura?.touched || abreviatura?.dirty), 'is-valid':abreviatura?.valid}"
-                    (ngModelChange)="modalidad.abreviatura = $event.toUpperCase()"  
+                    (ngModelChange)="modalidad.abreviatura = $event.toUpperCase()"
                     required>
                     <div class="invalid-feedback">
                         <strong *ngIf="abreviatura?.errors?.required">Campo requerido</strong>
@@ -164,14 +164,14 @@
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b><label for="pais">Modalidad de Estudio</label>
                     <input
-                    type="text" 
+                    type="text"
                     [(ngModel)]="modalidad.descripcion"
-                    name="descripcion" 
-                    class="form-control" 
+                    name="descripcion"
+                    class="form-control"
                     placeholder="Ej.: Presencial"
                     #descripcion="ngModel"
                     [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}"
-                    (ngModelChange)="modalidad.descripcion = $event.toUpperCase()"  
+                    (ngModelChange)="modalidad.descripcion = $event.toUpperCase()"
                     required>
                     <div class="invalid-feedback">
                         <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
@@ -189,7 +189,7 @@
             <i class="fas fa-save"></i>
             Guardar
         </button>
-    
+
         <button
         class="btn btn-warning"
         (click)="update()"
@@ -198,7 +198,7 @@
             <i class="fas fa-save"></i>
             Guardar Cambios
         </button>
-    
+
         <button
         class="btn btn-danger"
         (click)="close()">

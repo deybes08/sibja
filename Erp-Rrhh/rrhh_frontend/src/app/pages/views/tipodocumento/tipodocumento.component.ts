@@ -23,7 +23,7 @@ export class TipodocumentoComponent implements OnInit {
   constructor(private tipoDocumentoService: TipodocumentoService, private ngModal:NgbModal) {
     this.modalOptions= {
       backdrop: 'static',
-      backdropClass: 'customBackdrop',      
+      backdropClass: 'customBackdrop',
       keyboard: false
     };
    }
@@ -42,13 +42,13 @@ export class TipodocumentoComponent implements OnInit {
   }
 
   amTipoDocumento(tipoDocumento, am){
-    this.ngModal.open(am, this.modalOptions);    
-    if (tipoDocumento !== undefined) {      
-      this.titulo = 'Edicion de Registro';
+    this.ngModal.open(am, this.modalOptions);
+    if (tipoDocumento !== undefined) {
+      this.titulo = 'Editar - Tipo de Documento';
       this.tipoDocumento = tipoDocumento;
       this.nuevo = false;
     } else {
-      this.titulo = 'Nuevo Registro';
+      this.titulo = 'Nuevo - Tipo de Documento';
       this.tipoDocumento = new TipoDocumento();
       this.nuevo = true;
     }
@@ -73,11 +73,11 @@ export class TipodocumentoComponent implements OnInit {
           if (result.value) {
             this.estadoBoton = true;
           }
-        }); 
+        });
 
       });
     }
-    
+
   }
 
   update(): void {
