@@ -42,7 +42,7 @@ public interface IMunicipioDao extends JpaRepository<Municipio, Long> {
                         + "inner join rrhh.memorandum_designacion md on md.id_memorandum = am.id_memorandum \n"
                         + "inner join rrhh.memorandum me on me.id_memorandum = md.id_memorandum \n"
                         + "inner join nucleo.municipio m on m.id_municipio = am.id_municipio \n"
-                        + "where am.activo = true and me.idpersona = :idPersona", nativeQuery = true)
+                        + "where am.activo = true and me.memorandum_activo and me.idpersona = :idPersona", nativeQuery = true)
         List<Municipio> findMunicipiosAsignadosAllMedico(Long idPersona);
 
         @Query(value = "select * \n"

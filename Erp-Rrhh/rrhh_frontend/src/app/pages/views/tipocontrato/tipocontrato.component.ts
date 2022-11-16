@@ -21,11 +21,11 @@ export class TipocontratoComponent implements OnInit {
   buscar:string;
   estadoBoton: boolean;
   fuenteFinanciamientos: FuenteFinanciamiento[];
-  
+
   constructor(private tipoContratoService: TipocontratoService, private ngModal:NgbModal) {
     this.modalOptions= {
       backdrop: 'static',
-      backdropClass: 'customBackdrop',      
+      backdropClass: 'customBackdrop',
       keyboard: false
     };
   }
@@ -44,13 +44,13 @@ export class TipocontratoComponent implements OnInit {
   }
 
   amTipoContrato(tipoContrato, am){
-    this.ngModal.open(am, this.modalOptions);    
-    if (tipoContrato !== undefined) {      
-      this.titulo = 'Edicion de Registro';
+    this.ngModal.open(am, this.modalOptions);
+    if (tipoContrato !== undefined) {
+      this.titulo = 'Editar - Tipo de Contrato';
       this.tipoContrato = tipoContrato;
       this.nuevo = false;
     } else {
-      this.titulo = 'Nuevo Registro';
+      this.titulo = 'Nuevo - Tipo de Contrato';
       this.tipoContrato = new TipoContrato();
       this.nuevo = true;
     }
@@ -64,7 +64,7 @@ export class TipocontratoComponent implements OnInit {
       .subscribe((response) => {
         this.close();
         this.getAllTipoContratos();
-        
+
         swal.fire({
           title: 'Nuevo Registro',
           html:
@@ -80,7 +80,7 @@ export class TipocontratoComponent implements OnInit {
         });
       });
     }
-    
+
   }
 
   update(): void {

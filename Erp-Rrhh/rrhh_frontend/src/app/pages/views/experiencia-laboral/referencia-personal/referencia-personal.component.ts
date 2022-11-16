@@ -41,12 +41,12 @@ export class ReferenciaPersonalComponent implements OnInit {
   amReferenciaPersonal(referencia, am) {
     this.ngModal.open(am, this.modalOptions);
     if (referencia !== undefined) {
-      this.tituloModal = 'Editar registro';
+      this.tituloModal = 'Editar Referencia Personal';
       // this.referenciaPersonal = referencia;
       this.objReferenciaPersonalClonado = JSON.parse(JSON.stringify(referencia));
       this.nuevo = false;
     } else {
-      this.tituloModal = 'Nuevo registro';
+      this.tituloModal = 'Nueva Referencia Personal';
       this.objReferenciaPersonalClonado = {};
       // this.referenciaPersonal = new ReferenciaPersonal();
       this.nuevo = true;
@@ -61,7 +61,7 @@ export class ReferenciaPersonalComponent implements OnInit {
     this._referenciaPersonalService.create(referenciaPersonal).subscribe((data: ReferenciaPersonal) => {
       swal.fire({
         title: 'Nuevo Registro',
-        html: `<b>Experiencia Laboral</b>: Se ha creado correctamente en la Base de Datos`,
+        html: `<b>Referencia Personal</b>: Se ha creado correctamente en la Base de Datos`,
         icon: 'success',
         confirmButtonColor: '#3085d6',
         confirmButtonText: 'Si'
@@ -76,7 +76,7 @@ export class ReferenciaPersonalComponent implements OnInit {
     this._referenciaPersonalService.update(referenciaPersonal.idReferenciaPersonal, referenciaPersonal).subscribe((data: ReferenciaPersonal) => {
       swal.fire({
         title: 'Editar Registro',
-        html: `<b>Experiencia Laboral</b>: Se ha actualizado correctamente en la Base de Datos`,
+        html: `<b>Referencia Personal</b>: Se ha actualizado correctamente en la Base de Datos`,
         icon: 'success',
         confirmButtonColor: '#3085d6',
         confirmButtonText: 'Si'

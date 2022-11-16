@@ -91,6 +91,8 @@ export class DocumentoAsignacionComponent implements OnInit {
   cargando: boolean;
   nombreReporte: string;
 
+  habilitarBoton: boolean;
+
   constructor(
     private ngModal: NgbModal,
     private empleadoService: EmpleadoService,
@@ -172,6 +174,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     )
     .subscribe((response) => {
       this.documentosAsignaciones = response.content as DocumentoAsignacion[];
+      this.habilitarBoton = this.documentosAsignaciones.some(valor => valor.activo === true);
       this.total = response.totalElements;
 
       this.itemsPageAsignacion = response.pageable.pageSize;

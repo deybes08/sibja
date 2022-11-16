@@ -77,11 +77,11 @@ export class OficinaComponent implements OnInit {
   amOficina (oficina, am) {
     this.ngModal.open(am, this.modalOptions);
     if (oficina !== undefined) {
-      this.titulomodal = 'Edición De Registro';
+      this.titulomodal = 'Editar Oficina';
       this.oficina = oficina;
       this.nuevo = false;
     } else {
-      this.titulomodal = 'Nuevo Registro';
+      this.titulomodal = 'Nueva Oficina';
       this.oficina = new Oficina();
       this.nuevo = true;
     }
