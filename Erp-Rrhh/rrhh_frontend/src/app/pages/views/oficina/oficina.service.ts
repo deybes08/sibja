@@ -71,7 +71,7 @@ export class OficinaService {
     return this.http.get<Oficina[]>(`${this.host}/vigentes/${piso.idPiso}`);
   }
 
-  getReporte(parametros: any): Observable<any> {
-    return this.http.post<any>(`${this.host}/reporte`, parametros, httpOptionsPDF);
+  getReporte(idInfraestructura: number, idPiso: number, tipo : string): Observable<any> {
+    return this.http.get<any>(`${this.host}/reporte/${idInfraestructura}/${idPiso}/${tipo}`, httpOptionsPDF);
   } 
 }

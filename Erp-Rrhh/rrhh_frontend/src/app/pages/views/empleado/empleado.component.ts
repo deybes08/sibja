@@ -746,4 +746,48 @@ export class EmpleadoComponent implements OnInit {
 
   }
 
+  clonarMedico(medico, clonaMedico) {      
+
+    this.titulo = "Clonar Médico";
+
+    this.empleadoService.getEmpleado(medico.idpersona).subscribe((response) => {
+      this.ngModal.open(clonaMedico, this.modalOptions);
+      this.medico = response;
+      
+      if (medico.extension != "") {
+        this.mostrarCampos = true;
+      } else {
+        this.mostrarCampos = false;
+      }
+
+    });
+
+  }
+
+  registrarClonadoMedico(){
+    console.log(this.medico.idpersona);
+  }
+
+  clonarAdministrativo(administrativo, clonarAdmin) {      
+
+    this.titulo = "Clonar Administrativo";
+
+    this.empleadoService.getEmpleado(administrativo.idpersona).subscribe((response) => {
+      this.ngModal.open(clonarAdmin, this.modalOptions);
+      this.administrativo = response;
+      
+      if (administrativo.extension != "") {
+        this.mostrarCampos = true;
+      } else {
+        this.mostrarCampos = false;
+      }
+
+    });
+
+  }
+
+  registrarClonadoAdministrativo(){
+    console.log(this.administrativo.idpersona);
+  }
+
 }
