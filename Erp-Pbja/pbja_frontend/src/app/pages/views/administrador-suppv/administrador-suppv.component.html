@@ -1390,9 +1390,7 @@
                                                         name="talla"
                                                         class="form-control"
                                                         #talla="ngModel"
-                                                        [disabled]="verControlesModal"
-                                                        (ngModelChange)="paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.embarazo.talla = $event.toUpperCase()"
-                                                        >
+                                                        [disabled]="verControlesModal">
                                                     </div>
                                                 </div>
                                             </div>
@@ -1551,8 +1549,7 @@
                                         <select
                                         class="form-control"
                                         name="establecimientoSalud"
-                                        [(ngModel)]="paqueteHabilitadoNuevoEdicion.asignacionCentroSalud"
-                                        >
+                                        [(ngModel)]="paqueteHabilitadoNuevoEdicion.asignacionCentroSalud">
                                             <option *ngFor="let _item of asignacionesCentroSalud" [ngValue]="_item">{{_item.centroSalud.nombreCentroSalud}}</option>
                                         </select>
                                     </div>
@@ -1563,9 +1560,7 @@
                                         [(ngModel)]="paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv"
                                         name="numeroFormularioSuppv"
                                         class="form-control"
-                                        #numeroFormularioSuppv="ngModel"
-                                        (ngModelChange)="paqueteHabilitadoNuevoEdicion.numeroFormularioSuppv = $event.toUpperCase()"
-                                        >
+                                        #numeroFormularioSuppv="ngModel">
                                     </div>
                                     <div class="col-md-12">
                                         <div class="row">
