@@ -174,7 +174,7 @@
                 name="tipoContrato" 
                 [(ngModel)]="tipoContrato" 
                 (ngModelChange)="(getContratos())">
-                    <option value="undefined" disabled>Elegir Condición laboral</option>
+                    <option value="undefined" disabled>Elegir Tipo Contrato</option>
                     <option 
                     *ngFor="let tipoContrato of tipoContratos" 
                     [ngValue]="tipoContrato">
@@ -192,7 +192,7 @@
                 name="entidad" 
                 [(ngModel)]="entidad" 
                 (ngModelChange)="(getAllDasByEntidad(entidad))">
-                    <option value="undefined" disabled>Elegir Condición laboral</option>
+                    <option value="undefined" disabled>Elegir Entidad</option>
                     <option 
                     *ngFor="let entidad of entidades" 
                     [ngValue]="entidad">
@@ -208,7 +208,7 @@
                 name="direccionAdministrativa" 
                 [(ngModel)]="direccionAdministrativa" 
                 (ngModelChange)="(getAllUnidadOrganizacionalByDa(direccionAdministrativa))">
-                    <option value="undefined" disabled>Elegir Condición laboral</option>
+                    <option value="undefined" disabled>Elegir Dirección Administrativa</option>
                     <option 
                     *ngFor="let direccionAdministrativa of direccionAdministrativas" 
                     [ngValue]="direccionAdministrativa">
@@ -224,7 +224,7 @@
                 name="unidadOrganizacional" 
                 [(ngModel)]="unidadOrganizacional" 
                 (ngModelChange)="(validarBotones(tipo, unidadOrganizacional))">
-                    <option value="undefined" disabled>Elegir Condición laboral</option>
+                    <option value="undefined" disabled>Elegir Unidad Organizacional</option>
                     <option 
                     *ngFor="let unidadOrganizacional of unidadesOrganizacionales" 
                     [ngValue]="unidadOrganizacional">
