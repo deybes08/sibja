@@ -166,8 +166,8 @@ public class ExperienciaLaboralRestCtrl {
                 return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
             }
 
-            String nombreArchivoAnterior = experienciaLaboral.getRutaResplado();
-            uploadService.eliminarArchivos(nombreArchivoAnterior, "titulos");
+            String nombreArchivoAnterior = experienciaLaboral.getRutaResplado() + ".jpg";
+            uploadService.eliminarArchivos(nombreArchivoAnterior, "experiencia");
             experienciaLaboral.setRutaResplado(nombreArchivo);
             experienciaLaboralService.save(experienciaLaboral);
 
