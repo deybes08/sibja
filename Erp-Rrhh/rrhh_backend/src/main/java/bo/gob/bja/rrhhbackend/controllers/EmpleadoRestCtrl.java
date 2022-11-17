@@ -84,10 +84,10 @@ public class EmpleadoRestCtrl {
 
     @Autowired
     private IFilePersonalService filePersonalService;
-    
+
     @Autowired
     private IUsuarioService usuarioService;
-    
+
     @Autowired
     @Qualifier("primaryDataSource")
     private DataSource primaryDataSource;
@@ -156,7 +156,7 @@ public class EmpleadoRestCtrl {
 
     @GetMapping("/empleado/administrativo/page/{page}/{nombre}")
     public Page<AdministrativoDTO> EmpleadosAdministrativos(@PathVariable Integer page, @PathVariable String nombre) {
-        
+
         Page<AdministrativoDTO> administrativo = administrativoService.listarAdministrativos(nombre, PageRequest.of(page, 12));
 
         if (administrativo.isEmpty() && page != 0) {
@@ -168,7 +168,7 @@ public class EmpleadoRestCtrl {
 
     @GetMapping("/empleado/medico/page/{page}/{nombre}")
     public Page<MedicoDTO> EmpleadosMedicos(@PathVariable Integer page, @PathVariable String nombre) {
-        System.out.println("nombre: "+nombre);
+        System.out.println("nombre: " + nombre);
         Page<MedicoDTO> medico = medicoService.listarMedicos(nombre, PageRequest.of(page, 12));
 
         if (medico.isEmpty() && page != 0) {
@@ -225,7 +225,18 @@ public class EmpleadoRestCtrl {
 
         Map<String, Object> response = new HashMap<>();
 
+        administrativo.setFilePersonal(null);
+
         try {
+            administrativo.setNombres(administrativo.getNombres().trim());
+            administrativo.setPrimerApellido(administrativo.getPrimerApellido().trim());
+            
+            if(administrativo.getSegundoApellido()!=null){
+                 administrativo.setSegundoApellido(administrativo.getSegundoApellido().trim());
+            }else{
+                administrativo.setSegundoApellido("");
+            }
+            
             administrativoNew = administrativoService.save(administrativo);
 
             empleadoActual = empleadoService.findById(administrativoNew.getIdpersona());
@@ -334,20 +345,25 @@ public class EmpleadoRestCtrl {
         FilePersonal filePersonal = new FilePersonal();
 
         Map<String, Object> response = new HashMap<>();
-       
-        medico.setMatriculaColegioMedico("AAA");
+
         medico.setFilePersonal(null);
-        
-        //System.out.println("idFilePersonal: " + medico.getFilePersonal().getIdFilePersonal());
+
         try {
-            
+            medico.setNombres(medico.getNombres().trim());
+            medico.setPrimerApellido(medico.getPrimerApellido().trim());
+                       
+            if(medico.getSegundoApellido()!=null){
+                 medico.setSegundoApellido(medico.getSegundoApellido().trim());
+            }else{
+                 medico.setSegundoApellido("");
+            }
+
             medicoNew = medicoService.save(medico);
 
             empleadoActual = empleadoService.findById(medicoNew.getIdpersona());
             filePersonal.setEmpleado(empleadoActual);
             filePersonalService.save(filePersonal);
-            
-             
+
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
@@ -529,27 +545,26 @@ public class EmpleadoRestCtrl {
 
         return new ResponseEntity<Resource>(recurso, cabecera, HttpStatus.OK);
     }
-    
+
     @GetMapping("/empleado/reporte/{tipo}/{tipoPersonal}")
     public void reporteAdministrativo(HttpServletResponse response, @PathVariable String tipo, @PathVariable String tipoPersonal) throws JRException, IOException, SQLException {
-        
+
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
-        
+
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
-        
+
         Path reporte;
-        if("ADMINISTRATIVO".equals(tipoPersonal)){
+        if ("ADMINISTRATIVO".equals(tipoPersonal)) {
             reporte = Paths.get(rutareporte + "/personal").resolve("reporteEmpleadosAdministrativos.jrxml").toAbsolutePath();
-        }else{
+        } else {
             reporte = Paths.get(rutareporte + "/personal").resolve("reporteEmpleadosMedicos.jrxml").toAbsolutePath();
-        }        
+        }
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
-
 
         Map<String, Object> datos = new HashMap<>();
         datos.put("dirlogo", dirlogo.toString());
@@ -569,12 +584,12 @@ public class EmpleadoRestCtrl {
             } else {
                 response.setContentType("application/vnd.ms-excel");
             }
-            
-            if("ADMINISTRATIVO".equals(tipoPersonal)){
+
+            if ("ADMINISTRATIVO".equals(tipoPersonal)) {
                 response.setHeader("Content-disposition", "inline; filename=reporteEmpleadosAdministrativos." + tipo);
-            }else{
+            } else {
                 response.setHeader("Content-disposition", "inline; filename=reporteEmpleadosMedicos." + tipo);
-            }            
+            }
 
             OutputStream outStream = response.getOutputStream();
 
@@ -598,39 +613,39 @@ public class EmpleadoRestCtrl {
             logger.error(e.toString());
         }
     }
-    
+
     /*reportes excel sin formato*/
     @PostMapping("/empleado/reporte/excel/{tipoPersonal}")
     public void reportePersonalMedicoExcel(HttpServletResponse response, @PathVariable String tipoPersonal) throws JRException, IOException, SQLException {
-                 
+
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
-      
+
         Path reporte;
-        if("ADMINISTRATIVO".equals(tipoPersonal)){
+        if ("ADMINISTRATIVO".equals(tipoPersonal)) {
             reporte = Paths.get(rutareporte + "/personal").resolve("reporteEmpleadosAdministrativosExcel.jrxml").toAbsolutePath();
-        }else{
+        } else {
             reporte = Paths.get(rutareporte + "/personal").resolve("reporteEmpleadosMedicosExcel.jrxml").toAbsolutePath();
-        }  
-        
+        }
+
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
-                
+
         Map<String, Object> datos = new HashMap<>();
         datos.put("format", "xlsx");
         datos.put("usuario", usuario.getUsuario());
-        
+
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
             response.setContentType("application/vnd.ms-excel");
-            
-            if("ADMINISTRATIVO".equals(tipoPersonal)){
+
+            if ("ADMINISTRATIVO".equals(tipoPersonal)) {
                 response.setHeader("Content-disposition", "inline; filename=reporteEmpleadosAdministrativosExcel.xlsx");
-            }else{
+            } else {
                 response.setHeader("Content-disposition", "inline; filename=reporteEmpleadosMedicosExcel.xlsx");
-            }            
+            }
 
             OutputStream outStream = response.getOutputStream();
             JRXlsxExporter exporter = new JRXlsxExporter();
@@ -647,7 +662,7 @@ public class EmpleadoRestCtrl {
             logger.error(e.toString());
         }
     }
-    
+
     @GetMapping("/empleado/medico/infraestructura/{page}/{nombre}/{id}")
     public Page<MedicoAsignacionDTO> EmpleadosMedicosInfraestructura(@PathVariable Integer page, @PathVariable String nombre, @PathVariable Long id) {
 
@@ -659,7 +674,7 @@ public class EmpleadoRestCtrl {
 
         return medico;
     }
-    
+
     @GetMapping("/empleado/administrativo/infraestructura/{page}/{nombre}/{id}")
     public Page<AdministrativoDTO> EmpleadosAdministrativosInfraestructura(@PathVariable Integer page, @PathVariable String nombre, @PathVariable Long id) {
 
@@ -671,27 +686,27 @@ public class EmpleadoRestCtrl {
 
         return administrativo;
     }
-    
+
     //reporte Medicos
     @GetMapping("/empleado/reporte/medico/{tipo}/{iduo}")
     public void reporteMedico(HttpServletResponse response, @PathVariable Long iduo, @PathVariable String tipo) throws JRException, IOException, SQLException {
-        
+
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
-        
+
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
-        
-        Path reporte = Paths.get(rutareporte + "/personal").resolve("reporteEmpleadoMedicosCoordinacion.jrxml").toAbsolutePath();      
+
+        Path reporte = Paths.get(rutareporte + "/personal").resolve("reporteEmpleadoMedicosCoordinacion.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
-        
-        String id= iduo.toString();
-        if(iduo == 2){
-            id= "%";
-        }        
+
+        String id = iduo.toString();
+        if (iduo == 2) {
+            id = "%";
+        }
         Map<String, Object> datos = new HashMap<>();
         datos.put("dirlogo", dirlogo.toString());
         datos.put("dirmagua", dirmagua.toString());
@@ -711,8 +726,8 @@ public class EmpleadoRestCtrl {
             } else {
                 response.setContentType("application/vnd.ms-excel");
             }
-            
-            response.setHeader("Content-disposition", "inline; filename=reporteEmpleadoMedicosCoordinacion." + tipo);           
+
+            response.setHeader("Content-disposition", "inline; filename=reporteEmpleadoMedicosCoordinacion." + tipo);
 
             OutputStream outStream = response.getOutputStream();
 
@@ -737,16 +752,65 @@ public class EmpleadoRestCtrl {
         }
     }
     //
-    
+
     @GetMapping("/empleado/codigoMaximo/medico/{nroDocumento}")
     public Empleado codigoMaximoMedico(@PathVariable String nroDocumento) {
         return empleadoService.codigoSiguienteEmpleadoMedico(nroDocumento);
     }
-    
+
     @GetMapping("/empleado/codigoMaximo/administrativo/{nroDocumento}")
     public Empleado codigoMaximoAdministrativo(@PathVariable String nroDocumento) {
         return empleadoService.codigoSiguienteEmpleadoAdministrativo(nroDocumento);
     }
     
+    /*reportes excel sin formato coordinacion*/
+    @GetMapping("/empleado/reporte/medico/coordinacion/{iduo}")
+    public void reportePersonalMedicoExcel(HttpServletResponse response, @PathVariable Long iduo) throws JRException, IOException, SQLException {
+        System.out.println("ingresa..."+iduo);
+        
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+
+        Path reporte = Paths.get(rutareporte + "/personal").resolve("reporteEmpleadoMedicosCoordinacionExcel.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+        
+        String id;
+        
+        if(iduo==2){
+            id = "%";
+        }else{
+            id= iduo.toString();
+        }
+        
+        Map<String, Object> datos = new HashMap<>();
+        datos.put("format", "xlsx");
+        datos.put("usuario", usuario.getUsuario());
+        datos.put("iduo", id);
+
+        try ( Connection conexion = primaryDataSource.getConnection();) {
+
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
+
+            response.setContentType("application/vnd.ms-excel");
+
+            response.setHeader("Content-disposition", "inline; filename=reporteEmpleadoMedicosCoordinacionExcel.xlsx");
+
+            OutputStream outStream = response.getOutputStream();
+            JRXlsxExporter exporter = new JRXlsxExporter();
+            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+            configuration.setOnePagePerSheet(true);
+            configuration.setDetectCellType(true);
+            exporter.setConfiguration(configuration);
+            exporter.exportReport();
+        } catch (JRException | SQLException e) {
+            e.printStackTrace();
+            logger.error("Error");
+            logger.error(e.toString());
+        }
+    }
     
 }

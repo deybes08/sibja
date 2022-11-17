@@ -531,4 +531,24 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.ngModal.dismissAll();
   }
 
+  // reporte excel crudo
+  getCargarReporteMedicoExcel(tipo: string) {
+    this.nombreReporte = 'reporteMedicosCoordinacionExcel';
+    this.cargando = true;
+
+    this.empleadoService.getReporteMedicosCoordinacionExcel(this.iduo).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/' + 'xlsx'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporteMedico(tipo);
+    });
+  
+}
+
 }

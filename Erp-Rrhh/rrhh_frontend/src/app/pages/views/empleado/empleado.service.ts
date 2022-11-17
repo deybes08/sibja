@@ -242,4 +242,8 @@ export class EmpleadoService {
     return this.http.get<Empleado[]>(`${this.host}/codigoMaximo/administrativo/${nroDocumento}`);
   }
 
+  getReporteMedicosCoordinacionExcel(iduo: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/reporte/medico/coordinacion/${iduo}`, httpOptionsPDF);
+  }
+
 }
