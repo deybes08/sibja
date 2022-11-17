@@ -76,6 +76,9 @@ export class EmpleadoComponent implements OnInit {
   filtroNumeros: RegExp = /^[0-9]/;
   estadoBoton: boolean;
   date = new Date();
+  clonado : boolean;
+
+
   maxDate = new Date(
     this.date.getFullYear() -
       16 +
@@ -357,7 +360,7 @@ export class EmpleadoComponent implements OnInit {
           swal
             .fire({
               title: "Nuevo Registro",
-              html: `<b>${response.administrativo.nombres}</b> : ${response.mensaje}`,
+              html: `<b>${response.administrativo.nombres} ${response.administrativo.primerApellido} ${response.administrativo.segundoApellido}</b> : ${response.mensaje}`,
               icon: "success",
               confirmButtonColor: "#3085d6",
               confirmButtonText: "Si",
@@ -390,7 +393,7 @@ export class EmpleadoComponent implements OnInit {
           swal
             .fire({
               title: "Nuevo Registro",
-              html: `<b>${response.medico.nombres}</b> : ${response.mensaje}`,
+              html: `<b>${response.medico.nombres} ${response.medico.primerApellido} ${response.medico.segundoApellido}</b> : ${response.mensaje}`,
               icon: "success",
               confirmButtonColor: "#3085d6",
               confirmButtonText: "Si",
@@ -748,17 +751,27 @@ export class EmpleadoComponent implements OnInit {
 
   clonarMedico(medico, clonaMedico) {      
 
-    this.titulo = "Clonar Médico";
+    this.titulo = "Clonar Personal Médico a Personal Administrativo";
 
     this.empleadoService.getEmpleado(medico.idpersona).subscribe((response) => {
       this.ngModal.open(clonaMedico, this.modalOptions);
-      this.medico = response;
-      
+      this.administrativo = response;
+
       if (medico.extension != "") {
         this.mostrarCampos = true;
       } else {
         this.mostrarCampos = false;
       }
+
+      this.empleadoService.getCodigoMaximoAdministrativo(this.administrativo.nroDocumento).subscribe((response)=>{
+        this.administrativo.codigo = response.codigo;
+        if(response.codigo!==0){
+          this.clonado = false;
+        }else{
+          this.clonado = true;
+        }
+        
+      }); 
 
     });
 
@@ -766,28 +779,67 @@ export class EmpleadoComponent implements OnInit {
 
   registrarClonadoMedico(){
     console.log(this.medico.idpersona);
+
   }
 
   clonarAdministrativo(administrativo, clonarAdmin) {      
 
-    this.titulo = "Clonar Administrativo";
+    this.titulo = "Clonar Personal Administrativo a Personal Médico";
 
     this.empleadoService.getEmpleado(administrativo.idpersona).subscribe((response) => {
       this.ngModal.open(clonarAdmin, this.modalOptions);
-      this.administrativo = response;
-      
+      this.medico = response;
+
       if (administrativo.extension != "") {
         this.mostrarCampos = true;
       } else {
         this.mostrarCampos = false;
       }
 
+      this.empleadoService.getCodigoMaximoMedico(this.medico.nroDocumento).subscribe((response)=>{
+        this.medico.codigo = response.codigo;
+        if(response.codigo!==0){
+          this.clonado = false;
+        }else{
+          this.clonado = true;
+        }
+        
+      });        
+      
     });
 
   }
 
   registrarClonadoAdministrativo(){
-    console.log(this.administrativo.idpersona);
+    console.log(this.medico.idpersona);
+    
+    if (
+      this.medico.extension == null ||
+      this.medico.extension == undefined
+    ) {
+      this.medico.extension = "";
+    }
+
+    this.empleadoService
+      .createMedico(this.medico)
+      .subscribe((response) => {
+        this.close();
+        this.buscar = "";
+        this.getEmpleados(this.tipoPersonal);
+        swal
+          .fire({
+            title: "Nuevo Registro",
+            html: `<b>${response.medico.nombres} ${response.medico.primerApellido} ${response.medico.segundoApellido}</b> : ${response.mensaje}`,
+            icon: "success",
+            confirmButtonColor: "#3085d6",
+            confirmButtonText: "Si",
+          })
+          .then((result) => {
+            if (result.value) {
+              this.estadoBoton = true;
+            }
+          });
+      });
   }
 
 }

@@ -334,13 +334,20 @@ public class EmpleadoRestCtrl {
         FilePersonal filePersonal = new FilePersonal();
 
         Map<String, Object> response = new HashMap<>();
-
+       
+        medico.setMatriculaColegioMedico("AAA");
+        medico.setFilePersonal(null);
+        
+        //System.out.println("idFilePersonal: " + medico.getFilePersonal().getIdFilePersonal());
         try {
+            
             medicoNew = medicoService.save(medico);
 
             empleadoActual = empleadoService.findById(medicoNew.getIdpersona());
             filePersonal.setEmpleado(empleadoActual);
             filePersonalService.save(filePersonal);
+            
+             
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
@@ -730,6 +737,16 @@ public class EmpleadoRestCtrl {
         }
     }
     //
+    
+    @GetMapping("/empleado/codigoMaximo/medico/{nroDocumento}")
+    public Empleado codigoMaximoMedico(@PathVariable String nroDocumento) {
+        return empleadoService.codigoSiguienteEmpleadoMedico(nroDocumento);
+    }
+    
+    @GetMapping("/empleado/codigoMaximo/administrativo/{nroDocumento}")
+    public Empleado codigoMaximoAdministrativo(@PathVariable String nroDocumento) {
+        return empleadoService.codigoSiguienteEmpleadoAdministrativo(nroDocumento);
+    }
     
     
 }

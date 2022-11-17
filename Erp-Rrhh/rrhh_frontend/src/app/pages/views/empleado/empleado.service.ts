@@ -234,4 +234,12 @@ export class EmpleadoService {
     return this.http.get<any>(`${this.host}/reporte/medico/${tipo}/${id}`, httpOptionsPDF);
   }
 
+  getCodigoMaximoMedico(nroDocumento: string): Observable<any> {
+    return this.http.get<Empleado[]>(`${this.host}/codigoMaximo/medico/${nroDocumento}`);
+  }
+
+  getCodigoMaximoAdministrativo(nroDocumento: string): Observable<any> {
+    return this.http.get<Empleado[]>(`${this.host}/codigoMaximo/administrativo/${nroDocumento}`);
+  }
+
 }
