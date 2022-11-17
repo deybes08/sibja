@@ -223,7 +223,7 @@
                 class="form-control small p-l-5 p-r-5" 
                 name="unidadOrganizacional" 
                 [(ngModel)]="unidadOrganizacional" 
-                (ngModelChange)="(validarBotones(tipo, unidadOrganizacional))">
+                (ngModelChange)="(validarBotones(tipo, unidadOrganizacional));obtenerCoordinacion()">
                     <option value="undefined" disabled>Elegir Unidad Organizacional</option>
                     <option 
                     *ngFor="let unidadOrganizacional of unidadesOrganizacionales" 
@@ -486,6 +486,7 @@
                     <b class="text-danger">*</b>
                     <label><b>Coordinación</b></label>
                     <select
+                        disabled
                         class="form-control small p-l-5 p-r-5"
                         name="infraestructura"
                         [(ngModel)]="infraestructura"

@@ -324,8 +324,11 @@ export class CondicionlaboralComponent implements OnInit {
 
   amContrato (contrato, tipoContrato, am) {
 
+    console.log('esta..');
+
     if(contrato==undefined){
-      this.infraestructura = undefined;
+
+      this.infraestructura = this.unidadOrganizacional.infraestructura;
       this.piso = undefined;
 
       this.tipoContrato = tipoContrato;
@@ -336,6 +339,7 @@ export class CondicionlaboralComponent implements OnInit {
       this.nuevo = true;
 
       this.getDetalleOrganigrama();
+      this.getAllPiso();
     }else{
 
       this.tipoContrato = tipoContrato;
@@ -476,7 +480,8 @@ export class CondicionlaboralComponent implements OnInit {
   getInfraestrurasActivos() {
     this.infraestructuraService.getAllInfraestructuraActivos()
     .subscribe((response) => {
-      this.infraestructuras = response;
+      this.infraestructuras = response;  
+      
     })
   }
 
@@ -484,6 +489,7 @@ export class CondicionlaboralComponent implements OnInit {
     this.pisoService.getAllPiso(this.infraestructura)
     .subscribe((response) => {
       this.pisos = response;
+      this.piso = this.pisos[0];
     });
   }
 
@@ -535,6 +541,11 @@ export class CondicionlaboralComponent implements OnInit {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
       : o1.idorganigramadetalle === o2.idorganigramadetalle;
+  }
+
+  obtenerCoordinacion(){
+    console.log(this.unidadOrganizacional.infraestructura.idInfraestructura);
+    this.infraestructura = this.unidadOrganizacional.infraestructura;
   }
 
 }
