@@ -130,7 +130,7 @@ public class UploadFileServiceImpl implements IUploadFileService{
 		Resource recurso = new UrlResource(rutaArchivo.toUri());
 
 		if(!recurso.exists() && !recurso.isReadable()) {
-			rutaArchivo = Paths.get("src/main/resources/static/image").resolve("user.png").toAbsolutePath();
+			rutaArchivo = Paths.get("src/main/resources/static/image").resolve("no-image.png").toAbsolutePath();
 
 			recurso = new UrlResource(rutaArchivo.toUri());
 
