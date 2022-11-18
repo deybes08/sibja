@@ -355,7 +355,6 @@ export class CondicionlaboralComponent implements OnInit {
       this.piso = contrato.oficina.piso;
 
       this.getAllPiso();
-      this.getAllOficina();
 
       this.condicionLaboralService.getDetalleOrganigramaById(contrato.organigramaDetalle.idorganigramadetalle)
         .subscribe((response) => {
@@ -490,6 +489,7 @@ export class CondicionlaboralComponent implements OnInit {
     .subscribe((response) => {
       this.pisos = response;
       this.piso = this.pisos[0];
+      this.getAllOficina();
     });
   }
 
