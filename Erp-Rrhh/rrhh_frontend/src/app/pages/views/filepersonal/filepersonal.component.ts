@@ -19,7 +19,7 @@ import {throwError} from 'rxjs';
 @Component({
   selector: 'app-filepersonal',
   templateUrl: './filepersonal.component.html',
-  styleUrls:['../../../components/paginador/paginador.component.css']
+  styleUrls: ['file-personal.component.css']
 })
 export class FilepersonalComponent implements OnInit {
   empleados: Empleado[];
@@ -93,7 +93,7 @@ export class FilepersonalComponent implements OnInit {
     this.rutaTitulo = '/titulo';
     this.rutaCurso = '/curso';
     this.rutaCas = '/cas';
-    this.rutaDocumento = '/documento';    
+    this.rutaDocumento = '/documento';
     this.rutaExperienciaLaboral = '/experiencialaboral';
 
     this.rutaImagen = `${environment.host}/api/uploads/img/`;

@@ -18,4 +18,6 @@ public interface IMemorandumService {
     public void delete(Long id);
 
     public Page<Memorandum> findByTipoMemorandumAndFilePersonal(Long idTipoMemorandum, Long idFilePersonal, String nroMemorandum, Pageable pageable);
+
+    public List<Memorandum> listarMemorandumsByIdFilePersonal(Long idFilePersonal);
 }
