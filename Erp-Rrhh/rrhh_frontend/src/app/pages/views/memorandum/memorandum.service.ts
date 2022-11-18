@@ -158,4 +158,8 @@ export class MemorandumService {
       })
     );
   }
+
+  listarMemorandumsByIdFilePersonal(idFilePersonal: number): Observable<Memorandum[]> {
+    return this.http.get<Memorandum[]>(`${this.host}/file/${idFilePersonal}`);
+  }
 }

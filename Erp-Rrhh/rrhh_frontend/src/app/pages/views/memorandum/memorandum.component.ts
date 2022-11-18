@@ -29,6 +29,7 @@ import {throwError} from 'rxjs';
 import { ReporteKardexMunicipioService } from '../reporte-kadex-municipio/reporte-kardex-municipio.service';
 import {getArchivoTamanioUnidad, getTamanioArchivo, validarTipoArchivo} from '../experiencia-laboral/CalculosUploadFile';
 import {HttpEventType} from '@angular/common/http';
+import {Location} from '@angular/common';
 
 @Component({
   selector: 'app-memorandum',
@@ -105,6 +106,7 @@ export class MemorandumComponent implements OnInit {
   idMemorandum: number;
   estaDesabilitado: boolean;
   smsArchivoNoValido: string;
+  rutaArchivosMemorandum = '/gestorarchivosmemorandum';
 
   constructor(
     private empleadoService: EmpleadoService,
@@ -665,5 +667,4 @@ export class MemorandumComponent implements OnInit {
     this.archivos.splice(0, this.archivos.length);
     this.smsArchivoNoValido = '';
   }
-
 }

@@ -142,7 +142,13 @@
               (click)="amMemorandumDesignacion(undefined, amDesignacion)">
                   <i class="fa fa-plus"></i>
               </button>
-
+              <button
+                title="VER ARCHIVOS CARGADOS"
+                class="btn btn-md btn-black mr-1"
+                [routerLink]="[rutaArchivosMemorandum, empleado.idpersona, tipo]"
+              >
+                <i class="fa fa-file"> GESTOR ARCHIVOS</i>
+              </button>
               <button
               href="javascript:void(0)"
               title="REPORTE DE MUNICIPIOS ASIGNADOS"
@@ -300,14 +306,15 @@
                                   >
                                       <i class="fa fa-print"></i>
                               </button>
-                              <a
+                              <button
+                                  *ngIf="memorandumDesignacion.memorandumActivo && !memorandumDesignacion.cerrado"
                                   class="btn btn-sm btn-primary ml-1"
                                   href="javascript:void(0)"
                                   title="SUBIR RESPALDO"
                                   (click)="modalUpload(memorandumDesignacion, subirArchivo)"
                               >
                                   <i class="fa fa-upload"></i>
-                              </a>
+                              </button>
                           </td>
                       </tr>
                   </tbody>

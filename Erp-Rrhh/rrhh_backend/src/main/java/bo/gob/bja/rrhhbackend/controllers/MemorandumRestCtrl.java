@@ -1,6 +1,7 @@
 package bo.gob.bja.rrhhbackend.controllers;
 
 import java.io.IOException;
+import java.net.MalformedURLException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.HashMap;
@@ -10,9 +11,11 @@ import java.util.UUID;
 
 import bo.gob.bja.rrhhbackend.services.IUploadFileService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -156,5 +159,27 @@ public class MemorandumRestCtrl {
         }
 
         return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/memorandum/file/{idFilePersonal}")
+    public List<Memorandum> listarMemorandumsByIdFilePersonal(@PathVariable Long idFilePersonal) {
+        return memorandumService.listarMemorandumsByIdFilePersonal(idFilePersonal);
+    }
+
+    @GetMapping("/memorandum/uploads/{nombreArchivo:.+}")
+    public ResponseEntity<Resource> cargarRecurso(@PathVariable String nombreArchivo) {
+
+        Resource recurso = null;
+
+        try {
+            recurso = uploadService.cargarRecurso(nombreArchivo, "memorandums");
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+        }
+
+        HttpHeaders cabecera = new HttpHeaders();
+        cabecera.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + recurso.getFilename() + "\"");
+
+        return new ResponseEntity<Resource>(recurso, cabecera, HttpStatus.OK);
     }
 }
