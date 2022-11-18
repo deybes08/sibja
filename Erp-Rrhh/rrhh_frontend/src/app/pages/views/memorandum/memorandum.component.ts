@@ -594,7 +594,7 @@ export class MemorandumComponent implements OnInit {
   }
 
   /****** METODOS PARA CARGA DE ARCHIVOS ******/
-  modalUpload (memorandumDesignacion: MemorandumDesigancion, subirArchivo) {
+  modalUpload (memorandumDesignacion: any, subirArchivo) {
     this.ngModal.open(subirArchivo, this.modalUploadOptions);
     this.idMemorandum =  memorandumDesignacion.idMemorandum;
     this.archivos = [];

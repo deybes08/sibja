@@ -223,6 +223,7 @@
                         <th>Fecha Registro</th>
                         <th>Nro. Memorandum</th>
                         <th>Resumen</th>
+                        <th class="text-center">Subir Respaldo</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -231,6 +232,16 @@
                         <td>{{memorandum.fechaRegistro}}</td>
                         <td>{{memorandum.nroMemorandum}}</td>
                         <td>{{memorandum.resumen}}</td>
+                        <td class="text-center">
+                            <button
+                                class="btn btn-sm btn-primary"
+                                href="javascript:void(0)"
+                                title="SUBIR RESPALDO"
+                                (click)="modalUpload(memorandum, subirArchivo)"
+                            >
+                              <i class="fa fa-upload"></i>
+                            </button>
+                        </td>
                     </tr>
                 </tbody>
             </table>
