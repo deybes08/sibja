@@ -355,27 +355,23 @@
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <select
-                                class="form-control small p-l-5 p-r-5"
+                            <nz-select
+                                nzShowSearch
+                                nzPlaceHolder="Seleccione el Centro de Salud"
                                 name="centroSalud"
                                 [(ngModel)]="asignacionCentroSalud.centroSalud"
-                                title="CENTRO DE SALUD"
                                 [disabled] = "!documentoAsignacion.activo"
                                 #cs="ngModel"
-                                [ngClass]="{'is-invalid': cs?.errors && (cs?.touched || cs?.dirty), 'is-valid':cs?.valid}"
+                                [ngClass]="{'is-invalid': cs.invalid && cs.touched || cs.invalid && myForm.submitted,
+                                'is-valid': cs.valid && cs.touched || cs.valid && myForm.submitted}"
                                 required
                             >
-                                <option
-                                value="undefined"
-                                disabled selected>
-                                    Centro de Salud
-                                </option>
-                                <option
-                                *ngFor="let centroSalud of centrosSaludDisponibles"
-                                [ngValue]="centroSalud">
-                                    {{ centroSalud.nombreCentroSalud }}
-                                </option>
-                            </select>
+                                <nz-option
+                                  *ngFor="let centroSalud of centrosSaludDisponibles"
+                                  [nzLabel]="centroSalud.nombreCentroSalud"
+                                  [nzValue]="centroSalud"
+                                ></nz-option>
+                            </nz-select>
                         </div>
                         <div class="col-md-3">
                             <button
