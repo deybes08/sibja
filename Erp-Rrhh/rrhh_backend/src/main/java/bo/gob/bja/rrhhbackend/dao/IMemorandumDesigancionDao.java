@@ -31,7 +31,7 @@ public interface IMemorandumDesigancionDao extends JpaRepository<MemorandumDesig
     Page<MemorandumDesignacion> findByTipoMemorandumDesignacionAndFilePersonal(Long idTipoMemorandum, Long idFilePersonal,
             String nroMemorandum, Pageable pageable);
 
-    MemorandumDesignacion findByEmpleadoIdpersonaAndActivoTrue(Long idPersona);
+    MemorandumDesignacion findByEmpleadoIdpersonaAndMemorandumActivoTrue(Long idPersona);
 
     @Query(value = " select * from rrhh.f_baja_memorandum(:id_file_personal); ", nativeQuery = true)
     List<MemorandumDesignacion> bajaMemorandum(Long id_file_personal);

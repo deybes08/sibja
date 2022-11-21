@@ -1,0 +1,14 @@
+package bo.gob.bja.appeo.services;
+
+import java.util.List;
+
+import bo.gob.bja.appeo.entities.ItemMunicipio;
+
+public interface IItemMunicipioService {
+    
+    public List<ItemMunicipio> findByAll();
+    
+    public ItemMunicipio findById(Long id);
+    
+    public ItemMunicipio save(ItemMunicipio itemMunicipio);
+}

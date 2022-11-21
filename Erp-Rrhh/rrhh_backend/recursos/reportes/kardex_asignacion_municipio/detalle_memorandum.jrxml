@@ -7,7 +7,7 @@
 	<queryString>
 		<![CDATA[SELECT md.id_memorandum,
 	m.nro_memorandum,
-	md.activo,
+	m.memorandum_activo as activo,
 	m.fecha_registro,
 	e.idpersona
 FROM rrhh.memorandum m
@@ -108,8 +108,9 @@ ORDER BY  md.id_memorandum desc]]>
 				<textFieldExpression><![CDATA[$F{fecha_registro}]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement x="201" y="-1" width="356" height="10" uuid="530e31db-5e03-4cd9-9ce8-414136683c38">
+				<reportElement x="201" y="0" width="356" height="10" uuid="530e31db-5e03-4cd9-9ce8-414136683c38">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 				</reportElement>
 				<subreportParameter name="idpersona">
 					<subreportParameterExpression><![CDATA[$P{idpersona}]]></subreportParameterExpression>
