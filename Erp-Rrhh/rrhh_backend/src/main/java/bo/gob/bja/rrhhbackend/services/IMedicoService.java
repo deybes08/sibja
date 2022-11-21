@@ -16,6 +16,10 @@ public interface IMedicoService {
     public Page<Medico> findEmpleadoMedico(String nombre, Pageable pageable);
     
     public Page<MedicoDTO> listarMedicos(String nombre, Pageable pageable);
+    
+    public Page<MedicoDTO> listarMedicosActivos(String nombre, Pageable pageable);
+    
+    public Page<MedicoDTO> listarMedicosPasivos(String nombre, Pageable pageable);
         
     public Page<MedicoAsignacionDTO> listarMedicosInfraestructuraAsignacion(String nombre, Pageable pageable, Long iduo);
     

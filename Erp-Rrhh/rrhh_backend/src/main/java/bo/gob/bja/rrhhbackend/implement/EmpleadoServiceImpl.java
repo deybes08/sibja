@@ -65,4 +65,16 @@ public class EmpleadoServiceImpl implements IEmpleadoService{
     public Integer findByIdTipoDocumento(Integer idTipoDocumento) {
         return (Integer) empleadoDao.findByIdTipoDocumento(idTipoDocumento);
     }
+
+    @Override
+    public Empleado codigoSiguienteEmpleadoMedico(String nroDocumento) {
+       return empleadoDao.codigoSiguienteEmpleadoMedico(nroDocumento);
+    }
+
+    @Override
+    public Empleado codigoSiguienteEmpleadoAdministrativo(String nroDocumento) {
+        return empleadoDao.codigoSiguienteEmpleadoAdministrativo(nroDocumento);
+    }
+    
+    
 }
