@@ -315,6 +315,7 @@ export class ExperienciaLaboralComponent implements OnInit {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined ? false : o1.idInstitucion === o2.idInstitucion;
   }
 
+  /******** METODOS PARA SUBIR ARCHIVOS *******/
   modalUpload (experienciaLaboral: ExperienciaLaboral, subirArchivo) {
     this.ngModal.open(subirArchivo, this.modalUploadOptions);
     this.idExperienciaLaboral =  experienciaLaboral.idExperienciaLaboral;
