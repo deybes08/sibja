@@ -114,7 +114,7 @@ export class MemorandumComponent implements OnInit {
     private condicionLaboralService: CondicionlaboralService,
     private tipoMemorandumService: TipomemorandumService,
     private memorandumService: MemorandumService,
-    private ngModal:NgbModal,
+    private ngModal: NgbModal,
     private departamentoService: DepartamentoService,
     private infraestructuraService: InfraestructuraService,
     private provinciaService: ProvinciaService,

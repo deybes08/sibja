@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import {HttpClient, HttpEvent, HttpRequest} from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
@@ -14,6 +14,7 @@ import { Planta } from '../../../entities/planta';
 import { RecindirCondicionLaboral } from '../../../entities/recindircondicionlaboral';
 import { TipoContrato } from '../../../entities/tipocontrato';
 import { UnidadOrganizacional } from '../../../entities/unidadorganizacional';
+import {LoginService} from '../login/login.service';
 
 @Injectable({
   providedIn: 'root'
@@ -166,5 +167,28 @@ export class CondicionlaboralService {
   getDetalleOrganigramaById(id: number):Observable<any>{
     return this.http.get<any>(`${this.host_eo}organigramaDetalle/${id}`);
   }
-  
+
+  subirRespaldo(archivo: File, idCondicionLaboral: number): Observable<HttpEvent<{}>> {
+    const formData =  new FormData();
+    formData.append('respaldo', archivo);
+    formData.append('idCondicionLaboral', idCondicionLaboral.toString());
+    const request = new HttpRequest('PUT', `${this.host}/respaldo/`, formData, { reportProgress: true });
+
+    return this.http.request(request).pipe(
+      catchError((e) => {
+        console.error(e.error.message);
+        swal.fire('Error al Subir el Archivo ', e.error.message, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  getContratosWithRutaRespaldo(filePersonal: FilePersonal): Observable<Contrato[]> {
+    return this.http.get<Contrato[]>(`${this.host}/contratosrutarespaldo/${filePersonal.idFilePersonal}`);
+  }
+
+  getPlantaWithRutaRespaldo(filePersonal: FilePersonal): Observable<Planta[]> {
+    return this.http.get<Planta[]>(`${this.host}/plantarutarespaldo/${filePersonal.idFilePersonal}`);
+  }
+
 }

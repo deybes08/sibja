@@ -238,6 +238,7 @@
                                 href="javascript:void(0)"
                                 title="SUBIR RESPALDO"
                                 (click)="modalUpload(memorandum, subirArchivo)"
+                                [disabled]="!memorandum.condicionLaboral.estado"
                             >
                               <i class="fa fa-upload"></i>
                             </button>

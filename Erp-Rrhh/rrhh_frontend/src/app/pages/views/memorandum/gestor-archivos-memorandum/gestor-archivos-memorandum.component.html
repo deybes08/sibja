@@ -1,24 +1,29 @@
 <div class="p-10">
-  <h1 class="page-header">Gestor de Archivos <small>archivos cargados en Memorándums</small></h1>
-  <a
-    title="VOLVER A FILE PERSONAL"
-    class="btn btn-md btn-black pull-right text-white boton"
-    (click)="volverAtras()">
-    <i class="fa fa-arrow-left"></i>
-    Volver atras
-  </a>
-  <div id="options" class="m-b-10">
-      <span class="gallery-option-set" id="filter" data-option-key="filter">
-        <a
-          class="btn btn-default btn-xs boton"
-          href="javascript:;"
-          *ngFor="let grupo of grupos; let i = index"
-          [ngClass]="grupo.value ? 'active' : ''"
-          (click)="mostrar(grupo)"
-        >
-          {{ grupo.descripcion | titlecase  }}
-        </a>
-      </span>
+  <div class="panel">
+    <div class="panel-body">
+      <h1 class="page-header">Gestor de Archivos <small>archivos cargados en Memorándums</small></h1>
+      <hr>
+      <a
+        title="VOLVER A FILE PERSONAL"
+        class="btn btn-md btn-black pull-right text-white boton"
+        (click)="volverAtras()">
+        <i class="fa fa-arrow-left"></i>
+        Volver atras
+      </a>
+      <div id="options" class="pt-2">
+        <span class="gallery-option-set" id="filter" data-option-key="filter">
+          <a
+            class="btn btn-default btn-xs boton"
+            href="javascript:;"
+            *ngFor="let grupo of grupos; let i = index"
+            [ngClass]="grupo.value ? 'btn-dark' : ''"
+            (click)="mostrar(grupo)"
+          >
+            {{ grupo.descripcion | titlecase  }}
+          </a>
+        </span>
+      </div>
+    </div>
   </div>
   <div id="gallery" class="gallery p-10">
     <div class="row">
