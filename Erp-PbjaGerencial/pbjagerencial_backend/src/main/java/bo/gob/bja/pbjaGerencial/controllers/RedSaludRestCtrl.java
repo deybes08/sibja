@@ -18,9 +18,9 @@ public class RedSaludRestCtrl {
     @Autowired
     private IRedSaludService redSaludService;
     
-    @GetMapping("/redSalud/{IdDepartamento}")
-    public List<RedSalud> index(@PathVariable Long IdDepartamento){
-        return redSaludService.listRedSaludByDepartamento(IdDepartamento);
+    @GetMapping("/redSalud/{codigoDepartamento}")
+    public List<RedSalud> index(@PathVariable String codigoDepartamento){
+        return redSaludService.listRedSaludByDepartamento(codigoDepartamento);
     }
 
 }

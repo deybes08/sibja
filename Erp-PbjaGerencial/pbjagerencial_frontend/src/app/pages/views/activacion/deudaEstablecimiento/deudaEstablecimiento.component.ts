@@ -1,3 +1,11 @@
+import { CentroSalud } from './../../../../entities/centroSalud';
+import { RedSalud } from './../../../../entities/redSalud';
+import { Municipio } from './../../../../entities/municipio';
+import { Provincia } from './../../../../entities/provincia';
+import { RedSaludService } from './../../services/redSalud/redSalud.service';
+import { MunicipioService } from './../../services/municipio/municipio.service';
+import { CentroSaludService } from './../../services/centroSalud/centroSalud.service';
+import { ProvinciaService } from './../../services/provincia/provincia.service';
 import { Component, OnInit } from '@angular/core';
 import { verificadorFiltroReporte } from '../../../../config/constantes';
 import { Activacion } from '../../../../entities/activacion';
@@ -14,10 +22,10 @@ import { ActivacionService } from '../activacion.service';
 })
 export class DeudaEstablecimientoComponent implements OnInit {
 
-  tituloPanel :String = "Observaciones de la Activacion";
+  tituloPanel :String = "Deuda Establecimientos Obs";
   titulo: String;
   reporteURL: string;
-  nombreReporte: string = 'ObservacionesActivacion';
+  nombreReporte: string = 'DeudaEstablecimiento';
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
   deshabilitar: Boolean = false;
@@ -25,6 +33,16 @@ export class DeudaEstablecimientoComponent implements OnInit {
 
   dactivacions: Activacion[];
   dactivacion: Activacion;
+  ddepartamentos: Departamento[];
+  dprovincias: Provincia[];
+  dmunicipios: Municipio[];
+  dredSaluds: RedSalud[];
+  dcentroSaluds: CentroSalud[];
+  ddepartamento: Departamento;
+  dprovincia: Provincia;
+  dmunicipio: Municipio;
+  dredSalud: RedSalud;
+  dcentroSalud: CentroSalud;
   /*Usuario*/
   dusuario: Usuario = new Usuario();
   dtipoactivacions = [];
@@ -33,7 +51,9 @@ export class DeudaEstablecimientoComponent implements OnInit {
   dgestions = [];
   dgestion: string;
 
-  constructor(private activacionService: ActivacionService, private loginService : LoginService,private usuarioService: UsuarioService) {
+  constructor(private activacionService: ActivacionService, private loginService : LoginService,private usuarioService: UsuarioService,
+    private provinciaService: ProvinciaService, private municipioService: MunicipioService, private redSaludService: RedSaludService, 
+    private centroSaludService: CentroSaludService) {
 
     }
 
@@ -41,19 +61,78 @@ export class DeudaEstablecimientoComponent implements OnInit {
     this.dtipoactivacions = [{id:'Sintesis',desc:'Activacion por Sintesis'},{id:'Abono',desc:'Activacion por Abono'}];
     this.dgestions = [{id:'2021',desc:'2021'},{id:'2022',desc:'2022'}];
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
+    this.getDepartamentosUsuario(this.dusuario);
   }
 
   getTipoActivacion() { 
-    console.info('tipoactivacion', this.dtipoactivacion);
-    console.info('gestion', this.dgestion);
     this.activacionService.getTipoActivacion(this.dtipoactivacion, this.dgestion)
     .subscribe((response) => {
       this.dactivacions = response;
     });
   }
 
+  getDepartamentosUsuario(dusuario) { 
+    this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+    .subscribe((response) => {
+      this.ddepartamentos = response.departamentos;
+    });
+  }
+
+  getAllProvincias(departamento) {
+    this.dparametrosReporte.provincia = "undefined";
+    this.dparametrosReporte.municipio = "undefined";
+    if(departamento === undefined || departamento === "undefined"){
+      this.dprovincias = [];
+      this.dmunicipios = [];
+    }else{
+      this.provinciaService.getAllProvincias(departamento.codigo)
+      .subscribe((response) => {
+        this.dprovincias = response;
+      });
+    }
+  }
+
+  getAllMunicipios(provincia) {    
+    this.dparametrosReporte.municipio = "undefined";
+    if(provincia === undefined || provincia === "undefined"){
+      this.dmunicipios = [];
+    }else{
+      this.municipioService.getAllMunicipios(provincia.id)
+      .subscribe((response) => {
+        this.dmunicipios = response;
+      });
+   }
+  }
+
+  getAllRedSaluds(departamento) {
+    this.dparametrosReporte.redSalud = "undefined";
+    this.dparametrosReporte.centroSalud = "undefined";
+
+    if(departamento === undefined || departamento === "undefined"){
+      this.dredSaluds = [];
+      this.dcentroSaluds = [];
+    }else{
+      this.redSaludService.getAllRedSaluds(departamento.codigo)
+      .subscribe((response) => {
+        this.dredSaluds = response;
+      });
+    }
+  }
+
+  getAllCentroSaluds(redSalud) {
+    this.dparametrosReporte.centroSalud = "undefined";
+    if(redSalud === undefined || redSalud === "undefined"){
+      this.dcentroSaluds = [];
+    }else{
+      this.centroSaludService.getAllCentroSaludsRedSalud(redSalud.id)
+      .subscribe((response) => {
+        this.dcentroSaluds = response;
+      });
+    }
+  }
+
+
   getCargarReporte(tipo:string){
-    console.info(this.dparametrosReporte);
     this.dparametrosReporte.tipo = tipo;
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
@@ -61,7 +140,7 @@ export class DeudaEstablecimientoComponent implements OnInit {
     if(tipo === 'pdf'){
       this.deletehijo();
     }
-    this.getObservacionesPorActivacion();
+    this.getMontoAdeudadoEstablecimiento();
   }
 
   deletehijo(){
@@ -71,8 +150,8 @@ export class DeudaEstablecimientoComponent implements OnInit {
     }
   }
 
-  getObservacionesPorActivacion(){
-    this.activacionService.getObservacionesPorActivacion(this.dparametrosReporte).subscribe( data=> {
+  getMontoAdeudadoEstablecimiento(){
+    this.activacionService.getMontoAdeudadoEstablecimiento(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
@@ -85,11 +164,11 @@ export class DeudaEstablecimientoComponent implements OnInit {
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
     //this.deletehijo();
-    this.getObservacionesPorActivacionExcel();
+    this.getMontoAdeudadoEstablecimientoExcel();
   }
 
-  getObservacionesPorActivacionExcel(){
-    this.activacionService.getObservacionesPorActivacionExcel(this.dparametrosReporte).subscribe( data=> {
+  getMontoAdeudadoEstablecimientoExcel(){
+    this.activacionService.getMontoAdeudadoEstablecimientoExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;

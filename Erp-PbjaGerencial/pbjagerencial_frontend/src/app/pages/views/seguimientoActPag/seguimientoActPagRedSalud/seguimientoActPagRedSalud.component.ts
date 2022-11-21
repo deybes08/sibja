@@ -69,7 +69,7 @@ export class SeguimientoActPagRedSaludComponent implements OnInit {
     if(departamento === undefined || departamento === "undefined"){
       this.dredSaluds = [];
     }else{
-      this.redSaludService.getAllRedSaluds(departamento.id_antiguo)
+      this.redSaludService.getAllRedSaluds(departamento.codigo)
       .subscribe((response) => {
         this.dredSaluds = response;
       });

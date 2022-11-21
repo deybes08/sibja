@@ -87,6 +87,18 @@ export const verificadorFiltroReporte = function(parametrosReporte:ParametrosRep
         nuevoParametroReporte.fechaFin = parametrosReporte.fechaFin;
     }
 
+    if (parametrosReporte.gestion === undefined || parametrosReporte.gestion === "undefined"){
+        nuevoParametroReporte.gestion = '%';
+    }else{
+        nuevoParametroReporte.gestion = parametrosReporte.gestion;        
+    }
+
+    if (parametrosReporte.mes === undefined || parametrosReporte.mes === "undefined"){
+        nuevoParametroReporte.mes = '%';
+    }else{
+        nuevoParametroReporte.mes = parametrosReporte.mes;        
+    }
+
     /*if (parametrosReporte.gestion === undefined || parametrosReporte.gestion === "undefined"){
         nuevoParametroReporte.gestion = '%';
     }else{

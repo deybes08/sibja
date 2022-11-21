@@ -75,7 +75,7 @@ export class PlanificacionComponent implements OnInit {
   }
 
   getAllProvincias(departamento) {
-    this.provinciaService.getAllProvincias(departamento.id_antiguo)
+    this.provinciaService.getAllProvincias(departamento.codigo)
     .subscribe((response) => {
       this.dprovincias = response;
     });
@@ -89,7 +89,7 @@ export class PlanificacionComponent implements OnInit {
   }
 
   getAllRedSaluds(departamento) {
-    this.redSaludService.getAllRedSaluds(departamento.id_antiguo)
+    this.redSaludService.getAllRedSaluds(departamento.codigo)
     .subscribe((response) => {
       this.dredSaluds = response;
     });

@@ -6,7 +6,6 @@ import java.io.OutputStream;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.Connection;
-import java.sql.Date;
 import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.List;
@@ -144,13 +143,13 @@ public class ActivacionRestCtrl {
 	        datos.put("usuario", parametrosReporte.getUsuario());
 	        
 	        datos.put("mesActInicio", Integer.parseInt(parametrosReporte.getMes()));
-	        datos.put("mesActFin", Integer.parseInt(parametrosReporte.getMes()) + 1);
+	        datos.put("mesActFin", Integer.parseInt(parametrosReporte.getMes())+1);
 	        datos.put("gestion", parametrosReporte.getGestion());	
 	        datos.put("departamento", parametrosReporte.getDepartamento());
 	        datos.put("provincia", parametrosReporte.getProvincia());
 	        datos.put("municipio", parametrosReporte.getMunicipio());
 	        datos.put("redSalud", parametrosReporte.getRedSalud());
-	        datos.put("establecimiento", parametrosReporte.getEstablecimiento());
+	        datos.put("establecimiento", parametrosReporte.getCentroSalud());
 	            
 	        try (Connection conexion = secondaryDataSource.getConnection();){
 	        	
@@ -210,7 +209,7 @@ public class ActivacionRestCtrl {
 	        datos.put("provincia", parametrosReporte.getProvincia());
 	        datos.put("municipio", parametrosReporte.getMunicipio());
 	        datos.put("redSalud", parametrosReporte.getRedSalud());
-	        datos.put("establecimiento", parametrosReporte.getEstablecimiento());
+	        datos.put("establecimiento", parametrosReporte.getCentroSalud());
 	            
 	        try (Connection conexion = secondaryDataSource.getConnection();){
 	        	
@@ -252,15 +251,22 @@ public class ActivacionRestCtrl {
 	    @PostMapping("/activacion/seguimientoObsActivacionExcel")
 	    public void seguimientoObsActivacionExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
 	        
-	        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("SeguimientoObsAtendidasExcel.jrxml").toAbsolutePath();
+	        Path reporte = Paths.get(rutareporte+"/activacion").resolve("SeguimientoObsAtendidasExcel.jrxml").toAbsolutePath();
 
 	        File file = ResourceUtils.getFile(reporte.toString());
 	        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
 	        Map<String, Object> datos = new HashMap<>();       
 	        datos.put("format", parametrosReporte.getTipo());    
-	        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
-	        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+	        
+	        datos.put("mesActInicio", Integer.parseInt(parametrosReporte.getMes()));
+	        datos.put("mesActFin", Integer.parseInt(parametrosReporte.getMes())+1);
+	        datos.put("gestion", parametrosReporte.getGestion());	
+	        datos.put("departamento", parametrosReporte.getDepartamento());
+	        datos.put("provincia", parametrosReporte.getProvincia());
+	        datos.put("municipio", parametrosReporte.getMunicipio());
+	        datos.put("redSalud", parametrosReporte.getRedSalud());
+	        datos.put("establecimiento", parametrosReporte.getCentroSalud());
 	            
 	        try (Connection conexion = secondaryDataSource.getConnection();){
 	        	
@@ -289,15 +295,19 @@ public class ActivacionRestCtrl {
 	    @PostMapping("/activacion/montoAdeudadoEstablecimientoExcel")
 	    public void montoAdeudadoEstablecimientoExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
 	        
-	        Path reporte = Paths.get(rutareporte+"/seguimientoActPag").resolve("MontosAdeudadosEstablecimientoExcel.jrxml").toAbsolutePath();
+	        Path reporte = Paths.get(rutareporte+"/activacion").resolve("MontosAdeudadosEstablecimientoExcel.jrxml").toAbsolutePath();
 
 	        File file = ResourceUtils.getFile(reporte.toString());
 	        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
 	        Map<String, Object> datos = new HashMap<>();       
 	        datos.put("format", parametrosReporte.getTipo());    
-	        datos.put("fechaInicio", Date.valueOf(parametrosReporte.getFechaInicio()));
-	        datos.put("fechaFin", Date.valueOf(parametrosReporte.getFechaFin())); 
+	        datos.put("idActivacion", parametrosReporte.getIdactivacion());
+	        datos.put("departamento", parametrosReporte.getDepartamento());
+	        datos.put("provincia", parametrosReporte.getProvincia());
+	        datos.put("municipio", parametrosReporte.getMunicipio());
+	        datos.put("redSalud", parametrosReporte.getRedSalud());
+	        datos.put("establecimiento", parametrosReporte.getCentroSalud());
 	            
 	        try (Connection conexion = secondaryDataSource.getConnection();){
 	        	

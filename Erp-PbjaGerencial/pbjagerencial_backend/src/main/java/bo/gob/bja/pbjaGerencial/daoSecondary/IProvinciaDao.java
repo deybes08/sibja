@@ -9,8 +9,9 @@ import bo.gob.bja.pbjaGerencial.entitiesSecondary.Provincia;
 
 public interface IProvinciaDao extends JpaRepository<Provincia, Long>{
     
-    @Query(value = "select Id, Codigo, Descripcion, IdDepartamento \n"
-    + "from Provincias \n"
-    + "where IdDepartamento=:IdDepartamento", nativeQuery = true)
-    List<Provincia> listProvinciasByDepartamento(Long IdDepartamento);
+    @Query(value = "select p.Id, p.Codigo, p.Descripcion, p.IdDepartamento \n"
+    		+ "from BJACENTRAL.dbo.Provincias p\n"
+    		+ "inner join BJACENTRAL.dbo.Departamentos d on d.id = p.IdDepartamento  \n"
+    		+ "where d.Codigo = :codigoDepartamento", nativeQuery = true)
+    List<Provincia> listProvinciasByDepartamento(String codigoDepartamento);
 }

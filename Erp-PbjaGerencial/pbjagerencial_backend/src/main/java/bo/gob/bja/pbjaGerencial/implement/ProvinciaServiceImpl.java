@@ -18,7 +18,7 @@ public class ProvinciaServiceImpl implements IProvinciaService{
     
     @Override
     @Transactional(readOnly = true)
-    public List<Provincia> listProvinciasByDepartamento(Long IdDepartamento){
-        return (List<Provincia>) provinciaDao.listProvinciasByDepartamento(IdDepartamento);
+    public List<Provincia> listProvinciasByDepartamento(String codigoDepartamento){
+        return (List<Provincia>) provinciaDao.listProvinciasByDepartamento(codigoDepartamento);
     }
 }

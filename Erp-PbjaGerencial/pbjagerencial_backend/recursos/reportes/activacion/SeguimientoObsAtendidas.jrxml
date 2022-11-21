@@ -289,7 +289,7 @@ where a.MesActivacion=  $P{mesActFin}  and  a.Gestion = $P{gestion}]]>
 					<subreportParameterExpression><![CDATA[$P{establecimiento}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["recursos/reportes/activacion/ListaObsAtendidasBeneficiario.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["recursos/reportes/activacion/SeguimientoObsAtendidasBeneficiario.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport>
 				<reportElement positionType="Float" x="0" y="85" width="543" height="45" uuid="c6e808c2-3e9a-4984-8039-72d6d304af08"/>
@@ -318,7 +318,7 @@ where a.MesActivacion=  $P{mesActFin}  and  a.Gestion = $P{gestion}]]>
 					<subreportParameterExpression><![CDATA[$P{establecimiento}]]></subreportParameterExpression>
 				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA["recursos/reportes/activacion/ListaObsAtendidasTitular.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["recursos/reportes/activacion/SeguimientoObsAtendidasTitular.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

@@ -9,9 +9,10 @@ import bo.gob.bja.pbjaGerencial.entitiesSecondary.RedSalud;
 
 public interface IRedSaludDao extends JpaRepository<RedSalud, Long> {
     
-    @Query(value = "select Id, EstadoRegistro, Codigo, Nombre, IdDepartamento \n"
-    + "from RedesSalud \n"
-    + "where IdDepartamento = :IdDepartamento \n"
-    + "and EstadoRegistro <> 2", nativeQuery = true)
-    List<RedSalud> listRedSaludByDepartamento(Long IdDepartamento);
+    @Query(value = "select r.Id, r.EstadoRegistro, r.Codigo, r.Nombre, r.IdDepartamento \n"
+    		+ "from BJACENTRAL.dbo.RedesSalud r\n"
+    		+ "inner join BJACENTRAL.dbo.Departamentos d on d.id = r.IdDepartamento  \n"
+    		+ "where d.Codigo = :codigoDepartamento\n"
+    		+ "and r.EstadoRegistro <> 2", nativeQuery = true)
+    List<RedSalud> listRedSaludByDepartamento(String codigoDepartamento);
 }
