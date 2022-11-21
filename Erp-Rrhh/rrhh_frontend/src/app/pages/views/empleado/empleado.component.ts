@@ -77,7 +77,7 @@ export class EmpleadoComponent implements OnInit {
   estadoBoton: boolean;
   date = new Date();
   clonado : boolean;
-
+  estadoEmpleados: string = 'T';
 
   maxDate = new Date(
     this.date.getFullYear() -
@@ -560,7 +560,7 @@ export class EmpleadoComponent implements OnInit {
 
     this.administrativos = [];
 
-    this.empleadoService.getEmpleadoAdministrativoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
+    this.empleadoService.getEmpleadoAdministrativoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina, this.estadoEmpleados)
     .subscribe((response) => {
       this.administrativos = response.content;
 
@@ -577,7 +577,7 @@ export class EmpleadoComponent implements OnInit {
 
     this.medicos = [];
 
-    this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
+    this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina, this.estadoEmpleados)
     .subscribe((response) => {
       this.medicos = response.content;
 
@@ -681,7 +681,7 @@ export class EmpleadoComponent implements OnInit {
 
   getReportePersonal(tipo, tipoPersonal){
     this.cargando = true;
-    this.empleadoService.getReporteEmpleados(tipo, tipoPersonal).pipe(
+    this.empleadoService.getReporteEmpleados(tipo, tipoPersonal, this.estadoEmpleados).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
@@ -734,7 +734,7 @@ export class EmpleadoComponent implements OnInit {
 
     this.cargando = true;
 
-    this.empleadoService.getReporteEmpleadosExcel(tipoPersonal).pipe(
+    this.empleadoService.getReporteEmpleadosExcel(tipoPersonal, this.estadoEmpleados).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;

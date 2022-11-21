@@ -136,7 +136,7 @@ export class DocumentoAsignacionComponent implements OnInit {
   buscarEmpleado() {
 
     this.medicos = [];
-    this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
+    this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina, 'A')
     .subscribe((response) => {
       this.medicos = response.content;
 

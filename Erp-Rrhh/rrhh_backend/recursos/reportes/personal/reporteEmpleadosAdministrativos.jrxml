@@ -220,15 +220,17 @@ where m.idpersona = 413]]>
 	<parameter name="usuario" class="java.lang.String"/>
 	<parameter name="dirmagua" class="java.lang.String"/>
 	<parameter name="dirlogopie" class="java.lang.String"/>
+	<parameter name="estado" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[select idpersona, nro_documento, "extension", complemento, nombres, primer_apellido, segundo_apellido, correo_electronico, celular, direccion, fecha_nacimiento,
 genero, tipo_documento, 
 case when estado then 'ACTIVO'::varchar
-when estado=false then 'INACTIVO'::varchar
+when estado=false then 'PASIVO'::varchar
 when estado isnull then 'SIN CONDICIÓN LABORAL'::varchar  end as estado
 from rrhh.f_buscador_administrativos(
 	'%'
-)]]>
+)
+where cast(estado as varchar) like  $P{estado} ]]>
 	</queryString>
 	<field name="idpersona" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="idpersona"/>

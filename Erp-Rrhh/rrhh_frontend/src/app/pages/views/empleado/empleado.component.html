@@ -4,6 +4,18 @@
       <div class="col-md-2 text-left">Total {{total}}</div>
       <div class="col-md-2">
         <select 
+        name="estadoEmpleados"
+        class="form form-control"
+        [(ngModel)]="estadoEmpleados"
+        (ngModelChange)="getEmpleados(tipoPersonal)"
+        >
+          <option value="T" selected>TODOS</option>
+          <option value="A">ACTIVOS</option>
+          <option value="P">PASIVOS</option>
+        </select>
+      </div>
+      <div class="col-md-2">
+        <select 
         name="tipoPersonal"
         class="form form-control"
         [(ngModel)]="tipoPersonal"
@@ -15,7 +27,7 @@
         </select>
       </div>
 
-      <div class="col-md-4">
+      <div class="col-md-3">
         <div class="input-group">
           <input 
           type="text" 
@@ -38,7 +50,7 @@
         </div>
       </div>
 
-      <div class="col-md-4 text-right">
+      <div class="col-md-3 text-right">
         <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte(tipoPersonal, reporteModal,'pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
         <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte(tipoPersonal, reporteModal, 'xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
         <!-- <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel(tipoPersonal)" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel {{tipoPersonal}}</button> -->
@@ -124,7 +136,7 @@
               <td>{{administrativo.celular}}</td>         
               <td>
                 <span class="btn btn-lime btn-sm" *ngIf="administrativo.estado">ACTIVO</span>
-                <span class="btn btn-danger btn-sm" *ngIf="administrativo.estado==false">INACTIVO</span>
+                <span class="btn btn-danger btn-sm" *ngIf="administrativo.estado==false">PASIVO</span>
                 <span class="btn btn-secondary btn-sm" *ngIf="administrativo.estado==null">SIN COND. LABORAL</span>
               </td>
               <td>
@@ -226,7 +238,7 @@
               <td>{{medico.celular}}</td>
               <td>
                 <span class="btn btn-lime btn-sm" *ngIf="medico.estado">ACTIVO</span>
-                <span class="btn btn-danger btn-sm" *ngIf="medico.estado==false">INACTIVO</span>
+                <span class="btn btn-danger btn-sm" *ngIf="medico.estado==false">PASIVO</span>
                 <span class="btn btn-secondary btn-sm" *ngIf="medico.estado==null">SIN COND. LABORAL</span>
               </td>
 
