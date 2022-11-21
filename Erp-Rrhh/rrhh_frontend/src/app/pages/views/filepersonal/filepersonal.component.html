@@ -49,64 +49,72 @@
         </div>
 
         <div class="row mt-3" *ngIf="tipoPersonal == 'ADMINISTRATIVO'">
-            <div class="card card bg-purple-transparent-1 mb-2 mr-2" style="width: 25rem;" *ngFor="let administrativo of administrativos">
-                <div class="row">
-                    <div class="col-auto container justify-content-center mt-2">
-                        <h5 class="text-success">
-                            <b>{{" " + administrativo.primerApellido + " " +
-                                (administrativo.segundoApellido!=null?administrativo.segundoApellido:'') + " " +
-                                (administrativo.tercerApellido!=null?administrativo.tercerApellido:'') + " " +
-                                administrativo.nombres}}</b>
-                        </h5>
-                    </div>
+          <div class="col-xl-4 col-xxl-3 col-sm-12 col-lg-6 col-md-6" *ngFor="let administrativo of administrativos">
+            <div class="tarjeta">
+              <div class="card-body imagen-logo">
+                <div class="d-flex align-items-center">
+                  <div>
+                    <img
+                      *ngIf="administrativo?.foto"
+                      src="{{rutaImagen+administrativo.foto}}"
+                      alt="{{administrativo.foto}}"
+                      class="foto rounded-circle img-thumbnail mr-2"
+                    >
+
+                    <img
+                      *ngIf="!administrativo?.foto"
+                      src="{{rutaImagenDefault}}"
+                      class="foto rounded-circle img-thumbnail mr-2"
+                    >
+                  </div>
+                  <div class="flex-xs">
+                    <h5 class="mb-1">
+                      <span class="text-dark">{{administrativo.primerApellido + " " +
+                      (administrativo.segundoApellido!=null?administrativo.segundoApellido:'') + " " +
+                      (administrativo.tercerApellido!=null?administrativo.tercerApellido:'') + " " +
+                      administrativo.nombres}}
+                      </span>
+                    </h5>
+                    <span class="badge badge-soft-success mb-0">Personal Administrativo</span>
+                  </div>
                 </div>
-                <div class="row container justify-content-center mb-2">
-                    <div class="col-auto justify-content-center">
-                        <img
-                        *ngIf="administrativo?.foto"
-                        src="{{rutaImagen+administrativo.foto}}"
-                        alt="{{administrativo.foto}}"
-                        class="img-thumbnail rounded mx-auto d-block"
-                        style="width: auto; height: auto;max-width: 120px;max-height: 115px">
-
-                        <img
-                        *ngIf="!administrativo?.foto"
-                        src="{{rutaImagenDefault}}"
-                        class="img-thumbnail rounded mx-auto d-block"
-                        style="width: 110px;">
-                    </div>
-
-                    <div class="col-auto">
-                        <p class="card-text"><b>Nro. Documento:</b>{{" " + administrativo.nroDocumento}} {{ administrativo.complemento}} </p>
-                        <p class="card-text"><b>Fecha Nacimiento:</b>{{" " +  administrativo.fechaNacimiento!=null ? administrativo.fechaNacimiento : '' }} </p>
-                        <p class="card-text"><b>Tipo Sangre:</b>{{" " + administrativo.tipoSangre !=null ? administrativo.tipoSangre : ''}}</p>
-                        <p class="card-text"><b>Celular:</b>{{" " + administrativo.celular !=null ? administrativo.celular : ''}}</p>
-                    </div>
+                <div class="mt-3 pt-1 ml-2" style="font-size: 13px">
+                  <p class="text-muted mb-0"><i class="fa fa-id-card align-middle text-blue mr-2"></i>{{ administrativo.nroDocumento.length > 0 ? administrativo.nroDocumento : 'sin información' }}</p>
+                  <p class="text-muted mb-0"><i class="fa fa-birthday-cake align-middle text-blue mr-2"></i>{{ administrativo.fechaNacimiento ? (administrativo.fechaNacimiento | date:'dd-MM-yyyy') : 'sin información' }}</p>
+                  <p class="text-muted mb-0"><i class="fa fa-mobile-alt align-middle text-blue mr-2"></i>{{ administrativo.celular ? administrativo.celular : 'sin información' }}</p>
+                  <p class="text-muted mb-0"><i class="fa fa-envelope align-middle text-blue mr-2"></i>{{ administrativo.correoElectronico.length > 0 ? administrativo.correoElectronico : 'sin información' }}</p>
                 </div>
-                <div class="row container justify-content-center mb-2">
-                    <div class="col-auto">
-                        <a
-                        class="btn btn-primary btn-sm mr-1"
-                        (click)="agregarValorBusqueda(administrativo.nroDocumento)"
-                        [routerLink]="[ruta, administrativo.idpersona]">
-                            Condición Laboral
-                        </a>
-
-                        <a
-                        class="btn btn-info btn-sm mr-1"
-                        (click)="agregarValorBusqueda(administrativo.nroDocumento)"
-                        [routerLink]="[rutaMemorandum, administrativo.idpersona, tipo]">
-                            Memorandum
-                        </a>
-
-                        <a
-                        class="btn btn-dark text-white btn-sm"
-                        (click)="amOpciones(am, administrativo); agregarValorBusqueda(administrativo.nroDocumento)">
-                            File Personal
-                        </a>
-                    </div>
+                <div class="pad-ver text-center">
+                  <a
+                    class="btn btn-blue mr-1 boton"
+                    title="Condición Laboral"
+                    (click)="agregarValorBusqueda(administrativo.nroDocumento)"
+                    [routerLink]="[ruta, administrativo.idpersona]"
+                  >
+                    <i class="fa fa-trophy"></i>
+                    Condición Laboral
+                  </a>
+                  <a
+                    class="btn btn-info mr-1 boton"
+                    title="Memorandum"
+                    (click)="agregarValorBusqueda(administrativo.nroDocumento)"
+                    [routerLink]="[rutaMemorandum, administrativo.idpersona, tipo]"
+                  >
+                    <i class="fa fa-file"></i>
+                    Memorandum
+                  </a>
+                  <a
+                    class="btn btn-success boton text-white"
+                    title="File Personal"
+                    (click)="amOpciones(am, administrativo); agregarValorBusqueda(administrativo.nroDocumento)"
+                  >
+                    <i class="fa fa-user-circle"></i>
+                    File Personal
+                  </a>
                 </div>
+              </div>
             </div>
+          </div>
 
             <ngb-pagination
             class="d-flex justify-content-center table-responsive"
@@ -125,61 +133,72 @@
         </div>
 
         <div class="row mt-3" *ngIf="tipoPersonal == 'MEDICO'">
-            <div class="card card bg-info-transparent-1 mb-2 mr-2" style="width: 25rem;" *ngFor="let medico of medicos">
-                <div class="row">
-                    <div class="col-auto container justify-content-center mt-2">
-                        <h5 class="text-success">
-                            <b>{{" " + medico.primerApellido + " " + medico.segundoApellido + " " + medico.nombres}}</b>
-                        </h5>
-                    </div>
+          <div class="col-xl-4 col-xxl-3 col-sm-12 col-lg-6 col-md-6" *ngFor="let medico of medicos">
+            <div class="tarjeta">
+              <div class="card-body imagen-logo">
+                <div class="d-flex align-items-center">
+                  <div>
+                    <img
+                      *ngIf="medico?.foto"
+                      src="{{rutaImagen+medico.foto}}"
+                      alt="{{medico.foto}}"
+                      class="foto rounded-circle img-thumbnail mr-2"
+                    >
+
+                    <img
+                      *ngIf="!medico?.foto"
+                      src="{{rutaImagenDefault}}"
+                      class="foto rounded-circle img-thumbnail mr-2"
+                    >
+                  </div>
+                  <div class="flex-xs">
+                    <h5 class="mb-1">
+                      <span class="text-dark">{{medico.primerApellido + " " +
+                      (medico.segundoApellido!=null?medico.segundoApellido:'') + " " +
+                      (medico.tercerApellido!=null?medico.tercerApellido:'') + " " +
+                      medico.nombres}}
+                      </span>
+                    </h5>
+                    <span class="badge badge-soft-warning mb-0">Personal Médico</span>
+                  </div>
                 </div>
-                <div class="row container justify-content-center mb-2">
-                    <div class="col-auto justify-content-center">
-                        <img
-                        *ngIf="medico?.foto"
-                        src="{{rutaImagen+medico.foto}}"
-                        alt="{{medico.foto}}"
-                        class="img-thumbnail rounded mx-auto d-block"
-                        style="width: auto; height: auto;max-width: 120px;max-height: 115px">
-
-                        <img
-                        *ngIf="!medico?.foto"
-                        src="{{rutaImagenDefault}}"
-                        class="img-thumbnail rounded mx-auto d-block"
-                        style="width: 110px;">
-                    </div>
-
-                    <div class="col-auto">
-                        <p class="card-text"><b>Nro. Documento:</b>{{' ' + medico.nroDocumento}} {{medico.complemento}}</p>
-                        <p class="card-text"><b>Fecha Nacimiento:</b>{{ ' '+ medico.fechaNacimiento!=null ? medico.fechaNacimiento : '' }}</p>
-                        <p class="card-text"><b>Tipo Sangre:</b>{{ ' ' + medico.tipoSangre!=null ? medico.tipoSangre : '' }}</p>
-                        <p class="card-text"><b>Celular:</b>{{' ' + medico.celular !=null ? medico.celular : ''}}</p>
-                    </div>
+                <div class="mt-3 pt-1 ml-2" style="font-size: 13px">
+                  <p class="text-muted mb-0"><i class="fa fa-id-card align-middle text-blue mr-2"></i>{{ medico.nroDocumento.length > 0 ? medico.nroDocumento : 'sin información' }}</p>
+                  <p class="text-muted mb-0"><i class="fa fa-birthday-cake align-middle text-blue mr-2"></i>{{ medico.fechaNacimiento ? (medico.fechaNacimiento | date:'dd-MM-yyyy') : 'sin información' }}</p>
+                  <p class="text-muted mb-0"><i class="fa fa-mobile-alt align-middle text-blue mr-2"></i>{{ medico.celular ? medico.celular : 'sin información' }}</p>
+                  <p class="text-muted mb-0"><i class="fa fa-envelope align-middle text-blue mr-2"></i>{{ medico.correoElectronico.length > 0 ? medico.correoElectronico : 'sin información' }}</p>
                 </div>
-                <div class="row container justify-content-center mb-2">
-                    <div class="col-auto">
-                        <a
-                        class="btn btn-primary btn-sm mr-1"
-                        (click)="agregarValorBusqueda(medico.nroDocumento)"
-                        [routerLink]="[ruta, medico.idpersona]">
-                            Condición Laboral
-                        </a>
-
-                        <a
-                        class="btn btn-info btn-sm mr-1"
-                        (click)="agregarValorBusqueda(medico.nroDocumento)"
-                        [routerLink]="[rutaMemorandum, medico.idpersona, tipo]">
-                            Memorandum
-                        </a>
-
-                        <a
-                        class="btn btn-dark text-white btn-sm"                        
-                        (click)="amOpciones(am, medico); agregarValorBusqueda(medico.nroDocumento);">
-                            File Personal
-                        </a>
-                    </div>
+                <div class="pad-ver text-center">
+                  <a
+                    class="btn btn-blue mr-1 boton"
+                    title="Condición Laboral"
+                    (click)="agregarValorBusqueda(medico.nroDocumento)"
+                    [routerLink]="[ruta, medico.idpersona]"
+                  >
+                    <i class="fa fa-trophy"></i>
+                    Condición Laboral
+                  </a>
+                  <a
+                    class="btn btn-info mr-1 boton"
+                    title="Memorandum"
+                    (click)="agregarValorBusqueda(medico.nroDocumento)"
+                    [routerLink]="[rutaMemorandum, medico.idpersona, tipo]"
+                  >
+                    <i class="fa fa-file"></i>
+                    Memorandum
+                  </a>
+                  <a
+                    class="btn btn-success mr-1 boton text-white"
+                    title="File Personal"
+                    (click)="amOpciones(am, medico); agregarValorBusqueda(medico.nroDocumento);"
+                  >
+                    <i class="fa fa-user-circle"></i>
+                    File Personal
+                  </a>
                 </div>
+              </div>
             </div>
+          </div>
 
             <ngb-pagination
             class="d-flex justify-content-center table-responsive"

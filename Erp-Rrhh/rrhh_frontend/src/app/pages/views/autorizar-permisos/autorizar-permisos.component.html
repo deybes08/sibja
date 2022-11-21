@@ -44,6 +44,7 @@
             [(ngModel)]="parametrosBusqueda.valor"
             (ngModelChange)="parametrosBusqueda.valor.length === 0 && vaciarCampos() "
             class="form-control mr-1"
+            (keyup.enter)="buscarRegistros(parametrosBusqueda)"
           >
           <button
             class="btn btn-primary mr-2 width-200"

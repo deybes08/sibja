@@ -87,6 +87,8 @@ import { ExperienciaLaboralComponent } from './pages/views/experiencia-laboral/e
 import { ReferenciaPersonalComponent } from './pages/views/experiencia-laboral/referencia-personal/referencia-personal.component';
 import { GestorArchivosComponent } from './pages/views/gestor-archivos/gestor-archivos.component';
 import { NzSelectModule } from 'ng-zorro-antd/select';
+import { GestorArchivosMemorandumComponent } from './pages/views/memorandum/gestor-archivos-memorandum/gestor-archivos-memorandum.component';
+import { FiltrarMemosPipe } from './pages/views/memorandum/filtrar-memos.pipe';
 
 @NgModule({
   declarations: [
@@ -140,7 +142,9 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
     ModalidadComponent,
     ExperienciaLaboralComponent,
     ReferenciaPersonalComponent,
-    GestorArchivosComponent
+    GestorArchivosComponent,
+    GestorArchivosMemorandumComponent,
+    FiltrarMemosPipe
   ],
   imports: [
     AppRoutingModule,

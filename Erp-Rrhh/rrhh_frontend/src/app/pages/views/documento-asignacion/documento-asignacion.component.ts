@@ -27,7 +27,10 @@ import { ReportePersonalService } from '../reportes-personal/reporte-personal.se
 
 @Component({
   selector: 'app-documento-asignacion',
-  templateUrl: './documento-asignacion.component.html'
+  templateUrl: './documento-asignacion.component.html',
+  styles: [`nz-select {
+    width: 100%;
+  }`]
 })
 export class DocumentoAsignacionComponent implements OnInit {
 

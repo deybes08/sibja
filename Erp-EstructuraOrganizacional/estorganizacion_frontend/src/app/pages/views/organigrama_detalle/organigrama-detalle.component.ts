@@ -191,11 +191,11 @@ export class OrganigramaDetalleComponent implements OnInit {
             this.getAllOrganigramaByUnidadOrg();
             //this.mostrarBotonNuevo = true;
           });
-         } else {
+        } else {
             this.mostrarBotonNuevo = false;
-      }
-       } else{
-          this.mostrarBotonNuevo = false;
+        }
+      } else{
+        this.mostrarBotonNuevo = false;
     }
   }
 
@@ -344,10 +344,14 @@ export class OrganigramaDetalleComponent implements OnInit {
     this.detalleEscalaSalariales = [];
 
     if (escalaSalarial.eventual) {
-      this.organigramaDetalle.item = 'N/C';
       this.estadoItem = true;
     } else {
-      this.organigramaDetalle.item = '';
+      if(this.organigramaDetalle.item != undefined && this.organigramaDetalle.item != 'N/C'){
+        this.organigramaDetalle.item = this.organigramaDetalle.item;
+      } else {
+        this.organigramaDetalle.item = '';
+      }
+      
       this.estadoItem = false;
     }
 

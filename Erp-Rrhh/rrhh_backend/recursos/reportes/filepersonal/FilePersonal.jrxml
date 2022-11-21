@@ -638,6 +638,16 @@ where fp.id_file_personal = $P{idFilePersonal}]]>
 				<subreportExpression><![CDATA["recursos/reportes/filepersonal/Requisitos.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
+		<band height="21">
+			<subreport>
+				<reportElement x="-11" y="1" width="591" height="20" uuid="19f4c814-ab07-490f-85e7-3e0a492104fd"/>
+				<subreportParameter name="idFilePersonal">
+					<subreportParameterExpression><![CDATA[$P{idFilePersonal}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["recursos/reportes/filepersonal/Memorandums.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
 	</detail>
 	<pageFooter>
 		<band height="147">

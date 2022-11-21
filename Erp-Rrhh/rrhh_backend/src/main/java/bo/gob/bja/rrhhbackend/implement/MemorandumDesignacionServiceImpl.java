@@ -45,7 +45,7 @@ public class MemorandumDesignacionServiceImpl implements IMemorandumDesignacionS
 
     @Override
     public MemorandumDesignacion findByEmpleadoIdpersonaAndActivoTrue(Long idPersona) {
-        return memorandumDesignacionDao.findByEmpleadoIdpersonaAndActivoTrue(idPersona);
+        return memorandumDesignacionDao.findByEmpleadoIdpersonaAndMemorandumActivoTrue(idPersona);
     }
     
     @Override

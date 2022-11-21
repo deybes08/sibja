@@ -172,7 +172,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</textElement>
 				<text><![CDATA[NOMBRES:]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="126" y="99" width="140" height="10" uuid="806407e7-c81a-49d1-9e44-56ee96046bf4">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -189,7 +189,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</textElement>
 				<textFieldExpression><![CDATA[$F{primer_apellido}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="126" y="111" width="354" height="10" uuid="18d6ebc0-7b56-4a89-92df-dc465c737c77">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -216,7 +216,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</textElement>
 				<text><![CDATA[MATERNO:]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="340" y="99" width="140" height="10" uuid="421373ee-5bb6-41ae-bc4d-2b3945e69258">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -260,7 +260,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</textElement>
 				<text><![CDATA[DESCRIPCION DEL MOTIVO:]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="182" y="182" width="298" height="10" uuid="a85f0e7a-c49e-41ee-a1a9-6a40f902a5a9">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -295,7 +295,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</textElement>
 				<text><![CDATA[LA PAZ:]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="83" y="230" width="42" height="10" uuid="87fa143f-4946-4819-9139-912a3117f309">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -320,7 +320,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</textElement>
 				<text><![CDATA[DE:]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="156" y="230" width="154" height="10" uuid="6e8d169d-3e74-4df5-ba22-1e83c03db35a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -345,7 +345,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</textElement>
 				<text><![CDATA[AÑO:]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="351" y="230" width="56" height="10" uuid="5210cc39-785c-4de5-ba86-a3d01462ee38">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -546,7 +546,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 					<text><![CDATA[Fecha]]></text>
 				</staticText>
 			</frame>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="126" y="87" width="140" height="10" uuid="b02594eb-a7c6-4af3-82cb-bbcd4fd29a7b">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -977,7 +977,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</textElement>
 				<text><![CDATA[NOMBRES:]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="126" y="479" width="140" height="10" uuid="59d93631-ea57-431c-9723-62bc762991bb">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -994,7 +994,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</textElement>
 				<textFieldExpression><![CDATA[$F{primer_apellido}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="126" y="491" width="354" height="10" uuid="fff0165d-3aa2-4fe4-9d3e-7b0f28692a11">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
@@ -1021,7 +1021,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</textElement>
 				<text><![CDATA[MATERNO:]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="340" y="479" width="140" height="10" uuid="cf235bff-8363-4353-98e4-a89f15f3dfec">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -1065,7 +1065,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</textElement>
 				<text><![CDATA[DESCRIPCION DEL MOTIVO:]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="182" y="562" width="298" height="10" uuid="7aa48898-fed5-475e-81e0-d17c695c3ce0">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
@@ -1100,7 +1100,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</textElement>
 				<text><![CDATA[LA PAZ:]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="83" y="610" width="42" height="10" uuid="950cc95c-932c-4582-87dd-0ef7484dc223">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -1125,7 +1125,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</textElement>
 				<text><![CDATA[DE:]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="156" y="610" width="154" height="10" uuid="4995d94e-de48-452c-84be-12b8de1c30f0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -1150,7 +1150,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 				</textElement>
 				<text><![CDATA[AÑO:]]></text>
 			</staticText>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="351" y="610" width="56" height="10" uuid="a770b6e6-5e40-4311-818e-470343df9600">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -1351,7 +1351,7 @@ WHERE (j.estado_justificacion = 'SOLICITADO' OR j.estado_justificacion = 'AUTORI
 					<text><![CDATA[Fecha]]></text>
 				</staticText>
 			</frame>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="126" y="467" width="140" height="10" uuid="52549fcf-88d2-4938-99d8-fb834cf6572f">
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
