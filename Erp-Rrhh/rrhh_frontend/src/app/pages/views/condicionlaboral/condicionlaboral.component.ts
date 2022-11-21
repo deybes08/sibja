@@ -343,8 +343,11 @@ export class CondicionlaboralComponent implements OnInit {
 
   amContrato (contrato, tipoContrato, am) {
 
+    console.log('esta..');
+
     if(contrato==undefined){
-      this.infraestructura = undefined;
+
+      this.infraestructura = this.unidadOrganizacional.infraestructura;
       this.piso = undefined;
 
       this.tipoContrato = tipoContrato;
@@ -355,6 +358,7 @@ export class CondicionlaboralComponent implements OnInit {
       this.nuevo = true;
 
       this.getDetalleOrganigrama();
+      this.getAllPiso();
     }else{
 
       this.tipoContrato = tipoContrato;
@@ -370,7 +374,6 @@ export class CondicionlaboralComponent implements OnInit {
       this.piso = contrato.oficina.piso;
 
       this.getAllPiso();
-      this.getAllOficina();
 
       this.condicionLaboralService.getDetalleOrganigramaById(contrato.organigramaDetalle.idorganigramadetalle)
         .subscribe((response) => {
@@ -495,7 +498,8 @@ export class CondicionlaboralComponent implements OnInit {
   getInfraestrurasActivos() {
     this.infraestructuraService.getAllInfraestructuraActivos()
     .subscribe((response) => {
-      this.infraestructuras = response;
+      this.infraestructuras = response;  
+      
     })
   }
 
@@ -503,6 +507,8 @@ export class CondicionlaboralComponent implements OnInit {
     this.pisoService.getAllPiso(this.infraestructura)
     .subscribe((response) => {
       this.pisos = response;
+      this.piso = this.pisos[0];
+      this.getAllOficina();
     });
   }
 
@@ -629,5 +635,9 @@ export class CondicionlaboralComponent implements OnInit {
   cancelarTodasLasCargas() {
     this.archivos.splice(0, this.archivos.length);
     this.smsArchivoNoValido = '';
+  }
+
+  obtenerCoordinacion(){
+    this.infraestructura = this.unidadOrganizacional.infraestructura;
   }
 }

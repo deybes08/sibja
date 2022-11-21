@@ -205,20 +205,20 @@ export class EmpleadoService {
     return this.http.request(req);
   }
 
-  getEmpleadoAdministrativoByDescripcion(buscar: string, page: number): Observable<any> {
-    return this.http.get<any>(`${this.host}/administrativo/page/${page}/${buscar}`);
+  getEmpleadoAdministrativoByDescripcion(buscar: string, page: number, estado: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/administrativo/page/${page}/${buscar}/${estado}`);
   }
 
-  getEmpleadoMedicoByDescripcion(buscar: string, page: number): Observable<any> {
-    return this.http.get<any>(`${this.host}/medico/page/${page}/${buscar}`);
+  getEmpleadoMedicoByDescripcion(buscar: string, page: number, estado: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/medico/page/${page}/${buscar}/${estado}`);
   }
 
-  getReporteEmpleados(tipo: string, personal: string): Observable<any> {
-    return this.http.get<any>(`${this.host}/reporte/${tipo}/${personal}`, httpOptionsPDF);
+  getReporteEmpleados(tipo: string, personal: string, estado: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/reporte/${tipo}/${personal}/${estado}`, httpOptionsPDF);
   }
 
-  getReporteEmpleadosExcel(personal: string): Observable<any> {
-    return this.http.post<any>(`${this.host}/reporte/excel/${personal}`, httpOptionsPDF);
+  getReporteEmpleadosExcel(personal: string, estado: string): Observable<any> {
+    return this.http.post<any>(`${this.host}/reporte/excel/${personal}/${estado}`, httpOptionsPDF);
   }
 
   getEmpleadoMedicoInfraestructura(buscar: string, page: number, id:number): Observable<any> {
@@ -232,6 +232,18 @@ export class EmpleadoService {
 
   getReporteMedicosCoordinacion(tipo: string, id:number): Observable<any> {
     return this.http.get<any>(`${this.host}/reporte/medico/${tipo}/${id}`, httpOptionsPDF);
+  }
+
+  getCodigoMaximoMedico(nroDocumento: string): Observable<any> {
+    return this.http.get<Empleado[]>(`${this.host}/codigoMaximo/medico/${nroDocumento}`);
+  }
+
+  getCodigoMaximoAdministrativo(nroDocumento: string): Observable<any> {
+    return this.http.get<Empleado[]>(`${this.host}/codigoMaximo/administrativo/${nroDocumento}`);
+  }
+
+  getReporteMedicosCoordinacionExcel(iduo: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/reporte/medico/coordinacion/${iduo}`, httpOptionsPDF);
   }
 
 }

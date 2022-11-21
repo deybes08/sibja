@@ -1,4 +1,5 @@
 import { DireccionAdministrativa } from './direccionadministrativa';
+import { Infraestructura } from './infraestructura';
 
 export class UnidadOrganizacional {
     iduo:                 number;        
@@ -11,4 +12,5 @@ export class UnidadOrganizacional {
     idPadre:              number;
     idda:                 number;
     direccionAdministrativa: DireccionAdministrativa;
+    infraestructura: Infraestructura;
 }

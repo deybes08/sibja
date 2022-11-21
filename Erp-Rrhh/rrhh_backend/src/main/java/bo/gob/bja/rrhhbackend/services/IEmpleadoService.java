@@ -23,4 +23,8 @@ public interface IEmpleadoService {
     public Integer findByNroDocumentoAndComplemento(String nroDocumento, String complemento);
 
     public Integer findByIdTipoDocumento(Integer idTipoDocumento);
+    
+    public Empleado codigoSiguienteEmpleadoMedico(String nroDocumento);
+    
+    public Empleado codigoSiguienteEmpleadoAdministrativo(String nroDocumento);
 }

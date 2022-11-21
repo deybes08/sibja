@@ -159,7 +159,7 @@ export class FilepersonalComponent implements OnInit {
 
     this.administrativos = [];
 
-    this.empleadoService.getEmpleadoAdministrativoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
+    this.empleadoService.getEmpleadoAdministrativoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina, 'T')
     .subscribe((response) => {
 
       this.administrativos = response.content;
@@ -177,7 +177,7 @@ export class FilepersonalComponent implements OnInit {
 
     this.medicos = [];
 
-    this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
+    this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina, 'T')
     .subscribe((response) => {
 
       this.medicos = response.content;

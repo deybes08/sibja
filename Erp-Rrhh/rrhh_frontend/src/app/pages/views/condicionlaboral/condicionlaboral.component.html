@@ -180,9 +180,15 @@
                 name="tipoContrato"
                 [(ngModel)]="tipoContrato"
                 (ngModelChange)="(getContratos())">
+<<<<<<< HEAD
                     <option value="undefined" disabled>Elegir Condición laboral</option>
                     <option
                     *ngFor="let tipoContrato of tipoContratos"
+=======
+                    <option value="undefined" disabled>Elegir Tipo Contrato</option>
+                    <option 
+                    *ngFor="let tipoContrato of tipoContratos" 
+>>>>>>> 62bf9cd8b99d6d7e359dbade1874adf10a071494
                     [ngValue]="tipoContrato">
                         {{tipoContrato.tipoContrato}}
                     </option>
@@ -198,9 +204,9 @@
                 name="entidad"
                 [(ngModel)]="entidad"
                 (ngModelChange)="(getAllDasByEntidad(entidad))">
-                    <option value="undefined" disabled>Elegir Condición laboral</option>
-                    <option
-                    *ngFor="let entidad of entidades"
+                    <option value="undefined" disabled>Elegir Entidad</option>
+                    <option 
+                    *ngFor="let entidad of entidades" 
                     [ngValue]="entidad">
                         {{entidad.descripcion}}
                     </option>
@@ -214,9 +220,9 @@
                 name="direccionAdministrativa"
                 [(ngModel)]="direccionAdministrativa"
                 (ngModelChange)="(getAllUnidadOrganizacionalByDa(direccionAdministrativa))">
-                    <option value="undefined" disabled>Elegir Condición laboral</option>
-                    <option
-                    *ngFor="let direccionAdministrativa of direccionAdministrativas"
+                    <option value="undefined" disabled>Elegir Dirección Administrativa</option>
+                    <option 
+                    *ngFor="let direccionAdministrativa of direccionAdministrativas" 
                     [ngValue]="direccionAdministrativa">
                         {{direccionAdministrativa.descripcion}}
                     </option>
@@ -225,14 +231,14 @@
 
             <div class="col-md-4">
                 <label>Unidad Organizacional</label>
-                <select
-                class="form-control small p-l-5 p-r-5"
-                name="unidadOrganizacional"
-                [(ngModel)]="unidadOrganizacional"
-                (ngModelChange)="(validarBotones(tipo, unidadOrganizacional))">
-                    <option value="undefined" disabled>Elegir Condición laboral</option>
-                    <option
-                    *ngFor="let unidadOrganizacional of unidadesOrganizacionales"
+                <select 
+                class="form-control small p-l-5 p-r-5" 
+                name="unidadOrganizacional" 
+                [(ngModel)]="unidadOrganizacional" 
+                (ngModelChange)="(validarBotones(tipo, unidadOrganizacional));obtenerCoordinacion()">
+                    <option value="undefined" disabled>Elegir Unidad Organizacional</option>
+                    <option 
+                    *ngFor="let unidadOrganizacional of unidadesOrganizacionales" 
                     [ngValue]="unidadOrganizacional">
                         {{unidadOrganizacional.descripcion}}
                     </option>
@@ -510,6 +516,7 @@
                     <b class="text-danger">*</b>
                     <label><b>Coordinación</b></label>
                     <select
+                        disabled
                         class="form-control small p-l-5 p-r-5"
                         name="infraestructura"
                         [(ngModel)]="infraestructura"
