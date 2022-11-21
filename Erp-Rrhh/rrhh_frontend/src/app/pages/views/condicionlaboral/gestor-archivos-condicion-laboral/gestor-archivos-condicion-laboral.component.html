@@ -1,21 +1,26 @@
 <div class="p-10">
-  <h1 class="page-header">Gestor de Archivos <small>archivos cargados en Condición Laboral</small></h1>
-  <a
-    title="VOLVER A FILE PERSONAL"
-    class="btn btn-md btn-black pull-right text-white boton"
-    (click)="volverAtras()">
-    <i class="fa fa-arrow-left"></i>
-    Volver atras
-  </a>
-  <div id="options" class="m-b-10">
-      <span class="gallery-option-set" id="filter">
-          <a href="javascript:;" (click)="mostrar('todos')" [ngClass]="grupos.todos ? 'active' : ''"
-             class="btn btn-default btn-xs boton">Todos</a>
-          <a href="javascript:;" (click)="mostrar('contrato')" [ngClass]="grupos.contrato ? 'active' : ''"
-             class="btn btn-default btn-xs boton">Contrato</a>
-          <a href="javascript:;" (click)="mostrar('planta')" [ngClass]="grupos.planta ? 'active' : ''"
-             class="btn btn-default btn-xs boton">Planta</a>
-      </span>
+  <div class="panel">
+    <div class="panel-body">
+      <h1 class="page-header">Gestor de Archivos <small>archivos cargados en Condición Laboral</small></h1>
+      <hr>
+      <a
+        title="VOLVER A FILE PERSONAL"
+        class="btn btn-md btn-black pull-right text-white boton"
+        (click)="volverAtras()">
+        <i class="fa fa-arrow-left"></i>
+        Volver atras
+      </a>
+      <div id="options" class="pt-2">
+        <span class="gallery-option-set" id="filter">
+            <a href="javascript:;" (click)="mostrar('todos')" [ngClass]="grupos.todos ? 'btn-black' : ''"
+               class="btn btn-default btn-xs boton">Todos</a>
+            <a href="javascript:;" (click)="mostrar('contrato')" [ngClass]="grupos.contrato ? 'btn-black' : ''"
+               class="btn btn-default btn-xs boton">Contrato</a>
+            <a href="javascript:;" (click)="mostrar('planta')" [ngClass]="grupos.planta ? 'btn-black' : ''"
+               class="btn btn-default btn-xs boton">Planta</a>
+        </span>
+      </div>
+    </div>
   </div>
   <div id="gallery" class="gallery p-10">
     <div class="row">

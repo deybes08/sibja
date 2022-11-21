@@ -1,33 +1,48 @@
 <div class="p-10">
-  <h1 class="page-header">Gestor de Archivos <small>archivos cargados en File Personal</small></h1>
-  <a
-    title="VOLVER A FILE PERSONAL"
-    class="btn btn-md btn-black pull-right text-white boton"
-    (click)="volverAtras()">
-    <i class="fa fa-arrow-left"></i>
-    Volver atras
-  </a>
-  <button
-    *ngIf="!grupos.todos"
-    title="VOLVER A FILE PERSONAL"
-    class="btn btn-md btn-danger pull-right mr-1 text-white boton"
-    (click)="openModalReporte(reporteRespaldo)"
-    [disabled]="(grupos.experiencialaboral && experiencias?.length === 0) || (grupos.cursos && cursos?.length === 0) || (grupos.titulos && titulos?.length === 0)"
-  >
-    <i class="fa fa-file-pdf"></i>
-    Generar PDF
-  </button>
-  <div id="options" class="m-b-10">
-      <span class="gallery-option-set" id="filter" data-option-key="filter">
-          <a href="javascript:;" (click)="mostrar('todos')" [ngClass]="grupos.todos ? 'active' : ''"
-             class="btn btn-default btn-xs boton" data-option-value="*">Todos</a>
-          <a href="javascript:;" (click)="mostrar('titulos')" [ngClass]="grupos.titulos ? 'active' : ''"
-             class="btn btn-default btn-xs boton" data-option-value=".titulos">Títulos</a>
-          <a href="javascript:;" (click)="mostrar('cursos')" [ngClass]="grupos.cursos ? 'active' : ''"
-             class="btn btn-default btn-xs boton" data-option-value=".cursos">Cursos</a>
-          <a href="javascript:;" (click)="mostrar('experiencialaboral')" [ngClass]="grupos.experiencialaboral ? 'active' : ''"
-             class="btn btn-default btn-xs boton" data-option-value=".experiencia-laboral">Experiencia Laboral</a>
-      </span>
+  <div class="panel">
+    <div class="panel-body">
+      <h1 class="page-header">Gestor de Archivos <small>archivos cargados en File Personal</small></h1>
+      <hr class="mt-1">
+      <a
+        title="VOLVER A FILE PERSONAL"
+        class="btn btn-md btn-black pull-right text-white boton"
+        (click)="volverAtras()">
+        <i class="fa fa-arrow-left"></i>
+        Volver atras
+      </a>
+      <button
+        *ngIf="!grupos.todos"
+        title="VOLVER A FILE PERSONAL"
+        class="btn btn-md btn-danger pull-right mr-1 text-white boton"
+        (click)="openModalReporte(reporteRespaldo)"
+        [disabled]="(grupos.experiencialaboral && experiencias?.length === 0) || (grupos.cursos && cursos?.length === 0) || (grupos.titulos && titulos?.length === 0)"
+      >
+        <i class="fa fa-file-pdf"></i>
+        Generar PDF
+      </button>
+      <button
+        *ngIf="grupos.todos"
+        title="CARGAR DOCUMENTO PDF"
+        class="btn btn-md btn-success pull-right mr-1 text-white boton"
+        (click)="openModalReporte(reporteRespaldo)"
+        [disabled]="(grupos.experiencialaboral && experiencias?.length === 0) || (grupos.cursos && cursos?.length === 0) || (grupos.titulos && titulos?.length === 0)"
+      >
+        <i class="fa fa-file-pdf"></i>
+        Cargar documento PDF
+      </button>
+      <div id="options" class="pt-2">
+        <span class="gallery-option-set" id="filter" data-option-key="filter">
+            <a href="javascript:;" (click)="mostrar('todos')" [ngClass]="grupos.todos ? 'btn-dark' : ''"
+               class="btn btn-default btn-xs boton" data-option-value="*">Todos</a>
+            <a href="javascript:;" (click)="mostrar('titulos')" [ngClass]="grupos.titulos ? 'btn-dark' : ''"
+               class="btn btn-default btn-xs boton" data-option-value=".titulos">Títulos</a>
+            <a href="javascript:;" (click)="mostrar('cursos')" [ngClass]="grupos.cursos ? 'btn-dark' : ''"
+               class="btn btn-default btn-xs boton" data-option-value=".cursos">Cursos</a>
+            <a href="javascript:;" (click)="mostrar('experiencialaboral')" [ngClass]="grupos.experiencialaboral ? 'btn-dark' : ''"
+               class="btn btn-default btn-xs boton" data-option-value=".experiencia-laboral">Experiencia Laboral</a>
+        </span>
+      </div>
+    </div>
   </div>
   <div id="gallery" class="gallery p-10">
     <!-- begin image -->
