@@ -42,6 +42,9 @@ import { ModalidadComponent } from './pages/views/modalidad/modalidad.component'
 import { ExperienciaLaboralComponent } from './pages/views/experiencia-laboral/experiencia-laboral.component';
 import {GestorArchivosComponent} from './pages/views/gestor-archivos/gestor-archivos.component';
 import {GestorArchivosMemorandumComponent} from './pages/views/memorandum/gestor-archivos-memorandum/gestor-archivos-memorandum.component';
+import {
+  GestorArchivosCondicionLaboralComponent
+} from './pages/views/condicionlaboral/gestor-archivos-condicion-laboral/gestor-archivos-condicion-laboral.component';
 
 
 // Home
@@ -90,7 +93,8 @@ const routes: Routes = [
   { path: 'modalidad', component: ModalidadComponent, canActivate: [AuthGuard], data: { title: 'Modalidad' } },
   { path: 'experiencialaboral/:idempleado/:tipo', component: ExperienciaLaboralComponent, data: { title: 'Experiencia Laboral' } },
   { path: 'gestorarchivos/:idempleado', component: GestorArchivosComponent, data: { title: 'Gestor de Archivos' } },
-  { path: 'gestorarchivosmemorandum/:idempleado/:tipo', component: GestorArchivosMemorandumComponent, data: { title: 'Gestor de Archivos Memorandum' } }
+  { path: 'gestorarchivosmemorandum/:idempleado/:tipo', component: GestorArchivosMemorandumComponent, data: { title: 'Gestor de Archivos Memorandum' } },
+  { path: 'gestorarchivoscondicion/:idempleado', component: GestorArchivosCondicionLaboralComponent, data: { title: 'Gestor de Archivos Condicion Laboral' } }
 ];
 
 @NgModule({

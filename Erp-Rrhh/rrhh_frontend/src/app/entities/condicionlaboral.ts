@@ -7,6 +7,7 @@ export class CondicionLaboral{
     tipo: string;
     estado: Boolean;
     filePersonal: FilePersonal;
-    organigramaDetalle: OrganigramaDetalle;    
+    organigramaDetalle: OrganigramaDetalle;
     fechaIngreso: Date;
+    rutaResplado?: string;
 }

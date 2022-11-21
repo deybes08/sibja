@@ -34,6 +34,8 @@ public class CondicionLaboral implements Serializable {
     @Column(length = 20, nullable = false)
     private String tipo;
     private Boolean estado;
+    @Column(length = 255, name = "ruta_respaldo", nullable = true)
+    private String rutaResplado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

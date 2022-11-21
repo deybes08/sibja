@@ -19,4 +19,6 @@ public interface IPlantaService {
     public void delete(Long id);
     
     public Page<Planta> findByFilePersonalOrderByEstadoDesc(FilePersonal filePersonal, Pageable pageable);
+
+    public List<Planta> findByRutaRespladoIsNotNullAndFilePersonal(FilePersonal filePersonal);
 }
