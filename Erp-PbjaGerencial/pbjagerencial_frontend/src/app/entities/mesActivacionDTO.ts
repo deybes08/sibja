@@ -1,4 +1,4 @@
 export class MesActivacionDTO {
-    id: number;
+    id: string;
 	mes: string;
 }
