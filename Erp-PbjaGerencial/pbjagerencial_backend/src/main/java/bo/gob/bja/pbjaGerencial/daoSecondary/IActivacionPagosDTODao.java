@@ -50,6 +50,8 @@ public interface IActivacionPagosDTODao extends JpaRepository<ActivacionPagosDTO
 			+ "inner join BJACENTRAL.dbo.Departamentos dep on dep.id=pro.Iddepartamento and dep.EstadoRegistro!=2\n"
 			+ "where bp.[Fecha de Pago] between :fechaInicio  and :fechaFin and a.Tipo='menor'\n"
 			+ "and cast(dep.Codigo as varchar) like concat('%',:depto,'%') \n"
+			+ "   ---agregado por error del banco \n"
+			+ "    and a.CodigoTransferencia!=271632861\n"
 			+ "group by bp.[Fecha de Pago],bp.[Codigo de Control]  ) pago \n"
 			+ "GROUP BY Fecha \n"
 			+ "ORDER BY Fecha", nativeQuery = true)
@@ -93,6 +95,8 @@ public interface IActivacionPagosDTODao extends JpaRepository<ActivacionPagosDTO
 			+ "		  and isnull(ab.[CodigoUnico],'') != ''\n"
 			+ "		  and isnull(ab.CodigoBeneficiario,'') != ''		\n" + "		  and ab.CodigoTransferencia>0\n"
 			+ "	      and act.FechaMigracion between :fechaInicio  and :fechaFin \n"
+			+ "   ---agregado por error del banco \n"
+			+ "    and ab.CodigoTransferencia!=271632861\n"
 			+ "	GROUP BY act.FechaMigracion,ab.CodigoControl\n" + "	) acti \n" + "	group by Fecha", nativeQuery = true)
 	List<ActivacionPagosDTO> listActivacionSintesis(Date fechaInicio, Date fechaFin);
 }
