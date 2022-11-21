@@ -1,3 +1,6 @@
+import { Seguimiento } from './entities/seguimiento';
+import { DeudaEstablecimientoComponent } from './pages/views/activacion/deudaEstablecimiento/deudaEstablecimiento.component';
+import { SeguimientoObsActComponent } from './pages/views/activacion/seguimientoObsAct/seguimientoObsAct.component';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
@@ -50,7 +53,11 @@ const routes: Routes = [
   { path: 'planificacionDepartamento', component: PlanificacionComponent, canActivate:[AuthGuard], data: { title: 'Planificacion por Departamento ' } },
 
   { path: 'kardexbeneficiario', component: KardexbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Kardex Beneficiario ' } },
-  { path: 'observacionActivacion', component: ObservacionActComponent, canActivate:[AuthGuard], data: { title: 'Observacion Activacion ' } }
+  
+  { path: 'observacionActivacion', component: ObservacionActComponent, canActivate:[AuthGuard], data: { title: 'Observacion Activacion ' } },
+  { path: 'seguimientoObsAtivacion', component: SeguimientoObsActComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento OBS Activacion ' } },
+  { path: 'deudaEstablecimiento', component: DeudaEstablecimientoComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento ' } }
+
 ];
 
 @NgModule({

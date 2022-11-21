@@ -1,3 +1,5 @@
+import { DeudaEstablecimientoComponent } from './pages/views/activacion/deudaEstablecimiento/deudaEstablecimiento.component';
+import { SeguimientoObsActComponent } from './pages/views/activacion/seguimientoObsAct/seguimientoObsAct.component';
 // Core Module
 import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -99,7 +101,9 @@ import { ObservacionActComponent } from './pages/views/activacion/observacionAct
     SeguimientoActPagRedSaludComponent,
     SeguimientoActPagEstablecimientoComponent,
     KardexbeneficiarioComponent,
-    ObservacionActComponent
+    ObservacionActComponent,
+    SeguimientoObsActComponent,
+    DeudaEstablecimientoComponent
 
   ],
   imports: [
