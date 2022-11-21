@@ -24,7 +24,7 @@
         *ngIf="grupos.todos"
         title="CARGAR DOCUMENTO PDF"
         class="btn btn-md btn-success pull-right mr-1 text-white boton"
-        (click)="openModalReporte(reporteRespaldo)"
+        (click)="modalUpload(subirArchivo)"
         [disabled]="(grupos.experiencialaboral && experiencias?.length === 0) || (grupos.cursos && cursos?.length === 0) || (grupos.titulos && titulos?.length === 0)"
       >
         <i class="fa fa-file-pdf"></i>
@@ -53,10 +53,28 @@
         <i class="fa fa-info"></i> No existen archivos para mostrar
       </div>
       <div class="col-12 alert alert-info"
-           *ngIf="(grupos.todos && experiencias?.length === 0) && (grupos.todos && cursos?.length === 0) && (grupos.todos && titulos?.length === 0)"
+           *ngIf="(grupos.todos && experiencias?.length === 0) && (grupos.todos && cursos?.length === 0) && (grupos.todos && titulos?.length === 0) && filePersonal.rutaRespaldoPdf.length === 0"
       >
         <i class="fa fa-info"></i> No existen archivos para mostrar
       </div>
+      <ng-container>
+        <div class="image col-lg-2 col-md-6" *ngIf="filePersonal.rutaRespaldoPdf?.length > 0 && grupos.todos">
+          <div class="image-inner">
+            <a href="{{ rutaArchivoExperienciaLaboral + filePersonal.rutaRespaldoPdf + '.pdf'}}">
+              <img src="{{ rutaImagenDefault }}" alt="" />
+            </a>
+            <p class="image-caption bg-dark">
+              File Personal
+            </p>
+          </div>
+          <div class="image-info">
+            <h5 class="title">ARCHIVO GENERAL</h5>
+            <div>
+              <span><span class="font-weight-bold">Fecha creación: </span>{{ filePersonal.fechaCreacion }}</span>
+            </div>
+          </div>
+        </div>
+      </ng-container>
       <ng-container *ngFor="let titulo of titulos; let i = index">
         <div class="image titulos col-lg-2 col-md-6" *ngIf="grupos.titulos || grupos.todos">
           <div class="image-inner">
@@ -141,6 +159,137 @@
     <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
       <div id="pdfvizualizador">
       </div>
+    </div>
+  </div>
+</ng-template>
+
+<ng-template #subirArchivo let-c="close" let-d="dismiss">
+  <div class="panel panel-inverse">
+    <div class="panel-heading">
+      <h4 class="panel-title">SUBIR ARCHIVO DE RESPALDO</h4>
+      <div class="panel-heading-btn">
+        <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-danger" (click)="close()"><i class="fa fa-times"></i></a>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="note note-yellow m-b-15">
+        <div class="note-icon f-s-20">
+          <i class="fa fa-lightbulb fa-2x"></i>
+        </div>
+        <div class="note-content">
+          <h4 class="m-t-5 m-b-5 p-b-2">Nota</h4>
+          <ul class="m-b-5 p-l-25">
+            <li>El tamaño máximo de archivo para cargas es <strong>5 MB</strong></li>
+            <li>Solo archivos con formato (<strong>PDF</strong>) están permitidos.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row fileupload-buttonbar">
+        <div class="col-xl-7">
+          <button class="btn btn-primary fileinput-button m-r-3 boton" [disabled]="archivos.length >= 1">
+            <i class="fa fa-fw fa-plus"></i>
+            <span>Agregar archivos...</span>
+            <input
+              type="file"
+              accept=".pdf"
+              name="files[]"
+              multiple=""
+              (change)="seleccionarArchivo($event)"
+              [disabled]="archivos.length >= 1"
+            />
+          </button>
+          <button
+            class="btn btn-default cancel width-100 boton p-r-20 mr-2"
+            (click)="cancelarTodasLasCargas()"
+            [disabled]="progreso === 100"
+          >
+            <i class="fa fa-fw fa-trash"></i>
+            <span>Eliminar</span>
+          </button>
+          <!-- The global file processing state -->
+          <span class="fileupload-process"></span>
+        </div>
+        <!-- The global progress state -->
+        <div class="col-xl-5 fileupload-progress fade d-none d-xl-block">
+          <!-- The global progress bar -->
+          <div class="progress progress-striped active m-b-0" aria-valuenow="0">
+            <div class="progress-bar progress-bar-success" style="width:0%;"></div>
+          </div>
+          <!-- The extended global progress state -->
+          <div class="progress-extended">&nbsp;</div>
+        </div>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-condensed text-nowrap mb-0">
+        <thead>
+        <tr>
+          <!--<th width="10%">VISTA PREVIA</th>-->
+          <th>INFORMACIÓN DEL ARCHIVO</th>
+          <th>PROGRESO DE CARGA</th>
+          <th width="1%"></th>
+        </tr>
+        </thead>
+        <tbody class="files">
+        <tr *ngIf="archivos.length == 0">
+          <td colspan="4" class="text-center text-muted p-t-30 p-b-30">
+            <div class="m-b-10"><i class="fa fa-file fa-3x"></i></div>
+            <div>Ningún archivo seleccionado</div>
+          </td>
+        </tr>
+        <tr class="template-upload fade show in" *ngFor="let archivo of archivos; let i = index ">
+          <!--<td>
+              <span class="preview">
+                &lt;!&ndash;<img [src]="archivo.img" alt="" width="100" height="80">&ndash;&gt;
+              </span>
+          </td>-->
+          <td>
+            <div class="bg-light rounded p-10 mb-2">
+              <dl class="m-b-0">
+                <dt class="text-inverse">Nombre del archivo:</dt>
+                <dd class="name">{{ archivo.nombre }}</dd>
+                <dt class="text-inverse m-t-10">Tamaño del archivo:</dt>
+                <dd class="size">{{ archivo.tamanio }}</dd>
+                <dt class="text-danger m-t-10" *ngIf="archivo.error"><span class="label label-danger mr-2">Error: </span> {{ smsArchivoNoValido }}</dt>
+              </dl>
+            </div>
+            <strong class="error text-danger h-auto d-block text-left"></strong>
+          </td>
+          <td>
+            <dl>
+              <dt class="text-inverse m-t-3">Progreso:</dt>
+              <dd class="m-t-5">
+                <div class="progress progress-sm progress-striped active rounded-corner"><div class="progress-bar progress-bar-primary" [ngStyle]="{'width.%': progreso, 'min-width': '40px'}">{{ progreso }}%</div></div>
+              </dd>
+            </dl>
+          </td>
+          <td nowrap="">
+
+            <button
+              class="btn btn-primary start width-100 p-r-20 m-r-3 boton"
+              (click)="iniciarCarga()"
+              [disabled]="estaDesabilitado || archivo.error"
+            >
+              <i class="fa fa-upload fa-fw" *ngIf="!cargando"></i>
+              <i class="fa fa-spinner fa-spin " *ngIf="cargando"> </i>
+              <span *ngIf="!cargando"> Iniciar</span>
+              <span *ngIf="cargando"> Subiendo</span>
+            </button>
+
+
+            <button
+              class="btn btn-default cancel width-100 boton p-r-20"
+              (click)="cancelarCarga(i)"
+              [disabled]="progreso === 100"
+            >
+              <i class="fa fa-trash fa-fw text-muted"></i>
+              <span>Cancelar</span>
+            </button>
+
+          </td>
+        </tr>
+        </tbody>
+      </table>
     </div>
   </div>
 </ng-template>
