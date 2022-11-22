@@ -1,8 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalle_memorandum" pageWidth="556" pageHeight="842" columnWidth="556" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="413f6550-addb-40c8-b6c4-eab9a8f797e7">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="localhost_05"/>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalle_memorandum" pageWidth="570" pageHeight="110" columnWidth="570" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="413f6550-addb-40c8-b6c4-eab9a8f797e7">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BackupDeybes"/>
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<style name="Style1" backcolor="#F8BFBF" fontName="Arial">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$F{activo} == true]]></conditionExpression>
+			<style backcolor="#C4FCCD"/>
+		</conditionalStyle>
+	</style>
 	<parameter name="idpersona" class="java.lang.Long"/>
 	<queryString>
 		<![CDATA[SELECT md.id_memorandum,
@@ -48,69 +54,14 @@ ORDER BY  md.id_memorandum desc]]>
 		<property name="com.jaspersoft.studio.field.label" value="idpersona"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="empleado"/>
 	</field>
-	<background>
-		<band splitType="Stretch"/>
-	</background>
 	<detail>
-		<band height="10" splitType="Stretch">
-			<textField textAdjust="StretchHeight">
-				<reportElement key="" stretchType="ContainerHeight" x="-2" y="0" width="90" height="10" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="12e89d26-835e-4f3d-a70b-8a1e952db441">
-					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="15ecbbb3-3d43-4763-bf31-ff8609c96daa"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="7"/>
-					<paragraph lineSpacing="Single" leftIndent="5"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{nro_memorandum}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement stretchType="ContainerHeight" x="88" y="0" width="60" height="10" uuid="e7469100-0c21-49b4-bf87-1a813965d8e5">
-					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="ee8de3b3-5d53-45f1-8b4a-98bdacf20a9a"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font fontName="Arial" size="7"/>
-					<paragraph leftIndent="5"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{activo}==true?"ACTIVO":"INACTIVO"]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement stretchType="ContainerHeight" x="148" y="0" width="54" height="10" uuid="ea89de7d-512c-44ad-90c7-4a55c58feb9f">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<property name="com.jaspersoft.studio.unit.y" value="px"/>
-					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
-				</reportElement>
-				<box>
-					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement verticalAlignment="Middle">
-					<font fontName="Arial" size="7"/>
-					<paragraph leftIndent="5"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{fecha_registro}]]></textFieldExpression>
-			</textField>
+		<band height="15" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
 			<subreport>
-				<reportElement x="201" y="0" width="356" height="10" uuid="530e31db-5e03-4cd9-9ce8-414136683c38">
+				<reportElement x="204" y="0" width="366" height="15" uuid="530e31db-5e03-4cd9-9ce8-414136683c38">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<subreportParameter name="idpersona">
 					<subreportParameterExpression><![CDATA[$P{idpersona}]]></subreportParameterExpression>
@@ -121,6 +72,55 @@ ORDER BY  md.id_memorandum desc]]>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
 				<subreportExpression><![CDATA["recursos/reportes/kardex_asignacion_municipio/detalle_municipio.jasper"]]></subreportExpression>
 			</subreport>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Style1" stretchType="ElementGroupHeight" mode="Opaque" x="0" y="0" width="90" height="15" uuid="293c9467-3253-4adc-b6c0-d6430c226d85">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.1"/>
+					<leftPen lineWidth="0.1"/>
+					<bottomPen lineWidth="0.1"/>
+					<rightPen lineWidth="0.1"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nro_memorandum}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Style1" stretchType="ElementGroupHeight" mode="Opaque" x="90" y="0" width="60" height="15" uuid="acc695d5-ee67-4884-9165-208de784aefa">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.1"/>
+					<leftPen lineWidth="0.1"/>
+					<bottomPen lineWidth="0.1"/>
+					<rightPen lineWidth="0.1"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{activo} ? "ACTIVO" : "INACTIVO"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Style1" stretchType="ElementGroupHeight" mode="Opaque" x="150" y="0" width="54" height="15" uuid="5390d5ad-a140-4c6a-8199-f4655d635039">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.1"/>
+					<leftPen lineWidth="0.1"/>
+					<bottomPen lineWidth="0.1"/>
+					<rightPen lineWidth="0.1"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_registro}, "dd-MM-yyyy")]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 </jasperReport>

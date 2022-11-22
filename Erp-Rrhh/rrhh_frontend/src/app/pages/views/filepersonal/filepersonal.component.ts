@@ -146,6 +146,7 @@ export class FilepersonalComponent implements OnInit {
 
   getEmpleados(tipo){
     localStorage.setItem('tp', tipo);
+    localStorage.setItem('vb', this.buscar);
     if(tipo == 'ADMINISTRATIVO') {
       this.tipo = 'administrativo';
       this.getEmpleadoAdminstrativoByDescripcion();
