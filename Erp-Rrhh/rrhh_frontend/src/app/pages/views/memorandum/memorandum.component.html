@@ -363,14 +363,14 @@
             <div class="form-row">
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b><label for="nroMemroandum">Nro. Memorandum</label>
-                    <input
-                    type="text"
-                    [(ngModel)]="memorandum.nroMemorandum"
-                    name="nroMemorandum"
-                    class="form-control"
-                    placeholder="Nro. Memorandum"
+                    <input 
+                    type="text" 
+                    [(ngModel)]="memorandum.nroMemorandum" 
+                    name="nroMemorandum" 
+                    class="form-control" 
+                    placeholder="Nro. Memorandum" 
                     #nroMemorandum="ngModel"
-                    [ngClass]="{'is-invalid': nroMemorandum?.errors && (nroMemorandum?.touched || nroMemorandum?.dirty), 'is-valid':nroMemorandum?.valid}"
+                    [ngClass]="{'is-invalid': nroMemorandum?.errors && (nroMemorandum?.touched || nroMemorandum?.dirty), 'is-valid':nroMemorandum?.valid}"  
                     required>
                     <div class="invalid-feedback">
                         <strong *ngIf="nroMemorandum?.errors?.required">
@@ -383,13 +383,13 @@
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b><label for="resumen">Resumen</label>
                     <textarea
-                    type="text"
-                    [(ngModel)]="memorandum.resumen"
-                    name="resumen"
-                    class="form-control"
-                    placeholder="resumen"
+                    type="text" 
+                    [(ngModel)]="memorandum.resumen" 
+                    name="resumen" 
+                    class="form-control" 
+                    placeholder="resumen" 
                     #resumen="ngModel"
-                    [ngClass]="{'is-invalid': resumen?.errors && (resumen?.touched || resumen?.dirty), 'is-valid':resumen?.valid}"
+                    [ngClass]="{'is-invalid': resumen?.errors && (resumen?.touched || resumen?.dirty), 'is-valid':resumen?.valid}"  
                     required></textarea>
                     <div class="invalid-feedback">
                         <strong *ngIf="resumen?.errors?.required">
@@ -414,22 +414,22 @@
         </form>
     </div>
     <div class="modal-footer">
-        <button
-            class="btn btn-success"
-            (click)="create()"
+        <button 
+            class="btn btn-success" 
+            (click)="create()" 
             [disabled]="myForm.invalid">
-                <i class="fas fa-check"></i>
+                <i class="fas fa-check"></i> 
                 Guardar
-        </button>
-        <button
-            class="btn btn-danger"
+        </button>        
+        <button 
+            class="btn btn-danger" 
             (click)="close()">
-                <i class="fas fa-times"></i>
+                <i class="fas fa-times"></i> 
                 Cerrar
         </button>
     </div>
-</ng-template>
-<!-- Fin Modal Memorandum -->
+  </ng-template>
+  <!-- Fin Modal Memorandum -->
 
 <!-- Modal Memorandum Designacion -->
 <ng-template #amDesignacion let-c="close" let-d="dismiss" >
@@ -444,14 +444,14 @@
             <div class="form-row">
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b><label for="nroMemroandum">Nro. Memorandum</label>
-                    <input
-                    type="text"
-                    [(ngModel)]="memorandumDesignacion.nroMemorandum"
-                    name="nroMemorandum"
-                    class="form-control"
-                    placeholder="Nro. Memorandum"
+                    <input 
+                    type="text" 
+                    [(ngModel)]="memorandumDesignacion.nroMemorandum" 
+                    name="nroMemorandum" 
+                    class="form-control" 
+                    placeholder="Nro. Memorandum" 
                     #nroMemorandum="ngModel"
-                    [ngClass]="{'is-invalid animated shake': nroMemorandum?.errors && (nroMemorandum?.touched || nroMemorandum?.dirty), 'is-valid':nroMemorandum?.valid}"
+                    [ngClass]="{'is-invalid animated shake': nroMemorandum?.errors && (nroMemorandum?.touched || nroMemorandum?.dirty), 'is-valid':nroMemorandum?.valid}"  
                     required>
                     <div class="invalid-feedback">
                         <strong *ngIf="nroMemorandum?.errors?.required">
@@ -470,7 +470,7 @@
                     [compareWith]="compararInfraestructura"
                     [(ngModel)]="memorandumDesignacion.infraestructura"
                     #infraestructura="ngModel"
-                    [ngClass]="{'is-invalid animated shake': infraestructura?.errors && (infraestructura?.touched || infraestructura?.dirty), 'is-valid':infraestructura?.valid}"
+                    [ngClass]="{'is-invalid animated shake': infraestructura?.errors && (infraestructura?.touched || infraestructura?.dirty), 'is-valid':infraestructura?.valid}"  
                     required
                     >
                         <option
@@ -491,13 +491,13 @@
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b><label for="resumen">Resumen</label>
                     <textarea
-                    type="text"
-                    [(ngModel)]="memorandumDesignacion.resumen"
-                    name="resumen"
-                    class="form-control"
-                    placeholder="resumen"
+                    type="text" 
+                    [(ngModel)]="memorandumDesignacion.resumen" 
+                    name="resumen" 
+                    class="form-control" 
+                    placeholder="resumen" 
                     #resumen="ngModel"
-                    [ngClass]="{'is-invalid animated shake': resumen?.errors && (resumen?.touched || resumen?.dirty), 'is-valid':resumen?.valid}"
+                    [ngClass]="{'is-invalid animated shake': resumen?.errors && (resumen?.touched || resumen?.dirty), 'is-valid':resumen?.valid}"  
                     required></textarea>
                     <div class="invalid-feedback">
                         <strong *ngIf="resumen?.errors?.required">
@@ -508,12 +508,12 @@
             </div>
             <div class="col-md-12 p-l-5 p-r-5">
                 <mat-form-field appearance="standard">
-                <mat-label>Fecha de Recepcion</mat-label>
-                <input
-                matInput [matDatepicker]="picker1"
-                [(ngModel)]="memorandumDesignacion.fechaRecepcion"
-                name="fechaRecepcion"
-                readonly
+                <mat-label>Fecha de Inicio Laboral:</mat-label>
+                <input 
+                matInput [matDatepicker]="picker1" 
+                [(ngModel)]="memorandumDesignacion.fechaRecepcion" 
+                name="fechaRecepcion" 
+                readonly 
                 required>
                 <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
                 <mat-datepicker #picker1></mat-datepicker>
@@ -522,41 +522,41 @@
         </form>
     </div>
     <div class="modal-footer">
-        <button
+        <button 
             *ngIf="editarMemorandum"
-            class="btn btn-default"
-            (click)="cerrarMemo()"
+            class="btn btn-default" 
+            (click)="cerrarMemo()" 
             [disabled]="myForm.invalid">
-                <i class="fas fa-ban"></i>
+                <i class="fas fa-ban"></i> 
                 Cerrar Memorandum
         </button>
-
-        <button
+  
+        <button 
             *ngIf="!editarMemorandum"
-            class="btn btn-success"
-            (click)="createMemorandumDesignacion()"
+            class="btn btn-success" 
+            (click)="createMemorandumDesignacion()" 
             [disabled]="myForm.invalid">
-                <i class="fas fa-check"></i>
+                <i class="fas fa-check"></i> 
                 Guardar
         </button>
-        <button
+        <button 
             *ngIf="editarMemorandum"
-            class="btn btn-warning"
-            (click)="updateMemorandumDesignacion()"
+            class="btn btn-warning" 
+            (click)="updateMemorandumDesignacion()" 
             [disabled]="myForm.invalid">
-                <i class="fas fa-edit"></i>
+                <i class="fas fa-edit"></i> 
                 Editar
         </button>
-
-        <button
-            class="btn btn-danger"
+        
+        <button 
+            class="btn btn-danger" 
             (click)="close()">
-                <i class="fas fa-times"></i>
+                <i class="fas fa-times"></i> 
                 Cerrar
         </button>
     </div>
-</ng-template>
-<!-- Fin Modal Memorandum Designacion -->
+  </ng-template>
+  <!-- Fin Modal Memorandum Designacion -->
 
 <!-- Modal Asignación Municipio -->
 <ng-template #asignar let-c="close" let-d="dismiss" >
@@ -564,6 +564,7 @@
         <h4 class="modal-title">{{ titulo }}</h4>
     </div>
     <div class="modal-body">
+  
         <div class="row">
             <div class="col-md-3">
                 <label>Departamento</label>
@@ -582,23 +583,23 @@
                 </select>
             </div>
             <div class="col-md-5">
-                <label>Municipio (Provincia)</label>
-                <nz-select
+              <label>Municipio (Provincia)</label>
+              <nz-select
                 nzShowSearch
                 nzPlaceHolder="Seleccione una institución o centro de formación"
                 name="municipio"
                 [(ngModel)]="municipio"
-                >
+              >
                 <nz-option
-                    *ngFor="let municipio of municipios"
-                    [nzLabel]="municipio.descripcion"
-                    [nzValue]="municipio"
+                  *ngFor="let municipio of municipios"
+                  [nzLabel]="municipio.descripcion"
+                  [nzValue]="municipio"
                 ></nz-option>
-                </nz-select>
+              </nz-select>
             </div>
             <div class="col-md-4">
-                <button
-                class="btn btn-primary mt-1"
+                <button 
+                class="btn btn-primary mt-1" 
                 (click)="createAsignacionMunicipio()"
                 [hidden]="!municipio.descripcion">
                     <i class="fas fa-plus fa-lg"> Agregar municipio de:</i> <br>
@@ -635,20 +636,20 @@
                                 <label class="label label-danger" *ngIf="!asignacionMemorandum.activo" >INACTIVO</label>
                             </td>
                             <td>
-                                <a
-                                href="javascript:void(0)"
-                                class="btn btn-sm btn-success mr-1"
-                                [hidden]="asignacionMemorandum.activo"
-                                title="DAR DE ALTA EL REGISTRO"
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-success mr-1" 
+                                [hidden]="asignacionMemorandum.activo" 
+                                title="DAR DE ALTA EL REGISTRO" 
                                 (click)="darAlta(asignacionMemorandum)">
                                     <i class="fa fa-check"></i>
                                 </a>
-
-                                <a
-                                href="javascript:void(0)"
-                                class="btn btn-sm btn-danger"
-                                [hidden]="!asignacionMemorandum.activo"
-                                title="DAR DE BAJA EL REGISTRO"
+  
+                                <a 
+                                href="javascript:void(0)" 
+                                class="btn btn-sm btn-danger" 
+                                [hidden]="!asignacionMemorandum.activo" 
+                                title="DAR DE BAJA EL REGISTRO" 
                                 (click)="darBaja(asignacionMemorandum)">
                                     <i class="fa fa-trash"></i>
                                 </a>
@@ -660,15 +661,15 @@
         </div>
     </div>
     <div class="modal-footer">
-        <button
-        class="btn btn-danger"
+        <button 
+        class="btn btn-danger" 
         (click)="close()">
-            <i class="fas fa-times"></i>
+            <i class="fas fa-times"></i> 
             Cerrar
         </button>
     </div>
-</ng-template>
-<!-- Fin Modal Asignación Municipio -->
+  </ng-template>
+  <!-- Fin Modal Asignación Municipio -->
 
 <!-- Modal Reporte Asignación Municipio -->
 <ng-template #reporteAsignar let-c="close" let-d="dismiss" >
