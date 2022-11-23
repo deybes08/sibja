@@ -90,6 +90,7 @@ import { NzSelectModule } from 'ng-zorro-antd/select';
 import { GestorArchivosMemorandumComponent } from './pages/views/memorandum/gestor-archivos-memorandum/gestor-archivos-memorandum.component';
 import { FiltrarMemosPipe } from './pages/views/memorandum/filtrar-memos.pipe';
 import { GestorArchivosCondicionLaboralComponent } from './pages/views/condicionlaboral/gestor-archivos-condicion-laboral/gestor-archivos-condicion-laboral.component';
+import { ReporteAcefaliasMunicipiosComponent } from './pages/views/reportes-personal/reporteAcefaliasMunicipios/reporte-acefalias-municipios.component';
 
 @NgModule({
   declarations: [
@@ -146,7 +147,8 @@ import { GestorArchivosCondicionLaboralComponent } from './pages/views/condicion
     GestorArchivosComponent,
     GestorArchivosMemorandumComponent,
     FiltrarMemosPipe,
-    GestorArchivosCondicionLaboralComponent
+    GestorArchivosCondicionLaboralComponent,
+    ReporteAcefaliasMunicipiosComponent
   ],
   imports: [
     AppRoutingModule,
