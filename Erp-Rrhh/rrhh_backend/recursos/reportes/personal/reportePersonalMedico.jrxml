@@ -786,7 +786,7 @@ where m.idpersona = 413]]>
 +"ITEM:  "+$F{item}+"\n"+
 "CARGO: "+$F{cargo} +"\n"+
 "UNIDAD: "+$F{unidad_organizacional} +"\n"+
-"NRO- MEMORANDUM: " +$F{nro_memorandum} ]]></textFieldExpression>
+"NRO- MEMORANDUM: " +$F{nro_memorandum}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="390" y="0" width="166" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="d9f3b9fb-ae58-457a-a512-1879a8ac4dda">
