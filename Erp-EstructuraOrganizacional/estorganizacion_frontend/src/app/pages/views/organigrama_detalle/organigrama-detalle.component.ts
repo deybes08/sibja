@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import Swal from 'sweetalert2';
-import { PaginadorService } from '../../../components/paginador/paginador.service';
 import { Cargo } from '../../../entities/cargo';
 import { DetalleEscalaSalarial } from '../../../entities/detalleescalasalarial';
 import { DireccionAdministrativa } from '../../../entities/direccionadministrativa';
@@ -25,11 +24,18 @@ import {LoginService} from '../login/login.service';
 import {catchError} from 'rxjs/operators';
 import {throwError} from 'rxjs';
 import swal from 'sweetalert2';
+import { DepartamentoService } from '../departamento/departamento.service';
+import { Departamento } from '../../../entities/Departamento';
+import { MunicipioService } from '../municipio/municipio.service';
+import { Municipio } from '../../../entities/Municipio';
 
 @Component({
   selector: "app-organigrama-detalle",
   templateUrl: "./organigrama-detalle.component.html",
-  styleUrls: ['../../../components/paginador/paginador.component.css']
+  styleUrls: ['../../../components/paginador/paginador.component.css'],
+  styles: [`nz-select {
+    width: 100%;
+  }`]
 })
 export class OrganigramaDetalleComponent implements OnInit {
   entidad: Entidad;
@@ -43,24 +49,29 @@ export class OrganigramaDetalleComponent implements OnInit {
   organigrama: Organigrama;
   organigramasDetalles: OrganigramaDetalle[];
   organigramaDetalle: OrganigramaDetalle;
+  escalaSalariales: EscalaSalarial[];
+  detalleEscalaSalariales: DetalleEscalaSalarial[];
+  escalaSalarial: EscalaSalarial;
+  cargos: Cargo[];
+  cargo: Cargo;
+  puestos: Puesto[];
+  puesto: Puesto;
+  departamentos: Departamento[];
+  departamento: Departamento;
+  municipios: Municipio[];
+  municipio: Municipio = new Municipio();
+
   modalOptions: NgbModalOptions;
   total: number;
   titulo: String;
   nuevo: Boolean;
   tituloPanel: String = "ORGANIGRAMA DETALLE";
   cabecera: String;
-  cargos: Cargo[];
-  cargo: Cargo;
-  puestos: Puesto[];
-  puesto: Puesto;
   mostrarBotonNuevo: boolean = false;
   estadoBoton: Boolean;
   startDate = new FormControl(new Date());
   endDate = new FormControl(new Date());
   nombreEntidad: String;
-  escalaSalariales: EscalaSalarial[];
-  detalleEscalaSalariales: DetalleEscalaSalarial[];
-  escalaSalarial: EscalaSalarial;
   estadoItem: Boolean;
   habilitarBotonReporteEspecifico: boolean;
   habilitarBotonReporteGeneral: boolean;
@@ -68,6 +79,7 @@ export class OrganigramaDetalleComponent implements OnInit {
   reporteUrl: string;
   nombreReporte: string;
   modalOptionsReporte: NgbModalOptions;
+  modalOptionsAsignacion: NgbModalOptions;
   cargando: boolean;
   tipoReporte: string;
   disabledComboDirAdm: boolean;
@@ -93,10 +105,11 @@ export class OrganigramaDetalleComponent implements OnInit {
     private organigramaService: OrganigramaService,
     private cargoService: CargoService,
     private puestoService: PuestoService,
-    private paginadorService: PaginadorService,
     private escalaSalarialService: EscalasalarialService,
     private destalleescalasalarialService: DestalleescalasalarialService,
-    private loginService: LoginService
+    private loginService: LoginService,
+    private departamentoService: DepartamentoService,
+    private municipioService: MunicipioService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -108,6 +121,12 @@ export class OrganigramaDetalleComponent implements OnInit {
       backdropClass: 'customBackdrop',
       keyboard: false,
       centered: true,
+      size: 'xl'
+    };
+    this.modalOptionsAsignacion = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
       size: 'xl'
     };
   }
@@ -286,7 +305,6 @@ export class OrganigramaDetalleComponent implements OnInit {
   }
   //Borrado logico de un registro
   delete(organigramaDetalle) {
-    console.log(organigramaDetalle.idorganigramadetalle);
     Swal.fire({
       title: 'Estás seguro?',
       text: '¡No podrás revertir esto!',
@@ -471,5 +489,32 @@ export class OrganigramaDetalleComponent implements OnInit {
       reporte.click();
     }
 
+  }
+
+  //Modal para Crear nuevo Registro y para Actualizar
+  asignarMununicipio(
+    detalleOrganigrama,
+    asignacionMunicipio
+  ) {
+    this.organigramaDetalle = detalleOrganigrama;
+    this.ngModal.open(asignacionMunicipio, this.modalOptionsAsignacion);
+    this.getAllDepartamentosActivos();
+  }
+
+  getAllDepartamentosActivos() {
+    this.departamentoService.getAllDepartamentosActivos()
+    .subscribe((response) => {
+      this.departamentos = response;
+      this.departamento = response[0];
+      this.getMunicipiosSinAsignar()
+    });
+  }
+
+  getMunicipiosSinAsignar() {
+    this.municipioService.getMunicipiosSinAsignar(this.departamento.idDepartamento, this.organigramaDetalle.idorganigramadetalle)
+    .subscribe((response) => {
+      this.municipios = response;
+      this.municipio = response[0];
+    });
   }
 }

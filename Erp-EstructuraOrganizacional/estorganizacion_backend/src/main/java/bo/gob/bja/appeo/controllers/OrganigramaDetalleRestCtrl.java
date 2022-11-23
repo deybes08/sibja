@@ -37,6 +37,11 @@ public class OrganigramaDetalleRestCtrl {
     public List<OrganigramaDetalle> index(){
         return organigramadetService.findByEstadoRegistro();
     }
+
+    @GetMapping("/organigramaDetalle/itemMunicipioAsignados/{idDetalleOrganigrama}")
+    public List<ItemMunicipio> findMunicipiosAsignadosByDetalleOrganigrama(@PathVariable Long idDetalleOrganigrama){
+        return itemMunicipioService.findByIdorganigramadetalle(idDetalleOrganigrama);
+    }
     
     @GetMapping("organigramaDetalle/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){

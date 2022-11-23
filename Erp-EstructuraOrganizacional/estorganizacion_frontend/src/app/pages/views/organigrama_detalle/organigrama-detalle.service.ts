@@ -9,6 +9,7 @@ import { OrganigramaDetalle } from '../../../entities/organigramadetalle';
 import { UnidadOrganizacional } from '../../../entities/unidadorganizacional';
 import {ParametrosReporteOrgGral} from '../../../parametros/ParametrosReporteOrgGral';
 import {httpOptionsPDF} from '../../../config/constantes';
+import { ItemMunicipio } from "../../../entities/ItemMunicipio";
 
 @Injectable({
   providedIn: "root",
@@ -104,4 +105,7 @@ export class OrganigramaDetalleService {
     return this.http.post<any>(`${this.hostRep}/organigrama/reporte-especifico-excel`, parametrosReporte, httpOptionsPDF);
   }
 
+  getItemMunicipioAsignadosByDetalleOrganigrama(idDetalleOrganigrama: number): Observable<ItemMunicipio[]> {
+    return this.http.get<ItemMunicipio[]>(`${this.host}/itemMunicipioAsignados/${idDetalleOrganigrama}`);
+  }
 }

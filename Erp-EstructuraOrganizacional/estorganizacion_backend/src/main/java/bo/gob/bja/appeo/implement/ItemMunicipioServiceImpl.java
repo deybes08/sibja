@@ -33,4 +33,9 @@ public class ItemMunicipioServiceImpl implements IItemMunicipioService{
     public ItemMunicipio save(ItemMunicipio itemMunicipio) {
         return itemMunicipioDao.save(itemMunicipio);
     }
+
+    @Override
+    public List<ItemMunicipio> findByIdorganigramadetalle(Long Idorganigramadetalle) {
+        return itemMunicipioDao.findByIdorganigramadetalle(Idorganigramadetalle);
+    }
 }

@@ -86,9 +86,10 @@
                         <tr>
                             <th>Nro.</th>
                             <th>Escala Salarial</th>
-                            <th>Puesto</th>
-                            <th>Cargo</th>
-                            <th class="text-center">Nivel Salarial</th>
+                            <th>
+                                Puesto/Cargo 
+                            </th>
+                            <th class="text-center">Nivel <br> Salarial</th>
                             <th class="text-right">Item</th>
                             <th class="text-right">Haber Básico</th>
                             <th class="text-right">Fecha Inicio</th>
@@ -101,8 +102,16 @@
                         <tr *ngFor="let organigramaDetalle of organigramasDetalles; let i = index">
                             <td>{{i + 1}}</td>
                             <td>{{organigramaDetalle.detalleEscalaSalarial.escalaSalarial.denominacion + " [ " + (organigramaDetalle.detalleEscalaSalarial.escalaSalarial.eventual?'EVENTUAL':'ITEM') + " ]"}}</td>
-                            <td>{{organigramaDetalle.detalleEscalaSalarial.puestos.descripcion}}</td>
-                            <td>{{organigramaDetalle.cargos.descripcion}}</td>
+                            <td>
+                                <div class="mb-2px text-gray-500">
+                                    <span class="text-aqua mr-1">Puesto:</span>
+                                    {{organigramaDetalle.detalleEscalaSalarial.puestos.descripcion}}
+                                </div>
+                                <div class="mb-2px text-gray-500">
+                                    <span class="text-aqua mr-2">Cargo:</span>
+                                    {{organigramaDetalle.cargos.descripcion}}
+                                </div>
+                            </td>
                             <td class="text-center">{{organigramaDetalle.detalleEscalaSalarial.nivelEscalaSalarial}}</td>
                             <td class="text-right">{{organigramaDetalle.item}}</td>
                             <td class="text-right">{{organigramaDetalle.detalleEscalaSalarial.haberBasico + " Bs."}}</td>
@@ -116,7 +125,7 @@
                                 <label class="label label-success"
                                     *ngIf="organigramaDetalle.estado == 'VIGENTE'">{{organigramaDetalle.estado}}</label>
                             </td>
-                            <td>
+                            <td class="row align-items-end">
                                 <a
                                 href="javascript:void(0)"
                                 class="btn btn-sm btn-warning mr-1"
@@ -128,11 +137,11 @@
 
                                 <a
                                 href="javascript:void(0)"
-                                class="btn btn-sm btn-green"
+                                class="btn btn-sm btn-green mr-1"
                                 title="ASIGNAR MUNICIPIO"
-                                (click)="delete(organigramaDetalle)"
+                                (click)="asignarMununicipio(organigramaDetalle, asignacionMunicipio)"
                                 [hidden]="organigramaDetalle.item == 'N/C'">
-                                    <i class="fa fa-trash"></i>
+                                    <i class="fa fa-globe"></i>
                                 </a>
 
                                 <a
@@ -362,6 +371,73 @@
             <div id="pdfvizualizador">
             </div>
         </div>
+    </div>
+</ng-template>
+<!-- Fin Modal Reporte Organigrama -->
+
+<!-- Modal Repote Organigrama -->
+<ng-template #asignacionMunicipio let-c="close" let-d="dismiss">
+    <div class="modal-header bg-info">
+        <h4 class="modal-title text-white">Asignación de Municipio</h4>
+        <button 
+        type="button" 
+        class="close" 
+        (click)="close()" 
+        aria-hidden="true">
+            ×
+        </button>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-md-3">
+                <label>Departamento</label>
+                <select
+                class="form-control small p-l-5 p-r-5"
+                name="departamento"
+                [(ngModel)]="departamento"
+                (ngModelChange)="getMunicipiosSinAsignar()"
+                >
+                    <option
+                    *ngFor="let departamento of departamentos"
+                    [ngValue]="departamento"
+                    >
+                        {{ departamento.descripcion }}
+                    </option>
+                </select>
+            </div>
+            <div class="col-md-5">
+                <label>Municipio (Provincia)</label>
+                <nz-select
+                nzShowSearch
+                nzPlaceHolder="Seleccione una institución o centro de formación"
+                name="municipio"
+                [(ngModel)]="municipio"
+                >
+                <nz-option
+                    *ngFor="let municipio of municipios"
+                    [nzLabel]="municipio.descripcion"
+                    [nzValue]="municipio"
+                ></nz-option>
+                </nz-select>
+            </div>
+            <div class="col-md-4">
+                <button
+                class="btn btn-primary mt-1"
+                (click)="createAsignacionMunicipio()"
+                [hidden]="!municipio.descripcion">
+                    <i class="fas fa-plus fa-lg"> Agregar municipio de:</i> <br>
+                    <b class="text-yellow">{{ municipio.descripcion }}</b>
+                </button>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
     </div>
 </ng-template>
 <!-- Fin Modal Reporte Organigrama -->
