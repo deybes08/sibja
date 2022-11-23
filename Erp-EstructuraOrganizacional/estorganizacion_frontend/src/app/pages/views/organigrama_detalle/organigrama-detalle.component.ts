@@ -28,6 +28,7 @@ import { DepartamentoService } from '../departamento/departamento.service';
 import { Departamento } from '../../../entities/Departamento';
 import { MunicipioService } from '../municipio/municipio.service';
 import { Municipio } from '../../../entities/Municipio';
+import { ItemMunicipio } from '../../../entities/ItemMunicipio';
 
 @Component({
   selector: "app-organigrama-detalle",
@@ -60,6 +61,8 @@ export class OrganigramaDetalleComponent implements OnInit {
   departamento: Departamento;
   municipios: Municipio[];
   municipio: Municipio = new Municipio();
+  itemMunicipios: ItemMunicipio[];
+  itemMunicipio: ItemMunicipio;
 
   modalOptions: NgbModalOptions;
   total: number;
@@ -517,4 +520,12 @@ export class OrganigramaDetalleComponent implements OnInit {
       this.municipio = response[0];
     });
   }
+
+  // getMunicipiosAsignados() {
+  //   this.organigramaDetService.(this.departamento.idDepartamento, this.organigramaDetalle.idorganigramadetalle)
+  //   .subscribe((response) => {
+  //     this.municipios = response;
+  //     this.municipio = response[0];
+  //   });
+  // }
 }

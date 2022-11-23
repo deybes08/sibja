@@ -95,7 +95,7 @@ const routes: Routes = [
   { path: 'experiencialaboral/:idempleado/:tipo', component: ExperienciaLaboralComponent, data: { title: 'Experiencia Laboral' } },
   { path: 'gestorarchivos/:idempleado', component: GestorArchivosComponent, data: { title: 'Gestor de Archivos' } },
   { path: 'gestorarchivosmemorandum/:idempleado/:tipo', component: GestorArchivosMemorandumComponent, data: { title: 'Gestor de Archivos Memorandum' } },
-  { path: 'gestorarchivoscondicion/:idempleado', component: GestorArchivosCondicionLaboralComponent, data: { title: 'Gestor de Archivos Condicion Laboral' } }
+  { path: 'gestorarchivoscondicion/:idempleado', component: GestorArchivosCondicionLaboralComponent, data: { title: 'Gestor de Archivos Condicion Laboral' } },
   { path: 'acefaliasMunicipios', component: ReporteAcefaliasMunicipiosComponent, canActivate: [AuthGuard], data: { title: 'Acefalias Por Municipios' } },
 ];
 

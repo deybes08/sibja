@@ -38,10 +38,10 @@ public class OrganigramaDetalleRestCtrl {
         return organigramadetService.findByEstadoRegistro();
     }
 
-    @GetMapping("/organigramaDetalle/itemMunicipioAsignados/{idDetalleOrganigrama}")
-    public List<ItemMunicipio> findMunicipiosAsignadosByDetalleOrganigrama(@PathVariable Long idDetalleOrganigrama){
-        return itemMunicipioService.findByIdorganigramadetalle(idDetalleOrganigrama);
-    }
+    // @GetMapping("/organigramaDetalle/itemMunicipioAsignados/{idDetalleOrganigrama}")
+    // public List<ItemMunicipio> findMunicipiosAsignadosByDetalleOrganigrama(@PathVariable Long idDetalleOrganigrama){
+    //     return itemMunicipioService.findByIdorganigramadetalle(idDetalleOrganigrama);
+    // }
     
     @GetMapping("organigramaDetalle/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){

@@ -12,5 +12,5 @@ public interface IItemMunicipioService {
     
     public ItemMunicipio save(ItemMunicipio itemMunicipio);
 
-    public List<ItemMunicipio> findByIdorganigramadetalle(Long Idorganigramadetalle);
+    //public List<ItemMunicipio> findByIdorganigramadetalle(Long Idorganigramadetalle);
 }
