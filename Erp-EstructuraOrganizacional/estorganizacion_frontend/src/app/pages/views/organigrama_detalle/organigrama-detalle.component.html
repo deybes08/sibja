@@ -128,6 +128,15 @@
 
                                 <a
                                 href="javascript:void(0)"
+                                class="btn btn-sm btn-green"
+                                title="ASIGNAR MUNICIPIO"
+                                (click)="delete(organigramaDetalle)"
+                                [hidden]="organigramaDetalle.item == 'N/C'">
+                                    <i class="fa fa-trash"></i>
+                                </a>
+
+                                <a
+                                href="javascript:void(0)"
                                 class="btn btn-sm btn-danger"
                                 (click)="delete(organigramaDetalle)"
                                 [hidden]="organigramaDetalle.estado !=='BORRADOR'">
@@ -157,6 +166,7 @@
     </div>
 </panel>
 <!-- end panel -->
+
 <!--begin modal -->
 <ng-template #amorganigramaDet let-c="close" let-d="dismiss" >
     <div class="modal-header">
@@ -311,6 +321,7 @@
 </ng-template>
 <!-- end modal -->
 
+<!-- Modal Repote Organigrama -->
 <ng-template #reporteOrganigrama let-c="close" let-d="dismiss">
     <div class="modal-header bg-info">
         <h4 class="modal-title text-white">Reporte Organigrama</h4>
@@ -353,3 +364,4 @@
         </div>
     </div>
 </ng-template>
+<!-- Fin Modal Reporte Organigrama -->

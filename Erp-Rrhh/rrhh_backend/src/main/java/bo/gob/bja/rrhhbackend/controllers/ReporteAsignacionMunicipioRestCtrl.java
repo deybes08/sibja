@@ -13,10 +13,14 @@ import java.util.Map;
 import javax.servlet.http.HttpServletResponse;
 import javax.sql.DataSource;
 
+import bo.gob.bja.rrhhbackend.entities.Usuario;
+import bo.gob.bja.rrhhbackend.services.IUsuarioService;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.util.ResourceUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -40,6 +44,9 @@ public class ReporteAsignacionMunicipioRestCtrl {
     @Qualifier("primaryDataSource")
     private DataSource primaryDataSource;
 
+    @Autowired
+    private IUsuarioService usuarioService;
+
     @Value("${ruta.reporte}")
     private String rutareporte;
 
@@ -58,10 +65,12 @@ public class ReporteAsignacionMunicipioRestCtrl {
     public void reporteFilePersonal(HttpServletResponse response, @PathVariable Long idPersona) throws JRException, IOException, SQLException {
         
         Empleado empleado = empleadoService.findById(idPersona);
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
 
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
-        Path dirLogoDerecho = Paths.get(rutalogo).resolve("logoMinSalud.png").toAbsolutePath();
+        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
         Path reporte = Paths.get(rutareporte + "/kardex_asignacion_municipio").resolve("asignacion_municipio.jrxml").toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
@@ -70,7 +79,8 @@ public class ReporteAsignacionMunicipioRestCtrl {
         Map<String, Object> datos =  new HashMap<>();
         datos.put("url_logo_izquierda", dirlogo.toString());
         datos.put("url_pie_pagina", dirlogopie.toString());
-        datos.put("url_logo_derecho", dirLogoDerecho.toString());
+        datos.put("dirmagua", dirmagua.toString());
+        datos.put("usuario", usuario.getUsuario());
         datos.put("format", "pdf");
         datos.put("idpersona", idPersona);
 
