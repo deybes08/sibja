@@ -45,7 +45,6 @@ export class GestorArchivosMemorandumComponent implements OnInit {
   obtenerFilePersonal() {
     this._filePersonalService.getFilePersonalByIdPersona(this.idEmpleado).subscribe((data) => {
       this.idFilePersonal = data.idFilePersonal;
-      console.log('idFile', this.idFilePersonal);
       this.getAllMemorandums(this.idFilePersonal);
     });
   }
@@ -65,7 +64,6 @@ export class GestorArchivosMemorandumComponent implements OnInit {
   getAllMemorandums(idFile: number) {
     this._memorandumService.listarMemorandumsByIdFilePersonal(idFile).subscribe((data) => {
       this.memorandums = data;
-      console.log('memos', data);
     });
   }
 
@@ -75,7 +73,6 @@ export class GestorArchivosMemorandumComponent implements OnInit {
       const { idTipoMemorandum, descripcion } = valor;
       this.grupos.push({id: idTipoMemorandum, descripcion, value: false });
     });
-    console.log('grupos', this.grupos);
   }
 
   mostrar(grupo) {

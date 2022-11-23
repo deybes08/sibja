@@ -114,7 +114,6 @@ export class GestorArchivosComponent implements OnInit {
     this._filePersonalService.getFilePersonalByIdPersona(this.idEmpleado).subscribe((data) => {
       this.idFilePersonal = data.idFilePersonal;
       this.filePersonal = data;
-      console.log('idFile:', data);
     });
   }
 

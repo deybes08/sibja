@@ -1,22 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalle_municipio" pageWidth="352" pageHeight="842" columnWidth="352" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="14664203-52ff-4d58-8494-927e2b156a84">
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Desarrollo"/>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalle_municipio" pageWidth="366" pageHeight="100" columnWidth="366" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="14664203-52ff-4d58-8494-927e2b156a84">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BackupDeybes"/>
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.unit." value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<style name="Style1" backcolor="#F8BFBF" fontName="Arial">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$F{memorandum_activo} == true]]></conditionExpression>
+			<style backcolor="#C4FCCD"/>
+		</conditionalStyle>
+	</style>
 	<parameter name="idpersona" class="java.lang.Long"/>
 	<parameter name="id_memorandum" class="java.lang.Long"/>
 	<queryString>
 		<![CDATA[SELECT md.id_memorandum,
 	m.nro_memorandum,
+	m.memorandum_activo,
 	md.activo,
 	m.fecha_registro,
 	e.idpersona,
@@ -55,6 +53,11 @@ ORDER BY md.activo DESC]]>
 		<property name="com.jaspersoft.studio.field.label" value="nro_memorandum"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
 	</field>
+	<field name="memorandum_activo" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="memorandum_activo"/>
+		<property name="com.jaspersoft.studio.field.label" value="memorandum_activo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
 	<field name="activo" class="java.lang.Boolean">
 		<property name="com.jaspersoft.studio.field.name" value="activo"/>
 		<property name="com.jaspersoft.studio.field.label" value="activo"/>
@@ -89,9 +92,10 @@ ORDER BY md.activo DESC]]>
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="10" splitType="Stretch">
-			<textField>
-				<reportElement stretchType="ContainerHeight" x="1" y="0" width="96" height="10" uuid="9868bf7f-797b-4009-8e08-35eeede5f5e5">
+		<band height="15" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Style1" stretchType="ElementGroupHeight" mode="Opaque" x="0" y="0" width="96" height="15" uuid="9868bf7f-797b-4009-8e08-35eeede5f5e5">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="29eb180f-5a16-45c0-b602-72d94371956c"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -102,16 +106,15 @@ ORDER BY md.activo DESC]]>
 					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement verticalAlignment="Middle">
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="7"/>
 					<paragraph leftIndent="5"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{departamento}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement stretchType="ContainerHeight" x="97" y="0" width="106" height="10" uuid="7c96de78-3d6d-4742-83fa-a663a387a8a6">
+			<textField isBlankWhenNull="true">
+				<reportElement style="Style1" stretchType="ElementGroupHeight" mode="Opaque" x="96" y="0" width="106" height="15" uuid="7c96de78-3d6d-4742-83fa-a663a387a8a6">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="8cbe3dae-1514-4b4a-89a9-5b38606fd459"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
 				<box>
@@ -120,16 +123,15 @@ ORDER BY md.activo DESC]]>
 					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement verticalAlignment="Middle">
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="7"/>
 					<paragraph leftIndent="5"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{provincia}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement stretchType="ContainerHeight" x="203" y="0" width="150" height="10" uuid="728b408e-07f1-4039-9961-a8602d1a3aa8">
+			<textField isBlankWhenNull="true">
+				<reportElement style="Style1" stretchType="ElementGroupHeight" mode="Opaque" x="202" y="0" width="164" height="15" uuid="728b408e-07f1-4039-9961-a8602d1a3aa8">
 					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="d0fd458c-1cbc-408e-b624-0dd624c24f2c"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 				</reportElement>
 				<box>
@@ -138,7 +140,7 @@ ORDER BY md.activo DESC]]>
 					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
 					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
 				</box>
-				<textElement verticalAlignment="Middle">
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="Arial" size="7"/>
 					<paragraph leftIndent="5"/>
 				</textElement>
