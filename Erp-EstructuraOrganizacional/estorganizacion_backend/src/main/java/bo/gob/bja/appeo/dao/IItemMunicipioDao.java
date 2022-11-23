@@ -8,5 +8,5 @@ import bo.gob.bja.appeo.entities.ItemMunicipio;
 
 public interface IItemMunicipioDao extends JpaRepository<ItemMunicipio, Long> {
     
-    //List<ItemMunicipio> findByIdorganigramadetalle(Long Idorganigramadetalle);
+    List<ItemMunicipio> findByOrganigramaDetalleIdorganigramadetalle(Long IdOrganigramaDetalle);
 }

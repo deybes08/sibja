@@ -1,20 +1,16 @@
 package bo.gob.bja.appeo.controllers;
 
-import bo.gob.bja.appeo.entities.ItemMunicipio;
-import bo.gob.bja.appeo.entities.Organigrama;
-import bo.gob.bja.appeo.entities.OrganigramaDetalle;
-import bo.gob.bja.appeo.entities.UnidadOrganizacional;
-import bo.gob.bja.appeo.services.IItemMunicipioService;
-import bo.gob.bja.appeo.services.IOrganigramaDetalleService;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -22,6 +18,13 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import bo.gob.bja.appeo.entities.ItemMunicipio;
+import bo.gob.bja.appeo.entities.Organigrama;
+import bo.gob.bja.appeo.entities.OrganigramaDetalle;
+import bo.gob.bja.appeo.entities.UnidadOrganizacional;
+import bo.gob.bja.appeo.services.IItemMunicipioService;
+import bo.gob.bja.appeo.services.IOrganigramaDetalleService;
 
 @RestController
 @RequestMapping("/api")
@@ -38,10 +41,10 @@ public class OrganigramaDetalleRestCtrl {
         return organigramadetService.findByEstadoRegistro();
     }
 
-    // @GetMapping("/organigramaDetalle/itemMunicipioAsignados/{idDetalleOrganigrama}")
-    // public List<ItemMunicipio> findMunicipiosAsignadosByDetalleOrganigrama(@PathVariable Long idDetalleOrganigrama){
-    //     return itemMunicipioService.findByIdorganigramadetalle(idDetalleOrganigrama);
-    // }
+    @GetMapping("/organigramaDetalle/itemMunicipioAsignados/{idOrganigramaDetalle}")
+    public List<ItemMunicipio> findMunicipiosAsignadosByDetalleOrganigrama(@PathVariable Long idOrganigramaDetalle){
+        return itemMunicipioService.findByOrganigramaDetalleIdorganigramadetalle(idOrganigramaDetalle);
+    }
     
     @GetMapping("organigramaDetalle/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){
@@ -189,5 +192,21 @@ public class OrganigramaDetalleRestCtrl {
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         response.put("itemMunicipio", itemMunicipioUpdate);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @DeleteMapping("/organigramaDetalle/itemMunicipio/{id}")
+    public ResponseEntity<?> delete(@PathVariable Long id) {
+        Map<String, Object> response = new HashMap<>();
+        try {
+            itemMunicipioService.delete(id);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al eliminar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+        
     }
 }

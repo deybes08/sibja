@@ -105,7 +105,27 @@ export class OrganigramaDetalleService {
     return this.http.post<any>(`${this.hostRep}/organigrama/reporte-especifico-excel`, parametrosReporte, httpOptionsPDF);
   }
 
-  getItemMunicipioAsignadosByDetalleOrganigrama(idDetalleOrganigrama: number): Observable<ItemMunicipio[]> {
-    return this.http.get<ItemMunicipio[]>(`${this.host}/itemMunicipioAsignados/${idDetalleOrganigrama}`);
+  getItemMunicipioAsignadosByDetalleOrganigrama(idOrganigramaDetalle: number): Observable<ItemMunicipio[]> {
+    return this.http.get<ItemMunicipio[]>(`${this.host}/itemMunicipioAsignados/${idOrganigramaDetalle}`);
+  }
+
+  createItemMunicipio(itemMunicipio: ItemMunicipio): Observable<any> {
+    return this.http.post<any>(`${this.host}/itemMunicipio`, itemMunicipio).pipe(
+      catchError((e) => {
+        console.log(e.error.mensaje);
+        Swal.fire("Error al Crear", e.error.error, "error");
+        return throwError(e);
+      })
+    );
+  }
+
+  deleteItemMunicipio(id: number): Observable<any> {
+    return this.http.delete<any>(`${this.host}/itemMunicipio/${id}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Eliminar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
   }
 }
