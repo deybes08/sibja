@@ -53,4 +53,9 @@ public class MemorandumServiceImpl implements IMemorandumService {
     public List<Memorandum> listarMemorandumsByIdFilePersonal(Long idFilePersonal) {
         return memorandumDao.listarMemorandumsByIdFilePersonal(idFilePersonal);
     }
+
+    @Override
+    public List<Memorandum> getAllMemorandumsByIdFilePersonal(Long idFilePersonal) {
+        return memorandumDao.getAllMemorandumsByIdFilePersonal(idFilePersonal);
+    }
 }

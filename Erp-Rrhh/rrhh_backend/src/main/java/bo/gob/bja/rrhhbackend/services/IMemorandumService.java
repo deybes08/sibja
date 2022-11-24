@@ -20,4 +20,5 @@ public interface IMemorandumService {
     public Page<Memorandum> findByTipoMemorandumAndFilePersonal(Long idTipoMemorandum, Long idFilePersonal, String nroMemorandum, Pageable pageable);
 
     public List<Memorandum> listarMemorandumsByIdFilePersonal(Long idFilePersonal);
+    public List<Memorandum> getAllMemorandumsByIdFilePersonal(Long idFilePersonal);
 }
