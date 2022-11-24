@@ -92,7 +92,7 @@ public interface IPermisoDao extends JpaRepository<Permiso, Long> {
             "  AND justificacion.id_file_personal = file_personal.id_file_personal\n" +
             "  AND file_personal.idpersona = persona.idpersona\n" +
             "  AND persona.idpersona = usuario.idpersona\n" +
-            "  AND usuario.idusuario = :idusuario", nativeQuery = true)
+            "  AND usuario.idusuario = :idusuario ORDER BY justificacion.id_justificacion DESC", nativeQuery = true)
     Page<Permiso> listaDePermisosPorUsuario(
             Pageable pageable,
             @Param("estado") String estado,
@@ -125,7 +125,7 @@ public interface IPermisoDao extends JpaRepository<Permiso, Long> {
             "  AND permiso.id_justificacion = justificacion.id_justificacion\n" +
             "  AND justificacion.id_file_personal = file_personal.id_file_personal\n" +
             "  AND file_personal.idpersona = persona.idpersona\n" +
-            "  AND persona.idpersona = usuario.idpersona", nativeQuery = true)
+            "  AND persona.idpersona = usuario.idpersona ORDER BY justificacion.id_justificacion DESC", nativeQuery = true)
     Page<Permiso> listarTodos(Pageable pageable, String valor, String estado, String inicio, String fin);
 
     @Query(value = "select j.fecha_solicitud,\n" +

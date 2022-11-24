@@ -1,0 +1,61 @@
+<div class="p-10">
+  <div class="panel">
+    <div class="panel-body">
+      <h1 class="page-header">Gestor de Archivos <small>archivos cargados en Memorándums</small></h1>
+      <hr>
+      <a
+        title="VOLVER A FILE PERSONAL"
+        class="btn btn-md btn-black pull-right text-white boton"
+        (click)="volverAtras()">
+        <i class="fa fa-arrow-left"></i>
+        Volver atras
+      </a>
+      <div id="options" class="pt-2">
+        <span class="gallery-option-set" id="filter" data-option-key="filter">
+          <a
+            class="btn btn-default btn-xs boton"
+            href="javascript:;"
+            *ngFor="let grupo of grupos; let i = index"
+            [ngClass]="grupo.value ? 'btn-dark' : ''"
+            (click)="mostrar(grupo)"
+          >
+            {{ grupo.descripcion | titlecase  }}
+          </a>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div id="gallery" class="gallery p-10">
+    <div class="row">
+      <div class="col-12 alert alert-info"
+           *ngIf="(memorandums | filtrarMemos: idTipo)?.length === 0"
+      >
+        <i class="fa fa-info"></i> No existen archivos para mostrar
+      </div>
+      <ng-container *ngFor="let memo of memorandums | filtrarMemos: idTipo">
+        <div class="image titulos col-lg-2 col-md-6">
+          <div class="image-inner">
+            <a href="{{ rutaArchivos + memo.nombreArchivo + '.jpg'}}" data-lightbox="titulos">
+              <img src="{{ rutaArchivos + memo.nombreArchivo + '.jpg' }}" alt=""/>
+            </a>
+            <p class="image-caption bg-yellow">
+              {{ memo.tipoMemorandum.descripcion }}
+            </p>
+          </div>
+          <div class="image-info">
+            <h5 class="title">{{ memo.nroMemorandum }}</h5>
+            <div>
+              <span><span class="font-weight-bold">Fecha de Recepción: </span>{{ memo.fechaRegistro }}</span>
+            </div>
+            <div>
+              <span class="font-weight-bold">Resumen: </span>
+            </div>
+            <div class="desc">
+              {{ memo.resumen }}
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

@@ -30,7 +30,7 @@ export class RequisitoComponent implements OnInit {
   currenPage:number;
   totalElements:number;
   totalPages:number;
-  pagina:number=0;  
+  pagina:number=0;
 
   buscar:string;
   estado:string;
@@ -38,13 +38,13 @@ export class RequisitoComponent implements OnInit {
   /*****************************/
 
   constructor(
-    private requisitoService: RequisitoService, 
+    private requisitoService: RequisitoService,
     private ngModal:NgbModal,
     private gestionService: GestionService
     ) {
     this.modalOptions= {
       backdrop: 'static',
-      backdropClass: 'customBackdrop',      
+      backdropClass: 'customBackdrop',
       keyboard: false
     };
   }
@@ -65,13 +65,13 @@ export class RequisitoComponent implements OnInit {
   }
 
   amRequisito(requisito, am){
-    this.ngModal.open(am, this.modalOptions);    
-    if (requisito !== undefined) {      
-      this.titulo = 'Edicion de Registro';
+    this.ngModal.open(am, this.modalOptions);
+    if (requisito !== undefined) {
+      this.titulo = 'Editar Requisito';
       this.requisito = requisito;
       this.nuevo = false;
     } else {
-      this.titulo = 'Nuevo Registro';
+      this.titulo = 'Nuevo Requisito';
       this.requisito = new Requisito();
       this.nuevo = true;
     }
@@ -85,7 +85,7 @@ export class RequisitoComponent implements OnInit {
       .subscribe((response) => {
         this.close();
         this.getAllRequisitos();
-        
+
         swal.fire({
           title: 'Nuevo Registro',
           html:
@@ -101,7 +101,7 @@ export class RequisitoComponent implements OnInit {
         });
       });
     }
-    
+
   }
 
   update(): void {
@@ -163,21 +163,19 @@ export class RequisitoComponent implements OnInit {
     this.gestionService.getGestion()
     .subscribe((response) => {
       this.gestion = response;
-
-      console.log(this.gestion!=null);
     });
   }
 
   getBuscarRequisito() {
 
     this.requisitoService.getAllRequisitoByDescripcion(
-      this.buscar == '' ? '*' : this.buscar, 
+      this.buscar == '' ? '*' : this.buscar,
       this.pagina)
     .pipe(
       tap(response => {
         (response.content as Requisito[]).forEach(requisito => {});
       })
-    ).subscribe(response => {   
+    ).subscribe(response => {
       this.requisitos = response.content as Requisito[];
       this.total = response.totalElements;
 
@@ -185,11 +183,11 @@ export class RequisitoComponent implements OnInit {
       this.currenPage = response.pageable.pageNumber+1;
       this.totalElements = response.totalElements;
       this.totalPages = response.totalPages;
-    }); 
+    });
   }
 
   cambioPagina(event) {
-    this.pagina = event-1; 
+    this.pagina = event-1;
     this.getBuscarRequisito();
   };
 

@@ -31,6 +31,8 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.time.LocalDate;
+
 import javax.servlet.http.HttpServletResponse;
 import javax.sql.DataSource;
 import net.sf.jasperreports.engine.JRException;
@@ -119,9 +121,12 @@ public class MemorandumDesignacionRestCtrl {
         Long id_file_personal = memorandumDesignacion.getCondicionLaboral().getFilePersonal().getIdFilePersonal();
         
         memorandumDesignacionService.bajaMemorandum(id_file_personal);
-        
+                
         try {
             memorandumDesignacion.setMemorandumActivo(Boolean.TRUE);
+            memorandumDesignacion.setCerrado(Boolean.FALSE);
+            memorandumDesignacion.setFechaRegistro(LocalDate.now());
+
             memorandumDesignacionNew = memorandumDesignacionService.save(memorandumDesignacion);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
@@ -264,5 +269,33 @@ public class MemorandumDesignacionRestCtrl {
             logger.error("Error");
             logger.error(e.toString());
         }
+    }
+    
+    @GetMapping("/memorandumDesignacion/cerrar/{id}")
+    public ResponseEntity<?> cerrar(@PathVariable Long id) {
+
+        MemorandumDesignacion memorandumDesignacionActual = memorandumDesignacionService.findById(id);
+        MemorandumDesignacion memorandunDesignacionUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (memorandumDesignacionActual == null) {
+            response.put("mensaje",
+                    "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        }
+
+        try {
+            memorandumDesignacionActual.setCerrado(Boolean.TRUE);
+
+            memorandunDesignacionUpdate = memorandumDesignacionService.save(memorandumDesignacionActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("memorandumDesignacion", memorandunDesignacionUpdate);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 }

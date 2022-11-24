@@ -9,10 +9,13 @@ import { UnidadOrganizacional } from "../../../entities/unidadorganizacional";
 import { DireccionAdministrativaService } from "../direcciones_administrativas/direccion-administrativa.service";
 import { EntidadService } from "../entidad/entidad.service";
 import { UnidadOrganizacionalService } from "./unidadorganizacional.service";
-import { PaginadorService } from "../../../components/paginador/paginador.service";
 import { FormControl } from "@angular/forms";
 import { InfraestructuraService } from "../infraestructura/infraestructura.service";
 import { Infraestructura } from "../../../entities/Infraestructura";
+
+import {catchError} from 'rxjs/operators';
+import {throwError} from 'rxjs';
+import swal from 'sweetalert2';
 
 @Component({
   selector: "app-unidadorganizacional",
@@ -31,6 +34,7 @@ export class UnidadorganizacionalComponent implements OnInit {
 
   total: number;
   modalOptions: NgbModalOptions;
+  modalOptionsReporte: NgbModalOptions;
   titulo: String;
   nuevo: Boolean;
   tituloPanel: String = "UNIDADES ORGANIZACIONALES";
@@ -54,6 +58,10 @@ export class UnidadorganizacionalComponent implements OnInit {
   pageSize:number;
   /*****************************/
 
+  reporteUrl:string;
+  cargando: boolean;
+  nombreReporte: string;
+
   constructor(
     private ngModal: NgbModal,
     private daService: DireccionAdministrativaService,
@@ -65,6 +73,12 @@ export class UnidadorganizacionalComponent implements OnInit {
       backdrop: "static",
       backdropClass: "customBackdrop",
       keyboard: false,
+    };
+    this.modalOptionsReporte = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'xl'
     };
   }
 
@@ -224,4 +238,66 @@ export class UnidadorganizacionalComponent implements OnInit {
     this.pagina = event-1; 
     this.getBuscarUnidadOrganizacional();
   };
+
+  getCargarReporte(ddireccionesAdministrativas, reporteModal, tipo){
+    console.log(ddireccionesAdministrativas.idda);
+
+    if (tipo === 'pdf') {
+      this.ngModal.open(reporteModal, this.modalOptionsReporte);
+      this.deletehijo(tipo, ddireccionesAdministrativas.idda);
+    } else {
+      this.getReportePersonal(tipo, ddireccionesAdministrativas.idda);
+    }        
+  }
+
+  getReportePersonal(tipo, id){
+    console.log(tipo);
+    this.cargando = true;
+    this.uoService.getReporte(tipo, id).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargando = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/'+tipo});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargando = false;
+      this.visualizarReporte(tipo);
+    });
+  }
+
+  deletehijo(tipo, tipoPersonal) {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReportePersonal(tipo, tipoPersonal);
+  }
+
+  visualizarReporte(tipo) {   
+    if (tipo == 'pdf') {
+
+      const reporte = document.createElement('embed');
+      reporte.setAttribute('style', 'display:block;');
+      reporte.src = this.reporteUrl;
+      reporte.type = 'application/pdf';
+      reporte.width = '100%';
+      reporte.height = '600px';
+      document.getElementById('pdfvizualizador').appendChild(reporte);
+    }
+
+    if (tipo === 'xlsx') {
+      const reporte = document.createElement('a');
+      reporte.setAttribute('style', 'display:none;');
+      document.body.appendChild(reporte);
+      reporte.href = this.reporteUrl;
+      reporte.download = this.nombreReporte + '.' + 'xlsx';
+      reporte.click();
+    }
+  }
+
+  closeReporte(): void {
+    this.ngModal.dismissAll();
+  }
 }

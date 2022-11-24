@@ -20,4 +20,6 @@ public interface IContratoService {
     public void delete(Long id);
 
     public Page<Contrato> findByTipoContratoAndFilePersonal(TipoContrato tipoContrato, FilePersonal filePersonal, Pageable pageable);
+
+    public List<Contrato> findByRutaRespladoIsNullAndFilePersonal(FilePersonal filePersonal);
 }

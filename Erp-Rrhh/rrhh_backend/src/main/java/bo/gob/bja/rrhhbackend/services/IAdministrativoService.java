@@ -17,5 +17,9 @@ public interface IAdministrativoService {
     public Page<AdministrativoDTO> listarAdministrativos(String nombre, Pageable pageable);
     
     public Page<AdministrativoDTO> listarAdministrativosInfraestructura(String nombre, Pageable pageable, Long iduo);
+    
+    public Page<AdministrativoDTO> listarAdministrativosActivos(String nombre, Pageable pageable);
+    
+    public Page<AdministrativoDTO> listarAdministrativosPasivos(String nombre, Pageable pageable);
 
 }

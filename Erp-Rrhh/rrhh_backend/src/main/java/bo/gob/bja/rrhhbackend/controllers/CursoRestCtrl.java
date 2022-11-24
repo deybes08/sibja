@@ -153,12 +153,12 @@ public class CursoRestCtrl {
                 return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
             }
 
-            String nombreArchivoAnterior = curso.getRutaResplado();
-            uploadService.eliminarArchivos(nombreArchivoAnterior, "titulos");
+            String nombreArchivoAnterior = curso.getRutaResplado() + ".jpg";
+            uploadService.eliminarArchivos(nombreArchivoAnterior, "cursos");
             curso.setRutaResplado(nombreArchivo);
             cursoService.save(curso);
 
-            response.put("titulo", curso);
+            response.put("curso", curso);
             response.put("mensaje", "Has subido correctamente la imagen: " + nombreArchivo);
         }
 

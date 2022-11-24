@@ -8,34 +8,34 @@
                 <div class="input-group">
                     <label class="col-form-label text-right p-r-5">Unidad Organizacional:</label>
                     <select
-                      name="iduo"
-                      id="iduo"
-                      class="form form-control"
-                      [(ngModel)]="iduo"
-                      (change)="getEmpleadoMedico()"
+                    name="iduo"
+                    id="iduo"
+                    class="form form-control"
+                    [(ngModel)]="iduo"
+                    (change)="getEmpleadoMedico()"
                     >
                         <option value="undefined" disabled>Seleccione una opción</option>
                         <option *ngFor="let item of unidades" [value]="item.iduo">
                             <span *ngIf="item.iduo==2">TODOS</span>
-                            <span *ngIf="item.iduo!=2">{{ item.descripcion }}</span>                            
+                            <span *ngIf="item.iduo!=2">{{ item.descripcion }}</span>
                         </option>
                     </select>
-                  </div>
+                </div>
             </div>
             <div class="col-md-3">
                 <div class="input-group">
-                    <input 
-                    type="text" 
-                    class="form-control" 
-                    name="buscar" 
+                    <input
+                    type="text"
+                    class="form-control"
+                    name="buscar"
                     placeholder="Nombre..."
                     [(ngModel)]="buscar"
                     (ngModelChange)="buscar = $event.toUpperCase()"
                     (keyup.enter)="buscarEmpleado()">
                     <span class="input-group-append">
-                        <button 
-                        class="btn btn-info" 
-                        type="button" 
+                        <button
+                        class="btn btn-info"
+                        type="button"
                         title="BUSCAR"
                         (click)="buscarEmpleado()">
                             <i class="fa fa-search"> Buscar</i>
@@ -46,7 +46,7 @@
             <div class="col-md-3 text-right">
                 <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporteMedico('MEDICO', reporteModal,'pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
                 <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporteMedico('MEDICO', reporteModal, 'xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
-                <!-- <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteMedico('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button> -->
+                <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteMedicoExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button>
             </div>
         </div>
 
@@ -74,17 +74,17 @@
                             <td>{{i + 1}}</td>
 
                             <td class="text-center">
-                                <img  
-                                *ngIf="medico?.foto" 
+                                <img
+                                *ngIf="medico?.foto"
                                 src="{{rutaImagen+medico.foto}}"
-                                alt="{{medico.foto}}" 
-                                class="img-thumbnail rounded mx-auto" 
+                                alt="{{medico.foto}}"
+                                class="img-thumbnail rounded mx-auto"
                                 style="width: auto; height: auto;max-width: 60px;max-height: 56px;">
-                
-                                <img 
-                                *ngIf="!medico?.foto" 
+
+                                <img
+                                *ngIf="!medico?.foto"
                                 src="{{rutaImagenDefault}}"
-                                class="img-thumbnail rounded" 
+                                class="img-thumbnail rounded"
                                 style="width: auto; height: auto;max-width: 60px;max-height: 56px;">
                             </td>
 
@@ -110,22 +110,22 @@
                             <td>
                                 <b class="text-info">{{medico.matriculaColegioMedico}}</b>
                             </td>
-            
+
                             <td>
-                                <button 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-primary" 
+                                <button
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-primary"
                                 title="ASIGNAR CENTRO DE SALUD"
-                                [disabled]="estadoBoton == false" 
+                                [disabled]="estadoBoton == false"
                                 (click)="asignacionCentroSaludMedico(medico, modalAsignacion)">
                                     <i class="fa fa-hotel"></i>
                                 </button>
 
-                                <button 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-info ml-1" 
-                                title="ASIGNAR CENTRO DE SALUD"
-                                [disabled]="estadoBoton == false" 
+                                <button
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-info ml-1"
+                                title="REPORTE DE CENTROS DE SALUD"
+                                [disabled]="estadoBoton == false"
                                 (click)="getCargarReporte(mPdf, medico.idpersona)">
                                     <i class="fa fa-file-pdf"></i>
                                 </button>
@@ -133,15 +133,15 @@
                         </tr>
                     </tbody>
                 </table>
-                <ngb-pagination 
-                class="d-flex justify-content-center table-responsive" 
-                *ngIf="medicos?.length>0" 
-                (pageChange)="cambioPagina($event)" 
-                [collectionSize]="totalElements" 
+                <ngb-pagination
+                class="d-flex justify-content-center table-responsive"
+                *ngIf="medicos?.length>0"
+                (pageChange)="cambioPagina($event)"
+                [collectionSize]="totalElements"
                 [(page)]="currenPage"
-                [pageSize]="itemsPage" 
-                [maxSize]="10" 
-                [rotate]="true" 
+                [pageSize]="itemsPage"
+                [maxSize]="10"
+                [rotate]="true"
                 [boundaryLinks]="true"
                 >
                 <ng-template ngbPaginationPrevious>Anterior</ng-template>
@@ -162,27 +162,29 @@
             <div class="col-md-2 text-left">Total {{total}}</div>
             <div class="col-md-10">
                 <div class="input-group">
-                    <input 
-                    type="text" 
-                    class="form-control" 
-                    name="buscarAsignacion" 
-                    (keyup.enter)="getBuscarDocumentacionAsignacion()" 
-                    [(ngModel)]="buscarAsignacion" 
+                    <input
+                    type="text"
+                    class="form-control"
+                    name="buscarAsignacion"
+                    (keyup.enter)="getBuscarDocumentacionAsignacion()"
+                    [(ngModel)]="buscarAsignacion"
                     (ngModelChange)="buscar = $event.toUpperCase()"
                     placeholder="Buscar...">
                     <span class="input-group-append">
-                        <button 
-                        class="btn btn-info" 
-                        type="button" 
-                        title="BUSCAR" 
+                        <button
+                        class="btn btn-info"
+                        type="button"
+                        title="BUSCAR"
                         (click)="getBuscarDocumentacionAsignacion()">
                             <i class="fa fa-search"></i>
                         </button>
-                        <button 
-                        class="btn btn-primary" 
-                        type="button" 
+                        <button
+                        class="btn btn-primary"
+                        type="button"
                         title="NUEVA ASIGNACION DE CENTROS DE SALUD"
-                        (click)="nuevaAsignacion()">
+                        (click)="nuevaAsignacion()"
+                        [disabled]="habilitarBoton"
+                        >
                             <i class="fa fa-plus"></i>
                         </button>
                     </span>
@@ -210,42 +212,42 @@
                         <tbody>
                             <tr *ngFor="let documentoAsignacion of documentosAsignaciones; let i = index ">
                                 <td>{{i + 1}}</td>
-                
+
                                 <td>
                                     <b class="text-info">{{ documentoAsignacion.fechaAsignacion }}</b>
                                 </td>
-                
+
                                 <td>
                                     <b class="text-info">{{ documentoAsignacion.nroDocumentoAsignacion}}</b>
                                 </td>
 
-                                <td>                                    
+                                <td>
                                     <label class="label label-success" *ngIf="documentoAsignacion.activo">ACTIVO</label>
                                     <label class="label label-danger" *ngIf="!documentoAsignacion.activo">INACTIVO</label>
                                 </td>
-                
+
                                 <td class="text-center">
-                                    <button 
-                                    href="javascript:void(0)" 
-                                    class="btn btn-sm btn-primary mr-1" 
+                                    <button
+                                    href="javascript:void(0)"
+                                    class="btn btn-sm btn-primary mr-1"
                                     title="DETALLE CENTRO DE SALUD"
-                                    [disabled]="estadoBoton == false" 
+                                    [disabled]="estadoBoton == false"
                                     (click)="detalleDocumentoAsignacion(documentoAsignacion)">
                                         <i class="fa fa-hospital"></i>
                                     </button>
 
-                                    <button 
-                                    href="javascript:void(0)" 
-                                    class="btn btn-sm btn-danger" 
+                                    <button
+                                    href="javascript:void(0)"
+                                    class="btn btn-sm btn-danger"
                                     title="DAR DE BAJA LA ASIGNACION"
                                     [hidden]="!documentoAsignacion.activo"
                                     (click)="darBajaDocumentoAsignacion(documentoAsignacion)">
                                         <i class="fa fa-trash"></i>
                                     </button>
 
-                                    <button 
-                                    href="javascript:void(0)" 
-                                    class="btn btn-sm btn-success mr-1" 
+                                    <button
+                                    href="javascript:void(0)"
+                                    class="btn btn-sm btn-success mr-1"
                                     title="DAR DE ALTA ASIGNACION"
                                     [hidden]="documentoAsignacion.activo"
                                     (click)="darAltaDocumentoAsignacion(documentoAsignacion)">
@@ -255,15 +257,15 @@
                             </tr>
                         </tbody>
                     </table>
-                    <ngb-pagination 
-                    class="d-flex justify-content-center table-responsive" 
-                    *ngIf="documentosAsignaciones?.length>0" 
-                    (pageChange)="cambioPaginaAsignacion($event)" 
-                    [collectionSize]="totalElementsAsignacion" 
+                    <ngb-pagination
+                    class="d-flex justify-content-center table-responsive"
+                    *ngIf="documentosAsignaciones?.length>0"
+                    (pageChange)="cambioPaginaAsignacion($event)"
+                    [collectionSize]="totalElementsAsignacion"
                     [(page)]="currenPageAsignacion"
-                    [pageSize]="itemsPageAsignacion" 
-                    [maxSize]="10" 
-                    [rotate]="true" 
+                    [pageSize]="itemsPageAsignacion"
+                    [maxSize]="10"
+                    [rotate]="true"
                     [boundaryLinks]="true"
                     >
                     <ng-template ngbPaginationPrevious>Anterior</ng-template>
@@ -279,12 +281,12 @@
                     <div class="row">
                         <div class="col-md-4">
                             <mat-form-field appearance="standard" class="mt-3">
-                            <mat-label>Fecha de Inicio</mat-label>
-                            <input 
-                            matInput [matDatepicker]="picker1" 
-                            [(ngModel)]="documentoAsignacion.fechaAsignacion" 
+                            <mat-label>Fecha Recepción</mat-label>
+                            <input
+                            matInput [matDatepicker]="picker1"
+                            [(ngModel)]="documentoAsignacion.fechaAsignacion"
                             name="fechaAsignacion"
-                            readonly 
+                            readonly
                             required>
                             <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
                             <mat-datepicker #picker1></mat-datepicker>
@@ -293,14 +295,14 @@
                         <div class="col-md-8">
                             <b class="text-danger">*</b>
                             <label><b>Nro. del documento de asignación</b></label>
-                            <input 
-                            type="text" 
-                            [(ngModel)]="documentoAsignacion.nroDocumentoAsignacion" 
-                            name="nroDocumentoAsignacion" 
-                            class="form-control" 
+                            <input
+                            type="text"
+                            [(ngModel)]="documentoAsignacion.nroDocumentoAsignacion"
+                            name="nroDocumentoAsignacion"
+                            class="form-control"
                             placeholder="Ej.: MEM-001"
                             #nroDocument="ngModel"
-                            [ngClass]="{'is-invalid': nroDocument?.errors && (nroDocument?.touched || nroDocument?.dirty), 'is-valid':nroDocument?.valid}" 
+                            [ngClass]="{'is-invalid': nroDocument?.errors && (nroDocument?.touched || nroDocument?.dirty), 'is-valid':nroDocument?.valid}"
                             required>
                             <div class="invalid-feedback">
                                 <strong *ngIf="nroDocument?.errors?.required">Campo requerido</strong>
@@ -308,16 +310,16 @@
                         </div>
                     </div>
                     <div class="row justify-content-center mt-3">
-                        <button 
-                        class="btn btn-success mr-1" 
+                        <button
+                        class="btn btn-success mr-1"
                         (click)="create()">
-                            <i class="fas fa-save"></i> 
+                            <i class="fas fa-save"></i>
                             Guardar
                         </button>
-                        <button 
-                        class="btn btn-danger" 
+                        <button
+                        class="btn btn-danger"
                         (click)="cancelar()">
-                            <i class="fas fa-times"></i> 
+                            <i class="fas fa-times"></i>
                             Calcelar
                         </button>
                     </div>
@@ -328,6 +330,11 @@
             <!-- Asignación de centros de salud -->
             <div [hidden]="!verCentrosAsignados">
                 <form #myForm="ngForm">
+                    <div class="row">
+                        <div class="col md-6 mb-2">
+                            <h5>Nro. Documento de asignación: {{documentoAsignacion.nroDocumentoAsignacion}}</h5>
+                        </div>
+                    </div>
                     <div class="row" *ngIf="!documentoAsignacion.cerrado">
                         <div class="col-md-3">
                             <select
@@ -348,53 +355,49 @@
                             </select>
                         </div>
                         <div class="col-md-3">
-                            <select
-                                class="form-control small p-l-5 p-r-5"
+                            <nz-select
+                                nzShowSearch
+                                nzPlaceHolder="Seleccione el Centro de Salud"
                                 name="centroSalud"
                                 [(ngModel)]="asignacionCentroSalud.centroSalud"
-                                title="CENTRO DE SALUD"
                                 [disabled] = "!documentoAsignacion.activo"
                                 #cs="ngModel"
-                                [ngClass]="{'is-invalid': cs?.errors && (cs?.touched || cs?.dirty), 'is-valid':cs?.valid}"
+                                [ngClass]="{'is-invalid': cs.invalid && cs.touched || cs.invalid && myForm.submitted,
+                                'is-valid': cs.valid && cs.touched || cs.valid && myForm.submitted}"
                                 required
                             >
-                                <option 
-                                value="undefined" 
-                                disabled selected>
-                                    Centro de Salud
-                                </option>
-                                <option 
-                                *ngFor="let centroSalud of centrosSaludDisponibles" 
-                                [ngValue]="centroSalud">
-                                    {{ centroSalud.nombreCentroSalud }}
-                                </option>
-                            </select>
+                                <nz-option
+                                  *ngFor="let centroSalud of centrosSaludDisponibles"
+                                  [nzLabel]="centroSalud.nombreCentroSalud"
+                                  [nzValue]="centroSalud"
+                                ></nz-option>
+                            </nz-select>
                         </div>
                         <div class="col-md-3">
-                            <button 
-                            class="btn btn-primary" 
+                            <button
+                            class="btn btn-primary"
                             (click)="createTrabajoCentroSalud()"
                             [disabled]="myForm.invalid || !documentoAsignacion.activo">
-                                <i class="fas fa-plus"></i> 
+                                <i class="fas fa-plus"></i>
                                 Agregar Centro Salud
                             </button>
-    
-                            <button 
-                            class="btn btn-black" 
+
+                            <button
+                            class="btn btn-black"
                             (click)="volver()">
-                                <i class="fas fa-arrow-left"></i> 
+                                <i class="fas fa-arrow-left"></i>
                                 Volver
                             </button>
-                        </div>    
+                        </div>
                         <div class="col-md-3 text-right">
-                            <button 
-                            class="btn btn-default" 
+                            <button
+                            class="btn btn-default"
                             (click)="finalizarAsignacion()">
-                                <i class="fas fa-check"></i> 
+                                <i class="fas fa-check"></i>
                                 Finalizar Asignación
                             </button>
                         </div>
-    
+
                     </div>
                     <div class="row" *ngIf="documentoAsignacion.cerrado">
                         <div class="col-md-10">
@@ -403,14 +406,14 @@
                             </div>
                         </div>
                         <div class="col-md-2 text-right">
-                            <button 
-                                class="btn btn-black" 
+                            <button
+                                class="btn btn-black"
                                 (click)="volver()">
-                                <i class="fas fa-arrow-left"></i> 
+                                <i class="fas fa-arrow-left"></i>
                                 Volver
                             </button>
-                        </div>                        
-                        
+                        </div>
+
                     </div>
                 </form>
 
@@ -435,11 +438,11 @@
                         <tbody>
                             <tr *ngFor="let asignacion of asignacionesCentrosSalud; let i = index ">
                                 <td>{{i + 1}}</td>
-                
+
                                 <td>
                                     <b class="text-info"> {{ asignacion.documentoAsignacion.fechaAsignacion }} </b>
                                 </td>
-                
+
                                 <td>
                                     <b class="text-info"> {{ asignacion.centroSalud.codigo }} </b>
                                 </td>
@@ -464,13 +467,13 @@
                                     <label class="label label-success" *ngIf="asignacion.activo">ACTIVO</label>
                                     <label class="label label-danger" *ngIf="!asignacion.activo">INACTIVO</label>
                                 </td>
-                
+
                                 <td class="text-center" *ngIf="documentoAsignacion.activo && !documentoAsignacion.cerrado">
-                                    <button 
-                                    href="javascript:void(0)" 
-                                    class="btn btn-sm btn-danger" 
+                                    <button
+                                    href="javascript:void(0)"
+                                    class="btn btn-sm btn-danger"
                                     title="DAR DE BAJA EL CENTRO DE SALUD"
-                                    [hidden]="!asignacion.activo" 
+                                    [hidden]="!asignacion.activo"
                                     (click)="desasignarCentroSalud(asignacion)">
                                         <i class="fa fa-trash"></i>
                                     </button>
@@ -484,10 +487,10 @@
         </div>
     </div>
     <div class="modal-footer">
-        <button 
-        class="btn btn-default" 
+        <button
+        class="btn btn-default"
         (click)="closeAsignacion()">
-            <i class="fas fa-times"></i> 
+            <i class="fas fa-times"></i>
             Cerrar
         </button>
     </div>
@@ -502,21 +505,21 @@
     <div class="modal-body">
         <div class="alert alert-info m-t-10 text-center" *ngIf="cargandoReporte">
             <span class="align-bottom">
-                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <i class="fa-pulse fa-spinner fas fa-2x"></i>
                 <b>GENERANDO EL REPORTE ...</b>
-            </span>          
+            </span>
         </div>
-        
+
         <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
             <div id="pdfvizualizador">
             </div>
         </div>
     </div>
     <div class="modal-footer">
-        <button 
-        class="btn btn-danger" 
+        <button
+        class="btn btn-danger"
         (click)="close()">
-            <i class="fas fa-times"></i> 
+            <i class="fas fa-times"></i>
             Cancelar
         </button>
     </div>
@@ -526,18 +529,18 @@
 <!-- modal reporte Medicos-->
 <ng-template #reporteModal let-c="close" let-d="dismiss">
     <div class="modal-header">
-      <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i></button>
+        <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i></button>
     </div>
     <div class="modal-body">
         <div class="alert alert-info" *ngIf="cargando">
             <span class="spinner align-bottom"></span> <br>
-            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>      
-          </div>
+            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>
+        </div>
         <div id="pdfvizualizadorMedico">
         </div>
-    </div>  
-    <div class="modal-footer">        
+    </div>
+    <div class="modal-footer">
         <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i> Cerrar</button>
     </div>
-  </ng-template>
-  <!-- fin modal reporte Medicos-->
+</ng-template>
+<!-- fin modal reporte Medicos-->

@@ -49,7 +49,6 @@ export class KardexfuncionarioService {
   }
 
   getKardexAsistenciaByFechaHora(page: number, idpersona: number, fechaInicio: Date, fechaFin: Date, horaInicio: Date, horaFin: Date): Observable<any> {
-    console.log("estoy aqui");
     return this.http.get(`${this.host}/${page}/${idpersona}/${fechaInicio}/${fechaFin}/${horaInicio}/${horaFin}`).pipe(
       tap((response: any) => {
         (response.content as KardexAsistencia[]).forEach(empleado => {});

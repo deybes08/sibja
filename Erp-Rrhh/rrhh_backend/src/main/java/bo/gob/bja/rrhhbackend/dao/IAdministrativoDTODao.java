@@ -12,8 +12,18 @@ public interface IAdministrativoDTODao extends JpaRepository<AdministrativoDTO, 
             countQuery = "select count(*) from rrhh.f_buscador_administrativos(?1) ",
             nativeQuery = true)
     Page<AdministrativoDTO> listarAdministrativos(String nombre, Pageable pageable);
-    
-     @Query(value = " select * \n"
+
+    @Query(value = "select * from rrhh.f_buscador_administrativos(?1) where estado=true ",
+            countQuery = "select count(*) from rrhh.f_buscador_administrativos(?1) where estado=true",
+            nativeQuery = true)
+    Page<AdministrativoDTO> listarAdministrativosActivos(String nombre, Pageable pageable);
+
+    @Query(value = "select * from rrhh.f_buscador_administrativos(?1) where estado=false ",
+            countQuery = "select count(*) from rrhh.f_buscador_administrativos(?1) where estado=false ",
+            nativeQuery = true)
+    Page<AdministrativoDTO> listarAdministrativosPasivos(String nombre, Pageable pageable);
+
+    @Query(value = " select * \n"
             + "from rrhh.f_buscador_administrativos(:nombre) \n"
             + "where iduo = :iduo ",
             countQuery = "select count(*) from rrhh.f_buscador_administrativos(:nombre) where iduo = :iduo ",

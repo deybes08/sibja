@@ -23,8 +23,8 @@ public interface IMunicipioDao extends JpaRepository<Municipio, Long> {
 
         List<Municipio> findByProvinciaAndEstadoTrue(Provincia provincia);
 
-        @Query(value = "select m.* \n"
-                        + "from nucleo.municipio m \n"
+        @Query(value = "select m.id_municipio, m.codigo,   m.descripcion || ' (' || p.descripcion || ')'  as descripcion ,  m.estado, m.idprovincia, m.id_provincia \n"
+                        + "from nucleo.municipio m join nucleo.provincia p on m.id_provincia =p.id_provincia \n"
                         + "where not exists (select municipio.id_municipio \n"
                         + "					from nucleo.municipio \n"
                         + "					inner join rrhh.asignacion_municipio am \n"
@@ -32,16 +32,17 @@ public interface IMunicipioDao extends JpaRepository<Municipio, Long> {
                         + "					inner join rrhh.memorandum_designacion md \n"
                         + "					on md.id_memorandum = am.id_memorandum \n"
                         + "					where am.id_memorandum = :idMemorandum \n"
-                        + "					and m.id_municipio = municipio.id_municipio) \n"
-                        + "and m.id_provincia = :idProvincia and m.estado = true", nativeQuery = true)
-        List<Municipio> findMunicipiosLibrePorMemorandumAndProvincia(Long idMemorandum, Long idProvincia);
+                        + "					and m.id_municipio = municipio.id_municipio)\n"
+                        + "and m.estado = true and p.id_departamento = :idDepartamento \n"
+                        + "order by m.descripcion", nativeQuery = true)
+        List<Municipio> findMunicipiosLibrePorMemorandumAndProvincia(Long idMemorandum, Long idDepartamento);
 
         @Query(value = "select m.* \n"
                         + "from rrhh.asignacion_municipio am \n"
                         + "inner join rrhh.memorandum_designacion md on md.id_memorandum = am.id_memorandum \n"
                         + "inner join rrhh.memorandum me on me.id_memorandum = md.id_memorandum \n"
                         + "inner join nucleo.municipio m on m.id_municipio = am.id_municipio \n"
-                        + "where am.activo = true and me.idpersona = :idPersona", nativeQuery = true)
+                        + "where am.activo = true and me.memorandum_activo and me.idpersona = :idPersona", nativeQuery = true)
         List<Municipio> findMunicipiosAsignadosAllMedico(Long idPersona);
 
         @Query(value = "select * \n"
@@ -55,4 +56,15 @@ public interface IMunicipioDao extends JpaRepository<Municipio, Long> {
 
         
         Municipio findByCodigoAndEstadoTrue(String codigoMunicipio);
+        
+        @Query(value = "select m.id_municipio, m.codigo, \n"
+                        + "concat(m.descripcion, ' (', p.descripcion ,')') as descripcion, m.estado, m.id_provincia \n"
+                        + "from nucleo.provincia p \n"
+                        + "inner join nucleo.municipio m on p.id_provincia = m.id_provincia \n"
+                        + "where not exists (select * \n"
+                        + "                  from estructura_organizacional.item_municipio im \n"
+                        + "                  where im.estado = true and im.idorganigramadetalle = :idOrganigramaDetalle \n"
+                        + "                  and im.id_municipio = m.id_municipio) \n"
+                        + "and id_departamento = :idDepartamento", nativeQuery = true)
+        List<Municipio> findMunicipiosSinAsignar(Long idDepartamento, Long idOrganigramaDetalle);
 }

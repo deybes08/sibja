@@ -7,7 +7,7 @@ import {tap} from 'rxjs/operators';
 import {NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
 import swal from 'sweetalert2';
 import { PermisoEspecial } from '../../../../entities/PermisoEspecial';
-import { PermisoEspecialService } from '../../permisosespeciales/permisoEspecial.service'; 
+import { PermisoEspecialService } from '../../permisosespeciales/permisoEspecial.service';
 import {catchError} from 'rxjs/operators';
 import {throwError} from 'rxjs';
 import { CronogramaReposicionPermisoService } from '../cronogramaReposicionPermiso.service';
@@ -130,7 +130,6 @@ export class AutorizarPermisosEspecialesComponent implements OnInit {
   }
 
   crearRevision() {
-    console.log(this.observacion, this.estado);
     this.permisoEspecial.observacion= this.observacion;
     this.permisoEspecial.estadoJustificacion= this.estado;
 
@@ -152,14 +151,14 @@ export class AutorizarPermisosEspecialesComponent implements OnInit {
     this.ngModal.dismissAll();
   }
 
-  visualizarReporte() {   
+  visualizarReporte() {
     const reporte = document.createElement('embed');
     reporte.setAttribute('style', 'display:block;');
     reporte.src = this.reporteUrl;
     reporte.type = 'application/pdf';
     reporte.width = '100%';
     reporte.height = '600px';
-    document.getElementById('pdfvizualizador').appendChild(reporte); 
+    document.getElementById('pdfvizualizador').appendChild(reporte);
   }
 
   imprimir(item, reporteModal){
@@ -187,7 +186,7 @@ export class AutorizarPermisosEspecialesComponent implements OnInit {
 
   getAllCronogramaReposicionPermiso(id) {
     this.cronogramaReposicionPermisoService.getAllCronograma(id).subscribe((response) => {
-      this.permisosCronograma = response;      
+      this.permisosCronograma = response;
 
     });
   }

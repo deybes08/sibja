@@ -26,48 +26,52 @@ import bo.gob.bja.registrarSistema.services.IMunicipioService;
 @RestController
 @RequestMapping("/api")
 public class MunicipioRestCtrl {
-    
+
     @Autowired
     private IMunicipioService municipioService;
-    
+
     @GetMapping("/municipio")
-    public List<Municipio> index(){
+    public List<Municipio> index() {
         return municipioService.findAll();
     }
 
+    @GetMapping("/municipio/sinAsignar/{idDepartamento}/{idOrganigramaDetalle}")
+    public List<Municipio> municipiosSinAsignar(@PathVariable Long idDepartamento, @PathVariable Long idOrganigramaDetalle) {
+        return municipioService.findMunicipiosSinAsignar(idDepartamento, idOrganigramaDetalle);
+    }
+
     @GetMapping("/municipio/activos/{provincia}")
-    public List<Municipio> municipiosActivosPorProvincia(@PathVariable Provincia provincia){
+    public List<Municipio> municipiosActivosPorProvincia(@PathVariable Provincia provincia) {
         return municipioService.findByProvinciaAndEstadoTrue(provincia);
     }
 
     @GetMapping("/municipio/asignados/{idPersona}")
-    public List<Municipio> municipiosAsignadosMedico(@PathVariable Long idPersona){
+    public List<Municipio> municipiosAsignadosMedico(@PathVariable Long idPersona) {
         return municipioService.findMunicipiosAsignadosAllMedico(idPersona);
     }
 
     @GetMapping("/municipio/libres/{idProvincia}/{idRedSalud}")
-    public List<Municipio> municipiosLibres(@PathVariable Long idProvincia, @PathVariable Long idRedSalud){
+    public List<Municipio> municipiosLibres(@PathVariable Long idProvincia, @PathVariable Long idRedSalud) {
         return municipioService.findMunicipiosLibresByRedSaludAndProvincia(idProvincia, idRedSalud);
     }
 
     @GetMapping("/municipio/asignadosByMemorandum/{idMemorandum}/{idProvincia}")
-    public List<Municipio> municipiosAsignadosByMemorandum(@PathVariable Long idMemorandum ,@PathVariable Long idProvincia){
+    public List<Municipio> municipiosAsignadosByMemorandum(@PathVariable Long idMemorandum, @PathVariable Long idProvincia) {
         return municipioService.findMunicipiosLibrePorMemorandumAndProvincia(idMemorandum, idProvincia);
     }
 
     @GetMapping("/municipio/page/{page}/{descripcion}/{provincia}")
     public Page<Municipio> findByDescripcionAndDepartamento(@PathVariable Integer page, @PathVariable String descripcion,
-        @PathVariable Provincia provincia){
-        if(descripcion.isEmpty()){
-            descripcion="";
+            @PathVariable Provincia provincia) {
+        if (descripcion.isEmpty()) {
+            descripcion = "";
         }
         return municipioService.findByDescripcionAndProvinciaOrderByDescripcionDesc(descripcion, provincia, PageRequest.of(page, 10));
     }
 
-
     @GetMapping("/municipio/{id}")
-    public ResponseEntity<?> show(@PathVariable Long id){
-        
+    public ResponseEntity<?> show(@PathVariable Long id) {
+
         Municipio municipio = null;
         Map<String, Object> response = new HashMap<>();
 
@@ -76,12 +80,12 @@ public class MunicipioRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         if (municipio == null) {
             response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
+        }
 
         return new ResponseEntity<Municipio>(municipio, HttpStatus.OK);
     }
@@ -97,7 +101,7 @@ public class MunicipioRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("municipio", municipioNew);
@@ -106,7 +110,7 @@ public class MunicipioRestCtrl {
 
     @PutMapping("/municipio/{id}")
     public ResponseEntity<?> update(@RequestBody Municipio municipio, @PathVariable Long id) {
-        
+
         Municipio municipioActual = municipioService.findById(id);
         Municipio municipioUpdate = null;
         Map<String, Object> response = new HashMap<>();
@@ -114,7 +118,7 @@ public class MunicipioRestCtrl {
         if (municipioActual == null) {
             response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
+        }
 
         try {
             municipioActual.setCodigo(municipio.getCodigo());
@@ -126,7 +130,7 @@ public class MunicipioRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
@@ -142,12 +146,12 @@ public class MunicipioRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al eliminar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
-        
+
     }
 
     @GetMapping("/municipio/codigo/{codigoMunicipio}")

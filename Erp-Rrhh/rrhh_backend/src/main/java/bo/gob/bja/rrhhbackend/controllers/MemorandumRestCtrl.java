@@ -1,26 +1,28 @@
 package bo.gob.bja.rrhhbackend.controllers;
 
+import java.io.IOException;
+import java.net.MalformedURLException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
+import bo.gob.bja.rrhhbackend.services.IUploadFileService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import bo.gob.bja.rrhhbackend.entities.Memorandum;
 import bo.gob.bja.rrhhbackend.services.IMemorandumService;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api")
@@ -28,6 +30,9 @@ public class MemorandumRestCtrl {
 
     @Autowired
     private IMemorandumService memorandumService;
+
+    @Autowired
+    private IUploadFileService uploadService;
 
     @GetMapping("/memorandum")
     public List<Memorandum> index() {
@@ -123,5 +128,58 @@ public class MemorandumRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
 
+    }
+
+    @PutMapping("/memorandum/respaldo")
+    public ResponseEntity<?> updateRespaldo(@RequestParam MultipartFile respaldo, @RequestParam Long idMemorandum) {
+
+        Memorandum memorandum = memorandumService.findById(idMemorandum);
+        Map<String, Object> response = new HashMap<>();
+
+        if (!respaldo.isEmpty()) {
+
+            String nombreArchivo = null;
+            try {
+                nombreArchivo = UUID.randomUUID().toString();
+                Path rutaArchivo = uploadService.getPath("memorandums/" + nombreArchivo + ".jpg");
+                Files.copy(respaldo.getInputStream(), rutaArchivo);
+            } catch (IOException e) {
+                response.put("mensaje", "Error al subir la imagen del empleado");
+                response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+
+            String nombreArchivoAnterior = memorandum.getNombreArchivo() + ".jpg";
+            uploadService.eliminarArchivos(nombreArchivoAnterior, "memorandums");
+            memorandum.setNombreArchivo(nombreArchivo);
+            memorandumService.save(memorandum);
+
+            response.put("memorandum", memorandum);
+            response.put("mensaje", "Has subido correctamente la imagen: " + nombreArchivo);
+        }
+
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/memorandum/file/{idFilePersonal}")
+    public List<Memorandum> listarMemorandumsByIdFilePersonal(@PathVariable Long idFilePersonal) {
+        return memorandumService.listarMemorandumsByIdFilePersonal(idFilePersonal);
+    }
+
+    @GetMapping("/memorandum/uploads/{nombreArchivo:.+}")
+    public ResponseEntity<Resource> cargarRecurso(@PathVariable String nombreArchivo) {
+
+        Resource recurso = null;
+
+        try {
+            recurso = uploadService.cargarRecurso(nombreArchivo, "memorandums");
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+        }
+
+        HttpHeaders cabecera = new HttpHeaders();
+        cabecera.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + recurso.getFilename() + "\"");
+
+        return new ResponseEntity<Resource>(recurso, cabecera, HttpStatus.OK);
     }
 }

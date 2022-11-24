@@ -184,7 +184,6 @@
           title="VER ARCHIVOS CARGADOS"
           class="btn btn-md btn-black mr-1"
           [routerLink]="[rutaArchivos, empleado.idpersona]"
-          [disabled]="experienciaLaborales?.length === 0"
         >
           <i class="fa fa-file"> GESTOR ARCHIVOS</i>
         </button>
@@ -318,7 +317,7 @@
       <div class="form-group row">
         <label class="col-md-2 col-form-label p-l-5 p-r-5"><b class="text-danger">*</b>Intitución</label>
         <div class="col-md-6 p-l-5 p-r-5">
-          <select
+          <!--<select
             class="form-control"
             [compareWith]="compararInstitucion"
             name="institucion"
@@ -335,7 +334,30 @@
             >
               {{ intitucion.institucion | uppercase }}
             </option>
-          </select>
+          </select>-->
+          <nz-select
+            nzShowSearch
+            nzPlaceHolder="Seleccione una institución o centro de formación"
+            name="institucion"
+            [(ngModel)]="experienciaLaboral.institucion"
+            [compareWith]="compararInstitucion"
+            #concepto="ngModel"
+            [(ngModel)]="experienciaLaboral.institucion"
+            [ngClass]="{'is-invalid': concepto.invalid && concepto.touched || concepto.invalid && experienciaForm.submitted,
+            'is-valid': concepto.valid && concepto.touched || concepto.valid && experienciaForm.submitted}"
+            required
+          >
+            <nz-option
+              *ngFor="let option of instituciones"
+              [nzLabel]="option.institucion"
+              [nzValue]="option"
+            ></nz-option>
+          </nz-select>
+          <div class="invalid-feedback">
+            <strong *ngIf="concepto?.errors?.required">
+              Campo requerido
+            </strong>
+          </div>
         </div>
       </div>
       <div class="form-group row" id="fechas">

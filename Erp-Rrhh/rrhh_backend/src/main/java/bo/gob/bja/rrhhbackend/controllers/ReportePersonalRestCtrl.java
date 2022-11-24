@@ -524,5 +524,97 @@ public class ReportePersonalRestCtrl {
             logger.error(e.toString());
         }
     }
+    
+    @PostMapping("/reportePersonal/reporteAcefaliasMunicipios")
+    public void reporteAcefaliasMunicipios(HttpServletResponse response, @RequestBody ParametrosReportePersonal parametrosReportePersonal) throws JRException, IOException, SQLException {
+
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
+        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
+        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte + "/personal").resolve("reporteAcefaliasMunicipios.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+
+        Map<String, Object> datos = new HashMap<>();
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("dirmagua", dirmagua.toString());
+        datos.put("dirlogopie", dirlogopie.toString());
+        datos.put("format", parametrosReportePersonal.getTipo());
+        datos.put("usuario", parametrosReportePersonal.getUsuario());
+        datos.put("tipo", parametrosReportePersonal.getTipo());
+
+        try ( Connection conexion = primaryDataSource.getConnection();) {
+
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
+
+            if (parametrosReportePersonal.getTipo().equals("pdf")) {
+                response.setContentType("application/x-pdf");
+            } else {
+                response.setContentType("application/vnd.ms-excel");
+            }
+
+            response.setHeader("Content-disposition", "inline; filename=reporteAcefaliasMunicipios." + parametrosReportePersonal.getTipo());
+
+            OutputStream outStream = response.getOutputStream();
+
+            if (parametrosReportePersonal.getTipo().equals("pdf")) {
+                JasperExportManager.exportReportToPdfStream(jasperPrint, outStream);
+            }
+            if (parametrosReportePersonal.getTipo().equals("xlsx")) {
+                JRXlsxExporter exporter = new JRXlsxExporter();
+                exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+                exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+                SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+                configuration.setOnePagePerSheet(true);
+                configuration.setDetectCellType(true);
+                exporter.setConfiguration(configuration);
+                exporter.exportReport();
+            }
+
+        } catch (JRException | SQLException e) {
+            e.printStackTrace();
+            logger.error("Error");
+            logger.error(e.toString());
+        }
+    }
+    
+    /*reportes excel sin formato*/
+    @PostMapping("/reportePersonal/reporteAcefaliasMunicipios/excel")
+    public void reoortPersonalAcefaliasMunicipiosExcel(HttpServletResponse response, @RequestBody ParametrosReportePersonal parametrosReportePersonal) throws JRException, IOException, SQLException {
+
+        Path reporte = Paths.get(rutareporte + "/personal").resolve("reporteAcefaliasMunicipiosExcel.jrxml").toAbsolutePath();
+
+        File file = ResourceUtils.getFile(reporte.toString());
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();
+        datos.put("format", parametrosReportePersonal.getTipo());
+        datos.put("usuario", parametrosReportePersonal.getUsuario());
+        datos.put("tipo", parametrosReportePersonal.getTipo());
+
+        try ( Connection conexion = primaryDataSource.getConnection();) {
+
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
+
+            response.setContentType("application/vnd.ms-excel");
+            response.setHeader("Content-disposition", "inline; filename=reporteAcefaliasMunicipiosExcel." + parametrosReportePersonal.getTipo());
+
+            OutputStream outStream = response.getOutputStream();
+            JRXlsxExporter exporter = new JRXlsxExporter();
+            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+            configuration.setOnePagePerSheet(true);
+            configuration.setDetectCellType(true);
+            exporter.setConfiguration(configuration);
+            exporter.exportReport();
+        } catch (JRException | SQLException e) {
+            e.printStackTrace();
+            logger.error("Error");
+            logger.error(e.toString());
+        }
+    }
 
 }

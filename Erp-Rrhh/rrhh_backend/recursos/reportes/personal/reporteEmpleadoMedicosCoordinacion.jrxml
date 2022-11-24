@@ -216,7 +216,7 @@ where m.idpersona = 413]]>
 	<parameter name="dirlogopie" class="java.lang.String"/>
 	<parameter name="iduo" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[select *, uo.descripcion as unidad_org
+		<![CDATA[select *, uo.descripcion as unidad_org, coalesce(cast(a.fecha_nacimiento as varchar), '') as fecha_nacimiento_b
 from rrhh.f_buscador_medicos_asignaciones('*') a
 join estructura_organizacional.unidad_organizacional uo on uo.iduo = a.iduo
 where a.iduo::varchar ilike  $P{iduo} 
@@ -402,6 +402,10 @@ order by uo.descripcion]]>
 		<property name="com.jaspersoft.studio.field.name" value="unidad_org"/>
 		<property name="com.jaspersoft.studio.field.label" value="unidad_org"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="unidad_organizacional"/>
+	</field>
+	<field name="fecha_nacimiento_b" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_nacimiento_b"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_nacimiento_b"/>
 	</field>
 	<variable name="contador" class="java.lang.Integer" calculation="Count">
 		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
@@ -798,7 +802,7 @@ order by uo.descripcion]]>
 					<font size="5" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{fecha_nacimiento}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{fecha_nacimiento_b}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="280" y="0" width="50" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="64e85d20-4e71-4c80-9551-39bb79e4c3cb">

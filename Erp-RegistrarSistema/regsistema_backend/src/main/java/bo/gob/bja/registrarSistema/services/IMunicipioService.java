@@ -29,4 +29,6 @@ public interface IMunicipioService {
     public List<Municipio> findMunicipiosLibresByRedSaludAndProvincia(Long idProvincia, Long idRedSalud);
 
     public Municipio findByCodigoAndEstadoTrue(String codigoMunicipio);
+    
+    public List<Municipio> findMunicipiosSinAsignar(Long idDepartamento, Long idOrganigramaDetalle);
 }

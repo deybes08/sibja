@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalle_memorandum" pageWidth="570" pageHeight="110" columnWidth="570" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="413f6550-addb-40c8-b6c4-eab9a8f797e7">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BackupDeybes"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<style name="Style1" backcolor="#F8BFBF" fontName="Arial">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$F{activo} == true]]></conditionExpression>
+			<style backcolor="#C4FCCD"/>
+		</conditionalStyle>
+	</style>
+	<parameter name="idpersona" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[SELECT md.id_memorandum,
+	m.nro_memorandum,
+	m.memorandum_activo as activo,
+	m.fecha_registro,
+	e.idpersona
+FROM rrhh.memorandum m
+	inner join rrhh.memorandum_designacion md ON 
+	 md.id_memorandum = m.id_memorandum 
+	inner join rrhh.condicion_laboral cl ON 
+	 cl.id_condicion_laboral = m.id_condicion_laboral 
+	inner join rrhh.file_personal fp ON 
+	 fp.id_file_personal = cl.id_file_personal 
+	inner join rrhh.empleado e ON 
+	 e.idpersona = fp.idpersona 
+WHERE 
+	 e.idpersona =  $P{idpersona} 
+ORDER BY  md.id_memorandum desc]]>
+	</queryString>
+	<field name="id_memorandum" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_memorandum"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_memorandum"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum_designacion"/>
+	</field>
+	<field name="nro_memorandum" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nro_memorandum"/>
+		<property name="com.jaspersoft.studio.field.label" value="nro_memorandum"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="activo" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="activo"/>
+		<property name="com.jaspersoft.studio.field.label" value="activo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum_designacion"/>
+	</field>
+	<field name="fecha_registro" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_registro"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_registro"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
+	</field>
+	<field name="idpersona" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="idpersona"/>
+		<property name="com.jaspersoft.studio.field.label" value="idpersona"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="empleado"/>
+	</field>
+	<detail>
+		<band height="15" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			<subreport>
+				<reportElement x="204" y="0" width="366" height="15" uuid="530e31db-5e03-4cd9-9ce8-414136683c38">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<subreportParameter name="idpersona">
+					<subreportParameterExpression><![CDATA[$P{idpersona}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="id_memorandum">
+					<subreportParameterExpression><![CDATA[$F{id_memorandum}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["recursos/reportes/kardex_asignacion_municipio/detalle_municipio.jasper"]]></subreportExpression>
+			</subreport>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Style1" stretchType="ElementGroupHeight" mode="Opaque" x="0" y="0" width="90" height="15" uuid="293c9467-3253-4adc-b6c0-d6430c226d85">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.1"/>
+					<leftPen lineWidth="0.1"/>
+					<bottomPen lineWidth="0.1"/>
+					<rightPen lineWidth="0.1"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nro_memorandum}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Style1" stretchType="ElementGroupHeight" mode="Opaque" x="90" y="0" width="60" height="15" uuid="acc695d5-ee67-4884-9165-208de784aefa">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.1"/>
+					<leftPen lineWidth="0.1"/>
+					<bottomPen lineWidth="0.1"/>
+					<rightPen lineWidth="0.1"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{activo} ? "ACTIVO" : "INACTIVO"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement style="Style1" stretchType="ElementGroupHeight" mode="Opaque" x="150" y="0" width="54" height="15" uuid="5390d5ad-a140-4c6a-8199-f4655d635039">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="pixel"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.1"/>
+					<leftPen lineWidth="0.1"/>
+					<bottomPen lineWidth="0.1"/>
+					<rightPen lineWidth="0.1"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_registro}, "dd-MM-yyyy")]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

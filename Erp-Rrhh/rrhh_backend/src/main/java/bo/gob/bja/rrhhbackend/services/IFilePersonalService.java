@@ -16,4 +16,6 @@ public interface IFilePersonalService {
     public List<FilePersonal> findFilePersonal(Long idusuario2);
     
     public FilePersonal findbyIdUsuario(Long idusuario);
+
+    public FilePersonal findByIdPersona(Long idPersona);
 }

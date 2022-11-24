@@ -38,7 +38,7 @@ export class ModalidadComponent implements OnInit {
     private modalidadService: ModalidadService,
     private ngModal: NgbModal
 
-  ) { 
+  ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
@@ -72,11 +72,11 @@ export class ModalidadComponent implements OnInit {
   amModalidad(modalidad, am) {
     this.ngModal.open(am, this.modalOptions);
     if (modalidad !== undefined) {
-      this.tituloModal = 'Edición De Registro';
+      this.tituloModal = 'Editar Modalidad';
       this.modalidad = modalidad;
       this.nuevo = false;
     } else {
-      this.tituloModal = 'Nuevo Registro';
+      this.tituloModal = 'Nueva Modalidad';
       this.modalidad = new Modalidad();
       this.nuevo = true;
     }
@@ -136,7 +136,7 @@ export class ModalidadComponent implements OnInit {
           this.getBuscarModalidad();
           swal.fire('Pais Habilitado!', `${response.mensaje}`, 'success');
         });
-        
+
       }
     });
   }

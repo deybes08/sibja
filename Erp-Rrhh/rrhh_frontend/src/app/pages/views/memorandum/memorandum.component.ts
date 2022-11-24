@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { tap } from 'rxjs/operators';
+import {delay, finalize, tap} from 'rxjs/operators';
 import { CondicionLaboral } from '../../../entities/condicionlaboral';
 import { Empleado } from '../../../entities/empleado';
 import { FilePersonal } from '../../../entities/filepersonal';
@@ -26,19 +26,27 @@ import { Municipio } from '../../../entities/Municipio';
 import { AsignacionMunicipio } from '../../../entities/AsignacionMunicipio';
 import {catchError} from 'rxjs/operators';
 import {throwError} from 'rxjs';
+import { ReporteKardexMunicipioService } from '../reporte-kadex-municipio/reporte-kardex-municipio.service';
+import {getArchivoTamanioUnidad, getTamanioArchivo, validarTipoArchivo} from '../experiencia-laboral/CalculosUploadFile';
+import {HttpEventType} from '@angular/common/http';
+import {Location} from '@angular/common';
 
 @Component({
   selector: 'app-memorandum',
-  templateUrl: './memorandum.component.html'
+  templateUrl: './memorandum.component.html',
+  styleUrls: ['memorandum.component.css'],
+  styles: [`nz-select {
+    width: 100%;
+  }`]
 })
 export class MemorandumComponent implements OnInit {
 
   empleado: Empleado = new Empleado;
-  
+
   filePersonal: FilePersonal;
   condicionLaboral: CondicionLaboral;
   tipoMemorandums: TipoMemorandum[];
-  tipoMemorandum: TipoMemorandum = new TipoMemorandum();
+  tipoMemorandum: TipoMemorandum ;
   memorandums: Memorandum[];
   memorandum: Memorandum;
   memorandumsDesignacion: MemorandumDesigancion[];
@@ -68,6 +76,10 @@ export class MemorandumComponent implements OnInit {
   modalOptions: NgbModalOptions;
   modalOptionsAsignar: NgbModalOptions;
   modalOptionsReporteAsignar: NgbModalOptions;
+  modalOptionsPdf: NgbModalOptions;
+  cargandoReporte: Boolean = false;
+  tituloReporte: string = 'Reporte de kardex de asignacion de municipios';
+  tipo: string;
 
   rutaImagen: string = `${environment.host}/api/uploads/img/`;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
@@ -77,7 +89,7 @@ export class MemorandumComponent implements OnInit {
   currenPage:number;
   totalElements:number;
   totalPages:number;
-  pagina:number=0;  
+  pagina:number=0;
 
   buscar:string;
   estado:string;
@@ -87,21 +99,31 @@ export class MemorandumComponent implements OnInit {
   reporteUrl:string;
   cargando: boolean;
 
+  /*********** Cargar Archivos **************/
+  modalUploadOptions: NgbModalOptions;
+  progreso: number;
+  archivos: any[] = [];
+  idMemorandum: number;
+  estaDesabilitado: boolean;
+  smsArchivoNoValido: string;
+  rutaArchivosMemorandum = '/gestorarchivosmemorandum';
+
   constructor(
-    private empleadoService: EmpleadoService, 
+    private empleadoService: EmpleadoService,
     private activateRoute: ActivatedRoute,
-    private condicionLaboralService: CondicionlaboralService, 
+    private condicionLaboralService: CondicionlaboralService,
     private tipoMemorandumService: TipomemorandumService,
-    private memorandumService: MemorandumService, 
-    private ngModal:NgbModal,
+    private memorandumService: MemorandumService,
+    private ngModal: NgbModal,
     private departamentoService: DepartamentoService,
     private infraestructuraService: InfraestructuraService,
     private provinciaService: ProvinciaService,
-    private municipioService: MunicipioService
+    private municipioService: MunicipioService,
+    private reporteKardexMunicipioService: ReporteKardexMunicipioService
   ) {
     this.modalOptions= {
       backdrop: 'static',
-      backdropClass: 'customBackdrop',      
+      backdropClass: 'customBackdrop',
       keyboard: false
     };
 
@@ -117,11 +139,25 @@ export class MemorandumComponent implements OnInit {
       keyboard: false,
       size: 'xl'
     }
+    this.modalOptionsPdf = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: 'xl'
+    };
+    this.modalUploadOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      centered: true,
+      size: 'xl'
+    };
   }
 
   ngOnInit() {
     this.activateRoute.params.subscribe(
       (params: Params) => {
+        this.tipo = params.tipo;
         this.getEmpleado(params.idempleado);
 
         if(params.tipo === 'administrativo') {
@@ -132,26 +168,23 @@ export class MemorandumComponent implements OnInit {
       }
     );
 
-    
-
     this.ruta = '/filepersonal';
-    this.buscar = '';    
+    this.buscar = '';
     this.getInfraestruturasActivas();
-
   }
 
   getAllTipoMemorandums() {
     this.tipoMemorandumService.getAllTipoMemorandum()
-    .subscribe((response) => {
-      this.tipoMemorandums = response;
-    });
+      .subscribe((response) => {
+        this.tipoMemorandums = response;
+      });
   }
 
   getAllTipoMemorandumsAdministrativo() {
     this.tipoMemorandumService.getAllTipoMemorandumAdministrativo()
-    .subscribe((response) => {
-      this.tipoMemorandums = response;
-    });
+      .subscribe((response) => {
+        this.tipoMemorandums = response;
+      });
   }
 
   getEmpleado(idempleado) {
@@ -172,25 +205,25 @@ export class MemorandumComponent implements OnInit {
       if( this.condicionLaboral !== null ) {
         if( this.condicionLaboral.tipo == 'CONTRATO') {
           this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
-          .subscribe((response) => {
-            this.contratoInformacion = response;
-            this.verContrato = true;
-            this.verItem = false;
-            this.verInactivo = false; 
-          });
-        } else {
-          this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
-          .subscribe((response) => {
-            this.plantaInformacion = response;
-
-            this.condicionLaboralService.getDetalleOrganigramaById(this.plantaInformacion.organigramaDetalle.idorganigramadetalle)
             .subscribe((response) => {
-              this.itemInformacion = response;
-              this.verContrato = false;
-              this.verItem = true;
+              this.contratoInformacion = response;
+              this.verContrato = true;
+              this.verItem = false;
               this.verInactivo = false;
             });
-          });
+        } else {
+          this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
+            .subscribe((response) => {
+              this.plantaInformacion = response;
+
+              this.condicionLaboralService.getDetalleOrganigramaById(this.plantaInformacion.organigramaDetalle.idorganigramadetalle)
+                .subscribe((response) => {
+                  this.itemInformacion = response;
+                  this.verContrato = false;
+                  this.verItem = true;
+                  this.verInactivo = false;
+                });
+            });
         }
       } else {
         this.verContrato = false;
@@ -212,66 +245,66 @@ export class MemorandumComponent implements OnInit {
 
   getMemorandums() {
     this.memorandumService.getMemorandumByTipoMemorandum(
-      this.pagina, 
-      this.tipoMemorandum.idTipoMemorandum, 
+      this.pagina,
+      this.tipoMemorandum.idTipoMemorandum,
       this.filePersonal.idFilePersonal,
       this.buscar == '' ? '*' : this.buscar,
-      )
+    )
       .pipe(
         tap(response => {
           (response.content as Memorandum[]).forEach(memorandum => {});
         })
       ).subscribe(response => {
-        this.memorandums = response.content as Memorandum[];
-        this.total = response.totalElements;
+      this.memorandums = response.content as Memorandum[];
+      this.total = response.totalElements;
 
-        this.itemsPage = response.pageable.pageSize;
-        this.currenPage = response.pageable.pageNumber+1;
-        this.totalElements = response.totalElements;
-        this.totalPages = response.totalPages;
-      });
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
   getMemorandumsDesignacion() {
     this.memorandumService.getMemorandumDesignacionByTipoMemorandum(
-      this.pagina, 
-      this.tipoMemorandum.idTipoMemorandum, 
+      this.pagina,
+      this.tipoMemorandum.idTipoMemorandum,
       this.filePersonal.idFilePersonal,
       this.buscar == '' ? '*' : this.buscar,
-      )
+    )
       .pipe(
         tap(response => {
           (response.content as MemorandumDesigancion[]).forEach(memorandumDesignacion => {});
         })
       ).subscribe(response => {
-        this.memorandumsDesignacion = response.content as MemorandumDesigancion[];
-        this.total = response.totalElements;
+      this.memorandumsDesignacion = response.content as MemorandumDesigancion[];
+      this.total = response.totalElements;
 
-        this.itemsPage = response.pageable.pageSize;
-        this.currenPage = response.pageable.pageNumber+1;
-        this.totalElements = response.totalElements;
-        this.totalPages = response.totalPages;
-      });
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
   create(): void {
     this.memorandum.tipoMemorandum = this.tipoMemorandum;
     this.memorandum.condicionLaboral = this.condicionLaboral;
     this.memorandum.empleado = this.empleado;
-    
+
     this.memorandumService.createMemorandum(this.memorandum)
-    .subscribe((response) => {
-      this.ngModal.dismissAll();
-      this.getMemorandums();
-      swal.fire('Nuevo Registro', `<b>${response.memorandum.nroMemoraundum}</b> : ${response.mensaje}`, 'success');
-    });
+      .subscribe((response) => {
+        this.ngModal.dismissAll();
+        this.getMemorandums();
+        swal.fire('Nuevo Registro', `<b>${response.memorandum.nroMemorandum}</b> : ${response.mensaje}`, 'success');
+      });
   }
 
-  amMemorandum(memorandum, am) {
+  amMemorandum(memorandum, am) {   
     if ( this.condicionLaboral !== null ) {
       this.memorandum = memorandum;
       this.ngModal.open(am, this.modalOptions);
-      this.titulo = 'Nuevo Registro';
+      this.titulo = `Nuevo Memorandum - ${this.tipoMemorandum.descripcion}`;
       this.memorandum = new Memorandum();
     } else {
       swal.fire('Alerta', `<b>No puede realizar un registro, por que no tiene un Item o contrato VIGENTE</b>`, 'warning');
@@ -283,17 +316,18 @@ export class MemorandumComponent implements OnInit {
       if(memorandumDesignacion!=undefined){
         this.editarMemorandum = true;
         this.memorandumDesignacion = memorandumDesignacion;
+
         this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
-        this.titulo = 'Editar Registro';
+        this.titulo = `Editar Memorandum - ${this.tipoMemorandum.descripcion}`;
         this.memorandum = new Memorandum();
       }else{
         this.editarMemorandum = false;
         this.memorandumDesignacion = new MemorandumDesigancion();
         this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
-        this.titulo = 'Nuevo Registro';
+        this.titulo = `Nuevo Memorandum - ${this.tipoMemorandum.descripcion}`;
         this.memorandum = new Memorandum();
       }
-      
+
     } else {
       swal.fire('Alerta', `<b>No puede realizar un registro, por que no tiene un Item o contrato VIGENTE</b>`, 'warning');
     }
@@ -304,7 +338,7 @@ export class MemorandumComponent implements OnInit {
     .subscribe((response) => {
       this.departamentos = response;
       this.departamento= response[0];
-      this.getAllProvinciasByDepartamentoActivos();
+      this.getMunicipiosDisponiblesForAsignacion();
     });
   }
 
@@ -312,17 +346,17 @@ export class MemorandumComponent implements OnInit {
     this.provincias = [];
     this.municipios = [];
     this.provinciaService.getAllProvinciasActivos(this.departamento)
-    .subscribe((response) => {
-      this.provincias = response;
-      this.provincia= response[0];
-      this.getMunicipiosDisponiblesForAsignacion();
-    });
+      .subscribe((response) => {
+        this.provincias = response;
+        this.provincia= response[0];
+        this.getMunicipiosDisponiblesForAsignacion();
+      });
   }
 
   getMunicipiosDisponiblesForAsignacion() {
     this.municipios = [];
     this.municipio = new Municipio();
-    this.municipioService.getAllMunicipiosLibres(this.memorandumDesignacion, this.provincia)
+    this.municipioService.getAllMunicipiosLibres(this.memorandumDesignacion, this.departamento)
     .subscribe((response) => {
       this.municipios = response;
       this.municipio= response[0];
@@ -348,7 +382,7 @@ export class MemorandumComponent implements OnInit {
   }
 
   cambioPagina(event) {
-    this.pagina = event-1; 
+    this.pagina = event-1;
     this.getMemorandums();
   };
 
@@ -362,29 +396,29 @@ export class MemorandumComponent implements OnInit {
     this.memorandumDesignacion.tipoMemorandum = this.tipoMemorandum;
     this.memorandumDesignacion.condicionLaboral = this.condicionLaboral;
     this.memorandumDesignacion.empleado = this.empleado;
-    
+
     this.memorandumService.createMemorandumDesignacion(this.memorandumDesignacion)
-    .subscribe((response) => {
-      this.ngModal.dismissAll();
-      this.getTipoListaMemorandums();
-      swal.fire('Nuevo Registro', `<b>${response.memorandumDesignacion.nroMemoraundum}</b> : ${response.mensaje}`, 'success');
-    });
+      .subscribe((response) => {
+        this.ngModal.dismissAll();
+        this.getTipoListaMemorandums();
+        swal.fire('Nuevo Registro', `<b>${response.memorandumDesignacion.nroMemorandum}</b> : ${response.mensaje}`, 'success');
+      });
   }
 
   updateMemorandumDesignacion(): void {
     this.memorandumDesignacion.tipoMemorandum = this.tipoMemorandum;
     this.memorandumDesignacion.condicionLaboral = this.condicionLaboral;
     this.memorandumDesignacion.empleado = this.empleado;
-    
+
     this.memorandumService.createMemorandumDesignacion(this.memorandumDesignacion)
-    .subscribe((response) => {
-      this.ngModal.dismissAll();
-      this.getTipoListaMemorandums();
-      swal.fire('Registro editado', `<b>${response.memorandumDesignacion.nroMemoraundum}</b> : ${response.mensaje}`, 'success');
-    });
+      .subscribe((response) => {
+        this.ngModal.dismissAll();
+        this.getTipoListaMemorandums();
+        swal.fire('Registro editado', `<b>${response.memorandumDesignacion.nroMemorandum}</b> : ${response.mensaje}`, 'success');
+      });
   }
 
-  designacionMunicipio(memorandumDesignacion, asignar) {  
+  designacionMunicipio(memorandumDesignacion, asignar) {
     if ( this.condicionLaboral !== null ) {
 
       this.getAllDepartamentosActivos(memorandumDesignacion.infraestructura.idInfraestructura);
@@ -400,9 +434,9 @@ export class MemorandumComponent implements OnInit {
 
   getMunicipiosByMemorandum() {
     this.memorandumService.getAllMuncicipiosAsignadosByMemorandum(this.memorandumDesignacion)
-    .subscribe((response) => {
-      this.asignacionesMemorandum = response;
-    });
+      .subscribe((response) => {
+        this.asignacionesMemorandum = response;
+      });
   }
 
   createAsignacionMunicipio(): void {
@@ -413,12 +447,12 @@ export class MemorandumComponent implements OnInit {
     this.asignacionMunicipio.municipio = this.municipio;
 
     this.memorandumService.createAsignacionMunicipio(this.asignacionMunicipio)
-    .subscribe((response) => {
-      
-      this.getMunicipiosDisponiblesForAsignacion();
-      this.getMunicipiosByMemorandum();
-      swal.fire('Nuevo Registro', `<b>${this.asignacionMunicipio.municipio.descripcion}</b> : ${response.mensaje}`, 'success');
-    });
+      .subscribe((response) => {
+
+        this.getMunicipiosDisponiblesForAsignacion();
+        this.getMunicipiosByMemorandum();
+        swal.fire('Nuevo Registro', `<b>${this.asignacionMunicipio.municipio.descripcion}</b> : ${response.mensaje}`, 'success');
+      });
   }
 
   darBaja(asignacionMunicipio) {
@@ -431,16 +465,16 @@ export class MemorandumComponent implements OnInit {
       cancelButtonColor: '#d33',
       confirmButtonText: 'Si, dar de Baja!'
     })
-    .then((result) => {
-      if (result.value) {
-        asignacionMunicipio.activo = false;
-        this.memorandumService.updateAsignacionMunicipio(asignacionMunicipio)
-        .subscribe((response) => {
-          this.getMunicipiosByMemorandum();
-          swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
-        });
-      }
-    });
+      .then((result) => {
+        if (result.value) {
+          asignacionMunicipio.activo = false;
+          this.memorandumService.updateAsignacionMunicipio(asignacionMunicipio)
+            .subscribe((response) => {
+              this.getMunicipiosByMemorandum();
+              swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+            });
+        }
+      });
   }
 
   darAlta(asignacionMunicipio) {
@@ -453,16 +487,16 @@ export class MemorandumComponent implements OnInit {
       cancelButtonColor: '#d33',
       confirmButtonText: 'Si, dar de Alta!'
     })
-    .then((result) => {
-      if (result.value) {
-        asignacionMunicipio.activo = true;
-        this.memorandumService.updateAsignacionMunicipio(asignacionMunicipio)
-        .subscribe((response) => {
-          this.getMunicipiosByMemorandum();
-          swal.fire('La alta fue exitosa!', `${response.mensaje}`, 'success');
-        });
-      }
-    });
+      .then((result) => {
+        if (result.value) {
+          asignacionMunicipio.activo = true;
+          this.memorandumService.updateAsignacionMunicipio(asignacionMunicipio)
+            .subscribe((response) => {
+              this.getMunicipiosByMemorandum();
+              swal.fire('La alta fue exitosa!', `${response.mensaje}`, 'success');
+            });
+        }
+      });
   }
 
   close(): void {
@@ -492,17 +526,146 @@ export class MemorandumComponent implements OnInit {
 
   }
 
-  visualizarReporte() {   
+  visualizarReporte() {
     const reporte = document.createElement('embed');
     reporte.setAttribute('style', 'display:block;');
     reporte.src = this.reporteUrl;
     reporte.type = 'application/pdf';
     reporte.width = '100%';
     reporte.height = '600px';
-    document.getElementById('pdfvizualizador').appendChild(reporte); 
+    document.getElementById('pdfvizualizador').appendChild(reporte);
+  }
+
+  getCargarReporte(mPdf) {
+    this.ngModal.open(mPdf, this.modalOptionsPdf);
+    this.cargandoReporte = true;
+    this.deletehijo();
+  }
+
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteKardexAsignacionMunicipio();
+  }
+
+  getReporteKardexAsignacionMunicipio() {
+
+    this.reporteKardexMunicipioService.postReporteEscalaSalarialPdf(this.empleado.idpersona).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
   }
 
   closeReporteModal(): void {
     this.ngModal.dismissAll();
+  }
+
+  cerrarMemo(){
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `Si el memorandum se cierra, no podrá editarlo, ni agregar municipios`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, cerrar memorandum'
+    })
+    .then((result) => {
+      if (result.value) {
+        this.memorandumService.cerrarAsignacionMunicipio(this.memorandumDesignacion.idMemorandum)
+        .subscribe((response) => {
+          this.getMunicipiosByMemorandum();
+          this.getTipoListaMemorandums();
+          swal.fire('La alta fue exitosa!', `${response.mensaje}`, 'success');
+        });
+      }
+    });
+    this.close();
+  }
+
+
+  /****** METODOS PARA CARGA DE ARCHIVOS ******/
+  modalUpload (memorandumDesignacion: any, subirArchivo) {
+    this.ngModal.open(subirArchivo, this.modalUploadOptions);
+    this.idMemorandum =  memorandumDesignacion.idMemorandum;
+    this.archivos = [];
+    this.progreso = 0;
+    this.estaDesabilitado = false;
+    this.smsArchivoNoValido = '';
+  }
+
+  seleccionarArchivo(event) {
+    this.smsArchivoNoValido = '';
+    const reader = new FileReader();
+    if (event.target.files && event.target.files.length) {
+      if (!validarTipoArchivo(event.target.files[0])) {
+        this.smsArchivoNoValido = 'El tipo de archivo no esta permitido';
+        // return;
+      }
+      const { name, size, type } = event.target.files[0];
+      const [file] = event.target.files;
+      reader.readAsDataURL(file);
+      reader.onload = () => {
+        this.archivos.push({
+          nombre: name,
+          tamanio: getTamanioArchivo(size) + ' ' + getArchivoTamanioUnidad(size),
+          tipo: type,
+          progreso: 0,
+          img: this.smsArchivoNoValido.length > 0 ? '' :  reader.result as string,
+          archivo: event.target.files[0],
+          error: this.smsArchivoNoValido
+        });
+      };
+    }
+  }
+
+  iniciarCarga() {
+    this.cargando = true;
+    this.estaDesabilitado = true;
+    this.memorandumService.subirRespaldo(this.archivos[0].archivo, this.idMemorandum).pipe(
+      delay(2000),
+      finalize(() => {
+        // Do some work after complete...
+        this.cargando = false;
+        // this.archivos = [];
+        // this.idExperienciaLaboral = null;
+        // this.progreso = 0;
+        // this.getBuscarExperienciaLaboral();
+      })
+    )
+      .subscribe((event) => {
+        if (event.type === HttpEventType.UploadProgress) {
+          this.progreso = Math.round((event.loaded / event.total) * 100);
+        } else if (event.type === HttpEventType.Response) {
+          const response: any = event.body;
+          // this.ngModal.dismissAll();
+          swal.fire(
+            'El archivo se subio correctamente',
+            `<b>mensaje</b> : ${response.mensaje}`,
+            'success'
+          ).then(() => this.ngModal.dismissAll());
+        }
+      });
+  }
+
+  cancelarCarga(index: number) {
+    this.archivos.splice(index, 1);
+    this.progreso = 0;
+    this.smsArchivoNoValido = '';
+  }
+
+  cancelarTodasLasCargas() {
+    this.archivos.splice(0, this.archivos.length);
+    this.smsArchivoNoValido = '';
   }
 }

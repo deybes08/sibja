@@ -74,13 +74,13 @@
                 <label class="label label-danger" *ngIf="!tipo.estado">INACTIVO</label>
               </td>
               <td class="text-center align-middle">
-                <button 
-                class="btn btn-sm btn-warning m-r-1" 
+                <button
+                class="btn btn-sm btn-warning m-r-1"
                 (click)="amTipoPermisos(tipo, am)">
                   <i class="fa fa-edit"></i>
                 </button>
-                <button 
-                class="btn btn-sm btn-danger" 
+                <button
+                class="btn btn-sm btn-danger"
                 (click)="eliminarTipoPermiso(tipo.idLimitePermitido)">
                   <i class="fa fa-trash"></i>
                 </button>
@@ -108,7 +108,7 @@
 </panel>
 
 <ng-template #am let-c="close" let-d="dismiss">
-  <div class="modal-header">
+  <div class="modal-header bg-info text-white">
     <h4 class="modal-title">{{ tituloModal }}</h4>
   </div>
   <div class="modal-body">

@@ -47,4 +47,10 @@ public class FilePersonalServiceImpl implements IFilePersonalService {
     public FilePersonal findbyIdUsuario(Long idusuario) {
         return filePersonalDao.findbyIdUsuario(idusuario);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public FilePersonal findByIdPersona(Long idPersona) {
+        return filePersonalDao.findByIdPersona(idPersona);
+    }
 }

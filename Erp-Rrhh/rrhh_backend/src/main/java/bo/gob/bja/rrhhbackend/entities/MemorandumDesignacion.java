@@ -5,6 +5,7 @@ import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.PrePersist;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
@@ -22,4 +23,9 @@ public class MemorandumDesignacion extends Memorandum{
     private Infraestructura infraestructura;
     @Column(name = "activo")
     private Boolean activo;
+
+    @PrePersist
+    public void prePersist() {
+        activo = true;
+    }
 }

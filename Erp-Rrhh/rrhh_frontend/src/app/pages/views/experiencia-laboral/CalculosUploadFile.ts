@@ -66,4 +66,16 @@ export const validarTipoArchivo = (archivo): boolean => {
   }
 };
 
+export const validarTipoArchivoPdf = (archivo): boolean => {
+  const reg = /(.*?)\.(pdf)$/;
+  const extensionesPermitidas: Array<string> = ['pdf'];
+  let ok = false;
+  extensionesPermitidas.forEach(extension => {
+    if (archivo.type.match('application/' + extension)) { ok = true; }
+  });
+  if (!ok) { return false; } else {
+    return true;
+  }
+};
+
 

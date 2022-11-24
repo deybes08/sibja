@@ -1,0 +1,41 @@
+package bo.gob.bja.appeo.implement;
+
+import java.util.List;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import bo.gob.bja.appeo.dao.IItemMunicipioDao;
+import bo.gob.bja.appeo.entities.ItemMunicipio;
+import bo.gob.bja.appeo.services.IItemMunicipioService;
+
+@Service
+public class ItemMunicipioServiceImpl implements IItemMunicipioService{
+    
+    @Autowired
+    private IItemMunicipioDao itemMunicipioDao;
+
+    @Override
+    @Transactional(readOnly = true)
+    public List<ItemMunicipio> findByAll() {
+        return (List<ItemMunicipio>) itemMunicipioDao.findAll();
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ItemMunicipio findById(Long id) {
+        return itemMunicipioDao.findById(id).orElse(null);
+    }
+
+    @Override
+    @Transactional
+    public ItemMunicipio save(ItemMunicipio itemMunicipio) {
+        return itemMunicipioDao.save(itemMunicipio);
+    }
+
+    // @Override
+    // public List<ItemMunicipio> findByIdorganigramadetalle(Long Idorganigramadetalle) {
+    //     return itemMunicipioDao.findByIdorganigramadetalle(Idorganigramadetalle);
+    // }
+}

@@ -1,8 +1,10 @@
 package bo.gob.bja.appeo.controllers;
 
+import bo.gob.bja.appeo.entities.ItemMunicipio;
 import bo.gob.bja.appeo.entities.Organigrama;
 import bo.gob.bja.appeo.entities.OrganigramaDetalle;
 import bo.gob.bja.appeo.entities.UnidadOrganizacional;
+import bo.gob.bja.appeo.services.IItemMunicipioService;
 import bo.gob.bja.appeo.services.IOrganigramaDetalleService;
 import java.util.HashMap;
 import java.util.List;
@@ -27,11 +29,19 @@ public class OrganigramaDetalleRestCtrl {
     
     @Autowired
     private IOrganigramaDetalleService organigramadetService;
+
+    @Autowired
+    private IItemMunicipioService itemMunicipioService;
     
     @GetMapping("/organigramaDetalle")
     public List<OrganigramaDetalle> index(){
         return organigramadetService.findByEstadoRegistro();
     }
+
+    // @GetMapping("/organigramaDetalle/itemMunicipioAsignados/{idDetalleOrganigrama}")
+    // public List<ItemMunicipio> findMunicipiosAsignadosByDetalleOrganigrama(@PathVariable Long idDetalleOrganigrama){
+    //     return itemMunicipioService.findByIdorganigramadetalle(idDetalleOrganigrama);
+    // }
     
     @GetMapping("organigramaDetalle/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){
@@ -137,4 +147,47 @@ public class OrganigramaDetalleRestCtrl {
         return organigramadetService.findDetalleByUnidadOrganizacionalEventual(iduo);
     }
     
+    @PostMapping("/organigramaDetalle/itemMunicipio")
+    public ResponseEntity<?> createItemMunicipio(@RequestBody ItemMunicipio itemMunicipio) {
+
+        ItemMunicipio itemMunicipioNew = null;
+        Map<String, Object> response = new HashMap<>();
+        
+        try {
+            itemMunicipioNew = itemMunicipioService.save(itemMunicipio);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos.");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }
+        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+        response.put("itemMunicipio", itemMunicipioNew);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/organigramaDetalle/itemMunicipio/{id}")
+    public ResponseEntity<?> updateItemMunicipio (@RequestBody ItemMunicipio itemMunicipio, @PathVariable Long id){
+        
+        ItemMunicipio itemMunicipioActual = itemMunicipioService.findById(id);
+        ItemMunicipio itemMunicipioUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+        
+        if (itemMunicipioActual == null){
+            response.put("mensaje", "Error: no se pudo editar el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }
+        
+        try {
+            itemMunicipioActual.setEstado(itemMunicipio.getEstado());
+
+            itemMunicipioUpdate = itemMunicipioService.save(itemMunicipioActual);            
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("itemMunicipio", itemMunicipioUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
 }

@@ -42,6 +42,10 @@ public class DocumentoAsignacionRestCtrl {
 
     @GetMapping("/documentoAsignacion/{page}/{idPersona}/{nroDocumentoAsignacion}")
     public Page<DocumentoAsignacion> index(@PathVariable Integer page, @PathVariable Long idPersona, @PathVariable String nroDocumentoAsignacion){
+        System.out.println("id peersona "+ idPersona);
+        System.out.println("id nroDocumentoAsignacion "+ nroDocumentoAsignacion);
+        
+        System.out.println("entra aqui");
         if( nroDocumentoAsignacion.equals("*") ){
             nroDocumentoAsignacion = "%";
         }
@@ -93,13 +97,18 @@ public class DocumentoAsignacionRestCtrl {
         DocumentoAsignacion documentoAsignacionActual = documentoAsignacionService.findById(id);
         DocumentoAsignacion documentoAsignacionUpdate = null;
         Map<String, Object> response = new HashMap<>();
-
+        
         if (documentoAsignacionActual==null) {
             response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
         } 
 
         try {
+            
+            //aqui baja de centros de salud
+            System.out.println("entra ..."+ id);
+            documentoAsignacionService.bajaCentrosSalud(id);
+            
             documentoAsignacionActual.setActivo(asignacionCentroSalud.getActivo());
             documentoAsignacionActual.setEstadoRegistro(asignacionCentroSalud.getEstadoRegistro());
             documentoAsignacionActual.setMedico(asignacionCentroSalud.getMedico());

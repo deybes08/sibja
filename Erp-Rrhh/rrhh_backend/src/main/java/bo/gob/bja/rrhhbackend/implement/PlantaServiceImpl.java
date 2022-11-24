@@ -48,4 +48,9 @@ public class PlantaServiceImpl implements IPlantaService{
     public Page<Planta> findByFilePersonalOrderByEstadoDesc(FilePersonal filePersonal, Pageable pageable) {
         return plantaDao.findByFilePersonalOrderByEstadoDesc(filePersonal, pageable);
     }
+
+    @Override
+    public List<Planta> findByRutaRespladoIsNotNullAndFilePersonal(FilePersonal filePersonal) {
+        return plantaDao.findByRutaRespladoIsNotNullAndFilePersonal(filePersonal);
+    }
 }

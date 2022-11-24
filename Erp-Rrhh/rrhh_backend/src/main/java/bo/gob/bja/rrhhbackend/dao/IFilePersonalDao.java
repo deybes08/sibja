@@ -28,4 +28,8 @@ public interface IFilePersonalDao extends JpaRepository<FilePersonal, Long> {
             + "join rrhh.empleado e using(idpersona) join rrhh.file_personal fp using(idpersona)\n"
             + "where idusuario =?1 limit 1", nativeQuery = true)
     FilePersonal findbyIdUsuario(Long idusuario);
+
+    @Query(value = "select * from rrhh.file_personal\n" +
+            "where idpersona = :idPersona", nativeQuery = true)
+    FilePersonal findByIdPersona(Long idPersona);
 }

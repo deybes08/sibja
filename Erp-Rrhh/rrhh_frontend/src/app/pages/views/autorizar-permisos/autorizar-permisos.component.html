@@ -44,6 +44,7 @@
             [(ngModel)]="parametrosBusqueda.valor"
             (ngModelChange)="parametrosBusqueda.valor.length === 0 && vaciarCampos() "
             class="form-control mr-1"
+            (keyup.enter)="buscarRegistros(parametrosBusqueda)"
           >
           <button
             class="btn btn-primary mr-2 width-200"
@@ -96,7 +97,7 @@
               <th class="text-center width-80 align-middle">Hora de termino</th>
               <th class="text-center align-middle">Motivo</th>
               <th class="text-center align-middle">Estado</th>
-              <th class="text-center align-middle">Acciones</th>
+              <th class="text-center align-middle">Autorizar/Rechazar</th>
             </tr>
           </thead>
           <tbody>
@@ -130,11 +131,21 @@
               <td class="text-center align-middle">
                 <button
                   class="btn btn-sm btn-success"
+                  [ngClass]="[permiso.estadoJustificacion === 'AUTORIZADO' || permiso.estadoJustificacion === 'SOLICITADO' || permiso.estadoJustificacion === 'APROBADO' ? 'btn btn-sm btn-success' : 'btn btn-sm btn-danger' ]"
                   title="Autorizar/Rechazar"
                   (click)="autorizarRechazar(permiso, autorizar_rechazar)"
-                  [disabled]="permiso.estadoJustificacion === 'AUTORIZADO'"
+                  [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'"
                 >
-                  <i class="fa fa-ban"></i>
+                  <i class="fa fa-thumbs-up"
+                    *ngIf="permiso.estadoJustificacion === 'AUTORIZADO' ||
+                    permiso.estadoJustificacion === 'SOLICITADO' ||
+                    permiso.estadoJustificacion === 'APROBADO'"
+                  ></i>
+                  <i class="fa fa-thumbs-down"
+                    *ngIf="permiso.estadoJustificacion === 'RECHAZADO' ||
+                    permiso.estadoJustificacion === 'NO AUTORIZADO' ||
+                    permiso.estadoJustificacion === 'NO APROBADO'"
+                  ></i>
                 </button>
                 <!--<button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-warning m-r-1" (click)="amPermisos(permiso, am)"><i class="fa fa-edit"></i></button>
                 <button [disabled]="permiso.estadoJustificacion !== 'SOLICITADO'" class="btn btn-sm btn-danger" (click)="eliminarPermiso(permiso.idJustificacion)"><i class="fa fa-trash"></i></button>-->
@@ -270,12 +281,6 @@
             </div>
           </div>
           <div class="col-xs-12 col-md-12 col-lg-6 mt-4">
-            <button
-              class="btn btn-outline-success pull-right"
-              title="Formato EXCEL sin formato"
-            >
-              <i class="fa fa-file-excel"></i> EXCEL
-            </button>
             <button
               class="btn btn-success mr-1 pull-right"
               title="Formato EXCEL con formato"

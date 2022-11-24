@@ -160,7 +160,7 @@
                 [routerLink]="[rutaCurso, empleado.idpersona, tipo]">
                     <i class="fas fa-list-alt"> CURSOS</i>
                 </a>
-                
+
                 <a
                 class="btn btn-dark text-white mr-1"
                 title="CAS"
@@ -174,7 +174,7 @@
                 [routerLink]="[rutaExperienciaLaboral, empleado.idpersona, tipo]">
                     <i class="fas fa-trophy"> EXPERIENCIA LABORAL</i>
                 </a>
-                
+
                 <a
                 class="btn btn-dark text-white mr-1"
                 title="DOCUMENTOS"
@@ -186,7 +186,6 @@
                   title="VER ARCHIVOS CARGADOS"
                   class="btn btn-md btn-black mr-1"
                   [routerLink]="[rutaArchivos, empleado.idpersona]"
-                  [disabled]="titulos?.length === 0"
                 >
                   <i class="fa fa-file"> GESTOR ARCHIVOS</i>
                 </button>
@@ -409,19 +408,23 @@
                 <div class="col-md-6">
                     <b class="text-danger">*</b>
                     <label for="pais">Pais</label>
-                    <select
-                    class="form-control small p-l-5 p-r-5"
-                    name="pais"
-                    [compareWith]="compararPais"
-                    #pais="ngModel"
-                    [(ngModel)]="titulo.pais"
-                    [ngClass]="{'is-invalid': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
-                    required
+                    <nz-select
+                        nzShowSearch
+                        nzPlaceHolder="Seleccione una opción"
+                        name="pais"
+                        [(ngModel)]="titulo.pais"
+                        [compareWith]="compararPais"
+                        #pais="ngModel"
+                        [ngClass]="{'is-invalid': pais.invalid && pais.touched || pais.invalid && myForm.submitted,
+                            'is-valid': pais.valid && pais.touched || pais.valid && myForm.submitted}"
+                        required
                     >
-                    <option *ngFor="let pais of paises" [ngValue]="pais">
-                        {{ pais.descripcionPais }}
-                    </option>
-                    </select>
+                        <nz-option
+                            *ngFor="let pais of paises"
+                            [nzLabel]="pais.descripcionPais"
+                            [nzValue]="pais"
+                        ></nz-option>
+                    </nz-select>
                     <div class="invalid-feedback">
                         <strong *ngIf="pais?.errors?.required">
                             Campo requerido
