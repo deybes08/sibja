@@ -11,6 +11,6 @@ public interface ITipoMemorandumDao extends JpaRepository<TipoMemorandum, Long> 
 
     @Query(value = "select * \n"
             + "from rrhh.tipo_memorandum tm \n"
-            + "where tm.id_tipo_memorandum <> 1", nativeQuery = true)
+            + "where tm.id_tipo_memorandum NOT IN (1, 4, 5)", nativeQuery = true)
     List<TipoMemorandum> findTipoMemorandumByAdministrativos();
 }
