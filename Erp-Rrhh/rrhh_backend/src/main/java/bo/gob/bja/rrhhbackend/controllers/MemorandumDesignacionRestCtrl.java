@@ -52,17 +52,17 @@ public class MemorandumDesignacionRestCtrl {
 
     @Autowired
     private IMemorandumDesignacionService memorandumDesignacionService;
-    
+
     @Autowired
     private IAsignacionMunicipioService asignacionMunicipioService;
 
     @Autowired
     private IAsignacionCentroSaludService asignacionCentroSaludService;
-    
+
     @Autowired
     @Qualifier("primaryDataSource")
     private DataSource primaryDataSource;
-    
+
     @Value("${ruta.logo}")
     private String rutalogo;
 
@@ -82,13 +82,16 @@ public class MemorandumDesignacionRestCtrl {
     }
 
     @GetMapping("/memorandumDesignacion/page/{page}/{idTipoMemorandum}/{idFilePersonal}/{nroMemorandum}")
-    public Page<MemorandumDesignacion> findMemorandumDesignacion(@PathVariable Integer page, @PathVariable Long idTipoMemorandum, @PathVariable String nroMemorandum, @PathVariable Long idFilePersonal) {
-        
+    public Page<MemorandumDesignacion> findMemorandumDesignacion(@PathVariable Integer page,
+            @PathVariable Long idTipoMemorandum, @PathVariable String nroMemorandum,
+            @PathVariable Long idFilePersonal) {
+
         if (nroMemorandum.equals("*")) {
             nroMemorandum = "%";
         }
-        
-        return memorandumDesignacionService.findByTipoMemorandumDesignacionAndFilePersonal(idTipoMemorandum, idFilePersonal, nroMemorandum.toUpperCase(),PageRequest.of(page, 12));
+
+        return memorandumDesignacionService.findByTipoMemorandumDesignacionAndFilePersonal(idTipoMemorandum,
+                idFilePersonal, nroMemorandum.toUpperCase(), PageRequest.of(page, 12));
     }
 
     @GetMapping("/memorandumDesignacion/{id}")
@@ -119,9 +122,9 @@ public class MemorandumDesignacionRestCtrl {
         Map<String, Object> response = new HashMap<>();
 
         Long id_file_personal = memorandumDesignacion.getCondicionLaboral().getFilePersonal().getIdFilePersonal();
-        
+
         memorandumDesignacionService.bajaMemorandum(id_file_personal);
-                
+
         try {
             memorandumDesignacion.setMemorandumActivo(Boolean.TRUE);
             memorandumDesignacion.setCerrado(Boolean.FALSE);
@@ -189,11 +192,15 @@ public class MemorandumDesignacionRestCtrl {
     }
 
     @PutMapping("/memorandumDesignacion/asignacionMunicipio/{id}")
-    public ResponseEntity<?> updateAsignacion(@RequestBody AsignacionMunicipio asignacionMunicipio, @PathVariable Long id) {
+    public ResponseEntity<?> updateAsignacion(@RequestBody AsignacionMunicipio asignacionMunicipio,
+            @PathVariable Long id) {
 
         AsignacionMunicipio asignacionMunicipioActual = asignacionMunicipioService.findById(id);
         AsignacionMunicipio asignacionMunicipioUpdate = null;
         Map<String, Object> response = new HashMap<>();
+
+        Long idOrganigramaDetalle = asignacionMunicipioActual.getMemorandumDesignacion().getCondicionLaboral()
+                .getOrganigramaDetalle().getIdorganigramadetalle();
 
         if (asignacionMunicipioActual == null) {
             response.put("mensaje",
@@ -204,7 +211,7 @@ public class MemorandumDesignacionRestCtrl {
         Long idMedico = 0L;
         Long idMunicipio = 0L;
         try {
-            //baja logica de centro de salud por id municipio asignados al medico actual
+            // baja logica de centro de salud por id municipio asignados al medico actual
             if (asignacionMunicipioActual.getMemorandumDesignacion().getEmpleado().getIdpersona() != null) {
                 idMedico = asignacionMunicipioActual.getMemorandumDesignacion().getEmpleado().getIdpersona();
             }
@@ -216,6 +223,10 @@ public class MemorandumDesignacionRestCtrl {
             asignacionCentroSaludService.bajaCentrosDeSaludPorIdMunicipio(idMunicipio, idMedico);
             //
             asignacionMunicipioActual.setActivo(asignacionMunicipio.getActivo());
+
+            // Baja en la tabla municipio
+            asignacionMunicipioService.actulaizarItemMunicipio(idMunicipio,
+                    asignacionMunicipio.getMemorandumDesignacion().getIdMemorandum(), idOrganigramaDetalle);
 
             asignacionMunicipioUpdate = asignacionMunicipioService.save(asignacionMunicipioActual);
         } catch (DataAccessException e) {
@@ -233,14 +244,16 @@ public class MemorandumDesignacionRestCtrl {
     public List<AsignacionMunicipio> municipiosAsignados(@PathVariable Long idMemorandum) {
         return asignacionMunicipioService.findMunicipiosAsignadosMemorandum(idMemorandum);
     }
-    
+
     @GetMapping("/memorandumDesignacion/reporte/{id}")
-    public void reporte(HttpServletResponse response, @PathVariable Long id) throws JRException, IOException, SQLException {
+    public void reporte(HttpServletResponse response, @PathVariable Long id)
+            throws JRException, IOException, SQLException {
 
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
         Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
-        Path reporte = Paths.get(rutareporte + "/asignaciones_municipios").resolve("reporteAsignacionMunicipios.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte + "/asignaciones_municipios").resolve("reporteAsignacionMunicipios.jrxml")
+                .toAbsolutePath();
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -256,7 +269,7 @@ public class MemorandumDesignacionRestCtrl {
 
         System.out.println("datos" + datos);
 
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try (Connection conexion = primaryDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
             response.setContentType("application/x-pdf");
@@ -270,7 +283,7 @@ public class MemorandumDesignacionRestCtrl {
             logger.error(e.toString());
         }
     }
-    
+
     @GetMapping("/memorandumDesignacion/cerrar/{id}")
     public ResponseEntity<?> cerrar(@PathVariable Long id) {
 
