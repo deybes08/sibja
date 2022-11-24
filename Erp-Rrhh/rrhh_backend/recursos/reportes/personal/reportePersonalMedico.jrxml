@@ -262,7 +262,7 @@ where m.idpersona = 413]]>
      
   WHERE od.item::text <> 'N/C'::text and uo.iduo::varchar ilike  $P{iduo} 
     and cl.estado and od.estado_registro and od.estado = 'VIGENTE'
-  and c.estado_registro and uo.estado = 1 and uo.estado_registro
+  and c.estado_registro and uo.estado = 1 and uo.estado_registro and md.memorandum_activo 
   ORDER by i.descripcion, uo.descripcion, p.primer_apellido, p.segundo_apellido, p.nombres;]]>
 	</queryString>
 	<field name="idpersona" class="java.lang.Long">
