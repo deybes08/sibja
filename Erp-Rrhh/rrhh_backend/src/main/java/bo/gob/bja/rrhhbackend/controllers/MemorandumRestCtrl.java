@@ -166,6 +166,11 @@ public class MemorandumRestCtrl {
         return memorandumService.listarMemorandumsByIdFilePersonal(idFilePersonal);
     }
 
+    @GetMapping("/memorandum/all/{idFilePersonal}")
+    public List<Memorandum> getAllMemorandumsByIdFilePersonal(@PathVariable Long idFilePersonal) {
+        return memorandumService.getAllMemorandumsByIdFilePersonal(idFilePersonal);
+    }
+
     @GetMapping("/memorandum/uploads/{nombreArchivo:.+}")
     public ResponseEntity<Resource> cargarRecurso(@PathVariable String nombreArchivo) {
 

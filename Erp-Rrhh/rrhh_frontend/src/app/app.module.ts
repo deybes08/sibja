@@ -91,6 +91,7 @@ import { GestorArchivosMemorandumComponent } from './pages/views/memorandum/gest
 import { FiltrarMemosPipe } from './pages/views/memorandum/filtrar-memos.pipe';
 import { GestorArchivosCondicionLaboralComponent } from './pages/views/condicionlaboral/gestor-archivos-condicion-laboral/gestor-archivos-condicion-laboral.component';
 import { ReporteAcefaliasMunicipiosComponent } from './pages/views/reportes-personal/reporteAcefaliasMunicipios/reporte-acefalias-municipios.component';
+import { NZ_I18N, es_ES } from 'ng-zorro-antd/i18n';
 
 @NgModule({
   declarations: [
@@ -187,7 +188,8 @@ import { ReporteAcefaliasMunicipiosComponent } from './pages/views/reportes-pers
     {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
     {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true},
     MatDatepickerModule,
-    MatNativeDateModule
+    MatNativeDateModule,
+    { provide: NZ_I18N, useValue: es_ES }
 
   ],
   bootstrap: [AppComponent]

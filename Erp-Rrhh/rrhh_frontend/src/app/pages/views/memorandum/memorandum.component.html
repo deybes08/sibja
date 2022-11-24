@@ -2,17 +2,17 @@
     <div class="panel-body">
         <div class="row">
             <div class="col-md-3 text-center">
-                <img 
-                *ngIf="empleado?.foto" 
+                <img
+                *ngIf="empleado?.foto"
                 src="{{rutaImagen+empleado.foto}}"
-                alt="{{empleado.foto}}" 
-                class="img-thumbnail rounded mx-auto" 
+                alt="{{empleado.foto}}"
+                class="img-thumbnail rounded mx-auto"
                 style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
-    
-                <img  
-                *ngIf="!empleado?.foto" 
+
+                <img
+                *ngIf="!empleado?.foto"
                 src="{{rutaImagenDefault}}"
-                class="img-thumbnail rounded" 
+                class="img-thumbnail rounded"
                 style="width: 150px;">
             </div>
             <div class="col-md-4 text-left">
@@ -122,26 +122,26 @@
                 </div>
             </div>
         </div>
-
         <div class="row p-b-5">
             <div class="col-md-4 text-left">
                 Total: {{total}}
             </div>
             <div class="col-md-8 text-right">
-                <button 
-                href="javascript:void(0)" 
-                title="NUEVO REGISTRO DE MEMORANDUM" 
-                class="btn btn-md btn-primary mr-1" 
-                [hidden]="!verMemorandums" 
+                <button
+                href="javascript:void(0)"
+                title="NUEVO REGISTRO DE MEMORANDUM"
+                class="btn btn-md btn-primary mr-1"
+                [hidden]="!verMemorandums"
                 (click)="amMemorandum(undefined, am)">
                     <i class="fa fa-plus"></i>
                 </button>
-            
+
                 <button
                 href="javascript:void(0)"
                 title="NUEVO REGISTRO DE MEMORANDUM"
                 class="btn btn-md btn-primary mr-1"
                 [hidden]="!verMemorandumsDesignacion"
+                [disabled]="habilitarBotonNuevoMemorandum"
                 (click)="amMemorandumDesignacion(undefined, amDesignacion)">
                     <i class="fa fa-plus"></i>
                 </button>
@@ -266,6 +266,10 @@
                     <ng-template ngbPaginationNext>Siguiente</ng-template>
                 </ngb-pagination>
             </div>
+        </div>
+
+        <div class="alert alert-info" *ngIf="memorandumsDesignacion?.length == 0 && verMemorandumsDesignacion">
+          <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
         </div>
 
         <div data-scrollbar="true" data-height="280px" *ngIf="verMemorandumsDesignacion">
@@ -406,11 +410,11 @@
             <div class="col-md-12 p-l-5 p-r-5">
                 <mat-form-field appearance="standard">
                 <mat-label>Fecha de Recepción</mat-label>
-                <input 
-                matInput [matDatepicker]="picker1" 
-                [(ngModel)]="memorandum.fechaRecepcion" 
-                name="fechaRecepcion" 
-                readonly 
+                <input
+                matInput [matDatepicker]="picker1"
+                [(ngModel)]="memorandum.fechaRecepcion"
+                name="fechaRecepcion"
+                readonly
                 required>
                 <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
                 <mat-datepicker #picker1></mat-datepicker>
@@ -753,8 +757,8 @@
             </div>
             <div class="row fileupload-buttonbar">
                 <div class="col-xl-7">
-                    <button 
-                    class="btn btn-primary fileinput-button m-r-3 boton" 
+                    <button
+                    class="btn btn-primary fileinput-button m-r-3 boton"
                     [disabled]="archivos.length >= 1">
                         <i class="fa fa-fw fa-plus"></i>
                         <span>Agregar archivos...</span>
