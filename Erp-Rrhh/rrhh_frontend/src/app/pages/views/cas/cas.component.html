@@ -1,272 +1,262 @@
-<panel title="{{tituloPanel}}" >
-    <div class="panel-body">
-        <div class="row mb-3">
-            <div class="col-md-3 text-center">
-                <img
-                *ngIf="empleado?.foto"
-                src="{{rutaImagen+empleado.foto}}"
-                alt="{{empleado.foto}}"
-                class="img-thumbnail rounded mx-auto"
-                style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
+<div class="">
+  <!-- begin profile -->
+  <div class="profile">
+    <div class="profile-header" >
+      <div class="profile-header-cover"></div>
+      <div class="profile-header-content" >
+        <div class="profile-header-img">
+          <img
+            *ngIf="empleado?.foto"
+            src="{{ rutaImagen+empleado.foto }}"
+            alt="{{ empleado.foto }}"
+          >
 
-                <img
-                *ngIf="!empleado?.foto"
-                src="{{rutaImagenDefault}}"
-                class="img-thumbnail rounded"
-                style="width: 150px;">
-            </div>
-            <div class="col-md-4 text-left">
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                        <label>
-                            {{empleado.primerApellido + " " +
-                            (empleado.segundoApellido!=null?empleado.segundoApellido:'') + " " +
-                            (empleado.tercerApellido!=null?empleado.tercerApellido:'') + " " +
-                            empleado.nombres}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">FECHA NACIMEINTO:</label>
-                        <label>
-                            {{empleado.fechaNacimiento}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                        <label>
-                            {{empleado.nroDocumento}} {{empleado.complemento}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">TIPO SANGRE:</label>
-                        <label>
-                            {{empleado.tipoSangre}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">CORREO:</label>
-                        <label>
-                            {{empleado.correoElectronico}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">CELULAR:</label>
-                        <label>
-                            {{empleado.celular}}
-                        </label>
-                    </b>
-                </div>
-            </div>
-            <div class="col-md-4">
-                <div *ngIf="verContrato" class="text-center mt-3">
-                    <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
-                        <div class="stats-icon stats-icon-lg">
-                            <i class="fa fa-users fa-fw"></i>
-                        </div>
-                        <div class="stats-content">
-                            <div class="stats-title text-white-lighter text-center">
-                                <h4>
-                                    <b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b>
-                                </h4>
-                            </div>
-                            <div class="stats-number text-center m-b-5">
-                                {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
-                            </div>
-                            <div class="stats-desc text-white-lighter text-center mt-1">
-                                <h5>{{ contratoInformacion.fechaInicio + '  -  ' + contratoInformacion.fechaFin }}</h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div *ngIf="verItem">
-                    <div class="widget widget-stats bg-gradient-green m-b-5">
-                        <div class="stats-icon stats-icon-lg">
-                            <i class="fa fa-users fa-fw"></i>
-                        </div>
-                        <div class="stats-content">
-                            <div class="stats-title text-white-lighter text-center">
-                                <h4><b>{{ 'ITEM: ' + itemInformacion.item }}</b></h4>
-                            </div>
-                            <div class="stats-number m-b-5 text-center">
-                                {{ plantaInformacion.organigramaDetalle.cargos.descripcion }}
-                            </div>
-                            <div class="stats-desc text-white-lighter mt-1 text-center">
-                                <h5>{{ plantaInformacion.organigramaDetalle.unidadorganizacional.descripcion }}</h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div *ngIf="verInactivo" class="text-center mt-3">
-                    <div class="widget widget-stats bg-gradient-orange-red m-b-5">
-                        <div class="stats-icon stats-icon-lg">
-                            <i class="fa fa-users fa-fw"></i>
-                        </div>
-                        <div class="stats-content">
-                            <div class="stats-title text-white-lighter text-center">
-                                <h4>No se encotro un Contrato o Item</h4>
-                            </div>
-                            <div class="stats-number m-b-5">
-                                ACTIVO
-                            </div>
-                            <div class="stats-desc text-white-lighter text-center mt-1">
-                                <h5>Registrado dentro el sistema para este empleado.</h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          <img
+            *ngIf="!empleado?.foto"
+            src="{{ rutaImagenDefault }}"
+          >
         </div>
-        <div class="row p-b-5 mt-4 mb-2">
-            <div class="col-md-4">
-                <div class="input-group">
-                    <input
-                    type="text"
-                    class="form-control"
-                    name="buscar"
-                    (keyup.enter)="getBuscarCas()"
-                    [(ngModel)]="buscar"
-                    (ngModelChange)="buscar = $event.toUpperCase()">
-                    <span class="input-group-append">
-                        <button
-                        class="btn btn-info"
-                        type="button"
-                        title="BUSCAR"
-                        (click)="getBuscarCas()">
-                            <i class="fa fa-search"></i>
-                        </button>
-                    </span>
-                </div>
-            </div>
-            <div class="col-md-8 text-right">
-                <a
-                class="btn btn-dark text-white mr-1"
-                title="TITULO"
-                [routerLink]="[rutaTitulo, empleado.idpersona]">
-                    <i class="fas fa-address-book"> TITULO</i>
-                </a>
-                <a
-                class="btn btn-dark text-white mr-1"
-                title="CURSOS"
-                [routerLink]="[rutaCurso, empleado.idpersona]">
-                    <i class="fas fa-list-alt"> CURSOS</i>
-                </a>
-                <a
-                class="btn btn-primary text-white mr-1"
-                title="CAS"
-                [routerLink]="[rutaCas, empleado.idpersona]">
-                    <i class="fas fa-address-card"> CAS</i>
-                </a>
-                <a
-                class="btn btn-dark text-white mr-1"
-                title="CURSOS"
-                [routerLink]="[rutaExperienciaLaboral, empleado.idpersona]">
-                    <i class="fas fa-trophy"> EXPERIENCIA LABORAL</i>
-                </a>
-                <a
-                class="btn btn-dark text-white mr-1"
-                title="DOCUMENTOS"
-                [routerLink]="[rutaDocumento, empleado.idpersona]">
-                    <i class="fas fa-folder"> REQUISITOS</i>
-                </a>
-
-                <a
-                title="VOLVER A FILE PERSONAL"
-                class="btn btn-md btn-black mr-1"
-                [routerLink]="[ruta]">
-                    <i class="fa fa-arrow-left"></i>
-                </a>
-
-                <a
-                title="NUEVO REGISTRO TITULO"
-                class="btn btn-md btn-primary"
-                [hidden]="!btnNuevo"
-                (click)="amCas(undefined,am)">
-                    <i class="fa fa-plus"></i>
-                </a>
-            </div>
+        <div class="profile-header-info">
+          <h4 class="mt-0 mb-1">{{ empleado.primerApellido + " " +
+          (empleado.segundoApellido!=null?empleado.segundoApellido:'') + " " +
+          (empleado.tercerApellido!=null?empleado.tercerApellido:'') + " " +
+          empleado.nombres }}</h4>
+          <p class="mb-2">correo: {{ empleado.correoElectronico }} | documento: {{ empleado.nroDocumento }} {{empleado.complemento}}</p>
+          <button class="btn btn-xs btn-success boton">{{ tipo | titlecase }}</button>
         </div>
-        <hr class="pb-0 mb-0">
-        <div data-scrollbar="true" data-height="280px">
-            <div class="table-responsive">
-                <div class="alert alert-info" *ngIf="cases?.length == 0">
-                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
-                </div>
-                <table class="table table-hover table-stripet mt-3" *ngIf="cases?.length>0">
-                    <thead class="bg-light text-black">
-                        <tr>
-                            <th>NRO.</th>
-                            <th>NRO. TRAMITE</th>
-                            <th>FECHA TRAMITE</th>
-                            <th>CODIGO</th>
-                            <th>AÑOS</th>
-                            <th>MESES</th>
-                            <th>DIAS</th>
-                            <th>ESTADO</th>
-                            <th>OPCIONES</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let cas of cases; let i = index " >
-                            <td>{{i + 1}}</td>
-                            <td>{{cas.nroTramite}}</td>
-                            <td>{{cas.fechaTramite}}</td>
-                            <td>{{cas.codigo}}</td>
-                            <td>{{cas.anio}}</td>
-                            <td>{{cas.mes}}</td>
-                            <td>{{cas.dias}}</td>
-                            <td>
-                                <label class="label label-success" *ngIf="cas.estado" >VIGENTE</label>
-                                <label class="label label-danger" *ngIf="!cas.estado" >PASADO</label>
-                            </td>
-                            <td>
-                                <button 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-warning" 
-                                [hidden]="cas.estado" 
-                                title="EDITAR CURSO" 
-                                (click)="amCas(cas,am)">
-                                    <i class="fa fa-edit"></i>
-                                </button>
-                                <button 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-danger" 
-                                title="ANULAR REGISTRO" 
-                                (click)="deleteCas(cas)">
-                                    <i class="fa fa-trash"></i>
-                                </button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <ngb-pagination
-            class="d-flex justify-content-center table-responsive"
-            *ngIf="cases?.length>0"
-            (pageChange)="cambioPagina($event)"
-            [collectionSize]="totalElements"
-            [(page)]="currenPage"
-            [pageSize]="itemsPage"
-            [maxSize]="10"
-            [rotate]="true"
-            [boundaryLinks]="true"
-            >
-                <ng-template ngbPaginationPrevious>Anterior</ng-template>
-                <ng-template ngbPaginationNext>Siguiente</ng-template>
-            </ngb-pagination>
-        </div>
+      </div>
+      <ul class="profile-header-tab nav nav-tabs">
+        <li class="nav-item">
+          <a
+            href="#"
+            class="nav-link boton ml-3"
+            data-toggle="tab"
+            [routerLink]="[rutaTitulo, empleado.idpersona, tipo]"
+          >
+            TITULOS
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            href="#"
+            class="nav-link boton"
+            data-toggle="tab"
+            [routerLink]="[rutaCurso, empleado.idpersona, tipo]"
+          >
+            CURSOS
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            href="#"
+            class="nav-link boton text-success-darker bg-success-transparent-2 menu-activo"
+            data-toggle="tab"
+            [routerLink]="[rutaCas, empleado.idpersona]"
+          >
+            CAS
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            href="#"
+            class="nav-link boton"
+            [routerLink]="[rutaExperienciaLaboral, empleado.idpersona, tipo]"
+          >
+            EXPERIENCIA LABORAL
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            href="#"
+            class="nav-link boton"
+            data-toggle="tab"
+            [routerLink]="[rutaDocumento, empleado.idpersona, tipo]"
+          >
+            REQUISITOS
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            href="#"
+            class="nav-link boton"
+            data-toggle="tab"
+            [routerLink]="[rutaArchivos, empleado.idpersona, tipo]"
+          >
+            GESTOR ARCHIVOS
+          </a>
+        </li>
+      </ul>
     </div>
-</panel>
+  </div>
+  <div class="panel mt-1">
+    <div class="panel-body pt-1">
+      <div class="row align-items-end">
+        <div class="col-xl-4 col-md-12 col-xs-12">
+          <label class="font-weight-bold">Buscar:</label> <span class="text-blue-lighter ml-2">Buscar por el nombre </span>
+          <div class="input-group">
+            <input
+              type="text"
+              class="form-control"
+              name="buscar"
+              (keyup.enter)="getBuscarCas()"
+              [(ngModel)]="buscar"
+              (ngModelChange)="buscar = $event.toUpperCase()"
+              placeholder="Buscar por nombre"
+            >
+            <span class="input-group-append">
+              <button
+                class="btn btn-info"
+                type="button"
+                title="BUSCAR"
+                (click)="getBuscarCas()">
+                  <i class="fa fa-search"></i>
+              </button>
+            </span>
+            <a
+              title="NUEVO REGISTRO EXPERIENCIA LABORAL"
+              class="btn btn-md btn-primary text-white ml-1"
+              (click)="amCas(undefined, am)"
+            >
+              <i class="fa fa-plus"></i>
+            </a>
+            <a
+              title="VOLVER A FILE PERSONAL"
+              class="btn btn-md btn-black ml-1"
+              [routerLink]="[ruta]">
+              <i class="fa fa-arrow-left"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-xl-4 col-md-12 col-xs-12"></div>
+        <div class="col-xl-4 col-md-12 col-xs-12 pull-right mt-xs-1">
+          <div *ngIf="verContrato" class="text-center">
+            <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
+              <div class="stats-icon stats-icon-lg">
+                <i class="fa fa-users fa-fw"></i>
+              </div>
+              <div class="stats-content">
+                <div class="stats-title text-white-lighter text-center">
+                  <h5 class="boton"><b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b></h5>
+                </div>
+                <div class="stats-number text-center m-b-5">
+                  {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
+                </div>
+                <div class="stats-desc text-white-lighter text-center mt-1">
+                  <h5 class="boton">{{ contratoInformacion.fechaInicio + '  -  ' + contratoInformacion.fechaFin }}</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="verItem">
+            <div class="widget widget-stats bg-gradient-green m-b-5">
+              <div class="stats-icon stats-icon-lg">
+                <i class="fa fa-users fa-fw"></i>
+              </div>
+              <div class="stats-content">
+                <div class="stats-title text-white-lighter text-center">
+                  <h5 class="boton"><b>{{ 'ITEM: ' + itemInformacion.item }}</b></h5>
+                </div>
+                <div class="stats-number m-b-5 text-center">
+                  {{ plantaInformacion.organigramaDetalle.cargos.descripcion }}
+                </div>
+                <div class="stats-desc text-white-lighter mt-1 text-center">
+                  <h5 class="boton">{{ plantaInformacion.organigramaDetalle.unidadorganizacional.descripcion }}</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="verInactivo" class="text-center mt-0">
+            <div class="widget widget-stats bg-gradient-orange-red m-b-5">
+              <div class="stats-icon stats-icon-lg">
+                <i class="fa fa-users fa-fw"></i>
+              </div>
+              <div class="stats-content">
+                <div class="stats-title text-white-lighter text-center">
+                  <h5 class="boton">Empleado en estado:</h5>
+                </div>
+                <div class="stats-number m-b-5">
+                  PASIVO
+                </div>
+                <div class="stats-desc text-white-lighter text-center mt-1">
+                  <h5 class="boton">No existe un item o contrato registrado en el sistema.</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr class="pb-0 mb-0">
+      <div data-scrollbar="true" data-height="280px">
+        <div class="table-responsive">
+          <div class="alert alert-info" *ngIf="cases?.length == 0">
+            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+          </div>
+          <table class="table table-hover table-stripet mt-3" *ngIf="cases?.length>0">
+            <thead class="bg-light text-black">
+            <tr>
+              <th>NRO.</th>
+              <th>NRO. TRAMITE</th>
+              <th>FECHA TRAMITE</th>
+              <th>CODIGO</th>
+              <th>AÑOS</th>
+              <th>MESES</th>
+              <th>DIAS</th>
+              <th>ESTADO</th>
+              <th>OPCIONES</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let cas of cases; let i = index " >
+              <td>{{i + 1}}</td>
+              <td>{{cas.nroTramite}}</td>
+              <td>{{cas.fechaTramite}}</td>
+              <td>{{cas.codigo}}</td>
+              <td>{{cas.anio}}</td>
+              <td>{{cas.mes}}</td>
+              <td>{{cas.dias}}</td>
+              <td>
+                <label class="label label-success" *ngIf="cas.estado" >VIGENTE</label>
+                <label class="label label-danger" *ngIf="!cas.estado" >PASADO</label>
+              </td>
+              <td>
+                <button
+                  href="javascript:void(0)"
+                  class="btn btn-sm btn-warning"
+                  [hidden]="cas.estado"
+                  title="EDITAR CURSO"
+                  (click)="amCas(cas,am)">
+                  <i class="fa fa-edit"></i>
+                </button>
+                <button
+                  href="javascript:void(0)"
+                  class="btn btn-sm btn-danger"
+                  title="ANULAR REGISTRO"
+                  (click)="deleteCas(cas)">
+                  <i class="fa fa-trash"></i>
+                </button>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+        <ngb-pagination
+          class="d-flex justify-content-center table-responsive"
+          *ngIf="cases?.length>0"
+          (pageChange)="cambioPagina($event)"
+          [collectionSize]="totalElements"
+          [(page)]="currenPage"
+          [pageSize]="itemsPage"
+          [maxSize]="10"
+          [rotate]="true"
+          [boundaryLinks]="true"
+        >
+          <ng-template ngbPaginationPrevious>Anterior</ng-template>
+          <ng-template ngbPaginationNext>Siguiente</ng-template>
+        </ngb-pagination>
+      </div>
+    </div>
+  </div>
+</div>
 
 <ng-template #am let-c="close" let-d="dismiss" >
     <div class="modal-header bg-info text-white">
@@ -281,16 +271,16 @@
             <div class="form-group col-md-6">
                 <b class="text-danger">*</b>
                 <label for="numerotramite">Número Tramite</label>
-                <input 
-                type="text" 
-                [(ngModel)]="cas.nroTramite" 
-                name="nroTramite" 
-                class="form-control" 
-                placeholder="Nro. Tramite" 
-                minlength="4" 
+                <input
+                type="text"
+                [(ngModel)]="cas.nroTramite"
+                name="nroTramite"
+                class="form-control"
+                placeholder="Nro. Tramite"
+                minlength="4"
                 #numerotramite="ngModel"
-                [ngClass]="{'is-invalid': numerotramite?.errors && (numerotramite?.touched || numerotramite?.dirty), 'is-valid':numerotramite?.valid}" 
-                (ngModelChange)="cas.numerotramite = $event.toUpperCase()" 
+                [ngClass]="{'is-invalid': numerotramite?.errors && (numerotramite?.touched || numerotramite?.dirty), 'is-valid':numerotramite?.valid}"
+                (ngModelChange)="cas.numerotramite = $event.toUpperCase()"
                 required>
                 <div class="invalid-feedback">
                   <strong *ngIf="numerotramite?.errors?.required">Campo requerido</strong>
@@ -302,15 +292,15 @@
             <div class="form-group col-md-6">
                 <b class="text-danger">*</b>
                 <label for="numerotramite">Fecha Realizada</label>
-                <input 
-                [matDatepicker]="miDatepicker" 
-                class="form-control" 
-                [(ngModel)]="cas.fechaTramite" 
-                name="fecha" 
-                style="display: inline; width:80%" 
+                <input
+                [matDatepicker]="miDatepicker"
+                class="form-control"
+                [(ngModel)]="cas.fechaTramite"
+                name="fecha"
+                style="display: inline; width:80%"
                 #fecha="ngModel"
-                [ngClass]="{'is-invalid': fecha?.errors && (fecha?.touched || fecha?.dirty), 'is-valid':fecha?.valid}" 
-                readonly 
+                [ngClass]="{'is-invalid': fecha?.errors && (fecha?.touched || fecha?.dirty), 'is-valid':fecha?.valid}"
+                readonly
                 required>
                 <mat-datepicker-toggle [for]="miDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
                 <mat-datepicker #miDatepicker></mat-datepicker>
@@ -323,14 +313,14 @@
             <div class="form-group col-md-6">
             <b class="text-danger">*</b>
             <label for="anio">Años</label>
-            <input 
-            type="number" 
-            [(ngModel)]="cas.anio" 
-            name="anio" 
-            class="form-control" 
-            placeholder="Año" 
+            <input
+            type="number"
+            [(ngModel)]="cas.anio"
+            name="anio"
+            class="form-control"
+            placeholder="Año"
             #anio="ngModel"
-            [ngClass]="{'is-invalid': anio?.errors && (anio?.touched || anio?.dirty), 'is-valid':anio?.valid}" 
+            [ngClass]="{'is-invalid': anio?.errors && (anio?.touched || anio?.dirty), 'is-valid':anio?.valid}"
             required>
             <div class="invalid-feedback">
                 <strong *ngIf="anio?.errors?.required">Campo requerido</strong>
@@ -339,14 +329,14 @@
             <div class="form-group col-md-6">
                 <b class="text-danger">*</b>
                 <label for="mes">Meses</label>
-                <input 
-                type="number" 
-                [(ngModel)]="cas.mes" 
-                name="mes" 
-                class="form-control" 
-                placeholder="Mes" 
+                <input
+                type="number"
+                [(ngModel)]="cas.mes"
+                name="mes"
+                class="form-control"
+                placeholder="Mes"
                 #mes="ngModel"
-                [ngClass]="{'is-invalid': mes?.errors && (mes?.touched || mes?.dirty), 'is-valid':mes?.valid}" 
+                [ngClass]="{'is-invalid': mes?.errors && (mes?.touched || mes?.dirty), 'is-valid':mes?.valid}"
                 required>
                 <div class="invalid-feedback">
                     <strong *ngIf="mes?.errors?.required">Campo requerido</strong>
@@ -357,14 +347,14 @@
             <div class="form-group col-md-6">
                 <b class="text-danger">*</b>
                 <label for="mes">Dias</label>
-                <input 
-                type="number" 
-                [(ngModel)]="cas.dias" 
-                name="dias" 
-                class="form-control" 
-                placeholder="Dias" 
+                <input
+                type="number"
+                [(ngModel)]="cas.dias"
+                name="dias"
+                class="form-control"
+                placeholder="Dias"
                 #dias="ngModel"
-                [ngClass]="{'is-invalid': dias?.errors && (dias?.touched || dias?.dirty), 'is-valid':dias?.valid}" 
+                [ngClass]="{'is-invalid': dias?.errors && (dias?.touched || dias?.dirty), 'is-valid':dias?.valid}"
                 required>
                 <div class="invalid-feedback">
                     <strong *ngIf="dias?.errors?.required">Campo requerido</strong>
@@ -373,16 +363,16 @@
             <div class="form-group col-md-6">
                 <b class="text-danger">*</b>
                 <label for="codigo">Código</label>
-                <input 
-                type="text" 
-                [(ngModel)]="cas.codigo" 
-                name="codigo" 
-                class="form-control" 
-                placeholder="Código" 
-                minlength="4" 
+                <input
+                type="text"
+                [(ngModel)]="cas.codigo"
+                name="codigo"
+                class="form-control"
+                placeholder="Código"
+                minlength="4"
                 #codigo="ngModel"
-                [ngClass]="{'is-invalid': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}" 
-                (ngModelChange)="cas.codigo = $event.toUpperCase()" 
+                [ngClass]="{'is-invalid': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}"
+                (ngModelChange)="cas.codigo = $event.toUpperCase()"
                 required>
                 <div class="invalid-feedback">
                   <strong *ngIf="codigo?.errors?.required">Campo requerido</strong>
@@ -395,26 +385,26 @@
     </form>
     </div>
     <div class="modal-footer">
-        <button 
-        class="btn btn-success" 
-        (click)="create()" 
-        [hidden]="!nuevo" 
+        <button
+        class="btn btn-success"
+        (click)="create()"
+        [hidden]="!nuevo"
         [disabled]="myForm.invalid">
-            <i class="fas fa-check"></i> 
+            <i class="fas fa-check"></i>
             Guardar
         </button>
-        <button 
-        class="btn btn-warning" 
-        (click)="update()" 
-        [hidden]="nuevo" 
+        <button
+        class="btn btn-warning"
+        (click)="update()"
+        [hidden]="nuevo"
         [disabled]="myForm.invalid">
             <i class="fas fa-save"></i>
             Guardar Cambios
         </button>
-        <button 
-        class="btn btn-danger" 
+        <button
+        class="btn btn-danger"
         (click)="close()">
-            <i class="fas fa-times"></i> 
+            <i class="fas fa-times"></i>
             Cerrar
         </button>
     </div>

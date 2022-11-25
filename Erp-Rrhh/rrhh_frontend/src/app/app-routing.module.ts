@@ -69,7 +69,7 @@ const routes: Routes = [
   { path: 'infraestructura', component: InfraestructuraComponent, canActivate: [AuthGuard], data: { title: 'Infraestructura' } },
   { path: 'piso', component: PisoComponent, canActivate: [AuthGuard], data: { title: 'Piso' } },
   { path: 'kardexlicencias', component: KardexlicenciasComponent, canActivate: [AuthGuard], data: { title: 'Kardex licencias' } },
-  { path: 'condicionlaboral/:idempleado', component: CondicionlaboralComponent, data: { title: 'Condicion Laboral' } },
+  { path: 'condicionlaboral/:idempleado/:tipo', component: CondicionlaboralComponent, data: { title: 'Condicion Laboral' } },
   { path: 'fuentefinanciamiento', component: FuentefinanciamientoComponent, canActivate: [AuthGuard], data: { title: 'Fuente Financiamiento' } },
   { path: 'tipocontrato', component: TipocontratoComponent, canActivate: [AuthGuard], data: { title: 'Tipo Contrato' } },
   { path: 'tipomemorandum', component: TipomemorandumComponent, canActivate: [AuthGuard], data: { title: 'Tipo Memorandum' } },
