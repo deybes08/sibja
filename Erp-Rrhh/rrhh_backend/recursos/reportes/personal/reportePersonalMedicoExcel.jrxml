@@ -76,7 +76,8 @@ da.nro_documento_asignacion ,
 	 left join rrhh.infraestructura i on i.id_infraestructura = uo.id_infraestructura
 	 join rrhh.memorandum mm on mm.idpersona = m.idpersona 
 where uo.iduo::VARCHAR ilike  $P{iduo}  and od.item::text <> 'N/C'::text
-ORDER BY uo.descripcion, i.descripcion, p.primer_apellido, p.segundo_apellido, p.nombres;]]>
+ORDER BY uo.descripcion, i.descripcion, p.primer_apellido, p.segundo_apellido, p.nombres;
+]]>
 	</queryString>
 	<field name="id_documento_asignacion" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_documento_asignacion"/>
@@ -184,14 +185,17 @@ ORDER BY uo.descripcion, i.descripcion, p.primer_apellido, p.segundo_apellido, p
 	<field name="cargo" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="cargo"/>
 		<property name="com.jaspersoft.studio.field.label" value="cargo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cargos"/>
 	</field>
 	<field name="infraestructura" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="infraestructura"/>
 		<property name="com.jaspersoft.studio.field.label" value="infraestructura"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="infraestructura"/>
 	</field>
 	<field name="unidad_organizacional" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="unidad_organizacional"/>
 		<property name="com.jaspersoft.studio.field.label" value="unidad_organizacional"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="unidad_organizacional"/>
 	</field>
 	<field name="iduo" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="iduo"/>

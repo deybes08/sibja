@@ -91,6 +91,7 @@ import { GestorArchivosMemorandumComponent } from './pages/views/memorandum/gest
 import { FiltrarMemosPipe } from './pages/views/memorandum/filtrar-memos.pipe';
 import { GestorArchivosCondicionLaboralComponent } from './pages/views/condicionlaboral/gestor-archivos-condicion-laboral/gestor-archivos-condicion-laboral.component';
 import { NZ_I18N, es_ES } from 'ng-zorro-antd/i18n';
+import { ReporteAcefaliasMunicipiosComponent } from './pages/views/reportes-personal/reporteAcefaliasMunicipios/reporte-acefalias-municipios.component';
 
 @NgModule({
   declarations: [
@@ -147,7 +148,8 @@ import { NZ_I18N, es_ES } from 'ng-zorro-antd/i18n';
     GestorArchivosComponent,
     GestorArchivosMemorandumComponent,
     FiltrarMemosPipe,
-    GestorArchivosCondicionLaboralComponent
+    GestorArchivosCondicionLaboralComponent,
+    ReporteAcefaliasMunicipiosComponent
   ],
   imports: [
     AppRoutingModule,

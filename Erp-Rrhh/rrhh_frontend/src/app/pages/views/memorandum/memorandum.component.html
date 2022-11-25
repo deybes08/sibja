@@ -474,6 +474,7 @@
                     <b class="text-danger">*</b>
                     <label for="nroMemroandum">Coordinación</label>
                     <select
+                    [disabled]="editarMemorandum"
                     class="form-control small p-l-5 p-r-5"
                     name="infraestructura"
                     [compareWith]="compararInfraestructura"
@@ -517,7 +518,7 @@
             </div>
             <div class="col-md-12 p-l-5 p-r-5">
                 <mat-form-field appearance="standard">
-                <mat-label>Fecha de Recepcion</mat-label>
+                <mat-label>Fecha de Inicio Laboral:</mat-label>
                 <input
                 matInput [matDatepicker]="picker1"
                 [(ngModel)]="memorandumDesignacion.fechaRecepcion"
@@ -573,6 +574,7 @@
         <h4 class="modal-title">{{ titulo }}</h4>
     </div>
     <div class="modal-body">
+
         <div class="row">
             <div class="col-md-3">
                 <label>Departamento</label>
@@ -591,19 +593,19 @@
                 </select>
             </div>
             <div class="col-md-5">
-                <label>Municipio (Provincia)</label>
-                <nz-select
-                  nzShowSearch
-                  nzPlaceHolder="Seleccione una institución o centro de formación"
-                  name="municipio"
-                  [(ngModel)]="municipio"
-                >
+              <label>Municipio (Provincia)</label>
+              <nz-select
+                nzShowSearch
+                nzPlaceHolder="Seleccione un municipio"
+                name="municipio"
+                [(ngModel)]="municipio"
+              >
                 <nz-option
-                    *ngFor="let municipio of municipios"
-                    [nzLabel]="municipio.descripcion"
-                    [nzValue]="municipio"
+                  *ngFor="let municipio of municipios"
+                  [nzLabel]="municipio.descripcion"
+                  [nzValue]="municipio"
                 ></nz-option>
-                </nz-select>
+              </nz-select>
             </div>
             <div class="col-md-4">
                 <button
