@@ -32,4 +32,9 @@ public class AsignacionMunicipioServiceImpl implements IAsignacionMunicipioServi
     public List<AsignacionMunicipio> findMunicipiosAsignadosMemorandum(Long idMemorandum) {
         return asignacionMunicipioDao.findMunicipiosAsignadosMemorandum(idMemorandum);
     }
+
+    @Override
+    public void actulaizarItemMunicipio(Long idMunicipio, Long idMemorandum, Long idDetalleOrganigrama) {
+        asignacionMunicipioDao.actulaizarItemMunicipio(idMunicipio, idMemorandum, idDetalleOrganigrama);
+    }
 }

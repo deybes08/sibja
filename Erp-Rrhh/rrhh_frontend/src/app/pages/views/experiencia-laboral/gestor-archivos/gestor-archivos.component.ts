@@ -1,24 +1,27 @@
 import {Component, OnInit} from '@angular/core';
-import {TituloService} from '../titulo/titulo.service';
-import {Titulo} from '../../../entities/titulo';
+import {TituloService} from '../../titulo/titulo.service';
+import {Titulo} from '../../../../entities/titulo';
 import {ActivatedRoute, Params} from '@angular/router';
-import {CursoService} from '../curso/curso.service';
-import {Curso} from '../../../entities/curso';
-import {ExperienciaLaboralService} from '../experiencia-laboral/experiencia-laboral.service';
-import {ExperienciaLaboral} from '../../../entities/ExperienciaLaboral';
-import {environment} from '../../../../environments/environment';
+import {CursoService} from '../../curso/curso.service';
+import {Curso} from '../../../../entities/curso';
+import {ExperienciaLaboralService} from '../experiencia-laboral.service';
+import {ExperienciaLaboral} from '../../../../entities/ExperienciaLaboral';
+import {environment} from '../../../../../environments/environment';
 import {Location} from '@angular/common';
 import {NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
-import {catchError} from 'rxjs/operators';
+import {catchError, delay, finalize} from 'rxjs/operators';
 import {throwError} from 'rxjs';
 import swal from 'sweetalert2';
-import {FilePersonalService} from '../filepersonal/file-personal.service';
-import {LoginService} from '../login/login.service';
+import {FilePersonalService} from '../../filepersonal/file-personal.service';
+import {LoginService} from '../../login/login.service';
+import {getArchivoTamanioUnidad, getTamanioArchivo, validarTipoArchivo, validarTipoArchivoPdf} from '../CalculosUploadFile';
+import {HttpEventType} from '@angular/common/http';
+import {FilePersonal} from '../../../../entities/filepersonal';
 
 @Component({
   selector: 'app-gestor-archivos',
   templateUrl: './gestor-archivos.component.html',
-  styleUrls: ['../../../app.component.css']
+  styleUrls: ['../../../../app.component.css']
 })
 export class GestorArchivosComponent implements OnInit {
 
@@ -46,6 +49,17 @@ export class GestorArchivosComponent implements OnInit {
     idFilePersonal: undefined,
     tipo: 'pdf'
   };
+  filePersonal: FilePersonal;
+
+  /*********** Cargar Archivos **************/
+  modalUploadOptions: NgbModalOptions;
+  progreso: number;
+  archivos: any[] = [];
+  idExperienciaLaboral: number;
+  cargando: boolean;
+  estaDesabilitado: boolean;
+  smsArchivoNoValido: string;
+  rutaImagenDefault: string;
 
 
   constructor(
@@ -66,11 +80,19 @@ export class GestorArchivosComponent implements OnInit {
       centered: true,
       size: 'xl'
     };
+    this.modalUploadOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      centered: true,
+      size: 'xl'
+    };
   }
 
   ngOnInit() {
     this.rutaArchivoTitulos = `${environment.host}/api/titulo/uploads/`;
     this.rutaArchivoCursos = `${environment.host}/api/curso/uploads/`;
+    this.rutaImagenDefault = `${environment.host}/image/no-image.png`;
     this.rutaArchivoExperienciaLaboral = `${environment.host}/api/experiencia-laboral/uploads/`;
     this._activateRoute.params.subscribe((params: Params) => {
       this.idEmpleado = params.idempleado;
@@ -79,6 +101,7 @@ export class GestorArchivosComponent implements OnInit {
       this.rutaRetorno = url.toString();
     });
 
+    this.filePersonal =  new FilePersonal();
     this.getAllTitulos(this.idEmpleado);
     this.getAllCursos(this.idEmpleado);
     this.getAllExperienciaLaboral(this.idEmpleado);
@@ -90,6 +113,7 @@ export class GestorArchivosComponent implements OnInit {
   obtenerFilePersonal() {
     this._filePersonalService.getFilePersonalByIdPersona(this.idEmpleado).subscribe((data) => {
       this.idFilePersonal = data.idFilePersonal;
+      this.filePersonal = data;
     });
   }
 
@@ -202,5 +226,81 @@ export class GestorArchivosComponent implements OnInit {
 
   close(): void {
     this.ngModal.dismissAll();
+  }
+
+  /******** METODOS PARA SUBIR ARCHIVOS *******/
+
+  modalUpload (subirArchivo) {
+    this.ngModal.open(subirArchivo, this.modalUploadOptions);
+    this.archivos = [];
+    this.progreso = 0;
+    this.estaDesabilitado = false;
+    this.smsArchivoNoValido = '';
+  }
+
+  seleccionarArchivo(event) {
+    this.smsArchivoNoValido = '';
+    const reader = new FileReader();
+    if (event.target.files && event.target.files.length) {
+      if (!validarTipoArchivoPdf(event.target.files[0])) {
+        this.smsArchivoNoValido = 'El tipo de archivo no esta permitido';
+        // return;
+      }
+      const { name, size, type } = event.target.files[0];
+      const [file] = event.target.files;
+      reader.readAsDataURL(file);
+      reader.onload = () => {
+        this.archivos.push({
+          nombre: name,
+          tamanio: getTamanioArchivo(size) + ' ' + getArchivoTamanioUnidad(size),
+          tipo: type,
+          progreso: 0,
+          img: this.smsArchivoNoValido.length > 0 ? '' :  reader.result as string,
+          archivo: event.target.files[0],
+          error: this.smsArchivoNoValido
+        });
+      };
+    }
+  }
+
+  iniciarCarga() {
+    this.cargando = true;
+    this.estaDesabilitado = true;
+    this._filePersonalService.subirRespaldoPdf(this.archivos[0].archivo, this.idFilePersonal).pipe(
+      delay(2000),
+      finalize(() => {
+        // Do some work after complete...
+        this.cargando = false;
+        // this.archivos = [];
+        // this.idExperienciaLaboral = null;
+        // this.progreso = 0;
+        // this.getBuscarExperienciaLaboral();
+      })
+    )
+      .subscribe((event) => {
+        if (event.type === HttpEventType.UploadProgress) {
+          this.progreso = Math.round((event.loaded / event.total) * 100);
+        } else if (event.type === HttpEventType.Response) {
+          const response: any = event.body;
+          // this.ngModal.dismissAll();
+          this.obtenerFilePersonal();
+          swal.fire(
+            'El archivo se subio correctamente',
+            `<b>mensaje</b> : ${response.mensaje}`,
+            'success'
+          ).then(() => this.ngModal.dismissAll());
+        }
+      });
+  }
+
+  cancelarCarga(index: number) {
+    this.archivos.splice(index, 1);
+    this.progreso = 0;
+    this.smsArchivoNoValido = '';
+  }
+
+  cancelarTodasLasCargas() {
+    this.archivos.splice(0, this.archivos.length);
+    this.smsArchivoNoValido = '';
   }
 }

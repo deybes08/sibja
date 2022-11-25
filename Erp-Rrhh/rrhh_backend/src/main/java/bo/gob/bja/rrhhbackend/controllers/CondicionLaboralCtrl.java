@@ -1,22 +1,25 @@
 package bo.gob.bja.rrhhbackend.controllers;
 
+import java.io.IOException;
+import java.net.MalformedURLException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.UUID;
 
+import bo.gob.bja.rrhhbackend.services.*;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.core.io.Resource;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import bo.gob.bja.rrhhbackend.entities.CondicionLaboral;
 import bo.gob.bja.rrhhbackend.entities.Contrato;
@@ -25,12 +28,7 @@ import bo.gob.bja.rrhhbackend.entities.FilePersonal;
 import bo.gob.bja.rrhhbackend.entities.Planta;
 import bo.gob.bja.rrhhbackend.entities.RecindirCondicionLaboral;
 import bo.gob.bja.rrhhbackend.entities.TipoContrato;
-import bo.gob.bja.rrhhbackend.services.ICondicionLaboralService;
-import bo.gob.bja.rrhhbackend.services.IContratoService;
-import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
-import bo.gob.bja.rrhhbackend.services.IPlantaService;
-import bo.gob.bja.rrhhbackend.services.IRecindirCondicionLaboralService;
-import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api")
@@ -50,6 +48,9 @@ public class CondicionLaboralCtrl {
 
     @Autowired
     private IRecindirCondicionLaboralService recindirCondicionLaboralService;
+
+    @Autowired
+    private IUploadFileService uploadService;
 
     @GetMapping("/condicionlaboral/contrato/{page}/{tipoContrato}/{filePersonal}")
     public Page<Contrato> getContratoByFuenteFinanciamientoAndFilePersonal(@PathVariable Integer page, @PathVariable TipoContrato tipoContrato, @PathVariable FilePersonal filePersonal){
@@ -228,5 +229,64 @@ public class CondicionLaboralCtrl {
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("recindirCondicionLaboral", recindirCondicionLaboralNew);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/condicionlaboral/respaldo")
+    public ResponseEntity<?> updateRespaldo(@RequestParam MultipartFile respaldo, @RequestParam Long idCondicionLaboral) {
+        CondicionLaboral condicionLaboral = condicionLaboralService.findById(idCondicionLaboral);
+        Map<String, Object> response = new HashMap<>();
+
+        if (!respaldo.isEmpty()) {
+
+            String nombreArchivo = null;
+            try {
+                nombreArchivo = UUID.randomUUID().toString();
+                Path rutaArchivo = uploadService.getPath("condicionlaboral/" + nombreArchivo + ".jpg");
+                Files.copy(respaldo.getInputStream(), rutaArchivo);
+            } catch (IOException e) {
+                response.put("mensaje", "Error al subir la imagen del empleado");
+                response.put("error", e.getMessage().concat(": ").concat(e.getCause().getMessage()));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+
+            String nombreArchivoAnterior = condicionLaboral.getRutaResplado() + ".jpg";
+            uploadService.eliminarArchivos(nombreArchivoAnterior, "condicionlaboral");
+            condicionLaboral.setRutaResplado(nombreArchivo);
+            condicionLaboralService.save(condicionLaboral);
+
+            response.put("condicionlaboral", condicionLaboral);
+            response.put("mensaje", "Has subido correctamente la imagen: " + nombreArchivo);
+        }
+
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+
+    }
+
+    // Metodo para poder listar contratos con ruta respaldo distinto de null para el gestor de archivos
+    @GetMapping("/condicionlaboral/contratosrutarespaldo/{filePersonal}")
+    public List<Contrato> getContratosWithRutaRespaldo(@PathVariable FilePersonal filePersonal) {
+        return contratoService.findByRutaRespladoIsNullAndFilePersonal(filePersonal);
+    }
+
+    @GetMapping("/condicionlaboral/plantarutarespaldo/{filePersonal}")
+    public List<Planta> getPlantaWithRutaRespaldo(@PathVariable FilePersonal filePersonal) {
+        return plantaService.findByRutaRespladoIsNotNullAndFilePersonal(filePersonal);
+    }
+
+    @GetMapping("/condicionlaboral/uploads/{nombreArchivo:.+}")
+    public ResponseEntity<Resource> cargarRecurso(@PathVariable String nombreArchivo) {
+
+        Resource recurso = null;
+
+        try {
+            recurso = uploadService.cargarRecurso(nombreArchivo, "condicionlaboral");
+        } catch (MalformedURLException e) {
+            e.printStackTrace();
+        }
+
+        HttpHeaders cabecera = new HttpHeaders();
+        cabecera.add(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + recurso.getFilename() + "\"");
+
+        return new ResponseEntity<Resource>(recurso, cabecera, HttpStatus.OK);
     }
 }

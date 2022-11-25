@@ -1,139 +1,142 @@
 <panel title="{{tituloPanel}}">
-  <div class="panel-body">
-      <div class="row">
-          <div class="col-md-3 text-center">
-              <img 
-              *ngIf="empleado?.foto" 
-              src="{{rutaImagen+empleado.foto}}"
-              alt="{{empleado.foto}}" 
-              class="img-thumbnail rounded mx-auto" 
-              style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
-  
-              <img  
-              *ngIf="!empleado?.foto" 
-              src="{{rutaImagenDefault}}"
-              class="img-thumbnail rounded" 
-              style="width: 150px;">
-          </div>
-          <div class="col-md-4 text-left">
-              <div class="row">
-                  <b>
-                      <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                      <label>
-                          {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
-                      </label>
-                  </b>
-              </div>
-              <div class="row">
-                  <b>
-                      <label class="text-info mr-2">FECHA NACIMIENTO:</label>
-                      <label>
-                          {{empleado.fechaNacimiento}}
-                      </label>
-                  </b>
-              </div>
-              <div class="row">
-                  <b>
-                      <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                      <label>
-                          {{empleado.nroDocumento}} {{empleado.complemento}}
-                      </label>
-                  </b>
-              </div>
-              <div class="row">
-                  <b>
-                      <label class="text-info mr-2">TIPO SANGRE:</label>
-                      <label>
-                          {{empleado.tipoSangre}}
-                      </label>
-                  </b>
-              </div>
-              <div class="row">
-                  <b>
-                      <label class="text-info mr-2">CORREO:</label>
-                      <label>
-                          {{empleado.correoElectronico}}
-                      </label>
-                  </b>
-              </div>
-              <div class="row">
-                  <b>
-                      <label class="text-info mr-2">CELULAR:</label>
-                      <label>
-                          {{empleado.celular}}
-                      </label>
-                  </b>
-              </div>
-          </div>
-          <div class="col-md-4">
-              <div *ngIf="verContrato" class="text-center mt-3">
-                  <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
-                      <div class="stats-icon stats-icon-lg">
-                          <i class="fa fa-users fa-fw"></i>
-                      </div>
-                      <div class="stats-content">
-                          <div class="stats-title text-white-lighter text-center">
-                              <h4><b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b></h4>
-                          </div>
-                          <div class="stats-number text-center m-b-5">
-                              {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
-                          </div>
-                          <div class="stats-desc text-white-lighter text-center mt-1">
-                              <h5>{{ contratoInformacion.fechaInicio + '  -  ' + contratoInformacion.fechaFin }}</h5>
-                          </div>
-                      </div>
-                  </div>
-              </div>
-              <div *ngIf="verItem">
-                  <div class="widget widget-stats bg-gradient-green m-b-5">
-                      <div class="stats-icon stats-icon-lg">
-                          <i class="fa fa-users fa-fw"></i>
-                      </div>
-                      <div class="stats-content">
-                          <div class="stats-title text-white-lighter text-center">
-                              <h4><b>{{ 'ITEM: ' + itemInformacion.item }}</b></h4>
-                          </div>
-                          <div class="stats-number m-b-5 text-center">
-                              {{ plantaInformacion.organigramaDetalle.cargos.descripcion }}
-                          </div>
-                          <div class="stats-desc text-white-lighter mt-1 text-center">
-                              <h5>{{ plantaInformacion.organigramaDetalle.unidadorganizacional.descripcion }}</h5>
-                          </div>
-                      </div>
-                  </div>
-              </div>
-              <div *ngIf="verInactivo" class="text-center mt-3">
-                  <div class="widget widget-stats bg-gradient-orange-red m-b-5">
-                      <div class="stats-icon stats-icon-lg">
-                          <i class="fa fa-users fa-fw"></i>
-                      </div>
-                      <div class="stats-content">
-                        <div class="stats-title text-white-lighter text-center">
-                            <h4>Empleado en estado:</h4>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-3 text-center">
+                <img 
+                *ngIf="empleado?.foto" 
+                src="{{rutaImagen+empleado.foto}}"
+                alt="{{empleado.foto}}" 
+                class="img-thumbnail rounded mx-auto" 
+                style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
+    
+                <img  
+                *ngIf="!empleado?.foto" 
+                src="{{rutaImagenDefault}}"
+                class="img-thumbnail rounded" 
+                style="width: 150px;">
+            </div>
+            <div class="col-md-4 text-left">
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
+                        <label>
+                            {{empleado.primerApellido + " " + empleado.segundoApellido + " " + empleado.nombres}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">FECHA NACIMIENTO:</label>
+                        <label>
+                            {{empleado.fechaNacimiento}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">NRO. DOCUMENTO:</label>
+                        <label>
+                            {{empleado.nroDocumento}} {{empleado.complemento}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">TIPO SANGRE:</label>
+                        <label>
+                            {{empleado.tipoSangre}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">CORREO:</label>
+                        <label>
+                            {{empleado.correoElectronico}}
+                        </label>
+                    </b>
+                </div>
+                <div class="row">
+                    <b>
+                        <label class="text-info mr-2">CELULAR:</label>
+                        <label>
+                            {{empleado.celular}}
+                        </label>
+                    </b>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div *ngIf="verContrato" class="text-center mt-3">
+                    <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
+                        <div class="stats-icon stats-icon-lg">
+                            <i class="fa fa-users fa-fw"></i>
                         </div>
-                        <div class="stats-number m-b-5">
-                            PASIVO
-                        </div>
-                        <div class="stats-desc text-white-lighter text-center mt-1">
-                            <h5>No existe un item o contrato registrado en el sistema.</h5>
+                        <div class="stats-content">
+                            <div class="stats-title text-white-lighter text-center">
+                                <h4><b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b></h4>
+                            </div>
+                            <div class="stats-number text-center m-b-5">
+                                {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
+                            </div>
+                            <div class="stats-desc text-white-lighter text-center mt-1">
+                                <h5>{{ contratoInformacion.fechaInicio + '  -  ' + contratoInformacion.fechaFin }}</h5>
+                            </div>
                         </div>
                     </div>
-                  </div>
-              </div>
-          </div>
-      </div>
-      <div class="row p-b-5">
-          <div class="col-md-4 text-left">Total: {{total}}</div>
-          <div class="col-md-8 text-right">
-              <button 
-              href="javascript:void(0)" 
-              title="NUEVO REGISTRO DE MEMORANDUM" 
-              class="btn btn-md btn-primary mr-1" 
-              [hidden]="!verMemorandums" 
-              (click)="amMemorandum(undefined, am)">
-                  <i class="fa fa-plus"></i>
-              </button>
-              
+                </div>
+                <div *ngIf="verItem">
+                    <div class="widget widget-stats bg-gradient-green m-b-5">
+                        <div class="stats-icon stats-icon-lg">
+                            <i class="fa fa-users fa-fw"></i>
+                        </div>
+                        <div class="stats-content">
+                            <div class="stats-title text-white-lighter text-center">
+                                <h4><b>{{ 'ITEM: ' + itemInformacion.item }}</b></h4>
+                            </div>
+                            <div class="stats-number m-b-5 text-center">
+                                {{ plantaInformacion.organigramaDetalle.cargos.descripcion }}
+                            </div>
+                            <div class="stats-desc text-white-lighter mt-1 text-center">
+                                <h5>{{ plantaInformacion.organigramaDetalle.unidadorganizacional.descripcion }}</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div *ngIf="verInactivo" class="text-center mt-3">
+                    <div class="widget widget-stats bg-gradient-orange-red m-b-5">
+                        <div class="stats-icon stats-icon-lg">
+                            <i class="fa fa-users fa-fw"></i>
+                        </div>
+                        <div class="stats-content">
+                            <div class="stats-title text-white-lighter text-center">
+                                <h4>Empleado en estado:</h4>
+                            </div>
+                            <div class="stats-number m-b-5">
+                                PASIVO
+                            </div>
+                            <div class="stats-desc text-white-lighter text-center mt-1">
+                                <h5>No existe un item o contrato registrado en el sistema.</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row p-b-5">
+            <div class="col-md-4 text-left">
+                Total: {{total}}
+            </div>
+            <div class="col-md-8 text-right">
+                <button 
+                href="javascript:void(0)" 
+                title="NUEVO REGISTRO DE MEMORANDUM" 
+                class="btn btn-md btn-primary mr-1" 
+                [hidden]="!verMemorandums" 
+                (click)="amMemorandum(undefined, am)">
+                    <i class="fa fa-plus"></i>
+                </button>
+            
                 <button
                 href="javascript:void(0)"
                 title="NUEVO REGISTRO DE MEMORANDUM"
@@ -177,12 +180,12 @@
                 [(ngModel)]="tipoMemorandum"
                 (ngModelChange)="getTipoListaMemorandums()"
                 >
-                <option value="undefined" selected disabled>Elegir Tipo de Memorandum</option>
-                <option
-                *ngFor="let tipoMemorandum of tipoMemorandums"
-                [ngValue]="tipoMemorandum">
-                    {{tipoMemorandum.descripcion}}
-                </option>
+                    <option value="undefined" selected disabled>Elegir Tipo de Memorandum</option>
+                    <option
+                    *ngFor="let tipoMemorandum of tipoMemorandums"
+                    [ngValue]="tipoMemorandum">
+                        {{tipoMemorandum.descripcion}}
+                    </option>
                 </select>
             </div>
 
@@ -199,14 +202,14 @@
                 (keyup.enter)="getTipoListaMemorandums()"
                 [disabled]="!tipoMemorandum">
                     <span class="input-group-append">
-                    <button
-                    class="btn btn-info"
-                    type="button"
-                    title="BUSCAR"
-                    (click)="getTipoListaMemorandums()"
-                    [disabled]="!tipoMemorandum">
-                        <i class="fa fa-search"></i>
-                    </button>
+                        <button
+                        class="btn btn-info"
+                        type="button"
+                        title="BUSCAR"
+                        (click)="getTipoListaMemorandums()"
+                        [disabled]="!tipoMemorandum">
+                            <i class="fa fa-search"></i>
+                        </button>
                     </span>
                 </div>
             </div>
@@ -214,6 +217,7 @@
         <div class="alert alert-info" *ngIf="memorandums?.length == 0 && verMemorandums">
             <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
         </div>
+
         <div data-scrollbar="true" data-height="280px" *ngIf="verMemorandums">
             <div class="table-responsive">
                 <table class="table table-hover xs" *ngIf="memorandums?.length > 0">
@@ -238,8 +242,9 @@
                                     href="javascript:void(0)"
                                     title="SUBIR RESPALDO"
                                     (click)="modalUpload(memorandum, subirArchivo)"
+                                    [disabled]="!memorandum.condicionLaboral.estado"
                                 >
-                                <i class="fa fa-upload"></i>
+                                    <i class="fa fa-upload"></i>
                                 </button>
                             </td>
                         </tr>
@@ -428,8 +433,8 @@
                 Cerrar
         </button>
     </div>
-  </ng-template>
-  <!-- Fin Modal Memorandum -->
+</ng-template>
+<!-- Fin Modal Memorandum -->
 
 <!-- Modal Memorandum Designacion -->
 <ng-template #amDesignacion let-c="close" let-d="dismiss" >
@@ -556,8 +561,8 @@
                 Cerrar
         </button>
     </div>
-  </ng-template>
-  <!-- Fin Modal Memorandum Designacion -->
+</ng-template>
+<!-- Fin Modal Memorandum Designacion -->
 
 <!-- Modal Asignación Municipio -->
 <ng-template #asignar let-c="close" let-d="dismiss" >
@@ -669,8 +674,8 @@
             Cerrar
         </button>
     </div>
-  </ng-template>
-  <!-- Fin Modal Asignación Municipio -->
+</ng-template>
+<!-- Fin Modal Asignación Municipio -->
 
 <!-- Modal Reporte Asignación Municipio -->
 <ng-template #reporteAsignar let-c="close" let-d="dismiss" >

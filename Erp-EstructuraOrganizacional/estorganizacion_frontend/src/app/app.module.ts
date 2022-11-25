@@ -57,6 +57,7 @@ import { FuentefinanciamientoComponent } from './pages/views/fuentefinanciamient
 import { CategoriaComponent } from './pages/views/categoria/categoria.component';
 import { OrganofinanciadorComponent } from './pages/views/organofinanciador/organofinanciador.component';
 import { DetalleescalasalarialComponent } from './pages/views/detalleescalasalarial/detalleescalasalarial.component';
+import { NzSelectModule } from 'ng-zorro-antd/select';
 
 @NgModule({
   declarations: [
@@ -105,7 +106,8 @@ import { DetalleescalasalarialComponent } from './pages/views/detalleescalasalar
     MatDatepickerModule,
     MatFormFieldModule,
     MatMomentDateModule,
-    MatInputModule
+    MatInputModule,
+    NzSelectModule
   ],
   providers: [
     Title, 

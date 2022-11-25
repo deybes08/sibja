@@ -2,17 +2,17 @@
     <div class="panel-body">
         <div class="row">
             <div class="col-md-3 text-center">
-                <img 
-                *ngIf="empleado?.foto" 
+                <img
+                *ngIf="empleado?.foto"
                 src="{{rutaImagen+empleado.foto}}"
-                alt="{{empleado.foto}}" 
-                class="img-thumbnail rounded mx-auto" 
+                alt="{{empleado.foto}}"
+                class="img-thumbnail rounded mx-auto"
                 style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
-    
-                <img  
-                *ngIf="!empleado?.foto" 
+
+                <img
+                *ngIf="!empleado?.foto"
                 src="{{rutaImagenDefault}}"
-                class="img-thumbnail rounded" 
+                class="img-thumbnail rounded"
                 style="width: 150px;">
             </div>
             <div class="col-md-4 text-left">
@@ -36,7 +36,7 @@
                     <b>
                         <label class="text-info mr-2">NRO. DOCUMENTO:</label>
                         <label>
-                            {{empleado.nroDocumento}} {{empleado.complemento}} 
+                            {{empleado.nroDocumento}} {{empleado.complemento}}
                         </label>
                     </b>
                 </div>
@@ -122,32 +122,38 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="row p-b-5">
             <div class="col-md-4 text-left">Total {{total}}</div>
             <div class="col-md-8 text-right">
-                <a 
-                href="javascript:void(0)" 
-                title="NUEVO REGISTRO DE CONTRATO" 
-                class="btn btn-md btn-primary" 
-                (click)="amContrato(undefined,tipoContrato,am)" 
+                <a
+                href="javascript:void(0)"
+                title="NUEVO REGISTRO DE CONTRATO"
+                class="btn btn-md btn-primary"
+                (click)="amContrato(undefined,tipoContrato,am)"
                 [hidden]="!botonNuevoContrato">
                     <i class="fa fa-plus"></i>
                 </a>
 
-                <a 
-                href="javascript:void(0)" 
-                title="NUEVO REGISTRO DE PLANTA" 
-                class="btn btn-md btn-primary" 
-                (click)="amPlanta(undefined,amplanta)" 
+                <a
+                href="javascript:void(0)"
+                title="NUEVO REGISTRO DE PLANTA"
+                class="btn btn-md btn-primary"
+                (click)="amPlanta(undefined,amplanta)"
                 [hidden]="!botonNuevoPlanta">
                     <i class="fa fa-plus"></i>
                 </a>
-
-                <a 
-                href="javascript:void(0)" 
-                title="VOLVER A FILE PERSONAL" 
-                class="btn btn-md btn-black" 
+                <a
+                  title="VER ARCHIVOS CARGADOS"
+                  class="btn btn-md btn-black mr-1"
+                  [routerLink]="[rutaArchivoscondicionLaboral, empleado.idpersona]"
+                >
+                  <i class="fa fa-file"> GESTOR ARCHIVOS</i>
+                </a>
+                <a
+                href="javascript:void(0)"
+                title="VOLVER A FILE PERSONAL"
+                class="btn btn-md btn-black"
                 [routerLink]="[ruta]">
                     <i class="fa fa-arrow-left"></i>
                 </a>
@@ -157,10 +163,10 @@
         <div class="row p-b-5">
             <div class="col-md-4">
                 <label for="sexo">Condición Laboral</label>
-                <select 
-                name="tipo" 
-                class="form-control" 
-                [(ngModel)]="tipo" 
+                <select
+                name="tipo"
+                class="form-control"
+                [(ngModel)]="tipo"
                 (ngModelChange)="(opcionCombos(tipo))">
                     <option value="undefined" disabled>Elegir Condición laboral</option>
                     <option value="contrato">CONTRATO</option>
@@ -169,14 +175,14 @@
             </div>
             <div class="col-md-4" [hidden]="tipo!='contrato'">
                 <label>Tipo Contrato</label>
-                <select 
-                class="form-control small p-l-5 p-r-5" 
-                name="tipoContrato" 
-                [(ngModel)]="tipoContrato" 
+                <select
+                class="form-control small p-l-5 p-r-5"
+                name="tipoContrato"
+                [(ngModel)]="tipoContrato"
                 (ngModelChange)="(getContratos())">
                     <option value="undefined" disabled>Elegir Tipo Contrato</option>
-                    <option 
-                    *ngFor="let tipoContrato of tipoContratos" 
+                    <option
+                    *ngFor="let tipoContrato of tipoContratos"
                     [ngValue]="tipoContrato">
                         {{tipoContrato.tipoContrato}}
                     </option>
@@ -187,14 +193,14 @@
         <div class="row p-b-5" *ngIf="combosNuevoRegistro">
             <div class="col-md-4">
                 <label>Entidad</label>
-                <select 
-                class="form-control small p-l-5 p-r-5" 
-                name="entidad" 
-                [(ngModel)]="entidad" 
+                <select
+                class="form-control small p-l-5 p-r-5"
+                name="entidad"
+                [(ngModel)]="entidad"
                 (ngModelChange)="(getAllDasByEntidad(entidad))">
                     <option value="undefined" disabled>Elegir Entidad</option>
-                    <option 
-                    *ngFor="let entidad of entidades" 
+                    <option
+                    *ngFor="let entidad of entidades"
                     [ngValue]="entidad">
                         {{entidad.descripcion}}
                     </option>
@@ -203,14 +209,14 @@
 
             <div class="col-md-4">
                 <label>Dirección Administrativa</label>
-                <select 
-                class="form-control small p-l-5 p-r-5" 
-                name="direccionAdministrativa" 
-                [(ngModel)]="direccionAdministrativa" 
+                <select
+                class="form-control small p-l-5 p-r-5"
+                name="direccionAdministrativa"
+                [(ngModel)]="direccionAdministrativa"
                 (ngModelChange)="(getAllUnidadOrganizacionalByDa(direccionAdministrativa))">
                     <option value="undefined" disabled>Elegir Dirección Administrativa</option>
-                    <option 
-                    *ngFor="let direccionAdministrativa of direccionAdministrativas" 
+                    <option
+                    *ngFor="let direccionAdministrativa of direccionAdministrativas"
                     [ngValue]="direccionAdministrativa">
                         {{direccionAdministrativa.descripcion}}
                     </option>
@@ -219,14 +225,14 @@
 
             <div class="col-md-4">
                 <label>Unidad Organizacional</label>
-                <select 
-                class="form-control small p-l-5 p-r-5" 
-                name="unidadOrganizacional" 
-                [(ngModel)]="unidadOrganizacional" 
+                <select
+                class="form-control small p-l-5 p-r-5"
+                name="unidadOrganizacional"
+                [(ngModel)]="unidadOrganizacional"
                 (ngModelChange)="(validarBotones(tipo, unidadOrganizacional));obtenerCoordinacion()">
                     <option value="undefined" disabled>Elegir Unidad Organizacional</option>
-                    <option 
-                    *ngFor="let unidadOrganizacional of unidadesOrganizacionales" 
+                    <option
+                    *ngFor="let unidadOrganizacional of unidadesOrganizacionales"
                     [ngValue]="unidadOrganizacional">
                         {{unidadOrganizacional.descripcion}}
                     </option>
@@ -267,20 +273,29 @@
                             </td>
                             <td>
                                 <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="DAR BAJA ITEM" (click)="amRecindir(amrecindir, 'planta')" [hidden]="!planta.estado"><i class="fa fa-arrow-circle-down"></i></a>
+                                <button
+                                    class="btn btn-sm btn-primary ml-1"
+                                    href="javascript:void(0)"
+                                    title="SUBIR RESPALDO"
+                                    (click)="modalUpload(planta, subirArchivo)"
+                                    [disabled]="!planta.estado"
+                                >
+                                    <i class="fa fa-upload"></i>
+                                </button>
                             </td>
                         </tr>
                     </tbody>
                 </table>
 
-                <ngb-pagination 
-                    class="d-flex justify-content-center table-responsive" 
-                    *ngIf="plantas?.length>0" 
-                    (pageChange)="cambioPaginaPlanta($event)" 
-                    [collectionSize]="totalElements" 
+                <ngb-pagination
+                    class="d-flex justify-content-center table-responsive"
+                    *ngIf="plantas?.length>0"
+                    (pageChange)="cambioPaginaPlanta($event)"
+                    [collectionSize]="totalElements"
                     [(page)]="currenPage"
-                    [pageSize]="itemsPage" 
-                    [maxSize]="10" 
-                    [rotate]="true" 
+                    [pageSize]="itemsPage"
+                    [maxSize]="10"
+                    [rotate]="true"
                     [boundaryLinks]="true"
                     >
                     <ng-template ngbPaginationPrevious>Anterior</ng-template>
@@ -319,36 +334,45 @@
                                 <label class="label label-success" *ngIf="contrato.estado" >ACTIVO</label>
                             </td>
                             <td>
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-danger" 
-                                title="DAR BAJA" 
-                                (click)="amRecindir(amrecindir, 'contrato')" 
+                                <a
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-danger"
+                                title="DAR BAJA"
+                                (click)="amRecindir(amrecindir, 'contrato')"
                                 [hidden]="!contrato.estado">
                                     <i class="fa fa-arrow-circle-down"></i>
                                 </a>
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-warning ml-1" 
-                                title="EDITAR" 
-                                (click)="amContrato(contrato,tipoContrato,am)" 
+                                <a
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-warning ml-1"
+                                title="EDITAR"
+                                (click)="amContrato(contrato,tipoContrato,am)"
                                 [hidden]="!contrato.estado">
                                     <i class="fa fa-arrow-circle-down"></i>
                                 </a>
+                                <button
+                                    class="btn btn-sm btn-primary ml-1"
+                                    href="javascript:void(0)"
+                                    title="SUBIR RESPALDO"
+                                    (click)="modalUpload(contrato, subirArchivo)"
+                                    [disabled]="!contrato.estado"
+                                >
+                                  <i class="fa fa-upload"></i>
+                                </button>
                             </td>
                         </tr>
                     </tbody>
                 </table>
 
-                <ngb-pagination 
-                    class="d-flex justify-content-center table-responsive" 
-                    *ngIf="contratos?.length>0" 
-                    (pageChange)="cambioPaginaContrato($event)" 
-                    [collectionSize]="totalElements" 
+                <ngb-pagination
+                    class="d-flex justify-content-center table-responsive"
+                    *ngIf="contratos?.length>0"
+                    (pageChange)="cambioPaginaContrato($event)"
+                    [collectionSize]="totalElements"
                     [(page)]="currenPage"
-                    [pageSize]="itemsPage" 
-                    [maxSize]="10" 
-                    [rotate]="true" 
+                    [pageSize]="itemsPage"
+                    [maxSize]="10"
+                    [rotate]="true"
                     [boundaryLinks]="true"
                     >
                     <ng-template ngbPaginationPrevious>Anterior</ng-template>
@@ -372,19 +396,19 @@
             <div class="form-row">
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b>
-                    <label> 
+                    <label>
                         <b class="text-info">Cargo - Nro. Item</b>
                     </label>
-                    <select 
-                    class="form-control small p-l-5 p-r-5" 
-                    name="organigramaDetalle" 
-                    [(ngModel)]="planta.organigramaDetalle" 
-                    #organigrama="ngModel" 
-                    [ngClass]="{'is-invalid': organigrama?.errors && (organigrama?.touched || organigrama?.dirty), 'is-valid':organigrama?.valid}" 
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="organigramaDetalle"
+                    [(ngModel)]="planta.organigramaDetalle"
+                    #organigrama="ngModel"
+                    [ngClass]="{'is-invalid': organigrama?.errors && (organigrama?.touched || organigrama?.dirty), 'is-valid':organigrama?.valid}"
                     (ngModelChange)="cargarDatos(planta)"
                     required>
-                        <option 
-                        *ngFor="let organigramaDetalle of organigramaDetalles" 
+                        <option
+                        *ngFor="let organigramaDetalle of organigramaDetalles"
                         [ngValue]="organigramaDetalle">
                             {{ organigramaDetalle.cargos.descripcion + " - " + organigramaDetalle.item }}
                         </option>
@@ -416,8 +440,8 @@
                             {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.categorias.descripcion }}
                         </div>
                         <div class="col-md-4">
-                            <b class="text-info"> PUETO: </b> 
-                            {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.puestos.descripcion }} 
+                            <b class="text-info"> PUETO: </b>
+                            {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.puestos.descripcion }}
                         </div>
                         <div class="col-md-4">
                             <b class="text-info"> NIVEL ESCALA SALARIAL: </b>
@@ -435,18 +459,18 @@
         </form>
     </div>
     <div class="modal-footer">
-        <button 
-        class="btn btn-success" 
-        (click)="createPlanta()" 
+        <button
+        class="btn btn-success"
+        (click)="createPlanta()"
         [disabled]="myForm.invalid">
-            <i class="fas fa-check"></i> 
+            <i class="fas fa-check"></i>
             Guardar
         </button>
 
-        <button 
-        class="btn btn-danger" 
+        <button
+        class="btn btn-danger"
         (click)="close()">
-            <i class="fas fa-times"></i> 
+            <i class="fas fa-times"></i>
             Cerrar
         </button>
     </div>
@@ -467,16 +491,16 @@
                 <div class="form-group col-md-12">
                     <b class="text-danger">*</b>
                     <label><b>Número de contrato</b></label>
-                    <input 
-                    type="text" 
-                    [(ngModel)]="contrato.nroContrato" 
-                    name="nroContrato" 
-                    class="form-control" 
-                    placeholder="C-PBJA-4585" 
+                    <input
+                    type="text"
+                    [(ngModel)]="contrato.nroContrato"
+                    name="nroContrato"
+                    class="form-control"
+                    placeholder="C-PBJA-4585"
                     #nroContrato="ngModel"
-                    [ngClass]="{'is-invalid animated shake': nroContrato?.errors && (nroContrato?.touched || nroContrato?.dirty), 
-                    'is-valid':nroContrato?.valid}" 
-                    (ngModelChange)="contrato.nroContrato = $event.toUpperCase()"  
+                    [ngClass]="{'is-invalid animated shake': nroContrato?.errors && (nroContrato?.touched || nroContrato?.dirty),
+                    'is-valid':nroContrato?.valid}"
+                    (ngModelChange)="contrato.nroContrato = $event.toUpperCase()"
                     required>
                     <div class="invalid-feedback">
                         <strong *ngIf="nroContrato?.errors?.required">Campo requerido</strong>
@@ -491,7 +515,7 @@
                         name="infraestructura"
                         [(ngModel)]="infraestructura"
                         (ngModelChange)="getAllPiso()"
-                        [compareWith]="compararInfraestructura" 
+                        [compareWith]="compararInfraestructura"
                         [ngClass]="{'is-invalid animated shake': infraEs?.errors && (infraEs?.touched || infraEs?.dirty), 'is-valid':infraEs?.valid}"
                         required>
                             <option
@@ -551,19 +575,19 @@
                     </div>
                 </div>
                 <div class="form-group col-md-12 mt-2" *ngIf="nuevo">
-                    <b class="text-info">Cargo - Nro. Item</b>                    
-                    
-                    <select 
-                    class="form-control small p-l-5 p-r-5" 
-                    name="organigramaDetalle" 
-                    [(ngModel)]="contrato.organigramaDetalle" 
+                    <b class="text-info">Cargo - Nro. Item</b>
+
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="organigramaDetalle"
+                    [(ngModel)]="contrato.organigramaDetalle"
                     [compareWith]="compararItem"
-                    #detalle="ngModel" 
+                    #detalle="ngModel"
                     [ngClass]="{'is-invalid animated shake': detalle?.errors && (detalle?.touched || detalle?.dirty), 'is-valid':detalle?.valid}"
-                    (ngModelChange)="cargarDatos(contrato)"  
+                    (ngModelChange)="cargarDatos(contrato)"
                     required>
                         <option
-                        *ngFor="let organigramaDetalle of organigramaDetalles" 
+                        *ngFor="let organigramaDetalle of organigramaDetalles"
                         [ngValue]="organigramaDetalle">
                             {{organigramaDetalle.cargos.descripcion + '  -  ' + organigramaDetalle.item}}
                         </option>
@@ -578,7 +602,7 @@
                             <h4 class="text-center">INFORMACIÓN DEL CARGO</h4>
                         </div>
                     </div>
-                    
+
                     <div class="row mb-1 mt-2">
                         <div class="col-md-8">
                             <b class="text-info"> UNIDAD ORGANIZACIONAL: </b>
@@ -595,8 +619,8 @@
                             {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.categorias.descripcion }}
                         </div>
                         <div class="col-md-4">
-                            <b class="text-info"> PUESTO: </b> 
-                            {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.puestos.descripcion }} 
+                            <b class="text-info"> PUESTO: </b>
+                            {{ organigramaDetalleInformacion.organigramaDetalle.detalleEscalaSalarial.puestos.descripcion }}
                         </div>
                         <div class="col-md-4">
                             <b class="text-info"> NIVEL ESCALA SALARIAL: </b>
@@ -617,7 +641,7 @@
                             <h4 class="text-center">INFORMACIÓN DEL CARGO: {{ detalleOrg.cargos.descripcion }}</h4>
                         </div>
                     </div>
-                    
+
                     <div class="row mb-1 mt-2">
                         <div class="col-md-8">
                             <b class="text-info"> UNIDAD ORGANIZACIONAL: </b>
@@ -634,8 +658,8 @@
                             {{ detalleOrg.detalleEscalaSalarial.categorias.descripcion }}
                         </div>
                         <div class="col-md-4">
-                            <b class="text-info"> PUESTO: </b> 
-                            {{ detalleOrg.detalleEscalaSalarial.puestos.descripcion }} 
+                            <b class="text-info"> PUESTO: </b>
+                            {{ detalleOrg.detalleEscalaSalarial.puestos.descripcion }}
                         </div>
                         <div class="col-md-4">
                             <b class="text-info"> NIVEL ESCALA SALARIAL: </b>
@@ -654,21 +678,21 @@
                     <div>
                         <b class="text-danger">*</b><label for="fechainicio">Fecha Inicio</label>
                     </div>
-                    <input 
-                    [matDatepicker]="inicioDatepicker" 
-                    class="form-control" 
-                    [(ngModel)]="contrato.fechaInicio" 
-                    name="fechainicio" 
-                    style="display: inline; width:auto" 
+                    <input
+                    [matDatepicker]="inicioDatepicker"
+                    class="form-control"
+                    [(ngModel)]="contrato.fechaInicio"
+                    name="fechainicio"
+                    style="display: inline; width:auto"
                     #fechainicio="ngModel"
-                    [ngClass]="{'is-invalid': fechainicio?.errors && (fechainicio?.touched || fechainicio?.dirty), 'is-valid':fechainicio?.valid}" 
-                    readonly 
+                    [ngClass]="{'is-invalid': fechainicio?.errors && (fechainicio?.touched || fechainicio?.dirty), 'is-valid':fechainicio?.valid}"
+                    readonly
                     required>
-                    <mat-datepicker-toggle 
-                    [for]="inicioDatepicker" 
+                    <mat-datepicker-toggle
+                    [for]="inicioDatepicker"
                     style="z-index:1151 !important">
                     </mat-datepicker-toggle>
-                    
+
                     <mat-datepicker #inicioDatepicker></mat-datepicker>
                     <div class="invalid-feedback">
                     <strong *ngIf="fechainicio?.errors?.required">Campo requerido</strong>
@@ -679,19 +703,19 @@
                     <div>
                         <b class="text-danger">*</b><label for="fechafin">Fecha Fin</label>
                     </div>
-                    <input 
-                    [matDatepicker]="finDatepicker" 
-                    class="form-control" 
-                    [(ngModel)]="contrato.fechaFin" 
-                    name="fechafin" 
-                    style="display: inline; width:auto" 
+                    <input
+                    [matDatepicker]="finDatepicker"
+                    class="form-control"
+                    [(ngModel)]="contrato.fechaFin"
+                    name="fechafin"
+                    style="display: inline; width:auto"
                     #fechafin="ngModel"
-                    [ngClass]="{'is-invalid': fechafin?.errors && (fechafin?.touched || fechafin?.dirty), 'is-valid':fechafin?.valid}" 
-                    readonly 
+                    [ngClass]="{'is-invalid': fechafin?.errors && (fechafin?.touched || fechafin?.dirty), 'is-valid':fechafin?.valid}"
+                    readonly
                     required>
                     <mat-datepicker-toggle [for]="finDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
                     <mat-datepicker #finDatepicker></mat-datepicker>
-                    
+
                     <div class="invalid-feedback">
                     <strong *ngIf="fechafin?.errors?.required">Campo requerido</strong>
                     </div>
@@ -701,26 +725,26 @@
     </div>
 
     <div class="modal-footer">
-        <button 
+        <button
             *ngIf="nuevo"
             class="btn btn-success"
-            (click)="createContrato(tipocontrato)" 
+            (click)="createContrato(tipocontrato)"
             [disabled]="myForm.invalid">
-                <i class="fas fa-check"></i> 
+                <i class="fas fa-check"></i>
                 Guardar
         </button>
-        <button 
+        <button
             *ngIf="!nuevo"
             class="btn btn-warning"
-            (click)="editContrato(tipocontrato)" 
+            (click)="editContrato(tipocontrato)"
             [disabled]="myForm.invalid">
-                <i class="fas fa-edit"></i> 
+                <i class="fas fa-edit"></i>
                 Editar
         </button>
-        <button 
-        class="btn btn-danger" 
+        <button
+        class="btn btn-danger"
         (click)="close()">
-            <i class="fas fa-times"></i> 
+            <i class="fas fa-times"></i>
             Cerrar
         </button>
     </div>
@@ -739,15 +763,15 @@
         <form #myForm="ngForm">
             <div class="form-row">
                 <div class="form-group col-md-12">
-                    <b class="text-danger">*</b>   
+                    <b class="text-danger">*</b>
                     <label for="motivo">Motivo</label>
-                    <textarea 
-                    name="motivo" 
-                    class="form-control" 
-                    [(ngModel)]="recindirCondicionLaboral.motivo" 
-                    placeholder="Motivo" 
+                    <textarea
+                    name="motivo"
+                    class="form-control"
+                    [(ngModel)]="recindirCondicionLaboral.motivo"
+                    placeholder="Motivo"
                     #motivo="ngModel"
-                    [ngClass]="{'is-invalid': motivo?.errors && (motivo?.touched || motivo?.dirty), 'is-valid':motivo?.valid}" 
+                    [ngClass]="{'is-invalid': motivo?.errors && (motivo?.touched || motivo?.dirty), 'is-valid':motivo?.valid}"
                     required>
                     </textarea>
                     <div class="invalid-feedback">
@@ -758,30 +782,162 @@
         </form>
     </div>
     <div class="modal-footer">
-        <button 
-        class="btn btn-success" 
-        (click)="createRecindirCondicionLaboralContrato()" 
-        [disabled]="myForm.invalid" 
+        <button
+        class="btn btn-success"
+        (click)="createRecindirCondicionLaboralContrato()"
+        [disabled]="myForm.invalid"
         [hidden]="!btnRecindirContrato">
-            <i class="fas fa-check"></i> 
+            <i class="fas fa-check"></i>
             Guardar
         </button>
 
-        <button 
-        class="btn btn-success" 
-        (click)="createRecindirCondicionLaboralPlanta()" 
-        [disabled]="myForm.invalid" 
+        <button
+        class="btn btn-success"
+        (click)="createRecindirCondicionLaboralPlanta()"
+        [disabled]="myForm.invalid"
         [hidden]="!btnRecindirPlanta">
-            <i class="fas fa-check"></i> 
+            <i class="fas fa-check"></i>
             Guardar
         </button>
 
-        <button 
-        class="btn btn-danger" 
+        <button
+        class="btn btn-danger"
         (click)="close()">
-            <i class="fas fa-times"></i> 
+            <i class="fas fa-times"></i>
             Cerrar
         </button>
     </div>
 </ng-template>
 <!--Fin Modal Recindir Contrato-->
+
+<!--modal para subir archivo-->
+<ng-template #subirArchivo let-c="close" let-d="dismiss">
+  <div class="panel panel-inverse">
+    <div class="panel-heading">
+      <h4 class="panel-title">SUBIR ARCHIVO DE RESPALDO</h4>
+      <div class="panel-heading-btn">
+        <a href="javascript:;" class="btn btn-xs btn-icon btn-circle btn-danger" (click)="close()"><i class="fa fa-times"></i></a>
+      </div>
+    </div>
+    <div class="panel-body">
+      <div class="note note-yellow m-b-15">
+        <div class="note-icon f-s-20">
+          <i class="fa fa-lightbulb fa-2x"></i>
+        </div>
+        <div class="note-content">
+          <h4 class="m-t-5 m-b-5 p-b-2">Nota</h4>
+          <ul class="m-b-5 p-l-25">
+            <li>El tamaño máximo de archivo para cargas es <strong>5 MB</strong></li>
+            <li>Solo archivos de imagen (<strong>JPG, JPEG, BMP</strong>) están permitidos.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="row fileupload-buttonbar">
+        <div class="col-xl-7">
+          <button class="btn btn-primary fileinput-button m-r-3 boton" [disabled]="archivos.length >= 1">
+            <i class="fa fa-fw fa-plus"></i>
+            <span>Agregar archivos...</span>
+            <input
+              type="file"
+              accept=".jpg,.jpeg"
+              name="files[]"
+              multiple=""
+              (change)="seleccionarArchivo($event)"
+              [disabled]="archivos.length >= 1"
+            />
+          </button>
+          <button
+            class="btn btn-default cancel width-100 boton p-r-20 mr-2"
+            (click)="cancelarTodasLasCargas()"
+            [disabled]="progreso === 100"
+          >
+            <i class="fa fa-fw fa-trash"></i>
+            <span>Eliminar</span>
+          </button>
+          <!-- The global file processing state -->
+          <span class="fileupload-process"></span>
+        </div>
+        <!-- The global progress state -->
+        <div class="col-xl-5 fileupload-progress fade d-none d-xl-block">
+          <!-- The global progress bar -->
+          <div class="progress progress-striped active m-b-0" aria-valuenow="0">
+            <div class="progress-bar progress-bar-success" style="width:0%;"></div>
+          </div>
+          <!-- The extended global progress state -->
+          <div class="progress-extended">&nbsp;</div>
+        </div>
+      </div>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-condensed text-nowrap mb-0">
+        <thead>
+        <tr>
+          <th width="10%">VISTA PREVIA</th>
+          <th>INFORMACIÓN DEL ARCHIVO</th>
+          <th>PROGRESO DE CARGA</th>
+          <th width="1%"></th>
+        </tr>
+        </thead>
+        <tbody class="files">
+        <tr *ngIf="archivos.length == 0">
+          <td colspan="4" class="text-center text-muted p-t-30 p-b-30">
+            <div class="m-b-10"><i class="fa fa-file fa-3x"></i></div>
+            <div>Ningún archivo seleccionado</div>
+          </td>
+        </tr>
+        <tr class="template-upload fade show in" *ngFor="let archivo of archivos; let i = index ">
+          <td>
+              <span class="preview">
+                <img [src]="archivo.img" alt="" width="100" height="80">
+              </span>
+          </td>
+          <td>
+            <div class="bg-light rounded p-10 mb-2">
+              <dl class="m-b-0">
+                <dt class="text-inverse">Nombre del archivo:</dt>
+                <dd class="name">{{ archivo.nombre }}</dd>
+                <dt class="text-inverse m-t-10">Tamaño del archivo:</dt>
+                <dd class="size">{{ archivo.tamanio }}</dd>
+                <dt class="text-danger m-t-10" *ngIf="archivo.error"><span class="label label-danger mr-2">Error: </span> {{ smsArchivoNoValido }}</dt>
+              </dl>
+            </div>
+            <strong class="error text-danger h-auto d-block text-left"></strong>
+          </td>
+          <td>
+            <dl>
+              <dt class="text-inverse m-t-3">Progreso:</dt>
+              <dd class="m-t-5">
+                <div class="progress progress-sm progress-striped active rounded-corner"><div class="progress-bar progress-bar-primary" [ngStyle]="{'width.%': progreso, 'min-width': '40px'}">{{ progreso }}%</div></div>
+              </dd>
+            </dl>
+          </td>
+          <td nowrap="">
+
+            <button
+              class="btn btn-primary start width-100 p-r-20 m-r-3 boton"
+              (click)="iniciarCarga()"
+              [disabled]="estaDesabilitado || archivo.error"
+            >
+              <i class="fa fa-upload fa-fw" *ngIf="!cargando"></i>
+              <i class="fa fa-spinner fa-spin " *ngIf="cargando"> </i>
+              <span *ngIf="!cargando"> Iniciar</span>
+              <span *ngIf="cargando"> Subiendo</span>
+            </button>
+
+
+            <button
+              class="btn btn-default cancel width-100 boton p-r-20"
+              (click)="cancelarCarga(i)"
+              [disabled]="progreso === 100"
+            >
+              <i class="fa fa-trash fa-fw text-muted"></i>
+              <span>Cancelar</span>
+            </button>
+
+          </td>
+        </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</ng-template>

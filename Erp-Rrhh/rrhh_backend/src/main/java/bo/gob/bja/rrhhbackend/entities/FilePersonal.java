@@ -31,6 +31,9 @@ public class FilePersonal implements Serializable{
     private Long idFilePersonal;
     private LocalDate fechaCreacion;
 
+    @Column(length = 255, name = "ruta_respaldo_pdf", nullable = true)
+    private String rutaRespaldoPdf;
+
     @JsonIgnoreProperties(value={"filePersonal", "hibernateLazyInitializer", "handler"}, allowSetters=true)
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idpersona")
