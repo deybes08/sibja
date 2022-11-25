@@ -80,6 +80,7 @@ export class MemorandumComponent implements OnInit {
   cargandoReporte: Boolean = false;
   tituloReporte: string = 'Reporte de kardex de asignacion de municipios';
   tipo: string;
+  rutaMemorandum = '/memorandum';
 
   rutaImagen: string = `${environment.host}/api/uploads/img/`;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;

@@ -87,6 +87,8 @@ export class CondicionlaboralComponent implements OnInit {
 
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
+  tipoEmpleado: string;
+  rutaCondicionLaboral = '/condicionlaboral';
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -142,6 +144,7 @@ export class CondicionlaboralComponent implements OnInit {
     this.activateRoute.params.subscribe(
       (params: Params) => {
         this.getEmpleado(params.idempleado);
+        this.tipoEmpleado = params.tipo;
       }
     );
 
@@ -498,8 +501,8 @@ export class CondicionlaboralComponent implements OnInit {
   getInfraestrurasActivos() {
     this.infraestructuraService.getAllInfraestructuraActivos()
     .subscribe((response) => {
-      this.infraestructuras = response;  
-      
+      this.infraestructuras = response;
+
     })
   }
 

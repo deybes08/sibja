@@ -57,7 +57,6 @@ export class ReferenciaPersonalComponent implements OnInit {
     console.log(referenciaPersonal);
     // delete this.experienciaLaboral.referenciaPersonal;
     referenciaPersonal.idExperienciaLaboral = this.experienciaLaboral.idExperienciaLaboral;
-    console.log('data', referenciaPersonal);
     this._referenciaPersonalService.create(referenciaPersonal).subscribe((data: ReferenciaPersonal) => {
       swal.fire({
         title: 'Nuevo Registro',

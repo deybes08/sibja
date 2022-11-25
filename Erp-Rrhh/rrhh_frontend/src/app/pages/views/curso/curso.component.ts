@@ -25,7 +25,7 @@ import {HttpEventType} from '@angular/common/http';
 @Component({
   selector: "app-curso",
   templateUrl: "./curso.component.html",
-  styleUrls: ["../../../app.component.css"],
+  styleUrls: ["curso.component.css"],
   styles: [
     `nz-select {
       width: 100%;
