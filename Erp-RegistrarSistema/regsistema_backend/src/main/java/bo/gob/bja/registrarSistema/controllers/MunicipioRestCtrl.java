@@ -35,6 +35,11 @@ public class MunicipioRestCtrl {
         return municipioService.findAll();
     }
 
+    @GetMapping("/municipio/sinAsignar/{idDepartamento}/{idOrganigramaDetalle}")
+    public List<Municipio> municipiosSinAsignar(@PathVariable Long idDepartamento, @PathVariable Long idOrganigramaDetalle) {
+        return municipioService.findMunicipiosSinAsignar(idDepartamento, idOrganigramaDetalle);
+    }
+
     @GetMapping("/municipio/activos/{provincia}")
     public List<Municipio> municipiosActivosPorProvincia(@PathVariable Provincia provincia) {
         return municipioService.findByProvinciaAndEstadoTrue(provincia);

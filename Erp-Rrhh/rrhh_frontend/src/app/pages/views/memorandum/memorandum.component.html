@@ -437,8 +437,8 @@
                 Cerrar
         </button>
     </div>
-  </ng-template>
-  <!-- Fin Modal Memorandum -->
+</ng-template>
+<!-- Fin Modal Memorandum -->
 
 <!-- Modal Memorandum Designacion -->
 <ng-template #amDesignacion let-c="close" let-d="dismiss" >
@@ -474,7 +474,7 @@
                     <b class="text-danger">*</b>
                     <label for="nroMemroandum">Coordinación</label>
                     <select
-                    disabled="editarMemorandum"
+                    [disabled]="editarMemorandum"
                     class="form-control small p-l-5 p-r-5"
                     name="infraestructura"
                     [compareWith]="compararInfraestructura"
@@ -565,8 +565,8 @@
                 Cerrar
         </button>
     </div>
-  </ng-template>
-  <!-- Fin Modal Memorandum Designacion -->
+</ng-template>
+<!-- Fin Modal Memorandum Designacion -->
 
 <!-- Modal Asignación Municipio -->
 <ng-template #asignar let-c="close" let-d="dismiss" >
@@ -678,8 +678,8 @@
             Cerrar
         </button>
     </div>
-  </ng-template>
-  <!-- Fin Modal Asignación Municipio -->
+</ng-template>
+<!-- Fin Modal Asignación Municipio -->
 
 <!-- Modal Reporte Asignación Municipio -->
 <ng-template #reporteAsignar let-c="close" let-d="dismiss" >

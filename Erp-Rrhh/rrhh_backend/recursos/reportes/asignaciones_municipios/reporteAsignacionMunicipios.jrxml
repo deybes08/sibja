@@ -270,7 +270,7 @@ where p.id_justificacion =  $P{idJustificacion}]]>
 		<![CDATA[select p.*,m.*, od.*, c.descripcion as cargo, uo.descripcion as unidad_organizacional
 from nucleo.persona p 
 join rrhh.file_personal fp on fp.idpersona = p.idpersona 
-join rrhh.condicion_laboral cl on cl.idorganigramadetalle = fp.id_file_personal 
+join rrhh.condicion_laboral cl on cl.id_file_personal  = fp.id_file_personal 
 join rrhh.memorandum m on m.idpersona  = p.idpersona  
 join rrhh.memorandum_designacion md on md.id_memorandum = m.id_memorandum 
 join estructura_organizacional.organigrama_detalle od on od.idorganigramadetalle = cl.idorganigramadetalle 

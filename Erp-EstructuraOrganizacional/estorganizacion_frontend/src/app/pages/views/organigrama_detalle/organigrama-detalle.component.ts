@@ -2,7 +2,6 @@ import { Component, OnInit } from '@angular/core';
 import { FormControl } from '@angular/forms';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import Swal from 'sweetalert2';
-import { PaginadorService } from '../../../components/paginador/paginador.service';
 import { Cargo } from '../../../entities/cargo';
 import { DetalleEscalaSalarial } from '../../../entities/detalleescalasalarial';
 import { DireccionAdministrativa } from '../../../entities/direccionadministrativa';
@@ -25,11 +24,19 @@ import {LoginService} from '../login/login.service';
 import {catchError} from 'rxjs/operators';
 import {throwError} from 'rxjs';
 import swal from 'sweetalert2';
+import { DepartamentoService } from '../departamento/departamento.service';
+import { Departamento } from '../../../entities/Departamento';
+import { MunicipioService } from '../municipio/municipio.service';
+import { Municipio } from '../../../entities/Municipio';
+import { ItemMunicipio } from '../../../entities/ItemMunicipio';
 
 @Component({
   selector: "app-organigrama-detalle",
   templateUrl: "./organigrama-detalle.component.html",
-  styleUrls: ['../../../components/paginador/paginador.component.css']
+  styleUrls: ['../../../components/paginador/paginador.component.css'],
+  styles: [`nz-select {
+    width: 100%;
+  }`]
 })
 export class OrganigramaDetalleComponent implements OnInit {
   entidad: Entidad;
@@ -42,25 +49,32 @@ export class OrganigramaDetalleComponent implements OnInit {
   organigramas: Organigrama[];
   organigrama: Organigrama;
   organigramasDetalles: OrganigramaDetalle[];
-  organigramaDetalle: OrganigramaDetalle;
+  organigramaDetalle: OrganigramaDetalle = new OrganigramaDetalle();
+  escalaSalariales: EscalaSalarial[];
+  detalleEscalaSalariales: DetalleEscalaSalarial[];
+  escalaSalarial: EscalaSalarial;
+  cargos: Cargo[];
+  cargo: Cargo;
+  puestos: Puesto[];
+  puesto: Puesto;
+  departamentos: Departamento[];
+  departamento: Departamento;
+  municipios: Municipio[];
+  municipio: Municipio = new Municipio();
+  itemMunicipios: ItemMunicipio[];
+  itemMunicipio: ItemMunicipio;
+
   modalOptions: NgbModalOptions;
   total: number;
   titulo: String;
   nuevo: Boolean;
   tituloPanel: String = "ORGANIGRAMA DETALLE";
   cabecera: String;
-  cargos: Cargo[];
-  cargo: Cargo;
-  puestos: Puesto[];
-  puesto: Puesto;
   mostrarBotonNuevo: boolean = false;
   estadoBoton: Boolean;
   startDate = new FormControl(new Date());
   endDate = new FormControl(new Date());
   nombreEntidad: String;
-  escalaSalariales: EscalaSalarial[];
-  detalleEscalaSalariales: DetalleEscalaSalarial[];
-  escalaSalarial: EscalaSalarial;
   estadoItem: Boolean;
   habilitarBotonReporteEspecifico: boolean;
   habilitarBotonReporteGeneral: boolean;
@@ -68,10 +82,12 @@ export class OrganigramaDetalleComponent implements OnInit {
   reporteUrl: string;
   nombreReporte: string;
   modalOptionsReporte: NgbModalOptions;
+  modalOptionsAsignacion: NgbModalOptions;
   cargando: boolean;
   tipoReporte: string;
   disabledComboDirAdm: boolean;
   disabledComboUniOrg: boolean;
+  tituloModal: string;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -93,10 +109,11 @@ export class OrganigramaDetalleComponent implements OnInit {
     private organigramaService: OrganigramaService,
     private cargoService: CargoService,
     private puestoService: PuestoService,
-    private paginadorService: PaginadorService,
     private escalaSalarialService: EscalasalarialService,
     private destalleescalasalarialService: DestalleescalasalarialService,
-    private loginService: LoginService
+    private loginService: LoginService,
+    private departamentoService: DepartamentoService,
+    private municipioService: MunicipioService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -108,6 +125,12 @@ export class OrganigramaDetalleComponent implements OnInit {
       backdropClass: 'customBackdrop',
       keyboard: false,
       centered: true,
+      size: 'xl'
+    };
+    this.modalOptionsAsignacion = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
       size: 'xl'
     };
   }
@@ -286,7 +309,6 @@ export class OrganigramaDetalleComponent implements OnInit {
   }
   //Borrado logico de un registro
   delete(organigramaDetalle) {
-    console.log(organigramaDetalle.idorganigramadetalle);
     Swal.fire({
       title: 'Estás seguro?',
       text: '¡No podrás revertir esto!',
@@ -472,4 +494,93 @@ export class OrganigramaDetalleComponent implements OnInit {
     }
 
   }
+
+  //Modal para Crear nuevo Registro y para Actualizar
+  asignarMununicipio(
+    detalleOrganigrama,
+    asignacionMunicipio
+  ) {
+    this.organigramaDetalle = detalleOrganigrama;
+    this.ngModal.open(asignacionMunicipio, this.modalOptionsAsignacion);
+    
+    this.tituloModal = `Asignacion de municipios al item: ${this.organigramaDetalle.item}`;
+    this.getAllDepartamentosActivos();
+    this.getMunicipiosAsignados();
+  }
+
+  getAllDepartamentosActivos() {
+    this.departamentoService.getAllDepartamentosActivos()
+    .subscribe((response) => {
+      this.departamentos = response;
+      this.departamento = response[0];
+      this.getMunicipiosSinAsignar()
+    });
+  }
+
+  getMunicipiosSinAsignar() {
+    this.municipioService.getMunicipiosSinAsignar(this.departamento.idDepartamento, this.organigramaDetalle.idorganigramadetalle)
+    .subscribe((response) => {
+      this.municipios = response;
+      this.municipio = response[0];
+    });
+  }
+
+  getMunicipiosAsignados() {
+    this.organigramaDetService.getItemMunicipioAsignadosByDetalleOrganigrama(this.organigramaDetalle.idorganigramadetalle)
+    .subscribe((response) => {
+      this.itemMunicipios = response;
+    });
+  }
+
+  createItemMunicipio(): void {
+
+    this.itemMunicipio = new ItemMunicipio();
+    this.itemMunicipio.municipio = this.municipio;
+    this.itemMunicipio.organigramaDetalle = this.organigramaDetalle;
+
+    this.organigramaDetService.createItemMunicipio(this.itemMunicipio)
+    .subscribe((response) => {
+      Swal.fire({
+        title: 'Nuevo Registro',
+        html:
+        `<b>${response.itemMunicipio.municipio.descripcion}</b>: Se ha creado correctamente en la Base de Datos`,
+        icon: 'success',
+        confirmButtonColor: '#3085d6',
+        confirmButtonText: 'Si'
+      })
+      .then((result) => {
+        if (result.value) {
+          this.getMunicipiosAsignados();
+          this.getMunicipiosSinAsignar();
+        }
+      });
+    });
+  }
+
+  deleteItemMunicipio(itemMunicipio) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: '¡No podrás revertir esto!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, elimínalo!'
+    })
+    .then((result) => {
+      if (result.value) {
+        this.organigramaDetService.deleteItemMunicipio(itemMunicipio.idItemMunicipio)
+        .subscribe((response) => {
+          swal.fire('Eliminado!', `${response.mensaje}`, 'success')
+          .then((result) => {
+            if(result.value){
+              this.getMunicipiosAsignados();
+              this.getMunicipiosSinAsignar();
+            }
+          });
+        })
+      }
+    });
+  }
+
 }
