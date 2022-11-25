@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalle_documento" pageWidth="568" pageHeight="792" columnWidth="528" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="2a02214c-ee5c-4431-af64-1d96cd34c4da">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="localhost_05"/>
+	<style name="Style1" backcolor="#F8BFBF" fontName="Arial">
+		<conditionalStyle>
+			<conditionExpression><![CDATA[$F{activo} == true]]></conditionExpression>
+			<style backcolor="#C4FCCD"/>
+		</conditionalStyle>
+	</style>
+	<parameter name="idpersona" class="java.lang.Long" nestedType="java.lang.Long"/>
+	<queryString language="SQL">
+		<![CDATA[SELECT da.id_documento_asignacion,
+	da.activo,
+	da.nro_documento_asignacion,
+	da.fecha_asignacion
+FROM rrhh.documento_asignacion da
+WHERE 
+	 da.idpersona =  $P{idpersona}]]>
+	</queryString>
+	<field name="id_documento_asignacion" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_documento_asignacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_documento_asignacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="documento_asignacion"/>
+	</field>
+	<field name="activo" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="activo"/>
+		<property name="com.jaspersoft.studio.field.label" value="activo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="documento_asignacion"/>
+	</field>
+	<field name="nro_documento_asignacion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nro_documento_asignacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="nro_documento_asignacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="documento_asignacion"/>
+	</field>
+	<field name="fecha_asignacion" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_asignacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_asignacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="documento_asignacion"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="11" splitType="Stretch">
+			<textField textAdjust="StretchHeight">
+				<reportElement style="Style1" stretchType="ContainerHeight" mode="Opaque" x="88" y="-19" width="50" height="10" uuid="ac17f60f-7ef6-4164-a1a8-9eac2ae39823">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="5" bottomPadding="0" rightPadding="0">
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fecha_asignacion}==null?"":$F{fecha_asignacion}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement style="Style1" stretchType="ContainerHeight" mode="Opaque" x="48" y="-19" width="40" height="10" uuid="f67c174d-6b25-4e3c-be8f-0cec6a7bfd76">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="984833c4-e8f0-4cbe-a5fb-ec557aab02ae"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="5" bottomPadding="0" rightPadding="0">
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{activo}==true?"ACTIVO":"INACTIVO"]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement style="Style1" stretchType="ContainerHeight" mode="Opaque" x="-20" y="-19" width="68" height="10" uuid="96e5c272-33d2-4080-a236-7f9149cd5575">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="34554832-33b5-4d76-9409-f585b9bf6b31"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="5" bottomPadding="0" rightPadding="0">
+					<topPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.1" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<font fontName="Arial" size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nro_documento_asignacion}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement style="Style1" mode="Opaque" x="138" y="-19" width="410" height="10" uuid="96ee46c6-3150-443d-a4fe-af2c5797bb51">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<subreportParameter name="id_documento_asignacion">
+					<subreportParameterExpression><![CDATA[$F{id_documento_asignacion}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["recursos/reportes/kardex_establecimiento_salud/detalle_establecimiento_salud.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>
