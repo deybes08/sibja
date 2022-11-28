@@ -215,7 +215,7 @@ where m.idpersona = 413]]>
 		<![CDATA[select idpersona, nro_documento, extension, complemento, nombres, primer_apellido, segundo_apellido, correo_electronico, celular, direccion, fecha_nacimiento,
 genero, tipo_documento, 
 case when estado then 'ACTIVO'::varchar
-when estado=false then 'INACTIVO'::varchar
+when estado=false then 'PASIVO'::varchar
 when estado isnull then 'SIN CONDICIÓN LABORAL'::varchar  end as estado
 from rrhh.f_buscador_administrativos(
 	'%'
