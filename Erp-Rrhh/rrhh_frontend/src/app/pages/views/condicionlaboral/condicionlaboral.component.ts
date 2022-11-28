@@ -112,6 +112,8 @@ export class CondicionlaboralComponent implements OnInit {
   rutaArchivoscondicionLaboral = '/gestorarchivoscondicion';
   cargando: boolean;
 
+  nzDrawer: boolean;
+
   constructor(
       private empleadoService: EmpleadoService,
       private condicionLaboralService: CondicionlaboralService,
@@ -139,6 +141,7 @@ export class CondicionlaboralComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.nzDrawer = false;
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
 
     this.activateRoute.params.subscribe(
