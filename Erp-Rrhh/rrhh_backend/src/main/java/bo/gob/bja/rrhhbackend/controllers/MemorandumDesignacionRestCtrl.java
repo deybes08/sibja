@@ -225,8 +225,8 @@ public class MemorandumDesignacionRestCtrl {
             asignacionMunicipioActual.setActivo(asignacionMunicipio.getActivo());
 
             // Baja en la tabla municipio
-            asignacionMunicipioService.actulaizarItemMunicipio(idMunicipio,
-                    asignacionMunicipio.getMemorandumDesignacion().getIdMemorandum(), idOrganigramaDetalle);
+            // asignacionMunicipioService.actulaizarItemMunicipio(idMunicipio,
+            //         asignacionMunicipio.getMemorandumDesignacion().getIdMemorandum(), idOrganigramaDetalle);
 
             asignacionMunicipioUpdate = asignacionMunicipioService.save(asignacionMunicipioActual);
         } catch (DataAccessException e) {
