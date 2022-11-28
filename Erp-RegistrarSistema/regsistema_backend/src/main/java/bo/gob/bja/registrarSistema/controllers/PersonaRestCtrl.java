@@ -76,7 +76,8 @@ public class PersonaRestCtrl {
         Map<String, Object> response = new HashMap<>();
 
         usuario.setPersona(personaService.findById(usuario.getPersona().getIdpersona()));
-        usuario.setClave(passwordEncoder.encode(usuario.getClave()));
+        usuario.setUsuario(usuario.getUsuario().replaceAll("\\s",""));
+        usuario.setClave(passwordEncoder.encode(usuario.getUsuario().replaceAll("\\s","")));
 
         try {
             usuairoNew = usuarioService.save(usuario);
