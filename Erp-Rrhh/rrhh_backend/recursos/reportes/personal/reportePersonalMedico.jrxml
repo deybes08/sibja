@@ -781,7 +781,7 @@ where m.idpersona = 413]]>
 					<font size="5" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Nro. Doc: "+$F{nro_documento} +" "+ $F{complemento}+$F{extension}+"\n"
+				<textFieldExpression><![CDATA["Nro. Doc: "+$F{nro_documento} +" "+ $F{complemento}+" "+$F{extension}+"\n"
 +$F{nombres} +" "+$F{primer_apellido}+" "+$F{segundo_apellido} +"\n"
 +"ITEM:  "+$F{item}+"\n"+
 "CARGO: "+$F{cargo} +"\n"+
