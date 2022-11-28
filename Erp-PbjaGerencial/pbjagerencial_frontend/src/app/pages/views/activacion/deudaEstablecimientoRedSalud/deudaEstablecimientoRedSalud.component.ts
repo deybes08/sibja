@@ -1,31 +1,27 @@
-import { CentroSalud } from './../../../../entities/centroSalud';
-import { RedSalud } from './../../../../entities/redSalud';
-import { Municipio } from './../../../../entities/municipio';
-import { Provincia } from './../../../../entities/provincia';
-import { RedSaludService } from './../../services/redSalud/redSalud.service';
-import { MunicipioService } from './../../services/municipio/municipio.service';
-import { CentroSaludService } from './../../services/centroSalud/centroSalud.service';
-import { ProvinciaService } from './../../services/provincia/provincia.service';
 import { Component, OnInit } from '@angular/core';
 import { verificadorFiltroReporte } from '../../../../config/constantes';
 import { Activacion } from '../../../../entities/activacion';
+import { CentroSalud } from '../../../../entities/centroSalud';
 import { Departamento } from '../../../../entities/departamento';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
+import { RedSalud } from '../../../../entities/redSalud';
 import { Usuario } from '../../../../entities/usuario';
 import { LoginService } from '../../login/login.service';
+import { CentroSaludService } from '../../services/centroSalud/centroSalud.service';
+import { RedSaludService } from '../../services/redSalud/redSalud.service';
 import { UsuarioService } from '../../usuario/usuario.service';
 import { ActivacionService } from '../activacion.service';
 
 @Component({
-  selector: 'app-deudaEstablecimiento',
-  templateUrl: './deudaEstablecimiento.component.html'
+  selector: 'app-deudaEstablecimientoRedSalud',
+  templateUrl: './deudaEstablecimientoRedSalud.component.html'
 })
-export class DeudaEstablecimientoComponent implements OnInit {
+export class DeudaEstablecimientoRedSaludComponent implements OnInit {
 
-  tituloPanel :String = "Deuda Establecimientos Obs";
+  tituloPanel :String = "Deuda Establecimientos Obs x Red Salud";
   titulo: String;
   reporteURL: string;
-  nombreReporte: string = 'DeudaEstablecimiento';
+  nombreReporte: string = 'DeudaEstablecimientoRedSalud';
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
   deshabilitar: Boolean = false;
@@ -34,13 +30,9 @@ export class DeudaEstablecimientoComponent implements OnInit {
   dactivacions: Activacion[];
   dactivacion: Activacion;
   ddepartamentos: Departamento[];
-  dprovincias: Provincia[];
-  dmunicipios: Municipio[];
   dredSaluds: RedSalud[];
   dcentroSaluds: CentroSalud[];
   ddepartamento: Departamento;
-  dprovincia: Provincia;
-  dmunicipio: Municipio;
   dredSalud: RedSalud;
   dcentroSalud: CentroSalud;
   /*Usuario*/
@@ -52,9 +44,7 @@ export class DeudaEstablecimientoComponent implements OnInit {
   dgestion: string;
 
   constructor(private activacionService: ActivacionService, private loginService : LoginService,private usuarioService: UsuarioService,
-    private provinciaService: ProvinciaService, private municipioService: MunicipioService, private redSaludService: RedSaludService, 
-    private centroSaludService: CentroSaludService) {
-
+    private redSaludService: RedSaludService, private centroSaludService: CentroSaludService) {
     }
 
   ngOnInit() {   
@@ -76,32 +66,6 @@ export class DeudaEstablecimientoComponent implements OnInit {
     .subscribe((response) => {
       this.ddepartamentos = response.departamentos;
     });
-  }
-
-  getAllProvincias(departamento) {
-    this.dparametrosReporte.provincia = "undefined";
-    this.dparametrosReporte.municipio = "undefined";
-    if(departamento === undefined || departamento === "undefined"){
-      this.dprovincias = [];
-      this.dmunicipios = [];
-    }else{
-      this.provinciaService.getAllProvincias(departamento.codigo)
-      .subscribe((response) => {
-        this.dprovincias = response;
-      });
-    }
-  }
-
-  getAllMunicipios(provincia) {    
-    this.dparametrosReporte.municipio = "undefined";
-    if(provincia === undefined || provincia === "undefined"){
-      this.dmunicipios = [];
-    }else{
-      this.municipioService.getAllMunicipios(provincia.id)
-      .subscribe((response) => {
-        this.dmunicipios = response;
-      });
-   }
   }
 
   getAllRedSaluds(departamento) {
@@ -151,7 +115,7 @@ export class DeudaEstablecimientoComponent implements OnInit {
   }
 
   getMontoAdeudadoEstablecimiento(){
-    this.activacionService.getMontoAdeudadoEstablecimiento(this.dparametrosReporte).subscribe( data=> {
+    this.activacionService.getMontoAdeudadoEstablecimientoRedSalud(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;

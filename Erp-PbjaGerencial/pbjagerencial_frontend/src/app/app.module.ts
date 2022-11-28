@@ -1,5 +1,7 @@
-import { DeudaEstablecimientoComponent } from './pages/views/activacion/deudaEstablecimiento/deudaEstablecimiento.component';
-import { SeguimientoObsActComponent } from './pages/views/activacion/seguimientoObsAct/seguimientoObsAct.component';
+import { DeudaEstablecimientoRedSaludComponent } from './pages/views/activacion/deudaEstablecimientoRedSalud/deudaEstablecimientoRedSalud.component';
+import { DeudaEstablecimientoDeptoComponent } from './pages/views/activacion/deudaEstablecimientoDepto/deudaEstablecimientoDepto.component';
+import { SeguimientoObsActRedSaludComponent } from './pages/views/activacion/seguimientoObsActRedSalud/seguimientoObsActRedSalud.component';
+import { SeguimientoObsActDeptoComponent } from './pages/views/activacion/seguimientoObsActDepto/seguimientoObsActDepto.component';
 // Core Module
 import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -102,8 +104,10 @@ import { ObservacionActComponent } from './pages/views/activacion/observacionAct
     SeguimientoActPagEstablecimientoComponent,
     KardexbeneficiarioComponent,
     ObservacionActComponent,
-    SeguimientoObsActComponent,
-    DeudaEstablecimientoComponent
+    SeguimientoObsActDeptoComponent,
+    SeguimientoObsActRedSaludComponent,
+    DeudaEstablecimientoDeptoComponent,
+    DeudaEstablecimientoRedSaludComponent
 
   ],
   imports: [

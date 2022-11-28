@@ -1,6 +1,7 @@
-import { Seguimiento } from './entities/seguimiento';
-import { DeudaEstablecimientoComponent } from './pages/views/activacion/deudaEstablecimiento/deudaEstablecimiento.component';
-import { SeguimientoObsActComponent } from './pages/views/activacion/seguimientoObsAct/seguimientoObsAct.component';
+import { DeudaEstablecimientoRedSaludComponent } from './pages/views/activacion/deudaEstablecimientoRedSalud/deudaEstablecimientoRedSalud.component';
+import { DeudaEstablecimientoDeptoComponent } from './pages/views/activacion/deudaEstablecimientoDepto/deudaEstablecimientoDepto.component';
+import { SeguimientoObsActRedSaludComponent } from './pages/views/activacion/seguimientoObsActRedSalud/seguimientoObsActRedSalud.component';
+import { SeguimientoObsActDeptoComponent } from './pages/views/activacion/seguimientoObsActDepto/seguimientoObsActDepto.component';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
@@ -55,8 +56,10 @@ const routes: Routes = [
   { path: 'kardexbeneficiario', component: KardexbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Kardex Beneficiario ' } },
   
   { path: 'observacionActivacion', component: ObservacionActComponent, canActivate:[AuthGuard], data: { title: 'Observacion Activacion ' } },
-  { path: 'seguimientoObsAtivacion', component: SeguimientoObsActComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento OBS Activacion ' } },
-  { path: 'deudaEstablecimiento', component: DeudaEstablecimientoComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento ' } }
+  { path: 'seguimientoObsActDepto', component: SeguimientoObsActDeptoComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento OBS Activacion Depto' } },
+  { path: 'seguimientoObsActRedSalud', component: SeguimientoObsActRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento OBS Activacion Red Salud' } },
+  { path: 'deudaEstablecimientoDepto', component: DeudaEstablecimientoDeptoComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Depto' } },
+  { path: 'deudaEstablecimientoRedSalud', component: DeudaEstablecimientoRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Red Salud' } }
 
 ];
 

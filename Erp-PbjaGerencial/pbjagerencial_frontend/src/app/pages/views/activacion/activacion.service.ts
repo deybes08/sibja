@@ -34,8 +34,8 @@ private host = `${environment.host}/api/activacion`;
     );
   }
 
-  getSeguimientoObsActivacion(parametrosReporte:ParametrosReporte): Observable<any> {
-    return this.http.post<any>(`${this.host}/seguimientoObsActivacion`,parametrosReporte,httpOptionsPDF).pipe(
+  getSeguimientoObsAtendidasDepto(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/seguimientoObsAtendidasDepto`,parametrosReporte,httpOptionsPDF).pipe(
         catchError(e=>{
         console.log(e.error.mensaje);
         Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
@@ -44,8 +44,28 @@ private host = `${environment.host}/api/activacion`;
     );
   }
 
-  getMontoAdeudadoEstablecimiento(parametrosReporte:ParametrosReporte): Observable<any> {
-    return this.http.post<any>(`${this.host}/montoAdeudadoEstablecimiento`,parametrosReporte,httpOptionsPDF).pipe(
+  getSeguimientoObsAtendidasRedSalud(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/seguimientoObsAtendidasRedSalud`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+        })
+    );
+  }
+
+  getMontoAdeudadoEstablecimientoDepto(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/montoAdeudadoEstablecimientoDepto`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+        })
+    );
+  }
+
+  getMontoAdeudadoEstablecimientoRedSalud(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/montoAdeudadoEstablecimientoRedSalud`,parametrosReporte,httpOptionsPDF).pipe(
         catchError(e=>{
         console.log(e.error.mensaje);
         Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');

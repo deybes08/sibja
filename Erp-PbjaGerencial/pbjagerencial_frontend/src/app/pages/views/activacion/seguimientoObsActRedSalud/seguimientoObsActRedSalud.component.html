@@ -24,42 +24,16 @@
       </div>
     </div>  
 
-    <div class="col-md-2"> 
+    <div class="col-md-3"> 
       <div class="input-group">
         <label class="col-form-label text-right p-r-5">Departamento : </label>
         <select class="form-control" [(ngModel)]="ddepartamento" name="departamento" 
-        (ngModelChange)="getAllProvincias(ddepartamento); getAllRedSaluds(ddepartamento); dparametrosReporte.departamento = ddepartamento.codigo">
+        (ngModelChange)="getAllRedSaluds(ddepartamento); dparametrosReporte.departamento = ddepartamento.codigo">
           <option value="undefined" selected>Todos</option>
           <option *ngFor="let dato of ddepartamentos" [ngValue]="dato">{{dato.descripcion}}</option>
         </select>
       </div>
     </div>
-
-    <div class="col-md-3 "> 
-      <div class="input-group">
-        <label class="col-form-label text-right p-r-5">Provincia : </label>
-        <select class="form-control" [(ngModel)]="dprovincia" name="provincia" 
-        (ngModelChange)="getAllMunicipios(dprovincia); dparametrosReporte.provincia = dprovincia.codigo">
-          <option value="undefined" selected>Todos</option>
-          <option *ngFor="let dato of dprovincias" [ngValue]="dato">{{dato.descripcion}}</option>
-        </select>
-      </div>
-    </div>
-
-    <div class="col-md-3 "> 
-      <div class="input-group">
-        <label class="col-form-label text-right p-r-5">Municipio : </label>
-        <select class="form-control" [(ngModel)]="dmunicipio" name="municipio"
-        (ngModelChange)="dparametrosReporte.municipio = dmunicipio.codigo">
-          <option value="undefined" selected>Todos</option>
-          <option *ngFor="let dato of dmunicipios" [ngValue]="dato">{{dato.descripcion}}</option>
-        </select>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="row p-b-5">      
 
     <div class="col-md-3 "> 
       <div class="input-group">
@@ -72,6 +46,10 @@
       </div>
     </div>
 
+  </div>
+
+  <div class="row p-b-5">      
+
     <div class="col-md-3 "> 
       <div class="input-group">
         <label class="col-form-label text-right p-r-5">Centro de Salud : </label>
@@ -83,7 +61,7 @@
       </div>
     </div>
 
-    <div class="col-md-3">
+    <div class="col-md-6">
       
     </div>
 
