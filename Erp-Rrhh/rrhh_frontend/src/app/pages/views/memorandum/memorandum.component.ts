@@ -205,7 +205,6 @@ export class MemorandumComponent implements OnInit {
   getAllMemorandums(idFile: number) {
     this.memorandumService.getAllMemorandumsByIdFilePersonal(idFile).subscribe((data) => {
       this.habilitarBotonNuevoMemorandum = data.some(memo => memo.cerrado === false);
-      console.log('dataMemos', data);
     });
   }
   getCondicionLaboral() {
