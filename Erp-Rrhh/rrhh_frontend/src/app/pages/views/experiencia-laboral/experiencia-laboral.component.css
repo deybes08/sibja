@@ -28,6 +28,10 @@
   padding: 0;
   padding-left: 60px;
 }
- .th-nro {
-   width: 55px;
- }
+.th-nro {
+ width: 55px;
+}
+.nav-item .menu-activo {
+  border-bottom: 3px #00acac solid;
+}
+

@@ -89,7 +89,7 @@
                     class="btn btn-blue mr-1 boton"
                     title="Condición Laboral"
                     (click)="agregarValorBusqueda(administrativo.nroDocumento)"
-                    [routerLink]="[ruta, administrativo.idpersona]"
+                    [routerLink]="[ruta, administrativo.idpersona, tipo]"
                   >
                     <i class="fa fa-trophy"></i>
                     Condición Laboral
@@ -173,7 +173,7 @@
                     class="btn btn-blue mr-1 boton"
                     title="Condición Laboral"
                     (click)="agregarValorBusqueda(medico.nroDocumento)"
-                    [routerLink]="[ruta, medico.idpersona]"
+                    [routerLink]="[ruta, medico.idpersona, tipo]"
                   >
                     <i class="fa fa-trophy"></i>
                     Condición Laboral

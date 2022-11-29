@@ -49,7 +49,7 @@ export class OrganigramaDetalleComponent implements OnInit {
   organigramas: Organigrama[];
   organigrama: Organigrama;
   organigramasDetalles: OrganigramaDetalle[];
-  organigramaDetalle: OrganigramaDetalle;
+  organigramaDetalle: OrganigramaDetalle = new OrganigramaDetalle();
   escalaSalariales: EscalaSalarial[];
   detalleEscalaSalariales: DetalleEscalaSalarial[];
   escalaSalarial: EscalaSalarial;
@@ -87,6 +87,7 @@ export class OrganigramaDetalleComponent implements OnInit {
   tipoReporte: string;
   disabledComboDirAdm: boolean;
   disabledComboUniOrg: boolean;
+  tituloModal: string;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -501,7 +502,10 @@ export class OrganigramaDetalleComponent implements OnInit {
   ) {
     this.organigramaDetalle = detalleOrganigrama;
     this.ngModal.open(asignacionMunicipio, this.modalOptionsAsignacion);
+    
+    this.tituloModal = `Asignacion de municipios al item: ${this.organigramaDetalle.item}`;
     this.getAllDepartamentosActivos();
+    this.getMunicipiosAsignados();
   }
 
   getAllDepartamentosActivos() {
@@ -521,11 +525,62 @@ export class OrganigramaDetalleComponent implements OnInit {
     });
   }
 
-  // getMunicipiosAsignados() {
-  //   this.organigramaDetService.(this.departamento.idDepartamento, this.organigramaDetalle.idorganigramadetalle)
-  //   .subscribe((response) => {
-  //     this.municipios = response;
-  //     this.municipio = response[0];
-  //   });
-  // }
+  getMunicipiosAsignados() {
+    this.organigramaDetService.getItemMunicipioAsignadosByDetalleOrganigrama(this.organigramaDetalle.idorganigramadetalle)
+    .subscribe((response) => {
+      this.itemMunicipios = response;
+    });
+  }
+
+  createItemMunicipio(): void {
+
+    this.itemMunicipio = new ItemMunicipio();
+    this.itemMunicipio.municipio = this.municipio;
+    this.itemMunicipio.organigramaDetalle = this.organigramaDetalle;
+
+    this.organigramaDetService.createItemMunicipio(this.itemMunicipio)
+    .subscribe((response) => {
+      Swal.fire({
+        title: 'Nuevo Registro',
+        html:
+        `<b>${response.itemMunicipio.municipio.descripcion}</b>: Se ha creado correctamente en la Base de Datos`,
+        icon: 'success',
+        confirmButtonColor: '#3085d6',
+        confirmButtonText: 'Si'
+      })
+      .then((result) => {
+        if (result.value) {
+          this.getMunicipiosAsignados();
+          this.getMunicipiosSinAsignar();
+        }
+      });
+    });
+  }
+
+  deleteItemMunicipio(itemMunicipio) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: '¡No podrás revertir esto!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, elimínalo!'
+    })
+    .then((result) => {
+      if (result.value) {
+        this.organigramaDetService.deleteItemMunicipio(itemMunicipio.idItemMunicipio)
+        .subscribe((response) => {
+          swal.fire('Eliminado!', `${response.mensaje}`, 'success')
+          .then((result) => {
+            if(result.value){
+              this.getMunicipiosAsignados();
+              this.getMunicipiosSinAsignar();
+            }
+          });
+        })
+      }
+    });
+  }
+
 }

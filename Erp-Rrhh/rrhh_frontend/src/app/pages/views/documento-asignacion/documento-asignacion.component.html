@@ -4,7 +4,7 @@
             <div class="col-md-1 text-left">
                 <b>Total: {{total}}</b>
             </div>
-            <div class="col-md-5">
+            <div class="col-md-4">
                 <div class="input-group">
                     <label class="col-form-label text-right p-r-5">Unidad Organizacional:</label>
                     <select
@@ -38,15 +38,49 @@
                         type="button"
                         title="BUSCAR"
                         (click)="buscarEmpleado()">
-                            <i class="fa fa-search"> Buscar</i>
+                            <i class="fa fa-search"> 
+                                <span class="d-none d-lg-inline ml-1">
+                                    Buscar
+                                </span>
+                            </i>
                         </button>
                     </span>
                 </div>
             </div>
-            <div class="col-md-3 text-right">
-                <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporteMedico('MEDICO', reporteModal,'pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
-                <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporteMedico('MEDICO', reporteModal, 'xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
-                <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteMedicoExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button>
+            <div class="col-md-4 text-right">
+                <button 
+                class="btn btn-danger m-l-5" 
+                type="button" 
+                (click)="getCargarReporteMedico('MEDICO', reporteModal,'pdf')" 
+                title="Generar Pdf">
+                    <i class="fa fa-file-pdf">
+                        <span class="d-none d-lg-inline ml-1">
+                            Pdf
+                        </span>
+                    </i> 
+                </button>
+                <button 
+                class="btn btn-success m-l-5" 
+                type="button" 
+                (click)="getCargarReporteMedico('MEDICO', reporteModal, 'xlsx')" 
+                title="Generar Excel con Formato">
+                    <i class="fa fa-file-excel">
+                        <span class="d-none d-lg-inline ml-1">
+                            Excel
+                        </span>
+                    </i> 
+                </button>
+                <button 
+                class="btn btn-outline-success m-l-5" 
+                type="button" 
+                (click)="getCargarReporteMedicoExcel('xlsx')" 
+                title="Generar Excel sin Formato">
+                    <i class="fa fa-file-excel">
+                        <span class="d-none d-lg-inline ml-1">
+                            Excel
+                        </span>
+                    </i> 
+                </button>
             </div>
         </div>
 
@@ -61,11 +95,9 @@
                             <th>Nro.</th>
                             <th class="text-center">Foto</th>
                             <th class="col-sm-5 col-md-5">Empleado</th>
-                            <th>Genero</th>
                             <th>Email</th>
                             <th>Teléfono</th>
                             <th>Celular</th>
-                            <th>Matricula Profesional</th>
                             <th>Opciones</th>
                         </tr>
                     </thead>
@@ -102,32 +134,35 @@
                                 </div>
                             </td>
 
-                            <td>{{ medico.genero.descripcion }}</td>
                             <td>{{ medico.correoElectronico }}</td>
                             <td>{{ medico.telefono }}</td>
                             <td>{{ medico.celular }}</td>
 
-                            <td>
-                                <b class="text-info">{{medico.matriculaColegioMedico}}</b>
-                            </td>
-
-                            <td>
+                            <td class="text-center">
                                 <button
                                 href="javascript:void(0)"
                                 class="btn btn-sm btn-primary"
-                                title="ASIGNAR CENTRO DE SALUD"
+                                title="ASIGNAR ESTABLECIMIENTOS DE SALUD"
                                 [disabled]="estadoBoton == false"
                                 (click)="asignacionCentroSaludMedico(medico, modalAsignacion)">
-                                    <i class="fa fa-hotel"></i>
+                                    <i class="fa fa-hotel">
+                                        <span class="d-none d-lg-inline ml-1">
+                                            Asignar
+                                        </span>
+                                    </i>
                                 </button>
 
                                 <button
                                 href="javascript:void(0)"
                                 class="btn btn-sm btn-info ml-1"
-                                title="REPORTE DE CENTROS DE SALUD"
+                                title="REPORTE DE ASIGNACION DE ESTABLECIMIENTOS DE SALUD"
                                 [disabled]="estadoBoton == false"
                                 (click)="getCargarReporte(mPdf, medico.idpersona)">
-                                    <i class="fa fa-file-pdf"></i>
+                                    <i class="fa fa-file-pdf">
+                                        <span class="d-none d-lg-inline ml-1">
+                                            Reporte
+                                        </span>
+                                    </i>
                                 </button>
                             </td>
                         </tr>
@@ -233,7 +268,11 @@
                                     title="DETALLE CENTRO DE SALUD"
                                     [disabled]="estadoBoton == false"
                                     (click)="detalleDocumentoAsignacion(documentoAsignacion)">
-                                        <i class="fa fa-hospital"></i>
+                                        <i class="fa fa-hospital">
+                                            <span class="d-none d-lg-inline ml-1">
+                                                Detalle centro de salud
+                                            </span>
+                                        </i>
                                     </button>
 
                                     <button
@@ -242,7 +281,11 @@
                                     title="DAR DE BAJA LA ASIGNACION"
                                     [hidden]="!documentoAsignacion.activo"
                                     (click)="darBajaDocumentoAsignacion(documentoAsignacion)">
-                                        <i class="fa fa-trash"></i>
+                                        <i class="fa fa-trash">
+                                            <span class="d-none d-lg-inline ml-1">
+                                                Dar de baja la asignación
+                                            </span>
+                                        </i>
                                     </button>
 
                                     <button
@@ -251,7 +294,11 @@
                                     title="DAR DE ALTA ASIGNACION"
                                     [hidden]="documentoAsignacion.activo"
                                     (click)="darAltaDocumentoAsignacion(documentoAsignacion)">
-                                        <i class="fa fa-thumbs-up"></i>
+                                        <i class="fa fa-thumbs-up">
+                                            <span class="d-none d-lg-inline ml-1">
+                                                Dar de alta asignación
+                                            </span>
+                                        </i>
                                     </button>
                                 </td>
                             </tr>
@@ -367,9 +414,9 @@
                                 required
                             >
                                 <nz-option
-                                  *ngFor="let centroSalud of centrosSaludDisponibles"
-                                  [nzLabel]="centroSalud.nombreCentroSalud"
-                                  [nzValue]="centroSalud"
+                                *ngFor="let centroSalud of centrosSaludDisponibles"
+                                [nzLabel]="centroSalud.nombreCentroSalud"
+                                [nzValue]="centroSalud"
                                 ></nz-option>
                             </nz-select>
                         </div>

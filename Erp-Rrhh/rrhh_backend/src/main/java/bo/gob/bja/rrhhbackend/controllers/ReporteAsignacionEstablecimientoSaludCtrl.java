@@ -70,24 +70,20 @@ public class ReporteAsignacionEstablecimientoSaludCtrl {
         Empleado empleado = empleadoService.findById(idPersona);
 
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
-        Path imguser;
-        if (empleado.getFoto() != null) {
-            imguser = Paths.get(rutauploads).resolve("photo/" + empleado.getFoto()).toAbsolutePath();
-        } else {
-            imguser = Paths.get(rutauploads).resolve("user.png").toAbsolutePath();
-        }
         Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
-        Path reporte = Paths.get(rutareporte + "/asignacion_establecimiento_salud").resolve("DocumentoAsignacion.jrxml").toAbsolutePath();
+        Path dirMarcaAgua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
+
+        Path reporte = Paths.get(rutareporte + "/kardex_establecimiento_salud").resolve("kardex_establecimiento_salud.jrxml").toAbsolutePath();
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
         Map<String, Object> datos =  new HashMap<>();
-        datos.put("dirlogo", dirlogo.toString());
-        datos.put("dirpie", dirlogopie.toString());
-        datos.put("imguser", imguser.toString());
+        datos.put("url_logo_izquierda", dirlogo.toString());
+        datos.put("url_pie_pagina", dirlogopie.toString());
         datos.put("format", "pdf");
         datos.put("usuario", usuario.getUsuario());
-        datos.put("idPersona", idPersona);
+        datos.put("idpersona", idPersona);
+        datos.put("dirmagua", dirMarcaAgua.toString());
 
         try (Connection conexion = primaryDataSource.getConnection();) {
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
