@@ -56,11 +56,13 @@ public class Memorandum implements Serializable{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_condicion_laboral")
     private CondicionLaboral condicionLaboral;
-
+    
+    private Boolean memorandumActivo;
+    
+    private Boolean cerrado = false;
+    
     @PrePersist
     public void prePersist() {
         fechaRegistro = LocalDate.now();
     }
-    
-    private Boolean memorandumActivo;
 }

@@ -7,14 +7,7 @@ import java.util.Calendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicLong;
 
-import bo.gob.bja.rrhhbackend.dto.PermisoHorasDTO;
-import bo.gob.bja.rrhhbackend.entities.*;
-import bo.gob.bja.rrhhbackend.services.*;
-import bo.gob.bja.rrhhbackend.utils.Utils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
@@ -32,6 +25,19 @@ import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import bo.gob.bja.rrhhbackend.dto.PermisoHorasDTO;
+import bo.gob.bja.rrhhbackend.entities.Correlativo;
+import bo.gob.bja.rrhhbackend.entities.FilePersonal;
+import bo.gob.bja.rrhhbackend.entities.Gestion;
+import bo.gob.bja.rrhhbackend.entities.Permiso;
+import bo.gob.bja.rrhhbackend.entities.Usuario;
+import bo.gob.bja.rrhhbackend.services.ICorrelativoService;
+import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
+import bo.gob.bja.rrhhbackend.services.IGestionService;
+import bo.gob.bja.rrhhbackend.services.IPermisoService;
+import bo.gob.bja.rrhhbackend.services.IUsuarioService;
+import bo.gob.bja.rrhhbackend.utils.Utils;
 
 @RestController
 @RequestMapping("/api")

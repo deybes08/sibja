@@ -217,7 +217,7 @@ where m.idpersona = 413]]>
 	<parameter name="dirlogopie" class="java.lang.String"/>
 	<parameter name="iduo" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[SELECT da.id_documento_asignacion,
+		<![CDATA[SELECT --da.id_documento_asignacion,
     m.idpersona,
     fp.id_file_personal,
     cl.id_condicion_laboral,
@@ -234,7 +234,7 @@ where m.idpersona = 413]]>
     COALESCE(p.celular, 0) AS celular,
     COALESCE(p.direccion, ''::character varying) AS direccion,
     COALESCE(p.correo_electronico, ''::character varying) AS correo_electronico,
-    da.nro_documento_asignacion,
+    --da.nro_documento_asignacion,
     od.item,
     p.tipo_sangre,
     p2.descripcion AS genero,
@@ -246,8 +246,8 @@ where m.idpersona = 413]]>
     uo.descripcion AS unidad_organizacional,
     i.descripcion as infraestructura,    
      md.nro_memorandum 
-   FROM rrhh.documento_asignacion da
-     JOIN rrhh.medico m USING (idpersona)
+   FROM 
+     rrhh.medico m
      JOIN nucleo.persona p USING (idpersona)
      JOIN rrhh.parametricas p2 ON p2.id_parametrica = p.id_genero
      JOIN rrhh.tipo_documento p3 ON p3.id_tipo_documento = p.id_tipo_documento
@@ -258,16 +258,13 @@ where m.idpersona = 413]]>
      JOIN estructura_organizacional.unidad_organizacional uo ON uo.iduo = od.iduo
      join rrhh.infraestructura i on i.id_infraestructura = uo.id_infraestructura 
      join rrhh.memorandum md on md.idpersona = m.idpersona 
+     --right  join rrhh.documento_asignacion da on da.idpersona = m.idpersona 
+     
   WHERE od.item::text <> 'N/C'::text and uo.iduo::varchar ilike  $P{iduo} 
-   and da.activo and da.estado_registro and cl.estado and od.estado_registro and od.estado = 'VIGENTE'
-  and c.estado_registro and uo.estado = 1 and uo.estado_registro
+    and cl.estado and od.estado_registro and od.estado = 'VIGENTE'
+  and c.estado_registro and uo.estado = 1 and uo.estado_registro and md.memorandum_activo 
   ORDER by i.descripcion, uo.descripcion, p.primer_apellido, p.segundo_apellido, p.nombres;]]>
 	</queryString>
-	<field name="id_documento_asignacion" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="id_documento_asignacion"/>
-		<property name="com.jaspersoft.studio.field.label" value="id_documento_asignacion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="documento_asignacion"/>
-	</field>
 	<field name="idpersona" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="idpersona"/>
 		<property name="com.jaspersoft.studio.field.label" value="idpersona"/>
@@ -342,11 +339,6 @@ where m.idpersona = 413]]>
 	<field name="correo_electronico" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="correo_electronico"/>
 		<property name="com.jaspersoft.studio.field.label" value="correo_electronico"/>
-	</field>
-	<field name="nro_documento_asignacion" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="nro_documento_asignacion"/>
-		<property name="com.jaspersoft.studio.field.label" value="nro_documento_asignacion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="documento_asignacion"/>
 	</field>
 	<field name="item" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="item"/>
@@ -798,6 +790,27 @@ where m.idpersona = 413]]>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="390" y="0" width="166" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="d9f3b9fb-ae58-457a-a512-1879a8ac4dda">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.firstLineIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box topPadding="3" leftPadding="3" bottomPadding="3" rightPadding="3">
+					<pen lineWidth="0.25"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="5" isBold="false"/>
+					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
+				</textElement>
+				<textFieldExpression><![CDATA[""]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="226" y="0" width="50" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="a784150b-b91d-47e5-af9c-76b9ad563481">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>

@@ -1,270 +1,260 @@
-<panel title="{{tituloPanel}}" >
-    <div class="panel-body">
-        <div class="row mb-3">
-            <div class="col-md-3 text-center">
-                <img
-                *ngIf="empleado?.foto"
-                src="{{rutaImagen+empleado.foto}}"
-                alt="{{empleado.foto}}"
-                class="img-thumbnail rounded mx-auto"
-                style="width: auto; height: auto;max-width: 170px;max-height: 160px;">
+<div class="">
+  <!-- begin profile -->
+  <div class="profile">
+    <div class="profile-header" >
+      <div class="profile-header-cover"></div>
+      <div class="profile-header-content" >
+        <div class="profile-header-img">
+          <img
+            *ngIf="empleado?.foto"
+            src="{{ rutaImagen+empleado.foto }}"
+            alt="{{ empleado.foto }}"
+          >
 
-                <img
-                *ngIf="!empleado?.foto"
-                src="{{rutaImagenDefault}}"
-                class="img-thumbnail rounded"
-                style="width: 150px;">
-            </div>
-            <div class="col-md-4 text-left">
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                        <label>
-                            {{empleado.primerApellido + " " +
-                            (empleado.segundoApellido!=null?empleado.segundoApellido:'') + " " +
-                            (empleado.tercerApellido!=null?empleado.tercerApellido:'') + " " +
-                            empleado.nombres}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">FECHA NACIMEINTO:</label>
-                        <label>
-                            {{empleado.fechaNacimiento}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                        <label>
-                            {{empleado.nroDocumento}} {{empleado.complemento}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">TIPO SANGRE:</label>
-                        <label>
-                            {{empleado.tipoSangre}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">CORREO:</label>
-                        <label>
-                            {{empleado.correoElectronico}}
-                        </label>
-                    </b>
-                </div>
-                <div class="row">
-                    <b>
-                        <label class="text-info mr-2">CELULAR:</label>
-                        <label>
-                            {{empleado.celular}}
-                        </label>
-                    </b>
-                </div>
-            </div>
-
-            <div class="col-md-4">
-                <div *ngIf="verContrato" class="text-center mt-3">
-                    <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
-                        <div class="stats-icon stats-icon-lg">
-                            <i class="fa fa-users fa-fw"></i>
-                        </div>
-                        <div class="stats-content">
-                            <div class="stats-title text-white-lighter text-center">
-                                <h4><b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b></h4>
-                            </div>
-                            <div class="stats-number text-center m-b-5">
-                                {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
-                            </div>
-                            <div class="stats-desc text-white-lighter text-center mt-1">
-                                <h5>{{ contratoInformacion.fechaInicio + '  -  ' + contratoInformacion.fechaFin }}</h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div *ngIf="verItem">
-                    <div class="widget widget-stats bg-gradient-green m-b-5">
-                        <div class="stats-icon stats-icon-lg">
-                            <i class="fa fa-users fa-fw"></i>
-                        </div>
-                        <div class="stats-content">
-                            <div class="stats-title text-white-lighter text-center">
-                                <h4><b>{{ 'ITEM: ' + itemInformacion.item }}</b></h4>
-                            </div>
-                            <div class="stats-number m-b-5 text-center">
-                                {{ plantaInformacion.organigramaDetalle.cargos.descripcion }}
-                            </div>
-                            <div class="stats-desc text-white-lighter mt-1 text-center">
-                                <h5>{{ plantaInformacion.organigramaDetalle.unidadorganizacional.descripcion }}</h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div *ngIf="verInactivo" class="text-center mt-3">
-                    <div class="widget widget-stats bg-gradient-orange-red m-b-5">
-                        <div class="stats-icon stats-icon-lg">
-                            <i class="fa fa-users fa-fw"></i>
-                        </div>
-                        <div class="stats-content">
-                            <div class="stats-title text-white-lighter text-center">
-                                <h4>No se encotro un Contrato o Item</h4>
-                            </div>
-                            <div class="stats-number m-b-5">
-                                ACTIVO
-                            </div>
-                            <div class="stats-desc text-white-lighter text-center mt-1">
-                                <h5>Registrado dentro el sistema para este empleado.</h5>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+          <img
+            *ngIf="!empleado?.foto"
+            src="{{ rutaImagenDefault }}"
+          >
         </div>
-
-        <div class="row p-b-5 mt-4 mb-3">
-            <div class="col-md-4">
-                <div class="input-group">
-                    <select
-                    class="form-control small p-l-5 p-r-5"
-                    name="gestion"
-                    [(ngModel)]="gestion"
-                    (ngModelChange)="getDocumentosVerificados()"
-                    title="GESTION"
-                    >
-                    <option value="undefined" disabled selected>Gestión</option>
-                        <option
-                        *ngFor="let gestion of gestiones"
-                        [ngValue]="gestion"
-                        >
-                        {{ gestion.gestion }}
-                        </option>
-                    </select>
-                </div>
-            </div>
-            <div class="col-md-8 text-right">
-                <a
-                class="btn btn-dark text-white mr-1"
-                title="TITULO"
-                [routerLink]="[rutaTitulo, empleado.idpersona, tipo]">
-                    <i class="fas fa-address-book"> TITULO</i>
-                </a>
-                <a
-                class="btn btn-dark text-white mr-1"
-                title="CURSOS"
-                [routerLink]="[rutaCurso, empleado.idpersona, tipo]">
-                    <i class="fas fa-list-alt"> CURSOS</i>
-                </a>
-                <a
-                class="btn btn-dark text-white mr-1"
-                title="CAS"
-                [routerLink]="[rutaCas, empleado.idpersona]"
-                [hidden]="tipo=='administrativo'">
-                    <i class="fas fa-address-card"> CAS</i>
-                </a>
-                <a
-                class="btn btn-dark text-white mr-1"
-                title="CURSOS"
-                [routerLink]="[rutaExperienciaLaboral, empleado.idpersona, tipo]">
-                    <i class="fas fa-trophy"> EXPERIENCIA LABORAL</i>
-                </a>
-                <a
-                class="btn btn-primary text-white mr-1"
-                title="DOCUMENTOS"
-                [routerLink]="[rutaDocumento, empleado.idpersona, tipo]">
-                    <i class="fas fa-folder"> REQUISITOS</i>
-                </a>
-                <a
-                title="VOLVER A FILE PERSONAL"
-                class="btn btn-md btn-black mr-1"
-                [routerLink]="[ruta]">
-                    <i class="fa fa-arrow-left"></i>
-                </a>
-
-                <button
-                title="NUEVO REGISTRO REQUISITO PRESENTADO"
-                class="btn btn-md btn-primary"
-                [disabled]="gestion.estado != 'VIGENTE'"
-                (click)="agregarDetalleRequisito(modalVerificacion)">
-                    <i class="fa fa-plus"></i>
-                </button>
-            </div>
+        <div class="profile-header-info">
+          <h4 class="mt-0 mb-1">{{ empleado.primerApellido + " " +
+          (empleado.segundoApellido!=null?empleado.segundoApellido:'') + " " +
+          (empleado.tercerApellido!=null?empleado.tercerApellido:'') + " " +
+          empleado.nombres }}</h4>
+          <p class="mb-2">correo: {{ empleado.correoElectronico }} | documento: {{ empleado.nroDocumento }} {{empleado.complemento}}</p>
+          <button class="btn btn-xs btn-success boton">{{ tipo | titlecase }}</button>
         </div>
-        <hr class="pb-0 mb-0">
-        <div data-scrollbar="true" data-height="280px">
-            <div class="table-responsive">
-                <div class="alert alert-info" *ngIf="requisitosVerificados?.length == 0">
-                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
-                </div>
-                <table class="table table-hover table-stripet" *ngIf="requisitosVerificados?.length>0">
-                <thead>
-                        <tr>
-                            <th class="align-middle">Nro.</th>
-                            <th class="align-middle">Requisito</th>
-                            <th class="text-center align-middle">Estado</th>
-                            <th class="text-center align-middle">Opciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let requisitoVerificado of requisitosVerificados; let i = index">
-                            <td>{{i + 1}}</td>
-                            <td>{{requisitoVerificado.detalleRequisito.requisito.descripcion}}</td>
-                            <td class="text-center">
-                                <label
-                                class="label label-success"
-                                *ngIf="requisitoVerificado.estado">
-                                    ACTIVO
-                                </label>
-                                <label
-                                class="label label-danger"
-                                *ngIf="!requisitoVerificado.estado">
-                                    INACTIVO
-                                </label>
-                            </td>
-                            <td class="text-center">
-                                <a
-                                href="javascript:void(0)"
-                                class="btn btn-sm btn-success mr-1"
-                                (click)="darAlta(requisitoVerificado)"
-                                *ngIf="!requisitoVerificado.estado  && gestion.estado=='VIGENTE'">
-                                    <i class="fa fa-thumbs-up"></i>
-                                </a>
-
-                                <a
-                                href="javascript:void(0)"
-                                class="btn btn-sm btn-danger"
-                                (click)="darBaja(requisitoVerificado)"
-                                *ngIf="requisitoVerificado.estado && gestion.estado=='VIGENTE'">
-                                    <i class="fa fa-thumbs-down"></i>
-                                </a>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-
-                <ngb-pagination
-                class="d-flex justify-content-center table-responsive"
-                *ngIf="requisitosVerificados?.length>0"
-                (pageChange)="cambioPagina($event)"
-                [collectionSize]="totalElements"
-                [(page)]="currenPage"
-                [pageSize]="itemsPage"
-                [maxSize]="10"
-                [rotate]="true"
-                [boundaryLinks]="true"
-                >
-                    <ng-template ngbPaginationPrevious>Anterior</ng-template>
-                    <ng-template ngbPaginationNext>Siguiente</ng-template>
-                </ngb-pagination>
-            </div>
-        </div>
+      </div>
+      <ul class="profile-header-tab nav nav-tabs">
+        <li class="nav-item">
+          <a
+            href="#"
+            class="nav-link boton ml-3"
+            data-toggle="tab"
+            [routerLink]="[rutaTitulo, empleado.idpersona, tipo]"
+          >
+            TITULOS
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            href="#"
+            class="nav-link boton"
+            data-toggle="tab"
+            [routerLink]="[rutaCurso, empleado.idpersona, tipo]"
+          >
+            CURSOS
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            href="#"
+            class="nav-link boton"
+            data-toggle="tab"
+            [hidden]="tipo=='administrativo'"
+            [routerLink]="[rutaCas, empleado.idpersona]"
+          >
+            CAS
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            href="#"
+            class="nav-link boton"
+            [routerLink]="[rutaExperienciaLaboral, empleado.idpersona, tipo]"
+          >
+            EXPERIENCIA LABORAL
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            href="#"
+            class="nav-link boton text-success-darker bg-success-transparent-2 menu-activo"
+            data-toggle="tab"
+            [routerLink]="[rutaDocumento, empleado.idpersona, tipo]"
+          >
+            REQUISITOS
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            href="#"
+            class="nav-link boton"
+            data-toggle="tab"
+            [routerLink]="[rutaArchivos, empleado.idpersona]"
+          >
+            GESTOR ARCHIVOS
+          </a>
+        </li>
+      </ul>
     </div>
-</panel>
+  </div>
+  <div class="panel mt-1">
+    <div class="panel-body pt-1">
+      <div class="row align-items-end">
+        <div class="col-xl-4 col-md-12 col-xs-12">
+          <label class="font-weight-bold">Gestión:</label> <span class="text-blue-lighter ml-2">Seleccione una opción</span>
+          <div class="input-group">
+            <select
+              class="form-control small p-l-5 p-r-5"
+              name="gestion"
+              [(ngModel)]="gestion"
+              (ngModelChange)="getDocumentosVerificados()"
+              title="GESTION"
+            >
+              <option value="undefined" disabled selected>Gestión</option>
+              <option
+                *ngFor="let gestion of gestiones"
+                [ngValue]="gestion"
+              >
+                {{ gestion.gestion }}
+              </option>
+            </select>
+            <button
+              title="NUEVO REGISTRO EXPERIENCIA LABORAL"
+              class="btn btn-md btn-primary text-white ml-1"
+              [disabled]="gestion.estado != 'VIGENTE'"
+              (click)="agregarDetalleRequisito(modalVerificacion)"
+            >
+              <i class="fa fa-plus"></i>
+            </button>
+            <a
+              title="VOLVER A FILE PERSONAL"
+              class="btn btn-md btn-black ml-1"
+              [routerLink]="[ruta]">
+              <i class="fa fa-arrow-left"></i>
+            </a>
+          </div>
+        </div>
+        <div class="col-xl-4 col-md-12 col-xs-12"></div>
+        <div class="col-xl-4 col-md-12 col-xs-12 pull-right mt-xs-1">
+          <div *ngIf="verContrato" class="text-center">
+            <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
+              <div class="stats-icon stats-icon-lg">
+                <i class="fa fa-users fa-fw"></i>
+              </div>
+              <div class="stats-content">
+                <div class="stats-title text-white-lighter text-center">
+                  <h5 class="boton"><b>{{ contratoInformacion.tipoContrato.tipoContrato + ' :  ' + contratoInformacion.nroContrato }}</b></h5>
+                </div>
+                <div class="stats-number text-center m-b-5">
+                  {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
+                </div>
+                <div class="stats-desc text-white-lighter text-center mt-1">
+                  <h5 class="boton">{{ contratoInformacion.fechaInicio + '  -  ' + contratoInformacion.fechaFin }}</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="verItem">
+            <div class="widget widget-stats bg-gradient-green m-b-5">
+              <div class="stats-icon stats-icon-lg">
+                <i class="fa fa-users fa-fw"></i>
+              </div>
+              <div class="stats-content">
+                <div class="stats-title text-white-lighter text-center">
+                  <h5 class="boton"><b>{{ 'ITEM: ' + itemInformacion.item }}</b></h5>
+                </div>
+                <div class="stats-number m-b-5 text-center">
+                  {{ plantaInformacion.organigramaDetalle.cargos.descripcion }}
+                </div>
+                <div class="stats-desc text-white-lighter mt-1 text-center">
+                  <h5 class="boton">{{ plantaInformacion.organigramaDetalle.unidadorganizacional.descripcion }}</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div *ngIf="verInactivo" class="text-center mt-0">
+            <div class="widget widget-stats bg-gradient-orange-red m-b-5">
+              <div class="stats-icon stats-icon-lg">
+                <i class="fa fa-users fa-fw"></i>
+              </div>
+              <div class="stats-content">
+                <div class="stats-title text-white-lighter text-center">
+                  <h5 class="boton">Empleado en estado:</h5>
+                </div>
+                <div class="stats-number m-b-5">
+                  PASIVO
+                </div>
+                <div class="stats-desc text-white-lighter text-center mt-1">
+                  <h5 class="boton">No existe un item o contrato registrado en el sistema.</h5>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <hr class="pb-0 mb-0">
+      <div data-scrollbar="true" data-height="280px">
+        <div class="table-responsive">
+          <div class="alert alert-info" *ngIf="requisitosVerificados?.length == 0">
+            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+          </div>
+          <table class="table table-hover table-stripet" *ngIf="requisitosVerificados?.length>0">
+            <thead>
+            <tr>
+              <th class="align-middle">Nro.</th>
+              <th class="align-middle">Requisito</th>
+              <th class="text-center align-middle">Estado</th>
+              <th class="text-center align-middle">Opciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr *ngFor="let requisitoVerificado of requisitosVerificados; let i = index">
+              <td>{{i + 1}}</td>
+              <td>{{requisitoVerificado.detalleRequisito.requisito.descripcion}}</td>
+              <td class="text-center">
+                <label
+                  class="label label-success"
+                  *ngIf="requisitoVerificado.estado">
+                  ACTIVO
+                </label>
+                <label
+                  class="label label-danger"
+                  *ngIf="!requisitoVerificado.estado">
+                  INACTIVO
+                </label>
+              </td>
+              <td class="text-center">
+                <a
+                  href="javascript:void(0)"
+                  class="btn btn-sm btn-success mr-1"
+                  (click)="darAlta(requisitoVerificado)"
+                  *ngIf="!requisitoVerificado.estado  && gestion.estado=='VIGENTE'">
+                  <i class="fa fa-thumbs-up"></i>
+                </a>
+
+                <a
+                  href="javascript:void(0)"
+                  class="btn btn-sm btn-danger"
+                  (click)="darBaja(requisitoVerificado)"
+                  *ngIf="requisitoVerificado.estado && gestion.estado=='VIGENTE'">
+                  <i class="fa fa-thumbs-down"></i>
+                </a>
+              </td>
+            </tr>
+            </tbody>
+          </table>
+
+          <ngb-pagination
+            class="d-flex justify-content-center table-responsive"
+            *ngIf="requisitosVerificados?.length>0"
+            (pageChange)="cambioPagina($event)"
+            [collectionSize]="totalElements"
+            [(page)]="currenPage"
+            [pageSize]="itemsPage"
+            [maxSize]="10"
+            [rotate]="true"
+            [boundaryLinks]="true"
+          >
+            <ng-template ngbPaginationPrevious>Anterior</ng-template>
+            <ng-template ngbPaginationNext>Siguiente</ng-template>
+          </ngb-pagination>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
 
 <ng-template #modalVerificacion let-c="close" let-d="dismiss" >
     <div class="modal-header bg-info text-white">

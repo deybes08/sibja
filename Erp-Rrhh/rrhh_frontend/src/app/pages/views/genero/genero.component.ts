@@ -23,7 +23,7 @@ export class GeneroComponent implements OnInit {
   constructor(private generoService: GeneroService, private ngModal:NgbModal) {
     this.modalOptions= {
       backdrop: 'static',
-      backdropClass: 'customBackdrop',      
+      backdropClass: 'customBackdrop',
       keyboard: false
     };
   }
@@ -42,13 +42,13 @@ export class GeneroComponent implements OnInit {
   }
 
   amGenero(genero, am){
-    this.ngModal.open(am, this.modalOptions);    
-    if (genero !== undefined) {      
-      this.titulo = 'Edicion de Registro';
+    this.ngModal.open(am, this.modalOptions);
+    if (genero !== undefined) {
+      this.titulo = 'Editar Género';
       this.genero = genero;
       this.nuevo = false;
     } else {
-      this.titulo = 'Nuevo Registro';
+      this.titulo = 'Nuevo Género';
       this.genero = new Genero();
       this.nuevo = true;
     }
@@ -60,7 +60,7 @@ export class GeneroComponent implements OnInit {
       .subscribe((response) => {
         this.close();
         this.getAllGeneros();
-        
+
         swal.fire({
           title: 'Nuevo Registro',
           html:
@@ -75,7 +75,7 @@ export class GeneroComponent implements OnInit {
           }
         });
       });
-    }  
+    }
   }
 
   update(): void {

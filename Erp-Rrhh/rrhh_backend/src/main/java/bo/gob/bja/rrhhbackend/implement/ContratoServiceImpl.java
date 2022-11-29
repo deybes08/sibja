@@ -49,4 +49,9 @@ public class ContratoServiceImpl implements IContratoService{
     public Page<Contrato> findByTipoContratoAndFilePersonal(TipoContrato tipoContrato, FilePersonal filePersonal, Pageable pageable) {
         return contratoDao.findByTipoContratoAndFilePersonalOrderByEstadoDesc(tipoContrato, filePersonal, pageable);
     }
+
+    @Override
+    public List<Contrato> findByRutaRespladoIsNullAndFilePersonal(FilePersonal filePersonal) {
+        return contratoDao.findByRutaRespladoIsNotNullAndFilePersonal(filePersonal);
+    }
 }

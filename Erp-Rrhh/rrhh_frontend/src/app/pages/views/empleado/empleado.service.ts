@@ -30,7 +30,7 @@ export class EmpleadoService {
 
   get notificarUpload(): EventEmitter<any> {
     return this._notificarUpload;
-  }  
+  }
 
   get notificarUploadMedico(): EventEmitter<any> {
     return this._notificarUploadMedico;
@@ -152,7 +152,6 @@ export class EmpleadoService {
     let formData = new FormData();
     formData.append('archivo', archivo);
     formData.append('id', id);
-    console.log("subiendo:"+formData);
 
     let httpHeaders = new HttpHeaders();
     let token = this.loginService.token;
@@ -172,7 +171,6 @@ export class EmpleadoService {
     let formData = new FormData();
     formData.append('archivo', archivo);
     formData.append('id', id);
-    console.log("subiendo:"+formData);
 
     let httpHeaders = new HttpHeaders();
     let token = this.loginService.token;
@@ -192,7 +190,6 @@ export class EmpleadoService {
     let formData = new FormData();
     formData.append('archivo', archivo);
     formData.append('id', id);
-    console.log("subiendo:"+formData);
 
     let httpHeaders = new HttpHeaders();
     let token = this.loginService.token;
@@ -208,21 +205,21 @@ export class EmpleadoService {
     return this.http.request(req);
   }
 
-  getEmpleadoAdministrativoByDescripcion(buscar: string, page: number): Observable<any> {
-    return this.http.get<any>(`${this.host}/administrativo/page/${page}/${buscar}`);
+  getEmpleadoAdministrativoByDescripcion(buscar: string, page: number, estado: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/administrativo/page/${page}/${buscar}/${estado}`);
   }
 
-  getEmpleadoMedicoByDescripcion(buscar: string, page: number): Observable<any> {
-    return this.http.get<any>(`${this.host}/medico/page/${page}/${buscar}`);
+  getEmpleadoMedicoByDescripcion(buscar: string, page: number, estado: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/medico/page/${page}/${buscar}/${estado}`);
   }
 
-  getReporteEmpleados(tipo: string, personal: string): Observable<any> {
-    return this.http.get<any>(`${this.host}/reporte/${tipo}/${personal}`, httpOptionsPDF);
-  } 
+  getReporteEmpleados(tipo: string, personal: string, estado: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/reporte/${tipo}/${personal}/${estado}`, httpOptionsPDF);
+  }
 
-  getReporteEmpleadosExcel(personal: string): Observable<any> { 
-    return this.http.post<any>(`${this.host}/reporte/excel/${personal}`, httpOptionsPDF);
-  } 
+  getReporteEmpleadosExcel(personal: string, estado: string): Observable<any> {
+    return this.http.post<any>(`${this.host}/reporte/excel/${personal}/${estado}`, httpOptionsPDF);
+  }
 
   getEmpleadoMedicoInfraestructura(buscar: string, page: number, id:number): Observable<any> {
     return this.http.get<any>(`${this.host}/medico/infraestructura/${page}/${buscar}/${id}`);
@@ -232,9 +229,21 @@ export class EmpleadoService {
     return this.http.get<any>(`${this.host}/administrativo/infraestructura/${page}/${buscar}/${id}`);
   }
 
-  
+
   getReporteMedicosCoordinacion(tipo: string, id:number): Observable<any> {
     return this.http.get<any>(`${this.host}/reporte/medico/${tipo}/${id}`, httpOptionsPDF);
+  }
+
+  getCodigoMaximoMedico(nroDocumento: string): Observable<any> {
+    return this.http.get<Empleado[]>(`${this.host}/codigoMaximo/medico/${nroDocumento}`);
+  }
+
+  getCodigoMaximoAdministrativo(nroDocumento: string): Observable<any> {
+    return this.http.get<Empleado[]>(`${this.host}/codigoMaximo/administrativo/${nroDocumento}`);
+  }
+
+  getReporteMedicosCoordinacionExcel(iduo: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/reporte/medico/coordinacion/${iduo}`, httpOptionsPDF);
   }
 
 }

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Params } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { tap } from 'rxjs/operators';
+import {delay, finalize, tap} from 'rxjs/operators';
 import { CondicionLaboral } from '../../../entities/condicionlaboral';
 import { Contrato } from '../../../entities/contrato';
 import { DireccionAdministrativa } from '../../../entities/direccionadministrativa';
@@ -27,11 +27,13 @@ import { PisoService } from '../piso/piso.service';
 import { Piso } from '../../../entities/piso';
 import { OficinaService } from '../oficina/oficina.service';
 import { Oficina } from '../../../entities/oficina';
+import {getArchivoTamanioUnidad, getTamanioArchivo, validarTipoArchivo} from '../experiencia-laboral/CalculosUploadFile';
+import {HttpEventType} from '@angular/common/http';
 
 @Component({
   selector: 'app-condicionlaboral',
   templateUrl: './condicionlaboral.component.html',
-  styleUrls: ['../../../components/paginador/paginador.component.css']
+  styleUrls: ['condicionlaboral.component.css']
 })
 export class CondicionlaboralComponent implements OnInit {
 
@@ -85,26 +87,38 @@ export class CondicionlaboralComponent implements OnInit {
 
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
-  
+  tipoEmpleado: string;
+  rutaCondicionLaboral = '/condicionlaboral';
+
   /*******Para paginador*******/
   itemsPage:number;
   currenPage:number;
   totalElements:number;
   totalPages:number;
-  pagina:number=0;  
+  pagina:number=0;
 
   buscar:string;
   estado:string;
   pageSize:number;
   /*****************************/
 
+  /*********** Cargar Archivos **************/
+  modalUploadOptions: NgbModalOptions;
+  progreso: number;
+  archivos: any[] = [];
+  idCondicionLaboral: number;
+  estaDesabilitado: boolean;
+  smsArchivoNoValido: string;
+  rutaArchivoscondicionLaboral = '/gestorarchivoscondicion';
+  cargando: boolean;
+
   constructor(
-      private empleadoService: EmpleadoService, 
-      private condicionLaboralService: CondicionlaboralService, 
-      private activateRoute: ActivatedRoute, 
-      private ngModal: NgbModal, 
+      private empleadoService: EmpleadoService,
+      private condicionLaboralService: CondicionlaboralService,
+      private activateRoute: ActivatedRoute,
+      private ngModal: NgbModal,
       private tipoContratoService: TipocontratoService,
-      private fuenteFinanciamientoService: FuentefinanciamientoService, 
+      private fuenteFinanciamientoService: FuentefinanciamientoService,
       private infraestructuraService: InfraestructuraService,
       private pisoService: PisoService,
       private oficinaService: OficinaService
@@ -115,6 +129,13 @@ export class CondicionlaboralComponent implements OnInit {
       keyboard: false,
       size: 'lg'
     };
+    this.modalUploadOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      centered: true,
+      size: 'xl'
+    };
   }
 
   ngOnInit() {
@@ -123,6 +144,7 @@ export class CondicionlaboralComponent implements OnInit {
     this.activateRoute.params.subscribe(
       (params: Params) => {
         this.getEmpleado(params.idempleado);
+        this.tipoEmpleado = params.tipo;
       }
     );
 
@@ -135,11 +157,11 @@ export class CondicionlaboralComponent implements OnInit {
   }
 
   getEmpleado(idempleado) {
-    this.empleadoService.getEmpleado(idempleado).subscribe((response) => {      
+    this.empleadoService.getEmpleado(idempleado).subscribe((response) => {
       this.empleado = response;
       this.condicionLaboralService.getFilePersonal(this.empleado).subscribe((filepersonal) => {
         this.filePersonal = filepersonal;
-        this.getCondicionLaboral();   
+        this.getCondicionLaboral();
       });
     });
   }
@@ -150,15 +172,15 @@ export class CondicionlaboralComponent implements OnInit {
 
       if( this.condicionLaboral !== null ) {
         if( this.condicionLaboral.tipo == 'CONTRATO') {
-          
-          this.tipo = 'contrato';          
+
+          this.tipo = 'contrato';
 
           this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
           .subscribe((response) => {
             this.contratoInformacion = response;
             this.verContrato = true;
             this.verItem = false;
-            this.verInactivo = false; 
+            this.verInactivo = false;
           });
         } else {
           this.tipo = 'planta';
@@ -182,7 +204,7 @@ export class CondicionlaboralComponent implements OnInit {
         this.verInactivo = true;
       }
 
-      this.opcionCombos(this.tipo);  
+      this.opcionCombos(this.tipo);
 
     });
   }
@@ -226,7 +248,7 @@ export class CondicionlaboralComponent implements OnInit {
     this.mostrarCombos();
 
     this.condicionLaboralService.getContratoByTipoContratoAndFilePersonal(
-      this.tipoContrato, 
+      this.tipoContrato,
       this.filePersonal,
       this.pagina)
       .pipe(
@@ -282,13 +304,13 @@ export class CondicionlaboralComponent implements OnInit {
     })
   }
 
-  getAllUnidadOrganizacionalByDa(direcAdministrativa){     
+  getAllUnidadOrganizacionalByDa(direcAdministrativa){
     this.unidadesOrganizacionales = [];
     this.botonNuevoPlanta = false;
     this.botonNuevoContrato = false;
     this.condicionLaboralService.getAllUnidadOrganizacionalByDa(direcAdministrativa.idda)
-    .subscribe((response) => {                  
-      this.unidadesOrganizacionales = response;           
+    .subscribe((response) => {
+      this.unidadesOrganizacionales = response;
     })
   }
 
@@ -323,57 +345,64 @@ export class CondicionlaboralComponent implements OnInit {
   }
 
   amContrato (contrato, tipoContrato, am) {
+
+    console.log('esta..');
+
     if(contrato==undefined){
+
+      this.infraestructura = this.unidadOrganizacional.infraestructura;
+      this.piso = undefined;
+
       this.tipoContrato = tipoContrato;
       this.ngModal.open(am, this.modalOptions);
-      this.titulo = 'Nuevo Registro';
+      this.titulo = 'Nuevo Contrato';
       this.contrato = new Contrato();
+      this.contrato.organigramaDetalle = undefined;
       this.nuevo = true;
 
-      this.getDetalleOrganigrama(); 
+      this.getDetalleOrganigrama();
+      this.getAllPiso();
     }else{
-            
+
       this.tipoContrato = tipoContrato;
       this.ngModal.open(am, this.modalOptions);
-      this.titulo = 'Editar Registro';      
+      this.titulo = 'Editar Contrato';
       this.nuevo = false;
 
       this.unidadOrganizacional = contrato.organigramaDetalle.unidadorganizacional;
       this.getDetalleOrganigrama();
 
-      this.contrato = contrato;            
+      this.contrato = contrato;
       this.infraestructura = contrato.oficina.piso.infraestructura;
-      this.piso = contrato.oficina.piso;      
-      
+      this.piso = contrato.oficina.piso;
+
       this.getAllPiso();
-      this.getAllOficina();     
-      
+
       this.condicionLaboralService.getDetalleOrganigramaById(contrato.organigramaDetalle.idorganigramadetalle)
         .subscribe((response) => {
           this.detalleOrg = response;
-          console.log(response);
           this.verDetalleEditar = true;
         });
 
     }
-    
+
   }
 
 
   getDetalleOrganigrama() {
 
-    if ( this.tipo === 'planta' ) { 
+    if ( this.tipo === 'planta' ) {
       this.condicionLaboralService.getDetalleOrganigramaItem(this.unidadOrganizacional)
-      .subscribe((response) => {                  
-        this.organigramaDetalles = response;           
+      .subscribe((response) => {
+        this.organigramaDetalles = response;
       })
     } else {
       this.condicionLaboralService.getDetalleOrganigramaEventual(this.unidadOrganizacional)
-      .subscribe((response) => {                  
-        this.organigramaDetalles = response;   
+      .subscribe((response) => {
+        this.organigramaDetalles = response;
       })
     }
-    
+
   }
 
   createContrato(): void {
@@ -381,7 +410,7 @@ export class CondicionlaboralComponent implements OnInit {
     this.contrato.filePersonal = this.filePersonal;
     this.contrato.tipo = 'CONTRATO';
     this.contrato.estado = true;
-    
+
     this.condicionLaboralService.createContrato(this.contrato)
     .subscribe((response) => {
       this.ngModal.dismissAll();
@@ -399,7 +428,7 @@ export class CondicionlaboralComponent implements OnInit {
     this.contrato.filePersonal = this.filePersonal;
     this.contrato.tipo = 'CONTRATO';
     this.contrato.estado = true;
-    
+
     this.condicionLaboralService.editContrato(this.contrato)
     .subscribe((response) => {
       this.ngModal.dismissAll();
@@ -416,7 +445,7 @@ export class CondicionlaboralComponent implements OnInit {
     this.planta.filePersonal = this.filePersonal;
     this.planta.tipo = 'PLANTA';
     this.planta.estado = true;
-    
+
     this.condicionLaboralService.createPlanta(this.planta)
     .subscribe((response) => {
       this.ngModal.dismissAll();
@@ -473,6 +502,7 @@ export class CondicionlaboralComponent implements OnInit {
     this.infraestructuraService.getAllInfraestructuraActivos()
     .subscribe((response) => {
       this.infraestructuras = response;
+
     })
   }
 
@@ -480,6 +510,8 @@ export class CondicionlaboralComponent implements OnInit {
     this.pisoService.getAllPiso(this.infraestructura)
     .subscribe((response) => {
       this.pisos = response;
+      this.piso = this.pisos[0];
+      this.getAllOficina();
     });
   }
 
@@ -496,12 +528,12 @@ export class CondicionlaboralComponent implements OnInit {
   }
 
   cambioPaginaContrato(event) {
-    this.pagina = event-1; 
+    this.pagina = event-1;
     this.getAllTipoContrato();
   };
 
   cambioPaginaPlanta(event) {
-    this.pagina = event-1; 
+    this.pagina = event-1;
     this.getCondicionLaboralPlantas();
   };
 
@@ -533,4 +565,82 @@ export class CondicionlaboralComponent implements OnInit {
       : o1.idorganigramadetalle === o2.idorganigramadetalle;
   }
 
+  /****** METODOS PARA CARGA DE ARCHIVOS ******/
+  modalUpload (condicionLaboral: CondicionLaboral, subirArchivo) {
+    console.log('Condicion', condicionLaboral);
+    this.ngModal.open(subirArchivo, this.modalUploadOptions);
+    this.idCondicionLaboral =  condicionLaboral.idCondicionLaboral;
+    this.archivos = [];
+    this.progreso = 0;
+    this.estaDesabilitado = false;
+    this.smsArchivoNoValido = '';
+  }
+
+  seleccionarArchivo(event) {
+    this.smsArchivoNoValido = '';
+    const reader = new FileReader();
+    if (event.target.files && event.target.files.length) {
+      if (!validarTipoArchivo(event.target.files[0])) {
+        this.smsArchivoNoValido = 'El tipo de archivo no esta permitido';
+        // return;
+      }
+      const { name, size, type } = event.target.files[0];
+      const [file] = event.target.files;
+      reader.readAsDataURL(file);
+      reader.onload = () => {
+        this.archivos.push({
+          nombre: name,
+          tamanio: getTamanioArchivo(size) + ' ' + getArchivoTamanioUnidad(size),
+          tipo: type,
+          progreso: 0,
+          img: this.smsArchivoNoValido.length > 0 ? '' :  reader.result as string,
+          archivo: event.target.files[0],
+          error: this.smsArchivoNoValido
+        });
+      };
+    }
+  }
+
+  iniciarCarga() {
+    this.cargando = true;
+    this.estaDesabilitado = true;
+    this.condicionLaboralService.subirRespaldo(this.archivos[0].archivo, this.idCondicionLaboral).pipe(
+      delay(2000),
+      finalize(() => {
+        // Do some work after complete...
+        this.cargando = false;
+        // this.archivos = [];
+        // this.idExperienciaLaboral = null;
+        // this.progreso = 0;
+        // this.getBuscarExperienciaLaboral();
+      })
+    )
+      .subscribe((event) => {
+        if (event.type === HttpEventType.UploadProgress) {
+          this.progreso = Math.round((event.loaded / event.total) * 100);
+        } else if (event.type === HttpEventType.Response) {
+          const response: any = event.body;
+          // this.ngModal.dismissAll();
+          swal.fire(
+            'El archivo se subio correctamente',
+            `<b>mensaje</b> : ${response.mensaje}`,
+            'success'
+          ).then(() => this.ngModal.dismissAll());
+        }
+      });
+  }
+  cancelarCarga(index: number) {
+    this.archivos.splice(index, 1);
+    this.progreso = 0;
+    this.smsArchivoNoValido = '';
+  }
+
+  cancelarTodasLasCargas() {
+    this.archivos.splice(0, this.archivos.length);
+    this.smsArchivoNoValido = '';
+  }
+
+  obtenerCoordinacion(){
+    this.infraestructura = this.unidadOrganizacional.infraestructura;
+  }
 }

@@ -54,6 +54,7 @@ export class DocumentoComponent implements OnInit {
   rutaCas: string = '/cas';
   rutaDocumento: string = '/documento';
   rutaExperienciaLaboral:  string = '/experiencialaboral';
+  rutaArchivos: string = '/gestorarchivos';
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
   verContrato: Boolean = false;
@@ -270,7 +271,6 @@ export class DocumentoComponent implements OnInit {
     this.documentoService.getRequisitosAsignadoByGestionAndFilePersonal(this.gestion, this.filePersonal)
     .subscribe((response) => {
       this.requisitosAsignados = response;
-      console.log('verificacionAsignado:', this.requisitosAsignados);
     });
   }
 

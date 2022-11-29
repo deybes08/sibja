@@ -19,7 +19,7 @@ import {throwError} from 'rxjs';
 @Component({
   selector: 'app-filepersonal',
   templateUrl: './filepersonal.component.html',
-  styleUrls:['../../../components/paginador/paginador.component.css']
+  styleUrls: ['file-personal.component.css']
 })
 export class FilepersonalComponent implements OnInit {
   empleados: Empleado[];
@@ -33,7 +33,7 @@ export class FilepersonalComponent implements OnInit {
 
   tipoPersonal: string;
   total: number;
-  tituloPanel: string = "ARCHIVOS PERSONALES";
+  tituloPanel: string = "FILE PERSONAL";
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
   titulo: string;
@@ -86,22 +86,48 @@ export class FilepersonalComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.buscar = '';
-    this.tipoPersonal = 'ADMINISTRATIVO';
+    this.recuperaTipoPersonal();
+    this.recuperarvalorBusqueda();
     this.ruta = '/condicionlaboral';
     this.rutaMemorandum = '/memorandum';
     this.rutaTitulo = '/titulo';
     this.rutaCurso = '/curso';
     this.rutaCas = '/cas';
     this.rutaDocumento = '/documento';
-    this.tipo = 'administrativo';
     this.rutaExperienciaLaboral = '/experiencialaboral';
 
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
 
-    this.getEmpleados('ADMINISTRATIVO');
+    this.getEmpleados(this.tipoPersonal);
     this.cargandoReporte = false;
 
+  }
+
+  recuperaTipoPersonal (){
+    if(localStorage.getItem('tp')=='null' || localStorage.getItem('tp')==undefined){
+      this.tipoPersonal= 'ADMINISTRATIVO';
+      //this.tipo = 'administrativo';
+    }else{
+      this.tipoPersonal=localStorage.getItem('tp');
+    }
+  }
+
+  recuperarvalorBusqueda(){
+    if(localStorage.getItem('vb')=='null' || localStorage.getItem('vb')==undefined){
+      this.buscar= '';
+    }else{
+      this.buscar=localStorage.getItem('vb');
+    }
+  }
+
+  limpiarBusqueda(){
+    this.buscar= '';
+    localStorage.setItem('vb', '');
+    this.getEmpleados(this.tipoPersonal);
+  }
+
+  agregarValorBusqueda(valor){
+    localStorage.setItem('vb', valor);
   }
 
   getAllEmpleados() {
@@ -119,7 +145,8 @@ export class FilepersonalComponent implements OnInit {
   }
 
   getEmpleados(tipo){
-
+    localStorage.setItem('tp', tipo);
+    localStorage.setItem('vb', this.buscar);
     if(tipo == 'ADMINISTRATIVO') {
       this.tipo = 'administrativo';
       this.getEmpleadoAdminstrativoByDescripcion();
@@ -133,7 +160,7 @@ export class FilepersonalComponent implements OnInit {
 
     this.administrativos = [];
 
-    this.empleadoService.getEmpleadoAdministrativoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
+    this.empleadoService.getEmpleadoAdministrativoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina, 'T')
     .subscribe((response) => {
 
       this.administrativos = response.content;
@@ -151,7 +178,7 @@ export class FilepersonalComponent implements OnInit {
 
     this.medicos = [];
 
-    this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
+    this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina, 'T')
     .subscribe((response) => {
 
       this.medicos = response.content;
@@ -192,7 +219,6 @@ export class FilepersonalComponent implements OnInit {
 
   getCargarReporteFilePersonal() {
     this.cargandoReporte = true;
-    console.log('parametros', this.parametrosReporteFile);
     this.filePersonalService.getReporteFilePersonal(this.parametrosReporteFile).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');

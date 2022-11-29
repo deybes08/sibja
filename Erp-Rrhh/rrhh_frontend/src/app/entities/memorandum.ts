@@ -13,4 +13,7 @@ export class Memorandum {
     tipoMemorandum: TipoMemorandum;
     empleado: Empleado;
     condicionLaboral: CondicionLaboral;
+
+    memorandumActivo?: boolean;
+    cerrado?: boolean;
 }

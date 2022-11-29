@@ -85,7 +85,13 @@ import {AutorizarPermisosEspecialesComponent} from './pages/views/permisosespeci
 import { ModalidadComponent } from './pages/views/modalidad/modalidad.component';
 import { ExperienciaLaboralComponent } from './pages/views/experiencia-laboral/experiencia-laboral.component';
 import { ReferenciaPersonalComponent } from './pages/views/experiencia-laboral/referencia-personal/referencia-personal.component';
-import { GestorArchivosComponent } from './pages/views/gestor-archivos/gestor-archivos.component';
+import { GestorArchivosComponent } from './pages/views/experiencia-laboral/gestor-archivos/gestor-archivos.component';
+import { NzSelectModule } from 'ng-zorro-antd/select';
+import { GestorArchivosMemorandumComponent } from './pages/views/memorandum/gestor-archivos-memorandum/gestor-archivos-memorandum.component';
+import { FiltrarMemosPipe } from './pages/views/memorandum/filtrar-memos.pipe';
+import { GestorArchivosCondicionLaboralComponent } from './pages/views/condicionlaboral/gestor-archivos-condicion-laboral/gestor-archivos-condicion-laboral.component';
+import { ReporteAcefaliasMunicipiosComponent } from './pages/views/reportes-personal/reporteAcefaliasMunicipios/reporte-acefalias-municipios.component';
+import { NZ_I18N, es_ES } from 'ng-zorro-antd/i18n';
 
 @NgModule({
   declarations: [
@@ -139,7 +145,11 @@ import { GestorArchivosComponent } from './pages/views/gestor-archivos/gestor-ar
     ModalidadComponent,
     ExperienciaLaboralComponent,
     ReferenciaPersonalComponent,
-    GestorArchivosComponent
+    GestorArchivosComponent,
+    GestorArchivosMemorandumComponent,
+    FiltrarMemosPipe,
+    GestorArchivosCondicionLaboralComponent,
+    ReporteAcefaliasMunicipiosComponent
   ],
   imports: [
     AppRoutingModule,
@@ -165,7 +175,8 @@ import { GestorArchivosComponent } from './pages/views/gestor-archivos/gestor-ar
     LeafletModule,
     MatFormFieldModule,
     MatNativeDateModule,
-    MatInputModule
+    MatInputModule,
+    NzSelectModule
   ],
   providers: [
     Title,
@@ -177,7 +188,8 @@ import { GestorArchivosComponent } from './pages/views/gestor-archivos/gestor-ar
     {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
     {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true},
     MatDatepickerModule,
-    MatNativeDateModule
+    MatNativeDateModule,
+    { provide: NZ_I18N, useValue: es_ES }
 
   ],
   bootstrap: [AppComponent]

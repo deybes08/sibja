@@ -46,7 +46,7 @@ export class EmpleadoComponent implements OnInit {
   verDescripcionMunicipio: Boolean = true;
   verDatoInfraestructura: Boolean = true;
   verTercerApellido: Boolean = true;
-  
+
   //progreso: number = 0;
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
@@ -63,7 +63,7 @@ export class EmpleadoComponent implements OnInit {
   currenPage:number;
   totalElements:number;
   totalPages:number;
-  pagina:number=0;  
+  pagina:number=0;
 
   buscar:string;
   estado:string;
@@ -76,6 +76,9 @@ export class EmpleadoComponent implements OnInit {
   filtroNumeros: RegExp = /^[0-9]/;
   estadoBoton: boolean;
   date = new Date();
+  clonado : boolean;
+  estadoEmpleados: string = 'T';
+
   maxDate = new Date(
     this.date.getFullYear() -
       16 +
@@ -108,7 +111,7 @@ export class EmpleadoComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.tipoPersonal = 'ADMINISTRATIVO';
+    this.recuperaTipoPersonal();
 
     this.getAllTipoDocumentos();
     this.getAllGenero();
@@ -135,8 +138,16 @@ export class EmpleadoComponent implements OnInit {
 
     this.buscar = '';
     this.estadoBoton = true;
-    this.getEmpleados('ADMINISTRATIVO');
+    this.getEmpleados(this.tipoPersonal);
     this.nombreReporte = this.tituloPanel;
+  }
+
+  recuperaTipoPersonal (){
+    if(localStorage.getItem('tp')=='null' || localStorage.getItem('tp')==undefined){
+      this.tipoPersonal = 'ADMINISTRATIVO';
+    }else{
+      this.tipoPersonal=localStorage.getItem('tp');
+    }
   }
 
   getAllEmpleados() {
@@ -159,16 +170,16 @@ export class EmpleadoComponent implements OnInit {
   }
 
   amAdministrativo(administrativo, amAdmin) {
-    console.log(administrativo);
+    this.documentoYaExiste = false;
     if (administrativo !== undefined) {
-      
-      this.titulo = "Edicion de Registro";
+
+      this.titulo = "Editar Empleado";
 
       this.empleadoService.getEmpleado(administrativo.idpersona).subscribe((response) => {
         this.ngModal.open(amAdmin, this.modalOptions);
         this.administrativo = response;
         this.nuevo = false;
-        
+
         if (administrativo.extension != "") {
           this.mostrarCampos = true;
         } else {
@@ -178,21 +189,21 @@ export class EmpleadoComponent implements OnInit {
         this.verificarCampoTercerApellido();
         this.verDatoInfraestructura = false;
 
-      });   
+      });
 
     } else {
-      this.titulo = "Nuevo Registro";
+      this.titulo = "Nuevo Empleado";
       this.administrativo = new Administrativo();
       this.nuevo = true;
       this.ngModal.open(amAdmin, this.modalOptions);
     }
   }
 
-  amMedico(medico, amMedico) {    
-    
+  amMedico(medico, amMedico) {
+
     if (medico !== undefined) {
 
-      this.titulo = "Edicion de Registro";
+      this.titulo = "Editar Médico";
 
       this.empleadoService.getEmpleado(medico.idpersona).subscribe((response) => {
         this.ngModal.open(amMedico, this.modalOptions);
@@ -207,10 +218,8 @@ export class EmpleadoComponent implements OnInit {
         }
         this.verificarCampoTercerApellidoMedico();
       });
-
-      
     } else {
-      this.titulo = "Nuevo Registro";
+      this.titulo = "Nuevo Médico";
       this.medico = new Medico();
       this.nuevo = true;
       this.ngModal.open(amMedico, this.modalOptions);
@@ -263,7 +272,7 @@ export class EmpleadoComponent implements OnInit {
         let cadenaCodigo = "";
         this.empleadoService.getByIdTipoDocumento(this.administrativo.tipoDocumento.idTipoDocumento)
           .subscribe((response) => {
-            
+
             cadenaCodigo += (80000000 + response + 1).toString();
             this.administrativo.codigo = parseInt(cadenaCodigo);
           });
@@ -297,7 +306,7 @@ export class EmpleadoComponent implements OnInit {
         let cadenaCodigo = "";
         this.empleadoService.getByIdTipoDocumento(this.medico.tipoDocumento.idTipoDocumento)
           .subscribe((response) => {
-            
+
             cadenaCodigo += (80000000 + response + 1).toString();
             this.medico.codigo = parseInt(cadenaCodigo);
           });
@@ -323,7 +332,7 @@ export class EmpleadoComponent implements OnInit {
 
         this.empleadoService.getByIdTipoDocumento(this.administrativo.tipoDocumento.idTipoDocumento)
           .subscribe((response) => {
-            
+
             cadenaCodigo += (80000000 + response + 1).toString();
             this.administrativo.codigo = parseInt(cadenaCodigo);
           });
@@ -341,7 +350,7 @@ export class EmpleadoComponent implements OnInit {
       ) {
         this.administrativo.extension = "";
       }
-      
+
       this.empleadoService
         .createAdministrativo(this.administrativo)
         .subscribe((response) => {
@@ -351,7 +360,7 @@ export class EmpleadoComponent implements OnInit {
           swal
             .fire({
               title: "Nuevo Registro",
-              html: `<b>${response.administrativo.nombres}</b> : ${response.mensaje}`,
+              html: `<b>${response.administrativo.nombres} ${response.administrativo.primerApellido} ${response.administrativo.segundoApellido}</b> : ${response.mensaje}`,
               icon: "success",
               confirmButtonColor: "#3085d6",
               confirmButtonText: "Si",
@@ -374,7 +383,7 @@ export class EmpleadoComponent implements OnInit {
       ) {
         this.medico.extension = "";
       }
-      
+
       this.empleadoService
         .createMedico(this.medico)
         .subscribe((response) => {
@@ -384,7 +393,7 @@ export class EmpleadoComponent implements OnInit {
           swal
             .fire({
               title: "Nuevo Registro",
-              html: `<b>${response.medico.nombres}</b> : ${response.mensaje}`,
+              html: `<b>${response.medico.nombres} ${response.medico.primerApellido} ${response.medico.segundoApellido}</b> : ${response.mensaje}`,
               icon: "success",
               confirmButtonColor: "#3085d6",
               confirmButtonText: "Si",
@@ -432,14 +441,14 @@ export class EmpleadoComponent implements OnInit {
       this.verDescripcionMunicipio = true;
   }
 
-  modalSubir(administrativo, modalSubir) {   
+  modalSubir(administrativo, modalSubir) {
     this.empleadoService.getEmpleado(administrativo.idpersona).subscribe((response) => {
       this.administrativo = response;
       this.ngModal.open(modalSubir, this.modalOptions);
       this.titulo = "Subir Foto";
       this.progreso = 0;
     });
-    
+
   }
 
   modalSubirFotoMedico(medico, modalSubir) {
@@ -539,7 +548,7 @@ export class EmpleadoComponent implements OnInit {
   }
 
   getEmpleados(tipo){
-
+    localStorage.setItem('tp', tipo);
     if(tipo == 'ADMINISTRATIVO') {
       this.getEmpleadoAdminstrativoByDescripcion();
     } else {
@@ -551,7 +560,7 @@ export class EmpleadoComponent implements OnInit {
 
     this.administrativos = [];
 
-    this.empleadoService.getEmpleadoAdministrativoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
+    this.empleadoService.getEmpleadoAdministrativoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina, this.estadoEmpleados)
     .subscribe((response) => {
       this.administrativos = response.content;
 
@@ -568,7 +577,7 @@ export class EmpleadoComponent implements OnInit {
 
     this.medicos = [];
 
-    this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina)
+    this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina, this.estadoEmpleados)
     .subscribe((response) => {
       this.medicos = response.content;
 
@@ -600,7 +609,7 @@ export class EmpleadoComponent implements OnInit {
   }
 
   cambioPagina(event) {
-    this.pagina = event-1; 
+    this.pagina = event-1;
 
     if( this.tipoPersonal === 'ADMINISTRATIVO') {
       this.getEmpleadoAdminstrativoByDescripcion();
@@ -667,13 +676,12 @@ export class EmpleadoComponent implements OnInit {
       this.deletehijo(tipo, tipoPersonal);
     } else {
       this.getReportePersonal(tipo, tipoPersonal);
-    }        
+    }
   }
 
   getReportePersonal(tipo, tipoPersonal){
-    console.log(tipo);
     this.cargando = true;
-    this.empleadoService.getReporteEmpleados(tipo, tipoPersonal).pipe(
+    this.empleadoService.getReporteEmpleados(tipo, tipoPersonal, this.estadoEmpleados).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
@@ -695,7 +703,7 @@ export class EmpleadoComponent implements OnInit {
     this.getReportePersonal(tipo, tipoPersonal);
   }
 
-  visualizarReporte(tipo) {   
+  visualizarReporte(tipo) {
     if (tipo == 'pdf') {
 
       const reporte = document.createElement('embed');
@@ -724,11 +732,9 @@ export class EmpleadoComponent implements OnInit {
   // reporte excel crudo
   getCargarReporteExcel(tipoPersonal: string) {
 
-    console.log(tipoPersonal);
+    this.cargando = true;
 
-    this.cargando = true;    
-
-    this.empleadoService.getReporteEmpleadosExcel(tipoPersonal).pipe(
+    this.empleadoService.getReporteEmpleadosExcel(tipoPersonal, this.estadoEmpleados).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
@@ -740,7 +746,100 @@ export class EmpleadoComponent implements OnInit {
       this.cargando = false;
       this.visualizarReporte('xlsx');
     });
+
+  }
+
+  clonarMedico(medico, clonaMedico) {      
+
+    this.titulo = "Clonar Personal Médico a Personal Administrativo";
+
+    this.empleadoService.getEmpleado(medico.idpersona).subscribe((response) => {
+      this.ngModal.open(clonaMedico, this.modalOptions);
+      this.administrativo = response;
+
+      if (medico.extension != "") {
+        this.mostrarCampos = true;
+      } else {
+        this.mostrarCampos = false;
+      }
+
+      this.empleadoService.getCodigoMaximoAdministrativo(this.administrativo.nroDocumento).subscribe((response)=>{
+        this.administrativo.codigo = response.codigo;
+        if(response.codigo!==0){
+          this.clonado = false;
+        }else{
+          this.clonado = true;
+        }
+        
+      }); 
+
+    });
+
+  }
+
+  registrarClonadoMedico(){
+    console.log(this.medico.idpersona);
+
+  }
+
+  clonarAdministrativo(administrativo, clonarAdmin) {      
+
+    this.titulo = "Clonar Personal Administrativo a Personal Médico";
+
+    this.empleadoService.getEmpleado(administrativo.idpersona).subscribe((response) => {
+      this.ngModal.open(clonarAdmin, this.modalOptions);
+      this.medico = response;
+
+      if (administrativo.extension != "") {
+        this.mostrarCampos = true;
+      } else {
+        this.mostrarCampos = false;
+      }
+
+      this.empleadoService.getCodigoMaximoMedico(this.medico.nroDocumento).subscribe((response)=>{
+        this.medico.codigo = response.codigo;
+        if(response.codigo!==0){
+          this.clonado = false;
+        }else{
+          this.clonado = true;
+        }
+        
+      });        
+      
+    });
+
+  }
+
+  registrarClonadoAdministrativo(){
+    console.log(this.medico.idpersona);
     
+    if (
+      this.medico.extension == null ||
+      this.medico.extension == undefined
+    ) {
+      this.medico.extension = "";
+    }
+
+    this.empleadoService
+      .createMedico(this.medico)
+      .subscribe((response) => {
+        this.close();
+        this.buscar = "";
+        this.getEmpleados(this.tipoPersonal);
+        swal
+          .fire({
+            title: "Nuevo Registro",
+            html: `<b>${response.medico.nombres} ${response.medico.primerApellido} ${response.medico.segundoApellido}</b> : ${response.mensaje}`,
+            icon: "success",
+            confirmButtonColor: "#3085d6",
+            confirmButtonText: "Si",
+          })
+          .then((result) => {
+            if (result.value) {
+              this.estadoBoton = true;
+            }
+          });
+      });
   }
 
 }

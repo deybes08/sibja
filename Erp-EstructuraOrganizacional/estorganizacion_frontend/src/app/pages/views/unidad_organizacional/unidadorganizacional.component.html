@@ -5,12 +5,17 @@
             <div class="col-md-4">
                 Total: {{total}}
             </div>
-            <div class="col-md-4"></div>            
-            <div class="col-md-4 text-right">
+            <div class="col-md-2"></div>            
+            <div class="col-md-6 text-right">
+
+                <button [disabled]="!ddireccionesAdministrativas" class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte(ddireccionesAdministrativas, reporteModal,'pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
+                <button [disabled]="!ddireccionesAdministrativas" class="btn btn-success m-l-5" type="button" (click)="getCargarReporte(ddireccionesAdministrativas, reporteModal, 'xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
+                <!-- <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel(tipoPersonal)" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel {{tipoPersonal}}</button> -->
+
                 <button 
                 href="javascript:void(0)" 
                 [disabled]="!ddireccionesAdministrativas" 
-                class="btn btn-md btn-primary"
+                class="btn btn-md btn-primary  m-l-5"
                 (click)="amUnidadOrganizacional(undefined,amunidadorganizacional)">
                     <i class="fa fa-plus"></i>
                 </button>
@@ -283,3 +288,22 @@
     </div>
 </ng-template>
 <!-- end modal -->
+
+<!-- modal reporte-->
+<ng-template #reporteModal let-c="close" let-d="dismiss">
+    <div class="modal-header">
+      <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info" *ngIf="cargando">
+            <span class="spinner align-bottom"></span> <br>
+            <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>      
+          </div>
+        <div id="pdfvizualizador">
+        </div>
+    </div>  
+    <div class="modal-footer">        
+        <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i> Cerrar</button>
+    </div>
+  </ng-template>
+  <!-- fin modal reporte-->

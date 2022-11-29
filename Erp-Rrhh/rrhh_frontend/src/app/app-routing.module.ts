@@ -40,7 +40,13 @@ import { ReporteGeneralComponent } from './pages/views/reportes-personal/reporte
 import { AutorizarPermisosEspecialesComponent } from './pages/views/permisosespeciales/autorizar-permisos/autorizar-permisos-especiales.component';
 import { ModalidadComponent } from './pages/views/modalidad/modalidad.component';
 import { ExperienciaLaboralComponent } from './pages/views/experiencia-laboral/experiencia-laboral.component';
-import {GestorArchivosComponent} from './pages/views/gestor-archivos/gestor-archivos.component';
+import {GestorArchivosComponent} from './pages/views/experiencia-laboral/gestor-archivos/gestor-archivos.component';
+import {GestorArchivosMemorandumComponent} from './pages/views/memorandum/gestor-archivos-memorandum/gestor-archivos-memorandum.component';
+import {
+  GestorArchivosCondicionLaboralComponent
+} from './pages/views/condicionlaboral/gestor-archivos-condicion-laboral/gestor-archivos-condicion-laboral.component';
+import { ReporteAcefaliasMunicipiosComponent } from './pages/views/reportes-personal/reporteAcefaliasMunicipios/reporte-acefalias-municipios.component';
+
 
 // Home
 
@@ -63,7 +69,7 @@ const routes: Routes = [
   { path: 'infraestructura', component: InfraestructuraComponent, canActivate: [AuthGuard], data: { title: 'Infraestructura' } },
   { path: 'piso', component: PisoComponent, canActivate: [AuthGuard], data: { title: 'Piso' } },
   { path: 'kardexlicencias', component: KardexlicenciasComponent, canActivate: [AuthGuard], data: { title: 'Kardex licencias' } },
-  { path: 'condicionlaboral/:idempleado', component: CondicionlaboralComponent, data: { title: 'Condicion Laboral' } },
+  { path: 'condicionlaboral/:idempleado/:tipo', component: CondicionlaboralComponent, data: { title: 'Condicion Laboral' } },
   { path: 'fuentefinanciamiento', component: FuentefinanciamientoComponent, canActivate: [AuthGuard], data: { title: 'Fuente Financiamiento' } },
   { path: 'tipocontrato', component: TipocontratoComponent, canActivate: [AuthGuard], data: { title: 'Tipo Contrato' } },
   { path: 'tipomemorandum', component: TipomemorandumComponent, canActivate: [AuthGuard], data: { title: 'Tipo Memorandum' } },
@@ -87,7 +93,10 @@ const routes: Routes = [
   { path: 'autorizarPermisosEspeciales', component: AutorizarPermisosEspecialesComponent, canActivate: [AuthGuard], data: { title: 'Autorizar Permisos Especiales' } },
   { path: 'modalidad', component: ModalidadComponent, canActivate: [AuthGuard], data: { title: 'Modalidad' } },
   { path: 'experiencialaboral/:idempleado/:tipo', component: ExperienciaLaboralComponent, data: { title: 'Experiencia Laboral' } },
-  { path: 'gestorarchivos/:idempleado', component: GestorArchivosComponent, data: { title: 'Gestor de Archivos' } }
+  { path: 'gestorarchivos/:idempleado', component: GestorArchivosComponent, data: { title: 'Gestor de Archivos' } },
+  { path: 'gestorarchivosmemorandum/:idempleado/:tipo', component: GestorArchivosMemorandumComponent, data: { title: 'Gestor de Archivos Memorandum' } },
+  { path: 'gestorarchivoscondicion/:idempleado', component: GestorArchivosCondicionLaboralComponent, data: { title: 'Gestor de Archivos Condicion Laboral' } },
+  { path: 'acefaliasMunicipios', component: ReporteAcefaliasMunicipiosComponent, canActivate: [AuthGuard], data: { title: 'Acefalias Por Municipios' } },
 ];
 
 @NgModule({

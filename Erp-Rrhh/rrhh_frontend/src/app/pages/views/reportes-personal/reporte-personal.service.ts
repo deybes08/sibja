@@ -60,4 +60,12 @@ export class ReportePersonalService {
     return this.http.post<any>(`${this.host}/reporteAcefalias/excel`, parametrosReportePersonal, httpOptionsPDF);
   }  
 
+  getReportePersonalAcefaliasMunicipios(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
+    return this.http.post<any>(`${this.host}/reporteAcefaliasMunicipios`, parametrosReportePersonal, httpOptionsPDF);
+  }
+
+  getReportePersonalAcefaliasMunicipiosExcel(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
+    return this.http.post<any>(`${this.host}/reporteAcefaliasMunicipios/excel`, parametrosReportePersonal, httpOptionsPDF);
+  }  
+
  }

@@ -21,7 +21,7 @@ FROM rrhh.memorandum m
 	join nucleo.departamento d USING(id_departamento) 
 WHERE 
 	 m.idpersona = $P{idpersona}
-	 and am.activo and m2.estado and p.estado and d.estado]]>
+	 and am.activo and m2.estado and p.estado and d.estado and md.activo ]]>
 	</queryString>
 	<field name="id_memorandum" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_memorandum"/>

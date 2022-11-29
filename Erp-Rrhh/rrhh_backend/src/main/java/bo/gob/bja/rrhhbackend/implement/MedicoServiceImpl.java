@@ -22,10 +22,10 @@ public class MedicoServiceImpl implements IMedicoService {
 
     @Autowired
     private IMedicoDTODao medicoDTODao;
-    
-     @Autowired
+
+    @Autowired
     private IMedicoAsignacionDTODao medicoAsignacionDTODao;
-     
+
     @Override
     @Transactional(readOnly = true)
     public Page<Medico> findEmpleadoMedico(String nombre, Pageable pageable) {
@@ -52,5 +52,15 @@ public class MedicoServiceImpl implements IMedicoService {
     @Transactional(readOnly = true)
     public Page<MedicoAsignacionDTO> listarMedicosInfraestructuraAsignacion(String nombre, Pageable pageable, Long iduo) {
         return medicoAsignacionDTODao.listarMedicosInfraestructuraAsignacion(nombre, pageable, iduo);
+    }
+
+    @Override
+    public Page<MedicoDTO> listarMedicosActivos(String nombre, Pageable pageable) {
+        return medicoDTODao.listarMedicosActivos(nombre, pageable);
+    }
+
+    @Override
+    public Page<MedicoDTO> listarMedicosPasivos(String nombre, Pageable pageable) {
+        return medicoDTODao.listarMedicosPasivos(nombre, pageable);
     }
 }

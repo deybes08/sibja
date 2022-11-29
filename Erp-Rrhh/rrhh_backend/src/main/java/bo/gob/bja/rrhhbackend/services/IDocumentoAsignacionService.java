@@ -22,4 +22,6 @@ public interface IDocumentoAsignacionService {
     String nroDocumentoAsignacion, Pageable pageable);
 
     public DocumentoAsignacion findByActivoTrueAndMedico(Medico medico);
+    
+    public List<DocumentoAsignacion> bajaCentrosSalud(Long idDocumentoAsignacion);
 }

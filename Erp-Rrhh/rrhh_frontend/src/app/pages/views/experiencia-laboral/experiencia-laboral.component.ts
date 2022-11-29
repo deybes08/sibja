@@ -23,7 +23,10 @@ import {ReferenciaPersonal} from '../../../entities/ReferenciaPersonal';
 @Component({
   selector: 'app-experiencia-laboral',
   templateUrl: './experiencia-laboral.component.html',
-  styleUrls: ['experiencia-laboral.component.css']
+  styleUrls: ['experiencia-laboral.component.css'],
+  styles: [`nz-select {
+    width: 100%;
+  }`]
 })
 export class ExperienciaLaboralComponent implements OnInit {
 
@@ -209,7 +212,7 @@ export class ExperienciaLaboralComponent implements OnInit {
   amExperienciaLaboral(experienciaLaboral: ExperienciaLaboral, am) {
     this.ngModal.open(am, this.modalOptions);
     if (experienciaLaboral !== undefined) {
-      this.titulomodal = 'Editar registro';
+      this.titulomodal = 'Editar Experiencia Laboral';
       this.experienciaLaboral = experienciaLaboral;
       this.nuevo = false;
       const fechaIni = new Date(experienciaLaboral.fechaInicio);
@@ -217,7 +220,7 @@ export class ExperienciaLaboralComponent implements OnInit {
       this.valorFechaInicioModal = new NgbDate(fechaIni.getFullYear(), fechaIni.getMonth() + 1, fechaIni.getDate() + 1);
       this.valorFechaTerminoModal = new NgbDate(fechaFin.getFullYear(), fechaFin.getMonth() + 1, fechaFin.getDate() + 1);
     } else {
-      this.titulomodal = 'Nuevo registro';
+      this.titulomodal = 'Nueva Experiencia Laboral';
       this.experienciaLaboral = new ExperienciaLaboral();
       this.nuevo = true;
     }
@@ -312,6 +315,7 @@ export class ExperienciaLaboralComponent implements OnInit {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined ? false : o1.idInstitucion === o2.idInstitucion;
   }
 
+  /******** METODOS PARA SUBIR ARCHIVOS *******/
   modalUpload (experienciaLaboral: ExperienciaLaboral, subirArchivo) {
     this.ngModal.open(subirArchivo, this.modalUploadOptions);
     this.idExperienciaLaboral =  experienciaLaboral.idExperienciaLaboral;

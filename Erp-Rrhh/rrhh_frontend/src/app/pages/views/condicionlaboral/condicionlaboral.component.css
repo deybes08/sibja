@@ -1,0 +1,37 @@
+.fileinput-button input {
+  position: absolute;
+  top: 0;
+  right: 0;
+  margin: 0;
+  opacity: 0;
+  -ms-filter: 'alpha(opacity=0)';
+  font-size: 200px !important;
+  direction: ltr;
+  cursor: pointer;
+}
+
+.fileupload-buttonbar .btn, .fileupload-buttonbar .toggle {
+  margin-bottom: 5px;
+}
+
+.fileinput-button {
+  position: relative;
+  overflow: hidden;
+  display: inline-block;
+}
+.boton {
+  font-weight: inherit;
+  font-family: inherit;
+}
+
+.child-table {
+  padding: 0;
+  padding-left: 60px;
+}
+.th-nro {
+  width: 55px;
+}
+
+.nav-item .menu-activo {
+  border-bottom: 3px #00acac solid;
+}

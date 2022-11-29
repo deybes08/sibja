@@ -17,7 +17,7 @@ import { OrganigramaDetalle } from '../../../entities/organigramadetalle';
 @Component({
   selector: 'app-cas',
   templateUrl: './cas.component.html',
-  styleUrls: ["../../../components/paginador/paginador.component.css"],
+  styleUrls: ['cas.component.css'],
 })
 export class CasComponent implements OnInit {
 
@@ -41,12 +41,14 @@ export class CasComponent implements OnInit {
   rutaTitulo: string = '/titulo';
   rutaDocumento: string = '/documento';
   rutaExperienciaLaboral:  string = '/experiencialaboral';
+  rutaArchivos: string = '/gestorarchivos';
   rutaCas: string = '/cas';
   rutaImagen: string;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
   verContrato: Boolean = false;
   verItem: Boolean = false;
   verInactivo: Boolean = false;
+  tipo: string;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -83,6 +85,7 @@ export class CasComponent implements OnInit {
       }
     );
     this.buscar = '';
+    this.tipo = 'medico';
   }
 
   getEmpleado(idempleado) {

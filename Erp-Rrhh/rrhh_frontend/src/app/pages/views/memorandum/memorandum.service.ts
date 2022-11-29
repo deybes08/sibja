@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import {HttpClient, HttpEvent, HttpRequest} from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
@@ -140,4 +140,30 @@ export class MemorandumService {
     return this.http.get<any>(`${this.hostDesignacion}/reporte/${id}`, httpOptionsPDF);
   }
 
+  cerrarAsignacionMunicipio(id: number): Observable<any> {
+    return this.http.get<any>(`${this.hostDesignacion}/cerrar/${id}`);
+  }
+
+  subirRespaldo(archivo: File, idMemorandum: number): Observable<HttpEvent<{}>> {
+    const formData =  new FormData();
+    formData.append('respaldo', archivo);
+    formData.append('idMemorandum', idMemorandum.toString());
+    const request = new HttpRequest('PUT', `${this.host}/respaldo/`, formData, { reportProgress: true });
+
+    return this.http.request(request).pipe(
+      catchError((e) => {
+        console.error(e.error.message);
+        swal.fire('Error al Subir el Archivo ', e.error.message, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  listarMemorandumsByIdFilePersonal(idFilePersonal: number): Observable<Memorandum[]> {
+    return this.http.get<Memorandum[]>(`${this.host}/file/${idFilePersonal}`);
+  }
+
+  getAllMemorandumsByIdFilePersonal(idFilePersonal: number): Observable<Memorandum[]> {
+    return this.http.get<Memorandum[]>(`${this.host}/all/${idFilePersonal}`);
+  }
 }

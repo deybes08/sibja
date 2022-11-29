@@ -17,7 +17,7 @@ public class AdministrativoServiceImpl implements IAdministrativoService {
 
     @Autowired
     private IAdministrativoDao administrativoDao;
-    
+
     @Autowired
     private IAdministrativoDTODao administrativoDTODao;
 
@@ -44,9 +44,17 @@ public class AdministrativoServiceImpl implements IAdministrativoService {
 
     @Override
     public Page<AdministrativoDTO> listarAdministrativosInfraestructura(String nombre, Pageable pageable, Long iduo) {
-        return  administrativoDTODao.listarAdministrativosInfraestructura(nombre, pageable, iduo);
+        return administrativoDTODao.listarAdministrativosInfraestructura(nombre, pageable, iduo);
     }
-  
-        
+
+    @Override
+    public Page<AdministrativoDTO> listarAdministrativosActivos(String nombre, Pageable pageable) {
+        return administrativoDTODao.listarAdministrativosActivos(nombre, pageable);
+    }
+
+    @Override
+    public Page<AdministrativoDTO> listarAdministrativosPasivos(String nombre, Pageable pageable) {
+        return administrativoDTODao.listarAdministrativosPasivos(nombre, pageable);
+    }
 
 }

@@ -151,7 +151,7 @@ public class TituloRestCtrl {
                 return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
             }
 
-            String nombreArchivoAnterior = titulo.getPdf();
+            String nombreArchivoAnterior = titulo.getPdf() + ".jpg";
             uploadService.eliminarArchivos(nombreArchivoAnterior, "titulos");
             titulo.setPdf(nombreArchivo);
             tituloService.save(titulo);

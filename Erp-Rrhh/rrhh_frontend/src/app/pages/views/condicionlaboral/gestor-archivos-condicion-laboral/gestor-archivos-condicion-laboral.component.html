@@ -1,0 +1,81 @@
+<div class="p-10">
+  <div class="panel">
+    <div class="panel-body">
+      <h1 class="page-header">Gestor de Archivos <small>archivos cargados en Condición Laboral</small></h1>
+      <hr>
+      <a
+        title="VOLVER A FILE PERSONAL"
+        class="btn btn-md btn-black pull-right text-white boton"
+        (click)="volverAtras()">
+        <i class="fa fa-arrow-left"></i>
+        Volver atras
+      </a>
+      <div id="options" class="pt-2">
+        <span class="gallery-option-set" id="filter">
+            <a href="javascript:;" (click)="mostrar('todos')" [ngClass]="grupos.todos ? 'btn-black' : ''"
+               class="btn btn-default btn-xs boton">Todos</a>
+            <a href="javascript:;" (click)="mostrar('contrato')" [ngClass]="grupos.contrato ? 'btn-black' : ''"
+               class="btn btn-default btn-xs boton">Contrato</a>
+            <a href="javascript:;" (click)="mostrar('planta')" [ngClass]="grupos.planta ? 'btn-black' : ''"
+               class="btn btn-default btn-xs boton">Planta</a>
+        </span>
+      </div>
+    </div>
+  </div>
+  <div id="gallery" class="gallery p-10">
+    <div class="row">
+      <div class="col-12 alert alert-info"
+        *ngIf="(grupos.contrato && contratos?.length === 0) || (grupos.planta && plantas?.length === 0)"
+      >
+        <i class="fa fa-info"></i> No existen archivos para mostrar
+      </div>
+      <div class="col-12 alert alert-info"
+        *ngIf="(grupos.todos && contratos?.length === 0) && (grupos.todos && plantas?.length === 0)"
+      >
+        <i class="fa fa-info"></i> No existen archivos para mostrar
+      </div>
+      <ng-container *ngFor="let contrato of contratos; let i = index">
+        <div class="image titulos col-lg-2 col-md-6" *ngIf="grupos.contrato || grupos.todos">
+          <div class="image-inner">
+            <a href="{{ rutaArchivos + contrato.rutaResplado + '.jpg'}}" data-lightbox="titulos">
+              <img src="{{ rutaArchivos + contrato.rutaResplado + '.jpg' }}" alt="" />
+            </a>
+            <p class="image-caption" [ngClass]="(grupos.contrato || grupos.todos) && 'bg-yellow'">
+              {{ contrato.tipoContrato.tipoContrato }}
+            </p>
+          </div>
+          <div class="image-info">
+            <h5 class="title">{{ contrato.organigramaDetalle.cargos.descripcion }}</h5>
+            <div>
+              <span><span class="font-weight-bold">Fecha ingreso: </span>{{ contrato.fechaInicio }}</span>
+            </div>
+            <div>
+              <span><span class="font-weight-bold">Fecha fin: </span>{{ contrato.fechaFin }}</span>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+      <ng-container *ngFor="let planta of plantas; let i = index">
+        <div class="image titulos col-lg-2 col-md-6" *ngIf="grupos.planta || grupos.todos">
+          <div class="image-inner">
+            <a href="{{ rutaArchivos + planta.rutaResplado + '.jpg'}}" data-lightbox="titulos">
+              <img src="{{ rutaArchivos + planta.rutaResplado + '.jpg' }}" alt="" />
+            </a>
+            <p class="image-caption" [ngClass]="(grupos.planta || grupos.todos) && 'bg-green'">
+              {{ planta.tipo }}
+            </p>
+          </div>
+          <div class="image-info">
+            <h5 class="title">{{ planta.organigramaDetalle.cargos.descripcion }}</h5>
+            <div>
+              <span><span class="font-weight-bold">Fecha ingreso: </span>{{ planta.fechaIngreso === null ? 'sin información' : planta.fechaIngreso}}</span>
+            </div>
+            <div>
+              <span><span class="font-weight-bold">Fecha fin: </span>{{ planta.fechaFinalizacion === null ? 'sin información' : planta.fechaFinalizacion }}</span>
+            </div>
+          </div>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+</div>

@@ -19,11 +19,11 @@ export class TipomemorandumComponent implements OnInit {
   nuevo: Boolean;
   buscar:string;
   estadoBoton: boolean;
-  
+
   constructor(private tipoMemorandumService: TipomemorandumService, private ngModal:NgbModal) {
     this.modalOptions= {
       backdrop: 'static',
-      backdropClass: 'customBackdrop',      
+      backdropClass: 'customBackdrop',
       keyboard: false
     };
    }
@@ -41,13 +41,13 @@ export class TipomemorandumComponent implements OnInit {
   }
 
   amTipoMemorandum(tipoMemorandum, am){
-    this.ngModal.open(am, this.modalOptions);    
-    if (tipoMemorandum !== undefined) {      
-      this.titulo = 'Edicion de Registro';
+    this.ngModal.open(am, this.modalOptions);
+    if (tipoMemorandum !== undefined) {
+      this.titulo = 'Editar - Tipo de Memorandum';
       this.tipoMemorandum = tipoMemorandum;
       this.nuevo = false;
     } else {
-      this.titulo = 'Nuevo Registro';
+      this.titulo = 'Nuevo - Tipo de Mamorandum';
       this.tipoMemorandum = new TipoMemorandum();
       this.nuevo = true;
     }
@@ -60,7 +60,7 @@ export class TipomemorandumComponent implements OnInit {
       .subscribe((response) => {
         this.close();
         this.getAllTipoMemorandums();
-        
+
         swal.fire({
           title: 'Nuevo Registro',
           html:
@@ -76,7 +76,7 @@ export class TipomemorandumComponent implements OnInit {
         });
       });
     }
-    
+
   }
 
   update(): void {

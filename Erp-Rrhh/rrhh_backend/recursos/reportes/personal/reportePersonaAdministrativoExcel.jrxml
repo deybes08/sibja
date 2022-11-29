@@ -89,7 +89,7 @@
      join estructura_organizacional.puestos p4 on p4.idpuesto = des.idpuesto 
      join rrhh.infraestructura i on i.id_infraestructura = uo.id_infraestructura 
   WHERE od.item::text = 'N/C'::text 
-  and uo.iduo::varchar ilike  $P{iduo} 
+  and uo.iduo::varchar ilike  $P{iduo}  and cl.estado
   ORDER BY i.descripcion, uo.descripcion, p.primer_apellido, p.segundo_apellido, p.nombres;]]>
 	</queryString>
 	<field name="idpersona" class="java.lang.Long">
