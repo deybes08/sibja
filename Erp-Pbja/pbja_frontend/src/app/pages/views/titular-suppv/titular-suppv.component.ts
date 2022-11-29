@@ -303,6 +303,7 @@ export class TitularSuppvComponent implements OnInit {
   }
 
   amTitular (titular, am) {
+    this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
     this.ngModal.open(am, this.modalOptions);
     if (titular != undefined) {
       if(titular.idTitular == 0){//NUEVO (EXISTE COMO BENEFICIARIO)
@@ -335,12 +336,16 @@ export class TitularSuppvComponent implements OnInit {
         this.detalleAutorizacionTitularSubsidioService.getDetalleAutorizacionTitularSubsidioPorIdSubsidioAndIdTitular(
           this.subsidio.idSubsidio,this.titular.idTitular)
         .subscribe((response) => {
+          console.log(response);
           if(response.mensaje == 'OK'){
             this.detalleAutorizacionTitularSubsidio = response.detalleAutorizacionTitularSubsidio;
+            this.bloquearDatos = false;
+          }
+          else{
+            this.bloquearDatos = true;
           }
         });
-
-        this.bloquearDatos = false;
+        
         this.bloquearDatosPrioritarios = false;
         this.bloquearDatosPrioritariosTipoDocumento = false;
         this.nuevo = false;

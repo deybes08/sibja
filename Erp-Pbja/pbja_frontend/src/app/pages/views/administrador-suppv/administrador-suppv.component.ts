@@ -1886,14 +1886,8 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   cambiarTitular(){
-    var lt = this.nroEmbarazosLista.filter(c => c != '');
-    var may = lt[0];
-    lt.forEach(element => {
-      if(element > may)
-        may = element;
-    });
     var paqueteHabilitadoAux = this.paqueteHabilitados
-      .filter(c => c.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString() == may)[0];
+      .filter(c => c.controlSubsidio.subsidio.embarazo.numeroEmbarazo.toString() == this.nroEmbarazoLista)[0];
 
     if(this.menorDeEdadMensaje != 'BENEFICIARIA MENOR DE EDAD'){
       swal.fire({

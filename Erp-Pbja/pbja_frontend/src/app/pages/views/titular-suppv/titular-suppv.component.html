@@ -54,11 +54,12 @@
         <div class="col-md-6">
           <div class="input-group">
             <input
-              type="number" [(ngModel)]="buscarBeneficiario.nroDocumento"
+              type="text" [(ngModel)]="buscarBeneficiario.nroDocumento"
               name="documentoB" class="form-control"
               placeholder="Documento Identidad" #documentoB="ngModel"
               [ngClass]="{'is-invalid': documentoB?.errors && (documentoB?.touched || documentoB?.dirty),
-              'is-valid':documentoB?.valid}">
+              'is-valid':documentoB?.valid}"
+              (ngModelChange)="buscarBeneficiario.nroDocumento = $event.toUpperCase()">
             <h2> - </h2>
             <input
               type="text" [(ngModel)]="buscarBeneficiario.complemento"
