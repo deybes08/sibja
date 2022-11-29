@@ -84,6 +84,8 @@ export class ExperienciaLaboralComponent implements OnInit {
   estaDesabilitado: boolean;
   smsArchivoNoValido: string;
 
+  nzDrawer: boolean;
+
   constructor(
     private activateRoute: ActivatedRoute,
     private empleadoService: EmpleadoService,
@@ -111,6 +113,7 @@ export class ExperienciaLaboralComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.nzDrawer = false;
     this.activateRoute.params.subscribe(
       (params: Params) => {
         this.tipo = params.tipo;

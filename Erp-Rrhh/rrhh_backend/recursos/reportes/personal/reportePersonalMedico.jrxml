@@ -261,7 +261,7 @@ where m.idpersona = 413]]>
      --right  join rrhh.documento_asignacion da on da.idpersona = m.idpersona 
      
   WHERE od.item::text <> 'N/C'::text and uo.iduo::varchar ilike  $P{iduo} 
-    and cl.estado and od.estado_registro and od.estado = 'VIGENTE'
+    and cl.estado and od.estado_registro --and od.estado = 'VIGENTE'
   and c.estado_registro and uo.estado = 1 and uo.estado_registro and md.memorandum_activo 
   ORDER by i.descripcion, uo.descripcion, p.primer_apellido, p.segundo_apellido, p.nombres;]]>
 	</queryString>
@@ -781,7 +781,7 @@ where m.idpersona = 413]]>
 					<font size="5" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Nro. Doc: "+$F{nro_documento} +" "+ $F{complemento}+$F{extension}+"\n"
+				<textFieldExpression><![CDATA["Nro. Doc: "+$F{nro_documento} +" "+ $F{complemento}+" "+$F{extension}+"\n"
 +$F{nombres} +" "+$F{primer_apellido}+" "+$F{segundo_apellido} +"\n"
 +"ITEM:  "+$F{item}+"\n"+
 "CARGO: "+$F{cargo} +"\n"+
