@@ -18,7 +18,7 @@ public class RedSaludServiceImpl implements IRedSaludService{
     
     @Override
     @Transactional(readOnly = true)
-    public List<RedSalud> listRedSaludByDepartamento(Long IdDepartamento){
-        return (List<RedSalud>) redSaludDao.listRedSaludByDepartamento(IdDepartamento);
+    public List<RedSalud> listRedSaludByDepartamento(String codigoDepartamento){
+        return (List<RedSalud>) redSaludDao.listRedSaludByDepartamento(codigoDepartamento);
     }
 }

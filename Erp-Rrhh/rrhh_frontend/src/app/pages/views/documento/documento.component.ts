@@ -76,6 +76,8 @@ export class DocumentoComponent implements OnInit {
   pageSize:number;
   /*****************************/
 
+  nzDrawer: boolean;
+
   constructor(
     private activateRoute: ActivatedRoute,
     private empleadoService: EmpleadoService,
@@ -94,6 +96,7 @@ export class DocumentoComponent implements OnInit {
     }
 
   ngOnInit() {
+    this.nzDrawer = false;
     this.activateRoute.params.subscribe(
       (params: Params) => {
         this.tipo = params.tipo;

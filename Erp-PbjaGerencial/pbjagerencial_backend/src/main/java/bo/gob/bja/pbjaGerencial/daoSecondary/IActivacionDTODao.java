@@ -11,4 +11,11 @@ public interface IActivacionDTODao extends JpaRepository<Activacion, Integer> {
 
 	@Query(value = "select * from BJAEnlaceSintesis.dbo.Activacion a where a.tipo= :tipo  and a.Gestion = :gestion", nativeQuery = true)
 	List<Activacion> listTipoActivacion(String  tipo, String  gestion);
+	
+    @Query(value = "select cast(RTRIM(LTRIM(a.MesActivacion)) as integer) as id , datename(month,CONCAT('01/',RTRIM(LTRIM(a.MesActivacion)),'/2022')) as mes \n"
+    		+ "from BJAEnlaceSintesis.dbo.Activacion a \n"
+    		+ "where a.Gestion = :gestion \n"
+    		+ "group by a.MesActivacion \n"
+    		+ "order by cast(RTRIM(LTRIM(a.MesActivacion)) as integer) asc"  ,nativeQuery = true)
+    List<Object[]> listMesActivacionGestion(String  gestion); 
 }

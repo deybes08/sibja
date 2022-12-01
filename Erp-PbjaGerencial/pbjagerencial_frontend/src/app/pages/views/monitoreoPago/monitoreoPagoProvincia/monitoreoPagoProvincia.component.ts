@@ -71,7 +71,7 @@ export class MonitoreoPagoProvinciaComponent implements OnInit {
     if(departamento === undefined || departamento === "undefined"){
       this.dprovincias = [];
     }else{
-      this.provinciaService.getAllProvincias(departamento.id_antiguo)
+      this.provinciaService.getAllProvincias(departamento.codigo)
       .subscribe((response) => {
         this.dprovincias = response;
       });

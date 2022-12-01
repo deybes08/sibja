@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import bo.gob.bja.rrhhbackend.entities.*;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.core.io.Resource;
 import org.springframework.dao.DataAccessException;
@@ -21,14 +22,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.rrhhbackend.entities.Administrativo;
-import bo.gob.bja.rrhhbackend.entities.Empleado;
-import bo.gob.bja.rrhhbackend.entities.FilePersonal;
-import bo.gob.bja.rrhhbackend.entities.Medico;
 import bo.gob.bja.rrhhbackend.dto.AdministrativoDTO;
 import bo.gob.bja.rrhhbackend.dto.MedicoAsignacionDTO;
 import bo.gob.bja.rrhhbackend.dto.MedicoDTO;
-import bo.gob.bja.rrhhbackend.entities.Usuario;
 import bo.gob.bja.rrhhbackend.services.IAdministrativoService;
 import bo.gob.bja.rrhhbackend.services.IEmpleadoService;
 import bo.gob.bja.rrhhbackend.services.IFilePersonalService;
@@ -674,14 +670,14 @@ public class EmpleadoRestCtrl {
     }
 
     /*reportes excel sin formato*/
-    @PostMapping("/empleado/reporte/excel/{tipoPersonal}")
-    public void reportePersonalMedicoExcel(HttpServletResponse response, @PathVariable String tipoPersonal) throws JRException, IOException, SQLException {
+    @PostMapping("/empleado/reporte/excel")
+    public void reportePersonalMedicoExcel(HttpServletResponse response, @RequestBody ParametrosReporteEmpleados parametrosReporteEmpleados) throws JRException, IOException, SQLException {
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
 
         Path reporte;
-        if ("ADMINISTRATIVO".equals(tipoPersonal)) {
+        if ("ADMINISTRATIVO".equals(parametrosReporteEmpleados.getTipoPersonal())) {
             reporte = Paths.get(rutareporte + "/personal").resolve("reporteEmpleadosAdministrativosExcel.jrxml").toAbsolutePath();
         } else {
             reporte = Paths.get(rutareporte + "/personal").resolve("reporteEmpleadosMedicosExcel.jrxml").toAbsolutePath();
@@ -691,7 +687,7 @@ public class EmpleadoRestCtrl {
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
 
         Map<String, Object> datos = new HashMap<>();
-        datos.put("format", "xlsx");
+        datos.put("format", parametrosReporteEmpleados.getFormato());
         datos.put("usuario", usuario.getUsuario());
 
         try ( Connection conexion = primaryDataSource.getConnection();) {
@@ -700,7 +696,7 @@ public class EmpleadoRestCtrl {
 
             response.setContentType("application/vnd.ms-excel");
 
-            if ("ADMINISTRATIVO".equals(tipoPersonal)) {
+            if ("ADMINISTRATIVO".equals(parametrosReporteEmpleados.getTipoPersonal())) {
                 response.setHeader("Content-disposition", "inline; filename=reporteEmpleadosAdministrativosExcel.xlsx");
             } else {
                 response.setHeader("Content-disposition", "inline; filename=reporteEmpleadosMedicosExcel.xlsx");

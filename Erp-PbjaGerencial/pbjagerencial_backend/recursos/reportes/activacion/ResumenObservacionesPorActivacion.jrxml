@@ -290,7 +290,7 @@
 		<band height="217" splitType="Stretch">
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 			<subreport overflowType="Stretch">
-				<reportElement stretchType="RelativeToTallestObject" mode="Transparent" x="0" y="13" width="560" height="30" uuid="cb6de1ad-426c-4c94-976d-116072c895b7"/>
+				<reportElement stretchType="RelativeToTallestObject" mode="Transparent" x="0" y="14" width="556" height="30" uuid="cb6de1ad-426c-4c94-976d-116072c895b7"/>
 				<subreportParameter name="idActivacion">
 					<subreportParameterExpression><![CDATA[$F{IdActivacion}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -320,7 +320,7 @@
 				<textFieldExpression><![CDATA["CANTIDAD DE BENEFICIARIOS AFECTADOS "]]></textFieldExpression>
 			</textField>
 			<subreport overflowType="Stretch">
-				<reportElement positionType="Float" x="0" y="80" width="564" height="40" uuid="ca275045-2877-47e0-8d1b-ffe4ca43eda3"/>
+				<reportElement positionType="Float" x="0" y="80" width="556" height="40" uuid="ca275045-2877-47e0-8d1b-ffe4ca43eda3"/>
 				<subreportParameter name="idActivacion">
 					<subreportParameterExpression><![CDATA[$F{IdActivacion}]]></subreportParameterExpression>
 				</subreportParameter>
@@ -341,7 +341,7 @@
 				<textFieldExpression><![CDATA["CANTIDAD DE CONTROLES AFECTADOS"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement x="0" y="155" width="560" height="45" uuid="3b3f93fa-356a-41be-a2fe-0a90992a5f74"/>
+				<reportElement x="0" y="155" width="556" height="45" uuid="3b3f93fa-356a-41be-a2fe-0a90992a5f74"/>
 				<subreportParameter name="idActivacion">
 					<subreportParameterExpression><![CDATA[$F{IdActivacion}]]></subreportParameterExpression>
 				</subreportParameter>

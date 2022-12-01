@@ -18,9 +18,9 @@ public class ProvinciaRestCtrl {
     @Autowired
     private IProvinciaService provinciaService;
     
-    @GetMapping("/provincia/{IdDepartamento}")
-    public List<Provincia> index(@PathVariable Long IdDepartamento){
-        return provinciaService.listProvinciasByDepartamento(IdDepartamento);
+    @GetMapping("/provincia/{codigoDepartamento}")
+    public List<Provincia> index(@PathVariable String codigoDepartamento){
+        return provinciaService.listProvinciasByDepartamento(codigoDepartamento);
     }
 
 }

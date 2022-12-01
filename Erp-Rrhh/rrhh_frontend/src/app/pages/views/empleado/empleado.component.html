@@ -4,7 +4,7 @@
       <div class="col-md-2 text-left">Total {{total}}</div>
       <div class="col-md-2">
         <label>Estado:</label>
-        <select 
+        <select
         name="estadoEmpleados"
         class="form form-control"
         [(ngModel)]="estadoEmpleados"
@@ -17,7 +17,7 @@
       </div>
       <div class="col-md-2">
         <label>Tipo Personal:</label>
-        <select 
+        <select
         name="tipoPersonal"
         class="form form-control"
         [(ngModel)]="tipoPersonal"
@@ -32,19 +32,19 @@
       <div class="col-md-3">
         <label>Buscar:</label>
         <div class="input-group">
-          <input 
-          type="text" 
-          class="form-control" 
-          name="buscar" 
+          <input
+          type="text"
+          class="form-control"
+          name="buscar"
           placeholder="Nombre..."
           [(ngModel)]="buscar"
           (ngModelChange)="buscar = $event.toUpperCase()"
           (keyup.enter)="getEmpleados(tipoPersonal)"
           [disabled]="!tipoPersonal">
             <span class="input-group-append">
-              <button 
-              class="btn btn-info" 
-              type="button" 
+              <button
+              class="btn btn-info"
+              type="button"
               (click)="getEmpleados(tipoPersonal)"
               title="BUSCAR">
                 <i class="fa fa-search"> Buscar</i>
@@ -56,23 +56,23 @@
       <div class="col-md-3 text-right">
         <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte(tipoPersonal, reporteModal,'pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>
         <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte(tipoPersonal, reporteModal, 'xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
-        <!-- <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel(tipoPersonal)" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel {{tipoPersonal}}</button> -->
+        <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel(tipoPersonal)" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel {{tipoPersonal}}</button>
 
-        <button 
-        href="javascript:void(0)" 
-        title="NUEVO REGISTRO" 
+        <button
+        href="javascript:void(0)"
+        title="NUEVO REGISTRO"
         class="btn btn-md btn-primary m-l-5"
-        [disabled]="estadoBoton == false" 
+        [disabled]="estadoBoton == false"
         (click)="amAdministrativo(undefined, amAdmin)"
         *ngIf="tipoPersonal==='ADMINISTRATIVO'">
           <i class="fa fa-plus"></i>
         </button>
 
-        <button 
-        href="javascript:void(0)" 
-        title="NUEVO REGISTRO" 
+        <button
+        href="javascript:void(0)"
+        title="NUEVO REGISTRO"
         class="btn btn-md btn-primary m-l-5"
-        [disabled]="estadoBoton == false" 
+        [disabled]="estadoBoton == false"
         (click)="amMedico(undefined, amMedic)"
         *ngIf="tipoPersonal==='MEDICO'">
           <i class="fa fa-plus"></i>
@@ -103,26 +103,26 @@
               <td>{{i + 1}}</td>
 
               <td class="text-center">
-                <img 
-                (click)="modalSubir(administrativo, modalFotoAdministrativo)" 
-                *ngIf="administrativo?.foto" 
+                <img
+                (click)="modalSubir(administrativo, modalFotoAdministrativo)"
+                *ngIf="administrativo?.foto"
                 src="{{rutaImagen+administrativo.foto}}"
-                alt="{{administrativo.foto}}" 
-                class="img-thumbnail rounded mx-auto" 
+                alt="{{administrativo.foto}}"
+                class="img-thumbnail rounded mx-auto"
                 style="width: auto; height: auto;max-width: 60px;max-height: 56px; cursor: pointer;">
 
-                <img 
-                (click)="modalSubir(administrativo, modalFotoAdministrativo)" 
-                *ngIf="!administrativo?.foto" 
+                <img
+                (click)="modalSubir(administrativo, modalFotoAdministrativo)"
+                *ngIf="!administrativo?.foto"
                 src="{{rutaImagenDefault}}"
-                class="img-thumbnail rounded" 
+                class="img-thumbnail rounded"
                 style="width: auto; height: auto;max-width: 60px;max-height: 56px; cursor: pointer;">
               </td>
 
               <td>
                 <div class="width-200 font-weight-bold text-blue">
-                    {{ administrativo.primerApellido + ' ' + 
-                    (administrativo.segundoApellido!=null?administrativo.segundoApellido: '') + ' ' + 
+                    {{ administrativo.primerApellido + ' ' +
+                    (administrativo.segundoApellido!=null?administrativo.segundoApellido: '') + ' ' +
                     administrativo.nombres }}
                 </div>
                 <div class="mb-2px text-gray-500">
@@ -136,7 +136,7 @@
               </td>
               <td>{{administrativo.correoElectronico}}</td>
               <td>{{administrativo.direccion}}</td>
-              <td>{{administrativo.celular}}</td>         
+              <td>{{administrativo.celular}}</td>
               <td>
                 <span class="btn btn-lime btn-sm" *ngIf="administrativo.estado">ACTIVO</span>
                 <span class="btn btn-danger btn-sm" *ngIf="administrativo.estado==false">PASIVO</span>
@@ -144,19 +144,19 @@
               </td>
               <td>
                 <div class="width-80">
-                  <button 
-                  href="javascript:void(0)" 
-                  class="btn btn-sm btn-warning" 
+                  <button
+                  href="javascript:void(0)"
+                  class="btn btn-sm btn-warning"
                   title="EDITAR REGISTRO"
-                  [disabled]="estadoBoton == false" 
+                  [disabled]="estadoBoton == false"
                   (click)="amAdministrativo(administrativo, amAdmin)">
                     <i class="fa fa-edit"> Editar</i>
                   </button>
-                  <button 
-                    href="javascript:void(0)" 
-                    class="btn btn-sm btn-purple" 
+                  <button
+                    href="javascript:void(0)"
+                    class="btn btn-sm btn-purple"
                     title="CLONAR ADMINISTRATIVO"
-                    *ngIf="administrativo.estado" 
+                    *ngIf="administrativo.estado"
                     (click)="clonarAdministrativo(administrativo, clonarAdmin)">
                       <i class="fa fa-copy"> Clonar</i>
                   </button>
@@ -166,15 +166,15 @@
           </tbody>
         </table>
 
-        <ngb-pagination 
-          class="d-flex justify-content-center table-responsive" 
-          *ngIf="administrativos?.length>0" 
-          (pageChange)="cambioPagina($event)" 
-          [collectionSize]="totalElements" 
+        <ngb-pagination
+          class="d-flex justify-content-center table-responsive"
+          *ngIf="administrativos?.length>0"
+          (pageChange)="cambioPagina($event)"
+          [collectionSize]="totalElements"
           [(page)]="currenPage"
-          [pageSize]="itemsPage" 
-          [maxSize]="10" 
-          [rotate]="true" 
+          [pageSize]="itemsPage"
+          [maxSize]="10"
+          [rotate]="true"
           [boundaryLinks]="true"
           >
             <ng-template ngbPaginationPrevious>Anterior</ng-template>
@@ -195,8 +195,8 @@
               <th>Foto</th>
               <th>Médico</th>
               <th>Email</th>
-              <th>Dirección</th>     
-              <th>Teléfono</th>    
+              <th>Dirección</th>
+              <th>Teléfono</th>
               <th>Estado</th>
               <th>Opciones</th>
             </tr>
@@ -206,19 +206,19 @@
               <td>{{i + 1}}</td>
 
               <td class="text-center">
-                <img 
-                (click)="modalSubirFotoMedico(medico, modalFotoMedico)" 
-                *ngIf="medico?.foto" 
+                <img
+                (click)="modalSubirFotoMedico(medico, modalFotoMedico)"
+                *ngIf="medico?.foto"
                 src="{{rutaImagen+medico.foto}}"
-                alt="{{medico.foto}}" 
-                class="img-thumbnail rounded mx-auto" 
+                alt="{{medico.foto}}"
+                class="img-thumbnail rounded mx-auto"
                 style="width: auto; height: auto;max-width: 60px;max-height: 56px; cursor: pointer;">
 
-                <img 
-                (click)="modalSubirFotoMedico(medico, modalFotoMedico)" 
-                *ngIf="!medico?.foto" 
+                <img
+                (click)="modalSubirFotoMedico(medico, modalFotoMedico)"
+                *ngIf="!medico?.foto"
                 src="{{rutaImagenDefault}}"
-                class="img-thumbnail rounded" 
+                class="img-thumbnail rounded"
                 style="width: auto; height: auto;max-width: 60px;max-height: 56px; cursor: pointer;">
               </td>
 
@@ -228,7 +228,7 @@
                 </div>
                 <div class="mb-2px text-gray-500">
                     <span class="text-aqua">Nro. Documento:</span>
-                    {{ medico.nroDocumento }} {{ medico.complemento }} 
+                    {{ medico.nroDocumento }} {{ medico.complemento }}
                 </div>
                 <div class="mb-2px text-gray-500">
                     <span class="text-aqua">Fecha nacimiento:</span>
@@ -247,19 +247,19 @@
 
               <td>
                 <div class="width-80">
-                  <button 
-                  href="javascript:void(0)" 
-                  class="btn btn-sm btn-warning" 
+                  <button
+                  href="javascript:void(0)"
+                  class="btn btn-sm btn-warning"
                   title="EDITAR REGISTRO"
-                  [disabled]="estadoBoton == false" 
+                  [disabled]="estadoBoton == false"
                   (click)="amMedico(medico, amMedic)">
                     <i class="fa fa-edit"> Editar</i>
                   </button>
-                  <button 
-                    href="javascript:void(0)" 
-                    class="btn btn-sm btn-purple" 
+                  <button
+                    href="javascript:void(0)"
+                    class="btn btn-sm btn-purple"
                     title="EDITAR REGISTRO"
-                    *ngIf="medico.estado" 
+                    *ngIf="medico.estado"
                     (click)="clonarMedico(medico, clonarMed)">
                       <i class="fa fa-copy"> Clonar</i>
                   </button>
@@ -269,15 +269,15 @@
           </tbody>
         </table>
 
-        <ngb-pagination 
-          class="d-flex justify-content-center table-responsive" 
-          *ngIf="medicos?.length>0" 
-          (pageChange)="cambioPagina($event)" 
-          [collectionSize]="totalElements" 
+        <ngb-pagination
+          class="d-flex justify-content-center table-responsive"
+          *ngIf="medicos?.length>0"
+          (pageChange)="cambioPagina($event)"
+          [collectionSize]="totalElements"
           [(page)]="currenPage"
-          [pageSize]="itemsPage" 
-          [maxSize]="10" 
-          [rotate]="true" 
+          [pageSize]="itemsPage"
+          [maxSize]="10"
+          [rotate]="true"
           [boundaryLinks]="true"
           >
             <ng-template ngbPaginationPrevious>Anterior</ng-template>
@@ -288,7 +288,7 @@
   </div>
 </panel>
 
-<!-- Modal Subir Foto Administrativo --> 
+<!-- Modal Subir Foto Administrativo -->
 <ng-template #modalFotoAdministrativo let-c="close" let-d="dismiss">
   <div class="modal-header bg-info text-white">
     <h4 class="modal-title">{{titulo}}</h4>
@@ -326,41 +326,41 @@
 
           <div class="input-group mb-3">
             <div class="custom-file">
-              <input 
-              type="file" 
-              (change)="seleccionarFoto($event)" 
-              class="custom-file-input" 
+              <input
+              type="file"
+              (change)="seleccionarFoto($event)"
+              class="custom-file-input"
               id="inputGroupFile04"
               aria-describedby="inputGroupFileAddon04">
 
-              <label 
-              class="custom-file-label" 
+              <label
+              class="custom-file-label"
               for="inputGroupFile04">
                 Seleccione Foto
               </label>
             </div>
 
             <div class="input-group-append">
-              <button 
-              (click)="subirFotoAdministrativo()" 
-              [disabled]="!fotoSeleccionada" 
+              <button
+              (click)="subirFotoAdministrativo()"
+              [disabled]="!fotoSeleccionada"
               class="btn btn-outline-secondary"
-              type="button" 
+              type="button"
               id="inputGroupFileAddon04">
                 Subir
               </button>
             </div>
           </div>
 
-          <div 
-          *ngIf="progreso > 0" 
-          class="progress" 
+          <div
+          *ngIf="progreso > 0"
+          class="progress"
           style="height: 40px;">
-            <div 
-            class="progress-bar progress-bar-striped" 
-            role="progressbar" 
-            [ngStyle]="{width: progreso + '%'}" 
-            attr.aria-valuenow="{{progreso}}" 
+            <div
+            class="progress-bar progress-bar-striped"
+            role="progressbar"
+            [ngStyle]="{width: progreso + '%'}"
+            attr.aria-valuenow="{{progreso}}"
             aria-valuemax="100">
               {{progreso}}%
             </div>
@@ -368,11 +368,11 @@
         </div>
 
         <div class="col-sm">
-          <img 
-          *ngIf="administrativo?.foto" 
-          src="{{ rutaImagen+administrativo.foto }}" 
-          alt="{{ administrativo.foto }}" 
-          class="img-thumbnail rounded mx-auto d-block" 
+          <img
+          *ngIf="administrativo?.foto"
+          src="{{ rutaImagen+administrativo.foto }}"
+          alt="{{ administrativo.foto }}"
+          class="img-thumbnail rounded mx-auto d-block"
           width="300">
         </div>
       </div>
@@ -380,17 +380,17 @@
   </div>
 
   <div class="modal-footer">
-    <button 
-    class="btn btn-danger" 
+    <button
+    class="btn btn-danger"
     (click)="close()">
-      <i class="fas fa-times"></i> 
+      <i class="fas fa-times"></i>
       Cerrar
     </button>
   </div>
 </ng-template>
-<!-- Fin Modal Subir Foto Administrativo --> 
+<!-- Fin Modal Subir Foto Administrativo -->
 
-<!-- Modal Subir Foto Medico --> 
+<!-- Modal Subir Foto Medico -->
 <ng-template #modalFotoMedico let-c="close" let-d="dismiss">
   <div class="modal-header bg-info text-white">
     <h4 class="modal-title">{{titulo}}</h4>
@@ -428,41 +428,41 @@
 
           <div class="input-group mb-3">
             <div class="custom-file">
-              <input 
-              type="file" 
-              (change)="seleccionarFoto($event)" 
-              class="custom-file-input" 
+              <input
+              type="file"
+              (change)="seleccionarFoto($event)"
+              class="custom-file-input"
               id="inputGroupFile04"
               aria-describedby="inputGroupFileAddon04">
 
-              <label 
-              class="custom-file-label" 
+              <label
+              class="custom-file-label"
               for="inputGroupFile04">
                 Seleccione Foto
               </label>
             </div>
 
             <div class="input-group-append">
-              <button 
-              (click)="subirFotoMedico()" 
-              [disabled]="!fotoSeleccionada" 
+              <button
+              (click)="subirFotoMedico()"
+              [disabled]="!fotoSeleccionada"
               class="btn btn-outline-secondary"
-              type="button" 
+              type="button"
               id="inputGroupFileAddon04">
                 Subir
               </button>
             </div>
           </div>
 
-          <div 
-          *ngIf="progreso > 0" 
-          class="progress" 
+          <div
+          *ngIf="progreso > 0"
+          class="progress"
           style="height: 40px;">
-            <div 
-            class="progress-bar progress-bar-striped" 
-            role="progressbar" 
-            [ngStyle]="{width: progreso + '%'}" 
-            attr.aria-valuenow="{{progreso}}" 
+            <div
+            class="progress-bar progress-bar-striped"
+            role="progressbar"
+            [ngStyle]="{width: progreso + '%'}"
+            attr.aria-valuenow="{{progreso}}"
             aria-valuemax="100">
               {{progreso}}%
             </div>
@@ -470,11 +470,11 @@
         </div>
 
         <div class="col-sm">
-          <img 
-          *ngIf="medico?.foto" 
-          src="{{ rutaImagen+medico.foto }}" 
-          alt="{{ medico.foto }}" 
-          class="img-thumbnail rounded mx-auto d-block" 
+          <img
+          *ngIf="medico?.foto"
+          src="{{ rutaImagen+medico.foto }}"
+          alt="{{ medico.foto }}"
+          class="img-thumbnail rounded mx-auto d-block"
           width="300">
         </div>
       </div>
@@ -482,17 +482,17 @@
   </div>
 
   <div class="modal-footer">
-    <button 
-    class="btn btn-danger" 
+    <button
+    class="btn btn-danger"
     (click)="close()">
-      <i class="fas fa-times"></i> 
+      <i class="fas fa-times"></i>
       Cerrar
     </button>
   </div>
 </ng-template>
-<!-- Fin Modal Subir Foto Medico --> 
+<!-- Fin Modal Subir Foto Medico -->
 
-<!-- Modal Registro Empleado Administrativo --> 
+<!-- Modal Registro Empleado Administrativo -->
 <ng-template #amAdmin let-c="close" let-d="dismiss">
   <div class="modal-header bg-info text-white">
     <h4 class="modal-title">{{ titulo }}</h4>
@@ -508,34 +508,34 @@
         <div class="col-md-12 p-l-5 p-r-5">
           <mat-form-field appearance="standard">
             <mat-label>Fecha de Nacimiento</mat-label>
-            <input 
-            matInput [matDatepicker]="picker1" 
-            [(ngModel)]="administrativo.fechaNacimiento" 
+            <input
+            matInput [matDatepicker]="picker1"
+            [(ngModel)]="administrativo.fechaNacimiento"
             name="fechaNacimiento"
-            [max]="maxDate" 
-            readonly 
+            [max]="maxDate"
+            readonly
             required>
             <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
             <mat-datepicker #picker1></mat-datepicker>
           </mat-form-field>
         </div>
       </div>
-      
+
       <div class="form-row">
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="tipoDocumento">Tipo Documento</label>
-          <select 
-          [compareWith]="compararTipoDocumento" 
-          class="form-control small p-l-5 p-r-5" 
+          <select
+          [compareWith]="compararTipoDocumento"
+          class="form-control small p-l-5 p-r-5"
           name="tipoDocumento"
-          [(ngModel)]="administrativo.tipoDocumento" 
+          [(ngModel)]="administrativo.tipoDocumento"
           (ngModelChange)="(validarCampos(administrativo.tipoDocumento))"
           #tDocumento="ngModel"
           [ngClass]="{'is-invalid animated shake': tDocumento?.errors && (tDocumento?.touched || tDocumento?.dirty), 'is-valid':tDocumento?.valid}"
           required>
-            <option 
-            *ngFor="let tipoDocumento of tipoDocumentos" 
+            <option
+            *ngFor="let tipoDocumento of tipoDocumentos"
             [ngValue]="tipoDocumento">
               {{tipoDocumento.tipoDocumento}}
             </option>
@@ -547,17 +547,17 @@
             </strong>
           </div>
         </div>
-      
+
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="nroDocumento">Nro. Documento</label>
-          <input 
-          type="text" 
-          [(ngModel)]="administrativo.nroDocumento" 
-          name="Nro. Documento" 
+          <input
+          type="text"
+          [(ngModel)]="administrativo.nroDocumento"
+          name="Nro. Documento"
           class="form-control"
-          placeholder="Nro. Documento" 
-          #nroDocumento="ngModel" 
+          placeholder="Nro. Documento"
+          #nroDocumento="ngModel"
           (ngModelChange)="generarCodigoA()"
           [ngClass]="{'is-invalid animated shake': nroDocumento?.errors && (nroDocumento?.touched || nroDocumento?.dirty), 'is-valid':nroDocumento?.valid}"
           required>
@@ -572,11 +572,11 @@
 
         <div class="form-group col-md-3" *ngIf="mostrarCampos == true">
           <label for="complemento">Complemento</label>
-          <input 
-          type="text" 
-          [(ngModel)]="administrativo.complemento" 
+          <input
+          type="text"
+          [(ngModel)]="administrativo.complemento"
           name="complemento" class="form-control"
-          (ngModelChange)="generarCodigoB()" 
+          (ngModelChange)="generarCodigoB()"
           placeholder="Complemento">
             <div>
               <strong class="text-danger" *ngIf="complementoYaExiste == true">
@@ -587,10 +587,10 @@
 
         <div class="form-group col-md-3" *ngIf="mostrarCampos == true">
           <b class="text-danger">*</b><label for="extension">Extensión</label>
-          <select 
-          name="extension" 
-          class="form-control" 
-          [(ngModel)]="administrativo.extension" 
+          <select
+          name="extension"
+          class="form-control"
+          [(ngModel)]="administrativo.extension"
           #extension="ngModel"
           [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
           required>
@@ -612,22 +612,22 @@
           </div>
         </div>
       </div>
-      
+
       <div class="form-row">
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="genero">Genero</label>
-          <select 
-          [compareWith]="compararGenero" 
-          class="form-control small p-l-5 p-r-5" 
+          <select
+          [compareWith]="compararGenero"
+          class="form-control small p-l-5 p-r-5"
           name="genero"
-          [(ngModel)]="administrativo.genero" 
+          [(ngModel)]="administrativo.genero"
           (ngModelChange)="verificarCampoTercerApellido()"
-          #sexo="ngModel" 
+          #sexo="ngModel"
           [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
           required>
-            <option 
-            *ngFor="let genero of generos" 
+            <option
+            *ngFor="let genero of generos"
             [ngValue]="genero">
               {{genero.descripcion}}
             </option>
@@ -643,18 +643,18 @@
         <div class="form-group col-md-6">
           <b class="text-danger">*</b>
           <label for="primernombre">Nombres</label>
-          <input 
-          type="text" 
-          [(ngModel)]="administrativo.nombres" 
-          name="nombres" 
-          class="form-control" 
+          <input
+          type="text"
+          [(ngModel)]="administrativo.nombres"
+          name="nombres"
+          class="form-control"
           placeholder="Nombres"
-          minlength="3" 
+          minlength="3"
           #nombres="ngModel"
           [ngClass]="{'is-invalid animated shake': nombres?.errors && (nombres?.touched || nombres?.dirty), 'is-valid':nombres?.valid}"
-          (ngModelChange)="administrativo.nombres = $event.toUpperCase()" 
+          (ngModelChange)="administrativo.nombres = $event.toUpperCase()"
           required>
-          
+
           <div class="invalid-feedback">
             <strong *ngIf="nombres?.errors?.required">
               Campo requerido
@@ -669,16 +669,16 @@
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="primerApellido">Primer Apellido</label>
-          <input 
-          type="text" 
-          [(ngModel)]="administrativo.primerApellido" 
-          name="primerApellido" 
+          <input
+          type="text"
+          [(ngModel)]="administrativo.primerApellido"
+          name="primerApellido"
           class="form-control"
-          placeholder="Primer Apellido" 
-          minlength="3" 
+          placeholder="Primer Apellido"
+          minlength="3"
           #primerApellido="ngModel"
           [ngClass]="{'is-invalid animated shake': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
-          (ngModelChange)="administrativo.primerApellido = $event.toUpperCase()" 
+          (ngModelChange)="administrativo.primerApellido = $event.toUpperCase()"
           required>
 
           <div class="invalid-feedback">
@@ -695,32 +695,32 @@
       <div class="form-row">
         <div class="form-group col-md-3">
           <label for="segundoapellido">Segundo Apellido</label>
-          <input 
-          type="text" 
-          [(ngModel)]="administrativo.segundoApellido" 
-          name="segundoApellido" 
+          <input
+          type="text"
+          [(ngModel)]="administrativo.segundoApellido"
+          name="segundoApellido"
           class="form-control"
-          placeholder="Segundo Apellido" 
+          placeholder="Segundo Apellido"
           (ngModelChange)="administrativo.segundoApellido = $event.toUpperCase()">
         </div>
 
         <div class="form-group col-md-3">
           <label for="segundoapellido">Tercer Apellido</label>
-          <input 
-          type="text" 
-          [(ngModel)]="administrativo.tercerApellido" 
-          name="tercerApellido" 
+          <input
+          type="text"
+          [(ngModel)]="administrativo.tercerApellido"
+          name="tercerApellido"
           class="form-control"
-          placeholder="Tercer Apellido" 
+          placeholder="Tercer Apellido"
           [disabled]="verTercerApellido"
           (ngModelChange)="administrativo.tercerApellido = $event.toUpperCase()">
         </div>
 
         <div class="form-group col-md-3">
           <label for="tipoS">Tipo Sangre</label>
-          <select 
-          class="form-control small p-l-5 p-r-5" 
-          name="tipoS" 
+          <select
+          class="form-control small p-l-5 p-r-5"
+          name="tipoS"
           [(ngModel)]="administrativo.tipoSangre"
           >
             <option [ngValue]="''"></option>
@@ -740,16 +740,16 @@
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="correoElectronico">Correo</label>
-          <input 
-          type="email" 
-          [(ngModel)]="administrativo.correoElectronico" 
-          name="correoElectronico" 
+          <input
+          type="email"
+          [(ngModel)]="administrativo.correoElectronico"
+          name="correoElectronico"
           class="form-control"
-          placeholder="Ej. xx@presidencia.gob.bo" 
-          minlength="9" 
+          placeholder="Ej. xx@presidencia.gob.bo"
+          minlength="9"
           #correoElectronico="ngModel"
           pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$"
-          [ngClass]="{'is-invalid animated shake': correoElectronico?.errors && (correoElectronico?.touched || correoElectronico?.dirty), 
+          [ngClass]="{'is-invalid animated shake': correoElectronico?.errors && (correoElectronico?.touched || correoElectronico?.dirty),
           'is-valid':correoElectronico?.valid}"
           required>
 
@@ -771,16 +771,16 @@
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="segundoapellido">Dirección</label>
-          <input 
-          type="text" 
-          [(ngModel)]="administrativo.direccion" 
-          name="direccion" 
+          <input
+          type="text"
+          [(ngModel)]="administrativo.direccion"
+          name="direccion"
           class="form-control"
-          placeholder="Direccion" 
-          minlength="9" 
-          #direccion="ngModel" 
+          placeholder="Direccion"
+          minlength="9"
+          #direccion="ngModel"
           [ngClass]="{'is-invalid animated shake': direccion?.errors && (direccion?.touched || direccion?.dirty), 'is-valid':direccion?.valid}"
-          (ngModelChange)="administrativo.direccion = $event.toUpperCase()" 
+          (ngModelChange)="administrativo.direccion = $event.toUpperCase()"
           required>
 
           <div class="invalid-feedback">
@@ -795,10 +795,10 @@
 
         <div class="form-group col-md-3">
           <label for="telefono">Telefono</label>
-          <input 
-          type="number" 
-          [(ngModel)]="administrativo.telefono" 
-          name="telefono" 
+          <input
+          type="number"
+          [(ngModel)]="administrativo.telefono"
+          name="telefono"
           class="form-control"
           placeholder="Telefono">
         </div>
@@ -806,13 +806,13 @@
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="celular">Celular</label>
-          <input 
-          type="number" 
-          [(ngModel)]="administrativo.celular" 
-          name="celular" 
+          <input
+          type="number"
+          [(ngModel)]="administrativo.celular"
+          name="celular"
           class="form-control"
-          placeholder="Celular" 
-          #celular="ngModel" 
+          placeholder="Celular"
+          #celular="ngModel"
           [ngClass]="{'is-invalid animated shake': celular?.errors && (celular?.touched || celular?.dirty), 'is-valid':celular?.valid}"
           required>
 
@@ -826,10 +826,10 @@
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="codigo">Codigo</label>
-          <input 
-          type="number" 
-          [(ngModel)]="administrativo.codigo" 
-          name="codigo" 
+          <input
+          type="number"
+          [(ngModel)]="administrativo.codigo"
+          name="codigo"
           class="form-control"
           placeholder="Codigo" #codigo="ngModel"
           [ngClass]="{'is-invalid animated shake': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}"
@@ -842,40 +842,40 @@
           </div>
         </div>
       </div>
-    </form> 
+    </form>
   </div>
-  
+
 
   <div class="modal-footer">
-    <button 
-    class="btn btn-success" 
-    (click)="createAdministrativo()" 
+    <button
+    class="btn btn-success"
+    (click)="createAdministrativo()"
     [hidden]="!nuevo"
     [disabled]="myForm.invalid">
-      <i class="fas fa-save"></i> 
+      <i class="fas fa-save"></i>
       Guardar
     </button>
 
-    <button 
-    class="btn btn-warning" 
-    (click)="updateAdministrativo()" 
+    <button
+    class="btn btn-warning"
+    (click)="updateAdministrativo()"
     [hidden]="nuevo"
     [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
       Guardar Cambios
     </button>
 
-    <button 
-    class="btn btn-danger" 
+    <button
+    class="btn btn-danger"
     (click)="close()">
-      <i class="fas fa-times"></i> 
+      <i class="fas fa-times"></i>
       Cerrar
     </button>
   </div>
 </ng-template>
 <!-- Fin Modal Registro Empleado Administrativo -->
 
-<!-- Modal Registro Empleado Medico --> 
+<!-- Modal Registro Empleado Medico -->
 <ng-template #amMedic let-c="close" let-d="dismiss">
   <div class="modal-header bg-info text-white">
     <h4 class="modal-title">{{ titulo }}</h4>
@@ -891,34 +891,34 @@
         <div class="col-md-12 p-l-5 p-r-5">
           <mat-form-field appearance="standard">
             <mat-label>Fecha de Nacimiento</mat-label>
-            <input 
-            matInput [matDatepicker]="picker1" 
-            [(ngModel)]="medico.fechaNacimiento" 
+            <input
+            matInput [matDatepicker]="picker1"
+            [(ngModel)]="medico.fechaNacimiento"
             name="fechaNacimiento"
-            [max]="maxDate" 
-            readonly 
+            [max]="maxDate"
+            readonly
             required>
             <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
             <mat-datepicker #picker1></mat-datepicker>
           </mat-form-field>
         </div>
       </div>
-      
+
       <div class="form-row">
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="tipoDocumento">Tipo Documento</label>
-          <select 
-          [compareWith]="compararTipoDocumento" 
-          class="form-control small p-l-5 p-r-5" 
+          <select
+          [compareWith]="compararTipoDocumento"
+          class="form-control small p-l-5 p-r-5"
           name="tipoDocumento"
-          [(ngModel)]="medico.tipoDocumento" 
+          [(ngModel)]="medico.tipoDocumento"
           (ngModelChange)="(validarCamposMedico(medico.tipoDocumento))"
           #tDocumento="ngModel"
           [ngClass]="{'is-invalid animated shake': tDocumento?.errors && (tDocumento?.touched || tDocumento?.dirty), 'is-valid':tDocumento?.valid}"
           required>
-            <option 
-            *ngFor="let tipoDocumento of tipoDocumentos" 
+            <option
+            *ngFor="let tipoDocumento of tipoDocumentos"
             [ngValue]="tipoDocumento">
               {{tipoDocumento.tipoDocumento}}
             </option>
@@ -930,17 +930,17 @@
             </strong>
           </div>
         </div>
-      
+
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="nroDocumento">Nro. Documento</label>
-          <input 
-          type="text" 
-          [(ngModel)]="medico.nroDocumento" 
-          name="Nro. Documento" 
+          <input
+          type="text"
+          [(ngModel)]="medico.nroDocumento"
+          name="Nro. Documento"
           class="form-control"
-          placeholder="Nro. Documento" 
-          #nroDocumento="ngModel" 
+          placeholder="Nro. Documento"
+          #nroDocumento="ngModel"
           (ngModelChange)="generarCodigoAMedico()"
           [ngClass]="{'is-invalid animated shake': nroDocumento?.errors && (nroDocumento?.touched || nroDocumento?.dirty), 'is-valid':nroDocumento?.valid}"
           required>
@@ -955,11 +955,11 @@
 
         <div class="form-group col-md-3" *ngIf="mostrarCampos == true">
           <label for="complemento">Complemento</label>
-          <input 
-          type="text" 
-          [(ngModel)]="medico.complemento" 
+          <input
+          type="text"
+          [(ngModel)]="medico.complemento"
           name="complemento" class="form-control"
-          (ngModelChange)="generarCodigoB()" 
+          (ngModelChange)="generarCodigoB()"
           placeholder="Complemento">
             <div>
               <strong class="text-danger" *ngIf="complementoYaExiste == true">
@@ -970,10 +970,10 @@
 
         <div class="form-group col-md-3" *ngIf="mostrarCampos == true">
           <b class="text-danger">*</b><label for="extension">Extensión</label>
-          <select 
-          name="extension" 
-          class="form-control" 
-          [(ngModel)]="medico.extension" 
+          <select
+          name="extension"
+          class="form-control"
+          [(ngModel)]="medico.extension"
           #extension="ngModel"
           [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
           required>
@@ -995,22 +995,22 @@
           </div>
         </div>
       </div>
-      
+
       <div class="form-row">
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="genero">Genero</label>
-          <select 
-          [compareWith]="compararGenero" 
-          class="form-control small p-l-5 p-r-5" 
+          <select
+          [compareWith]="compararGenero"
+          class="form-control small p-l-5 p-r-5"
           name="genero"
           [(ngModel)]="medico.genero"
-          (ngModelChange)="verificarCampoTercerApellidoMedico()" 
-          #sexo="ngModel" 
+          (ngModelChange)="verificarCampoTercerApellidoMedico()"
+          #sexo="ngModel"
           [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
           required>
-            <option 
-            *ngFor="let genero of generos" 
+            <option
+            *ngFor="let genero of generos"
             [ngValue]="genero">
               {{genero.descripcion}}
             </option>
@@ -1026,18 +1026,18 @@
         <div class="form-group col-md-6">
           <b class="text-danger">*</b>
           <label for="primernombre">Nombres</label>
-          <input 
-          type="text" 
-          [(ngModel)]="medico.nombres" 
-          name="nombres" 
-          class="form-control" 
+          <input
+          type="text"
+          [(ngModel)]="medico.nombres"
+          name="nombres"
+          class="form-control"
           placeholder="Nombres"
-          minlength="3" 
+          minlength="3"
           #nombres="ngModel"
           [ngClass]="{'is-invalid animated shake': nombres?.errors && (nombres?.touched || nombres?.dirty), 'is-valid':nombres?.valid}"
-          (ngModelChange)="medico.nombres = $event.toUpperCase()" 
+          (ngModelChange)="medico.nombres = $event.toUpperCase()"
           required>
-          
+
           <div class="invalid-feedback">
             <strong *ngIf="nombres?.errors?.required">
               Campo requerido
@@ -1052,16 +1052,16 @@
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="primerApellido">Primer Apellido</label>
-          <input 
-          type="text" 
-          [(ngModel)]="medico.primerApellido" 
-          name="primerApellido" 
+          <input
+          type="text"
+          [(ngModel)]="medico.primerApellido"
+          name="primerApellido"
           class="form-control"
-          placeholder="Primer Apellido" 
-          minlength="4" 
+          placeholder="Primer Apellido"
+          minlength="4"
           #primerApellido="ngModel"
           [ngClass]="{'is-invalid animated shake': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
-          (ngModelChange)="medico.primerApellido = $event.toUpperCase()" 
+          (ngModelChange)="medico.primerApellido = $event.toUpperCase()"
           required>
 
           <div class="invalid-feedback">
@@ -1078,32 +1078,32 @@
       <div class="form-row">
         <div class="form-group col-md-3">
           <label for="segundoapellido">Segundo Apellido</label>
-          <input 
-          type="text" 
-          [(ngModel)]="medico.segundoApellido" 
-          name="segundoApellido" 
+          <input
+          type="text"
+          [(ngModel)]="medico.segundoApellido"
+          name="segundoApellido"
           class="form-control"
-          placeholder="Segundo Apellido" 
+          placeholder="Segundo Apellido"
           (ngModelChange)="medico.segundoApellido = $event.toUpperCase()">
         </div>
 
         <div class="form-group col-md-3">
           <label for="tercerApelldio">Tercer Apellido</label>
-          <input 
-          type="text" 
-          [(ngModel)]="medico.tercerApellido" 
-          name="tercerApellido" 
+          <input
+          type="text"
+          [(ngModel)]="medico.tercerApellido"
+          name="tercerApellido"
           class="form-control"
-          placeholder="Tercer Apellido" 
+          placeholder="Tercer Apellido"
           [disabled]="verTercerApellido"
           (ngModelChange)="medico.tercerApellido = $event.toUpperCase()">
         </div>
 
         <div class="form-group col-md-3">
           <label for="tipoS">Tipo Sangre</label>
-          <select 
-          class="form-control small p-l-5 p-r-5" 
-          name="tipoS" 
+          <select
+          class="form-control small p-l-5 p-r-5"
+          name="tipoS"
           [(ngModel)]="medico.tipoSangre"
           >
             <option [ngValue]="''"></option>
@@ -1123,13 +1123,13 @@
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="correoElectronico">Correo</label>
-          <input 
-          type="email" 
-          [(ngModel)]="medico.correoElectronico" 
-          name="correoElectronico" 
+          <input
+          type="email"
+          [(ngModel)]="medico.correoElectronico"
+          name="correoElectronico"
           class="form-control"
-          placeholder="Ej. xx@presidencia.gob.bo" 
-          minlength="9" 
+          placeholder="Ej. xx@presidencia.gob.bo"
+          minlength="9"
           #correoElectronico="ngModel"
           pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$"
           [ngClass]="{'is-invalid animated shake': correoElectronico?.errors && (correoElectronico?.touched || correoElectronico?.dirty), 'is-valid':correoElectronico?.valid}"
@@ -1153,16 +1153,16 @@
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="segundoapellido">Dirección</label>
-          <input 
-          type="text" 
-          [(ngModel)]="medico.direccion" 
-          name="direccion" 
+          <input
+          type="text"
+          [(ngModel)]="medico.direccion"
+          name="direccion"
           class="form-control"
-          placeholder="Direccion" 
-          minlength="9" 
-          #direccion="ngModel" 
+          placeholder="Direccion"
+          minlength="9"
+          #direccion="ngModel"
           [ngClass]="{'is-invalid animated shake': direccion?.errors && (direccion?.touched || direccion?.dirty), 'is-valid':direccion?.valid}"
-          (ngModelChange)="medico.direccion = $event.toUpperCase()" 
+          (ngModelChange)="medico.direccion = $event.toUpperCase()"
           required>
 
           <div class="invalid-feedback">
@@ -1177,10 +1177,10 @@
 
         <div class="form-group col-md-3">
           <label for="telefono">Telefono</label>
-          <input 
-          type="number" 
-          [(ngModel)]="medico.telefono" 
-          name="telefono" 
+          <input
+          type="number"
+          [(ngModel)]="medico.telefono"
+          name="telefono"
           class="form-control"
           placeholder="Telefono">
         </div>
@@ -1188,13 +1188,13 @@
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="celular">Celular</label>
-          <input 
-          type="number" 
-          [(ngModel)]="medico.celular" 
-          name="celular" 
+          <input
+          type="number"
+          [(ngModel)]="medico.celular"
+          name="celular"
           class="form-control"
-          placeholder="Celular" 
-          #celular="ngModel" 
+          placeholder="Celular"
+          #celular="ngModel"
           [ngClass]="{'is-invalid animated shake': celular?.errors && (celular?.touched || celular?.dirty), 'is-valid':celular?.valid}"
           required>
 
@@ -1204,14 +1204,14 @@
             </strong>
           </div>
         </div>
-        
+
         <div class="form-group col-md-3">
           <b class="text-danger">*</b>
           <label for="codigo">Codigo</label>
-          <input 
-          type="number" 
-          [(ngModel)]="medico.codigo" 
-          name="codigo" 
+          <input
+          type="number"
+          [(ngModel)]="medico.codigo"
+          name="codigo"
           class="form-control"
           placeholder="Codigo" #codigo="ngModel"
           [ngClass]="{'is-invalid animated shake': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}"
@@ -1228,43 +1228,43 @@
       <div class="form-row">
         <div class="form-group col-md-3">
           <label for="matriculaColegioMedico">Matricula profesional</label>
-          <input 
-          type="text" 
-          [(ngModel)]="medico.matriculaColegioMedico" 
-          name="matriculaColegioMedico" 
+          <input
+          type="text"
+          [(ngModel)]="medico.matriculaColegioMedico"
+          name="matriculaColegioMedico"
           class="form-control"
           placeholder="Ej.: M-102" #matriculaColegioMedico="ngModel"
           [ngClass]="{'is-invalid animated shake': matriculaColegioMedico?.errors && (matriculaColegioMedico?.touched || matriculaColegioMedico?.dirty), 'is-valid':matriculaColegioMedico?.valid && matriculaColegioMedico?.touched}"
           >
         </div>
       </div>
-    </form> 
+    </form>
   </div>
 
   <div class="modal-footer">
-    <button 
-    class="btn btn-success" 
-    (click)="createMedico()" 
+    <button
+    class="btn btn-success"
+    (click)="createMedico()"
     [hidden]="!nuevo"
     [disabled]="myForm.invalid">
-      <i class="fas fa-save"></i> 
+      <i class="fas fa-save"></i>
       Guardar
     </button>
 
-    <button 
-    class="btn btn-warning" 
-    (click)="updateMedico()" 
+    <button
+    class="btn btn-warning"
+    (click)="updateMedico()"
     [hidden]="nuevo"
     [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
       Guardar Cambios
     </button>
 
-    <button 
-    class="btn btn-danger" 
+    <button
+    class="btn btn-danger"
     (click)="close()"
     >
-      <i class="fas fa-times"></i> 
+      <i class="fas fa-times"></i>
       Cerrar
     </button>
   </div>
@@ -1279,37 +1279,37 @@
   <div class="modal-body">
       <div class="alert alert-info" *ngIf="cargando">
           <span class="spinner align-bottom"></span> <br>
-          <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>      
+          <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>
         </div>
       <div id="pdfvizualizador">
       </div>
-  </div>  
-  <div class="modal-footer">        
+  </div>
+  <div class="modal-footer">
       <button class="btn btn-default" (click)="closeReporte()"><i class="fas fa-times"></i> Cerrar</button>
   </div>
 </ng-template>
 <!-- fin modal reporte-->
 
-<!-- Modal Clonar Medico --> 
+<!-- Modal Clonar Medico -->
 <ng-template #clonarMed let-c="close" let-d="dismiss">
   <div class="modal-header bg-purple text-white">
     <h4 class="modal-title">{{ titulo }}</h4>
   </div>
 
-  <div class="modal-body"> 
-        
+  <div class="modal-body">
+
     <form #myForm="ngForm">
       <div *ngIf="!clonado">
         <div class="form-row">
           <div class="col-md-12 p-l-5 p-r-5">
             <mat-form-field appearance="standard">
               <mat-label>Fecha de Nacimiento</mat-label>
-              <input 
-              matInput [matDatepicker]="picker1" 
-              [(ngModel)]="administrativo.fechaNacimiento" 
+              <input
+              matInput [matDatepicker]="picker1"
+              [(ngModel)]="administrativo.fechaNacimiento"
               name="fechaNacimiento"
-              [max]="maxDate" 
-              readonly 
+              [max]="maxDate"
+              readonly
               disabled
               required>
               <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
@@ -1317,23 +1317,23 @@
             </mat-form-field>
           </div>
         </div>
-        
+
         <div class="form-row">
           <div class="form-group col-md-3">
             <b class="text-danger">*</b>
             <label for="tipoDocumento">Tipo Documento</label>
-            <select 
-            [compareWith]="compararTipoDocumento" 
-            class="form-control small p-l-5 p-r-5" 
+            <select
+            [compareWith]="compararTipoDocumento"
+            class="form-control small p-l-5 p-r-5"
             name="tipoDocumento"
             disabled
-            [(ngModel)]="administrativo.tipoDocumento" 
+            [(ngModel)]="administrativo.tipoDocumento"
             (ngModelChange)="(validarCamposMedico(administrativo.tipoDocumento))"
             #tDocumento="ngModel"
             [ngClass]="{'is-invalid animated shake': tDocumento?.errors && (tDocumento?.touched || tDocumento?.dirty), 'is-valid':tDocumento?.valid}"
             required>
-              <option 
-              *ngFor="let tipoDocumento of tipoDocumentos" 
+              <option
+              *ngFor="let tipoDocumento of tipoDocumentos"
               [ngValue]="tipoDocumento">
                 {{tipoDocumento.tipoDocumento}}
               </option>
@@ -1345,18 +1345,18 @@
               </strong>
             </div>
           </div>
-        
+
           <div class="form-group col-md-3">
             <b class="text-danger">*</b>
             <label for="nroDocumento">Nro. Documento</label>
-            <input 
+            <input
             disabled
-            type="text" 
-            [(ngModel)]="administrativo.nroDocumento" 
-            name="Nro. Documento" 
+            type="text"
+            [(ngModel)]="administrativo.nroDocumento"
+            name="Nro. Documento"
             class="form-control"
-            placeholder="Nro. Documento" 
-            #nroDocumento="ngModel" 
+            placeholder="Nro. Documento"
+            #nroDocumento="ngModel"
             (ngModelChange)="generarCodigoAMedico()"
             [ngClass]="{'is-invalid animated shake': nroDocumento?.errors && (nroDocumento?.touched || nroDocumento?.dirty), 'is-valid':nroDocumento?.valid}"
             required>
@@ -1371,12 +1371,12 @@
 
           <div class="form-group col-md-3" *ngIf="mostrarCampos == true">
             <label for="complemento">Complemento</label>
-            <input 
+            <input
             disabled
-            type="text" 
-            [(ngModel)]="administrativo.complemento" 
+            type="text"
+            [(ngModel)]="administrativo.complemento"
             name="complemento" class="form-control"
-            (ngModelChange)="generarCodigoB()" 
+            (ngModelChange)="generarCodigoB()"
             placeholder="Complemento">
               <div>
                 <strong class="text-danger" *ngIf="complementoYaExiste == true">
@@ -1387,11 +1387,11 @@
 
           <div class="form-group col-md-3" *ngIf="mostrarCampos == true">
             <b class="text-danger">*</b><label for="extension">Extensión</label>
-            <select 
+            <select
             disabled
-            name="extension" 
-            class="form-control" 
-            [(ngModel)]="administrativo.extension" 
+            name="extension"
+            class="form-control"
+            [(ngModel)]="administrativo.extension"
             #extension="ngModel"
             [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
             required>
@@ -1413,23 +1413,23 @@
             </div>
           </div>
         </div>
-        
+
         <div class="form-row">
           <div class="form-group col-md-3">
             <b class="text-danger">*</b>
             <label for="genero">Genero</label>
-            <select 
+            <select
             disabled
-            [compareWith]="compararGenero" 
-            class="form-control small p-l-5 p-r-5" 
+            [compareWith]="compararGenero"
+            class="form-control small p-l-5 p-r-5"
             name="genero"
             [(ngModel)]="administrativo.genero"
-            (ngModelChange)="verificarCampoTercerApellidoMedico()" 
-            #sexo="ngModel" 
+            (ngModelChange)="verificarCampoTercerApellidoMedico()"
+            #sexo="ngModel"
             [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
             required>
-              <option 
-              *ngFor="let genero of generos" 
+              <option
+              *ngFor="let genero of generos"
               [ngValue]="genero">
                 {{genero.descripcion}}
               </option>
@@ -1445,19 +1445,19 @@
           <div class="form-group col-md-6">
             <b class="text-danger">*</b>
             <label for="primernombre">Nombres</label>
-            <input 
+            <input
             disabled
-            type="text" 
-            [(ngModel)]="administrativo.nombres" 
-            name="nombres" 
-            class="form-control" 
+            type="text"
+            [(ngModel)]="administrativo.nombres"
+            name="nombres"
+            class="form-control"
             placeholder="Nombres"
-            minlength="3" 
+            minlength="3"
             #nombres="ngModel"
             [ngClass]="{'is-invalid animated shake': nombres?.errors && (nombres?.touched || nombres?.dirty), 'is-valid':nombres?.valid}"
-            (ngModelChange)="administrativo.nombres = $event.toUpperCase()" 
+            (ngModelChange)="administrativo.nombres = $event.toUpperCase()"
             required>
-            
+
             <div class="invalid-feedback">
               <strong *ngIf="nombres?.errors?.required">
                 Campo requerido
@@ -1472,17 +1472,17 @@
           <div class="form-group col-md-3">
             <b class="text-danger">*</b>
             <label for="primerApellido">Primer Apellido</label>
-            <input 
+            <input
             disabled
-            type="text" 
-            [(ngModel)]="administrativo.primerApellido" 
-            name="primerApellido" 
+            type="text"
+            [(ngModel)]="administrativo.primerApellido"
+            name="primerApellido"
             class="form-control"
-            placeholder="Primer Apellido" 
-            minlength="4" 
+            placeholder="Primer Apellido"
+            minlength="4"
             #primerApellido="ngModel"
             [ngClass]="{'is-invalid animated shake': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
-            (ngModelChange)="administrativo.primerApellido = $event.toUpperCase()" 
+            (ngModelChange)="administrativo.primerApellido = $event.toUpperCase()"
             required>
 
             <div class="invalid-feedback">
@@ -1499,34 +1499,34 @@
         <div class="form-row">
           <div class="form-group col-md-3">
             <label for="segundoapellido">Segundo Apellido</label>
-            <input 
+            <input
             disabled
-            type="text" 
-            [(ngModel)]="administrativo.segundoApellido" 
-            name="segundoApellido" 
+            type="text"
+            [(ngModel)]="administrativo.segundoApellido"
+            name="segundoApellido"
             class="form-control"
-            placeholder="Segundo Apellido" 
+            placeholder="Segundo Apellido"
             (ngModelChange)="administrativo.segundoApellido = $event.toUpperCase()">
           </div>
 
           <div class="form-group col-md-3">
             <label for="tercerApelldio">Tercer Apellido</label>
-            <input 
-            type="text" 
-            [(ngModel)]="administrativo.tercerApellido" 
-            name="tercerApellido" 
+            <input
+            type="text"
+            [(ngModel)]="administrativo.tercerApellido"
+            name="tercerApellido"
             class="form-control"
-            placeholder="Tercer Apellido" 
+            placeholder="Tercer Apellido"
             disabled
             (ngModelChange)="administrativo.tercerApellido = $event.toUpperCase()">
           </div>
 
           <div class="form-group col-md-3">
             <label for="tipoS">Tipo Sangre</label>
-            <select 
+            <select
             disabled
-            class="form-control small p-l-5 p-r-5" 
-            name="tipoS" 
+            class="form-control small p-l-5 p-r-5"
+            name="tipoS"
             [(ngModel)]="administrativo.tipoSangre"
             >
               <option [ngValue]="''"></option>
@@ -1546,14 +1546,14 @@
           <div class="form-group col-md-3">
             <b class="text-danger">*</b>
             <label for="correoElectronico">Correo</label>
-            <input 
+            <input
             disabled
-            type="email" 
-            [(ngModel)]="administrativo.correoElectronico" 
-            name="correoElectronico" 
+            type="email"
+            [(ngModel)]="administrativo.correoElectronico"
+            name="correoElectronico"
             class="form-control"
-            placeholder="Ej. xx@presidencia.gob.bo" 
-            minlength="9" 
+            placeholder="Ej. xx@presidencia.gob.bo"
+            minlength="9"
             #correoElectronico="ngModel"
             pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$"
             [ngClass]="{'is-invalid animated shake': correoElectronico?.errors && (correoElectronico?.touched || correoElectronico?.dirty), 'is-valid':correoElectronico?.valid}"
@@ -1577,17 +1577,17 @@
           <div class="form-group col-md-3">
             <b class="text-danger">*</b>
             <label for="segundoapellido">Dirección</label>
-            <input 
+            <input
             disabled
-            type="text" 
-            [(ngModel)]="administrativo.direccion" 
-            name="direccion" 
+            type="text"
+            [(ngModel)]="administrativo.direccion"
+            name="direccion"
             class="form-control"
-            placeholder="Direccion" 
-            minlength="9" 
-            #direccion="ngModel" 
+            placeholder="Direccion"
+            minlength="9"
+            #direccion="ngModel"
             [ngClass]="{'is-invalid animated shake': direccion?.errors && (direccion?.touched || direccion?.dirty), 'is-valid':direccion?.valid}"
-            (ngModelChange)="administrativo.direccion = $event.toUpperCase()" 
+            (ngModelChange)="administrativo.direccion = $event.toUpperCase()"
             required>
 
             <div class="invalid-feedback">
@@ -1602,11 +1602,11 @@
 
           <div class="form-group col-md-3">
             <label for="telefono">Telefono</label>
-            <input 
+            <input
             disabled
-            type="number" 
-            [(ngModel)]="administrativo.telefono" 
-            name="telefono" 
+            type="number"
+            [(ngModel)]="administrativo.telefono"
+            name="telefono"
             class="form-control"
             placeholder="Telefono">
           </div>
@@ -1614,14 +1614,14 @@
           <div class="form-group col-md-3">
             <b class="text-danger">*</b>
             <label for="celular">Celular</label>
-            <input 
+            <input
             disabled
-            type="number" 
-            [(ngModel)]="administrativo.celular" 
-            name="celular" 
+            type="number"
+            [(ngModel)]="administrativo.celular"
+            name="celular"
             class="form-control"
-            placeholder="Celular" 
-            #celular="ngModel" 
+            placeholder="Celular"
+            #celular="ngModel"
             [ngClass]="{'is-invalid animated shake': celular?.errors && (celular?.touched || celular?.dirty), 'is-valid':celular?.valid}"
             required>
 
@@ -1631,15 +1631,15 @@
               </strong>
             </div>
           </div>
-          
+
           <div class="form-group col-md-3">
             <b class="text-danger">*</b>
             <label for="codigo">Codigo</label>
-            <input 
+            <input
             disabled
-            type="number" 
-            [(ngModel)]="administrativo.codigo" 
-            name="codigo" 
+            type="number"
+            [(ngModel)]="administrativo.codigo"
+            name="codigo"
             class="form-control"
             placeholder="Codigo" #codigo="ngModel"
             [ngClass]="{'is-invalid animated shake': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}"
@@ -1656,11 +1656,11 @@
         <div class="form-row">
           <div class="form-group col-md-3">
             <label for="matriculaColegioMedico">Matricula profesional</label>
-            <input 
+            <input
             disabled
-            type="text" 
-            [(ngModel)]="administrativo.matriculaColegioMedico" 
-            name="matriculaColegioMedico" 
+            type="text"
+            [(ngModel)]="administrativo.matriculaColegioMedico"
+            name="matriculaColegioMedico"
             class="form-control"
             placeholder="Ej.: M-102" #matriculaColegioMedico="ngModel"
             [ngClass]="{'is-invalid animated shake': matriculaColegioMedico?.errors && (matriculaColegioMedico?.touched || matriculaColegioMedico?.dirty), 'is-valid':matriculaColegioMedico?.valid}"
@@ -1674,7 +1674,7 @@
           </div>
         </div>
       </div>
-    </form>   
+    </form>
 
     <div *ngIf="clonado" class="alert alert-warning">
       <h5>{{administrativo.nombres}} {{administrativo.primerApellido}} {{administrativo.segundoApellido}}, ya se clonó como médico.</h5>
@@ -1683,35 +1683,35 @@
   </div>
 
   <div class="modal-footer">
- 
-    <button 
+
+    <button
     *ngIf="!clonado"
-    class="btn btn-purple" 
-    (click)="registrarClonadoMedico()" 
+    class="btn btn-purple"
+    (click)="registrarClonadoMedico()"
     [disabled]="myForm.invalid">
-      <i class="fas fa-save"></i> 
+      <i class="fas fa-save"></i>
       Clonar
     </button>
 
-    <button 
-    class="btn btn-danger" 
+    <button
+    class="btn btn-danger"
     (click)="close()"
     >
-      <i class="fas fa-times"></i> 
+      <i class="fas fa-times"></i>
       Cerrar
     </button>
   </div>
 </ng-template>
 <!-- Fin Modal clonar Medico -->
 
-<!-- Modal Clonar Administrativo --> 
+<!-- Modal Clonar Administrativo -->
 <ng-template #clonarAdmin let-c="close" let-d="dismiss">
   <div class="modal-header bg-purple text-white">
     <h4 class="modal-title">{{ titulo }}</h4>
   </div>
 
   <div class="modal-body">
-    
+
       <form #myForm="ngForm">
 
         <div *ngIf="!clonado">
@@ -1720,63 +1720,63 @@
             <div class="col-md-12 p-l-5 p-r-5">
               <mat-form-field appearance="standard">
                 <mat-label>Fecha de Nacimiento</mat-label>
-                <input 
+                <input
                 disabled
-                matInput [matDatepicker]="picker1" 
-                [(ngModel)]="medico.fechaNacimiento" 
+                matInput [matDatepicker]="picker1"
+                [(ngModel)]="medico.fechaNacimiento"
                 name="fechaNacimiento"
-                [max]="maxDate" 
-                readonly 
+                [max]="maxDate"
+                readonly
                 required>
                 <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
                 <mat-datepicker #picker1></mat-datepicker>
               </mat-form-field>
             </div>
           </div>
-          
+
           <div class="form-row">
             <div class="form-group col-md-3">
               <b class="text-danger">*</b>
               <label for="tipoDocumento">Tipo Documento</label>
-              <select 
+              <select
               disabled
-              [compareWith]="compararTipoDocumento" 
-              class="form-control small p-l-5 p-r-5" 
+              [compareWith]="compararTipoDocumento"
+              class="form-control small p-l-5 p-r-5"
               name="tipoDocumento"
-              [(ngModel)]="medico.tipoDocumento" 
+              [(ngModel)]="medico.tipoDocumento"
               (ngModelChange)="(validarCampos(medico.tipoDocumento))"
               #tDocumento="ngModel"
               [ngClass]="{'is-invalid animated shake': tDocumento?.errors && (tDocumento?.touched || tDocumento?.dirty), 'is-valid':tDocumento?.valid}"
               required>
-                <option 
-                *ngFor="let tipoDocumento of tipoDocumentos" 
+                <option
+                *ngFor="let tipoDocumento of tipoDocumentos"
                 [ngValue]="tipoDocumento">
                   {{tipoDocumento.tipoDocumento}}
                 </option>
               </select>
-    
+
               <div class="invalid-feedback">
                 <strong *ngIf="tDocumento?.errors?.required">
                   Campo requerido
                 </strong>
               </div>
             </div>
-          
+
             <div class="form-group col-md-3">
               <b class="text-danger">*</b>
               <label for="nroDocumento">Nro. Documento</label>
-              <input 
+              <input
               disabled
-              type="text" 
-              [(ngModel)]="medico.nroDocumento" 
-              name="Nro. Documento" 
+              type="text"
+              [(ngModel)]="medico.nroDocumento"
+              name="Nro. Documento"
               class="form-control"
-              placeholder="Nro. Documento" 
-              #nroDocumento="ngModel" 
+              placeholder="Nro. Documento"
+              #nroDocumento="ngModel"
               (ngModelChange)="generarCodigoA()"
               [ngClass]="{'is-invalid animated shake': nroDocumento?.errors && (nroDocumento?.touched || nroDocumento?.dirty), 'is-valid':nroDocumento?.valid}"
               required>
-    
+
               <div class="invalid-feedback">
                 <strong *ngIf="nroDocumento?.errors?.required">
                   Campo requerido
@@ -1784,15 +1784,15 @@
               </div>
               <div><strong class="text-danger" *ngIf="documentoYaExiste == true">Ya existe este número de documento</strong></div>
             </div>
-    
+
             <div class="form-group col-md-3" *ngIf="mostrarCampos == true">
               <label for="complemento">Complemento</label>
-              <input 
+              <input
               disabled
-              type="text" 
-              [(ngModel)]="medico.complemento" 
+              type="text"
+              [(ngModel)]="medico.complemento"
               name="complemento" class="form-control"
-              (ngModelChange)="generarCodigoB()" 
+              (ngModelChange)="generarCodigoB()"
               placeholder="Complemento">
                 <div>
                   <strong class="text-danger" *ngIf="complementoYaExiste == true">
@@ -1800,14 +1800,14 @@
                   </strong>
                 </div>
             </div>
-    
+
             <div class="form-group col-md-3" *ngIf="mostrarCampos == true">
               <b class="text-danger">*</b><label for="extension">Extensión</label>
-              <select 
+              <select
               disabled
-              name="extension" 
-              class="form-control" 
-              [(ngModel)]="medico.extension" 
+              name="extension"
+              class="form-control"
+              [(ngModel)]="medico.extension"
               #extension="ngModel"
               [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
               required>
@@ -1821,7 +1821,7 @@
                 <option value="PD">PD</option>
                 <option value="OR">OR</option>
               </select>
-    
+
               <div class="invalid-feedback">
                 <strong *ngIf="extension?.errors?.required">
                   Campo requerido
@@ -1829,78 +1829,78 @@
               </div>
             </div>
           </div>
-          
+
           <div class="form-row">
             <div class="form-group col-md-3">
               <b class="text-danger">*</b>
               <label for="genero">Genero</label>
-              <select 
+              <select
               disabled
-              [compareWith]="compararGenero" 
-              class="form-control small p-l-5 p-r-5" 
+              [compareWith]="compararGenero"
+              class="form-control small p-l-5 p-r-5"
               name="genero"
-              [(ngModel)]="medico.genero" 
+              [(ngModel)]="medico.genero"
               (ngModelChange)="verificarCampoTercerApellido()"
-              #sexo="ngModel" 
+              #sexo="ngModel"
               [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
               required>
-                <option 
-                *ngFor="let genero of generos" 
+                <option
+                *ngFor="let genero of generos"
                 [ngValue]="genero">
                   {{genero.descripcion}}
                 </option>
               </select>
-    
+
               <div class="invalid-feedback">
                 <strong *ngIf="sexo?.errors?.required">
                   Campo requerido
                 </strong>
               </div>
             </div>
-    
+
             <div class="form-group col-md-6">
               <b class="text-danger">*</b>
               <label for="primernombre">Nombres</label>
-              <input 
+              <input
               disabled
-              type="text" 
-              [(ngModel)]="medico.nombres" 
-              name="nombres" 
-              class="form-control" 
+              type="text"
+              [(ngModel)]="medico.nombres"
+              name="nombres"
+              class="form-control"
               placeholder="Nombres"
-              minlength="3" 
+              minlength="3"
               #nombres="ngModel"
               [ngClass]="{'is-invalid animated shake': nombres?.errors && (nombres?.touched || nombres?.dirty), 'is-valid':nombres?.valid}"
-              (ngModelChange)="medico.nombres = $event.toUpperCase()" 
+              (ngModelChange)="medico.nombres = $event.toUpperCase()"
               required>
-              
+
               <div class="invalid-feedback">
                 <strong *ngIf="nombres?.errors?.required">
                   Campo requerido
                 </strong>
-    
+
                 <strong *ngIf="nombres?.errors?.minlength">
                   Se requiere {{nombres?.errors?.minlength.requiredLength}} caracteres.
                 </strong>
               </div>
             </div>
-    
+
             <div class="form-group col-md-3">
               <b class="text-danger">*</b>
               <label for="primerApellido">Primer Apellido</label>
-              <input 
+              <input
               disabled
-              type="text" 
-              [(ngModel)]="medico.primerApellido" 
-              name="primerApellido" 
+              type="text"
+              [(ngModel)]="medico.primerApellido"
+              name="primerApellido"
               class="form-control"
-              placeholder="Primer Apellido" 
-              minlength="3" 
+              placeholder="Primer Apellido"
+              minlength="3"
               #primerApellido="ngModel"
               [ngClass]="{'is-invalid animated shake': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
-              (ngModelChange)="medico.primerApellido = $event.toUpperCase()" 
+              (ngModelChange)="medico.primerApellido = $event.toUpperCase()"
               required>
-    
+
               <div class="invalid-feedback">
                 <strong *ngIf="primerApellido?.errors?.required">
                   Campo requerido
@@ -1911,38 +1911,38 @@
               </div>
             </div>
           </div>
-    
+
           <div class="form-row">
             <div class="form-group col-md-3">
               <label for="segundoapellido">Segundo Apellido</label>
-              <input 
+              <input
               disabled
-              type="text" 
-              [(ngModel)]="medico.segundoApellido" 
-              name="segundoApellido" 
+              type="text"
+              [(ngModel)]="medico.segundoApellido"
+              name="segundoApellido"
               class="form-control"
-              placeholder="Segundo Apellido" 
+              placeholder="Segundo Apellido"
               (ngModelChange)="medico.segundoApellido = $event.toUpperCase()">
             </div>
-    
+
             <div class="form-group col-md-3">
               <label for="segundoapellido">Tercer Apellido</label>
-              <input 
-              type="text" 
-              [(ngModel)]="medico.tercerApellido" 
-              name="tercerApellido" 
+              <input
+              type="text"
+              [(ngModel)]="medico.tercerApellido"
+              name="tercerApellido"
               class="form-control"
-              placeholder="Tercer Apellido" 
+              placeholder="Tercer Apellido"
               [disabled]="verTercerApellido"
               (ngModelChange)="medico.tercerApellido = $event.toUpperCase()">
             </div>
-    
+
             <div class="form-group col-md-3">
               <label for="tipoS">Tipo Sangre</label>
-              <select 
+              <select
               disabled
-              class="form-control small p-l-5 p-r-5" 
-              name="tipoS" 
+              class="form-control small p-l-5 p-r-5"
+              name="tipoS"
               [(ngModel)]="medico.tipoSangre"
               >
                 <option [ngValue]="''"></option>
@@ -1958,24 +1958,24 @@
                 <option [ngValue]="'AB(-)'">AB(-)</option>
               </select>
             </div>
-    
+
             <div class="form-group col-md-3">
               <b class="text-danger">*</b>
               <label for="correoElectronico">Correo</label>
-              <input 
+              <input
               disabled
-              type="email" 
-              [(ngModel)]="medico.correoElectronico" 
-              name="correoElectronico" 
+              type="email"
+              [(ngModel)]="medico.correoElectronico"
+              name="correoElectronico"
               class="form-control"
-              placeholder="Ej. xx@presidencia.gob.bo" 
-              minlength="9" 
+              placeholder="Ej. xx@presidencia.gob.bo"
+              minlength="9"
               #correoElectronico="ngModel"
               pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,3}$"
-              [ngClass]="{'is-invalid animated shake': correoElectronico?.errors && (correoElectronico?.touched || correoElectronico?.dirty), 
+              [ngClass]="{'is-invalid animated shake': correoElectronico?.errors && (correoElectronico?.touched || correoElectronico?.dirty),
               'is-valid':correoElectronico?.valid}"
               required>
-    
+
               <div class="invalid-feedback">
                 <strong *ngIf="correoElectronico?.errors?.required">
                   Campo requerido con formato de email
@@ -1989,24 +1989,24 @@
               </div>
             </div>
           </div>
-    
+
           <div class="form-row">
             <div class="form-group col-md-3">
               <b class="text-danger">*</b>
               <label for="segundoapellido">Dirección</label>
-              <input 
+              <input
               disabled
-              type="text" 
-              [(ngModel)]="medico.direccion" 
-              name="direccion" 
+              type="text"
+              [(ngModel)]="medico.direccion"
+              name="direccion"
               class="form-control"
-              placeholder="Direccion" 
-              minlength="9" 
-              #direccion="ngModel" 
+              placeholder="Direccion"
+              minlength="9"
+              #direccion="ngModel"
               [ngClass]="{'is-invalid animated shake': direccion?.errors && (direccion?.touched || direccion?.dirty), 'is-valid':direccion?.valid}"
-              (ngModelChange)="medico.direccion = $event.toUpperCase()" 
+              (ngModelChange)="medico.direccion = $event.toUpperCase()"
               required>
-    
+
               <div class="invalid-feedback">
                 <strong *ngIf="direccion?.errors?.required">
                   Campo requerido
@@ -2016,52 +2016,52 @@
                 </strong>
               </div>
             </div>
-    
+
             <div class="form-group col-md-3">
               <label for="telefono">Telefono</label>
-              <input 
+              <input
               disabled
-              type="number" 
-              [(ngModel)]="medico.telefono" 
-              name="telefono" 
+              type="number"
+              [(ngModel)]="medico.telefono"
+              name="telefono"
               class="form-control"
               placeholder="Telefono">
             </div>
-    
+
             <div class="form-group col-md-3">
               <b class="text-danger">*</b>
               <label for="celular">Celular</label>
-              <input 
+              <input
               disabled
-              type="number" 
-              [(ngModel)]="medico.celular" 
-              name="celular" 
+              type="number"
+              [(ngModel)]="medico.celular"
+              name="celular"
               class="form-control"
-              placeholder="Celular" 
-              #celular="ngModel" 
+              placeholder="Celular"
+              #celular="ngModel"
               [ngClass]="{'is-invalid animated shake': celular?.errors && (celular?.touched || celular?.dirty), 'is-valid':celular?.valid}"
               required>
-    
+
               <div class="invalid-feedback">
                 <strong *ngIf="celular?.errors?.required">
                   Campo requerido
                 </strong>
               </div>
             </div>
-    
+
             <div class="form-group col-md-3">
               <b class="text-danger">*</b>
               <label for="codigo">Codigo</label>
-              <input 
+              <input
               disabled
-              type="number" 
-              [(ngModel)]="medico.codigo" 
-              name="codigo" 
+              type="number"
+              [(ngModel)]="medico.codigo"
+              name="codigo"
               class="form-control"
               placeholder="Codigo" #codigo="ngModel"
               [ngClass]="{'is-invalid animated shake': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}"
               required>
-    
+
               <div class="invalid-feedback">
                 <strong *ngIf="codigo?.errors?.required">
                   Campo requerido
@@ -2071,29 +2071,29 @@
           </div>
 
         </div>
-      </form> 
- 
-    
+      </form>
+
+
     <div *ngIf="clonado" class="alert alert-warning">
       <h5>{{medico.nombres}} {{medico.primerApellido}} {{medico.segundoApellido}}, ya se clonó como médico.</h5>
     </div>
   </div>
-  
+
 
   <div class="modal-footer">
-    <button 
+    <button
     *ngIf="!clonado"
-    class="btn btn-purple" 
-    (click)="registrarClonadoAdministrativo()" 
+    class="btn btn-purple"
+    (click)="registrarClonadoAdministrativo()"
     [disabled]="myForm.invalid">
-      <i class="fas fa-save"></i> 
+      <i class="fas fa-save"></i>
       Clonar
     </button>
 
-    <button 
-    class="btn btn-danger" 
+    <button
+    class="btn btn-danger"
     (click)="close()">
-      <i class="fas fa-times"></i> 
+      <i class="fas fa-times"></i>
       Cerrar
     </button>
   </div>

@@ -13,7 +13,7 @@ private host = `${environment.host}/api/redSalud`;
   
 constructor(private http: HttpClient) { }
 
-getAllRedSaluds(iddepartamento): Observable<RedSalud[]> {
-    return this.http.get<RedSalud[]>(`${this.host}/${iddepartamento}`);
+getAllRedSaluds(codigoDepartamento): Observable<RedSalud[]> {
+    return this.http.get<RedSalud[]>(`${this.host}/${codigoDepartamento}`);
 }
 }

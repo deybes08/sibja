@@ -110,6 +110,7 @@ export class MemorandumComponent implements OnInit {
   rutaArchivosMemorandum = '/gestorarchivosmemorandum';
 
   habilitarBotonNuevoMemorandum: boolean;
+  nzDrawer: boolean;
 
   constructor(
     private empleadoService: EmpleadoService,
@@ -158,6 +159,7 @@ export class MemorandumComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.nzDrawer = false;
     this.activateRoute.params.subscribe(
       (params: Params) => {
         this.tipo = params.tipo;

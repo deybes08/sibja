@@ -14,13 +14,17 @@ export class ActivacionService {
 
 private host = `${environment.host}/api/activacion`;
   
-    constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient) { }
 
-    getTipoActivacion(tipo:string, gestion:string): Observable<any> {
-        return this.http.get<any>(`${this.host}/tipoActivacion/${tipo}/${gestion}`);
-    }
+  getTipoActivacion(tipo:string, gestion:string): Observable<any> {
+      return this.http.get<any>(`${this.host}/tipoActivacion/${tipo}/${gestion}`);
+  }
 
-    getObservacionesPorActivacion(parametrosReporte:ParametrosReporte): Observable<any> {
+  getMesActivacion(gestion:string): Observable<any> {
+    return this.http.get<any>(`${this.host}/mesActivacion/${gestion}`);
+  }
+
+  getObservacionesPorActivacion(parametrosReporte:ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/observacionesActivacion`,parametrosReporte,httpOptionsPDF).pipe(
         catchError(e=>{
         console.log(e.error.mensaje);
@@ -28,17 +32,67 @@ private host = `${environment.host}/api/activacion`;
         return throwError(e);
         })
     );
-    }
+  }
 
-    /*Excel bruto*/
+  getSeguimientoObsAtendidasDepto(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/seguimientoObsAtendidasDepto`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+        })
+    );
+  }
 
-    getObservacionesPorActivacionExcel(parametrosReporte:ParametrosReporte): Observable<any> {
-        return this.http.post<any>(`${this.host}/observacionesActivacionExcel`,parametrosReporte,httpOptionsPDF).pipe(
-          catchError(e=>{
-            console.log(e.error.mensaje);
-            Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
-            return throwError(e);
-          })
-        );
-      }
+  getSeguimientoObsAtendidasRedSalud(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/seguimientoObsAtendidasRedSalud`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+        })
+    );
+  }
+
+  getMontoAdeudadoEstablecimientoDepto(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/montoAdeudadoEstablecimientoDepto`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+        })
+    );
+  }
+
+  getMontoAdeudadoEstablecimientoRedSalud(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/montoAdeudadoEstablecimientoRedSalud`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+        })
+    );
+  }
+
+  /*Excel bruto*/
+
+  getSeguimientoObsActivacionExcel(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/seguimientoObsActivacionExcel`,parametrosReporte,httpOptionsPDF).pipe(
+      catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  getMontoAdeudadoEstablecimientoExcel(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/montoAdeudadoEstablecimientoExcel`,parametrosReporte,httpOptionsPDF).pipe(
+      catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+      })
+    );
+  }
 }

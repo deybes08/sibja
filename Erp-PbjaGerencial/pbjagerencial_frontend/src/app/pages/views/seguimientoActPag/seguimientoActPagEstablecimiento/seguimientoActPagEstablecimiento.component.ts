@@ -79,7 +79,7 @@ export class SeguimientoActPagEstablecimientoComponent implements OnInit {
       this.dredSaluds = [];
       this.dcentroSaluds = [];
     }else{
-      this.redSaludService.getAllRedSaluds(departamento.id_antiguo)
+      this.redSaludService.getAllRedSaluds(departamento.codigo)
       .subscribe((response) => {
         this.dredSaluds = response;
       });
