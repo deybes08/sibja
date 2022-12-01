@@ -30,8 +30,8 @@ export class CondicionlaboralService {
     return this.http.get<FilePersonal>(this.host + '/filepersonal/' + empleado.idpersona);
   }
 
-  getCondicionLaboral(filepersonal: FilePersonal): Observable<CondicionLaboral> {
-    return this.http.get<CondicionLaboral>(`${this.host}/activo/${filepersonal.idFilePersonal}`);
+  getCondicionLaboral(filepersonal: FilePersonal): Observable<any> {
+    return this.http.get<any>(`${this.host}/activo/${filepersonal.idFilePersonal}`);
   }
 
   getCondicionLaboralVigente(condicionLaboral: CondicionLaboral): Observable<Contrato> {
