@@ -2740,43 +2740,43 @@ export class AdministradorSuppvComponent implements OnInit {
 
   update(): void{
     console.log(this.paqueteHabilitadoNuevoEdicion);
-    // swal.fire({
-    //   title: 'Pregunta',
-    //   text: '¿Está seguro de editar los datos del Paquete?',
-    //   icon: 'question',
-    //   showCancelButton: true,
-    //   confirmButtonColor: '#00acac',
-    //   cancelButtonColor: '#d33',
-    //   confirmButtonText: 'SI'
-    // })
-    // .then((result) => {
-    //   if(result.value){
-    //     this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl = formatdatepicker(this.fechaControlMedico);
+    swal.fire({
+      title: 'Pregunta',
+      text: '¿Está seguro de editar los datos del Paquete?',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'SI'
+    })
+    .then((result) => {
+      if(result.value){
+        this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl = formatdatepicker(this.fechaControlMedico);
 
-    //     this.controlSubsidioService.updateControlSubsidio(this.paqueteHabilitadoNuevoEdicion.controlSubsidio)
-    //     .subscribe((response) => {
-    //       this.paqueteHabilitadoService.updatePaqueteHabilitado(this.paqueteHabilitadoNuevoEdicion)
-    //       .subscribe((response) => {
-    //         if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.primeraHabilitacion){
-    //           this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.fechaHabilitacion =
-    //               this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl;
+        this.controlSubsidioService.updateControlSubsidio(this.paqueteHabilitadoNuevoEdicion.controlSubsidio)
+        .subscribe((response) => {
+          this.paqueteHabilitadoService.updatePaqueteHabilitado(this.paqueteHabilitadoNuevoEdicion)
+          .subscribe((response) => {
+            if(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.primeraHabilitacion){
+              this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.fechaHabilitacion =
+                  this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl;
 
-    //           this.subsidioService.updateSubsidio(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio)
-    //           .subscribe((response) => {
-    //             this.paqueteHabilitadoNuevoEdicion = new PaqueteHabilitado();
-    //             this.close();
-    //             swal.fire('Actualizacion', `<b>Paquete</b> : ${response.mensaje}`, 'success');
-    //           });
-    //         }else{
-    //           this.paqueteHabilitadoNuevoEdicion = new PaqueteHabilitado();
-    //           this.close();
-    //           swal.fire('Actualizacion', `<b>Paquete</b> : ${response.mensaje}`, 'success');
-    //         }
+              this.subsidioService.updateSubsidio(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio)
+              .subscribe((response) => {
+                this.paqueteHabilitadoNuevoEdicion = new PaqueteHabilitado();
+                this.close();
+                swal.fire('Actualizacion', `<b>Paquete</b> : ${response.mensaje}`, 'success');
+              });
+            }else{
+              this.paqueteHabilitadoNuevoEdicion = new PaqueteHabilitado();
+              this.close();
+              swal.fire('Actualizacion', `<b>Paquete</b> : ${response.mensaje}`, 'success');
+            }
 
-    //       });
-    //     });
-    //   }
-    // });
+          });
+        });
+      }
+    });
   }
 
   createControl(): void {

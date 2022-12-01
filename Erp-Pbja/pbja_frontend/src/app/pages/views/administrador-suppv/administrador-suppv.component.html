@@ -2772,6 +2772,7 @@
             <table class="table table-bordered" *ngIf="respuestaSedem.Object?.length>0">
                 <thead>
                     <tr style="background-color: #64635f70">
+                        <th>Nro.</th>
                         <th>Nro. Formulario</th>
                         <th>Mes Gestación</th>
                         <th>Fecha Entrega</th>
@@ -2780,6 +2781,7 @@
                 </thead>
                 <tbody>
                     <tr *ngFor="let itemSedem of respuestaSedem.Object; let i = index " >
+                        <td>{{i + 1}}</td>
                         <td>{{ itemSedem.NroFormulario }}</td>
                         <td>{{ itemSedem.MesGestacion}}</td>                    
                         <td>{{ itemSedem.FechaEntrega | date:'dd/MM/yyyy'}}</td>
