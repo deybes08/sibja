@@ -15,6 +15,7 @@ import {LoginService} from '../login/login.service';
 import {FilePersonalService} from './file-personal.service';
 import swal from 'sweetalert2';
 import {throwError} from 'rxjs';
+import { ReportePersonalService } from '../reportes-personal/reporte-personal.service';
 
 @Component({
   selector: 'app-filepersonal',
@@ -68,14 +69,15 @@ export class FilepersonalComponent implements OnInit {
    /****************************/
 
   rutaExperienciaLaboral: any;
+  unidades: any;
+  iduo: number;
 
   constructor(
     private empleadoService: EmpleadoService,
     private ngModal: NgbModal,
-    private activateRoute: ActivatedRoute,
-    private paginadorService: PaginadorService,
     private loginService: LoginService,
-    private filePersonalService: FilePersonalService
+    private filePersonalService: FilePersonalService,
+    private reporteServicePersonal: ReportePersonalService
   ) {
     this.modalOptions= {
       backdrop: 'static',
@@ -100,6 +102,7 @@ export class FilepersonalComponent implements OnInit {
 
     this.getEmpleados(this.tipoPersonal);
     this.cargandoReporte = false;
+    this.getUnidadesOrganizacionales();
 
   }
 
@@ -262,4 +265,13 @@ export class FilepersonalComponent implements OnInit {
     }
 
   }
+
+  getUnidadesOrganizacionales () {
+    this.reporteServicePersonal.getUnidadesOrganizacionales().subscribe((data) => {
+      this.unidades = data;
+      this.iduo = this.unidades[0].iduo;
+      //this.getEmpleadoMedico();
+    });
+  }
+
 }

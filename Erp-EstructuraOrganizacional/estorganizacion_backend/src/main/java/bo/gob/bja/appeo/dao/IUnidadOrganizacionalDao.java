@@ -33,10 +33,23 @@ public interface IUnidadOrganizacionalDao extends JpaRepository<UnidadOrganizaci
             + "or cast(uo.fecha_fin as varchar) like concat('%',replace(replace(?2,'', ''), '*', '%'), '%') )   \n"
             + "group by uo.iduo order by (uo.descripcion)", nativeQuery = true)
     Page<UnidadOrganizacional> findUnidadOrganizacional(Long idda, String descripcion, Pageable pageable);
-    
+
     @Query(value = "select uo.* \n"
             + "from estructura_organizacional.unidad_organizacional uo \n"
             + "where uo.estado_registro  is true \n"
             + "and uo.id_infraestructura = :id", nativeQuery = true)
     List<UnidadOrganizacional> findByIdInfraestructura(Long id);
+
+    @Query(value = "select uo.*\n"
+            + "from estructura_organizacional.unidad_organizacional uo \n"
+            + "join rrhh.infraestructura i on i.id_infraestructura = uo.id_infraestructura \n"
+            + "where uo.idda =1 and uo.iduo <> 2\n"
+            + "and i.id_departamento in (\n"
+            + "	select d.id_departamento \n"
+            + "	from seguridad.usuariodepartamento ud join nucleo.departamento d using(id_departamento)\n"
+            + "	join seguridad.usuario u on ud.idusuario = u.idusuario \n"
+            + "	where u.usuario = :usuario \n"
+            + ")\n"
+            + "order by uo.descripcion;", nativeQuery = true)
+    List<UnidadOrganizacional> infraestructuraPorUsuario(String usuario);
 }

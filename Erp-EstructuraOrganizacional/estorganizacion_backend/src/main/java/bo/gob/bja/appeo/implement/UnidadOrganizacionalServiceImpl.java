@@ -58,4 +58,9 @@ public class UnidadOrganizacionalServiceImpl implements IUnidadOrganizacionalSer
         return uoDao.findByIdInfraestructura(id);
     }
 
+    @Override
+    public List<UnidadOrganizacional> infraestructuraPorUsuario(String usuario) {
+        return uoDao.infraestructuraPorUsuario(usuario);
+    }
+
 }
