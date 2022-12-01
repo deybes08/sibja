@@ -22,7 +22,7 @@ public interface IActivacionPagosDTODao extends JpaRepository<ActivacionPagosDTO
 			+ "case when SUBSTRING(bp.[Codigo de Control],1,3)='CIS' then count(1) else 0 end as [CIS_C],\n"
 			+ "case when SUBSTRING(bp.[Codigo de Control],1,3)='CPN' then count(1) else 0 end as [CPN_C],\n"
 			+ "case when SUBSTRING(bp.[Codigo de Control],1,3)='CPP' then count(1) else 0 end as [CPP_C],\n"
-			+ "    count(*) as Cantidad 	\n"
+			+ "    count(*) as Cantidad 	\n"   
 			+ "from BDRetornoSintesis..BDBJAPagos bp\n"
 			+ "inner join BJAEnlaceSintesis.dbo.R_activacion_15022022 a on a.CodigoTransferencia=bp.[Codigo Transferencia]\n"
 			+ "inner join BJACENTRAL..ControlMadres cm on cm.id = a.IdControl\n"
@@ -54,7 +54,7 @@ public interface IActivacionPagosDTODao extends JpaRepository<ActivacionPagosDTO
 			+ "    and a.CodigoTransferencia!=271632861\n"
 			+ "group by bp.[Fecha de Pago],bp.[Codigo de Control]  ) pago \n"
 			+ "GROUP BY Fecha \n"
-			+ "ORDER BY Fecha", nativeQuery = true)
+			+ "ORDER BY Fecha", nativeQuery = true)   
 	List<ActivacionPagosDTO> listPagosSintesis(Date fechaInicio, Date fechaFin, String depto);
 
 	@Query(value = "select Fecha,\n"
@@ -97,6 +97,6 @@ public interface IActivacionPagosDTODao extends JpaRepository<ActivacionPagosDTO
 			+ "	      and act.FechaMigracion between :fechaInicio  and :fechaFin \n"
 			+ "   ---agregado por error del banco \n"
 			+ "    and ab.CodigoTransferencia!=271632861\n"
-			+ "	GROUP BY act.FechaMigracion,ab.CodigoControl\n" + "	) acti \n" + "	group by Fecha", nativeQuery = true)
-	List<ActivacionPagosDTO> listActivacionSintesis(Date fechaInicio, Date fechaFin);
+			+ "	GROUP BY act.FechaMigracion,ab.CodigoControl\n" + "	) acti \n" + "	group by Fecha", nativeQuery = true)   
+	List<ActivacionPagosDTO> listActivacionSintesis(Date fechaInicio, Date fechaFin);  
 }
