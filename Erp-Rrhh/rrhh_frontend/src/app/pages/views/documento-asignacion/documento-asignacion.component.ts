@@ -242,6 +242,12 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.municipioService.getAllMunicipiosAsignados(this.medico)
     .subscribe((response) => {
       this.municipios = response;
+      this.asignacionCentroSalud.centroSalud = null;
+      if( this.municipios.length > 0 ) {
+        this.municipio = this.municipios[0];
+      } else {
+        this.municipio = null;
+      }
     });
   }
 
@@ -267,7 +273,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.documentoAsignacion = documentoAsignacion;
     this.verDetalleAsignacion = false;
     this.verCentrosAsignados = true;
-    this.municipio = null;
+
     this.getAsignacionCentroSalud();
     this.getCentroSaludDisponibles();
   }
