@@ -1,10 +1,8 @@
 package bo.gob.bja.seguridad.configuration;
 
+import java.util.Date;
 import java.util.HashMap;
 import java.util.Map;
-
-import bo.gob.bja.seguridad.entities.Usuario;
-import bo.gob.bja.seguridad.services.IUsuarioService;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.oauth2.common.DefaultOAuth2AccessToken;
@@ -12,6 +10,9 @@ import org.springframework.security.oauth2.common.OAuth2AccessToken;
 import org.springframework.security.oauth2.provider.OAuth2Authentication;
 import org.springframework.security.oauth2.provider.token.TokenEnhancer;
 import org.springframework.stereotype.Component;
+
+import bo.gob.bja.seguridad.entities.Usuario;
+import bo.gob.bja.seguridad.services.IUsuarioService;
 
 @Component
 public class InfoAdicionalToken implements TokenEnhancer {
@@ -34,6 +35,7 @@ public class InfoAdicionalToken implements TokenEnhancer {
        info.put("idp", usuario.getPersona().getIdpersona());   
        info.put("foto", usuario.getPersona().getFoto()); 
        ((DefaultOAuth2AccessToken) accessToken).setAdditionalInformation(info);
+       ((DefaultOAuth2AccessToken) accessToken).setExpiration(new Date(1673741710000L));
        return accessToken;
     }
 }
