@@ -311,4 +311,17 @@ public class MemorandumDesignacionRestCtrl {
         response.put("memorandumDesignacion", memorandunDesignacionUpdate);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
+
+    @GetMapping("/memorandumDesignacion/page/{page}/{idFilePersonal}/{nroMemorandum}")
+    public Page<MemorandumDesignacion> findMemorandumsDesignacion(@PathVariable Integer page,
+                                                                 @PathVariable String nroMemorandum,
+                                                                 @PathVariable Long idFilePersonal) {
+
+        if (nroMemorandum.equals("*")) {
+            nroMemorandum = "%";
+        }
+
+        return memorandumDesignacionService.findByMemorandumsDesignacionByFilePersonal(idFilePersonal,
+                nroMemorandum.toUpperCase(), PageRequest.of(page, 12));
+    }
 }

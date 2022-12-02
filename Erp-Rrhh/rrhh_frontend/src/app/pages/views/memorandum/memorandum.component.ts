@@ -1,35 +1,36 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Params } from '@angular/router';
-import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import {Component, OnInit} from '@angular/core';
+import {ActivatedRoute, Params} from '@angular/router';
+import {NgbModal, NgbModalOptions} from '@ng-bootstrap/ng-bootstrap';
 import {delay, finalize, tap} from 'rxjs/operators';
-import { CondicionLaboral } from '../../../entities/condicionlaboral';
-import { Empleado } from '../../../entities/empleado';
-import { FilePersonal } from '../../../entities/filepersonal';
-import { Memorandum } from '../../../entities/memorandum';
-import { TipoMemorandum } from '../../../entities/tipomemorandum';
-import { CondicionlaboralService } from '../condicionlaboral/condicionlaboral.service';
-import { EmpleadoService } from '../empleado/empleado.service';
-import { TipomemorandumService } from '../tipomemorandum/tipomemorandum.service';
-import { MemorandumService } from './memorandum.service';
+import {CondicionLaboral} from '../../../entities/condicionlaboral';
+import {Empleado} from '../../../entities/empleado';
+import {FilePersonal} from '../../../entities/filepersonal';
+import {Memorandum} from '../../../entities/memorandum';
+import {TipoMemorandum} from '../../../entities/tipomemorandum';
+import {CondicionlaboralService} from '../condicionlaboral/condicionlaboral.service';
+import {EmpleadoService} from '../empleado/empleado.service';
+import {TipomemorandumService} from '../tipomemorandum/tipomemorandum.service';
+import {MemorandumService} from './memorandum.service';
 import swal from 'sweetalert2';
-import { environment } from '../../../../environments/environment';
-import { OrganigramaDetalle } from '../../../entities/organigramadetalle';
-import { MemorandumDesigancion } from '../../../entities/MemorandumDesigancion';
-import { DepartamentoService } from '../departamento/departamento.service';
-import { ProvinciaService } from '../provincia/provincia.service';
-import { Departamento } from '../../../entities/departamento';
-import { InfraestructuraService } from '../infraestructura/infraestructura.service';
-import { Infraestructura } from '../../../entities/infraestructura';
-import { MunicipioService } from '../municipio/municipio.service';
-import { Provincia } from '../../../entities/Provincia';
-import { Municipio } from '../../../entities/Municipio';
-import { AsignacionMunicipio } from '../../../entities/AsignacionMunicipio';
+import {environment} from '../../../../environments/environment';
+import {OrganigramaDetalle} from '../../../entities/organigramadetalle';
+import {MemorandumDesigancion} from '../../../entities/MemorandumDesigancion';
+import {DepartamentoService} from '../departamento/departamento.service';
+import {ProvinciaService} from '../provincia/provincia.service';
+import {Departamento} from '../../../entities/departamento';
+import {InfraestructuraService} from '../infraestructura/infraestructura.service';
+import {Infraestructura} from '../../../entities/infraestructura';
+import {MunicipioService} from '../municipio/municipio.service';
+import {Provincia} from '../../../entities/Provincia';
+import {Municipio} from '../../../entities/Municipio';
+import {AsignacionMunicipio} from '../../../entities/AsignacionMunicipio';
 import {catchError} from 'rxjs/operators';
 import {throwError} from 'rxjs';
-import { ReporteKardexMunicipioService } from '../reporte-kadex-municipio/reporte-kardex-municipio.service';
+import {ReporteKardexMunicipioService} from '../reporte-kadex-municipio/reporte-kardex-municipio.service';
 import {getArchivoTamanioUnidad, getTamanioArchivo, validarTipoArchivo} from '../experiencia-laboral/CalculosUploadFile';
 import {HttpEventType} from '@angular/common/http';
 import {Location} from '@angular/common';
+import {Opciones} from '../../../components/cabecera-perfil/Opciones';
 
 @Component({
   selector: 'app-memorandum',
@@ -46,7 +47,7 @@ export class MemorandumComponent implements OnInit {
   filePersonal: FilePersonal;
   condicionLaboral: CondicionLaboral;
   tipoMemorandums: TipoMemorandum[];
-  tipoMemorandum: TipoMemorandum ;
+  tipoMemorandum: TipoMemorandum;
   memorandums: Memorandum[];
   memorandum: Memorandum;
   memorandumsDesignacion: MemorandumDesigancion[];
@@ -63,16 +64,11 @@ export class MemorandumComponent implements OnInit {
   municipio: Municipio = new Municipio();
   asignacionesMemorandum: AsignacionMunicipio[];
   asignacionMunicipio: AsignacionMunicipio;
-
-  tituloPanel: string = "MEMORAMDUMS";
   total: number = 0;
   titulo: string;
-  ruta: string;
   verContrato: Boolean = false;
   verItem: Boolean = false;
   verInactivo: Boolean = false;
-  verMemorandumsDesignacion: Boolean = false;
-  verMemorandums: Boolean = false;
   modalOptions: NgbModalOptions;
   modalOptionsAsignar: NgbModalOptions;
   modalOptionsReporteAsignar: NgbModalOptions;
@@ -81,23 +77,24 @@ export class MemorandumComponent implements OnInit {
   tituloReporte: string = 'Reporte de kardex de asignacion de municipios';
   tipo: string;
   rutaMemorandum = '/memorandum';
+  rutaMemorandumOtros = '/memorandumotros';
 
   rutaImagen: string = `${environment.host}/api/uploads/img/`;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
 
   /*******Para paginador*******/
-  itemsPage:number;
-  currenPage:number;
-  totalElements:number;
-  totalPages:number;
-  pagina:number=0;
+  itemsPage: number;
+  currenPage: number;
+  totalElements: number;
+  totalPages: number;
+  pagina: number = 0;
 
-  buscar:string;
-  estado:string;
-  pageSize:number;
+  buscar: string;
+  estado: string;
+  pageSize: number;
   /*****************************/
-  editarMemorandum : Boolean= false;
-  reporteUrl:string;
+  editarMemorandum: Boolean = false;
+  reporteUrl: string;
   cargando: boolean;
 
   /*********** Cargar Archivos **************/
@@ -110,7 +107,7 @@ export class MemorandumComponent implements OnInit {
   rutaArchivosMemorandum = '/gestorarchivosmemorandum';
 
   habilitarBotonNuevoMemorandum: boolean;
-  nzDrawer: boolean;
+  opciones: Opciones[];
 
   constructor(
     private empleadoService: EmpleadoService,
@@ -125,7 +122,7 @@ export class MemorandumComponent implements OnInit {
     private municipioService: MunicipioService,
     private reporteKardexMunicipioService: ReporteKardexMunicipioService
   ) {
-    this.modalOptions= {
+    this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
       keyboard: false
@@ -136,16 +133,16 @@ export class MemorandumComponent implements OnInit {
       backdropClass: 'customBackdrop',
       keyboard: false,
       size: 'lg'
-    }
+    };
     this.modalOptionsReporteAsignar = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
       keyboard: false,
       size: 'xl'
-    }
+    };
     this.modalOptionsPdf = {
-      backdrop: "static",
-      backdropClass: "customBackdrop",
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
       keyboard: false,
       size: 'xl'
     };
@@ -159,13 +156,12 @@ export class MemorandumComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.nzDrawer = false;
     this.activateRoute.params.subscribe(
       (params: Params) => {
         this.tipo = params.tipo;
         this.getEmpleado(params.idempleado);
 
-        if(params.tipo === 'administrativo') {
+        if (params.tipo === 'administrativo') {
           this.getAllTipoMemorandumsAdministrativo();
         } else if (params.tipo === 'medico') {
           this.getAllTipoMemorandums();
@@ -173,15 +169,16 @@ export class MemorandumComponent implements OnInit {
       }
     );
 
-    this.ruta = '/filepersonal';
     this.buscar = '';
     this.getInfraestruturasActivas();
+    this.cargarOpciones();
+
   }
 
   getAllTipoMemorandums() {
     this.tipoMemorandumService.getAllTipoMemorandum()
       .subscribe((response) => {
-        this.tipoMemorandums = response;
+        this.tipoMemorandums = response.filter(memo => memo.idTipoMemorandum !== 2 && memo.idTipoMemorandum !== 3);
       });
   }
 
@@ -200,6 +197,7 @@ export class MemorandumComponent implements OnInit {
         this.filePersonal = filepersonal;
         this.getCondicionLaboral();
         this.getAllMemorandums(this.filePersonal.idFilePersonal);
+        this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
       });
     });
   }
@@ -209,12 +207,13 @@ export class MemorandumComponent implements OnInit {
       this.habilitarBotonNuevoMemorandum = data.some(memo => memo.cerrado === false);
     });
   }
+
   getCondicionLaboral() {
     this.condicionLaboralService.getCondicionLaboral(this.filePersonal).subscribe((condicionlaboral) => {
       this.condicionLaboral = condicionlaboral;
 
-      if( this.condicionLaboral !== null ) {
-        if( this.condicionLaboral.tipo == 'CONTRATO') {
+      if (this.condicionLaboral !== null) {
+        if (this.condicionLaboral.tipo == 'CONTRATO') {
           this.condicionLaboralService.getCondicionLaboralVigente(this.condicionLaboral)
             .subscribe((response) => {
               this.contratoInformacion = response;
@@ -245,97 +244,45 @@ export class MemorandumComponent implements OnInit {
   }
 
   getTipoListaMemorandums() {
-    if( this.tipoMemorandum.idTipoMemorandum == 1 || this.tipoMemorandum.idTipoMemorandum == 4 || this.tipoMemorandum.idTipoMemorandum == 5 ) {
-      this.getMemorandumsDesignacion();
-      this.verDataMemorandumsDesignacion();
-    } else {
-      this.getMemorandums();
-      this.verDataMemorandums();
-    }
+    this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
   }
 
-  getMemorandums() {
-    this.memorandumService.getMemorandumByTipoMemorandum(
+  getMemorandumsDesignacion(idFilePersonal: number) {
+    this.memorandumService.getAllMemorandumsDesignacion(
       this.pagina,
-      this.tipoMemorandum.idTipoMemorandum,
-      this.filePersonal.idFilePersonal,
-      this.buscar == '' ? '*' : this.buscar,
+      idFilePersonal,
+      this.buscar === '' ? '*' : this.buscar,
     )
       .pipe(
         tap(response => {
-          (response.content as Memorandum[]).forEach(memorandum => {});
-        })
-      ).subscribe(response => {
-      this.memorandums = response.content as Memorandum[];
-      this.total = response.totalElements;
-
-      this.itemsPage = response.pageable.pageSize;
-      this.currenPage = response.pageable.pageNumber+1;
-      this.totalElements = response.totalElements;
-      this.totalPages = response.totalPages;
-    });
-  }
-
-  getMemorandumsDesignacion() {
-    this.memorandumService.getMemorandumDesignacionByTipoMemorandum(
-      this.pagina,
-      this.tipoMemorandum.idTipoMemorandum,
-      this.filePersonal.idFilePersonal,
-      this.buscar == '' ? '*' : this.buscar,
-    )
-      .pipe(
-        tap(response => {
-          (response.content as MemorandumDesigancion[]).forEach(memorandumDesignacion => {});
+          (response.content as MemorandumDesigancion[]).forEach(memorandumDesignacion => {
+          });
         })
       ).subscribe(response => {
       this.memorandumsDesignacion = response.content as MemorandumDesigancion[];
       this.total = response.totalElements;
 
       this.itemsPage = response.pageable.pageSize;
-      this.currenPage = response.pageable.pageNumber+1;
+      this.currenPage = response.pageable.pageNumber + 1;
       this.totalElements = response.totalElements;
       this.totalPages = response.totalPages;
     });
   }
 
-  create(): void {
-    this.memorandum.tipoMemorandum = this.tipoMemorandum;
-    this.memorandum.condicionLaboral = this.condicionLaboral;
-    this.memorandum.empleado = this.empleado;
-
-    this.memorandumService.createMemorandum(this.memorandum)
-      .subscribe((response) => {
-        this.ngModal.dismissAll();
-        this.getMemorandums();
-        swal.fire('Nuevo Registro', `<b>${response.memorandum.nroMemorandum}</b> : ${response.mensaje}`, 'success');
-      });
-  }
-
-  amMemorandum(memorandum, am) {
-    if ( this.condicionLaboral !== null ) {
-      this.memorandum = memorandum;
-      this.ngModal.open(am, this.modalOptions);
-      this.titulo = `Nuevo Memorandum - ${this.tipoMemorandum.descripcion}`;
-      this.memorandum = new Memorandum();
-    } else {
-      swal.fire('Alerta', `<b>No puede realizar un registro, por que no tiene un Item o contrato VIGENTE</b>`, 'warning');
-    }
-  }
-
-  amMemorandumDesignacion(memorandumDesignacion, amMemorandumDesignacion) {
-    if ( this.condicionLaboral !== null ) {
-      if(memorandumDesignacion!=undefined){
+  amMemorandumDesignacion(memorandumDesignacion: MemorandumDesigancion, amMemorandumDesignacion) {
+    if (this.condicionLaboral !== null) {
+      if (memorandumDesignacion !== undefined) {
         this.editarMemorandum = true;
         this.memorandumDesignacion = memorandumDesignacion;
 
         this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
-        this.titulo = `Editar Memorandum - ${this.tipoMemorandum.descripcion}`;
+        this.titulo = `Editar Memorandum - ${memorandumDesignacion.tipoMemorandum.descripcion}`;
         this.memorandum = new Memorandum();
-      }else{
+      } else {
         this.editarMemorandum = false;
         this.memorandumDesignacion = new MemorandumDesigancion();
         this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
-        this.titulo = `Nuevo Memorandum - ${this.tipoMemorandum.descripcion}`;
+        this.titulo = `Nuevo Memorandum`;
         this.memorandum = new Memorandum();
       }
 
@@ -346,11 +293,11 @@ export class MemorandumComponent implements OnInit {
 
   getAllDepartamentosActivos(id) {
     this.departamentoService.getAllDepartamentosInfraestructura(id)
-    .subscribe((response) => {
-      this.departamentos = response;
-      this.departamento= response[0];
-      this.getMunicipiosDisponiblesForAsignacion();
-    });
+      .subscribe((response) => {
+        this.departamentos = response;
+        this.departamento = response[0];
+        this.getMunicipiosDisponiblesForAsignacion();
+      });
   }
 
   getAllProvinciasByDepartamentoActivos() {
@@ -359,7 +306,7 @@ export class MemorandumComponent implements OnInit {
     this.provinciaService.getAllProvinciasActivos(this.departamento)
       .subscribe((response) => {
         this.provincias = response;
-        this.provincia= response[0];
+        this.provincia = response[0];
         this.getMunicipiosDisponiblesForAsignacion();
       });
   }
@@ -368,10 +315,10 @@ export class MemorandumComponent implements OnInit {
     this.municipios = [];
     this.municipio = new Municipio();
     this.municipioService.getAllMunicipiosLibres(this.memorandumDesignacion, this.departamento)
-    .subscribe((response) => {
-      this.municipios = response;
-      this.municipio= response[0];
-    });
+      .subscribe((response) => {
+        this.municipios = response;
+        this.municipio = response[0];
+      });
   }
 
   getInfraestruturasActivas() {
@@ -379,22 +326,12 @@ export class MemorandumComponent implements OnInit {
       .subscribe((response) => {
         this.infraestructuras = response;
         this.total = response.length;
-      })
-  }
-
-  verDataMemorandums(){
-    this.verMemorandums = true;
-    this.verMemorandumsDesignacion = false;
-  }
-
-  verDataMemorandumsDesignacion() {
-    this.verMemorandums = false;
-    this.verMemorandumsDesignacion = true;
+      });
   }
 
   cambioPagina(event) {
-    this.pagina = event-1;
-    this.getMemorandums();
+    this.pagina = event - 1;
+    // this.getMemorandums();
   };
 
   compararInfraestructura(o1: Infraestructura, o2: Infraestructura): boolean {
@@ -403,8 +340,14 @@ export class MemorandumComponent implements OnInit {
       : o1.idInfraestructura === o2.idInfraestructura;
   }
 
-  createMemorandumDesignacion(): void {
-    this.memorandumDesignacion.tipoMemorandum = this.tipoMemorandum;
+  compararTipoMemorandum(o1: TipoMemorandum, o2: TipoMemorandum): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idTipoMemorandum === o2.idTipoMemorandum;
+  }
+
+  createMemorandumDesignacion(memorandumDesignacion: MemorandumDesigancion): void {
+    this.memorandumDesignacion.tipoMemorandum = memorandumDesignacion.tipoMemorandum;
     this.memorandumDesignacion.condicionLaboral = this.condicionLaboral;
     this.memorandumDesignacion.empleado = this.empleado;
 
@@ -417,8 +360,8 @@ export class MemorandumComponent implements OnInit {
       });
   }
 
-  updateMemorandumDesignacion(): void {
-    this.memorandumDesignacion.tipoMemorandum = this.tipoMemorandum;
+  updateMemorandumDesignacion(memorandumDesignacion: MemorandumDesigancion): void {
+    this.memorandumDesignacion.tipoMemorandum = memorandumDesignacion.tipoMemorandum;
     this.memorandumDesignacion.condicionLaboral = this.condicionLaboral;
     this.memorandumDesignacion.empleado = this.empleado;
 
@@ -431,7 +374,7 @@ export class MemorandumComponent implements OnInit {
   }
 
   designacionMunicipio(memorandumDesignacion, asignar) {
-    if ( this.condicionLaboral !== null ) {
+    if (this.condicionLaboral !== null) {
 
       this.getAllDepartamentosActivos(memorandumDesignacion.infraestructura.idInfraestructura);
 
@@ -512,18 +455,18 @@ export class MemorandumComponent implements OnInit {
   }
 
   close(): void {
-    this.departamento= new Departamento();
-    this.provincia= new Provincia();
-    this.municipio= new Municipio();
+    this.departamento = new Departamento();
+    this.provincia = new Provincia();
+    this.municipio = new Municipio();
     this.ngModal.dismissAll();
   }
 
-  reporte(memorandumDesignacion, reporteAsignar){
+  reporte(memorandumDesignacion, reporteAsignar) {
     this.ngModal.open(reporteAsignar, this.modalOptionsReporteAsignar);
     this.titulo = 'Reporte de Asignación de Municipios';
 
     this.cargando = true;
-    this.memorandumService.getReporteAsignacion(memorandumDesignacion.idMemorandum ).pipe(
+    this.memorandumService.getReporteAsignacion(memorandumDesignacion.idMemorandum).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
@@ -582,7 +525,7 @@ export class MemorandumComponent implements OnInit {
     this.ngModal.dismissAll();
   }
 
-  cerrarMemo(){
+  cerrarMemo() {
     swal.fire({
       title: 'Estás seguro?',
       text: `Si el memorandum se cierra, no podrá editarlo, ni agregar municipios`,
@@ -592,25 +535,25 @@ export class MemorandumComponent implements OnInit {
       cancelButtonColor: '#d33',
       confirmButtonText: 'Si, cerrar memorandum'
     })
-    .then((result) => {
-      if (result.value) {
-        this.memorandumService.cerrarAsignacionMunicipio(this.memorandumDesignacion.idMemorandum)
-        .subscribe((response) => {
-          this.getMunicipiosByMemorandum();
-          this.getTipoListaMemorandums();
-          this.getAllMemorandums(this.filePersonal.idFilePersonal);
-          swal.fire('La alta fue exitosa!', `${response.mensaje}`, 'success');
-        });
-      }
-    });
+      .then((result) => {
+        if (result.value) {
+          this.memorandumService.cerrarAsignacionMunicipio(this.memorandumDesignacion.idMemorandum)
+            .subscribe((response) => {
+              this.getMunicipiosByMemorandum();
+              this.getTipoListaMemorandums();
+              this.getAllMemorandums(this.filePersonal.idFilePersonal);
+              swal.fire('La alta fue exitosa!', `${response.mensaje}`, 'success');
+            });
+        }
+      });
     this.close();
   }
 
 
   /****** METODOS PARA CARGA DE ARCHIVOS ******/
-  modalUpload (memorandumDesignacion: any, subirArchivo) {
+  modalUpload(memorandumDesignacion: any, subirArchivo) {
     this.ngModal.open(subirArchivo, this.modalUploadOptions);
-    this.idMemorandum =  memorandumDesignacion.idMemorandum;
+    this.idMemorandum = memorandumDesignacion.idMemorandum;
     this.archivos = [];
     this.progreso = 0;
     this.estaDesabilitado = false;
@@ -625,7 +568,7 @@ export class MemorandumComponent implements OnInit {
         this.smsArchivoNoValido = 'El tipo de archivo no esta permitido';
         // return;
       }
-      const { name, size, type } = event.target.files[0];
+      const {name, size, type} = event.target.files[0];
       const [file] = event.target.files;
       reader.readAsDataURL(file);
       reader.onload = () => {
@@ -634,7 +577,7 @@ export class MemorandumComponent implements OnInit {
           tamanio: getTamanioArchivo(size) + ' ' + getArchivoTamanioUnidad(size),
           tipo: type,
           progreso: 0,
-          img: this.smsArchivoNoValido.length > 0 ? '' :  reader.result as string,
+          img: this.smsArchivoNoValido.length > 0 ? '' : reader.result as string,
           archivo: event.target.files[0],
           error: this.smsArchivoNoValido
         });
@@ -680,5 +623,20 @@ export class MemorandumComponent implements OnInit {
   cancelarTodasLasCargas() {
     this.archivos.splice(0, this.archivos.length);
     this.smsArchivoNoValido = '';
+  }
+
+  cargarOpciones() {
+    if (this.tipo === 'administrativo') {
+      this.opciones = [
+        {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandum, activo: true},
+        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
+      ];
+    } else {
+      this.opciones = [
+        {nombre: 'MEMORANDUMS ASIGNACION', ruta: this.rutaMemorandum, activo: true},
+        {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandumOtros, activo: false},
+        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
+      ];
+    }
   }
 }
