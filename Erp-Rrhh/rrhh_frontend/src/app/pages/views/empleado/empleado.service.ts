@@ -246,4 +246,12 @@ export class EmpleadoService {
     return this.http.get<any>(`${this.host}/reporte/medico/coordinacion/${iduo}`, httpOptionsPDF);
   }
 
+  getEmpleadoMedicoInfraestructuraCondicion(buscar: string, page: number, id: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/medicoInfraestructura/${page}/${buscar}/${id}`);
+  }
+
+  getEmpleadoAdministrativoInfraestructuraCondicion(buscar: string, page: number, id: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/administrativoInfraestructura/${page}/${buscar}/${id}`);
+  }
+
 }

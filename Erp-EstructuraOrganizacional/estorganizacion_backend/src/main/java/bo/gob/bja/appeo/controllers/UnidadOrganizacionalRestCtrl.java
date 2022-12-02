@@ -220,9 +220,14 @@ public class UnidadOrganizacionalRestCtrl {
     
     @GetMapping("uo/asignados/porDepto")
     public List<UnidadOrganizacional> uoAsignados(){
-        Authentication auth = SecurityContextHolder.getContext().getAuthentication();    
-        System.out.println("us: "+auth.getName());
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();   
         return uoService.infraestructuraPorUsuario(auth.getName());        
+    }
+    
+     @GetMapping("uo/asignados/porDeptoCompleto")
+    public List<UnidadOrganizacional> uoAsignadosCompleto(){
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();   
+        return uoService.infraestructuraPorUsuarioCompleto(auth.getName());        
     }
     
 }

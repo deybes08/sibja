@@ -88,6 +88,7 @@ export class FilepersonalComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.iduo = 0;
     this.recuperaTipoPersonal();
     this.recuperarvalorBusqueda();
     this.ruta = '/condicionlaboral';
@@ -163,7 +164,7 @@ export class FilepersonalComponent implements OnInit {
 
     this.administrativos = [];
 
-    this.empleadoService.getEmpleadoAdministrativoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina, 'T')
+    this.empleadoService.getEmpleadoAdministrativoInfraestructuraCondicion(this.buscar == '' ? '*' : this.buscar, this.pagina, this.iduo)
     .subscribe((response) => {
 
       this.administrativos = response.content;
@@ -180,14 +181,11 @@ export class FilepersonalComponent implements OnInit {
   getEmpleadoMedicoByDescripcion() {
 
     this.medicos = [];
-
-    this.empleadoService.getEmpleadoMedicoByDescripcion(this.buscar == '' ? '*' : this.buscar, this.pagina, 'T')
+    this.empleadoService.getEmpleadoMedicoInfraestructuraCondicion(this.buscar == '' ? '*' : this.buscar, this.pagina, this.iduo)
     .subscribe((response) => {
 
       this.medicos = response.content;
-
       this.total = response.totalElements;
-
       this.itemsPage = response.pageable.pageSize;
       this.currenPage = response.pageable.pageNumber+1;
       this.totalElements = response.totalElements;
@@ -267,11 +265,16 @@ export class FilepersonalComponent implements OnInit {
   }
 
   getUnidadesOrganizacionales () {
-    this.reporteServicePersonal.getUnidadesOrganizacionales().subscribe((data) => {
-      this.unidades = data;
-      this.iduo = this.unidades[0].iduo;
-      //this.getEmpleadoMedico();
-    });
+    if(this.tipoPersonal=='ADMINISTRATIVO'){
+      this.reporteServicePersonal.getUnidadesOrganizacionalesCompleto().subscribe((data) => {
+        this.unidades = data;  
+      });
+    }else{  
+      this.reporteServicePersonal.getUnidadesOrganizacionales().subscribe((data) => {
+        this.unidades = data;      
+      });
+    }
+    
   }
 
 }

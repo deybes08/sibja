@@ -36,6 +36,10 @@ export class ReportePersonalService {
     return this.http.get<any>(`${this.hostUo}/asignados/porDepto`);
   }
 
+  getUnidadesOrganizacionalesCompleto(): Observable<any> {
+    return this.http.get<any>(`${this.hostUo}/asignados/porDeptoCompleto`);
+  }
+
   getAllUnidadesOrganizacionales(id: number): Observable<any> {
     return this.http.get<any>(`${this.hostUo}/`);
   }

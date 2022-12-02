@@ -6,6 +6,23 @@
                 Total {{total}}
             </div>
 
+            <div class="col-md-3">   
+              <div class="input-group">
+                <label class="col-form-label text-right p-r-5">Tipo personal:</label>
+                <select
+                name="tipoPersonal"
+                class="form form-control"
+                [(ngModel)]="tipoPersonal"
+                (ngModelChange)="getEmpleados(tipoPersonal);getUnidadesOrganizacionales();"
+                >
+                    <option value="undefined" disabled selected>Tipo Personal</option>
+                    <option value="ADMINISTRATIVO">Personal Administrativo</option>
+                    <option value="MEDICO">Personal Medico</option>
+                </select>
+              </div>                
+
+            </div>
+
             <div class="col-md-4">
               <div class="input-group">
                   <label class="col-form-label text-right p-r-5">Unidad Organizacional:</label>
@@ -14,31 +31,17 @@
                   id="iduo"
                   class="form form-control"
                   [(ngModel)]="iduo"
-                  
+                  (ngModelChange)="getEmpleados(tipoPersonal)"
                   >
                       <option value="undefined" disabled>Seleccione una opción</option>
+                      <option value="0">TODOS</option>
+                      <option value="-1">SIN ASIGNAR</option>
                       <option *ngFor="let item of unidades" [value]="item.iduo">
-                          <span *ngIf="item.iduo==2">TODOS</span>
-                          <span *ngIf="item.iduo!=2">{{ item.descripcion }}</span>
+                        {{ item.descripcion }}
                       </option>
                   </select>
               </div>
-            </div>
-
-            <div class="col-md-2">   
-
-                <select
-                name="tipoPersonal"
-                class="form form-control"
-                [(ngModel)]="tipoPersonal"
-                (ngModelChange)="getEmpleados(tipoPersonal)"
-                >
-                    <option value="undefined" disabled selected>Tipo Personal</option>
-                    <option value="ADMINISTRATIVO">Personal Administrativo</option>
-                    <option value="MEDICO">Personal Medico</option>
-                </select>
-
-            </div>
+            </div>            
 
             <div class="col-md-4">
                 <div class="input-group">
@@ -47,7 +50,8 @@
                     name="buscar"
                     (keyup.enter)="getEmpleados(tipoPersonal)"
                     [(ngModel)]="buscar"
-                    (ngModelChange)="buscar = $event.toUpperCase()">
+                    (ngModelChange)="buscar = $event.toUpperCase()"
+                    placeholder="Buscar por nombres o carnet...">
                     <span class="input-group-append">
                         <button
                         class="btn btn-info"

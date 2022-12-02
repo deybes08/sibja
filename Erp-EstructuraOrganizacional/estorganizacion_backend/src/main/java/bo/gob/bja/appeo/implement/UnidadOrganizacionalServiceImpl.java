@@ -63,4 +63,9 @@ public class UnidadOrganizacionalServiceImpl implements IUnidadOrganizacionalSer
         return uoDao.infraestructuraPorUsuario(usuario);
     }
 
+    @Override
+    public List<UnidadOrganizacional> infraestructuraPorUsuarioCompleto(String usuario) {
+        return uoDao.infraestructuraPorUsuarioCompleto(usuario);
+    }
+
 }

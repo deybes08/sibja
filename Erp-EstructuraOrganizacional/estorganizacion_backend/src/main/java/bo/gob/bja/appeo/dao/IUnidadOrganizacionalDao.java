@@ -43,7 +43,7 @@ public interface IUnidadOrganizacionalDao extends JpaRepository<UnidadOrganizaci
     @Query(value = "select uo.*\n"
             + "from estructura_organizacional.unidad_organizacional uo \n"
             + "join rrhh.infraestructura i on i.id_infraestructura = uo.id_infraestructura \n"
-            + "where uo.idda =1 and uo.iduo <> 2\n"
+            + "where uo.idda =1 \n"
             + "and i.id_departamento in (\n"
             + "	select d.id_departamento \n"
             + "	from seguridad.usuariodepartamento ud join nucleo.departamento d using(id_departamento)\n"
@@ -52,4 +52,17 @@ public interface IUnidadOrganizacionalDao extends JpaRepository<UnidadOrganizaci
             + ")\n"
             + "order by uo.descripcion;", nativeQuery = true)
     List<UnidadOrganizacional> infraestructuraPorUsuario(String usuario);
+    
+    @Query(value = "select uo.*\n"
+            + "from estructura_organizacional.unidad_organizacional uo \n"
+            + "join rrhh.infraestructura i on i.id_infraestructura = uo.id_infraestructura \n"
+            + "where \n"
+            + " i.id_departamento in (\n"
+            + "	select d.id_departamento \n"
+            + "	from seguridad.usuariodepartamento ud join nucleo.departamento d using(id_departamento)\n"
+            + "	join seguridad.usuario u on ud.idusuario = u.idusuario \n"
+            + "	where u.usuario = :usuario \n"
+            + ")\n"
+            + "order by uo.descripcion;", nativeQuery = true)
+    List<UnidadOrganizacional> infraestructuraPorUsuarioCompleto(String usuario);
 }

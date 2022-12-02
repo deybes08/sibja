@@ -740,7 +740,7 @@ public class EmpleadoRestCtrl {
         Page<AdministrativoDTO> administrativo = administrativoService.listarAdministrativosInfraestructura(nombre, PageRequest.of(page, 10), id);
 
         if (administrativo.isEmpty() && page != 0) {
-            administrativo = administrativoService.listarAdministrativosInfraestructura(nombre, PageRequest.of(page, 10), id);
+            administrativo = administrativoService.listarAdministrativosInfraestructura(nombre, PageRequest.of(0, 10), id);
         }
 
         return administrativo;
@@ -870,6 +870,64 @@ public class EmpleadoRestCtrl {
             logger.error("Error");
             logger.error(e.toString());
         }
+    }
+    
+    @GetMapping("/empleado/medicoInfraestructura/{page}/{nombre}/{id}")
+    public Page<MedicoDTO> EmpleadosMedicosPorInfraestructura(@PathVariable Integer page, @PathVariable String nombre, @PathVariable Long id) {
+
+        Page<MedicoDTO> medico = null;
+        
+        switch (id.intValue()) {
+            case 0:
+                medico = medicoService.listarMedicos(nombre, PageRequest.of(page, 12));
+                if (medico.isEmpty() && page != 0) {
+                    medico = medicoService.listarMedicos(nombre, PageRequest.of(0, 12));
+                }
+                break;
+            case -1:
+                medico = medicoService.listarMedicosInfraestructuraSinCondicion(nombre, PageRequest.of(page, 12));
+                if (medico.isEmpty() && page != 0) {
+                    medico = medicoService.listarMedicosInfraestructuraSinCondicion(nombre, PageRequest.of(0, 12));
+                }
+                break;
+            default:
+                medico = medicoService.listarMedicosInfraestructura(nombre, PageRequest.of(page, 12), id);                
+                if (medico.isEmpty() && page != 0) { 
+                    medico = medicoService.listarMedicosInfraestructura(nombre, PageRequest.of(0, 12), id);    
+                }
+        }
+        
+        return medico;
+
+    }
+    
+    @GetMapping("/empleado/administrativoInfraestructura/{page}/{nombre}/{id}")
+    public Page<AdministrativoDTO> EmpleadosAdministrativosPorInfraestructura(@PathVariable Integer page, @PathVariable String nombre, @PathVariable Long id) {
+
+        Page<AdministrativoDTO> administrativo = null;
+        
+        switch (id.intValue()) {
+            case 0:
+                administrativo = administrativoService.listarAdministrativos(nombre, PageRequest.of(page, 12));
+                if (administrativo.isEmpty() && page != 0) {
+                    administrativo = administrativoService.listarAdministrativos(nombre, PageRequest.of(0, 12));
+                }
+                break;
+            case -1:
+                administrativo = administrativoService.listarAdministrativosInfraestructuraSinCondicion(nombre, PageRequest.of(page, 12));
+                if (administrativo.isEmpty() && page != 0) {
+                    administrativo = administrativoService.listarAdministrativosInfraestructuraSinCondicion(nombre, PageRequest.of(0, 12));
+                }
+                break;
+            default:
+                administrativo = administrativoService.listarAdministrativosInfraestructura(nombre, PageRequest.of(page, 12), id);                
+                if (administrativo.isEmpty() && page != 0) { 
+                    administrativo = administrativoService.listarAdministrativosInfraestructura(nombre, PageRequest.of(0, 12), id);    
+                }
+        }
+        
+        return administrativo;
+
     }
 
 }

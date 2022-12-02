@@ -368,7 +368,8 @@ export class DocumentoAsignacionComponent implements OnInit {
 
   cambioPagina(event) {
     this.pagina = event-1;
-    this.buscarEmpleado();
+    this.getEmpleadoMedico();
+
   };
 
   cambioPaginaAsignacion(event) {
