@@ -360,7 +360,7 @@
                                 nzPlaceHolder="Seleccione el Centro de Salud"
                                 name="centroSalud"
                                 [(ngModel)]="asignacionCentroSalud.centroSalud"
-                                [disabled] = "!documentoAsignacion.activo"
+                                [disabled] = "!documentoAsignacion.activo || habilitarComboCentrosDeSalud === false"
                                 #cs="ngModel"
                                 [ngClass]="{'is-invalid': cs.invalid && cs.touched || cs.invalid && myForm.submitted,
                                 'is-valid': cs.valid && cs.touched || cs.valid && myForm.submitted}"
@@ -372,12 +372,13 @@
                                   [nzValue]="centroSalud"
                                 ></nz-option>
                             </nz-select>
+                            <p class="text-info-darker" *ngIf="habilitarComboCentrosDeSalud === false && municipio"><strong>Nota: </strong>Todos los Centros de Salud ya fueron asignados</p>
                         </div>
                         <div class="col-md-3">
                             <button
                             class="btn btn-primary"
                             (click)="createTrabajoCentroSalud()"
-                            [disabled]="myForm.invalid || !documentoAsignacion.activo">
+                            [disabled]="myForm.invalid || !documentoAsignacion.activo || habilitarComboCentrosDeSalud === false">
                                 <i class="fas fa-plus"></i>
                                 Agregar Centro Salud
                             </button>
