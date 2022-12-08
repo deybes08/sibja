@@ -187,4 +187,11 @@ public class MemorandumRestCtrl {
 
         return new ResponseEntity<Resource>(recurso, cabecera, HttpStatus.OK);
     }
+
+    @GetMapping("/memorandum/page/{page}/{idFilePersonal}/{nroMemorandum}")
+    public Page<Memorandum> getAllMemos(@PathVariable Integer page, @PathVariable String nroMemorandum,
+                                        @PathVariable Long idFilePersonal) {
+        return memorandumService.findByMemorandumsByFilePersonal(idFilePersonal, nroMemorandum,
+                PageRequest.of(page, 12));
+    }
 }

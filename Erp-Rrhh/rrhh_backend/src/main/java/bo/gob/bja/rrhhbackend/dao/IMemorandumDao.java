@@ -40,4 +40,21 @@ public interface IMemorandumDao extends JpaRepository<Memorandum, Long> {
             "inner join rrhh.file_personal fp on fp.id_file_personal = cl.id_file_personal\n" +
             "where fp.id_file_personal = :idFilePersonal and cl.estado", nativeQuery = true)
     List<Memorandum> getAllMemorandumsByIdFilePersonal(Long idFilePersonal);
+
+    @Query(value = "select memorandum.*, 0 as clazz_ \n"
+            + "from rrhh.memorandum join rrhh.condicion_laboral using(id_condicion_laboral) \n"
+            + "join rrhh.file_personal using(id_file_personal) \n"
+            + "join rrhh.tipo_memorandum using(id_tipo_memorandum) \n"
+            + "where memorandum.nro_memorandum ilike concat('%', replace(:nroMemorandum, '*', '%'), '%') \n"
+            + "and id_file_personal=:idFilePersonal \n"
+            + "and memorandum.id_memorandum not in (select memorandum_designacion.id_memorandum from rrhh.memorandum_designacion where memorandum_designacion.id_memorandum = memorandum.id_memorandum)",
+            countQuery =  "select count(memorandum.*) \n"
+                    + "from rrhh.memorandum join rrhh.condicion_laboral using(id_condicion_laboral) \n"
+                    + "join rrhh.file_personal using(id_file_personal) \n"
+                    + "join rrhh.tipo_memorandum using(id_tipo_memorandum) \n"
+                    + "where memorandum.nro_memorandum ilike concat('%', replace(:nroMemorandum, '*', '%'), '%') \n"
+                    + "and id_file_personal=:idFilePersonal \n"
+                    + "and memorandum.id_memorandum not in (select memorandum_designacion.id_memorandum from rrhh.memorandum_designacion where memorandum_designacion.id_memorandum = memorandum.id_memorandum)",
+            nativeQuery = true)
+    Page<Memorandum> findByMemorandumsByFilePersonal(Long idFilePersonal, String nroMemorandum, Pageable pageable);
 }
