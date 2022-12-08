@@ -45,10 +45,7 @@ public class CronogramaPermisoReposicionRestCtrl {
         Map<String, Object> response = new HashMap<>();
         Long idJustificacion = crogramaReposicion.getPermisoEspecial().getIdJustificacion();
         PermisoEspecial permisoSolicitado = permisoEspecialService.findById(idJustificacion);
-               
-        System.out.println("fecha sol: "+ permisoSolicitado.getFechaInicio());
-        System.out.println("fecha que repondra: "+ crogramaReposicion.getFecha());
-        
+                       
         LocalDate fechaSol = permisoSolicitado.getFechaInicio();        
         LocalDate fecRep = LocalDate.ofInstant(crogramaReposicion.getFecha().toInstant(), ZoneId.systemDefault());
                 

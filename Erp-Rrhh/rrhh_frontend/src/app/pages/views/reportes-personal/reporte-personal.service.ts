@@ -32,8 +32,12 @@ export class ReportePersonalService {
     return this.http.post<any>(`${this.host}/administrativo-excel`, parametrosReportePersonal, httpOptionsPDF);
   }
 
-  getUnidadesOrganizacionales(id: number): Observable<any> {
-    return this.http.get<any>(`${this.hostUo}/da/${id}`);
+  getUnidadesOrganizacionales(): Observable<any> {
+    return this.http.get<any>(`${this.hostUo}/asignados/porDepto`);
+  }
+
+  getUnidadesOrganizacionalesCompleto(): Observable<any> {
+    return this.http.get<any>(`${this.hostUo}/asignados/porDeptoCompleto`);
   }
 
   getAllUnidadesOrganizacionales(id: number): Observable<any> {

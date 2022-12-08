@@ -57,4 +57,9 @@ public class AdministrativoServiceImpl implements IAdministrativoService {
         return administrativoDTODao.listarAdministrativosPasivos(nombre, pageable);
     }
 
+    @Override
+    public Page<AdministrativoDTO> listarAdministrativosInfraestructuraSinCondicion(String nombre, Pageable pageable) {
+        return administrativoDTODao.listarAdministrativosInfraestructuraSinCondicion(nombre, pageable);
+    }
+
 }
