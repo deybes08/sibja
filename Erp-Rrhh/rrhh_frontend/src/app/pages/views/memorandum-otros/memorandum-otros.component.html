@@ -126,7 +126,10 @@
           </tr>
           </thead>
           <tbody>
-          <tr *ngFor="let memorandum of memorandums; let i = index">
+          <tr *ngFor="let memorandum of memorandums; let i = index"
+            [ngStyle]="{'background-color': (memorandum.tipoMemorandum.idTipoMemorandum === 2) ? 'rgba(248,191,191,0.32)' : ''}"
+            [ngClass]="{'text-danger-darker': (memorandum.tipoMemorandum.idTipoMemorandum === 2)}"
+          >
             <td>{{i + 1}}</td>
             <td>{{memorandum.fechaRegistro}}</td>
             <td>{{memorandum.nroMemorandum}}</td>
