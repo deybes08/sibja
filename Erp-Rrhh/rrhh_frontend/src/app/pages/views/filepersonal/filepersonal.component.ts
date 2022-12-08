@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-//import { FilepersonalService } from '../filepersonal/filepersonal.service';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import {catchError, tap} from 'rxjs/operators';
@@ -43,6 +42,7 @@ export class FilepersonalComponent implements OnInit {
   b: any;
   ruta: any;
   rutaMemorandum: any;
+  rutaMemorandumOtros: any;
   rutaTitulo: any;
   rutaCurso: any;
   rutaCas: any;
@@ -90,6 +90,7 @@ export class FilepersonalComponent implements OnInit {
     this.recuperarvalorBusqueda();
     this.ruta = '/condicionlaboral';
     this.rutaMemorandum = '/memorandum';
+    this.rutaMemorandumOtros = '/memorandumotros';
     this.rutaTitulo = '/titulo';
     this.rutaCurso = '/curso';
     this.rutaCas = '/cas';

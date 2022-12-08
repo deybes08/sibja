@@ -66,7 +66,7 @@ export class MemorandumService {
         return response;
       }),
       tap(response => {
-        (response.content as Memorandum[]).forEach(Memorandum => {});
+        (response.content as Memorandum[]).forEach(memorandum => {});
       })
     );
   }
@@ -103,7 +103,7 @@ export class MemorandumService {
         return response;
       }),
       tap(response => {
-        (response.content as MemorandumDesigancion[]).forEach(MemorandumDesigancion => {});
+        (response.content as MemorandumDesigancion[]).forEach(memorandumDesigancion => {});
       })
     );
   }
@@ -165,5 +165,45 @@ export class MemorandumService {
 
   getAllMemorandumsByIdFilePersonal(idFilePersonal: number): Observable<Memorandum[]> {
     return this.http.get<Memorandum[]>(`${this.host}/all/${idFilePersonal}`);
+  }
+
+  /**
+   * Lista todos los memorandums sin filtrar el tipo de memorandum
+   * @param page
+   * @param idFilePersonal
+   * @param buscar
+   */
+  findByMemorandumsByFilePersonal(page: number, idFilePersonal: number, buscar: string): Observable<any> {
+    return this.http.get(`${this.host}/page/${page}/${idFilePersonal}/${buscar}`).pipe(
+      tap((response: any) => {
+        (response.content as Memorandum[]).forEach(memorandum => {});
+      }),
+      map((response: any) => {
+        (response.content as Memorandum[]).map(memorandum => {
+          return memorandum;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as Memorandum[]).forEach(memorandum => {});
+      })
+    );
+  }
+
+  getAllMemorandumsDesignacion(page: number, idFilePersonal: number, buscar: string): Observable<any> {
+    return this.http.get(`${this.hostDesignacion}/page/${page}/${idFilePersonal}/${buscar}`).pipe(
+      tap((response: any) => {
+        (response.content as MemorandumDesigancion[]).forEach(memorandumDesignacion => {});
+      }),
+      map((response: any) => {
+        (response.content as MemorandumDesigancion[]).map(memorandumDesignacion => {
+          return memorandumDesignacion;
+        });
+        return response;
+      }),
+      tap(response => {
+        (response.content as MemorandumDesigancion[]).forEach(memorandumDesignacion => {});
+      })
+    );
   }
 }
