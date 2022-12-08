@@ -31,28 +31,24 @@
                 </button>
               </span>
               <button
-                href="javascript:void(0)"
                 title="NUEVO REGISTRO DE MEMORANDUM"
                 class="btn btn-md btn-primary mr-1"
-                [disabled]="habilitarBotonNuevoMemorandum"
                 (click)="amMemorandumDesignacion(undefined, amDesignacion)">
                 <i class="fa fa-plus"></i>
               </button>
               <button
-                href="javascript:void(0)"
                 title="REPORTE DE MUNICIPIOS ASIGNADOS"
                 class="btn btn-md btn-info mr-1"
                 (click)="getCargarReporte(mPdf)"
                 [hidden]="tipo=='administrativo'">
                 <i class="fa fa-file-pdf"></i>
               </button>
-              <a
-                href="javascript:void(0)"
+              <button
                 title="VOLVER A FILE PERSONAL"
                 class="btn btn-md btn-black"
                 [routerLink]="['/filepersonal']">
                 <i class="fa fa-arrow-left"></i>
-              </a>
+              </button>
             </div>
           </div>
         </div>
