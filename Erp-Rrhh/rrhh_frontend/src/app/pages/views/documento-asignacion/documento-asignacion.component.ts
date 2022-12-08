@@ -134,7 +134,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.buscar = '';
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
     this.getAllInfraestructura();
-    this.getUnidadesOrganizacionales(1);
+    this.getUnidadesOrganizacionales();
     this.habilitarComboCentrosDeSalud = false;
   }
 
@@ -373,7 +373,8 @@ export class DocumentoAsignacionComponent implements OnInit {
 
   cambioPagina(event) {
     this.pagina = event-1;
-    this.buscarEmpleado();
+    this.getEmpleadoMedico();
+
   };
 
   cambioPaginaAsignacion(event) {
@@ -454,8 +455,8 @@ export class DocumentoAsignacionComponent implements OnInit {
     });
   }
 
-  getUnidadesOrganizacionales (id) {
-    this.reporteServicePersonal.getUnidadesOrganizacionales(id).subscribe((data) => {
+  getUnidadesOrganizacionales () {
+    this.reporteServicePersonal.getUnidadesOrganizacionales().subscribe((data) => {
       this.unidades = data;
       this.iduo = this.unidades[0].iduo;
       this.getEmpleadoMedico();
@@ -465,7 +466,6 @@ export class DocumentoAsignacionComponent implements OnInit {
   getEmpleadoMedico(){
     if(this.iduo!=2){
       this.medicos = [];
-      this.buscar= '';
       this.empleadoService.getEmpleadoMedicoInfraestructura(this.buscar == '' ? '*' : this.buscar, this.pagina, this.iduo)
       .subscribe((response) => {
         this.medicos = response.content;

@@ -16,5 +16,5 @@ public interface IInfraestructuraService {
 
     public List<Infraestructura> findByEstadoTrue();
 
-    public List<Infraestructura> findAllMedicos();
+    public List<Infraestructura> findAllMedicos(String usuario);
 }

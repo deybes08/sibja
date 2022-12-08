@@ -14,7 +14,7 @@
                     [(ngModel)]="iduo"
                     (change)="getEmpleadoMedico()"
                     >
-                        <option value="undefined" disabled>Seleccione una opción</option>
+                        <option value="undefined" disabled>Seleccione una opción</option>           
                         <option *ngFor="let item of unidades" [value]="item.iduo">
                             <span *ngIf="item.iduo==2">TODOS</span>
                             <span *ngIf="item.iduo!=2">{{ item.descripcion }}</span>
@@ -31,13 +31,13 @@
                     placeholder="Nombre..."
                     [(ngModel)]="buscar"
                     (ngModelChange)="buscar = $event.toUpperCase()"
-                    (keyup.enter)="buscarEmpleado()">
+                    (keyup.enter)="getEmpleadoMedico()">
                     <span class="input-group-append">
                         <button
                         class="btn btn-info"
                         type="button"
                         title="BUSCAR"
-                        (click)="buscarEmpleado()">
+                        (click)="getEmpleadoMedico()">
                             <i class="fa fa-search"> 
                                 <span class="d-none d-lg-inline ml-1">
                                     Buscar

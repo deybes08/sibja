@@ -63,4 +63,14 @@ public class MedicoServiceImpl implements IMedicoService {
     public Page<MedicoDTO> listarMedicosPasivos(String nombre, Pageable pageable) {
         return medicoDTODao.listarMedicosPasivos(nombre, pageable);
     }
+
+    @Override
+    public Page<MedicoDTO> listarMedicosInfraestructura(String nombre, Pageable pageable, Long iduo) {
+        return medicoDTODao.listarMedicosInfraestructura(nombre, pageable, iduo);
+    }
+
+    @Override
+    public Page<MedicoDTO> listarMedicosInfraestructuraSinCondicion(String nombre, Pageable pageable) {
+        return medicoDTODao.listarMedicosInfraestructuraSinCondicion(nombre, pageable);
+    }
 }
