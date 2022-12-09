@@ -5,8 +5,8 @@
 	<property name="com.jaspersoft.studio.report.description" value=""/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="358"/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="637"/>
-	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="456"/>
-	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="534"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="455"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="535"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
@@ -229,11 +229,14 @@ cl.id_condicion_laboral, cl.estado,
 coalesce(p2.nro_documento, '') as nro_documento, coalesce(p2.complemento, '') as complemento, coalesce(p2."extension", '') as "extension", 
 coalesce(p2.nombres, '') as nombres, coalesce(p2.primer_apellido, '') as primer_apellido, coalesce(p2.segundo_apellido, '') as segundo_apellido,
 im.id_municipio, m.descripcion as municipio, p3.descripcion as provincia, d.descripcion as departamento, d.id_departamento
+
 from estructura_organizacional.puestos p join estructura_organizacional.detalle_escala_salarial des on des.idpuesto = p.idpuesto 
 join estructura_organizacional.organigrama_detalle od on od.id_detalle_escala_salarial = des.id_detalle_escala_salarial 
 join estructura_organizacional.unidad_organizacional uo on uo.iduo = od.iduo
 join estructura_organizacional.cargos c on c.idcargo = od.idcargo 
 join estructura_organizacional.item_municipio im on im.idorganigramadetalle  = od.idorganigramadetalle 
+join estructura_organizacional.detalle_escala_salarial des2 on des2.id_detalle_escala_salarial = od.id_detalle_escala_salarial 
+join estructura_organizacional.escala_salarial es on es.id_escala_salarial = des2.id_escala_salarial 
 left join  nucleo.municipio m on m.id_municipio = im.id_municipio 
 left join nucleo.provincia p3 on p3.id_provincia = m.id_provincia 
 left join nucleo.departamento d on d.id_departamento = p3.id_departamento 
@@ -241,12 +244,14 @@ left join rrhh.infraestructura i on i.id_infraestructura = uo.id_infraestructura
 left join rrhh.condicion_laboral cl on cl.idorganigramadetalle = od.idorganigramadetalle
 left join rrhh.file_personal fp on fp.id_file_personal = cl.id_file_personal 
 left join nucleo.persona p2 on p2.idpersona = fp.idpersona
-where od.item <> 'N/C' and ( cast(m.id_municipio as varchar) like '%' or m.id_municipio  is null )  
+
+where od.item <> 'N/C' and ( cast(d.id_departamento  as varchar) like   $P{iddepartamento} 
+or d.id_departamento  is null )  
 and od.estado_registro 
 and (cl.estado = false or cl.estado is null )
-and cast(d.id_departamento as varchar) ilike  $P{iddepartamento} 
- or d.id_departamento isnull
+and es.propio = true
 order by d.descripcion, m.descripcion, p2.primer_apellido, p2.segundo_apellido, p2.nombres
+
 
 
 ]]>
