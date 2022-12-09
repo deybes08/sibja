@@ -79,7 +79,6 @@ public class ReportePersonalRestCtrl {
         datos.put("idInfraestructura", idInfraestructura);
         datos.put("tipo", parametrosReportePersonal.getTipo());
 
-        System.out.println("datos" + datos);
 
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
@@ -194,8 +193,6 @@ public class ReportePersonalRestCtrl {
         datos.put("iduo", iduo);
         datos.put("idInfraestructura", idInfraestructura);
         datos.put("tipo", parametrosReportePersonal.getTipo());
-
-        System.out.println("datos" + datos);
 
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
@@ -535,7 +532,14 @@ public class ReportePersonalRestCtrl {
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
-
+        
+        String iddepartamento;
+        
+        if(parametrosReportePersonal.getIdInfraestructura()==0){
+            iddepartamento = "%";
+        }else{
+            iddepartamento = parametrosReportePersonal.getIdInfraestructura().toString();
+        }
 
         Map<String, Object> datos = new HashMap<>();
         datos.put("dirlogo", dirlogo.toString());
@@ -544,6 +548,8 @@ public class ReportePersonalRestCtrl {
         datos.put("format", parametrosReportePersonal.getTipo());
         datos.put("usuario", parametrosReportePersonal.getUsuario());
         datos.put("tipo", parametrosReportePersonal.getTipo());
+        datos.put("iddepartamento", iddepartamento);
+        datos.put("idmunicipio", parametrosReportePersonal.getIduo());
 
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
@@ -556,7 +562,7 @@ public class ReportePersonalRestCtrl {
             }
 
             response.setHeader("Content-disposition", "inline; filename=reporteAcefaliasMunicipios." + parametrosReportePersonal.getTipo());
-
+ 
             OutputStream outStream = response.getOutputStream();
 
             if (parametrosReportePersonal.getTipo().equals("pdf")) {

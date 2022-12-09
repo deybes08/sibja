@@ -194,7 +194,6 @@ public class OficinaRestCtrl {
         datos.put("idInfraestructura", idInfraestructura);
         datos.put("idPiso", idPiso);
         
-        System.out.println("data" + datos);
         
         try ( Connection conexion = primaryDataSource.getConnection();) {
 

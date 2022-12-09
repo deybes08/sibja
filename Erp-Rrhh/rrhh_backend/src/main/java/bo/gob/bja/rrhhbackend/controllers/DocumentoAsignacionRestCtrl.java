@@ -42,10 +42,7 @@ public class DocumentoAsignacionRestCtrl {
 
     @GetMapping("/documentoAsignacion/{page}/{idPersona}/{nroDocumentoAsignacion}")
     public Page<DocumentoAsignacion> index(@PathVariable Integer page, @PathVariable Long idPersona, @PathVariable String nroDocumentoAsignacion){
-        System.out.println("id peersona "+ idPersona);
-        System.out.println("id nroDocumentoAsignacion "+ nroDocumentoAsignacion);
-        
-        System.out.println("entra aqui");
+      
         if( nroDocumentoAsignacion.equals("*") ){
             nroDocumentoAsignacion = "%";
         }
@@ -106,7 +103,6 @@ public class DocumentoAsignacionRestCtrl {
         try {
             
             //aqui baja de centros de salud
-            System.out.println("entra ..."+ id);
             documentoAsignacionService.bajaCentrosSalud(id);
             
             documentoAsignacionActual.setActivo(asignacionCentroSalud.getActivo());

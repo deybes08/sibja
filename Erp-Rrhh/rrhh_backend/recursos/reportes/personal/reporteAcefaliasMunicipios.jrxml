@@ -220,13 +220,15 @@ where m.idpersona = 413]]>
 	<parameter name="usuario" class="java.lang.String"/>
 	<parameter name="dirmagua" class="java.lang.String"/>
 	<parameter name="dirlogopie" class="java.lang.String"/>
+	<parameter name="iddepartamento" class="java.lang.String"/>
+	<parameter name="idmunicipio" class="java.lang.String"/>
 	<queryString language="SQL">
 		<![CDATA[select i.descripcion as infraestructura, od.idorganigramadetalle, uo.descripcion as unidad_org, p.descripcion as puesto, des.haber_basico, c.descripcion  as cargo,
 case when cl.tipo isnull then case when od.item = 'N/C' then 'CONTRATO' else 'PLANTA' end else cl.tipo end as tipo, od.item, 
 cl.id_condicion_laboral, cl.estado,
 coalesce(p2.nro_documento, '') as nro_documento, coalesce(p2.complemento, '') as complemento, coalesce(p2."extension", '') as "extension", 
 coalesce(p2.nombres, '') as nombres, coalesce(p2.primer_apellido, '') as primer_apellido, coalesce(p2.segundo_apellido, '') as segundo_apellido,
-im.id_municipio, m.descripcion as municipio, p3.descripcion as provincia, d.descripcion as departamento
+im.id_municipio, m.descripcion as municipio, p3.descripcion as provincia, d.descripcion as departamento, d.id_departamento
 from estructura_organizacional.puestos p join estructura_organizacional.detalle_escala_salarial des on des.idpuesto = p.idpuesto 
 join estructura_organizacional.organigrama_detalle od on od.id_detalle_escala_salarial = des.id_detalle_escala_salarial 
 join estructura_organizacional.unidad_organizacional uo on uo.iduo = od.iduo
@@ -242,8 +244,12 @@ left join nucleo.persona p2 on p2.idpersona = fp.idpersona
 where od.item <> 'N/C' and ( cast(m.id_municipio as varchar) like '%' or m.id_municipio  is null )  
 and od.estado_registro 
 and (cl.estado = false or cl.estado is null )
+and cast(d.id_departamento as varchar) ilike  $P{iddepartamento} 
+ or d.id_departamento isnull
+order by d.descripcion, m.descripcion, p2.primer_apellido, p2.segundo_apellido, p2.nombres
 
-order by d.descripcion, m.descripcion, p2.primer_apellido, p2.segundo_apellido, p2.nombres]]>
+
+]]>
 	</queryString>
 	<field name="infraestructura" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="infraestructura"/>
@@ -368,7 +374,7 @@ order by d.descripcion, m.descripcion, p2.primer_apellido, p2.segundo_apellido, 
 						<font size="9" isBold="false"/>
 						<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{departamento}]]></textFieldExpression>
+					<textFieldExpression><![CDATA["DEPARTAMENTO: "+$F{departamento}]]></textFieldExpression>
 				</textField>
 			</band>
 		</groupHeader>
@@ -396,7 +402,7 @@ order by d.descripcion, m.descripcion, p2.primer_apellido, p2.segundo_apellido, 
 						<font size="7" isBold="false"/>
 						<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{municipio}]]></textFieldExpression>
+					<textFieldExpression><![CDATA["Municipio: "+$F{municipio}]]></textFieldExpression>
 				</textField>
 			</band>
 		</groupHeader>

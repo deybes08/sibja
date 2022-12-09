@@ -235,8 +235,6 @@ public class PermisoEspecialRestCtrl {
         datos.put("idjustificacion", id);
         datos.put("tipo", "pdf");
 
-        System.out.println("datos" + datos);
-
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);

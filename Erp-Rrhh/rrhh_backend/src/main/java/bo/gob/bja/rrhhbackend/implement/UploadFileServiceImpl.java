@@ -109,7 +109,7 @@ public class UploadFileServiceImpl implements IUploadFileService{
 	public boolean eliminarArchivos(String nombreFoto, String carpeta) {
 		if(nombreFoto !=null && nombreFoto.length() >0) {
 			Path rutaArchAnterior = getPath(carpeta + "/").resolve(nombreFoto);
-			System.out.println("ruta-anterior" + rutaArchAnterior);
+		
 			File archivoAnterior = rutaArchAnterior.toFile();
 			if(archivoAnterior.exists() && archivoAnterior.canRead()) {
 				archivoAnterior.delete();
@@ -125,7 +125,6 @@ public class UploadFileServiceImpl implements IUploadFileService{
 
 		Path rutaArchivo = getPath(carpeta + "/").resolve(nombreArchivo);
 		log.info(rutaArchivo.toString());
-		System.out.println("rutaArchivo" + rutaArchivo);
 
 		Resource recurso = new UrlResource(rutaArchivo.toUri());
 

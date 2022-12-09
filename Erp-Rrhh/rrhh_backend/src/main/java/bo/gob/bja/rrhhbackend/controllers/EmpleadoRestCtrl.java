@@ -632,7 +632,6 @@ public class EmpleadoRestCtrl {
         datos.put("usuario", usuario.getUsuario());
         datos.put("estado", estado);
         
-        System.out.println("datos" + datos);
 
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
@@ -774,8 +773,6 @@ public class EmpleadoRestCtrl {
         datos.put("usuario", usuario.getUsuario());
         datos.put("iduo", id);
 
-        System.out.println("datos" + datos);
-
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
@@ -825,7 +822,6 @@ public class EmpleadoRestCtrl {
     /*reportes excel sin formato coordinacion*/
     @GetMapping("/empleado/reporte/medico/coordinacion/{iduo}")
     public void reportePersonalMedicoExcel(HttpServletResponse response, @PathVariable Long iduo) throws JRException, IOException, SQLException {
-        System.out.println("ingresa..." + iduo);
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
