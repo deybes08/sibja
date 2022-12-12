@@ -14,7 +14,7 @@
                     [(ngModel)]="iduo"
                     (change)="getEmpleadoMedico()"
                     >
-                        <option value="undefined" disabled>Seleccione una opción</option>
+                        <option value="undefined" disabled>Seleccione una opción</option>           
                         <option *ngFor="let item of unidades" [value]="item.iduo">
                             <span *ngIf="item.iduo==2">TODOS</span>
                             <span *ngIf="item.iduo!=2">{{ item.descripcion }}</span>
@@ -31,13 +31,13 @@
                     placeholder="Nombre..."
                     [(ngModel)]="buscar"
                     (ngModelChange)="buscar = $event.toUpperCase()"
-                    (keyup.enter)="buscarEmpleado()">
+                    (keyup.enter)="getEmpleadoMedico()">
                     <span class="input-group-append">
                         <button
                         class="btn btn-info"
                         type="button"
                         title="BUSCAR"
-                        (click)="buscarEmpleado()">
+                        (click)="getEmpleadoMedico()">
                             <i class="fa fa-search"> 
                                 <span class="d-none d-lg-inline ml-1">
                                     Buscar
@@ -407,7 +407,7 @@
                                 nzPlaceHolder="Seleccione el Centro de Salud"
                                 name="centroSalud"
                                 [(ngModel)]="asignacionCentroSalud.centroSalud"
-                                [disabled] = "!documentoAsignacion.activo"
+                                [disabled] = "!documentoAsignacion.activo || habilitarComboCentrosDeSalud === false"
                                 #cs="ngModel"
                                 [ngClass]="{'is-invalid': cs.invalid && cs.touched || cs.invalid && myForm.submitted,
                                 'is-valid': cs.valid && cs.touched || cs.valid && myForm.submitted}"
@@ -419,12 +419,13 @@
                                 [nzValue]="centroSalud"
                                 ></nz-option>
                             </nz-select>
+                            <p class="text-info-darker" *ngIf="habilitarComboCentrosDeSalud === false && municipio"><strong>Nota: </strong>Todos los Centros de Salud ya fueron asignados</p>
                         </div>
                         <div class="col-md-3">
                             <button
                             class="btn btn-primary"
                             (click)="createTrabajoCentroSalud()"
-                            [disabled]="myForm.invalid || !documentoAsignacion.activo">
+                            [disabled]="myForm.invalid || !documentoAsignacion.activo || habilitarComboCentrosDeSalud === false">
                                 <i class="fas fa-plus"></i>
                                 Agregar Centro Salud
                             </button>

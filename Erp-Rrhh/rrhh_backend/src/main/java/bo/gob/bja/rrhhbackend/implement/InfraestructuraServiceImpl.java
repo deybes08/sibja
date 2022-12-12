@@ -46,7 +46,7 @@ public class InfraestructuraServiceImpl implements IInfraestructuraService {
     }
 
     @Override
-    public List<Infraestructura> findAllMedicos() {
-        return infraestructuraDao.findAllMedicos();
+    public List<Infraestructura> findAllMedicos(String usuario) {
+        return infraestructuraDao.findAllMedicos(usuario);
     }
 }

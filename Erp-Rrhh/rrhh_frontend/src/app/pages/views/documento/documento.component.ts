@@ -18,6 +18,7 @@ import { tap } from 'rxjs/operators';
 import { VerificacionRequisito } from '../../../entities/VerificacionRequisito';
 import { DetalleRequisitoService } from '../detalle-requisito/detalle-requisito.service';
 import { DetalleRequisito } from '../../../entities/DetalleRequisito';
+import {Opciones} from '../../../components/cabecera-perfil/Opciones';
 
 @Component({
   selector: 'app-documento',
@@ -76,7 +77,7 @@ export class DocumentoComponent implements OnInit {
   pageSize:number;
   /*****************************/
 
-  nzDrawer: boolean;
+  opciones: Opciones[];
 
   constructor(
     private activateRoute: ActivatedRoute,
@@ -96,7 +97,6 @@ export class DocumentoComponent implements OnInit {
     }
 
   ngOnInit() {
-    this.nzDrawer = false;
     this.activateRoute.params.subscribe(
       (params: Params) => {
         this.tipo = params.tipo;
@@ -108,6 +108,13 @@ export class DocumentoComponent implements OnInit {
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
     this.getAllGestion();
     this.estadoBoton = true;
+    this.opciones = [
+      {nombre: 'TITULOS', ruta: this.rutaTitulo, activo: false},
+      {nombre: 'CURSOS', ruta: this.rutaCurso, activo: false},
+      {nombre: 'EXPERIENCIA LABORAL', ruta: this.rutaExperienciaLaboral, activo: false},
+      {nombre: 'REQUISITOS', ruta: this.rutaDocumento, activo: true},
+      {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivos, activo: false}
+    ];
   }
 
   getEmpleado(idempleado) {

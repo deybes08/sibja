@@ -1,6 +1,6 @@
 <div class="">
   <!-- begin profile -->
-  <div class="profile">
+  <!--<div class="profile">
     <div class="profile-header" >
       <div class="profile-header-cover"></div>
       <div class="profile-header-content" >
@@ -88,7 +88,12 @@
         </li>
       </ul>
     </div>
-  </div>
+  </div>-->
+  <app-cabecera-perfil
+    [empleado]="empleado"
+    [tipo]="tipo"
+    [opciones]="opciones"
+  ></app-cabecera-perfil>
   <div class="panel mt-1">
     <div class="panel-body pt-1">
       <div class="row align-items-end">
@@ -338,14 +343,3 @@
         </button>
     </div>
 </ng-template>
-<nz-drawer [nzVisible]="nzDrawer" [nzWidth]="350" nzPlacement="right" [nzClosable]="true" (nzOnClose)="nzDrawer = false">
-  <h4 class="text-success">Datos Personales</h4>
-  <p class="mb-0"><span class="font-weight-bold">Nombre completo: </span><span class="text-muted">{{ empleado.nombres }} {{ empleado.primerApellido }} {{ empleado.segundoApellido }}</span></p>
-  <p class="mb-0"><span class="font-weight-bold">Nro. Documento: </span><span class="text-muted">{{ empleado.nroDocumento }}</span></p>
-  <p class="mb-0"><span class="font-weight-bold">Fecha de Nacimiento: </span><span class="text-muted">{{ empleado.fechaNacimiento | date: 'dd-MM-yyyy' }}</span></p>
-  <p class="mb-0"><span class="font-weight-bold">Tipo Sangre: </span><span class="text-muted">{{ empleado.tipoSangre }}</span></p>
-  <hr>
-  <h4 class="text-success">Contacto</h4>
-  <p class="mb-0"><span class="font-weight-bold">Correo: </span><span class="text-muted">{{ empleado.correoElectronico }}</span></p>
-  <p class="mb-0"><span class="font-weight-bold">Celular: </span><span class="text-muted">{{ empleado.celular }}</span></p>
-</nz-drawer>

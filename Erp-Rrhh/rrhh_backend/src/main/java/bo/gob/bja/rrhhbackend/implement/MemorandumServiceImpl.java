@@ -58,4 +58,9 @@ public class MemorandumServiceImpl implements IMemorandumService {
     public List<Memorandum> getAllMemorandumsByIdFilePersonal(Long idFilePersonal) {
         return memorandumDao.getAllMemorandumsByIdFilePersonal(idFilePersonal);
     }
+
+    @Override
+    public Page<Memorandum> findByMemorandumsByFilePersonal(Long idFilePersonal, String nroMemorandum, Pageable pageable) {
+        return memorandumDao.findByMemorandumsByFilePersonal(idFilePersonal, nroMemorandum, pageable);
+    }
 }

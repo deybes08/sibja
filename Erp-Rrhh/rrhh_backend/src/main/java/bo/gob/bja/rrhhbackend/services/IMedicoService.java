@@ -23,4 +23,8 @@ public interface IMedicoService {
         
     public Page<MedicoAsignacionDTO> listarMedicosInfraestructuraAsignacion(String nombre, Pageable pageable, Long iduo);
     
+    public Page<MedicoDTO> listarMedicosInfraestructura(String nombre, Pageable pageable, Long iduo);
+    
+    public Page<MedicoDTO> listarMedicosInfraestructuraSinCondicion(String nombre, Pageable pageable);
+    
 }

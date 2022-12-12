@@ -1,16 +1,15 @@
 package bo.gob.bja.rrhhbackend.dao;
 
-import org.bouncycastle.oer.its.IValue;
+import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
 
 import bo.gob.bja.rrhhbackend.entities.Contrato;
 import bo.gob.bja.rrhhbackend.entities.FilePersonal;
 import bo.gob.bja.rrhhbackend.entities.TipoContrato;
-import org.springframework.data.jpa.repository.Query;
-
-import java.util.List;
 
 public interface IContratoDao extends JpaRepository<Contrato, Long> {
     
