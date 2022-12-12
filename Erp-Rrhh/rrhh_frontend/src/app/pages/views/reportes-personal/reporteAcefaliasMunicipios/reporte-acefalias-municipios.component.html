@@ -3,35 +3,37 @@
       <div class="row p-b-5">
         
         <div class="col-md-3">
-          <!-- <div class="input-group">
-            <label class="col-form-label text-right p-r-5">Infraestructura:</label>
+            <label>Departamento</label>
             <select
-              name="iduo"
-              id="iduo"
-              class="form form-control"
-              [(ngModel)]="parametrosReportePersonal.idInfraestructura"
-              (change)="getUnidadesOrganizacionales(parametrosReportePersonal.idInfraestructura)"
+            class="form-control small p-l-5 p-r-5"
+            name="departamento"
+            [(ngModel)]="departamento"
+            (ngModelChange)="getMunicipiosDisponiblesForAsignacion()" 
             >
-              <option value="undefined" disabled>Seleccione una opción</option>
-              <option value="0" selected>TODOS</option>
-              <option *ngFor="let item of infraestructuras" [value]="item.idInfraestructura">{{ item.descripcion }}</option>
+                <option value="0">TODOS</option>
+                <option
+                *ngFor="let departamento of departamentos"
+                [ngValue]="departamento.idDepartamento"
+                >
+                    {{ departamento.descripcion }}
+                </option>
             </select>
-          </div> -->
         </div>
         <div class="col-md-3">
-          <!-- <div class="input-group">
-            <label class="col-form-label text-right p-r-5">Unidad Organizacional:</label>
-            <select
-              name="iduo"
-              id="iduo"
-              class="form form-control"
-              [(ngModel)]="parametrosReportePersonal.iduo"
-            >
-              <option value="undefined" disabled>Seleccione una opción</option>
-              <option value="0" selected>TODOS</option>
-              <option *ngFor="let item of unidades" [value]="item.iduo">{{ item.descripcion }}</option>
-            </select>
-          </div> -->
+          <!-- <label>Municipio (Provincia)</label>
+          <nz-select
+            [disabled]="departamento==0"
+            nzShowSearch
+            nzPlaceHolder="Seleccione un municipio"
+            name="municipio"
+            [(ngModel)]="municipio"
+          >              
+            <nz-option
+              *ngFor="let municipio of municipios"
+              [nzLabel]="municipio.descripcion"
+              [nzValue]="municipio.idMunicipio"
+            ></nz-option>
+          </nz-select> -->
         </div>
         <div class="col-md-3">
           <!-- <div class="input-group">

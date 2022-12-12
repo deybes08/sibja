@@ -32,4 +32,6 @@ export class MunicipioService {
   getAllMunicipiosPorDepartamento(id: number): Observable<Municipio[]> {
     return this.http.get<Municipio[]>(`${this.host}/departamento/${id}`);
   }
+
+  
 }

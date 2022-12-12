@@ -45,5 +45,6 @@ public class EscalaSalarial implements Serializable {
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idOrganoFinanciador")
-    private OrganoFinanciador organoFinanciador;
+    private OrganoFinanciador organoFinanciador;    
+    private Boolean propio=false;
 }
