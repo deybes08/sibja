@@ -7,10 +7,17 @@ import swal from 'sweetalert2';
 import {throwError} from 'rxjs';
 import {ParametrosReportePersonal} from '../../../../parametros/ParamentrosReportePersonal';
 import { InfraestructuraService } from '../../infraestructura/infraestructura.service';
+import { Departamento } from '../../../../entities/departamento';
+import { Municipio } from '../../../../entities/Municipio';
+import { MunicipioService } from '../../municipio/municipio.service';
+import {UsuarioService} from '../../usuario/usuario.service';
 
 @Component({
   selector: 'app-reporte-acefalias-municipios',
-  templateUrl: './reporte-acefalias-municipios.component.html'
+  templateUrl: './reporte-acefalias-municipios.component.html',
+  styles: [`nz-select {
+    width: 100%;
+  }`]
 })
 export class ReporteAcefaliasMunicipiosComponent implements OnInit {
 
@@ -25,11 +32,17 @@ export class ReporteAcefaliasMunicipiosComponent implements OnInit {
   dptosUsuario: any;
   infraestructuras: any;
   unidades: any;
-
+  departamentos: Departamento[];
+  municipios: Municipio[];
+  departamento: string;
+  municipio: string;
+  
   constructor(
     private loginService: LoginService,
     private reporteService: ReportePersonalService,
-    private infraestructuraService: InfraestructuraService
+    private infraestructuraService: InfraestructuraService,
+    private usuarioService: UsuarioService,
+    private municipioService: MunicipioService
   ) {
     
   }
@@ -44,7 +57,9 @@ export class ReporteAcefaliasMunicipiosComponent implements OnInit {
     this.nombreReporte = this.tituloPanel;
     this.reporteUrl = '';
     this.getAllInfraestructura();
-    
+    this.getAllDepartamentosActivos(); 
+    this.departamento= '0';
+    this.municipio= '0';
   }
 
   getUnidadesOrganizacionales (id) {    
@@ -67,6 +82,8 @@ export class ReporteAcefaliasMunicipiosComponent implements OnInit {
   getCargarReporte(tipo: string) {
     this.parametrosReportePersonal.tipo = tipo;
     this.parametrosReportePersonal.usuario = this.loginService.usuario.usuario;
+    this.parametrosReportePersonal.idInfraestructura = this.departamento;
+    this.parametrosReportePersonal.iduo = this.municipio;
     this.cargando = true;
     if (tipo === 'pdf') {
       this.deletehijo();
@@ -142,6 +159,23 @@ export class ReporteAcefaliasMunicipiosComponent implements OnInit {
       reporte.click();
     }
 
+  }
+
+  getAllDepartamentosActivos() {
+    const {idusuario} = this.loginService.usuario;
+    
+    this.usuarioService.getAllDepartamentosUsuario(idusuario).subscribe((data) => {
+      this.departamentos = data.departamentos;
+    });
+  }
+
+  
+  getMunicipiosDisponiblesForAsignacion() { 
+    this.municipios = [];
+    this.municipioService.getAllMunicipiosPorDepartamento(Number(this.departamento))
+    .subscribe((response) => {
+      this.municipios = response;
+    });    
   }
 
 }

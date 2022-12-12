@@ -17,221 +17,23 @@
 			<style forecolor="#FF0905"/>
 		</conditionalStyle>
 	</style>
-	<subDataset name="Dataset1" uuid="09f4c048-f929-43da-919a-e336938a14d4">
-		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Desarrollo"/>
-		<queryString language="SQL">
-			<![CDATA[select * from rrhh."_v_personal_medico"]]>
-		</queryString>
-		<field name="codigo_departamento" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="codigo_departamento"/>
-			<property name="com.jaspersoft.studio.field.label" value="codigo_departamento"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="departamento"/>
-		</field>
-		<field name="departamento" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="departamento"/>
-			<property name="com.jaspersoft.studio.field.label" value="departamento"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="departamento"/>
-		</field>
-		<field name="codigo_municipio" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="codigo_municipio"/>
-			<property name="com.jaspersoft.studio.field.label" value="codigo_municipio"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
-		</field>
-		<field name="municipio" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="municipio"/>
-			<property name="com.jaspersoft.studio.field.label" value="municipio"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
-		</field>
-		<field name="codigo" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="codigo"/>
-			<property name="com.jaspersoft.studio.field.label" value="codigo"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="centro_salud"/>
-		</field>
-		<field name="nombre_centro_salud" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="nombre_centro_salud"/>
-			<property name="com.jaspersoft.studio.field.label" value="nombre_centro_salud"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="centro_salud"/>
-		</field>
-		<field name="item" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="item"/>
-			<property name="com.jaspersoft.studio.field.label" value="item"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="v_acefalos"/>
-		</field>
-		<field name="nro_documento_asignacion" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="nro_documento_asignacion"/>
-			<property name="com.jaspersoft.studio.field.label" value="nro_documento_asignacion"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="documento_asignacion"/>
-		</field>
-		<field name="nro_documento" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="nro_documento"/>
-			<property name="com.jaspersoft.studio.field.label" value="nro_documento"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
-		</field>
-		<field name="complemento" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="complemento"/>
-			<property name="com.jaspersoft.studio.field.label" value="complemento"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
-		</field>
-		<field name="extension" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="extension"/>
-			<property name="com.jaspersoft.studio.field.label" value="extension"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
-		</field>
-		<field name="nombres" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="nombres"/>
-			<property name="com.jaspersoft.studio.field.label" value="nombres"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
-		</field>
-		<field name="primer_apellido" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="primer_apellido"/>
-			<property name="com.jaspersoft.studio.field.label" value="primer_apellido"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
-		</field>
-		<field name="segundo_apellido" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="segundo_apellido"/>
-			<property name="com.jaspersoft.studio.field.label" value="segundo_apellido"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
-		</field>
-		<field name="telefono" class="java.lang.Integer">
-			<property name="com.jaspersoft.studio.field.name" value="telefono"/>
-			<property name="com.jaspersoft.studio.field.label" value="telefono"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
-		</field>
-		<field name="tipo" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="tipo"/>
-			<property name="com.jaspersoft.studio.field.label" value="tipo"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="v_acefalos"/>
-		</field>
-		<group name="codigo_departamento">
-			<groupExpression><![CDATA[$F{codigo_departamento}]]></groupExpression>
-		</group>
-		<group name="codigo_municipio">
-			<groupExpression><![CDATA[$F{codigo_municipio}]]></groupExpression>
-		</group>
-		<group name="codigo">
-			<groupExpression><![CDATA[$F{codigo}]]></groupExpression>
-		</group>
-	</subDataset>
-	<subDataset name="detalleMunicipioPersona" uuid="318a3fb6-c6fa-43f0-ac2e-1665162bf3a8">
-		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BaseDesarrolloPostgres"/>
-		<parameter name="idpersona" class="java.lang.Long">
-			<defaultValueExpression><![CDATA[413L]]></defaultValueExpression>
-		</parameter>
-		<queryString language="SQL">
-			<![CDATA[select m.id_memorandum, m.idpersona, m.id_condicion_laboral, m2.id_municipio, m2.codigo as codigo_municipio, m2.descripcion as municipio, p.descripcion  as provincia, d.descripcion as departamento
-from rrhh.memorandum m join rrhh.memorandum_designacion md using(id_memorandum) join rrhh.asignacion_municipio am using(id_memorandum)
-join nucleo.municipio m2 using(id_municipio) join nucleo.provincia p using(id_provincia) join nucleo.departamento d using(id_departamento)
-where m.idpersona = $P{idpersona}]]>
-		</queryString>
-		<field name="id_memorandum" class="java.lang.Long">
-			<property name="com.jaspersoft.studio.field.name" value="id_memorandum"/>
-			<property name="com.jaspersoft.studio.field.label" value="id_memorandum"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
-		</field>
-		<field name="idpersona" class="java.lang.Long">
-			<property name="com.jaspersoft.studio.field.name" value="idpersona"/>
-			<property name="com.jaspersoft.studio.field.label" value="idpersona"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
-		</field>
-		<field name="id_condicion_laboral" class="java.lang.Long">
-			<property name="com.jaspersoft.studio.field.name" value="id_condicion_laboral"/>
-			<property name="com.jaspersoft.studio.field.label" value="id_condicion_laboral"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
-		</field>
-		<field name="id_municipio" class="java.lang.Long">
-			<property name="com.jaspersoft.studio.field.name" value="id_municipio"/>
-			<property name="com.jaspersoft.studio.field.label" value="id_municipio"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
-		</field>
-		<field name="codigo_municipio" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="codigo_municipio"/>
-			<property name="com.jaspersoft.studio.field.label" value="codigo_municipio"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
-		</field>
-		<field name="municipio" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="municipio"/>
-			<property name="com.jaspersoft.studio.field.label" value="municipio"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
-		</field>
-		<field name="provincia" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="provincia"/>
-			<property name="com.jaspersoft.studio.field.label" value="provincia"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="provincia"/>
-		</field>
-		<field name="departamento" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="departamento"/>
-			<property name="com.jaspersoft.studio.field.label" value="departamento"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="departamento"/>
-		</field>
-	</subDataset>
-	<subDataset name="DataAle" uuid="aac51414-7e7a-4a29-a6a2-f615323cb9cc">
-		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BaseDesarrolloPostgres"/>
-		<queryString language="SQL">
-			<![CDATA[select m.id_memorandum, m.idpersona, m.id_condicion_laboral, m2.id_municipio, m2.codigo as codigo_municipio, m2.descripcion as municipio, p.descripcion  as provincia, d.descripcion as departamento
-from rrhh.memorandum m join rrhh.memorandum_designacion md using(id_memorandum) join rrhh.asignacion_municipio am using(id_memorandum)
-join nucleo.municipio m2 using(id_municipio) join nucleo.provincia p using(id_provincia) join nucleo.departamento d using(id_departamento)
-where m.idpersona = 413]]>
-		</queryString>
-		<field name="id_memorandum" class="java.lang.Long">
-			<property name="com.jaspersoft.studio.field.name" value="id_memorandum"/>
-			<property name="com.jaspersoft.studio.field.label" value="id_memorandum"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
-		</field>
-		<field name="idpersona" class="java.lang.Long">
-			<property name="com.jaspersoft.studio.field.name" value="idpersona"/>
-			<property name="com.jaspersoft.studio.field.label" value="idpersona"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
-		</field>
-		<field name="id_condicion_laboral" class="java.lang.Long">
-			<property name="com.jaspersoft.studio.field.name" value="id_condicion_laboral"/>
-			<property name="com.jaspersoft.studio.field.label" value="id_condicion_laboral"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="memorandum"/>
-		</field>
-		<field name="id_municipio" class="java.lang.Long">
-			<property name="com.jaspersoft.studio.field.name" value="id_municipio"/>
-			<property name="com.jaspersoft.studio.field.label" value="id_municipio"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
-		</field>
-		<field name="codigo_municipio" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="codigo_municipio"/>
-			<property name="com.jaspersoft.studio.field.label" value="codigo_municipio"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
-		</field>
-		<field name="municipio" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="municipio"/>
-			<property name="com.jaspersoft.studio.field.label" value="municipio"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
-		</field>
-		<field name="provincia" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="provincia"/>
-			<property name="com.jaspersoft.studio.field.label" value="provincia"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="provincia"/>
-		</field>
-		<field name="departamento" class="java.lang.String">
-			<property name="com.jaspersoft.studio.field.name" value="departamento"/>
-			<property name="com.jaspersoft.studio.field.label" value="departamento"/>
-			<property name="com.jaspersoft.studio.field.tree.path" value="departamento"/>
-		</field>
-	</subDataset>
 	<parameter name="dirlogo" class="java.lang.String"/>
+	<parameter name="iddepartamento" class="java.lang.String"/>
 	<parameter name="usuario" class="java.lang.String"/>
 	<parameter name="dirmagua" class="java.lang.String"/>
 	<parameter name="dirlogopie" class="java.lang.String"/>
 	<queryString language="SQL">
-		<![CDATA[select i.descripcion as infraestructura, od.idorganigramadetalle, uo.descripcion as unidad_org, p.descripcion as puesto, des.haber_basico, c.descripcion  as cargo,
-case when cl.tipo isnull then case when od.item = 'N/C' then 'CONTRATO' else 'PLANTA' end else cl.tipo end as tipo, od.item, 
-cl.id_condicion_laboral, cl.estado,
-coalesce(p2.nro_documento, '') as nro_documento, coalesce(p2.complemento, '') as complemento, coalesce(p2."extension", '') as "extension", 
-coalesce(p2.nombres, '') as nombres, coalesce(p2.primer_apellido, '') as primer_apellido, coalesce(p2.segundo_apellido, '') as segundo_apellido,
-im.id_municipio, m.descripcion as municipio, p3.descripcion as provincia, d.descripcion as departamento
+		<![CDATA[select 'ACEFALIA' as personal, od.item, c.descripcion as cargo, p.descripcion as puesto, 
+case when cl.tipo is null then case when od.item = 'N/C' then 'CONTRATO' else 'PLANTA' end else cl.tipo end as tipo,
+case when d.descripcion isnull then '' else d.descripcion end as departamento,
+case when m.descripcion isnull then '' else m.descripcion end as municipio
 from estructura_organizacional.puestos p join estructura_organizacional.detalle_escala_salarial des on des.idpuesto = p.idpuesto 
 join estructura_organizacional.organigrama_detalle od on od.id_detalle_escala_salarial = des.id_detalle_escala_salarial 
 join estructura_organizacional.unidad_organizacional uo on uo.iduo = od.iduo
 join estructura_organizacional.cargos c on c.idcargo = od.idcargo 
 join estructura_organizacional.item_municipio im on im.idorganigramadetalle  = od.idorganigramadetalle 
+join estructura_organizacional.detalle_escala_salarial des2 on des2.id_detalle_escala_salarial = od.id_detalle_escala_salarial 
+join estructura_organizacional.escala_salarial es on es.id_escala_salarial = des2.id_escala_salarial 
 left join  nucleo.municipio m on m.id_municipio = im.id_municipio 
 left join nucleo.provincia p3 on p3.id_provincia = m.id_provincia 
 left join nucleo.departamento d on d.id_departamento = p3.id_departamento 
@@ -239,114 +41,51 @@ left join rrhh.infraestructura i on i.id_infraestructura = uo.id_infraestructura
 left join rrhh.condicion_laboral cl on cl.idorganigramadetalle = od.idorganigramadetalle
 left join rrhh.file_personal fp on fp.id_file_personal = cl.id_file_personal 
 left join nucleo.persona p2 on p2.idpersona = fp.idpersona
-where od.item <> 'N/C' and ( cast(m.id_municipio as varchar) like '%' or m.id_municipio  is null )  
+
+where od.item <> 'N/C' and ( cast(d.id_departamento  as varchar) like  $P{iddepartamento} 
+or d.id_departamento  is null )  
 and od.estado_registro 
 and (cl.estado = false or cl.estado is null )
-
-order by d.descripcion, m.descripcion, p2.primer_apellido, p2.segundo_apellido, p2.nombres]]>
+and es.propio = true
+order by d.descripcion, m.descripcion]]>
 	</queryString>
-	<field name="infraestructura" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="infraestructura"/>
-		<property name="com.jaspersoft.studio.field.label" value="infraestructura"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="infraestructura"/>
-	</field>
-	<field name="idorganigramadetalle" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="idorganigramadetalle"/>
-		<property name="com.jaspersoft.studio.field.label" value="idorganigramadetalle"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
-	</field>
-	<field name="unidad_org" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="unidad_org"/>
-		<property name="com.jaspersoft.studio.field.label" value="unidad_org"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="unidad_organizacional"/>
-	</field>
-	<field name="puesto" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="puesto"/>
-		<property name="com.jaspersoft.studio.field.label" value="puesto"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="puestos"/>
-	</field>
-	<field name="haber_basico" class="java.math.BigDecimal">
-		<property name="com.jaspersoft.studio.field.name" value="haber_basico"/>
-		<property name="com.jaspersoft.studio.field.label" value="haber_basico"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="detalle_escala_salarial"/>
-	</field>
-	<field name="cargo" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="cargo"/>
-		<property name="com.jaspersoft.studio.field.label" value="cargo"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="cargos"/>
-	</field>
-	<field name="tipo" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="tipo"/>
-		<property name="com.jaspersoft.studio.field.label" value="tipo"/>
+	<field name="personal" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="personal"/>
+		<property name="com.jaspersoft.studio.field.label" value="personal"/>
 	</field>
 	<field name="item" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="item"/>
 		<property name="com.jaspersoft.studio.field.label" value="item"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="organigrama_detalle"/>
 	</field>
-	<field name="id_condicion_laboral" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="id_condicion_laboral"/>
-		<property name="com.jaspersoft.studio.field.label" value="id_condicion_laboral"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
+	<field name="cargo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cargo"/>
+		<property name="com.jaspersoft.studio.field.label" value="cargo"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cargos"/>
 	</field>
-	<field name="estado" class="java.lang.Boolean">
-		<property name="com.jaspersoft.studio.field.name" value="estado"/>
-		<property name="com.jaspersoft.studio.field.label" value="estado"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="condicion_laboral"/>
+	<field name="puesto" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="puesto"/>
+		<property name="com.jaspersoft.studio.field.label" value="puesto"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="puestos"/>
 	</field>
-	<field name="nro_documento" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="nro_documento"/>
-		<property name="com.jaspersoft.studio.field.label" value="nro_documento"/>
-	</field>
-	<field name="complemento" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="complemento"/>
-		<property name="com.jaspersoft.studio.field.label" value="complemento"/>
-	</field>
-	<field name="extension" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="extension"/>
-		<property name="com.jaspersoft.studio.field.label" value="extension"/>
-	</field>
-	<field name="nombres" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="nombres"/>
-		<property name="com.jaspersoft.studio.field.label" value="nombres"/>
-	</field>
-	<field name="primer_apellido" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="primer_apellido"/>
-		<property name="com.jaspersoft.studio.field.label" value="primer_apellido"/>
-	</field>
-	<field name="segundo_apellido" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="segundo_apellido"/>
-		<property name="com.jaspersoft.studio.field.label" value="segundo_apellido"/>
-	</field>
-	<field name="id_municipio" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="id_municipio"/>
-		<property name="com.jaspersoft.studio.field.label" value="id_municipio"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="item_municipio"/>
-	</field>
-	<field name="municipio" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="municipio"/>
-		<property name="com.jaspersoft.studio.field.label" value="municipio"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
-	</field>
-	<field name="provincia" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="provincia"/>
-		<property name="com.jaspersoft.studio.field.label" value="provincia"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="provincia"/>
+	<field name="tipo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tipo"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipo"/>
 	</field>
 	<field name="departamento" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="departamento"/>
 		<property name="com.jaspersoft.studio.field.label" value="departamento"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="departamento"/>
+	</field>
+	<field name="municipio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="municipio"/>
+		<property name="com.jaspersoft.studio.field.label" value="municipio"/>
 	</field>
 	<variable name="contador" class="java.lang.Integer" calculation="Count">
 		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
 		<initialValueExpression><![CDATA[1]]></initialValueExpression>
 	</variable>
-	<group name="Group1">
-		<groupExpression><![CDATA[$F{infraestructura}]]></groupExpression>
-	</group>
 	<group name="Group2">
-		<groupExpression><![CDATA[$F{infraestructura}]]></groupExpression>
+		<groupExpression><![CDATA[$F{departamento}]]></groupExpression>
 		<groupHeader>
 			<band height="10">
 				<textField textAdjust="StretchHeight" pattern="#,###">
@@ -368,13 +107,13 @@ order by d.descripcion, m.descripcion, p2.primer_apellido, p2.segundo_apellido, 
 						<font size="9" isBold="false"/>
 						<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{departamento}]]></textFieldExpression>
+					<textFieldExpression><![CDATA["DEPARTAMENTO: "+$F{departamento}]]></textFieldExpression>
 				</textField>
 			</band>
 		</groupHeader>
 	</group>
 	<group name="Group3">
-		<groupExpression><![CDATA[$F{unidad_org}]]></groupExpression>
+		<groupExpression><![CDATA[$F{municipio}]]></groupExpression>
 		<groupHeader>
 			<band height="10">
 				<textField textAdjust="StretchHeight" pattern="#,###">
@@ -396,7 +135,7 @@ order by d.descripcion, m.descripcion, p2.primer_apellido, p2.segundo_apellido, 
 						<font size="7" isBold="false"/>
 						<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{municipio}]]></textFieldExpression>
+					<textFieldExpression><![CDATA["MUNICIPIO: "+$F{municipio}]]></textFieldExpression>
 				</textField>
 			</band>
 		</groupHeader>
@@ -686,7 +425,7 @@ order by d.descripcion, m.descripcion, p2.primer_apellido, p2.segundo_apellido, 
 					<font size="5" isBold="false"/>
 					<paragraph firstLineIndent="0" leftIndent="2" rightIndent="0"/>
 				</textElement>
-				<textFieldExpression><![CDATA["ACEFALIA"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{personal}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
 				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="190" y="0" width="44" height="10" isPrintWhenDetailOverflows="true" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="338d5d73-34c9-4ddd-a23c-d8e6d880b529">

@@ -31,4 +31,6 @@ public interface IMunicipioService {
     public Municipio findByCodigoAndEstadoTrue(String codigoMunicipio);
     
     public List<Municipio> findMunicipiosSinAsignar(Long idDepartamento, Long idOrganigramaDetalle);
+    
+    public List<Municipio> findMunicipiosPorDepartamento(Long idDepartamento);
 }

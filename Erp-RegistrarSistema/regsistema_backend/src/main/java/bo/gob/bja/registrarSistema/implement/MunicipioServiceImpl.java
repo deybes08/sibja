@@ -79,4 +79,9 @@ public class MunicipioServiceImpl implements IMunicipioService{
         return municipioDao.findMunicipiosSinAsignar(idDepartamento, idOrganigramaDetalle);
     }
 
+    @Override
+    public List<Municipio> findMunicipiosPorDepartamento(Long idDepartamento) {
+        return municipioDao.findMunicipiosPorDepartamento(idDepartamento);
+    }
+
 }

@@ -174,4 +174,11 @@ public class MunicipioRestCtrl {
 
         return new ResponseEntity<Municipio>(municipio, HttpStatus.OK);
     }
+    
+    
+    @GetMapping("/municipio/departamento/{id}")
+    public List<Municipio> municipiosActivosPorDepartamento(@PathVariable Long id) {
+        return municipioService.findMunicipiosPorDepartamento(id);
+    }
+    
 }
