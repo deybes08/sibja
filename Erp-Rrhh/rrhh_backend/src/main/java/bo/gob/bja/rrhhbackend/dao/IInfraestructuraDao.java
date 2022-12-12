@@ -11,6 +11,12 @@ public interface IInfraestructuraDao extends JpaRepository<Infraestructura, Long
 
     List<Infraestructura> findByEstadoTrue();
 
-    @Query(value = "select * from rrhh.infraestructura where id_infraestructura <> 1 ", nativeQuery = true)
-    List<Infraestructura> findAllMedicos();
+    @Query(value = "select * from rrhh.infraestructura where id_infraestructura <> 1 and id_departamento in (\n"
+            + "	select d.id_departamento \n"
+            + "	from seguridad.usuariodepartamento ud join nucleo.departamento d using(id_departamento)\n"
+            + "	join seguridad.usuario u on ud.idusuario = u.idusuario \n"
+            + "	where u.usuario = :usuario \n"
+            + ")\n"
+            + "order by descripcion ;", nativeQuery = true)
+    List<Infraestructura> findAllMedicos(String usuario);
 }

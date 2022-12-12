@@ -21,6 +21,7 @@ import { PaisService } from "../pais/pais.service";
 import { Pais } from "../../../entities/Pais";
 import {getArchivoTamanioUnidad, getTamanioArchivo, validarTipoArchivo} from '../experiencia-laboral/CalculosUploadFile';
 import {HttpEventType} from '@angular/common/http';
+import {Opciones} from '../../../components/cabecera-perfil/Opciones';
 
 @Component({
   selector: "app-titulo",
@@ -85,8 +86,7 @@ export class TituloComponent implements OnInit {
   cargando: boolean;
   estaDesabilitado: boolean;
   smsArchivoNoValido: string;
-
-  nzDrawer: boolean;
+  opciones: Opciones[];
 
   constructor(
     private activateRoute: ActivatedRoute,
@@ -114,7 +114,6 @@ export class TituloComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.nzDrawer = false;
     this.activateRoute.params.subscribe(
       (params: Params) => {
         this.tipo = params.tipo;
@@ -135,6 +134,24 @@ export class TituloComponent implements OnInit {
     this.progreso = 0;
     this.estaDesabilitado = false;
     this.smsArchivoNoValido = '';
+    if (this.tipo === 'administrativo') {
+      this.opciones = [
+        {nombre: 'TITULOS', ruta: this.rutaTitulo, activo: true},
+        {nombre: 'CURSOS', ruta: this.rutaCurso, activo: false},
+        {nombre: 'EXPERIENCIA LABORAL', ruta: this.rutaExperienciaLaboral, activo: false},
+        {nombre: 'REQUISITOS', ruta: this.rutaDocumento, activo: false},
+        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivos, activo: false}
+      ];
+    } else {
+      this.opciones = [
+        {nombre: 'TITULOS', ruta: this.rutaTitulo, activo: true},
+        {nombre: 'CURSOS', ruta: this.rutaCurso, activo: false},
+        {nombre: 'CAS', ruta: this.rutaCas, activo: false},
+        {nombre: 'EXPERIENCIA LABORAL', ruta: this.rutaExperienciaLaboral, activo: false},
+        {nombre: 'REQUISITOS', ruta: this.rutaDocumento, activo: false},
+        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivos, activo: false}
+      ];
+    }
   }
 
   getBuscarTitulo() {
