@@ -594,12 +594,21 @@ public class ReportePersonalRestCtrl {
 
         File file = ResourceUtils.getFile(reporte.toString());
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
-
+        
+        String iddepartamento;
+        
+        if(parametrosReportePersonal.getIdInfraestructura()==0){
+            iddepartamento = "%";
+        }else{
+            iddepartamento = parametrosReportePersonal.getIdInfraestructura().toString();
+        }
+        
         Map<String, Object> datos = new HashMap<>();
         datos.put("format", parametrosReportePersonal.getTipo());
         datos.put("usuario", parametrosReportePersonal.getUsuario());
         datos.put("tipo", parametrosReportePersonal.getTipo());
-
+        datos.put("id_departamento", iddepartamento);
+        
         try ( Connection conexion = primaryDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);

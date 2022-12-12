@@ -13,7 +13,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LOCAL"/>
 	<style name="acefalos">
 		<conditionalStyle>
-			<conditionExpression><![CDATA[ $F{estado}== null || $F{estado} ==false]]></conditionExpression>
+			<conditionExpression><![CDATA[$F{estado}== null || $F{estado} ==false]]></conditionExpression>
 			<style forecolor="#FF0905"/>
 		</conditionalStyle>
 	</style>
