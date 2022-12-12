@@ -78,7 +78,7 @@ const routes: Routes = [
   { path: 'institucion', component: InstitucionComponent, canActivate: [AuthGuard], data: { title: 'Institucion' } },
   { path: 'titulo/:idempleado/:tipo', component: TituloComponent, data: { title: 'Titulo' } },
   { path: 'curso/:idempleado/:tipo', component: CursoComponent, data: { title: 'Curso' } },
-  { path: 'cas/:idempleado', component: CasComponent, data: { title: 'Cas' } },
+  { path: 'cas/:idempleado/:tipo', component: CasComponent, data: { title: 'Cas' } },
   { path: 'documento/:idempleado/:tipo', component: DocumentoComponent, data: { title: 'Documento' } },
   { path: 'requisito', component: RequisitoComponent, canActivate: [AuthGuard], data: { title: 'Requisito' } },
   { path: 'oficina', component: OficinaComponent, canActivate: [AuthGuard], data: { title: 'Oficina' } },

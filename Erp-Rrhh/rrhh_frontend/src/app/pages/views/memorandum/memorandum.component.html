@@ -272,6 +272,9 @@
                   [compareWith]="compararTipoMemorandum"
                   [(ngModel)]="memorandumDesignacion.tipoMemorandum"
                   [disabled]="editarMemorandum"
+                  #tipoMemorandum="ngModel"
+                  [ngClass]="{'is-invalid animated shake': tipoMemorandum?.errors && (tipoMemorandum?.touched || tipoMemorandum?.dirty), 'is-valid':tipoMemorandum?.valid}"
+                  required
                 >
                   <option value="undefined" selected disabled>Elegir Tipo de Memorandum</option>
                   <option
@@ -280,6 +283,11 @@
                     {{tipoMemorandum.descripcion}}
                   </option>
                 </select>
+                <div class="invalid-feedback">
+                  <strong *ngIf="tipoMemorandum?.errors?.required">
+                    Campo requerido
+                  </strong>
+                </div>
               </div>
             </div>
             <div class="form-group">

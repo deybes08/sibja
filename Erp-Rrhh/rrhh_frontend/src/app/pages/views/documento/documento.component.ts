@@ -108,13 +108,24 @@ export class DocumentoComponent implements OnInit {
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
     this.getAllGestion();
     this.estadoBoton = true;
-    this.opciones = [
-      {nombre: 'TITULOS', ruta: this.rutaTitulo, activo: false},
-      {nombre: 'CURSOS', ruta: this.rutaCurso, activo: false},
-      {nombre: 'EXPERIENCIA LABORAL', ruta: this.rutaExperienciaLaboral, activo: false},
-      {nombre: 'REQUISITOS', ruta: this.rutaDocumento, activo: true},
-      {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivos, activo: false}
-    ];
+    if (this.tipo === 'administrativo') {
+      this.opciones = [
+        {nombre: 'TITULOS', ruta: this.rutaTitulo, activo: false},
+        {nombre: 'CURSOS', ruta: this.rutaCurso, activo: false},
+        {nombre: 'EXPERIENCIA LABORAL', ruta: this.rutaExperienciaLaboral, activo: false},
+        {nombre: 'REQUISITOS', ruta: this.rutaDocumento, activo: true},
+        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivos, activo: false}
+      ];
+    } else {
+      this.opciones = [
+        {nombre: 'TITULOS', ruta: this.rutaTitulo, activo: false},
+        {nombre: 'CURSOS', ruta: this.rutaCurso, activo: false},
+        {nombre: 'CAS', ruta: this.rutaCas, activo: false},
+        {nombre: 'EXPERIENCIA LABORAL', ruta: this.rutaExperienciaLaboral, activo: false},
+        {nombre: 'REQUISITOS', ruta: this.rutaDocumento, activo: true},
+        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivos, activo: false}
+      ];
+    }
   }
 
   getEmpleado(idempleado) {

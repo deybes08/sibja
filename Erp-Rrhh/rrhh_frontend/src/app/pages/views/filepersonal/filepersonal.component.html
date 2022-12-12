@@ -6,7 +6,7 @@
                 Total {{total}}
             </div>
 
-            <div class="col-md-3">   
+            <div class="col-md-3">
               <div class="input-group">
                 <label class="col-form-label text-right p-r-5">Tipo personal:</label>
                 <select
@@ -19,7 +19,7 @@
                     <option value="ADMINISTRATIVO">Personal Administrativo</option>
                     <option value="MEDICO">Personal Medico</option>
                 </select>
-              </div>                
+              </div>
 
             </div>
 
@@ -41,7 +41,7 @@
                       </option>
                   </select>
               </div>
-            </div>            
+            </div>
 
             <div class="col-md-4">
                 <div class="input-group">
@@ -268,7 +268,7 @@
             </a>
             <a
             class="btn btn-dark text-white mr-2 mb-2"
-            [routerLink]="[rutaCas, empleado.idpersona]"
+            [routerLink]="[rutaCas, empleado.idpersona, tipo]"
             (click)="close()"
             [hidden]="tipoPersonal=='ADMINISTRATIVO'">
                 <i class="fas fa-address-card fa-5x"></i>

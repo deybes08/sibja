@@ -278,7 +278,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.verCentrosAsignados = true;
 
     this.getAsignacionCentroSalud();
-    // this.getCentroSaludDisponibles();
+    this.getCentroSaludDisponibles();
   }
 
   createTrabajoCentroSalud(): void {

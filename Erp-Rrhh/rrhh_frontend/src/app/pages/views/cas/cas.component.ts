@@ -13,6 +13,7 @@ import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { CondicionLaboral } from '../../../entities/condicionlaboral';
 import { OrganigramaDetalle } from '../../../entities/organigramadetalle';
+import {Opciones} from '../../../components/cabecera-perfil/Opciones';
 
 @Component({
   selector: 'app-cas',
@@ -61,8 +62,7 @@ export class CasComponent implements OnInit {
   estado:string;
   pageSize:number;
   /*****************************/
-
-  nzDrawer: boolean;
+  opciones: Opciones[];
 
   constructor(
     private activateRoute: ActivatedRoute,
@@ -80,7 +80,6 @@ export class CasComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.nzDrawer = false;
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
     this.activateRoute.params.subscribe(
       (params: Params) => {
@@ -89,6 +88,24 @@ export class CasComponent implements OnInit {
     );
     this.buscar = '';
     this.tipo = 'medico';
+    if (this.tipo === 'administrativo') {
+      this.opciones = [
+        {nombre: 'TITULOS', ruta: this.rutaTitulo, activo: true},
+        {nombre: 'CURSOS', ruta: this.rutaCurso, activo: false},
+        {nombre: 'EXPERIENCIA LABORAL', ruta: this.rutaExperienciaLaboral, activo: false},
+        {nombre: 'REQUISITOS', ruta: this.rutaDocumento, activo: false},
+        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivos, activo: false}
+      ];
+    } else {
+      this.opciones = [
+        {nombre: 'TITULOS', ruta: this.rutaTitulo, activo: false},
+        {nombre: 'CURSOS', ruta: this.rutaCurso, activo: false},
+        {nombre: 'CAS', ruta: this.rutaCas, activo: true},
+        {nombre: 'EXPERIENCIA LABORAL', ruta: this.rutaExperienciaLaboral, activo: false},
+        {nombre: 'REQUISITOS', ruta: this.rutaDocumento, activo: false},
+        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivos, activo: false}
+      ];
+    }
   }
 
   getEmpleado(idempleado) {

@@ -126,7 +126,10 @@
           </tr>
           </thead>
           <tbody>
-          <tr *ngFor="let memorandum of memorandums; let i = index">
+          <tr *ngFor="let memorandum of memorandums; let i = index"
+            [ngStyle]="{'background-color': (memorandum.tipoMemorandum.idTipoMemorandum === 2) ? 'rgba(248,191,191,0.32)' : ''}"
+            [ngClass]="{'text-danger-darker': (memorandum.tipoMemorandum.idTipoMemorandum === 2)}"
+          >
             <td>{{i + 1}}</td>
             <td>{{memorandum.fechaRegistro}}</td>
             <td>{{memorandum.nroMemorandum}}</td>
@@ -204,6 +207,9 @@
             name="tipoMemorandum"
             [compareWith]="compararTipoMemorandum"
             [(ngModel)]="memorandum.tipoMemorandum"
+            #tipoMemorandum="ngModel"
+            [ngClass]="{'is-invalid animated shake': tipoMemorandum?.errors && (tipoMemorandum?.touched || tipoMemorandum?.dirty), 'is-valid':tipoMemorandum?.valid}"
+            required
           >
             <option value="undefined" selected disabled>Elegir Tipo de Memorandum</option>
             <option
@@ -212,6 +218,11 @@
               {{tipoMemorandum.descripcion}}
             </option>
           </select>
+          <div class="invalid-feedback">
+            <strong *ngIf="tipoMemorandum?.errors?.required">
+              Campo requerido
+            </strong>
+          </div>
         </div>
       </div>
       <div class="form-group">

@@ -47,7 +47,8 @@ public interface IMemorandumDao extends JpaRepository<Memorandum, Long> {
             + "join rrhh.tipo_memorandum using(id_tipo_memorandum) \n"
             + "where memorandum.nro_memorandum ilike concat('%', replace(:nroMemorandum, '*', '%'), '%') \n"
             + "and id_file_personal=:idFilePersonal \n"
-            + "and memorandum.id_memorandum not in (select memorandum_designacion.id_memorandum from rrhh.memorandum_designacion where memorandum_designacion.id_memorandum = memorandum.id_memorandum)",
+            + "and memorandum.id_memorandum not in (select memorandum_designacion.id_memorandum from rrhh.memorandum_designacion where memorandum_designacion.id_memorandum = memorandum.id_memorandum) \n"
+            + "order by memorandum.id_memorandum desc",
             countQuery =  "select count(memorandum.*) \n"
                     + "from rrhh.memorandum join rrhh.condicion_laboral using(id_condicion_laboral) \n"
                     + "join rrhh.file_personal using(id_file_personal) \n"
