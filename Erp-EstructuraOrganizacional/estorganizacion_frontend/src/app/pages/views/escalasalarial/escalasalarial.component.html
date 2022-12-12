@@ -38,6 +38,7 @@
                             <th>Organo Financiador</th>
                             <th>Fecha Inicio</th>
                             <th>Fecha Fin</th>
+                            <th class="text-center">Escala Salarial</th>
                             <th>Estado</th>
                             <th>Opciones</th>
                         </tr>
@@ -53,6 +54,10 @@
                             <td>{{escalaSalarial.organoFinanciador.descripcion}}</td>
                             <td>{{escalaSalarial.fechaInicio}}</td>
                             <td>{{escalaSalarial.fechaFin}}</td>
+                            <td class="text-center">
+                              <span class="label label-lime" *ngIf="escalaSalarial.propio">PROPIO</span>
+                              <span class="label label-warning" *ngIf="!escalaSalarial.propio">EXTERNO</span>
+                            </td>
                             <td>
                                 <label class="label label-default" *ngIf="escalaSalarial.estado=='BORRADOR'">BORRADOR</label>
                                 <label class="label label-warning" *ngIf="escalaSalarial.estado=='APROBADO'">APROBADO</label>
@@ -60,29 +65,29 @@
                                 <label class="label label-danger" *ngIf="escalaSalarial.estado=='ANULADO'">ANULADO</label>
                             </td>
                             <td>
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-warning mr-1" 
-                                [hidden]="escalaSalarial.estado!='BORRADOR'" 
-                                title="APROBAR" 
+                                <a
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-warning mr-1"
+                                [hidden]="escalaSalarial.estado!='BORRADOR'"
+                                title="APROBAR"
                                 (click)="aprobarEscalaSalarial(escalaSalarial)">
                                     <i class="fa fa-handshake"></i>
                                 </a>
 
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-success mr-1" 
-                                [hidden]="escalaSalarial.estado!='APROBADO'" 
-                                title="PONER EN VIGENCIA" 
+                                <a
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-success mr-1"
+                                [hidden]="escalaSalarial.estado!='APROBADO'"
+                                title="PONER EN VIGENCIA"
                                 (click)="ponerVigenteEscalaSalarial(escalaSalarial)">
                                     <i class="fa fa-check"></i>
                                 </a>
 
-                                <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-danger" 
-                                [hidden]="escalaSalarial.estado!='BORRADOR' && escalaSalarial.estado!='VIGENTE' && escalaSalarial.estado!='APROBADO'" 
-                                title="ANULAR" 
+                                <a
+                                href="javascript:void(0)"
+                                class="btn btn-sm btn-danger"
+                                [hidden]="escalaSalarial.estado!='BORRADOR' && escalaSalarial.estado!='VIGENTE' && escalaSalarial.estado!='APROBADO'"
+                                title="ANULAR"
                                 (click)="anularEscalaSalarial(escalaSalarial)">
                                     <i class="fa fa-trash"></i>
                                 </a>
@@ -90,16 +95,16 @@
                         </tr>
                     </tbody>
                 </table>
-                
-                <ngb-pagination 
-                class="d-flex justify-content-center table-responsive" 
-                *ngIf="escalasSalariales?.length>0" 
-                (pageChange)="cambioPagina($event)" 
-                [collectionSize]="totalElements" 
+
+                <ngb-pagination
+                class="d-flex justify-content-center table-responsive"
+                *ngIf="escalasSalariales?.length>0"
+                (pageChange)="cambioPagina($event)"
+                [collectionSize]="totalElements"
                 [(page)]="currenPage"
-                [pageSize]="itemsPage" 
-                [maxSize]="10" 
-                [rotate]="true" 
+                [pageSize]="itemsPage"
+                [maxSize]="10"
+                [rotate]="true"
                 [boundaryLinks]="true"
                 >
                     <ng-template ngbPaginationPrevious>Anterior</ng-template>
@@ -138,7 +143,7 @@
                 [ngClass]="{'is-invalid': denominacion?.errors && (denominacion?.touched || denominacion?.dirty), 'is-valid':denominacion?.valid}" (ngModelChange)="escalaSalarial.denominacion = $event.toUpperCase()"required>
                 <div class="invalid-feedback">
                     <strong *ngIf="denominacion?.errors?.required">Campo requerido</strong>
-                </div> 
+                </div>
             </div>
             <div class="row">
                 <label class="col-form-label" for="fuenteFinanciamiento"><b class="text-danger">*</b>Fuente Financiamiento:</label>
@@ -149,7 +154,7 @@
                 <div class="invalid-feedback">
                     <strong *ngIf="fuente?.errors?.required">Campo requerido</strong>
                 </div>
-            </div> 
+            </div>
             <div class="row">
                 <label class="col-form-label" for="organoFinanciador"><b class="text-danger">*</b>Organo Financiador:</label>
                 <select class="form-control" name="organoFinanciador" [(ngModel)]="escalaSalarial.organoFinanciador" #organoF="ngModel"
@@ -159,18 +164,29 @@
                 <div class="invalid-feedback">
                     <strong *ngIf="fuente?.errors?.required">Campo requerido</strong>
                 </div>
-            </div> 
+            </div>
             <div class="row mt-2">
                 <label for="eventual" class="col-form-label p-l-5 p-r-5">Tipo Eventual</label><br>
                 <div class="switcher mt-2">
-                    <input 
-                    type="checkbox" 
-                    name="eventual" 
-                    id="eventual" 
+                    <input
+                    type="checkbox"
+                    name="eventual"
+                    id="eventual"
                     [(ngModel)]="escalaSalarial.eventual">
                     <label for="eventual"></label>
                 </div>
-            </div> 
+            </div>
+          <div class="row mt-2">
+            <label for="propio" class="col-form-label p-l-5 p-r-5">Propio</label><br>
+            <div class="switcher mt-2">
+              <input
+                type="checkbox"
+                name="propio"
+                id="propio"
+                [(ngModel)]="escalaSalarial.propio">
+              <label for="propio"></label>
+            </div>
+          </div>
         </form>
     </div>
     <div class="modal-footer">

@@ -1,54 +1,4 @@
 <div class="">
-  <!-- begin profile -->
-  <!--<div class="profile">
-    <div class="profile-header" >
-      <div class="profile-header-cover"></div>
-      <div class="profile-header-content" >
-        <div class="profile-header-img">
-          <img
-            *ngIf="empleado?.foto"
-            src="{{ rutaImagen+empleado.foto }}"
-            alt="{{ empleado.foto }}"
-          >
-
-          <img
-            *ngIf="!empleado?.foto"
-            src="{{ rutaImagenDefault }}"
-          >
-        </div>
-        <div class="profile-header-info">
-          <h4 class="mt-0 mb-1">{{ empleado.primerApellido + " " +
-          (empleado.segundoApellido!=null?empleado.segundoApellido:'') + " " +
-          (empleado.tercerApellido!=null?empleado.tercerApellido:'') + " " +
-          empleado.nombres }}</h4>
-          <p class="mb-2">{{ empleado.correoElectronico }}</p>
-          <button class="btn btn-xs btn-success boton" (click)="nzDrawer = true">{{ tipoEmpleado | titlecase }}</button>
-        </div>
-      </div>
-      <ul class="profile-header-tab nav nav-tabs">
-        <li class="nav-item">
-          <a
-            href="#"
-            class="nav-link boton ml-3 text-success-darker bg-success-transparent-2 menu-activo"
-            data-toggle="tab"
-            [routerLink]="[rutaCondicionLaboral, empleado.idpersona, tipoEmpleado]"
-          >
-            CONDICION LABORAL
-          </a>
-        </li>
-        <li class="nav-item">
-          <a
-            href="#"
-            class="nav-link boton"
-            data-toggle="tab"
-            [routerLink]="[rutaArchivoscondicionLaboral, empleado.idpersona]"
-          >
-            GESTOR ARCHIVOS
-          </a>
-        </li>
-      </ul>
-    </div>
-  </div>-->
   <app-cabecera-perfil
     [empleado]="empleado"
     [tipo]="tipoEmpleado"
@@ -69,11 +19,19 @@
               <option value="contrato">CONTRATO</option>
               <option value="planta">PLANTA</option>
             </select>
+            <a
+              title="VOLVER A FILE PERSONAL"
+              class="btn btn-md btn-black ml-1"
+              [routerLink]="[ruta]"
+              *ngIf="tipo != 'contrato'"
+            >
+              <i class="fa fa-arrow-left"></i>
+            </a>
           </div>
         </div>
         <div class="col-xl-4 col-md-12 col-xs-12">
           <div>
-            <label class="font-weight-bold">Tipo Contrato:</label> <span class="text-blue-lighter ml-2">Seleccione una opción</span>
+            <label class="font-weight-bold" *ngIf="tipo != 'planta'">Tipo Contrato:</label> <span class="text-blue-lighter ml-2" *ngIf="tipo != 'planta'">Seleccione una opción</span>
             <div class="input-group">
               <select
                 class="form-control small p-l-5 p-r-5"
@@ -81,6 +39,7 @@
                 [(ngModel)]="tipoContrato"
                 (ngModelChange)="(getContratos())"
                 [disabled]="tipo!='contrato'"
+                *ngIf="tipo != 'planta'"
               >
                 <option value="undefined" disabled>Elegir Tipo Contrato</option>
                 <option
@@ -109,6 +68,7 @@
                 title="VOLVER A FILE PERSONAL"
                 class="btn btn-md btn-black ml-1"
                 [routerLink]="[ruta]"
+                *ngIf="tipo != 'planta'"
               >
                 <i class="fa fa-arrow-left"></i>
               </a>
