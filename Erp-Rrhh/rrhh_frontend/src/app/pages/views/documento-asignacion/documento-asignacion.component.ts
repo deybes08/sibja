@@ -95,6 +95,7 @@ export class DocumentoAsignacionComponent implements OnInit {
   nombreReporte: string;
 
   habilitarBoton: boolean;
+  habilitarComboCentrosDeSalud: boolean;
 
   constructor(
     private ngModal: NgbModal,
@@ -134,6 +135,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
     this.getAllInfraestructura();
     this.getUnidadesOrganizacionales();
+    this.habilitarComboCentrosDeSalud = false;
   }
 
   buscarEmpleado() {
@@ -242,6 +244,12 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.municipioService.getAllMunicipiosAsignados(this.medico)
     .subscribe((response) => {
       this.municipios = response;
+      this.asignacionCentroSalud.centroSalud = null;
+      if( this.municipios.length > 0 ) {
+        this.municipio = this.municipios[0];
+      } else {
+        this.municipio = null;
+      }
     });
   }
 
@@ -252,6 +260,7 @@ export class DocumentoAsignacionComponent implements OnInit {
       this.centroSaludService.getCentrosSaludDisponibles(this.municipio, this.documentoAsignacion.medico.idpersona)
       .subscribe((response) => {
         this.centrosSaludDisponibles = response;
+        this.habilitarComboCentrosDeSalud = response.length > 0;
       });
     }
   }
@@ -267,9 +276,9 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.documentoAsignacion = documentoAsignacion;
     this.verDetalleAsignacion = false;
     this.verCentrosAsignados = true;
-    this.municipio = null;
+
     this.getAsignacionCentroSalud();
-    this.getCentroSaludDisponibles();
+    // this.getCentroSaludDisponibles();
   }
 
   createTrabajoCentroSalud(): void {
@@ -357,6 +366,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.verDetalleAsignacion = true;
     this.verFormularioRegistro = false;
     this.verCentrosAsignados = false;
+    this.habilitarComboCentrosDeSalud = false;
     this.ngModal.dismissAll();
   }
 
@@ -364,6 +374,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.verDetalleAsignacion = true;
     this.verFormularioRegistro = false;
     this.verCentrosAsignados = false;
+    this.habilitarComboCentrosDeSalud = false;
   }
 
   cambioPagina(event) {
@@ -551,7 +562,7 @@ export class DocumentoAsignacionComponent implements OnInit {
       this.cargando = false;
       this.visualizarReporteMedico(tipo);
     });
-  
+
 }
 
 }

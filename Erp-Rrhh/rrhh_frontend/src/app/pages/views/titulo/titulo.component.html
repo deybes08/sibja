@@ -1,6 +1,6 @@
 <div class="">
   <!-- begin profile -->
-  <div class="profile">
+  <!--<div class="profile">
     <div class="profile-header" >
       <div class="profile-header-cover"></div>
       <div class="profile-header-content" >
@@ -21,8 +21,8 @@
           (empleado.segundoApellido!=null?empleado.segundoApellido:'') + " " +
           (empleado.tercerApellido!=null?empleado.tercerApellido:'') + " " +
           empleado.nombres }}</h4>
-          <p class="mb-2">correo: {{ empleado.correoElectronico }} | documento: {{ empleado.nroDocumento }} {{empleado.complemento}}</p>
-          <button class="btn btn-xs btn-success boton">{{ tipo | titlecase }}</button>
+          <p class="mb-2">{{ empleado.correoElectronico }}</p>
+          <button class="btn btn-xs btn-success boton" (click)="nzDrawer = true">{{ tipo | titlecase }}</button>
         </div>
       </div>
       <ul class="profile-header-tab nav nav-tabs">
@@ -88,7 +88,12 @@
         </li>
       </ul>
     </div>
-  </div>
+  </div>-->
+  <app-cabecera-perfil
+    [empleado]="empleado"
+    [tipo]="tipo"
+    [opciones]="opciones"
+  ></app-cabecera-perfil>
   <div class="panel mt-1">
     <div class="panel-body pt-1">
       <div class="row align-items-end">
@@ -129,7 +134,7 @@
           </div>
         </div>
         <div class="col-xl-4 col-md-12 col-xs-12"></div>
-        <div class="col-xl-4 col-md-12 col-xs-12 pull-right mt-xs-1">
+        <div class="col-xl-4 col-md-12 col-xs-12 pull-right mt-xs-1 order-xl-last order-xs-first">
           <div *ngIf="verContrato" class="text-center">
             <div class="widget widget-stats bg-gradient-cyan-blue m-b-5">
               <div class="stats-icon stats-icon-lg">
@@ -629,4 +634,3 @@
     </div>
   </div>
 </ng-template>
-

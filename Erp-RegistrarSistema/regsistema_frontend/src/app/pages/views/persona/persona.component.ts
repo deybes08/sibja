@@ -133,7 +133,7 @@ export class PersonaComponent implements OnInit  {
       this.titulo = persona.nombres + ' ' + persona.primerApellido;
       this.nuevo = true;
       this.us = new Usuario();
-      this.us.usuario = (persona.nombres.split(' ')[0]+'.'+persona.primerApellido+persona.idpersona).toLowerCase();
+      this.us.usuario = (persona.nombres.split(' ')[0]+'.'+persona.primerApellido.replace(/ /g, "")+persona.idpersona).toLowerCase();
       this.us.clave = (persona.nombres.split(' ')[0]+'.'+persona.primerApellido+persona.idpersona).toLowerCase();
       this.existe=false;
     }

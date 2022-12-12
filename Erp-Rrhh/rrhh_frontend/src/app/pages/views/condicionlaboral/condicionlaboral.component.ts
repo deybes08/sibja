@@ -29,6 +29,7 @@ import { OficinaService } from '../oficina/oficina.service';
 import { Oficina } from '../../../entities/oficina';
 import {getArchivoTamanioUnidad, getTamanioArchivo, validarTipoArchivo} from '../experiencia-laboral/CalculosUploadFile';
 import {HttpEventType} from '@angular/common/http';
+import {Opciones} from '../../../components/cabecera-perfil/Opciones';
 
 @Component({
   selector: 'app-condicionlaboral',
@@ -112,6 +113,8 @@ export class CondicionlaboralComponent implements OnInit {
   rutaArchivoscondicionLaboral = '/gestorarchivoscondicion';
   cargando: boolean;
 
+  opciones: Opciones[];
+
   constructor(
       private empleadoService: EmpleadoService,
       private condicionLaboralService: CondicionlaboralService,
@@ -152,7 +155,10 @@ export class CondicionlaboralComponent implements OnInit {
 
     this.getAllEntidad();
     this.getInfraestrurasActivos();
-
+    this.opciones = [
+      {nombre: 'CONDICION LABORAL', ruta: this.rutaCondicionLaboral, activo: true},
+      {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivoscondicionLaboral, activo: false}
+    ];
 
   }
 

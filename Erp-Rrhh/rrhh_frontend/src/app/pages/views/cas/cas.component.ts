@@ -62,6 +62,8 @@ export class CasComponent implements OnInit {
   pageSize:number;
   /*****************************/
 
+  nzDrawer: boolean;
+
   constructor(
     private activateRoute: ActivatedRoute,
     private empleadoService: EmpleadoService,
@@ -78,6 +80,7 @@ export class CasComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.nzDrawer = false;
     this.rutaImagen = `${environment.host}/api/uploads/img/`;
     this.activateRoute.params.subscribe(
       (params: Params) => {

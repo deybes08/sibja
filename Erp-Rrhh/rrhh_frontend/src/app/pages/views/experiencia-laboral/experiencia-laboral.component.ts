@@ -19,6 +19,7 @@ import {HttpEventType} from '@angular/common/http';
 import {getArchivoTamanioUnidad, getTamanioArchivo, validarTipoArchivo} from './CalculosUploadFile';
 import {ReferenciaPersonalService} from './referencia-personal/referencia-personal.service';
 import {ReferenciaPersonal} from '../../../entities/ReferenciaPersonal';
+import {Opciones} from '../../../components/cabecera-perfil/Opciones';
 
 @Component({
   selector: 'app-experiencia-laboral',
@@ -84,6 +85,8 @@ export class ExperienciaLaboralComponent implements OnInit {
   estaDesabilitado: boolean;
   smsArchivoNoValido: string;
 
+  opciones: Opciones[];
+
   constructor(
     private activateRoute: ActivatedRoute,
     private empleadoService: EmpleadoService,
@@ -133,6 +136,13 @@ export class ExperienciaLaboralComponent implements OnInit {
     this.smsArchivoNoValido = '';
     this.botonVerReferencias = [false];
     this.getAllInstituciones();
+    this.opciones = [
+      {nombre: 'TITULOS', ruta: this.rutaTitulo, activo: false},
+      {nombre: 'CURSOS', ruta: this.rutaCurso, activo: false},
+      {nombre: 'EXPERIENCIA LABORAL', ruta: this.rutaExperienciaLaboral, activo: true},
+      {nombre: 'REQUISITOS', ruta: this.rutaDocumento, activo: false},
+      {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivos, activo: false}
+    ];
   }
 
   getAllInstituciones() {

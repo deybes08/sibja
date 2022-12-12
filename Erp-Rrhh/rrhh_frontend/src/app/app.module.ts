@@ -92,6 +92,9 @@ import { FiltrarMemosPipe } from './pages/views/memorandum/filtrar-memos.pipe';
 import { GestorArchivosCondicionLaboralComponent } from './pages/views/condicionlaboral/gestor-archivos-condicion-laboral/gestor-archivos-condicion-laboral.component';
 import { ReporteAcefaliasMunicipiosComponent } from './pages/views/reportes-personal/reporteAcefaliasMunicipios/reporte-acefalias-municipios.component';
 import { NZ_I18N, es_ES } from 'ng-zorro-antd/i18n';
+import { NzDrawerModule } from 'ng-zorro-antd/drawer';
+import { CabeceraPerfilComponent } from './components/cabecera-perfil/cabecera-perfil.component';
+import { MemorandumOtrosComponent } from './pages/views/memorandum-otros/memorandum-otros.component';
 
 @NgModule({
   declarations: [
@@ -149,7 +152,9 @@ import { NZ_I18N, es_ES } from 'ng-zorro-antd/i18n';
     GestorArchivosMemorandumComponent,
     FiltrarMemosPipe,
     GestorArchivosCondicionLaboralComponent,
-    ReporteAcefaliasMunicipiosComponent
+    ReporteAcefaliasMunicipiosComponent,
+    CabeceraPerfilComponent,
+    MemorandumOtrosComponent
   ],
   imports: [
     AppRoutingModule,
@@ -176,7 +181,8 @@ import { NZ_I18N, es_ES } from 'ng-zorro-antd/i18n';
     MatFormFieldModule,
     MatNativeDateModule,
     MatInputModule,
-    NzSelectModule
+    NzSelectModule,
+    NzDrawerModule
   ],
   providers: [
     Title,

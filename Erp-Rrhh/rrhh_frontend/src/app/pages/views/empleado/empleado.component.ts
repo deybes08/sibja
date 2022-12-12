@@ -19,6 +19,7 @@ import { TipodocumentoService } from '../tipodocumento/tipodocumento.service';
 import { EmpleadoService } from './empleado.service';
 import {catchError} from 'rxjs/operators';
 import {throwError} from 'rxjs';
+import {ParametrosReporteEmpleados} from '../../../entities/ParametrosReporteEmpleados';
 
 @Component({
   selector: "app-empleado",
@@ -720,7 +721,7 @@ export class EmpleadoComponent implements OnInit {
       reporte.setAttribute('style', 'display:none;');
       document.body.appendChild(reporte);
       reporte.href = this.reporteUrl;
-      reporte.download = this.nombreReporte + '.' + 'xlsx';
+      reporte.download = 'reporteEmpleados' + this.tipoPersonal + '.xlsx';
       reporte.click();
     }
   }
@@ -732,16 +733,19 @@ export class EmpleadoComponent implements OnInit {
   // reporte excel crudo
   getCargarReporteExcel(tipoPersonal: string) {
 
+    const parametrosReporte = new ParametrosReporteEmpleados();
+    parametrosReporte.tipoPersonal = tipoPersonal;
+    parametrosReporte.formato = 'xlsx';
     this.cargando = true;
 
-    this.empleadoService.getReporteEmpleadosExcel(tipoPersonal, this.estadoEmpleados).pipe(
+    this.empleadoService.getReporteEmpleadosExcel(parametrosReporte).pipe(
       catchError(e => {
         swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargando = false;
         return throwError(e);
       })
     ).subscribe(data => {
-      const file = new Blob([data], {type: 'application/' + 'xlsx'});
+      const file = new Blob([data], {type: 'application/xlsx'});
       this.reporteUrl = window.URL.createObjectURL(file);
       this.cargando = false;
       this.visualizarReporte('xlsx');
@@ -749,7 +753,7 @@ export class EmpleadoComponent implements OnInit {
 
   }
 
-  clonarMedico(medico, clonaMedico) {      
+  clonarMedico(medico, clonaMedico) {
 
     this.titulo = "Clonar Personal Médico a Personal Administrativo";
 
@@ -770,8 +774,8 @@ export class EmpleadoComponent implements OnInit {
         }else{
           this.clonado = true;
         }
-        
-      }); 
+
+      });
 
     });
 
@@ -782,7 +786,7 @@ export class EmpleadoComponent implements OnInit {
 
   }
 
-  clonarAdministrativo(administrativo, clonarAdmin) {      
+  clonarAdministrativo(administrativo, clonarAdmin) {
 
     this.titulo = "Clonar Personal Administrativo a Personal Médico";
 
@@ -803,16 +807,16 @@ export class EmpleadoComponent implements OnInit {
         }else{
           this.clonado = true;
         }
-        
-      });        
-      
+
+      });
+
     });
 
   }
 
   registrarClonadoAdministrativo(){
     console.log(this.medico.idpersona);
-    
+
     if (
       this.medico.extension == null ||
       this.medico.extension == undefined
