@@ -136,13 +136,24 @@ export class ExperienciaLaboralComponent implements OnInit {
     this.smsArchivoNoValido = '';
     this.botonVerReferencias = [false];
     this.getAllInstituciones();
-    this.opciones = [
-      {nombre: 'TITULOS', ruta: this.rutaTitulo, activo: false},
-      {nombre: 'CURSOS', ruta: this.rutaCurso, activo: false},
-      {nombre: 'EXPERIENCIA LABORAL', ruta: this.rutaExperienciaLaboral, activo: true},
-      {nombre: 'REQUISITOS', ruta: this.rutaDocumento, activo: false},
-      {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivos, activo: false}
-    ];
+    if (this.tipo === 'administrativo') {
+      this.opciones = [
+        {nombre: 'TITULOS', ruta: this.rutaTitulo, activo: false},
+        {nombre: 'CURSOS', ruta: this.rutaCurso, activo: false},
+        {nombre: 'EXPERIENCIA LABORAL', ruta: this.rutaExperienciaLaboral, activo: true},
+        {nombre: 'REQUISITOS', ruta: this.rutaDocumento, activo: false},
+        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivos, activo: false}
+      ];
+    } else {
+      this.opciones = [
+        {nombre: 'TITULOS', ruta: this.rutaTitulo, activo: false},
+        {nombre: 'CURSOS', ruta: this.rutaCurso, activo: false},
+        {nombre: 'CAS', ruta: this.rutaCas, activo: false},
+        {nombre: 'EXPERIENCIA LABORAL', ruta: this.rutaExperienciaLaboral, activo: true},
+        {nombre: 'REQUISITOS', ruta: this.rutaDocumento, activo: false},
+        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivos, activo: false}
+      ];
+    }
   }
 
   getAllInstituciones() {

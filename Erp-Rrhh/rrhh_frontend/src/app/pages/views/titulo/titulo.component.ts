@@ -134,13 +134,24 @@ export class TituloComponent implements OnInit {
     this.progreso = 0;
     this.estaDesabilitado = false;
     this.smsArchivoNoValido = '';
-    this.opciones = [
-      {nombre: 'TITULOS', ruta: this.rutaTitulo, activo: true},
-      {nombre: 'CURSOS', ruta: this.rutaCurso, activo: false},
-      {nombre: 'EXPERIENCIA LABORAL', ruta: this.rutaExperienciaLaboral, activo: false},
-      {nombre: 'REQUISITOS', ruta: this.rutaDocumento, activo: false},
-      {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivos, activo: false}
-    ];
+    if (this.tipo === 'administrativo') {
+      this.opciones = [
+        {nombre: 'TITULOS', ruta: this.rutaTitulo, activo: true},
+        {nombre: 'CURSOS', ruta: this.rutaCurso, activo: false},
+        {nombre: 'EXPERIENCIA LABORAL', ruta: this.rutaExperienciaLaboral, activo: false},
+        {nombre: 'REQUISITOS', ruta: this.rutaDocumento, activo: false},
+        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivos, activo: false}
+      ];
+    } else {
+      this.opciones = [
+        {nombre: 'TITULOS', ruta: this.rutaTitulo, activo: true},
+        {nombre: 'CURSOS', ruta: this.rutaCurso, activo: false},
+        {nombre: 'CAS', ruta: this.rutaCas, activo: false},
+        {nombre: 'EXPERIENCIA LABORAL', ruta: this.rutaExperienciaLaboral, activo: false},
+        {nombre: 'REQUISITOS', ruta: this.rutaDocumento, activo: false},
+        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivos, activo: false}
+      ];
+    }
   }
 
   getBuscarTitulo() {
