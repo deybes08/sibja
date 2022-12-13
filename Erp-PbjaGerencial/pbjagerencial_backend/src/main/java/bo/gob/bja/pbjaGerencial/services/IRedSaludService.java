@@ -6,5 +6,5 @@ import bo.gob.bja.pbjaGerencial.entitiesSecondary.RedSalud;
 
 public interface IRedSaludService {
     
-    public List<RedSalud> listRedSaludByDepartamento(Long IdDepartamento);
+    public List<RedSalud> listRedSaludByDepartamento(String codigoDepartamento);
 }

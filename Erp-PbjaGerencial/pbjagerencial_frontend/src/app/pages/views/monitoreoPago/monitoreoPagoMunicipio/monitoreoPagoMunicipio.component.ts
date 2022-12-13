@@ -77,7 +77,7 @@ export class MonitoreoPagoMunicipioComponent implements OnInit {
       this.dprovincias = [];
       this.dmunicipios = [];
     }else{
-      this.provinciaService.getAllProvincias(departamento.id_antiguo)
+      this.provinciaService.getAllProvincias(departamento.codigo)
       .subscribe((response) => {
         this.dprovincias = response;
       });

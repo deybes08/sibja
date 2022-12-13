@@ -45,8 +45,6 @@ export class ObservacionActComponent implements OnInit {
   }
 
   getTipoActivacion() { 
-    console.info('tipoactivacion', this.dtipoactivacion);
-    console.info('gestion', this.dgestion);
     this.activacionService.getTipoActivacion(this.dtipoactivacion, this.dgestion)
     .subscribe((response) => {
       this.dactivacions = response;
@@ -54,7 +52,6 @@ export class ObservacionActComponent implements OnInit {
   }
 
   getCargarReporte(tipo:string){
-    console.info(this.dparametrosReporte);
     this.dparametrosReporte.tipo = tipo;
     this.dparametrosReporte.usuario = this.loginService.usuario.usuario;
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
@@ -81,22 +78,6 @@ export class ObservacionActComponent implements OnInit {
     })
   }
 
-  getCargarReporteExcel(tipo:string){
-    this.dparametrosReporte.tipo = tipo;
-    this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
-    this.carga = true;
-    //this.deletehijo();
-    this.getObservacionesPorActivacionExcel();
-  }
-
-  getObservacionesPorActivacionExcel(){
-    this.activacionService.getObservacionesPorActivacionExcel(this.dparametrosReporte).subscribe( data=> {
-      const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
-      this.reporteURL = window.URL.createObjectURL(file);
-      this.carga = false;
-      this.visualizarReporte();
-    })
-  }
 
   visualizarReporte(){
     if(this.dparametrosReporte.tipo == 'pdf'){

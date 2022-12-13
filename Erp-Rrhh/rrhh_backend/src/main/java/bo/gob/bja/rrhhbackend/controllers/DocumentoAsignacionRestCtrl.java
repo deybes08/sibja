@@ -109,6 +109,7 @@ public class DocumentoAsignacionRestCtrl {
             documentoAsignacionActual.setEstadoRegistro(asignacionCentroSalud.getEstadoRegistro());
             documentoAsignacionActual.setMedico(asignacionCentroSalud.getMedico());
             documentoAsignacionActual.setNroDocumentoAsignacion(asignacionCentroSalud.getNroDocumentoAsignacion());
+            documentoAsignacionActual.setFechaAsignacion(asignacionCentroSalud.getFechaAsignacion());
             documentoAsignacionUpdate = documentoAsignacionService.save(documentoAsignacionActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");

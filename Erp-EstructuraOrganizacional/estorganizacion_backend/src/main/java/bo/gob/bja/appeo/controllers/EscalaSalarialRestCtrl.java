@@ -90,6 +90,7 @@ public class EscalaSalarialRestCtrl {
             escalaSalarialActual.setDenominacion(escalaSalarial.getDenominacion());
             escalaSalarialActual.setEstado(escalaSalarial.getEstado());
             escalaSalarialActual.setFechaFin(escalaSalarial.getFechaFin());
+            escalaSalarialActual.setPropio(escalaSalarial.getPropio());
 
             escalaSalarialUpdate = escalaSalarialService.save(escalaSalarialActual);   
             escalaSalarialService.actulaizarDetalleEscalaSalarial(escalaSalarialActual.getEstado(), escalaSalarialActual.getIdEscalaSalarial());         

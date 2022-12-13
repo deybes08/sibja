@@ -1,5 +1,6 @@
 HELP.md
 target/
+src/main/java/bo/gob/bja/seguridad/configuration/
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/

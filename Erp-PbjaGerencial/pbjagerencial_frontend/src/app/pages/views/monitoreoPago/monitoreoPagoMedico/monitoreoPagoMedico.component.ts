@@ -83,7 +83,7 @@ export class MonitoreoPagoMedicoComponent implements OnInit {
       this.dcentroSaluds = [];
       this.dmedicos = [];
     }else{
-      this.redSaludService.getAllRedSaluds(departamento.id_antiguo)
+      this.redSaludService.getAllRedSaluds(departamento.codigo)
       .subscribe((response) => {
         this.dredSaluds = response;
       });

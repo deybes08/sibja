@@ -97,6 +97,8 @@ export class DocumentoAsignacionComponent implements OnInit {
   habilitarBoton: boolean;
   habilitarComboCentrosDeSalud: boolean;
 
+  editar: boolean[];
+
   constructor(
     private ngModal: NgbModal,
     private empleadoService: EmpleadoService,
@@ -136,6 +138,7 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.getAllInfraestructura();
     this.getUnidadesOrganizacionales();
     this.habilitarComboCentrosDeSalud = false;
+    this.editar = [false];
   }
 
   buscarEmpleado() {
@@ -563,6 +566,12 @@ export class DocumentoAsignacionComponent implements OnInit {
       this.visualizarReporteMedico(tipo);
     });
 
-}
+  }
+  updateDocumentoAsignacion(documentoAsignacion: DocumentoAsignacion, indice: number) {
+    this.documentoAsignacionService.updateDocumentacionAsignacion(documentoAsignacion).subscribe((data: DocumentoAsignacion) => {
+      console.log('se actualizo');
+      this.editar[indice] = false;
+    });
+  }
 
 }

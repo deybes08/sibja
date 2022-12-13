@@ -5,8 +5,8 @@ import { Gestion } from './gestion';
 import { OrganoFinanciador } from './organofinanciador';
 
 export class EscalaSalarial{
-    
-    idEscalaSalarial: number;  
+
+    idEscalaSalarial: number;
     fechaInicio: Date;
     fechaFin: Date;
     denominacion: string;
@@ -15,4 +15,5 @@ export class EscalaSalarial{
 
     gestion: Gestion;
     organoFinanciador: OrganoFinanciador;
+    propio: boolean;
 }

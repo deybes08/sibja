@@ -9,7 +9,7 @@
     <div class="panel-body pt-1">
       <div class="row align-items-end">
         <div class="col-xl-4 col-md-12 col-xs-12">
-          <label class="font-weight-bold">Buscar:</label> <span class="text-blue-lighter ml-2">Buscar por el nombre </span>
+          <label class="font-weight-bold">Buscar:</label> <span class="text-blue-lighter ml-2">Buscar por código </span>
           <div class="input-group">
             <input
               type="text"
@@ -18,7 +18,7 @@
               (keyup.enter)="getBuscarCas()"
               [(ngModel)]="buscar"
               (ngModelChange)="buscar = $event.toUpperCase()"
-              placeholder="Buscar por nombre"
+              placeholder="Buscar por código"
             >
             <span class="input-group-append">
               <button
