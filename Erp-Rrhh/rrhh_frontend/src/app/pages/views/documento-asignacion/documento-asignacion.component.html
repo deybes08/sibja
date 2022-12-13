@@ -14,7 +14,7 @@
                     [(ngModel)]="iduo"
                     (change)="getEmpleadoMedico()"
                     >
-                        <option value="undefined" disabled>Seleccione una opción</option>           
+                        <option value="undefined" disabled>Seleccione una opción</option>
                         <option *ngFor="let item of unidades" [value]="item.iduo">
                             <span *ngIf="item.iduo==2">TODOS</span>
                             <span *ngIf="item.iduo!=2">{{ item.descripcion }}</span>
@@ -38,7 +38,7 @@
                         type="button"
                         title="BUSCAR"
                         (click)="getEmpleadoMedico()">
-                            <i class="fa fa-search"> 
+                            <i class="fa fa-search">
                                 <span class="d-none d-lg-inline ml-1">
                                     Buscar
                                 </span>
@@ -48,38 +48,38 @@
                 </div>
             </div>
             <div class="col-md-4 text-right">
-                <button 
-                class="btn btn-danger m-l-5" 
-                type="button" 
-                (click)="getCargarReporteMedico('MEDICO', reporteModal,'pdf')" 
+                <button
+                class="btn btn-danger m-l-5"
+                type="button"
+                (click)="getCargarReporteMedico('MEDICO', reporteModal,'pdf')"
                 title="Generar Pdf">
                     <i class="fa fa-file-pdf">
                         <span class="d-none d-lg-inline ml-1">
                             Pdf
                         </span>
-                    </i> 
+                    </i>
                 </button>
-                <button 
-                class="btn btn-success m-l-5" 
-                type="button" 
-                (click)="getCargarReporteMedico('MEDICO', reporteModal, 'xlsx')" 
+                <button
+                class="btn btn-success m-l-5"
+                type="button"
+                (click)="getCargarReporteMedico('MEDICO', reporteModal, 'xlsx')"
                 title="Generar Excel con Formato">
                     <i class="fa fa-file-excel">
                         <span class="d-none d-lg-inline ml-1">
                             Excel
                         </span>
-                    </i> 
+                    </i>
                 </button>
-                <button 
-                class="btn btn-outline-success m-l-5" 
-                type="button" 
-                (click)="getCargarReporteMedicoExcel('xlsx')" 
+                <button
+                class="btn btn-outline-success m-l-5"
+                type="button"
+                (click)="getCargarReporteMedicoExcel('xlsx')"
                 title="Generar Excel sin Formato">
                     <i class="fa fa-file-excel">
                         <span class="d-none d-lg-inline ml-1">
                             Excel
                         </span>
-                    </i> 
+                    </i>
                 </button>
             </div>
         </div>
@@ -249,11 +249,13 @@
                                 <td>{{i + 1}}</td>
 
                                 <td>
-                                    <b class="text-info">{{ documentoAsignacion.fechaAsignacion }}</b>
+                                    <b class="text-info" *ngIf="!editar[i]">{{ documentoAsignacion.fechaAsignacion }}</b>
+                                    <input type="date" class="form-control" [(ngModel)]="documentoAsignacion.fechaAsignacion" [value]="documentoAsignacion.fechaAsignacion" *ngIf="editar[i]">
                                 </td>
 
                                 <td>
-                                    <b class="text-info">{{ documentoAsignacion.nroDocumentoAsignacion}}</b>
+                                    <b class="text-info" *ngIf="!editar[i]">{{ documentoAsignacion.nroDocumentoAsignacion}}</b>
+                                    <input type="text" class="form-control" [(ngModel)]="documentoAsignacion.nroDocumentoAsignacion" [value]="documentoAsignacion.nroDocumentoAsignacion" *ngIf="editar[i]">
                                 </td>
 
                                 <td>
@@ -263,11 +265,10 @@
 
                                 <td class="text-center">
                                     <button
-                                    href="javascript:void(0)"
                                     class="btn btn-sm btn-primary mr-1"
                                     title="DETALLE CENTRO DE SALUD"
                                     [disabled]="estadoBoton == false"
-                                    (click)="detalleDocumentoAsignacion(documentoAsignacion)">
+                                    (click)="detalleDocumentoAsignacion(documentoAsignacion); editar = [false]">
                                         <i class="fa fa-hospital">
                                             <span class="d-none d-lg-inline ml-1">
                                                 Detalle centro de salud
@@ -276,11 +277,10 @@
                                     </button>
 
                                     <button
-                                    href="javascript:void(0)"
                                     class="btn btn-sm btn-danger"
                                     title="DAR DE BAJA LA ASIGNACION"
                                     [hidden]="!documentoAsignacion.activo"
-                                    (click)="darBajaDocumentoAsignacion(documentoAsignacion)">
+                                    (click)="darBajaDocumentoAsignacion(documentoAsignacion); editar = [false]">
                                         <i class="fa fa-trash">
                                             <span class="d-none d-lg-inline ml-1">
                                                 Dar de baja la asignación
@@ -289,17 +289,18 @@
                                     </button>
 
                                     <button
-                                    href="javascript:void(0)"
-                                    class="btn btn-sm btn-success mr-1"
+                                    class="btn btn-sm btn-success"
                                     title="DAR DE ALTA ASIGNACION"
                                     [hidden]="documentoAsignacion.activo"
-                                    (click)="darAltaDocumentoAsignacion(documentoAsignacion)">
+                                    (click)="darAltaDocumentoAsignacion(documentoAsignacion); editar = [false]">
                                         <i class="fa fa-thumbs-up">
                                             <span class="d-none d-lg-inline ml-1">
                                                 Dar de alta asignación
                                             </span>
                                         </i>
                                     </button>
+                                    <button *ngIf="!editar[i]" [disabled]="!documentoAsignacion.activo" class="btn btn-sm btn-warning ml-1" (click)="editar[i] = true"><i class="fa fa-edit"></i> Editar</button>
+                                    <button *ngIf="editar[i]" [disabled]="!documentoAsignacion.activo" class="btn btn-sm btn-green ml-1" (click)="updateDocumentoAsignacion(documentoAsignacion, i)"><i class="fa fa-save"></i> Guardar</button>
                                 </td>
                             </tr>
                         </tbody>
@@ -537,7 +538,7 @@
     <div class="modal-footer">
         <button
         class="btn btn-default"
-        (click)="closeAsignacion()">
+        (click)="closeAsignacion(); editar = [false]">
             <i class="fas fa-times"></i>
             Cerrar
         </button>
