@@ -294,19 +294,19 @@ export class DocumentoAsignacionComponent implements OnInit {
   desasignarCentroSalud(asignacionCentroSalud) {
     swal.fire({
       title: 'Estás seguro?',
-      text: '¡Desasignar Centros de Salud!',
+      text: '¡Eliminar Asignación!',
       icon: 'warning',
       showCancelButton: true,
       confirmButtonColor: '#00acac',
       cancelButtonColor: '#d33',
-      confirmButtonText: 'Si, Desasignar!'
+      confirmButtonText: 'Si, eliminar!'
     })
     .then((result) => {
       if (result.value) {
         asignacionCentroSalud.activo = false;
         this.asignacionCentroSaludService.updateAsignacionCentroSalud(asignacionCentroSalud)
         .subscribe((response) => {
-          swal.fire('Deshabilitado!', `${response.mensaje}`, 'success');
+          swal.fire('Eliminado!', `${response.mensaje}`, 'success');
           this.getCentroSaludDisponibles();
           this.getAsignacionCentroSalud();
         });

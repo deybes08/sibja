@@ -62,7 +62,8 @@ public class AsignacionCentroSalud implements Serializable{
     private LocalDateTime fechaModificacion;    
     @Column( length = 40, name = "host_modificacion")
     private String hostModificacion;
-
+    
+        
     @PrePersist
     public void prePersist() {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())

@@ -361,11 +361,13 @@ export class MemorandumComponent implements OnInit {
   }
 
   updateMemorandumDesignacion(memorandumDesignacion: MemorandumDesigancion): void {
+    console.log('entra a editar... ');
+
     this.memorandumDesignacion.tipoMemorandum = memorandumDesignacion.tipoMemorandum;
     this.memorandumDesignacion.condicionLaboral = this.condicionLaboral;
     this.memorandumDesignacion.empleado = this.empleado;
 
-    this.memorandumService.createMemorandumDesignacion(this.memorandumDesignacion)
+    this.memorandumService.updateMemorandumDesignacion(this.memorandumDesignacion)
       .subscribe((response) => {
         this.ngModal.dismissAll();
         this.getTipoListaMemorandums();
