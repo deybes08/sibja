@@ -13,7 +13,7 @@ public interface IAsignacionCentroSaludDao extends JpaRepository<AsignacionCentr
             + "from rrhh.asignacion_centro_salud acs \n"
             + "inner join rrhh.documento_asignacion da on da.id_documento_asignacion = acs.id_documento_asignacion \n"
             + "inner join nucleo.centro_salud cs on cs.id_centro_salud = acs.id_centro_salud \n"
-            + "where acs.id_documento_asignacion = :idDocumentoAsignacion", nativeQuery = true)
+            + "where acs.estado_registro=true and acs.id_documento_asignacion = :idDocumentoAsignacion", nativeQuery = true)
     List<AsignacionCentroSalud> findCentroSaludAsignados(Long idDocumentoAsignacion);
 
     @Query(value = "select acs.* \n"

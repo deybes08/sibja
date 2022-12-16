@@ -94,6 +94,7 @@ public class AsignacionCentroSaludRestCtrl {
 
     @PutMapping("/asignacionCentroSalud/{idAsignacionCentrosalud}")
     public ResponseEntity<?> update(@RequestBody AsignacionCentroSalud asignacionCentroSalud, @PathVariable Long idAsignacionCentrosalud) {
+        System.out.println("entra a put baja...");
         
         AsignacionCentroSalud asignacionCentroSaludActual = asignacionCentroSaludService.findById(idAsignacionCentrosalud);
         AsignacionCentroSalud asignacionCentroSaludUpdate = null;
@@ -106,6 +107,7 @@ public class AsignacionCentroSaludRestCtrl {
 
         try {
             asignacionCentroSaludActual.setActivo(asignacionCentroSalud.getActivo());
+            asignacionCentroSaludActual.setEstadoRegistro(Boolean.FALSE);
             
             asignacionCentroSaludUpdate = asignacionCentroSaludService.save(asignacionCentroSaludActual);
         } catch (DataAccessException e) {

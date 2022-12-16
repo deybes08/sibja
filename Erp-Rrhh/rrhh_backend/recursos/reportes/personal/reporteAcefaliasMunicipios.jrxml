@@ -5,8 +5,8 @@
 	<property name="com.jaspersoft.studio.report.description" value=""/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w1" value="358"/>
 	<property name="com.jaspersoft.studio.data.sql.SQLQueryDesigner.sash.w2" value="637"/>
-	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="456"/>
-	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="534"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w1" value="602"/>
+	<property name="com.jaspersoft.studio.property.dataset.dialog.DatasetDialog.sash.w2" value="388"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
@@ -41,8 +41,7 @@ left join rrhh.infraestructura i on i.id_infraestructura = uo.id_infraestructura
 left join rrhh.condicion_laboral cl on cl.idorganigramadetalle = od.idorganigramadetalle
 left join rrhh.file_personal fp on fp.id_file_personal = cl.id_file_personal 
 left join nucleo.persona p2 on p2.idpersona = fp.idpersona
-
-where od.item <> 'N/C' and ( cast(d.id_departamento  as varchar) like  $P{iddepartamento} 
+where od.item <> 'N/C' and  ( cast(d.id_departamento as varchar) like  $P{iddepartamento} 
 or d.id_departamento  is null )  
 and od.estado_registro 
 and (cl.estado = false or cl.estado is null )
