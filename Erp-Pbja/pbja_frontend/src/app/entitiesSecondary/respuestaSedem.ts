@@ -1,11 +1,10 @@
-import { ItemSedem } from "./itemSedem";
-
-export class PruebaSedem {
+export class RespuestaSedem {
 
     $id: number;
     Codigo: string;
-    Object: ItemSedem[];
     Respuesta: number;
     Mensaje: string;
     Auxiliar: string;
+
+    Object: any[];
 }

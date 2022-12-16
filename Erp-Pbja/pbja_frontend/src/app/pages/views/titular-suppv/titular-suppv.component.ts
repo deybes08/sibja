@@ -3,6 +3,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Params, Router } from '@angular/router';
 import { NgbDateStruct, NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from 'sweetalert2';
+import { environment } from '../../../../environments/environment';
 import { Beneficiario } from '../../../entities/beneficiario';
 import { Genero } from '../../../entities/genero';
 import { Persona } from '../../../entities/persona';
@@ -87,6 +88,8 @@ export class TitularSuppvComponent implements OnInit {
   detalleAutorizacionTitularSubsidio: DetalleAutorizacionTitularSubsidio;
 
   formatdatepicker = formatdatepicker;
+  rutaImagenDefault: string = `${environment.host_rrhh}/image/user.png`;
+  menorDeEdadMensaje: string = '';
 
   filtroNumeros: RegExp = /^[0-9]/;
   date = new Date();
@@ -144,7 +147,7 @@ export class TitularSuppvComponent implements OnInit {
     
     this.buscarBeneficiario = new BuscarBeneficiario();
     this.buscarBeneficiario.nroDocumento = '';
-    this.buscarBeneficiario.fechaNacimiento = '';
+    this.buscarBeneficiario.fechaNacimiento = undefined;
     this.buscarBeneficiario.complemento = '';
     this.subsidio = new Subsidio();
     this.subsidio.embarazo = new Embarazo();
@@ -166,7 +169,6 @@ export class TitularSuppvComponent implements OnInit {
     this.getAllGenero();
     this.getAllPais();
     this.getAllTipoBeneficiarios();
-    this.getAllParentescos();
     this.getAllcausaAutorizacionSubsidios();
   }
 
@@ -177,7 +179,7 @@ export class TitularSuppvComponent implements OnInit {
 
   buscaPersona(am){
     this.titulares = new Array<Titular>();
-    if(this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != ""){
+    if(this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != undefined){
       //verifico para las dos consultas      
       //verifica en postgres
       this.titularService.getTitular(this.buscarBeneficiario)
@@ -220,7 +222,7 @@ export class TitularSuppvComponent implements OnInit {
                           swal.fire('Cuidado', `<b>Mensaje</b> : ${response.mensaje}`, 'warning');
                         }
                         
-                        var ltPersona = this.personasBJA.filter(persona => persona.tipo == 'GESTANTE');
+                        var ltPersona = this.personasBJA.filter(persona => persona.tipo == 'MADRE');
                         if(ltPersona.length == 0){
                           ltPersona = this.personasBJA.filter(persona => persona.tipo == 'TITULAR');
                         }
@@ -239,13 +241,6 @@ export class TitularSuppvComponent implements OnInit {
                           aux.beneficiario.complemento = element.complemento;        
                           aux.beneficiario.extension = element.expedido;
                           aux.beneficiario.fechaNacimiento = element.fechaNacimiento;
-
-                          // var auxNac = new Date(this.paqueteHabilitadoNuevoEdicion.controlSubsidio.fechaControl + ' 00:00:00');
-                          // auxNac.setDate(auxNac.getDate() + this.paqueteHabilitadoNuevoEdicion.controlSubsidio.subsidio.tipoArea.diasLimiteRecojo);
-                          // this.fechaHastaVigenciaNuevoEdicion = auxNac.getFullYear().toString() 
-                          //     + "-" + (((auxNac.getMonth() + 1) > 10) ? (auxNac.getMonth() + 1).toString() : "0" + (auxNac.getMonth() + 1).toString())
-                          //     + "-" + ((auxNac.getDate() > 10) ? auxNac.getDate().toString() : "0" + auxNac.getDate().toString());
-
                           aux.beneficiario.defuncion = element.defuncion;
                           aux.beneficiario.correoElectronico = '';
                           if(element.email != null){
@@ -308,16 +303,19 @@ export class TitularSuppvComponent implements OnInit {
   }
 
   amTitular (titular, am) {
+    this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
     this.ngModal.open(am, this.modalOptions);
     if (titular != undefined) {
       if(titular.idTitular == 0){//NUEVO (EXISTE COMO BENEFICIARIO)
         this.titulomodal = 'Nuevo Registro Persona Autorizada';
         this.titular = titular;
         
+        this.getAllParentescos(this.titular.beneficiario.genero.descripcion);
         var pEdad = this.calculoEdad(this.titular.beneficiario.fechaNacimiento);
         this.edadPersona = pEdad;
         this.validarCamposTipoDocumento(this.titular.beneficiario.tipoDocumento);
         this.titular.beneficiario.pais = this.paises.filter(pais => pais.descripcionPais == "BOLIVIA")[0];
+        this.titular.beneficiario.pioc = false;
         this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
 
         this.bloquearDatos = true;
@@ -328,7 +326,8 @@ export class TitularSuppvComponent implements OnInit {
       else{//EDICION (YA REGISTRADO)
         this.titulomodal = 'Edición de Registro';
         this.titular = titular;
-
+        
+        this.getAllParentescos(this.titular.beneficiario.genero.descripcion);
         this.titular.beneficiario.correoElectronico = '';
         var pEdad = this.calculoEdad(this.titular.beneficiario.fechaNacimiento);
         this.edadPersona = pEdad;
@@ -337,24 +336,31 @@ export class TitularSuppvComponent implements OnInit {
         this.detalleAutorizacionTitularSubsidioService.getDetalleAutorizacionTitularSubsidioPorIdSubsidioAndIdTitular(
           this.subsidio.idSubsidio,this.titular.idTitular)
         .subscribe((response) => {
+          console.log(response);
           if(response.mensaje == 'OK'){
             this.detalleAutorizacionTitularSubsidio = response.detalleAutorizacionTitularSubsidio;
+            this.bloquearDatos = false;
+          }
+          else{
+            this.bloquearDatos = true;
           }
         });
-
-        this.bloquearDatos = false;
+        
         this.bloquearDatosPrioritarios = false;
         this.bloquearDatosPrioritariosTipoDocumento = false;
         this.nuevo = false;
       }
     } else {//NUEVO
       this.titulomodal = 'Nuevo Registro';
+      
+      this.getAllParentescos("");
       this.titular = new Titular();
       this.titular.idTitular = 0;
       this.titular.beneficiario = new Beneficiario();
       this.titular.beneficiario.nroDocumento = this.buscarBeneficiario.nroDocumento;
       this.titular.beneficiario.complemento = this.buscarBeneficiario.complemento;
-      this.titular.beneficiario.fechaNacimiento = new Date(formatdatepicker(this.buscarBeneficiario.fechaNacimiento));
+      var xxx = this.buscarBeneficiario.fechaNacimiento as any;
+      this.titular.beneficiario.fechaNacimiento = new Date(xxx.year, xxx.month-1,xxx.day);
       this.titular.beneficiario.correoElectronico = '';
       this.titular.beneficiario.segundoApellido = '';
       this.titular.beneficiario.tercerApellido = '';
@@ -362,6 +368,7 @@ export class TitularSuppvComponent implements OnInit {
       this.titular.beneficiario.idBeneficiarioMigrado = 0;
       this.titular.beneficiario.tipoMigrado = '';
       this.titular.beneficiario.tipoSangre = '';
+      this.titular.beneficiario.pioc = false;
 
       this.titular.beneficiario.genero = new Genero();
       this.detalleAutorizacionTitularSubsidio = new DetalleAutorizacionTitularSubsidio();
@@ -924,6 +931,15 @@ export class TitularSuppvComponent implements OnInit {
     //var dias = meses_1 % 30; 
     
     var edadCadena = anios.toString() + ' años';
+    if(anios < 18){
+      this.menorDeEdadMensaje = 'BENEFICIARIA MENOR DE EDAD';
+    }
+    else if(anios > 35){
+      this.menorDeEdadMensaje = 'BENEFICIARIA MAYOR DE EDAD';
+    }
+    else{
+      this.menorDeEdadMensaje = '';
+    }
     if(meses > 1){
       edadCadena = edadCadena + ' y ' + meses.toString() + ' meses';
     }    
@@ -975,20 +991,30 @@ export class TitularSuppvComponent implements OnInit {
     this.ngModal.open(calendario, this.modalOptionsCalendario);    
   }
   cambioFecha(date){
-    this.buscarBeneficiario.fechaNacimiento = this.pipe.transform(date, 'yyyy-MM-dd');
+    this.buscarBeneficiario.fechaNacimiento = date;//this.pipe.transform(date, 'yyyy-MM-dd');
     this.ngModal.dismissAll();
   }
   closeCalendario() {
-    this.buscarBeneficiario.fechaNacimiento = '';
+    this.buscarBeneficiario.fechaNacimiento = undefined;
     this.ngModal.dismissAll();
   }
   verHistorialTitular(historialTutor){
     this.ngModal.open(historialTutor, this.modalOptions);
   }
-  getAllParentescos() {
+  getAllParentescos(genero) {
     this.parentescoService.getAllParentesco()
     .subscribe((response) => {
       this.parentescos = response;
+      switch (genero) {
+        case "FEMENINO":
+          this.parentescos = this.parentescos.filter(aux => aux.descripcionParentesco != 'PADRE' && aux.descripcionParentesco != 'ESPOSO');
+          break;
+        case "MASCULINO":
+          this.parentescos = this.parentescos.filter(aux => aux.descripcionParentesco != 'MADRE');
+          break;
+        default:
+          break;
+      }
     });
   }
   getAllcausaAutorizacionSubsidios() {

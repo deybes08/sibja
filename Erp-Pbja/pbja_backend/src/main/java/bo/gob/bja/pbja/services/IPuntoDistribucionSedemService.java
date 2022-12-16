@@ -18,4 +18,6 @@ public interface IPuntoDistribucionSedemService {
     public void delete(Long id);
 
     public Page<PuntoDistribucionSedem> findByMunicipioIdMunicipio(Long idMunicipio, Pageable pageable);
+
+    public PuntoDistribucionSedem findByCodigoPuntoDistribucion(String codigo);
 }

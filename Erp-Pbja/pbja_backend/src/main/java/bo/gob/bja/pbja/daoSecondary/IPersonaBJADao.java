@@ -18,7 +18,7 @@ public interface IPersonaBJADao extends JpaRepository<PersonaBJA, Long>{
 		+ "when '09' then 'PD' when '10' then 'EXT'  when '99' then 'QR' else '' end as Expedido \n"
 		+ ",cast(tb.FechaNacimiento as date) as FechaNacimiento,tb.Defuncion,tb.Email,tb.Celular,tb.CodigoUnico,tb.Sexo \n"
 		+ "from ( \n"
-		+ "SELECT 'GESTANTE' as Tipo, [Madres].Id,[PrimerApellido],[SegundoApellido],[TercerApellido] \n"
+		+ "SELECT 'MADRE' as Tipo, [Madres].Id,[PrimerApellido],[SegundoApellido],[TercerApellido] \n"
         + ",[PrimerNombre],[SegundoNombre],[TercerNombre],[DocumentoIdentidad] \n"
         + ",case patindex('e-%',[DocumentoIdentidad]) \n"
         + "when 0 then  \n"

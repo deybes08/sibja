@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.pbja.dao.IEntregaPaqueteDao;
 import bo.gob.bja.pbja.entities.EntregaPaquete;
+import bo.gob.bja.pbja.entities.PaqueteHabilitado;
 import bo.gob.bja.pbja.services.IEntregaPaqueteService;
 
 @Service
@@ -38,5 +39,11 @@ public class EntregaPaqueteServiceImpl implements IEntregaPaqueteService{
     @Transactional
     public void delete(Long id) {
         entregaPaqueteDao.deleteById(id);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public EntregaPaquete findByPaqueteHabilitado(Long idPaqueteHabilitado) {
+        return entregaPaqueteDao.findByPaqueteHabilitado(idPaqueteHabilitado);
     }
 }

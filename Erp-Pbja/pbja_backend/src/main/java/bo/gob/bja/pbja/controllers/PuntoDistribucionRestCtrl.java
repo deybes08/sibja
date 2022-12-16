@@ -94,6 +94,41 @@ public class PuntoDistribucionRestCtrl {
             puntoDistribucionSedemActual.setDireccion(puntoDistribucionSedem.getDireccion());
             puntoDistribucionSedemActual.setMunicipio(puntoDistribucionSedem.getMunicipio());
             puntoDistribucionSedemActual.setTipoPuntoDistribucion(puntoDistribucionSedem.getTipoPuntoDistribucion());
+            puntoDistribucionSedemActual.setLatitud(puntoDistribucionSedem.getLatitud());
+            puntoDistribucionSedemActual.setLongitud(puntoDistribucionSedem.getLongitud());
+            puntoDistribucionSedemActual.setNombre(puntoDistribucionSedem.getNombre());
+            puntoDistribucionSedemActual.setEstado(puntoDistribucionSedem.getEstado());
+
+            puntoDistribucionSedemUpdate = puntoDistribucionSedemService.save(puntoDistribucionSedemActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("puntoDistribucionSedem", puntoDistribucionSedemUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+    @PutMapping("/puntoDistribucionSedem/{codigo}")
+    public ResponseEntity<?> update(@RequestBody PuntoDistribucionSedem puntoDistribucionSedem, @PathVariable String codigo) {
+        
+        PuntoDistribucionSedem puntoDistribucionSedemActual = puntoDistribucionSedemService.findByCodigoPuntoDistribucion(codigo);
+        PuntoDistribucionSedem puntoDistribucionSedemUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (puntoDistribucionSedemActual == null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(codigo.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        try {
+            puntoDistribucionSedemActual.setDireccion(puntoDistribucionSedem.getDireccion());
+            puntoDistribucionSedemActual.setMunicipio(puntoDistribucionSedem.getMunicipio());
+            puntoDistribucionSedemActual.setTipoPuntoDistribucion(puntoDistribucionSedem.getTipoPuntoDistribucion());
+            puntoDistribucionSedemActual.setLatitud(puntoDistribucionSedem.getLatitud());
+            puntoDistribucionSedemActual.setLongitud(puntoDistribucionSedem.getLongitud());
+            puntoDistribucionSedemActual.setNombre(puntoDistribucionSedem.getNombre());
             puntoDistribucionSedemActual.setEstado(puntoDistribucionSedem.getEstado());
 
             puntoDistribucionSedemUpdate = puntoDistribucionSedemService.save(puntoDistribucionSedemActual);
@@ -122,5 +157,28 @@ public class PuntoDistribucionRestCtrl {
         response.put("mensaje", "Se ha eliminado correctamente en la Base de Datos");
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
         
+    }
+
+    @GetMapping("/puntoDistribucionSedem/codigoPuntoDistribucion/{codigo}")
+    public ResponseEntity<?> findByCodigoPuntoDistribucion(@PathVariable String codigo){
+
+        PuntoDistribucionSedem puntoDistribucionSedem = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            puntoDistribucionSedem = puntoDistribucionSedemService.findByCodigoPuntoDistribucion(codigo);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        if (puntoDistribucionSedem == null) {
+            response.put("mensaje", "El Código: ".concat(codigo.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+        } 
+
+        response.put("mensaje", "OK");
+        response.put("puntoDistribucionSedem", puntoDistribucionSedem);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
 }
