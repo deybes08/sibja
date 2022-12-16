@@ -3386,9 +3386,11 @@ export class AdministradorSuppvComponent implements OnInit {
               auxPaqueteEntregadoSedem.tipoSubsidio = element.TipoSubsidio;
               auxPaqueteEntregadoSedem.codigoPuntoDistribucion = element.CodigoPuntoDistribucion;
               auxPaqueteEntregadoSedem.esBrigada = element.EsBrigada;
-              
+              console.log(auxPaqueteEntregadoSedem);
               this.paqueteEntregadoSedemService.createPaqueteEntregadoSedem(auxPaqueteEntregadoSedem)
               .subscribe((response) => {
+                console.log('guardo');
+                console.log(response);
                 auxPaqueteEntregadoSedem = response.paqueteEntregadoSedem;
                 this.paqueteEntregadoSedems.push(auxPaqueteEntregadoSedem);
                 
