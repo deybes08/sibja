@@ -32,7 +32,6 @@
        (((CURRENT_DATE - per.fecha_nacimiento) / 365)::Varchar) as edad,
        bc.*,
        b.*,
-       tb.*,
        e.fecha_ultima_menstruacion,
        EXTRACT(MONTH FROM e.fecha_ultima_menstruacion)::Varchar as mes_fum,
        EXTRACT(YEAR FROM e.fecha_ultima_menstruacion)::Varchar  as anio_fum,
@@ -191,11 +190,6 @@ where b.idpersona = $P{idpersona}
 		<property name="com.jaspersoft.studio.field.label" value="tipo_migrado"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="beneficiario"/>
 	</field>
-	<field name="id_parametrica" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="id_parametrica"/>
-		<property name="com.jaspersoft.studio.field.label" value="id_parametrica"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="tipo_beneficiario"/>
-	</field>
 	<field name="fecha_ultima_menstruacion" class="java.sql.Date">
 		<property name="com.jaspersoft.studio.field.name" value="fecha_ultima_menstruacion"/>
 		<property name="com.jaspersoft.studio.field.label" value="fecha_ultima_menstruacion"/>
@@ -218,7 +212,7 @@ where b.idpersona = $P{idpersona}
 		<property name="com.jaspersoft.studio.field.label" value="fecha_habilitacion"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="subsidio"/>
 	</field>
-	<field name="COLUMN_32" class="java.lang.Long">
+	<field name="id_parametrica" class="java.lang.Long">
 		<property name="com.jaspersoft.studio.field.name" value="id_parametrica"/>
 		<property name="com.jaspersoft.studio.field.label" value="id_parametrica"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="subsidio"/>
@@ -368,7 +362,7 @@ where b.idpersona = $P{idpersona}
 					<font fontName="SansSerif" size="14" isBold="true"/>
 					<paragraph leftIndent="10"/>
 				</textElement>
-				<textFieldExpression><![CDATA[UPPER("N°    1000959")]]></textFieldExpression>
+				<textFieldExpression><![CDATA[UPPER("N°    100959")]]></textFieldExpression>
 			</textField>
 			<image>
 				<reportElement x="2" y="6" width="144" height="37" uuid="13e0e41b-96af-46a5-962b-08b49a0bae1f">
