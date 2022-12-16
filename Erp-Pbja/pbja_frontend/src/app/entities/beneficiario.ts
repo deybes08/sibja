@@ -12,4 +12,5 @@ export class Beneficiario extends Persona{
     codigoUnicoMigrado: number;
     
     pais: Pais;
+    pioc: boolean;
 }

@@ -7,27 +7,17 @@ import { Beneficiario } from '../../../entities/beneficiario';
 import swal from 'sweetalert2';
 import { BuscarBeneficiario } from '../../../parametros/BuscarBeneficiario';
 import { formatdatepicker } from '../../../config/constantes';
-import { SucursalSedem } from '../../../entities/SucursalSedem';
-import { keySedem } from '../../../config/constantes';
-import { PruebaSedem } from '../../../entitiesSecondary/pruebaSedem';
 @Injectable({
   providedIn: 'root'
 })
 export class BeneficiarioService {
 
-  private hostSedem = `https://api-pruebas.sedem.gob.bo/apipedido//api/Bono/obtieneEntregaPaquete?pCI`;
-  
   private host = `${environment.host}/api/beneficiario`;
   private host2 = `${environment.host}/api`;
-  private keySedem = keySedem;
 
   formatdatepicker = formatdatepicker;
 
   constructor(private http: HttpClient) { }
-
-  getAllSucursalSedem(documento: string): Observable<any> {
-    return this.http.get<any>(`${this.hostSedem}=${documento}`, {headers: {passport: this.keySedem}});
-  }
 
   getAllBeneficiario(): Observable<Beneficiario[]> {7
     return this.http.get<Beneficiario[]>(this.host);

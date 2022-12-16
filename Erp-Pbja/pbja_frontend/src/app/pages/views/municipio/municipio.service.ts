@@ -1,6 +1,8 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { Municipio } from '../../../entities/Municipio';
 import { Provincia } from '../../../entities/Provincia';
@@ -16,5 +18,15 @@ export class MunicipioService {
 
   getAllMunicipiosActivos(provincia: Provincia): Observable<Municipio[]> {
     return this.http.get<Municipio[]>(`${this.host}/activos/${provincia.idProvincia}`);
+  }
+
+  getMunicipioPorCodigo(codigoMunicipio: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/codigo/${codigoMunicipio}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
   }
 }

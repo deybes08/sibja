@@ -54,6 +54,9 @@ public interface IMunicipioDao extends JpaRepository<Municipio, Long> {
             + "and m.id_provincia = :idProvincia and m.estado = true", nativeQuery = true)
     List<Municipio> findMunicipiosLibresByRedSaludAndProvincia(Long idProvincia, Long idRedSalud);
 
+        
+    Municipio findByCodigoAndEstadoTrue(String codigoMunicipio);
+        
     @Query(value = "select m.id_municipio, m.codigo, \n"
             + "concat(m.descripcion, ' (', p.descripcion ,')') as descripcion, m.estado, m.id_provincia \n"
             + "from nucleo.provincia p \n"

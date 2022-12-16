@@ -1,53 +1,53 @@
 <panel title="{{tituloPanel}}" >
-  <div class="panel-body">
-    <div class="row">
-      
-      <div class="col-md-11">
-        <div class="panel panel-info">
-            <div class="panel-heading">
-              <b>Datos Generales de la beneficiaria del Subsidio</b>
-            </div>
-            <div class="panel-body bg-purple-transparent-1">
+  <div class="row bg-purple-transparent-1">
+    <div class="col-md-1">
+        <img src="{{rutaImagenDefault}}" class="img-thumbnail rounded mx-auto d-block" style="width: 70px;">
+    </div>
+    <div class="col-md-11 ">
+        <div class="row">
+            <div class="col-md-12">
               <div class="row">
-                <div class="col-md-3">
-                  <b>
-                    <label class="text-info mr-2">NRO. DOCUMENTO:</label>
-                    <label>
-                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento}}
-                    </label>
-                  </b>
+                <div class="col-md-8 input-group">
+                  <b>Nombre de la Beneficiaria: </b>
+                  <h4 class="text-success">
+                      <b>{{subsidio.embarazo.beneficiarioCondicion.beneficiario.primerApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.segundoApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.nombres}}</b>
+                  </h4>
                 </div>
-                <div class="col-md-6">
-                  <b>
-                    <label class="text-info mr-2">NOMBRE COMPLETO:</label>
-                    <label>
-                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.primerApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.segundoApellido + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.nombres}}
-                    </label>
-                  </b>
+                <div class="col-md-4">
+                  <p class="card-text" *ngIf="menorDeEdadMensaje.length != 0" 
+                  style="background-color:blue;color:white;font-size:10pt; font-family:Verdana;text-align:center;">
+                      <b>{{ menorDeEdadMensaje}}</b>
+                  </p>
                 </div>
-                <div class="col-md-3">
-                  <b>
-                    <label class="text-info mr-2">FECHA NACIMEINTO:</label>
-                    <label>
-                        {{subsidio.embarazo.beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}
-                    </label>
-                  </b>
+              </div>
+              <div class="row">
+                <div class="col-md-3" *ngIf="subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento == ''">
+                  <b>Nro. Documento: </b><label style="font-size:12pt;">{{ subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento}}</label>
                 </div>
+                <div class="col-md-3" *ngIf="subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento != ''">
+                  <b>Nro. Documento: </b><label style="font-size:12pt;">{{ subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento + " " + subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento}}</label>
+                </div>
+                <div class="col-md-3"><b>Nacimiento: </b><label style="font-size:12pt;">{{subsidio.embarazo.beneficiarioCondicion.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</label></div>
+                <div class="col-md-3"><b>Celular: </b><label style="font-size:12pt;">{{ subsidio.embarazo.beneficiarioCondicion.beneficiario.celular}}</label></div>
               </div>
             </div>
         </div>
-      </div>
-      <div class="col-md-1 text-right">
-        <a 
-        href="javascript:void(0)" 
-        title="VOLVER AL ADMINISTRADOR DE BENEFICIARIOS" 
-        class="btn btn-md btn-black" 
-        [routerLink]="[ruta, subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]">
-            <i class="fa fa-arrow-left"></i>
-        </a>
-      </div>
+        <div class="row">
+            <div class="col-md-12 text-right">
+              <a 
+              href="javascript:void(0)" 
+              title="VOLVER AL ADMINISTRADOR DE BENEFICIARIOS" 
+              class="btn btn-md btn-black" 
+              [routerLink]="[ruta, subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]">
+                  <i class="fa fa-arrow-left"></i>
+              </a>
+            </div>
+        </div>
     </div>
+</div>
 
+  <div class="panel-body">
+    
     <!-- parametros de busqueda -->
     <div class="row">
         <div class="col-md-3 text-left">Total encontrados {{total}}</div>
@@ -58,7 +58,7 @@
               name="documentoB" class="form-control"
               placeholder="Documento Identidad" #documentoB="ngModel"
               [ngClass]="{'is-invalid': documentoB?.errors && (documentoB?.touched || documentoB?.dirty),
-              'is-valid':documentoB?.valid}" 
+              'is-valid':documentoB?.valid}"
               (ngModelChange)="buscarBeneficiario.nroDocumento = $event.toUpperCase()">
             <h2> - </h2>
             <input
@@ -342,12 +342,11 @@
           </div>
         </div>
 
-        <div class="col-md-7">
+        <div class="col-md-8">
           <div class="panel panel-warning">
             <div class="panel-heading">Datos Complementários</div>
             <div class="panel-body">
               <div class="row">
-
                 <div class="col-md-4">
                   <label for="correoElectronico">Pais</label>
                   <select 
@@ -389,29 +388,47 @@
                   autocomplete="off"
                   (ngModelChange)="titular.beneficiario.celular = $event.toUpperCase()">
                 </div>
-
-                <div class="col-md-12">
-                  <label for="direccion">Dirección</label>
-                  <input
-                  type="text" 
-                  [disabled]="!bloquearDatos"
-                  [(ngModel)]="titular.beneficiario.direccion"
-                  name="direccion" 
-                  class="form-control" 
-                  #direccion="ngModel"
-                  [ngClass]="{'is-invalid animated shake': direccion?.errors && (direccion?.touched || direccion?.dirty),
-                  'is-valid':direccion?.valid}"
-                  autocomplete="off"
-                  (ngModelChange)="titular.beneficiario.direccion = $event.toUpperCase()"
-                  required>
-                </div>
-
               </div>
+              <p>
+              <div class="row">
+                  <div class="col-md-3">
+                      <label>Pueblo Indigena Originario Campesino (PIOC)</label>
+                  </div>
+                  <div class="col-md-2">
+                      <select 
+                      name="pioc" 
+                      [disabled]="!bloquearDatos"
+                      class="form-control" 
+                      [(ngModel)]="titular.beneficiario.pioc" 
+                      #pioc="ngModel">
+                          <option value="true">SI</option>
+                          <option value="false">NO</option>
+                      </select>
+                  </div>
+                  <div class="col-md-1">
+                      <b class="text-danger">*</b><label>Dirección</label>
+                  </div>
+                  <div class="col-md-6">
+                    <input
+                    type="text" 
+                    [disabled]="!bloquearDatos"
+                    [(ngModel)]="titular.beneficiario.direccion"
+                    name="direccion" 
+                    class="form-control" 
+                    #direccion="ngModel"
+                    [ngClass]="{'is-invalid animated shake': direccion?.errors && (direccion?.touched || direccion?.dirty),
+                    'is-valid':direccion?.valid}"
+                    autocomplete="off"
+                    (ngModelChange)="titular.beneficiario.direccion = $event.toUpperCase()"
+                    required>
+                  </div>
+              </div>
+
             </div>
           </div>
         </div>
 
-        <div class="col-md-5">
+        <div class="col-md-4">
           <div class="panel panel-info">
             <div class="panel-heading">Causa de la Autorización</div>
             <div class="panel-body">
@@ -455,6 +472,7 @@
             </div>
           </div>
         </div>
+
       </div>
     </form>
   </div>
@@ -500,16 +518,15 @@
             <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
           </div>
           <table class="table table-bordered" *ngIf="asignacionesTitularSuppvHistorial?.length>0">
-            <thead>
+            <thead style="background-color: #c5c4c4;">
                 <tr>
-                    <th class="text-info">Nro.</th>
-                    <th colspan="2" class="text-center text-info" style="background-color: #423131;">Datos Subsidio</th>
-                    <th colspan="6" class="text-center text-info" style="background-color: #474747;">Datos personales de los Tutores</th>
-                    <th class="text-info">Estado</th>
-                    <th class="text-info">Opciones</th>
+                    <th rowspan="2" class="text-blue" valign="top">Nro.</th>
+                    <th colspan="2" class="text-center text-blue">Datos Subsidio</th>
+                    <th colspan="6" class="text-center text-blue">Datos personales de los Tutores</th>
+                    <th rowspan="2" class="text-blue" valign="top">Estado</th>
+                    <th rowspan="2" class="text-blue" valign="top">Opciones</th>
                 </tr>
                 <tr>
-                  <th ></th>
                   <th>Número Embarazo</th>
                   <th>F.U.M.</th>
                   <th>Número Documento</th>
@@ -518,8 +535,6 @@
                   <th>Nombres</th>
                   <th>Fecha Nacimiento</th>
                   <th>Genero</th>
-                  <th ></th>
-                  <th ></th>
                 </tr>
             </thead>
             <tbody>
@@ -527,7 +542,12 @@
                     <td>{{i + 1}}</td>
                     <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.numeroEmbarazo}}</b></td>
                     <td><b>{{asignacionTitularSuppvHistorial.subsidio.embarazo.fechaUltimaMenstruacion | date:'dd/MM/yyyy'}}</b></td>
-                    <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nroDocumento}}</td>
+                    <td *ngIf="subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento == ''">
+                      {{asignacionTitularSuppvHistorial.titular.beneficiario.nroDocumento}}
+                    </td>
+                    <td *ngIf="subsidio.embarazo.beneficiarioCondicion.beneficiario.complemento != ''">
+                      {{asignacionTitularSuppvHistorial.titular.beneficiario.nroDocumento +"-"+ asignacionTitularSuppvHistorial.titular.beneficiario.complemento}}
+                    </td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.primerApellido}}</td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.segundoApellido}}</td>
                     <td>{{asignacionTitularSuppvHistorial.titular.beneficiario.nombres}}</td>

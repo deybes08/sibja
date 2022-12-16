@@ -46,4 +46,10 @@ public class PuntoDistribucionSedemServiceImpl implements IPuntoDistribucionSede
     public Page<PuntoDistribucionSedem> findByMunicipioIdMunicipio(Long idMunicipio, Pageable pageable) {
         return puntoDistribucionSedemDao.findByMunicipioIdMunicipio(idMunicipio, pageable);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public PuntoDistribucionSedem findByCodigoPuntoDistribucion(String codigo) {
+        return puntoDistribucionSedemDao.findByCodigoPuntoDistribucion(codigo);
+    }
 }
