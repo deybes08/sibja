@@ -56,24 +56,26 @@
                 </td>
                 <td class="text-center">
                   <a
-                  *ngIf="tipoMemorandum.idTipoMemorandum!=1 && tipoMemorandum.idTipoMemorandum!=4 && tipoMemorandum.idTipoMemorandum!=5 "
-                  href="javascript:void(0)"
-                  class="btn btn-sm btn-warning mr-1"
-                  title="EDITAR REGISTRO"
-                  (click)="amTipoMemorandum(tipoMemorandum,am)">
-                    <i class="fa fa-edit">
-                      <span class="d-none d-lg-inline ml-1">Editar</span>
-                    </i>
+                    *ngIf="!tipoMemorandum.habilitarParaMedico"
+                    href="javascript:void(0)"
+                    class="btn btn-sm btn-warning mr-1"
+                    title="EDITAR REGISTRO"
+                    (click)="amTipoMemorandum(tipoMemorandum,am)"
+                  >
+                      <i class="fa fa-edit">
+                        <span class="d-none d-lg-inline ml-1">Editar</span>
+                      </i>
                   </a>
                   <a
-                  *ngIf="tipoMemorandum.idTipoMemorandum!=1 && tipoMemorandum.idTipoMemorandum!=4 && tipoMemorandum.idTipoMemorandum!=5 "
-                  href="javascript:void(0)"
-                  class="btn btn-sm btn-danger"
-                  title="ELIMINAR REGISTRO"
-                  (click)="delete(tipoMemorandum)">
-                    <i class="fa fa-trash">
-                      <span class="d-none d-lg-inline ml-1">Eliminar</span>
-                    </i>
+                    *ngIf="!tipoMemorandum.habilitarParaMedico"
+                    href="javascript:void(0)"
+                    class="btn btn-sm btn-danger"
+                    title="ELIMINAR REGISTRO"
+                    (click)="delete(tipoMemorandum)"
+                  >
+                      <i class="fa fa-trash">
+                        <span class="d-none d-lg-inline ml-1">Eliminar</span>
+                      </i>
                   </a>
                 </td>
               </tr>
@@ -111,6 +113,14 @@
             <strong *ngIf="descripcion?.errors?.required">
               Campo requerido
             </strong>
+          </div>
+        </div>
+        <div class="form-group row">
+          <div class="col-md-12">
+            <div class="checkbox checkbox-css ml-2">
+              <input type="checkbox" name="habilitarParaMedico" id="habilitarParaMedico"[(ngModel)]="tipoMemorandum.habilitarParaMedico">
+              <label for="habilitarParaMedico">Habilitar para médico</label>
+            </div>
           </div>
         </div>
       </div>

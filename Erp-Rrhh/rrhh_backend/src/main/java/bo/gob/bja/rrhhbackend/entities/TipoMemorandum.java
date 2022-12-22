@@ -22,6 +22,8 @@ public class TipoMemorandum implements Serializable{
     @Column(name = "id_tipo_memorandum")
     private Long idTipoMemorandum;
     private String descripcion;
+    @Column(name = "habilitar_para_medico", columnDefinition = "boolean default false")
+    private Boolean habilitarParaMedico = false;
 
     /********************AUDITORIA********************************/
     @Column(columnDefinition = "boolean default true", nullable = false, name = "estado_registro")

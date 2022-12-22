@@ -89,6 +89,7 @@ public class TipoMemorandumRestCtrl {
 
         try {
             tipoMemorandumActual.setDescripcion(tipoMemorandum.getDescripcion());
+            tipoMemorandumActual.setHabilitarParaMedico(tipoMemorandum.getHabilitarParaMedico());
             tipoMemorandumUpdate = tipoMemorandumService.save(tipoMemorandumActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
