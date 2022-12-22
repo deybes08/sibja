@@ -23,7 +23,7 @@
               title="VOLVER A FILE PERSONAL"
               class="btn btn-md btn-black ml-1"
               [routerLink]="[ruta]"
-              *ngIf="tipo != 'contrato'"
+              *ngIf="tipo != 'contrato' && tipo != undefined"
             >
               <i class="fa fa-arrow-left"></i>
             </a>
