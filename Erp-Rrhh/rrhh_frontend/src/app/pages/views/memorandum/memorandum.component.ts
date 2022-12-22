@@ -175,10 +175,11 @@ export class MemorandumComponent implements OnInit {
 
   }
 
+  // solo recupera los tipo de memorandums para medico (ROTACION, DESIGNACION, TRANSFERENCIA, ASIGNACION)
   getAllTipoMemorandums() {
     this.tipoMemorandumService.getAllTipoMemorandum()
       .subscribe((response) => {
-        this.tipoMemorandums = response.filter(memo => memo.idTipoMemorandum !== 2 && memo.idTipoMemorandum !== 3);
+        this.tipoMemorandums = response.filter(memo => memo.habilitarParaMedico);
       });
   }
 
@@ -207,7 +208,7 @@ export class MemorandumComponent implements OnInit {
       this.habilitarBotonNuevoMemorandum = data.some(memo => memo.cerrado === false);
     });
   }
-  
+
   getCondicionLaboral() {
     this.condicionLaboralService.getCondicionLaboral(this.filePersonal).subscribe((condicionlaboral) => {
       this.condicionLaboral = condicionlaboral;
