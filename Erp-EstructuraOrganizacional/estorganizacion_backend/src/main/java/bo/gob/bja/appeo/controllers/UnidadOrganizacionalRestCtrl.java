@@ -90,8 +90,8 @@ public class UnidadOrganizacionalRestCtrl {
     
     @GetMapping("uo/da/{idda}")
     public List<UnidadOrganizacional> findByDirecccionAdministrativa(@PathVariable Long idda){         
-        return uoService.findByDirecccionAdministrativa(idda);
-    }
+        return uoService.findByDirecccionAdministrativa(idda);        
+    }       
     
     @GetMapping("uo/page/{idda}/{page}/{descripcion}")
     public Page<UnidadOrganizacional> index(@PathVariable Long idda, @PathVariable Integer page, @PathVariable String descripcion){
@@ -216,6 +216,18 @@ public class UnidadOrganizacionalRestCtrl {
             logger.error("Error");
             logger.error(e.toString());
         }
+    }       
+    
+    @GetMapping("uo/asignados/porDepto")
+    public List<UnidadOrganizacional> uoAsignados(){
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();   
+        return uoService.infraestructuraPorUsuario(auth.getName());        
+    }
+    
+     @GetMapping("uo/asignados/porDeptoCompleto")
+    public List<UnidadOrganizacional> uoAsignadosCompleto(){
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();   
+        return uoService.infraestructuraPorUsuarioCompleto(auth.getName());        
     }
     
 }

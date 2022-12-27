@@ -46,6 +46,7 @@ import {
   GestorArchivosCondicionLaboralComponent
 } from './pages/views/condicionlaboral/gestor-archivos-condicion-laboral/gestor-archivos-condicion-laboral.component';
 import { ReporteAcefaliasMunicipiosComponent } from './pages/views/reportes-personal/reporteAcefaliasMunicipios/reporte-acefalias-municipios.component';
+import {MemorandumOtrosComponent} from './pages/views/memorandum-otros/memorandum-otros.component';
 
 
 // Home
@@ -77,7 +78,7 @@ const routes: Routes = [
   { path: 'institucion', component: InstitucionComponent, canActivate: [AuthGuard], data: { title: 'Institucion' } },
   { path: 'titulo/:idempleado/:tipo', component: TituloComponent, data: { title: 'Titulo' } },
   { path: 'curso/:idempleado/:tipo', component: CursoComponent, data: { title: 'Curso' } },
-  { path: 'cas/:idempleado', component: CasComponent, data: { title: 'Cas' } },
+  { path: 'cas/:idempleado/:tipo', component: CasComponent, data: { title: 'Cas' } },
   { path: 'documento/:idempleado/:tipo', component: DocumentoComponent, data: { title: 'Documento' } },
   { path: 'requisito', component: RequisitoComponent, canActivate: [AuthGuard], data: { title: 'Requisito' } },
   { path: 'oficina', component: OficinaComponent, canActivate: [AuthGuard], data: { title: 'Oficina' } },
@@ -93,10 +94,11 @@ const routes: Routes = [
   { path: 'autorizarPermisosEspeciales', component: AutorizarPermisosEspecialesComponent, canActivate: [AuthGuard], data: { title: 'Autorizar Permisos Especiales' } },
   { path: 'modalidad', component: ModalidadComponent, canActivate: [AuthGuard], data: { title: 'Modalidad' } },
   { path: 'experiencialaboral/:idempleado/:tipo', component: ExperienciaLaboralComponent, data: { title: 'Experiencia Laboral' } },
-  { path: 'gestorarchivos/:idempleado', component: GestorArchivosComponent, data: { title: 'Gestor de Archivos' } },
+  { path: 'gestorarchivos/:idempleado/:tipo', component: GestorArchivosComponent, data: { title: 'Gestor de Archivos' } },
   { path: 'gestorarchivosmemorandum/:idempleado/:tipo', component: GestorArchivosMemorandumComponent, data: { title: 'Gestor de Archivos Memorandum' } },
-  { path: 'gestorarchivoscondicion/:idempleado', component: GestorArchivosCondicionLaboralComponent, data: { title: 'Gestor de Archivos Condicion Laboral' } },
+  { path: 'gestorarchivoscondicion/:idempleado/:tipo', component: GestorArchivosCondicionLaboralComponent, data: { title: 'Gestor de Archivos Condicion Laboral' } },
   { path: 'acefaliasMunicipios', component: ReporteAcefaliasMunicipiosComponent, canActivate: [AuthGuard], data: { title: 'Acefalias Por Municipios' } },
+  { path: 'memorandumotros/:idempleado/:tipo', component: MemorandumOtrosComponent, canActivate: [AuthGuard], data: { title: 'Memorandum' } },
 ];
 
 @NgModule({

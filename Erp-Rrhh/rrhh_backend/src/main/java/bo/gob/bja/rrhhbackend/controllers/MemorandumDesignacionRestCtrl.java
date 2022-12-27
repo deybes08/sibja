@@ -263,8 +263,6 @@ public class MemorandumDesignacionRestCtrl {
         datos.put("idmemorandum", id);
         datos.put("tipo", "pdf");
 
-        System.out.println("datos" + datos);
-
         try (Connection conexion = primaryDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
@@ -306,5 +304,18 @@ public class MemorandumDesignacionRestCtrl {
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         response.put("memorandumDesignacion", memorandunDesignacionUpdate);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
+    @GetMapping("/memorandumDesignacion/page/{page}/{idFilePersonal}/{nroMemorandum}")
+    public Page<MemorandumDesignacion> findMemorandumsDesignacion(@PathVariable Integer page,
+                                                                 @PathVariable String nroMemorandum,
+                                                                 @PathVariable Long idFilePersonal) {
+
+        if (nroMemorandum.equals("*")) {
+            nroMemorandum = "%";
+        }
+
+        return memorandumDesignacionService.findByMemorandumsDesignacionByFilePersonal(idFilePersonal,
+                nroMemorandum.toUpperCase(), PageRequest.of(page, 12));
     }
 }

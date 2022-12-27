@@ -52,4 +52,9 @@ public class MemorandumDesignacionServiceImpl implements IMemorandumDesignacionS
     public List<MemorandumDesignacion> bajaMemorandum(Long id_file_personal) {
         return memorandumDesignacionDao.bajaMemorandum(id_file_personal);
     }
+
+    @Override
+    public Page<MemorandumDesignacion> findByMemorandumsDesignacionByFilePersonal(Long idFilePersonal, String nroMemorandum, Pageable pageable) {
+        return memorandumDesignacionDao.findByMemorandumsDesignacionByFilePersonal(idFilePersonal, nroMemorandum, pageable);
+    }
 }

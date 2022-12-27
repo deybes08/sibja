@@ -36,4 +36,24 @@ public interface IMemorandumDesigancionDao extends JpaRepository<MemorandumDesig
     @Query(value = " select * from rrhh.f_baja_memorandum(:id_file_personal); ", nativeQuery = true)
     List<MemorandumDesignacion> bajaMemorandum(Long id_file_personal);
 
+    @Query(value = "select m.*, md.* \n"
+            + "from rrhh.memorandum_designacion md \n"
+            + "inner join rrhh.memorandum m on md.id_memorandum = m.id_memorandum \n"
+            + "inner join rrhh.tipo_memorandum tm on tm.id_tipo_memorandum = m.id_tipo_memorandum \n"
+            + "inner join rrhh.condicion_laboral cl on cl.id_condicion_laboral = m.id_condicion_laboral \n"
+            + "inner join rrhh.file_personal fp on fp.id_file_personal = cl.id_file_personal \n"
+            + "where upper(m.nro_memorandum) like concat('%', :nroMemorandum, '%') \n"
+            + "and fp.id_file_personal = :idFilePersonal"
+            + " order by m.id_memorandum desc",
+            countQuery = "select count(md.*) \n"
+                    + "from rrhh.memorandum_designacion md \n"
+                    + "inner join rrhh.memorandum m on md.id_memorandum = m.id_memorandum \n"
+                    + "inner join rrhh.tipo_memorandum tm on tm.id_tipo_mem7orandum = m.id_tipo_memorandum \n"
+                    + "inner join rrhh.condicion_laboral cl on cl.id_condicion_laboral = m.id_condicion_laboral \n"
+                    + "inner join rrhh.file_personal fp on fp.id_file_personal = cl.id_file_personal \n"
+                    + "where upper(m.nro_memorandum) like concat('%', :nroMemorandum, '%') \n"
+                    + "and fp.id_file_personal = :idFilePersonal",
+            nativeQuery = true)
+    Page<MemorandumDesignacion> findByMemorandumsDesignacionByFilePersonal(Long idFilePersonal, String nroMemorandum,
+                                                                           Pageable pageable);
 }
