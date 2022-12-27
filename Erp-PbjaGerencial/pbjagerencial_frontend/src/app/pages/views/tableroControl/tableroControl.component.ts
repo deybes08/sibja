@@ -158,7 +158,7 @@ export class TableroControlComponent implements OnInit {
 
   getpagosSintesis(depto){
 
-    this.tableroControlService.getpagosSintesis(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
+    this.tableroControlService.getpagosSintesis(this.fechaInicio,this.fechaFinActual,depto).subscribe((response) => {
       this.dPagos = response;
 
       this.stackedChartDataPagosMonto = [];
@@ -186,7 +186,7 @@ export class TableroControlComponent implements OnInit {
   }
 
   getacivacionSintesisxMes(depto){
-    this.tableroControlService.getacivacionSintesisxMes(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
+    this.tableroControlService.getacivacionSintesisxMes(this.fechaInicio,this.fechaFinActual,depto).subscribe((response) => {
      
       this.dActivacions = response;
 
@@ -216,7 +216,7 @@ export class TableroControlComponent implements OnInit {
   }
 
   getactivacionPagosMontos(depto){
-    this.tableroControlService.getactivacionPagosMontos(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
+    this.tableroControlService.getactivacionPagosMontos(this.fechaInicio,this.fechaFinActual,depto).subscribe((response) => {
       this.dactivacionPagos = response;
 
       this.dmontoActivado = this.dactivacionPagos[0].totalActivado ;
