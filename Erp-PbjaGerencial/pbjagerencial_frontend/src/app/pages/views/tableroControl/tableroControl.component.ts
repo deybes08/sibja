@@ -158,7 +158,7 @@ export class TableroControlComponent implements OnInit {
 
   getpagosSintesis(depto){
 
-    this.tableroControlService.getpagosSintesis(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
+    this.tableroControlService.getpagosSintesis(this.fechaInicio,this.fechaFinActual,depto).subscribe((response) => {
       this.dPagos = response;
 
       this.stackedChartDataPagosMonto = [];
@@ -186,7 +186,7 @@ export class TableroControlComponent implements OnInit {
   }
 
   getacivacionSintesisxMes(depto){
-    this.tableroControlService.getacivacionSintesisxMes(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
+    this.tableroControlService.getacivacionSintesisxMes(this.fechaInicio,this.fechaFinActual,depto).subscribe((response) => {
      
       this.dActivacions = response;
 
@@ -216,22 +216,22 @@ export class TableroControlComponent implements OnInit {
   }
 
   getactivacionPagosMontos(depto){
-    this.tableroControlService.getactivacionPagosMontos(this.fechaInicio,this.fechaFin,depto).subscribe((response) => {
+    this.tableroControlService.getactivacionPagosMontos(this.fechaInicio,this.fechaFinActual,depto).subscribe((response) => {
       this.dactivacionPagos = response;
 
-      this.dmontoActivado = this.dactivacionPagos[0].totalActivado - this.dactivacionPagos[0].montoRevertidoAbono;
+      this.dmontoActivado = this.dactivacionPagos[0].totalActivado ;
       this.dmontoPagado = this.dactivacionPagos[0].totalPagado;
       this.dporcentajeActivadoPresupuesto = ((this.dmontoActivado / this.dpresupuesto) * 100).toFixed(2); 
       this.dporcentajePagadoPresupuesto = ((this.dmontoPagado / this.dpresupuesto) * 100).toFixed(2);  
       let dporcentajePresuouestoFaltante = (100 - this.dporcentajePagadoPresupuesto).toFixed(2); 
 
-      this.dmontoPorCobrar = (this.dmontoActivado - this.dmontoPagado);  
+      this.dmontoPorCobrar = (this.dmontoActivado - this.dmontoPagado) - this.dactivacionPagos[0].montoRevertido;  
       this.dporcentajemontoPorCobrar = ((this.dmontoPorCobrar / this.dmontoActivado) * 100).toFixed(2);  
       this.dporcentajeAvance = ((this.dmontoPagado / this.dmontoActivado) * 100).toFixed(2);  
 
       this.donutChartDataActivacionPago = [
-        { key: 'Total Activado', y : this.dactivacionPagos[0].totalActivado, 'color': '#00acac'},
-        { key: 'Total Pagado', y : this.dactivacionPagos[0].totalPagado, 'color': '#32a932'}
+        { key: 'Total Pagado', y : this.dactivacionPagos[0].totalPagado, 'color': '#00acac'},
+        { key: 'Monto por Cobrar', y : this.dmontoPorCobrar, 'color': '#32a932'}
       ];
       
       this.donutChartDataPresupuesto = [
