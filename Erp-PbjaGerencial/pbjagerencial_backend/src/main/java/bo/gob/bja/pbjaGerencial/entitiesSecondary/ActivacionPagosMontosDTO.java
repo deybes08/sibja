@@ -17,6 +17,6 @@ public class ActivacionPagosMontosDTO implements Serializable{
 	private Integer gestion;
 	private Integer totalActivado;
 	private Integer totalPagado;
-	private Integer montoRevertidoAbono;
+	private Integer montoRevertido;
 	
 }

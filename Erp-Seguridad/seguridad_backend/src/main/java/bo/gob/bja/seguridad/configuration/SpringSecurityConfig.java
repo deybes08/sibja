@@ -19,7 +19,7 @@ public class SpringSecurityConfig extends WebSecurityConfigurerAdapter{
     private UserDetailsService usuarioService;
     
     @Value("${spring.profiles.active}")
-    private String profile;
+    private String profile; 
 
     @Bean
     public BCryptPasswordEncoder passwordEncoder(){
