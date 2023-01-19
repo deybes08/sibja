@@ -27,7 +27,7 @@ public class JwtConfig {
             + "qvD10t8CgYEAsB74JRXfwgYMgTZBK+nAQZ8Ol4DeUI6wYaV3PGuYrX+gjVONaqec\n"
             + "tYP+QhnyI7dcvWruiLCLSuSdw0y/ez71QCg1RRur1p4eEi4udAZLoSu+Dl/IIDGJ\n"
             + "qFXT+1d4Ql+LALHUI5pSD0yQlpmXIG/gSWw9bjWef94PEvO9CTqFxj4=\n" 
-            + "-----END RSA PRIVATE KEY-----"; 
+            + "-----END RSA PRIVATE KEY-----";  
 
     public static final String RSA_PUBLICA = "-----BEGIN PUBLIC KEY-----\n"
             + "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuCWjUqeQT0xrYz6mFLU5\n"
