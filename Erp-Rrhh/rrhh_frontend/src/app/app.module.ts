@@ -95,6 +95,7 @@ import { NZ_I18N, es_ES } from 'ng-zorro-antd/i18n';
 import { NzDrawerModule } from 'ng-zorro-antd/drawer';
 import { CabeceraPerfilComponent } from './components/cabecera-perfil/cabecera-perfil.component';
 import { MemorandumOtrosComponent } from './pages/views/memorandum-otros/memorandum-otros.component';
+import { TipoAdendaComponent } from './pages/views/tipo-adenda/tipo-adenda.component';
 
 @NgModule({
   declarations: [
@@ -154,7 +155,8 @@ import { MemorandumOtrosComponent } from './pages/views/memorandum-otros/memoran
     GestorArchivosCondicionLaboralComponent,
     ReporteAcefaliasMunicipiosComponent,
     CabeceraPerfilComponent,
-    MemorandumOtrosComponent
+    MemorandumOtrosComponent,
+    TipoAdendaComponent
   ],
   imports: [
     AppRoutingModule,

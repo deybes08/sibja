@@ -264,6 +264,7 @@
               <th>Coordinación</th>
               <th>Piso</th>
               <th>Área</th>
+              <th>Ampliación</th>
               <th>Estado</th>
               <th>Obciones</th>
             </tr>
@@ -279,8 +280,20 @@
               <td>{{ contrato.oficina.piso.nombre }}</td>
               <td>{{ contrato.oficina.descripcion }}</td>
               <td>
-                <label class="label label-danger" *ngIf="!contrato.estado" >INACTIVO</label>
-                <label class="label label-success" *ngIf="contrato.estado" >ACTIVO</label>
+                <span class="badge badge-info"
+                  *ngIf="contrato.adenda">CON ADENDA
+                </span>
+                <span class="badge badge-default"
+                  *ngIf="!contrato.adenda">SIN ADENDA
+                </span>
+              </td>
+              <td>
+                <span class="badge badge-danger"
+                  *ngIf="!contrato.estado">INACTIVO
+                </span>
+                <span class="badge badge-success"
+                  *ngIf="contrato.estado">ACTIVO
+                </span>
               </td>
               <td>
                 <a
@@ -297,7 +310,7 @@
                   title="EDITAR"
                   (click)="amContrato(contrato,tipoContrato,am)"
                   [hidden]="!contrato.estado">
-                  <i class="fa fa-arrow-circle-down"></i>
+                  <i class="fa fa-edit"></i>
                 </a>
                 <button
                   class="btn btn-sm btn-primary ml-1"
@@ -307,6 +320,14 @@
                   [disabled]="!contrato.estado"
                 >
                   <i class="fa fa-upload"></i>
+                </button>
+                <button
+                  class="btn btn-sm btn-blue ml-1"
+                  href="javascript:void(0)"
+                  title="ADENDA"
+                  (click)="addAdenda(addAdendaM)"
+                >
+                  <i class="fa fa-calendar-check"></i>
                 </button>
               </td>
             </tr>
@@ -891,3 +912,134 @@
     </div>
   </div>
 </ng-template>
+
+<!--Modal Adenda-->
+<ng-template #addAdendaM let-c="close" let-d="dismiss" >
+  <div class="modal-header bg-info text-white">
+      <h4 class="modal-title">{{ titulo }}</h4>
+  </div>
+  <div class="modal-body">
+      <div class="row">
+          <p class="text text-danger">(*) Campos Obligatorios</p>
+      </div>
+      <form #myForm="ngForm">
+            <div class="d-flex ml-5">
+              <ul ngbNav #nav="ngbNav" class="nav-pills" orientation="vertical">
+                <li ngbNavItem="nuevaAdenda">
+                  <a ngbNavLink>Nueva Adenda</a>
+                  <ng-template ngbNavContent>
+                    <div class="row col-md-12 ml-1 mt-3 mb-3">
+                      <div class="col-md-8">
+                        <b class="text-danger">*</b>
+                        <label>Número de contrato adenda</label>
+                        <input
+                        type="text"
+                        [(ngModel)]="adenda.nroContratoAdenda"
+                        name="nroContratoAdenda"
+                        class="form-control"
+                        placeholder="C-PBJA-4585"
+                        #nroAdenda="ngModel"
+                        [ngClass]="{'is-invalid animated shake': nroAdenda?.errors && (nroAdenda?.touched || nroAdenda?.dirty),
+                        'is-valid':nroAdenda?.valid}"
+                        (ngModelChange)="adenda.nroAdenda = $event.toUpperCase()"
+                        required>
+                        <div class="invalid-feedback">
+                            <strong *ngIf="nroAdenda?.errors?.required">Campo requerido</strong>
+                        </div>
+                      </div>
+                      <div class="col-md-4">
+                        <b class="text-danger">*</b>
+                        <label>Tipo adenda</label>
+                        <input
+                        type="text"
+                        [(ngModel)]="adenda.nroContratoAdenda"
+                        name="nroContratoAdenda"
+                        class="form-control"
+                        placeholder="C-PBJA-4585"
+                        #nroAdenda="ngModel"
+                        [ngClass]="{'is-invalid animated shake': nroAdenda?.errors && (nroAdenda?.touched || nroAdenda?.dirty),
+                        'is-valid':nroAdenda?.valid}"
+                        (ngModelChange)="adenda.nroAdenda = $event.toUpperCase()"
+                        required>
+                        <div class="invalid-feedback">
+                            <strong *ngIf="nroAdenda?.errors?.required">Campo requerido</strong>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="row col-md-12 ml-3 mb-3 align-items-center">
+                      <div class="col-md-6">
+                        <div>
+                          <b class="text-danger">*</b>
+                          <label for="fechanacimiento">Fecha Inicio</label>
+                        </div>
+                        <input
+                        [matDatepicker]="fechaInicioDatepicker"
+                        class="form-control"
+                        [(ngModel)]="adenda.fechaInicio"
+                        name="fechaInicio"
+                        style="display: inline; width:70%"
+                        #fechaInicio="ngModel"
+                        [ngClass]="{'is-invalid animated shake': fechaInicio?.errors && (fechaInicio?.touched || fechaInicio?.dirty), 'is-valid':fechaInicio?.valid}"
+                        readonly
+                        required>
+                        <mat-datepicker-toggle [for]="fechaInicioDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
+                        <mat-datepicker #fechaInicioDatepicker></mat-datepicker>
+                        <div class="invalid-feedback">
+                            <strong *ngIf="fechaInicio?.errors?.required">Campo requerido</strong>
+                        </div>
+                      </div>
+
+                      <div class="col-md-6">
+                        <div>
+                          <b class="text-danger">*</b>
+                          <label for="fechanacimiento">Fecha Fin</label>
+                        </div>
+                        <input
+                        [matDatepicker]="fechaFinDatepicker"
+                        class="form-control"
+                        [(ngModel)]="adenda.fechaFin"
+                        name="fechaFin"
+                        style="display: inline; width:70%"
+                        #fechaFin="ngModel"
+                        [ngClass]="{'is-invalid animated shake': fechaFin?.errors && (fechaFin?.touched || fechaFin?.dirty), 'is-valid':fechaFin?.valid}"
+                        readonly
+                        required>
+                        <mat-datepicker-toggle [for]="fechaFinDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
+                        <mat-datepicker #fechaFinDatepicker></mat-datepicker>
+                        <div class="invalid-feedback">
+                            <strong *ngIf="fechaFin?.errors?.required">Campo requerido</strong>
+                        </div>
+                      </div>
+                    </div>
+                  </ng-template>
+                </li>
+                <li ngbNavItem="middle">
+                  <a ngbNavLink>Lista de Adendas</a>
+                  <ng-template ngbNavContent>
+                    
+                  </ng-template>
+                </li>
+              </ul>
+            
+              <div [ngbNavOutlet]="nav" class="ms-4 bg-blue-transparent-1"></div>
+            </div>
+      </form>
+  </div>
+  <div class="modal-footer">
+      <button
+      class="btn btn-success"
+      (click)="createPlanta()"
+      [disabled]="myForm.invalid">
+          <i class="fas fa-check"></i>
+          Guardar
+      </button>
+
+      <button
+      class="btn btn-danger"
+      (click)="close()">
+          <i class="fas fa-times"></i>
+          Cerrar
+      </button>
+  </div>
+</ng-template>
+<!--Fin Modal Adenda-->

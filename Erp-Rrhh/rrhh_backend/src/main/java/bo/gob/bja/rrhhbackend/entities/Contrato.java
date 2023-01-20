@@ -25,8 +25,12 @@ public class Contrato extends CondicionLaboral {
     private LocalDate fechaInicio;
     @Column(name = "fecha_fin", nullable = false)
     private LocalDate fechaFin;
+    @Column(name = "fecha_vigencia")
+    private LocalDate fechaVigencia;
     @Column(name = "nro_contrato", nullable = false)
     private String nroContrato;
+    @Column(name = "adenda")
+    private Boolean adenda;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

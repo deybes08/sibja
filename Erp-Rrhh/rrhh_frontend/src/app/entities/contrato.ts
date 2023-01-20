@@ -6,6 +6,7 @@ export class Contrato extends CondicionLaboral{
     fechaInicio: Date;
     fechaFin: Date;
     nroContrato: string;
+    adenda: boolean;
 
     tipoContrato: TipoContrato;
 }

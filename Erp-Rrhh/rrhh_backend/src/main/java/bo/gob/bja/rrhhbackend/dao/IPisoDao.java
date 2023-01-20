@@ -6,7 +6,6 @@ import bo.gob.bja.rrhhbackend.entities.Infraestructura;
 import bo.gob.bja.rrhhbackend.entities.Piso;
 
 public interface IPisoDao extends JpaRepository<Piso, Long> {
-    List<Piso> findByInfraestructura(Infraestructura infraestructura);   
     
-
+    List<Piso> findByInfraestructura(Infraestructura infraestructura);   
 }

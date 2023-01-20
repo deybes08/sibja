@@ -1,6 +1,7 @@
 package bo.gob.bja.rrhhbackend.entities;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -12,10 +13,10 @@ import javax.persistence.Inheritance;
 import javax.persistence.InheritanceType;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.PrePersist;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import java.time.LocalDate;
 
 import lombok.Data;
 
@@ -50,4 +51,15 @@ public class CondicionLaboral implements Serializable {
     
     @Column(name = "fecha_ingreso")
     private LocalDate fechaIngreso;
+
+    @Column(name = "fecha_registro")
+    private LocalDate fechaRegistro;
+
+    @Column(name = "fecha_recindir")
+    private LocalDate fechaRecindir;
+
+    @PrePersist
+    public void prePersist() {
+        fechaRegistro = LocalDate.now();
     }
+}

@@ -30,6 +30,7 @@ import { Oficina } from '../../../entities/oficina';
 import {getArchivoTamanioUnidad, getTamanioArchivo, validarTipoArchivo} from '../experiencia-laboral/CalculosUploadFile';
 import {HttpEventType} from '@angular/common/http';
 import {Opciones} from '../../../components/cabecera-perfil/Opciones';
+import { Adenda } from '../../../entities/Adenda';
 
 @Component({
   selector: 'app-condicionlaboral',
@@ -63,6 +64,8 @@ export class CondicionlaboralComponent implements OnInit {
   pisos: Piso[];
   piso: Piso;
   oficinas: Oficina[];
+  adenda: Adenda;
+  adendas: Adenda[];
 
   modalOptions: NgbModalOptions;
 
@@ -648,5 +651,12 @@ export class CondicionlaboralComponent implements OnInit {
 
   obtenerCoordinacion(){
     this.infraestructura = this.unidadOrganizacional.infraestructura;
+  }
+
+  addAdenda (addAdendaM) {
+    this.ngModal.open(addAdendaM, this.modalOptions);
+    this.titulo = 'Nuevo Registro';
+    this.adenda = new Adenda();
+    this.nuevo = true;
   }
 }
