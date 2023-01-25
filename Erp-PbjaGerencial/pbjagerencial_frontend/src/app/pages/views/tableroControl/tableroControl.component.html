@@ -224,8 +224,8 @@
               <div class="widget-chart with-sidebar inverse-mode">
                 <div class="widget-chart-content bg-dark">
                   <h4 class="chart-title">
-                    Activaciones Efectuadas por Montos (Bs)
-                    <!--small>Where do our visitors come from</!--small-->
+                    Activaciones Efectuadas por Montos - {{dActivacionMonto}} (Bs) 
+                    <!---small>{{dActivacionMonto}}</!---small--->
                   </h4>
                   <div class="widget-chart-full-width nvd3-inverse-mode">
                     <nvd3 [options]="stackedChartOptionsActivacionMonto" [data]="stackedChartDataActivacionMonto"></nvd3>
@@ -240,8 +240,8 @@
               <div class="widget-chart with-sidebar inverse-mode">
                 <div class="widget-chart-content bg-dark">
                   <h4 class="chart-title">
-                    Activaciones Efectuadas por Cantidad
-                    <!--small>Where do our visitors come from</!--small-->
+                    Activaciones Efectuadas por Cantidad  - {{dActivacionCantidad}} Cant.
+                    <!--small>{{dActivacionCantidad}}</!--small-->
                   </h4>
                   <div class="widget-chart-full-width nvd3-inverse-mode">
                     <nvd3 [options]="stackedCharOptionsActivacionCantidad" [data]="stackedChartDataActivacionCantidad"></nvd3>
@@ -263,8 +263,9 @@
               <div class="widget-chart with-sidebar inverse-mode">
                 <div class="widget-chart-content bg-dark">
                   <h4 class="chart-title">
-                    Pagos Efectuados por Montos (Bs)
-                    <!--small>Where do our visitors come from</!--small-->
+                    Pagos Efectuados por Montos - {{dPagosMonto}} (Bs) 
+                    <!--small>{{dPagosMonto}}</--small-->
+
                   </h4>
                   <div class="widget-chart-full-width nvd3-inverse-mode">
                     <nvd3 [options]="stackedChartOptionsPagosMonto" [data]="stackedChartDataPagosMonto"></nvd3>
@@ -279,8 +280,8 @@
               <div class="widget-chart with-sidebar inverse-mode">
                 <div class="widget-chart-content bg-dark">
                   <h4 class="chart-title">
-                    Pagos Efectuados por Cantidad
-                    <!--small>Where do our visitors come from</!--small-->
+                    Pagos Efectuados por Cantidad - {{dPagosCantidad}} Cant.
+                    <!--small>{{dPagosCantidad}}</!--small-->
                   </h4>
                   <div class="widget-chart-full-width nvd3-inverse-mode">
                     <nvd3 [options]="stackedChartOptionsPagosCantidad" [data]="stackedChartDataPagosCantidad"></nvd3>

@@ -52,6 +52,11 @@ export class TableroControlComponent implements OnInit {
   dmenoresInscritos : number;
   dporcentajemenoresInscritos;
 
+  dActivacionMonto :number;
+  dActivacionCantidad : number;
+  dPagosMonto :number;
+  dPagosCantidad : number;
+
   url: String = "localhost:4206";
 
   fechaInicio = dfechainicio; 
@@ -165,14 +170,19 @@ export class TableroControlComponent implements OnInit {
       let cis_M=[], cpn_M=[], cpp_M=[];
       this.stackedChartDataPagosCantidad = [];
       let cis_C=[], cpn_C=[], cpp_C=[];
+      this.dPagosMonto = 0;
+      this.dPagosCantidad = 0;
+
       for(const i of this.dPagos){
         cis_M.push([i.fecha,i.cis_M]);
         cpn_M.push([i.fecha,i.cpn_M]);
         cpp_M.push([i.fecha,i.cpp_M]);
+        this.dPagosMonto = i.monto + this.dPagosMonto;
 
         cis_C.push([i.fecha,i.cis_C]);
         cpn_C.push([i.fecha,i.cpn_C]);
         cpp_C.push([i.fecha,i.cpp_C]);
+        this.dPagosCantidad = i.cantidad + this.dPagosCantidad;
       }
 
       this.stackedChartDataPagosMonto.push({"key":"CIS" ,"color":"#5AC8FA","values":cis_M},
@@ -194,14 +204,19 @@ export class TableroControlComponent implements OnInit {
       let cis_M=[], cpn_M=[], cpp_M=[];
       this.stackedChartDataActivacionCantidad = [];
       let cis_C=[], cpn_C=[], cpp_C=[];
+      this.dActivacionMonto = 0;
+      this.dActivacionCantidad = 0;
+
       for(const i of this.dActivacions){
         cis_M.push({"label": i.mes,"value": i.cis_M});
         cpn_M.push({"label": i.mes,"value": i.cpn_M});
         cpp_M.push({"label": i.mes,"value": i.cpp_M});
+        this.dActivacionMonto = i.monto + this.dActivacionMonto;
 
         cis_C.push({"label": i.mes,"value": i.cis_C});
         cpn_C.push({"label": i.mes,"value": i.cpn_C});
         cpp_C.push({"label": i.mes,"value": i.cpp_C});
+        this.dActivacionCantidad = i.cantidad + this.dActivacionCantidad;
       }
 
       this.stackedChartDataActivacionMonto.push({"key":"CIS" ,"color":"#5AC8FA","values":cis_M},
