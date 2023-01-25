@@ -15,7 +15,7 @@ import { nombremes } from "./constantes";
       duration: 300,
       xAxis: {
         tickFormat: function(d) {
-          d = new Date(d * 1000);
+          d = new Date(d);
           d = nombremes[d.getMonth()] + ' ' + d.getDate();
           return d;
         }
@@ -45,7 +45,7 @@ import { nombremes } from "./constantes";
       duration: 300,
       xAxis: {
         tickFormat: function(d) {
-          d = new Date(d * 1000);
+          d = new Date(d);
           d = nombremes[d.getMonth()] + ' ' + d.getDate();
           return d;
         }
