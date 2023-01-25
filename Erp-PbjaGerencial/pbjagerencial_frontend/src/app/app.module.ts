@@ -1,7 +1,3 @@
-import { DeudaEstablecimientoRedSaludComponent } from './pages/views/activacion/deudaEstablecimientoRedSalud/deudaEstablecimientoRedSalud.component';
-import { DeudaEstablecimientoDeptoComponent } from './pages/views/activacion/deudaEstablecimientoDepto/deudaEstablecimientoDepto.component';
-import { SeguimientoObsActRedSaludComponent } from './pages/views/activacion/seguimientoObsActRedSalud/seguimientoObsActRedSalud.component';
-import { SeguimientoObsActDeptoComponent } from './pages/views/activacion/seguimientoObsActDepto/seguimientoObsActDepto.component';
 // Core Module
 import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
@@ -67,10 +63,15 @@ import { SeguimientoActPagProvinciaComponent } from './pages/views/seguimientoAc
 import { SeguimientoActPagMunicipioComponent } from './pages/views/seguimientoActPag/seguimientoActPagMunicipio/seguimientoActPagMunicipio.component';
 import { SeguimientoActPagRedSaludComponent } from './pages/views/seguimientoActPag/seguimientoActPagRedSalud/seguimientoActPagRedSalud.component';
 import { SeguimientoActPagEstablecimientoComponent } from './pages/views/seguimientoActPag/seguimientoActPagEstablecimiento/seguimientoActPagEstablecimiento.component';
-import { TableroControlComponent } from './pages/views/tableroControl/tableroControl.component';
+
 import { KardexbeneficiarioComponent } from './pages/views/kardexbeneficiario/kardexbeneficiario.component';
 import { ObservacionActComponent } from './pages/views/activacion/observacionAct/observacionAct.component';
-
+import { TableroControlComponent } from './pages/views/tableroControl/tableroNacional/tableroControl.component';
+import { DeudaEstablecimientoRedSaludComponent } from './pages/views/activacion/deudaEstablecimientoRedSalud/deudaEstablecimientoRedSalud.component';
+import { DeudaEstablecimientoDeptoComponent } from './pages/views/activacion/deudaEstablecimientoDepto/deudaEstablecimientoDepto.component';
+import { SeguimientoObsActRedSaludComponent } from './pages/views/activacion/seguimientoObsActRedSalud/seguimientoObsActRedSalud.component';
+import { SeguimientoObsActDeptoComponent } from './pages/views/activacion/seguimientoObsActDepto/seguimientoObsActDepto.component';
+import { TableroDepartamentoComponent } from './pages/views/tableroControl/tableroDepartamento/tableroDepartamento.component';
 
 @NgModule({
   declarations: [
@@ -107,7 +108,8 @@ import { ObservacionActComponent } from './pages/views/activacion/observacionAct
     SeguimientoObsActDeptoComponent,
     SeguimientoObsActRedSaludComponent,
     DeudaEstablecimientoDeptoComponent,
-    DeudaEstablecimientoRedSaludComponent
+    DeudaEstablecimientoRedSaludComponent,
+    TableroDepartamentoComponent
 
   ],
   imports: [

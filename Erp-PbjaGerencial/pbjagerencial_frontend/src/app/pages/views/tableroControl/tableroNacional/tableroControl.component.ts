@@ -2,20 +2,20 @@ import { calcPossibleSecurityContexts } from '@angular/compiler/src/template_par
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { donutChartOptions, stackedCharOptionsMultiBarChartCantidad, stackedChartOptionsAreaChartCantidad, stackedChartOptionsAreaChartMonto, stackedChartOptionsMultiBarChartMonto } from '../../../config/configuracionChars';
-import { dfechafin, dfechafinActual, dfechainicio, nombremes } from '../../../config/constantes';
-import { ActivacionPagosDTO } from '../../../entities/activacionPagosDTO';
-import { ActivacionPagosDTOMes } from '../../../entities/activacionPagosDTOMes';
-import { ActivacionPagosMontosDTO } from '../../../entities/activacionPagosMontosDTO';
-import { Departamento } from '../../../entities/departamento';
-import { MadresMenoresInscDTO } from '../../../entities/madresMenoresInscDTO';
-import { PresupuestoActivacion } from '../../../entities/presupuestoActivacion';
-import { Usuario } from '../../../entities/usuario';
-import { LoginService } from '../login/login.service';
-import { DepartamentoService } from '../services/departamento/departamento.service';
-import { PresupuestoActivacionService } from '../services/presupuestoActivacion/presupuestoActivacion.service';
-import { UsuarioService } from '../usuario/usuario.service';
-import { TableroControlService } from './tableroControl.service';
+import { donutChartOptions, stackedCharOptionsMultiBarChartCantidad, stackedChartOptionsAreaChartCantidad, stackedChartOptionsAreaChartMonto, stackedChartOptionsMultiBarChartMonto } from '../../../../config/configuracionChars';
+import { dfechafin, dfechafinActual, dfechainicio, nombremes } from '../../../../config/constantes';
+import { ActivacionPagosDTO } from '../../../../entities/activacionPagosDTO';
+import { ActivacionPagosDTOMes } from '../../../../entities/activacionPagosDTOMes';
+import { ActivacionPagosMontosDTO } from '../../../../entities/activacionPagosMontosDTO';
+import { Departamento } from '../../../../entities/departamento';
+import { MadresMenoresInscDTO } from '../../../../entities/madresMenoresInscDTO';
+import { PresupuestoActivacion } from '../../../../entities/presupuestoActivacion';
+import { Usuario } from '../../../../entities/usuario';
+import { LoginService } from '../../login/login.service';
+import { DepartamentoService } from '../../services/departamento/departamento.service';
+import { PresupuestoActivacionService } from '../../services/presupuestoActivacion/presupuestoActivacion.service';
+import { UsuarioService } from '../../usuario/usuario.service';
+import { TableroControlService } from '.././tableroControl.service';
 
 declare let d3: any;
 @Component({
@@ -23,7 +23,7 @@ declare let d3: any;
   templateUrl: './tableroControl.component.html',
   // include original styles
   styleUrls: [
-    '../../../../../node_modules/nvd3/build/nv.d3.css'
+    '../../../../../../node_modules/nvd3/build/nv.d3.css'
   ],
   encapsulation: ViewEncapsulation.None
 })
@@ -33,7 +33,7 @@ export class TableroControlComponent implements OnInit {
   dActivacions :ActivacionPagosDTOMes[];
   dActivacion :ActivacionPagosDTOMes;
   dPagos :ActivacionPagosDTO[];
-  dPago :ActivacionPagosDTO;
+  dPago :ActivacionPagosDTO; 
   dmadresMenoresInsc :  MadresMenoresInscDTO[];
   dactivacionPagos : ActivacionPagosMontosDTO[];
   
