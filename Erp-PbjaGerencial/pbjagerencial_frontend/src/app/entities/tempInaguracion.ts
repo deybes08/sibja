@@ -1,5 +1,6 @@
 export class TempInaguracion {
-    idTmpTemporal : number;
-    gestion : string;
-    estado : boolean;
+    
+    idTmpTemporal: number;
+    gestion: string;
+    estado: boolean;
 }
