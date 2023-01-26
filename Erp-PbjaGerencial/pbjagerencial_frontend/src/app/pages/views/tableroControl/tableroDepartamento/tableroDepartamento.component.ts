@@ -10,6 +10,9 @@ import { UsuarioService } from '../../usuario/usuario.service';
 import { TableroControlService } from '.././tableroControl.service';
 import { GestionDeptosActivados } from './../../../../entities/gestionDeptosActivados';
 import swal from "sweetalert2";
+import { TempInaguracionService } from '.././tempInaguracion.service';
+import { TempInaguracion } from './../../../../entities/tempInaguracion';
+import { timer } from 'rxjs';
 
 @Component({
   selector: 'app-tableroDepartamento',
@@ -24,6 +27,8 @@ export class TableroDepartamentoComponent implements OnInit {
 
   total:number;
   dactivacionPagosDeptos : GestionDeptosActivados[];
+  dtempInaguracions : TempInaguracion[];
+  dtempInaguracion : TempInaguracion = new TempInaguracion();
 
   //deptos
 
@@ -102,20 +107,24 @@ export class TableroDepartamentoComponent implements OnInit {
   /*filtros dashboard*/
   dgestions = [];
   dgestion: string;
-  mostrar: boolean = true;
+  mostrar: boolean = false;
+  mostrarDatos: boolean = false;
+  anio = new Date().getFullYear();
 
   /*Usuario*/
   dusuario: Usuario = new Usuario();
   ddepartamentoUsuario;
 
-  constructor(private loginService: LoginService,private router: Router,private tableroControlService: TableroControlService, private sanitizer:DomSanitizer,
-    private presupuestoActivacionService: PresupuestoActivacionService,private usuarioService: UsuarioService) { 
+  constructor(private loginService: LoginService, private router: Router, private tableroControlService: TableroControlService, private sanitizer:DomSanitizer,
+    private tempInaguracionService: TempInaguracionService, private usuarioService: UsuarioService) { 
   }
 
   ngOnInit() {
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
     this.dgestions = [{id:'2022',desc:'2022'},{id:'2023',desc:'2023'}];
-    this.getactivacionPagosMontos('2023')
+    //this.getactivacionPagosMontos('2023')
+
+    this.getTempInaguracionActivos(this.anio);
     this.initializeChart();
   }
 
@@ -125,34 +134,64 @@ export class TableroDepartamentoComponent implements OnInit {
       this.donutChartOptions = donutChartOptions;
     }
 
-    iniciar() {
-    swal
-      .fire({
-        title: "Iniciar Pagos BJA?",
-        text: "¡Se comnezara con el cargado ...!",
-        icon: "info",
-        showCancelButton: true,
-        confirmButtonColor: "#00acac",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Si, adelante!",
-      })
-      .then((result) => {
-        if (result.value) {
-
-          swal.fire("Conectando... Espere por favor!", `Preparando Comunicacion con los Servicios`, "success");
-
-          /*this.beneficiarioService.deleteBeneficiario(beneficiario.idbeneficiario).subscribe((response) => {
-            this.mostrar = true;
-              swal.fire("Servicios Conectados!", `${response.mensaje}`, "success");
-          });*/
-
+    getTempInaguracionActivos(gestion){
+      this.tempInaguracionService.getTempInaguracionActivos(gestion).subscribe((response) => {
+        this.dtempInaguracions = response;
+        if(this.dtempInaguracions.length == 0){
+          this.mostrar = true;
+        }else{
+          this.mostrarDatos = true;
+          this.getIntervalo();
         }
+       /* if(this.dtempInaguracions[0].estado == true){
+          this.mostrar = this.dtempInaguracions[0].estado;
+        }*/
       });
-    }
+    }  
 
     getFiltroGestion(gestion){
-      this.getactivacionPagosMontos(gestion)
+      this.anio = gestion;
+      this.getactivacionPagosMontos(gestion);
+      
     }  
+
+    iniciar() {
+      swal
+        .fire({
+          title: "Iniciar Pagos BJA?",
+          text: "¡Se comnezara con el cargado ...!",
+          icon: "info",
+          showCancelButton: true,
+          confirmButtonColor: "#00acac",
+          cancelButtonColor: "#d33",
+          confirmButtonText: "Si, adelante!",
+        })
+        .then((result) => {
+          if (result.value) {
+  
+            swal.fire("Conectando... Espere por favor!", `Preparando Comunicacion con los Servicios`, "success");
+
+            this.dtempInaguracion = new TempInaguracion();
+            this.dtempInaguracion.gestion = this.anio.toString();
+            this.dtempInaguracion.estado = true;  
+
+            this.tempInaguracionService.createTempInaguracion(this.dtempInaguracion).subscribe((response) => {
+              this.dtempInaguracion = response.tempInaguracion;
+              this.mostrarDatos = true;              
+              swal.fire("Servicios Conectados!", `${response.mensaje}`, "success");
+              //this.getactivacionPagosMontos(this.dtempInaguracion.gestion);
+              this.getIntervalo();
+            });
+  
+          }
+        });
+      }
+
+    getIntervalo(){
+      timer(5000, 1000).subscribe(x => {
+        this.getactivacionPagosMontos(this.anio);
+      });
+    }
 
     getactivacionPagosMontos(gestion){
       
