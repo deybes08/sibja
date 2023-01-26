@@ -216,7 +216,7 @@ export class TableroDepartamentoComponent implements OnInit {
     }
 
     getIntervalo(){
-      timer(5000, 3000).subscribe(x => {
+  timer(5000, 10000).subscribe(x => {
         this.getactivacionPagosMontos(this.anio);
       });
     }
