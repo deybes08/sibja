@@ -1,9 +1,9 @@
 <!-- begin panel -->
 <panel title="PROGRAMA BONO JUANA AZURDUY - ACTIVACION Y PAGOS" panelClass="m-0" bodyClass="p-5 bg-gradient-dark">
 
-  <select header class="col-xs-3 col-sm-3 col-md-2 col-xl-2 p-l-5 p-r-5 p-0 m-r-5" style="position: absolute !important; margin-left: 220px !important;" 
-  [(ngModel)]="dgestion" name="gestion" 
-  (ngModelChange)="getFiltroGestion(dgestion);" *ngIf="mostrar" >
+  <select header class="col-xs-3 col-sm-3 col-md-2 col-xl-2 p-l-5 p-r-5 p-0 m-r-5" style="position: absolute !important; margin-left: 220px !important;"
+  [(ngModel)]="dgestion" name="gestion"
+  (ngModelChange)="getFiltroGestion(dgestion);" *ngIf="mostrarDatos" >
   <option value="undefined" selected >Gestion</option>
   <option *ngFor="let dato of dgestions" [value]="dato.id">{{dato.desc}}</option>
   </select>
@@ -14,11 +14,11 @@
 
   <!--div class="alert alert-info  m-b-0" [hidden]="!carga">
     <span class="spinner align-bottom"></span>
-    <p class="text text-center text-blue m-b-0 m-t-40"><b>CARGANDO INFORMACION ...</b></p>        
-  </div--> 
+    <p class="text text-center text-blue m-b-0 m-t-40"><b>CARGANDO INFORMACION ...</b></p>
+  </div-->
 
-  <div class="row" *ngIf="mostrar"> <!-- [hidden]="carga"-->  
-    <div class="col-md-4 p-r-5">  
+  <div class="row" *ngIf="mostrarDatos"> <!-- [hidden]="carga"-->
+    <div class="col-md-4 p-r-5">
       <panel title="CHUQUISACA" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
           <div class="widget widget-stats bg-gradient-cyan-blue-to-top m-b-5">
@@ -46,7 +46,7 @@
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
               </div-->
             </div>
-    
+
             <div class="widget widget-stats bg-gradient-cyan-blue-to-right m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
@@ -71,14 +71,14 @@
               </div>
             </div>
 
-          </div>  
+          </div>
         </div>
-  
+
       </panel>
-  
+
     </div>
 
-    <div class="col-md-4 p-l-5 p-r-5">  
+    <div class="col-md-4 p-l-5 p-r-5">
       <panel title="LA PAZ" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
           <div class="widget widget-stats bg-gradient-teal-green-to-top m-b-5">
@@ -106,7 +106,7 @@
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
               </div-->
             </div>
-    
+
             <div class="widget widget-stats bg-gradient-teal-green-to-right m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
@@ -131,14 +131,14 @@
               </div>
             </div>
 
-          </div>  
+          </div>
         </div>
-  
+
       </panel>
-  
+
     </div>
 
-    <div class="col-md-4 p-l-5">  
+    <div class="col-md-4 p-l-5">
       <panel title="COCHABAMBA" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
           <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
@@ -166,7 +166,7 @@
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
               </div-->
             </div>
-    
+
             <div class="widget widget-stats bg-gradient-orange-red-to-right m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
@@ -191,16 +191,16 @@
               </div>
             </div>
 
-          </div>  
+          </div>
         </div>
-  
+
       </panel>
-  
+
     </div>
 
     <br>
 
-    <div class="col-md-4 p-r-5">  
+    <div class="col-md-4 p-r-5">
       <panel title="ORURO" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
           <div class="widget widget-stats bg-gradient-cyan-blue-to-top m-b-5">
@@ -228,7 +228,7 @@
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
               </div-->
             </div>
-    
+
             <div class="widget widget-stats bg-gradient-cyan-blue-to-right m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
@@ -253,14 +253,14 @@
               </div>
             </div>
 
-          </div>  
+          </div>
         </div>
-  
+
       </panel>
-  
+
     </div>
 
-    <div class="col-md-4 p-l-5 p-r-5">  
+    <div class="col-md-4 p-l-5 p-r-5">
       <panel title="POTOSI" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
           <div class="widget widget-stats bg-gradient-teal-green-to-top m-b-5">
@@ -288,7 +288,7 @@
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
               </div-->
             </div>
-    
+
             <div class="widget widget-stats bg-gradient-teal-green-to-right m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
@@ -313,14 +313,14 @@
               </div>
             </div>
 
-          </div>  
+          </div>
         </div>
-  
+
       </panel>
-  
+
     </div>
 
-    <div class="col-md-4 p-l-5">  
+    <div class="col-md-4 p-l-5">
       <panel title="TARIJA" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
           <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
@@ -348,7 +348,7 @@
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
               </div-->
             </div>
-    
+
             <div class="widget widget-stats bg-gradient-orange-red-to-right m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
@@ -373,16 +373,16 @@
               </div>
             </div>
 
-          </div>  
+          </div>
         </div>
-  
+
       </panel>
-  
+
     </div>
-    
+
     <br>
 
-    <div class="col-md-4 p-r-5">  
+    <div class="col-md-4 p-r-5">
       <panel title="SANTA CRUZ" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
           <div class="widget widget-stats bg-gradient-cyan-blue-to-top m-b-5">
@@ -410,7 +410,7 @@
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
               </div-->
             </div>
-    
+
             <div class="widget widget-stats bg-gradient-cyan-blue-to-right m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
@@ -435,14 +435,14 @@
               </div>
             </div>
 
-          </div>  
+          </div>
         </div>
-  
+
       </panel>
-  
+
     </div>
 
-    <div class="col-md-4 p-l-5 p-r-5">  
+    <div class="col-md-4 p-l-5 p-r-5">
       <panel title="BENI" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
           <div class="widget widget-stats bg-gradient-teal-green-to-top m-b-5">
@@ -470,7 +470,7 @@
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
               </div-->
             </div>
-    
+
             <div class="widget widget-stats bg-gradient-teal-green-to-right m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
@@ -495,14 +495,14 @@
               </div>
             </div>
 
-          </div>  
+          </div>
         </div>
-  
+
       </panel>
-  
+
     </div>
 
-    <div class="col-md-4 p-l-5">  
+    <div class="col-md-4 p-l-5">
       <panel title="PANDO" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
           <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
@@ -530,7 +530,7 @@
                 <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
               </div-->
             </div>
-    
+
             <div class="widget widget-stats bg-gradient-orange-red-to-right m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
@@ -555,11 +555,11 @@
               </div>
             </div>
 
-          </div>  
+          </div>
         </div>
-  
+
       </panel>
-  
+
     </div>
 
   </div>
