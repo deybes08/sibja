@@ -119,6 +119,9 @@ export class TableroDepartamentoComponent implements OnInit {
 
   modalOptions: NgbModalOptions;
   titulo: string;
+  contardorServicio: number = 10;
+  verInterval: Boolean = false;
+  verBotones: Boolean = true;
 
   constructor(
     private loginService: LoginService,
@@ -188,19 +191,7 @@ export class TableroDepartamentoComponent implements OnInit {
         .then((result) => {
           if (result.value) {
 
-            swal.fire("Conectando... Espere por favor!", `Preparando Comunicacion con los Servicios`, "success");
-
-            this.dtempInaguracion = new TempInaguracion();
-            this.dtempInaguracion.gestion = this.anio.toString();
-            this.dtempInaguracion.estado = true;
-
-            this.tempInaguracionService.createTempInaguracion(this.dtempInaguracion).subscribe((response) => {
-              this.dtempInaguracion = response.tempInaguracion;
-              this.mostrarDatos = true;
-              swal.fire("Servicios Conectados!", `${response.mensaje}`, "success");
-              //this.getactivacionPagosMontos(this.dtempInaguracion.gestion);
-              this.getIntervalo();
-            });
+            this.getConectandoServicios();
 
           }
         });
@@ -210,6 +201,21 @@ export class TableroDepartamentoComponent implements OnInit {
       timer(5000, 1000).subscribe(x => {
         this.getactivacionPagosMontos(this.anio);
       });
+    }
+
+    getConectandoServicios(){
+      
+      this.verBotones = false;
+      this.verInterval = true;
+
+      var id = setInterval(() => {
+        this.contardorServicio = Number(this.contardorServicio) + Number(10);
+        if(this.contardorServicio==100) {
+          clearInterval(id);
+          this.verInterval = false;
+        }
+      }, 1000);
+      
     }
 
     getactivacionPagosMontos(gestion){

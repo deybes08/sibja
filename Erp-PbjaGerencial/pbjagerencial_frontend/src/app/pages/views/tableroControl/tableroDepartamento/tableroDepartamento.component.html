@@ -585,7 +585,7 @@
     <div class="row col-md-12 justify-content-center align-items-center">
       <h4>Desea iniciar el proceso de pagos del <b>PROGRAMA BONO JUANA AZURDUY?</b></h4>
     </div>
-    <div class="row col-md-12 justify-content-center align-items-center mb-3">
+    <div class="row col-md-12 justify-content-center align-items-center mb-3" *ngIf="verBotones">
       <div class="col-md-6">
         <button
         class="btn btn-danger btn-block mr-1"
@@ -599,12 +599,21 @@
       <div class="col-md-6">
         <button
         class="btn btn-green btn-block"
-        (click)="createAdenda()">
+        (click)="iniciar()">
           <i class="fas fa-money-bill-alt">
             <span class="d-none d-lg-inline ml-1">Iniciar proceso de pagos</span>
           </i>
         </button>
       </div>
+    </div>
+    <div class="row col-md-12 justify-content-center align-items-center mb-3" *ngIf="verInterval">
+      <ul class="fa-ul">
+        <li>
+          <span class="fa-li fa-3x text-info"><i class="fas fa-spinner fa-pulse"></i></span>
+          <br>
+          <h3 class="text-info">{{contardorServicio + '%'}}Conectando con los servicios . . .</h3> 
+        </li>
+      </ul>
     </div>
   </div>
 </ng-template>
