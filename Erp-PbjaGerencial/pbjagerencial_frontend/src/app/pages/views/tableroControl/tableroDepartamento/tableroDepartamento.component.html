@@ -18,549 +18,550 @@
   </div-->
 
   <div class="row" *ngIf="mostrarDatos"> <!-- [hidden]="carga"-->
-    <div class="col-md-4 p-r-5">
-      <panel title="CHUQUISACA" noButton="true" variant="danger" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
-          <div class="widget widget-stats bg-gradient-red-pink-to-top m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
-              <div class="stats-number m-b-5">{{dmontoPorCobrar_Chuquisaca | number}} Bs.</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Chuquisaca+'%'}"></div>
-              </div>
-              <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Chuquisaca}} %)</b></div>
-            </div>
-          </div>
-
-        <div class="row">
-          <div class="col-md-7 p-r-5">
-
-            <div class="widget widget-stats bg-gradient-red-pink-to-left m-b-5">
+      <div class="col-md-3 p-r-5">
+        <panel title="CHUQUISACA" noButton="true" variant="danger" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+  
+            <div class="widget widget-stats bg-gradient-red-pink-to-top m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoActivado_Chuquisaca | number}} Bs.</div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-            <div class="widget widget-stats bg-gradient-red-pink-to-right m-b-5">
-              <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-              <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoPagado_Chuquisaca | number}} Bs.</div>
+                <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
+                <div class="stats-number m-b-5">{{dmontoPorCobrar_Chuquisaca | number}} Bs.</div>
                 <div class="stats-progress progress m-b-10">
-                  <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Chuquisaca+'%'}"></div>
+                  <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Chuquisaca+'%'}"></div>
                 </div>
-                <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Chuquisaca}} %)</b></div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-          </div>
-          <div class="col-md-5 p-l-5">
-
-            <div class="bg-gradient-dark" style="border-radius: 4px !important;">
-              <div class="nvd3-inverse-mode">
-                <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Chuquisaca"></nvd3>
+                <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Chuquisaca}} %)</b></div>
               </div>
             </div>
-
-          </div>
-        </div>
-
-      </panel>
-
-    </div>
-
-    <div class="col-md-4 p-l-5 p-r-5">
-      <panel title="LA PAZ" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
-
-          <div class="widget widget-stats bg-gradient-teal-green-to-top m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
-              <div class="stats-number m-b-5">{{dmontoPorCobrar_Lapaz | number}} Bs.</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Lapaz+'%'}"></div>
+  
+          <div class="row">
+            <div class="col-md-7 p-r-5">
+  
+              <div class="widget widget-stats bg-gradient-red-pink-to-left m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoActivado_Chuquisaca | number}} Bs.</div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
               </div>
-              <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Lapaz}} %)</b></div>
+  
+              <div class="widget widget-stats bg-gradient-red-pink-to-right m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoPagado_Chuquisaca | number}} Bs.</div>
+                  <div class="stats-progress progress m-b-10">
+                    <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Chuquisaca+'%'}"></div>
+                  </div>
+                  <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Chuquisaca}} %)</b></div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
+              </div>
+  
+            </div>
+            <div class="col-md-5 p-l-5">
+  
+              <div class="bg-gradient-dark" style="border-radius: 4px !important;">
+                <div class="nvd3-inverse-mode">
+                  <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Chuquisaca"></nvd3>
+                </div>
+              </div>
+  
             </div>
           </div>
-
-        <div class="row">
-          <div class="col-md-7 p-r-5">
-
-            <div class="widget widget-stats bg-gradient-teal-green-to-left m-b-5">
+  
+        </panel>
+  
+      </div>
+  
+      <div class="col-md-3 p-l-5 p-r-5">
+        <panel title="LA PAZ" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+  
+            <div class="widget widget-stats bg-gradient-teal-green-to-top m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoActivado_Lapaz | number}} Bs.</div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-            <div class="widget widget-stats bg-gradient-teal-green-to-right m-b-5">
-              <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-              <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoPagado_Lapaz | number}} Bs.</div>
+                <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
+                <div class="stats-number m-b-5">{{dmontoPorCobrar_Lapaz | number}} Bs.</div>
                 <div class="stats-progress progress m-b-10">
-                  <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Lapaz+'%'}"></div>
+                  <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Lapaz+'%'}"></div>
                 </div>
-                <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Lapaz}} %)</b></div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-          </div>
-          <div class="col-md-5 p-l-5">
-
-            <div class="bg-gradient-dark" style="border-radius: 4px !important;">
-              <div class="nvd3-inverse-mode">
-                <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Lapaz"></nvd3>
+                <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Lapaz}} %)</b></div>
               </div>
             </div>
-
-          </div>
-        </div>
-
-      </panel>
-
-    </div>
-
-    <div class="col-md-4 p-l-5">
-      <panel title="COCHABAMBA" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
-
-          <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
-              <div class="stats-number m-b-5">{{dmontoPorCobrar_Cochabamba | number}} Bs.</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Cochabamba+'%'}"></div>
+  
+          <div class="row">
+            <div class="col-md-7 p-r-5">
+  
+              <div class="widget widget-stats bg-gradient-teal-green-to-left m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoActivado_Lapaz | number}} Bs.</div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
               </div>
-              <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Cochabamba}} %)</b></div>
+  
+              <div class="widget widget-stats bg-gradient-teal-green-to-right m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoPagado_Lapaz | number}} Bs.</div>
+                  <div class="stats-progress progress m-b-10">
+                    <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Lapaz+'%'}"></div>
+                  </div>
+                  <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Lapaz}} %)</b></div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
+              </div>
+  
+            </div>
+            <div class="col-md-5 p-l-5">
+  
+              <div class="bg-gradient-dark" style="border-radius: 4px !important;">
+                <div class="nvd3-inverse-mode">
+                  <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Lapaz"></nvd3>
+                </div>
+              </div>
+  
             </div>
           </div>
-
-        <div class="row">
-          <div class="col-md-7 p-r-5">
-
-            <div class="widget widget-stats bg-gradient-orange-red-to-left m-b-5">
+  
+        </panel>
+  
+      </div>
+  
+      <div class="col-md-3 p-l-5">
+        <panel title="COCHABAMBA" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+  
+            <div class="widget widget-stats bg-gradient-cyan-blue-to-top m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoActivado_Cochabamba | number}} Bs.</div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-            <div class="widget widget-stats bg-gradient-orange-red-to-right m-b-5">
-              <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-              <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoPagado_Cochabamba | number}} Bs.</div>
+                <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
+                <div class="stats-number m-b-5">{{dmontoPorCobrar_Cochabamba | number}} Bs.</div>
                 <div class="stats-progress progress m-b-10">
-                  <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Cochabamba+'%'}"></div>
+                  <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Cochabamba+'%'}"></div>
                 </div>
-                <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Cochabamba}} %)</b></div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-          </div>
-          <div class="col-md-5 p-l-5">
-
-            <div class="bg-gradient-dark" style="border-radius: 4px !important;">
-              <div class="nvd3-inverse-mode">
-                <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Cochabamba"></nvd3>
+                <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Cochabamba}} %)</b></div>
               </div>
             </div>
-
-          </div>
-        </div>
-
-      </panel>
-
-    </div>
-
-    <br>
-
-    <div class="col-md-4 p-r-5">
-      <panel title="ORURO" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
-
-          <div class="widget widget-stats bg-gradient-cyan-blue-to-top m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
-              <div class="stats-number m-b-5">{{dmontoPorCobrar_Oruro | number}} Bs.</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Oruro+'%'}"></div>
+  
+          <div class="row">
+            <div class="col-md-7 p-r-5">
+  
+              <div class="widget widget-stats bg-gradient-cyan-blue-to-left m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoActivado_Cochabamba | number}} Bs.</div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
               </div>
-              <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Oruro}} %)</b></div>
+  
+              <div class="widget widget-stats bg-gradient-cyan-blue-to-right m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoPagado_Cochabamba | number}} Bs.</div>
+                  <div class="stats-progress progress m-b-10">
+                    <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Cochabamba+'%'}"></div>
+                  </div>
+                  <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Cochabamba}} %)</b></div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
+              </div>
+  
+            </div>
+            <div class="col-md-5 p-l-5">
+  
+              <div class="bg-gradient-dark" style="border-radius: 4px !important;">
+                <div class="nvd3-inverse-mode">
+                  <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Cochabamba"></nvd3>
+                </div>
+              </div>
+  
             </div>
           </div>
-
-        <div class="row">
-          <div class="col-md-7 p-r-5">
-
-            <div class="widget widget-stats bg-gradient-cyan-blue-to-left m-b-5">
+  
+        </panel>
+  
+      </div>
+  
+      <div class="col-md-3 p-r-5">
+        <panel title="ORURO" noButton="true" variant="danger" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+  
+            <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoActivado_Oruro | number}} Bs.</div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-            <div class="widget widget-stats bg-gradient-cyan-blue-to-right m-b-5">
-              <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-              <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoPagado_Oruro | number}} Bs.</div>
+                <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
+                <div class="stats-number m-b-5">{{dmontoPorCobrar_Oruro | number}} Bs.</div>
                 <div class="stats-progress progress m-b-10">
-                  <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Oruro+'%'}"></div>
+                  <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Oruro+'%'}"></div>
                 </div>
-                <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Oruro}} %)</b></div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-          </div>
-          <div class="col-md-5 p-l-5">
-
-            <div class="bg-gradient-dark" style="border-radius: 4px !important;">
-              <div class="nvd3-inverse-mode">
-                <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Oruro"></nvd3>
+                <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Oruro}} %)</b></div>
               </div>
             </div>
-
-          </div>
-        </div>
-
-      </panel>
-
-    </div>
-
-    <div class="col-md-4 p-l-5 p-r-5">
-      <panel title="POTOSI" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
-
-          <div class="widget widget-stats bg-gradient-teal-green-to-top m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
-              <div class="stats-number m-b-5">{{dmontoPorCobrar_Potosi | number}} Bs.</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Potosi+'%'}"></div>
+  
+          <div class="row">
+            <div class="col-md-7 p-r-5">
+  
+              <div class="widget widget-stats bg-gradient-orange-red-to-left m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoActivado_Oruro | number}} Bs.</div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
               </div>
-              <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Potosi}} %)</b></div>
+  
+              <div class="widget widget-stats bg-gradient-orange-red-to-right m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoPagado_Oruro | number}} Bs.</div>
+                  <div class="stats-progress progress m-b-10">
+                    <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Oruro+'%'}"></div>
+                  </div>
+                  <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Oruro}} %)</b></div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
+              </div>
+  
+            </div>
+            <div class="col-md-5 p-l-5">
+  
+              <div class="bg-gradient-dark" style="border-radius: 4px !important;">
+                <div class="nvd3-inverse-mode">
+                  <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Oruro"></nvd3>
+                </div>
+              </div>
+  
             </div>
           </div>
+  
+        </panel>
+  
+      </div>
 
-        <div class="row">
-          <div class="col-md-7 p-r-5">
+      <br>
 
-            <div class="widget widget-stats bg-gradient-teal-green-to-left m-b-5">
+      <div class="col-md-3 p-l-5 p-r-5">
+        <panel title="POTOSI" noButton="true" variant="danger" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+  
+            <div class="widget widget-stats bg-gradient-red m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoActivado_Potosi | number}} Bs.</div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-            <div class="widget widget-stats bg-gradient-teal-green-to-right m-b-5">
-              <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-              <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoPagado_Potosi | number}} Bs.</div>
+                <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
+                <div class="stats-number m-b-5">{{dmontoPorCobrar_Potosi | number}} Bs.</div>
                 <div class="stats-progress progress m-b-10">
-                  <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Potosi+'%'}"></div>
+                  <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Potosi+'%'}"></div>
                 </div>
-                <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Potosi}} %)</b></div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-          </div>
-          <div class="col-md-5 p-l-5">
-
-            <div class="bg-gradient-dark" style="border-radius: 4px !important;">
-              <div class="nvd3-inverse-mode">
-                <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Potosi"></nvd3>
+                <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Potosi}} %)</b></div>
               </div>
             </div>
-
-          </div>
-        </div>
-
-      </panel>
-
-    </div>
-
-    <div class="col-md-4 p-l-5">
-      <panel title="TARIJA" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
-
-          <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
-              <div class="stats-number m-b-5">{{dmontoPorCobrar_Tarija | number}} Bs.</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Tarija+'%'}"></div>
+  
+          <div class="row">
+            <div class="col-md-7 p-r-5">
+  
+              <div class="widget widget-stats bg-gradient-red m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoActivado_Potosi | number}} Bs.</div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
               </div>
-              <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Tarija}} %)</b></div>
+  
+              <div class="widget widget-stats bg-gradient-red m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoPagado_Potosi | number}} Bs.</div>
+                  <div class="stats-progress progress m-b-10">
+                    <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Potosi+'%'}"></div>
+                  </div>
+                  <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Potosi}} %)</b></div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
+              </div>
+  
+            </div>
+            <div class="col-md-5 p-l-5">
+  
+              <div class="bg-gradient-dark" style="border-radius: 4px !important;">
+                <div class="nvd3-inverse-mode">
+                  <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Potosi"></nvd3>
+                </div>
+              </div>
+  
             </div>
           </div>
+  
+        </panel>
+  
+      </div>
 
-        <div class="row">
-          <div class="col-md-7 p-r-5">
-
-            <div class="widget widget-stats bg-gradient-orange-red-to-left m-b-5">
+      <div class="col-md-3 p-l-5">
+        <panel title="TARIJA" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+  
+            <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoActivado_Tarija | number}} Bs.</div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-            <div class="widget widget-stats bg-gradient-orange-red-to-right m-b-5">
-              <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-              <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoPagado_Tarija | number}} Bs.</div>
+                <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
+                <div class="stats-number m-b-5">{{dmontoPorCobrar_Tarija | number}} Bs.</div>
                 <div class="stats-progress progress m-b-10">
-                  <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Tarija+'%'}"></div>
+                  <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Tarija+'%'}"></div>
                 </div>
-                <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Tarija}} %)</b></div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-          </div>
-          <div class="col-md-5 p-l-5">
-
-            <div class="bg-gradient-dark" style="border-radius: 4px !important;">
-              <div class="nvd3-inverse-mode">
-                <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Tarija"></nvd3>
+                <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Tarija}} %)</b></div>
               </div>
             </div>
-
-          </div>
-        </div>
-
-      </panel>
-
-    </div>
-
-    <br>
-
-    <div class="col-md-4 p-r-5">
-      <panel title="SANTA CRUZ" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
-
-          <div class="widget widget-stats bg-gradient-cyan-blue-to-top m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
-              <div class="stats-number m-b-5">{{dmontoPorCobrar_SantaCruz | number}} Bs.</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_SantaCruz+'%'}"></div>
+  
+          <div class="row">
+            <div class="col-md-7 p-r-5">
+  
+              <div class="widget widget-stats bg-gradient-orange-red-to-left m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoActivado_Tarija | number}} Bs.</div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
               </div>
-              <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_SantaCruz}} %)</b></div>
+  
+              <div class="widget widget-stats bg-gradient-orange-red-to-right m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoPagado_Tarija | number}} Bs.</div>
+                  <div class="stats-progress progress m-b-10">
+                    <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Tarija+'%'}"></div>
+                  </div>
+                  <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Tarija}} %)</b></div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
+              </div>
+  
+            </div>
+            <div class="col-md-5 p-l-5">
+  
+              <div class="bg-gradient-dark" style="border-radius: 4px !important;">
+                <div class="nvd3-inverse-mode">
+                  <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Tarija"></nvd3>
+                </div>
+              </div>
+  
             </div>
           </div>
-
-        <div class="row">
-          <div class="col-md-7 p-r-5">
-
-            <div class="widget widget-stats bg-gradient-cyan-blue-to-left m-b-5">
+  
+        </panel>
+  
+      </div>
+  
+      <div class="col-md-3 p-r-5">
+        <panel title="SANTA CRUZ" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+  
+            <div class="widget widget-stats bg-gradient-teal-green-to-top m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoActivado_SantaCruz | number}} Bs.</div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-            <div class="widget widget-stats bg-gradient-cyan-blue-to-right m-b-5">
-              <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-              <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoPagado_SantaCruz | number}} Bs.</div>
+                <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
+                <div class="stats-number m-b-5">{{dmontoPorCobrar_SantaCruz | number}} Bs.</div>
                 <div class="stats-progress progress m-b-10">
-                  <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_SantaCruz+'%'}"></div>
+                  <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_SantaCruz+'%'}"></div>
                 </div>
-                <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_SantaCruz}} %)</b></div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-          </div>
-          <div class="col-md-5 p-l-5">
-
-            <div class="bg-gradient-dark" style="border-radius: 4px !important;">
-              <div class="nvd3-inverse-mode">
-                <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_SantaCruz"></nvd3>
+                <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_SantaCruz}} %)</b></div>
               </div>
             </div>
-
-          </div>
-        </div>
-
-      </panel>
-
-    </div>
-
-    <div class="col-md-4 p-l-5 p-r-5">
-      <panel title="BENI" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
-
-          <div class="widget widget-stats bg-gradient-teal-green-to-top m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
-              <div class="stats-number m-b-5">{{dmontoPorCobrar_Beni | number}} Bs.</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Beni+'%'}"></div>
+  
+          <div class="row">
+            <div class="col-md-7 p-r-5">
+  
+              <div class="widget widget-stats bg-gradient-teal-green-to-left m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoActivado_SantaCruz | number}} Bs.</div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
               </div>
-              <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Beni}} %)</b></div>
+  
+              <div class="widget widget-stats bg-gradient-teal-green-to-right m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoPagado_SantaCruz | number}} Bs.</div>
+                  <div class="stats-progress progress m-b-10">
+                    <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_SantaCruz+'%'}"></div>
+                  </div>
+                  <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_SantaCruz}} %)</b></div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
+              </div>
+  
+            </div>
+            <div class="col-md-5 p-l-5">
+  
+              <div class="bg-gradient-dark" style="border-radius: 4px !important;">
+                <div class="nvd3-inverse-mode">
+                  <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_SantaCruz"></nvd3>
+                </div>
+              </div>
+  
             </div>
           </div>
-
-        <div class="row">
-          <div class="col-md-7 p-r-5">
-
-            <div class="widget widget-stats bg-gradient-teal-green-to-left m-b-5">
+  
+        </panel>
+  
+      </div>
+  
+      <div class="col-md-3 p-l-5 p-r-5">
+        <panel title="BENI" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+  
+            <div class="widget widget-stats bg-gradient-green m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoActivado_Beni | number}} Bs.</div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-            <div class="widget widget-stats bg-gradient-teal-green-to-right m-b-5">
-              <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-              <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoPagado_Beni | number}} Bs.</div>
+                <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
+                <div class="stats-number m-b-5">{{dmontoPorCobrar_Beni | number}} Bs.</div>
                 <div class="stats-progress progress m-b-10">
-                  <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Beni+'%'}"></div>
+                  <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Beni+'%'}"></div>
                 </div>
-                <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Beni}} %)</b></div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-          </div>
-          <div class="col-md-5 p-l-5">
-
-            <div class="bg-gradient-dark" style="border-radius: 4px !important;">
-              <div class="nvd3-inverse-mode">
-                <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Beni"></nvd3>
+                <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Beni}} %)</b></div>
               </div>
             </div>
-
-          </div>
-        </div>
-
-      </panel>
-
-    </div>
-
-    <div class="col-md-4 p-l-5">
-      <panel title="PANDO" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
-
-          <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
-            <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-            <div class="stats-content">
-              <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
-              <div class="stats-number m-b-5">{{dmontoPorCobrar_Pando | number}} Bs.</div>
-              <div class="stats-progress progress m-b-10">
-                <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Pando+'%'}"></div>
+  
+          <div class="row">
+            <div class="col-md-7 p-r-5">
+  
+              <div class="widget widget-stats bg-gradient-green m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoActivado_Beni | number}} Bs.</div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
               </div>
-              <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Pando}} %)</b></div>
+  
+              <div class="widget widget-stats bg-gradient-green m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoPagado_Beni | number}} Bs.</div>
+                  <div class="stats-progress progress m-b-10">
+                    <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Beni+'%'}"></div>
+                  </div>
+                  <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Beni}} %)</b></div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
+              </div>
+  
+            </div>
+            <div class="col-md-5 p-l-5">
+  
+              <div class="bg-gradient-dark" style="border-radius: 4px !important;">
+                <div class="nvd3-inverse-mode">
+                  <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Beni"></nvd3>
+                </div>
+              </div>
+  
             </div>
           </div>
+  
+        </panel>
+  
+      </div>
 
-        <div class="row">
-          <div class="col-md-7 p-r-5">
-
-            <div class="widget widget-stats bg-gradient-orange-red-to-left m-b-5">
+      <br>
+  
+      <div class="col-md-3 p-l-5">
+        <panel title="PANDO" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+  
+            <div class="widget widget-stats bg-gradient-yellow-green-to-top m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoActivado_Pando | number}} Bs.</div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-            <div class="widget widget-stats bg-gradient-orange-red-to-right m-b-5">
-              <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
-              <div class="stats-content">
-                <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
-                <div class="stats-number m-b-5">{{dmontoPagado_Pando | number}} Bs.</div>
+                <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
+                <div class="stats-number m-b-5">{{dmontoPorCobrar_Pando | number}} Bs.</div>
                 <div class="stats-progress progress m-b-10">
-                  <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Pando+'%'}"></div>
+                  <div class="progress-bar" [ngStyle]="{'width': dporcentajemontoPorCobrar_Pando+'%'}"></div>
                 </div>
-                <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Pando}} %)</b></div>
-              </div>
-              <!--div class="stats-link" style="position: relative !important;">
-                <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
-              </div-->
-            </div>
-
-          </div>
-          <div class="col-md-5 p-l-5">
-
-            <div class="bg-gradient-dark" style="border-radius: 4px !important;">
-              <div class="nvd3-inverse-mode">
-                <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Pando"></nvd3>
+                <div class="stats-desc text-white-lighter"><b>Porcentaje por cobrar  ({{dporcentajemontoPorCobrar_Pando}} %)</b></div>
               </div>
             </div>
-
+  
+          <div class="row">
+            <div class="col-md-7 p-r-5">
+  
+              <div class="widget widget-stats bg-gradient-yellow-green-to-left m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoActivado_Pando | number}} Bs.</div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
+              </div>
+  
+              <div class="widget widget-stats bg-gradient-yellow-green-to-right m-b-5">
+                <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
+                <div class="stats-content">
+                  <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
+                  <div class="stats-number m-b-5">{{dmontoPagado_Pando | number}} Bs.</div>
+                  <div class="stats-progress progress m-b-10">
+                    <div class="progress-bar" [ngStyle]="{'width': dporcentajeAvance_Pando+'%'}"></div>
+                  </div>
+                  <div class="stats-desc text-white-lighter"><b>Porcentaje Avance de Pagos en Relacion a las Activaciones   ({{dporcentajeAvance_Pando}} %)</b></div>
+                </div>
+                <!--div class="stats-link" style="position: relative !important;">
+                  <a href="javascript:;" class="m-t-10 text-white-lighter"> <b>Ver en Detalle  </b> <i class="fa fa-arrow-alt-circle-right"></i></a>
+                </div-->
+              </div>
+  
+            </div>
+            <div class="col-md-5 p-l-5">
+  
+              <div class="bg-gradient-dark" style="border-radius: 4px !important;">
+                <div class="nvd3-inverse-mode">
+                  <nvd3 [options]="donutChartOptions" [data]="donutChartDataActivacionPago_Pando"></nvd3>
+                </div>
+              </div>
+  
+            </div>
           </div>
-        </div>
-
-      </panel>
-
-    </div>
+  
+        </panel>
+  
+      </div>
 
   </div>
 </panel>
@@ -585,7 +586,7 @@
     <div class="row col-md-12 justify-content-center align-items-center">
       <h4>Desea iniciar el proceso de pagos del <b>PROGRAMA BONO JUANA AZURDUY?</b></h4>
     </div>
-    <div class="row col-md-12 justify-content-center align-items-center mb-3">
+    <div class="row col-md-12 justify-content-center align-items-center mb-3" *ngIf="verBotones">
       <div class="col-md-6">
         <button
         class="btn btn-danger btn-block mr-1"
@@ -605,6 +606,15 @@
           </i>
         </button>
       </div>
+    </div>
+    <div class="row col-md-12 justify-content-center align-items-center mb-3" *ngIf="verInterval">
+      <ul class="fa-ul">
+        <li>
+          <span class="fa-li fa-3x text-info"><i class="fas fa-spinner fa-pulse"></i></span>
+          <br>
+          <h3 class="text-info">{{contardorServicio + '%'}}Conectando con los servicios . . .</h3> 
+        </li>
+      </ul>
     </div>
   </div>
 </ng-template>

@@ -119,6 +119,9 @@ export class TableroDepartamentoComponent implements OnInit {
 
   modalOptions: NgbModalOptions;
   titulo: string;
+  contardorServicio: number = 10;
+  verInterval: Boolean = false;
+  verBotones: Boolean = true;
 
   constructor(
     private loginService: LoginService,
@@ -207,6 +210,53 @@ export class TableroDepartamentoComponent implements OnInit {
       }*/
 
     iniciarProceso() {
+        swal
+        .fire({
+          title: "Iniciar Pagos BJA?",
+          text: "¡Se comnezara con el cargado ...!",
+          icon: "info",
+          showCancelButton: true,
+          confirmButtonColor: "#00acac",
+          cancelButtonColor: "#d33",
+          confirmButtonText: "Si, adelante!",
+        })
+        .then((result) => {
+          if (result.value) {
+            this.getConectandoServicios();
+          }
+        });
+      }
+
+      getConectandoServicios(){
+      
+        this.verBotones = false;
+        this.verInterval = true;
+  
+        var id = setInterval(() => {
+          this.contardorServicio = Number(this.contardorServicio) + Number(10);
+          if(this.contardorServicio==100) {
+            clearInterval(id);
+            this.verInterval = false;
+  
+            this.dtempInaguracion = new TempInaguracion();
+            this.dtempInaguracion.gestion = this.anio.toString();
+            this.dtempInaguracion.estado = true;
+      
+            this.tempInaguracionService.createTempInaguracion(this.dtempInaguracion).subscribe((response) => {
+              this.dtempInaguracion = response.tempInaguracion;
+              this.mostrarDatos = true;
+              this.ngModal.dismissAll();
+              this.mostrar = false;
+              //swal.fire("Servicios Conectados!", `${response.mensaje}`, "success");
+              //this.getactivacionPagosMontos(this.dtempInaguracion.gestion);
+              this.getIntervalo();          
+            });  
+          }
+        }, 1000);
+        
+      }
+
+    /*iniciarProceso() {
       this.ngModal.dismissAll();
       swal.fire("Conectando... Espere por favor!", `Preparando Comunicacion con los Servicios`, "success");
 
@@ -217,15 +267,16 @@ export class TableroDepartamentoComponent implements OnInit {
         this.tempInaguracionService.createTempInaguracion(this.dtempInaguracion).subscribe((response) => {
           this.dtempInaguracion = response.tempInaguracion;
           this.mostrarDatos = true;
+          this.mostrar = false;
           swal.fire("Servicios Conectados!", `${response.mensaje}`, "success");
           //this.getactivacionPagosMontos(this.dtempInaguracion.gestion);
           this.getIntervalo();          
         });    
 
-    }
+    }*/
 
     getIntervalo(){
-  timer(5000, 10000).subscribe(x => {
+    timer(5000, 10000).subscribe(x => {
         this.getactivacionPagosMontos(this.anio);
       });
     }
@@ -246,8 +297,8 @@ export class TableroDepartamentoComponent implements OnInit {
             this.dporcentajeAvance_Chuquisaca = depto.porcentaje;
 
             this.donutChartDataActivacionPago_Chuquisaca = [
-              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#ff5b59'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#fc6f9c'}
             ];
           break;
           case 'LA PAZ':
@@ -270,8 +321,8 @@ export class TableroDepartamentoComponent implements OnInit {
             this.dporcentajeAvance_Cochabamba = depto.porcentaje;
 
             this.donutChartDataActivacionPago_Cochabamba = [
-              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#3592e0'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#62bcdd'}
             ];
           break;
           case 'ORURO':
@@ -282,8 +333,8 @@ export class TableroDepartamentoComponent implements OnInit {
             this.dporcentajeAvance_Oruro = depto.porcentaje;
 
             this.donutChartDataActivacionPago_Oruro = [
-              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#fe5e53'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#f7a343'}
             ];
           break;
           case 'POTOSI':
@@ -294,8 +345,8 @@ export class TableroDepartamentoComponent implements OnInit {
             this.dporcentajeAvance_Potosi = depto.porcentaje;
 
             this.donutChartDataActivacionPago_Potosi = [
-              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#ff8683'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#ff433f'}
             ];
           break;
           case 'TARIJA':
@@ -306,8 +357,8 @@ export class TableroDepartamentoComponent implements OnInit {
             this.dporcentajeAvance_Tarija = depto.porcentaje;
 
             this.donutChartDataActivacionPago_Tarija = [
-              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#fe5c55'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#f59a1b'}
             ];
           break;
           case 'SANTA CRUZ':
@@ -318,8 +369,8 @@ export class TableroDepartamentoComponent implements OnInit {
             this.dporcentajeAvance_SantaCruz = depto.porcentaje;
 
             this.donutChartDataActivacionPago_SantaCruz = [
-              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#30a936'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#01aba8'}
             ];
           break;
           case 'BENI':
@@ -330,8 +381,8 @@ export class TableroDepartamentoComponent implements OnInit {
             this.dporcentajeAvance_Beni = depto.porcentaje;
 
             this.donutChartDataActivacionPago_Beni = [
-              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#45c645'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#2c952c'}
             ];
           break;
           case 'PANDO':
@@ -342,8 +393,8 @@ export class TableroDepartamentoComponent implements OnInit {
             this.dporcentajeAvance_Pando = depto.porcentaje;
 
             this.donutChartDataActivacionPago_Pando = [
-              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#36aa30'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#fbd801'}
             ];
           break;
 
