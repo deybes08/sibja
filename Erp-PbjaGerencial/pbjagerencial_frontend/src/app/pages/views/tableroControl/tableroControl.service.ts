@@ -1,3 +1,4 @@
+import { GestionDeptosActivados } from './../../../entities/gestionDeptosActivados';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -15,6 +16,8 @@ export class TableroControlService {
   private host = `${environment.host}/api/activacionpagos`;
   
   private hostMadresMenores = `${environment.host}/api/madresMenores`;
+
+  private hostpresupuesto = `${environment.host}/api/presupuestoActivacionDeptos`;
   
   constructor(private http: HttpClient) { }
 
@@ -37,6 +40,9 @@ export class TableroControlService {
   getmadresMenoresInscritos(fechaInicio:string,fechaFin:string,depto:string): Observable<MadresMenoresInscDTO[]> {
     return this.http.get<MadresMenoresInscDTO[]>(`${this.hostMadresMenores}/madresMenoresInscritos/${fechaInicio}/${fechaFin}/${depto}`);
   }
-
+  
+  getpresupuestoActivacionDeptos(gestion:number): Observable<GestionDeptosActivados[]> {
+    return this.http.get<GestionDeptosActivados[]>(`${this.hostpresupuesto}/${gestion}`);
+  }
 
 }

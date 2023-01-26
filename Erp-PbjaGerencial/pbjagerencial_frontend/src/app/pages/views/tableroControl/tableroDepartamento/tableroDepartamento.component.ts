@@ -1,3 +1,4 @@
+import { GestionDeptosActivados } from './../../../../entities/gestionDeptosActivados';
 import { calcPossibleSecurityContexts } from '@angular/compiler/src/template_parser/binding_parser';
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
@@ -35,6 +36,7 @@ export class TableroDepartamentoComponent implements OnInit {
   dPago :ActivacionPagosDTO; 
   dmadresMenoresInsc :  MadresMenoresInscDTO[];
   dactivacionPagos : ActivacionPagosMontosDTO[];
+  dactivacionPagosDeptos : GestionDeptosActivados[];
 
   //deptos
 
@@ -125,7 +127,8 @@ export class TableroDepartamentoComponent implements OnInit {
 
   ngOnInit() {
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
-    this.getDepartamentosUsuario(this.dusuario);
+    //this.getDepartamentosUsuario(this.dusuario);
+    this.getactivacionPagosMontos('2022')
     this.initializeChart();
   }
 
@@ -157,125 +160,132 @@ export class TableroDepartamentoComponent implements OnInit {
       });
     }
 
-    getactivacionPagosMontos(depto){
+    getactivacionPagosMontos(gestion){
       
-      this.tableroControlService.getactivacionPagosMontos(this.fechaInicio,this.fechaFinActual,depto).subscribe((response) => {
-        this.dactivacionPagos = response;
+      this.tableroControlService.getpresupuestoActivacionDeptos(gestion).subscribe((response) => {
+        this.dactivacionPagosDeptos = response;
+        console.log(this.dactivacionPagosDeptos)
 
-        switch (depto) {
-          case '01':
-            this.dmontoActivado_Chuquisaca = this.dactivacionPagos[0].totalActivado ;
-            this.dmontoPagado_Chuquisaca = this.dactivacionPagos[0].totalPagado;  
-            this.dmontoPorCobrar_Chuquisaca = (this.dmontoActivado_Chuquisaca - this.dmontoPagado_Chuquisaca) - this.dactivacionPagos[0].montoRevertido;  
-            this.dporcentajemontoPorCobrar_Chuquisaca = ((this.dmontoPorCobrar_Chuquisaca / this.dmontoActivado_Chuquisaca) * 100).toFixed(2);  
-            this.dporcentajeAvance_Chuquisaca = ((this.dmontoPagado_Chuquisaca / this.dmontoActivado_Chuquisaca) * 100).toFixed(2);    
+        for(let depto of this.dactivacionPagosDeptos){
+
+        
+
+        switch (depto.departamento) {
+          case 'CHUQUISACA':
+            this.dmontoActivado_Chuquisaca = depto.activado ;
+            this.dmontoPagado_Chuquisaca = depto.cobrado;  
+            this.dmontoPorCobrar_Chuquisaca = depto.porCobrar; 
+            this.dporcentajemontoPorCobrar_Chuquisaca = depto.porcentajePorCobrar;    
+            this.dporcentajeAvance_Chuquisaca = depto.porcentaje;    
             
             this.donutChartDataActivacionPago_Chuquisaca = [
-              { key: 'Total Pagado', y : this.dactivacionPagos[0].totalPagado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : this.dmontoPorCobrar_Chuquisaca, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
             ];  
           break;
-          case '02':
-            this.dmontoActivado_Lapaz = this.dactivacionPagos[0].totalActivado ;
-            this.dmontoPagado_Lapaz = this.dactivacionPagos[0].totalPagado;  
-            this.dmontoPorCobrar_Lapaz = (this.dmontoActivado_Lapaz - this.dmontoPagado_Lapaz) - this.dactivacionPagos[0].montoRevertido;  
-            this.dporcentajemontoPorCobrar_Lapaz = ((this.dmontoPorCobrar_Lapaz / this.dmontoActivado_Lapaz) * 100).toFixed(2);  
-            this.dporcentajeAvance_Lapaz = ((this.dmontoPagado_Lapaz / this.dmontoActivado_Lapaz) * 100).toFixed(2);    
+          case 'LA PAZ':
+            this.dmontoActivado_Lapaz = depto.activado;
+            this.dmontoPagado_Lapaz = depto.cobrado;  
+            this.dmontoPorCobrar_Lapaz = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_Lapaz = depto.porcentajePorCobrar;  
+            this.dporcentajeAvance_Lapaz = depto.porcentaje;    
             
             this.donutChartDataActivacionPago_Lapaz = [
-              { key: 'Total Pagado', y : this.dactivacionPagos[0].totalPagado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : this.dmontoPorCobrar_Lapaz, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
             ];  
           break;
-          case '03':
-            this.dmontoActivado_Cochabamba = this.dactivacionPagos[0].totalActivado ;
-            this.dmontoPagado_Cochabamba = this.dactivacionPagos[0].totalPagado;  
-            this.dmontoPorCobrar_Cochabamba = (this.dmontoActivado_Chuquisaca - this.dmontoPagado_Cochabamba) - this.dactivacionPagos[0].montoRevertido;  
-            this.dporcentajemontoPorCobrar_Cochabamba = ((this.dmontoPorCobrar_Chuquisaca / this.dmontoActivado_Cochabamba) * 100).toFixed(2);  
-            this.dporcentajeAvance_Cochabamba = ((this.dmontoPagado_Chuquisaca / this.dmontoActivado_Cochabamba) * 100).toFixed(2);    
+          case 'COCHABAMBA':
+            this.dmontoActivado_Cochabamba = depto.activado ;
+            this.dmontoPagado_Cochabamba = depto.cobrado;  
+            this.dmontoPorCobrar_Cochabamba = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_Cochabamba = depto.porcentajePorCobrar;  
+            this.dporcentajeAvance_Cochabamba = depto.porcentaje;    
             
             this.donutChartDataActivacionPago_Cochabamba = [
-              { key: 'Total Pagado', y : this.dactivacionPagos[0].totalPagado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : this.dmontoPorCobrar_Cochabamba, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
             ];  
           break;
-          case '04':
-            this.dmontoActivado_Oruro = this.dactivacionPagos[0].totalActivado ;
-            this.dmontoPagado_Oruro = this.dactivacionPagos[0].totalPagado;  
-            this.dmontoPorCobrar_Oruro = (this.dmontoActivado_Oruro - this.dmontoPagado_Oruro) - this.dactivacionPagos[0].montoRevertido;  
-            this.dporcentajemontoPorCobrar_Oruro = ((this.dmontoPorCobrar_Oruro / this.dmontoActivado_Oruro) * 100).toFixed(2);  
-            this.dporcentajeAvance_Oruro = ((this.dmontoPagado_Oruro / this.dmontoActivado_Oruro) * 100).toFixed(2);    
+          case 'ORURO':
+            this.dmontoActivado_Oruro = depto.activado ;
+            this.dmontoPagado_Oruro = depto.cobrado;  
+            this.dmontoPorCobrar_Oruro = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_Oruro = depto.porcentajePorCobrar;   
+            this.dporcentajeAvance_Oruro = depto.porcentaje;      
             
             this.donutChartDataActivacionPago_Oruro = [
-              { key: 'Total Pagado', y : this.dactivacionPagos[0].totalPagado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : this.dmontoPorCobrar_Oruro, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
             ];  
           break;
-          case '05':
-            this.dmontoActivado_Potosi = this.dactivacionPagos[0].totalActivado ;
-            this.dmontoPagado_Potosi = this.dactivacionPagos[0].totalPagado;  
-            this.dmontoPorCobrar_Potosi = (this.dmontoActivado_Potosi - this.dmontoPagado_Potosi) - this.dactivacionPagos[0].montoRevertido;  
-            this.dporcentajemontoPorCobrar_Potosi = ((this.dmontoPorCobrar_Potosi / this.dmontoActivado_Potosi) * 100).toFixed(2);  
-            this.dporcentajeAvance_Potosi = ((this.dmontoPagado_Potosi / this.dmontoActivado_Potosi) * 100).toFixed(2);    
+          case 'POTOSI':
+            this.dmontoActivado_Potosi = depto.activado ;
+            this.dmontoPagado_Potosi = depto.cobrado;  
+            this.dmontoPorCobrar_Potosi = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_Potosi = depto.porcentajePorCobrar;   
+            this.dporcentajeAvance_Potosi = depto.porcentaje;      
             
             this.donutChartDataActivacionPago_Potosi = [
-              { key: 'Total Pagado', y : this.dactivacionPagos[0].totalPagado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : this.dmontoPorCobrar_Potosi, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
             ];  
           break;
-          case '06':
-            this.dmontoActivado_Tarija = this.dactivacionPagos[0].totalActivado ;
-            this.dmontoPagado_Tarija = this.dactivacionPagos[0].totalPagado;  
-            this.dmontoPorCobrar_Tarija = (this.dmontoActivado_Tarija - this.dmontoPagado_Tarija) - this.dactivacionPagos[0].montoRevertido;  
-            this.dporcentajemontoPorCobrar_Tarija = ((this.dmontoPorCobrar_Tarija / this.dmontoActivado_Tarija) * 100).toFixed(2);  
-            this.dporcentajeAvance_Tarija = ((this.dmontoPagado_Tarija / this.dmontoActivado_Tarija) * 100).toFixed(2);    
+          case 'TARIJA':
+            this.dmontoActivado_Tarija = depto.activado ;
+            this.dmontoPagado_Tarija = depto.cobrado;  
+            this.dmontoPorCobrar_Tarija = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_Tarija = depto.porcentajePorCobrar;   
+            this.dporcentajeAvance_Tarija = depto.porcentaje;      
             
             this.donutChartDataActivacionPago_Tarija = [
-              { key: 'Total Pagado', y : this.dactivacionPagos[0].totalPagado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : this.dmontoPorCobrar_Tarija, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
             ];  
           break;
-          case '07':
-            this.dmontoActivado_SantaCruz = this.dactivacionPagos[0].totalActivado ;
-            this.dmontoPagado_SantaCruz = this.dactivacionPagos[0].totalPagado;  
-            this.dmontoPorCobrar_SantaCruz = (this.dmontoActivado_SantaCruz - this.dmontoPagado_SantaCruz) - this.dactivacionPagos[0].montoRevertido;  
-            this.dporcentajemontoPorCobrar_SantaCruz = ((this.dmontoPorCobrar_SantaCruz / this.dmontoActivado_SantaCruz) * 100).toFixed(2);  
-            this.dporcentajeAvance_SantaCruz = ((this.dmontoPagado_SantaCruz / this.dmontoActivado_SantaCruz) * 100).toFixed(2);    
+          case 'SANTA CRUZ':
+            this.dmontoActivado_SantaCruz = depto.activado ;
+            this.dmontoPagado_SantaCruz = depto.cobrado;  
+            this.dmontoPorCobrar_SantaCruz = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_SantaCruz = depto.porcentajePorCobrar;   
+            this.dporcentajeAvance_SantaCruz = depto.porcentaje;     
             
             this.donutChartDataActivacionPago_SantaCruz = [
-              { key: 'Total Pagado', y : this.dactivacionPagos[0].totalPagado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : this.dmontoPorCobrar_SantaCruz, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
             ];  
           break;
-          case '08':
-            this.dmontoActivado_Beni = this.dactivacionPagos[0].totalActivado ;
-            this.dmontoPagado_Beni = this.dactivacionPagos[0].totalPagado;  
-            this.dmontoPorCobrar_Beni = (this.dmontoActivado_Beni - this.dmontoPagado_Beni) - this.dactivacionPagos[0].montoRevertido;  
-            this.dporcentajemontoPorCobrar_Beni = ((this.dmontoPorCobrar_Beni / this.dmontoActivado_Beni) * 100).toFixed(2);  
-            this.dporcentajeAvance_Beni = ((this.dmontoPagado_Beni / this.dmontoActivado_Beni) * 100).toFixed(2);    
+          case 'BENI':
+            this.dmontoActivado_Beni = depto.activado ;
+            this.dmontoPagado_Beni = depto.cobrado;  
+            this.dmontoPorCobrar_Beni = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_Beni = depto.porcentajePorCobrar;   
+            this.dporcentajeAvance_Beni = depto.porcentaje;     
             
             this.donutChartDataActivacionPago_Beni = [
-              { key: 'Total Pagado', y : this.dactivacionPagos[0].totalPagado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : this.dmontoPorCobrar_Beni, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
             ];  
           break;
-          case '09':
-            this.dmontoActivado_Pando = this.dactivacionPagos[0].totalActivado ;
-            this.dmontoPagado_Pando = this.dactivacionPagos[0].totalPagado;  
-            this.dmontoPorCobrar_Pando = (this.dmontoActivado_Pando - this.dmontoPagado_Pando) - this.dactivacionPagos[0].montoRevertido;  
-            this.dporcentajemontoPorCobrar_Pando = ((this.dmontoPorCobrar_Pando / this.dmontoActivado_Pando) * 100).toFixed(2);  
-            this.dporcentajeAvance_Pando = ((this.dmontoPagado_Pando / this.dmontoActivado_Pando) * 100).toFixed(2);    
+          case 'PANDO':
+            this.dmontoActivado_Pando = depto.activado ;
+            this.dmontoPagado_Pando = depto.cobrado;  
+            this.dmontoPorCobrar_Pando = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_Pando =  depto.porcentajePorCobrar;   
+            this.dporcentajeAvance_Pando = depto.porcentaje;     
             
             this.donutChartDataActivacionPago_Pando = [
-              { key: 'Total Pagado', y : this.dactivacionPagos[0].totalPagado, 'color': '#00acac'},
-              { key: 'Monto por Cobrar', y : this.dmontoPorCobrar_Pando, 'color': '#32a932'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
             ];  
-          break;
-        
+          break;        
   
         }
+      }
+
+      })
         
-      });
-    } 
+    };
+
 
 }
