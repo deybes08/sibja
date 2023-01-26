@@ -11,7 +11,7 @@ import { TableroControlService } from '.././tableroControl.service';
 import { GestionDeptosActivados } from './../../../../entities/gestionDeptosActivados';
 import swal from "sweetalert2";
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { TempInaguracionService } from '.././tempInaguracion.service';
+import { TableroDepartamentoService } from './tableroDepartamento.service';
 import { TempInaguracion } from './../../../../entities/tempInaguracion';
 import { timer } from 'rxjs';
 
@@ -123,6 +123,11 @@ export class TableroDepartamentoComponent implements OnInit {
   verInterval: Boolean = false;
   verBotones: Boolean = true;
 
+  /*presupuesto*/
+  dpresupuesto : number;
+  dmontoActivado : number;
+  dmontoPagado : number;
+
   constructor(
     private loginService: LoginService,
     private router: Router,
@@ -131,7 +136,7 @@ export class TableroDepartamentoComponent implements OnInit {
     private presupuestoActivacionService: PresupuestoActivacionService,
     private usuarioService: UsuarioService,
     private ngModal: NgbModal,
-    private tempInaguracionService: TempInaguracionService
+    private tableroDepartamentoService: TableroDepartamentoService
   ) {
     this.modalOptions = {
       backdrop: 'static',
@@ -157,7 +162,7 @@ export class TableroDepartamentoComponent implements OnInit {
     }
 
     getTempInaguracionActivos(gestion){
-      this.tempInaguracionService.getTempInaguracionActivos(gestion).subscribe((response) => {
+      this.tableroDepartamentoService.getTempInaguracionActivos(gestion).subscribe((response) => {
         this.dtempInaguracions = response;
         if(this.dtempInaguracions.length == 0){
           this.mostrar = true;
@@ -242,7 +247,7 @@ export class TableroDepartamentoComponent implements OnInit {
             this.dtempInaguracion.gestion = this.anio.toString();
             this.dtempInaguracion.estado = true;
       
-            this.tempInaguracionService.createTempInaguracion(this.dtempInaguracion).subscribe((response) => {
+            this.tableroDepartamentoService.createTempInaguracion(this.dtempInaguracion).subscribe((response) => {
               this.dtempInaguracion = response.tempInaguracion;
               this.mostrarDatos = true;
               this.ngModal.dismissAll();
@@ -254,6 +259,13 @@ export class TableroDepartamentoComponent implements OnInit {
           }
         }, 1000);
         
+      }
+
+      getAllPresupuestoActivacion(depto){
+        this.presupuestoActivacionService.getAllPresupuestoActivacion(depto).subscribe((response) => {
+          this.dpreupuestoActivacion = response;
+          this.dpresupuesto = this.dpreupuestoActivacion.presupuesto;
+        });
       }
 
     /*iniciarProceso() {

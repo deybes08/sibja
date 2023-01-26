@@ -16,6 +16,21 @@
     <span class="spinner align-bottom"></span>
     <p class="text text-center text-blue m-b-0 m-t-40"><b>CARGANDO INFORMACION ...</b></p>
   </div-->
+  
+  <div class="row" *ngIf="mostrarDatos">
+    <div class="col-md-12 p-r-5">
+      <panel title="PRESUPUESTO EJECUTADO" noButton="true" variant="inverse" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white" noDate="false">
+
+        <span header class="label label-success m-r-10"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h6"> PRESUPUESTO INSCRITO </strong> </span>
+
+        <span header class="label label-warning m-r-10"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h6"> ACTIVADO</strong> </span>
+
+        <span header class="label label-danger m-r-10"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h6"> PAGADO</strong> </span>
+
+      </panel>
+
+    </div>
+  </div>
 
   <div class="row" *ngIf="mostrarDatos"> <!-- [hidden]="carga"-->
 
@@ -577,10 +592,10 @@
     </div>
     <div class="row text-center">
       <div class="col-md-6">
-        <img class="img" src="../../../../../assets/img/logo/logo.png" alt="">
+        <img class="img" src="./assets/img/logo/logo.png" alt="">
       </div>
       <div class="col-md-6">
-        <img class="img" src="../../../../../assets/img/logo/logoPresidencia1.png" alt="">
+        <img class="img" src="./assets/img/logo/logoPresidencia1.png" alt="">
       </div>
     </div>
     <div class="row col-md-12 justify-content-center align-items-center">
