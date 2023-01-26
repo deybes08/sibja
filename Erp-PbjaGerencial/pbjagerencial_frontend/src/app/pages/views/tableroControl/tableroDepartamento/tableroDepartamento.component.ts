@@ -1,22 +1,15 @@
-import { GestionDeptosActivados } from './../../../../entities/gestionDeptosActivados';
-import { calcPossibleSecurityContexts } from '@angular/compiler/src/template_parser/binding_parser';
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { DomSanitizer } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 import { donutChartOptions } from '../../../../config/configuracionChars';
-import { dfechafin, dfechafinActual, dfechainicio, nombremes } from '../../../../config/constantes';
-import { ActivacionPagosDTO } from '../../../../entities/activacionPagosDTO';
-import { ActivacionPagosDTOMes } from '../../../../entities/activacionPagosDTOMes';
-import { ActivacionPagosMontosDTO } from '../../../../entities/activacionPagosMontosDTO';
-import { Departamento } from '../../../../entities/departamento';
-import { MadresMenoresInscDTO } from '../../../../entities/madresMenoresInscDTO';
-import { PresupuestoActivacion } from '../../../../entities/presupuestoActivacion';
+import { dfechafin, dfechafinActual, dfechainicio } from '../../../../config/constantes';
 import { Usuario } from '../../../../entities/usuario';
 import { LoginService } from '../../login/login.service';
-import { DepartamentoService } from '../../services/departamento/departamento.service';
 import { PresupuestoActivacionService } from '../../services/presupuestoActivacion/presupuestoActivacion.service';
 import { UsuarioService } from '../../usuario/usuario.service';
 import { TableroControlService } from '.././tableroControl.service';
+import { GestionDeptosActivados } from './../../../../entities/gestionDeptosActivados';
+import swal from "sweetalert2";
 
 @Component({
   selector: 'app-tableroDepartamento',
@@ -30,12 +23,6 @@ import { TableroControlService } from '.././tableroControl.service';
 export class TableroDepartamentoComponent implements OnInit {
 
   total:number;
-  dActivacions :ActivacionPagosDTOMes[];
-  dActivacion :ActivacionPagosDTOMes;
-  dPagos :ActivacionPagosDTO[];
-  dPago :ActivacionPagosDTO; 
-  dmadresMenoresInsc :  MadresMenoresInscDTO[];
-  dactivacionPagos : ActivacionPagosMontosDTO[];
   dactivacionPagosDeptos : GestionDeptosActivados[];
 
   //deptos
@@ -113,9 +100,9 @@ export class TableroDepartamentoComponent implements OnInit {
 
 
   /*filtros dashboard*/
-  ddepartamentos = [];
-  departamento: string;
-  //carga: boolean = true;
+  dgestions = [];
+  dgestion: string;
+  mostrar: boolean = true;
 
   /*Usuario*/
   dusuario: Usuario = new Usuario();
@@ -127,8 +114,8 @@ export class TableroDepartamentoComponent implements OnInit {
 
   ngOnInit() {
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
-    //this.getDepartamentosUsuario(this.dusuario);
-    this.getactivacionPagosMontos('2022')
+    this.dgestions = [{id:'2022',desc:'2022'},{id:'2023',desc:'2023'}];
+    this.getactivacionPagosMontos('2023')
     this.initializeChart();
   }
 
@@ -137,38 +124,42 @@ export class TableroDepartamentoComponent implements OnInit {
       //chars   
       this.donutChartOptions = donutChartOptions;
     }
-  
-    getDepartamentosUsuario(dusuario) {
-      this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
-      .subscribe((response) => {
-        this.ddepartamentos = response.departamentos;
-        this.ddepartamentoUsuario = response.departamento;
-  
-        let iddepto = '0';
-  
-        if(this.ddepartamentos.length == 1 || (this.ddepartamentos.length > 1 && this.ddepartamentos.length < 9)){
-          iddepto = this.ddepartamentoUsuario.codigo;
-  
-          this.departamento = iddepto;
-        }
-  
-        for (let depto of this.ddepartamentos){
-          console.log(depto.codigo)
-          this.getactivacionPagosMontos(depto.codigo);
-        }
 
+    iniciar() {
+    swal
+      .fire({
+        title: "Iniciar Pagos BJA?",
+        text: "¡Se comnezara con el cargado ...!",
+        icon: "info",
+        showCancelButton: true,
+        confirmButtonColor: "#00acac",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Si, adelante!",
+      })
+      .then((result) => {
+        if (result.value) {
+
+          swal.fire("Conectando... Espere por favor!", `Preparando Comunicacion con los Servicios`, "success");
+
+          /*this.beneficiarioService.deleteBeneficiario(beneficiario.idbeneficiario).subscribe((response) => {
+            this.mostrar = true;
+              swal.fire("Servicios Conectados!", `${response.mensaje}`, "success");
+          });*/
+
+        }
       });
     }
+
+    getFiltroGestion(gestion){
+      this.getactivacionPagosMontos(gestion)
+    }  
 
     getactivacionPagosMontos(gestion){
       
       this.tableroControlService.getpresupuestoActivacionDeptos(gestion).subscribe((response) => {
         this.dactivacionPagosDeptos = response;
-        console.log(this.dactivacionPagosDeptos)
 
-        for(let depto of this.dactivacionPagosDeptos){
-
-        
+        for(let depto of this.dactivacionPagosDeptos){       
 
         switch (depto.departamento) {
           case 'CHUQUISACA':

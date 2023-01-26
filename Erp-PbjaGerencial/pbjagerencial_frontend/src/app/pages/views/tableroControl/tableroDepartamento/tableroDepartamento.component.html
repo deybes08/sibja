@@ -1,7 +1,14 @@
 <!-- begin panel -->
 <panel title="PROGRAMA BONO JUANA AZURDUY - ACTIVACION Y PAGOS" panelClass="m-0" bodyClass="p-5 bg-gradient-dark">
 
-  <button header class="btn btn-md m-r-10 btn-success" ><i class="fa fa-check-circle h5 m-0"></i> INICIAR</button>
+  <select header class="col-xs-3 col-sm-3 col-md-2 col-xl-2 p-l-5 p-r-5 p-0 m-r-5" style="position: absolute !important; margin-left: 220px !important;" 
+  [(ngModel)]="dgestion" name="gestion" 
+  (ngModelChange)="getFiltroGestion(dgestion);" *ngIf="mostrar" >
+  <option value="undefined" selected >Gestion</option>
+  <option *ngFor="let dato of dgestions" [value]="dato.id">{{dato.desc}}</option>
+  </select>
+
+  <button header class="btn btn-md m-r-10 btn-success" (click)="iniciar()" ><i class="fa fa-check-circle h5 m-0"></i> INICIAR</button>
 
   <!--span header class="label label-info m-r-10 text-left"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h6"> VERIFICADO</strong> </!--span-->
 
@@ -10,7 +17,7 @@
     <p class="text text-center text-blue m-b-0 m-t-40"><b>CARGANDO INFORMACION ...</b></p>        
   </div--> 
 
-  <div class="row" > <!-- [hidden]="carga"-->  
+  <div class="row" *ngIf="mostrar"> <!-- [hidden]="carga"-->  
     <div class="col-md-4 p-r-5">  
       <panel title="CHUQUISACA" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
 
