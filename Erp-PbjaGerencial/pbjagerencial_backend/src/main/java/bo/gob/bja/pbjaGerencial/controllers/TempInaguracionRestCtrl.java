@@ -27,7 +27,12 @@ public class TempInaguracionRestCtrl {
     @Autowired
     private ITempInaguracionService tempInaguracionService;
     
-    @GetMapping("/tempInaguracion")
+    @GetMapping("/tempInaguracion/activos/{gestion}")
+    public List<TempInaguracion> inaguracionActivos(@PathVariable String gestion){
+        return tempInaguracionService.findByGestionAndEstadoTrue(gestion);
+    }
+
+    @GetMapping("/tempInaguracion/activo")
     public List<TempInaguracion> index(){
         return tempInaguracionService.findAll();
     }

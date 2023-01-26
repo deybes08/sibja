@@ -15,4 +15,6 @@ public interface ITempInaguracionService {
     public void delete(Long id);
 
     public void actulaizaInaguracion(Boolean estado, Long idTempInaguracion);
+
+    public List<TempInaguracion> findByGestionAndEstadoTrue(String gestion);
 }
