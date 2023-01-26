@@ -1,0 +1,291 @@
+import { GestionDeptosActivados } from './../../../../entities/gestionDeptosActivados';
+import { calcPossibleSecurityContexts } from '@angular/compiler/src/template_parser/binding_parser';
+import { Component, OnInit, ViewEncapsulation } from '@angular/core';
+import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import { Router } from '@angular/router';
+import { donutChartOptions } from '../../../../config/configuracionChars';
+import { dfechafin, dfechafinActual, dfechainicio, nombremes } from '../../../../config/constantes';
+import { ActivacionPagosDTO } from '../../../../entities/activacionPagosDTO';
+import { ActivacionPagosDTOMes } from '../../../../entities/activacionPagosDTOMes';
+import { ActivacionPagosMontosDTO } from '../../../../entities/activacionPagosMontosDTO';
+import { Departamento } from '../../../../entities/departamento';
+import { MadresMenoresInscDTO } from '../../../../entities/madresMenoresInscDTO';
+import { PresupuestoActivacion } from '../../../../entities/presupuestoActivacion';
+import { Usuario } from '../../../../entities/usuario';
+import { LoginService } from '../../login/login.service';
+import { DepartamentoService } from '../../services/departamento/departamento.service';
+import { PresupuestoActivacionService } from '../../services/presupuestoActivacion/presupuestoActivacion.service';
+import { UsuarioService } from '../../usuario/usuario.service';
+import { TableroControlService } from '.././tableroControl.service';
+
+@Component({
+  selector: 'app-tableroDepartamento',
+  templateUrl: './tableroDepartamento.component.html',
+    // include original styles
+    styleUrls: [
+      '../../../../../../node_modules/nvd3/build/nv.d3.css'
+    ],
+    encapsulation: ViewEncapsulation.None 
+})
+export class TableroDepartamentoComponent implements OnInit {
+
+  total:number;
+  dActivacions :ActivacionPagosDTOMes[];
+  dActivacion :ActivacionPagosDTOMes;
+  dPagos :ActivacionPagosDTO[];
+  dPago :ActivacionPagosDTO; 
+  dmadresMenoresInsc :  MadresMenoresInscDTO[];
+  dactivacionPagos : ActivacionPagosMontosDTO[];
+  dactivacionPagosDeptos : GestionDeptosActivados[];
+
+  //deptos
+
+  dmontoPorCobrar_Chuquisaca : number;  
+  dporcentajemontoPorCobrar_Chuquisaca;
+  dmontoActivado_Chuquisaca : number;
+  dmontoPagado_Chuquisaca : number;
+  dporcentajeAvance_Chuquisaca;
+
+  dmontoPorCobrar_Lapaz : number;  
+  dporcentajemontoPorCobrar_Lapaz;
+  dmontoActivado_Lapaz : number;
+  dmontoPagado_Lapaz : number;
+  dporcentajeAvance_Lapaz;
+
+  dmontoPorCobrar_Cochabamba : number;  
+  dporcentajemontoPorCobrar_Cochabamba;
+  dmontoActivado_Cochabamba : number;
+  dmontoPagado_Cochabamba : number;
+  dporcentajeAvance_Cochabamba;
+
+  dmontoPorCobrar_Oruro : number;  
+  dporcentajemontoPorCobrar_Oruro;
+  dmontoActivado_Oruro : number;
+  dmontoPagado_Oruro : number;
+  dporcentajeAvance_Oruro;
+
+  dmontoPorCobrar_Potosi : number;  
+  dporcentajemontoPorCobrar_Potosi;
+  dmontoActivado_Potosi : number;
+  dmontoPagado_Potosi : number;
+  dporcentajeAvance_Potosi;
+
+  dmontoPorCobrar_Tarija : number;  
+  dporcentajemontoPorCobrar_Tarija;
+  dmontoActivado_Tarija : number;
+  dmontoPagado_Tarija : number;
+  dporcentajeAvance_Tarija;
+
+  dmontoPorCobrar_SantaCruz : number;  
+  dporcentajemontoPorCobrar_SantaCruz;
+  dmontoActivado_SantaCruz : number;
+  dmontoPagado_SantaCruz : number;
+  dporcentajeAvance_SantaCruz;
+
+  dmontoPorCobrar_Beni : number;  
+  dporcentajemontoPorCobrar_Beni;
+  dmontoActivado_Beni : number;
+  dmontoPagado_Beni : number;
+  dporcentajeAvance_Beni;
+
+  dmontoPorCobrar_Pando : number;  
+  dporcentajemontoPorCobrar_Pando;
+  dmontoActivado_Pando : number;
+  dmontoPagado_Pando : number;
+  dporcentajeAvance_Pando;
+
+
+  fechaInicio = dfechainicio; 
+  fechaFin = dfechafin;
+  fechaFinActual = dfechafinActual;
+
+  //chars
+  donutChartOptions;
+  donutChartDataActivacionPago_Chuquisaca;
+  donutChartDataActivacionPago_Lapaz;
+  donutChartDataActivacionPago_Cochabamba;
+  donutChartDataActivacionPago_Oruro;
+  donutChartDataActivacionPago_Potosi;
+  donutChartDataActivacionPago_Tarija;
+  donutChartDataActivacionPago_SantaCruz;
+  donutChartDataActivacionPago_Beni;
+  donutChartDataActivacionPago_Pando;
+
+
+  /*filtros dashboard*/
+  ddepartamentos = [];
+  departamento: string;
+  //carga: boolean = true;
+
+  /*Usuario*/
+  dusuario: Usuario = new Usuario();
+  ddepartamentoUsuario;
+
+  constructor(private loginService: LoginService,private router: Router,private tableroControlService: TableroControlService, private sanitizer:DomSanitizer,
+    private presupuestoActivacionService: PresupuestoActivacionService,private usuarioService: UsuarioService) { 
+  }
+
+  ngOnInit() {
+    this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
+    //this.getDepartamentosUsuario(this.dusuario);
+    this.getactivacionPagosMontos('2022')
+    this.initializeChart();
+  }
+
+    //graficos chart
+    initializeChart(){
+      //chars   
+      this.donutChartOptions = donutChartOptions;
+    }
+  
+    getDepartamentosUsuario(dusuario) {
+      this.usuarioService.getAllDepartamentosUsuario(dusuario.idusuario)
+      .subscribe((response) => {
+        this.ddepartamentos = response.departamentos;
+        this.ddepartamentoUsuario = response.departamento;
+  
+        let iddepto = '0';
+  
+        if(this.ddepartamentos.length == 1 || (this.ddepartamentos.length > 1 && this.ddepartamentos.length < 9)){
+          iddepto = this.ddepartamentoUsuario.codigo;
+  
+          this.departamento = iddepto;
+        }
+  
+        for (let depto of this.ddepartamentos){
+          console.log(depto.codigo)
+          this.getactivacionPagosMontos(depto.codigo);
+        }
+
+      });
+    }
+
+    getactivacionPagosMontos(gestion){
+      
+      this.tableroControlService.getpresupuestoActivacionDeptos(gestion).subscribe((response) => {
+        this.dactivacionPagosDeptos = response;
+        console.log(this.dactivacionPagosDeptos)
+
+        for(let depto of this.dactivacionPagosDeptos){
+
+        
+
+        switch (depto.departamento) {
+          case 'CHUQUISACA':
+            this.dmontoActivado_Chuquisaca = depto.activado ;
+            this.dmontoPagado_Chuquisaca = depto.cobrado;  
+            this.dmontoPorCobrar_Chuquisaca = depto.porCobrar; 
+            this.dporcentajemontoPorCobrar_Chuquisaca = depto.porcentajePorCobrar;    
+            this.dporcentajeAvance_Chuquisaca = depto.porcentaje;    
+            
+            this.donutChartDataActivacionPago_Chuquisaca = [
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+            ];  
+          break;
+          case 'LA PAZ':
+            this.dmontoActivado_Lapaz = depto.activado;
+            this.dmontoPagado_Lapaz = depto.cobrado;  
+            this.dmontoPorCobrar_Lapaz = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_Lapaz = depto.porcentajePorCobrar;  
+            this.dporcentajeAvance_Lapaz = depto.porcentaje;    
+            
+            this.donutChartDataActivacionPago_Lapaz = [
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+            ];  
+          break;
+          case 'COCHABAMBA':
+            this.dmontoActivado_Cochabamba = depto.activado ;
+            this.dmontoPagado_Cochabamba = depto.cobrado;  
+            this.dmontoPorCobrar_Cochabamba = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_Cochabamba = depto.porcentajePorCobrar;  
+            this.dporcentajeAvance_Cochabamba = depto.porcentaje;    
+            
+            this.donutChartDataActivacionPago_Cochabamba = [
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+            ];  
+          break;
+          case 'ORURO':
+            this.dmontoActivado_Oruro = depto.activado ;
+            this.dmontoPagado_Oruro = depto.cobrado;  
+            this.dmontoPorCobrar_Oruro = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_Oruro = depto.porcentajePorCobrar;   
+            this.dporcentajeAvance_Oruro = depto.porcentaje;      
+            
+            this.donutChartDataActivacionPago_Oruro = [
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+            ];  
+          break;
+          case 'POTOSI':
+            this.dmontoActivado_Potosi = depto.activado ;
+            this.dmontoPagado_Potosi = depto.cobrado;  
+            this.dmontoPorCobrar_Potosi = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_Potosi = depto.porcentajePorCobrar;   
+            this.dporcentajeAvance_Potosi = depto.porcentaje;      
+            
+            this.donutChartDataActivacionPago_Potosi = [
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+            ];  
+          break;
+          case 'TARIJA':
+            this.dmontoActivado_Tarija = depto.activado ;
+            this.dmontoPagado_Tarija = depto.cobrado;  
+            this.dmontoPorCobrar_Tarija = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_Tarija = depto.porcentajePorCobrar;   
+            this.dporcentajeAvance_Tarija = depto.porcentaje;      
+            
+            this.donutChartDataActivacionPago_Tarija = [
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+            ];  
+          break;
+          case 'SANTA CRUZ':
+            this.dmontoActivado_SantaCruz = depto.activado ;
+            this.dmontoPagado_SantaCruz = depto.cobrado;  
+            this.dmontoPorCobrar_SantaCruz = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_SantaCruz = depto.porcentajePorCobrar;   
+            this.dporcentajeAvance_SantaCruz = depto.porcentaje;     
+            
+            this.donutChartDataActivacionPago_SantaCruz = [
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+            ];  
+          break;
+          case 'BENI':
+            this.dmontoActivado_Beni = depto.activado ;
+            this.dmontoPagado_Beni = depto.cobrado;  
+            this.dmontoPorCobrar_Beni = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_Beni = depto.porcentajePorCobrar;   
+            this.dporcentajeAvance_Beni = depto.porcentaje;     
+            
+            this.donutChartDataActivacionPago_Beni = [
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+            ];  
+          break;
+          case 'PANDO':
+            this.dmontoActivado_Pando = depto.activado ;
+            this.dmontoPagado_Pando = depto.cobrado;  
+            this.dmontoPorCobrar_Pando = depto.porCobrar;  
+            this.dporcentajemontoPorCobrar_Pando =  depto.porcentajePorCobrar;   
+            this.dporcentajeAvance_Pando = depto.porcentaje;     
+            
+            this.donutChartDataActivacionPago_Pando = [
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#00acac'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#32a932'}
+            ];  
+          break;        
+  
+        }
+      }
+
+      })
+        
+    };
+
+
+}

@@ -2,20 +2,20 @@ import { calcPossibleSecurityContexts } from '@angular/compiler/src/template_par
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import { Router } from '@angular/router';
-import { donutChartOptions, stackedCharOptionsMultiBarChartCantidad, stackedChartOptionsAreaChartCantidad, stackedChartOptionsAreaChartMonto, stackedChartOptionsMultiBarChartMonto } from '../../../config/configuracionChars';
-import { dfechafin, dfechafinActual, dfechainicio, nombremes } from '../../../config/constantes';
-import { ActivacionPagosDTO } from '../../../entities/activacionPagosDTO';
-import { ActivacionPagosDTOMes } from '../../../entities/activacionPagosDTOMes';
-import { ActivacionPagosMontosDTO } from '../../../entities/activacionPagosMontosDTO';
-import { Departamento } from '../../../entities/departamento';
-import { MadresMenoresInscDTO } from '../../../entities/madresMenoresInscDTO';
-import { PresupuestoActivacion } from '../../../entities/presupuestoActivacion';
-import { Usuario } from '../../../entities/usuario';
-import { LoginService } from '../login/login.service';
-import { DepartamentoService } from '../services/departamento/departamento.service';
-import { PresupuestoActivacionService } from '../services/presupuestoActivacion/presupuestoActivacion.service';
-import { UsuarioService } from '../usuario/usuario.service';
-import { TableroControlService } from './tableroControl.service';
+import { donutChartOptions, stackedCharOptionsMultiBarChartCantidad, stackedChartOptionsAreaChartCantidad, stackedChartOptionsAreaChartMonto, stackedChartOptionsMultiBarChartMonto } from '../../../../config/configuracionChars';
+import { dfechafin, dfechafinActual, dfechainicio, nombremes } from '../../../../config/constantes';
+import { ActivacionPagosDTO } from '../../../../entities/activacionPagosDTO';
+import { ActivacionPagosDTOMes } from '../../../../entities/activacionPagosDTOMes';
+import { ActivacionPagosMontosDTO } from '../../../../entities/activacionPagosMontosDTO';
+import { Departamento } from '../../../../entities/departamento';
+import { MadresMenoresInscDTO } from '../../../../entities/madresMenoresInscDTO';
+import { PresupuestoActivacion } from '../../../../entities/presupuestoActivacion';
+import { Usuario } from '../../../../entities/usuario';
+import { LoginService } from '../../login/login.service';
+import { DepartamentoService } from '../../services/departamento/departamento.service';
+import { PresupuestoActivacionService } from '../../services/presupuestoActivacion/presupuestoActivacion.service';
+import { UsuarioService } from '../../usuario/usuario.service';
+import { TableroControlService } from '.././tableroControl.service';
 
 declare let d3: any;
 @Component({
@@ -23,7 +23,7 @@ declare let d3: any;
   templateUrl: './tableroControl.component.html',
   // include original styles
   styleUrls: [
-    '../../../../../node_modules/nvd3/build/nv.d3.css'
+    '../../../../../../node_modules/nvd3/build/nv.d3.css'
   ],
   encapsulation: ViewEncapsulation.None
 })
@@ -33,7 +33,7 @@ export class TableroControlComponent implements OnInit {
   dActivacions :ActivacionPagosDTOMes[];
   dActivacion :ActivacionPagosDTOMes;
   dPagos :ActivacionPagosDTO[];
-  dPago :ActivacionPagosDTO;
+  dPago :ActivacionPagosDTO; 
   dmadresMenoresInsc :  MadresMenoresInscDTO[];
   dactivacionPagos : ActivacionPagosMontosDTO[];
   
@@ -51,6 +51,11 @@ export class TableroControlComponent implements OnInit {
   dporcentajeMadresInscritas;
   dmenoresInscritos : number;
   dporcentajemenoresInscritos;
+
+  dActivacionMonto :number;
+  dActivacionCantidad : number;
+  dPagosMonto :number;
+  dPagosCantidad : number;
 
   url: String = "localhost:4206";
 
@@ -165,14 +170,19 @@ export class TableroControlComponent implements OnInit {
       let cis_M=[], cpn_M=[], cpp_M=[];
       this.stackedChartDataPagosCantidad = [];
       let cis_C=[], cpn_C=[], cpp_C=[];
+      this.dPagosMonto = 0;
+      this.dPagosCantidad = 0;
+
       for(const i of this.dPagos){
         cis_M.push([i.fecha,i.cis_M]);
         cpn_M.push([i.fecha,i.cpn_M]);
         cpp_M.push([i.fecha,i.cpp_M]);
+        this.dPagosMonto = i.monto + this.dPagosMonto;
 
         cis_C.push([i.fecha,i.cis_C]);
         cpn_C.push([i.fecha,i.cpn_C]);
         cpp_C.push([i.fecha,i.cpp_C]);
+        this.dPagosCantidad = i.cantidad + this.dPagosCantidad;
       }
 
       this.stackedChartDataPagosMonto.push({"key":"CIS" ,"color":"#5AC8FA","values":cis_M},
@@ -194,14 +204,19 @@ export class TableroControlComponent implements OnInit {
       let cis_M=[], cpn_M=[], cpp_M=[];
       this.stackedChartDataActivacionCantidad = [];
       let cis_C=[], cpn_C=[], cpp_C=[];
+      this.dActivacionMonto = 0;
+      this.dActivacionCantidad = 0;
+
       for(const i of this.dActivacions){
         cis_M.push({"label": i.mes,"value": i.cis_M});
         cpn_M.push({"label": i.mes,"value": i.cpn_M});
         cpp_M.push({"label": i.mes,"value": i.cpp_M});
+        this.dActivacionMonto = i.monto + this.dActivacionMonto;
 
         cis_C.push({"label": i.mes,"value": i.cis_C});
         cpn_C.push({"label": i.mes,"value": i.cpn_C});
         cpp_C.push({"label": i.mes,"value": i.cpp_C});
+        this.dActivacionCantidad = i.cantidad + this.dActivacionCantidad;
       }
 
       this.stackedChartDataActivacionMonto.push({"key":"CIS" ,"color":"#5AC8FA","values":cis_M},
