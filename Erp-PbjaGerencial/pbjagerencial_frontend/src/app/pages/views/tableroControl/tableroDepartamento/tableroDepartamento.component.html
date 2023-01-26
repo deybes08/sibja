@@ -8,7 +8,7 @@
   <option *ngFor="let dato of dgestions" [value]="dato.id">{{dato.desc}}</option>
   </select>
 
-  <button header class="btn btn-md m-r-10 btn-success" (click)="activarInaguracion(mActivar)" ><i class="fa fa-check-circle h5 m-0"></i> INICIAR</button>
+  <button header class="btn btn-md m-r-10 btn-success" (click)="activarInaguracion(mActivar)" *ngIf="mostrar" ><i class="fa fa-check-circle h5 m-0"></i> INICIAR</button>
 
   <!--span header class="label label-info m-r-10 text-left"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h6"> VERIFICADO</strong> </!--span-->
 
@@ -599,7 +599,7 @@
       <div class="col-md-6">
         <button
         class="btn btn-green btn-block"
-        (click)="iniciar()">
+        (click)="iniciarProceso()">
           <i class="fas fa-money-bill-alt">
             <span class="d-none d-lg-inline ml-1">Iniciar proceso de pagos</span>
           </i>
