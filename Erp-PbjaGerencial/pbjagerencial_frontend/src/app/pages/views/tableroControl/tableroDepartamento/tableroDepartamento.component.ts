@@ -174,7 +174,7 @@ export class TableroDepartamentoComponent implements OnInit {
 
     }
 
-    iniciar() {
+   /* iniciar() {
       swal
         .fire({
           title: "Iniciar Pagos BJA?",
@@ -204,10 +204,28 @@ export class TableroDepartamentoComponent implements OnInit {
 
           }
         });
-      }
+      }*/
+
+    iniciarProceso() {
+      this.ngModal.dismissAll();
+      swal.fire("Conectando... Espere por favor!", `Preparando Comunicacion con los Servicios`, "success");
+
+        this.dtempInaguracion = new TempInaguracion();
+        this.dtempInaguracion.gestion = this.anio.toString();
+        this.dtempInaguracion.estado = true;
+  
+        this.tempInaguracionService.createTempInaguracion(this.dtempInaguracion).subscribe((response) => {
+          this.dtempInaguracion = response.tempInaguracion;
+          this.mostrarDatos = true;
+          swal.fire("Servicios Conectados!", `${response.mensaje}`, "success");
+          //this.getactivacionPagosMontos(this.dtempInaguracion.gestion);
+          this.getIntervalo();          
+        });    
+
+    }
 
     getIntervalo(){
-      timer(5000, 1000).subscribe(x => {
+      timer(5000, 3000).subscribe(x => {
         this.getactivacionPagosMontos(this.anio);
       });
     }
