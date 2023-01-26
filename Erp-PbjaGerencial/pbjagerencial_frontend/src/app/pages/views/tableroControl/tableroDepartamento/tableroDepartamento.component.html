@@ -8,7 +8,7 @@
   <option *ngFor="let dato of dgestions" [value]="dato.id">{{dato.desc}}</option>
   </select>
 
-  <button header class="btn btn-md m-r-10 btn-success" (click)="iniciar()" ><i class="fa fa-check-circle h5 m-0"></i> INICIAR</button>
+  <button header class="btn btn-md m-r-10 btn-success" (click)="activarInaguracion(mActivar)" ><i class="fa fa-check-circle h5 m-0"></i> INICIAR</button>
 
   <!--span header class="label label-info m-r-10 text-left"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h6"> VERIFICADO</strong> </!--span-->
 
@@ -564,3 +564,48 @@
 
   </div>
 </panel>
+
+<!--Modal Activar Inaguracion-->
+<ng-template #mActivar let-c="close" let-d="dismiss" >
+  <div class="modal-header bg-blue text-white">
+      <h4 class="modal-title">{{ titulo }}</h4>
+  </div>
+  <div class="modal-body">
+    <div class="row col-md-12 justify-content-center align-items-center">
+      <h2>MINISTERIO DE SALUD Y DEPORTES</h2>
+    </div>
+    <div class="row text-center">
+      <div class="col-md-6">
+        <img class="img" src="../../../../../assets/img/logo/logo.png" alt="">
+      </div>
+      <div class="col-md-6">
+        <img class="img" src="../../../../../assets/img/logo/logoPresidencia1.png" alt="">
+      </div>
+    </div>
+    <div class="row col-md-12 justify-content-center align-items-center">
+      <h4>Desea iniciar el proceso de pagos del <b>PROGRAMA BONO JUANA AZURDUY?</b></h4>
+    </div>
+    <div class="row col-md-12 justify-content-center align-items-center mb-3">
+      <div class="col-md-6">
+        <button
+        class="btn btn-danger btn-block mr-1"
+        (click)="close()">
+          <i class="fas fa-times">
+            <span class="d-none d-lg-inline ml-1">Cancelar</span>
+          </i>
+        </button>
+      </div>
+
+      <div class="col-md-6">
+        <button
+        class="btn btn-green btn-block"
+        (click)="createAdenda()">
+          <i class="fas fa-money-bill-alt">
+            <span class="d-none d-lg-inline ml-1">Iniciar proceso de pagos</span>
+          </i>
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>
+<!--Fin Modal Activar Inaguracion-->

@@ -10,13 +10,15 @@ import { UsuarioService } from '../../usuario/usuario.service';
 import { TableroControlService } from '.././tableroControl.service';
 import { GestionDeptosActivados } from './../../../../entities/gestionDeptosActivados';
 import swal from "sweetalert2";
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 
 @Component({
   selector: 'app-tableroDepartamento',
   templateUrl: './tableroDepartamento.component.html',
     // include original styles
     styleUrls: [
-      '../../../../../../node_modules/nvd3/build/nv.d3.css'
+      '../../../../../../node_modules/nvd3/build/nv.d3.css',
+      './tablero-departamento.componet.css'
     ],
     encapsulation: ViewEncapsulation.None 
 })
@@ -108,8 +110,24 @@ export class TableroDepartamentoComponent implements OnInit {
   dusuario: Usuario = new Usuario();
   ddepartamentoUsuario;
 
-  constructor(private loginService: LoginService,private router: Router,private tableroControlService: TableroControlService, private sanitizer:DomSanitizer,
-    private presupuestoActivacionService: PresupuestoActivacionService,private usuarioService: UsuarioService) { 
+  modalOptions: NgbModalOptions;
+  titulo: string;
+
+  constructor(
+    private loginService: LoginService,
+    private router: Router,
+    private tableroControlService: TableroControlService, 
+    private sanitizer:DomSanitizer,
+    private presupuestoActivacionService: PresupuestoActivacionService,
+    private usuarioService: UsuarioService,
+    private ngModal: NgbModal
+  ) {
+    this.modalOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false,
+      size: 'lg'
+    };
   }
 
   ngOnInit() {
@@ -278,5 +296,12 @@ export class TableroDepartamentoComponent implements OnInit {
         
     };
 
+  activarInaguracion(mActivar) {
+    this.titulo = 'INICIO DE PAGO';
+    this.ngModal.open(mActivar, this.modalOptions);
+  }
 
+  close(): void {
+    this.ngModal.dismissAll();
+  }
 }
