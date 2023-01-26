@@ -44,4 +44,10 @@ public class TempInaguracionServiceImpl implements ITempInaguracionService{
     public void actulaizaInaguracion(Boolean estado, Long idTempInaguracion) {
         tempInaguracionDao.actulaizaInaguracion(estado, idTempInaguracion);
     }
+
+    @Override
+    public List<TempInaguracion> findByGestionAndEstadoTrue(String gestion) {
+        return tempInaguracionDao.findByGestionAndEstadoTrue(gestion);
+    }
+
 }

@@ -1,5 +1,7 @@
 package bo.gob.bja.pbjaGerencial.dao;
 
+import java.util.List;
+
 import javax.transaction.Transactional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -19,4 +21,6 @@ public interface ITempInaguracionDao extends JpaRepository<TempInaguracion, Long
     + "where \n"
 	+ "id_tmp_temporal = :idTempInaguracion", nativeQuery = true)
     void actulaizaInaguracion(Boolean estado, Long idTempInaguracion);
+
+    List<TempInaguracion> findByGestionAndEstadoTrue(String gestion);
 }
