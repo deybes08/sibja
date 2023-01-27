@@ -1,3 +1,5 @@
+import { environment } from './../../../../../environments/environment';
+import { PresupuestoActivacion } from './../../../../entities/presupuestoActivacion';
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
 import { DomSanitizer } from '@angular/platform-browser';
 import { Router } from '@angular/router';
@@ -122,11 +124,13 @@ export class TableroDepartamentoComponent implements OnInit {
   contardorServicio: number = 10;
   verInterval: Boolean = false;
   verBotones: Boolean = true;
+  recurso = environment.recurso;
 
   /*presupuesto*/
   dpresupuesto : number;
   dmontoActivado : number;
   dmontoPagado : number;
+  dpreupuestoActivacion: PresupuestoActivacion;
 
   constructor(
     private loginService: LoginService,
@@ -149,156 +153,109 @@ export class TableroDepartamentoComponent implements OnInit {
   ngOnInit() {
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
     this.dgestions = [{id:'2022',desc:'2022'},{id:'2023',desc:'2023'}];
-    //this.getactivacionPagosMontos('2023')
 
     this.getTempInaguracionActivos(this.anio);
     this.initializeChart();
   }
 
-    //graficos chart
-    initializeChart(){
-      //chars
-      this.donutChartOptions = donutChartOptions;
-    }
+  //graficos chart
+  initializeChart(){
+    //chars
+    this.donutChartOptions = donutChartOptions;
+  }
 
-    getTempInaguracionActivos(gestion){
-      this.tableroDepartamentoService.getTempInaguracionActivos(gestion).subscribe((response) => {
-        this.dtempInaguracions = response;
-        if(this.dtempInaguracions.length == 0){
-          this.mostrar = true;
-        }else{
-          this.mostrarDatos = true;
-          this.getIntervalo();
+  getTempInaguracionActivos(gestion){
+    this.tableroDepartamentoService.getTempInaguracionActivos(gestion).subscribe((response) => {
+      this.dtempInaguracions = response;
+      if(this.dtempInaguracions.length == 0){
+        this.mostrar = true;
+      }else{
+        this.mostrarDatos = true;
+        this.getIntervalo();
+        this.getAllPresupuestoActivacionGestion('0');
+      }
+    });
+  }
+
+  getFiltroGestion(gestion){
+    this.anio = gestion;
+    this.getIntervalo();
+    this.getAllPresupuestoActivacionGestion('0');
+
+  }
+
+  iniciarProceso() {
+      swal
+      .fire({
+        title: "Iniciar Pagos BJA?",
+        text: "¡Se comnezara con el cargado ...!",
+        icon: "info",
+        showCancelButton: true,
+        confirmButtonColor: "#00acac",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Si, adelante!",
+      })
+      .then((result) => {
+        if (result.value) {
+          this.getConectandoServicios();
         }
-       /* if(this.dtempInaguracions[0].estado == true){
-          this.mostrar = this.dtempInaguracions[0].estado;
-        }*/
       });
     }
 
-    getFiltroGestion(gestion){
-      this.anio = gestion;
-      this.getactivacionPagosMontos(gestion);
+    getConectandoServicios(){
+    
+      this.verBotones = false;
+      this.verInterval = true;
 
+      var id = setInterval(() => {
+        this.contardorServicio = Number(this.contardorServicio) + Number(10);
+        if(this.contardorServicio==100) {
+          clearInterval(id);
+          this.verInterval = false;
+
+          this.dtempInaguracion = new TempInaguracion();
+          this.dtempInaguracion.gestion = this.anio.toString();
+          this.dtempInaguracion.estado = true;
+    
+          this.tableroDepartamentoService.createTempInaguracion(this.dtempInaguracion).subscribe((response) => {
+            this.dtempInaguracion = response.tempInaguracion;
+            this.mostrarDatos = true;
+            this.ngModal.dismissAll();
+            this.mostrar = false;
+            this.getIntervalo();          
+            this.getAllPresupuestoActivacionGestion('0');
+          });  
+        }
+      }, 1000);
+      
     }
 
-   /* iniciar() {
-      swal
-        .fire({
-          title: "Iniciar Pagos BJA?",
-          text: "¡Se comnezara con el cargado ...!",
-          icon: "info",
-          showCancelButton: true,
-          confirmButtonColor: "#00acac",
-          cancelButtonColor: "#d33",
-          confirmButtonText: "Si, adelante!",
-        })
-        .then((result) => {
-          if (result.value) {
-
-            swal.fire("Conectando... Espere por favor!", `Preparando Comunicacion con los Servicios`, "success");
-
-            this.dtempInaguracion = new TempInaguracion();
-            this.dtempInaguracion.gestion = this.anio.toString();
-            this.dtempInaguracion.estado = true;
-
-            this.tempInaguracionService.createTempInaguracion(this.dtempInaguracion).subscribe((response) => {
-              this.dtempInaguracion = response.tempInaguracion;
-              this.mostrarDatos = true;
-              swal.fire("Servicios Conectados!", `${response.mensaje}`, "success");
-              //this.getactivacionPagosMontos(this.dtempInaguracion.gestion);
-              this.getIntervalo();
-            });
-
-          }
-        });
-      }*/
-
-    iniciarProceso() {
-        swal
-        .fire({
-          title: "Iniciar Pagos BJA?",
-          text: "¡Se comnezara con el cargado ...!",
-          icon: "info",
-          showCancelButton: true,
-          confirmButtonColor: "#00acac",
-          cancelButtonColor: "#d33",
-          confirmButtonText: "Si, adelante!",
-        })
-        .then((result) => {
-          if (result.value) {
-            this.getConectandoServicios();
-          }
-        });
-      }
-
-      getConectandoServicios(){
-      
-        this.verBotones = false;
-        this.verInterval = true;
-  
-        var id = setInterval(() => {
-          this.contardorServicio = Number(this.contardorServicio) + Number(10);
-          if(this.contardorServicio==100) {
-            clearInterval(id);
-            this.verInterval = false;
-  
-            this.dtempInaguracion = new TempInaguracion();
-            this.dtempInaguracion.gestion = this.anio.toString();
-            this.dtempInaguracion.estado = true;
-      
-            this.tableroDepartamentoService.createTempInaguracion(this.dtempInaguracion).subscribe((response) => {
-              this.dtempInaguracion = response.tempInaguracion;
-              this.mostrarDatos = true;
-              this.ngModal.dismissAll();
-              this.mostrar = false;
-              //swal.fire("Servicios Conectados!", `${response.mensaje}`, "success");
-              //this.getactivacionPagosMontos(this.dtempInaguracion.gestion);
-              this.getIntervalo();          
-            });  
-          }
-        }, 1000);
-        
-      }
-
-      getAllPresupuestoActivacion(depto){
-        this.presupuestoActivacionService.getAllPresupuestoActivacion(depto).subscribe((response) => {
+    getAllPresupuestoActivacionGestion(depto){
+      timer(5000).subscribe(x => {
+        this.presupuestoActivacionService.getAllPresupuestoActivacionGestion(depto,this.anio.toString()).subscribe((response) => {
           this.dpreupuestoActivacion = response;
           this.dpresupuesto = this.dpreupuestoActivacion.presupuesto;
         });
-      }
-
-    /*iniciarProceso() {
-      this.ngModal.dismissAll();
-      swal.fire("Conectando... Espere por favor!", `Preparando Comunicacion con los Servicios`, "success");
-
-        this.dtempInaguracion = new TempInaguracion();
-        this.dtempInaguracion.gestion = this.anio.toString();
-        this.dtempInaguracion.estado = true;
-  
-        this.tempInaguracionService.createTempInaguracion(this.dtempInaguracion).subscribe((response) => {
-          this.dtempInaguracion = response.tempInaguracion;
-          this.mostrarDatos = true;
-          this.mostrar = false;
-          swal.fire("Servicios Conectados!", `${response.mensaje}`, "success");
-          //this.getactivacionPagosMontos(this.dtempInaguracion.gestion);
-          this.getIntervalo();          
-        });    
-
-    }*/
-
-    getIntervalo(){
-    timer(5000, 10000).subscribe(x => {
-        this.getactivacionPagosMontos(this.anio);
       });
     }
 
-    getactivacionPagosMontos(gestion){
+    getIntervalo(){
+    timer(5000, 10000).subscribe(x => {
+        this.getactivacionPagosMontos();
+      });
+    }
 
-      this.tableroControlService.getpresupuestoActivacionDeptos(gestion).subscribe((response) => {
+    getactivacionPagosMontos(){
+
+      this.tableroControlService.getpresupuestoActivacionDeptos(this.anio).subscribe((response) => {
+
         this.dactivacionPagosDeptos = response;
+        this.dmontoActivado = 0;
+        this.dmontoPagado = 0;
 
         for(let depto of this.dactivacionPagosDeptos){
+          this.dmontoActivado = this.dmontoActivado + depto.activado;
+          this.dmontoPagado = this.dmontoPagado + depto.cobrado;
 
         switch (depto.departamento) {
           case 'CHUQUISACA':
@@ -345,8 +302,8 @@ export class TableroDepartamentoComponent implements OnInit {
             this.dporcentajeAvance_Oruro = depto.porcentaje;
 
             this.donutChartDataActivacionPago_Oruro = [
-              { key: 'Total Pagado', y : depto.cobrado, 'color': '#fe5e53'},
-              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#f7a343'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#ff8683'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#ff433f'}
             ];
           break;
           case 'POTOSI':
@@ -357,8 +314,8 @@ export class TableroDepartamentoComponent implements OnInit {
             this.dporcentajeAvance_Potosi = depto.porcentaje;
 
             this.donutChartDataActivacionPago_Potosi = [
-              { key: 'Total Pagado', y : depto.cobrado, 'color': '#ff8683'},
-              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#ff433f'}
+              { key: 'Total Pagado', y : depto.cobrado, 'color': '#f59a1b'},
+              { key: 'Monto por Cobrar', y : depto.porCobrar, 'color': '#fe5c55'}
             ];
           break;
           case 'TARIJA':

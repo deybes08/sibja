@@ -17,4 +17,7 @@ export class PresupuestoActivacionService {
     return this.http.get<PresupuestoActivacion>(`${this.host}/${depto}`);
   }
 
+  getAllPresupuestoActivacionGestion(depto:string,gestion:string): Observable<PresupuestoActivacion> {
+    return this.http.get<PresupuestoActivacion>(`${this.host}/gestion/${depto}/${gestion}`);
+  }
 }

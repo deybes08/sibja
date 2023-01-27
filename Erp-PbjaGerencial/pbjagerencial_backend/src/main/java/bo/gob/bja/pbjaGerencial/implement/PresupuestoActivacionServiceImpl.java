@@ -20,4 +20,10 @@ public class PresupuestoActivacionServiceImpl implements IPresupuestoActivacionS
 		return presupuestoActivacionDao.findbyPresupuestoDepartamento(depto);
 	}
 
+	@Override
+    @Transactional(readOnly = true)
+	public PresupuestoActivacion findbyPresupuestoDepartamentoGestion(String depto, String gestion) {
+		return presupuestoActivacionDao.findbyPresupuestoDepartamentoGestion(depto, gestion);
+	}
+
 }

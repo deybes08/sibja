@@ -19,13 +19,13 @@
   
   <div class="row" *ngIf="mostrarDatos">
     <div class="col-md-12 p-r-5">
-      <panel title="PRESUPUESTO EJECUTADO" noButton="true" variant="inverse" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white" noDate="false">
+      <panel title="RESUMEN PRESUPUESTO" noButton="true" variant="inverse" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white" noDate="false">
 
-        <span header class="label label-success m-r-10"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h6"> PRESUPUESTO INSCRITO </strong> </span>
+        <span header class="label label-success m-r-10"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h4"> INSCRITO - {{dpresupuesto | number}} Bs.</strong> </span>
 
-        <span header class="label label-warning m-r-10"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h6"> ACTIVADO</strong> </span>
+        <span header class="label label-warning m-r-10"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h4"> ACTIVADO - {{dmontoActivado | number}} Bs.</strong> </span>
 
-        <span header class="label label-danger m-r-10"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h6"> PAGADO</strong> </span>
+        <span header class="label label-danger m-r-10"> <i class="fa fa-check-circle h5 m-0"></i> <strong class="h4"> PAGADO - {{dmontoPagado | number}} Bs.</strong> </span>
 
       </panel>
 
@@ -35,8 +35,7 @@
   <div class="row" *ngIf="mostrarDatos"> <!-- [hidden]="carga"-->
 
       <div class="col-md-3 p-r-5">
-        <panel title="CHUQUISACA" noButton="true" variant="danger" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
-  
+        <panel title="CHUQUISACA" noButton="true" variant="danger" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white" noDate="false">
             <div class="widget widget-stats bg-gradient-red-pink-to-top m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
@@ -95,7 +94,7 @@
       </div>
   
       <div class="col-md-3 p-l-5 p-r-5">
-        <panel title="LA PAZ" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+        <panel title="LA PAZ" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white" noDate="false">
   
             <div class="widget widget-stats bg-gradient-teal-green-to-top m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
@@ -154,8 +153,8 @@
   
       </div>
   
-      <div class="col-md-3 p-l-5">
-        <panel title="COCHABAMBA" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+      <div class="col-md-3 p-l-5 p-r-5">
+        <panel title="COCHABAMBA" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white" noDate="false">
   
             <div class="widget widget-stats bg-gradient-cyan-blue-to-top m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
@@ -214,10 +213,10 @@
   
       </div>
   
-      <div class="col-md-3 p-r-5">
-        <panel title="ORURO" noButton="true" variant="danger" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+      <div class="col-md-3 p-l-5">
+        <panel title="ORURO" noButton="true" variant="danger" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white" noDate="false">
   
-            <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
+            <div class="widget widget-stats bg-gradient-red m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
                 <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
@@ -232,7 +231,7 @@
           <div class="row">
             <div class="col-md-7 p-r-5">
   
-              <div class="widget widget-stats bg-gradient-orange-red-to-left m-b-5">
+              <div class="widget widget-stats bg-gradient-red  m-b-5">
                 <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
                 <div class="stats-content">
                   <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
@@ -243,7 +242,7 @@
                 </div-->
               </div>
   
-              <div class="widget widget-stats bg-gradient-orange-red-to-right m-b-5">
+              <div class="widget widget-stats bg-gradient-red  m-b-5">
                 <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
                 <div class="stats-content">
                   <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
@@ -276,10 +275,10 @@
 
       <br>
 
-      <div class="col-md-3 p-l-5 p-r-5">
-        <panel title="POTOSI" noButton="true" variant="danger" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+      <div class="col-md-3 p-r-5">
+        <panel title="POTOSI" noButton="true" variant="danger" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white" noDate="false">
   
-            <div class="widget widget-stats bg-gradient-red m-b-5">
+            <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
               <div class="stats-content">
                 <div class="stats-title text-white-lighter"><b>MONTO POR COBRAR </b></div>
@@ -294,7 +293,7 @@
           <div class="row">
             <div class="col-md-7 p-r-5">
   
-              <div class="widget widget-stats bg-gradient-red m-b-5">
+              <div class="widget widget-stats bg-gradient-orange-red-to-left m-b-5">
                 <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
                 <div class="stats-content">
                   <div class="stats-title text-white-lighter"><b>TOTAL ACTIVADO</b></div>
@@ -305,7 +304,7 @@
                 </div-->
               </div>
   
-              <div class="widget widget-stats bg-gradient-red m-b-5">
+              <div class="widget widget-stats bg-gradient-orange-red-to-right m-b-5">
                 <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
                 <div class="stats-content">
                   <div class="stats-title text-white-lighter"><b>TOTAL PAGADO</b></div>
@@ -336,8 +335,8 @@
   
       </div>
 
-      <div class="col-md-3 p-l-5">
-        <panel title="TARIJA" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+      <div class="col-md-3 p-l-5 p-r-5">
+        <panel title="TARIJA" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white" noDate="false">
   
             <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
@@ -396,8 +395,8 @@
   
       </div>
   
-      <div class="col-md-3 p-r-5">
-        <panel title="SANTA CRUZ" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+      <div class="col-md-3 p-l-5 p-r-5">
+        <panel title="SANTA CRUZ" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white" noDate="false">
   
             <div class="widget widget-stats bg-gradient-teal-green-to-top m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
@@ -456,8 +455,8 @@
   
       </div>
   
-      <div class="col-md-3 p-l-5 p-r-5">
-        <panel title="BENI" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+      <div class="col-md-3 p-r-5">
+        <panel title="BENI" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white" noDate="false">
   
             <div class="widget widget-stats bg-gradient-green m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
@@ -518,8 +517,8 @@
 
       <br>
   
-      <div class="col-md-3 p-l-5">
-        <panel title="PANDO" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+      <div class="col-md-3 p-r-5">
+        <panel title="PANDO" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white" noDate="false">
   
             <div class="widget widget-stats bg-gradient-yellow-green-to-top m-b-5">
               <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
@@ -592,10 +591,10 @@
     </div>
     <div class="row text-center">
       <div class="col-md-6">
-        <img class="img" src="./assets/img/logo/logo.png" alt="">
+        <img class="img" [src]="this.recurso + '/img/logo/logo.png'" alt="">
       </div>
       <div class="col-md-6">
-        <img class="img" src="./assets/img/logo/logoPresidencia1.png" alt="">
+        <img class="img" [src]="this.recurso + '/img/logo/logoPresidencia1.png'" src="./assets/img/logo/logoPresidencia1.png" alt="">
       </div>
     </div>
     <div class="row col-md-12 justify-content-center align-items-center">
