@@ -55,9 +55,6 @@ public class CondicionLaboral implements Serializable {
     @Column(name = "fecha_registro")
     private LocalDate fechaRegistro;
 
-    @Column(name = "fecha_recindir")
-    private LocalDate fechaRecindir;
-
     @PrePersist
     public void prePersist() {
         fechaRegistro = LocalDate.now();

@@ -1,10 +1,14 @@
 package bo.gob.bja.rrhhbackend.dao;
 
+import java.time.LocalDate;
 import java.util.List;
+
+import javax.transaction.Transactional;
 
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 
 import bo.gob.bja.rrhhbackend.entities.Contrato;
@@ -23,4 +27,18 @@ public interface IContratoDao extends JpaRepository<Contrato, Long> {
     List<Contrato> getContratosWithRutaRespaldo(Long idFilePersonal);
 
     List<Contrato> findByRutaRespladoIsNotNullAndFilePersonal(FilePersonal filePersonal);
+
+    @Transactional
+    @Modifying
+    @Query(value = "update \n"
+	+ "rrhh.contrato \n"
+    + "set \n"
+	+ "fecha_vigencia = :fechaFin, adenda = true\n"
+    + "where \n"
+	+ "id_condicion_laboral = :idCondicionLaboral", nativeQuery = true)
+    void actulaizarFechaVigencia(LocalDate fechaFin, Long idCondicionLaboral);
+
+    Contrato findByEstadoTrue();
+
+    List<Contrato> findByIdCondicionLaboralAndEstadoTrue(Long idCondidcionLaboral);
 }

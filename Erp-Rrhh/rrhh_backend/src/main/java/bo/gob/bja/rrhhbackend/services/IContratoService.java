@@ -1,5 +1,6 @@
 package bo.gob.bja.rrhhbackend.services;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.data.domain.Page;
@@ -22,4 +23,10 @@ public interface IContratoService {
     public Page<Contrato> findByTipoContratoAndFilePersonal(TipoContrato tipoContrato, FilePersonal filePersonal, Pageable pageable);
 
     public List<Contrato> findByRutaRespladoIsNullAndFilePersonal(FilePersonal filePersonal);
+
+    public void actulaizarFechaVigencia(LocalDate fechaFin, Long idCondicionLaboral);
+
+    public Contrato findByEstadoTrue();
+
+    public List<Contrato> findByIdCondicionLaboralAndEstadoTrue(Long idCondidcionLaboral);
 }

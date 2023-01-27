@@ -1,4 +1,4 @@
-import {HttpClient, HttpEvent, HttpRequest} from '@angular/common/http';
+import { HttpClient, HttpEvent, HttpRequest } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
@@ -14,7 +14,6 @@ import { Planta } from '../../../entities/planta';
 import { RecindirCondicionLaboral } from '../../../entities/recindircondicionlaboral';
 import { TipoContrato } from '../../../entities/tipocontrato';
 import { UnidadOrganizacional } from '../../../entities/unidadorganizacional';
-import {LoginService} from '../login/login.service';
 
 @Injectable({
   providedIn: 'root'

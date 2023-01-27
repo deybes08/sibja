@@ -31,6 +31,9 @@ import {getArchivoTamanioUnidad, getTamanioArchivo, validarTipoArchivo} from '..
 import {HttpEventType} from '@angular/common/http';
 import {Opciones} from '../../../components/cabecera-perfil/Opciones';
 import { Adenda } from '../../../entities/Adenda';
+import { TipoAdenda } from '../../../entities/TipoAdenda';
+import { TipoAdendaService } from '../tipo-adenda/tipo-adenda.service';
+import { AdendaService } from '../adenda/adenda.service';
 
 @Component({
   selector: 'app-condicionlaboral',
@@ -66,6 +69,8 @@ export class CondicionlaboralComponent implements OnInit {
   oficinas: Oficina[];
   adenda: Adenda;
   adendas: Adenda[];
+  tipoAdenda: TipoAdenda;
+  tipoAdendas: TipoAdenda[];
 
   modalOptions: NgbModalOptions;
 
@@ -118,6 +123,10 @@ export class CondicionlaboralComponent implements OnInit {
 
   opciones: Opciones[];
 
+  verLista: Boolean = true;
+  verRegistro: Boolean = false;
+  verBaja: Boolean = false;
+
   constructor(
       private empleadoService: EmpleadoService,
       private condicionLaboralService: CondicionlaboralService,
@@ -127,13 +136,16 @@ export class CondicionlaboralComponent implements OnInit {
       private fuenteFinanciamientoService: FuentefinanciamientoService,
       private infraestructuraService: InfraestructuraService,
       private pisoService: PisoService,
-      private oficinaService: OficinaService
+      private oficinaService: OficinaService,
+      private tipoAdendaService: TipoAdendaService,
+      private adendaService: AdendaService
     ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
       keyboard: false,
-      size: 'lg'
+      size: 'lg',
+      centered: true
     };
     this.modalUploadOptions = {
       backdrop: 'static',
@@ -485,12 +497,18 @@ export class CondicionlaboralComponent implements OnInit {
     this.recindirCondicionLaboral.condicionlaboral = this.condicionLaboral;
     this.condicionLaboralService.createRecindirCondicionLaboral(this.recindirCondicionLaboral)
     .subscribe((response) => {
-      this.ngModal.dismissAll();
-      this.getCondicionLaboral();
-      this.getContratos();
-      this.botonNuevoPlanta = false;
-      this.botonNuevoContrato = true;
-      swal.fire('Nuevo Registro', `<b>Contrato</b> : ${response.mensaje}`, 'success');
+      if(response.status == 201) {
+        this.ngModal.dismissAll();
+        this.getCondicionLaboral();
+        this.getContratos();
+        this.botonNuevoPlanta = false;
+        this.botonNuevoContrato = true;
+        swal.fire('Se registro la', `<b>Adenda</b> : ${response.mensaje}`, 'success');
+      } else if( response.status == 406) {
+        swal.fire('Alerta', response.mensaje, 'warning');
+      } else {
+        swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
+      }
     });
   }
 
@@ -653,10 +671,98 @@ export class CondicionlaboralComponent implements OnInit {
     this.infraestructura = this.unidadOrganizacional.infraestructura;
   }
 
-  addAdenda (addAdendaM) {
-    this.ngModal.open(addAdendaM, this.modalOptions);
-    this.titulo = 'Nuevo Registro';
+  addAdenda (contrato, addAdendaM) {
+    this.contrato = contrato;
     this.adenda = new Adenda();
     this.nuevo = true;
+    this.ngModal.open(addAdendaM, this.modalOptions);
+    this.titulo = 'Nuevo Registro';
+    this.getAllTipoAdendasActivos();
+    this.getAllAdendas();
+  }
+
+  amAdenda(adenda) {
+    this.adendaService.getAllAdendasActivosByContrato(this.contrato)
+    .subscribe((response) => {
+      if(response.length > 0) {
+        swal.fire('Alerta', 'no es posible realizar un nuevo registro, por que tiene una adenda activa', 'warning');
+      } else {
+        this.verRegistro = true;
+        this.verLista = false;
+        this.verBaja = false;
+        if( adenda === undefined ) {
+          this.adenda = new Adenda();
+        } else {
+          this.adenda = adenda;
+        }
+      }
+    });
+  }
+
+  getAllTipoAdendasActivos() {
+    this.tipoAdendas = [];
+    this.tipoAdendaService.getAllTipoAdendaActivos()
+    .subscribe((response) => {
+      this.tipoAdendas = response;
+    })
+  }
+
+  compararTipoAdenda(o1: TipoAdenda, o2: TipoAdenda): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
+  }
+
+  createAdenda(): void {
+    this.adenda.contrato = this.contrato;
+    this.adendaService.createAdenda(this.adenda)
+    .subscribe((response) => {
+      this.getContratos();
+      this.getAllAdendas();
+      this.volver();
+      if(response.status == 201) {
+        swal.fire('Se registro la', `<b>Adenda</b> : ${response.mensaje}`, 'success');
+      } else if( response.status == 406) {
+        swal.fire('Alerta', response.mensaje, 'warning');
+      } else {
+        swal.fire('Ocurrio un error', `<b>Contrato</b> : ${response.mensaje}`, 'error');
+      }
+    });
+  }
+
+  getAllAdendas() {
+    this.adendaService.getAllAdendasByContrato(this.contrato).subscribe((response) => {
+      this.adendas = response;
+    });
+  }
+
+  volver() {
+    this.verLista = true;
+    this.verRegistro = false;
+    this.verBaja = false;
+  }
+
+  volverDeBaja() {
+    this.verLista = true;
+    this.verRegistro = false;
+    this.verBaja = false;
+  }
+
+  mBajaAdenda(adenda) {
+    this.adenda = adenda;
+    this.titulo = 'Rescindir adenda';
+    this.verLista = false;
+    this.verRegistro = false;
+    this.verBaja = true;
+  }
+
+  bajaAdenda(): void {
+    this.adendaService.bajaAdenda(this.adenda)
+    .subscribe((response) => {
+      this.volverDeBaja();
+      this.getAllAdendas();
+      this.getContratos();
+      swal.fire('Baja adenda', `<b>${response.adenda.nroContratoAdenda}</b> : ${response.mensaje}`, 'success');
+    });
   }
 }

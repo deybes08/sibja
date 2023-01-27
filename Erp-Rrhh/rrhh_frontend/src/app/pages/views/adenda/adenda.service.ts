@@ -49,6 +49,16 @@ export class AdendaService {
     );
   }
 
+  bajaAdenda(adenda: Adenda): Observable<any> {
+    return this.http.put<any>(`${this.host}/recindir/${adenda.idAdenda}`, adenda).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   deleteAdenda(adenda: Adenda): Observable<any> {
     return this.http.delete<any>(`${this.host}/${adenda.idAdenda}`).pipe(
       catchError(e => {

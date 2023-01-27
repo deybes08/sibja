@@ -41,8 +41,14 @@ public class Adenda implements Serializable{
     private LocalDate fechaFin;
     @Column(name = "fecha_registro")
     private LocalDate fechaRegistro;
+    @Column(name = "fecha_vigencia")
+    private LocalDate fechaVigencia;
     @Column(name = "nro_contrato_adenda")
     private String nroContratoAdenda;
+    @Column(name = "motivo_recindir")
+    private String motivoRecindir;
+    @Column(name = "fecha_recindir")
+    private LocalDate fechaRecindir;
 
     @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @ManyToOne(fetch = FetchType.LAZY)
@@ -80,6 +86,7 @@ public class Adenda implements Serializable{
         fechaRegistro = LocalDate.now();
         fechaCreacion = LocalDateTime.now();
         estadoRegistro = true;
+        estado = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion =request.getUserPrincipal().getName();
     }

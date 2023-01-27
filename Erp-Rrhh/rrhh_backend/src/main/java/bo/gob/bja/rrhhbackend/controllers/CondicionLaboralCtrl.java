@@ -21,6 +21,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import bo.gob.bja.rrhhbackend.entities.Adenda;
 import bo.gob.bja.rrhhbackend.entities.CondicionLaboral;
 import bo.gob.bja.rrhhbackend.entities.Contrato;
 import bo.gob.bja.rrhhbackend.entities.Empleado;
@@ -33,7 +34,7 @@ import org.springframework.web.multipart.MultipartFile;
 @RestController
 @RequestMapping("/api")
 public class CondicionLaboralCtrl {
-    
+
     @Autowired
     private ICondicionLaboralService condicionLaboralService;
 
@@ -47,29 +48,38 @@ public class CondicionLaboralCtrl {
     private IPlantaService plantaService;
 
     @Autowired
+    private IAdendaService adendaService;
+
+    @Autowired
     private IRecindirCondicionLaboralService recindirCondicionLaboralService;
 
     @Autowired
     private IUploadFileService uploadService;
 
+    @GetMapping("/condicionlaboral/contrato/{idCondicionLaboral}")
+    public List<Contrato> listContrato(@PathVariable Long idCondicionLaboral) {
+        return contratoService.findByIdCondicionLaboralAndEstadoTrue(idCondicionLaboral);
+    }
+
     @GetMapping("/condicionlaboral/contrato/{page}/{tipoContrato}/{filePersonal}")
-    public Page<Contrato> getContratoByFuenteFinanciamientoAndFilePersonal(@PathVariable Integer page, @PathVariable TipoContrato tipoContrato, @PathVariable FilePersonal filePersonal){
+    public Page<Contrato> getContratoByFuenteFinanciamientoAndFilePersonal(@PathVariable Integer page,
+            @PathVariable TipoContrato tipoContrato, @PathVariable FilePersonal filePersonal) {
         return contratoService.findByTipoContratoAndFilePersonal(tipoContrato, filePersonal, PageRequest.of(page, 10));
     }
 
     @GetMapping("/condicionlaboral/planta/{page}/{filePersonal}")
-    public Page<Planta> getPlantaByFilePersonal(@PathVariable Integer page, @PathVariable FilePersonal filePersonal){
+    public Page<Planta> getPlantaByFilePersonal(@PathVariable Integer page, @PathVariable FilePersonal filePersonal) {
         return plantaService.findByFilePersonalOrderByEstadoDesc(filePersonal, PageRequest.of(page, 10));
     }
-    
+
     @GetMapping("/condicionlaboral")
-    public List<CondicionLaboral> index(){
+    public List<CondicionLaboral> index() {
         return condicionLaboralService.findAll();
     }
 
     @GetMapping("/condicionlaboral/{id}")
-    public ResponseEntity<?> show(@PathVariable Long id){
-        
+    public ResponseEntity<?> show(@PathVariable Long id) {
+
         CondicionLaboral condicionLaboral = null;
         Map<String, Object> response = new HashMap<>();
 
@@ -78,19 +88,19 @@ public class CondicionLaboralCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        if (condicionLaboral==null) {
+        if (condicionLaboral == null) {
             response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
+        }
 
         return new ResponseEntity<CondicionLaboral>(condicionLaboral, HttpStatus.OK);
     }
 
     @GetMapping("/condicionlaboral/filepersonal/{empleado}")
-    public ResponseEntity<?> show(@PathVariable Empleado empleado){
-        
+    public ResponseEntity<?> show(@PathVariable Empleado empleado) {
+
         FilePersonal filePersonal = null;
         Map<String, Object> response = new HashMap<>();
 
@@ -99,40 +109,59 @@ public class CondicionLaboralCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        if (filePersonal==null) {
-            response.put("mensaje", "El ID: ".concat(empleado.getIdpersona().toString()).concat(" no existe en la Base de Datos"));
+        if (filePersonal == null) {
+            response.put("mensaje",
+                    "El ID: ".concat(empleado.getIdpersona().toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
+        }
 
         return new ResponseEntity<FilePersonal>(filePersonal, HttpStatus.OK);
     }
 
     @GetMapping("/condicionlaboral/activo/{filepersonal}")
-    public CondicionLaboral datoCondicionLaboral(@PathVariable FilePersonal filepersonal){
+    public CondicionLaboral datoCondicionLaboral(@PathVariable FilePersonal filepersonal) {
         return condicionLaboralService.findByFilePersonalAndEstadoTrue(filepersonal);
     }
 
     @PostMapping("/condicionlaboral/recindir")
     public ResponseEntity<?> recindir(@RequestBody RecindirCondicionLaboral recindirCondicionLaboral) {
 
-        CondicionLaboral condicionLaboralActual = condicionLaboralService.findById(recindirCondicionLaboral.getCondicionlaboral().getIdCondicionLaboral());
+        CondicionLaboral condicionLaboralActual = condicionLaboralService
+                .findById(recindirCondicionLaboral.getCondicionlaboral().getIdCondicionLaboral());
+
         RecindirCondicionLaboral recindirCondicionLaboralNew = null;
+        Contrato contrato = contratoService
+                .findById(recindirCondicionLaboral.getCondicionlaboral().getIdCondicionLaboral());
+
         Map<String, Object> response = new HashMap<>();
 
-        try {
-            recindirCondicionLaboralNew = recindirCondicionLaboralService.save(recindirCondicionLaboral);
+        List<Adenda> listAdendaActivos = adendaService.findByContratoAndEstadoTrue(contrato);
 
-            condicionLaboralActual.setEstado(false);
-            condicionLaboralService.save(condicionLaboralActual);
-        } catch (DataAccessException e) {
-            response.put("mensaje", "Error al realizar la consulta en la base de datos");
-            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        if (listAdendaActivos.isEmpty()) {
+            try {
+                recindirCondicionLaboralNew = recindirCondicionLaboralService.save(recindirCondicionLaboral);
+
+                condicionLaboralActual.setEstado(false);
+                condicionLaboralService.save(condicionLaboralActual);
+
+                contratoService.actulaizarFechaVigencia(recindirCondicionLaboral.getFechaRescindir(),
+                        contrato.getIdCondicionLaboral());
+            } catch (DataAccessException e) {
+                response.put("mensaje", "Error al realizar la consulta en la base de datos");
+                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+
+            response.put("status", 201);
+            response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+            response.put("recindirCondicionLaboral", recindirCondicionLaboralNew);
+        } else {
+            response.put("status", 406);
+            response.put("mensaje", "No se realizo el registro, por que tiene una adenda activa");
         }
-        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-        response.put("recindirCondicionLaboral", recindirCondicionLaboralNew);
+
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
@@ -140,67 +169,67 @@ public class CondicionLaboralCtrl {
     public ResponseEntity<?> create(@RequestBody Contrato contrato) {
         Contrato contratonew = null;
         Map<String, Object> response = new HashMap<>();
-        
+
         LocalDate hoy = LocalDate.now();
         contrato.setFechaIngreso(hoy);
         try {
+            contrato.setFechaVigencia(contrato.getFechaFin());
             contratonew = contratoService.save(contrato);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("contrato", contratonew);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
-    
+
     @PutMapping("/condicionlaboral/contrato/{id}")
     public ResponseEntity<?> update(@RequestBody Contrato contrato, @PathVariable Long id) {
-    
+
         Contrato contratoActual = contratoService.findById(id);
         Contrato contratoUpdate = null;
         Map<String, Object> response = new HashMap<>();
-        
-        if (contratoActual==null) {
-            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+
+        if (contratoActual == null) {
+            response.put("mensaje",
+                    "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        } 
+        }
 
         try {
             contratoActual.setNroContrato(contrato.getNroContrato());
-            contratoActual.setFechaInicio(contrato.getFechaInicio());
             contratoActual.setFechaFin(contrato.getFechaFin());
             contratoActual.setOrganigramaDetalle(contrato.getOrganigramaDetalle());
             contratoActual.setOficina(contrato.getOficina());
-            
+
             contratoUpdate = contratoService.save(contratoActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        
+
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         response.put("contrato", contratoUpdate);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
-    
 
     @PostMapping("/condicionlaboral/planta")
     public ResponseEntity<?> createPlanta(@RequestBody Planta planta) {
         Planta plantaNew = null;
         Map<String, Object> response = new HashMap<>();
-        
+
         LocalDate hoy = LocalDate.now();
         planta.setFechaIngreso(hoy);
-        
+
         try {
             plantaNew = plantaService.save(planta);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("planta", plantaNew);
@@ -210,7 +239,8 @@ public class CondicionLaboralCtrl {
     @PostMapping("/condicionlaboral/recindirplanta")
     public ResponseEntity<?> recindirPlanta(@RequestBody RecindirCondicionLaboral recindirCondicionLaboral) {
 
-        Planta plantaActual = plantaService.findById(recindirCondicionLaboral.getCondicionlaboral().getIdCondicionLaboral());
+        Planta plantaActual = plantaService
+                .findById(recindirCondicionLaboral.getCondicionlaboral().getIdCondicionLaboral());
         RecindirCondicionLaboral recindirCondicionLaboralNew = null;
         Map<String, Object> response = new HashMap<>();
 
@@ -219,12 +249,12 @@ public class CondicionLaboralCtrl {
 
             plantaActual.setFechaFinalizacion(LocalDate.now());
             plantaActual.setEstado(false);
-            
+
             plantaService.save(plantaActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("recindirCondicionLaboral", recindirCondicionLaboralNew);
@@ -232,7 +262,8 @@ public class CondicionLaboralCtrl {
     }
 
     @PutMapping("/condicionlaboral/respaldo")
-    public ResponseEntity<?> updateRespaldo(@RequestParam MultipartFile respaldo, @RequestParam Long idCondicionLaboral) {
+    public ResponseEntity<?> updateRespaldo(@RequestParam MultipartFile respaldo,
+            @RequestParam Long idCondicionLaboral) {
         CondicionLaboral condicionLaboral = condicionLaboralService.findById(idCondicionLaboral);
         Map<String, Object> response = new HashMap<>();
 
@@ -262,7 +293,8 @@ public class CondicionLaboralCtrl {
 
     }
 
-    // Metodo para poder listar contratos con ruta respaldo distinto de null para el gestor de archivos
+    // Metodo para poder listar contratos con ruta respaldo distinto de null para el
+    // gestor de archivos
     @GetMapping("/condicionlaboral/contratosrutarespaldo/{filePersonal}")
     public List<Contrato> getContratosWithRutaRespaldo(@PathVariable FilePersonal filePersonal) {
         return contratoService.findByRutaRespladoIsNullAndFilePersonal(filePersonal);

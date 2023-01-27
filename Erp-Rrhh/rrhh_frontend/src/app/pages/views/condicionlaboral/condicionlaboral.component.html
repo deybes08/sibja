@@ -89,7 +89,7 @@
                   {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
                 </div>
                 <div class="stats-desc text-white-lighter text-center mt-1">
-                  <h5 class="boton">{{ contratoInformacion.fechaInicio + '  -  ' + contratoInformacion.fechaFin }}</h5>
+                  <h5 class="boton">{{ contratoInformacion.fechaRegistro + '  -  ' + contratoInformacion.fechaFin }}</h5>
                 </div>
               </div>
             </div>
@@ -198,9 +198,10 @@
         <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
       </div>
       <div data-scrollbar="true" data-height="280px">
+        <!-- Lista de personal de planta -->
         <div class="table-responsive" *ngIf="plantas?.length > 0">
           <table class="table table-hover xs" *ngIf="plantas?.length > 0">
-            <thead>
+            <thead class="bg-light text-black">
             <tr>
               <th>Nro.</th>
               <th>Cargo</th>
@@ -251,15 +252,18 @@
             <ng-template ngbPaginationNext>Siguiente</ng-template>
           </ngb-pagination>
         </div>
+        <!-- Fin lista de personal de planta -->
 
+        <!-- Lista de personal administrativo -->
         <div class="table-responsive" *ngIf="contratos?.length > 0">
           <table class="table table-hover xs" *ngIf="contratos?.length > 0">
-            <thead>
+            <thead class="bg-light text-black">
             <tr>
               <th>Nro.</th>
               <th>Nro. Contrato</th>
               <th>Fecha Ingreso</th>
               <th>Fecha Fin</th>
+              <th>Fecha Vigencia</th>
               <th>Cargo</th>
               <th>Coordinación</th>
               <th>Piso</th>
@@ -273,8 +277,9 @@
             <tr *ngFor="let contrato of contratos; let i = index">
               <td>{{ i + 1 }}</td>
               <td>{{ contrato.nroContrato }}</td>
-              <td>{{ contrato.fechaInicio }}</td>
+              <td>{{ contrato.fechaIngreso }}</td>
               <td>{{ contrato.fechaFin }}</td>
+              <td>{{ contrato.fechaVigencia }}</td>
               <td>{{ contrato.organigramaDetalle.cargos.descripcion }}</td>
               <td>{{ contrato.oficina.piso.infraestructura.descripcion }}</td>
               <td>{{ contrato.oficina.piso.nombre }}</td>
@@ -325,7 +330,7 @@
                   class="btn btn-sm btn-blue ml-1"
                   href="javascript:void(0)"
                   title="ADENDA"
-                  (click)="addAdenda(addAdendaM)"
+                  (click)="addAdenda(contrato, addAdendaM)"
                 >
                   <i class="fa fa-calendar-check"></i>
                 </button>
@@ -349,6 +354,7 @@
             <ng-template ngbPaginationNext>Siguiente</ng-template>
           </ngb-pagination>
         </div>
+        <!-- Fin lista personal administrativo -->
       </div>
     </div>
   </div>
@@ -471,7 +477,6 @@
                     #nroContrato="ngModel"
                     [ngClass]="{'is-invalid animated shake': nroContrato?.errors && (nroContrato?.touched || nroContrato?.dirty),
                     'is-valid':nroContrato?.valid}"
-                    (ngModelChange)="contrato.nroContrato = $event.toUpperCase()"
                     required>
                     <div class="invalid-feedback">
                         <strong *ngIf="nroContrato?.errors?.required">Campo requerido</strong>
@@ -652,11 +657,11 @@
                     <input
                     [matDatepicker]="inicioDatepicker"
                     class="form-control"
-                    [(ngModel)]="contrato.fechaInicio"
-                    name="fechainicio"
+                    [(ngModel)]="contrato.fechaRegistro"
+                    name="fecharegistro"
                     style="display: inline; width:auto"
-                    #fechainicio="ngModel"
-                    [ngClass]="{'is-invalid': fechainicio?.errors && (fechainicio?.touched || fechainicio?.dirty), 'is-valid':fechainicio?.valid}"
+                    #fecharegistro="ngModel"
+                    [ngClass]="{'is-invalid': fecharegistro?.errors && (fecharegistro?.touched || fecharegistro?.dirty), 'is-valid':fecharegistro?.valid}"
                     readonly
                     required>
                     <mat-datepicker-toggle
@@ -666,7 +671,7 @@
 
                     <mat-datepicker #inicioDatepicker></mat-datepicker>
                     <div class="invalid-feedback">
-                    <strong *ngIf="fechainicio?.errors?.required">Campo requerido</strong>
+                    <strong *ngIf="fecharegistro?.errors?.required">Campo requerido</strong>
                     </div>
                 </div>
 
@@ -742,12 +747,33 @@
                     [(ngModel)]="recindirCondicionLaboral.motivo"
                     placeholder="Motivo"
                     #motivo="ngModel"
-                    [ngClass]="{'is-invalid': motivo?.errors && (motivo?.touched || motivo?.dirty), 'is-valid':motivo?.valid}"
+                    [ngClass]="{'is-invalid animated shake': motivo?.errors && (motivo?.touched || motivo?.dirty), 'is-valid':motivo?.valid}"
                     required>
                     </textarea>
                     <div class="invalid-feedback">
                         <strong *ngIf="motivo?.errors?.required">Campo requerido</strong>
                     </div>
+                </div>
+                <div class="form-group col-md-4">
+                  <div>
+                    <b class="text-danger">*</b>
+                    <label for="fechaRescindir">Fecha Rescindir</label>
+                  </div>
+                  <input
+                  [matDatepicker]="fechaRecindirDatepicker"
+                  class="form-control"
+                  [(ngModel)]="recindirCondicionLaboral.fechaRescindir"
+                  name="fechaRescindir"
+                  style="display: inline; width:70%"
+                  #fechaRescindir="ngModel"
+                  [ngClass]="{'is-invalid animated shake': fechaRescindir?.errors && (fechaRescindir?.touched || fechaRescindir?.dirty), 'is-valid':fechaRescindir?.valid}"
+                  readonly
+                  required>
+                  <mat-datepicker-toggle [for]="fechaRecindirDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
+                  <mat-datepicker #fechaRecindirDatepicker></mat-datepicker>
+                  <div class="invalid-feedback">
+                    <strong *ngIf="fechaRescindir?.errors?.required">Campo requerido</strong>
+                  </div>
                 </div>
             </div>
         </form>
@@ -778,7 +804,9 @@
             Cerrar
         </button>
     </div>
-</ng-template>
+</ng-template><div class="alert alert-info mt-1" *ngIf="plantas?.length == 0 && tipo=='planta'">
+  <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+</div>
 <!--Fin Modal Recindir Contrato-->
 
 <!--modal para subir archivo-->
@@ -919,127 +947,325 @@
       <h4 class="modal-title">{{ titulo }}</h4>
   </div>
   <div class="modal-body">
-      <div class="row">
-          <p class="text text-danger">(*) Campos Obligatorios</p>
-      </div>
-      <form #myForm="ngForm">
-            <div class="d-flex ml-5">
-              <ul ngbNav #nav="ngbNav" class="nav-pills" orientation="vertical">
-                <li ngbNavItem="nuevaAdenda">
-                  <a ngbNavLink>Nueva Adenda</a>
-                  <ng-template ngbNavContent>
-                    <div class="row col-md-12 ml-1 mt-3 mb-3">
-                      <div class="col-md-8">
-                        <b class="text-danger">*</b>
-                        <label>Número de contrato adenda</label>
-                        <input
-                        type="text"
-                        [(ngModel)]="adenda.nroContratoAdenda"
-                        name="nroContratoAdenda"
-                        class="form-control"
-                        placeholder="C-PBJA-4585"
-                        #nroAdenda="ngModel"
-                        [ngClass]="{'is-invalid animated shake': nroAdenda?.errors && (nroAdenda?.touched || nroAdenda?.dirty),
-                        'is-valid':nroAdenda?.valid}"
-                        (ngModelChange)="adenda.nroAdenda = $event.toUpperCase()"
-                        required>
-                        <div class="invalid-feedback">
-                            <strong *ngIf="nroAdenda?.errors?.required">Campo requerido</strong>
-                        </div>
-                      </div>
-                      <div class="col-md-4">
-                        <b class="text-danger">*</b>
-                        <label>Tipo adenda</label>
-                        <input
-                        type="text"
-                        [(ngModel)]="adenda.nroContratoAdenda"
-                        name="nroContratoAdenda"
-                        class="form-control"
-                        placeholder="C-PBJA-4585"
-                        #nroAdenda="ngModel"
-                        [ngClass]="{'is-invalid animated shake': nroAdenda?.errors && (nroAdenda?.touched || nroAdenda?.dirty),
-                        'is-valid':nroAdenda?.valid}"
-                        (ngModelChange)="adenda.nroAdenda = $event.toUpperCase()"
-                        required>
-                        <div class="invalid-feedback">
-                            <strong *ngIf="nroAdenda?.errors?.required">Campo requerido</strong>
-                        </div>
-                      </div>
-                    </div>
-                    <div class="row col-md-12 ml-3 mb-3 align-items-center">
-                      <div class="col-md-6">
-                        <div>
-                          <b class="text-danger">*</b>
-                          <label for="fechanacimiento">Fecha Inicio</label>
-                        </div>
-                        <input
-                        [matDatepicker]="fechaInicioDatepicker"
-                        class="form-control"
-                        [(ngModel)]="adenda.fechaInicio"
-                        name="fechaInicio"
-                        style="display: inline; width:70%"
-                        #fechaInicio="ngModel"
-                        [ngClass]="{'is-invalid animated shake': fechaInicio?.errors && (fechaInicio?.touched || fechaInicio?.dirty), 'is-valid':fechaInicio?.valid}"
-                        readonly
-                        required>
-                        <mat-datepicker-toggle [for]="fechaInicioDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
-                        <mat-datepicker #fechaInicioDatepicker></mat-datepicker>
-                        <div class="invalid-feedback">
-                            <strong *ngIf="fechaInicio?.errors?.required">Campo requerido</strong>
-                        </div>
-                      </div>
-
-                      <div class="col-md-6">
-                        <div>
-                          <b class="text-danger">*</b>
-                          <label for="fechanacimiento">Fecha Fin</label>
-                        </div>
-                        <input
-                        [matDatepicker]="fechaFinDatepicker"
-                        class="form-control"
-                        [(ngModel)]="adenda.fechaFin"
-                        name="fechaFin"
-                        style="display: inline; width:70%"
-                        #fechaFin="ngModel"
-                        [ngClass]="{'is-invalid animated shake': fechaFin?.errors && (fechaFin?.touched || fechaFin?.dirty), 'is-valid':fechaFin?.valid}"
-                        readonly
-                        required>
-                        <mat-datepicker-toggle [for]="fechaFinDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
-                        <mat-datepicker #fechaFinDatepicker></mat-datepicker>
-                        <div class="invalid-feedback">
-                            <strong *ngIf="fechaFin?.errors?.required">Campo requerido</strong>
-                        </div>
-                      </div>
-                    </div>
-                  </ng-template>
-                </li>
-                <li ngbNavItem="middle">
-                  <a ngbNavLink>Lista de Adendas</a>
-                  <ng-template ngbNavContent>
-                    
-                  </ng-template>
-                </li>
-              </ul>
-            
-              <div [ngbNavOutlet]="nav" class="ms-4 bg-blue-transparent-1"></div>
+    <div class="row">
+        <p class="text text-danger">(*) Campos Obligatorios</p>
+    </div>
+    <form #myForm="ngForm">
+      <div *ngIf="verRegistro">
+        <div class="row">
+          <div class="col-md-12">
+            <b class="text-danger">*</b>
+            <label>Número de contrato adenda</label>
+            <input
+            type="text"
+            [(ngModel)]="adenda.nroContratoAdenda"
+            name="nroContratoAdenda"
+            class="form-control"
+            placeholder="C-PBJA-4585"
+            #nroAdenda="ngModel"
+            [ngClass]="{'is-invalid animated shake': nroAdenda?.errors && (nroAdenda?.touched || nroAdenda?.dirty),
+            'is-valid':nroAdenda?.valid}"
+            required>
+            <div class="invalid-feedback">
+                <strong *ngIf="nroAdenda?.errors?.required">Campo requerido</strong>
             </div>
-      </form>
-  </div>
-  <div class="modal-footer">
-      <button
-      class="btn btn-success"
-      (click)="createPlanta()"
-      [disabled]="myForm.invalid">
-          <i class="fas fa-check"></i>
-          Guardar
-      </button>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            <b class="text-danger">*</b>
+            <label for="departamento">Tipo Adenda</label>
+            <select
+            [compareWith]="compararTipoAdenda"
+            name="tipoAdenda"
+            class="form-control"
+            [(ngModel)]="adenda.tipoAdenda"
+            #tipoAdenda="ngModel"
+            [ngClass]="{'is-invalid animated shake': tipoAdenda?.errors && (tipoAdenda?.touched || tipoAdenda?.dirty), 'is-valid':tipoAdenda?.valid}"
+            required>
+              <option
+              *ngFor="let tipoAdenda of tipoAdendas"
+              [ngValue]="tipoAdenda">
+                {{tipoAdenda.descripcion}}
+              </option>
+            </select>
+            <div class="invalid-feedback">
+              <strong *ngIf="tipoAdenda?.errors?.required">
+                Campo requerido
+              </strong>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div>
+              <b class="text-danger">*</b>
+              <label for="fechanacimiento">Fecha Inicio</label>
+            </div>
+            <input
+            [matDatepicker]="fechaInicioDatepicker"
+            class="form-control"
+            [(ngModel)]="adenda.fechaInicio"
+            name="fechaInicio"
+            style="display: inline; width:70%"
+            #fechaInicio="ngModel"
+            [ngClass]="{'is-invalid animated shake': fechaInicio?.errors && (fechaInicio?.touched || fechaInicio?.dirty), 'is-valid':fechaInicio?.valid}"
+            readonly
+            required>
+            <mat-datepicker-toggle [for]="fechaInicioDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
+            <mat-datepicker #fechaInicioDatepicker></mat-datepicker>
+            <div class="invalid-feedback">
+              <strong *ngIf="fechaInicio?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div>
+              <b class="text-danger">*</b>
+              <label for="fechanacimiento">Fecha Fin</label>
+            </div>
+            <input
+            [matDatepicker]="fechaFinDatepicker"
+            class="form-control"
+            [(ngModel)]="adenda.fechaFin"
+            name="fechaFin"
+            style="display: inline; width:70%"
+            #fechaFin="ngModel"
+            [ngClass]="{'is-invalid animated shake': fechaFin?.errors && (fechaFin?.touched || fechaFin?.dirty), 'is-valid':fechaFin?.valid}"
+            readonly
+            required>
+            <mat-datepicker-toggle [for]="fechaFinDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
+            <mat-datepicker #fechaFinDatepicker></mat-datepicker>
+            <div class="invalid-feedback">
+                <strong *ngIf="fechaFin?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+        </div>
+        <div class="row col-md-12 justify-content-center align-items-center mt-2">
+          <button
+          class="btn btn-dark mr-1"
+          (click)="volver()">
+            <i class="fas fa-arrow-left">
+              <span class="d-none d-lg-inline ml-1">Volver</span>
+            </i>
+          </button>
 
-      <button
-      class="btn btn-danger"
-      (click)="close()">
-          <i class="fas fa-times"></i>
-          Cerrar
-      </button>
+          <button
+          class="btn btn-success"
+          (click)="createAdenda()"
+          [disabled]="myForm.invalid">
+            <i class="fas fa-check">
+              <span class="d-none d-lg-inline ml-1">Guardar</span>
+            </i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Lista De Adendas -->
+      <div *ngIf="verLista">
+        <div class="row" >
+          <div class="col-md-12 text-right mb-2">
+            <button
+              class="btn btn-md btn-primary"
+              (click)="amAdenda(undefined)"
+              [disabled] = "!contrato.estado">
+                <i class="fa fa-plus">
+                  <span class="d-none d-lg-inline ml-1">Nuevo</span>
+                </i>
+            </button>
+          </div>
+
+          <div class="alert alert-info col-md-12" *ngIf="adendas?.length == 0">
+            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+          </div>
+  
+          <div class="table-responsive">
+            <table class="table table-hover xs" *ngIf="adendas?.length > 0">
+              <thead class="bg-light text-black">
+              <tr>
+                <th>Nro.</th>
+                <th>Tipo Adenda</th>
+                <th>Nro. Contrato adenda</th>
+                <th>Fecha Ingreso</th>
+                <th>Fecha Fin</th>
+                <th>Fecha Vigencia</th>
+                <th>Estado</th>
+                <th>Opciones</th>
+              </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let adenda of adendas; let i = index">
+                  <td>{{ i + 1 }}</td>
+                  <td>{{ adenda.tipoAdenda.descripcion }}</td>
+                  <td>{{ adenda.nroContratoAdenda }}</td>
+                  <td>{{ adenda.fechaInicio }}</td>
+                  <td>{{ adenda.fechaFin }}</td>
+                  <td>{{ adenda.fechaVigencia }}</td>
+                  <td>
+                    <span class="badge badge-danger"
+                      *ngIf="!adenda.estado">INACTIVO
+                    </span>
+                    <span class="badge badge-green"
+                      *ngIf="adenda.estado">ACTIVO
+                    </span>
+                  </td>
+                  <td>
+                    <button
+                    class="btn btn-sm btn-danger"
+                    title="DAR BAJA"
+                    (click)="mBajaAdenda(adenda)"
+                    [hidden]="!adenda.estado">
+                      <i class="fa fa-arrow-circle-down"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+      <!-- Fin Lista De Adendas -->
+
+      <!-- Rescindir adenda -->
+      <div *ngIf="verBaja">
+        <div class="row mb-2">
+          <div class="col-md-12">
+            <label>Número de contrato adenda</label>
+            <input
+            type="text"
+            [(ngModel)]="adenda.nroContratoAdenda"
+            name="nroContratoAdenda"
+            class="form-control"
+            [disabled]="true">
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            <label for="departamento">Tipo Adenda</label>
+            <select
+            [compareWith]="compararTipoAdenda"
+            name="tipoAdenda"
+            class="form-control"
+            [(ngModel)]="adenda.tipoAdenda"
+            [disabled]="true">
+              <option
+              *ngFor="let tipoAdenda of tipoAdendas"
+              [ngValue]="tipoAdenda">
+                {{tipoAdenda.descripcion}}
+              </option>
+            </select>
+          </div>
+          <div class="col-md-4">
+            <div>
+              <b class="text-danger">*</b>
+              <label for="fechanacimiento">Fecha Inicio</label>
+            </div>
+            <input
+            [matDatepicker]="fechaInicioDatepicker"
+            class="form-control"
+            [(ngModel)]="adenda.fechaInicio"
+            name="fechaInicio"
+            style="display: inline; width:70%"
+            [disabled]="true">
+            <mat-datepicker-toggle 
+            [for]="fechaInicioDatepicker" 
+            style="z-index:1151 !important"
+            [disabled]="true"></mat-datepicker-toggle>
+            <mat-datepicker #fechaInicioDatepicker></mat-datepicker>
+            <div class="invalid-feedback">
+              <strong *ngIf="fechaInicio?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div>
+              <b class="text-danger">*</b>
+              <label for="fechanacimiento">Fecha Fin</label>
+            </div>
+            <input
+            [matDatepicker]="fechaFinDatepicker"
+            class="form-control"
+            [(ngModel)]="adenda.fechaFin"
+            name="fechaFin"
+            style="display: inline; width:70%"
+            [disabled]="true">
+            <mat-datepicker-toggle 
+            [for]="fechaFinDatepicker" 
+            style="z-index:1151 !important"
+            [disabled]="true"></mat-datepicker-toggle>
+            <mat-datepicker #fechaFinDatepicker></mat-datepicker>
+            <div class="invalid-feedback">
+                <strong *ngIf="fechaFin?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-12">
+            <b class="text-danger mt-2">*</b>
+            <label for="fechanacimiento">Motivo</label>
+            <textarea 
+            name="motivoRecindir"
+            rows="5"
+            class="form form-control"
+            [(ngModel)]="adenda.motivoRecindir"
+            #motivo="ngModel"
+            [ngClass]="{'is-invalid animated shake': motivo?.errors && (motivo?.touched || motivo?.dirty), 'is-valid':motivo?.valid}"
+            required>
+            </textarea>
+            <div class="invalid-feedback">
+              <strong *ngIf="motivo?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+        </div>
+        <div class="row mb-2">
+          <div class="col-md-4">
+            <div>
+              <b class="text-danger">*</b>
+              <label for="fechanacimiento">Fecha Rescindir</label>
+            </div>
+            <input
+            [matDatepicker]="fechaRecindirDatepicker"
+            class="form-control"
+            [(ngModel)]="adenda.fechaRecindir"
+            name="fechaRecindir"
+            style="display: inline; width:70%"
+            #fechaInicio="ngModel"
+            [ngClass]="{'is-invalid animated shake': fechaRecindir?.errors && (fechaRecindir?.touched || fechaRecindir?.dirty), 'is-valid':fechaRecindir?.valid}"
+            readonly
+            required>
+            <mat-datepicker-toggle [for]="fechaRecindirDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
+            <mat-datepicker #fechaRecindirDatepicker></mat-datepicker>
+            <div class="invalid-feedback">
+              <strong *ngIf="fechaRecindir?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+        </div>
+        <div class="row col-md-12 justify-content-center align-items-center mt-2">
+          <button
+          class="btn btn-dark mr-1"
+          (click)="volverDeBaja()">
+            <i class="fas fa-arrow-left">
+              <span class="d-none d-lg-inline ml-1">Volver</span>
+            </i>
+          </button>
+
+          <button
+          class="btn btn-success"
+          (click)="bajaAdenda()"
+          [disabled]="myForm.invalid">
+            <i class="fas fa-check">
+              <span class="d-none d-lg-inline ml-1">Guardar</span>
+            </i>
+          </button>
+        </div>
+      </div>
+      <!-- Fin rescindir adenda -->
+    </form>
+  </div>
+
+  <div class="modal-footer">
+    <button
+    class="btn btn-default"
+    (click)="close()">
+      <i class="fas fa-times"></i>
+      Cerrar
+    </button>
   </div>
 </ng-template>
 <!--Fin Modal Adenda-->

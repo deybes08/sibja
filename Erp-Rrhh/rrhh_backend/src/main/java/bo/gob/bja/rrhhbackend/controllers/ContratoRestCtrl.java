@@ -85,7 +85,6 @@ public class ContratoRestCtrl {
         try {
             contratoActual.setEstado(contrato.getEstado());
             contratoActual.setFechaFin(contrato.getFechaFin());
-            contratoActual.setFechaInicio(contrato.getFechaInicio());
             contratoActual.setTipo(contrato.getTipo());
             contratoActual.setTipoContrato(contrato.getTipoContrato());
             contratoUpdate = contratoService.save(contratoActual);

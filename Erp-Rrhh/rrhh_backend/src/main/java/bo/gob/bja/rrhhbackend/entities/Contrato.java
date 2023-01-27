@@ -21,8 +21,6 @@ public class Contrato extends CondicionLaboral {
     
     @Column(name = "fecha_creacion", nullable = false)
     private LocalDate fechaCreacion;
-    @Column(name = "fecha_inicio", nullable = false)
-    private LocalDate fechaInicio;
     @Column(name = "fecha_fin", nullable = false)
     private LocalDate fechaFin;
     @Column(name = "fecha_vigencia")

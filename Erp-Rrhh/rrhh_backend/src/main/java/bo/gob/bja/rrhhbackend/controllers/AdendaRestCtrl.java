@@ -72,12 +72,12 @@ public class AdendaRestCtrl {
     public ResponseEntity<?> create(@RequestBody Adenda adenda) {
 
         Adenda adendaNew = null;
-        Adenda adendaActivo = adendaService.findByEstadoTrue();
-        
+        List<Adenda> listAdendaActivos = adendaService.findByContratoAndEstadoTrue(adenda.getContrato());
         Map<String, Object> response = new HashMap<>();
 
-        if(adendaActivo == null) {
+        if(listAdendaActivos.isEmpty()) {
             try {
+                adenda.setFechaVigencia(adenda.getFechaFin());
                 adendaNew = adendaService.save(adenda);
                 contratoService.actulaizarFechaVigencia(adenda.getFechaFin(), adenda.getContrato().getIdCondicionLaboral());
             } catch (DataAccessException e) {
@@ -117,6 +117,38 @@ public class AdendaRestCtrl {
             adendaActual.setTipoAdenda(adenda.getTipoAdenda());
             
             adendaUpdate = adendaService.save(adendaActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("adenda", adendaUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PutMapping("/adenda/recindir/{id}")
+    public ResponseEntity<?> recindirAdenda(@RequestBody Adenda adenda, @PathVariable Long id) {
+        
+        Adenda adendaActual = adendaService.findById(id);
+        Adenda adendaUpdate = null;
+
+        Map<String, Object> response = new HashMap<>();
+
+        if (adendaActual==null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        try {
+            adendaActual.setFechaRecindir(adenda.getFechaRecindir());
+            adendaActual.setFechaVigencia(adenda.getFechaRecindir());
+            adendaActual.setMotivoRecindir(adenda.getMotivoRecindir());
+            adendaActual.setEstado(false);
+            
+            adendaUpdate = adendaService.save(adendaActual);
+            contratoService.actulaizarFechaVigencia(adenda.getFechaRecindir(), adenda.getContrato().getIdCondicionLaboral());
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));

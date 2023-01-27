@@ -1,6 +1,7 @@
 package bo.gob.bja.rrhhbackend.entities;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import javax.persistence.*;
@@ -21,8 +22,12 @@ public class RecindirCondicionLaboral implements Serializable {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_recindir_condicion_laboral")
     private Long idRecindirCondicionLaboral;
+    @Column(name = "motivo")
     private String motivo;
+    @Column(name = "fecha_rescindir")
+    private LocalDate fechaRescindir;
 
     @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
     @OneToOne(fetch = FetchType.LAZY)

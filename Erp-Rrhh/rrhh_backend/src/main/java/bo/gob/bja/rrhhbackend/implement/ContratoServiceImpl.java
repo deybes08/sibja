@@ -1,5 +1,6 @@
 package bo.gob.bja.rrhhbackend.implement;
 
+import java.time.LocalDate;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -53,5 +54,20 @@ public class ContratoServiceImpl implements IContratoService{
     @Override
     public List<Contrato> findByRutaRespladoIsNullAndFilePersonal(FilePersonal filePersonal) {
         return contratoDao.findByRutaRespladoIsNotNullAndFilePersonal(filePersonal);
+    }
+
+    @Override
+    public void actulaizarFechaVigencia(LocalDate fechaFin, Long idCondicionLaboral) {
+        contratoDao.actulaizarFechaVigencia(fechaFin, idCondicionLaboral);
+    }
+
+    @Override
+    public Contrato findByEstadoTrue() {
+        return contratoDao.findByEstadoTrue();
+    }
+
+    @Override
+    public List<Contrato> findByIdCondicionLaboralAndEstadoTrue(Long idCondidcionLaboral) {
+        return contratoDao.findByIdCondicionLaboralAndEstadoTrue(idCondidcionLaboral);
     }
 }
