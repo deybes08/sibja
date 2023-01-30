@@ -28,6 +28,7 @@ public class ResourceServerConfig extends ResourceServerConfigurerAdapter {
     public void configure(HttpSecurity http) throws Exception{
         http.authorizeRequests()
         .antMatchers(HttpMethod.GET, "/api/beneficiario/mostrararchivo/*").permitAll()
+        .antMatchers(HttpMethod.GET, "/api/personaBJA/findAllBeneficiario/*").permitAll()
         .anyRequest().authenticated()
         .and().cors().configurationSource(corsConfigurationSource());
     } 

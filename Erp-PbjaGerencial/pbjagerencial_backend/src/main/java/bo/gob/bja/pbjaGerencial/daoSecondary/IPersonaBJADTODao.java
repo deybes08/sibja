@@ -5,8 +5,9 @@ import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+import bo.gob.bja.pbjaGerencial.entitiesSecondary.Persona;
 
-public interface IPersonaBJADTODao extends JpaRepository<Object[], Long>{
+public interface IPersonaBJADTODao extends JpaRepository<Persona, Long>{
 	
     @Query(value = "select cast(coalesce(m.Id,null,0) as bigint) as Id, cast(coalesce(m.NombreCompleto,null,'') as text) as NombreCompleto, cast(coalesce(m.DocumentoIdentidad,null,'') as text) as DocumentoIdentidad, \n"
     		+ "cast(m.AbonoCuenta as text) as AbonoCuenta\n"
@@ -27,7 +28,7 @@ public interface IPersonaBJADTODao extends JpaRepository<Object[], Long>{
     		+ "and t.EstadoRegistro !=2 and not t.CodigoUnico is null", 		nativeQuery = true)
     List<Object[]> findAllPersonasBjaDTO(String carnet,LocalDate fechaNacimiento);
     
-    @Query(value = "select FLOOR(RAND()*(9999-1)+1) as idCorresponsabilidad, controles.NombreCompleto,controles.tipo,controles.CodigoControl,controles.monto, coalesce(a.FechaSolicitud, null,'1970-01-01') as FechaSolicitud,controles.FechaPago,controles.tipoPago\n"
+    @Query(value = "select ROW_NUMBER() OVER(ORDER BY controles.NombreCompleto ASC) as idCorresponsabilidad, controles.NombreCompleto,controles.tipo,controles.CodigoControl,controles.monto, coalesce(a.FechaSolicitud, null,'1970-01-01') as FechaSolicitud,controles.FechaPago,controles.tipoPago\n"
     		+ "from (\n"
     		+ "	select cast(coalesce(corm.id ,null,0) as bigint) as idCorresponsabilidad, cast(corm.FechaInscripcion as date) as FechaInscripcion, coalesce(corm.CodigoBeneficiario, null,'') CodigoBeneficiario, cast(corm.FechaUltimaMenstruacion  as date) as FechaUltimaMenstruacion,\n"
     		+ "	cast(corm.FechaNacimiento  as date) as FechaNacimiento, corm.NombreCompleto, 'madre' as tipo, coalesce(activado.codigoTransferencia, null,0) as codigoTransferencia, corm.IdMadre as idtitular,	cm.Id as idControl, \n"

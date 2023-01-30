@@ -50,6 +50,8 @@ public class PersonaBJADTOServiceImpl implements IPersonaBJADTOService{
 			if( !idcorresponsabilidad.equals(kardex[0].toString()) ) {
 				idcorresponsabilidad = kardex[0].toString();
 				
+				System.out.println(kardex[0].toString()); 
+				
 				CorresponsabilidadesBJADTO corresponsabilidad = new CorresponsabilidadesBJADTO();
 				corresponsabilidad.setIdCorresponsabilidad(Long.parseLong(kardex[0].toString()));
 				corresponsabilidad.setNombreCompleto(kardex[1].toString());

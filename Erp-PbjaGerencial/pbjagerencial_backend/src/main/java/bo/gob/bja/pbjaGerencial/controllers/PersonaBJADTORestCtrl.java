@@ -26,7 +26,7 @@ public class PersonaBJADTORestCtrl {
     private IPersonaBJADTOService personaBJADTOService;
     
     @GetMapping("/personaBJA/findAllBeneficiario/{carnet}/{fechanacimiento}")
-    public ResponseEntity<?> findAllCorresponsabilidadBeneficiario(@PathVariable String carnet,@PathVariable LocalDate fechanacimiento){
+    public ResponseEntity<?> findAllCorresponsabilidadBeneficiario(@PathVariable String carnet,@PathVariable String fechanacimiento){
         
     	List<PersonaBJADTO> personaBJADTO = null;
     	List<CorresponsabilidadesBJADTO> corresponsabilidadesBJADTO = null;
@@ -34,7 +34,7 @@ public class PersonaBJADTORestCtrl {
         Map<String, Object> response = new HashMap<>();
            	
         try {
-        	personaBJADTO = personaBJADTOService.findAllPersonasBjaDTO(carnet, fechanacimiento);
+        	personaBJADTO = personaBJADTOService.findAllPersonasBjaDTO(carnet, LocalDate.parse(fechanacimiento));
         	corresponsabilidadesBJADTO = personaBJADTOService.findAllKardexBeneficiarioDTO(personaBJADTO.get(0).getId());
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la busqueda en la base de datos");

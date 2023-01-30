@@ -72,6 +72,7 @@ import { DeudaEstablecimientoDeptoComponent } from './pages/views/activacion/deu
 import { SeguimientoObsActRedSaludComponent } from './pages/views/activacion/seguimientoObsActRedSalud/seguimientoObsActRedSalud.component';
 import { SeguimientoObsActDeptoComponent } from './pages/views/activacion/seguimientoObsActDepto/seguimientoObsActDepto.component';
 import { TableroDepartamentoComponent } from './pages/views/tableroControl/tableroDepartamento/tableroDepartamento.component';
+import { PersonaBJAComponent } from './pages/views/kardexbeneficiario/beneficiarioBJA/beneficiarioBJA.component';
 
 @NgModule({
   declarations: [
@@ -109,7 +110,8 @@ import { TableroDepartamentoComponent } from './pages/views/tableroControl/table
     SeguimientoObsActRedSaludComponent,
     DeudaEstablecimientoDeptoComponent,
     DeudaEstablecimientoRedSaludComponent,
-    TableroDepartamentoComponent
+    TableroDepartamentoComponent,
+    PersonaBJAComponent
 
   ],
   imports: [
