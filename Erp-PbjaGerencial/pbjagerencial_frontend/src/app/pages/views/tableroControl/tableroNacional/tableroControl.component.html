@@ -18,16 +18,17 @@
 
   <div class="row" > <!-- [hidden]="carga"-->
     <div class="col-md-4 p-r-5">
-      <panel title="BENEFICIARIOS INSCRITOS" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+      <panel title="BENEFICIARIOS INSCRITOS" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white" noDate="false">
 
         <div class="widget widget-stats bg-gradient-cyan-blue-to-top m-b-5">
           <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
           <div class="stats-content">
             <div class="stats-title text-white-lighter"><b>TOTAL INSCRITOS</b></div>
-            <div class="stats-number m-b-5">{{dtotalinscritos | number}} Beneficiarios(as) </div>
+            <div class="stats-number m-b-5"> {{dtotalinscritos | number}}</div>
             <div class="stats-progress progress m-b-10">
               <div class="progress-bar" style="width: 100%;"></div>
             </div>
+            <div class="stats-desc text-white-lighter"><b> Beneficiarios(as) </b></div>
           </div>
         </div>
 
@@ -38,7 +39,7 @@
               <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
               <div class="stats-content">
                 <div class="stats-title text-white-lighter"><b>MADRES INSCRITAS</b></div>
-                <div class="stats-number m-b-5">{{dmadresInscritas | number}}</div>
+                <div class="stats-number m-b-5"> {{dmadresInscritas | number}}</div>
                 <div class="stats-progress progress m-b-10">
                   <div class="progress-bar" [ngStyle]="{'width': dporcentajeMadresInscritas+'%'}"></div>
                 </div>
@@ -53,7 +54,7 @@
               <div class="stats-icon stats-icon-lg"><i class="fa fa-users fa-fw"></i></div>
               <div class="stats-content">
                 <div class="stats-title text-white-lighter"><b>MENORES INSCRITOS</b></div>
-                <div class="stats-number m-b-5">{{dmenoresInscritos | number}}</div>
+                <div class="stats-number m-b-5"> {{dmenoresInscritos | number}}</div>
                 <div class="stats-progress progress m-b-10">
                   <div class="progress-bar" [ngStyle]="{'width': dporcentajemenoresInscritos+'%'}"></div>
                 </div>
@@ -80,7 +81,7 @@
     </div>
   
     <div class="col-md-4 p-l-5 p-r-5">  
-      <panel title="ACTIVACION Y PAGOS" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+      <panel title="ACTIVACION Y PAGOS" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white" noDate="false">
 
           <div class="widget widget-stats bg-gradient-teal-green-to-top m-b-5">
             <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
@@ -135,12 +136,11 @@
           </div>  
         </div>
   
-      </panel>
-  
+      </panel>  
     </div>
   
     <div class="col-md-4 p-l-5">  
-      <panel title="PRESUPUESTO EJECUTADO" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white">
+      <panel title="PRESUPUESTO EJECUTADO" noButton="true" variant="warning" panelClass="m-0" bodyClass="p-5 bg-gradient-dark text-white" noDate="false">
 
           <div class="widget widget-stats bg-gradient-orange-red-to-top m-b-5">
             <div class="stats-icon stats-icon-lg"><i class="fa fa-dollar-sign fa-fw"></i></div>
@@ -201,6 +201,7 @@
 
       </panel>  
     </div>
+    
   </div>
 </panel>
 

@@ -12,4 +12,10 @@ public interface IPresupuestoActivacionDao  extends JpaRepository<PresupuestoAct
     + "left join BJACENTRAL.dbo.Departamentos d on d.Id =pa.IdDepartamento \n"
     + "where coalesce(d.Codigo,null,'0') = :depto and year(GETDATE()) = pa.Gestion", nativeQuery = true)
     PresupuestoActivacion findbyPresupuestoDepartamento(String depto);
+    
+    @Query(value = "select pa.* \n"
+    + "from BJACENTRAL.dbo.PresupuestoActivacion pa  \n"
+    + "left join BJACENTRAL.dbo.Departamentos d on d.Id =pa.IdDepartamento \n"
+    + "where coalesce(d.Codigo,null,'0') = :depto and pa.Gestion = :gestion", nativeQuery = true)
+    PresupuestoActivacion findbyPresupuestoDepartamentoGestion(String depto, String gestion);
 }

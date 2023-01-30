@@ -20,4 +20,10 @@ public class PresupuestoActivacionRestCtrl {
     public PresupuestoActivacion findbyPresupuestoDepartamento(@PathVariable String depto){
         return presupuestoActivacionService.findbyPresupuestoDepartamento(depto);
     }
+    
+    @GetMapping("/presupuestoActivacion/gestion/{depto}/{gestion}")
+    public PresupuestoActivacion findbyPresupuestoDepartamentoGestion(@PathVariable String depto,@PathVariable String gestion){
+        return presupuestoActivacionService.findbyPresupuestoDepartamentoGestion(depto,gestion);
+    }
+    
 }

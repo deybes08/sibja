@@ -63,7 +63,7 @@ const routes: Routes = [
   { path: 'seguimientoObsActDepto', component: SeguimientoObsActDeptoComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento OBS Activacion Depto' } },
   { path: 'seguimientoObsActRedSalud', component: SeguimientoObsActRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento OBS Activacion Red Salud' } },
   { path: 'deudaEstablecimientoDepto', component: DeudaEstablecimientoDeptoComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Depto' } },
-  { path: 'deudaEstablecimientoRedSalud', component: DeudaEstablecimientoRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Red Salud' } },
+  { path: 'deudaEstablecimientoRedSalud', component: DeudaEstablecimientoRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Red Salud' } }, 
   { path: 'tableroControlDepartamento', component: TableroDepartamentoComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Red Salud' } }
 
 ];
