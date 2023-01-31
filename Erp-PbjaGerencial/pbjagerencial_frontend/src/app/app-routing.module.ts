@@ -1,4 +1,3 @@
-import { TableroDepartamentoComponent } from './pages/views/tableroControl/tableroDepartamento/tableroDepartamento.component';
 import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
@@ -30,7 +29,7 @@ import { DeudaEstablecimientoRedSaludComponent } from './pages/views/activacion/
 import { DeudaEstablecimientoDeptoComponent } from './pages/views/activacion/deudaEstablecimientoDepto/deudaEstablecimientoDepto.component';
 import { SeguimientoObsActRedSaludComponent } from './pages/views/activacion/seguimientoObsActRedSalud/seguimientoObsActRedSalud.component';
 import { SeguimientoObsActDeptoComponent } from './pages/views/activacion/seguimientoObsActDepto/seguimientoObsActDepto.component';
-import { PersonaBJAComponent } from './pages/views/kardexbeneficiario/beneficiarioBJA/beneficiarioBJA.component';
+import { TableroDepartamentoComponent } from './pages/views/tableroControl/tableroDepartamento/tableroDepartamento.component';
 
 
 const routes: Routes = [
@@ -65,8 +64,7 @@ const routes: Routes = [
   { path: 'seguimientoObsActRedSalud', component: SeguimientoObsActRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento OBS Activacion Red Salud' } },
   { path: 'deudaEstablecimientoDepto', component: DeudaEstablecimientoDeptoComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Depto' } },
   { path: 'deudaEstablecimientoRedSalud', component: DeudaEstablecimientoRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Red Salud' } }, 
-  { path: 'tableroControlDepartamento', component: TableroDepartamentoComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Red Salud' } },
-  { path: 'PersonaBJA', component: PersonaBJAComponent, canActivate:[AuthGuard], data: { title: 'Persona BJA' } }
+  { path: 'tableroControlDepartamento', component: TableroDepartamentoComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Red Salud' } }
 
 ];
 

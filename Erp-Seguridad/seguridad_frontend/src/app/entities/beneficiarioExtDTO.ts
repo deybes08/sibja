@@ -1,4 +1,4 @@
-export class BeneficiarioBJADTO {
+export class BeneficiarioExtDTO {
 
     id: number;
     nombreCompleto: string;

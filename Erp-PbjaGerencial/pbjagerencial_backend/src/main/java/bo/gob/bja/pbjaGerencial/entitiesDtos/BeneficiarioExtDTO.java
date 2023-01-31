@@ -8,7 +8,7 @@ import javax.persistence.Id;
 import lombok.Data;
 
 @Data
-public class PersonaBJADTO  implements Serializable{
+public class BeneficiarioExtDTO  implements Serializable{
 
 	private static final long serialVersionUID = 1L;
 	
