@@ -277,9 +277,9 @@
             <tr *ngFor="let contrato of contratos; let i = index">
               <td>{{ i + 1 }}</td>
               <td>{{ contrato.nroContrato }}</td>
-              <td>{{ contrato.fechaIngreso }}</td>
-              <td>{{ contrato.fechaFin }}</td>
-              <td>{{ contrato.fechaVigencia }}</td>
+              <td>{{ contrato.fechaIngreso | date: 'dd/MM/yyyy'}}</td>
+              <td>{{ contrato.fechaFin | date: 'dd/MM/yyyy'}}</td>
+              <td>{{ contrato.fechaVigencia | date: 'dd/MM/yyyy' }}</td>
               <td>{{ contrato.organigramaDetalle.cargos.descripcion }}</td>
               <td>{{ contrato.oficina.piso.infraestructura.descripcion }}</td>
               <td>{{ contrato.oficina.piso.nombre }}</td>
@@ -657,11 +657,11 @@
                     <input
                     [matDatepicker]="inicioDatepicker"
                     class="form-control"
-                    [(ngModel)]="contrato.fechaRegistro"
-                    name="fecharegistro"
+                    [(ngModel)]="contrato.fechaIngreso"
+                    name="fechaIngreso"
                     style="display: inline; width:auto"
                     #fecharegistro="ngModel"
-                    [ngClass]="{'is-invalid': fecharegistro?.errors && (fecharegistro?.touched || fecharegistro?.dirty), 'is-valid':fecharegistro?.valid}"
+                    [ngClass]="{'is-invalid': fechaIngreso?.errors && (fechaIngreso?.touched || fechaIngreso?.dirty), 'is-valid':fechaIngreso?.valid}"
                     readonly
                     required>
                     <mat-datepicker-toggle
@@ -671,7 +671,7 @@
 
                     <mat-datepicker #inicioDatepicker></mat-datepicker>
                     <div class="invalid-feedback">
-                    <strong *ngIf="fecharegistro?.errors?.required">Campo requerido</strong>
+                    <strong *ngIf="fechaIngreso?.errors?.required">Campo requerido</strong>
                     </div>
                 </div>
 
@@ -1095,9 +1095,9 @@
                   <td>{{ i + 1 }}</td>
                   <td>{{ adenda.tipoAdenda.descripcion }}</td>
                   <td>{{ adenda.nroContratoAdenda }}</td>
-                  <td>{{ adenda.fechaInicio }}</td>
-                  <td>{{ adenda.fechaFin }}</td>
-                  <td>{{ adenda.fechaVigencia }}</td>
+                  <td>{{ adenda.fechaInicio | date: 'dd/MM/yyyy'}}</td>
+                  <td>{{ adenda.fechaFin | date: 'dd/MM/yyyy'}}</td>
+                  <td>{{ adenda.fechaVigencia | date: 'dd/MM/yyyy'}}</td>
                   <td>
                     <span class="badge badge-danger"
                       *ngIf="!adenda.estado">INACTIVO
