@@ -1,33 +1,52 @@
-<!-- begin panel -->
 
+<!--Header-->
+<div class="row">
+  <div class="col-xs-12 col-md-12 col-lg-2 p-5">
+
+  </div>
+  <div class="col-xs-12 col-md-12 col-lg-8 p-5"  style="z-index: 1000;">
+    <img [src]="this.recurso + '/img/benExt/bannerWEB.jpg'" width="100%" height="100%" alt="" >
+  </div>
+  <div class="col-xs-12 col-md-12 col-lg-2 p-5">
+
+  </div>
+
+</div>
+<!--header-->
+<div class="login-cover">
+  <div class="login-cover-image" [ngStyle]="{ 'background-image': 'url(' + this.recurso+ '/img/benExt/fondo.png'  + ')' }"></div>
+</div>
+
+<!-- begin panel -->
   <div class="row">
-    <div class="col-xs-12 col-md-12 col-lg-2 p-5">
-      <img [src]="this.recurso + '/img/logo/logo.png'" width="100%" height="100%" alt="">
+    <div class="col-xs-12 col-md-12 col-lg-3 p-5">
+      <img [src]="this.recurso + '/img/benExt/BJA_Izq.jpg'" width="100%" height="100%" alt="">
     </div>
-    <div class="col-xs-12 col-md-12 col-lg-8 p-5">
+    <div class="col-xs-12 col-md-12 col-lg-6 p-5">
       <!-- begin panel -->
-      <panel title="DATOS BENEFICIARIA" panelClass="m-0" bodyClass="p-5">
+      <panel title="CONSULTA SI TIENES BENEFICIOS" panelClass="m-0" bodyClass="p-5" noDate="true">
         <div class="row">
             <div class="col-md-1 text-left" > </div>
 
-            <div class="col-md-5">
+            <div class="col-xs-12 col-md-12 col-lg-5">
                 <div class="input-group">
                     <label class="col-form-label text-right p-r-10">Beneficiaria :  </label>
                     <input type="text" class="form-control" name="carnet" [(ngModel)]="carnet" placeholder="Ingrese Ci.">
                 </div>
             </div>
 
-            <div class="col-md-5">
+            <div class="col-xs-12 col-md-12 col-lg-6">
                 <div class="input-group">
                     <label class="col-form-label text-right p-r-10">Fecha Nacimiento : </label>
-                    <input type="date" class="form-control" name="fechanacimiento" [(ngModel)]="fechanacimiento" placeholder="Ingrese Fecha de Nacimiento">
+                    <input type="date" class="form-control" name="fechanacimiento" [(ngModel)]="fechanacimiento" placeholder="Ingrese Fecha de Nacimiento"
+                    (keyup.enter)="getPersonaBja(carnet,fechanacimiento)">
                     <span class="input-group-append">
                         <button class="btn btn-info" type="button" (click)="getPersonaBja(carnet,fechanacimiento)"><i class="fa fa-search"></i></button>
                     </span>
                 </div>
             </div>
 
-            <div class="col-md-1 text-left" > </div>
+            <!--div class="col-md-1 text-left" > </div-->
         </div>
 
         <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
@@ -71,15 +90,13 @@
                 
       </panel>
 
-      <panel title="ESTADO CONTROLES BENEFICIARIA" panelClass="m-0 m-t-5" bodyClass="p-5" *ngIf="mostrar && !mostrarlista">
+      <panel title="CONTROLES" panelClass="m-0 m-t-5" bodyClass="p-5" *ngIf="mostrar && !mostrarlista" noDate="true">
 
-      <div class="row">
+      <div class="row-fluid">
 
-        <div class="col-md-12 p-r-5">
-          <panel title="CORRESPONSABILIDADES MADRE" noButton="true" variant="primary" panelClass="m-0" bodyClass="p-5" noDate="true">
-
+            <!---madres-->
             <div class="card-accordion rounded overflow-hidden">
-              <ngb-accordion #acc="ngbAccordion" [closeOthers]="true" animation="true">
+              <ngb-accordion #acc="ngbAccordion" [closeOthers]="true" animation="true" activeIds="ngb-panel-0">
 
                 <ngb-panel cardClass="border-0 bg-gray text-white rounded-0 p-b-1" *ngFor="let corresponsabilidad of dcorresponsabilidadesMadresDTO">
                   <ng-template ngbPanelHeader>
@@ -140,14 +157,11 @@
               </ngb-accordion>
             </div>
             <!-- end #accordion -->
-          </panel> 
-        </div>
-
-        <div class="col-md-12 p-r-5">
-          <panel title="CORRESPONSABILIDADES MENOR" noButton="true" variant="info" panelClass="m-0" bodyClass="p-5" noDate="true">
+            <!---madres-->
             
+            <!---menor-->
             <div class="card-accordion rounded overflow-hidden">
-              <ngb-accordion #acc="ngbAccordion" [closeOthers]="true" activeIds="ngb-panel-0">
+              <ngb-accordion #acc="ngbAccordion" [closeOthers]="true" activeIds="ngb-panel-1">
                 <ngb-panel cardClass="border-0 bg-gray text-white rounded-0 p-b-1" *ngFor="let corresponsabilidad of dcorresponsabilidadesMenoresDTO">
                   <ng-template ngbPanelHeader>
                     <button ngbPanelToggle class="btn btn-inverse bg-gray-900 d-block w-100 rounded-0 text-start border-0 py-10px px-3 text-left">
@@ -158,7 +172,7 @@
                   <ng-template ngbPanelContent>
                     <div class="row">
                       <div class="col-md-12">
-                        <panel title="ACTIVOS" noButton="true" variant="success" panelClass="m-0" bodyClass="p-5" noDate="true">
+                        <panel title="ACTIVOS" noButton="true" variant="success" panelClass="m-0" bodyClass="p-0" noDate="true">
                             <div data-scrollbar="true" data-height="280px">
                               <div class="table-responsive">              
                                   <div class="alert alert-info" *ngIf="corresponsabilidad.controlesBeneficiarioExt?.length == 0">
@@ -207,8 +221,7 @@
               </ngb-accordion>
             </div>
             <!-- end #accordion -->
-          </panel> 
-          </div>
+            <!---menor-->
 
       </div>
 
@@ -216,8 +229,8 @@
 
       <!-- end panel --> 
     </div>
-    <div class="col-xs-12 col-md-12 col-lg-2 p-5">
-      <img [src]="this.recurso + '/img/logo/logoPresidencia1.png'" width="100%" height="100%" alt="">
+    <div class="col-xs-12 col-md-12 col-lg-3 p-5">
+      <img [src]="this.recurso + '/img/benExt/SUB_Der.jpg'" width="100%" height="100%" alt="">
     </div>
   </div>
 

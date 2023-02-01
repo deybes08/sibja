@@ -8,7 +8,7 @@ const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
   { path: 'login', component: LoginComponent, data: { title: 'LOGIN' }},
   //libre
-  { path: 'BeneficiarioExt', component: BeneficiarioExtComponent, data: { title: 'Beneficario BJA' },  pathMatch: 'full' }
+  { path: 'consultarBeneficios', component: BeneficiarioExtComponent, data: { title: 'Beneficaria BJA' },  pathMatch: 'full' }
 ];
 
 @NgModule({
