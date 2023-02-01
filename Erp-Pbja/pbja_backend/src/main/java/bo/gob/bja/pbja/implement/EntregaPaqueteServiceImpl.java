@@ -8,7 +8,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.pbja.dao.IEntregaPaqueteDao;
 import bo.gob.bja.pbja.entities.EntregaPaquete;
-import bo.gob.bja.pbja.entities.PaqueteHabilitado;
 import bo.gob.bja.pbja.services.IEntregaPaqueteService;
 
 @Service

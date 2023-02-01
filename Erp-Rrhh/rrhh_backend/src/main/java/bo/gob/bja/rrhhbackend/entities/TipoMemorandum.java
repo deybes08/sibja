@@ -24,6 +24,12 @@ public class TipoMemorandum implements Serializable{
     private String descripcion;
     @Column(name = "habilitar_para_medico", columnDefinition = "boolean default false")
     private Boolean habilitarParaMedico = false;
+    @Column(name = "habilitar_para_administrativo", columnDefinition = "boolean default false")
+    private Boolean habilitarParaAdministrativo;
+    @Column(name = "grupo_asignacion")
+    private Boolean grupoAsignacion;
+    @Column(name = "estado")
+    private Boolean estado;
 
     /********************AUDITORIA********************************/
     @Column(columnDefinition = "boolean default true", nullable = false, name = "estado_registro")
@@ -48,6 +54,7 @@ public class TipoMemorandum implements Serializable{
                 .getRequest();
         fechaCreacion = LocalDateTime.now();
         estadoRegistro = true;
+        estado = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
     }
