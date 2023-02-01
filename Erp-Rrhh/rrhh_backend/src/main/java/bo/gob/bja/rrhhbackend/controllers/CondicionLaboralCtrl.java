@@ -203,6 +203,7 @@ public class CondicionLaboralCtrl {
             contratoActual.setFechaFin(contrato.getFechaFin());
             contratoActual.setOrganigramaDetalle(contrato.getOrganigramaDetalle());
             contratoActual.setOficina(contrato.getOficina());
+            contratoActual.setFechaIngreso(contrato.getFechaIngreso());
 
             contratoUpdate = contratoService.save(contratoActual);
         } catch (DataAccessException e) {
