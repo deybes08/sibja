@@ -32,17 +32,32 @@ public class BeneficiarioExtDTORestCtrl {
     	List<CorresponsabilidadesBeneficiarioExtDTO> corresponsabilidadesBenenficiarioExtDTO = null;
     	
         Map<String, Object> response = new HashMap<>();
+        String mensaje  = " ";
            	
         try {
-        	beneficiarioExt = beneficiarioExtDTOService.findBeneficiarioExtDTO(carnet, LocalDate.parse(fechanacimiento));
-        	corresponsabilidadesBenenficiarioExtDTO = beneficiarioExtDTOService.findAllKardexBeneficiarioExtDTO(beneficiarioExt.get(0).getId());	       	
+        	if(beneficiarioExtDTOService.findBeneficiarioExtDTO(carnet, LocalDate.parse(fechanacimiento)).size() == 1) {
+        		mensaje = "Se ha encontro a la Beneficiaria";
+            	beneficiarioExt = beneficiarioExtDTOService.findBeneficiarioExtDTO(carnet, LocalDate.parse(fechanacimiento));
+            	
+            	if(beneficiarioExtDTOService.findAllKardexBeneficiarioExtDTO(beneficiarioExt.get(0).getId()).size() > 0) {
+            		corresponsabilidadesBenenficiarioExtDTO = beneficiarioExtDTOService.findAllKardexBeneficiarioExtDTO(beneficiarioExt.get(0).getId());	
+            	}else {
+            		mensaje = "La beneficiara Existe pero no cuenta con Beneficios por cobrar";
+            	}
+            	      
+        	}else if (beneficiarioExtDTOService.findBeneficiarioExtDTO(carnet, LocalDate.parse(fechanacimiento)).size() == 0) {
+        		mensaje = "Los Datos Ingresados no se encuentran";
+        	}else {
+        		mensaje = "La Beneficiaria tiene una Observacion, Apersonarse a la Oficina del Bono Juana Azurduy mas cercana !! par subsanar la observacion ";
+        	}
+ 	
         	
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la busqueda en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
         }        
-        response.put("mensaje", "Se ha encontro a la Beneficiaria");
+        response.put("mensaje", mensaje);
         response.put("BeneficiarioExt", beneficiarioExt);
         response.put("Corresponsabilidades", corresponsabilidadesBenenficiarioExtDTO);
 
