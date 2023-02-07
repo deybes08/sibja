@@ -55,7 +55,7 @@ public class Persona implements Serializable{
     @Column(name = "CuentaBancariaUsuario")
     private String cuentaBancariaUsuario;
     @Column(name = "TitularPagoVigente")
-    private Integer TitularPagoVigente;
+    private Integer titularPagoVigente;
     @Column(name = "paraPodado")
     private Integer paraPodado;
 }

@@ -49,7 +49,7 @@ export class DeudaEstablecimientoRedSaludComponent implements OnInit {
 
   ngOnInit() {   
     this.dtipoactivacions = [{id:'Sintesis',desc:'Activacion por Sintesis'},{id:'Abono',desc:'Activacion por Abono'}];
-    this.dgestions = [{id:'2021',desc:'2021'},{id:'2022',desc:'2022'}];
+    this.dgestions = [{id:'2021',desc:'2021'},{id:'2022',desc:'2022'},{id:'2023',desc:'2023'}];
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
     this.getDepartamentosUsuario(this.dusuario);
   }

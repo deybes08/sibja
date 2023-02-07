@@ -51,10 +51,9 @@
 
         <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
           <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  CARGANDO INFORMACION ...</b> </span>          
-        </div>               
+        </div>            
 
-
-        <div class="row p-t-10 p-l-10 p-r-10" *ngIf="mostrar">
+        <div class="row p-t-10 p-l-10 p-r-10" *ngIf="mostrar && dbeneficiarioBJADTOs?.length > 0">
           <div class="col-md-12 p-r-5">
             <div class="form-group row m-b-0">
 
@@ -72,11 +71,11 @@
           </div>
         </div>
 
-        <panel title="BENEFICIOS" noButton="true" variant="success" panelClass="m-0 m-t-5" bodyClass="p-5"   *ngIf="mostrar" noDate="true">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="dmensaje !== 'Se ha encontro a la Beneficiaria' && mostrar">
+          <span class="align-bottom"><b> {{dmensaje}}</b> </span>          
+        </div>  
 
-          <div class="alert alert-info m-t-10 text-center" *ngIf="dmensaje != 'Se ha encontro a la Beneficiaria'">
-            <span class="align-bottom"><b> {{dmensaje}}</b> </span>          
-          </div>       
+        <panel title="BENEFICIOS" noButton="true" variant="success" panelClass="m-0 m-t-5" bodyClass="p-5"   *ngIf="mostrar && dcorresponsabilidadesBeneficiarioExtDTOs?.length > 0" noDate="true">    
 
           <div class="row-fluid">   
     

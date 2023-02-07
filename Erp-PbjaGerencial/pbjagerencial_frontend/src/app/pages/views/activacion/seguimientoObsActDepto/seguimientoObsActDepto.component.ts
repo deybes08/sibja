@@ -51,7 +51,7 @@ export class SeguimientoObsActDeptoComponent implements OnInit {
     }
 
   ngOnInit() {   
-    this.dgestions = [{id:'2021',desc:'2021'},{id:'2022',desc:'2022'}];
+    this.dgestions = [{id:'2021',desc:'2021'},{id:'2022',desc:'2022'},{id:'2023',desc:'2023'}];
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
     this.getDepartamentosUsuario(this.dusuario);
   }
