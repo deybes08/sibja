@@ -19,7 +19,7 @@
 
 <!-- begin panel -->
   <div class="row">
-    <div class="col-xs-3 col-md-12 col-lg-3 p-5">
+    <div class="col-xs-3 col-md-12 col-lg-3 p-5 " [ngClass]="{'d-none': mobileMode == true, '': desktopMode == true }">
       <img [src]="this.recurso + '/img/benExt/BJA_Izq.jpg'" width="100%" height="100%" alt="">
     </div>
     <div class="col-xs-12 col-md-12 col-lg-6 p-5">
@@ -57,8 +57,9 @@
           <div class="col-md-12 p-r-5">
             <div class="form-group row m-b-0">
 
-              <label class="col-form-label col-xs-12 col-lg-12 p-b-5"><b>Apellidos y Nombres : </b>  {{dbeneficiarioBJADTOs[0].nombreCompleto}} </label>
-              <label class="col-form-label col-xs-12 col-lg-6 p-b-5"><b>Carnet : </b>  {{dbeneficiarioBJADTOs[0].documentoIdentidad}}</label>  
+              <label class="col-form-label col-xs-12 col-lg-8 p-b-5"><b>Apellidos y Nombres : </b>  {{dbeneficiarioBJADTOs[0].nombreCompleto}} </label>
+              <label class="col-form-label col-xs-12 col-lg-4 p-b-5"><b>Carnet : </b>  {{dbeneficiarioBJADTOs[0].documentoIdentidad}} <b>{{dbeneficiarioBJADTOs[0].expedido}}</b></label>  
+              <label class="col-form-label col-xs-12 col-lg-6 p-b-5"><b>Fecha Nacimiento : </b>  {{dbeneficiarioBJADTOs[0].fechaNacimiento}}</label>  
               <label class="col-form-label col-xs-12 col-lg-6 p-b-5"><b>Estado Beneficiaria : </b>  
                 <span *ngIf="dbeneficiarioBJADTOs[0].abonoCuenta == 'NO'"> NO BANCARIZADO </span> 
                 <span *ngIf="dbeneficiarioBJADTOs[0].abonoCuenta == 'EP'"> EN PROCESO </span> 
@@ -140,7 +141,7 @@
 
       <!-- end panel --> 
     </div>
-    <div class="col-xs-3 col-md-12 col-lg-3 p-5">
+    <div class="col-xs-3 col-md-12 col-lg-3 p-5 " [ngClass]="{'d-none': mobileMode == true, '': desktopMode == true }">
       <img [src]="this.recurso + '/img/benExt/SUB_Der.jpg'" width="100%" height="100%" alt="">
     </div>
   </div>

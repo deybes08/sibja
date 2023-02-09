@@ -36,7 +36,6 @@ export class SistemaService {
         if(e.status == 400){
           return throwError(e);
         }
-        console.error(e.error.mensaje);
         return throwError(e);
       })
     );
@@ -48,7 +47,6 @@ export class SistemaService {
         if(e.status == 400){
           return throwError(e);
         }
-        console.error(e.error.mensaje);
         return throwError(e);
       })
     );
@@ -57,7 +55,6 @@ export class SistemaService {
   deleteSistema(id:number):Observable<any>{
     return this.http.delete<any>(`${this.host}/${id}`).pipe(
       catchError(e=>{
-        console.error(e.error.mensaje);
         return throwError(e);
       })
     );

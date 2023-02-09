@@ -1,6 +1,7 @@
 package bo.gob.bja.pbjaGerencial.entitiesDtos;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
 import javax.persistence.Column;
 import javax.persistence.Id;
@@ -19,6 +20,10 @@ public class BeneficiarioExtDTO  implements Serializable{
     private String nombreCompleto; 
     @Column(name = "DocumentoIdentidad")
     private String documentoIdentidad;
+    @Column(name = "Expedido")
+    private String expedido;
+    @Column(name = "FechaNacimiento")
+    private LocalDate  fechaNacimiento;
     @Column(name = "AbonoCuenta")
     private String abonoCuenta;
 }

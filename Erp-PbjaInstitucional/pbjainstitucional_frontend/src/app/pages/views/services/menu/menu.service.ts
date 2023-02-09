@@ -31,8 +31,6 @@ export class MenuService {
   createMenu(menu: Menu): Observable<any> {
     return this.http.post<any>(this.host, menu).pipe(
       catchError(e => {
-        console.log(e.error.mensaje);
-        swal.fire('Error al Crear', e.error.mensaje, 'error');
         return throwError(e);
       })
     );
@@ -41,7 +39,6 @@ export class MenuService {
   updateMenu(menu: Menu): Observable<any> {
     return this.http.put<any>(`${this.host}/${menu.idmenu}`, menu).pipe(
       catchError(e => {
-        console.log(e.error.mensaje);
         swal.fire('Error al Editar', e.error.mensaje, 'error');
         return throwError(e);
       })
@@ -51,7 +48,6 @@ export class MenuService {
   deleteMenu(id: number): Observable<any> {
     return this.http.delete<any>(`${this.host}/${id}`).pipe(
       catchError(e => {
-        console.log(e.error.mensaje);
         swal.fire('Error al Eliminar', e.error.mensaje, 'error');
         return throwError(e);
       })

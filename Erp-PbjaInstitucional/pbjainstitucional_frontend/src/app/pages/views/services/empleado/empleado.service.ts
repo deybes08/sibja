@@ -31,8 +31,6 @@ export class EmpleadoService {
   getEmpleado(idpersona: number): Observable<any> {
     return this.http.get<any>(`${this.host}/${idpersona}`).pipe(
       catchError(e => {
-        console.log(e.error.mensaje);
-        swal.fire('Error al Crear', e.error.mensaje, 'error');
         return throwError(e);
       })
     );
@@ -61,8 +59,6 @@ export class EmpleadoService {
   createEmpleado(empleado: Empleado): Observable<any> {
     return this.http.post<any>(this.host, empleado).pipe(
       catchError(e => {
-        console.log(e.error.mensaje);
-        swal.fire('Error al Crear', e.error.mensaje, 'error');
         return throwError(e);
       })
     );
@@ -71,7 +67,6 @@ export class EmpleadoService {
   updateEmpleado(empleado: Empleado): Observable<any> {
     return this.http.put<any>(`${this.host}/${empleado.idpersona}`, empleado).pipe(
       catchError(e => {
-        console.log(e.error.mensaje);
         swal.fire('Error al Editar', e.error.mensaje, 'error');
         return throwError(e);
       })
@@ -81,7 +76,6 @@ export class EmpleadoService {
   deleteEmpleado(empleado: Empleado): Observable<any> {
     return this.http.delete<any>(`${this.host}/${empleado.idpersona}`).pipe(
       catchError(e => {
-        console.log(e.error.mensaje);
         swal.fire('Error al Eliminar', e.error.mensaje, 'error');
         return throwError(e);
       })
@@ -92,7 +86,6 @@ export class EmpleadoService {
     let formData = new FormData();
     formData.append('archivo', archivo);
     formData.append('id', id);
-    console.log("subiendo:"+formData);
 
     let httpHeaders = new HttpHeaders();
     let token = this.loginService.token;

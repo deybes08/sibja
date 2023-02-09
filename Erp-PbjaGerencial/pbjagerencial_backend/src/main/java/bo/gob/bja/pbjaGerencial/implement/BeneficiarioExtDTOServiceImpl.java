@@ -32,7 +32,9 @@ public class BeneficiarioExtDTOServiceImpl implements IBeneficiarioExtDTOService
 			benifi.setId(Long.parseLong(beneficario[0].toString()));
 			benifi.setNombreCompleto(beneficario[1].toString());
 			benifi.setDocumentoIdentidad(beneficario[2].toString());
-			benifi.setAbonoCuenta(beneficario[3].toString());
+			benifi.setExpedido(beneficario[3].toString());
+			benifi.setFechaNacimiento(LocalDate.parse(beneficario[4].toString()));
+			benifi.setAbonoCuenta(beneficario[5].toString());
 			beneficiarioExtDTO.add(benifi);		
 		}
 		
