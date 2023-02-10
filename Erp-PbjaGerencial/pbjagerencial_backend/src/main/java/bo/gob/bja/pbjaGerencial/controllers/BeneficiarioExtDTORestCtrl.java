@@ -46,7 +46,7 @@ public class BeneficiarioExtDTORestCtrl {
             	}
             	      
         	}else if (beneficiarioExtDTOService.findBeneficiarioExtDTO(carnet, LocalDate.parse(fechanacimiento)).size() == 0) {
-        		mensaje = "Los Datos Ingresados no estan registrados en el PBJA";
+        		mensaje = "El Carnet : "+ carnet + " ingresado no esta registrado en el PBJA";
         	}else {
         		mensaje = "La Beneficiaria tiene una Observacion, Apersonarse a la Oficina del Bono Juana Azurduy mas cercana !! par subsanar la observacion ";
         	}
