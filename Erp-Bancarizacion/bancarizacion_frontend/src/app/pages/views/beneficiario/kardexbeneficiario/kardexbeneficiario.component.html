@@ -74,22 +74,17 @@
   <div class="row p-t-10 p-l-10 p-r-10" *ngIf="mostrar  && !mostrarlista">
     <div class="col-md-9 p-r-5">
       <div class="form-group row m-b-0">
-        <label class="col-form-label col-xs-7 col-lg-6 p-b-5"><b>Fecha Nacimiento : </b>  {{dpersonaBJA.fechaNacimiento}}</label>
-        <label class="col-form-label col-xs-4 col-lg-3 p-b-5"><b>Carnet : </b>  {{dpersonaBJA.documentoIdentidad}}</label>
+        <label class="col-form-label col-xs-12 col-lg-8 p-b-5"><b>Apellidos y Nombres : </b>  {{dpersonaBJA.primerApellido}} {{dpersonaBJA.segundoApellido}} {{dpersonaBJA.tercerApellido}} {{dpersonaBJA.primerNombre}} {{dpersonaBJA.segundoNombre}} {{dpersonaBJA.tercerNombre}}</label>
+        <label class="col-form-label col-xs-4 col-lg-4 p-b-5"><b>Carnet : </b>  {{dpersonaBJA.documentoIdentidad}} <b> {{dpersonaBJA.expedido}} </b> </label>
 
-        <label class="col-form-label col-xs-12 col-lg-6 p-b-5"><b>Apellidos y Nombres : </b>  {{dpersonaBJA.primerApellido}} {{dpersonaBJA.segundoApellido}} {{dpersonaBJA.tercerApellido}} {{dpersonaBJA.primerNombre}} {{dpersonaBJA.segundoNombre}} {{dpersonaBJA.tercerNombre}}</label>
+        <label class="col-form-label col-xs-7 col-lg-3 p-b-5"><b>Fecha Nacimiento : </b>  {{dpersonaBJA.fechaNacimiento}}</label>
         <label class="col-form-label col-xs-4 col-lg-2 p-b-5"><b>Celular : </b>  {{dpersonaBJA.celular}}</label>
-        <label class="col-form-label col-xs-7 col-lg-4 p-b-5"><b>Correo Electronico : </b>  {{dpersonaBJA.email}}</label>
-
-        <label class="col-form-label col-xs-12 col-lg-6 p-b-5" *ngIf="dpersonaBJA.tipoCuenta == '1'" ><b>Tipo Cuenta : </b> Caja Ahorro Banco Union  </label>
-        <label class="col-form-label col-xs-12 col-lg-6 p-b-5" *ngIf="dpersonaBJA.tipoCuenta == '2'" ><b>Tipo Cuenta : </b> Banca Bono Juana Azurduy </label>
-
+        <!--label class="col-form-label col-xs-7 col-lg-6 p-b-5"><b>Correo Electronico : </b>  {{dpersonaBJA.email}}</label-->
         <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario == '0'"><b>Cuenta Banco : </b>  Sin Cuenta Bancaria</label>
         <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != '0' && dpersonaBJA.abonoCuenta == 'NO'"><b>Cuenta Banco : </b>  {{dpersonaBJA.cuentaBancariaUsuario}}</label>
         <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != '0' && dpersonaBJA.abonoCuenta != 'NO'"><b>Cuenta Banco : </b>  {{dpersonaBJA.cuentaBancaria}}</label>
 
-
-        <label class="col-form-label col-xs-7 col-lg-4 p-b-5"><b > Tipo : </b> 
+        <label class="col-form-label col-xs-6 col-lg-2 p-b-5"><b > Tipo : </b> 
           <b class="text-success" *ngIf="dpersonaBJA.paraPodado == 0 || dpersonaBJA.paraPodado == 1"> Familia </b>
           <b class="text-primary" *ngIf="dpersonaBJA.paraPodado == 2"> Casa Hogar </b>
           <b class="text-info" *ngIf="dpersonaBJA.paraPodado == 3"> Centro de Acogida </b>
@@ -97,7 +92,13 @@
           <b class="text-warning" *ngIf="dpersonaBJA.paraPodado == 5"> Centro Penitenciario </b>
         </label>
 
-        
+        <label class="col-form-label col-xs-12 col-lg-3 p-b-5" ><b>Departamento : </b>  {{dpersonaBJA.departamento}}</label>
+
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" ><b>Establecimiento : </b>  {{dpersonaBJA.establecimiento}}</label>
+
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.tipoCuenta == '1'" ><b>Tipo Cuenta : </b> Caja Ahorro Banco Union  </label>
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.tipoCuenta == '2'" ><b>Tipo Cuenta : </b> Banca Bono Juana Azurduy </label>
+                
       </div>
     </div>
 

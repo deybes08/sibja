@@ -23,5 +23,6 @@ export class PersonaBJA {
     paraPodado: number;
     expedido: string;
     establecimiento: string;
+    departamento: string;
  
 }

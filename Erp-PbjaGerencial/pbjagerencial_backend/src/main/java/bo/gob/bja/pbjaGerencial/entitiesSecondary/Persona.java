@@ -62,4 +62,6 @@ public class Persona implements Serializable{
     private String expedido;
     @Column(name = "Establecimiento")
     private String establecimiento;
+    @Column(name = "Departamento")
+    private String departamento;
 }
