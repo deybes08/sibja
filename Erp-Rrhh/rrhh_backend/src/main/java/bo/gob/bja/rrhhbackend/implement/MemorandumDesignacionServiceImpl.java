@@ -57,4 +57,9 @@ public class MemorandumDesignacionServiceImpl implements IMemorandumDesignacionS
     public Page<MemorandumDesignacion> findByMemorandumsDesignacionByFilePersonal(Long idFilePersonal, String nroMemorandum, Pageable pageable) {
         return memorandumDesignacionDao.findByMemorandumsDesignacionByFilePersonal(idFilePersonal, nroMemorandum, pageable);
     }
+
+    @Override
+    public void actulaizarBaja(Long IdMemorandum) {
+        memorandumDesignacionDao.actulaizarBaja(IdMemorandum);
+    }
 }

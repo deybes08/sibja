@@ -141,6 +141,41 @@ public class MemorandumDesignacionRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
+    @PutMapping("/memorandumDesignacion/baja/{id}")
+    public ResponseEntity<?> updateBajaMemorandum(@RequestBody MemorandumDesignacion memorandumDesignacion, @PathVariable Long id) {
+
+        MemorandumDesignacion memorandumDesignacionActual = memorandumDesignacionService.findById(id);
+        MemorandumDesignacion memorandunDesignacionUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (memorandumDesignacionActual == null) {
+            response.put("mensaje",
+                    "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        }
+
+        try {
+            memorandumDesignacionActual.setTipoMemorandum(memorandumDesignacion.getTipoMemorandum());
+            memorandumDesignacionActual.setNroMemorandum(memorandumDesignacion.getNroMemorandum());
+            memorandumDesignacionActual.setResumen(memorandumDesignacion.getResumen());
+            memorandumDesignacionActual.setInfraestructura(memorandumDesignacion.getInfraestructura());
+            memorandumDesignacionActual.setFechaFin(memorandumDesignacion.getFechaFin());
+            memorandumDesignacionActual.setMotivoFinalizacion(memorandumDesignacion.getMotivoFinalizacion());
+            memorandumDesignacionActual.setMemorandumActivo(false);
+
+            memorandunDesignacionUpdate = memorandumDesignacionService.save(memorandumDesignacionActual);
+            memorandumDesignacionService.actulaizarBaja(memorandumDesignacion.getIdMemorandum());
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("memorandumDesignacion", memorandunDesignacionUpdate);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+
     @PutMapping("/memorandumDesignacion/{id}")
     public ResponseEntity<?> update(@RequestBody MemorandumDesignacion memorandumDesignacion, @PathVariable Long id) {
 
