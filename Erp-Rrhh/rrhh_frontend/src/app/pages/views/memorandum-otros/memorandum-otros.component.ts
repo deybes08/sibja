@@ -102,6 +102,16 @@ export class MemorandumOtrosComponent implements OnInit {
     this.rutaMemorandumOtros = '/memorandumotros';
     this.rutaArchivosMemorandum = '/gestorarchivosmemorandum';
     this.cargarOpciones();
+    this.getAllTipoMemorandumsGrupoFalse();
+  }
+
+  getAllTipoMemorandumsGrupoFalse() {
+    this.tipoMemorandumService.getTipoMemorandumGrupoFalse(this.tipo)
+    .subscribe((response) => {
+      this.tipoMemorandums = response;
+      console.log('TipoOtros:', this.tipo);
+      console.log('Memorandums:', this.tipoMemorandums);
+    });
   }
 
   getEmpleado(idempleado) {
@@ -110,7 +120,7 @@ export class MemorandumOtrosComponent implements OnInit {
 
       this.condicionLaboralService.getFilePersonal(this.empleado).subscribe((filepersonal) => {
         this.filePersonal = filepersonal;
-        this.getAllTipoMemorandumsAdministrativo();
+        //this.getAllTipoMemorandumsAdministrativo();
         this.getCondicionLaboral();
         this.getMemorandums();
       });
@@ -195,18 +205,24 @@ export class MemorandumOtrosComponent implements OnInit {
     this.getMemorandums();
   }
   cargarOpciones() {
-    if (this.tipo === 'administrativo') {
-      this.opciones = [
-        {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandum, activo: true},
-        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
-      ];
-    } else {
-      this.opciones = [
-        {nombre: 'MEMORANDUMS ASIGNACION', ruta: this.rutaMemorandum, activo: false},
-        {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandumOtros, activo: true},
-        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
-      ];
-    }
+    // if (this.tipo === 'administrativo') {
+    //   this.opciones = [
+    //     {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandum, activo: true},
+    //     {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
+    //   ];
+    // } else {
+    //   this.opciones = [
+    //     {nombre: 'MEMORANDUMS ASIGNACION', ruta: this.rutaMemorandum, activo: false},
+    //     {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandumOtros, activo: true},
+    //     {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
+    //   ];
+    // }
+
+    this.opciones = [
+      {nombre: 'MEMORANDUMS ASIGNACION', ruta: this.rutaMemorandum, activo: false},
+      {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandumOtros, activo: true},
+      {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
+    ];
   }
 
   create(memorandum: Memorandum): void {
@@ -214,7 +230,7 @@ export class MemorandumOtrosComponent implements OnInit {
     this.memorandum.condicionLaboral = this.condicionLaboral;
     this.memorandum.empleado = this.empleado;
 
-    this.memorandumService.createMemorandum(this.memorandum)
+    this.memorandumService.createMemorandumLlamadaFelicitacion(this.memorandum)
       .subscribe((response) => {
         this.ngModal.dismissAll();
         this.getMemorandums();

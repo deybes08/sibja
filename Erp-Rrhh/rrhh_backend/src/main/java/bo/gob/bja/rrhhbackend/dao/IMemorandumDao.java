@@ -58,4 +58,6 @@ public interface IMemorandumDao extends JpaRepository<Memorandum, Long> {
                     + "and memorandum.id_memorandum not in (select memorandum_designacion.id_memorandum from rrhh.memorandum_designacion where memorandum_designacion.id_memorandum = memorandum.id_memorandum)",
             nativeQuery = true)
     Page<Memorandum> findByMemorandumsByFilePersonal(Long idFilePersonal, String nroMemorandum, Pageable pageable);
+
+    Memorandum findByMemorandumActivoTrueAndEmpleadoIdpersona(Long IdPersona);
 }

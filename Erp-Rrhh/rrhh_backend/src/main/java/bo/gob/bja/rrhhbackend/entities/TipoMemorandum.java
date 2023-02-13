@@ -25,9 +25,9 @@ public class TipoMemorandum implements Serializable{
     @Column(name = "habilitar_para_medico", columnDefinition = "boolean default false")
     private Boolean habilitarParaMedico = false;
     @Column(name = "habilitar_para_administrativo", columnDefinition = "boolean default false")
-    private Boolean habilitarParaAdministrativo;
-    @Column(name = "grupo_asignacion")
-    private Boolean grupoAsignacion;
+    private Boolean habilitarParaAdministrativo = false;
+    @Column(name = "grupo_asignacion", columnDefinition = "boolean default false")
+    private Boolean grupoAsignacion = false;
     @Column(name = "estado")
     private Boolean estado;
 

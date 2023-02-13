@@ -24,8 +24,22 @@ export class MemorandumService {
     return this.http.get<Memorandum[]>(this.host);
   }
 
+  getAllMemorandumActivo(IdPersona: number): Observable<Memorandum[]> {
+    return this.http.get<Memorandum[]>(`${this.host}/activo/${IdPersona}`);
+  }
+
   createMemorandum(memorandum: Memorandum): Observable<any> {
     return this.http.post<any>(this.host, memorandum).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  createMemorandumLlamadaFelicitacion(memorandum: Memorandum): Observable<any> {
+    return this.http.post<any>(`${this.host}/llamadaAtencionFelicitacion`, memorandum).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');

@@ -64,6 +64,7 @@ export class MemorandumComponent implements OnInit {
   municipio: Municipio = new Municipio();
   asignacionesMemorandum: AsignacionMunicipio[];
   asignacionMunicipio: AsignacionMunicipio;
+
   total: number = 0;
   titulo: string;
   verContrato: Boolean = false;
@@ -160,33 +161,21 @@ export class MemorandumComponent implements OnInit {
       (params: Params) => {
         this.tipo = params.tipo;
         this.getEmpleado(params.idempleado);
-
-        if (params.tipo === 'administrativo') {
-          this.getAllTipoMemorandumsAdministrativo();
-        } else if (params.tipo === 'medico') {
-          this.getAllTipoMemorandums();
-        }
       }
     );
+    this.getAllTipoMemorandumsGrupoTrue();
 
     this.buscar = '';
     this.getInfraestruturasActivas();
     this.cargarOpciones();
-
   }
 
-  // solo recupera los tipo de memorandums para medico (ROTACION, DESIGNACION, TRANSFERENCIA, ASIGNACION)
-  getAllTipoMemorandums() {
-    this.tipoMemorandumService.getAllTipoMemorandum()
-      .subscribe((response) => {
-        this.tipoMemorandums = response.filter(memo => memo.habilitarParaMedico);
-      });
-  }
-
-  getAllTipoMemorandumsAdministrativo() {
-    this.tipoMemorandumService.getAllTipoMemorandumAdministrativo()
+  getAllTipoMemorandumsGrupoTrue() {
+    this.tipoMemorandumService.getTipoMemorandumGrupoTrue(this.tipo)
       .subscribe((response) => {
         this.tipoMemorandums = response;
+        console.log('Tipo:', this.tipo);
+        console.log('Memorandums:', this.tipoMemorandums);
       });
   }
 
@@ -275,18 +264,25 @@ export class MemorandumComponent implements OnInit {
       if (memorandumDesignacion !== undefined) {
         this.editarMemorandum = true;
         this.memorandumDesignacion = memorandumDesignacion;
-
+        
         this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
         this.titulo = `Editar Memorandum - ${memorandumDesignacion.tipoMemorandum.descripcion}`;
         this.memorandum = new Memorandum();
       } else {
-        this.editarMemorandum = false;
-        this.memorandumDesignacion = new MemorandumDesigancion();
-        this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
-        this.titulo = `Nuevo Memorandum`;
-        this.memorandum = new Memorandum();
+        this.memorandumService.getAllMemorandumActivo(this.empleado.idpersona)
+        .subscribe((response) => {
+          console.log(response);
+          if(response) {
+            swal.fire('Alerta', `<b>Tienes un memorandum activo, no puedes hacer un nuevo registro</b>`, 'warning');
+          } else {
+            this.editarMemorandum = false;
+            this.memorandumDesignacion = new MemorandumDesigancion();
+            this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
+            this.titulo = `Nuevo Memorandum`;
+            this.memorandum = new Memorandum();
+          }
+        })
       }
-
     } else {
       swal.fire('Alerta', `<b>No puede realizar un registro, por que no tiene un Item o contrato VIGENTE</b>`, 'warning');
     }
@@ -629,17 +625,36 @@ export class MemorandumComponent implements OnInit {
   }
 
   cargarOpciones() {
-    if (this.tipo === 'administrativo') {
-      this.opciones = [
-        {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandum, activo: true},
-        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
-      ];
+    // if (this.tipo === 'administrativo') {
+    //   this.opciones = [
+    //     {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandum, activo: true},
+    //     {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
+    //   ];
+    // } else {
+    //   this.opciones = [
+    //     {nombre: 'MEMORANDUMS ASIGNACION', ruta: this.rutaMemorandum, activo: true},
+    //     {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandumOtros, activo: false},
+    //     {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
+    //   ];
+    // }
+
+    this.opciones = [
+      {nombre: 'MEMORANDUMS ASIGNACION', ruta: this.rutaMemorandum, activo: true},
+      {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandumOtros, activo: false},
+      {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
+    ];
+  }
+
+  finalizarMemorandu(memorandum, mFinalizar) {
+    if( memorandum.cerrado ) {
+      this.ngModal.open(mFinalizar, this.modalOptionsAsignar);
+      this.memorandum = memorandum;
     } else {
-      this.opciones = [
-        {nombre: 'MEMORANDUMS ASIGNACION', ruta: this.rutaMemorandum, activo: true},
-        {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandumOtros, activo: false},
-        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
-      ];
+      swal.fire(
+        'Alerta',
+        `<b>No es posible finalizar, por que el memorandum aun se encuentra ABIERTO</b>`,
+        'warning'
+      );
     }
   }
 }

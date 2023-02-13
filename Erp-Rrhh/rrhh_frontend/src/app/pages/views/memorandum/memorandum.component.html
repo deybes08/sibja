@@ -116,13 +116,14 @@
         <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
       </div>
 
+      <!-- Lista de memorandums -->
       <div data-scrollbar="true" data-height="280px">
         <div class="table-responsive">
           <table class="table table-hover xs" *ngIf="memorandumsDesignacion?.length > 0">
             <thead>
             <tr>
               <th>Nro.</th>
-              <th>Fecha Registro</th>
+              <th>Fecha Recepción</th>
               <th>Nro. Memorandum</th>
               <th>Resumen</th>
               <th class="text-center">Tipo Memorandum</th>
@@ -133,7 +134,7 @@
             <tbody>
             <tr *ngFor="let memorandumDesignacion of memorandumsDesignacion; let i = index" [ngClass]="{'table-lime': memorandumDesignacion.memorandumActivo}">
               <td>{{i + 1}}</td>
-              <td>{{memorandumDesignacion.fechaRegistro}}</td>
+              <td>{{memorandumDesignacion.fechaRecepcion}}</td>
               <td>{{memorandumDesignacion.nroMemorandum}}</td>
               <td>{{memorandumDesignacion.resumen}}</td>
               <td class="text-center">{{memorandumDesignacion.tipoMemorandum.descripcion}}</td>
@@ -175,11 +176,18 @@
                 <button
                   *ngIf="memorandumDesignacion.memorandumActivo && !memorandumDesignacion.cerrado"
                   class="btn btn-sm btn-primary ml-1"
-                  href="javascript:void(0)"
                   title="SUBIR RESPALDO"
                   (click)="modalUpload(memorandumDesignacion, subirArchivo)"
                 >
                   <i class="fa fa-upload"></i>
+                </button>
+                <button
+                  *ngIf="memorandumDesignacion.memorandumActivo && memorandumDesignacion.cerrado"
+                  class="btn btn-sm btn-danger ml-1"
+                  title="FINALIZAR MEMORANDUM"
+                  (click)="finalizarMemorandu(memorandumDesignacion, mFinalizar)"
+                >
+                  <i class="fa fa-trash"></i>
                 </button>
               </td>
             </tr>
@@ -202,6 +210,7 @@
           </ngb-pagination>
         </div>
       </div>
+      <!-- Fin lista de memorandums -->
 
     </div>
   </div>
@@ -526,7 +535,7 @@
 </ng-template>
 <!-- Fin reporte Asignacion -->
 
-<!-- MODAL CARGA ARCHIVO -->
+<!-- Modal Carga Archivo -->
 <ng-template #subirArchivo let-c="close" let-d="dismiss">
     <div class="panel panel-inverse">
             <div class="panel-heading">
@@ -657,3 +666,104 @@
         </div>
     </div>
 </ng-template>
+<!-- Fin Modal Carga Archivo -->
+
+<!-- Modal Carga Archivo -->
+<ng-template #mFinalizar let-c="close" let-d="dismiss">
+  <div class="panel panel-inverse">
+    <div class="panel-heading">
+      <h4 class="panel-title">FINALIZAR MEMORANDUM</h4>
+      <div class="panel-heading-btn">
+        <a 
+        href="javascript:;" 
+        class="btn btn-xs btn-icon btn-circle btn-danger" 
+        (click)="close()">
+          <i class="fa fa-times"></i>
+        </a>
+      </div>
+    </div>
+    <div class="panel-body">
+      <form #myForm="ngForm">
+        <div class="row">
+          <div class="col-md-4">
+            <b>Recha Recepción:</b>
+            <label>{{ memorandum.fechaRecepcion }}</label>
+          </div>
+          <div class="col-md-8">
+            <b>Nro. Memorandum:</b>
+            <label>{{ memorandum.nroMemorandum }}</label>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            <b>Tipo memorandum:</b>
+            <label>{{ memorandum.tipoMemorandum.descripcion }}</label>
+          </div>
+          <div class="col-md-8">
+            <b>Resumen:</b>
+            <label>{{ memorandum.resumen }}</label>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <b class="text-danger">*</b>
+              <label for="motivo">Motivo Finalizacion</label>
+              <textarea
+              name="motivo"
+              class="form-control"
+              [(ngModel)]="memorandum.motivoFinalizacion"
+              placeholder="Motivo"
+              #motivo="ngModel"
+              [ngClass]="{'is-invalid animated shake': motivo?.errors && (motivo?.touched || motivo?.dirty), 'is-valid':motivo?.valid}"
+              required>
+              </textarea>
+              <div class="invalid-feedback">
+                  <strong *ngIf="motivo?.errors?.required">Campo requerido</strong>
+              </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-md-4">
+            <div>
+              <b class="text-danger">*</b>
+              <label for="fechaRescindir">Fecha Finalizacion</label>
+            </div>
+            <input
+            [matDatepicker]="fechaRecindirDatepicker"
+            class="form-control"
+            [(ngModel)]="memorandum.fechaFin"
+            name="fechaFin"
+            style="display: inline; width:70%"
+            #fechaFin="ngModel"
+            [ngClass]="{'is-invalid animated shake': fechaFin?.errors && (fechaFin?.touched || fechaFin?.dirty), 'is-valid':fechaFin?.valid}"
+            readonly
+            required>
+            <mat-datepicker-toggle [for]="fechaRecindirDatepicker" style="z-index:1151 !important"></mat-datepicker-toggle>
+            <mat-datepicker #fechaRecindirDatepicker></mat-datepicker>
+            <div class="invalid-feedback">
+              <strong *ngIf="fechaFin?.errors?.required">Campo requerido</strong>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button
+      class="btn btn-success"
+      (click)="finalizarMemorandum(memorandum)"
+      [disabled]="myForm.invalid"
+      >
+        <i class="fas fa-check"></i>
+        Guardar
+      </button>
+
+      <button
+      class="btn btn-danger"
+      (click)="close()">
+        <i class="fas fa-times"></i>
+        Cerrar
+      </button>
+    </div>
+  </div>
+</ng-template>
+<!-- Fin Modal Carga Archivo -->
