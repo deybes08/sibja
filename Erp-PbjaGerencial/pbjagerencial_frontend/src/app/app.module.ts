@@ -42,6 +42,10 @@ import { NvD3Module } from 'ng2-nvd3';
 import 'd3';
 import 'nvd3';
 
+//nzSelect
+import { NZ_I18N, es_ES } from 'ng-zorro-antd/i18n';
+import { NzSelectModule } from 'ng-zorro-antd/select';
+
 // Pages
 import { HomeComponent } from './pages/views/home/home.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
@@ -129,7 +133,9 @@ import { TableroDepartamentoComponent } from './pages/views/tableroControl/table
     //pipes
     PipesModule,
     //chars 
-    NvD3Module
+    NvD3Module,
+    //nzselect
+    NzSelectModule
   ],
   providers: [
     Title, 
@@ -138,7 +144,9 @@ import { TableroDepartamentoComponent } from './pages/views/tableroControl/table
     {provide: LocationStrategy, useClass: HashLocationStrategy},
     
     {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
-    {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true}    
+    {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true},   
+
+    { provide: NZ_I18N, useValue: es_ES }
   ],
   bootstrap: [AppComponent]
 })

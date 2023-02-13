@@ -16,7 +16,11 @@ import { MonitoreoPagoService } from '../monitoreoPago.service';
 @Component({
   selector: 'app-monitoreoPagoEstablecimiento',
   templateUrl: './monitoreoPagoEstablecimiento.component.html',
-  providers: [I18n,{provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService}]
+  providers: [I18n,{provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService}],
+  styles: [`nz-select {
+    width: 50%;
+  }`]
+
 })
 export class MonitoreoPagoEstablecimientoComponent implements OnInit {
 
