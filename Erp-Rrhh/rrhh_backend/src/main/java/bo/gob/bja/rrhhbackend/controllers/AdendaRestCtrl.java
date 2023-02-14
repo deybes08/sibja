@@ -73,13 +73,17 @@ public class AdendaRestCtrl {
 
         Adenda adendaNew = null;
         List<Adenda> listAdendaActivos = adendaService.findByContratoAndEstadoTrue(adenda.getContrato());
+        Contrato contrato = contratoService.findById(adenda.getContrato().getIdCondicionLaboral());
+
         Map<String, Object> response = new HashMap<>();
 
         if(listAdendaActivos.isEmpty()) {
             try {
+                contrato.setAdenda(true);
                 adenda.setFechaVigencia(adenda.getFechaFin());
                 adendaNew = adendaService.save(adenda);
-                contratoService.actulaizarFechaVigencia(adenda.getFechaFin(), adenda.getContrato().getIdCondicionLaboral());
+                contrato.setFechaVigencia(adenda.getFechaFin());
+                contratoService.save(contrato);
             } catch (DataAccessException e) {
                 response.put("mensaje", "Error al realizar la consulta en la base de datos");
                 response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));

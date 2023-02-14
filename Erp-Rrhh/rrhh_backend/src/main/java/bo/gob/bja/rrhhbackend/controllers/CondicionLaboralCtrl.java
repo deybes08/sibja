@@ -144,15 +144,14 @@ public class CondicionLaboralCtrl {
         if (listAdendaActivos.isEmpty()) {
             try {
                 recindirCondicionLaboralNew = recindirCondicionLaboralService.save(recindirCondicionLaboral);
-
-                condicionLaboralActual.setEstado(false);
-                condicionLaboralService.save(condicionLaboralActual);
-
+                
                 if (listAdendaAdendas.isEmpty())  contrato.setAdenda(false);
                 else   contrato.setAdenda(true);
+
+                contrato.setEstado(false);
+                contrato.setFechaVigencia(recindirCondicionLaboral.getFechaRescindir());
+                contratoService.save(contrato);
                 
-                contratoService.actulaizarFechaVigencia(recindirCondicionLaboral.getFechaRescindir(),
-                        contrato.getIdCondicionLaboral());
             } catch (DataAccessException e) {
                 response.put("mensaje", "Error al realizar la consulta en la base de datos");
                 response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
