@@ -139,6 +139,8 @@ public class CondicionLaboralCtrl {
 
         List<Adenda> listAdendaActivos = adendaService.findByContratoAndEstadoTrue(contrato);
 
+        List<Adenda> listAdendaAdendas = adendaService.findByContrato(contrato);
+
         if (listAdendaActivos.isEmpty()) {
             try {
                 recindirCondicionLaboralNew = recindirCondicionLaboralService.save(recindirCondicionLaboral);
@@ -146,6 +148,9 @@ public class CondicionLaboralCtrl {
                 condicionLaboralActual.setEstado(false);
                 condicionLaboralService.save(condicionLaboralActual);
 
+                if (listAdendaAdendas.isEmpty())  contrato.setAdenda(false);
+                else   contrato.setAdenda(true);
+                
                 contratoService.actulaizarFechaVigencia(recindirCondicionLaboral.getFechaRescindir(),
                         contrato.getIdCondicionLaboral());
             } catch (DataAccessException e) {
