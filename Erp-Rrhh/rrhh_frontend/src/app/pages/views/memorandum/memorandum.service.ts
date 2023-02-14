@@ -220,4 +220,14 @@ export class MemorandumService {
       })
     );
   }
+
+  updateBajaMemorandumDesignacion(memorandum: Memorandum): Observable<any> {
+    return this.http.put<any>(`${this.hostDesignacion}/baja/${memorandum.idMemorandum}`, memorandum).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
 }

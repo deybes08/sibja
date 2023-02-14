@@ -234,9 +234,6 @@ public class MemorandumDesignacionRestCtrl {
         AsignacionMunicipio asignacionMunicipioUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
-        Long idOrganigramaDetalle = asignacionMunicipioActual.getMemorandumDesignacion().getCondicionLaboral()
-                .getOrganigramaDetalle().getIdorganigramadetalle();
-
         if (asignacionMunicipioActual == null) {
             response.put("mensaje",
                     "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
@@ -245,6 +242,7 @@ public class MemorandumDesignacionRestCtrl {
 
         Long idMedico = 0L;
         Long idMunicipio = 0L;
+        
         try {
             // baja logica de centro de salud por id municipio asignados al medico actual
             if (asignacionMunicipioActual.getMemorandumDesignacion().getEmpleado().getIdpersona() != null) {
