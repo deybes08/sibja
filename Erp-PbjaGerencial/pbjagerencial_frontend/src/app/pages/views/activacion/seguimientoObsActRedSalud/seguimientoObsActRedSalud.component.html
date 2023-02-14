@@ -53,7 +53,7 @@
     <div class="col-md-5 "> 
       <div class="input-group">
         <label class="col-form-label text-right p-r-5">Centro de Salud : </label>
-        <nz-select class="form-control" nzShowSearch nzPlaceHolder="Seleccione un Centro de Salud" name="centroSalud" [(ngModel)]="dcentroSalud" 
+        <nz-select nzShowSearch nzPlaceHolder="Seleccione un Centro de Salud" name="centroSalud" [(ngModel)]="dcentroSalud" 
         (ngModelChange)="dparametrosReporte.centroSalud = dcentroSalud.codigo">
         <nz-option *ngFor="let dato of dcentroSaluds" [nzLabel]="dato.nombre" [nzValue]="dato"> </nz-option>
         </nz-select>

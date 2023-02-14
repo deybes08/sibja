@@ -14,7 +14,10 @@ import { ActivacionService } from '../activacion.service';
 
 @Component({
   selector: 'app-deudaEstablecimientoRedSalud',
-  templateUrl: './deudaEstablecimientoRedSalud.component.html'
+  templateUrl: './deudaEstablecimientoRedSalud.component.html',
+  styles: [`nz-select {
+    width: 50%;
+  }`]
 })
 export class DeudaEstablecimientoRedSaludComponent implements OnInit {
 
