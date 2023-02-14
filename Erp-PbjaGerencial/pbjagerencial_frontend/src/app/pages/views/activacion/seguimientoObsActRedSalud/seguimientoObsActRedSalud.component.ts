@@ -1,25 +1,23 @@
-import { ProvinciaService } from '../../services/provincia/provincia.service';
-import { MunicipioService } from '../../services/municipio/municipio.service';
-import { Municipio } from '../../../../entities/municipio';
-import { Provincia } from '../../../../entities/provincia';
-import { CentroSaludService } from '../../services/centroSalud/centroSalud.service';
-import { RedSaludService } from '../../services/redSalud/redSalud.service';
-import { CentroSalud } from '../../../../entities/centroSalud';
-import { RedSalud } from '../../../../entities/redSalud';
-import { MesActivacionDTO } from '../../../../entities/mesActivacionDTO';
 import { Component, OnInit } from '@angular/core';
 import { verificadorFiltroReporte } from '../../../../config/constantes';
-import { Activacion } from '../../../../entities/activacion';
+import { CentroSalud } from '../../../../entities/centroSalud';
 import { Departamento } from '../../../../entities/departamento';
+import { MesActivacionDTO } from '../../../../entities/mesActivacionDTO';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
+import { RedSalud } from '../../../../entities/redSalud';
 import { Usuario } from '../../../../entities/usuario';
 import { LoginService } from '../../login/login.service';
+import { CentroSaludService } from '../../services/centroSalud/centroSalud.service';
+import { RedSaludService } from '../../services/redSalud/redSalud.service';
 import { UsuarioService } from '../../usuario/usuario.service';
 import { ActivacionService } from '../activacion.service';
 
 @Component({
   selector: 'app-seguimientoObsActRedSalud',
-  templateUrl: './seguimientoObsActRedSalud.component.html'
+  templateUrl: './seguimientoObsActRedSalud.component.html',
+  styles: [`nz-select {
+    width: 50%;
+  }`]
 })
 export class SeguimientoObsActRedSaludComponent implements OnInit {
 

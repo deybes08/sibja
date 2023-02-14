@@ -15,7 +15,10 @@ import { SeguimientoActPagService } from '../seguimientoActPag.service';
 @Component({
   selector: 'app-seguimientoActPagEstablecimiento',
   templateUrl: './seguimientoActPagEstablecimiento.component.html',
-  providers: [I18n,{provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService}]
+  providers: [I18n,{provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService}],
+  styles: [`nz-select {
+    width: 50%;
+  }`]
 })
 export class SeguimientoActPagEstablecimientoComponent implements OnInit {
 

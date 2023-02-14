@@ -53,17 +53,15 @@
 
       <div class="row p-b-5">      
 
-        <div class="col-md-3 "> 
+        <div class="col-md-5 "> 
           <div class="input-group">
             <label class="col-form-label text-right p-r-5">Centro de Salud : </label>
-            <select class="form-control" [(ngModel)]="dcentroSalud" name="centroSalud" 
+            <nz-select class="form-control" nzShowSearch nzPlaceHolder="Seleccione un Centro de Salud" name="centroSalud" [(ngModel)]="dcentroSalud" 
             (ngModelChange)="dparametrosReporte.centroSalud = dcentroSalud.codigo">
-              <option value="undefined" selected>Todos</option>
-              <option *ngFor="let dato of dcentroSaluds" [ngValue]="dato">{{dato.nombre}}</option>
-            </select>
+            <nz-option *ngFor="let dato of dcentroSaluds" [nzLabel]="dato.nombre" [nzValue]="dato"> </nz-option>
+            </nz-select>
           </div>
-        </div>
- 
+        </div> 
 
       </div>
 
