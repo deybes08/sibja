@@ -169,9 +169,6 @@ public class CondicionLaboralCtrl {
     public ResponseEntity<?> create(@RequestBody Contrato contrato) {
         Contrato contratonew = null;
         Map<String, Object> response = new HashMap<>();
-
-        LocalDate hoy = LocalDate.now();
-        contrato.setFechaIngreso(hoy);
         try {
             contrato.setFechaVigencia(contrato.getFechaFin());
             contratonew = contratoService.save(contrato);
