@@ -8,7 +8,7 @@
         <select class="form-control" [(ngModel)]="dgestion" name="dgestion" 
           (ngModelChange)="getMesActivacion(); dparametrosReporte.gestion = dgestion">
           <option value="undefined" selected>Todos</option>
-          <option *ngFor="let dato of dgestions" [value]="dato.id">{{dato.desc}}</option>
+          <option *ngFor="let dato of dgestions" [value]="dato.gestion">{{dato.gestion}}</option>
         </select>
       </div>
     </div>  
@@ -17,7 +17,7 @@
       <div class="input-group">
         <label class="col-form-label text-right p-r-5">Mes Activacion : </label>
         <select class="form-control" [(ngModel)]="dactivacion" name="dactivacion" 
-          (ngModelChange)="dparametrosReporte.mes = dactivacion.id">
+          (ngModelChange)="dparametrosReporte.mes = dactivacion.id; ddepartamento=undefined; dredSalud=undefined">
           <option value="undefined" selected>Todos</option>
           <option *ngFor="let dato of dactivacions" [ngValue]="dato">{{dato.mes}}</option>
         </select>

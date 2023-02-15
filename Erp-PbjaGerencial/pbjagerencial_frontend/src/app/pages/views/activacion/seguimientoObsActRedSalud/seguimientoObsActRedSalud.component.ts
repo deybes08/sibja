@@ -11,6 +11,7 @@ import { CentroSaludService } from '../../services/centroSalud/centroSalud.servi
 import { RedSaludService } from '../../services/redSalud/redSalud.service';
 import { UsuarioService } from '../../usuario/usuario.service';
 import { ActivacionService } from '../activacion.service';
+import { GestionActivacionDTO } from './../../../../entities/gestionActivacionDTO';
 
 @Component({
   selector: 'app-seguimientoObsActRedSalud',
@@ -45,7 +46,7 @@ export class SeguimientoObsActRedSaludComponent implements OnInit {
   dtipoactivacions = [];
   dtipoactivacion: string;
 
-  dgestions = [];
+  dgestions: GestionActivacionDTO[];
   dgestion: string;
 
   constructor(private activacionService: ActivacionService, private loginService : LoginService,private usuarioService: UsuarioService,
@@ -54,16 +55,37 @@ export class SeguimientoObsActRedSaludComponent implements OnInit {
     }
 
   ngOnInit() {   
-    this.dgestions = [{id:'2021',desc:'2021'},{id:'2022',desc:'2022'},{id:'2023',desc:'2023'}];
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
+    this.getGestionActivacion();
     this.getDepartamentosUsuario(this.dusuario);
   }
 
-  getMesActivacion() { 
-    this.activacionService.getMesActivacion(this.dgestion)
+  getGestionActivacion() { 
+    this.activacionService.getGestionActivacion()
     .subscribe((response) => {
-      this.dactivacions = response;
+      this.dgestions = response;
     });
+  }
+
+  getMesActivacion() { 
+    this.dparametrosReporte.mes = "undefined";
+    this.dparametrosReporte.departamento = "undefined";
+    this.dparametrosReporte.redSalud = "undefined";
+    this.dparametrosReporte.centroSalud = "undefined";
+    this.ddepartamento = undefined;
+
+    if(this.dgestion === undefined || this.dgestion === "undefined"){
+      this.dactivacions = [];
+      this.dredSaluds= [];
+      this.dcentroSaluds = [];
+    }else{      
+      this.activacionService.getMesActivacion(this.dgestion)
+      .subscribe((response) => {
+        this.dactivacions = response;
+        this.dredSaluds = [];
+        this.dcentroSaluds = [];
+      });
+    }
   }
 
   getDepartamentosUsuario(dusuario) { 
@@ -84,6 +106,7 @@ export class SeguimientoObsActRedSaludComponent implements OnInit {
       this.redSaludService.getAllRedSaluds(departamento.codigo)
       .subscribe((response) => {
         this.dredSaluds = response;
+        this.dcentroSaluds = [];
       });
     }
   }

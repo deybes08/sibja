@@ -11,6 +11,7 @@ import { Municipio } from './../../../../entities/municipio';
 import { Provincia } from './../../../../entities/provincia';
 import { MunicipioService } from './../../services/municipio/municipio.service';
 import { ProvinciaService } from './../../services/provincia/provincia.service';
+import { GestionActivacionDTO } from './../../../../entities/gestionActivacionDTO';
 
 @Component({
   selector: 'app-seguimientoObsActDepto',
@@ -42,7 +43,7 @@ export class SeguimientoObsActDeptoComponent implements OnInit {
   dtipoactivacions = [];
   dtipoactivacion: string;
 
-  dgestions = [];
+  dgestions: GestionActivacionDTO[];
   dgestion: string;
 
   constructor(private activacionService: ActivacionService, private loginService : LoginService,private usuarioService: UsuarioService,
@@ -51,16 +52,37 @@ export class SeguimientoObsActDeptoComponent implements OnInit {
     }
 
   ngOnInit() {   
-    this.dgestions = [{id:'2021',desc:'2021'},{id:'2022',desc:'2022'},{id:'2023',desc:'2023'}];
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
+    this.getGestionActivacion();
     this.getDepartamentosUsuario(this.dusuario);
   }
 
-  getMesActivacion() { 
-    this.activacionService.getMesActivacion(this.dgestion)
+  getGestionActivacion() { 
+    this.activacionService.getGestionActivacion()
     .subscribe((response) => {
-      this.dactivacions = response;
+      this.dgestions = response;
     });
+  }
+
+  getMesActivacion() { 
+    this.dparametrosReporte.mes = "undefined";
+    this.dparametrosReporte.departamento = "undefined";
+    this.dparametrosReporte.provincia = "undefined";
+    this.dparametrosReporte.municipio = "undefined";
+    this.ddepartamento = undefined;
+
+    if(this.dgestion === undefined || this.dgestion === "undefined"){
+      this.dactivacions = [];
+      this.dprovincias = [];
+      this.dmunicipios = [];
+    }else{
+      this.activacionService.getMesActivacion(this.dgestion)
+      .subscribe((response) => {
+        this.dactivacions = response;
+        this.dprovincias = [];
+        this.dmunicipios = [];
+      });
+    }
   }
 
   getDepartamentosUsuario(dusuario) { 
@@ -80,6 +102,7 @@ export class SeguimientoObsActDeptoComponent implements OnInit {
       this.provinciaService.getAllProvincias(departamento.codigo)
       .subscribe((response) => {
         this.dprovincias = response;
+        this.dmunicipios = [];
       });
     }
   }

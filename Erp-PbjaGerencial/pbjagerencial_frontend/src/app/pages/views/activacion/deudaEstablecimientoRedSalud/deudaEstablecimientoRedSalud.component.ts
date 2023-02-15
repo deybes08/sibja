@@ -1,3 +1,4 @@
+import { GestionActivacionDTO } from './../../../../entities/gestionActivacionDTO';
 import { Component, OnInit } from '@angular/core';
 import { verificadorFiltroReporte } from '../../../../config/constantes';
 import { Activacion } from '../../../../entities/activacion';
@@ -43,7 +44,7 @@ export class DeudaEstablecimientoRedSaludComponent implements OnInit {
   dtipoactivacions = [];
   dtipoactivacion: string;
 
-  dgestions = [];
+  dgestions: GestionActivacionDTO[];
   dgestion: string;
 
   constructor(private activacionService: ActivacionService, private loginService : LoginService,private usuarioService: UsuarioService,
@@ -52,12 +53,32 @@ export class DeudaEstablecimientoRedSaludComponent implements OnInit {
 
   ngOnInit() {   
     this.dtipoactivacions = [{id:'Sintesis',desc:'Activacion por Sintesis'},{id:'Abono',desc:'Activacion por Abono'}];
-    this.dgestions = [{id:'2021',desc:'2021'},{id:'2022',desc:'2022'},{id:'2023',desc:'2023'}];
+    this.getGestionActivacion();
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
     this.getDepartamentosUsuario(this.dusuario);
   }
 
+  getGestionActivacion() { 
+    this.activacionService.getGestionActivacion()
+    .subscribe((response) => {
+      this.dgestions = response;
+    });
+  }
+
   getTipoActivacion() { 
+    this.dparametrosReporte.idactivacion = 0;
+    this.dtipoactivacion = "undefined";
+
+    if(this.dgestion === undefined || this.dgestion === "undefined"){
+      this.dtipoactivacions = [];
+      this.dactivacions = [];
+    }else{
+      this.dtipoactivacions = [{id:'Sintesis',desc:'Activacion por Sintesis'},{id:'Abono',desc:'Activacion por Abono'}];
+      this.dactivacions = [];
+    }
+  }
+
+  getActivacionTipo() { 
     this.activacionService.getTipoActivacion(this.dtipoactivacion, this.dgestion)
     .subscribe((response) => {
       this.dactivacions = response;

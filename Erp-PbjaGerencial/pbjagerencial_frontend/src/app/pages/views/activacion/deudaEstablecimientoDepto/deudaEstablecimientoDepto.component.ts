@@ -1,21 +1,17 @@
-import { CentroSalud } from '../../../../entities/centroSalud';
-import { RedSalud } from '../../../../entities/redSalud';
-import { Municipio } from '../../../../entities/municipio';
-import { Provincia } from '../../../../entities/provincia';
-import { RedSaludService } from '../../services/redSalud/redSalud.service';
-import { MunicipioService } from '../../services/municipio/municipio.service';
-import { CentroSaludService } from '../../services/centroSalud/centroSalud.service';
-import { ProvinciaService } from '../../services/provincia/provincia.service';
 import { Component, OnInit } from '@angular/core';
 import { verificadorFiltroReporte } from '../../../../config/constantes';
 import { Activacion } from '../../../../entities/activacion';
 import { Departamento } from '../../../../entities/departamento';
+import { Municipio } from '../../../../entities/municipio';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
+import { Provincia } from '../../../../entities/provincia';
 import { Usuario } from '../../../../entities/usuario';
 import { LoginService } from '../../login/login.service';
+import { MunicipioService } from '../../services/municipio/municipio.service';
+import { ProvinciaService } from '../../services/provincia/provincia.service';
 import { UsuarioService } from '../../usuario/usuario.service';
 import { ActivacionService } from '../activacion.service';
-
+import { GestionActivacionDTO } from './../../../../entities/gestionActivacionDTO';
 @Component({
   selector: 'app-deudaEstablecimientoDepto',
   templateUrl: './deudaEstablecimientoDepto.component.html'
@@ -44,7 +40,7 @@ export class DeudaEstablecimientoDeptoComponent implements OnInit {
   dtipoactivacions = [];
   dtipoactivacion: string;
 
-  dgestions = [];
+  dgestions: GestionActivacionDTO[];
   dgestion: string;
 
   constructor(private activacionService: ActivacionService, private loginService : LoginService,private usuarioService: UsuarioService,
@@ -53,12 +49,32 @@ export class DeudaEstablecimientoDeptoComponent implements OnInit {
 
     ngOnInit() {   
       this.dtipoactivacions = [{id:'Sintesis',desc:'Activacion por Sintesis'},{id:'Abono',desc:'Activacion por Abono'}];
-      this.dgestions = [{id:'2021',desc:'2021'},{id:'2022',desc:'2022'},{id:'2023',desc:'2023'}];
+      this.getGestionActivacion();
       this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
       this.getDepartamentosUsuario(this.dusuario);
     }
   
+    getGestionActivacion() { 
+      this.activacionService.getGestionActivacion()
+      .subscribe((response) => {
+        this.dgestions = response;
+      });
+    }
+
     getTipoActivacion() { 
+      this.dparametrosReporte.idactivacion = 0;
+      this.dtipoactivacion = "undefined";
+
+      if(this.dgestion === undefined || this.dgestion === "undefined"){
+        this.dtipoactivacions = [];
+        this.dactivacions = [];
+      }else{
+        this.dtipoactivacions = [{id:'Sintesis',desc:'Activacion por Sintesis'},{id:'Abono',desc:'Activacion por Abono'}];
+        this.dactivacions = [];
+      }
+    }
+
+    getActivacionTipo() { 
       this.activacionService.getTipoActivacion(this.dtipoactivacion, this.dgestion)
       .subscribe((response) => {
         this.dactivacions = response;

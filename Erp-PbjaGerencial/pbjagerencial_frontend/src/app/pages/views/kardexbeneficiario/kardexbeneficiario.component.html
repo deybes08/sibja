@@ -37,10 +37,10 @@
           <table class="table table-hover table-stripet" *ngIf="dpersonasBJA?.length>0">
               <thead>
                   <tr>
-                      <th>Nro.</th>
-                      <th>Nombre Completo</th>                        
-                      <th>Documento Identidad</th>
+                      <th>Nro.</th> 
                       <th>Codigo Unico</th>  
+                      <th>Nombre Completo</th>                        
+                      <th>Documento Identidad</th>                      
                       <th>Fecha Nacimiento</th>
                       <th>Opciones</th>
                   </tr>
@@ -50,9 +50,9 @@
                       slice: pageSize| 
                       slice: 0:itemsPage; let i = index">
                       <td>{{i + 1}}</td>
+                      <td class="table-info">{{personabja.codigoUnico}}</td> 
                       <td>{{personabja.nombreCompleto}}</td>  
-                      <td>{{personabja.documentoIdentidad}}</td>  
-                      <td>{{personabja.codigoUnico}}</td>      
+                      <td>{{personabja.documentoIdentidad}} <b>{{personabja.expedido}}</b></td>                             
                       <td>{{personabja.fechaNacimiento}}</td>  
                       <td> 
                         <a href="javascript:void(0)" class="btn btn-sm btn-success" (click)="getElegirPersonaBja(personabja)" title="Elegir beneficiario"><i class="fa fa-check-circle"> Elegir</i></a>
