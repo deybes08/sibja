@@ -24,6 +24,10 @@ private host = `${environment.host}/api/activacion`;
     return this.http.get<any>(`${this.host}/mesActivacion/${gestion}`);
   }
 
+  getGestionActivacion(): Observable<any> {
+    return this.http.get<any>(`${this.host}/gestionActivacion`);
+  }
+
   getObservacionesPorActivacion(parametrosReporte:ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/observacionesActivacion`,parametrosReporte,httpOptionsPDF).pipe(
         catchError(e=>{

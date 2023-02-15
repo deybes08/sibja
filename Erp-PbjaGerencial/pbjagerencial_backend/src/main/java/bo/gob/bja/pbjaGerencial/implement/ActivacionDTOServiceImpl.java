@@ -8,6 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.pbjaGerencial.daoSecondary.IActivacionDTODao;
+import bo.gob.bja.pbjaGerencial.entitiesDtos.GestionActivacionDTO;
 import bo.gob.bja.pbjaGerencial.entitiesDtos.MesActivacionDTO;
 import bo.gob.bja.pbjaGerencial.entitiesSecondary.Activacion;
 import bo.gob.bja.pbjaGerencial.services.IActivacionDTOService;
@@ -41,5 +42,25 @@ public class ActivacionDTOServiceImpl implements IActivacionDTOService{
 	
     	}	
     		return mesActivacionDTO;		
+	}
+
+	@Override
+    @Transactional(readOnly = true)
+	public List<GestionActivacionDTO> listGestionActivacion() {
+		
+    	List<Object[]> listGestionActivacion= activacionDTODao.listGestionActivacion();
+    	
+    	List<GestionActivacionDTO> gestionActivacionDTO = new ArrayList<GestionActivacionDTO>(); 
+    	
+    	for( Object[] gestion : listGestionActivacion ) {	
+
+    		GestionActivacionDTO gestionActivacion = new GestionActivacionDTO();
+    		gestionActivacion.setIdActivacion(Integer.parseInt(gestion[0].toString()));
+    		gestionActivacion.setGestion(gestion[1].toString());
+			
+    		gestionActivacionDTO.add(gestionActivacion);			
+	
+    	}	
+    		return gestionActivacionDTO;		
 	}
 }

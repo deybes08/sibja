@@ -27,6 +27,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.pbjaGerencial.entities.ParametrosReporte;
+import bo.gob.bja.pbjaGerencial.entitiesDtos.GestionActivacionDTO;
 import bo.gob.bja.pbjaGerencial.entitiesDtos.MesActivacionDTO;
 import bo.gob.bja.pbjaGerencial.entitiesSecondary.Activacion;
 import bo.gob.bja.pbjaGerencial.services.IActivacionDTOService;
@@ -66,8 +67,13 @@ public class ActivacionRestCtrl {
 	    }
 	    
 	    @GetMapping("/activacion/mesActivacion/{gestion}")
-	    public List<MesActivacionDTO> tipoActivacion(@PathVariable String gestion){
+	    public List<MesActivacionDTO> mesActivacion(@PathVariable String gestion){
 	        return activacionDTOService.listMesActivacionGestion(gestion);
+	    }
+	    
+	    @GetMapping("/activacion/gestionActivacion")
+	    public List<GestionActivacionDTO> gestionActivacion(){
+	        return activacionDTOService.listGestionActivacion();
 	    }
 
 	    @PostMapping("/activacion/observacionesActivacion")

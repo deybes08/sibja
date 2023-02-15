@@ -18,4 +18,10 @@ public interface IActivacionDTODao extends JpaRepository<Activacion, Integer> {
     		+ "group by a.MesActivacion \n"
     		+ "order by cast(RTRIM(LTRIM(a.MesActivacion)) as integer) asc"  ,nativeQuery = true)
     List<Object[]> listMesActivacionGestion(String  gestion); 
+    
+    @Query(value = "select cast(max(a.IdActivacion) as integer) as idActivacion,  cast(a.Gestion as varchar(10)) as gestion \n"
+    		+ "from BJAEnlaceSintesis.dbo.Activacion a \n"
+    		+ "where not a.Gestion is null and a.Gestion != '0' and a.Gestion >= '2021' \n"
+    		+ "group by a.Gestion"  ,nativeQuery = true)
+    List<Object[]> listGestionActivacion(); 
 }
