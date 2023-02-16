@@ -668,7 +668,7 @@
 </ng-template>
 <!-- Fin Modal Carga Archivo -->
 
-<!-- Modal Carga Archivo -->
+<!-- Modal Finalizar -->
 <ng-template #mFinalizar let-c="close" let-d="dismiss">
   <div class="panel panel-inverse">
     <div class="panel-heading">
@@ -750,7 +750,7 @@
     <div class="modal-footer">
       <button
       class="btn btn-success"
-      (click)="finalizarMemorandum(memorandum)"
+      (click)="bajaMemorandum(memorandum)"
       [disabled]="myForm.invalid"
       >
         <i class="fas fa-check"></i>
@@ -766,4 +766,4 @@
     </div>
   </div>
 </ng-template>
-<!-- Fin Modal Carga Archivo -->
+<!-- Fin Finalizar -->

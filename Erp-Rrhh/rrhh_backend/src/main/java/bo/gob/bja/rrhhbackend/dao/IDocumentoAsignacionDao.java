@@ -29,4 +29,6 @@ public interface IDocumentoAsignacionDao extends JpaRepository<DocumentoAsignaci
             + "and  da.id_documento_asignacion = acs .id_documento_asignacion\n"
             + "returning da.*;  ", nativeQuery = true)
     List<DocumentoAsignacion> bajaCentrosSalud(Long idDocumentoAsignacion);
+
+    DocumentoAsignacion findByMemorandumIdMemorandum(Long idMemorandum);
 }

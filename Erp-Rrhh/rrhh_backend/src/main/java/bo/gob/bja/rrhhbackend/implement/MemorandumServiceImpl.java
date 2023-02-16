@@ -68,4 +68,9 @@ public class MemorandumServiceImpl implements IMemorandumService {
     public Memorandum findByMemorandumActivoTrueAndEmpleadoIdpersona(Long IdPersona) {
         return memorandumDao.findByMemorandumActivoTrueAndEmpleadoIdpersona(IdPersona);
     }
+
+    @Override
+    public Memorandum findMemorandumGrupoActivo(Long idPersona) {
+        return memorandumDao.findMemorandumGrupoActivo(idPersona);
+    }
 }

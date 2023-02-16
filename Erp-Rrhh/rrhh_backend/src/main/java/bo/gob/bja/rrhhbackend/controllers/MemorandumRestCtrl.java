@@ -44,6 +44,11 @@ public class MemorandumRestCtrl {
         return memorandumService.findByMemorandumActivoTrueAndEmpleadoIdpersona(IdPersona);
     }
 
+    @GetMapping("/memorandum/activoGrupo/{IdPersona}")
+    public Memorandum memorandumActivoGrupo(@PathVariable Long IdPersona) {
+        return memorandumService.findMemorandumGrupoActivo(IdPersona);
+    }
+
     @GetMapping("/memorandum/page/{page}/{idTipoMemorandum}/{idFilePersonal}/{nroMemorandum}")
     public Page<Memorandum> index(@PathVariable Integer page, @PathVariable Long idTipoMemorandum,
             @PathVariable String nroMemorandum, @PathVariable Long idFilePersonal) {

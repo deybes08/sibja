@@ -236,10 +236,28 @@ export class DocumentoAsignacionComponent implements OnInit {
     this.documentoAsignacion.medico = this.medico;
     this.documentoAsignacionService.createDocumentoAsignacion(this.documentoAsignacion)
     .subscribe((response) => {
-      this.verDetalleAsignacion = true;
-      this.verFormularioRegistro = false;
-      this.getBuscarDocumentacionAsignacion();
-      swal.fire('Nuevo Registro', `<b>${response.documentoAsignacion.nroDocumentoAsignacion}</b> : ${response.mensaje}`, 'success');
+      if(response.status == 200) {
+        this.verDetalleAsignacion = true;
+        this.verFormularioRegistro = false;
+        this.getBuscarDocumentacionAsignacion();
+        swal.fire(
+          "Nuevo Registro",
+          `<b>${response.documentoAsignacion.nroDocumentoAsignacion}</b> : ${response.mensaje}`,
+          "success"
+        );
+      } else if (response.status == 204) {
+        swal.fire(
+          "Alerta",
+          `<b>${response.mensaje}</b>`,
+          "warning"
+        );
+      } else {
+        swal.fire(
+          "Alerta",
+          `<b>${response.mensaje}</b>`,
+          "error"
+        );
+      }
     });
   }
 

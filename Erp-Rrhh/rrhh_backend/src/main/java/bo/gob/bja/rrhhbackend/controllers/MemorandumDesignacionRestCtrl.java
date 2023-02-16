@@ -1,15 +1,30 @@
 package bo.gob.bja.rrhhbackend.controllers;
 
+import java.io.File;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
+import javax.servlet.http.HttpServletResponse;
+import javax.sql.DataSource;
+
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataAccessException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.util.ResourceUtils;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -19,32 +34,19 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.rrhhbackend.entities.AsignacionMunicipio;
+import bo.gob.bja.rrhhbackend.entities.DocumentoAsignacion;
 import bo.gob.bja.rrhhbackend.entities.Memorandum;
 import bo.gob.bja.rrhhbackend.entities.MemorandumDesignacion;
 import bo.gob.bja.rrhhbackend.services.IAsignacionCentroSaludService;
 import bo.gob.bja.rrhhbackend.services.IAsignacionMunicipioService;
+import bo.gob.bja.rrhhbackend.services.IDocumentoAsignacionService;
 import bo.gob.bja.rrhhbackend.services.IMemorandumDesignacionService;
-import java.io.File;
-import java.io.IOException;
-import java.io.OutputStream;
-import java.nio.file.Path;
-import java.nio.file.Paths;
-import java.sql.Connection;
-import java.sql.SQLException;
-import java.time.LocalDate;
-
-import javax.servlet.http.HttpServletResponse;
-import javax.sql.DataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
-import org.slf4j.LoggerFactory;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.util.ResourceUtils;
 
 @RestController
 @RequestMapping("/api")
@@ -58,6 +60,9 @@ public class MemorandumDesignacionRestCtrl {
 
     @Autowired
     private IAsignacionCentroSaludService asignacionCentroSaludService;
+
+    @Autowired
+    private IDocumentoAsignacionService documentoAsignacionService;
 
     @Autowired
     @Qualifier("primaryDataSource")
@@ -121,13 +126,10 @@ public class MemorandumDesignacionRestCtrl {
         MemorandumDesignacion memorandumDesignacionNew = null;
         Map<String, Object> response = new HashMap<>();
 
-        Long id_file_personal = memorandumDesignacion.getCondicionLaboral().getFilePersonal().getIdFilePersonal();
-
-        memorandumDesignacionService.bajaMemorandum(id_file_personal);
-
         try {
             memorandumDesignacion.setMemorandumActivo(Boolean.TRUE);
             memorandumDesignacion.setCerrado(Boolean.FALSE);
+            memorandumDesignacion.setEstadoRegistro(Boolean.TRUE);
             memorandumDesignacion.setFechaRegistro(LocalDate.now());
 
             memorandumDesignacionNew = memorandumDesignacionService.save(memorandumDesignacion);
@@ -141,10 +143,33 @@ public class MemorandumDesignacionRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
+    @GetMapping("/memorandumDesignacion/documento/{id}")
+    public ResponseEntity<?> obtenerUnRegistro(@PathVariable Long id) {
+
+        DocumentoAsignacion documentoAsignacion = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            documentoAsignacion = documentoAsignacionService.findByMemorandumIdMemorandum(id);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        if (documentoAsignacion == null) {
+            response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<DocumentoAsignacion>(documentoAsignacion, HttpStatus.OK);
+    }
+
     @PutMapping("/memorandumDesignacion/baja/{id}")
-    public ResponseEntity<?> updateBajaMemorandum(@RequestBody MemorandumDesignacion memorandumDesignacion, @PathVariable Long id) {
+    public ResponseEntity<?> updateBajaMemorandum(@RequestBody MemorandumDesignacion memorandumDesignacion,
+            @PathVariable Long id) {
 
         MemorandumDesignacion memorandumDesignacionActual = memorandumDesignacionService.findById(id);
+
         MemorandumDesignacion memorandunDesignacionUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
@@ -155,16 +180,17 @@ public class MemorandumDesignacionRestCtrl {
         }
 
         try {
-            memorandumDesignacionActual.setTipoMemorandum(memorandumDesignacion.getTipoMemorandum());
-            memorandumDesignacionActual.setNroMemorandum(memorandumDesignacion.getNroMemorandum());
-            memorandumDesignacionActual.setResumen(memorandumDesignacion.getResumen());
-            memorandumDesignacionActual.setInfraestructura(memorandumDesignacion.getInfraestructura());
+            DocumentoAsignacion documentoAsignacionActual = documentoAsignacionService
+                .findByMemorandumIdMemorandum(memorandumDesignacionActual.getIdMemorandum());
+                
             memorandumDesignacionActual.setFechaFin(memorandumDesignacion.getFechaFin());
             memorandumDesignacionActual.setMotivoFinalizacion(memorandumDesignacion.getMotivoFinalizacion());
             memorandumDesignacionActual.setMemorandumActivo(false);
 
             memorandunDesignacionUpdate = memorandumDesignacionService.save(memorandumDesignacionActual);
-            memorandumDesignacionService.actulaizarBaja(memorandumDesignacion.getIdMemorandum());
+
+            documentoAsignacionActual.setActivo(false);
+            documentoAsignacionService.save(documentoAsignacionActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
@@ -242,7 +268,7 @@ public class MemorandumDesignacionRestCtrl {
 
         Long idMedico = 0L;
         Long idMunicipio = 0L;
-        
+
         try {
             // baja logica de centro de salud por id municipio asignados al medico actual
             if (asignacionMunicipioActual.getMemorandumDesignacion().getEmpleado().getIdpersona() != null) {
@@ -341,8 +367,8 @@ public class MemorandumDesignacionRestCtrl {
 
     @GetMapping("/memorandumDesignacion/page/{page}/{idFilePersonal}/{nroMemorandum}")
     public Page<MemorandumDesignacion> findMemorandumsDesignacion(@PathVariable Integer page,
-                                                                 @PathVariable String nroMemorandum,
-                                                                 @PathVariable Long idFilePersonal) {
+            @PathVariable String nroMemorandum,
+            @PathVariable Long idFilePersonal) {
 
         if (nroMemorandum.equals("*")) {
             nroMemorandum = "%";

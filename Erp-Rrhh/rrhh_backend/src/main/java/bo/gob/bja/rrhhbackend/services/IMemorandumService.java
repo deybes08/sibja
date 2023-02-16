@@ -26,4 +26,6 @@ public interface IMemorandumService {
     public Page<Memorandum> findByMemorandumsByFilePersonal(Long idFilePersonal, String nroMemorandum, Pageable pageable);
 
     public Memorandum findByMemorandumActivoTrueAndEmpleadoIdpersona(Long IdPersona);
+
+    public Memorandum findMemorandumGrupoActivo(Long idPersona);
 }

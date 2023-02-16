@@ -657,4 +657,25 @@ export class MemorandumComponent implements OnInit {
       );
     }
   }
+
+  bajaMemorandum(memorandum) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `Dar de baja el memorandúm: ${memorandum.nroMemorandum}?.`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, dar de Baja!'
+    })
+      .then((result) => {
+        if (result.value) {
+          this.memorandumService.updateBajaMemorandumDesignacion(memorandum)
+            .subscribe((response) => {
+              swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+              this.getAllMemorandums(this.filePersonal.idFilePersonal);
+            });
+        }
+      });
+  }
 }
