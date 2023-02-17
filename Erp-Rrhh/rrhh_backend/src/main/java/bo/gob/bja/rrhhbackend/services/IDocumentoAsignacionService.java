@@ -25,5 +25,7 @@ public interface IDocumentoAsignacionService {
     
     public List<DocumentoAsignacion> bajaCentrosSalud(Long idDocumentoAsignacion);
 
+    public DocumentoAsignacion findByMemorandumIdMemorandumAndActivoTrue(Long idMemorandum);
+
     public DocumentoAsignacion findByMemorandumIdMemorandum(Long idMemorandum);
 }

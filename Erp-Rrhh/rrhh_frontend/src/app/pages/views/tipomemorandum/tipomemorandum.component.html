@@ -48,6 +48,7 @@
               <th>TIPO GRUPO</th>
               <th class="text-center">PARA MEDICOS</th>
               <th class="text-center">PARA ADMINISTRATIVOS</th>
+              <th class="text-center">VER FECHA FIN</th>
               <th class="text-center">ESTADO</th>
               <th class="text-center">OPCIONES</th>
             </tr>
@@ -73,6 +74,10 @@
                 <td class="text-center">
                   <i class="fa fa-check fa-2x text-green" *ngIf="tipoMemorandum.habilitarParaAdministrativo"></i>
                   <i class="fa fa-times fa-2x text-red" *ngIf="!tipoMemorandum.habilitarParaAdministrativo"></i>
+                </td>
+                <td class="text-center">
+                  <i class="fa fa-check fa-2x text-green" *ngIf="tipoMemorandum.verFechaFin"></i>
+                  <i class="fa fa-times fa-2x text-red" *ngIf="!tipoMemorandum.verFechaFin"></i>
                 </td>
                 <td class="text-center">
                   <span class="badge badge-green"
@@ -175,6 +180,18 @@
               [(ngModel)]="tipoMemorandum.habilitarParaAdministrativo">
               <label for="habilitarParaAdministrativo">
                 Para administrativo
+              </label>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="checkbox checkbox-css ml-2">
+              <input 
+              type="checkbox" 
+              name="verFechaFin" 
+              id="verFechaFin"
+              [(ngModel)]="tipoMemorandum.verFechaFin">
+              <label for="verFechaFin">
+                Ver fecha fin
               </label>
             </div>
           </div>

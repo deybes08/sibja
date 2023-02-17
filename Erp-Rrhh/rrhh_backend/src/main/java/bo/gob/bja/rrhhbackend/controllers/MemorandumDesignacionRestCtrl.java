@@ -181,7 +181,7 @@ public class MemorandumDesignacionRestCtrl {
 
         try {
             DocumentoAsignacion documentoAsignacionActual = documentoAsignacionService
-                .findByMemorandumIdMemorandum(memorandumDesignacionActual.getIdMemorandum());
+                .findByMemorandumIdMemorandumAndActivoTrue(memorandumDesignacionActual.getIdMemorandum());
                 
             memorandumDesignacionActual.setFechaFin(memorandumDesignacion.getFechaFin());
             memorandumDesignacionActual.setMotivoFinalizacion(memorandumDesignacion.getMotivoFinalizacion());
@@ -189,8 +189,11 @@ public class MemorandumDesignacionRestCtrl {
 
             memorandunDesignacionUpdate = memorandumDesignacionService.save(memorandumDesignacionActual);
 
-            documentoAsignacionActual.setActivo(false);
-            documentoAsignacionService.save(documentoAsignacionActual);
+            if(documentoAsignacionActual != null) {
+                documentoAsignacionActual.setActivo(false);
+                documentoAsignacionService.save(documentoAsignacionActual);
+            }
+                
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));

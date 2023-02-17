@@ -118,9 +118,6 @@ public class DocumentoAsignacionRestCtrl {
 
         try {
             
-            //aqui baja de centros de salud
-            documentoAsignacionService.bajaCentrosSalud(id);
-            
             documentoAsignacionActual.setActivo(asignacionCentroSalud.getActivo());
             documentoAsignacionActual.setEstadoRegistro(asignacionCentroSalud.getEstadoRegistro());
             documentoAsignacionActual.setMedico(asignacionCentroSalud.getMedico());

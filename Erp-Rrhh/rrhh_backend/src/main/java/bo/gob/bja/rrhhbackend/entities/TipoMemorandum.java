@@ -30,6 +30,8 @@ public class TipoMemorandum implements Serializable{
     private Boolean grupoAsignacion = false;
     @Column(name = "estado")
     private Boolean estado;
+    @Column(name = "ver_fecha_fin")
+    private Boolean verFechaFin;
 
     /********************AUDITORIA********************************/
     @Column(columnDefinition = "boolean default true", nullable = false, name = "estado_registro")

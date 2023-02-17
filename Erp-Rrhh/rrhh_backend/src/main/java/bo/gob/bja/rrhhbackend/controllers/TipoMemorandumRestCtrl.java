@@ -138,6 +138,7 @@ public class TipoMemorandumRestCtrl {
             tipoMemorandumActual.setHabilitarParaMedico(tipoMemorandum.getHabilitarParaMedico());
             tipoMemorandumActual.setGrupoAsignacion(tipoMemorandum.getGrupoAsignacion());
             tipoMemorandumActual.setHabilitarParaAdministrativo(tipoMemorandum.getHabilitarParaAdministrativo());
+            tipoMemorandumActual.setVerFechaFin(tipoMemorandum.getVerFechaFin());
 
             tipoMemorandumUpdate = tipoMemorandumService.save(tipoMemorandumActual);
         } catch (DataAccessException e) {

@@ -60,6 +60,11 @@ public class DocumentoAsignacionServiceImpl implements IDocumentoAsignacionServi
     }
 
     @Override
+    public DocumentoAsignacion findByMemorandumIdMemorandumAndActivoTrue(Long idMemorandum) {
+        return documentoAsignacionDao.findByMemorandumIdMemorandumAndActivoTrue(idMemorandum);
+    }
+
+    @Override
     public DocumentoAsignacion findByMemorandumIdMemorandum(Long idMemorandum) {
         return documentoAsignacionDao.findByMemorandumIdMemorandum(idMemorandum);
     }
