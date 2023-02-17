@@ -1,28 +1,31 @@
 import { Component, OnInit } from '@angular/core';
 import { verificadorFiltroReporte } from '../../../../config/constantes';
+import { CentroSalud } from '../../../../entities/centroSalud';
 import { Departamento } from '../../../../entities/departamento';
+import { MesActivacionDTO } from '../../../../entities/mesActivacionDTO';
 import { ParametrosReporte } from '../../../../entities/parametrosReporte';
+import { RedSalud } from '../../../../entities/redSalud';
 import { Usuario } from '../../../../entities/usuario';
 import { LoginService } from '../../login/login.service';
+import { CentroSaludService } from '../../services/centroSalud/centroSalud.service';
+import { RedSaludService } from '../../services/redSalud/redSalud.service';
 import { UsuarioService } from '../../usuario/usuario.service';
 import { ActivacionService } from '../activacion.service';
-import { MesActivacionDTO } from './../../../../entities/mesActivacionDTO';
-import { Municipio } from './../../../../entities/municipio';
-import { Provincia } from './../../../../entities/provincia';
-import { MunicipioService } from './../../services/municipio/municipio.service';
-import { ProvinciaService } from './../../services/provincia/provincia.service';
-import { GestionActivacionDTO } from './../../../../entities/gestionActivacionDTO';
+import { GestionActivacionDTO } from '../../../../entities/gestionActivacionDTO';
 
 @Component({
-  selector: 'app-seguimientoObsActDepto',
-  templateUrl: './seguimientoObsActDepto.component.html'
+  selector: 'app-observacionAtendidaActRedSalud',
+  templateUrl: './observacionAtendidaActRedSalud.component.html',
+  styles: [`nz-select {
+    width: 50%;
+  }`]
 })
-export class SeguimientoObsActDeptoComponent implements OnInit {
+export class ObservacionAtendidaActRedSaludComponent implements OnInit {
 
-  tituloPanel :String = "Seguimiento de Observaciones entre Activaciones x Departamento";
+  tituloPanel :String = "Observaciones Atendidas entre Activaciones x Red Salud";
   titulo: String;
   reporteURL: string;
-  nombreReporte: string = 'SeguimientoObsActDepartamento';
+  nombreReporte: string = 'ObservacionAtendidaActRedSalud';
 
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
   deshabilitar: Boolean = false;
@@ -32,11 +35,11 @@ export class SeguimientoObsActDeptoComponent implements OnInit {
   dactivacion: MesActivacionDTO;
 
   ddepartamentos: Departamento[];
-  dprovincias: Provincia[];
-  dmunicipios: Municipio[];
+  dredSaluds: RedSalud[];
+  dcentroSaluds: CentroSalud[];
   ddepartamento: Departamento;
-  dprovincia: Provincia;
-  dmunicipio: Municipio;
+  dredSalud: RedSalud;
+  dcentroSalud: CentroSalud;
 
   /*Usuario*/
   dusuario: Usuario = new Usuario();
@@ -47,7 +50,7 @@ export class SeguimientoObsActDeptoComponent implements OnInit {
   dgestion: string;
 
   constructor(private activacionService: ActivacionService, private loginService : LoginService,private usuarioService: UsuarioService,
-    private provinciaService: ProvinciaService, private municipioService: MunicipioService) {
+    private redSaludService: RedSaludService, private centroSaludService: CentroSaludService) {
 
     }
 
@@ -67,20 +70,20 @@ export class SeguimientoObsActDeptoComponent implements OnInit {
   getMesActivacion() { 
     this.dparametrosReporte.mes = "undefined";
     this.dparametrosReporte.departamento = "undefined";
-    this.dparametrosReporte.provincia = "undefined";
-    this.dparametrosReporte.municipio = "undefined";
+    this.dparametrosReporte.redSalud = "undefined";
+    this.dparametrosReporte.centroSalud = "undefined";
     this.ddepartamento = undefined;
 
     if(this.dgestion === undefined || this.dgestion === "undefined"){
       this.dactivacions = [];
-      this.dprovincias = [];
-      this.dmunicipios = [];
-    }else{
+      this.dredSaluds= [];
+      this.dcentroSaluds = [];
+    }else{      
       this.activacionService.getMesActivacion(this.dgestion)
       .subscribe((response) => {
         this.dactivacions = response;
-        this.dprovincias = [];
-        this.dmunicipios = [];
+        this.dredSaluds = [];
+        this.dcentroSaluds = [];
       });
     }
   }
@@ -92,31 +95,32 @@ export class SeguimientoObsActDeptoComponent implements OnInit {
     });
   }
 
-  getAllProvincias(departamento) {
-    this.dparametrosReporte.provincia = "undefined";
-    this.dparametrosReporte.municipio = "undefined";
+  getAllRedSaluds(departamento) {
+    this.dparametrosReporte.redSalud = "undefined";
+    this.dparametrosReporte.centroSalud = "undefined";
+
     if(departamento === undefined || departamento === "undefined"){
-      this.dprovincias = [];
-      this.dmunicipios = [];
+      this.dredSaluds = [];
+      this.dcentroSaluds = [];
     }else{
-      this.provinciaService.getAllProvincias(departamento.codigo)
+      this.redSaludService.getAllRedSaluds(departamento.codigo)
       .subscribe((response) => {
-        this.dprovincias = response;
-        this.dmunicipios = [];
+        this.dredSaluds = response;
+        this.dcentroSaluds = [];
       });
     }
   }
 
-  getAllMunicipios(provincia) {    
-    this.dparametrosReporte.municipio = "undefined";
-    if(provincia === undefined || provincia === "undefined"){
-      this.dmunicipios = [];
+  getAllCentroSaluds(redSalud) {
+    this.dparametrosReporte.centroSalud = "undefined";
+    if(redSalud === undefined || redSalud === "undefined"){
+      this.dcentroSaluds = [];
     }else{
-      this.municipioService.getAllMunicipios(provincia.id)
+      this.centroSaludService.getAllCentroSaludsRedSalud(redSalud.id)
       .subscribe((response) => {
-        this.dmunicipios = response;
+        this.dcentroSaluds = response;
       });
-   }
+    }
   }
 
   getCargarReporte(tipo:string){
@@ -138,7 +142,7 @@ export class SeguimientoObsActDeptoComponent implements OnInit {
   }
 
   getSeguimientoObsActivacion(){
-    this.activacionService.getSeguimientoObsAtendidasDepto(this.dparametrosReporte).subscribe( data=> {
+    this.activacionService.getSeguimientoObsAtendidasRedSalud(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;

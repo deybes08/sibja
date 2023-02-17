@@ -73,9 +73,11 @@ import { ObservacionActComponent } from './pages/views/activacion/observacionAct
 import { TableroControlComponent } from './pages/views/tableroControl/tableroNacional/tableroControl.component';
 import { DeudaEstablecimientoRedSaludComponent } from './pages/views/activacion/deudaEstablecimientoRedSalud/deudaEstablecimientoRedSalud.component';
 import { DeudaEstablecimientoDeptoComponent } from './pages/views/activacion/deudaEstablecimientoDepto/deudaEstablecimientoDepto.component';
-import { SeguimientoObsActRedSaludComponent } from './pages/views/activacion/seguimientoObsActRedSalud/seguimientoObsActRedSalud.component';
-import { SeguimientoObsActDeptoComponent } from './pages/views/activacion/seguimientoObsActDepto/seguimientoObsActDepto.component';
 import { TableroDepartamentoComponent } from './pages/views/tableroControl/tableroDepartamento/tableroDepartamento.component';
+import { ObservacionAtendidaActRedSaludComponent } from './pages/views/activacion/observacionAtendidaActRedSalud/observacionAtendidaActRedSalud.component';
+import { ObservacionAtendidaActDeptoComponent } from './pages/views/activacion/observacionAtendidaActDepto/observacionAtendidaActDepto.component';
+import { SeguimientoObservacionActComponent } from './pages/views/activacion/seguimientoObservacionAct/seguimientoObservacionAct.component';
+import { DetalleActivacionBeneficiarioComponent } from './pages/views/activacion/detalleActivacionBeneficiario/detalleActivacionBeneficiario.component';
 
 @NgModule({
   declarations: [
@@ -109,11 +111,13 @@ import { TableroDepartamentoComponent } from './pages/views/tableroControl/table
     SeguimientoActPagEstablecimientoComponent,
     KardexbeneficiarioComponent,
     ObservacionActComponent,
-    SeguimientoObsActDeptoComponent,
-    SeguimientoObsActRedSaludComponent,
+    ObservacionAtendidaActDeptoComponent,
+    ObservacionAtendidaActRedSaludComponent,
     DeudaEstablecimientoDeptoComponent,
     DeudaEstablecimientoRedSaludComponent,
-    TableroDepartamentoComponent
+    TableroDepartamentoComponent,
+    SeguimientoObservacionActComponent,
+    DetalleActivacionBeneficiarioComponent
 
   ],
   imports: [

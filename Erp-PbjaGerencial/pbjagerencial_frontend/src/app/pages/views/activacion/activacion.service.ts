@@ -28,6 +28,10 @@ private host = `${environment.host}/api/activacion`;
     return this.http.get<any>(`${this.host}/gestionActivacion`);
   }
 
+  getObservacionActivacion(idactivacion:number): Observable<any> {
+    return this.http.get<any>(`${this.host}/observacionActivacion/${idactivacion}`);
+  }
+
   getObservacionesPorActivacion(parametrosReporte:ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/observacionesActivacion`,parametrosReporte,httpOptionsPDF).pipe(
         catchError(e=>{
@@ -70,6 +74,16 @@ private host = `${environment.host}/api/activacion`;
 
   getMontoAdeudadoEstablecimientoRedSalud(parametrosReporte:ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/montoAdeudadoEstablecimientoRedSalud`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+        })
+    );
+  }
+
+  getSeguimientoObservacionActivavion(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/seguimientoObservacionAct`,parametrosReporte,httpOptionsPDF).pipe(
         catchError(e=>{
         console.log(e.error.mensaje);
         Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');

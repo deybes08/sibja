@@ -27,10 +27,11 @@ import { ObservacionActComponent } from './pages/views/activacion/observacionAct
 import { TableroControlComponent } from './pages/views/tableroControl/tableroNacional/tableroControl.component';
 import { DeudaEstablecimientoRedSaludComponent } from './pages/views/activacion/deudaEstablecimientoRedSalud/deudaEstablecimientoRedSalud.component';
 import { DeudaEstablecimientoDeptoComponent } from './pages/views/activacion/deudaEstablecimientoDepto/deudaEstablecimientoDepto.component';
-import { SeguimientoObsActRedSaludComponent } from './pages/views/activacion/seguimientoObsActRedSalud/seguimientoObsActRedSalud.component';
-import { SeguimientoObsActDeptoComponent } from './pages/views/activacion/seguimientoObsActDepto/seguimientoObsActDepto.component';
+import { ObservacionAtendidaActRedSaludComponent } from './pages/views/activacion/observacionAtendidaActRedSalud/observacionAtendidaActRedSalud.component';
+import { ObservacionAtendidaActDeptoComponent } from './pages/views/activacion/observacionAtendidaActDepto/observacionAtendidaActDepto.component';
 import { TableroDepartamentoComponent } from './pages/views/tableroControl/tableroDepartamento/tableroDepartamento.component';
-
+import { SeguimientoObservacionActComponent } from './pages/views/activacion/seguimientoObservacionAct/seguimientoObservacionAct.component';
+import { DetalleActivacionBeneficiarioComponent } from './pages/views/activacion/detalleActivacionBeneficiario/detalleActivacionBeneficiario.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
@@ -60,11 +61,13 @@ const routes: Routes = [
   { path: 'kardexbeneficiario', component: KardexbeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Kardex Beneficiario ' } },
   
   { path: 'observacionActivacion', component: ObservacionActComponent, canActivate:[AuthGuard], data: { title: 'Observacion Activacion ' } },
-  { path: 'seguimientoObsActDepto', component: SeguimientoObsActDeptoComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento OBS Activacion Depto' } },
-  { path: 'seguimientoObsActRedSalud', component: SeguimientoObsActRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento OBS Activacion Red Salud' } },
+  { path: 'observacionAtendidaActDepto', component: ObservacionAtendidaActRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Observaciones Atendidas Activacion Depto' } },
+  { path: 'observacionAtendidaActRedSalud', component: ObservacionAtendidaActDeptoComponent, canActivate:[AuthGuard], data: { title: 'Observaciones Atendidas Activacion Red Salud' } },
   { path: 'deudaEstablecimientoDepto', component: DeudaEstablecimientoDeptoComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Depto' } },
   { path: 'deudaEstablecimientoRedSalud', component: DeudaEstablecimientoRedSaludComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Red Salud' } }, 
-  { path: 'tableroControlDepartamento', component: TableroDepartamentoComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Red Salud' } }
+  { path: 'tableroControlDepartamento', component: TableroDepartamentoComponent, canActivate:[AuthGuard], data: { title: 'Deuda Establecimiento Red Salud' } },
+  { path: 'seguimientoObservacionAct', component: SeguimientoObservacionActComponent, canActivate:[AuthGuard], data: { title: 'Seguimiento Observacion Activacion' } },
+  { path: 'detalleActivacionBeneficiario', component: DetalleActivacionBeneficiarioComponent, canActivate:[AuthGuard], data: { title: 'Detalle Activacion Beneficiario' } },
 
 ];
 

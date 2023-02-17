@@ -24,4 +24,21 @@ public interface IActivacionDTODao extends JpaRepository<Activacion, Integer> {
     		+ "where not a.Gestion is null and a.Gestion != '0' and a.Gestion >= '2021' \n"
     		+ "group by a.Gestion"  ,nativeQuery = true)
     List<Object[]> listGestionActivacion(); 
+    
+    @Query(value = "select obs.observacion, obs.descripcion, obs.tipo\n"
+    		+ "from (\n"
+    		+ "	select ab.observacion, coalesce(bco.Nombre, null, ab.observacion) as descripcion,  'beneficiario' as tipo\n"
+    		+ "	from BJAEnlaceSintesis.dbo.ActivacionBeneficios ab \n"
+    		+ "	left join BJACENTRAL.dbo.BrigadaCatalogoObservacion bco on bco.Codigo = ab.observacion and (bco.Tipo = 'BEN' or bco.Tipo = 'TI-BEN')\n"
+    		+ "	where ab.IdActivacion = :idactivacion  and ab.activar = 'no'  and ab.observacion != '000'\n"
+    		+ "	group by ab.observacion, bco.Nombre \n"
+    		+ "	union \n"
+    		+ "	select at.observacion, coalesce(bco.Nombre, null, at.observacion) as descripcion, 'titular' as tipo\n"
+    		+ "	from BJAEnlaceSintesis.dbo.ActivacionTitulares at \n"
+    		+ "	left join BJACENTRAL.dbo.BrigadaCatalogoObservacion bco on bco.Codigo = at.observacion and (bco.Tipo = 'TI' or bco.Tipo = 'TI-BEN')\n"
+    		+ "	where at.IdActivacion = :idactivacion and at.activar = 'no' and at.observacion != '000'\n"
+    		+ "	group by at.observacion, bco.Nombre \n"
+    		+ ") obs\n"
+    		+ "order by obs.tipo, obs.observacion"  ,nativeQuery = true)
+    List<Object[]> listObservacionActivacion(Integer  idactivacion); 
 }

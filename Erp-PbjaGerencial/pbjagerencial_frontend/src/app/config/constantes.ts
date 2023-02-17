@@ -161,6 +161,18 @@ export const verificadorFiltroReporte = function(parametrosReporte:ParametrosRep
         nuevoParametroReporte.idactivacion = parametrosReporte.idactivacion;
     }
 
+    if (parametrosReporte.obsBeneficiario === undefined || parametrosReporte.obsBeneficiario === "undefined"){
+        nuevoParametroReporte.obsBeneficiario = '%';
+    }else{
+        nuevoParametroReporte.obsBeneficiario = parametrosReporte.obsBeneficiario;
+    }   
+
+    if (parametrosReporte.obsTitular === undefined || parametrosReporte.obsTitular === "undefined"){
+        nuevoParametroReporte.obsTitular = '%';
+    }else{
+        nuevoParametroReporte.obsTitular = parametrosReporte.obsTitular;
+    }   
+
     return nuevoParametroReporte;
 };
 
