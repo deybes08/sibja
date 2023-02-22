@@ -82,8 +82,18 @@ private host = `${environment.host}/api/activacion`;
     );
   }
 
-  getSeguimientoObservacionActivavion(parametrosReporte:ParametrosReporte): Observable<any> {
+  getSeguimientoObservacionActivacion(parametrosReporte:ParametrosReporte): Observable<any> {
     return this.http.post<any>(`${this.host}/seguimientoObservacionAct`,parametrosReporte,httpOptionsPDF).pipe(
+        catchError(e=>{
+        console.log(e.error.mensaje);
+        Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');
+        return throwError(e);
+        })
+    );
+  }
+
+  getdetalleActivacionBeneficiario(parametrosReporte:ParametrosReporte): Observable<any> {
+    return this.http.post<any>(`${this.host}/detalleActivacionBeneficiario`,parametrosReporte,httpOptionsPDF).pipe(
         catchError(e=>{
         console.log(e.error.mensaje);
         Swal.fire('Error al Obtener el Reporte',e.error.mensaje,'error');

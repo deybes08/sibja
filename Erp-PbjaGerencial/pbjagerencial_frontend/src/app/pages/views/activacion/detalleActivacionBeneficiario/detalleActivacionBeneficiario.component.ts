@@ -128,7 +128,7 @@ export class DetalleActivacionBeneficiarioComponent implements OnInit {
     if(tipo === 'pdf'){
       this.deletehijo();
     }
-    this.getMontoAdeudadoEstablecimiento();
+    this.getdetalleActivacionBeneficiario();
   }
 
   deletehijo(){
@@ -138,8 +138,8 @@ export class DetalleActivacionBeneficiarioComponent implements OnInit {
     }
   }
 
-  getMontoAdeudadoEstablecimiento(){
-    this.activacionService.getMontoAdeudadoEstablecimientoRedSalud(this.dparametrosReporte).subscribe( data=> {
+  getdetalleActivacionBeneficiario(){
+    this.activacionService.getdetalleActivacionBeneficiario(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
@@ -152,10 +152,10 @@ export class DetalleActivacionBeneficiarioComponent implements OnInit {
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
     //this.deletehijo();
-    this.getMontoAdeudadoEstablecimientoExcel();
+    this.getdetalleActivacionBeneficiarioExcel();
   }
 
-  getMontoAdeudadoEstablecimientoExcel(){
+  getdetalleActivacionBeneficiarioExcel(){
     this.activacionService.getMontoAdeudadoEstablecimientoExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);

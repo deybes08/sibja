@@ -148,7 +148,7 @@ export class SeguimientoObservacionActComponent implements OnInit {
     if(tipo === 'pdf'){
       this.deletehijo();
     }
-    this.getMontoAdeudadoEstablecimiento();
+    this.getSeguimientoObservacionActivacion();
   }
 
   deletehijo(){
@@ -158,8 +158,8 @@ export class SeguimientoObservacionActComponent implements OnInit {
     }
   }
 
-  getMontoAdeudadoEstablecimiento(){
-    this.activacionService.getSeguimientoObservacionActivavion(this.dparametrosReporte).subscribe( data=> {
+  getSeguimientoObservacionActivacion(){
+    this.activacionService.getSeguimientoObservacionActivacion(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
@@ -172,10 +172,10 @@ export class SeguimientoObservacionActComponent implements OnInit {
     this.dparametrosReporte = verificadorFiltroReporte(this.dparametrosReporte);
     this.carga = true;
     //this.deletehijo();
-    this.getMontoAdeudadoEstablecimientoExcel();
+    this.getSeguimientoObservacionActivacionExcel();
   }
 
-  getMontoAdeudadoEstablecimientoExcel(){
+  getSeguimientoObservacionActivacionExcel(){
     this.activacionService.getMontoAdeudadoEstablecimientoExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);

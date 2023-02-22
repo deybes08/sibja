@@ -40,8 +40,8 @@
     <div class="col-md-4"> 
       <div class="input-group">
         <label class="col-form-label text-right p-r-5">Observacion : </label>
-        <select class="form-control" [(ngModel)]="dobservacion" name="observacion" 
-        (ngModelChange)="getParametroObs(dobservacion); ddepartamento=undefined; dredSalud=undefined; dcentroSalud=undefined">
+        <select class="form-control" [(ngModel)]="dObsActivacion" name="observacion" 
+        (ngModelChange)="getParametroObs(dObsActivacion); ddepartamento=undefined; dredSalud=undefined; dcentroSalud=undefined">
           <option value="undefined" selected>Todos</option>
           <option *ngFor="let dato of dObsActivacions" [ngValue]="dato"> <strong>{{dato.observacion}}</strong> - {{dato.descripcion}}</option>
         </select>
