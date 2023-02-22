@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="Montos Adeudados Establecimiento" pageWidth="612" pageHeight="792" columnWidth="556" leftMargin="28" rightMargin="28" topMargin="28" bottomMargin="28" uuid="96c6c665-4bf6-447a-8308-e0ceedd853bc">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="SeguimientoObservacionAct" pageWidth="612" pageHeight="792" columnWidth="556" leftMargin="28" rightMargin="28" topMargin="28" bottomMargin="28" uuid="96c6c665-4bf6-447a-8308-e0ceedd853bc">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="SERVER_REPORTES"/>
 	<property name="com.jaspersoft.studio.report.description" value=""/>
@@ -39,87 +39,75 @@
    mun.Codigo as codMun, mun.Descripcion  as Municipio,
    red.Codigo as codRed, red.Nombre as RedSalud,
    es.Codigo as codEst, es.Nombre as Establecimiento,
-   deuda.id,deuda.DocumentoIdentidad, deuda.NombreCompleto,deuda.obsBeneficios, deuda.obsTitular, sum(deuda.controles) controles, sum(deuda.deuda) deuda 
+   deuda.id,deuda.DocumentoIdentidad, deuda.NombreCompleto,deuda.obsBeneficios, deuda.obsTitular, sum(deuda.controles) controles, sum(deuda.deuda) deuda, deuda.tipo 
 from 
 (
-select  year(ab.Fechacontrol) as gestion,   m.id,familia.IdEstablecimientoSalud,m.DocumentoIdentidad, m.NombreCompleto,ab.observacion as obsBeneficios, at.observacion as obsTitular, count(*) controles, sum(ab.monto) deuda
-        ,'madre' as tipo
-from  BJAEnlaceSintesis.dbo.[ActivacionBeneficios] ab 
-inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on at.IdActivacion=ab.IdActivacion and at.IdTitular=ab.IdTitular
-inner join BJACENTRAL.dbo.CorresponsabilidadMadres corm on corm.id=ab.IdCorresponsabilidad
-inner join BJACENTRAL.dbo.Madres m on m.id=corm.IdMadre
-left join (
-  select distinct m.id, f.IdEstablecimientoSalud 
-	from BJACENTRAL.dbo.GruposFamiliares gf
-	inner join BJACENTRAL.dbo.Madres m on m.id=gf.IdMadre and gf.TipoGrupoFamiliar=1 
-	inner join BJACENTRAL.dbo.Familias f on gf.IdFamilia=f.Id
-	where m.EstadoRegistro!=2 and gf.EstadoRegistro!=2 and f.EstadoRegistro!=2 
-) familia on familia.Id = m.id
-where  ab.IdActivacion=$P{idActivacion} 
-	      and ab.tipo='madre'
-		  and ab.CodigoTransferencia=0
-		  and (ab.observacion!='000' or at.observacion!='000' or at.activar='no')
-group by year(ab.Fechacontrol) ,familia.IdEstablecimientoSalud,m.id, m.DocumentoIdentidad,	 m.NombreCompleto, ab.observacion, at.observacion
-union 
-select  year(ab.Fechacontrol) as gestion,  
-m.id,familia.IdEstablecimientoSalud,m.DocumentoIdentidad,  m.NombreCompleto,ab.observacion as obsBeneficios, at.observacion as obsTitular, count(*) controles, sum(ab.monto) deuda,
-  'menor' as tipo
-from  BJAEnlaceSintesis.dbo.[ActivacionBeneficios] ab
-inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on at.IdActivacion=ab.IdActivacion and at.IdTitular=ab.IdTitular
-inner join BJACENTRAL.dbo.CorresponsabilidadMenores corm on corm.id=ab.IdCorresponsabilidad
-left join (
-	select gf.IdFamilia, cm.id as idCorrresponsabilidad, gf1.IdMadre as idtitular , 'madre' as tipo, f.IdEstablecimientoSalud   
-	from BJACENTRAL.dbo.CorresponsabilidadMenores cm
-	inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdMenor=cm.IdMenor and gf.EstadoRegistro!=2
-	inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf.IdFamilia=gf1.IdFamilia and gf1.TitularPagoVigente=1 and not gf1.IdMadre is null 
-	inner join BJACENTRAL.dbo.Familias f on f.id=gf.IdFamilia
+	select  year(ab.Fechacontrol) as gestion, m.id, familia.IdEstablecimientoSalud, m.DocumentoIdentidad, m.NombreCompleto, ab.observacion as obsBeneficios, at.observacion as obsTitular, 
+	count(*) controles, sum(ab.monto) deuda, 'madre' as tipo
+	from  BJAEnlaceSintesis.dbo.[ActivacionBeneficios] ab 
+	inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on at.IdActivacion=ab.IdActivacion and at.IdTitular=ab.IdTitular
+	inner join BJACENTRAL.dbo.CorresponsabilidadMadres corm on corm.id=ab.IdCorresponsabilidad
+	inner join BJACENTRAL.dbo.Madres m on m.id=corm.IdMadre	
+	left join (
+	  select gf.IdMadre as Id , f.IdEstablecimientoSalud from BJACENTRAL.dbo.GruposFamiliares gf inner join BJACENTRAL.dbo.Familias f on gf.IdFamilia=f.Id
+		where gf.EstadoRegistro!=2 and f.EstadoRegistro!=2 and gf.TipoGrupoFamiliar=1 group by gf.IdMadre , f.IdEstablecimientoSalud 
+	) familia on familia.Id = m.id
+	where  ab.IdActivacion= $P{idActivacion} and ab.tipo='madre'  and ab.CodigoTransferencia=0  and (ab.observacion like LTRIM( $P{obsBeneficiario} ) or  at.observacion like LTRIM( $P{obsTitular} ) )
+	group by year(ab.Fechacontrol) ,familia.IdEstablecimientoSalud,m.id, m.DocumentoIdentidad,	 m.NombreCompleto, ab.observacion, at.observacion
 	union 
-	select gf.IdFamilia, cm.id as idCorrresponsabilidad, gf1.IdMadre as idtitular, 'tutor' as tipo, f.IdEstablecimientoSalud 
-	from BJACENTRAL.dbo.CorresponsabilidadMenores cm
-	inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdMenor=cm.IdMenor and gf.EstadoRegistro!=2
-	inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf.IdFamilia=gf1.IdFamilia and gf1.TitularPagoVigente=1 and not gf1.IdTutor is null 
-	inner join BJACENTRAL.dbo.Familias f on f.id=gf.IdFamilia
-
-) familia on familia.idCorrresponsabilidad = corm.id
-inner join BJACENTRAL.dbo.Madres m on m.id=familia.idtitular
-where  ab.IdActivacion=$P{idActivacion}   and ab.tipo='menor'and at.Tipo='madre' and ab.CodigoTransferencia=0
-		  and (ab.observacion!='000' or at.observacion!='000' or at.activar='no')
-group by year(ab.Fechacontrol),familia.IdEstablecimientoSalud, m.id, m.DocumentoIdentidad, m.NombreCompleto,	ab.observacion,	at.observacion
-union 
-select 
-	year(ab.Fechacontrol) as gestion,familia.IdEstablecimientoSalud, m.id,m.DocumentoIdentidad, m.NombreCompleto,ab.observacion as obsBeneficios, at.observacion as obsTitular, count(*) controles, sum(ab.monto) deuda,
-   'menor' as tipo
-from  BJAEnlaceSintesis.dbo.[ActivacionBeneficios] ab
-inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on at.IdActivacion=ab.IdActivacion and at.IdTitular=ab.IdTitular
-inner join BJACENTRAL.dbo.CorresponsabilidadMenores corm on corm.id=ab.IdCorresponsabilidad
-left join (
-	select gf.IdFamilia, cm.id as idCorrresponsabilidad, gf1.IdMadre as idtitular , 'madre' as tipo, f.IdEstablecimientoSalud   
-	from BJACENTRAL.dbo.CorresponsabilidadMenores cm
-	inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdMenor=cm.IdMenor and gf.EstadoRegistro!=2
-	inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf.IdFamilia=gf1.IdFamilia and gf1.TitularPagoVigente=1 and not gf1.IdMadre is null 
-	inner join BJACENTRAL.dbo.Familias f on f.id=gf.IdFamilia and f.EstadoRegistro!=2
+	select  year(ab.Fechacontrol) as gestion, m.id, familia.IdEstablecimientoSalud,m.DocumentoIdentidad,  m.NombreCompleto,ab.observacion as obsBeneficios, at.observacion as obsTitular, 
+	count(*) controles, sum(ab.monto) deuda,'menor' as tipo
+	from  BJAEnlaceSintesis.dbo.[ActivacionBeneficios] ab
+	inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on at.IdActivacion=ab.IdActivacion and at.IdTitular=ab.IdTitular
+	inner join BJACENTRAL.dbo.CorresponsabilidadMenores corm on corm.id=ab.IdCorresponsabilidad
+	left join (
+		select gf.IdFamilia, cm.id as idCorrresponsabilidad, gf1.IdMadre as idtitular , 'madre' as tipo, f.IdEstablecimientoSalud   
+		from BJACENTRAL.dbo.CorresponsabilidadMenores cm
+		inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdMenor=cm.IdMenor and gf.EstadoRegistro!=2
+		inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf.IdFamilia=gf1.IdFamilia and gf1.TitularPagoVigente=1 and not gf1.IdMadre is null 
+		inner join BJACENTRAL.dbo.Familias f on f.id=gf.IdFamilia
+		union 
+		select gf.IdFamilia, cm.id as idCorrresponsabilidad, gf1.IdMadre as idtitular, 'tutor' as tipo, f.IdEstablecimientoSalud 
+		from BJACENTRAL.dbo.CorresponsabilidadMenores cm
+		inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdMenor=cm.IdMenor and gf.EstadoRegistro!=2
+		inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf.IdFamilia=gf1.IdFamilia and gf1.TitularPagoVigente=1 and not gf1.IdTutor is null 
+		inner join BJACENTRAL.dbo.Familias f on f.id=gf.IdFamilia	
+	) familia on familia.idCorrresponsabilidad = corm.id
+	inner join BJACENTRAL.dbo.Madres m on m.id=familia.idtitular
+	where  ab.IdActivacion= $P{idActivacion}  and ab.tipo='menor'and at.Tipo='madre' and ab.CodigoTransferencia=0 	and (ab.observacion like LTRIM( $P{obsBeneficiario} ) or  at.observacion like LTRIM( $P{obsTitular} ) )
+	group by year(ab.Fechacontrol),familia.IdEstablecimientoSalud, m.id, m.DocumentoIdentidad, m.NombreCompleto, ab.observacion,	at.observacion
 	union 
-	select gf.IdFamilia, cm.id as idCorrresponsabilidad, gf1.IdMadre as idtitular, 'tutor' as tipo, f.IdEstablecimientoSalud 
-	from BJACENTRAL.dbo.CorresponsabilidadMenores cm
-	inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdMenor=cm.IdMenor and gf.EstadoRegistro!=2
-	inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf.IdFamilia=gf1.IdFamilia and gf1.TitularPagoVigente=1 and not gf1.IdTutor is null 
-	inner join BJACENTRAL.dbo.Familias f on f.id=gf.IdFamilia and f.EstadoRegistro!=2
-) familia on familia.idCorrresponsabilidad = corm.id
-inner join BJACENTRAL.dbo.Tutores m on m.id=familia.idtitular
-where  ab.IdActivacion=$P{idActivacion}   and ab.tipo='menor'  and at.Tipo='tutor' and ab.CodigoTransferencia=0
-		  and (ab.observacion!='000' or at.observacion!='000' or at.activar='no')
-group by year(ab.Fechacontrol),familia.IdEstablecimientoSalud,m.id, m.DocumentoIdentidad, m.NombreCompleto, ab.observacion, at.observacion
+	select 
+		year(ab.Fechacontrol) as gestion,familia.IdEstablecimientoSalud, m.id,m.DocumentoIdentidad, m.NombreCompleto,ab.observacion as obsBeneficios, at.observacion as obsTitular, 
+		count(*) controles, sum(ab.monto) deuda, 'menor' as tipo
+	from  BJAEnlaceSintesis.dbo.[ActivacionBeneficios] ab
+	inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on at.IdActivacion=ab.IdActivacion and at.IdTitular=ab.IdTitular
+	inner join BJACENTRAL.dbo.CorresponsabilidadMenores corm on corm.id=ab.IdCorresponsabilidad
+	left join (
+		select gf.IdFamilia, cm.id as idCorrresponsabilidad, gf1.IdMadre as idtitular , 'madre' as tipo, f.IdEstablecimientoSalud   
+		from BJACENTRAL.dbo.CorresponsabilidadMenores cm
+		inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdMenor=cm.IdMenor and gf.EstadoRegistro!=2
+		inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf.IdFamilia=gf1.IdFamilia and gf1.TitularPagoVigente=1 and not gf1.IdMadre is null 
+		inner join BJACENTRAL.dbo.Familias f on f.id=gf.IdFamilia and f.EstadoRegistro!=2
+		union 
+		select gf.IdFamilia, cm.id as idCorrresponsabilidad, gf1.IdMadre as idtitular, 'tutor' as tipo, f.IdEstablecimientoSalud 
+		from BJACENTRAL.dbo.CorresponsabilidadMenores cm
+		inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdMenor=cm.IdMenor and gf.EstadoRegistro!=2
+		inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf.IdFamilia=gf1.IdFamilia and gf1.TitularPagoVigente=1 and not gf1.IdTutor is null 
+		inner join BJACENTRAL.dbo.Familias f on f.id=gf.IdFamilia and f.EstadoRegistro!=2
+	) familia on familia.idCorrresponsabilidad = corm.id
+	inner join BJACENTRAL.dbo.Tutores m on m.id=familia.idtitular
+	where  ab.IdActivacion= $P{idActivacion}  and ab.tipo='menor'  and at.Tipo='tutor' and ab.CodigoTransferencia=0 and (ab.observacion like LTRIM( $P{obsBeneficiario} ) or  at.observacion like LTRIM( $P{obsTitular} ) )
+	group by year(ab.Fechacontrol),familia.IdEstablecimientoSalud,m.id, m.DocumentoIdentidad, m.NombreCompleto, ab.observacion, at.observacion
 ) deuda
 inner join BJACENTRAL.dbo.EstablecimientosSalud es on es.id=deuda.IdEstablecimientoSalud
 inner join BJACENTRAL.dbo.RedesSalud red on es.IdRedSalud = red.Id and red.EstadoRegistro!=2
 inner join BJACENTRAL.dbo.Municipios mun on mun.id=es.IdMunicipio
 inner join BJACENTRAL.dbo.Provincias prov on prov.id=mun.IdProvincia
 inner join BJACENTRAL.dbo.Departamentos dep on dep.Id=prov.IdDepartamento
-where
-	 dep.Codigo like LTRIM( $P{departamento} ) 
+where dep.Codigo like LTRIM( $P{departamento} ) 
 	and red.Codigo like LTRIM( $P{redSalud} )
 	and es.Codigo like LTRIM( $P{establecimiento} )
-	and (deuda.obsBeneficios like LTRIM( $P{obsBeneficiario}  ) or  deuda.obsTitular like LTRIM( $P{obsTitular} ) )
 group by 
      dep.Codigo,dep.Descripcion,
 	 prov.Codigo,prov.Descripcion,
@@ -130,7 +118,8 @@ group by
 	 deuda.id, deuda.DocumentoIdentidad,
 	 deuda.NombreCompleto,
 	 deuda.obsBeneficios,
-	 deuda.obsTitular]]>
+	 deuda.obsTitular,
+	 deuda.tipo]]>
 	</queryString>
 	<field name="gestion" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="gestion"/>
@@ -204,6 +193,10 @@ group by
 		<property name="com.jaspersoft.studio.field.name" value="deuda"/>
 		<property name="com.jaspersoft.studio.field.label" value="deuda"/>
 	</field>
+	<field name="tipo" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tipo"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipo"/>
+	</field>
 	<variable name="totalCrls" class="java.lang.Double" calculation="Sum">
 		<variableExpression><![CDATA[$F{controles}]]></variableExpression>
 		<initialValueExpression><![CDATA[0]]></initialValueExpression>
@@ -245,7 +238,7 @@ group by
 		<groupHeader>
 			<band height="10">
 				<textField>
-					<reportElement stretchType="ContainerHeight" mode="Opaque" x="0" y="0" width="359" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="90533440-d650-49b3-8782-8c0c8136966c">
+					<reportElement stretchType="ContainerHeight" mode="Opaque" x="0" y="0" width="390" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="90533440-d650-49b3-8782-8c0c8136966c">
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
@@ -267,7 +260,7 @@ group by
 		<groupFooter>
 			<band height="10">
 				<textField>
-					<reportElement mode="Opaque" x="0" y="0" width="279" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="01c013e4-6e14-4396-959d-7ea129b2ff04">
+					<reportElement mode="Opaque" x="0" y="0" width="310" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="01c013e4-6e14-4396-959d-7ea129b2ff04">
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="cm"/>
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -285,7 +278,7 @@ group by
 					<textFieldExpression><![CDATA["SUBTOTAL DEPARTAMENTO ("+TRIM($F{departamento})+") ► "]]></textFieldExpression>
 				</textField>
 				<textField pattern="#,##0">
-					<reportElement mode="Opaque" x="279" y="0" width="40" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="433f3c0d-86ef-48cf-a1a2-2b015f0b8d3d">
+					<reportElement mode="Opaque" x="310" y="0" width="40" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="433f3c0d-86ef-48cf-a1a2-2b015f0b8d3d">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -303,7 +296,7 @@ group by
 					<textFieldExpression><![CDATA[$V{totalCrls_depto}]]></textFieldExpression>
 				</textField>
 				<textField pattern="#,##0">
-					<reportElement mode="Opaque" x="319" y="0" width="40" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="7242d07c-4c51-402a-87b9-54ed7d1bc1d9">
+					<reportElement mode="Opaque" x="350" y="0" width="40" height="10" forecolor="#FFFFFF" backcolor="#1A73D2" uuid="7242d07c-4c51-402a-87b9-54ed7d1bc1d9">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -328,7 +321,7 @@ group by
 		<groupHeader>
 			<band height="10">
 				<textField>
-					<reportElement stretchType="ContainerHeight" mode="Opaque" x="10" y="0" width="349" height="10" backcolor="#1F94F3" uuid="39275074-3c1c-4e85-badd-ca0746bd8257">
+					<reportElement stretchType="ContainerHeight" mode="Opaque" x="10" y="0" width="380" height="10" backcolor="#1F94F3" uuid="39275074-3c1c-4e85-badd-ca0746bd8257">
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -351,7 +344,7 @@ group by
 		<groupFooter>
 			<band height="10">
 				<textField pattern="#,##0">
-					<reportElement mode="Opaque" x="279" y="0" width="40" height="10" backcolor="#1F94F3" uuid="450d2882-1386-41af-9b0d-747daf485e82">
+					<reportElement mode="Opaque" x="310" y="0" width="40" height="10" backcolor="#1F94F3" uuid="450d2882-1386-41af-9b0d-747daf485e82">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -369,7 +362,7 @@ group by
 					<textFieldExpression><![CDATA[$V{totalCrls_red}]]></textFieldExpression>
 				</textField>
 				<textField>
-					<reportElement mode="Opaque" x="10" y="0" width="269" height="10" backcolor="#1F94F3" uuid="331ce845-4e80-4c7c-b9cc-3d5bc6940d5a">
+					<reportElement mode="Opaque" x="10" y="0" width="300" height="10" backcolor="#1F94F3" uuid="331ce845-4e80-4c7c-b9cc-3d5bc6940d5a">
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="cm"/>
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -388,7 +381,7 @@ group by
 					<textFieldExpression><![CDATA["SUBTOTAL RED SALUD ("+TRIM($F{RedSalud})+") ► "]]></textFieldExpression>
 				</textField>
 				<textField pattern="#,##0">
-					<reportElement mode="Opaque" x="319" y="0" width="40" height="10" backcolor="#1F94F3" uuid="95caf832-398e-4f85-a017-8a7bfaaba306">
+					<reportElement mode="Opaque" x="350" y="0" width="40" height="10" backcolor="#1F94F3" uuid="95caf832-398e-4f85-a017-8a7bfaaba306">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -413,7 +406,7 @@ group by
 		<groupHeader>
 			<band height="27">
 				<textField>
-					<reportElement stretchType="ContainerHeight" mode="Opaque" x="20" y="0" width="339" height="10" backcolor="#63B4F6" uuid="091bf527-1ad0-415a-a19c-f5770e0cbef0">
+					<reportElement stretchType="ContainerHeight" mode="Opaque" x="20" y="0" width="370" height="10" backcolor="#63B4F6" uuid="091bf527-1ad0-415a-a19c-f5770e0cbef0">
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.x" value="px"/>
@@ -468,7 +461,7 @@ group by
 					<text><![CDATA[Nro]]></text>
 				</staticText>
 				<staticText>
-					<reportElement stretchType="ContainerHeight" mode="Opaque" x="279" y="10" width="40" height="17" forecolor="#000000" backcolor="rgba(187, 222, 251, 0.39215687)" uuid="19604e0d-4bdc-4386-aed5-3fb412c7f07c">
+					<reportElement stretchType="ContainerHeight" mode="Opaque" x="310" y="10" width="40" height="17" forecolor="#000000" backcolor="rgba(187, 222, 251, 0.39215687)" uuid="19604e0d-4bdc-4386-aed5-3fb412c7f07c">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -485,7 +478,7 @@ group by
 					<text><![CDATA[Cant. Controles]]></text>
 				</staticText>
 				<staticText>
-					<reportElement stretchType="ContainerHeight" mode="Opaque" x="319" y="10" width="40" height="17" forecolor="#000000" backcolor="rgba(187, 222, 251, 0.39215687)" uuid="deef7bc4-0ece-469e-a35b-06a2dfd2afdc"/>
+					<reportElement stretchType="ContainerHeight" mode="Opaque" x="350" y="10" width="40" height="17" forecolor="#000000" backcolor="rgba(187, 222, 251, 0.39215687)" uuid="deef7bc4-0ece-469e-a35b-06a2dfd2afdc"/>
 					<box>
 						<pen lineWidth="1.0"/>
 						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
@@ -532,12 +525,29 @@ group by
 					</textElement>
 					<text><![CDATA[C. I.]]></text>
 				</staticText>
+				<staticText>
+					<reportElement stretchType="ContainerHeight" mode="Opaque" x="279" y="10" width="31" height="17" forecolor="#000000" backcolor="rgba(187, 222, 251, 0.39215687)" uuid="a33f02a1-9cbd-482a-92d0-7a1f403ab5d8">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineWidth="1.0"/>
+						<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font size="6" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Tipo]]></text>
+				</staticText>
 			</band>
 		</groupHeader>
 		<groupFooter>
 			<band height="10">
 				<textField>
-					<reportElement mode="Opaque" x="20" y="0" width="259" height="10" backcolor="#63B4F6" uuid="68efb50b-e660-4907-b1fc-0a73b2f2928f">
+					<reportElement mode="Opaque" x="20" y="0" width="290" height="10" backcolor="#63B4F6" uuid="68efb50b-e660-4907-b1fc-0a73b2f2928f">
 						<property name="com.jaspersoft.studio.unit.leftIndent" value="cm"/>
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="cm"/>
@@ -556,7 +566,7 @@ group by
 					<textFieldExpression><![CDATA["SUBTOTAL ESTABLECIMIENTO SALUD ("+TRIM($F{Establecimiento})+") ► "]]></textFieldExpression>
 				</textField>
 				<textField pattern="#,##0">
-					<reportElement mode="Opaque" x="279" y="0" width="40" height="10" backcolor="#63B4F6" uuid="eccc3663-e22a-4f30-b4fb-68a2d967720f">
+					<reportElement mode="Opaque" x="310" y="0" width="40" height="10" backcolor="#63B4F6" uuid="eccc3663-e22a-4f30-b4fb-68a2d967720f">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -574,7 +584,7 @@ group by
 					<textFieldExpression><![CDATA[$V{totalCrls_estab}]]></textFieldExpression>
 				</textField>
 				<textField pattern="#,##0">
-					<reportElement mode="Opaque" x="319" y="0" width="40" height="10" backcolor="#63B4F6" uuid="eba159f4-f0a9-4408-a0e9-6fd05346dc06">
+					<reportElement mode="Opaque" x="350" y="0" width="40" height="10" backcolor="#63B4F6" uuid="eba159f4-f0a9-4408-a0e9-6fd05346dc06">
 						<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
@@ -719,7 +729,7 @@ group by
 					<textElement textAlignment="Center" verticalAlignment="Middle">
 						<font isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["SEGUIMIENTOS A OBSERVACIONES POR ACTIVACION"+"\n"+"OBSERVACION: " +IF($P{obsBeneficiario} == "%", " " , $P{obsBeneficiario})  +" "+ IF($P{obsTitular} == "%", " " , $P{obsTitular}) ]]></textFieldExpression>
+					<textFieldExpression><![CDATA["SEGUIMIENTOS A OBSERVACIONES POR ACTIVACION"+"\n"+"OBSERVACION: " +IF($P{obsBeneficiario} == "%", " " , $P{obsBeneficiario})  +" "+ IF($P{obsTitular} == "%", " " , $P{obsTitular})]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>
@@ -768,7 +778,7 @@ group by
 				<textFieldExpression><![CDATA[$F{NombreCompleto}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="319" y="0" width="40" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="4509abb2-5761-4b80-a426-0f3ef21bea0e">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="350" y="0" width="40" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="4509abb2-5761-4b80-a426-0f3ef21bea0e">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
@@ -807,7 +817,7 @@ group by
 				<textFieldExpression><![CDATA[$F{gestion}]]></textFieldExpression>
 			</textField>
 			<textField textAdjust="StretchHeight" pattern="#,###">
-				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="279" y="0" width="40" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="551f9add-efc6-4afb-b825-0c2de4fc6abb">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="310" y="0" width="40" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="551f9add-efc6-4afb-b825-0c2de4fc6abb">
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 				</reportElement>
 				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
@@ -842,6 +852,23 @@ group by
 				</textElement>
 				<textFieldExpression><![CDATA[$F{DocumentoIdentidad}]]></textFieldExpression>
 			</textField>
+			<textField textAdjust="StretchHeight" pattern="#,###">
+				<reportElement stretchType="ElementGroupHeight" mode="Transparent" x="279" y="0" width="31" height="10" backcolor="rgba(255, 255, 255, 0.60784316)" uuid="b9a03181-695b-4c5b-9c13-c07ed29635f9">
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<box topPadding="0" leftPadding="0" bottomPadding="0" rightPadding="0">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="1.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="6" isBold="false"/>
+					<paragraph firstLineIndent="0" leftIndent="0" rightIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 	<pageFooter>
@@ -858,7 +885,7 @@ group by
 	<summary>
 		<band height="10">
 			<textField pattern="#,##0">
-				<reportElement mode="Opaque" x="319" y="0" width="40" height="10" forecolor="#FFFFFF" backcolor="#1045A1" uuid="6e0c1953-723e-4eff-b004-35fd903e3052">
+				<reportElement mode="Opaque" x="350" y="0" width="40" height="10" forecolor="#FFFFFF" backcolor="#1045A1" uuid="6e0c1953-723e-4eff-b004-35fd903e3052">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>
@@ -881,7 +908,7 @@ group by
 				<textFieldExpression><![CDATA[$V{totalMonto}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="279" height="10" forecolor="#FFFFFF" backcolor="#1045A1" uuid="2bb33009-8580-400c-a67f-2ce6b0e753c8">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="310" height="10" forecolor="#FFFFFF" backcolor="#1045A1" uuid="2bb33009-8580-400c-a67f-2ce6b0e753c8">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -900,7 +927,7 @@ group by
 				<text><![CDATA[TOTAL:   ]]></text>
 			</staticText>
 			<textField pattern="#,##0">
-				<reportElement mode="Opaque" x="279" y="0" width="40" height="10" forecolor="#FFFFFF" backcolor="#1045A1" uuid="75739088-e5eb-4be1-a569-1122d02e1356">
+				<reportElement mode="Opaque" x="310" y="0" width="40" height="10" forecolor="#FFFFFF" backcolor="#1045A1" uuid="75739088-e5eb-4be1-a569-1122d02e1356">
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.spacingBefore" value="pixel"/>

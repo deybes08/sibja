@@ -97,7 +97,6 @@ export class SeguimientoObservacionActComponent implements OnInit {
   }
 
   getParametroObs(dobservacion){
-    console.log(dobservacion);
     if(dobservacion.tipo == 'beneficiario'){
       this.dparametrosReporte.obsBeneficiario = dobservacion.observacion;
       this.dparametrosReporte.obsTitular = '';
