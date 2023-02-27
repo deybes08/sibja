@@ -24,5 +24,5 @@ export class PersonaBJA {
     expedido: string;
     establecimiento: string;
     departamento: string;
- 
+    tipo: string;
 }
