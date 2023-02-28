@@ -706,8 +706,8 @@ export class MemorandumComponent implements OnInit {
             if( response.status == 200) {
               swal.fire('Alerta!', `${response.mensaje}`, 'warning');
             } else if (response.status == 201) {
+              this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
               swal.fire('Se habilito correctamente!', `${response.mensaje}`, 'success');
-              this.getAllMemorandums(this.filePersonal.idFilePersonal);
             } else {
               swal.fire('Error al Editar', response.mensaje, 'error');
             }
