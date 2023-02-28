@@ -82,6 +82,7 @@ export class MemorandumComponent implements OnInit {
 
   rutaImagen: string = `${environment.host}/api/uploads/img/`;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
+  verCampoFechaFin: boolean = false;
 
   /*******Para paginador*******/
   itemsPage: number;
@@ -174,8 +175,6 @@ export class MemorandumComponent implements OnInit {
     this.tipoMemorandumService.getTipoMemorandumGrupoTrue(this.tipo)
       .subscribe((response) => {
         this.tipoMemorandums = response;
-        console.log('Tipo:', this.tipo);
-        console.log('Memorandums:', this.tipoMemorandums);
       });
   }
 
@@ -673,8 +672,46 @@ export class MemorandumComponent implements OnInit {
           this.memorandumService.updateBajaMemorandumDesignacion(memorandum)
             .subscribe((response) => {
               swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
-              this.getAllMemorandums(this.filePersonal.idFilePersonal);
+              this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
+              this.close();
             });
+        }
+      });
+  }
+
+  verFecha(tipoMemorandum) {
+    if(tipoMemorandum==null) {
+      this.verCampoFechaFin = false;
+    } else if (tipoMemorandum.verFechaFin) {
+      this.verCampoFechaFin = true;
+    } else {
+      this.verCampoFechaFin = false;
+    }
+  }
+
+  habilitarUltimoMemorandum(memorandum) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `Habilitar ultimo memorandum?.`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, habilitar!'
+    })
+      .then((result) => {
+        if (result.value) {
+          this.memorandumService.updateHabilitarMemorandum(memorandum.empleado.idpersona)
+          .subscribe((response) => {
+            if( response.status == 200) {
+              swal.fire('Alerta!', `${response.mensaje}`, 'warning');
+            } else if (response.status == 201) {
+              swal.fire('Se habilito correctamente!', `${response.mensaje}`, 'success');
+              this.getAllMemorandums(this.filePersonal.idFilePersonal);
+            } else {
+              swal.fire('Error al Editar', response.mensaje, 'error');
+            }
+          });
         }
       });
   }

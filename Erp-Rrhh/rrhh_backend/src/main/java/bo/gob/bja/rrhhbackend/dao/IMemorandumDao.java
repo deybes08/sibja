@@ -71,4 +71,22 @@ public interface IMemorandumDao extends JpaRepository<Memorandum, Long> {
                         + "and tm.grupo_asignacion = true \n"
                         + "and m.idpersona  = :idPersona", nativeQuery = true)
         Memorandum findMemorandumGrupoActivo(Long idPersona);
+
+        @Query(value = "select m.*, 0 as clazz_ \n"
+                        + "from \n"
+                        + "	rrhh.memorandum m \n"
+                        + "inner join rrhh.tipo_memorandum tm \n"
+                        + "	on \n"
+                        + "	m.id_tipo_memorandum = tm.id_tipo_memorandum \n"
+                        + "where \n"
+                        + "	tm.grupo_asignacion \n"
+                        + "	and \n"
+                        + "	tm.ver_fecha_fin = false \n"
+                        + "	and \n"
+                        + "	m.memorandum_activo = false \n"
+                        + "	and \n"
+                        + "	m.idpersona  = :idPersona \n"
+                        + "order by m.id_memorandum desc \n"
+                        + "limit 1;", nativeQuery = true)
+        Memorandum findUltimoMemorandum(Long idPersona);
 }

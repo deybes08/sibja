@@ -73,4 +73,9 @@ public class MemorandumServiceImpl implements IMemorandumService {
     public Memorandum findMemorandumGrupoActivo(Long idPersona) {
         return memorandumDao.findMemorandumGrupoActivo(idPersona);
     }
+
+    @Override
+    public Memorandum findUltimoMemorandum(Long idPersona) {
+        return memorandumDao.findUltimoMemorandum(idPersona);
+    }
 }

@@ -28,4 +28,6 @@ public interface IDocumentoAsignacionService {
     public DocumentoAsignacion findByMemorandumIdMemorandumAndActivoTrue(Long idMemorandum);
 
     public DocumentoAsignacion findByMemorandumIdMemorandum(Long idMemorandum);
+
+    public DocumentoAsignacion findUltimoDocumentoAsignacion(Long idMemorandum);
 }

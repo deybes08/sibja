@@ -41,6 +41,7 @@ import bo.gob.bja.rrhhbackend.services.IAsignacionCentroSaludService;
 import bo.gob.bja.rrhhbackend.services.IAsignacionMunicipioService;
 import bo.gob.bja.rrhhbackend.services.IDocumentoAsignacionService;
 import bo.gob.bja.rrhhbackend.services.IMemorandumDesignacionService;
+import bo.gob.bja.rrhhbackend.services.IMemorandumService;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperCompileManager;
 import net.sf.jasperreports.engine.JasperExportManager;
@@ -63,6 +64,9 @@ public class MemorandumDesignacionRestCtrl {
 
     @Autowired
     private IDocumentoAsignacionService documentoAsignacionService;
+
+    @Autowired
+    private IMemorandumService memorandumService;
 
     @Autowired
     @Qualifier("primaryDataSource")
@@ -379,5 +383,43 @@ public class MemorandumDesignacionRestCtrl {
 
         return memorandumDesignacionService.findByMemorandumsDesignacionByFilePersonal(idFilePersonal,
                 nroMemorandum.toUpperCase(), PageRequest.of(page, 12));
+    }
+
+    @PutMapping("/memorandumDesignacion/habilitar/{id}")
+    public ResponseEntity<?> activarMemorandumDesignacion(@PathVariable Long id) {
+
+        Memorandum memorandumUpdate = null;
+        Memorandum memorandumActual = memorandumService.findByMemorandumActivoTrueAndEmpleadoIdpersona(id);
+        
+        Map<String, Object> response = new HashMap<>();
+
+        if (memorandumActual != null) {
+            /* 204 El servidor cumplió con la solicitud, pero no necesita devolver un cuerpo de entidad. */ 
+            response.put("status", 200);
+            response.put("mensaje",
+                    "No es posible habilitar el memorándum, por que ya tiene un memorándum habilitado");
+            return new ResponseEntity<>(response, HttpStatus.OK);
+        } else {
+
+            try {
+                Memorandum memorandumUltimo = memorandumService.findUltimoMemorandum(id);
+                memorandumUltimo.setMemorandumActivo(true);
+    
+                DocumentoAsignacion documentoAsignacion = documentoAsignacionService.findUltimoDocumentoAsignacion(memorandumUltimo.getIdMemorandum());
+                documentoAsignacion.setActivo(true);
+    
+                memorandumUpdate = memorandumService.save(memorandumUltimo);
+                documentoAsignacionService.save(documentoAsignacion);
+
+                response.put("status", 201);
+                response.put("mensaje", "Se ha habilitado correctamente en la Base de Datos");
+                response.put("memorandum", memorandumUpdate);
+                return new ResponseEntity<>(response, HttpStatus.CREATED);
+            } catch (DataAccessException e) {
+                response.put("mensaje", "Error al actualizar en la base de datos");
+                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+        }
     }
 }

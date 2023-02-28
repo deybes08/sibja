@@ -230,4 +230,15 @@ export class MemorandumService {
       })
     );
   }
+
+  updateHabilitarMemorandum(idPersona: number): Observable<any> {
+    return this.http.put<any>(`${this.hostDesignacion}/habilitar/${idPersona}`, null).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        if( e.error.status == 409) {}
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
 }

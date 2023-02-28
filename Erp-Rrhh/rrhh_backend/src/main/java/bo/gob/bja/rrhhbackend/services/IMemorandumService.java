@@ -28,4 +28,6 @@ public interface IMemorandumService {
     public Memorandum findByMemorandumActivoTrueAndEmpleadoIdpersona(Long IdPersona);
 
     public Memorandum findMemorandumGrupoActivo(Long idPersona);
+
+    public Memorandum findUltimoMemorandum(Long idPersona);
 }
