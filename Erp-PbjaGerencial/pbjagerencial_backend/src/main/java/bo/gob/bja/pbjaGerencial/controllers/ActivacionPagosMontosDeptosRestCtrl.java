@@ -11,7 +11,7 @@ import bo.gob.bja.pbjaGerencial.services.IActivacionPagosMontosDeptosDTOService;
 
 @RestController
 @RequestMapping("/api")
-public class IActivacionPagosMontosDeptosDTORestCtrl {
+public class ActivacionPagosMontosDeptosRestCtrl {
      @Autowired
      private IActivacionPagosMontosDeptosDTOService activacionPagosMontosDeptosDTOService;
 
