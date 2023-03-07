@@ -48,7 +48,8 @@
               <th>TIPO GRUPO</th>
               <th class="text-center">PARA MEDICOS</th>
               <th class="text-center">PARA ADMINISTRATIVOS</th>
-              <th class="text-center">VER FECHA FIN</th>
+              <th class="text-center">TIENE FECHA FIN</th>
+              <th class="text-center">TIPO COMISION</th>
               <th class="text-center">ESTADO</th>
               <th class="text-center">OPCIONES</th>
             </tr>
@@ -78,6 +79,10 @@
                 <td class="text-center">
                   <i class="fa fa-check fa-2x text-green" *ngIf="tipoMemorandum.verFechaFin"></i>
                   <i class="fa fa-times fa-2x text-red" *ngIf="!tipoMemorandum.verFechaFin"></i>
+                </td>
+                <td class="text-center">
+                  <i class="fa fa-check fa-2x text-green" *ngIf="tipoMemorandum.comision"></i>
+                  <i class="fa fa-times fa-2x text-red" *ngIf="!tipoMemorandum.comision"></i>
                 </td>
                 <td class="text-center">
                   <span class="badge badge-green"
@@ -191,7 +196,19 @@
               id="verFechaFin"
               [(ngModel)]="tipoMemorandum.verFechaFin">
               <label for="verFechaFin">
-                Ver fecha fin
+                Tiene fecha fin
+              </label>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="checkbox checkbox-css ml-2">
+              <input 
+              type="checkbox" 
+              name="comision" 
+              id="comision"
+              [(ngModel)]="tipoMemorandum.comision">
+              <label for="verFechaFin">
+                Tipo Comisión
               </label>
             </div>
           </div>

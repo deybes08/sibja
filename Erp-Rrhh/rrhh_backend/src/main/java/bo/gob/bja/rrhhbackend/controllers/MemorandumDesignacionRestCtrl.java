@@ -406,11 +406,14 @@ public class MemorandumDesignacionRestCtrl {
                 memorandumUltimo.setMemorandumActivo(true);
     
                 DocumentoAsignacion documentoAsignacion = documentoAsignacionService.findUltimoDocumentoAsignacion(memorandumUltimo.getIdMemorandum());
-                documentoAsignacion.setActivo(true);
+                
+                if( documentoAsignacion != null) {
+                    documentoAsignacion.setActivo(true);
+                    documentoAsignacionService.save(documentoAsignacion);
+                }
     
                 memorandumUpdate = memorandumService.save(memorandumUltimo);
-                documentoAsignacionService.save(documentoAsignacion);
-
+                
                 response.put("status", 201);
                 response.put("mensaje", "Se ha habilitado correctamente en la Base de Datos");
                 response.put("memorandum", memorandumUpdate);
