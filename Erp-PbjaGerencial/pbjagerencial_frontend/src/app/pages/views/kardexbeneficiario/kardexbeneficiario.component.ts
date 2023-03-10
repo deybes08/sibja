@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit} from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { environment } from '../../../../environments/environment';
 import { Beneficiario } from '../../../entities/beneficiario';
@@ -43,7 +43,6 @@ export class KardexbeneficiarioComponent implements OnInit {
   totalElements:number;
   totalPages:number;
   pageSize:number;
-
 
   constructor(private beneficiarioService: BeneficiarioService, private ngModal:NgbModal, private personaBjaService: PersonaBJAService,
     private kardexbeneficiarioService: KardexbeneficiarioService) {

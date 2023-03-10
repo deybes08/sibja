@@ -27,7 +27,9 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.pbjaGerencial.entities.ParametrosReporte;
+import bo.gob.bja.pbjaGerencial.entitiesDtos.GestionActivacionDTO;
 import bo.gob.bja.pbjaGerencial.entitiesDtos.MesActivacionDTO;
+import bo.gob.bja.pbjaGerencial.entitiesDtos.ObsActivacionDTO;
 import bo.gob.bja.pbjaGerencial.entitiesSecondary.Activacion;
 import bo.gob.bja.pbjaGerencial.services.IActivacionDTOService;
 import net.sf.jasperreports.engine.JRException;
@@ -66,8 +68,18 @@ public class ActivacionRestCtrl {
 	    }
 	    
 	    @GetMapping("/activacion/mesActivacion/{gestion}")
-	    public List<MesActivacionDTO> tipoActivacion(@PathVariable String gestion){
+	    public List<MesActivacionDTO> mesActivacion(@PathVariable String gestion){
 	        return activacionDTOService.listMesActivacionGestion(gestion);
+	    }
+	    
+	    @GetMapping("/activacion/gestionActivacion")
+	    public List<GestionActivacionDTO> gestionActivacion(){
+	        return activacionDTOService.listGestionActivacion();
+	    }
+	    
+	    @GetMapping("/activacion/observacionActivacion/{idactivacion}")
+	    public List<ObsActivacionDTO> observacionActivacion(@PathVariable Integer idactivacion){
+	        return activacionDTOService.listObservacionActivacion(idactivacion);
 	    }
 
 	    @PostMapping("/activacion/observacionesActivacion")
@@ -336,6 +348,124 @@ public class ActivacionRestCtrl {
 		        }
 		
 		        response.setHeader("Content-disposition", "inline; filename=MontosAdeudadosEstablecimientoRedSalud."+parametrosReporte.getTipo());
+		
+		        OutputStream outStream = response.getOutputStream();
+		
+		        if(parametrosReporte.getTipo().equals("pdf")){
+		            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+		        }
+		        if(parametrosReporte.getTipo().equals("xlsx")){
+		            JRXlsxExporter exporter = new JRXlsxExporter();
+		            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+		            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+		            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+		            configuration.setOnePagePerSheet(true);
+		            configuration.setDetectCellType(true);
+		            exporter.setConfiguration(configuration);
+		            exporter.exportReport();
+		        }     
+		        
+			} catch (JRException| SQLException  e) {
+				e.printStackTrace();
+				logger.error("Error");
+				logger.error(e.toString());
+			}
+	    };
+	    
+	    @PostMapping("/activacion/seguimientoObservacionAct")
+	    public void seguimientoObservacionAct(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+	        
+	        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
+	        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
+	        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
+	        Path reporte = Paths.get(rutareporte+"/activacion").resolve("SeguimientoObservacionAct.jrxml").toAbsolutePath(); 
+
+	        File file = ResourceUtils.getFile(reporte.toString());
+	        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+	        Map<String, Object> datos = new HashMap<>();         
+	        datos.put("dirlogo", dirlogo.toString());
+	        datos.put("dirmagua", dirmagua.toString());
+	        datos.put("dirlogopie", dirlogopie.toString());
+	        datos.put("format", parametrosReporte.getTipo());        
+	        datos.put("usuario", parametrosReporte.getUsuario());
+	        
+	        datos.put("idActivacion", parametrosReporte.getIdactivacion());
+	        datos.put("departamento", parametrosReporte.getDepartamento());
+	        datos.put("redSalud", parametrosReporte.getRedSalud());
+	        datos.put("establecimiento", parametrosReporte.getCentroSalud());
+	        datos.put("obsBeneficiario", parametrosReporte.getObsBeneficiario());
+	        datos.put("obsTitular", parametrosReporte.getObsTitular());
+	            
+	        try (Connection conexion = secondaryDataSource.getConnection();){
+	        	
+	        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
+	        
+		        if(parametrosReporte.getTipo().equals("pdf")){
+		            response.setContentType("application/x-pdf");
+		        }else{
+		            response.setContentType("application/vnd.ms-excel");
+		        }
+		
+		        response.setHeader("Content-disposition", "inline; filename=seguimientoObservacionActivacion."+parametrosReporte.getTipo());
+		
+		        OutputStream outStream = response.getOutputStream();
+		
+		        if(parametrosReporte.getTipo().equals("pdf")){
+		            JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+		        }
+		        if(parametrosReporte.getTipo().equals("xlsx")){
+		            JRXlsxExporter exporter = new JRXlsxExporter();
+		            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+		            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+		            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+		            configuration.setOnePagePerSheet(true);
+		            configuration.setDetectCellType(true);
+		            exporter.setConfiguration(configuration);
+		            exporter.exportReport();
+		        }     
+		        
+			} catch (JRException| SQLException  e) {
+				e.printStackTrace();
+				logger.error("Error");
+				logger.error(e.toString());
+			}
+	    };
+	    
+	    @PostMapping("/activacion/detalleActivacionBeneficiario")
+	    public void detalleActivacionBeneficiario(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+	        
+	        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();  
+	        Path dirmagua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();  
+	        Path dirlogopie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();  
+	        Path reporte = Paths.get(rutareporte+"/activacion").resolve("DetalleActivacionBeneficiario.jrxml").toAbsolutePath(); 
+
+	        File file = ResourceUtils.getFile(reporte.toString());
+	        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+	        Map<String, Object> datos = new HashMap<>();         
+	        datos.put("dirlogo", dirlogo.toString());
+	        datos.put("dirmagua", dirmagua.toString());
+	        datos.put("dirlogopie", dirlogopie.toString());
+	        datos.put("format", parametrosReporte.getTipo());        
+	        datos.put("usuario", parametrosReporte.getUsuario());
+	        
+	        datos.put("idActivacion", parametrosReporte.getIdactivacion());
+	        datos.put("departamento", parametrosReporte.getDepartamento());
+	        datos.put("redSalud", parametrosReporte.getRedSalud());
+	        datos.put("establecimiento", parametrosReporte.getCentroSalud());
+	            
+	        try (Connection conexion = secondaryDataSource.getConnection();){
+	        	
+	        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
+	        
+		        if(parametrosReporte.getTipo().equals("pdf")){
+		            response.setContentType("application/x-pdf");
+		        }else{
+		            response.setContentType("application/vnd.ms-excel");
+		        }
+		
+		        response.setHeader("Content-disposition", "inline; filename=seguimientoObservacionActivacion."+parametrosReporte.getTipo());
 		
 		        OutputStream outStream = response.getOutputStream();
 		

@@ -36,7 +36,6 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 // Pages
 import { LoginComponent } from './pages/views/login/login.component';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
-
 @NgModule({
   declarations: [
     AppComponent,
@@ -48,7 +47,7 @@ import { AuthInterceptor } from './interceptors/auth.interceptor';
     PanelComponent,
     FloatSubMenuComponent,
 
-    LoginComponent,
+    LoginComponent
     
   ],
   imports: [

@@ -11,7 +11,6 @@ import lombok.Data;
 
 @Data
 @Entity
-//@Table(name ="Madres", schema = "dbo")
 public class Persona implements Serializable{
 
 	private static final long serialVersionUID = 1L;
@@ -59,4 +58,11 @@ public class Persona implements Serializable{
     private Integer TitularPagoVigente;
     @Column(name = "paraPodado")
     private Integer paraPodado;
+    @Column(name = "Expedido")
+    private String expedido;
+    @Column(name = "Establecimiento")
+    private String establecimiento;
+    @Column(name = "Departamento")
+    private String departamento;
+    private String tipo;
 }

@@ -2,3 +2,7 @@
 @import 'https://fonts.googleapis.com/css?family=Open+Sans:300,400,600,700';
 
 @import 'assets/css/default/app.min.css';
+
+@import "~ng-zorro-antd/select/style/index.min.css";
+
+@import "~@angular/material/prebuilt-themes/indigo-pink.css";

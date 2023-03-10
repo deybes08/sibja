@@ -5,7 +5,7 @@
   [(ngModel)]="dgestion" name="gestion"
   (ngModelChange)="getFiltroGestion(dgestion);" *ngIf="mostrarDatos" >
   <option value="undefined" selected >Gestion</option>
-  <option *ngFor="let dato of dgestions" [value]="dato.id">{{dato.desc}}</option>
+  <option *ngFor="let dato of dgestions" [value]="dato.gestion">{{dato.gestion}}</option>
   </select>
 
   <button header class="btn btn-md m-r-10 btn-success" (click)="activarInaguracion(mActivar)" *ngIf="mostrar" ><i class="fa fa-check-circle h5 m-0"></i> INICIAR</button>
@@ -594,7 +594,7 @@
         <img class="img" [src]="this.recurso + '/img/logo/logo.png'" alt="">
       </div>
       <div class="col-md-6">
-        <img class="img" [src]="this.recurso + '/img/logo/logoPresidencia1.png'" src="./assets/img/logo/logoPresidencia1.png" alt="">
+        <img class="img" [src]="this.recurso + '/img/logo/logoPresidencia1.png'" alt="">
       </div>
     </div>
     <div class="row col-md-12 justify-content-center align-items-center">

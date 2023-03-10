@@ -5,9 +5,10 @@
         <div class="col-md-2"> 
           <div class="input-group">
             <label class="col-form-label text-right p-r-5">Gestion : </label>
-            <select class="form-control" [(ngModel)]="dgestion" name="dgestion" >
+            <select class="form-control" [(ngModel)]="dgestion" name="dgestion" 
+            (ngModelChange)="getTipoActivacion()">
               <option value="undefined" selected>Todos</option>
-              <option *ngFor="let dato of dgestions" [value]="dato.id">{{dato.desc}}</option>
+              <option *ngFor="let dato of dgestions" [value]="dato.gestion">{{dato.gestion}}</option>
             </select>
           </div>
         </div>  
@@ -16,7 +17,7 @@
           <div class="input-group">
             <label class="col-form-label text-right p-r-5">Tipo Activacion : </label>
             <select class="form-control" [(ngModel)]="dtipoactivacion" name="dtipoactivacion" 
-            (ngModelChange)="getTipoActivacion()">
+            (ngModelChange)="getActivacionTipo()">
               <option value="undefined" selected>Todos</option>
               <option *ngFor="let dato of dtipoactivacions" [value]="dato.id">{{dato.desc}}</option>
             </select>

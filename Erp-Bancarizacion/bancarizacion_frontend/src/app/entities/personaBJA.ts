@@ -21,6 +21,8 @@ export class PersonaBJA {
     cuentaBancariaUsuario: string;
     titularPagoVigente: number;
     paraPodado: number;
-
- 
+    expedido: string;
+    establecimiento: string;
+    departamento: string;
+    tipo: string;
 }

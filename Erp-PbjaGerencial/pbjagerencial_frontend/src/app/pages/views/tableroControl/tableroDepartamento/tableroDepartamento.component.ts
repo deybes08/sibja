@@ -1,3 +1,4 @@
+import { ActivacionService } from './../../activacion/activacion.service';
 import { environment } from './../../../../../environments/environment';
 import { PresupuestoActivacion } from './../../../../entities/presupuestoActivacion';
 import { Component, OnInit, ViewEncapsulation } from '@angular/core';
@@ -16,6 +17,7 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { TableroDepartamentoService } from './tableroDepartamento.service';
 import { TempInaguracion } from './../../../../entities/tempInaguracion';
 import { timer } from 'rxjs';
+import { GestionActivacionDTO } from './../../../../entities/gestionActivacionDTO';
 
 @Component({
   selector: 'app-tableroDepartamento',
@@ -109,8 +111,7 @@ export class TableroDepartamentoComponent implements OnInit {
 
 
   /*filtros dashboard*/
-  dgestions = [];
-  dgestion: string;
+  dgestions: GestionActivacionDTO[];
   mostrar: boolean = false;
   mostrarDatos: boolean = false;
   anio = new Date().getFullYear();
@@ -140,7 +141,8 @@ export class TableroDepartamentoComponent implements OnInit {
     private presupuestoActivacionService: PresupuestoActivacionService,
     private usuarioService: UsuarioService,
     private ngModal: NgbModal,
-    private tableroDepartamentoService: TableroDepartamentoService
+    private tableroDepartamentoService: TableroDepartamentoService,
+    private activacionService: ActivacionService,
   ) {
     this.modalOptions = {
       backdrop: 'static',
@@ -152,10 +154,16 @@ export class TableroDepartamentoComponent implements OnInit {
 
   ngOnInit() {
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
-    this.dgestions = [{id:'2022',desc:'2022'},{id:'2023',desc:'2023'}];
-
+    this.getGestionActivacion();
     this.getTempInaguracionActivos(this.anio);
     this.initializeChart();
+  }
+
+  getGestionActivacion() { 
+    this.activacionService.getGestionActivacion()
+    .subscribe((response) => {
+      this.dgestions = response;
+    });
   }
 
   //graficos chart

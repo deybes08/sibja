@@ -1,0 +1,87 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}" panelClass="m-0" bodyClass="p-5">
+  <div class="row p-b-5">
+
+    <div class="col-md-2"> 
+      <div class="input-group">
+        <label class="col-form-label text-right p-r-5">Gestion : </label>
+        <select class="form-control" [(ngModel)]="dgestion" name="dgestion" 
+          (ngModelChange)="getMesActivacion(); dparametrosReporte.gestion = dgestion">
+          <option value="undefined" selected>Todos</option>
+          <option *ngFor="let dato of dgestions" [value]="dato.gestion">{{dato.gestion}}</option>
+        </select>
+      </div>
+    </div>  
+
+    <div class="col-md-2"> 
+      <div class="input-group">
+        <label class="col-form-label text-right p-r-5">Mes Activacion : </label>
+        <select class="form-control" [(ngModel)]="dactivacion" name="dactivacion" 
+          (ngModelChange)="dparametrosReporte.mes = dactivacion.id; ddepartamento=undefined; dredSalud=undefined">
+          <option value="undefined" selected>Todos</option>
+          <option *ngFor="let dato of dactivacions" [ngValue]="dato">{{dato.mes}}</option>
+        </select>
+      </div>
+    </div>  
+
+    <div class="col-md-3"> 
+      <div class="input-group">
+        <label class="col-form-label text-right p-r-5">Departamento : </label>
+        <select class="form-control" [(ngModel)]="ddepartamento" name="departamento" 
+        (ngModelChange)="getAllRedSaluds(ddepartamento); dparametrosReporte.departamento = ddepartamento.codigo">
+          <option value="undefined" selected>Todos</option>
+          <option *ngFor="let dato of ddepartamentos" [ngValue]="dato">{{dato.descripcion}}</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="col-md-3 "> 
+      <div class="input-group">
+        <label class="col-form-label text-right p-r-5">Red de Salud : </label>
+        <select class="form-control" [(ngModel)]="dredSalud" name="redSalud" 
+        (ngModelChange)="getAllCentroSaluds(dredSalud); dparametrosReporte.redSalud = dredSalud.codigo">
+          <option value="undefined" selected>Todos</option>
+          <option *ngFor="let dato of dredSaluds" [ngValue]="dato">{{dato.nombre}}</option>
+        </select>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row p-b-5">      
+
+    <div class="col-md-5 "> 
+      <div class="input-group">
+        <label class="col-form-label text-right p-r-5">Centro de Salud : </label>
+        <nz-select nzShowSearch nzPlaceHolder="Seleccione un Centro de Salud" name="centroSalud" [(ngModel)]="dcentroSalud" 
+        (ngModelChange)="dparametrosReporte.centroSalud = dcentroSalud.codigo">
+        <nz-option *ngFor="let dato of dcentroSaluds" [nzLabel]="dato.nombre" [nzValue]="dato"> </nz-option>
+        </nz-select>
+      </div>
+    </div> 
+
+    <div class="col-md-4">
+      
+    </div>
+
+    <div class="col-md-3 text-right">
+      <button class="btn btn-danger m-l-5" type="button" (click)="getCargarReporte('pdf')" title="Generar Pdf"><i class="fa fa-file-pdf"></i> Pdf </button>   
+      <button class="btn btn-success m-l-5" type="button" (click)="getCargarReporte('xlsx')" title="Generar Excel con Formato"><i class="fa fa-file-excel"></i> Excel </button>
+      <button class="btn btn-outline-success m-l-5" type="button" (click)="getCargarReporteExcel('xlsx')" title="Generar Excel sin Formato"><i class="fa fa-file-excel"></i> Excel </button>
+    </div>   
+
+  </div>  
+
+  <hr class="m-5"/>
+
+  <div class="row-fluid p-t-10" data-scrollbar="true" data-height="280px">
+    <div class="alert alert-info" *ngIf="carga">
+      <span class="spinner align-bottom"></span> <br>
+      <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>
+        
+    </div> 
+    <div id="pdfvizualizador"></div>
+
+  </div>   
+</panel>
+<!-- end panel --> 

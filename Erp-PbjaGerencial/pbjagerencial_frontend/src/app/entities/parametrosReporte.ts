@@ -13,5 +13,7 @@ export class ParametrosReporte {
     usuario: string;
     medico: string;
     idactivacion: number;
+    obsBeneficiario: string;
+    obsTitular: string;    
 
 }
