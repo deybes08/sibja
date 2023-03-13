@@ -7,5 +7,5 @@ export class TipoMemorandum {
     grupoAsignacion: Boolean;
     estado: boolean;
     verFechaFin: boolean;
-    comision: boolean;
+    asignacionMunicipio: string;
 }

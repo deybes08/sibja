@@ -26,4 +26,6 @@ public interface IUnidadOrganizacionalService {
     public List<UnidadOrganizacional> infraestructuraPorUsuario(String usuario);
     
     public List<UnidadOrganizacional> infraestructuraPorUsuarioCompleto(String usuario);
+
+    public UnidadOrganizacional findByInfraestructura(Long idInfraestructura);
 }

@@ -139,6 +139,7 @@ public class TipoMemorandumRestCtrl {
             tipoMemorandumActual.setGrupoAsignacion(tipoMemorandum.getGrupoAsignacion());
             tipoMemorandumActual.setHabilitarParaAdministrativo(tipoMemorandum.getHabilitarParaAdministrativo());
             tipoMemorandumActual.setVerFechaFin(tipoMemorandum.getVerFechaFin());
+            tipoMemorandumActual.setAsignacionMunicipio(tipoMemorandum.getAsignacionMunicipio());
 
             tipoMemorandumUpdate = tipoMemorandumService.save(tipoMemorandumActual);
         } catch (DataAccessException e) {

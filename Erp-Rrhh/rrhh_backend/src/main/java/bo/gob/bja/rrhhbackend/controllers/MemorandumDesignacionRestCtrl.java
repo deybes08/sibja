@@ -137,6 +137,10 @@ public class MemorandumDesignacionRestCtrl {
             memorandumDesignacion.setFechaRegistro(LocalDate.now());
 
             memorandumDesignacionNew = memorandumDesignacionService.save(memorandumDesignacion);
+
+            if( memorandumDesignacion.getTipoMemorandum().getAsignacionMunicipio().equals("AUTOMATICO") ) {
+                
+            }
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
