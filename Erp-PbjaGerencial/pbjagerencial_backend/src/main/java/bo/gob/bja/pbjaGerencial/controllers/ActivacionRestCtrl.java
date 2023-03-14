@@ -449,6 +449,9 @@ public class ActivacionRestCtrl {
 	        datos.put("dirlogopie", dirlogopie.toString());
 	        datos.put("format", parametrosReporte.getTipo());        
 	        datos.put("usuario", parametrosReporte.getUsuario());
+	        datos.put("gestion", parametrosReporte.getGestion());
+	        datos.put("tipoactivacion", parametrosReporte.getTipoActivacion());
+	        datos.put("activacion", parametrosReporte.getActivacion());
 	        
 	        datos.put("idActivacion", parametrosReporte.getIdactivacion());
 	        datos.put("departamento", parametrosReporte.getDepartamento());

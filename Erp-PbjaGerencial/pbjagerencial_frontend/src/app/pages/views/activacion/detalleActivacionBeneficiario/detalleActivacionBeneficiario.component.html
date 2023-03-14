@@ -6,7 +6,7 @@
       <div class="input-group">
         <label class="col-form-label text-right p-r-5">Gestion : </label>
         <select class="form-control" [(ngModel)]="dgestion" name="dgestion" 
-        (ngModelChange)="getTipoActivacion();        
+        (ngModelChange)="dparametrosReporte.gestion = dgestion; getTipoActivacion();        
         ddepartamento=undefined; dredSalud=undefined; dcentroSalud=undefined">
           <option value="undefined" selected>Todos</option>
           <option *ngFor="let dato of dgestions" [value]="dato.gestion">{{dato.gestion}}</option>
@@ -18,7 +18,7 @@
       <div class="input-group">
         <label class="col-form-label text-right p-r-5">Tipo Activacion : </label>
         <select class="form-control" [(ngModel)]="dtipoactivacion" name="dtipoactivacion" 
-        (ngModelChange)="getActivacionTipo()">
+        (ngModelChange)="dparametrosReporte.tipoActivacion = dtipoactivacion; getActivacionTipo()">
           <option value="undefined" selected>Todos</option>
           <option *ngFor="let dato of dtipoactivacions" [value]="dato.id">{{dato.desc}}</option>
         </select>
@@ -29,7 +29,7 @@
       <div class="input-group">
         <label class="col-form-label text-right p-r-5">Activacion : </label>
         <select class="form-control" [(ngModel)]="dactivacion" name="dactivacion" 
-        (ngModelChange)="dparametrosReporte.idactivacion = dactivacion.idActivacion;
+        (ngModelChange)="dparametrosReporte.idactivacion = dactivacion.idActivacion; dparametrosReporte.activacion = dactivacion.tipoActivacion;
         ddepartamento=undefined; dredSalud=undefined; dcentroSalud=undefined">
           <option value="undefined" selected>Todos</option>
           <option *ngFor="let dato of dactivacions" [ngValue]="dato">{{dato.tipoActivacion}}</option>
