@@ -31,6 +31,8 @@ import {getArchivoTamanioUnidad, getTamanioArchivo, validarTipoArchivo} from '..
 import {HttpEventType} from '@angular/common/http';
 import {Location} from '@angular/common';
 import {Opciones} from '../../../components/cabecera-perfil/Opciones';
+import { UnidadOrganizacionalService } from '../unidad-organizacional/unidad-organizacional.service';
+import { UnidadOrganizacional } from '../../../entities/unidadorganizacional';
 
 @Component({
   selector: 'app-memorandum',
@@ -64,6 +66,7 @@ export class MemorandumComponent implements OnInit {
   municipio: Municipio = new Municipio();
   asignacionesMemorandum: AsignacionMunicipio[];
   asignacionMunicipio: AsignacionMunicipio;
+  unidadOrganizacional: UnidadOrganizacional;
 
   total: number = 0;
   titulo: string;
@@ -122,7 +125,8 @@ export class MemorandumComponent implements OnInit {
     private infraestructuraService: InfraestructuraService,
     private provinciaService: ProvinciaService,
     private municipioService: MunicipioService,
-    private reporteKardexMunicipioService: ReporteKardexMunicipioService
+    private reporteKardexMunicipioService: ReporteKardexMunicipioService,
+    private unidadOrganizacionalService: UnidadOrganizacionalService
   ) {
     this.modalOptions = {
       backdrop: 'static',
@@ -349,6 +353,23 @@ export class MemorandumComponent implements OnInit {
 
     this.memorandumService.createMemorandumDesignacion(this.memorandumDesignacion)
       .subscribe((response) => {
+        if(memorandumDesignacion.tipoMemorandum.asignacionMunicipio=='AUTOMATICO') {
+          this.unidadOrganizacionalService.getUnidadOrganizacional(memorandumDesignacion.infraestructura.idInfraestructura)
+          .subscribe((responseData) => {
+            this.unidadOrganizacional = responseData;
+
+            this.asignacionMunicipio = new AsignacionMunicipio();
+            this.asignacionMunicipio.memorandumDesignacion = response.memorandumDesignacion;
+            this.asignacionMunicipio.activo = true;
+
+            this.asignacionMunicipio.municipio = responseData.municipio;
+
+            this.memorandumService.createAsignacionMunicipio(this.asignacionMunicipio)
+              .subscribe((response) => {
+                console.log(`${response.mensaje}`)
+              });
+          });
+        }
         this.ngModal.dismissAll();
         this.getTipoListaMemorandums();
         this.getAllMemorandums(this.filePersonal.idFilePersonal);

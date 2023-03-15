@@ -1,5 +1,6 @@
 import { DireccionAdministrativa } from './direccionadministrativa';
 import { Infraestructura } from './infraestructura';
+import { Municipio } from './Municipio';
 
 export class UnidadOrganizacional {
     iduo:                 number;        
@@ -13,4 +14,5 @@ export class UnidadOrganizacional {
     idda:                 number;
     direccionAdministrativa: DireccionAdministrativa;
     infraestructura: Infraestructura;
+    municipio: Municipio;
 }
