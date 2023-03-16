@@ -6,6 +6,7 @@ let serverHost = 'http://localhost'
 export const environment = {
   production: false,
   host: `${serverHost}:8780/app-seguridad`,
+  hostGerencial: `${serverHost}:8786/app-pbjaGerencial`,
   recurso: '../../../../assets/',
   entorno: 'dev'
 };

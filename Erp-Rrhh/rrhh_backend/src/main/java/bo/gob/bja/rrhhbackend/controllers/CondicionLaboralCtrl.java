@@ -139,15 +139,19 @@ public class CondicionLaboralCtrl {
 
         List<Adenda> listAdendaActivos = adendaService.findByContratoAndEstadoTrue(contrato);
 
+        List<Adenda> listAdendaAdendas = adendaService.findByContrato(contrato);
+
         if (listAdendaActivos.isEmpty()) {
             try {
                 recindirCondicionLaboralNew = recindirCondicionLaboralService.save(recindirCondicionLaboral);
+                
+                if (listAdendaAdendas.isEmpty())  contrato.setAdenda(false);
+                else   contrato.setAdenda(true);
 
-                condicionLaboralActual.setEstado(false);
-                condicionLaboralService.save(condicionLaboralActual);
-
-                contratoService.actulaizarFechaVigencia(recindirCondicionLaboral.getFechaRescindir(),
-                        contrato.getIdCondicionLaboral());
+                contrato.setEstado(false);
+                contrato.setFechaVigencia(recindirCondicionLaboral.getFechaRescindir());
+                contratoService.save(contrato);
+                
             } catch (DataAccessException e) {
                 response.put("mensaje", "Error al realizar la consulta en la base de datos");
                 response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
@@ -169,7 +173,6 @@ public class CondicionLaboralCtrl {
     public ResponseEntity<?> create(@RequestBody Contrato contrato) {
         Contrato contratonew = null;
         Map<String, Object> response = new HashMap<>();
-
         try {
             contrato.setFechaVigencia(contrato.getFechaFin());
             contratonew = contratoService.save(contrato);

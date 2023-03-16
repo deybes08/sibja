@@ -5,7 +5,8 @@ import { LoginComponent } from './pages/views/login/login.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'login', pathMatch: 'full' },
-  { path: 'login', component: LoginComponent, data: { title: 'LOGIN' }}
+  { path: 'login', component: LoginComponent, data: { title: 'LOGIN' }},
+
 ];
 
 @NgModule({

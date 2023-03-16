@@ -42,6 +42,10 @@ import { NvD3Module } from 'ng2-nvd3';
 import 'd3';
 import 'nvd3';
 
+//nzSelect
+import { NZ_I18N, es_ES } from 'ng-zorro-antd/i18n';
+import { NzSelectModule } from 'ng-zorro-antd/select';
+
 // Pages
 import { HomeComponent } from './pages/views/home/home.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
@@ -69,9 +73,11 @@ import { ObservacionActComponent } from './pages/views/activacion/observacionAct
 import { TableroControlComponent } from './pages/views/tableroControl/tableroNacional/tableroControl.component';
 import { DeudaEstablecimientoRedSaludComponent } from './pages/views/activacion/deudaEstablecimientoRedSalud/deudaEstablecimientoRedSalud.component';
 import { DeudaEstablecimientoDeptoComponent } from './pages/views/activacion/deudaEstablecimientoDepto/deudaEstablecimientoDepto.component';
-import { SeguimientoObsActRedSaludComponent } from './pages/views/activacion/seguimientoObsActRedSalud/seguimientoObsActRedSalud.component';
-import { SeguimientoObsActDeptoComponent } from './pages/views/activacion/seguimientoObsActDepto/seguimientoObsActDepto.component';
 import { TableroDepartamentoComponent } from './pages/views/tableroControl/tableroDepartamento/tableroDepartamento.component';
+import { ObservacionAtendidaActRedSaludComponent } from './pages/views/activacion/observacionAtendidaActRedSalud/observacionAtendidaActRedSalud.component';
+import { ObservacionAtendidaActDeptoComponent } from './pages/views/activacion/observacionAtendidaActDepto/observacionAtendidaActDepto.component';
+import { SeguimientoObservacionActComponent } from './pages/views/activacion/seguimientoObservacionAct/seguimientoObservacionAct.component';
+import { DetalleActivacionBeneficiarioComponent } from './pages/views/activacion/detalleActivacionBeneficiario/detalleActivacionBeneficiario.component';
 
 @NgModule({
   declarations: [
@@ -105,11 +111,13 @@ import { TableroDepartamentoComponent } from './pages/views/tableroControl/table
     SeguimientoActPagEstablecimientoComponent,
     KardexbeneficiarioComponent,
     ObservacionActComponent,
-    SeguimientoObsActDeptoComponent,
-    SeguimientoObsActRedSaludComponent,
+    ObservacionAtendidaActDeptoComponent,
+    ObservacionAtendidaActRedSaludComponent,
     DeudaEstablecimientoDeptoComponent,
     DeudaEstablecimientoRedSaludComponent,
-    TableroDepartamentoComponent
+    TableroDepartamentoComponent,
+    SeguimientoObservacionActComponent,
+    DetalleActivacionBeneficiarioComponent
 
   ],
   imports: [
@@ -129,7 +137,9 @@ import { TableroDepartamentoComponent } from './pages/views/tableroControl/table
     //pipes
     PipesModule,
     //chars 
-    NvD3Module
+    NvD3Module,
+    //nzselect
+    NzSelectModule
   ],
   providers: [
     Title, 
@@ -138,7 +148,9 @@ import { TableroDepartamentoComponent } from './pages/views/tableroControl/table
     {provide: LocationStrategy, useClass: HashLocationStrategy},
     
     {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
-    {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true}    
+    {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true},   
+
+    { provide: NZ_I18N, useValue: es_ES }
   ],
   bootstrap: [AppComponent]
 })

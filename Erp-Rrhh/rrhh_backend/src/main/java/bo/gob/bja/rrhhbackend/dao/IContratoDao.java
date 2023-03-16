@@ -33,7 +33,7 @@ public interface IContratoDao extends JpaRepository<Contrato, Long> {
     @Query(value = "update \n"
 	+ "rrhh.contrato \n"
     + "set \n"
-	+ "fecha_vigencia = :fechaFin, adenda = true\n"
+	+ "fecha_vigencia = :fechaFin \n"
     + "where \n"
 	+ "id_condicion_laboral = :idCondicionLaboral", nativeQuery = true)
     void actulaizarFechaVigencia(LocalDate fechaFin, Long idCondicionLaboral);

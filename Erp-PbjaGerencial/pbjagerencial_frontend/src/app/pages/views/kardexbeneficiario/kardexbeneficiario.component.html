@@ -10,16 +10,21 @@
 
       <div class="col-md-5">
           <div class="input-group">
-              <label class="col-form-label text-right p-r-10">Beneficiario :  </label>
+              <label class="col-form-label text-right p-r-10">Beneficiario(a) :  </label>
               <input type="text" class="form-control" name="buscar" [(ngModel)]="buscar" (keyup.enter)="this.pagina = 0 ; getPersonaBja(buscar)" placeholder="Ingrese Ci. o Nombre Completo">
               <span class="input-group-append">
                   <button class="btn btn-info" type="button" (click)="this.pagina = 0 ; getPersonaBja(buscar)"><i class="fa fa-search"></i></button>
               </span>
           </div>
       </div>
-      <div class="col-md-4 text-right m-t-5" *ngIf="mostrar && dpersonaBJA.abonoCuenta != 'NO' && !mostrarlista">
-        <a href="javascript:void(0)" class="btn btn-sm btn-info m-r-5" (click)="amDocumentos(dpersonaBJA, amdocumentos)" title="Ver Documentos"><i class="fa fa-file-lines"></i> Documentos</a>
-        <a href="javascript:void(0)" class="btn btn-sm btn-warning m-l-5" (click)="obsBeneficiario(dpersonaBJA, obs)" title="Observacion Beneficiario"><i class="fa fa-question-circle"></i> Observacion</a>
+      <div class="col-md-4 text-right m-t-5">
+        <a href="javascript:void(0)" class="btn btn-sm btn-warning m-r-5" (click)="getAllPersonasBja(); mostrarlista=true" title="Volver" *ngIf="mostrar && !mostrarlista">
+          <i class="fa fa-arrow-circle-left"></i> 
+        </a>
+        <div *ngIf="mostrar && dpersonaBJA.abonoCuenta != 'NO' && !mostrarlista">
+          <a href="javascript:void(0)" class="btn btn-sm btn-info m-r-5 m-l-5" (click)="amDocumentos(dpersonaBJA, amdocumentos)" title="Ver Documentos"><i class="fa fa-file-lines"></i> Documentos</a>
+          <a href="javascript:void(0)" class="btn btn-sm btn-warning m-l-5" (click)="obsBeneficiario(dpersonaBJA, obs)" title="Observacion Beneficiario"><i class="fa fa-question-circle"></i> Observacion</a>
+        </div>
       </div>
   </div>
 
@@ -37,23 +42,27 @@
           <table class="table table-hover table-stripet" *ngIf="dpersonasBJA?.length>0">
               <thead>
                   <tr>
-                      <th>Nro.</th>
+                      <th>Nro.</th> 
+                      <th>Id Beneficiario(a)</th> 
                       <th>Nombre Completo</th>                        
-                      <th>Documento Identidad</th>
-                      <th>Codigo Unico</th>  
-                      <th>Fecha Nacimiento</th>
+                      <th>Documento Identidad</th>       
+                      <th>Establecimiento</th> 
+                      <th>Tipo</th> 
                       <th>Opciones</th>
                   </tr>
               </thead>
               <tbody>
-                  <tr *ngFor="let personabja of dpersonasBJA|
-                      slice: pageSize| 
-                      slice: 0:itemsPage; let i = index">
+                  <tr *ngFor="let personabja of dpersonasBJA| slice: pageSize| slice: 0:itemsPage; let i = index">
                       <td>{{i + 1}}</td>
-                      <td>{{personabja.nombreCompleto}}</td>  
-                      <td>{{personabja.documentoIdentidad}}</td>  
-                      <td>{{personabja.codigoUnico}}</td>      
-                      <td>{{personabja.fechaNacimiento}}</td>  
+                      <td> <span class="label label-success f-s-10"> {{personabja.id}}</span></td> 
+                      <td> <b class="text-info"> {{personabja.nombreCompleto}} </b> <br>
+                        <b>Fecha Nacimiento: </b> {{personabja.fechaNacimiento}}
+                      </td>  
+                      <td>{{personabja.documentoIdentidad}} <b>{{personabja.expedido}}</b></td>                             
+                      <td>{{personabja.establecimiento}}</td>  
+                      <td>
+                        <span class="f-s-10 label " [ngClass]="{'label-info': personabja.tipo == 'Madre', 'label-warning': personabja.tipo == 'Tutor'}"> {{personabja.tipo}}</span>                     
+                      </td>  
                       <td> 
                         <a href="javascript:void(0)" class="btn btn-sm btn-success" (click)="getElegirPersonaBja(personabja)" title="Elegir beneficiario"><i class="fa fa-check-circle"> Elegir</i></a>
                       </td>   
@@ -74,22 +83,17 @@
   <div class="row p-t-10 p-l-10 p-r-10" *ngIf="mostrar  && !mostrarlista">
     <div class="col-md-9 p-r-5">
       <div class="form-group row m-b-0">
-        <label class="col-form-label col-xs-7 col-lg-6 p-b-5"><b>Fecha Nacimiento : </b>  {{dpersonaBJA.fechaNacimiento}}</label>
-        <label class="col-form-label col-xs-4 col-lg-3 p-b-5"><b>Carnet : </b>  {{dpersonaBJA.documentoIdentidad}}</label>
+        <label class="col-form-label col-xs-12 col-lg-8 p-b-5"><b>Apellidos y Nombres : </b>  {{dpersonaBJA.primerApellido}} {{dpersonaBJA.segundoApellido}} {{dpersonaBJA.tercerApellido}} {{dpersonaBJA.primerNombre}} {{dpersonaBJA.segundoNombre}} {{dpersonaBJA.tercerNombre}}</label>
+        <label class="col-form-label col-xs-4 col-lg-4 p-b-5"><b>Carnet : </b>  {{dpersonaBJA.documentoIdentidad}} <b> {{dpersonaBJA.expedido}} </b> </label>
 
-        <label class="col-form-label col-xs-12 col-lg-6 p-b-5"><b>Apellidos y Nombres : </b>  {{dpersonaBJA.primerApellido}} {{dpersonaBJA.segundoApellido}} {{dpersonaBJA.tercerApellido}} {{dpersonaBJA.primerNombre}} {{dpersonaBJA.segundoNombre}} {{dpersonaBJA.tercerNombre}}</label>
+        <label class="col-form-label col-xs-7 col-lg-3 p-b-5"><b>Fecha Nacimiento : </b>  {{dpersonaBJA.fechaNacimiento}}</label>
         <label class="col-form-label col-xs-4 col-lg-2 p-b-5"><b>Celular : </b>  {{dpersonaBJA.celular}}</label>
-        <label class="col-form-label col-xs-7 col-lg-4 p-b-5"><b>Correo Electronico : </b>  {{dpersonaBJA.email}}</label>
-
-        <label class="col-form-label col-xs-12 col-lg-6 p-b-5" *ngIf="dpersonaBJA.tipoCuenta == '1'" ><b>Tipo Cuenta : </b> Caja Ahorro Banco Union  </label>
-        <label class="col-form-label col-xs-12 col-lg-6 p-b-5" *ngIf="dpersonaBJA.tipoCuenta == '2'" ><b>Tipo Cuenta : </b> Banca Bono Juana Azurduy </label>
-
+        <!--label class="col-form-label col-xs-7 col-lg-6 p-b-5"><b>Correo Electronico : </b>  {{dpersonaBJA.email}}</label-->
         <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario == '0'"><b>Cuenta Banco : </b>  Sin Cuenta Bancaria</label>
         <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != '0' && dpersonaBJA.abonoCuenta == 'NO'"><b>Cuenta Banco : </b>  {{dpersonaBJA.cuentaBancariaUsuario}}</label>
         <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.cuentaBancariaUsuario != '0' && dpersonaBJA.abonoCuenta != 'NO'"><b>Cuenta Banco : </b>  {{dpersonaBJA.cuentaBancaria}}</label>
 
-
-        <label class="col-form-label col-xs-7 col-lg-4 p-b-5"><b > Tipo : </b> 
+        <label class="col-form-label col-xs-6 col-lg-2 p-b-5"><b > Tipo : </b> 
           <b class="text-success" *ngIf="dpersonaBJA.paraPodado == 0 || dpersonaBJA.paraPodado == 1"> Familia </b>
           <b class="text-primary" *ngIf="dpersonaBJA.paraPodado == 2"> Casa Hogar </b>
           <b class="text-info" *ngIf="dpersonaBJA.paraPodado == 3"> Centro de Acogida </b>
@@ -97,6 +101,12 @@
           <b class="text-warning" *ngIf="dpersonaBJA.paraPodado == 5"> Centro Penitenciario </b>
         </label>
 
+        <label class="col-form-label col-xs-12 col-lg-3 p-b-5" ><b>Departamento : </b>  {{dpersonaBJA.departamento}}</label>
+
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" ><b>Establecimiento : </b>  {{dpersonaBJA.establecimiento}}</label>
+
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.tipoCuenta == '1'" ><b>Tipo Cuenta : </b> Caja Ahorro Banco Union  </label>
+        <label class="col-form-label col-xs-12 col-lg-4 p-b-5" *ngIf="dpersonaBJA.tipoCuenta == '2'" ><b>Tipo Cuenta : </b> Banca Bono Juana Azurduy </label>
         
       </div>
     </div>
