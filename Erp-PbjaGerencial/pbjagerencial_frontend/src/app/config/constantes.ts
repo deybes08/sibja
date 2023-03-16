@@ -1,5 +1,3 @@
-import { Activacion } from './../entities/activacion';
-import { NgbDateStruct } from "@ng-bootstrap/ng-bootstrap";
 import { ParametrosReporte } from "../entities/parametrosReporte";
 
 export var siglaSistema = "app-pbjaGerencial";

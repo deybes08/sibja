@@ -1,0 +1,152 @@
+// Core Module
+import { Router, NavigationEnd, ActivatedRoute } from '@angular/router';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
+import { BrowserModule, Title } from '@angular/platform-browser';
+import { AppRoutingModule } from './app-routing.module';
+import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
+import { NgModule } from '@angular/core';
+import { FormsModule, ReactiveFormsModule } from '@angular/forms';
+import { MatSortModule, MatTableModule, MatNativeDateModule, MatInputModule, MAT_DATE_LOCALE } from '@angular/material';
+import * as global from './config/globals';
+
+import { MatDatepickerModule } from '@angular/material/datepicker';
+import { MatMomentDateModule } from '@angular/material-moment-adapter';
+
+// Main Component
+import { AppComponent } from './app.component';
+import { HeaderComponent } from './components/header/header.component';
+import { SidebarComponent } from './components/sidebar/sidebar.component';
+import { SidebarRightComponent } from './components/sidebar-right/sidebar-right.component';
+import { TopMenuComponent } from './components/top-menu/top-menu.component';
+import { FooterComponent } from './components/footer/footer.component';
+import { PanelComponent } from './components/panel/panel.component';
+import { FloatSubMenuComponent } from './components/float-sub-menu/float-sub-menu.component';
+
+// Component Module
+import { LoadingBarRouterModule } from '@ngx-loading-bar/router';
+import { SweetAlert2Module } from '@sweetalert2/ngx-sweetalert2';
+import { PerfectScrollbarModule } from 'ngx-perfect-scrollbar';
+import { PERFECT_SCROLLBAR_CONFIG } from 'ngx-perfect-scrollbar';
+import { PerfectScrollbarConfigInterface } from 'ngx-perfect-scrollbar';
+import { HashLocationStrategy, LocationStrategy } from '@angular/common';
+const DEFAULT_PERFECT_SCROLLBAR_CONFIG: PerfectScrollbarConfigInterface = {
+  suppressScrollX: true
+};
+
+// http
+import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
+
+//pipes
+import { PipesModule } from 'w-ng5';
+import { SafePipe } from './components/pipeSanitizine/safe.pipe';
+
+//Chars nvd3
+import { NvD3Module } from 'ng2-nvd3';
+import 'd3';
+import 'nvd3';
+
+// Pages
+import { HomeComponent } from './pages/views/home/home.component';
+import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
+import { UsuarioComponent } from './pages/views/usuario/usuario.component';
+import { TokenInterceptor } from './interceptors/token.interceptor';
+import { AuthInterceptor } from './interceptors/auth.interceptor';
+import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
+import { CausaComponent } from './pages/views/causa/causa.component';
+import { ProductoComponent } from './pages/views/producto/producto.component';
+import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-sedem.component';
+import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.component';
+import { PaqueteComponent } from './pages/views/paquete/paquete.component';
+import { PaqueteDepartamentoComponent } from './pages/views/paquete-departamento/paquete-departamento.component';
+import { TipoPuntoDistribucionComponent } from './pages/views/tipo-punto-distribucion/tipo-punto-distribucion.component';
+import { ParentescoComponent } from './pages/views/parentesco/parentesco.component';
+import { PuntoDistribucionComponent } from './pages/views/punto-distribucion/punto-distribucion.component';
+import { TitularSuppvComponent } from './pages/views/titular-suppv/titular-suppv.component';
+import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.component';
+import { TipoBeneficiarioComponent } from './pages/views/tipo-beneficiario/tipo-beneficiario.component';
+import { AdministradorSuppvComponent } from './pages/views/administrador-suppv/administrador-suppv.component';
+import { TipoEmbarazoComponent } from './pages/views/tipo-embarazo/tipo-embarazo.component';
+import { CausaAutorizacionSubsidioComponent } from './pages/views/causa-autorizacion-subsidio/causa-autorizacion-subsidio.component';
+import { TipoAreaComponent } from './pages/views/tipo-area/tipo-area.component';
+
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    HeaderComponent,
+    SidebarComponent,
+    SidebarRightComponent,
+    TopMenuComponent,
+    FooterComponent,
+    PanelComponent,
+    FloatSubMenuComponent,
+    SafePipe,
+    HomeComponent,
+    UsuarioComponent,
+    PerfilusuarioComponent,
+    TipoFamiliaComponent,
+    CausaComponent,
+    ProductoComponent,
+    TipoPaqueteComponent,
+    ConvenioSedemComponent,
+    PaqueteComponent,
+    PaqueteDepartamentoComponent,
+    TipoPuntoDistribucionComponent,
+    ParentescoComponent,
+    PuntoDistribucionComponent,
+    TitularSuppvComponent,
+    BeneficiarioComponent,
+    TipoBeneficiarioComponent,
+    AdministradorSuppvComponent,
+    TipoEmbarazoComponent,
+    CausaAutorizacionSubsidioComponent,
+    TipoAreaComponent
+  ],
+  imports: [
+    AppRoutingModule,
+    BrowserAnimationsModule,
+    BrowserModule,
+    FormsModule,
+    LoadingBarRouterModule,
+    MatSortModule,
+    MatTableModule,
+    NgbModule,
+    PerfectScrollbarModule,
+    ReactiveFormsModule,
+    SweetAlert2Module.forRoot(),
+    //http
+    HttpClientModule,
+    //pipes
+    PipesModule,
+    //chars
+    NvD3Module,
+    //material componentes
+    MatDatepickerModule,
+    MatNativeDateModule,
+    MatMomentDateModule,
+    MatInputModule,
+  ],
+  providers: [
+    Title,
+    {provide: MAT_DATE_LOCALE, useValue: 'es-BO'},
+    {provide: PERFECT_SCROLLBAR_CONFIG,
+    useValue: DEFAULT_PERFECT_SCROLLBAR_CONFIG},
+    {provide: LocationStrategy, useClass: HashLocationStrategy},
+    {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
+    {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true},
+    MatDatepickerModule,
+    MatNativeDateModule
+  ],
+  bootstrap: [AppComponent]
+})
+
+export class AppModule {
+  constructor(private router: Router, private titleService: Title, private route: ActivatedRoute) {
+    router.events.subscribe((e) => {
+      if (e instanceof NavigationEnd) {
+        var title = 'PBJA  | ' + this.route.snapshot.firstChild.data['title'];
+        this.titleService.setTitle(title);
+      }
+    });
+  }
+}

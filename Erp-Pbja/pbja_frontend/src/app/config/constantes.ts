@@ -1,4 +1,4 @@
-export var siglaSistema = "app-pbja";
+export var siglaSistema = "app-pbja_suppv";
 export var descripcionSistema = "Subsidio Universal";
 
 export const eliminar = ({
