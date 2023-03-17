@@ -33,6 +33,7 @@ import {Location} from '@angular/common';
 import {Opciones} from '../../../components/cabecera-perfil/Opciones';
 import { UnidadOrganizacionalService } from '../unidad-organizacional/unidad-organizacional.service';
 import { UnidadOrganizacional } from '../../../entities/unidadorganizacional';
+import { OrganigramaDetalleService } from '../organigrama-detalle/organigrama-detalle.service';
 
 @Component({
   selector: 'app-memorandum',
@@ -67,6 +68,9 @@ export class MemorandumComponent implements OnInit {
   asignacionesMemorandum: AsignacionMunicipio[];
   asignacionMunicipio: AsignacionMunicipio;
   unidadOrganizacional: UnidadOrganizacional;
+  unidadesOrganizacionales: UnidadOrganizacional[];
+  unidadOrganizacionalSeleccionado: UnidadOrganizacional;
+  orgranigramaDetalle: OrganigramaDetalle;
 
   total: number = 0;
   titulo: string;
@@ -126,7 +130,8 @@ export class MemorandumComponent implements OnInit {
     private provinciaService: ProvinciaService,
     private municipioService: MunicipioService,
     private reporteKardexMunicipioService: ReporteKardexMunicipioService,
-    private unidadOrganizacionalService: UnidadOrganizacionalService
+    private unidadOrganizacionalService: UnidadOrganizacionalService,
+    private organigramaDetaleService: OrganigramaDetalleService
   ) {
     this.modalOptions = {
       backdrop: 'static',
@@ -678,6 +683,20 @@ export class MemorandumComponent implements OnInit {
     }
   }
 
+  finalizarMemorandumComisionAdministrativo(memorandum, mFinComisionAdm) {
+    if( memorandum.cerrado ) {
+      this.getAllUnidadOrganizacional();
+      this.ngModal.open(mFinComisionAdm, this.modalOptionsAsignar);
+      this.memorandum = memorandum;
+    } else {
+      swal.fire(
+        'Alerta',
+        `<b>No es posible finalizar, por que el memorandum aun se encuentra ABIERTO</b>`,
+        'warning'
+      );
+    }
+  }
+
   bajaMemorandum(memorandum) {
     swal.fire({
       title: 'Estás seguro?',
@@ -694,6 +713,36 @@ export class MemorandumComponent implements OnInit {
             .subscribe((response) => {
               swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
               this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
+              this.close();
+            });
+        }
+      });
+  }
+
+  bajaMemorandumComision(memorandum) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `Dar de baja el memorandúm: ${memorandum.nroMemorandum}?.`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, dar de Baja!'
+    })
+      .then((result) => {
+        if (result.value) {
+          this.memorandumService.updateBajaMemorandumDesignacion(memorandum)
+            .subscribe((response) => {
+              this.orgranigramaDetalle = this.condicionLaboral.organigramaDetalle;
+              this.orgranigramaDetalle.unidadorganizacional = this.unidadOrganizacionalSeleccionado;
+
+              this.organigramaDetaleService.updateOrganigramaDetalle(this.orgranigramaDetalle)
+              .subscribe((responseOrganigramaDetalle) => {
+
+                swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+                console.log(responseOrganigramaDetalle.mensaje);
+                this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
+              });
               this.close();
             });
         }
@@ -735,5 +784,12 @@ export class MemorandumComponent implements OnInit {
           });
         }
       });
+  }
+
+  getAllUnidadOrganizacional() {
+    this.unidadOrganizacionalService.getAllUnidadOrganizacional()
+    .subscribe((response) => {
+      this.unidadesOrganizacionales = response;
+    });
   }
 }

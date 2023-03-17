@@ -16,4 +16,8 @@ export class UnidadOrganizacionalService {
   getUnidadOrganizacional(idInfraestructura: number): Observable<UnidadOrganizacional> {
     return this.http.get<UnidadOrganizacional>(`${this.host}/byInfraestructura/${idInfraestructura}`);
   }
+
+  getAllUnidadOrganizacional(): Observable<UnidadOrganizacional[]> {
+    return this.http.get<UnidadOrganizacional[]>(this.host);
+  }
 }

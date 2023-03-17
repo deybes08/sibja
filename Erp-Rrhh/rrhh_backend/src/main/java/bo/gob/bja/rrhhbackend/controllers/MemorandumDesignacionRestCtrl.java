@@ -429,4 +429,18 @@ public class MemorandumDesignacionRestCtrl {
             }
         }
     }
+
+    @GetMapping("/memorandumDesignacion/activo/activo/{id}")
+    public ResponseEntity<?> findMemorandumActivMemorandumDesignacion(@PathVariable Long id) {
+
+        Memorandum memorandumUltimo = memorandumService.findUltimoMemorandum(id);
+
+        Map<String, Object> response = new HashMap<>();
+
+        response.put("status", 201);
+        response.put("mensaje", "busqueda exitosa");
+        response.put("memorandum", memorandumUltimo);
+
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
 }
