@@ -46,7 +46,15 @@
                   {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
                 </div>
                 <div class="stats-desc text-white-lighter text-center mt-1">
-                  <h5 class="boton">{{ contratoInformacion.fechaInicio + ' - ' + contratoInformacion.fechaFin }}</h5>
+                  <h5>{{ contratoInformacion.organigramaDetalle.unidadorganizacional.descripcion }}</h5>
+                </div>
+                <div class="stats-desc text-white-lighter text-center mt-1">
+                  <span class="badge badge-pill bg-info mr-2">
+                    Del: {{ contratoInformacion.fechaIngreso | date: 'dd-MM-yyyy'}}
+                  </span>
+                  <span class="badge badge-pill bg-info">
+                    Al: {{ contratoInformacion.fechaFin | date: 'dd-MM-yyyy'}}
+                  </span>
                 </div>
               </div>
             </div>
@@ -120,11 +128,11 @@
               'bg-success': memorandumDesignacion.memorandumActivo}">
                 <td class="text-right">{{i + 1}}</td>
                 <td>
-                  <b>{{memorandumDesignacion.fechaRecepcion | date: 'dd/MM/yyyy'}}</b>
+                  <b>{{memorandumDesignacion.fechaRecepcion | date: 'dd-MM-yyyy'}}</b>
                 </td>
                 <td>
                   <b *ngIf="memorandumDesignacion.fechaFin!=null">
-                    {{ memorandumDesignacion.fechaFin| date: 'dd/MM/yyyy' }}
+                    {{ memorandumDesignacion.fechaFin| date: 'dd-MM-yyyy' }}
                   </b>
                   <b *ngIf="memorandumDesignacion.fechaFin==null">
                     No tiene fecha fin

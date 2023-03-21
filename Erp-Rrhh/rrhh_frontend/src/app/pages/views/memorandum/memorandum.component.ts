@@ -34,6 +34,8 @@ import {Opciones} from '../../../components/cabecera-perfil/Opciones';
 import { UnidadOrganizacionalService } from '../unidad-organizacional/unidad-organizacional.service';
 import { UnidadOrganizacional } from '../../../entities/unidadorganizacional';
 import { OrganigramaDetalleService } from '../organigrama-detalle/organigrama-detalle.service';
+import { ItemMunicipio } from '../../../entities/ItemMunicipio';
+import { ItemMunicipioService } from '../item-municipio/item-municipio.service';
 
 @Component({
   selector: 'app-memorandum',
@@ -71,6 +73,7 @@ export class MemorandumComponent implements OnInit {
   unidadesOrganizacionales: UnidadOrganizacional[];
   unidadOrganizacionalSeleccionado: UnidadOrganizacional;
   orgranigramaDetalle: OrganigramaDetalle;
+  itemMunicipio: ItemMunicipio;
 
   total: number = 0;
   titulo: string;
@@ -131,7 +134,8 @@ export class MemorandumComponent implements OnInit {
     private municipioService: MunicipioService,
     private reporteKardexMunicipioService: ReporteKardexMunicipioService,
     private unidadOrganizacionalService: UnidadOrganizacionalService,
-    private organigramaDetaleService: OrganigramaDetalleService
+    private organigramaDetaleService: OrganigramaDetalleService,
+    private itemMunicipioServicie: ItemMunicipioService
   ) {
     this.modalOptions = {
       backdrop: 'static',
@@ -279,7 +283,6 @@ export class MemorandumComponent implements OnInit {
       } else {
         this.memorandumService.getAllMemorandumActivo(this.empleado.idpersona)
         .subscribe((response) => {
-          console.log(response);
           if(response) {
             swal.fire('Alerta', `<b>Tienes un memorandum activo, no puedes hacer un nuevo registro</b>`, 'warning');
           } else {
@@ -373,6 +376,7 @@ export class MemorandumComponent implements OnInit {
               .subscribe((response) => {
                 console.log(`${response.mensaje}`)
               });
+            this.getCondicionLaboral();
           });
         }
         this.ngModal.dismissAll();
@@ -739,9 +743,20 @@ export class MemorandumComponent implements OnInit {
               this.organigramaDetaleService.updateOrganigramaDetalle(this.orgranigramaDetalle)
               .subscribe((responseOrganigramaDetalle) => {
 
-                swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
-                console.log(responseOrganigramaDetalle.mensaje);
-                this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
+                this.itemMunicipioServicie.gitItemMunicipioByMemorandum(response.memorandumDesignacion.idMemorandum)
+                .subscribe((responseItemMunicipio) => {
+                  this.itemMunicipio = responseItemMunicipio;
+                  this.itemMunicipio.estado = false;
+
+                  this.itemMunicipioServicie.updateItemMunicipio(this.itemMunicipio)
+                  .subscribe((responseUpdateItemMunicipio) => {
+                    console.log(responseUpdateItemMunicipio.mensaje);
+                    swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+                    this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
+                    this.getCondicionLaboral();
+                    console.log(responseOrganigramaDetalle.mensaje);
+                  })
+                })
               });
               this.close();
             });
