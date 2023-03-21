@@ -1,0 +1,38 @@
+
+import { environment } from './../../../../../environments/environment';
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable, throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import swal from 'sweetalert2';
+import { formatdatepicker } from '../../../../config/constantes';
+@Injectable({
+    providedIn: 'root'
+  })
+export class PersonaBJAService {
+
+    private host = `${environment.host}/api/personaBja`;
+
+    constructor(private http: HttpClient) { }
+    //revisar busqueda de personas DTO mal formado reestructurar
+/*
+    formatdatepicker = formatdatepicker;
+
+    getBuscarPersonaBja(buscarBeneficiario: BuscarBeneficiario): Observable<PersonaBJA[]> {
+      return this.http.post<PersonaBJA[]>(`${this.host}/buscar`, buscarBeneficiario);
+    }
+
+    getBuscarPersonaPorParametros(buscarBeneficiario: BuscarBeneficiario): Observable<any> {
+      var documento = buscarBeneficiario.nroDocumento;
+      if(buscarBeneficiario.complemento != undefined && buscarBeneficiario.complemento != '') {
+        documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
+      }
+      return this.http.get<any>(`${this.host}/buscar/${documento}/${formatdatepicker(buscarBeneficiario.fechaNacimiento)}`).pipe(
+        catchError(e => {
+          console.log(e.error.mensaje);
+          swal.fire('Cuidado', e.error.mensaje, 'warning');
+          return throwError(e);
+        })
+      );
+    }*/
+}

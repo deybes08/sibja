@@ -8,7 +8,7 @@ import { UploadService } from '../upload/upload.service';
 import { environment } from '../../../../environments/environment';
 import { HttpEventType } from '@angular/common/http';
 import { LoginService } from '../login/login.service';
-import { EmpleadoService } from '../empleado/empleado.service';
+import { EmpleadoService } from '../services/empleado/empleado.service';
 import { Empleado } from '../../../entities/empleado';
 
 @Component({

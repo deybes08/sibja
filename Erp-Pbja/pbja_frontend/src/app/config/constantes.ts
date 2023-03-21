@@ -1,5 +1,5 @@
-export var siglaSistema = "app-pbja_suppv";
-export var descripcionSistema = "Subsidio Universal";
+export var siglaSistema = "app-pbja";
+export var descripcionSistema = "Programa Bono Juana Azurduy";
 
 export const eliminar = ({
     title: 'Estás seguro?',

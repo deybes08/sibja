@@ -2,50 +2,46 @@ import { CommonModule } from '@angular/common';
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
-import { CausaComponent } from './pages/views/causa/causa.component';
-import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-sedem.component';
 import { HomeComponent } from './pages/views/home/home.component';
-import { ProductoComponent } from './pages/views/producto/producto.component';
-import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
-import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.component';
-// Home
+import { BeneficiarioComponent } from './pages/views/suupv/beneficiario/beneficiario.component';
+import { CausaComponent } from './pages/views/suupv/causa/causa.component';
+import { ConvenioSedemComponent } from './pages/views/suupv/convenio-sedem/convenio-sedem.component';
+import { PaqueteDepartamentoComponent } from './pages/views/suupv/paquete-departamento/paquete-departamento.component';
+import { PaqueteComponent } from './pages/views/suupv/paquete/paquete.component';
+import { ParentescoComponent } from './pages/views/suupv/parentesco/parentesco.component';
+import { ProductoComponent } from './pages/views/suupv/producto/producto.component';
+import { PuntoDistribucionComponent } from './pages/views/suupv/punto-distribucion/punto-distribucion.component';
+import { TipoBeneficiarioComponent } from './pages/views/suupv/tipo-beneficiario/tipo-beneficiario.component';
+import { TipoEmbarazoComponent } from './pages/views/suupv/tipo-embarazo/tipo-embarazo.component';
+import { TipoFamiliaComponent } from './pages/views/suupv/tipo-familia/tipo-familia.component';
+import { TipoPaqueteComponent } from './pages/views/suupv/tipo-paquete/tipo-paquete.component';
+import { TipoPuntoDistribucionComponent } from './pages/views/suupv/tipo-punto-distribucion/tipo-punto-distribucion.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
-import { PaqueteComponent } from './pages/views/paquete/paquete.component';
-import { PaqueteDepartamentoComponent } from './pages/views/paquete-departamento/paquete-departamento.component';
-import { TipoPuntoDistribucionComponent } from './pages/views/tipo-punto-distribucion/tipo-punto-distribucion.component';
-import { ParentescoComponent } from './pages/views/parentesco/parentesco.component';
-import { TitularSuppvComponent } from './pages/views/titular-suppv/titular-suppv.component';
-import { PuntoDistribucionComponent } from './pages/views/punto-distribucion/punto-distribucion.component';
-import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.component';
-import { TipoBeneficiarioComponent } from './pages/views/tipo-beneficiario/tipo-beneficiario.component';
-import { AdministradorSuppvComponent } from './pages/views/administrador-suppv/administrador-suppv.component';
-import { TipoEmbarazoComponent } from './pages/views/tipo-embarazo/tipo-embarazo.component';
-import { CausaAutorizacionSubsidioComponent } from './pages/views/causa-autorizacion-subsidio/causa-autorizacion-subsidio.component';
-import { TipoAreaComponent } from './pages/views/tipo-area/tipo-area.component';
+
 
 const routes: Routes = [
   { path: '', redirectTo: 'home', pathMatch: 'full' },
   { path: 'usuario', component: UsuarioComponent, canActivate:[AuthGuard], data: { title: 'Usuario' } },
   { path: 'perfil', component: PerfilusuarioComponent, canActivate:[AuthGuard], data: { title: 'Perfil Usuario' } },
   { path: 'home', component: HomeComponent, canActivate:[AuthGuard], data: {title: 'Home' } },
-  { path: 'tipoFamilia', component: TipoFamiliaComponent, canActivate:[AuthGuard], data: { title: 'Tipo Familia' } },
+  //suppv
   { path: 'causa', component: CausaComponent, canActivate: [AuthGuard], data: { title: 'Causa' } },
-  { path: 'producto', component: ProductoComponent, canActivate: [AuthGuard], data: { title: 'Producto' } },
-  { path: 'tipoPaquete', component: TipoPaqueteComponent, canActivate: [AuthGuard], data: { title: 'Tipo Paquete' } },
-  { path: 'convenioSedem', component: ConvenioSedemComponent, canActivate: [AuthGuard], data: { title: 'Convenio Sedem' } },
-  { path: 'paquete', component: PaqueteComponent, canActivate: [AuthGuard], data: { title: 'Paquete' } },
-  { path: 'paqueteDepartamento', component: PaqueteDepartamentoComponent, canActivate: [AuthGuard], data: { title: 'Paquete Departamento' } },
-  { path: 'tipoPuntoDistribucion', component: TipoPuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Tipo Punto Distribucion' } },
+  { path: 'tipoFamilia', component: TipoFamiliaComponent, canActivate:[AuthGuard], data: { title: 'Tipo Familia' } },
   { path: 'parentesco', component: ParentescoComponent, canActivate: [AuthGuard], data: { title: 'Parentesco' } },
-  { path: 'titularSuppv/:idsubsidio', component: TitularSuppvComponent, canActivate: [AuthGuard], data: { title: 'Titular SUPPV' } },
-  { path: 'puntoDistribucion', component: PuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Punto Distribucion' } },
-  { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
+  { path: 'tipoPaquete', component: TipoPaqueteComponent, canActivate: [AuthGuard], data: { title: 'Tipo Paquete' } },
+  { path: 'tipoPuntoDistribucion', component: TipoPuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Tipo Punto Distribucion' } },
   { path: 'tipoBeneficiario', component: TipoBeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Tipo Beneficiario' } },
-  { path: 'administradorSuppv/:ipdersona', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador Suppv' } },
   { path: 'tipoEmbarazo', component: TipoEmbarazoComponent, canActivate: [AuthGuard], data: { title: 'Tipo Embarazo' } },
-  { path: 'causaAutorizacionSubsidio', component: CausaAutorizacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Causa Autorizacion Subsidio' } },
-  { path: 'tipoArea', component: TipoAreaComponent, canActivate: [AuthGuard], data: { title: 'Tipo Area' } },
+  { path: 'paquete', component: PaqueteComponent, canActivate: [AuthGuard], data: { title: 'Paquete' } },
+  { path: 'producto', component: ProductoComponent, canActivate: [AuthGuard], data: { title: 'Producto' } },
+  { path: 'convenioSedem', component: ConvenioSedemComponent, canActivate: [AuthGuard], data: { title: 'Convenio Sedem' } },
+  { path: 'paqueteDepartamento', component: PaqueteDepartamentoComponent, canActivate: [AuthGuard], data: { title: 'Paquete Departamento' } },
+  { path: 'puntoDistribucion', component: PuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Punto Distribucion' } },
+
+//rev
+  { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
+
 ];
 
 @NgModule({

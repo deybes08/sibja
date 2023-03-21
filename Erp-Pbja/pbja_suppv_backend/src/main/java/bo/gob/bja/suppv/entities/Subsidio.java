@@ -41,7 +41,7 @@ public class Subsidio implements Serializable{
     private Boolean subsidioCompleto;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne(fetch = FetchType.LAZY)	
     @JoinColumn(name = "idInscripcion")
     private Embarazo embarazo;
 

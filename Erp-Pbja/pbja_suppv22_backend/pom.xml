@@ -10,10 +10,10 @@
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>bo.gob.bja</groupId>
-	<artifactId>app-pbja</artifactId>
+	<artifactId>app-suppv22</artifactId>
 	<version>1</version>
-	<name>pbja</name>
-	<description>Programa Bono Juana Azurduy pbja</description>
+	<name>suppv22</name>
+	<description>Programa Bono Juana Azurduy suppv22</description>
 
 	<properties>
 		<java.version>11</java.version>
