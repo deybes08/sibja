@@ -71,3 +71,5 @@ export const keySedem = 'ewAiAE4ATwBNAEIAUgBFAF8AVQBTAFUAQQBSAEkATwAiADoAIgBBAEQ
 export const httpOptionsPDF = {
   responseType: 'arraybuffer' as 'json',
 };
+
+export const dfechaActual = (new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()).toISOString().split('T')[0]).toString();

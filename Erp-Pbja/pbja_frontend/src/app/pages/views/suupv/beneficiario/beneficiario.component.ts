@@ -1,6 +1,6 @@
 import { DatePipe } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
-import { NgbDateStruct, NgbModal, NgbModalOptions } from "@ng-bootstrap/ng-bootstrap";
+import { NgbDateStruct, NgbModal, NgbModalOptions, NgbDatepickerI18n, NgbDateParserFormatter } from "@ng-bootstrap/ng-bootstrap";
 import swal from "sweetalert2";
 import { Beneficiario } from "../../../../entities/bja/beneficiario";
 import { BeneficiarioCondicion } from "../../../../entities/bja/beneficiarioCondicion";
@@ -19,16 +19,24 @@ import { TipoDocumentoService } from "../../services/tipo-documento/tipo-documen
 import { TipoBeneficiarioService } from "../tipo-beneficiario/tipo-beneficiario.service";
 import { BeneficiarioService } from "./beneficiario.service";
 
+
+import { I18n, CustomDatepickerI18nService, CustomDateParserFormatter } from './../../../../config/datepicker-i18n.module';
+import { dfechaActual } from "../../../../config/constantes";
+
 @Component({
   selector: "app-beneficiario",
   templateUrl: "./beneficiario.component.html",
+  providers: [I18n,
+                {provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService},
+                { provide: NgbDateParserFormatter, useClass: CustomDateParserFormatter }
+              ]
 })
 export class BeneficiarioComponent implements OnInit {
 
   //personasBja: PersonaBJA[];
   //gestantesSuppv: GestanteSuppv[];
   //gestanteSuppv: GestanteSuppv;
-  //buscarBeneficiario: BuscarBeneficiario = new BuscarBeneficiario();
+  buscarBeneficiario = {nroDocumento:'', complemento:'',fechaNacimiento: undefined};
   beneficiario: Beneficiario = new Beneficiario();
   tipoDocumentos: TipoDocumento[];
   generos: Genero[];
@@ -83,33 +91,28 @@ export class BeneficiarioComponent implements OnInit {
     private asignacionTitularSuppvService: AsignacionTitularSuppvService,
     private paisService: PaisService
   ) {
-
     this.modalOptions = {
       backdrop: "static",
       backdropClass: "customBackdrop",
       keyboard: false,
       size: "xl",
     };
+
+    this.fechaLimitInicio = { year: Number(new Date().getFullYear()) - 100, month: 1, day: 1 };
+    this.fechaLimitFin = { year: Number(new Date().getFullYear()) - 10, month: 12, day: 31 };
   }
 
   ngOnInit() {
-    /*this.buscarBeneficiario = new BuscarBeneficiario();
-    this.buscarBeneficiario.nroDocumento = '';
-    this.buscarBeneficiario.fechaNacimiento = undefined;
-    this.buscarBeneficiario.complemento = '';*/
     this.pipe = new DatePipe("en-US");
     this.estadoBoton = true;
 
     this.rutaAdministradorSuppv = '/administradorSuppv';
 
-    let fechaActual = new Date();
-    this.fechaLimitInicio = { year: Number(fechaActual.getFullYear()) - 100, month: 1, day: 1 };
-    this.fechaLimitFin = { year: Number(fechaActual.getFullYear()) - 10, month: 12, day: 31 };
-
-    this.getAllTipoDocumentos();
+    //revisar
+   /* this.getAllTipoDocumentos();
     this.getAllGenero();
     this.getAllPais();
-    this.getAllTipoBeneficiarios();
+    this.getAllTipoBeneficiarios();*/
   }
 
   getBuscarBeneficiario() {

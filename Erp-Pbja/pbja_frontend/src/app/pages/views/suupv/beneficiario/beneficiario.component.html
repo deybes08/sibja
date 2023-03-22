@@ -24,17 +24,16 @@
                     placeholder="Complemento"
                     >
                     <input 
-                    type="date"
                     class="form-control" 
                     placeholder="dd/mm/yyyy" 
+                    name="fecnac"
                     ngbDatepicker 
                     #fechaN="ngbDatepicker" 
                     [minDate]="fechaLimitInicio"
                     [maxDate]="fechaLimitFin"
                     [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
-                    (click)="fechaN.toggle()"  
-                    [disabled]="false"
-                    readonly>
+                    (keyup.enter)="getBeneficiario()" 
+                     />
                     <button 
                     class="btn btn-primary fa fa-calendar" 
                     (click)="fechaN.toggle()" 
