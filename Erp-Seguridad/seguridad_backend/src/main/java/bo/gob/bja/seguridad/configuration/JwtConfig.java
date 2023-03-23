@@ -1,6 +1,6 @@
 package bo.gob.bja.seguridad.configuration;
 
-public class JwtConfig {
+public class JwtConfig { 
     public static final String RSA_PRIVADA = "-----BEGIN RSA PRIVATE KEY-----\n"
             + "MIIEpQIBAAKCAQEAuCWjUqeQT0xrYz6mFLU5Qy+fs05Q0LQO3BqWuylMmaA9RoVG\n"
             + "mqtE4q1qYqfYtnnjOl0t/hTprIsc1K0A0FDoxOgez2rFLvRQ6KQZx0HgPmhHgowP\n"

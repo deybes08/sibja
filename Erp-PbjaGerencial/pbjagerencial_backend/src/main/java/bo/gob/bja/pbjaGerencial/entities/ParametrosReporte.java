@@ -20,5 +20,7 @@ public class ParametrosReporte{
     private Integer idactivacion;
     private String obsBeneficiario;
     private String obsTitular;    
+    private String tipoActivacion;
+    private String activacion;
 
 }

@@ -1,5 +1,3 @@
-import { Activacion } from './../entities/activacion';
-import { NgbDateStruct } from "@ng-bootstrap/ng-bootstrap";
 import { ParametrosReporte } from "../entities/parametrosReporte";
 
 export var siglaSistema = "app-pbjaGerencial";
@@ -74,6 +72,8 @@ export const verificadorFiltroReporte = function(parametrosReporte:ParametrosRep
     let nuevoParametroReporte = new ParametrosReporte();
     nuevoParametroReporte.tipo = parametrosReporte.tipo;
     nuevoParametroReporte.usuario = parametrosReporte.usuario;
+    nuevoParametroReporte.tipoActivacion = parametrosReporte.tipoActivacion;
+    nuevoParametroReporte.activacion = parametrosReporte.activacion;
 
     if (parametrosReporte.fechaInicio === undefined || parametrosReporte.fechaInicio === "undefined"){
         nuevoParametroReporte.fechaInicio = '2015-01-01';

@@ -15,5 +15,7 @@ export class ParametrosReporte {
     idactivacion: number;
     obsBeneficiario: string;
     obsTitular: string;    
+    tipoActivacion: string;
+    activacion: string;
 
 }

@@ -1,4 +1,5 @@
-import { Parametricas } from "./Parametricas";
+import { Parametricas } from './parametricas';
+
 
 export class Genero extends Parametricas{
 }

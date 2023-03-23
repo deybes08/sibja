@@ -38,7 +38,6 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 
 //pipes
 import { PipesModule } from 'w-ng5';
-import { SafePipe } from './components/pipeSanitizine/safe.pipe';
 
 //Chars nvd3
 import { NvD3Module } from 'ng2-nvd3';
@@ -51,23 +50,19 @@ import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.comp
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { TokenInterceptor } from './interceptors/token.interceptor';
 import { AuthInterceptor } from './interceptors/auth.interceptor';
-import { TipoFamiliaComponent } from './pages/views/tipo-familia/tipo-familia.component';
-import { CausaComponent } from './pages/views/causa/causa.component';
-import { ProductoComponent } from './pages/views/producto/producto.component';
-import { ConvenioSedemComponent } from './pages/views/convenio-sedem/convenio-sedem.component';
-import { TipoPaqueteComponent } from './pages/views/tipo-paquete/tipo-paquete.component';
-import { PaqueteComponent } from './pages/views/paquete/paquete.component';
-import { PaqueteDepartamentoComponent } from './pages/views/paquete-departamento/paquete-departamento.component';
-import { TipoPuntoDistribucionComponent } from './pages/views/tipo-punto-distribucion/tipo-punto-distribucion.component';
-import { ParentescoComponent } from './pages/views/parentesco/parentesco.component';
-import { PuntoDistribucionComponent } from './pages/views/punto-distribucion/punto-distribucion.component';
-import { TitularSuppvComponent } from './pages/views/titular-suppv/titular-suppv.component';
-import { BeneficiarioComponent } from './pages/views/beneficiario/beneficiario.component';
-import { TipoBeneficiarioComponent } from './pages/views/tipo-beneficiario/tipo-beneficiario.component';
-import { AdministradorSuppvComponent } from './pages/views/administrador-suppv/administrador-suppv.component';
-import { TipoEmbarazoComponent } from './pages/views/tipo-embarazo/tipo-embarazo.component';
-import { CausaAutorizacionSubsidioComponent } from './pages/views/causa-autorizacion-subsidio/causa-autorizacion-subsidio.component';
-import { TipoAreaComponent } from './pages/views/tipo-area/tipo-area.component';
+import { TipoFamiliaComponent } from './pages/views/suupv/tipo-familia/tipo-familia.component';
+import { CausaComponent } from './pages/views/suupv/causa/causa.component';
+import { ProductoComponent } from './pages/views/suupv/producto/producto.component';
+import { TipoPaqueteComponent } from './pages/views/suupv/tipo-paquete/tipo-paquete.component';
+import { ConvenioSedemComponent } from './pages/views/suupv/convenio-sedem/convenio-sedem.component';
+import { PaqueteComponent } from './pages/views/suupv/paquete/paquete.component';
+import { PaqueteDepartamentoComponent } from './pages/views/suupv/paquete-departamento/paquete-departamento.component';
+import { TipoPuntoDistribucionComponent } from './pages/views/suupv/tipo-punto-distribucion/tipo-punto-distribucion.component';
+import { ParentescoComponent } from './pages/views/suupv/parentesco/parentesco.component';
+import { PuntoDistribucionComponent } from './pages/views/suupv/punto-distribucion/punto-distribucion.component';
+import { BeneficiarioComponent } from './pages/views/suupv/beneficiario/beneficiario.component';
+import { TipoBeneficiarioComponent } from './pages/views/suupv/tipo-beneficiario/tipo-beneficiario.component';
+import { TipoEmbarazoComponent } from './pages/views/suupv/tipo-embarazo/tipo-embarazo.component';
 
 
 @NgModule({
@@ -80,7 +75,6 @@ import { TipoAreaComponent } from './pages/views/tipo-area/tipo-area.component';
     FooterComponent,
     PanelComponent,
     FloatSubMenuComponent,
-    SafePipe,
     HomeComponent,
     UsuarioComponent,
     PerfilusuarioComponent,
@@ -94,13 +88,9 @@ import { TipoAreaComponent } from './pages/views/tipo-area/tipo-area.component';
     TipoPuntoDistribucionComponent,
     ParentescoComponent,
     PuntoDistribucionComponent,
-    TitularSuppvComponent,
     BeneficiarioComponent,
     TipoBeneficiarioComponent,
-    AdministradorSuppvComponent,
-    TipoEmbarazoComponent,
-    CausaAutorizacionSubsidioComponent,
-    TipoAreaComponent
+    TipoEmbarazoComponent
   ],
   imports: [
     AppRoutingModule,
