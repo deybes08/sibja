@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite thread-count="1" name="Failed suite [Surefire suite]" verbose="0">
+  <test thread-count="1" name="Surefire test(failed)" verbose="0">
+    <classes>
+      <class name="bo.gob.bja.pbja.IntegracionTest">
+        <methods>
+          <include name="springTestContextBeforeTestClass"/>
+          <include name="updateSubsidio"/>
+          <include name="indexPaqueteHabilitado"/>
+          <include name="indexSuspencionSubsidio"/>
+          <include name="createDetalleCausa"/>
+          <include name="createSuspencionSubsidio"/>
+          <include name="showDetalleCausa"/>
+          <include name="deleteSuspencionSubsidio"/>
+          <include name="deleteDetalleCausa"/>
+          <include name="springTestContextAfterTestClass"/>
+          <include name="deleteSubsidio"/>
+          <include name="setup"/>
+          <include name="createPaqueteHabilitado"/>
+          <include name="deleteControlSubsidio"/>
+          <include name="createControlSubsidio"/>
+          <include name="deletePaqueteHabilitado"/>
+          <include name="springTestContextPrepareTestInstance"/>
+          <include name="springTestContextBeforeTestMethod"/>
+          <include name="showSubsidio"/>
+          <include name="showSuspencionSubsidio"/>
+          <include name="createSubsidio"/>
+          <include name="updateSuspencionSubsidio"/>
+          <include name="indexDetalleCausa"/>
+          <include name="updatePaqueteHabilitado"/>
+          <include name="updateDetalleCausa"/>
+          <include name="updateControlSubsidio"/>
+          <include name="indexSubsidio"/>
+          <include name="showPaqueteHabilitado"/>
+          <include name="showControlSubsidio"/>
+          <include name="indexControlSubsidio"/>
+          <include name="springTestContextAfterTestMethod"/>
+        </methods>
+      </class> <!-- bo.gob.bja.pbja.IntegracionTest -->
+    </classes>
+  </test> <!-- Surefire test(failed) -->
+</suite> <!-- Failed suite [Surefire suite] -->
