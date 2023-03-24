@@ -18,7 +18,7 @@ export class TipoFamiliaComponent implements OnInit {
   total: number;
   nuevo: Boolean;
   modalOptions: NgbModalOptions;
-  estadoBoton: Boolean;
+  estadoBoton: Boolean=true;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -27,23 +27,23 @@ export class TipoFamiliaComponent implements OnInit {
   totalPages:number;
   pagina:number=0;
 
-  buscar:string;
+  buscar:string='';
   estado:string;
   pageSize:number;
   /****************************/
 
-  constructor(private tipoFamiliaService: TipoFamiliaService, private ngModal:NgbModal) { }
-
-  ngOnInit() {
+  constructor(
+    private tipoFamiliaService: TipoFamiliaService, 
+    private ngModal:NgbModal
+  ) {
     this.modalOptions= {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
       keyboard: false
     };
+   }
 
-    this.buscar = '';
-    this.estadoBoton = true;
-
+  ngOnInit() {   
     this.getTipoFamiliasByDescripcion();
   }
 

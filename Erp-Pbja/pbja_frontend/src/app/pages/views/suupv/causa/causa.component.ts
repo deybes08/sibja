@@ -12,7 +12,7 @@ import { CausaService } from './causa.service';
 })
 export class CausaComponent implements OnInit {
 
-  tituloPanel: string;
+  tituloPanel: string='Causa';
   total: number = 0;
   causas: Causa[];
   causa: Causa;
@@ -28,7 +28,7 @@ export class CausaComponent implements OnInit {
   totalPages:number;
   pagina:number=0;
 
-  buscar:string;
+  buscar:string='';
   estado:string;
   pageSize:number;
   /*****************************/
@@ -45,8 +45,6 @@ export class CausaComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.tituloPanel = 'pagina causa';
-    this.buscar = '';
     this.getAllCausa();
   }
   
@@ -166,7 +164,6 @@ export class CausaComponent implements OnInit {
   }
 
   close() {
-    this.getAllCausa();
     this.ngModal.dismissAll();
   }
 }

@@ -11,10 +11,10 @@
                     <input type="text" class="form-control" name="buscar"  [(ngModel)]="buscar" (ngModelChange)="buscar = $event.toUpperCase()">
                     <span class="input-group-append">
                         <button 
-                        class="btn btn-info" 
-                        type="button" 
-                        title="BUSCAR"
-                        (click)="getTipoFamiliasByDescripcion()" 
+                          class="btn btn-info" 
+                          type="button" 
+                          title="BUSCAR"
+                          (click)="getTipoFamiliasByDescripcion()" 
                         >
                             <i class="fa fa-search"></i>
                         </button>
@@ -24,10 +24,10 @@
 
             <div class="col-md-4 text-right">
                 <a 
-                href="javascript:void(0)" 
-                title="NUEVO REGISTRO" 
-                class="btn btn-md btn-primary" 
-                (click)="amTipoFamilia(undefined,am)"
+                  href="javascript:void(0)" 
+                  title="NUEVO REGISTRO" 
+                  class="btn btn-md btn-primary" 
+                  (click)="amTipoFamilia(undefined,am)"
                 >
                     <i class="fa fa-plus"></i>
                 </a>
@@ -60,26 +60,26 @@
                             </td>
                             <td>
                                 <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-warning" 
-                                [hidden]="!tipoFamilia.estado" 
-                                (click)="amTipoFamilia(tipoFamilia,am)">
+                                  href="javascript:void(0)" 
+                                  class="btn btn-sm btn-warning" 
+                                  [hidden]="!tipoFamilia.estado" 
+                                  (click)="amTipoFamilia(tipoFamilia,am)">
                                   <i class="fa fa-edit"></i>
                                 </a>
                                 <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-info" 
-                                [hidden]="tipoFamilia.estado" 
-                                title="Activar" 
-                                (click)="activarTipoFamilia(tipoFamilia)">
+                                  href="javascript:void(0)" 
+                                  class="btn btn-sm btn-info" 
+                                  [hidden]="tipoFamilia.estado" 
+                                  title="Activar" 
+                                  (click)="activarTipoFamilia(tipoFamilia)">
                                   <i class="fa fa-thumbs-up"></i>
                                 </a>
                                 <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-success" 
-                                [hidden]="tipoFamiliaestado!='APROBADO'" 
-                                title="Inactivar" 
-                                (click)="inactivarTipoFamilia(tipoFamilia)">
+                                  href="javascript:void(0)" 
+                                  class="btn btn-sm btn-success" 
+                                  [hidden]="tipoFamiliaestado!='APROBADO'" 
+                                  title="Inactivar" 
+                                  (click)="inactivarTipoFamilia(tipoFamilia)">
                                   <i class="fa fa-thumbs-down"></i>
                                 </a>
                             </td>
@@ -88,15 +88,15 @@
                 </table>
 
                 <ngb-pagination 
-                class="d-flex justify-content-center table-responsive" 
-                *ngIf="tiposFamilia?.length>0" 
-                (pageChange)="cambioPagina($event)" 
-                [collectionSize]="totalElements" 
-                [(page)]="currenPage"
-                [pageSize]="itemsPage" 
-                [maxSize]="10" 
-                [rotate]="true" 
-                [boundaryLinks]="true"
+                  class="d-flex justify-content-center table-responsive" 
+                  *ngIf="tiposFamilia?.length>0" 
+                  (pageChange)="cambioPagina($event)" 
+                  [collectionSize]="totalElements" 
+                  [(page)]="currenPage"
+                  [pageSize]="itemsPage" 
+                  [maxSize]="10" 
+                  [rotate]="true" 
+                  [boundaryLinks]="true"
                 >
                     <ng-template ngbPaginationPrevious>Anterior</ng-template>
                     <ng-template ngbPaginationNext>Siguiente</ng-template>
@@ -120,14 +120,14 @@
           <div class="form-group col-md-12">
             <b class="text-danger">*</b><label for="descripcionTipoFamilia">Descripcion tipo familia</label>
             <input type="text" 
-            [(ngModel)]="tipoFamilia.descripcionTipoFamilia" 
-            name="descripcionTipoFamilia" 
-            class="form-control" 
-            placeholder="Ej. Casa Hogar" 
-            #descripcionTipoFamilia="ngModel"
-            [ngClass]="{'is-invalid': descripcionTipoFamilia?.errors && (descripcionTipoFamilia?.touched || descripcionTipoFamilia?.dirty), 'is-valid':descripcionTipoFamilia?.valid}" 
-            (ngModelChange)="tipoFamilia.descripcionTipoFamilia = $event.toUpperCase()"  
-            required>
+              [(ngModel)]="tipoFamilia.descripcionTipoFamilia" 
+              name="descripcionTipoFamilia" 
+              class="form-control" 
+              placeholder="Ej. Casa Hogar" 
+              #descripcionTipoFamilia="ngModel"
+              [ngClass]="{'is-invalid': descripcionTipoFamilia?.errors && (descripcionTipoFamilia?.touched || descripcionTipoFamilia?.dirty), 'is-valid':descripcionTipoFamilia?.valid}" 
+              (ngModelChange)="tipoFamilia.descripcionTipoFamilia = $event.toUpperCase()"  
+              required>
             <div class="invalid-feedback">
               <strong *ngIf="descripcionTipoFamilia?.errors?.required">Campo requerido</strong>
             </div>
@@ -137,24 +137,24 @@
     </div>
     <div class="modal-footer">
       <button 
-      class="btn btn-success mr-1" 
-      (click)="create()" 
-      [hidden]="!nuevo" 
-      [disabled]="myForm.invalid">
+        class="btn btn-success mr-1" 
+        (click)="create()" 
+        [hidden]="!nuevo" 
+        [disabled]="myForm.invalid">
         <i class="fas fa-check"></i> 
         Guardar
       </button>
       <button 
-      class="btn btn-warning mr-1" 
-      (click)="update()" 
-      [hidden]="nuevo" 
-      [disabled]="myForm.invalid">
+        class="btn btn-warning mr-1" 
+        (click)="update()" 
+        [hidden]="nuevo" 
+        [disabled]="myForm.invalid">
         <i class="fas fa-save"></i>
         Guardar Cambios
       </button>
       <button 
-      class="btn btn-danger" 
-      (click)="close()">
+        class="btn btn-danger" 
+        (click)="close()">
         <i class="fas fa-times"></i> 
         Cerrar
       </button>
