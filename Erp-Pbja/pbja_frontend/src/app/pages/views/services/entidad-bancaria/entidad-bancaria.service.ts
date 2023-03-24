@@ -1,4 +1,4 @@
-import { Paquete } from './../../../../entities/suppv/paquete';
+import { Paquete } from '../../../../entities/suppv/paquete';
 import { EntidadBancaria } from './../../../../entities/bja/entidadBancaria';
 import { environment } from './../../../../../environments/environment';
 import { HttpClient } from '@angular/common/http';

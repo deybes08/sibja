@@ -7,11 +7,11 @@
             <div class="col-md-8">
                 <div class="input-group">
                     <select
-                    class="form-control small p-l-5 p-r-5"
-                    name="departamento"
-                    [(ngModel)]="departamento"
-                    (ngModelChange)="getAllProvinciasByDepartamentoActivos()"
-                    title="DEPARTAMENTO"
+                        class="form-control small p-l-5 p-r-5"
+                        name="departamento"
+                        [(ngModel)]="departamento"
+                        (ngModelChange)="getAllProvinciasByDepartamentoActivos()"
+                        title="DEPARTAMENTO"
                     >
                         <option value="undefined" disabled selected>Departamentos</option>
                         <option
@@ -23,12 +23,12 @@
                     </select>
 
                     <select
-                    class="form-control small p-l-5 p-r-5"
-                    name="provincia"
-                    [(ngModel)]="provincia"
-                    (ngModelChange)="getAllMunicipiosByProvinciasActivos()"
-                    [disabled]="verComboProvincia"
-                    title="PROVINCIA"
+                        class="form-control small p-l-5 p-r-5"
+                        name="provincia"
+                        [(ngModel)]="provincia"
+                        (ngModelChange)="getAllMunicipiosByProvinciasActivos()"
+                        [disabled]="verComboProvincia"
+                        title="PROVINCIA"
                     >
                         <option value="undefined" disabled selected>Provincias</option>
                         <option 
@@ -39,12 +39,12 @@
                     </select>
 
                     <select
-                    class="form-control small p-l-5 p-r-5"
-                    name="municipio"
-                    [(ngModel)]="municipio"
-                    (ngModelChange)="getPuntosDistribucionByMunicipio()"
-                    [disabled]="verComboMunicipio"
-                    title="MUNICIPIO"
+                        class="form-control small p-l-5 p-r-5"
+                        name="municipio"
+                        [(ngModel)]="municipio"
+                        (ngModelChange)="getPuntosDistribucionByMunicipio()"
+                        [disabled]="verComboMunicipio"
+                        title="MUNICIPIO"
                     >
                         <option value="undefined" disabled selected>Municipios</option>
                         <option *ngFor="let municipio of municipios" [ngValue]="municipio">
@@ -54,10 +54,10 @@
 
                     <span class="input-group-append">
                         <button
-                        class="btn btn-primary"
-                        type="button" title="NUEVO REGISTRO"
-                        (click)="amPuntoDistribucion(undefined, am)"
-                        [disabled] = "!departamento"
+                            class="btn btn-primary"
+                            type="button" title="NUEVO REGISTRO"
+                            (click)="amPuntoDistribucion(undefined, am)"
+                            [disabled] = "!departamento"
                         >
                             <i class="fa fa-plus"></i>
                         </button>
@@ -66,9 +66,9 @@
             </div>
             <div class="col-md-2">
                 <a
-                class="btn bg-purple btn-sm mr-1"
-                title="Actualizar Puntos de Distribución"
-                (click)="actualizarPuntosSedem()">
+                    class="btn bg-purple btn-sm mr-1"
+                    title="Actualizar Puntos de Distribución"
+                    (click)="actualizarPuntosSedem()">
                     SEDEM
                 </a>
                 <b style="color: white ;background-color: #2824e4">{{mensajeCompletado}}</b>
@@ -105,27 +105,27 @@
                             </td>
                             <td>
                                 <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-warning mr-1" 
-                                title="EDITAR" 
-                                *ngIf="!puntoDistribucion.estado"
-                                (click)="amPuntoDistribucion(puntoDistribucion, am)">
+                                    href="javascript:void(0)" 
+                                    class="btn btn-sm btn-warning mr-1" 
+                                    title="EDITAR" 
+                                    *ngIf="!puntoDistribucion.estado"
+                                    (click)="amPuntoDistribucion(puntoDistribucion, am)">
                                     <i class="fa fa-edit"></i>
                                 </a>
                                 <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-danger" 
-                                title="DAR BAJA" 
-                                *ngIf="puntoDistribucion.estado"
-                                (click)="darBaja(puntoDistribucion)">
+                                    href="javascript:void(0)" 
+                                    class="btn btn-sm btn-danger" 
+                                    title="DAR BAJA" 
+                                    *ngIf="puntoDistribucion.estado"
+                                    (click)="darBaja(puntoDistribucion)">
                                     <i class="fa fa-thumbs-down"></i>
                                 </a>
                                 <a 
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-success" 
-                                title="DAR ALTA" 
-                                *ngIf="!puntoDistribucion.estado" 
-                                (click)="darAlta(puntoDistribucion)">
+                                    href="javascript:void(0)" 
+                                    class="btn btn-sm btn-success" 
+                                    title="DAR ALTA" 
+                                    *ngIf="!puntoDistribucion.estado" 
+                                    (click)="darAlta(puntoDistribucion)">
                                     <i class="fa fa-thumbs-up"></i>
                                 </a>
                             </td>
@@ -135,15 +135,15 @@
             </div>
 
             <ngb-pagination 
-            class="d-flex justify-content-center table-responsive" 
-            *ngIf="puntosDistribucionSedem?.length>0" 
-            (pageChange)="cambioPagina($event)" 
-            [collectionSize]="totalElements" 
-            [(page)]="currenPage"
-            [pageSize]="itemsPage" 
-            [maxSize]="10" 
-            [rotate]="true" 
-            [boundaryLinks]="true"
+                class="d-flex justify-content-center table-responsive" 
+                *ngIf="puntosDistribucionSedem?.length>0" 
+                (pageChange)="cambioPagina($event)" 
+                [collectionSize]="totalElements" 
+                [(page)]="currenPage"
+                [pageSize]="itemsPage" 
+                [maxSize]="10" 
+                [rotate]="true" 
+                [boundaryLinks]="true"
             >
                 <ng-template ngbPaginationPrevious>Anterior</ng-template>
                 <ng-template ngbPaginationNext>Siguiente</ng-template>
@@ -162,13 +162,13 @@
                             <b class="text-danger">*</b>
                             <label for="tipoPuntoDistribucion">Tipo punto distribución</label>
                             <select
-                            class="form-control small p-l-5 p-r-5"
-                            name="tipoPuntoDistribucion"
-                            [compareWith]="compararTipoPuntoDistribucion"
-                            [(ngModel)]="puntoDistribucionSedem.tipoPuntoDistribucion"
-                            #tipoPunto="ngModel"
-                            [ngClass]="{'is-invalid animated shake': tipoPunto?.errors && (tipoPunto?.touched || tipoPunto?.dirty), 'is-valid':tipoPunto?.valid}"
-                            required
+                                class="form-control small p-l-5 p-r-5"
+                                name="tipoPuntoDistribucion"
+                                [compareWith]="compararTipoPuntoDistribucion"
+                                [(ngModel)]="puntoDistribucionSedem.tipoPuntoDistribucion"
+                                #tipoPunto="ngModel"
+                                [ngClass]="{'is-invalid animated shake': tipoPunto?.errors && (tipoPunto?.touched || tipoPunto?.dirty), 'is-valid':tipoPunto?.valid}"
+                                required
                             >
                                 <option *ngFor="let tipoPuntoDistribucion of tipoPuntoDistribuciones" [ngValue]="tipoPuntoDistribucion">
                                 {{ tipoPuntoDistribucion.descripcionTipoPuntoDistribucion }}
@@ -182,15 +182,15 @@
                             <b class="text-danger">*</b>
                             <label for="codigo">Codigo</label>
                             <input 
-                            type="text" 
-                            [(ngModel)]="puntoDistribucionSedem.codigo" 
-                            name="codigo" 
-                            class="form-control" 
-                            placeholder="Ej. P-0001" 
-                            #codigo="ngModel"
-                            [ngClass]="{'is-invalid animated shake': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}" 
-                            autocomplete="off"  
-                            required>
+                                type="text" 
+                                [(ngModel)]="puntoDistribucionSedem.codigo" 
+                                name="codigo" 
+                                class="form-control" 
+                                placeholder="Ej. P-0001" 
+                                #codigo="ngModel"
+                                [ngClass]="{'is-invalid animated shake': codigo?.errors && (codigo?.touched || codigo?.dirty), 'is-valid':codigo?.valid}" 
+                                autocomplete="off"  
+                                required>
                             <div class="invalid-feedback">
                                 <strong *ngIf="codigo?.errors?.required">Campo requerido</strong>
                             </div>
@@ -199,16 +199,16 @@
                             <b class="text-danger">*</b>
                             <label for="nombre">Nombre punto distribucion</label>
                             <input 
-                            type="text" 
-                            [(ngModel)]="puntoDistribucionSedem.nombre" 
-                            name="nombre" 
-                            class="form-control" 
-                            placeholder="Ej. Punto La Paz" 
-                            #nombre="ngModel"
-                            [ngClass]="{'is-invalid animated shake': nombre?.errors && (nombre?.touched || nombre?.dirty), 'is-valid':nombre?.valid}" 
-                            (ngModelChange)="puntoDistribucionSedem.nombre = $event.toUpperCase()"
-                            autocomplete="off"  
-                            required>
+                                type="text" 
+                                [(ngModel)]="puntoDistribucionSedem.nombre" 
+                                name="nombre" 
+                                class="form-control" 
+                                placeholder="Ej. Punto La Paz" 
+                                #nombre="ngModel"
+                                [ngClass]="{'is-invalid animated shake': nombre?.errors && (nombre?.touched || nombre?.dirty), 'is-valid':nombre?.valid}" 
+                                (ngModelChange)="puntoDistribucionSedem.nombre = $event.toUpperCase()"
+                                autocomplete="off"  
+                                required>
                             <div class="invalid-feedback">
                                 <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
                             </div>
@@ -217,16 +217,16 @@
                             <b class="text-danger">*</b>
                             <label for="direccion">Dirección</label>
                             <input 
-                            type="text" 
-                            [(ngModel)]="puntoDistribucionSedem.direccion" 
-                            name="direccion" 
-                            class="form-control" 
-                            placeholder="Ej. Av. 6 de agosto" 
-                            #direccion="ngModel"
-                            [ngClass]="{'is-invalid animated shake': direccion?.errors && (direccion?.touched || direccion?.dirty), 'is-valid':direccion?.valid}" 
-                            (ngModelChange)="puntoDistribucionSedem.direccion = $event.toUpperCase()"
-                            autocomplete="off"  
-                            required>
+                                type="text" 
+                                [(ngModel)]="puntoDistribucionSedem.direccion" 
+                                name="direccion" 
+                                class="form-control" 
+                                placeholder="Ej. Av. 6 de agosto" 
+                                #direccion="ngModel"
+                                [ngClass]="{'is-invalid animated shake': direccion?.errors && (direccion?.touched || direccion?.dirty), 'is-valid':direccion?.valid}" 
+                                (ngModelChange)="puntoDistribucionSedem.direccion = $event.toUpperCase()"
+                                autocomplete="off"  
+                                required>
                             <div class="invalid-feedback">
                                 <strong *ngIf="direccion?.errors?.required">Campo requerido</strong>
                             </div>
@@ -236,24 +236,24 @@
             </div>
             <div class="modal-footer">
                 <button 
-                class="btn btn-success" 
-                (click)="create()" 
-                [hidden]="!nuevo"
-                [disabled]="puntoDistribucionForm.invalid">
+                    class="btn btn-success" 
+                    (click)="create()" 
+                    [hidden]="!nuevo"
+                    [disabled]="puntoDistribucionForm.invalid">
                     <i class="fas fa-save"></i> 
                     Guardar
                 </button>
                 <button 
-                class="btn btn-warning" 
-                (click)="update()" 
-                [hidden]="nuevo"
-                [disabled]="puntoDistribucionForm.invalid">
+                    class="btn btn-warning" 
+                    (click)="update()" 
+                    [hidden]="nuevo"
+                    [disabled]="puntoDistribucionForm.invalid">
                     <i class="fas fa-save"></i> 
                     Guardar Cambios
                 </button>
                 <button 
-                class="btn btn-danger" 
-                (click)="close()">
+                    class="btn btn-danger" 
+                    (click)="close()">
                     <i class="fas fa-times"></i> 
                     Cancelar
                 </button>

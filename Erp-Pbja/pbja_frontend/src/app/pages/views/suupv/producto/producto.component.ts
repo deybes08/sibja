@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
@@ -13,7 +12,7 @@ import { ProductoService } from './producto.service';
 })
 export class ProductoComponent implements OnInit {
 
-  tituloPanel: string;
+  tituloPanel: string= 'Productos';
   total: number = 0;
   productos: Producto[];
   producto: Producto;
@@ -29,13 +28,15 @@ export class ProductoComponent implements OnInit {
   totalPages:number;
   pagina:number=0;
 
-  buscar:string;
+  buscar:string='';
   estado:string;
   pageSize:number;
   /*****************************/
 
-  constructor(private productoService: ProductoService, private ngModal: NgbModal
-    , private activateRoute: ActivatedRoute) {
+  constructor(
+    private productoService: ProductoService,
+    private ngModal: NgbModal
+  ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
@@ -44,10 +45,9 @@ export class ProductoComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.tituloPanel = 'pagina producto';
-    this.buscar = '';
     this.getAllProducto();
   }
+
   getAllProducto() {
     this.productoService.getAllProductos(this.pagina,this.buscar == '' ? '*' : this.buscar)
       .pipe(
@@ -64,6 +64,7 @@ export class ProductoComponent implements OnInit {
         this.totalPages = response.totalPages;
       });
   }
+
   amProducto (producto, am) {
     this.ngModal.open(am, this.modalOptions);
     if (producto !== undefined) {
@@ -102,6 +103,7 @@ export class ProductoComponent implements OnInit {
       });
     }
   }
+
   update(): void {
     this.productoService.updateProducto(this.producto)
     .subscribe((response) => {
@@ -110,6 +112,7 @@ export class ProductoComponent implements OnInit {
       swal.fire('Actualizacion', `<b>Producto</b> : ${response.mensaje}`, 'success');
     });
   }
+
   deshabilitar(producto) {
     swal.fire({
       title: 'Estás seguro?',
@@ -131,6 +134,7 @@ export class ProductoComponent implements OnInit {
       }
     });
   }
+
   habilitar(producto) {
     swal.fire({
       title: 'Estás seguro?',
@@ -153,13 +157,13 @@ export class ProductoComponent implements OnInit {
     });
   }
 
-
   cambioPagina(event) {
     this.pagina = event-1;
     this.getAllProducto();
   }
+
   close() {
-    this.getAllProducto();
     this.ngModal.dismissAll();
   }
+
 }

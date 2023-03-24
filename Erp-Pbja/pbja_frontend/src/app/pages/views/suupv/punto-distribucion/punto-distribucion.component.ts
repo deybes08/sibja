@@ -17,7 +17,6 @@ import { Provincia } from './../../../../entities/provincia';
 import { DepartamentoService } from '../../services/departamento/departamento.service';
 import { ProvinciaService } from '../../services/provincia/provincia.service';
 import { MunicipioService } from '../../services/municipio/municipio.service';
-import { SucursalSedemService } from '../../services/sucursal-sedem/sucursal-sedem.service';
 
 @Component({
   selector: 'app-punto-distribucion',
@@ -66,7 +65,6 @@ export class PuntoDistribucionComponent implements OnInit {
     private provinciaService: ProvinciaService,
     private municipioService: MunicipioService,
     private tipoPuntoDistribucionService: TipoPuntoDistribucionService,
-    private sucursalSedemService: SucursalSedemService,
     private ngModal:NgbModal
   ) {
     this.modalOptions = {
@@ -77,7 +75,6 @@ export class PuntoDistribucionComponent implements OnInit {
   }
 
   ngOnInit() {
-
     this.getAllDepartamentosActivos();
     this.getTipoPuntoDistribuciones();
   }

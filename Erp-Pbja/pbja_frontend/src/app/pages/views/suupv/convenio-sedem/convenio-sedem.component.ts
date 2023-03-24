@@ -1,10 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { ConvenioSedemService } from './convenio-sedem.service';
-import { ConvenioSedem } from './../../../../entities/suppv/convenioSedem';
+import { ConvenioSedem } from '../../../../entities/suppv/convenioSedem';
 
 @Component({
   selector: 'app-convenio-sedem',
@@ -13,7 +12,7 @@ import { ConvenioSedem } from './../../../../entities/suppv/convenioSedem';
 })
 export class ConvenioSedemComponent implements OnInit {
 
-  tituloPanel: string;
+  tituloPanel: string='Convenio Sedem';
   total: number = 0;
   conveniosSedem: ConvenioSedem[];
   convenioSedem: ConvenioSedem;
@@ -29,13 +28,15 @@ export class ConvenioSedemComponent implements OnInit {
   totalPages:number;
   pagina:number=0;
 
-  buscar:string;
+  buscar:string='';
   estado:string;
   pageSize:number;
   /*****************************/
 
-  constructor(private convenioSedemService: ConvenioSedemService, private ngModal: NgbModal
-    , private activateRoute: ActivatedRoute) {
+  constructor(
+    private convenioSedemService: ConvenioSedemService,
+    private ngModal: NgbModal
+  ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
@@ -44,8 +45,6 @@ export class ConvenioSedemComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.tituloPanel = 'pagina convenio sedem';
-    this.buscar = '';
     this.getAllConvenioSedem();
   }
   getAllConvenioSedem() {
@@ -160,7 +159,6 @@ export class ConvenioSedemComponent implements OnInit {
     this.getAllConvenioSedem();
   }
   close() {
-    this.getAllConvenioSedem();
     this.ngModal.dismissAll();
   }
 }

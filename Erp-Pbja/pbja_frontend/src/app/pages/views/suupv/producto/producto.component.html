@@ -52,35 +52,35 @@
                         </td>
                         <td>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="producto.estado==false"
-                            title="EDITAR PRODUCTOS"
-                            (click)="amProducto(producto,am)"><i class="fa fa-edit"></i></a>
+                              href="javascript:void(0)" class="btn btn-sm btn-warning" [hidden]="producto.estado==false"
+                              title="EDITAR PRODUCTOS"
+                              (click)="amProducto(producto,am)"><i class="fa fa-edit"></i></a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-danger"  [hidden]="producto.estado==false"
-                            title="ANULAR REGISTRO"
-                            (click)="deshabilitar(producto)"><i class="fa fa-trash"></i></a>
+                              href="javascript:void(0)" class="btn btn-sm btn-danger"  [hidden]="producto.estado==false"
+                              title="ANULAR REGISTRO"
+                              (click)="deshabilitar(producto)"><i class="fa fa-trash"></i></a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="producto.estado==true"
-                            title="HABILITAR REGISTRO"
-                            (click)="habilitar(producto)"><i class="fa fa-check"></i></a>
+                              href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="producto.estado==true"
+                              title="HABILITAR REGISTRO"
+                              (click)="habilitar(producto)"><i class="fa fa-check"></i></a>
                         </td>
                     </tr>
                 </tbody>
             </table>
 
             <ngb-pagination
-            class="d-flex justify-content-center table-responsive"
-            *ngIf="productos?.length>0"
-            (pageChange)="cambioPagina($event)"
-            [collectionSize]="totalElements"
-            [(page)]="currenPage"
-            [pageSize]="itemsPage"
-            [maxSize]="10"
-            [rotate]="true"
-            [boundaryLinks]="true"
+              class="d-flex justify-content-center table-responsive"
+              *ngIf="productos?.length>0"
+              (pageChange)="cambioPagina($event)"
+              [collectionSize]="totalElements"
+              [(page)]="currenPage"
+              [pageSize]="itemsPage"
+              [maxSize]="10"
+              [rotate]="true"
+              [boundaryLinks]="true"
             >
-                <ng-template ngbPaginationPrevious>Anterior</ng-template>
-                <ng-template ngbPaginationNext>Siguiente</ng-template>
+              <ng-template ngbPaginationPrevious>Anterior</ng-template>
+              <ng-template ngbPaginationNext>Siguiente</ng-template>
             </ngb-pagination>
         </div>
 
@@ -102,14 +102,14 @@
         <div class="form-group col-md-12">
           <b class="text-danger">*</b><label for="nombre">Nombre</label>
           <input
-          type="text"
-          [(ngModel)]="producto.descripcionProducto"
-          name="nombre" class="form-control"
-          placeholder="Producto"
-          #nombre="ngModel"
-          [ngClass]="{'is-invalid': nombre?.errors && (nombre?.touched || nombre?.dirty),
-          'is-valid':nombre?.valid}"
-          (ngModelChange)="producto.descripcionProducto = $event.toUpperCase()"  required>
+            type="text"
+            [(ngModel)]="producto.descripcionProducto"
+            name="nombre" class="form-control"
+            placeholder="Producto"
+            #nombre="ngModel"
+            [ngClass]="{'is-invalid': nombre?.errors && (nombre?.touched || nombre?.dirty),
+            'is-valid':nombre?.valid}"
+            (ngModelChange)="producto.descripcionProducto = $event.toUpperCase()"  required>
           <div class="invalid-feedback">
             <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
           </div>
@@ -117,14 +117,14 @@
         <div class="form-group col-md-12">
           <b class="text-danger">*</b><label for="unidad">Unidad</label>
           <input
-          type="text"
-          [(ngModel)]="producto.unidad"
-          name="unidad" class="form-control"
-          placeholder="Producto"
-          #nombre="ngModel"
-          [ngClass]="{'is-invalid': unidad?.errors && (unidad?.touched || unidad?.dirty),
-          'is-valid':unidad?.valid}"
-          (ngModelChange)="producto.unidad = $event.toUpperCase()"  required>
+            type="text"
+            [(ngModel)]="producto.unidad"
+            name="unidad" class="form-control"
+            placeholder="Producto"
+            #nombre="ngModel"
+            [ngClass]="{'is-invalid': unidad?.errors && (unidad?.touched || unidad?.dirty),
+            'is-valid':unidad?.valid}"
+            (ngModelChange)="producto.unidad = $event.toUpperCase()"  required>
           <div class="invalid-feedback">
             <strong *ngIf="unidad?.errors?.required">Campo requerido</strong>
           </div>
@@ -132,14 +132,14 @@
         <div class="form-group col-md-12">
           <b class="text-danger">*</b><label for="unidad">Precio Unitario</label>
           <input
-          type="number"
-          [(ngModel)]="producto.precioUnitario"
-          name="precioUnitario" class="form-control"
-          placeholder="Producto"
-          #precioUnitario="ngModel"
-          [ngClass]="{'is-invalid': precioUnitario?.errors && (precioUnitario?.touched || precioUnitario?.dirty),
-          'is-valid':precioUnitario?.valid}"  
-          required>
+            type="number"
+            [(ngModel)]="producto.precioUnitario"
+            name="precioUnitario" class="form-control"
+            placeholder="Producto"
+            #precioUnitario="ngModel"
+            [ngClass]="{'is-invalid': precioUnitario?.errors && (precioUnitario?.touched || precioUnitario?.dirty),
+            'is-valid':precioUnitario?.valid}"  
+            required>
           <div class="invalid-feedback">
             <strong *ngIf="precioUnitario?.errors?.required">Campo requerido</strong>
           </div>
@@ -149,26 +149,26 @@
   </div>
   <div class="modal-footer">
     <button
-    class="btn btn-success"
-    (click)="create()"
-    [hidden]="!nuevo"
-    [disabled]="myForm.invalid">
+      class="btn btn-success"
+      (click)="create()"
+      [hidden]="!nuevo"
+      [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
       Guardar
     </button>
 
     <button
-    class="btn btn-warning"
-    (click)="update()"
-    [hidden]="nuevo"
-    [disabled]="myForm.invalid">
+      class="btn btn-warning"
+      (click)="update()"
+      [hidden]="nuevo"
+      [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
       Guardar Cambios
     </button>
 
     <button
-    class="btn btn-danger"
-    (click)="close()">
+      class="btn btn-danger"
+      (click)="close()">
       <i class="fas fa-times"></i>
       Cerrar
     </button>

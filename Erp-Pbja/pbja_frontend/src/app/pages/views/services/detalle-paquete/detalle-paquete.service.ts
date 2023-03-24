@@ -3,8 +3,8 @@ import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import swal from 'sweetalert2';
 import { catchError } from 'rxjs/operators';
-import { Paquete } from './../../../../entities/suppv/paquete';
-import { DetallePaquete } from './../../../../entities/suppv/detallePaquete';
+import { Paquete } from '../../../../entities/suppv/paquete';
+import { DetallePaquete } from '../../../../entities/suppv/detallePaquete';
 import { environment } from './../../../../../environments/environment';
 
 @Injectable({

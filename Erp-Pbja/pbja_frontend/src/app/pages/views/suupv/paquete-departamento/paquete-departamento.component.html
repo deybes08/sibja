@@ -76,18 +76,18 @@
             </table>
 
             <ngb-pagination
-            class="d-flex justify-content-center table-responsive"
-            *ngIf="paqueteDepartamentos?.length>0"
-            (pageChange)="cambioPagina($event)"
-            [collectionSize]="totalElements"
-            [(page)]="currenPage"
-            [pageSize]="itemsPage"
-            [maxSize]="10"
-            [rotate]="true"
-            [boundaryLinks]="true"
+              class="d-flex justify-content-center table-responsive"
+              *ngIf="paqueteDepartamentos?.length>0"
+              (pageChange)="cambioPagina($event)"
+              [collectionSize]="totalElements"
+              [(page)]="currenPage"
+              [pageSize]="itemsPage"
+              [maxSize]="10"
+              [rotate]="true"
+              [boundaryLinks]="true"
             >
-                <ng-template ngbPaginationPrevious>Anterior</ng-template>
-                <ng-template ngbPaginationNext>Siguiente</ng-template>
+              <ng-template ngbPaginationPrevious>Anterior</ng-template>
+              <ng-template ngbPaginationNext>Siguiente</ng-template>
             </ngb-pagination>
         </div>
 
@@ -108,9 +108,9 @@
         <div class="form-group col-md-1"><label>Paquete</label></div>
         <div class="form-group col-md-3">
           <select class="form-control small p-l-5 p-r-5" name="descripcionPaquete" [(ngModel)]="paqueteDepartamento.paquete"
-          (ngModelChange)="(getAlldetallePaquete(paqueteDepartamento.paquete))"
-          [compareWith]="compararpaquete"
-          [ngClass]="{'is-invalid': descripcionPaquete?.errors && (descripcionPaquete?.touched || descripcionPaquete?.dirty), 'is-valid':descripcionPaquete?.valid}">
+            (ngModelChange)="(getAlldetallePaquete(paqueteDepartamento.paquete))"
+            [compareWith]="compararpaquete"
+            [ngClass]="{'is-invalid': descripcionPaquete?.errors && (descripcionPaquete?.touched || descripcionPaquete?.dirty), 'is-valid':descripcionPaquete?.valid}">
               <option *ngFor="let _item of paquetes" [ngValue]="_item">{{_item.descripcionPaquete}}</option>
           </select>
         </div>
@@ -118,15 +118,15 @@
         <div class="form-group col-md-1"><label>Convenio SEDEM</label></div>
         <div class="form-group col-md-4">
           <input
-          type="text" [(ngModel)]="paqueteDepartamento.paquete.convenioSedem.descripcionConvenio" readonly
-          name="descripcionConvenio" class="form-control" #nombre="ngModel">
+            type="text" [(ngModel)]="paqueteDepartamento.paquete.convenioSedem.descripcionConvenio" readonly
+            name="descripcionConvenio" class="form-control" #nombre="ngModel">
         </div>
 
         <div class="form-group col-md-1"><label>Tipo Paquete</label></div>
         <div class="form-group col-md-2">
           <input
-          type="text" [(ngModel)]="paqueteDepartamento.paquete.tipoPaquete.descripcionTipoPaquete" readonly
-          name="descripcionTipoPaquete" class="form-control" #nombre="ngModel">
+            type="text" [(ngModel)]="paqueteDepartamento.paquete.tipoPaquete.descripcionTipoPaquete" readonly
+            name="descripcionTipoPaquete" class="form-control" #nombre="ngModel">
         </div>
 
         <!-- detalle -->
@@ -166,26 +166,26 @@
   </div>
   <div class="modal-footer">
     <button
-    class="btn btn-success"
-    (click)="create()"
-    [hidden]="!nuevo"
-    [disabled]="myForm.invalid">
+      class="btn btn-success"
+      (click)="create()"
+      [hidden]="!nuevo"
+      [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
       Guardar
     </button>
 
     <button
-    class="btn btn-warning"
-    (click)="update()"
-    [hidden]="nuevo"
-    [disabled]="myForm.invalid">
+      class="btn btn-warning"
+      (click)="update()"
+      [hidden]="nuevo"
+      [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
       Guardar Cambios
     </button>
 
     <button
-    class="btn btn-danger"
-    (click)="close()">
+      class="btn btn-danger"
+      (click)="close()">
       <i class="fas fa-times"></i>
       Cerrar
     </button>
