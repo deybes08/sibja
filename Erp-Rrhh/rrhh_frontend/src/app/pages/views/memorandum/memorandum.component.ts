@@ -74,6 +74,7 @@ export class MemorandumComponent implements OnInit {
   unidadOrganizacionalSeleccionado: UnidadOrganizacional;
   orgranigramaDetalle: OrganigramaDetalle;
   itemMunicipio: ItemMunicipio;
+  asignacionMunicipioActivos: AsignacionMunicipio[];
 
   total: number = 0;
   titulo: string;
@@ -711,16 +712,31 @@ export class MemorandumComponent implements OnInit {
       cancelButtonColor: '#d33',
       confirmButtonText: 'Si, dar de Baja!'
     })
-      .then((result) => {
-        if (result.value) {
-          this.memorandumService.updateBajaMemorandumDesignacion(memorandum)
-            .subscribe((response) => {
-              swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
-              this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
-              this.close();
+    .then((result) => {
+      if (result.value) {
+        this.memorandumService.updateBajaMemorandumDesignacion(memorandum)
+        .subscribe((response) => {
+
+          if(memorandum.tipoMemorandum.asignacionMunicipio == 'AUTOMATICO') {
+            this.memorandumService.getMunicipiosActivosMemorandum(memorandum)
+            .subscribe((responseMunicipiosActivos) => {
+              this.asignacionMunicipioActivos = responseMunicipiosActivos;
+
+              this.asignacionMunicipioActivos.forEach((asignacionMunicipio, index, arr) => {
+                this.itemMunicipioServicie.updateItemMunicipioBaja(memorandum.idMemorandum, asignacionMunicipio.municipio.idMunicipio)
+                .subscribe((responseUpdate) => {
+                  console.log(responseUpdate.mensaje);
+
+                  swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+                  this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
+                  this.close();
+                }); 
+              });
             });
-        }
-      });
+          }
+        });
+      }
+    });
   }
 
   bajaMemorandumComision(memorandum) {
@@ -733,35 +749,35 @@ export class MemorandumComponent implements OnInit {
       cancelButtonColor: '#d33',
       confirmButtonText: 'Si, dar de Baja!'
     })
-      .then((result) => {
-        if (result.value) {
-          this.memorandumService.updateBajaMemorandumDesignacion(memorandum)
-            .subscribe((response) => {
-              this.orgranigramaDetalle = this.condicionLaboral.organigramaDetalle;
-              this.orgranigramaDetalle.unidadorganizacional = this.unidadOrganizacionalSeleccionado;
+    .then((result) => {
+      if (result.value) {
+        this.memorandumService.updateBajaMemorandumDesignacion(memorandum)
+          .subscribe((response) => {
+            this.orgranigramaDetalle = this.condicionLaboral.organigramaDetalle;
+            this.orgranigramaDetalle.unidadorganizacional = this.unidadOrganizacionalSeleccionado;
 
-              this.organigramaDetaleService.updateOrganigramaDetalle(this.orgranigramaDetalle)
-              .subscribe((responseOrganigramaDetalle) => {
+            this.organigramaDetaleService.updateOrganigramaDetalle(this.orgranigramaDetalle)
+            .subscribe((responseOrganigramaDetalle) => {
 
-                this.itemMunicipioServicie.gitItemMunicipioByMemorandum(response.memorandumDesignacion.idMemorandum)
-                .subscribe((responseItemMunicipio) => {
-                  this.itemMunicipio = responseItemMunicipio;
-                  this.itemMunicipio.estado = false;
+              this.itemMunicipioServicie.gitItemMunicipioByMemorandum(response.memorandumDesignacion.idMemorandum)
+              .subscribe((responseItemMunicipio) => {
+                this.itemMunicipio = responseItemMunicipio;
+                this.itemMunicipio.estado = false;
 
-                  this.itemMunicipioServicie.updateItemMunicipio(this.itemMunicipio)
-                  .subscribe((responseUpdateItemMunicipio) => {
-                    console.log(responseUpdateItemMunicipio.mensaje);
-                    swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
-                    this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
-                    this.getCondicionLaboral();
-                    console.log(responseOrganigramaDetalle.mensaje);
-                  })
+                this.itemMunicipioServicie.updateItemMunicipio(this.itemMunicipio)
+                .subscribe((responseUpdateItemMunicipio) => {
+                  console.log(responseUpdateItemMunicipio.mensaje);
+                  swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+                  this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
+                  this.getCondicionLaboral();
+                  console.log(responseOrganigramaDetalle.mensaje);
                 })
-              });
-              this.close();
+              })
             });
-        }
-      });
+            this.close();
+          });
+      }
+    });
   }
 
   verFecha(tipoMemorandum) {

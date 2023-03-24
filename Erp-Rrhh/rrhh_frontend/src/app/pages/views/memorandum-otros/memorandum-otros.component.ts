@@ -109,8 +109,6 @@ export class MemorandumOtrosComponent implements OnInit {
     this.tipoMemorandumService.getTipoMemorandumGrupoFalse(this.tipo)
     .subscribe((response) => {
       this.tipoMemorandums = response;
-      console.log('TipoOtros:', this.tipo);
-      console.log('Memorandums:', this.tipoMemorandums);
     });
   }
 

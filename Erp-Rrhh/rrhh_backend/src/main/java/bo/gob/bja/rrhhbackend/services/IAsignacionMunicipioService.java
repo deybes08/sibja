@@ -13,4 +13,6 @@ public interface IAsignacionMunicipioService {
     public List<AsignacionMunicipio> findMunicipiosAsignadosMemorandum(Long idMemorandum);
 
     public void actulaizarItemMunicipio(Long idMunicipio, Long idMemorandum, Long idDetalleOrganigrama);
+
+    public List<AsignacionMunicipio> getMunicipiosActivos(Long idMemorandum);
 }

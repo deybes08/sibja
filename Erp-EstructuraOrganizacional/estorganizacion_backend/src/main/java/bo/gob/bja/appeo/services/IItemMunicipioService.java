@@ -3,8 +3,6 @@ package bo.gob.bja.appeo.services;
 import java.util.List;
 
 import bo.gob.bja.appeo.entities.ItemMunicipio;
-import bo.gob.bja.appeo.entities.Memorandum;
-import bo.gob.bja.appeo.entities.Municipio;
 
 public interface IItemMunicipioService {
     
@@ -20,5 +18,5 @@ public interface IItemMunicipioService {
 
     public ItemMunicipio findByMemorandumIdMemorandum(Long idMemorandum);
 
-    public ItemMunicipio dataItemMunicipio(Long idMemorandum, Long idMunicipio);
+    public void bajaItemMunicipio(Long idMemorandum, Long idMunicipio);
 }

@@ -8,8 +8,6 @@ import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.appeo.dao.IItemMunicipioDao;
 import bo.gob.bja.appeo.entities.ItemMunicipio;
-import bo.gob.bja.appeo.entities.Memorandum;
-import bo.gob.bja.appeo.entities.Municipio;
 import bo.gob.bja.appeo.services.IItemMunicipioService;
 
 @Service
@@ -53,8 +51,7 @@ public class ItemMunicipioServiceImpl implements IItemMunicipioService{
     }
 
     @Override
-    public ItemMunicipio dataItemMunicipio(Long idMemorandum, Long idMunicipio) {
-        System.out.println("idMemorandummmmmmmmmmmmm: " + idMemorandum + "idMunicipiooooooooooooooo:" + idMunicipio);
-        return itemMunicipioDao.dataItemMunicipio(idMemorandum, idMunicipio);
+    public void bajaItemMunicipio(Long idMemorandum, Long idMunicipio) {
+        itemMunicipioDao.bajaItemMunicipio(idMemorandum, idMunicipio);
     }
 }

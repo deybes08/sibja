@@ -126,33 +126,26 @@ public class ItemMunicipioRestCtrl {
     @PutMapping("/itemMunicipio/baja/{idMemorandum}/{idMunicipio}")
     public ResponseEntity<?> update(@PathVariable Long idMemorandum, @PathVariable Long idMunicipio) {
 
-        ItemMunicipio itemMunicipioActual = itemMunicipioService.dataItemMunicipio(
-            idMemorandum, idMunicipio);
+        // ItemMunicipio itemMunicipioActual = itemMunicipioService.dataItemMunicipio(
+        //     idMemorandum, idMunicipio);
 
-        System.out.println("itemMunicipiooooo:" + itemMunicipioActual);
+        // System.out.println("itemMunicipiooooo:" + itemMunicipioActual);
 
         // ItemMunicipio itemMunicipioUpdate = null;
 
         Map<String, Object> response = new HashMap<>();
 
-        // if (itemMunicipioActual == null) {
-        //     response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(idMemorandum.toString())
-        //             .concat(" no existe en la Base de Datos"));
-        //     return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
-        // }
+        try {
 
-        // try {
-        //     itemMunicipioActual.setEstado(false);
-
-        //     itemMunicipioUpdate = itemMunicipioService.save(itemMunicipioActual);
-        // } catch (DataAccessException e) {
-        //     response.put("mensaje", "Error al actualizar en la base de datos");
-        //     response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-        //     return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-        // }
+            itemMunicipioService.bajaItemMunicipio(idMemorandum, idMunicipio);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
-        response.put("itemMunicipio", itemMunicipioActual);
+
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 }
