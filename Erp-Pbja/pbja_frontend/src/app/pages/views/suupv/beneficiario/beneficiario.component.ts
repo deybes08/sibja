@@ -21,7 +21,8 @@ import { BeneficiarioService } from "./beneficiario.service";
 
 
 import { I18n, CustomDatepickerI18nService, CustomDateParserFormatter } from './../../../../config/datepicker-i18n.module';
-import { dfechaActual } from "../../../../config/constantes";
+import { formatdatepicker } from "../../../../config/constantes";
+import { GestanteSuppvDTO } from "../../../../entities/suppv/GestanteSuppvDTO";
 
 @Component({
   selector: "app-beneficiario",
@@ -34,9 +35,10 @@ import { dfechaActual } from "../../../../config/constantes";
 export class BeneficiarioComponent implements OnInit {
 
   //personasBja: PersonaBJA[];
-  //gestantesSuppv: GestanteSuppv[];
-  //gestanteSuppv: GestanteSuppv;
-  buscarBeneficiario = {nroDocumento:'', complemento:'',fechaNacimiento: undefined};
+  gestantesSuppv: GestanteSuppvDTO[];
+  gestanteSuppv: GestanteSuppvDTO;
+  buscarBeneficiario = {nroDocumento:'', complemento:'',fechaNacimiento : undefined};
+
   beneficiario: Beneficiario = new Beneficiario();
   tipoDocumentos: TipoDocumento[];
   generos: Genero[];
@@ -64,6 +66,7 @@ export class BeneficiarioComponent implements OnInit {
   estadoBoton: boolean;
   fechaLimitInicio: NgbDateStruct;
   fechaLimitFin: NgbDateStruct;
+  formatdatepicker = formatdatepicker;
   deshabilitar: boolean = true;
   verTablaBeneficiarios: boolean = false;
   verTablaCorresponsabilidadSuppv: boolean = false;
@@ -115,27 +118,15 @@ export class BeneficiarioComponent implements OnInit {
     this.getAllTipoBeneficiarios();*/
   }
 
-  getBuscarBeneficiario() {
-   /* this.beneficiarioService.getGestanteSqlServer(this.buscarBeneficiario)
-      .subscribe((response) => {
-        if(response.repetido == "si"){
-          this.estadoBoton = false;
-          swal.fire('Alerta', response.mensaje, 'warning');
-        } else {
-          this.estadoBoton = true;
-        }
-        this.carga = false;
-        this.gestantesSuppv = response.gestanteSuppv;
-      });*/
-  }
-
   getBeneficiario() {
-   /* this.beneficiarios = [];
-    this.tutoresSubsidioAsignados = new Array<TutorSubsidioAsignados>();
+    this.buscarBeneficiario.fechaNacimiento = formatdatepicker(this.buscarBeneficiario.fechaNacimiento);
+
+    this.beneficiarios = [];
+   // this.tutoresSubsidioAsignados = new Array<TutorSubsidioAsignados>();
     this.verTablaGestantes = false;
     this.verTablaBeneficiarios = false;
     this.gestantesSuppv = [];
-    this.tutoresSubsidioAsignados = [];
+   // this.tutoresSubsidioAsignados = [];
 
     if (this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != undefined) {
       this.carga = true;
@@ -145,7 +136,7 @@ export class BeneficiarioComponent implements OnInit {
           this.carga = false;
           this.beneficiarios = response;
           
-          var tutorSubsidioAsignados = new TutorSubsidioAsignados();
+         /* var tutorSubsidioAsignados = new TutorSubsidioAsignados();
           this.beneficiarios.forEach(element => {
             tutorSubsidioAsignados.beneficiario = element;
             this.asignacionTitularSuppvService.getAsignacionTitularSuppvIdBeneficiario(element.idpersona)
@@ -155,8 +146,10 @@ export class BeneficiarioComponent implements OnInit {
               this.tutoresSubsidioAsignados.push(tutorSubsidioAsignados);
               
             });
-          });
+          });*/
 
+          this.buscarBeneficiario.nroDocumento = '';
+          this.buscarBeneficiario.complemento = '';
           this.total = response.length
           this.verTablaBeneficiarios = true;
           this.verTablaGestantes = false;
@@ -175,11 +168,25 @@ export class BeneficiarioComponent implements OnInit {
         `<b>Los campos</b> : Número de documento y Fecha de nacimiento no deben estar vacios`,
         "warning"
       );
-    }    */
+    }    
+  }
+
+  getBuscarBeneficiario() {
+    this.beneficiarioService.getGestanteSqlServer(this.buscarBeneficiario)
+      .subscribe((response) => {
+        if(response.repetido == "si"){
+          this.estadoBoton = false;
+          swal.fire('Alerta', response.mensaje, 'warning');
+        } else {
+          this.estadoBoton = true;
+        }
+        this.carga = false;
+        this.gestantesSuppv = response.gestanteSuppv;
+      });
   }
 
   verificarGestante(gestante, verificar) {
-   /* this.gestanteSuppv = gestante;
+    this.gestanteSuppv = gestante;
     this.asignarValor();
     
     var pEdad = this.calculoEdad(this.gestanteSuppv.fechaNacimiento);
@@ -191,7 +198,7 @@ export class BeneficiarioComponent implements OnInit {
     this.bloquearDatosPrioritarios = true;
     this.bloquearDatosPrioritariosTipoDocumento = true;
     
-    this.nuevo = false;*/
+    this.nuevo = false;
   }
 
   datosGestante(beneficiario, verificar) {

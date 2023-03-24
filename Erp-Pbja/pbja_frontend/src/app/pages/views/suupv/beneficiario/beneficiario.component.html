@@ -26,12 +26,11 @@
                     <input 
                     class="form-control" 
                     placeholder="dd/mm/yyyy" 
-                    name="fecnac"
                     ngbDatepicker 
                     #fechaN="ngbDatepicker" 
                     [minDate]="fechaLimitInicio"
                     [maxDate]="fechaLimitFin"
-                    [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
+                    [(ngModel)]="buscarBeneficiario.fechaNacimiento"
                     (keyup.enter)="getBeneficiario()" 
                      />
                     <button 
