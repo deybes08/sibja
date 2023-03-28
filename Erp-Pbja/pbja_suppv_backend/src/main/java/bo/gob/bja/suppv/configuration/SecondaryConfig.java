@@ -40,7 +40,7 @@ public class SecondaryConfig {
 	    	return builder
 	                .dataSource(secondaryDataSource)
 	                .properties(vendorProperties)
-	                .packages("bo.gob.bja.suppv.entitiesSecondary")
+	                .packages("bo.gob.bja.suppv.entities.entitiesSecondary")
 	                .persistenceUnit("secondaryPersistenceUnit")
 	                .build();
 	    }
