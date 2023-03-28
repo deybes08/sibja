@@ -57,7 +57,7 @@
                             class="btn btn-primary"
                             type="button" title="NUEVO REGISTRO"
                             (click)="amPuntoDistribucion(undefined, am)"
-                            [disabled] = "!departamento"
+                            [disabled] = "!departamento || !provincia || !municipio"
                         >
                             <i class="fa fa-plus"></i>
                         </button>
