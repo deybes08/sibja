@@ -61,9 +61,9 @@ export class BeneficiarioService {
       })
     );
   }
-/*
-  getBeneficiarioPostgres(buscarBeneficiario: BuscarBeneficiario): Observable<any> {
-    return this.http.get<any>(`${this.host}/${buscarBeneficiario.nroDocumento+buscarBeneficiario.complemento}/${formatdatepicker(buscarBeneficiario.fechaNacimiento)}`).pipe(
+
+  getBeneficiarioPostgres(buscarBeneficiario: any): Observable<any> {
+    return this.http.get<any>(`${this.host}/${buscarBeneficiario.nroDocumento+buscarBeneficiario.complemento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');
@@ -72,14 +72,14 @@ export class BeneficiarioService {
     );
   }
 
-  getGestanteSqlServer(buscarBeneficiario: BuscarBeneficiario): Observable<any> {
+  getGestanteSqlServer(buscarBeneficiario: any): Observable<any> {
 
     var documento = buscarBeneficiario.nroDocumento;
     if(buscarBeneficiario.complemento != '') {
       documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
     }
 
-    return this.http.get<any>(`${this.host2}/gestanteSuppv/buscarDos/${documento}/${formatdatepicker(buscarBeneficiario.fechaNacimiento)}`).pipe(
+    return this.http.get<any>(`${this.host2}/gestanteSuppv/buscarDos/${documento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');
@@ -87,5 +87,5 @@ export class BeneficiarioService {
       })
     );
   }
-  */
+  
 }

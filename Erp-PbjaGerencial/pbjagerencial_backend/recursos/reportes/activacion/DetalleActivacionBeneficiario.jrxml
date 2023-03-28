@@ -81,7 +81,7 @@ from
 		inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf.IdFamilia=gf1.IdFamilia and gf1.TitularPagoVigente=1 and not gf1.IdMadre is null 
 		inner join BJACENTRAL.dbo.Familias f on f.id=gf.IdFamilia
 		union 
-		select gf.IdFamilia, cm.id as idCorrresponsabilidad, gf1.IdMadre as idtitular, 'tutor' as tipo, f.IdEstablecimientoSalud 
+		select gf.IdFamilia, cm.id as idCorrresponsabilidad, gf1.IdTutor as idtitular, 'tutor' as tipo, f.IdEstablecimientoSalud 
 		from BJACENTRAL.dbo.CorresponsabilidadMenores cm
 		inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdMenor=cm.IdMenor and gf.EstadoRegistro!=2
 		inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf.IdFamilia=gf1.IdFamilia and gf1.TitularPagoVigente=1 and not gf1.IdTutor is null 
@@ -92,7 +92,7 @@ from
 	group by year(ab.Fechacontrol),familia.IdEstablecimientoSalud, m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular, ab.observacion,	at.observacion, corm.id, ab.IdControl, ab.CodigoTransferencia
 	union 
 	select 
-		year(ab.Fechacontrol) as gestion,familia.IdEstablecimientoSalud, m.id,m.DocumentoIdentidad, m.NombreCompleto, cast(m.FechaNacimiento as Date) as FechaNacimiento, coalesce(m.Celular, null, '') as Celular,
+		year(ab.Fechacontrol) as gestion,m.id,familia.IdEstablecimientoSalud, m.DocumentoIdentidad, m.NombreCompleto, cast(m.FechaNacimiento as Date) as FechaNacimiento, coalesce(m.Celular, null, '') as Celular,
 		ab.observacion as obsBeneficios, at.observacion as obsTitular, count(*) controles, sum(ab.monto) deuda, 'menor' as tipo, corm.id as IdCorresponsabilidad , ab.IdControl, ab.CodigoTransferencia
 	from  BJAEnlaceSintesis.dbo.[ActivacionBeneficios] ab
 	inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on at.IdActivacion=ab.IdActivacion and at.IdTitular=ab.IdTitular
@@ -104,7 +104,7 @@ from
 		inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf.IdFamilia=gf1.IdFamilia and gf1.TitularPagoVigente=1 and not gf1.IdMadre is null 
 		inner join BJACENTRAL.dbo.Familias f on f.id=gf.IdFamilia and f.EstadoRegistro!=2
 		union 
-		select gf.IdFamilia, cm.id as idCorrresponsabilidad, gf1.IdMadre as idtitular, 'tutor' as tipo, f.IdEstablecimientoSalud 
+		select gf.IdFamilia, cm.id as idCorrresponsabilidad, gf1.IdTutor as idtitular, 'tutor' as tipo, f.IdEstablecimientoSalud 
 		from BJACENTRAL.dbo.CorresponsabilidadMenores cm
 		inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdMenor=cm.IdMenor and gf.EstadoRegistro!=2
 		inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf.IdFamilia=gf1.IdFamilia and gf1.TitularPagoVigente=1 and not gf1.IdTutor is null 
@@ -118,13 +118,13 @@ left Join (
 	select ab.IdCorresponsabilidad, ab.IdControl,	 convert(date,bdp.[Fecha de Pago]) as FechaPago, 'Sintesis' as tipoPago, ab.CodigoTransferencia 
 	from BJAEnlaceSintesis.dbo.ActivacionBeneficios ab
 	inner join BDRetornoSintesis.dbo.BDBJAPagos bdp on ab.CodigoTransferencia=bdp.[Codigo Transferencia]  and bdp.[Transacción]='P'
-	where  ab.activar = 'SI' and ab.observacion = '000'	and ab.Tipo='menor' and 	ab.CodigoTransferencia > 0 
+	where  ab.activar = 'SI' and ab.observacion = '000'	and ab.Tipo='menor' and 	ab.CodigoTransferencia > 0  and ab.IdActivacion=$P{idActivacion}
 	union 
 	select ab.IdCorresponsabilidad,ab.IdControl, convert(date,mta.FechaPago) as FechaPago, 'Abono' as tipoPago, ab.CodigoTransferencia 
 	from BDRetornoSintesis.dbo.MontosTotalesAbonados mta
 	inner join BJAEnlaceSintesis.dbo.ActivacionTitulares ati on mta.cuenta = cast(ati.CuentaBancaria as bigint) and ati.IdActivacion=mta.IdActivacion
 	inner join BJAEnlaceSintesis.dbo.ActivacionBeneficios ab  on ab.CodigoUnico= ati.CodigoUnico and ati.IdTitular=ab.IdTitular and ab.IdActivacion=ati.IdActivacion
-	where  ab.activar = 'SI' and ab.observacion = '000' and ati.activar = 'SI' and ati.observacion = '000' and ab.CodigoTransferencia > 0 
+	where  ab.activar = 'SI' and ab.observacion = '000' and ati.activar = 'SI' and ati.observacion = '000' and ab.CodigoTransferencia > 0 and ab.IdActivacion=$P{idActivacion}
 	and isnull(ab.CodigoUnico,'') != '' and isnull(ab.CodigoBeneficiario,'') != ''
 		group by ab.IdCorresponsabilidad, ab.IdControl, mta.FechaPago, ab.CodigoTransferencia 
 ) pagado on pagado.IdCorresponsabilidad=deuda.IdCorresponsabilidad  and pagado.IdControl=deuda.IdControl and pagado.CodigoTransferencia =  deuda.CodigoTransferencia 
