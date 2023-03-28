@@ -44,7 +44,8 @@
                         class="btn btn-info" 
                         type="button" 
                         title="BUSCAR"
-                        (click)="getBeneficiario()">
+                        (click)="getBeneficiario()"
+                        [disabled]="!buscarBeneficiario.fechaNacimiento || !buscarBeneficiario.nroDocumento">
                             <i class="fa fa-search"></i>
                         </button>
                     </span>
@@ -198,8 +199,11 @@
         <p class="text text-danger">(*) Campos Obligatorios</p>
     </div>
     <div class="modal-body">
+        <pre>
+            {{beneficiario.data}}
+        </pre>
         <form #myForm="ngForm">
-            <div class="row">
+            <div class="row">                
                 <div class="col-md-5">
                     <div class="panel panel-primary">
                         <div class="panel-heading">Documento de Identidad</div>
@@ -237,7 +241,7 @@
                                     <label for="documento">Documento</label>
                                     <input
                                     type="text" 
-                                    [(ngModel)]="beneficiario.nroDocumento"
+                                    [(ngModel)]="beneficiario.documentoIdentidad"
                                     name="documento" 
                                     class="form-control"
                                     placeholder="Documento" 
@@ -349,7 +353,7 @@
                                 <input 
                                 type="text" 
                                 disabled="true"
-                                [(ngModel)]="beneficiario.nombres" 
+                                [(ngModel)]="beneficiario.primerNombre" 
                                 name="nombres" 
                                 class="form-control"
                                 #nombres="ngModel" 

@@ -27,17 +27,16 @@ import { GestanteSuppvDTO } from "../../../../entities/suppv/GestanteSuppvDTO";
 @Component({
   selector: "app-beneficiario",
   templateUrl: "./beneficiario.component.html",
-  providers: [I18n,
-                {provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService},
-                { provide: NgbDateParserFormatter, useClass: CustomDateParserFormatter }
-              ]
+  providers: [
+    I18n,{provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService},
+    { provide: NgbDateParserFormatter, useClass: CustomDateParserFormatter }
+  ]
 })
 export class BeneficiarioComponent implements OnInit {
 
-  //personasBja: PersonaBJA[];
   gestantesSuppv: GestanteSuppvDTO[];
   gestanteSuppv: GestanteSuppvDTO;
-  buscarBeneficiario = {nroDocumento:'', complemento:'',fechaNacimiento : undefined};
+  buscarBeneficiario = {nroDocumento:'9095580', complemento:'', fechaNacimiento : undefined};
 
   beneficiario: Beneficiario = new Beneficiario();
   tipoDocumentos: TipoDocumento[];
@@ -112,10 +111,10 @@ export class BeneficiarioComponent implements OnInit {
     this.rutaAdministradorSuppv = '/administradorSuppv';
 
     //revisar
-   /* this.getAllTipoDocumentos();
-    this.getAllGenero();
-    this.getAllPais();
-    this.getAllTipoBeneficiarios();*/
+    this.getAllTipoDocumentos();
+    //this.getAllGenero();
+    //this.getAllPais();
+    //this.getAllTipoBeneficiarios();
   }
 
   getBeneficiario() {
@@ -135,7 +134,7 @@ export class BeneficiarioComponent implements OnInit {
         if(response.length > 0){
           this.carga = false;
           this.beneficiarios = response;
-          
+          console.log(response);
          /* var tutorSubsidioAsignados = new TutorSubsidioAsignados();
           this.beneficiarios.forEach(element => {
             tutorSubsidioAsignados.beneficiario = element;
@@ -187,6 +186,7 @@ export class BeneficiarioComponent implements OnInit {
 
   verificarGestante(gestante, verificar) {
     this.gestanteSuppv = gestante;
+    this.beneficiario = gestante;
     this.asignarValor();
     
     var pEdad = this.calculoEdad(this.gestanteSuppv.fechaNacimiento);
