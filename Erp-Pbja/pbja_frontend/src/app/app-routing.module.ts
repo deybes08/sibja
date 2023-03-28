@@ -11,6 +11,7 @@ import { PaqueteComponent } from './pages/views/suupv/paquete/paquete.component'
 import { ParentescoComponent } from './pages/views/suupv/parentesco/parentesco.component';
 import { ProductoComponent } from './pages/views/suupv/producto/producto.component';
 import { PuntoDistribucionComponent } from './pages/views/suupv/punto-distribucion/punto-distribucion.component';
+import { TipoAreaComponent } from './pages/views/suupv/tipo-area/tipo-area.component';
 import { TipoBeneficiarioComponent } from './pages/views/suupv/tipo-beneficiario/tipo-beneficiario.component';
 import { TipoEmbarazoComponent } from './pages/views/suupv/tipo-embarazo/tipo-embarazo.component';
 import { TipoFamiliaComponent } from './pages/views/suupv/tipo-familia/tipo-familia.component';
@@ -38,6 +39,7 @@ const routes: Routes = [
   { path: 'convenioSedem', component: ConvenioSedemComponent, canActivate: [AuthGuard], data: { title: 'Convenio Sedem' } },
   { path: 'paqueteDepartamento', component: PaqueteDepartamentoComponent, canActivate: [AuthGuard], data: { title: 'Paquete Departamento' } },
   { path: 'puntoDistribucion', component: PuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Punto Distribucion' } },
+  { path: 'tipoArea', component: TipoAreaComponent, canActivate: [AuthGuard], data: { title: 'Tipo de Área' } },
 
 //rev
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
