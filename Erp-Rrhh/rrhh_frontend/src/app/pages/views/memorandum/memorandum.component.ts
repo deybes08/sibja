@@ -734,6 +734,10 @@ export class MemorandumComponent implements OnInit {
                 }); 
               });
             });
+          } else {
+            swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+            this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
+            this.close();
           }
         });
       }
