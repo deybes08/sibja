@@ -19,4 +19,6 @@ public interface IItemMunicipioService {
     public ItemMunicipio findByMemorandumIdMemorandum(Long idMemorandum);
 
     public void bajaItemMunicipio(Long idMemorandum, Long idMunicipio);
+
+    public void altaItemMunicipio(Long idMemorandum, Long idMunicipio);
 }

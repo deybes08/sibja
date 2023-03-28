@@ -54,4 +54,9 @@ public class ItemMunicipioServiceImpl implements IItemMunicipioService{
     public void bajaItemMunicipio(Long idMemorandum, Long idMunicipio) {
         itemMunicipioDao.bajaItemMunicipio(idMemorandum, idMunicipio);
     }
+
+    @Override
+    public void altaItemMunicipio(Long idMemorandum, Long idMunicipio) {
+        itemMunicipioDao.altaItemMunicipio(idMemorandum, idMunicipio);
+    }
 }

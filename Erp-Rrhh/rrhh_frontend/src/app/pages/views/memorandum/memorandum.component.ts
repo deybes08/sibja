@@ -718,10 +718,11 @@ export class MemorandumComponent implements OnInit {
         .subscribe((response) => {
 
           if(memorandum.tipoMemorandum.asignacionMunicipio == 'AUTOMATICO') {
+            // Recupera los municipios activos segun el memorandumDesignación
             this.memorandumService.getMunicipiosActivosMemorandum(memorandum)
             .subscribe((responseMunicipiosActivos) => {
               this.asignacionMunicipioActivos = responseMunicipiosActivos;
-
+              // Actulaliza a estado false en la tabla ItemMunicipio segun memorandum y municipio
               this.asignacionMunicipioActivos.forEach((asignacionMunicipio, index, arr) => {
                 this.itemMunicipioServicie.updateItemMunicipioBaja(memorandum.idMemorandum, asignacionMunicipio.municipio.idMunicipio)
                 .subscribe((responseUpdate) => {
@@ -807,8 +808,27 @@ export class MemorandumComponent implements OnInit {
             if( response.status == 200) {
               swal.fire('Alerta!', `${response.mensaje}`, 'warning');
             } else if (response.status == 201) {
-              this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
-              swal.fire('Se habilito correctamente!', `${response.mensaje}`, 'success');
+              
+              // Recupera los municipios activos segun el memorandumDesignación
+              this.memorandumService.getMunicipiosActivosMemorandum(response.memorandum)
+              .subscribe((responseMunicipiosActivos) => {
+                this.asignacionMunicipioActivos = responseMunicipiosActivos;
+
+                // Actulaliza a estado true en la tabla ItemMunicipio segun memorandum y municipio
+                this.asignacionMunicipioActivos.forEach((asignacionMunicipio, index, arr) => {
+                  this.itemMunicipioServicie.updateItemMunicipioAlta(
+                    asignacionMunicipio.memorandumDesignacion.idMemorandum, 
+                    asignacionMunicipio.municipio.idMunicipio
+                  )
+                  .subscribe((responseUpdate) => {
+                    console.log(responseUpdate.mensaje);
+
+                    this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
+                    swal.fire('Se habilito correctamente!', `${response.mensaje}`, 'success');
+                    this.close();
+                  }); 
+                });
+              });
             } else {
               swal.fire('Error al Editar', response.mensaje, 'error');
             }

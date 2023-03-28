@@ -27,4 +27,16 @@ public interface IItemMunicipioDao extends JpaRepository<ItemMunicipio, Long> {
             + "	and \n"
             + "	id_municipio = :idMunicipio", nativeQuery = true)
     void bajaItemMunicipio(Long idMemorandum, Long idMunicipio);
+
+    @Transactional
+    @Modifying
+    @Query(value = "update \n"
+            + "	estructura_organizacional.item_municipio \n"
+            + "set \n"
+            + "	estado = true \n"
+            + "where \n"
+            + "	id_memorandum = :idMemorandum \n"
+            + "	and \n"
+            + "	id_municipio = :idMunicipio", nativeQuery = true)
+    void altaItemMunicipio(Long idMemorandum, Long idMunicipio);
 }

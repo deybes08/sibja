@@ -46,11 +46,27 @@ export class ItemMunicipioService {
     idMemorandum: number,
     idMunicipio: number
   ): Observable<any> {
-    console.log('idMemorandum', idMemorandum);
-    console.log('idMunicipio', idMunicipio);
     return this.http
       .put<any>(
         `${this.host}/baja/${idMemorandum}/${idMunicipio}`,
+        idMemorandum
+      )
+      .pipe(
+        catchError((e) => {
+          console.log(e.error.mensaje);
+          swal.fire("Error al Editar", e.error.mensaje, "error");
+          return throwError(e);
+        })
+      );
+  }
+
+  updateItemMunicipioAlta(
+    idMemorandum: number,
+    idMunicipio: number
+  ): Observable<any> {
+    return this.http
+      .put<any>(
+        `${this.host}/alta/${idMemorandum}/${idMunicipio}`,
         idMemorandum
       )
       .pipe(
