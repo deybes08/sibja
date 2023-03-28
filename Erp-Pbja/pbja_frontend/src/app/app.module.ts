@@ -64,6 +64,7 @@ import { BeneficiarioComponent } from './pages/views/suupv/beneficiario/benefici
 import { TipoBeneficiarioComponent } from './pages/views/suupv/tipo-beneficiario/tipo-beneficiario.component';
 import { TipoEmbarazoComponent } from './pages/views/suupv/tipo-embarazo/tipo-embarazo.component';
 import { TipoAreaComponent } from './pages/views/suupv/tipo-area/tipo-area.component';
+import { CausaAutorizacionSubsidioComponent } from './pages/views/suupv/causa-autorizacion-subsidio/causa-autorizacion-subsidio.component';
 
 
 @NgModule({
@@ -92,7 +93,8 @@ import { TipoAreaComponent } from './pages/views/suupv/tipo-area/tipo-area.compo
     BeneficiarioComponent,
     TipoBeneficiarioComponent,
     TipoEmbarazoComponent,
-    TipoAreaComponent
+    TipoAreaComponent,
+    CausaAutorizacionSubsidioComponent
   ],
   imports: [
     AppRoutingModule,

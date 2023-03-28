@@ -35,7 +35,13 @@ export class TipoAreaComponent implements OnInit {
   constructor(
     private ngModal: NgbModal,
     private tipoAreaService: TipoAreaService
-  ) { }
+  ) { 
+    this.modalOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false
+    };
+  }
 
   ngOnInit() {
     this.getAllTipoArea();

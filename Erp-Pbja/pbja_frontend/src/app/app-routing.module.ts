@@ -4,6 +4,7 @@ import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
 import { HomeComponent } from './pages/views/home/home.component';
 import { BeneficiarioComponent } from './pages/views/suupv/beneficiario/beneficiario.component';
+import { CausaAutorizacionSubsidioComponent } from './pages/views/suupv/causa-autorizacion-subsidio/causa-autorizacion-subsidio.component';
 import { CausaComponent } from './pages/views/suupv/causa/causa.component';
 import { ConvenioSedemComponent } from './pages/views/suupv/convenio-sedem/convenio-sedem.component';
 import { PaqueteDepartamentoComponent } from './pages/views/suupv/paquete-departamento/paquete-departamento.component';
@@ -40,6 +41,7 @@ const routes: Routes = [
   { path: 'paqueteDepartamento', component: PaqueteDepartamentoComponent, canActivate: [AuthGuard], data: { title: 'Paquete Departamento' } },
   { path: 'puntoDistribucion', component: PuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Punto Distribucion' } },
   { path: 'tipoArea', component: TipoAreaComponent, canActivate: [AuthGuard], data: { title: 'Tipo de Área' } },
+  { path: 'causaAutorizacionSubsidio', component: CausaAutorizacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Causa Autorizacion Subsidio' } },
 
 //rev
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },

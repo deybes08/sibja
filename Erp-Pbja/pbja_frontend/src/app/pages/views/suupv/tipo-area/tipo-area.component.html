@@ -7,28 +7,28 @@
             <div class="col-md-4">
                 <div class="input-group">
                     <input type="text" 
-                    class="form-control" 
-                    name="buscar"
-                    (keyup.enter)="getAllTipoArea()" 
-                    [(ngModel)]="buscar"
-                    (ngModelChange)="buscar = $event.toUpperCase()">
-                    <span class="input-group-append">
-                        <button 
-                        class="btn btn-info" 
-                        type="button" 
-                        title="BUSCAR"
-                        (click)="getAllTipoArea()">
-                            <i class="fa fa-search"></i>
-                        </button>
-                    </span>
+                        class="form-control" 
+                        name="buscar"
+                        (keyup.enter)="getAllTipoArea()" 
+                        [(ngModel)]="buscar"
+                        (ngModelChange)="buscar = $event.toUpperCase()">
+                        <span class="input-group-append">
+                            <button 
+                            class="btn btn-info" 
+                            type="button" 
+                            title="BUSCAR"
+                            (click)="getAllTipoArea()">
+                                <i class="fa fa-search"></i>
+                            </button>
+                        </span>
                 </div>
             </div>
             <div class="col-md-4 text-right">
                 <button
-                [disabled]="estadoBoton == false"
-                href="javascript:void(0)"
-                class="btn btn-md btn-primary"
-                (click)="amTipoArea(undefined,am)">
+                    [disabled]="estadoBoton == false"
+                    href="javascript:void(0)"
+                    class="btn btn-md btn-primary"
+                    (click)="amTipoArea(undefined,am)">
                     <i class="fa fa-plus"></i>
                 </button>
             </div>
@@ -62,27 +62,27 @@
                             </td>
                             <td>
                                 <a
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-warning mr-1" 
-                                [hidden]="tipoArea.estado==false"
-                                title="EDITAR TIPO PAQUETE"
-                                (click)="amTipoArea(tipoArea,am)">
+                                    href="javascript:void(0)" 
+                                    class="btn btn-sm btn-warning mr-1" 
+                                    [hidden]="tipoArea.estado==false"
+                                    title="EDITAR TIPO PAQUETE"
+                                    (click)="amTipoArea(tipoArea,am)">
                                     <i class="fa fa-edit"></i>
                                 </a>
                                 <a
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-danger" 
-                                [hidden]="tipoArea.estado==false"
-                                title="DESHABILITAR REGISTRO"
-                                (click)="deshabilitar(tipoArea)">
+                                    href="javascript:void(0)" 
+                                    class="btn btn-sm btn-danger" 
+                                    [hidden]="tipoArea.estado==false"
+                                    title="DESHABILITAR REGISTRO"
+                                    (click)="deshabilitar(tipoArea)">
                                     <i class="fa fa-trash"></i>
                                 </a>
                                 <a
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-success" 
-                                [hidden]="tipoArea.estado==true"
-                                title="HABILITAR REGISTRO"
-                                (click)="habilitar(tipoArea)">
+                                    href="javascript:void(0)" 
+                                    class="btn btn-sm btn-success" 
+                                    [hidden]="tipoArea.estado==true"
+                                    title="HABILITAR REGISTRO"
+                                    (click)="habilitar(tipoArea)">
                                     <i class="fa fa-check"></i>
                                 </a>
                             </td>
@@ -91,15 +91,15 @@
                 </table>
     
                 <ngb-pagination
-                class="d-flex justify-content-center table-responsive"
-                *ngIf="tipoAreas?.length>0"
-                (pageChange)="cambioPagina($event)"
-                [collectionSize]="totalElements"
-                [(page)]="currenPage"
-                [pageSize]="itemsPage"
-                [maxSize]="10"
-                [rotate]="true"
-                [boundaryLinks]="true"
+                    class="d-flex justify-content-center table-responsive"
+                    *ngIf="tipoAreas?.length>0"
+                    (pageChange)="cambioPagina($event)"
+                    [collectionSize]="totalElements"
+                    [(page)]="currenPage"
+                    [pageSize]="itemsPage"
+                    [maxSize]="10"
+                    [rotate]="true"
+                    [boundaryLinks]="true"
                 >
                     <ng-template ngbPaginationPrevious>Anterior</ng-template>
                     <ng-template ngbPaginationNext>Siguiente</ng-template>
@@ -112,7 +112,7 @@
 <!-- Modal Registro Tipo Área -->
 <ng-template #am let-c="close" let-d="dismiss" >
     <div class="modal-header">
-        <h4 class="modal-title">{{ titulomodal }}</h4>
+        <h4 class="modal-title">{{ tituloModal }}</h4>
     </div>
     <div class="modal-body">
         <div class="row">
@@ -124,16 +124,16 @@
                     <b class="text-danger">*</b>
                     <label for="nombre">Tipo Área</label>
                     <input
-                    type="text"
-                    [(ngModel)]="tipoArea.descripcion"
-                    name="descripcion" 
-                    class="form-control"
-                    placeholder="Ej.: URBANO"
-                    #descripcion="ngModel"
-                    [ngClass]="{'is-invalid animated shake': descripcion?.errors && (descripcion?.touched || descripcion?.dirty),
-                    'is-valid':descripcion?.valid}"
-                    (ngModelChange)="tipoArea.descripcion = $event.toUpperCase()"  
-                    required>
+                        type="text"
+                        [(ngModel)]="tipoArea.descripcion"
+                        name="descripcion" 
+                        class="form-control"
+                        placeholder="Ej.: URBANO"
+                        #descripcion="ngModel"
+                        [ngClass]="{'is-invalid animated shake': descripcion?.errors && (descripcion?.touched || descripcion?.dirty),
+                        'is-valid':descripcion?.valid}"
+                        (ngModelChange)="tipoArea.descripcion = $event.toUpperCase()"  
+                        required>
                     <div class="invalid-feedback">
                         <strong *ngIf="descripcion?.errors?.required">Campo requerido</strong>
                     </div>
@@ -143,16 +143,16 @@
                     <b class="text-danger">*</b>
                     <label for="nombre">Abreviatura</label>
                     <input
-                    type="text"
-                    [(ngModel)]="tipoArea.abreviatura"
-                    name="abreviatura" 
-                    class="form-control"
-                    placeholder="Ej.: H"
-                    #abreviatura="ngModel"
-                    [ngClass]="{'is-invalid animated shake': abreviatura?.errors && (abreviatura?.touched || abreviatura?.dirty),
-                    'is-valid':abreviatura?.valid}"
-                    (ngModelChange)="tipoArea.abreviatura = $event.toUpperCase()"  
-                    required>
+                        type="text"
+                        [(ngModel)]="tipoArea.abreviatura"
+                        name="abreviatura" 
+                        class="form-control"
+                        placeholder="Ej.: H"
+                        #abreviatura="ngModel"
+                        [ngClass]="{'is-invalid animated shake': abreviatura?.errors && (abreviatura?.touched || abreviatura?.dirty),
+                        'is-valid':abreviatura?.valid}"
+                        (ngModelChange)="tipoArea.abreviatura = $event.toUpperCase()"  
+                        required>
                     <div class="invalid-feedback">
                         <strong *ngIf="abreviatura?.errors?.required">Campo requerido</strong>
                     </div>
@@ -162,14 +162,14 @@
                     <b class="text-danger">*</b>
                     <label for="nombre">Dias limite recojo</label>
                     <input
-                    type="number"
-                    [(ngModel)]="tipoArea.diasLimiteRecojo"
-                    name="diasLimiteRecojo" 
-                    class="form-control"
-                    #diasLimite="ngModel"
-                    [ngClass]="{'is-invalid animated shake': diasLimite?.errors && (diasLimite?.touched || diasLimite?.dirty),
-                    'is-valid':diasLimite?.valid}"  
-                    required>
+                        type="number"
+                        [(ngModel)]="tipoArea.diasLimiteRecojo"
+                        name="diasLimiteRecojo" 
+                        class="form-control"
+                        #diasLimite="ngModel"
+                        [ngClass]="{'is-invalid animated shake': diasLimite?.errors && (diasLimite?.touched || diasLimite?.dirty),
+                        'is-valid':diasLimite?.valid}"  
+                        required>
                     <div class="invalid-feedback">
                         <strong *ngIf="diasLimite?.errors?.required">Campo requerido</strong>
                     </div>
@@ -179,26 +179,26 @@
     </div>
     <div class="modal-footer">
         <button
-        class="btn btn-success"
-        (click)="create()"
-        [hidden]="!nuevo"
-        [disabled]="myForm.invalid">
+            class="btn btn-success"
+            (click)="create()"
+            [hidden]="!nuevo"
+            [disabled]="myForm.invalid">
             <i class="fas fa-save"></i>
             Guardar
         </button>
     
         <button
-        class="btn btn-warning"
-        (click)="update()"
-        [hidden]="nuevo"
-        [disabled]="myForm.invalid">
+            class="btn btn-warning"
+            (click)="update()"
+            [hidden]="nuevo"
+            [disabled]="myForm.invalid">
             <i class="fas fa-save"></i>
             Guardar Cambios
         </button>
     
         <button
-        class="btn btn-danger"
-        (click)="close()">
+            class="btn btn-danger"
+            (click)="close()">
             <i class="fas fa-times"></i>
             Cerrar
         </button>
