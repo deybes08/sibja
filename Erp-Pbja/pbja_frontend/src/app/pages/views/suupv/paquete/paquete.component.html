@@ -263,180 +263,187 @@
     <h4 class="modal-title">{{ titulomodal }}</h4>
   </div>
   <div class="modal-body">
-    <div class="form-group row">
-      <div class="row col-md-12 mb-4">
-        <div class="col-md-6 text-center">
-          <label>
-            <b class="mr-2">CONVENIO SEDEM:</b>
-          </label>
-          <label class="text-info">
-            {{ paquete.convenioSedem.descripcionConvenio }}
-          </label>
-        </div>
-
-        <div class="col-md-6 text-center">
-          <label>
-            <b class="mr-2">TIPO PAQUETE:</b></label>
-          <label class="text-info">
-            {{ paquete.tipoPaquete.descripcionTipoPaquete }}
-          </label>
-        </div>
+    <div class="form-group">
+     
+      <div class="row">
+        <div class="col-md-5">
+          <div class="input-group">
+            <input 
+              type="text" 
+              class="form-control" 
+              name="buscarPro" 
+              placeholder="BUSCAR PRODUCTO DISPONIBLE"
+              (keyup.enter)="getAllProductos()" 
+              [(ngModel)]="buscarPro"
+              (ngModelChange)="buscarPro = $event.toUpperCase()">
+            <span class="input-group-append">
+                <button 
+                class="btn btn-info" 
+                type="button" 
+                title="BUSCAR PRODUCTO DISPONIBLE"
+                (click)="getAllProductos()">
+                  <i class="fa fa-search"></i>
+                </button>
+            </span>
+          </div>
+        </div>       
+        <div class="col-md-7">
+          <div class="col-md-6">
+            <label>
+              <b class="mr-2">CONVENIO SEDEM:</b>
+            </label>
+            <label class="text-info">
+              {{ paquete.convenioSedem.descripcionConvenio }}
+            </label>
+          </div>
+  
+          <div class="col-md-6">
+            <label>
+              <b class="mr-2">TIPO PAQUETE:</b></label>
+            <label class="text-info">
+              {{ paquete.tipoPaquete.descripcionTipoPaquete }}
+            </label>
+          </div>
+        </div> 
       </div>
-      
-      <div class="input-group">
-        <input 
-          type="text" 
-          class="form-control" 
-          name="buscarPro" 
-          placeholder="BUSCAR PRODUCTO DISPONIBLE"
-          (keyup.enter)="getAllProductos()" 
-          [(ngModel)]="buscarPro"
-          (ngModelChange)="buscarPro = $event.toUpperCase()">
-        <span class="input-group-append">
-            <button 
-            class="btn btn-info" 
-            type="button" 
-            title="BUSCAR PRODUCTO DISPONIBLE"
-            (click)="getAllProductos()">
-              <i class="fa fa-search"></i>
-            </button>
-        </span>
-      </div>
-      <div class="col-md-5 table-responsive p-5">
-          <table  class="table  table-bordered table-hover table-condensed">
-              <thead class="paquete-thead">
-                  <tr class="success">
-                      <th class="text-center" colspan="4">
-                        <h4 class="m-0">
-                          <b class="p-0">Productos Disponibles</b>
-                        </h4>
+      <div class="row">
+     
+        <div class="col-md-5 table-responsive p-5">
+            <table  class="table  table-bordered table-hover table-condensed">
+                <thead class="paquete-thead">
+                    <tr class="success">
+                        <th class="text-center" colspan="4">
+                          <h4 class="m-0">
+                            <b class="p-0">Productos Disponibles</b>
+                          </h4>
+                        </th>
+                    </tr>
+                    <tr class="info">
+                      <th class="text-center p-5 form-group-lg">
+                        <b class="p-0">Producto</b>
+                      </th>
+                      <th class="text-right p-5 form-group-lg">
+                        <b class="p-0">Unidad</b>
+                      </th>
+                      <th class="text-right p-5 form-group-lg">
+                        <b class="p-0">
+                          Precio<br>Unitario
+                        </b>
+                      </th>
+                      <th class="text-center p-5 form-group-lg">
+                        <b class="p-0">Opciones</b>
                       </th>
                   </tr>
-                  <tr class="info">
-                    <th class="text-center p-5 form-group-lg">
-                      <b class="p-0">Producto</b>
-                    </th>
-                    <th class="text-right p-5 form-group-lg">
-                      <b class="p-0">Unidad</b>
-                    </th>
-                    <th class="text-right p-5 form-group-lg">
-                      <b class="p-0">
-                        Precio<br>Unitario
-                      </b>
-                    </th>
-                    <th class="text-center p-5 form-group-lg">
-                      <b class="p-0">Opciones</b>
-                    </th>
-                </tr>
-              </thead>
-              <tbody>
-                  <tr  *ngFor="let producto of productos">
-                      <td class="text-center p-5">
-                        <p class="m-0">
-                          <b>{{producto.descripcionProducto}}</b>
-                        </p>
-                      </td>
-                      <td class="text-right p-5">
-                        <p class="m-0">
-                          <b>{{producto.unidad}}</b>
-                        </p>
-                      </td>
-                      <td class="text-right p-5">
-                        <p class="m-0">
-                          <b>{{producto.precioUnitario + " Bs."}}</b>
-                        </p>
-                      </td>
-                      <td class="text-center p-5">
-                        <a class="btn btn-success btn-icon btn-circle btn-sm"
-                        (click)="asignarProductoAlPaquete(undefined,producto,cantidadMod)">
-                          <i class="fa fa-check"></i>
-                        </a>
-                      </td>
-                  </tr>
-              </tbody>
-          </table>
-          <ngb-pagination
-            class="d-flex justify-content-center table-responsive"
-            *ngIf="productos?.length>0"
-            (pageChange)="cambioPaginaProducto($event)"
-            [collectionSize]="totalElementsPro"
-            [(page)]="currenPagePro"
-            [pageSize]="itemsPagePro"
-            [maxSize]="5"
-            [rotate]="true"
-            [boundaryLinks]="true"
-          >
-            <ng-template ngbPaginationPrevious>Ant.</ng-template>
-            <ng-template ngbPaginationNext>Sig.</ng-template>
-          </ngb-pagination>
-      </div>
+                </thead>
+                <tbody>
+                    <tr  *ngFor="let producto of productos">
+                        <td class="text-center p-5">
+                          <p class="m-0">
+                            <b>{{producto.descripcionProducto}}</b>
+                          </p>
+                        </td>
+                        <td class="text-right p-5">
+                          <p class="m-0">
+                            <b>{{producto.unidad}}</b>
+                          </p>
+                        </td>
+                        <td class="text-right p-5">
+                          <p class="m-0">
+                            <b>{{producto.precioUnitario + " Bs."}}</b>
+                          </p>
+                        </td>
+                        <td class="text-center p-5">
+                          <a class="btn btn-success btn-icon btn-circle btn-sm"
+                          (click)="asignarProductoAlPaquete(undefined,producto,cantidadMod)">
+                            <i class="fa fa-check"></i>
+                          </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <ngb-pagination
+              class="d-flex justify-content-center table-responsive"
+              *ngIf="productos?.length>0"
+              (pageChange)="cambioPaginaProducto($event)"
+              [collectionSize]="totalElementsPro"
+              [(page)]="currenPagePro"
+              [pageSize]="itemsPagePro"
+              [maxSize]="5"
+              [rotate]="true"
+              [boundaryLinks]="true"
+            >
+              <ng-template ngbPaginationPrevious>Ant.</ng-template>
+              <ng-template ngbPaginationNext>Sig.</ng-template>
+            </ngb-pagination>
+        </div>
 
-      <div class="col-md-7 table-responsive p-5 table-wrapper-scroll-y my-custom-scrollbar paquete-div">
-          <table  class="table  table-bordered table-hover table-condensed paquete-table">
-              <thead class="paquete-thead">
-                  <tr class="info">
-                      <th class="text-center" colspan="6">
-                        <h4 class="m-0">
-                          <b class="p-0">{{totalProductosAsignados}} Productos Asignados</b>
-                        </h4>
-                      </th>
+        <div class="col-md-7 table-responsive p-5 table-wrapper-scroll-y my-custom-scrollbar paquete-div">
+            <table  class="table  table-bordered table-hover table-condensed paquete-table">
+                <thead class="paquete-thead">
+                    <tr class="info">
+                        <th class="text-center" colspan="6">
+                          <h4 class="m-0">
+                            <b class="p-0">{{totalProductosAsignados}} Productos Asignados</b>
+                          </h4>
+                        </th>
+                    </tr>
+                    <tr class="info">
+                      <th class="text-center p-5 form-group-lg"><b class="p-0">Nro.</b></th>
+                      <th class="text-center p-5 form-group-lg"><b class="p-0">Producto</b></th>
+                      <th class="text-right p-5 form-group-lg"><b class="p-0">Unidad</b></th>
+                      <th class="text-right p-5 form-group-lg"><b class="p-0">Precio<br>Unitario</b></th>
+                      <th class="text-center p-5 form-group-lg"><b class="p-0">Cantidad</b></th>
+                      <th class="text-center p-5 form-group-lg"><b class="p-0">Opciones</b></th>
                   </tr>
-                  <tr class="info">
-                    <th class="text-center p-5 form-group-lg"><b class="p-0">Nro.</b></th>
-                    <th class="text-center p-5 form-group-lg"><b class="p-0">Producto</b></th>
-                    <th class="text-right p-5 form-group-lg"><b class="p-0">Unidad</b></th>
-                    <th class="text-right p-5 form-group-lg"><b class="p-0">Precio<br>Unitario</b></th>
-                    <th class="text-center p-5 form-group-lg"><b class="p-0">Cantidad</b></th>
-                    <th class="text-center p-5 form-group-lg"><b class="p-0">Opciones</b></th>
-                </tr>
-              </thead>
-              <tbody class="paquete-body">
-                  <tr *ngFor="let detallePaquete of detallePaquetes; let i = index">
-                      <td class="text-center p-5 form-group-lg"><b>{{i + 1}}</b></td>
-                      <td class="text-center p-5 form-group-lg">
-                        <p class="m-0">
-                          <b>{{detallePaquete.producto.descripcionProducto}}</b>
-                        </p>
-                      </td>
-                      <td class="text-right p-5 form-group-lg">
-                        <p class="m-0">
-                          <b>{{detallePaquete.producto.unidad}}</b>
-                        </p>
-                      </td>
-                      <td class="text-right p-5">
-                        <p class="m-0">
-                          <b>{{detallePaquete.producto.precioUnitario + " Bs."}}</b>
-                        </p>
-                      </td>
-                      <td class="text-center p-5 form-group-lg">
-                        <p class="m-0"><b>{{detallePaquete.cantidad}}</b></p>
-                      </td>
-                      <td class="text-center p-5">
-                        <a 
-                          class="btn btn-warning btn-icon btn-circle btn-sm mr-1" 
-                          [hidden]="detallePaquete.estado==false"
-                          title="EDITAR CANTIDAD"
-                          (click)="asignarProductoAlPaquete(detallePaquete,undefined,cantidadMod)">
-                          <i class="fa fa-edit"></i>
-                        </a>
-                        <a 
-                          class="btn btn-danger btn-icon btn-circle btn-sm mr-1" 
-                          [hidden]="detallePaquete.estado==false"
-                          title="DESHABILITAR PRODUCTO"
-                          (click)="deshabilitarDetallePaquete(detallePaquete)">
-                          <i class="fa fa-trash"></i>
-                        </a>
-                        <a 
-                          class="btn btn-success btn-icon btn-circle btn-sm" 
-                          [hidden]="detallePaquete.estado==true"
-                          title="HABILITAR PRODUCTO"
-                          (click)="habilitarDetallePaquete(detallePaquete)">
-                          <i class="fa fa-check"></i>
-                        </a>
-                      </td>
-                  </tr>
-              </tbody>
-          </table>
+                </thead>
+                <tbody class="paquete-body">
+                    <tr *ngFor="let detallePaquete of detallePaquetes; let i = index">
+                        <td class="text-center p-5 form-group-lg"><b>{{i + 1}}</b></td>
+                        <td class="text-center p-5 form-group-lg">
+                          <p class="m-0">
+                            <b>{{detallePaquete.producto.descripcionProducto}}</b>
+                          </p>
+                        </td>
+                        <td class="text-right p-5 form-group-lg">
+                          <p class="m-0">
+                            <b>{{detallePaquete.producto.unidad}}</b>
+                          </p>
+                        </td>
+                        <td class="text-right p-5">
+                          <p class="m-0">
+                            <b>{{detallePaquete.producto.precioUnitario + " Bs."}}</b>
+                          </p>
+                        </td>
+                        <td class="text-center p-5 form-group-lg">
+                          <p class="m-0"><b>{{detallePaquete.cantidad}}</b></p>
+                        </td>
+                        <td class="text-center p-5">
+                          <a 
+                            class="btn btn-warning btn-icon btn-circle btn-sm mr-1" 
+                            [hidden]="detallePaquete.estado==false"
+                            title="EDITAR CANTIDAD"
+                            (click)="asignarProductoAlPaquete(detallePaquete,undefined,cantidadMod)">
+                            <i class="fa fa-edit"></i>
+                          </a>
+                          <a 
+                            class="btn btn-danger btn-icon btn-circle btn-sm mr-1" 
+                            [hidden]="detallePaquete.estado==false"
+                            title="DESHABILITAR PRODUCTO"
+                            (click)="deshabilitarDetallePaquete(detallePaquete)">
+                            <i class="fa fa-trash"></i>
+                          </a>
+                          <a 
+                            class="btn btn-success btn-icon btn-circle btn-sm" 
+                            [hidden]="detallePaquete.estado==true"
+                            title="HABILITAR PRODUCTO"
+                            (click)="habilitarDetallePaquete(detallePaquete)">
+                            <i class="fa fa-check"></i>
+                          </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div> 
       </div>
     </div>
   </div>
