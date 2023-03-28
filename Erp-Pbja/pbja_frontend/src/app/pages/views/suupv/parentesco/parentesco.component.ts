@@ -1,6 +1,5 @@
 import { Parentesco } from '../../../../entities/bja/parentesco';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
@@ -13,7 +12,7 @@ import { ParentescoService } from './parentesco.service';
 })
 export class ParentescoComponent implements OnInit {
 
-  tituloPanel: string;
+  tituloPanel: string='Parentesco';
   total: number = 0;
   parentescos: Parentesco[];
   parentesco: Parentesco;
@@ -29,13 +28,15 @@ export class ParentescoComponent implements OnInit {
   totalPages:number;
   pagina:number=0;
 
-  buscar:string;
+  buscar:string='';
   estado:string;
   pageSize:number;
   /*****************************/
 
-  constructor(private parentescoService: ParentescoService, private ngModal: NgbModal
-    , private activateRoute: ActivatedRoute) {
+  constructor(
+    private parentescoService: ParentescoService, 
+    private ngModal: NgbModal
+  ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
@@ -44,11 +45,9 @@ export class ParentescoComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.tituloPanel = 'pagina Parentesco';
-    this.buscar = '';
-
     this.getAllParentesco();
   }
+
   getAllParentesco() {
     this.parentescoService.getAllParentescos(this.pagina,this.buscar == '' ? '*' : this.buscar)
     .pipe(
@@ -64,7 +63,8 @@ export class ParentescoComponent implements OnInit {
       this.totalElements = response.totalElements;
       this.totalPages = response.totalPages;
     });
-}
+  }
+
   amParentesco (parentesco, am) {
     this.ngModal.open(am, this.modalOptions);
     if (parentesco !== undefined) {
@@ -104,6 +104,7 @@ export class ParentescoComponent implements OnInit {
       });
     }
   }
+
   update(): void {
     this.parentescoService.updateParentesco(this.parentesco)
     .subscribe((response) => {
@@ -112,6 +113,7 @@ export class ParentescoComponent implements OnInit {
       swal.fire('Actualizacion', `<b>Parentesco</b> : ${response.mensaje}`, 'success');
     });
   }
+
   deshabilitar(parentesco) {
     swal.fire({
       title: 'Estás seguro?',
@@ -133,6 +135,7 @@ export class ParentescoComponent implements OnInit {
       }
     });
   }
+
   habilitar(parentesco) {
     swal.fire({
       title: 'Estás seguro?',
@@ -159,8 +162,8 @@ export class ParentescoComponent implements OnInit {
     this.pagina = event-1;
     this.getAllParentesco();
   }
+
   close() {
-    this.getAllParentesco();
     this.ngModal.dismissAll();
   }
 }

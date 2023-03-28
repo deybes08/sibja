@@ -405,7 +405,6 @@ export class PaqueteComponent implements OnInit {
     this.getAllPaquete();
   }
   close() {
-    //this.getAllPaquete();
     this.ngModal.dismissAll();
   }
   cambioPaginaProducto(event) {
@@ -414,7 +413,6 @@ export class PaqueteComponent implements OnInit {
   }
   closeCantidad() {
     this.ngModalDetalle.dismissAll();
-    //this.paqueteventanaDetallePaquete(this.detallePaquete.paquete, this.paqueteventana);
   }
 
 }

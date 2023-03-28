@@ -5,7 +5,7 @@
         <div class="col-md-8">
           <div class="input-group">
             <select class="form-control small p-l-5 p-r-5" name="nom" [(ngModel)]="departamento"
-            (ngModelChange)="(getAllListaPorDepartamentos(departamento))">
+              (ngModelChange)="(getAllListaPorDepartamentos(departamento))">
                 <option *ngFor="let _item of departamentos" [ngValue]="_item">
                   {{_item.descripcion}}</option>
             </select>
@@ -59,17 +59,17 @@
                         </td>
                         <td>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" [hidden]="paqueteDepartamento.estado==false"
-                            title="EDITAR CURSO"
-                            (click)="amPaqueteDepartamento(paqueteDepartamento,am)"><i class="fa fa-edit"></i></a>
+                              href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" [hidden]="paqueteDepartamento.estado==false"
+                              title="EDITAR CURSO"
+                              (click)="amPaqueteDepartamento(paqueteDepartamento,am)"><i class="fa fa-edit"></i></a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="paqueteDepartamento.estado==false"
-                            title="DESHABILITAR REGISTRO"
-                            (click)="deshabilitar(paqueteDepartamento)"><i class="fa fa-trash"></i></a>
+                              href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="paqueteDepartamento.estado==false"
+                              title="DESHABILITAR REGISTRO"
+                              (click)="deshabilitar(paqueteDepartamento)"><i class="fa fa-trash"></i></a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="paqueteDepartamento.estado==true"
-                            title="HABILITAR REGISTRO"
-                            (click)="habilitar(paqueteDepartamento)"><i class="fa fa-check"></i></a>
+                              href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="paqueteDepartamento.estado==true"
+                              title="HABILITAR REGISTRO"
+                              (click)="habilitar(paqueteDepartamento)"><i class="fa fa-check"></i></a>
                         </td>
                     </tr>
                 </tbody>

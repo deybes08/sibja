@@ -49,20 +49,19 @@ export class CausaComponent implements OnInit {
   }
   
   getAllCausa() {
-      this.causaService.getAllCausas(this.pagina,this.buscar == '' ? '*' : this.buscar)
-      .pipe(
-        tap(response => {
-          (response.content as Causa[]).forEach(causa => {});
-        })
-      ).subscribe(response => {
-        this.causas = response.content as Causa[];
-        this.total = response.totalElements;
-
-        this.itemsPage = response.pageable.pageSize;
-        this.currenPage = response.pageable.pageNumber+1;
-        this.totalElements = response.totalElements;
-        this.totalPages = response.totalPages;
-      });
+    this.causaService.getAllCausas(this.pagina,this.buscar == '' ? '*' : this.buscar)
+    .pipe(
+      tap(response => {
+        (response.content as Causa[]).forEach(causa => {});
+      })
+    ).subscribe(response => {
+      this.causas = response.content as Causa[];
+      this.total = response.totalElements;
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
   amCausa (causa, am) {

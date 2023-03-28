@@ -11,7 +11,7 @@ import { TipoFamilia } from '../../../../entities/suppv/tipoFamilia';
 })
 export class TipoFamiliaComponent implements OnInit {
 
-  tituloPanel: string = "TIPOS DE FAMILIA";
+  tituloPanel: string = "Tipos de Familia";
   titulo: string;
   tiposFamilia: TipoFamilia[];
   tipoFamilia: TipoFamilia = new TipoFamilia();
@@ -110,7 +110,6 @@ export class TipoFamiliaComponent implements OnInit {
       if (result.value) {
         this.tipoFamiliaService.deleteTipoFamilia(tipoFamilia)
         .subscribe((response) => {
-          //this.getAllGestion();
           swal.fire('Eliminado!', `${response.mensaje}`, 'success');
         });
       }

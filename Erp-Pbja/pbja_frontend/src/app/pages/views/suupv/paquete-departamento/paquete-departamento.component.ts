@@ -69,9 +69,9 @@ export class PaqueteDepartamentoComponent implements OnInit {
   }
 
   ngOnInit() {
-    //this.departamento = new Departamento();
     this.getAllDepartamentosActivos();
   }
+  
   getAllPaqueteDepartamento() {
       this.paqueteDepartamentoService.getAllPaqueteDepartamentos(this.pagina,this.buscar == '' ? '*' : this.buscar)
       .pipe(
@@ -107,7 +107,6 @@ export class PaqueteDepartamentoComponent implements OnInit {
       this.paqueteDepartamento.paquete.convenioSedem = new ConvenioSedem();
       this.paqueteDepartamento.paquete.tipoPaquete = new TipoPaquete();
       this.nuevo = true;
-
       this.getAllPaquetes(true, am);
     }
   }
@@ -198,6 +197,7 @@ export class PaqueteDepartamentoComponent implements OnInit {
       this.getAllListaPorDepartamentos(this.departamento);
     });
   }
+
   getAllListaPorDepartamentos(departamento) {
     this.paqueteDepartamentoService.getAllListaPorDepartamento(departamento.idDepartamento)
     .subscribe((response) => {
@@ -206,7 +206,6 @@ export class PaqueteDepartamentoComponent implements OnInit {
       this.buscar = '';
     });
   }
-
 
   getAllPaquetes(nuevoPaquete, am) {
     this.paqueteService.getAllPaquete()
