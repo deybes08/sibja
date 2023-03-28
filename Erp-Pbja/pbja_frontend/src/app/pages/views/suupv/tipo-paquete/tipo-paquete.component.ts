@@ -1,5 +1,4 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
@@ -12,7 +11,7 @@ import { TipoPaqueteService } from './tipo-paquete.service';
 })
 export class TipoPaqueteComponent implements OnInit {
 
-  tituloPanel: string;
+  tituloPanel: string='Tipo Paquete';
   total: number = 0;
   tipoPaquetes: TipoPaquete[];
   tipoPaquete: TipoPaquete;
@@ -28,13 +27,15 @@ export class TipoPaqueteComponent implements OnInit {
   totalPages:number;
   pagina:number=0;
 
-  buscar:string;
+  buscar:string='';
   estado:string;
   pageSize:number;
   /*****************************/
 
-  constructor(private tipoPaqueteService: TipoPaqueteService, private ngModal: NgbModal
-    , private activateRoute: ActivatedRoute) {
+  constructor(
+    private tipoPaqueteService: TipoPaqueteService,
+    private ngModal: NgbModal
+  ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
@@ -43,10 +44,9 @@ export class TipoPaqueteComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.tituloPanel = 'pagina tipo paquete';
-    this.buscar = '';
     this.getAllTipoPaquete();
   }
+
   getAllTipoPaquete() {
       this.tipoPaqueteService.getAllTipoPaquetes(this.pagina,this.buscar == '' ? '*' : this.buscar)
       .pipe(
@@ -56,13 +56,13 @@ export class TipoPaqueteComponent implements OnInit {
       ).subscribe(response => {
         this.tipoPaquetes = response.content as TipoPaquete[];
         this.total = response.totalElements;
-
         this.itemsPage = response.pageable.pageSize;
         this.currenPage = response.pageable.pageNumber+1;
         this.totalElements = response.totalElements;
         this.totalPages = response.totalPages;
       });
   }
+
   amTipoPaquete (tipoPaquete, am) {
     this.ngModal.open(am, this.modalOptions);
     if (tipoPaquete !== undefined) {
@@ -75,7 +75,6 @@ export class TipoPaqueteComponent implements OnInit {
       this.nuevo = true;
     }
   }
-
 
   create(): void {
     if ( this.estadoBoton ) {
@@ -102,6 +101,7 @@ export class TipoPaqueteComponent implements OnInit {
       });
     }
   }
+
   update(): void {
     this.tipoPaqueteService.updateTipoPaquete(this.tipoPaquete)
     .subscribe((response) => {
@@ -110,6 +110,7 @@ export class TipoPaqueteComponent implements OnInit {
       swal.fire('Actualizacion', `<b>Tipo Paquete</b> : ${response.mensaje}`, 'success');
     });
   }
+
   deshabilitar(tipoPaquete) {
     swal.fire({
       title: 'Estás seguro?',
@@ -131,6 +132,7 @@ export class TipoPaqueteComponent implements OnInit {
       }
     });
   }
+
   habilitar(tipoPaquete) {
     swal.fire({
       title: 'Estás seguro?',
@@ -153,13 +155,12 @@ export class TipoPaqueteComponent implements OnInit {
     });
   }
 
-
   cambioPagina(event) {
     this.pagina = event-1;
     this.getAllTipoPaquete();
   }
+
   close() {
-    this.getAllTipoPaquete();
     this.ngModal.dismissAll();
   }
 }
