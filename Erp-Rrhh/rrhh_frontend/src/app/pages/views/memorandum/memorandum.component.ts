@@ -435,6 +435,7 @@ export class MemorandumComponent implements OnInit {
 
         this.getMunicipiosDisponiblesForAsignacion();
         this.getMunicipiosByMemorandum();
+        this.getCondicionLaboral();
         swal.fire('Nuevo Registro', `<b>${this.asignacionMunicipio.municipio.descripcion}</b> : ${response.mensaje}`, 'success');
       });
   }
@@ -717,7 +718,7 @@ export class MemorandumComponent implements OnInit {
         this.memorandumService.updateBajaMemorandumDesignacion(memorandum)
         .subscribe((response) => {
 
-          if(memorandum.tipoMemorandum.asignacionMunicipio == 'AUTOMATICO') {
+          if(memorandum.tipoMemorandum.asignacionMunicipio == 'AUTOMATICO' || memorandum.tipoMemorandum.verFechaFin == true) {
             // Recupera los municipios activos segun el memorandumDesignación
             this.memorandumService.getMunicipiosActivosMemorandum(memorandum)
             .subscribe((responseMunicipiosActivos) => {
@@ -763,21 +764,24 @@ export class MemorandumComponent implements OnInit {
 
             this.organigramaDetaleService.updateOrganigramaDetalle(this.orgranigramaDetalle)
             .subscribe((responseOrganigramaDetalle) => {
+              console.log(responseOrganigramaDetalle.mensaje);
+              // Recupera los municipios activos segun el memorandumDesignación
+              this.memorandumService.getMunicipiosActivosMemorandum(memorandum)
+              .subscribe((responseMunicipiosActivos) => {
+                this.asignacionMunicipioActivos = responseMunicipiosActivos;
+                // Actulaliza a estado false en la tabla ItemMunicipio segun memorandum y municipio
+                this.asignacionMunicipioActivos.forEach((asignacionMunicipio, index, arr) => {
+                  this.itemMunicipioServicie.updateItemMunicipioBaja(memorandum.idMemorandum, asignacionMunicipio.municipio.idMunicipio)
+                  .subscribe((responseUpdate) => {
+                    console.log(responseUpdate.mensaje);
 
-              this.itemMunicipioServicie.gitItemMunicipioByMemorandum(response.memorandumDesignacion.idMemorandum)
-              .subscribe((responseItemMunicipio) => {
-                this.itemMunicipio = responseItemMunicipio;
-                this.itemMunicipio.estado = false;
-
-                this.itemMunicipioServicie.updateItemMunicipio(this.itemMunicipio)
-                .subscribe((responseUpdateItemMunicipio) => {
-                  console.log(responseUpdateItemMunicipio.mensaje);
-                  swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
-                  this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
-                  this.getCondicionLaboral();
-                  console.log(responseOrganigramaDetalle.mensaje);
-                })
-              })
+                    swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+                    this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
+                    this.getCondicionLaboral();
+                    this.close();
+                  }); 
+                });
+              });
             });
             this.close();
           });
