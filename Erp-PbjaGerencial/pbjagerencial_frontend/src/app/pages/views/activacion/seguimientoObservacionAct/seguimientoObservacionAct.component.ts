@@ -176,7 +176,7 @@ export class SeguimientoObservacionActComponent implements OnInit {
   }
 
   getSeguimientoObservacionActivacionExcel(){
-    this.activacionService.getMontoAdeudadoEstablecimientoExcel(this.dparametrosReporte).subscribe( data=> {
+    this.activacionService.getSeguimientoObservacionActivacionExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;
