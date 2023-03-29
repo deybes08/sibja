@@ -21,7 +21,7 @@ export class OrganigramaDetalleService {
   ): Observable<any> {
     return this.http
       .put<any>(
-        `${this.host}/${organigramaDetalle.idorganigramadetalle}`,
+        `${this.host}/updateComision/${organigramaDetalle.idorganigramadetalle}`,
         organigramaDetalle
       )
       .pipe(
