@@ -73,4 +73,25 @@ public interface IUnidadOrganizacionalDao extends JpaRepository<UnidadOrganizaci
                         + "    uo.id_infraestructura = :idInfraestructura \n"
                         + "limit 1 ", nativeQuery = true)
         UnidadOrganizacional findByInfraestructura(Long idInfraestructura);
+
+        @Query(value = "select \n"
+                        + "	uo.* \n"
+                        + "from \n"
+                        + "	rrhh.asignacion_municipio am \n"
+                        + "inner join nucleo.municipio m on \n"
+                        + "	m.id_municipio = am.id_municipio \n"
+                        + "inner join nucleo.provincia p on \n"
+                        + "	p.id_provincia = m.id_provincia \n"
+                        + "inner join nucleo.departamento d on \n"
+                        + "	d.id_departamento = p.id_departamento \n"
+                        + "inner join rrhh.infraestructura i on \n"
+                        + "	i.id_departamento = d.id_departamento \n"
+                        + "inner join estructura_organizacional.unidad_organizacional uo on \n"
+                        + "	uo.id_infraestructura = i.id_infraestructura \n"
+                        + "where \n"
+                        + "	am.id_memorandum = :idMemorandum \n"
+                        + "	and \n"
+                        + "	uo.id_infraestructura <> 1 \n"
+                        + "limit 1", nativeQuery = true)
+        UnidadOrganizacional unidadOrganizacionalByMemorandum(Long idMemorandum);
 }

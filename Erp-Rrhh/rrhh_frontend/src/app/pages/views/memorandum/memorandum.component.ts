@@ -821,6 +821,7 @@ export class MemorandumComponent implements OnInit {
               this.memorandumService.getMunicipiosActivosMemorandum(response.memorandum)
               .subscribe((responseMunicipiosActivos) => {
                 this.asignacionMunicipioActivos = responseMunicipiosActivos;
+                console.log('asignacionMunipioActivos:', this.asignacionMunicipioActivos);
 
                 // Actulaliza a estado true en la tabla ItemMunicipio segun memorandum y municipio
                 this.asignacionMunicipioActivos.forEach((asignacionMunicipio, index, arr) => {
@@ -831,9 +832,21 @@ export class MemorandumComponent implements OnInit {
                   .subscribe((responseUpdate) => {
                     console.log(responseUpdate.mensaje);
 
-                    this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
-                    swal.fire('Se habilito correctamente!', `${response.mensaje}`, 'success');
-                    this.close();
+                    this.orgranigramaDetalle = this.condicionLaboral.organigramaDetalle;
+                    // Obtiene la unidad organizacional anterior del memorandum para volverlo a asignar
+                    this.unidadOrganizacionalService.getDataUnidadOrganizacional(response.memorandum.idMemorandum)
+                    .subscribe((responseUnidadOrganizacional) => {
+                      this.orgranigramaDetalle.unidadorganizacional = responseUnidadOrganizacional;
+                      // Actualiza el registro volviendo su lugar de trabajo inicial
+                      this.organigramaDetaleService.updateOrganigramaDetalle(this.orgranigramaDetalle)
+                      .subscribe((responseUpdateOrganigrama) => {
+                        console.log(responseUpdateOrganigrama.mensaje);
+                        this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
+                        this.getCondicionLaboral();
+                        swal.fire('Se habilito correctamente!', `${response.mensaje}`, 'success');
+                        this.close();
+                      });
+                    });
                   }); 
                 });
               });

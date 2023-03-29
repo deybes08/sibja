@@ -20,4 +20,8 @@ export class UnidadOrganizacionalService {
   getAllUnidadOrganizacional(): Observable<UnidadOrganizacional[]> {
     return this.http.get<UnidadOrganizacional[]>(this.host);
   }
+
+  getDataUnidadOrganizacional(idMemorandum: number): Observable<UnidadOrganizacional> {
+    return this.http.get<UnidadOrganizacional>(`${this.host}/data/${idMemorandum}`);
+  }
 }

@@ -73,4 +73,9 @@ public class UnidadOrganizacionalServiceImpl implements IUnidadOrganizacionalSer
         return uoDao.findByInfraestructura(idInfraestructura);
     }
 
+    @Override
+    public UnidadOrganizacional unidadOrganizacionalByMemorandum(Long idMemorandum) {
+        return uoDao.unidadOrganizacionalByMemorandum(idMemorandum);
+    }
+
 }

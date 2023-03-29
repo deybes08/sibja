@@ -72,6 +72,11 @@ public class UnidadOrganizacionalRestCtrl {
     public UnidadOrganizacional unidadOrganizacionalByInfraestructura(@PathVariable Long idInfraestructura){
         return uoService.findByInfraestructura(idInfraestructura);
     }
+
+    @GetMapping("/uo/data/{idMemorandum}")
+    public UnidadOrganizacional unidadOrganizacionalByMemorandum(@PathVariable Long idMemorandum){
+        return uoService.unidadOrganizacionalByMemorandum(idMemorandum);
+    }
     
     @GetMapping("uo/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){
