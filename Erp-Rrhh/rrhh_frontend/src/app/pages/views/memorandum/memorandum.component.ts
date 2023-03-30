@@ -821,7 +821,6 @@ export class MemorandumComponent implements OnInit {
               this.memorandumService.getMunicipiosActivosMemorandum(response.memorandum)
               .subscribe((responseMunicipiosActivos) => {
                 this.asignacionMunicipioActivos = responseMunicipiosActivos;
-                console.log('asignacionMunipioActivos:', this.asignacionMunicipioActivos);
 
                 // Actulaliza a estado true en la tabla ItemMunicipio segun memorandum y municipio
                 this.asignacionMunicipioActivos.forEach((asignacionMunicipio, index, arr) => {
