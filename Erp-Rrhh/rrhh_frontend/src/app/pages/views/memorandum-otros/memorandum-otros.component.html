@@ -65,7 +65,15 @@
                 {{ contratoInformacion.organigramaDetalle.cargos.descripcion }}
               </div>
               <div class="stats-desc text-white-lighter text-center mt-1">
-                <h5 class="boton">{{ contratoInformacion.fechaInicio + '  -  ' + contratoInformacion.fechaFin }}</h5>
+                <h5>{{ contratoInformacion.organigramaDetalle.unidadorganizacional.descripcion }}</h5>
+              </div>
+              <div class="stats-desc text-white-lighter text-center mt-1">
+                <span class="badge badge-pill bg-info mr-2">
+                  {{ 'Del: ' + contratoInformacion.fechaIngreso }}
+                </span>
+                <span class="badge badge-pill bg-info">
+                  {{ 'Al: ' + contratoInformacion.fechaFin }}
+                </span>
               </div>
             </div>
           </div>
@@ -414,3 +422,4 @@
     </div>
   </div>
 </ng-template>
+<!-- FIN MODAL CARGA ARCHIVO -->

@@ -26,7 +26,7 @@ export class TipomemorandumComponent implements OnInit {
       backdropClass: 'customBackdrop',
       keyboard: false
     };
-   }
+  }
 
   ngOnInit() {
     this.estadoBoton = true;

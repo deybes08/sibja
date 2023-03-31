@@ -18,7 +18,7 @@ public class ItemMunicipioServiceImpl implements IItemMunicipioService{
 
     @Override
     @Transactional(readOnly = true)
-    public List<ItemMunicipio> findByAll() {
+    public List<ItemMunicipio> findAll() {
         return (List<ItemMunicipio>) itemMunicipioDao.findAll();
     }
 
@@ -43,5 +43,20 @@ public class ItemMunicipioServiceImpl implements IItemMunicipioService{
     @Transactional
     public void delete(Long id) {
         itemMunicipioDao.deleteById(id);
+    }
+
+    @Override
+    public ItemMunicipio findByMemorandumIdMemorandum(Long idMemorandum) {
+        return itemMunicipioDao.findByMemorandumIdMemorandum(idMemorandum);
+    }
+
+    @Override
+    public void bajaItemMunicipio(Long idMemorandum, Long idMunicipio) {
+        itemMunicipioDao.bajaItemMunicipio(idMemorandum, idMunicipio);
+    }
+
+    @Override
+    public void altaItemMunicipio(Long idMemorandum, Long idMunicipio) {
+        itemMunicipioDao.altaItemMunicipio(idMemorandum, idMunicipio);
     }
 }

@@ -24,8 +24,22 @@ export class MemorandumService {
     return this.http.get<Memorandum[]>(this.host);
   }
 
+  getAllMemorandumActivo(IdPersona: number): Observable<Memorandum[]> {
+    return this.http.get<Memorandum[]>(`${this.host}/activo/${IdPersona}`);
+  }
+
   createMemorandum(memorandum: Memorandum): Observable<any> {
     return this.http.post<any>(this.host, memorandum).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  createMemorandumLlamadaFelicitacion(memorandum: Memorandum): Observable<any> {
+    return this.http.post<any>(`${this.host}/llamadaAtencionFelicitacion`, memorandum).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');
@@ -205,5 +219,30 @@ export class MemorandumService {
         (response.content as MemorandumDesigancion[]).forEach(memorandumDesignacion => {});
       })
     );
+  }
+
+  updateBajaMemorandumDesignacion(memorandum: Memorandum): Observable<any> {
+    return this.http.put<any>(`${this.hostDesignacion}/baja/${memorandum.idMemorandum}`, memorandum).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  updateHabilitarMemorandum(idPersona: number): Observable<any> {
+    return this.http.put<any>(`${this.hostDesignacion}/habilitar/${idPersona}`, null).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        if( e.error.status == 409) {}
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  getMunicipiosActivosMemorandum(memorandum: Memorandum): Observable<AsignacionMunicipio[]> {
+    return this.http.get<AsignacionMunicipio[]>(`${this.hostDesignacion}/municipiosActivos/${memorandum.idMemorandum}`);
   }
 }

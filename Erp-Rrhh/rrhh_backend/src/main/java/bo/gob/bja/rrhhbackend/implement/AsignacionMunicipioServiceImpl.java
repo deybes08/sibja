@@ -37,4 +37,9 @@ public class AsignacionMunicipioServiceImpl implements IAsignacionMunicipioServi
     public void actulaizarItemMunicipio(Long idMunicipio, Long idMemorandum, Long idDetalleOrganigrama) {
         asignacionMunicipioDao.actulaizarItemMunicipio(idMunicipio, idMemorandum, idDetalleOrganigrama);
     }
+
+    @Override
+    public List<AsignacionMunicipio> getMunicipiosActivos(Long idMemorandum) {
+        return asignacionMunicipioDao.getMunicipiosActivos(idMemorandum);
+    }
 }

@@ -10,4 +10,6 @@ export class CondicionLaboral{
     organigramaDetalle: OrganigramaDetalle;
     fechaIngreso: Date;
     rutaResplado?: string;
+    motivoFinalizacion: string;
+    fechaFin: Date;
 }

@@ -58,4 +58,19 @@ public class DocumentoAsignacionServiceImpl implements IDocumentoAsignacionServi
     public List<DocumentoAsignacion> bajaCentrosSalud(Long idDocumentoAsignacion) {
         return documentoAsignacionDao.bajaCentrosSalud(idDocumentoAsignacion);
     }
+
+    @Override
+    public DocumentoAsignacion findByMemorandumIdMemorandumAndActivoTrue(Long idMemorandum) {
+        return documentoAsignacionDao.findByMemorandumIdMemorandumAndActivoTrue(idMemorandum);
+    }
+
+    @Override
+    public DocumentoAsignacion findByMemorandumIdMemorandum(Long idMemorandum) {
+        return documentoAsignacionDao.findByMemorandumIdMemorandum(idMemorandum);
+    }
+
+    @Override
+    public DocumentoAsignacion findUltimoDocumentoAsignacion(Long idMemorandum) {
+        return documentoAsignacionDao.findUltimoDocumentoAsignacion(idMemorandum);
+    }
 }
