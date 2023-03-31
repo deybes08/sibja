@@ -105,6 +105,13 @@
                                 [hidden]="!estadoBoton">
                                     <i class="fa fa-user"></i> Ver Datos
                                 </a>
+                                <a
+                                [routerLink]="[rutaAdministradorSuppv, item.idpersona]"
+                                class="btn btn-sm btn-success" 
+                                title="Ir Subsidio"                                
+                                >
+                                    <i class="fa fa-file"></i> Ir Subsidio
+                                </a>
                             </td>
                         </tr>
                     </tbody>

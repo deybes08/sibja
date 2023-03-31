@@ -3,10 +3,15 @@ import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { AuthGuard } from './guards/auth.guard';
 import { HomeComponent } from './pages/views/home/home.component';
+import { AdministradorSuppvComponent } from './pages/views/suupv/administradorSuppv/administrador-suppv.component';
 import { BeneficiarioComponent } from './pages/views/suupv/beneficiario/beneficiario.component';
 import { CausaAutorizacionSubsidioComponent } from './pages/views/suupv/causa-autorizacion-subsidio/causa-autorizacion-subsidio.component';
 import { CausaComponent } from './pages/views/suupv/causa/causa.component';
 import { ConvenioSedemComponent } from './pages/views/suupv/convenio-sedem/convenio-sedem.component';
+import { FinalizadoComponent } from './pages/views/suupv/inscripcionEmbarazo/finalizado.component';
+import { InscripcionEmbarazoComponent } from './pages/views/suupv/inscripcionEmbarazo/inscripcion-embarazo.component';
+import { PersonaAutorizadaComponent } from './pages/views/suupv/inscripcionEmbarazo/persona-autorizada.component';
+import { RegistroControlPaqueteComponent } from './pages/views/suupv/inscripcionEmbarazo/registro-control-paquete.component';
 import { PaqueteDepartamentoComponent } from './pages/views/suupv/paquete-departamento/paquete-departamento.component';
 import { PaqueteComponent } from './pages/views/suupv/paquete/paquete.component';
 import { ParentescoComponent } from './pages/views/suupv/parentesco/parentesco.component';
@@ -42,7 +47,12 @@ const routes: Routes = [
   { path: 'puntoDistribucion', component: PuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Punto Distribucion' } },
   { path: 'tipoArea', component: TipoAreaComponent, canActivate: [AuthGuard], data: { title: 'Tipo de Área' } },
   { path: 'causaAutorizacionSubsidio', component: CausaAutorizacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Causa Autorizacion Subsidio' } },
-
+  { path: 'administradorSuppv/:ipdersona', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador SUPPV' } },
+  { path: 'inscripcionEmbarazo/:ipdersona', component: InscripcionEmbarazoComponent, canActivate: [AuthGuard], data: { title: 'Inscripción Embarazo' } },
+  { path: 'registroControlPaquete/:ipdersona', component: RegistroControlPaqueteComponent, canActivate: [AuthGuard], data: { title: 'Registro de Control y Paquete' } },
+  { path: 'personaAutorizada/:ipdersona', component: PersonaAutorizadaComponent, canActivate: [AuthGuard], data: { title: 'Persona Autorizada' } },
+  { path: 'finalizado/:ipdersona', component: FinalizadoComponent, canActivate: [AuthGuard], data: { title: 'Finalizado' } },
+  
 //rev
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
 

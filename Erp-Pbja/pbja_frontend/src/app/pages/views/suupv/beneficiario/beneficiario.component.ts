@@ -64,7 +64,7 @@ export class BeneficiarioComponent implements OnInit {
   verTablaCorresponsabilidadSuppv: boolean = false;
   verTablaGestantes: boolean = false;
   bloquearDatos: boolean = false;
-  rutaAdministradorSuppv: any;  
+  rutaAdministradorSuppv: any='/administradorSuppv';  
   modalOptions: NgbModalOptions;
   pipe: DatePipe;
   edadPersona: string;

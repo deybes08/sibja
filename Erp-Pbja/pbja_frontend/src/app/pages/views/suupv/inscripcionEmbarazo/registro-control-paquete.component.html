@@ -1,0 +1,100 @@
+<panel title="{{tituloPanel}}" >
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5>Beneficiaria</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <p><strong>Nombre Completo:</strong> Virginia Mamani Hilari</p>
+                                <p><strong>Nro. Documento:</strong> 987654 LP</p>
+                            </div>
+                            <div class="col-md-4">
+                                <p><strong>Fecha de Nacimiento:</strong> 01/12/1990</p>
+                                <p><strong>Edad:</strong> 36 años y 4 meses</p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="alert-warning">
+                                    <h5 class="p-5">BENEFICIARIA MAYOR DE EDAD</h5>
+                                </div>
+                                <a class="btn btn-info btn-sm text-white">Ver más...</a>
+                                <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, 1083]">Volver</a>
+                            </div>
+                        </div>    
+                    </div>
+                </div>
+            </div>
+        </div>    
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="text-left">Formulario de Registro</h5>
+                    </div>
+                    <div class="card-body">
+                        
+                        <div class="btn-group w-100">
+                            <a class="btn btn-default disabled"><h5>1 Registro Inscripción Embarazo</h5></a>
+                            <a class="btn btn-primary text-white"><h5>2 Registo de Control y paquete</h5></a>
+                            <a class="btn btn-default disabled"><h5>3 Persona Autorizada</h5></a>
+                            <a class="btn btn-default disabled"><h5>4 Finalizado</h5></a>
+                        </div>                       
+
+                        <div class="panel" style="border-color: #D3DADF !important; border: 1px; border-style: solid;">        
+                            <div class="panel-body">
+                                <h4>Corresponsabilidades Encontradas:</h4>      
+                                <div class="table-responsive">
+                                    <table class="table table-condensed table-bordered">
+                                        <thead>
+                                            <tr>
+                                                <th>Número Embarazo</th>
+                                                <th>Fecha Inscripción</th>
+                                                <th>Fecha Última Menstruación</th>
+                                                <th>Fecha Último Parto</th>
+                                                <th>Talla cm.</th>
+                                                <th>Tipo Embarazo</th>
+                                                <th>Fecha Último Control</th>
+                                                <th>Opciones</th>
+                                            </tr>                                    
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>2</td>
+                                                <td>01/07/2011</td>
+                                                <td>20/11/2010</td>
+                                                <td></td>
+                                                <td>150 cm.</td>
+                                                <td></td>
+                                                <td>20/10/2011</td>
+                                                <td>
+                                                    <a class="btn btn-success btn-sm text-white" [routerLink]="[url, 1083]"><i class="fa fa-check"></i> Seleccionar</a>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>3</td>
+                                                <td>01/07/2011</td>
+                                                <td>20/11/2010</td>
+                                                <td></td>
+                                                <td>150 cm.</td>
+                                                <td></td>
+                                                <td>20/10/2011</td>
+                                                <td>
+                                                    <a class="btn btn-success btn-sm text-white" [routerLink]="[url, 1083]"><i class="fa fa-check"></i> Seleccionar</a>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>  
+
+                    </div>
+                </div>
+            </div>            
+        </div>      
+      
+    </div>
+</panel>
