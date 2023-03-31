@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 import { environment } from '../../../../../environments/environment';
+import { CentroSalud } from '../../../../entities/centroSalud';
 
 @Injectable({
   providedIn: 'root'
@@ -19,5 +20,9 @@ export class AsignacionCentroSaludService {
 
   getMedicoByCentrosSalud(documentoMedico: string, codigoEstablecimiento: string): Observable<AsignacionCentroSalud[]> {
     return this.http.get<AsignacionCentroSalud[]>(`${this.host}/BuscaMedicoCentrosSalud/${documentoMedico}/${codigoEstablecimiento}`);
+  }
+
+  getCentrosSaludByMedico(idpersona:number): Observable<CentroSalud[]> {
+    return this.http.get<CentroSalud[]>(`${this.host}/asignados/${idpersona}`);
   }
 }

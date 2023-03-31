@@ -44,6 +44,10 @@ import { NvD3Module } from 'ng2-nvd3';
 import 'd3';
 import 'nvd3';
 
+//nzSelect
+import { NZ_I18N, es_ES } from 'ng-zorro-antd/i18n';
+import { NzSelectModule } from 'ng-zorro-antd/select';
+
 // Pages
 import { HomeComponent } from './pages/views/home/home.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
@@ -63,6 +67,7 @@ import { PuntoDistribucionComponent } from './pages/views/suupv/punto-distribuci
 import { BeneficiarioComponent } from './pages/views/suupv/beneficiario/beneficiario.component';
 import { TipoBeneficiarioComponent } from './pages/views/suupv/tipo-beneficiario/tipo-beneficiario.component';
 import { TipoEmbarazoComponent } from './pages/views/suupv/tipo-embarazo/tipo-embarazo.component';
+import { SaneamientoComponent } from './pages/views/suupv/saneamiento/saneamiento.component';
 
 
 @NgModule({
@@ -90,7 +95,8 @@ import { TipoEmbarazoComponent } from './pages/views/suupv/tipo-embarazo/tipo-em
     PuntoDistribucionComponent,
     BeneficiarioComponent,
     TipoBeneficiarioComponent,
-    TipoEmbarazoComponent
+    TipoEmbarazoComponent,
+    SaneamientoComponent
   ],
   imports: [
     AppRoutingModule,
@@ -115,6 +121,8 @@ import { TipoEmbarazoComponent } from './pages/views/suupv/tipo-embarazo/tipo-em
     MatNativeDateModule,
     MatMomentDateModule,
     MatInputModule,
+    //nzselect
+    NzSelectModule,
   ],
   providers: [
     Title,
@@ -125,7 +133,8 @@ import { TipoEmbarazoComponent } from './pages/views/suupv/tipo-embarazo/tipo-em
     {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
     {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true},
     MatDatepickerModule,
-    MatNativeDateModule
+    MatNativeDateModule,
+    { provide: NZ_I18N, useValue: es_ES }
   ],
   bootstrap: [AppComponent]
 })

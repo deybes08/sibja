@@ -1,4 +1,5 @@
-export class GestionSuppvDTO {
+export class GestionSuppvDTO{
+    
     id: number;
 	gestion: string;
 }
