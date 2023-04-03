@@ -48,7 +48,7 @@
                     <div class="panel-heading">
                         <b>Subsidio</b>
                     </div>
-                    <div class="panel-body h">
+                    <div class="panel-body">
                         <table class="table mt-3">
                             <tbody>
                                 <tr>
@@ -76,6 +76,7 @@
     
         <!-- Datos Persona autorizada y Inscripcion subsidio -->
         <div class="row">
+            <!-- Datos persona autorizada -->
             <div class="col-md-5">
                 <div class="panel panel-info border height-panel-suppv">
                     <div class="panel-heading">
@@ -103,6 +104,8 @@
                     </div>
                 </div>
             </div>
+
+            <!-- Datos inscripcion subsidio -->
             <div class="col-md-7">
                 <div class="panel panel-info border height-panel-suppv">
                     <div class="panel-heading">
@@ -115,6 +118,7 @@
                                     <button
                                         class="btn btn-default mr-1"
                                         title="Finalizar"
+                                        (click)="finalizarSubsidio(undefined, mFinalizar)"
                                         >
                                         <i class="fa fa-stop-circle"> 
                                             <span class="d-none d-lg-inline ml-1">Finalizar</span>
@@ -123,6 +127,7 @@
                                     <button
                                         class="btn btn-default"
                                         title="Suspender"
+                                        (click)="suspenderSubsidio(undefined, mSuspender)"
                                         >
                                         <i class="fa fa-power-off"> 
                                             <span class="d-none d-lg-inline ml-1">Suspender</span>
@@ -222,6 +227,7 @@
                                     <button
                                         class="btn btn-default"
                                         title="Editar"
+                                        (click)="amPaquete(undefined, mPaquete)"
                                         >
                                         <i class="fa fa-edit"></i>
                                     </button>
@@ -230,12 +236,12 @@
                         </div>
                     </div>
                     <div class="panel-body height-panel-paquete-habil">
-                        <div class="text-center">
+                        <div class="text-center mb-3">
                             <h5>Nro. Formulario: 98745</h5>
                         </div>
-                        <div class="row">
+                        <div class="row mb-2">
                             <b class="mr-2">Fecha Control Medico:</b> 17/08//2023 <br>
-                                <b class="alert alert-warning mt-2 text-center col-md-12">
+                                <b class="alert alert-warning mt-3 text-center col-md-12">
                                     Fecha limite de recojo del paquete: 
                                     <br>14/05/2023
                                 </b>
@@ -309,3 +315,206 @@
         </div>
     </div>
 </panel>
+
+<!-- Registro de Nuevo, Modificacion de un Paquete -->
+<ng-template #mPaquete let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title">{{ tituloModalPaquete }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="panel panel-info border">
+            <div class="panel-heading">
+                <div class="row col-md-12">
+                    <div class="col-md-4">
+                        <h4>Paquete: 3</h4>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <b>Nro. Formulario 98745</b>
+                    </div>
+                    <div class="col-md-4 text-right">
+                        <b>(RURAL)</b>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-body mt-3">
+                <form #myForm="ngForm">
+                    <div class="form-row">
+                        <div class="col-md-8">
+                            <label>Establecimiento de salud:</label>
+                            <select
+                            class="form form-control">
+                                <option value="">Selecciones ...</option>
+                                <option value="1">C.S. BUENA VISTA</option>
+                                <option value="2">P.S. SANTA LUCIA</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label>Fecha control medico:</label>
+                            <input 
+                            type="date"
+                            class="form form-control">
+                        </div>
+                    </div>
+                    <div class="form-row col-md-12 text-center">
+                        <div class="col-md-12">
+                            <table class="table mt-3">
+                                <tbody>
+                                    <tr>
+                                        <td colspan="2">
+                                            <b>Rango permitido para el registro de control</b>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Del:</b></td>
+                                        <td>24/03/2023</td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Al:</b></td>
+                                        <td>20/04/2023</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="alert col-md-12 alert-warning mt-3 text-center" role="alert">
+                            <b class="">Fecha limite de recojo del paquete: 14/05/2023</b>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-green" 
+        (click)="close()">
+            <i class="fas fa-save"></i> 
+            Guardar
+        </button>
+        <button 
+        class="btn btn-warning" 
+        (click)="close()">
+            <i class="fas fa-edit"></i> 
+            Guardar cambios
+        </button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin Registro de Nuevo, Modificacion de un Paquete -->
+
+<!-- Modal finalizar -->
+<ng-template #mFinalizar let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title">{{ tituloFinalizarSubsidio }}</h4>
+    </div>
+    <div class="modal-body">
+        <form #myForm="ngForm">
+            <div class="form-row">
+                <div class="col-md-12">
+                    <label>Fecha control medico:</label>
+                    <input 
+                    type="date"
+                    class="form form-control">
+                </div>
+                <div class="col-md-12">
+                    <label>Observación:</label>
+                    <textarea 
+                    rows="10"
+                    class="form form-control">
+
+                    </textarea>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-green" 
+        (click)="close()">
+            <i class="fas fa-save"></i> 
+            Guardar
+        </button>
+        <button 
+        class="btn btn-warning" 
+        (click)="close()">
+            <i class="fas fa-edit"></i> 
+            Guardar cambios
+        </button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal finalizar -->
+
+<!-- Modal suspender -->
+<ng-template #mSuspender let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title">{{ tituloSuspenderSubsidio }}</h4>
+    </div>
+    <div class="modal-body">
+        <form #myForm="ngForm">
+            <div class="form-row">
+                <div class="col-md-12">
+                    <label>Causa:</label>
+                    <select
+                    class="form form-control">
+                        <option value="">Selecciones ...</option>
+                        <option value="1">OBITO FETAL</option>
+                        <option value="2">PERCEPCION DE SEGURO A</option>
+                    </select>
+                </div>
+                <div class="col-md-12">
+                    <label>Fecha suspención:</label>
+                    <input 
+                    type="date"
+                    class="form form-control">
+                </div>
+                <div class="col-md-12">
+                    <div class="custom-file mt-2">
+                        <input
+                        type="file"
+                        (change)="seleccionarFoto($event)"
+                        class="custom-file-input"
+                        id="inputGroupFile04"
+                        aria-describedby="inputGroupFileAddon04">
+                        
+                        <label
+                        class="custom-file-label"
+                        for="inputGroupFile04">
+                            Seleccione comprobante . . .
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-green" 
+        (click)="close()">
+            <i class="fas fa-save"></i> 
+            Guardar
+        </button>
+        <button 
+        class="btn btn-warning" 
+        (click)="close()">
+            <i class="fas fa-edit"></i> 
+            Guardar cambios
+        </button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal suspender -->
