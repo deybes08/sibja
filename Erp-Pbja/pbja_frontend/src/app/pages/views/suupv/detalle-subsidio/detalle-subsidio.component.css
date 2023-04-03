@@ -10,5 +10,47 @@
 }
 
 .height-panel-suppv {
-    height: 150px;
+    height: 180px;
+}
+
+.height-panel-paquete {
+    height: 440px;
+    background: hsl(210, 24%, 90%);
+}
+
+.height-panel-paquete-habil {
+    height: 440px;
+}
+
+.heading-panel-paquete6 {
+    background: hsl(29, 84%, 81%);
+}
+
+.heading-panel-paquete8 {
+    background: hsl(342, 73%, 75%);
+}
+
+.bg-text-no {
+    background: hsl(240, 2%, 78%);
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.bg-text-pendiente {
+    background:  hsl(342, 73%, 75%);
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.texto-no {
+    margin-top: 130px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: rotate(320deg);
 }
