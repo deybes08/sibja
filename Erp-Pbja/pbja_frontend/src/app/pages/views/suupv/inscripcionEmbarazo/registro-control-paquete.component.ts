@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Inscripcion } from '../../../../entities/bja/inscripcion';
 
 @Component({
   selector: 'app-registro-control-paquete',
@@ -10,6 +11,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   tituloPanel: string = "Registro de Control y Paquete";
   url: string = "/personaAutorizada";
   urlVolver: any='/inscripcionEmbarazo'; 
+  inscripcion: Inscripcion= new Inscripcion();
 
   constructor() { }
 

@@ -97,7 +97,107 @@
                                                 Inscripción al S.U.P.P.V.
                                             </div>
                                             <div class="card-body">
-                                                form
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="celular">Fecha Última Menstruación</label>
+                                                            <input 
+                                                            type="date" 
+                                                            [(ngModel)]="inscripcion.fum" 
+                                                            name="fum" 
+                                                            class="form-control"
+                                                            >
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label for="celular">Fecha Último Parto</label>
+                                                            <input 
+                                                            type="date" 
+                                                            [(ngModel)]="inscripcion.fup" 
+                                                            name="fup" 
+                                                            class="form-control"
+                                                            >
+                                                        </div>   
+                                                        <div class="form-group">
+                                                            <label for="genero">Tipo de paquete</label>
+                                                            <select 
+                                                            class="form-control" 
+                                                            name="tipo_paquete"                                                             
+                                                            [(ngModel)]="inscripcion.tipo_paquete"                                                             
+                                                            required>
+                                                                <option 
+                                                                *ngFor="let genero of generos" 
+                                                                [ngValue]="genero">
+                                                                    {{genero.descripcion}}
+                                                                </option>
+                                                            </select>
+                                                        </div>   
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="row">
+                                                            <div class="col-md-6"> 
+                                                                <div class="form-group">
+                                                                    <label for="genero">Embarazo:</label>
+                                                                    <select 
+                                                                    class="form-control" 
+                                                                    name="tipo_paquete"                                                                     
+                                                                    [(ngModel)]="inscripcion.tipo_paquete"                                                             
+                                                                    required>
+                                                                        <option 
+                                                                        *ngFor="let genero of generos" 
+                                                                        [ngValue]="genero">
+                                                                            {{genero.descripcion}}
+                                                                        </option>
+                                                                    </select>
+                                                                </div> 
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <label for="genero">Talla cm:</label>
+                                                                    <select 
+                                                                    class="form-control" 
+                                                                    name="tipo_paquete"                                                                     
+                                                                    [(ngModel)]="inscripcion.tipo_paquete"                                                             
+                                                                    required>
+                                                                        <option 
+                                                                        *ngFor="let genero of generos" 
+                                                                        [ngValue]="genero">
+                                                                            {{genero.descripcion}}
+                                                                        </option>
+                                                                    </select>
+                                                                </div>    
+                                                            </div>
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label for="genero">Tipo Embarazo:</label>
+                                                            <select 
+                                                            class="form-control" 
+                                                            name="tipo_paquete"                                                             
+                                                            [(ngModel)]="inscripcion.tipo_paquete"                                                             
+                                                            required>
+                                                                <option 
+                                                                *ngFor="let genero of generos" 
+                                                                [ngValue]="genero">
+                                                                    {{genero.descripcion}}
+                                                                </option>
+                                                            </select>
+                                                        </div>   
+                                                        <div class="form-group">
+                                                            <label for="genero">A.R.O.:</label>
+                                                            <select 
+                                                            class="form-control" 
+                                                            name="tipo_paquete"                                                             
+                                                            [(ngModel)]="inscripcion.tipo_paquete"                                                             
+                                                            required>
+                                                                <option 
+                                                                *ngFor="let genero of generos" 
+                                                                [ngValue]="genero">
+                                                                    {{genero.descripcion}}
+                                                                </option>
+                                                            </select>
+                                                        </div>   
+
+                                                    </div>
+                                                </div>
                                             </div>
                                         </div>  
                                         <div class="card">
@@ -105,18 +205,34 @@
                                                 Fecha de Control
                                             </div>
                                             <div class="card-body">
-                                                <a class="btn btn-default" (click)="cancelarEmbarazoElegido()"><i class="fa fa-times"></i> Cancelar</a>
-                                                <a class="btn btn-success text-white"><i class="fa fa-calendar"></i> Verificar</a>
+                                                
+                                                <div class="row">
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">                                                    
+                                                            <input 
+                                                                type="date" 
+                                                                [(ngModel)]="inscripcion.fum" 
+                                                                name="fum" 
+                                                                class="form-control"
+                                                            >
+                                                        </div>
+                                                    </div>
+                                                    <div class="col-md-8 text-right">
+                                                        <a class="btn btn-default" (click)="cancelarEmbarazoElegido()"><i class="fa fa-times"></i> Cancelar</a>
+                                                        <a class="btn btn-success text-white" (click)="verificarFechaControl()"><i class="fa fa-calendar"></i> Verificar</a>
+                                                    </div>
+                                                </div>
+                                                
                                             </div>
                                         </div>  
                                     </div>
                                     <div class="col-md-6">
-                                        <div class="card">
+                                        <div class="card" >
                                             <div class="card-body">
-                                                <div class="alert alert-warning">
+                                                <div class="alert alert-warning" [hidden]="verCronograma">
                                                     <strong>Para registrar los datos de paquete, debe verificar la fecha de control del médico</strong>
                                                 </div>
-                                                <div class="table-responsive">
+                                                <div class="table-responsive" [hidden]="!verCronograma">
                                                     <table class="table table-condensed table-bordered">
                                                         <thead>
                                                             <tr>
@@ -154,7 +270,11 @@
                                                         </tbody>
                                                     </table>
                                                 </div>
-                                                <a class="btn btn-success text-white" [routerLink]="[url, 1083]"> Aceptar Cronograma >></a>
+                                                <div class="row" [hidden]="!verCronograma">
+                                                    <div class="col-md-12 text-right">
+                                                        <a class="btn btn-success text-white" [routerLink]="[url, 1083]"> Aceptar Cronograma >></a>
+                                                    </div>                                                    
+                                                </div>                                                
                                             </div>
                                         </div>  
                                     </div>

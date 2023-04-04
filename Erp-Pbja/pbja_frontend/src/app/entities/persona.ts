@@ -13,6 +13,9 @@ export class Persona {
     correoElectronico: string;
     foto: string;
 
+    direccion:string;
+    extension: string;
+
     tipoDocumento: TipoDocumento;
     usuario: Usuario;
 }

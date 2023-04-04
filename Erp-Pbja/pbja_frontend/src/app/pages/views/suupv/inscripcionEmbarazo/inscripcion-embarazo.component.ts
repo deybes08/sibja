@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Inscripcion } from '../../../../entities/bja/inscripcion';
 
 @Component({
   selector: 'app-inscripcion-embarazo',
@@ -11,6 +12,8 @@ export class InscripcionEmbarazoComponent implements OnInit {
   url: string = "/registroControlPaquete";
   urlVolver: any='/administradorSuppv';  
   embarazoEncontrado:boolean=false;
+  inscripcion: Inscripcion= new Inscripcion();
+  verCronograma:boolean=false;
 
   constructor() { }
 
@@ -23,6 +26,12 @@ export class InscripcionEmbarazoComponent implements OnInit {
 
   cancelarEmbarazoElegido(){
     this.embarazoEncontrado= false;
+    this.verCronograma=false;
   }
+
+  verificarFechaControl(){
+    this.verCronograma=true;
+  }
+
 
 }
