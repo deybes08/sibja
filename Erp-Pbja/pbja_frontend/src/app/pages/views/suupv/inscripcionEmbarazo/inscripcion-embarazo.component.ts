@@ -22,6 +22,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   modalOptions: NgbModalOptions;
   tituloModal:string='Datos Beneficiaria';
   embarazos: any=[];
+  cronograma:any=[];
 
   constructor(
     private ngModal: NgbModal
@@ -82,8 +83,17 @@ export class InscripcionEmbarazoComponent implements OnInit {
 
   _listarEmbarazos(){
     this.embarazos = [
-      {idEmbarazo:1, numero_embarazo:2, fecha_inscripcion:'01/07/2011', fecha_ultima_menstruacion:'20/11/2010', fecha_ultimo_parto:'', talla:'150', tipo_embarazo:'', fecha_ultimo_control:'20/10/2011'},
-      {idEmbarazo:2, numero_embarazo:3, fecha_inscripcion:'25/10/2020', fecha_ultima_menstruacion:'01/07/2020', fecha_ultimo_parto:'', talla:'150', tipo_embarazo:'', fecha_ultimo_control:'15/08/2020'},
+      {idEmbarazo:1, numero_embarazo:2, fecha_inscripcion:'2011-07-01', fecha_ultima_menstruacion:'2010-11-20', fecha_ultimo_parto:'', talla:'150', tipo_embarazo:'', fecha_ultimo_control:'2011-10-20'},
+      {idEmbarazo:2, numero_embarazo:3, fecha_inscripcion:'2020-10-25', fecha_ultima_menstruacion:'2020-07-01', fecha_ultimo_parto:'', talla:'150', tipo_embarazo:'', fecha_ultimo_control:'2020-08-15'},
+    ]
+  }
+
+  _generarCronograma(){
+    this.cronograma = [
+      {"paquete": 1, "desde": "01/07/2011", "fechaControl": "", "hasta": "05/04/2017"},
+      {"paquete": 2, "desde": "01/07/2011", "fechaControl": "", "hasta": "05/04/2017"},
+      {"paquete": 3, "desde": "01/07/2011", "fechaControl": "", "hasta": "05/04/2017"},
+      {"paquete": 4, "desde": "01/07/2011", "fechaControl": "20/11/2010", "hasta": "05/04/2017"}
     ]
   }
  
@@ -99,6 +109,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
 
   verificarFechaControl(){
     this.verCronograma=true;
+    this._generarCronograma();
   }
 
   verDatos(item, datosBeneficiario) {

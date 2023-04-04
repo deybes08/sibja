@@ -13,8 +13,8 @@
                                 <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento}}</p>
                             </div>
                             <div class="col-md-4">
-                                <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> 01/12/1990</p>
-                                <p><strong><i class="fa fa-tag"></i> Edad:</strong> 36 años y 4 meses</p>
+                                <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento}}</p>
+                                <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
                             </div>
                             <div class="col-md-4">
                                 <div class="alert-warning">
@@ -88,11 +88,11 @@
                                                 <div class="row">
                                                     <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label for="celular">Fecha Última Menstruación</label>
+                                                            <label for="fecha_ultima_menstruacion">Fecha Última Menstruación</label>
                                                             <input 
                                                             type="date" 
                                                             [(ngModel)]="inscripcion.fecha_ultima_menstruacion" 
-                                                            name="fum" 
+                                                            name="fecha_ultima_menstruacion" 
                                                             class="form-control"
                                                             >
                                                         </div>
@@ -101,7 +101,7 @@
                                                             <input 
                                                             type="date" 
                                                             [(ngModel)]="inscripcion.fecha_ultimo_parto" 
-                                                            name="fup" 
+                                                            name="fecha_ultimo_parto" 
                                                             class="form-control"
                                                             >
                                                         </div>   
@@ -112,11 +112,8 @@
                                                             name="tipo_paquete"                                                             
                                                             [(ngModel)]="inscripcion.tipo_paquete"                                                             
                                                             required>
-                                                                <option 
-                                                                *ngFor="let genero of generos" 
-                                                                [ngValue]="genero">
-                                                                    {{genero.descripcion}}
-                                                                </option>
+                                                                <option value="RURAL">RURAL</option>
+                                                                <option value="URBANO">URBANO</option>
                                                             </select>
                                                         </div>   
                                                     </div>
@@ -125,33 +122,25 @@
                                                             <div class="col-md-6"> 
                                                                 <div class="form-group">
                                                                     <label for="genero">Embarazo:</label>
-                                                                    <select 
+                                                                    <input 
+                                                                    type="number" 
+                                                                    [(ngModel)]="inscripcion.numero_embarazo" 
+                                                                    name="numero_embarazo" 
                                                                     class="form-control" 
-                                                                    name="tipo_paquete"                                                                     
-                                                                    [(ngModel)]="inscripcion.tipo_embarazo"                                                             
+                                                                    #numero_embarazo="ngModel"                                                                     
                                                                     required>
-                                                                        <option 
-                                                                        *ngFor="let genero of generos" 
-                                                                        [ngValue]="genero">
-                                                                            {{genero.descripcion}}
-                                                                        </option>
-                                                                    </select>
                                                                 </div> 
                                                             </div>
                                                             <div class="col-md-6">
                                                                 <div class="form-group">
-                                                                    <label for="genero">Talla cm:</label>
-                                                                    <select 
+                                                                    <label for="talla">Talla cm:</label>
+                                                                    <input 
+                                                                    type="number" 
+                                                                    [(ngModel)]="inscripcion.talla" 
+                                                                    name="talla" 
                                                                     class="form-control" 
-                                                                    name="tipo_paquete"                                                                     
-                                                                    [(ngModel)]="inscripcion.talla"                                                             
+                                                                    #talla="ngModel"                                                                     
                                                                     required>
-                                                                        <option 
-                                                                        *ngFor="let genero of generos" 
-                                                                        [ngValue]="genero">
-                                                                            {{genero.descripcion}}
-                                                                        </option>
-                                                                    </select>
                                                                 </div>    
                                                             </div>
                                                         </div>
@@ -159,28 +148,22 @@
                                                             <label for="genero">Tipo Embarazo:</label>
                                                             <select 
                                                             class="form-control" 
-                                                            name="tipo_paquete"                                                             
-                                                            [(ngModel)]="inscripcion.tipo_paquete"                                                             
+                                                            name="tipo_embarazo"                                                             
+                                                            [(ngModel)]="inscripcion.tipo_embarazo"                                                             
                                                             required>
-                                                                <option 
-                                                                *ngFor="let genero of generos" 
-                                                                [ngValue]="genero">
-                                                                    {{genero.descripcion}}
-                                                                </option>
+                                                                <option value="UNICO">UNICO</option>
+                                                                <option value="MULTIPLE">MULTIPLE</option>
                                                             </select>
                                                         </div>   
                                                         <div class="form-group">
                                                             <label for="genero">A.R.O.:</label>
                                                             <select 
                                                             class="form-control" 
-                                                            name="tipo_paquete"                                                             
-                                                            [(ngModel)]="inscripcion.tipo_paquete"                                                             
+                                                            name="aro"                                                             
+                                                            [(ngModel)]="inscripcion.aro"                                                             
                                                             required>
-                                                                <option 
-                                                                *ngFor="let genero of generos" 
-                                                                [ngValue]="genero">
-                                                                    {{genero.descripcion}}
-                                                                </option>
+                                                                <option value="SI">SI</option>
+                                                                <option value="NO">NO</option>
                                                             </select>
                                                         </div>   
 
@@ -231,36 +214,18 @@
                                                             </tr>                                    
                                                         </thead>
                                                         <tbody>
-                                                            <tr>
-                                                                <td>1</td>
-                                                                <td>01/07/2011</td>
-                                                                <td></td>
-                                                                <td>20/10/2011</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>2</td>
-                                                                <td>01/07/2011</td>
-                                                                <td></td>
-                                                                <td>20/10/2011</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>3</td>
-                                                                <td>01/07/2011</td>
-                                                                <td></td>
-                                                                <td>20/10/2011</td>
-                                                            </tr>
-                                                            <tr class="bg-success text-white">
-                                                                <td>4</td>
-                                                                <td>01/07/2011</td>
-                                                                <td>01/07/2011</td>
-                                                                <td>20/10/2011</td>
-                                                            </tr>
+                                                            <tr *ngFor="let item of cronograma; let i = index"  [ngClass]="{'bg-success text-white': item.fechaControl !== ''}">
+                                                                <td>{{item.paquete}}</td>
+                                                                <td>{{item.desde}}</td>
+                                                                <td>{{item.fechaControl}}</td>
+                                                                <td>{{item.hasta}}</td>
+                                                            </tr>                                                          
                                                         </tbody>
                                                     </table>
                                                 </div>
                                                 <div class="row" [hidden]="!verCronograma">
                                                     <div class="col-md-12 text-right">
-                                                        <a class="btn btn-success text-white" [routerLink]="[url, 1083]"> Aceptar Cronograma >></a>
+                                                        <a class="btn btn-success text-white" [routerLink]="[url, beneficiario.idpersona]"> Aceptar Cronograma >></a>
                                                     </div>                                                    
                                                 </div>                                                
                                             </div>
