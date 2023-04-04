@@ -11,6 +11,7 @@ import { CentroSalud } from '../../../../entities/centroSalud';
 export class AsignacionCentroSaludService {
 
   private host = `${environment.host_rrhh}/api/asignacionCentroSalud`;
+  private hostprueba = `${environment.host}/api/asignacionCentroSalud`;
 
   constructor(private http: HttpClient) { }
 
@@ -22,7 +23,11 @@ export class AsignacionCentroSaludService {
     return this.http.get<AsignacionCentroSalud[]>(`${this.host}/BuscaMedicoCentrosSalud/${documentoMedico}/${codigoEstablecimiento}`);
   }
 
-  getCentrosSaludByMedico(idpersona:number): Observable<CentroSalud[]> {
+  /*getCentrosSaludByMedico(idpersona:number): Observable<CentroSalud[]> {
     return this.http.get<CentroSalud[]>(`${this.host}/asignados/${idpersona}`);
+  }*/
+//prueba
+  getCentrosSaludByMedico(idpersona:number): Observable<CentroSalud[]> {
+    return this.http.get<CentroSalud[]>(`${this.hostprueba}/centrosSaludAsignados`);
   }
 }

@@ -19,6 +19,7 @@ import { TipoPaqueteComponent } from './pages/views/suupv/tipo-paquete/tipo-paqu
 import { TipoPuntoDistribucionComponent } from './pages/views/suupv/tipo-punto-distribucion/tipo-punto-distribucion.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
+import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/correcionFormulario/correcionFormulario.component';
 
 
 const routes: Routes = [
@@ -45,7 +46,7 @@ const routes: Routes = [
 
 //saneamiento 
   { path: 'saneamiento', component: SaneamientoComponent, canActivate: [AuthGuard], data: { title: 'Saneamiento' } },
-
+  { path: 'correcionFormulario/:idpersona', component: CorrecionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Correccion de Formulario' } }
 ];
 
 @NgModule({

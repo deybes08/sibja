@@ -1,0 +1,146 @@
+<!-- begin panel -->
+<panel title="{{tituloPanel}}" panelClass="m-0" bodyClass="p-5">
+  <div class="row p-b-5">
+
+    <div class="col-md-2"> 
+      <div class="input-group">
+        <label class="col-form-label text-right p-r-5">Gestion : </label>
+        <select class="form-control" [(ngModel)]="dgestion" name="dgestion">
+          <option value="undefined" selected>Todos</option>
+          <option *ngFor="let dato of dgestions" [value]="dato.gestion">{{dato.gestion}}</option>
+        </select>
+      </div>
+    </div>  
+
+    <div class="col-md-5"> 
+      <div class="input-group">
+        <label class="col-form-label text-right p-r-5">Centro de Salud : </label>
+        <nz-select nzShowSearch nzPlaceHolder="Seleccione un Centro de Salud" name="centroSalud" [(ngModel)]="dcentroSalud"
+        (ngModelChange)="getAllBeneficiariosSuppv(); carga=true">
+        <nz-option *ngFor="let dato of dcentroSaluds" [nzLabel]="dato.nombreCentroSalud" [nzValue]="dato"> </nz-option>
+        </nz-select>
+      </div>
+    </div> 
+
+  </div>
+
+  <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
+    <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  CARGANDO INFORMACION ...</b> </span>          
+  </div>   
+  
+  <br>
+  <span><h5 *ngIf="mostrar" class="m-b-0"> Lista de Beneficiarios Suppv pendientes para verificacion </h5></span>
+
+  <div class="row-fluid p-t-10" *ngIf="mostrar">
+    <div data-scrollbar="true" data-height="280px">
+      <div class="table-responsive">
+          <div class="alert alert-info" *ngIf="dBeneficiarioSuppvDTOs?.length == 0">
+              <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+          </div>
+          <table class="table table-hover table-stripet" *ngIf="dBeneficiarioSuppvDTOs?.length>0">              
+              <thead>
+                  <tr>
+                      <th>Nro.</th> 
+                      <th>C.I.</th> 
+                      <th>Nombre Completo</th>                        
+                      <th>Nro Embarazos</th>       
+                      <th>Formularios Pendientes</th> 
+                      <th>Opciones</th>
+                  </tr>
+              </thead>
+              <tbody>
+                  <tr *ngFor="let beneficiarioSuppv of dBeneficiarioSuppvDTOs| slice: pageSize| slice: 0:itemsPage; let i = index">
+                      <td>{{i + 1}}</td>
+                      <td> <span class="label label-success f-s-10"> {{beneficiarioSuppv.documentoIdentidad}}</span></td> 
+                      <td> <b class="text-info"> {{beneficiarioSuppv.nombreCompleto}} </b> </td>  
+                      <td> <b>{{beneficiarioSuppv.nroEmbarazos}}</b></td>    
+                      <td>
+                        <span class="f-s-10 label label-info"> {{beneficiarioSuppv.nroFormularios}} </span>                     
+                      </td>  
+                      <td> 
+                        <a href="javascript:void(0)" class="btn btn-sm btn-success" (click)="getFormularios(beneficiarioSuppv)" title="Elegir beneficiario"><i class="fa fa-check-circle"> Elegir</i></a>
+                      </td>   
+                  </tr>  
+              </tbody>
+          </table>
+          <ngb-pagination id="listado" class="d-flex justify-content-center table-responsive" *ngIf="dBeneficiarioSuppvDTOs?.length>0" 
+            (pageChange)="cambioPagina($event)" [collectionSize]="totalElements" [(page)]="currenPage"
+            [pageSize]="itemsPage" [maxSize]="15" [rotate]="true" [boundaryLinks]="true">
+            <ng-template ngbPaginationPrevious>Anterior</ng-template>
+            <ng-template ngbPaginationNext>Siguiente</ng-template>
+            </ngb-pagination>
+      </div>
+    </div>
+  </div>   
+
+</panel>
+<!-- end panel --> 
+
+<!-- begin modal -->  
+<ng-template #formulariosSuppv let-c="close" let-d="dismiss">
+  <div class="modal-header">
+    <h4 class="modal-title">{{ titulo }}</h4>
+  </div>
+  <div class="modal-body">
+
+    <div class="row">
+      <p class="text text-danger">(*) Campos Obligatorios</p>
+    </div>
+
+    <form class="form-horizontal form-bordered" name="beneficiario" #beneficiarioForm="ngForm">           
+      <div class="form-group row">
+
+        <span class="col-md-4"><h5 class="m-b-0"> Datos de la Beneficiaria </h5></span>
+        <label class="col-md-8 col-form-label p-l-5">Establecimiento : {{dcentroSalud.nombreCentroSalud}}</label>
+
+        <label class="col-md-4 col-form-label p-r-5">Nombre Completo : {{dBeneficiarioSuppvDTO.nombreCompleto}}</label>        
+        <label class="col-md-4 col-form-label p-l-5">Documento Identidad : {{dBeneficiarioSuppvDTO.documentoIdentidad}}</label>
+
+      </div>          
+    </form>
+
+    <form class="form-horizontal form-bordered" name="observacion" #observacionForm="ngForm">
+    
+      <div data-scrollbar="true" data-height="280px" class="form-group row">
+        <div class="table-responsive">
+            <div class="alert alert-info" *ngIf="dBeneficiarioSuppvDTO.formularios?.length == 0">
+                <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+            </div>
+            <table class="table table-hover table-stripet" *ngIf="dBeneficiarioSuppvDTO.formularios?.length>0">
+                <thead>
+                    <tr>
+                        <th>Nro.</th>
+                        <th>Nro Formulario</th>
+                        <th>Nro Embarazo</th>   
+                        <th>F.U.M.</th>  
+                        <th>Establecimeinto</th>  
+                        <th>Medico</th>           
+                        <th>Observacion</th>   
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let formulario of dBeneficiarioSuppvDTO.formularios; let i = index">
+                        <td>{{i + 1}}</td>
+                        <td>{{formulario.usuario}}</td>
+                        <td>{{formulario.fechaRegistro}}</td>
+                        <td>{{formulario.observacion}}</td>    
+                        <td>{{formulario.fechaRegistro}}</td>
+                        <td>{{formulario.observacion}}</td>    
+                        <td>
+                          <a href="javascript:void(0)" class="btn btn-sm btn-success" (click)="getDetalleFormulario(formulario)" title="Verificar Formulario"><i class="fa fa-check-circle"> Verificar</i></a>
+                        </td>
+                    </tr>  
+                </tbody>
+            </table>
+        </div>
+      </div>              
+    </form>
+
+
+  </div>
+  <div class="modal-footer">
+      <button class="btn btn-danger" (click)="close()"><i class="fas fa-times"></i> Cerrar</button>
+  </div>
+</ng-template>
+
+<!-- end modal -->

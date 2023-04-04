@@ -7,6 +7,8 @@ import { CentroSalud } from '../../../../entities/centroSalud';
 import { GestionSuppvDTO } from './../../../../entities/suppv/gestionSuppvDTO';
 import { AsignacionCentroSaludService } from '../../services/asignacion-centro-salud/asignacion-centro-salud.service';
 import { BeneficiarioSuppvDTO } from '../../../../entities/suppv/beneficiarioSuppvDTO';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { FormulariosSuppvVerificadosDTO } from '../../../../entities/suppv/formulariosSuppvVerificadoDTO';
 
 @Component({
   selector: 'app-saneamiento',
@@ -24,8 +26,14 @@ export class SaneamientoComponent implements OnInit {
   dcentroSalud: CentroSalud;
   dusuario: Usuario = new Usuario();
   carga: boolean = false;
+  mostrar: boolean = false;
   dBeneficiarioSuppvDTOs: BeneficiarioSuppvDTO[];
   dBeneficiarioSuppvDTO: BeneficiarioSuppvDTO;
+  dFormularioSuppvVerificadoDTOs: FormulariosSuppvVerificadosDTO[]; 
+  dFormularioSuppvVerificadoDTO: FormulariosSuppvVerificadosDTO; 
+
+  titulo: String;
+  modalOptions:NgbModalOptions;
 
   /*******Para paginador*******/
   pagina:number=0;  
@@ -36,13 +44,19 @@ export class SaneamientoComponent implements OnInit {
   pageSize:number;
 
   constructor(private loginService : LoginService, private usuarioService: UsuarioService, private asignacionCentroSaludService: AsignacionCentroSaludService,
-    private saneamientoService: SaneamientoService) { }
+    private saneamientoService: SaneamientoService,private ngModal:NgbModal) { 
+      this.modalOptions = {
+        backdrop: 'static',
+        size:'xl',
+        backdropClass: 'customBackdrop',      
+        keyboard: false
+      };
+    }
 
   ngOnInit() {
+    this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
     this.getGestionSuppv();
     this.getAllCentroSaluds();
-    this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
-    console.log(this.dusuario)
   }
 
   getGestionSuppv() { 
@@ -67,12 +81,34 @@ export class SaneamientoComponent implements OnInit {
   getAllBeneficiariosSuppv() {
     this.saneamientoService.getAllBeneficiariosSuppv(this.pagina,this.dcentroSalud.idCentroSalud)
     .subscribe((response) => {
+      this.carga = false;
+      this.mostrar = true;
+
       this.dBeneficiarioSuppvDTOs = response.content;
       this.itemsPage = response.pageable.pageSize;
       this.currenPage = response.pageable.pageNumber+1;
       this.totalElements = response.totalElements;
       this.totalPages = response.totalPages;
     });
+  }
+
+  getFormularios(beneficiarioSuppv,modal) {
+    this.dBeneficiarioSuppvDTO = beneficiarioSuppv;
+    this.titulo = "Formularios SUPPV";
+    this.getAllFormulariosSuppvVerificados();
+    this.ngModal.open(modal, this.modalOptions);
+  }
+
+  getAllFormulariosSuppvVerificados() {
+    this.saneamientoService.getAllFormulariosSuppvVerificados(this.dBeneficiarioSuppvDTO.id)
+    .subscribe((response) => {
+      this.dFormularioSuppvVerificadoDTOs = response;
+    });
+  }
+
+  close(): void {
+    this.ngModal.dismissAll();
+    this.dBeneficiarioSuppvDTO = null;
   }
 
 }
