@@ -96,7 +96,7 @@
                             <td>{{ item.fechaNacimiento | date:'dd/MM/yyyy'}}</td>
                             <td>{{ item.celular }}</td>
                             <td>{{ item.correoElectronico }}</td>
-                            <td>
+                            <td *ngIf="beneficiarios.length==1">
                                 <a
                                 href="javascript:void(0)" 
                                 class="btn btn-sm btn-warning" 
@@ -104,6 +104,13 @@
                                 (click)="verificarGestante(item,verificar)"
                                 [hidden]="!estadoBoton">
                                     <i class="fa fa-user"></i> Ver Datos
+                                </a>
+                                <a
+                                [routerLink]="[rutaAdministradorSuppv, item.idpersona]"
+                                class="btn btn-sm btn-success" 
+                                title="Ir Subsidio"                                
+                                >
+                                    <i class="fa fa-file"></i> Ir Subsidio
                                 </a>
                             </td>
                         </tr>

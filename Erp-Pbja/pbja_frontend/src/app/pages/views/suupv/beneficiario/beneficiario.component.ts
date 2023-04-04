@@ -64,7 +64,7 @@ export class BeneficiarioComponent implements OnInit {
   verTablaCorresponsabilidadSuppv: boolean = false;
   verTablaGestantes: boolean = false;
   bloquearDatos: boolean = false;
-  rutaAdministradorSuppv: any;  
+  rutaAdministradorSuppv: any='/administradorSuppv';  
   modalOptions: NgbModalOptions;
   pipe: DatePipe;
   edadPersona: string;
@@ -172,6 +172,7 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   verificarGestante(item, verificar) {
+    console.log(item);
     this.tituloModal = "Verificar Datos de la Gestante";
     this.beneficiario = item;    
     this.ngModal.open(verificar, this.modalOptions);    

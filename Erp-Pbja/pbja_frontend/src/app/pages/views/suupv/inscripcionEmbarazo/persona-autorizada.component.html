@@ -1,0 +1,219 @@
+<panel title="{{tituloPanel}}" >
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5>Beneficiaria</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <p><strong>Nombre Completo:</strong> Virginia Mamani Hilari</p>
+                                <p><strong>Nro. Documento:</strong> 987654 LP</p>
+                            </div>
+                            <div class="col-md-4">
+                                <p><strong>Fecha de Nacimiento:</strong> 01/12/1990</p>
+                                <p><strong>Edad:</strong> 36 años y 4 meses</p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="alert-warning">
+                                    <h5 class="p-5">BENEFICIARIA MAYOR DE EDAD</h5>
+                                </div>
+                                <a class="btn btn-info btn-sm text-white">Ver más...</a>
+                                <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, 1083]">Volver</a>
+                            </div>
+                        </div>    
+                    </div>
+                </div>
+            </div>
+        </div>    
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="text-left">Formulario de Registro</h5>
+                    </div>
+                    <div class="card-body">
+                        
+                        <div class="btn-group w-100">
+                            <a class="btn btn-default disabled"><h5>1 Registro Inscripción Embarazo</h5></a>
+                            <a class="btn btn-default disabled"><h5>2 Registo de Control y paquete</h5></a>
+                            <a class="btn btn-primary text-white"><h5>3 Persona Autorizada</h5></a>
+                            <a class="btn btn-default disabled"><h5>4 Finalizado</h5></a>
+                        </div>                       
+
+                        <div class="panel" style="border-color: #D3DADF !important; border: 1px; border-style: solid;">        
+                            <div class="panel-body" [hidden]="!pregunta">
+                               <div class="alert alert-warning">
+                                    <div class="row">
+                                        <div class="col-md-4">
+                                            <h5>¿La Persona Autorizada es la misma Gestante?</h5>                                    
+                                        </div>
+                                        <div class="col-md-4">
+                                            <a class="btn btn-default mr-3" [routerLink]="[url, 1083]">SI</a>
+                                            <a class="btn btn-default" (click)="buscador()">NO</a>
+                                        </div>                                    
+                                    </div>                                
+                               </div>
+                            </div>
+                            <div class="panel-body" [hidden]="pregunta">
+                                <div class="row mt-2">
+                                    <div class="col-md-3 text-left">Total encontrados: {{total}}</div>
+                                    <div class="col-md-6">
+                                        <div class="input-group">
+                                            <input
+                                                type="text" 
+                                                [(ngModel)]="buscarBeneficiario.nroDocumento"
+                                                name="nroDocumento" 
+                                                class="form-control"
+                                                placeholder="Documento Identidad"
+                                            >
+                                            <input
+                                                type="text" 
+                                                [(ngModel)]="buscarBeneficiario.complemento"
+                                                name="complemento" 
+                                                class="form-control"
+                                                placeholder="Complemento"
+                                            >
+                                            <input 
+                                                class="form-control" 
+                                                placeholder="dd/mm/yyyy" 
+                                                ngbDatepicker 
+                                                #fechaN="ngbDatepicker" 
+                                                [minDate]="fechaLimitInicio"
+                                                [maxDate]="fechaLimitFin"
+                                                [(ngModel)]="buscarBeneficiario.fechaNacimiento"
+                                                (keyup.enter)="getBeneficiario()" 
+                                             />
+                                            <button 
+                                                class="btn btn-primary fa fa-calendar" 
+                                                (click)="fechaN.toggle()" 
+                                                type="button">
+                                            </button>
+                            
+                                            <span class="input-group-append">
+                                                <button 
+                                                    class="btn btn-info" 
+                                                    type="button" 
+                                                    title="BUSCAR"
+                                                    (click)="getBeneficiario()"
+                                                    [disabled]="!buscarBeneficiario.fechaNacimiento || !buscarBeneficiario.nroDocumento">
+                                                    <i class="fa fa-search"></i>
+                                                </button>
+                                            </span>
+                                        </div>
+                                    </div>  
+                                    <div class="col-md-3">
+                                        <a class="btn btn-success text-white"><i class="fa fa-plus"></i> Nuevo</a>
+                                    </div>
+                        
+                                </div>
+                                <div class="alert alert-info m-t-10 text-center" *ngIf="cargando">
+                                    <span class="align-bottom">
+                                        <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                                        <b class="ml-3">CARGANDO INFORMACION ...</b>
+                                    </span>          
+                                </div>
+
+                                <div class="row mt-2" data-scrollbar="true" data-height="280px">
+                                    <!-- <div class="table-responsive">
+                                        <div class="alert alert-info mt-3" *ngIf="beneficiarios?.length == 0 && carga==false">
+                                            <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+                                        </div>
+                                        <table class="table table-hover table-stripet" *ngIf="beneficiarios?.length>0">
+                                            <thead>
+                                                <tr>
+                                                    <th>Nro.</th>
+                                                    <th>Nro. Documento</th>
+                                                    <th>Nombre completo</th>
+                                                    <th>Fecha nacimiento</th>
+                                                    <th>Celular</th>
+                                                    <th>Correo</th>
+                                                    <th>Dirección</th>
+                                                    <th>Opciones</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr *ngFor="let item of beneficiarios; let i = index " >
+                                                    <td>{{i + 1}}</td>
+                                                    <td>{{ item.nroDocumento }} {{ item.complemento }} {{ item.extension}}</td>
+                                                    <td>
+                                                        {{ item.nombres + ' ' + 
+                                                        (item.primerApellido + ' ' + item.segundoApellido!=null?item.segundoApellido:'') + ' ' +
+                                                        (item.tercerApellido!=null?item.tercerApellido:'')}}
+                                                    </td>
+                                                    <td>{{ item.fechaNacimiento | date:'dd/MM/yyyy'}}</td>
+                                                    <td>{{ item.celular }}</td>
+                                                    <td>{{ item.correoElectronico }}</td>
+                                                    <td>{{ item.direccion }}</td>
+                                                    <td >                                                       
+                                                        <a
+                                                        (click)="elegirPersona(item)"
+                                                        class="btn btn-sm btn-success" 
+                                                        title="Elegir"                                
+                                                        >
+                                                            <i class="fa fa-check"></i> Elegir
+                                                        </a>
+                                                    </td>
+                                                </tr>
+                                                
+                                            </tbody>
+                                        </table>
+                                    </div> -->
+                                    <div class="table-responsive">
+                                        <table class="table table-hover table-stripet" >
+                                            <thead>
+                                                <tr>
+                                                    <th>Nro.</th>
+                                                    <th>Nro. Documento</th>
+                                                    <th>Nombre completo</th>
+                                                    <th>Fecha nacimiento</th>
+                                                    <th>Celular</th>
+                                                    <th>Correo</th>
+                                                    <th>Dirección</th>
+                                                    <th>Opciones</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td>1</td>
+                                                    <td>98754 LP</td>
+                                                    <td>Maria Perez</td>
+                                                    <td>01/12/1990</td>
+                                                    <td>78954411</td>
+                                                    <td>maria@gmail.com</td>
+                                                    <td>Calle 1</td>
+                                                    <td>
+                                                        <a class="btn btn-success text-white" [routerLink]="[url, 1083]"><i class="fa fa-check"></i> Elegir</a>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td>2</td>
+                                                    <td>98754 LP</td>
+                                                    <td>Maria Perez Perez</td>
+                                                    <td>01/12/1990</td>
+                                                    <td>78954411</td>
+                                                    <td>maria@gmail.com</td>
+                                                    <td>Calle 1</td>
+                                                    <td>
+                                                        <a class="btn btn-success text-white" [routerLink]="[url, 1083]"><i class="fa fa-check"></i> Elegir</a>
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                    
+
+                                </div> 
+
+                            </div>
+                        </div>  
+
+                    </div>
+                </div>
+            </div>            
+        </div>      
+      
+    </div>
+</panel>
