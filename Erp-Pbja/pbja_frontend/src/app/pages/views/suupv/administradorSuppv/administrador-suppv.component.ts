@@ -15,9 +15,11 @@ export class AdministradorSuppvComponent implements OnInit {
   tituloPanel: string = "Administrador SUPPV";
   urlNuevoRegistro: string = "/inscripcionEmbarazo";
   urlVerSubsidio: string = "/";
-  beneficiario: Beneficiario = new Beneficiario();
+  beneficiario: any;
   tituloModal:string='Datos Beneficiaria';
   modalOptions: NgbModalOptions;
+  urlVolver: any='/beneficiario'; 
+  subsidioActivo:boolean=false;
 
   constructor(
     private ngModal: NgbModal,
@@ -31,52 +33,56 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   ngOnInit() {
-
+    this._poblarDatos();
   }
 
-  // _poblarDatos(){
-  //   this.beneficiario={
-  //     "idpersona": 1083,
-  //     "nroDocumento": 9095580,
-  //     "complemento": "",
-  //     "nombres": "SUSI  ",
-  //     "primerApellido": "MAMANI",
-  //     "segundoApellido": "TANTANI",
-  //     "correoElectronico": "",
-  //     "foto": null,
-  //     "direccion": "LOS TIGRES",
-  //     "fechaNacimiento": "1990-12-01",
-  //     "extension": "LP",
-  //     "genero": 1,
-  //     "tipoDocumento": {
-  //       "idTipoDocumento": 1,
-  //       "tipoDocumento": "CEDULA DE IDENTIDAD"
-  //     },
-  //     "defuncion": false,
-  //     "pais": {
-  //       "idPais": 23,
-  //       "descripcionPais": "BOLIVIA",
-  //       "estado": true
-  //     },
-  //     "pioc": false,
-  //     "tipoMigrado": "MADRE",
-  //     "idBeneficiarioMigrado": 1872116696889000000,
-  //     "codigoUnicoMigrado": 904962308,
-  //     "codigoBeneficiario":"",
-  //     "usuario":{
-
-  //     }
-
-  //   }
-  // }
+   _poblarDatos(){
+     this.beneficiario={
+      "idpersona": 1083,
+      "nroDocumento": 9095580,
+      "complemento": "",
+      "nombres": "SUSI  ",
+      "primerApellido": "MAMANI",
+      "segundoApellido": "TANTANI",
+      "tercerApellido": "",
+      "correoElectronico": "",
+      "foto": null,
+      "telefono": null,
+      "celular": 0,
+      "direccion": "LOS TIGRES",
+      "fechaNacimiento": "1980-12-01",
+      "tipoSangre": null,
+      "extension": "LP",
+      "genero": {
+        "idParametrica": 1,
+        "descripcion": "FEMENINO",
+        "estado": true
+      },
+      "tipoDocumento": {
+        "idTipoDocumento": 1,
+        "tipoDocumento": "CEDULA DE IDENTIDAD",
+      },
+      "defuncion": false,
+      "pais": {
+        "idPais": 23,
+        "descripcionPais": "BOLIVIA",
+        "estado": true
+      },
+      "pioc": false,
+      "tipoMigrado": "MADRE",
+      "idBeneficiarioMigrado": 1872116696889000000,
+      "codigoUnicoMigrado": 904962308,
+      "edadPersona":"43 años y 3 meses",
+      "menorDeEdadMensaje":"BENEFICIARIA MAYOR DE EDAD"
+    }   
+  }
 
   verDatos(item, datosBeneficiario) {
     this.tituloModal = "Verificar Datos de la Gestante";
     this.beneficiario = item;    
     this.ngModal.open(datosBeneficiario, this.modalOptions);    
   }
-
-
+  
   close() {
     this.ngModal.dismissAll();
   }

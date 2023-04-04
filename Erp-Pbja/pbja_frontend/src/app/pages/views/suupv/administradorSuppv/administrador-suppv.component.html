@@ -7,15 +7,16 @@
                         <h5>Beneficiaria</h5>
                     </div>
                     <div class="card-body">
-                        <p><strong>Nombre Completo:</strong> Virginia Mamani Hilari</p>
-                        <p><strong>Nro. Documento:</strong> 987654 LP</p>
-                        <p><strong>Fecha de Nacimiento:</strong> 01/12/1990</p>
-                        <p><strong>Celular:</strong> 78541022</p>
-                        <p><strong>Edad:</strong> 36 años y 4 meses</p>
-                        <div class="alert-warning">
-                            <h5 class="p-5">BENEFICIARIA MAYOR DE EDAD</h5>
+                        <p><strong><i class="fa fa-user"></i> Nombre Completo:</strong> {{beneficiario.nombres}} {{beneficiario.primerApellido}} {{beneficiario.segundoApellido}} {{beneficiario.tercerApellido}}</p>
+                        <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento}}</p>
+                        <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento}}</p>
+                        <p><strong><i class="fa fa-phone"></i> Celular:</strong> {{beneficiario.celular}}</p>
+                        <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
+                        <div class="alert-warning" *ngIf="beneficiario.menorDeEdadMensaje.length != 0">
+                            <h5 class="p-5"><i class="fa fa-info-circle"></i> {{beneficiario.menorDeEdadMensaje}}</h5>
                         </div>
-                        <a class="btn btn-info btn-sm text-white" (click)="verDatos(item,datosBeneficiario)">Ver más...</a>
+                        <a class="btn btn-sm btn-default" [routerLink]="[urlVolver]"><i class="fa fa-arrow-left"></i> Volver</a>
+                        <a class="btn btn-info btn-sm text-white" (click)="verDatos(beneficiario,datosBeneficiario)"><i class="fa fa-search"></i> Ver más...</a>                        
                     </div>
                 </div>
             </div>
@@ -25,17 +26,17 @@
                         <h5>Opciones</h5>
                     </div>
                     <div class="card-body">
-                        <div class="panel text-center">
+                        <div class="panel text-center" [hidden]="!subsidioActivo">
                             <div class="alert alert-warning">
                                 <h5>Existen Subsidios que no fueron finalizados</h5>
                             </div>
-                            <a class="btn btn-warning text-white mt-2">Ver Subsidio Actual</a>
+                            <a class="btn btn-warning text-white mt-2"><i class="fa fa-search"></i> Ver Subsidio Actual</a>
                         </div>
-                        <div class="panel text-center">
+                        <div class="panel text-center" [hidden]="subsidioActivo">
                             <div class="alert alert-success">
                                 <h5>El beneficiario no tiene un subsidio activo</h5>
                             </div>
-                            <a class="btn btn-success text-white mt-2" [routerLink]="[urlNuevoRegistro, 1083]">Nuevo Registro de Subsidio</a>
+                            <a class="btn btn-success text-white mt-2" [routerLink]="[urlNuevoRegistro, beneficiario.idpersona]"><i class="fa fa-plus"></i> Nuevo Registro de Subsidio</a>
                         </div>                         
                     </div>
                 </div>
@@ -108,7 +109,7 @@
         <form #myForm="ngForm">
             <div class="row">                
                 <div class="col-md-5">
-                    <div class="panel panel-primary">
+                    <div class="panel panel-info">
                         <div class="panel-heading">Documento de Identidad</div>
                         <div class="panel-body">
                             <div class="row">
@@ -206,135 +207,129 @@
                 </div>
         
                 <div class="col-md-7">
-                    <div class="panel panel-success">
-                    <div class="panel-heading">Datos Personales</div>
-                    <div class="panel-body">
-                        <div class="row">
-                            <div class="col-md-6">
-                                <b class="text-danger">*</b>
-                                <label for="celular">Primer Apellido</label>
-                                <input 
-                                type="text" 
-                                disabled="true"
-                                [(ngModel)]="beneficiario.primerApellido" 
-                                name="primerApellido" 
-                                class="form-control"
-                                #primerApellido="ngModel" 
-                                [ngClass]="{'is-invalid animated shake': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
-                                (ngModelChange)="titular.beneficiario.primerApellido = $event.toUpperCase()"  
-                                required>
+                    <div class="panel panel-info">
+                        <div class="panel-heading">Datos Personales</div>
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <b class="text-danger">*</b>
+                                        <label>Nombres</label>
+                                        <input 
+                                        type="text" 
+                                        disabled="true"
+                                        [(ngModel)]="beneficiario.nombres" 
+                                        name="nombres" 
+                                        class="form-control"
+                                        #nombres="ngModel" 
+                                        [ngClass]="{'is-invalid animated shake': nombres?.errors && (nombres?.touched || nombres?.dirty), 'is-valid':nombres?.valid}"
+                                        required>
 
-                                <div class="invalid-feedback">
-                                    <strong *ngIf="primerApellido?.errors?.required">
-                                        Campo requerido
-                                    </strong>
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <label for="celular">Segundo Apellido</label>
-                                <input 
-                                type="text" 
-                                disabled="true"
-                                [(ngModel)]="beneficiario.segundoApellido" 
-                                name="segundoApellido" 
-                                class="form-control"
-                                >
-                            </div>
-                            <div class="col-md-6">
-                                <label for="celular">Tercer Apellido</label>
-                                <input 
-                                type="text"
-                                [(ngModel)]="beneficiario.tercerApellido" 
-                                name="tercerApellido" 
-                                class="form-control"
-                                [disabled]="!bloquearDatos"
-                                >
-                            </div>
-                            <div class="col-md-6">
-                                <b class="text-danger">*</b>
-                                <label>Nombres</label>
-                                <input 
-                                type="text" 
-                                disabled="true"
-                                [(ngModel)]="beneficiario.nombres" 
-                                name="nombres" 
-                                class="form-control"
-                                #nombres="ngModel" 
-                                [ngClass]="{'is-invalid animated shake': nombres?.errors && (nombres?.touched || nombres?.dirty), 'is-valid':nombres?.valid}"
-                                required>
+                                        <div class="invalid-feedback">
+                                            <strong *ngIf="nombres?.errors?.required">
+                                                Campo requerido
+                                            </strong>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <b class="text-danger">*</b>
+                                        <label for="celular">Primer Apellido</label>
+                                        <input 
+                                        type="text" 
+                                        disabled="true"
+                                        [(ngModel)]="beneficiario.primerApellido" 
+                                        name="primerApellido" 
+                                        class="form-control"
+                                        #primerApellido="ngModel" 
+                                        [ngClass]="{'is-invalid animated shake': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
+                                        (ngModelChange)="titular.beneficiario.primerApellido = $event.toUpperCase()"  
+                                        required>
 
-                                <div class="invalid-feedback">
-                                    <strong *ngIf="nombres?.errors?.required">
-                                        Campo requerido
-                                    </strong>
+                                        <div class="invalid-feedback">
+                                            <strong *ngIf="primerApellido?.errors?.required">
+                                                Campo requerido
+                                            </strong>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="celular">Segundo Apellido</label>
+                                        <input 
+                                        type="text" 
+                                        disabled="true"
+                                        [(ngModel)]="beneficiario.segundoApellido" 
+                                        name="segundoApellido" 
+                                        class="form-control"
+                                        >
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="celular">Tercer Apellido</label>
+                                        <input 
+                                        type="text"
+                                        [(ngModel)]="beneficiario.tercerApellido" 
+                                        name="tercerApellido" 
+                                        class="form-control"
+                                        [disabled]="!bloquearDatos"
+                                        >
+                                    </div>                                
                                 </div>
+                                
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <b class="text-danger">*</b>
+                                        <label for="genero">Genero</label>
+                                        <select 
+                                        [compareWith]="compararGenero" 
+                                        class="form-control small p-l-5 p-r-5" 
+                                        name="genero" 
+                                        disabled="true"
+                                        [(ngModel)]="beneficiario.genero" 
+                                        #sexo="ngModel" 
+                                        [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
+                                        required>
+                                            <option 
+                                            *ngFor="let genero of generos" 
+                                            [ngValue]="genero">
+                                                {{genero.descripcion}}
+                                            </option>
+                                        </select>
+                                
+                                        <div class="invalid-feedback">
+                                            <strong *ngIf="sexo?.errors?.required">
+                                            Campo requerido
+                                            </strong>
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="celular">Fecha Nacimiento</label>
+                                        <input 
+                                        type="date" 
+                                        [(ngModel)]="beneficiario.fechaNacimiento" 
+                                        name="fechaNacimiento" 
+                                        class="form-control"
+                                        disabled="true">
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="edad">Edad:</label><br>
+                                        <div class="alert-info">
+                                            <h5 class="p-5">{{beneficiario.edadPersona}}</h5>
+                                        </div>
+                                    </div>
+                                    <div class="form-group" *ngIf="beneficiario.menorDeEdadMensaje.length != 0">     
+                                        <label for="mensaje" class="pb-2">Mensaje:</label><br>                            
+                                        <div class="alert-warning">
+                                            <h5 class="p-5">{{beneficiario.menorDeEdadMensaje}}</h5>
+                                        </div>                                 
+                                    </div>                                
+                                </div>  
                             </div>
-                            <div class="col-md-6">
-                                <b class="text-danger">*</b>
-                                <label for="genero">Genero</label>
-                                <select 
-                                [compareWith]="compararGenero" 
-                                class="form-control small p-l-5 p-r-5" 
-                                name="genero" 
-                                disabled="true"
-                                [(ngModel)]="beneficiario.genero" 
-                                #sexo="ngModel" 
-                                [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
-                                required>
-                                    <option 
-                                    *ngFor="let genero of generos" 
-                                    [ngValue]="genero">
-                                        {{genero.descripcion}}
-                                    </option>
-                                </select>
-                        
-                                <div class="invalid-feedback">
-                                    <strong *ngIf="sexo?.errors?.required">
-                                    Campo requerido
-                                    </strong>
-                                </div>
-                            </div>
-            
-                            <div class="col-md-6">
-                                <label for="celular">Fecha Nacimiento</label>
-                                <input 
-                                type="date" 
-                                [(ngModel)]="beneficiario.fechaNacimiento" 
-                                name="fechaNacimiento" 
-                                class="form-control"
-                                disabled="true">
-                            </div>
-                            <div class="col-md-6">
-                                <label for="edad">Edad</label>
-                                <input
-                                type="text" 
-                                [(ngModel)]="edadPersona"
-                                name="edad" 
-                                class="form-control" #edad="ngModel"
-                                [ngClass]="{'is-invalid': edad?.errors && (edad?.touched || edad?.dirty),
-                                'is-valid':edad?.valid}" 
-                                readonly>
-                            </div>
-                            <div class="col-md-6" *ngIf="menorDeEdadMensaje.length != 0">
-                                <label for="edad">Mensaje</label>
-                                <input
-                                type="text" 
-                                style="background-color:blue;color:white;font-size:12pt; font-family:Verdana;text-align:center;"
-                                [(ngModel)]="menorDeEdadMensaje"
-                                name="menorDeEdad" 
-                                class="form-control" #menorDeEdad="ngModel"
-                                readonly>
-                            </div>
-
                         </div>
-                    </div>
                     </div>
                 </div>
             </div>
         
             <div class="row">
                     <div class="col-md-12">
-                        <div class="panel panel-warning">
+                        <div class="panel panel-info">
                         <div class="panel-heading">Datos Complementários</div>
                         <div class="panel-body">
                             <div class="row">
@@ -436,18 +431,9 @@
             </div>
         </form>
     </div>
-    <div class="modal-footer">
+    <div class="modal-footer">  
         <button
-            class="btn btn-warning"
-            
-            [hidden]="nuevo"
-            [disabled]="myForm.invalid">
-            <i class="fas fa-save"></i>
-            Guardar Cambios
-        </button>
-    
-        <button
-            class="btn btn-danger"
+            class="btn btn-default"
             (click)="close()">
             <i class="fas fa-times"></i>
             Cerrar

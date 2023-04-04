@@ -1,5 +1,9 @@
 import { Component, OnInit } from '@angular/core';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { Inscripcion } from '../../../../entities/bja/inscripcion';
+import { Genero } from '../../../../entities/genero';
+import { Pais } from '../../../../entities/pais';
+import { TipoDocumento } from '../../../../entities/tipodocumento';
 
 @Component({
   selector: 'app-inscripcion-embarazo',
@@ -14,14 +18,78 @@ export class InscripcionEmbarazoComponent implements OnInit {
   embarazoEncontrado:boolean=false;
   inscripcion: Inscripcion= new Inscripcion();
   verCronograma:boolean=false;
+  beneficiario: any;
+  modalOptions: NgbModalOptions;
+  tituloModal:string='Datos Beneficiaria';
+  embarazos: any=[];
 
-  constructor() { }
-
-  ngOnInit() {
+  constructor(
+    private ngModal: NgbModal
+  ) { 
+    this.modalOptions = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: "xl",
+    };
   }
 
-  elegirEmbarazo(){
+  ngOnInit() {
+    this._poblarDatos();
+    this._listarEmbarazos();
+  }
+
+  _poblarDatos(){
+    this.beneficiario={
+     "idpersona": 1083,
+     "nroDocumento": 9095580,
+     "complemento": "",
+     "nombres": "SUSI  ",
+     "primerApellido": "MAMANI",
+     "segundoApellido": "TANTANI",
+     "tercerApellido": "",
+     "correoElectronico": "",
+     "foto": null,
+     "telefono": null,
+     "celular": 0,
+     "direccion": "LOS TIGRES",
+     "fechaNacimiento": "1980-12-01",
+     "tipoSangre": null,
+     "extension": "LP",
+     "genero": {
+       "idParametrica": 1,
+       "descripcion": "FEMENINO",
+       "estado": true
+     },
+     "tipoDocumento": {
+       "idTipoDocumento": 1,
+       "tipoDocumento": "CEDULA DE IDENTIDAD",
+     },
+     "defuncion": false,
+     "pais": {
+       "idPais": 23,
+       "descripcionPais": "BOLIVIA",
+       "estado": true
+     },
+     "pioc": false,
+     "tipoMigrado": "MADRE",
+     "idBeneficiarioMigrado": 1872116696889000000,
+     "codigoUnicoMigrado": 904962308,
+     "edadPersona":"43 años y 3 meses",
+     "menorDeEdadMensaje":"BENEFICIARIA MAYOR DE EDAD"
+   }   
+  }
+
+  _listarEmbarazos(){
+    this.embarazos = [
+      {idEmbarazo:1, numero_embarazo:2, fecha_inscripcion:'01/07/2011', fecha_ultima_menstruacion:'20/11/2010', fecha_ultimo_parto:'', talla:'150', tipo_embarazo:'', fecha_ultimo_control:'20/10/2011'},
+      {idEmbarazo:2, numero_embarazo:3, fecha_inscripcion:'25/10/2020', fecha_ultima_menstruacion:'01/07/2020', fecha_ultimo_parto:'', talla:'150', tipo_embarazo:'', fecha_ultimo_control:'15/08/2020'},
+    ]
+  }
+ 
+  elegirEmbarazo(item){
     this.embarazoEncontrado= true;
+    this.inscripcion= item;
   }
 
   cancelarEmbarazoElegido(){
@@ -33,5 +101,32 @@ export class InscripcionEmbarazoComponent implements OnInit {
     this.verCronograma=true;
   }
 
+  verDatos(item, datosBeneficiario) {
+    this.tituloModal = "Verificar Datos de la Gestante";
+    this.beneficiario = item;    
+    this.ngModal.open(datosBeneficiario, this.modalOptions);    
+  }
+
+  close() {
+    this.ngModal.dismissAll();
+  }
+
+  compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idTipoDocumento === o2.idTipoDocumento;
+  }
+
+  compararGenero(o1: Genero, o2: Genero): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
+  }
+
+  compararPais(o1: Pais, o2: Pais): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idPais === o2.idPais;
+  }
 
 }
