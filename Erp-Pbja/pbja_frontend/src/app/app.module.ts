@@ -65,6 +65,7 @@ import { TipoBeneficiarioComponent } from './pages/views/suupv/tipo-beneficiario
 import { TipoEmbarazoComponent } from './pages/views/suupv/tipo-embarazo/tipo-embarazo.component';
 import { TipoAreaComponent } from './pages/views/suupv/tipo-area/tipo-area.component';
 import { CausaAutorizacionSubsidioComponent } from './pages/views/suupv/causa-autorizacion-subsidio/causa-autorizacion-subsidio.component';
+import { DetalleSubsidioComponent } from './pages/views/suupv/detalle-subsidio/detalle-subsidio.component';
 import { AdministradorSuppvComponent } from './pages/views/suupv/administradorSuppv/administrador-suppv.component';
 import { InscripcionEmbarazoComponent } from './pages/views/suupv/inscripcionEmbarazo/inscripcion-embarazo.component';
 import { RegistroControlPaqueteComponent } from './pages/views/suupv/inscripcionEmbarazo/registro-control-paquete.component';
@@ -100,6 +101,7 @@ import { FinalizadoComponent } from './pages/views/suupv/inscripcionEmbarazo/fin
     TipoEmbarazoComponent,
     TipoAreaComponent,
     CausaAutorizacionSubsidioComponent,
+    DetalleSubsidioComponent,
     AdministradorSuppvComponent,
     InscripcionEmbarazoComponent,
     RegistroControlPaqueteComponent,

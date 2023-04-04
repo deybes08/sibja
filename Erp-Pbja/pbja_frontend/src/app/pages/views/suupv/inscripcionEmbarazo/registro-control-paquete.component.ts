@@ -25,7 +25,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
       backdrop: "static",
       backdropClass: "customBackdrop",
       keyboard: false,
-      size: "xl",
+      size: "md",
     };
    }
 

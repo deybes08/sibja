@@ -1,0 +1,508 @@
+<panel title="{{tituloPanel}}" >
+    <div class="panel-body">
+        <!-- Datos beneficiaria y subsidio -->
+        <div class="row">
+            <div class="col-md-5">
+                <div class="panel panel-info border height-panel">
+                    <div class="panel-heading">
+                        <b>Beneficiaria</b>
+                    </div>
+                    <div class="panel-body imagen-logo">
+                        <p class="text-muted mb-0">
+                            <i class="fa fa-user fa-lg align-middle text-black mr-2"> Nombre Completo:</i>
+                            VIRGINIA MAMANI HILARY
+                        </p>
+                        <p class="text-muted mb-0">
+                            <i class="fa fa-id-card fa-lg align-middle text-black mr-2"> Nro. Documento</i>
+                            987654 LP
+                        </p>
+                        <p class="text-muted mb-0">
+                            <i class="fa fa-birthday-cake fa-lg align-middle text-black mr-2"> Fecha de Nacimiento:</i>
+                            01/12/1990
+                        </p>
+                        <p class="text-muted mb-0">
+                            <i class="fa fa-mobile-alt fa-lg align-middle text-black mr-2"> Celular:</i>
+                            7543512
+                        </p>
+                        <p class="text-muted mb-0">
+                            <i class="fa fa-calendar fa-lg align-middle text-black mr-2"> Edad:</i>
+                            36 años y 4 meses
+                        </p>
+                        <div class="alert alert-warning mt-3 text-center" role="alert">
+                            <b class="">BENEFICIARIA MAYOR DE EDAD</b>
+                        </div>
+                        <div class="row">
+                            <button
+                                class="btn btn-info mr-1 boton"
+                                title="Memorandum"
+                            >
+                                <i class="fa fa-eye"></i>
+                                Ver mas ...
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-7">
+                <div class="panel panel-info border height-panel">
+                    <div class="panel-heading">
+                        <b>Subsidio</b>
+                    </div>
+                    <div class="panel-body">
+                        <table class="table mt-3">
+                            <tbody>
+                                <tr>
+                                    <td><b>Número de Emabarazo:</b></td>
+                                    <td>6</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Departamento:</b></td>
+                                    <td>LA PAZ</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Provincia:</b></td>
+                                    <td>CANAVIRI</td>
+                                </tr>
+                                <tr>
+                                    <td><b>Municipio:</b></td>
+                                    <td>ALTO BENI</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <!-- Datos Persona autorizada y Inscripcion subsidio -->
+        <div class="row">
+            <!-- Datos persona autorizada -->
+            <div class="col-md-5">
+                <div class="panel panel-info border height-panel-suppv">
+                    <div class="panel-heading">
+                        <b class="mb-3">Persona Autorizada</b>
+                    </div>
+                    <div class="panel-body mt-3">
+                        <p class="text-muted mb-0">
+                            <i class="fa fa-user align-middle text-black mr-2 fa-2x"></i>
+                            <span class="h4"> 
+                                VIRGINIA MAMANI HILARY 
+                                <button
+                                    class="btn btn-info ml-5"
+                                    title="Memorandum"
+                                    >
+                                    <i class="fa fa-user-plus"></i>
+                                    Cambiar. . . 
+                                </button>
+                            </span>
+                        </p>
+                        <div class="row col-md-12">
+                            <div class="col-md-9">
+                                <span class="text-muted ml-4">La persona autorizada es la misma persona</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Datos inscripcion subsidio -->
+            <div class="col-md-7">
+                <div class="panel panel-info border height-panel-suppv">
+                    <div class="panel-heading">
+                        <div class="col-md-3 col-lg-3 col-sm-3">
+                            <b>Datos de Inscripción SUPPV</b>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="row text-right">
+                                <div class="col-md-11">
+                                    <button
+                                        class="btn btn-default mr-1"
+                                        title="Finalizar"
+                                        (click)="finalizarSubsidio(undefined, mFinalizar)"
+                                        >
+                                        <i class="fa fa-stop-circle"> 
+                                            <span class="d-none d-lg-inline ml-1">Finalizar</span>
+                                        </i>
+                                    </button>
+                                    <button
+                                        class="btn btn-default"
+                                        title="Suspender"
+                                        (click)="suspenderSubsidio(undefined, mSuspender)"
+                                        >
+                                        <i class="fa fa-power-off"> 
+                                            <span class="d-none d-lg-inline ml-1">Suspender</span>
+                                        </i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="col-md-12">
+                                <table class="table mt-3 mb-3">
+                                    <tbody>
+                                        <tr>
+                                            <td><b>FUM:</b></td>
+                                            <td>24/12/2023</td>
+                                            <td><b>Talla:</b></td>
+                                            <td>153 cm</td>
+                                            <td><b>Tipo Paquete:</b></td>
+                                            <td>RURAL</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>FUP:</b></td>
+                                            <td></td>
+                                            <td><b>ARO:</b></td>
+                                            <td>NO</td>
+                                            <td><b>Fecha Habilitación:</b></td>
+                                            <td>17/08/2021</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    
+        <div class="row">
+            <div class="col-md-3">
+                <div class="panel border">
+                    <div class="panel-heading heading-panel-paquete8">
+                        <div class="col-md-1">
+                            <h1>4</h1>
+                        </div>
+                        <div class="col-md-11 text-right">
+                            <div class="row">
+                                <div class="col-md-5 mt-2">
+                                    <b>8° y 9°</b> mes gestación
+                                </div>
+                                <div class="col-md-7">
+                                    <button
+                                        class="btn btn-default mr-1"
+                                        title="Imprimir"
+                                        >
+                                        <i class="fa fa-print"></i>
+                                    </button>
+                                    <button
+                                        class="btn btn-default"
+                                        title="Editar"
+                                        >
+                                        <i class="fa fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-body height-panel-paquete-habil">
+                        <div class="text-center">
+                            <h5>Nro. Formulario: 98745</h5>
+                        </div>
+                        <div class="text-center texto-no">
+                            <h2 class="bg-text-pendiente rounded-pill">PENDIENTE</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="panel border ">
+                    <div class="panel-heading heading-panel-paquete6">
+                        <div class="col-md-1">
+                            <h1>3</h1>
+                        </div>
+                        <div class="col-md-11 text-right">
+                            <div class="row">
+                                <div class="col-md-5 mt-2">
+                                    <b>7°</b> mes gestación
+                                </div>
+                                <div class="col-md-7">
+                                    <button
+                                        class="btn btn-default mr-1"
+                                        title="Imprimir"
+                                        >
+                                        <i class="fa fa-print"></i>
+                                    </button>
+                                    <button
+                                        class="btn btn-default"
+                                        title="Editar"
+                                        (click)="amPaquete(undefined, mPaquete)"
+                                        >
+                                        <i class="fa fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-body height-panel-paquete-habil">
+                        <div class="text-center mb-3">
+                            <h5>Nro. Formulario: 98745</h5>
+                        </div>
+                        <div class="row mb-2">
+                            <b class="mr-2">Fecha Control Medico:</b> 17/08//2023 <br>
+                                <b class="alert alert-warning mt-3 text-center col-md-12">
+                                    Fecha limite de recojo del paquete: 
+                                    <br>14/05/2023
+                                </b>
+                        </div>
+                        <div class="row">
+                            <table class="table mt-3">
+                                <tbody>
+                                    <tr>
+                                        <th>DEL:</th>
+                                        <th>AL:</th>
+                                    </tr>
+                                    <tr>
+                                        <td><b>09/07/2022</b></td>
+                                        <td><b>24/10/2023</b></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <b class="mr-2">Establecimiento de salud:</b>
+                            <p>P.S. BELLA VISTA - LA PAZ</p>
+                        </div>
+                        <div class="row">
+                            <b class="mr-2">Usuario que registro:</b>
+                            <span>DINORA LEONELA ANDIA SURCO</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="panel border panel-default">
+                    <div class="panel-heading">
+                        <div class="col-md-6">
+                            <h1>2</h1>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <b>6°</b> mes gestación
+                        </div>
+                    </div>
+                    <div class="panel-body height-panel-paquete">
+                        <div class="text-center">
+                            <h5>Nro. Formulario: 98745</h5>
+                        </div>
+                        <div class="text-center texto-no">
+                            <h2 class="bg-text-no rounded-pill">NO CORRESPONDE</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="panel border panel-default">
+                    <div class="panel-heading">
+                        <div class="col-md-6">
+                            <h1>1</h1>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <b>5°</b> mes gestación
+                        </div>
+                    </div>
+                    <div class="panel-body height-panel-paquete">
+                        <div class="text-center">
+                            <h5>Nro. Formulario: 98745</h5>
+                        </div>
+                        <div class="text-center texto-no">
+                            <h2 class="bg-text-no rounded-pill">NO CORRESPONDE</h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</panel>
+
+<!-- Registro de Nuevo, Modificacion de un Paquete -->
+<ng-template #mPaquete let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title">{{ tituloModalPaquete }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="panel panel-info border">
+            <div class="panel-heading">
+                <div class="row col-md-12">
+                    <div class="col-md-4">
+                        <h4>Paquete: 3</h4>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <b>Nro. Formulario 98745</b>
+                    </div>
+                    <div class="col-md-4 text-right">
+                        <b>(RURAL)</b>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-body mt-3">
+                <form #myForm="ngForm">
+                    <div class="form-row">
+                        <div class="col-md-8">
+                            <label>Establecimiento de salud:</label>
+                            <select
+                            class="form form-control">
+                                <option value="">Selecciones ...</option>
+                                <option value="1">C.S. BUENA VISTA</option>
+                                <option value="2">P.S. SANTA LUCIA</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label>Fecha control medico:</label>
+                            <input 
+                            type="date"
+                            class="form form-control">
+                        </div>
+                    </div>
+                    <div class="form-row col-md-12 text-center">
+                        <div class="col-md-12">
+                            <table class="table mt-3">
+                                <tbody>
+                                    <tr>
+                                        <td colspan="2">
+                                            <b>Rango permitido para el registro de control</b>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Del:</b></td>
+                                        <td>24/03/2023</td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Al:</b></td>
+                                        <td>20/04/2023</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="alert col-md-12 alert-warning mt-3 text-center" role="alert">
+                            <b class="">Fecha limite de recojo del paquete: 14/05/2023</b>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-green" 
+        (click)="close()">
+            <i class="fas fa-save"></i> 
+            Guardar
+        </button>
+        <button 
+        class="btn btn-warning" 
+        (click)="close()">
+            <i class="fas fa-edit"></i> 
+            Guardar cambios
+        </button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin Registro de Nuevo, Modificacion de un Paquete -->
+
+<!-- Modal finalizar -->
+<ng-template #mFinalizar let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title">{{ tituloFinalizarSubsidio }}</h4>
+    </div>
+    <div class="modal-body">
+        <form #myForm="ngForm">
+            <div class="form-row">
+                <div class="col-md-12">
+                    <label>Fecha control medico:</label>
+                    <input 
+                    type="date"
+                    class="form form-control">
+                </div>
+                <div class="col-md-12">
+                    <label>Observación:</label>
+                    <textarea 
+                    rows="10"
+                    class="form form-control">
+
+                    </textarea>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-green" 
+        (click)="close()">
+            <i class="fas fa-save"></i> 
+            Guardar
+        </button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal finalizar -->
+
+<!-- Modal suspender -->
+<ng-template #mSuspender let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title">{{ tituloSuspenderSubsidio }}</h4>
+    </div>
+    <div class="modal-body">
+        <form #myForm="ngForm">
+            <div class="form-row">
+                <div class="col-md-12">
+                    <label>Causa:</label>
+                    <select
+                    class="form form-control">
+                        <option value="">Selecciones ...</option>
+                        <option value="1">OBITO FETAL</option>
+                        <option value="2">PERCEPCION DE SEGURO A</option>
+                    </select>
+                </div>
+                <div class="col-md-12">
+                    <label>Fecha suspención:</label>
+                    <input 
+                    type="date"
+                    class="form form-control">
+                </div>
+                <div class="col-md-12">
+                    <div class="custom-file mt-2">
+                        <input
+                        type="file"
+                        (change)="seleccionarFoto($event)"
+                        class="custom-file-input"
+                        id="inputGroupFile04"
+                        aria-describedby="inputGroupFileAddon04">
+                        
+                        <label
+                        class="custom-file-label"
+                        for="inputGroupFile04">
+                            Seleccione comprobante . . .
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-green" 
+        (click)="close()">
+            <i class="fas fa-save"></i> 
+            Guardar
+        </button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal suspender -->
