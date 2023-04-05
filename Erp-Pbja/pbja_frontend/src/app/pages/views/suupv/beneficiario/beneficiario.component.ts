@@ -20,6 +20,7 @@ import { BeneficiarioService } from "./beneficiario.service";
 import { I18n, CustomDatepickerI18nService, CustomDateParserFormatter } from './../../../../config/datepicker-i18n.module';
 import { formatdatepicker } from "../../../../config/constantes";
 import { GestanteSuppvDTO } from "../../../../entities/suppv/GestanteSuppvDTO";
+import { BuscarBeneficiario } from "../../../../entities/suppv/Parametros/buscarBeneficiario";
 
 @Component({
   selector: "app-beneficiario",
@@ -31,9 +32,7 @@ import { GestanteSuppvDTO } from "../../../../entities/suppv/GestanteSuppvDTO";
 })
 export class BeneficiarioComponent implements OnInit {
 
-  gestantesSuppv: GestanteSuppvDTO[];
-  gestanteSuppv: GestanteSuppvDTO;
-  buscarBeneficiario = {nroDocumento:'9095580', complemento:'', fechaNacimiento : '1990-12-01'};
+  buscarBeneficiario: BuscarBeneficiario = new BuscarBeneficiario();
 
   beneficiario: Beneficiario = new Beneficiario();
   tipoDocumentos: TipoDocumento[];
@@ -41,39 +40,23 @@ export class BeneficiarioComponent implements OnInit {
   paises: Pais[];
   pais: Pais;
   beneficiarios: Beneficiario[];
-  beneficiarioCondicion: BeneficiarioCondicion;
-  beneficiarioCondiciones: BeneficiarioCondicion[];
   tipoBeneficiario: TipoBeneficiario;
-  AsignacionTitularesSuppv: AsignacionTitularSuppv[];
-  asignacionTitularSuppv: AsignacionTitularSuppv;
-  sucursalesSedem: SucursalSedem[];
+
   tituloPanel: string = "BENEFICIARIOS";
   tituloModalTitular: string = "ASIGNAR TITULAR";
-  nroDocumento: string = "";
-  complemento: string = "";
   total: number = 0;
-  fechaNacimiento: string = "";
   tituloModal: string;
-  nuevo: boolean;
   estadoBoton: boolean;
   fechaLimitInicio: NgbDateStruct;
   fechaLimitFin: NgbDateStruct;
-  formatdatepicker = formatdatepicker;
-  deshabilitar: boolean = true;
-  verTablaBeneficiarios: boolean = false;
-  verTablaCorresponsabilidadSuppv: boolean = false;
-  verTablaGestantes: boolean = false;
-  bloquearDatos: boolean = false;
-  rutaAdministradorSuppv: any='/administradorSuppv';  
+  rutaAdministradorSuppv: any = '/administradorSuppv'; 
   modalOptions: NgbModalOptions;
-  pipe: DatePipe;
   edadPersona: string;
-  menorDeEdadMensaje: string = '';
-  bloquearDatosPrioritarios: boolean= true;
-  bloquearDatosPrioritariosTipoDocumento: boolean= true;
-  mostrarComplemento: boolean;
-  mostrarExtension: boolean;
+  menorDeEdadMensaje: string;
+  origen: string;
   carga: Boolean = false;
+  verSubsidio: Boolean = false;
+  verElementosCi: Boolean = false;
 
   constructor(
     private ngModal: NgbModal,
@@ -103,17 +86,24 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   getBeneficiario() {
-    this.buscarBeneficiario.fechaNacimiento = formatdatepicker(this.buscarBeneficiario.fechaNacimiento);
     this.beneficiarios = [];
 
-    if (this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != undefined && this.buscarBeneficiario.fechaNacimiento != "") {
+    if (this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != undefined) {
       this.carga = true;
-      this.beneficiarioService.getGestanteV3(this.buscarBeneficiario).subscribe((response) => { 
-        console.table(response);  
+      this.beneficiarioService.getGestanteV3(this.buscarBeneficiario)
+      .subscribe((response) => { 
+        if(response.origen == 'Postgres') {
+          this.verSubsidio = true;
+        } else {
+          this.verSubsidio = false;
+        }
+  
         this.carga = false;      
         this.beneficiarios= response.beneficiario; 
         this.total = response.beneficiario.length;
         this.edadPersona = response.edadCadena;
+        this.menorDeEdadMensaje = response.menorDeEdadMensaje;
+        this.origen = response.origen;
       });
     }
     else {
@@ -172,9 +162,39 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   verificarGestante(item, verificar) {
-    console.log(item);
     this.tituloModal = "Verificar Datos de la Gestante";
-    this.beneficiario = item;    
-    this.ngModal.open(verificar, this.modalOptions);    
+    this.beneficiario = item;  
+
+    if(this.origen!='Postgres') {
+      this.beneficiario.tipoDocumento = null;
+      this.beneficiario.pais = null;
+      this.beneficiario.pioc = null;
+    } else {
+      this.beneficiario = item;
+    }
+
+    this.ngModal.open(verificar, this.modalOptions);   
+  }
+
+  validarCamposTipoDocumento(tipoDocumento) {
+    if(tipoDocumento.idTipoDocumento == 1) {
+      this.verElementosCi = true;
+    } else {
+      this.verElementosCi = false;
+      this.beneficiario.complemento = '';
+      this.beneficiario.extension = '';
+    }
+  }
+
+  createBeneficiario(): void {
+    this.beneficiarioService.createBeneficiario(this.beneficiario).subscribe((response) => {
+      this.ngModal.dismissAll();
+      this.getBeneficiario();
+      swal.fire(
+        "Nuevo Registro",
+        `<b>${response.beneficiario.nombres}</b> : ${response.mensaje}`,
+        "success"
+      );
+    });
   }
 }

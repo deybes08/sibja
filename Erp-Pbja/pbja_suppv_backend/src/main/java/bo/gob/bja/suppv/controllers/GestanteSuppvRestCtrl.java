@@ -51,13 +51,13 @@ public class GestanteSuppvRestCtrl {
         
         try {
             gestantes = gestanteSuppvService.buscaDatosPersonaGestanteBja(documentoDos, fechaNacimiento);
-            System.out.println(gestantes);
+            // System.out.println(gestantes);
             if(gestantes.size() == 0){
                 gestantes = gestanteSuppvService.buscaDatosPersonaGestanteBjaPic(documentoDos, fechaNacimiento);
-                System.out.println(gestantes);
+                // System.out.println(gestantes);
                 if(gestantes.size() == 0){
                     gestantes = gestanteSuppvService.buscaDatosPersonaTitularGestantePic(documentoDos, fechaNacimiento);
-                    System.out.println(gestantes);
+                    // System.out.println(gestantes);
                 }
             }
         } catch (DataAccessException e) {
@@ -248,10 +248,11 @@ public class GestanteSuppvRestCtrl {
         
         Period edad = Period.between(LocalDate.of(anio, mes, dia), LocalDate.now());
         String mensaje;
+
         if(edad.getYears()<18){
             mensaje = "BENEFICIARIA MENOR DE EDAD";
         }
-        else if(edad.getYears()>35){
+        else if(edad.getYears() > 19){
             mensaje = "BENEFICIARIA MAYOR DE EDAD";
         }
         else{

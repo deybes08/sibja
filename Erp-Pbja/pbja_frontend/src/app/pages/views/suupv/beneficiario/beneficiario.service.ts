@@ -55,7 +55,7 @@ export class BeneficiarioService {
   createBeneficiario(beneficiario: Beneficiario): Observable<any> {
     return this.http.post<any>(`${this.host}`, beneficiario).pipe(
       catchError(e => {
-        console.log(e.error.mensaje);
+        console.log(e.error.error);
         swal.fire('Error al Crear', e.error.mensaje, 'error');
         return throwError(e);
       })
@@ -91,7 +91,7 @@ export class BeneficiarioService {
   getGestanteV3(buscarBeneficiario: any): Observable<any> {
 
     var documento = buscarBeneficiario.nroDocumento;
-    if(buscarBeneficiario.complemento != '') {
+    if(buscarBeneficiario.complemento != undefined) {
       documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
     }
 
