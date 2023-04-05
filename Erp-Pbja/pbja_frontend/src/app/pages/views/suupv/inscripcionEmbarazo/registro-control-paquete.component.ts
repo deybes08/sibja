@@ -19,12 +19,19 @@ export class RegistroControlPaqueteComponent implements OnInit {
   establecimientos: any = {};
   beneficiario:any={};
   modalOptions: NgbModalOptions;
+  modalOptionsMd: NgbModalOptions;
   tituloModal:string;
 
   constructor(
     private ngModal: NgbModal
   ) {
     this.modalOptions = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: "xl",
+    };
+    this.modalOptionsMd = {
       backdrop: "static",
       backdropClass: "customBackdrop",
       keyboard: false,
@@ -185,7 +192,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   
   anular(anularInscripcion) {
     this.tituloModal = "Anular Inscripción";   
-    this.ngModal.open(anularInscripcion, this.modalOptions);    
+    this.ngModal.open(anularInscripcion, this.modalOptionsMd);    
   }
 
   closeAnular() {
