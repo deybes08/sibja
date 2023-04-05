@@ -1,6 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { Inscripcion } from '../../../../entities/bja/inscripcion';
+import { Genero } from '../../../../entities/genero';
+import { Pais } from '../../../../entities/pais';
+import { TipoDocumento } from '../../../../entities/tipodocumento';
 
 @Component({
   selector: 'app-registro-control-paquete',
@@ -16,6 +19,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   establecimientos: any = {};
   beneficiario:any={};
   modalOptions: NgbModalOptions;
+  modalOptionsMd: NgbModalOptions;
   tituloModal:string;
 
   constructor(
@@ -26,6 +30,12 @@ export class RegistroControlPaqueteComponent implements OnInit {
       backdropClass: "customBackdrop",
       keyboard: false,
       size: "xl",
+    };
+    this.modalOptionsMd = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: "md",
     };
    }
 
@@ -182,12 +192,43 @@ export class RegistroControlPaqueteComponent implements OnInit {
   
   anular(anularInscripcion) {
     this.tituloModal = "Anular Inscripción";   
-    this.ngModal.open(anularInscripcion, this.modalOptions);    
+    this.ngModal.open(anularInscripcion, this.modalOptionsMd);    
+  }
+
+  closeAnular() {
+    this.ngModal.dismissAll();
+  }
+
+  verDatos(item, datosBeneficiario) {
+    this.tituloModal = "Verificar Datos de la Gestante";
+    this.beneficiario = item;    
+    this.ngModal.open(datosBeneficiario, this.modalOptions);    
   }
 
   close() {
     this.ngModal.dismissAll();
   }
 
+  compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idTipoDocumento === o2.idTipoDocumento;
+  }
+
+  compararGenero(o1: Genero, o2: Genero): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
+  }
+
+  compararPais(o1: Pais, o2: Pais): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idPais === o2.idPais;
+  }
+
+  registraAnulacion(){
+
+  }
 
 }

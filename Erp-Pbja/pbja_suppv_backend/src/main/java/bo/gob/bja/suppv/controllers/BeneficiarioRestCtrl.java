@@ -149,4 +149,6 @@ public class BeneficiarioRestCtrl {
     public List<Beneficiario> index(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {
         return beneficiarioService.findByDocumentoAndFechaNacimiento(nroDocumento, Date.valueOf(fechaNacimiento));
     }
+    
+    
 }
