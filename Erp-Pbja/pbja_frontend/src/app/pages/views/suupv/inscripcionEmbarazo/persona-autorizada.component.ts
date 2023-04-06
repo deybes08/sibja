@@ -23,7 +23,9 @@ export class PersonaAutorizadaComponent implements OnInit {
   cargando:boolean=false;
   beneficiarios: Beneficiario[];
   beneficiario:any={};
+  nuevaPersona:any={};
   modalOptions: NgbModalOptions;
+  modalOptionsMd: NgbModalOptions;
   tituloModal:string;
   idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
 
@@ -37,6 +39,12 @@ export class PersonaAutorizadaComponent implements OnInit {
       backdropClass: "customBackdrop",
       keyboard: false,
       size: "xl",
+    }; 
+    this.modalOptionsMd = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: "md",
     }; 
   }
 
@@ -83,5 +91,15 @@ export class PersonaAutorizadaComponent implements OnInit {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
       : o1.idPais === o2.idPais;
+  }
+
+  confirmarPersonaModal(confirmarPersonaAutorizada){
+    this.tituloModal = "Confirmar Nueva Persona";    
+    this.ngModal.open(confirmarPersonaAutorizada, this.modalOptionsMd);  
+  }
+
+  nuevoRegistroPersonaAutorizada(nuevePersonaAutorizada){
+    this.tituloModal = "Nueva Persona Autorizada";    
+    this.ngModal.open(nuevePersonaAutorizada, this.modalOptions);    
   }
 }

@@ -18,8 +18,10 @@ export class FinalizadoComponent implements OnInit {
   urlVolver: any='/personaAutorizada'; 
   beneficiario:any={};
   modalOptions: NgbModalOptions;
+  modalOptionsMd: NgbModalOptions;
   tituloModal:string;
   idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  anulacion:any={};
 
   constructor(
     private ngModal: NgbModal,
@@ -32,6 +34,12 @@ export class FinalizadoComponent implements OnInit {
       keyboard: false,
       size: "xl",
     }; 
+    this.modalOptionsMd = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: "md",
+    };
    }
 
   ngOnInit() {
@@ -54,6 +62,11 @@ export class FinalizadoComponent implements OnInit {
   
   close() {
     this.ngModal.dismissAll();
+  }
+
+  anular(anularInscripcion) {
+    this.tituloModal = "Anular Inscripción";   
+    this.ngModal.open(anularInscripcion, this.modalOptionsMd);    
   }
 
   compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {

@@ -52,7 +52,7 @@
                                 <div class="btn-group">
                                     <a class="btn btn-info text-white btn-lg"><i class="fa fa-print"></i> Formulario</a>
                                     <a class="btn btn-success text-white btn-lg"><i class="fa fa-check"></i> Finalizar</a>
-                                    <a class="btn btn-danger text-white btn-lg"><i class="fa fa-times"></i> Anular</a>
+                                    <a class="btn btn-danger text-white btn-lg" (click)="anular(anularInscripcion)"><i class="fa fa-times"></i> Anular</a>
                                 </div>
                             </div>
                         </div>  
@@ -406,6 +406,46 @@
         </form>
     </div>
     <div class="modal-footer">  
+        <button
+            class="btn btn-default"
+            (click)="close()">
+            <i class="fas fa-times"></i>
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+
+<!-- Modal Anular Inscripcion -->
+<ng-template #anularInscripcion let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+        <h4 class="modal-title">{{ tituloModal }}</h4>
+        <p class="text text-danger">(*) Campos Obligatorios</p>
+    </div>
+    <div class="modal-body">
+        <div class="form-group">
+            <label for="Motivo">Motivo:</label>
+            <textarea 
+                type="number" 
+                [(ngModel)]="anulacion.motivo" 
+                name="motivo" 
+                class="form-control" 
+                #motivo="ngModel" 
+                required>
+            </textarea>
+            <div class="invalid-feedback">
+                <strong *ngIf="motivo?.errors?.required">
+                    Campo requerido
+                </strong>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">  
+        <button
+            class="btn btn-danger"
+            >
+            <i class="fas fa-ban"></i>
+            Si, anular
+        </button>
         <button
             class="btn btn-default"
             (click)="close()">
