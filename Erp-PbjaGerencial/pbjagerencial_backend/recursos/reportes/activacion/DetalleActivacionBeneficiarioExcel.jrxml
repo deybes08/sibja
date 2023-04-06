@@ -57,18 +57,21 @@
     THEN 'No Cobrado' WHEN (deuda.obsBeneficios = '000' and deuda.obsTitular = '000') THEN pagado.tipoPago WHEN (deuda.obsBeneficios != '000' or deuda.obsTitular != '000')THEN 'Observado' else 'n/a' END) AS estadoPago
 from 
 (
-	select  year(ab.Fechacontrol) as gestion,m.id,familia.IdEstablecimientoSalud,m.DocumentoIdentidad, m.NombreCompleto, cast(m.FechaNacimiento as Date) as FechaNacimiento, coalesce(m.Celular, null, '') as Celular, 
+select  year(ab.Fechacontrol) as gestion,m.id,familia.IdEstablecimientoSalud,m.DocumentoIdentidad, m.NombreCompleto, cast(m.FechaNacimiento as Date) as FechaNacimiento, coalesce(m.Celular, null, '') as Celular, 
 	ab.observacion as obsBeneficios, at.observacion as obsTitular, count(*) controles, sum(ab.monto) deuda,'madre' as tipo, corm.id as IdCorresponsabilidad , ab.IdControl, ab.CodigoTransferencia
 	from  BJAEnlaceSintesis.dbo.[ActivacionBeneficios] ab 
 	inner join BJAEnlaceSintesis.dbo.ActivacionTitulares at on at.IdActivacion=ab.IdActivacion and at.IdTitular=ab.IdTitular
 	inner join BJACENTRAL.dbo.CorresponsabilidadMadres corm on corm.id=ab.IdCorresponsabilidad
-	inner join BJACENTRAL.dbo.Madres m on m.id=corm.IdMadre
+	inner join (select m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular from BJACENTRAL.dbo.Madres m
+		where m.EstadoRegistro!=2
+		union 
+		select m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular from BJACENTRAL.dbo.tutores m
+		where  m.EstadoRegistro!=2)  m on m.id=corm.IdMadre
 	left join (
 	  select gf.IdMadre as id, f.IdEstablecimientoSalud from BJACENTRAL.dbo.GruposFamiliares gf inner join BJACENTRAL.dbo.Familias f on gf.IdFamilia=f.Id
 		where gf.EstadoRegistro!=2 and f.EstadoRegistro!=2 and gf.TipoGrupoFamiliar=1 group by gf.IdMadre , f.IdEstablecimientoSalud 
 	) familia on familia.Id = m.id
-	where  ab.IdActivacion=$P{idActivacion}  
-		      and ab.tipo='madre'
+	where  ab.IdActivacion=$P{idActivacion}  and ab.tipo='madre'
 	group by year(ab.Fechacontrol) ,familia.IdEstablecimientoSalud,m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular, ab.observacion, at.observacion, corm.id, ab.IdControl, ab.CodigoTransferencia
 	union 
 	select  year(ab.Fechacontrol) as gestion,m.id,familia.IdEstablecimientoSalud,m.DocumentoIdentidad,  m.NombreCompleto, cast(m.FechaNacimiento as Date) as FechaNacimiento, coalesce(m.Celular, null, '') as Celular,
@@ -89,7 +92,12 @@ from
 		inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf.IdFamilia=gf1.IdFamilia and gf1.TitularPagoVigente=1 and not gf1.IdTutor is null 
 		inner join BJACENTRAL.dbo.Familias f on f.id=gf.IdFamilia
 	) familia on familia.idCorrresponsabilidad = corm.id
-	inner join BJACENTRAL.dbo.Madres m on m.id=familia.idtitular
+	
+	inner join (select m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular from BJACENTRAL.dbo.Madres m
+		where m.EstadoRegistro!=2
+		union 
+		select m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular from BJACENTRAL.dbo.tutores m
+		where  m.EstadoRegistro!=2) m on m.id=familia.idtitular
 	where  ab.IdActivacion=$P{idActivacion}   and ab.tipo='menor'and at.Tipo='madre' 
 	group by year(ab.Fechacontrol),familia.IdEstablecimientoSalud, m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular, ab.observacion,	at.observacion, corm.id, ab.IdControl, ab.CodigoTransferencia
 	union 
@@ -112,8 +120,12 @@ from
 		inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf.IdFamilia=gf1.IdFamilia and gf1.TitularPagoVigente=1 and not gf1.IdTutor is null 
 		inner join BJACENTRAL.dbo.Familias f on f.id=gf.IdFamilia and f.EstadoRegistro!=2
 	) familia on familia.idCorrresponsabilidad = corm.id
-	inner join BJACENTRAL.dbo.Tutores m on m.id=familia.idtitular
-	where  ab.IdActivacion=$P{idActivacion}   and ab.tipo='menor'  and at.Tipo='tutor' 
+	inner join (select m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular from BJACENTRAL.dbo.Madres m
+		where m.EstadoRegistro!=2
+		union 
+		select m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular from BJACENTRAL.dbo.tutores m
+		where  m.EstadoRegistro!=2) m on m.id=familia.idtitular
+	where  ab.IdActivacion=$P{idActivacion}   and ab.tipo='menor'  and at.Tipo='tutor'
 	group by year(ab.Fechacontrol),familia.IdEstablecimientoSalud,m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular, ab.observacion, at.observacion, corm.id, ab.IdControl, ab.CodigoTransferencia
 ) deuda
 left Join (
@@ -153,7 +165,9 @@ group by
 	 deuda.obsBeneficios,
 	 deuda.obsTitular,
 	 pagado.tipoPago
-	 order by  es.Codigo,estadoPago,  deuda.DocumentoIdentidad]]>
+	 order by  es.Codigo,estadoPago,  deuda.DocumentoIdentidad
+	 
+	 ]]>
 	</queryString>
 	<field name="gestion" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="gestion"/>

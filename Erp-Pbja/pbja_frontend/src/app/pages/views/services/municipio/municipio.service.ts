@@ -29,4 +29,14 @@ export class MunicipioService {
       })
     );
   }
+
+  getMunicipioXDepartamento(iddepartamento: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/departamento/${iddepartamento}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
 }

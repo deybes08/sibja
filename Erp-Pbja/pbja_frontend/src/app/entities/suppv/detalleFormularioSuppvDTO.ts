@@ -11,4 +11,12 @@ export class DetalleFormularioSuppvDTO {
     paq4 : string;
     trasferido : string;
     saneado :  string;
+    establecimientoPaq1 : string;
+    medicoPaq1 : string;
+    establecimientoPaq2 : string;
+    medicoPaq2 : string;
+    establecimientoPaq3 : string;
+    medicoPaq3 : string;
+    establecimientoPaq4 : string;
+    medicoPaq4 : string;
 }

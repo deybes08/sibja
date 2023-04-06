@@ -6,7 +6,7 @@ import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-import bo.gob.bja.suppv.entities.entitiesSecondary.GestanteSuppv;
+import bo.gob.bja.suppv.entitiesSecondary.GestanteSuppv;
 
 public interface IGestanteSuppvDao extends JpaRepository<GestanteSuppv, Long> {
 

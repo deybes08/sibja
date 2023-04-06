@@ -1,3 +1,4 @@
+import { FormulariosSuppvDTO } from './../../../../entities/suppv/formulariosSuppvDTO';
 import { Component, OnInit } from '@angular/core';
 import { Usuario } from '../../../../entities/usuario';
 import { LoginService } from '../../login/login.service';
@@ -9,6 +10,7 @@ import { AsignacionCentroSaludService } from '../../services/asignacion-centro-s
 import { BeneficiarioSuppvDTO } from '../../../../entities/suppv/beneficiarioSuppvDTO';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { FormulariosSuppvVerificadosDTO } from '../../../../entities/suppv/formulariosSuppvVerificadoDTO';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-saneamiento',
@@ -29,6 +31,8 @@ export class SaneamientoComponent implements OnInit {
   mostrar: boolean = false;
   dBeneficiarioSuppvDTOs: BeneficiarioSuppvDTO[];
   dBeneficiarioSuppvDTO: BeneficiarioSuppvDTO;
+  dFormularioSuppvDTO: FormulariosSuppvDTO;
+
   dFormularioSuppvVerificadoDTOs: FormulariosSuppvVerificadosDTO[]; 
   dFormularioSuppvVerificadoDTO: FormulariosSuppvVerificadosDTO; 
 
@@ -44,7 +48,7 @@ export class SaneamientoComponent implements OnInit {
   pageSize:number;
 
   constructor(private loginService : LoginService, private usuarioService: UsuarioService, private asignacionCentroSaludService: AsignacionCentroSaludService,
-    private saneamientoService: SaneamientoService,private ngModal:NgbModal) { 
+    private saneamientoService: SaneamientoService,private ngModal:NgbModal, private router:Router) { 
       this.modalOptions = {
         backdrop: 'static',
         size:'xl',
@@ -97,6 +101,22 @@ export class SaneamientoComponent implements OnInit {
     this.titulo = "Formularios SUPPV";
     this.getAllFormulariosSuppvVerificados();
     this.ngModal.open(modal, this.modalOptions);
+  }
+
+  getVerificarFormulario(formulario){
+    this.dFormularioSuppvDTO = formulario;
+    let beneficiario = {nombreCompleto:this.dBeneficiarioSuppvDTO.nombreCompleto, documentoIdentidad:this.dBeneficiarioSuppvDTO.nombreCompleto, establecimiento: this.dcentroSalud.nombreCentroSalud};
+
+    this.router.navigate(['correcionFormulario'], {
+      state:{
+        key:this.dBeneficiarioSuppvDTO.id,
+        data: this.dFormularioSuppvDTO,
+        params: beneficiario
+      }      
+    });
+
+    this.close();
+
   }
 
   getAllFormulariosSuppvVerificados() {

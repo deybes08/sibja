@@ -46,7 +46,7 @@ const routes: Routes = [
 
 //saneamiento 
   { path: 'saneamiento', component: SaneamientoComponent, canActivate: [AuthGuard], data: { title: 'Saneamiento' } },
-  { path: 'correcionFormulario/:idpersona', component: CorrecionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Correccion de Formulario' } }
+  { path: 'correcionFormulario', component: CorrecionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Correccion de Formulario' } }
 ];
 
 @NgModule({
