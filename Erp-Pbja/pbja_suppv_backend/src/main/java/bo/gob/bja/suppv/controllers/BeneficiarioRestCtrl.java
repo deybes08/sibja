@@ -29,8 +29,8 @@ public class BeneficiarioRestCtrl {
     @Autowired
     private IBeneficiarioService beneficiarioService;
 
-    //revisar la busqueda a beneficiaros en la base de datos postgres
-    
+    // revisar la busqueda a beneficiaros en la base de datos postgres
+
     @Value("${ruta.archivos}")
     private String rutaarchivos;
 
@@ -64,18 +64,34 @@ public class BeneficiarioRestCtrl {
     public ResponseEntity<?> create(@RequestBody Beneficiario beneficiario) {
 
         Beneficiario beneficiarioNew = null;
+        List<Beneficiario> beneficiarioActual = null;
+
         Map<String, Object> response = new HashMap<>();
 
         try {
-            beneficiarioNew = beneficiarioService.save(beneficiario);
+            beneficiarioActual = beneficiarioService.findByDocumentoAndFechaNacimiento(
+                    beneficiario.getNroDocumento().concat(beneficiario.getComplemento()),
+                    Date.valueOf(beneficiario.getFechaNacimiento()));
+
+            if (beneficiarioActual.isEmpty()) {
+                beneficiarioNew = beneficiarioService.save(beneficiario);
+
+                response.put("status", 201);
+                response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+                response.put("beneficiario", beneficiarioNew);
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+            } else {
+                response.put("status", 200);
+                response.put("mensaje", "No se registro, ya existe un beneficiario con Nro. documento: "
+                        .concat(beneficiario.getNroDocumento()).concat("en la base de datos"));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+            }
+
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-        response.put("beneficiario", beneficiarioNew);
-        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
     @PutMapping("/beneficiario/{id}")
