@@ -21,6 +21,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.suppv.entities.Beneficiario;
 import bo.gob.bja.suppv.services.IBeneficiarioService;
+import java.time.LocalDate;
+import java.time.Period;
 
 @RestController
 @RequestMapping("/api")
@@ -42,7 +44,7 @@ public class BeneficiarioRestCtrl {
     @GetMapping("/beneficiario/{id}")
     public ResponseEntity<?> show(@PathVariable Long id) {
 
-        Beneficiario beneficiario = null;
+        Beneficiario beneficiario;
         Map<String, Object> response = new HashMap<>();
 
         try {
@@ -50,14 +52,19 @@ public class BeneficiarioRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         if (beneficiario == null) {
             response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
-
-        return new ResponseEntity<Beneficiario>(beneficiario, HttpStatus.OK);
+        //agregar edad y mensaje de edad
+        response.put("beneficiario", beneficiario);
+        response.put("edadPersona", edadCadena(beneficiario.getFechaNacimiento()));
+        response.put("menorDeEdadMensaje", menosEdadMensaje(beneficiario.getFechaNacimiento()));  
+        //
+        
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
     @PostMapping("/beneficiario")
@@ -74,6 +81,7 @@ public class BeneficiarioRestCtrl {
                     Date.valueOf(beneficiario.getFechaNacimiento()));
 
             if (beneficiarioActual.isEmpty()) {
+                beneficiario.setCorreoElectronico("");
                 beneficiarioNew = beneficiarioService.save(beneficiario);
 
                 response.put("status", 201);
@@ -150,7 +158,41 @@ public class BeneficiarioRestCtrl {
         return beneficiarioService.findByDocumentoAndFechaNacimiento(nroDocumento, Date.valueOf(fechaNacimiento));
     }
     
+    public String edadCadena (LocalDate fechaNacimiento){
+        
+        Integer anio = fechaNacimiento.getYear();
+        Integer mes = fechaNacimiento.getMonthValue();
+        Integer dia = fechaNacimiento.getDayOfMonth();
+        
+        Period edad = Period.between(LocalDate.of(anio, mes, dia), LocalDate.now());        
+        String mesCadena;        
+        if(edad.getMonths()==1){
+            mesCadena = edad.getMonths() +" mes";
+        }else{
+            mesCadena = edad.getMonths() +" meses";
+        }                
+        return edad.getYears() +" años y "+mesCadena;
+        
+    }
     
-    
-    
+    public String menosEdadMensaje (LocalDate fechaNacimiento){
+        
+        Integer anio = fechaNacimiento.getYear();
+        Integer mes = fechaNacimiento.getMonthValue();
+        Integer dia = fechaNacimiento.getDayOfMonth();
+        
+        Period edad = Period.between(LocalDate.of(anio, mes, dia), LocalDate.now());
+        String mensaje;
+
+        if(edad.getYears()<18){
+            mensaje = "BENEFICIARIA MENOR DE EDAD";
+        }
+        else if(edad.getYears() > 19){
+            mensaje = "BENEFICIARIA MAYOR DE EDAD";
+        }
+        else{
+            mensaje = "";
+        }
+        return mensaje;
+    }
 }

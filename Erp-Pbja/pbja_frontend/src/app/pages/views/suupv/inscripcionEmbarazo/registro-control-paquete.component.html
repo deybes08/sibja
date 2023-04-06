@@ -1,5 +1,5 @@
 <panel title="{{tituloPanel}}" >
-    <div class="panel-body">
+    <div class="panel-body" *ngIf="beneficiario">
         <div class="row">
             <div class="col-md-12">
                 <div class="card">
@@ -239,6 +239,13 @@
             </div>            
         </div>      
       
+    </div>
+
+    <div class="alert alert-info m-t-10 text-center" *ngIf="!beneficiario">
+        <span class="align-bottom">
+            <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+            <b class="ml-3">CARGANDO INFORMACION ...</b>
+        </span>          
     </div>
 </panel>
 
@@ -587,32 +594,16 @@
 </ng-template>
 
 
-<!-- Modal anular Inscripcion -->
+<!-- Modal Datos Beneficiaria -->
 <ng-template #anularInscripcion let-c="close" let-d="dismiss" >
     <div class="modal-header">
-        <h4 class="modal-title">{{ tituloModal }}</h4>       
+        <h4 class="modal-title">{{ tituloModal }}</h4>
+        <p class="text text-danger">(*) Campos Obligatorios</p>
     </div>
-    <div class="modal-body">        
-        <div class="form-group">
-            <label for="celular">Motivo:</label>
-            <textarea               
-                class="form-control"                 
-                required
-                placeholder="Motivo de la anulación"
-            >
-            </textarea>
-        </div>
-        <div class="alert alert-danger">
-            <h5>Se anulará el registro actual. Esta acción no se puede revertir.</h5>
-        </div>
+    <div class="modal-body">
+        
     </div>
     <div class="modal-footer">  
-        <button
-            class="btn btn-danger"
-            (click)="registraAnulacion()">
-            <i class="fas fa-times"></i>
-            Anular
-        </button>
         <button
             class="btn btn-default"
             (click)="closeAnular()">

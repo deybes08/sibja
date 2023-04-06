@@ -7,9 +7,9 @@ import bo.gob.bja.suppv.entities.Beneficiario;
 
 public interface IBeneficiarioService {
 
-	public Beneficiario save(Beneficiario beneficario);
+    public Beneficiario save(Beneficiario beneficario);
 
-	public List<Beneficiario> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimiento);
+    public List<Beneficiario> findByDocumentoAndFechaNacimiento(String nroDocumento, Date fechaNacimiento);
 
     public Beneficiario findById(Long id);
 
