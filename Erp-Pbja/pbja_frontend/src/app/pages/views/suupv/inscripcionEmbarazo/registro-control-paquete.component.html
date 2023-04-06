@@ -171,7 +171,7 @@
                                                             [(ngModel)]="inscripcion.idCentroSalud"                                                             
                                                             required>
                                                                 <option 
-                                                                *ngFor="let item of establecimientos" 
+                                                                *ngFor="let item of establecimientos.centroSalud" 
                                                                 [ngValue]="item.idCentroSalud">
                                                                     {{item.nombreCentroSalud}}
                                                                 </option>

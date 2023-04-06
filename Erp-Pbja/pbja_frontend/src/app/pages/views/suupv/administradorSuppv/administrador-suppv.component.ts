@@ -6,6 +6,7 @@ import { Pais } from '../../../../entities/pais';
 import { TipoDocumento } from '../../../../entities/tipodocumento';
 import { ActivatedRoute } from "@angular/router";
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
+import { SubsidioService } from '../../services/subsidio/subsidio.service';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -28,6 +29,7 @@ export class AdministradorSuppvComponent implements OnInit {
     private ngModal: NgbModal,
     private route: ActivatedRoute,
     private beneficiarioService: BeneficiarioService,
+    private subsidioService: SubsidioService
   ) { 
     this.modalOptions = {
       backdrop: "static",
@@ -39,6 +41,7 @@ export class AdministradorSuppvComponent implements OnInit {
 
   ngOnInit() {
     this.getBeneficiario();
+    this.verificarSubsidioActivo();
   }
 
   getBeneficiario() {
@@ -48,6 +51,14 @@ export class AdministradorSuppvComponent implements OnInit {
       this.beneficiario.edadPersona = response.edadPersona;
     });
   }  
+
+  verificarSubsidioActivo() {
+    this.subsidioService.verificarSubsidio(this.idpersona).subscribe((response) => {
+      if(response.length>0){
+        this.subsidioActivo=true;
+      }      
+    });
+  } 
 
   verDatos(item, datosBeneficiario) {
     this.tituloModal = "Datos de la Gestante";

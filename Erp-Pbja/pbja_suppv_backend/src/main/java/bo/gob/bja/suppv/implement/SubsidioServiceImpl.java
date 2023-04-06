@@ -1,0 +1,22 @@
+package bo.gob.bja.suppv.implement;
+
+import bo.gob.bja.suppv.dao.ISubsidioDao;
+import bo.gob.bja.suppv.entities.Subsidio;
+import bo.gob.bja.suppv.services.ISubsidioService;
+import java.util.List;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class SubsidioServiceImpl implements ISubsidioService{
+    @Autowired
+    private ISubsidioDao subsidioDao;
+
+    @Override
+    public List<Subsidio> verificarSubsidiosActivos(Long idPersona) {
+        return (List<Subsidio>) subsidioDao.verificarSubsidiosActivos(idPersona);
+    }
+    
+    
+    
+}
