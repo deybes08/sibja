@@ -108,7 +108,7 @@ import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/e
     RegistroControlPaqueteComponent,
     PersonaAutorizadaComponent,
     FinalizadoComponent,
-    EdadGestacionalComponent
+    EdadGestacionalComponent,
   ],
   imports: [
     AppRoutingModule,
