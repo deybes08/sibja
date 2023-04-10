@@ -71,7 +71,7 @@ export class SaneamientoComponent implements OnInit {
   }
 
   getAllCentroSaluds() {
-    this.asignacionCentroSaludService.getCentrosSaludByMedico(this.dusuario.persona.idpersona)
+    this.asignacionCentroSaludService.getAllCentrosSaludByMedico(this.dusuario.persona.idpersona)
     .subscribe((response) => {
       this.dcentroSaluds = response;
     });

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { TipoArea } from '../../../../../entities/bja/tipoArea';
+import { TipoArea } from '../../../../../entities/suppv/tipoArea';
 import { Departamento } from '../../../../../entities/departamento';
 import { Municipio } from '../../../../../entities/municipio';
 import { FormulariosSuppvDTO } from '../../../../../entities/suppv/formulariosSuppvDTO';

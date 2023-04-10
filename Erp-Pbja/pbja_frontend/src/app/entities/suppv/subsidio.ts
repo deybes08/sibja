@@ -1,5 +1,5 @@
 import { Embarazo } from "../bja/embarazo";
-import { TipoArea } from "../bja/tipoArea";
+import { TipoArea } from "./tipoArea";
 
 
 export class Subsidio{

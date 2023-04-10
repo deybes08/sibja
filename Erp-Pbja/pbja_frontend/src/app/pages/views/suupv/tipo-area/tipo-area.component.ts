@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { tap } from 'rxjs/operators';
-import { TipoArea } from '../../../entities/TipoArea';
 import { TipoAreaService } from './tipo-area.service';
 import swal from 'sweetalert2';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { TipoArea } from '../../../../entities/suppv/tipoArea';
 
 @Component({
   selector: 'app-tipo-area',
