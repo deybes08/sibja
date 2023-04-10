@@ -221,6 +221,7 @@
                                     <button
                                         class="btn btn-default mr-1"
                                         title="Imprimir"
+                                        (click)="getCargarReporte(mPdf)"
                                         >
                                         <i class="fa fa-print"></i>
                                     </button>
@@ -506,3 +507,32 @@
     </div>
 </ng-template>
 <!-- Fin modal suspender -->
+
+<!-- Modal reporte ticket subsidio -->
+<ng-template #mPdf let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">{{ tituloReporte }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="cargandoReporte">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b>GENERANDO EL REPORTE ...</b>
+            </span>          
+        </div>
+        
+        <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+            <div id="pdfvizualizador">
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal ticket subsidio -->

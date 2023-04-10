@@ -2,6 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { Paquete } from '../../../../entities/suppv/paquete';
 import { Subsidio } from '../../../../entities/suppv/subsidio';
+import { ReporteTicketService } from '../reporte/reporte-ticket.service';
+import { catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -14,14 +18,20 @@ export class DetalleSubsidioComponent implements OnInit {
   tituloModalPaquete: string = 'Nuevo paquete';
   tituloFinalizarSubsidio: string = 'Finalizar subsidio'; 
   tituloSuspenderSubsidio: string = 'Suspender subsidio';
+  reporteUrl: string;
+  tituloReporte: string = 'Reporte ticket subsidio';
 
   paquete: Paquete;
   subsidio: Subsidio;
 
   modalOptions: NgbModalOptions;
+  modalOptionsPdf: NgbModalOptions;
+
+  cargandoReporte: boolean = false;
 
   constructor(
-    private ngModal:NgbModal
+    private ngModal:NgbModal,
+    private reporteTicketService: ReporteTicketService
   ) { }
 
   ngOnInit() {
@@ -29,6 +39,13 @@ export class DetalleSubsidioComponent implements OnInit {
       backdrop: 'static',
       backdropClass: 'customBackdrop',      
       keyboard: false
+    };
+
+    this.modalOptionsPdf = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: 'xl'
     };
   }
 
@@ -54,6 +71,46 @@ export class DetalleSubsidioComponent implements OnInit {
     this.ngModal.open(mSuspender, this.modalOptions);
 
     this.subsidio = subsidio;
+  }
+
+  getCargarReporte(mPdf) {
+    this.ngModal.open(mPdf, this.modalOptionsPdf);
+    this.cargandoReporte = true;
+    this.deletehijo();
+  }
+
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteTicketSubsidio();
+  }
+
+  getReporteTicketSubsidio() {
+    
+    this.reporteTicketService.getReporteTicketSubsidioPdf().pipe(
+      catchError(e => {
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
+  }
+
+  visualizarReporte() {
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte);
   }
 
   close() {
