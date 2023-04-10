@@ -171,7 +171,7 @@
                                                             [(ngModel)]="inscripcion.idCentroSalud"                                                             
                                                             required>
                                                                 <option 
-                                                                *ngFor="let item of establecimientos.centroSalud" 
+                                                                *ngFor="let item of establecimientos" 
                                                                 [ngValue]="item.idCentroSalud">
                                                                     {{item.nombreCentroSalud}}
                                                                 </option>
@@ -223,7 +223,7 @@
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-md-12 text-right">
-                                                        <a class="btn btn-success text-white" [routerLink]="[url, beneficiario.idpersona]"><i class="fa fa-save"></i> Guardar</a>
+                                                        <button class="btn btn-success text-white" [routerLink]="[url, beneficiario.idpersona]" [disabled]="!inscripcion.idCentroSalud"><i class="fa fa-save"></i> Guardar</button>
                                                         <a class="btn btn-danger text-white" (click)="anular(anularInscripcion)"><i class="fa fa-times"></i> Anular</a>
                                                     </div>
                                                 </div>                                             

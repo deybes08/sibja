@@ -77,35 +77,24 @@
                                                 placeholder="Complemento"
                                             >
                                             <input 
+                                                type="date" 
                                                 class="form-control" 
-                                                placeholder="dd/mm/yyyy" 
-                                                ngbDatepicker 
-                                                #fechaN="ngbDatepicker" 
-                                                [minDate]="fechaLimitInicio"
-                                                [maxDate]="fechaLimitFin"
-                                                [(ngModel)]="buscarBeneficiario.fechaNacimiento"
-                                                (keyup.enter)="getBeneficiario()" 
-                                             />
-                                            <button 
-                                                class="btn btn-primary fa fa-calendar" 
-                                                (click)="fechaN.toggle()" 
-                                                type="button">
-                                            </button>
-                            
+                                                name="fechanacimiento" 
+                                                [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
+                                                placeholder="Ingrese Fecha de Nacimiento">
                                             <span class="input-group-append">
                                                 <button 
-                                                    class="btn btn-info" 
-                                                    type="button" 
-                                                    title="BUSCAR"
-                                                    (click)="getBeneficiario()"
-                                                    [disabled]="!buscarBeneficiario.fechaNacimiento || !buscarBeneficiario.nroDocumento">
+                                                class="btn btn-info" 
+                                                type="button" 
+                                                (click)="buscarPersonaAutorizada()"
+                                                [disabled]="!buscarBeneficiario.fechaNacimiento || !buscarBeneficiario.nroDocumento">
                                                     <i class="fa fa-search"></i>
                                                 </button>
-                                            </span>
+                                            </span>                            
                                         </div>
                                     </div>  
-                                    <div class="col-md-3">
-                                        <a class="btn btn-success text-white" (click)="nuevoRegistroPersonaAutorizada(nuevePersonaAutorizada)"><i class="fa fa-plus"></i> Nuevo</a>
+                                    <div class="col-md-3" *ngIf="!cargando">
+                                        <a class="btn btn-success text-white" (click)="nuevoRegistroPersonaAutorizada(nuevePersonaAutorizada)" *ngIf="personasAutorizadas.length==0 && buscadorActivo==true"><i class="fa fa-plus"></i> Nuevo</a>
                                     </div>
                         
                                 </div>
@@ -116,7 +105,7 @@
                                     </span>          
                                 </div>
 
-                                <div class="row mt-2" data-scrollbar="true" data-height="280px">
+                                <div class="row mt-2" data-scrollbar="true" data-height="280px" [hidden]="!personasAutorizadas.length>0">
                                 
                                     <div class="table-responsive">
                                         <table class="table table-hover table-stripet" >
@@ -124,8 +113,8 @@
                                                 <tr>
                                                     <th>Nro.</th>
                                                     <th>Nro. Documento</th>
-                                                    <th>Nombre completo</th>
-                                                    <th>Fecha nacimiento</th>
+                                                    <th>Nombre Completo</th>
+                                                    <th>Fecha Nacimiento</th>
                                                     <th>Celular</th>
                                                     <th>Correo</th>
                                                     <th>Dirección</th>
@@ -133,28 +122,20 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>1</td>
-                                                    <td>98754 LP</td>
-                                                    <td>Maria Perez</td>
-                                                    <td>01/12/1990</td>
-                                                    <td>78954411</td>
-                                                    <td>maria@gmail.com</td>
-                                                    <td>Calle 1</td>
+                                                <tr *ngFor="let item of personasAutorizadas; let i = index " >
+                                                    <td>{{i + 1}}</td>
+                                                    <td>{{ item.nroDocumento }} {{ item.complemento }} {{ item.extension}}</td>
                                                     <td>
-                                                        <a class="btn btn-success text-white" (click)="confirmarPersonaModal(confirmarPersonaAutorizada)"><i class="fa fa-check"></i> Elegir</a>
+                                                        {{ item.nombres + ' ' + 
+                                                        (item.primerApellido + ' ' + item.segundoApellido!=null?item.segundoApellido:'') + ' ' +
+                                                        (item.tercerApellido!=null?item.tercerApellido:'')}}
                                                     </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>2</td>
-                                                    <td>98754 LP</td>
-                                                    <td>Maria Perez Perez</td>
-                                                    <td>01/12/1990</td>
-                                                    <td>78954411</td>
-                                                    <td>maria@gmail.com</td>
-                                                    <td>Calle 1</td>
+                                                    <td>{{ item.fechaNacimiento | date:'dd/MM/yyyy'}}</td>
+                                                    <td>{{ item.celular }}</td>
+                                                    <td>{{ item.correoElectronico }}</td>
+                                                    <td>{{ item.direccion }}</td>
                                                     <td>
-                                                        <a class="btn btn-success text-white" (click)="confirmarPersonaModal(confirmarPersonaAutorizada)"><i class="fa fa-check"></i> Elegir</a>
+                                                        <a class="btn btn-success text-white" (click)="confirmarPersonaModal(item, confirmarPersonaAutorizada)"><i class="fa fa-check"></i> Elegir</a>
                                                     </td>
                                                 </tr>
                                             </tbody>
@@ -854,11 +835,10 @@
         <p class="text text-danger">(*) Campos Obligatorios</p>
     </div>
     <div class="modal-body">
-        <p><strong>Nombre Completo:</strong> AAAAAA AAAAAAAAAAA</p>
-        <p><strong>Nro. Documento:</strong> 6549877 LP</p>
-        <p><strong>Fecha Nacimiento:</strong> 01/12/1990</p>
-        <p><strong>Celular:</strong> 78954100</p>
-        <p><strong>Edad:</strong> 36 años y 4 meses</p>
+        <p><strong>Nombre Completo:</strong> {{personaAutorizadaElegida.nombres}} {{personaAutorizadaElegida.primerApellido}} {{personaAutorizadaElegida.segundoApellido}}</p>
+        <p><strong>Nro. Documento:</strong> {{personaAutorizadaElegida.nroDocumento}}</p>
+        <p><strong>Fecha Nacimiento:</strong> {{personaAutorizadaElegida.fechaNacimiento}}</p>
+        <p><strong>Celular:</strong> {{personaAutorizadaElegida.celular}}</p>
         <hr>
         <div class="alert alert-warning">
             <p>¿Esta seguro que desea confirmar a la persona autorizada?</p>

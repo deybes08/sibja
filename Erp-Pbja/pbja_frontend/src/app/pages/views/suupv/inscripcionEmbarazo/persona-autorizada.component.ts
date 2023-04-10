@@ -5,6 +5,7 @@ import { Beneficiario } from '../../../../entities/bja/beneficiario';
 import { Genero } from '../../../../entities/genero';
 import { Pais } from '../../../../entities/pais';
 import { TipoDocumento } from '../../../../entities/tipodocumento';
+import { PersonaService } from '../../services/persona/persona.service';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 
 @Component({
@@ -28,11 +29,15 @@ export class PersonaAutorizadaComponent implements OnInit {
   modalOptionsMd: NgbModalOptions;
   tituloModal:string;
   idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  personasAutorizadas: any = [];
+  personaAutorizadaElegida: any = {};
+  buscadorActivo:boolean=false;
 
   constructor(
     private ngModal: NgbModal,
     private route: ActivatedRoute,
-    private beneficiarioService: BeneficiarioService
+    private beneficiarioService: BeneficiarioService,
+    private personaService: PersonaService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -59,6 +64,19 @@ export class PersonaAutorizadaComponent implements OnInit {
       this.beneficiario.edadPersona = response.edadPersona;
     });
   }   
+
+  buscarPersonaAutorizada() {
+    this.buscadorActivo= true;
+    this.cargando= true;
+    this.personasAutorizadas= [];   
+    if (this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != undefined) {
+      this.personaService.buscarPersonaAutorizada(this.buscarBeneficiario).subscribe((response) => {
+        this.personasAutorizadas= response;
+        this.cargando=false;
+      });
+    }
+    
+  } 
 
   buscador(){
     this.pregunta = false;
@@ -93,12 +111,13 @@ export class PersonaAutorizadaComponent implements OnInit {
       : o1.idPais === o2.idPais;
   }
 
-  confirmarPersonaModal(confirmarPersonaAutorizada){
+  confirmarPersonaModal(item, confirmarPersonaAutorizada){
+    this.personaAutorizadaElegida = item;
     this.tituloModal = "Confirmar Nueva Persona";    
     this.ngModal.open(confirmarPersonaAutorizada, this.modalOptionsMd);  
   }
 
-  nuevoRegistroPersonaAutorizada(nuevePersonaAutorizada){
+  nuevoRegistroPersonaAutorizada(nuevePersonaAutorizada){    
     this.tituloModal = "Nueva Persona Autorizada";    
     this.ngModal.open(nuevePersonaAutorizada, this.modalOptions);    
   }

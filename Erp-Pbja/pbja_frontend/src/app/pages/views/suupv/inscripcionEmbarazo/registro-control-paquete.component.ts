@@ -5,7 +5,7 @@ import { Inscripcion } from '../../../../entities/bja/inscripcion';
 import { Genero } from '../../../../entities/genero';
 import { Pais } from '../../../../entities/pais';
 import { TipoDocumento } from '../../../../entities/tipodocumento';
-import { AsignacionCentroSaludService } from '../../services/asignacion-centro-salud/asignacion-centro-salud.service';
+import { CentroSaludService } from '../../services/centro-salud/centro-salud.service';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 
 @Component({
@@ -19,7 +19,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   url: string = "/personaAutorizada";
   urlVolver: any='/inscripcionEmbarazo'; 
   inscripcion: any={};
-  establecimientos: any = {};
+  establecimientos: any = [];
   beneficiario:any={};
   modalOptions: NgbModalOptions;
   modalOptionsMd: NgbModalOptions;
@@ -31,7 +31,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
     private ngModal: NgbModal,
     private route: ActivatedRoute,
     private beneficiarioService: BeneficiarioService,
-    private asignacionService: AsignacionCentroSaludService
+    private centroSaludService: CentroSaludService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -67,9 +67,9 @@ export class RegistroControlPaqueteComponent implements OnInit {
   }
 
   listarEstablecimientos(){
-    this.asignacionService.getCentrosSaludByUsuario().subscribe((response)=>{      
-      console.table(response);
+    this.centroSaludService.getCentrosSaludAsignadosMedico().subscribe((response)=>{      
       this.establecimientos = response;
+
     });
   }
   

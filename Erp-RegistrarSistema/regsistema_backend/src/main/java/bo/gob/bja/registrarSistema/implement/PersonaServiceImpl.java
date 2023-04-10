@@ -5,6 +5,7 @@ import java.util.List;
 import bo.gob.bja.registrarSistema.dao.IPersonaDao;
 import bo.gob.bja.registrarSistema.entities.Persona;
 import bo.gob.bja.registrarSistema.services.IPersonaService;
+import java.util.Date;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -56,5 +57,10 @@ public class PersonaServiceImpl implements IPersonaService {
     public Page<Persona> findPersona(String nombre, Pageable pageable) {
         
         return personaDao.findPersona(nombre, pageable);
+    }
+
+    @Override
+    public List<Persona> buscarPersonaAutorizada(String documento, Date fechaNacimiento) {
+        return personaDao.buscarPersonaAutorizada(documento, fechaNacimiento);
     }
 }
