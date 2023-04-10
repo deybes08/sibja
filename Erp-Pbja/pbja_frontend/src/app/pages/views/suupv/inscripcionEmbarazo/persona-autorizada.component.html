@@ -644,7 +644,7 @@
                                         class="form-control"
                                         #primerApellido="ngModel" 
                                         [ngClass]="{'is-invalid animated shake': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
-                                        (ngModelChange)="titular.nuevaPersona.primerApellido = $event.toUpperCase()"  
+                                        (ngModelChange)="nuevaPersona.primerApellido = $event.toUpperCase()"  
                                         required>
 
                                         <div class="invalid-feedback">
@@ -657,7 +657,6 @@
                                         <label for="celular">Segundo Apellido</label>
                                         <input 
                                         type="text" 
-                                        disabled="true"
                                         [(ngModel)]="nuevaPersona.segundoApellido" 
                                         name="segundoApellido" 
                                         class="form-control"
@@ -819,6 +818,12 @@
         </form>
     </div>
     <div class="modal-footer">  
+        <button
+            class="btn btn-success"
+            (click)="registrarPersonaAutorizada()">
+            <i class="fas fa-save"></i>
+            Registrar
+        </button>
         <button
             class="btn btn-default"
             (click)="close()">
