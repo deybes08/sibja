@@ -156,7 +156,7 @@ export class DetalleActivacionBeneficiarioComponent implements OnInit {
   }
 
   getdetalleActivacionBeneficiarioExcel(){
-    this.activacionService.getMontoAdeudadoEstablecimientoExcel(this.dparametrosReporte).subscribe( data=> {
+    this.activacionService.getDetalleActivacionBeneficiarioExcel(this.dparametrosReporte).subscribe( data=> {
       const file = new Blob([data], { type: 'application/'+this.dparametrosReporte.tipo });
       this.reporteURL = window.URL.createObjectURL(file);
       this.carga = false;

@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.suppv.daoSecondary.IGestanteSuppvDao;
-import bo.gob.bja.suppv.entities.entitiesSecondary.GestanteSuppv;
+import bo.gob.bja.suppv.entitiesSecondary.GestanteSuppv;
 import bo.gob.bja.suppv.services.IGestanteSuppvService;
 
 @Service

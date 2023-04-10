@@ -13,7 +13,7 @@ import { Persona } from '../../../entities/persona';
 export class UsuarioService {
 
   private host=`${environment.host_registrarSistema}/api/persona`;
-
+  
   constructor(private http: HttpClient) { }
 
 
