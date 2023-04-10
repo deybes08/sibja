@@ -15,6 +15,4 @@ public class EdadGestacional extends Parametricas{
     private Integer semanaInicial;
     @Column(name = "semana_final")
     private Integer semanaFinal;
-    @Column(name = "mes_gestacion")
-    private String mesGestacion;
 }

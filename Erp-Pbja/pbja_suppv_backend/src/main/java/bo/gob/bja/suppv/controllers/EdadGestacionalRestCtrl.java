@@ -6,6 +6,8 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -30,6 +32,21 @@ public class EdadGestacionalRestCtrl {
     @GetMapping("/edadGestacional")
     public List<EdadGestacional> index(){
         return edadGestacionalService.findAll();
+    }
+
+    @GetMapping("/edadGestacional/page/{page}/{mesGestacion}")
+    public Page<EdadGestacional> findByMesGestacion(@PathVariable Integer page, @PathVariable String mesGestacion){
+
+        if( mesGestacion.equals("*") ){
+            mesGestacion = "%";
+        }
+
+        Page<EdadGestacional> edadGestacional = edadGestacionalService.findByMesGestacion(mesGestacion, PageRequest.of(page, 10));
+
+        if (edadGestacional.isEmpty() && page != 0) {
+            edadGestacional = edadGestacionalService.findByMesGestacion(mesGestacion, PageRequest.of(0, 10));
+        }
+        return edadGestacional;
     }
 
     @GetMapping("/edadGestacional/{id}")
@@ -90,7 +107,6 @@ public class EdadGestacionalRestCtrl {
             edadGestacionalActual.setEstado(edadGestacional.getEstado());
             edadGestacionalActual.setSemanaInicial(edadGestacional.getSemanaInicial());
             edadGestacionalActual.setSemanaFinal(edadGestacional.getSemanaFinal());
-            edadGestacionalActual.setMesGestacion(edadGestacional.getMesGestacion());
 
             edadGestacionalUpdate = edadGestacionalService.save(edadGestacionalActual);
         } catch (DataAccessException e) {

@@ -3,6 +3,8 @@ package bo.gob.bja.suppv.implement;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -38,5 +40,10 @@ public class EdadGestacionalServiceImpl implements IEdadGestacionalService{
     @Transactional
     public void delete(Long id) {
         edadGestacionalDao.deleteById(id);
+    }
+
+    @Override
+    public Page<EdadGestacional> findByMesGestacion(String mesGestacion, Pageable pageable) {
+        return edadGestacionalDao.findByMesGestacion(mesGestacion, pageable);
     }
 }

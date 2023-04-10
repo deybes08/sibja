@@ -26,6 +26,7 @@ import { TipoPaqueteComponent } from './pages/views/suupv/tipo-paquete/tipo-paqu
 import { TipoPuntoDistribucionComponent } from './pages/views/suupv/tipo-punto-distribucion/tipo-punto-distribucion.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
+import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/edad-gestacional.component';
 
 
 const routes: Routes = [
@@ -54,6 +55,7 @@ const routes: Routes = [
   { path: 'registroControlPaquete/:ipdersona', component: RegistroControlPaqueteComponent, canActivate: [AuthGuard], data: { title: 'Registro de Control y Paquete' } },
   { path: 'personaAutorizada/:ipdersona', component: PersonaAutorizadaComponent, canActivate: [AuthGuard], data: { title: 'Persona Autorizada' } },
   { path: 'finalizado/:ipdersona', component: FinalizadoComponent, canActivate: [AuthGuard], data: { title: 'Finalizado' } },
+  { path: 'edadGestacional', component: EdadGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Edad Gestacional' } },
   
 //rev
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },

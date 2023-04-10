@@ -71,6 +71,7 @@ import { InscripcionEmbarazoComponent } from './pages/views/suupv/inscripcionEmb
 import { RegistroControlPaqueteComponent } from './pages/views/suupv/inscripcionEmbarazo/registro-control-paquete.component';
 import { PersonaAutorizadaComponent } from './pages/views/suupv/inscripcionEmbarazo/persona-autorizada.component';
 import { FinalizadoComponent } from './pages/views/suupv/inscripcionEmbarazo/finalizado.component';
+import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/edad-gestacional.component';
 
 
 @NgModule({
@@ -106,7 +107,8 @@ import { FinalizadoComponent } from './pages/views/suupv/inscripcionEmbarazo/fin
     InscripcionEmbarazoComponent,
     RegistroControlPaqueteComponent,
     PersonaAutorizadaComponent,
-    FinalizadoComponent
+    FinalizadoComponent,
+    EdadGestacionalComponent
   ],
   imports: [
     AppRoutingModule,

@@ -2,6 +2,9 @@ package bo.gob.bja.suppv.services;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+
 import bo.gob.bja.suppv.entities.EdadGestacional;
 
 public interface IEdadGestacionalService {
@@ -13,4 +16,6 @@ public interface IEdadGestacionalService {
     public EdadGestacional save(EdadGestacional edadGestacional);
 
     public void delete(Long id);
+
+    Page<EdadGestacional> findByMesGestacion(String mesGestacion, Pageable pageable);
 }
