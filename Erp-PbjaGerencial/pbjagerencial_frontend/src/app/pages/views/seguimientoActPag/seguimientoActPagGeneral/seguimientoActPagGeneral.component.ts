@@ -25,7 +25,6 @@ export class SeguimientoActPagGeneralComponent implements OnInit {
   dparametrosReporte: ParametrosReporte = new ParametrosReporte(); 
   deshabilitar: Boolean = false;
   carga: boolean = false;
-  progreso: number = 0;
   
   constructor(private seguimientoActPagService: SeguimientoActPagService, private loginService : LoginService,
      private calendar: NgbCalendar, private ngModal:NgbModal) {

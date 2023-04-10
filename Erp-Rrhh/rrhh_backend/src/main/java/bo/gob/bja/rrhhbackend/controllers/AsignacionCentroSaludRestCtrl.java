@@ -20,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.rrhhbackend.entities.AsignacionCentroSalud;
+import bo.gob.bja.rrhhbackend.entities.CentroSalud;
 import bo.gob.bja.rrhhbackend.entities.Usuario;
 import bo.gob.bja.rrhhbackend.services.IAsignacionCentroSaludService;
 import bo.gob.bja.rrhhbackend.services.IUsuarioService;
@@ -140,5 +141,14 @@ public class AsignacionCentroSaludRestCtrl {
     @GetMapping("/asignacionCentroSalud/BuscaMedicoCentrosSalud/{documentoMedico}/{codigoEstablecimiento}")
     public List<AsignacionCentroSalud> findMedicoCentrosSalud(@PathVariable String documentoMedico, @PathVariable String codigoEstablecimiento){
         return asignacionCentroSaludService.findMedicoCentrosSalud(documentoMedico, codigoEstablecimiento);
+    }
+    
+    @GetMapping("/asignacionCentroSalud/centrosSaludAsignadosMedico/{idpersona}")
+    public List<CentroSalud> findAllCentrosSaludAsignadosMedico(@PathVariable Long idpersona){
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+
+        return asignacionCentroSaludService.findAllCentrosSaludAsignadosMedico(usuario.getPersona().getIdpersona());
     }
 }

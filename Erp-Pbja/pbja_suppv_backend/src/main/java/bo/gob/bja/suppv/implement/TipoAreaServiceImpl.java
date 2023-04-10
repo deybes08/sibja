@@ -50,4 +50,3 @@ public class TipoAreaServiceImpl implements ITipoAreaService{
         return tipoAreaDao.findByEstadoTrue();
     }
 }
-

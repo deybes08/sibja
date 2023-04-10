@@ -90,10 +90,8 @@
   <hr class="m-5"/>
 
   <div class="row-fluid p-t-10" data-scrollbar="true" data-height="280px">
-    <div class="alert alert-info" *ngIf="carga">
-      <span class="spinner align-bottom"></span> <br>
-      <p class="text text-center text-blue"><b>CARGANDO INFORMACION ...</b></p>
-        
+    <div class="alert alert-info m-t-10 text-center" *ngIf="carga">
+      <span class="align-bottom"><i class="fa-pulse fa-spinner fas fa-2x"></i> <b>  CARGANDO INFORMACION ...</b> </span>     
     </div> 
     <div id="pdfvizualizador"></div>
 

@@ -1,4 +1,4 @@
-package bo.gob.bja.suppv.entities.entitiesSecondary;
+package bo.gob.bja.suppv.entitiesSecondary;
 
 import java.io.Serializable;
 import java.time.LocalDate;

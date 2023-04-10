@@ -44,6 +44,10 @@ import { NvD3Module } from 'ng2-nvd3';
 import 'd3';
 import 'nvd3';
 
+//nzSelect
+import { NZ_I18N, es_ES } from 'ng-zorro-antd/i18n';
+import { NzSelectModule } from 'ng-zorro-antd/select';
+
 // Pages
 import { HomeComponent } from './pages/views/home/home.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
@@ -72,6 +76,8 @@ import { RegistroControlPaqueteComponent } from './pages/views/suupv/inscripcion
 import { PersonaAutorizadaComponent } from './pages/views/suupv/inscripcionEmbarazo/persona-autorizada.component';
 import { FinalizadoComponent } from './pages/views/suupv/inscripcionEmbarazo/finalizado.component';
 import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/edad-gestacional.component';
+import { SaneamientoComponent } from './pages/views/suupv/saneamiento/saneamiento.component';
+import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/correcionFormulario/correcionFormulario.component';
 
 
 @NgModule({
@@ -109,6 +115,8 @@ import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/e
     PersonaAutorizadaComponent,
     FinalizadoComponent,
     EdadGestacionalComponent,
+    SaneamientoComponent,
+    CorrecionFormularioComponent,
   ],
   imports: [
     AppRoutingModule,
@@ -133,6 +141,8 @@ import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/e
     MatNativeDateModule,
     MatMomentDateModule,
     MatInputModule,
+    //nzselect
+    NzSelectModule,
   ],
   providers: [
     Title,
@@ -143,7 +153,8 @@ import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/e
     {provide: HTTP_INTERCEPTORS,useClass:TokenInterceptor,multi:true},
     {provide: HTTP_INTERCEPTORS,useClass:AuthInterceptor,multi:true},
     MatDatepickerModule,
-    MatNativeDateModule
+    MatNativeDateModule,
+    { provide: NZ_I18N, useValue: es_ES }
   ],
   bootstrap: [AppComponent]
 })

@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.rrhhbackend.dao.IAsignacionCentroSaludDao;
 import bo.gob.bja.rrhhbackend.entities.AsignacionCentroSalud;
+import bo.gob.bja.rrhhbackend.entities.CentroSalud;
 import bo.gob.bja.rrhhbackend.services.IAsignacionCentroSaludService;
 import org.springframework.data.jpa.repository.Modifying;
 
@@ -62,4 +63,9 @@ public class AsignacionCentroSaludServiceImpl implements IAsignacionCentroSaludS
     public List<AsignacionCentroSalud> findMedicoCentrosSalud(String documentoMedico, String codigoEstablecimiento) {
         return asignacionCentroSaludSaludDao.findMedicoCentrosSalud(documentoMedico, codigoEstablecimiento);
     }
+
+	@Override
+	public List<CentroSalud> findAllCentrosSaludAsignadosMedico(Long idPersona) {
+		return asignacionCentroSaludSaludDao.findtodosCentrosSaludAsignadosMedico(idPersona);
+	}
 }

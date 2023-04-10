@@ -3,8 +3,7 @@ package bo.gob.bja.suppv.services;
 import java.sql.Date;
 import java.util.List;
 
-import bo.gob.bja.suppv.entities.entitiesSecondary.GestanteSuppv;
-
+import bo.gob.bja.suppv.entitiesSecondary.GestanteSuppv;
 
 public interface IGestanteSuppvService {
     
