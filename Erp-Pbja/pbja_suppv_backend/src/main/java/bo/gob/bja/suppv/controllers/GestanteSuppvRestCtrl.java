@@ -85,8 +85,12 @@ public class GestanteSuppvRestCtrl {
         
         Date fechaNacimiento = Date.valueOf(nacimiento);
 
-        Map<String, Object> response = new HashMap<>();
+        Map<String, Object> response = new HashMap<>(); 
         List<Beneficiario> beneficiario = beneficiarioService.findByDocumentoAndFechaNacimiento(documento, fechaNacimiento);
+        
+        System.out.println("entra al controlador gestanteSUPPV");
+        
+        System.out.println(beneficiario);
         
         try {
             if(!beneficiario.isEmpty()){
@@ -95,6 +99,8 @@ public class GestanteSuppvRestCtrl {
                 response.put("edadCadena", edadCadena(beneficiario.get(0).getFechaNacimiento()));
                 response.put("menorDeEdadMensaje", menosEdadMensaje(beneficiario.get(0).getFechaNacimiento()));                
                 response.put("origen", "Postgres");       
+                
+                System.out.println("entra al primero "+beneficiario);
                 
             }else{
                 Pais pais = new Pais();
@@ -128,7 +134,11 @@ public class GestanteSuppvRestCtrl {
                     Beneficiario insertaBeneficiario = new Beneficiario();
                     
                     Integer celular = 0;
-                    if( !"".equals(gestantes.get(0).getCelular())){ celular =  Integer.valueOf(gestantes.get(0).getCelular()); }
+                    try {
+                        if( !"".equals(gestantes.get(0).getCelular())){ celular =  Integer.valueOf(gestantes.get(0).getCelular()); }
+                    } catch (Exception e) {
+                        
+                    }                    
                     
                     insertaBeneficiario.setNroDocumento(gestantes.get(0).getDocumentoIdentidad());
                     insertaBeneficiario.setComplemento(gestantes.get(0).getComplemento());

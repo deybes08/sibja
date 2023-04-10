@@ -1,5 +1,5 @@
 <panel title="{{tituloPanel}}" >
-    <div class="panel-body">
+    <div class="panel-body" *ngIf="beneficiario">
         <div class="row">
             <div class="col-md-12">
                 <div class="card">
@@ -23,7 +23,7 @@
                                 <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, beneficiario.idpersona]"><i class="fa fa-arrow-left"></i> Volver</a>
                                 <a class="btn btn-info btn-sm text-white" (click)="verDatos(beneficiario,datosBeneficiario)"><i class="fa fa-search"></i> Ver más...</a>                                
                             </div>
-                        </div>     
+                        </div>      
                     </div>
                 </div>
             </div>
@@ -51,7 +51,7 @@
                                             <h5>¿La Persona Autorizada es la misma Gestante?</h5>                                    
                                         </div>
                                         <div class="col-md-4">
-                                            <a class="btn btn-default mr-3" [routerLink]="[url, 1083]">SI</a>
+                                            <a class="btn btn-default mr-3" [routerLink]="[url, beneficiario.idpersona]">SI</a>
                                             <a class="btn btn-default" (click)="buscador()">NO</a>
                                         </div>                                    
                                     </div>                                
@@ -77,35 +77,24 @@
                                                 placeholder="Complemento"
                                             >
                                             <input 
+                                                type="date" 
                                                 class="form-control" 
-                                                placeholder="dd/mm/yyyy" 
-                                                ngbDatepicker 
-                                                #fechaN="ngbDatepicker" 
-                                                [minDate]="fechaLimitInicio"
-                                                [maxDate]="fechaLimitFin"
-                                                [(ngModel)]="buscarBeneficiario.fechaNacimiento"
-                                                (keyup.enter)="getBeneficiario()" 
-                                             />
-                                            <button 
-                                                class="btn btn-primary fa fa-calendar" 
-                                                (click)="fechaN.toggle()" 
-                                                type="button">
-                                            </button>
-                            
+                                                name="fechanacimiento" 
+                                                [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
+                                                placeholder="Ingrese Fecha de Nacimiento">
                                             <span class="input-group-append">
                                                 <button 
-                                                    class="btn btn-info" 
-                                                    type="button" 
-                                                    title="BUSCAR"
-                                                    (click)="getBeneficiario()"
-                                                    [disabled]="!buscarBeneficiario.fechaNacimiento || !buscarBeneficiario.nroDocumento">
+                                                class="btn btn-info" 
+                                                type="button" 
+                                                (click)="buscarPersonaAutorizada()"
+                                                [disabled]="!buscarBeneficiario.fechaNacimiento || !buscarBeneficiario.nroDocumento">
                                                     <i class="fa fa-search"></i>
                                                 </button>
-                                            </span>
+                                            </span>                            
                                         </div>
                                     </div>  
-                                    <div class="col-md-3">
-                                        <a class="btn btn-success text-white" (click)="nuevaPersonaAutorizada(nuevoRegistro)"><i class="fa fa-plus"></i> Nuevo</a>
+                                    <div class="col-md-3" *ngIf="!cargando">
+                                        <a class="btn btn-success text-white" (click)="nuevoRegistroPersonaAutorizada(nuevePersonaAutorizada)" *ngIf="personasAutorizadas.length==0 && buscadorActivo==true"><i class="fa fa-plus"></i> Nuevo</a>
                                     </div>
                         
                                 </div>
@@ -116,15 +105,16 @@
                                     </span>          
                                 </div>
 
-                                <div class="row mt-2" data-scrollbar="true" data-height="280px">                                
+                                <div class="row mt-2" data-scrollbar="true" data-height="280px" [hidden]="!personasAutorizadas.length>0">
+                                
                                     <div class="table-responsive">
                                         <table class="table table-hover table-stripet" >
                                             <thead>
                                                 <tr>
                                                     <th>Nro.</th>
                                                     <th>Nro. Documento</th>
-                                                    <th>Nombre completo</th>
-                                                    <th>Fecha nacimiento</th>
+                                                    <th>Nombre Completo</th>
+                                                    <th>Fecha Nacimiento</th>
                                                     <th>Celular</th>
                                                     <th>Correo</th>
                                                     <th>Dirección</th>
@@ -132,28 +122,20 @@
                                                 </tr>
                                             </thead>
                                             <tbody>
-                                                <tr>
-                                                    <td>1</td>
-                                                    <td>98754 LP</td>
-                                                    <td>Maria Perez</td>
-                                                    <td>01/12/1990</td>
-                                                    <td>78954411</td>
-                                                    <td>maria@gmail.com</td>
-                                                    <td>Calle 1</td>
+                                                <tr *ngFor="let item of personasAutorizadas; let i = index " >
+                                                    <td>{{i + 1}}</td>
+                                                    <td>{{ item.nroDocumento }} {{ item.complemento }} {{ item.extension}}</td>
                                                     <td>
-                                                        <a class="btn btn-success text-white" (click)="confirmarPersonaAutorizada(confirmarPersona, item)"><i class="fa fa-check"></i> Elegir</a>
+                                                        {{ item.nombres + ' ' + 
+                                                        (item.primerApellido + ' ' + item.segundoApellido!=null?item.segundoApellido:'') + ' ' +
+                                                        (item.tercerApellido!=null?item.tercerApellido:'')}}
                                                     </td>
-                                                </tr>
-                                                <tr>
-                                                    <td>2</td>
-                                                    <td>98754 LP</td>
-                                                    <td>Maria Perez Perez</td>
-                                                    <td>01/12/1990</td>
-                                                    <td>78954411</td>
-                                                    <td>maria@gmail.com</td>
-                                                    <td>Calle 1</td>
+                                                    <td>{{ item.fechaNacimiento | date:'dd/MM/yyyy'}}</td>
+                                                    <td>{{ item.celular }}</td>
+                                                    <td>{{ item.correoElectronico }}</td>
+                                                    <td>{{ item.direccion }}</td>
                                                     <td>
-                                                        <a class="btn btn-success text-white" (click)="confirmarPersonaAutorizada(confirmarPersona, item)"><i class="fa fa-check"></i> Elegir</a>                                                        
+                                                        <a class="btn btn-success text-white" (click)="confirmarPersonaModal(item, confirmarPersonaAutorizada)"><i class="fa fa-check"></i> Elegir</a>
                                                     </td>
                                                 </tr>
                                             </tbody>
@@ -172,8 +154,15 @@
         </div>      
       
     </div>
-</panel>
 
+    <div class="alert alert-info m-t-10 text-center" *ngIf="!beneficiario">
+        <span class="align-bottom">
+            <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+            <b class="ml-3">CARGANDO INFORMACION ...</b>
+        </span>          
+    </div>
+
+</panel>
 
 <!-- Modal Datos Beneficiaria -->
 <ng-template #datosBeneficiario let-c="close" let-d="dismiss" >
@@ -517,8 +506,8 @@
     </div>
 </ng-template>
 
-<!-- Modal Nueva Persona Autorizada -->
-<ng-template #nuevoRegistro let-c="close" let-d="dismiss" >
+<!-- Modal Datos Beneficiaria -->
+<ng-template #nuevePersonaAutorizada let-c="close" let-d="dismiss" >
     <div class="modal-header">
         <h4 class="modal-title">{{ tituloModal }}</h4>
         <p class="text text-danger">(*) Campos Obligatorios</p>
@@ -538,9 +527,9 @@
                                     [compareWith]="compararTipoDocumento" 
                                     class="form-control small p-l-5 p-r-5" 
                                     name="tipoDocumento"
-                                    [(ngModel)]="beneficiarioNuevo.tipoDocumento" 
+                                    [(ngModel)]="nuevaPersona.tipoDocumento" 
                                     #tDocumento="ngModel"
-                                    (ngModelChange)="(validarCamposTipoDocumento(beneficiarioNuevo.tipoDocumento))"
+                                    (ngModelChange)="(validarCamposTipoDocumento(beneficiario.tipoDocumento))"
                                     [ngClass]="{'is-invalid animated shake': tDocumento?.errors && (tDocumento?.touched || tDocumento?.dirty), 'is-valid':tDocumento?.valid}"
                                     required>
                                         <option 
@@ -562,17 +551,17 @@
                                     <label for="documento">Documento</label>
                                     <input
                                     type="text" 
-                                    [(ngModel)]="beneficiarioNuevo.nroDocumento"
-                                    name="nroDocumento" 
+                                    [(ngModel)]="nuevaPersona.nroDocumento"
+                                    name="documento" 
                                     class="form-control"
-                                    placeholder="nroDocumento" 
-                                    #nroDocumento="ngModel"
-                                    [ngClass]="{'is-invalid': nroDocumento?.errors && (nroDocumento?.touched || docnroDocumentoumento?.dirty),
-                                    'is-valid':nroDocumento?.valid}" 
-                                    (ngModelChange)="beneficiarioNuevo.nroDocumento = $event.toUpperCase()" 
+                                    placeholder="Documento" 
+                                    #documento="ngModel"
+                                    [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
+                                    'is-valid':documento?.valid}" 
+                                    (ngModelChange)="nuevaPersona.nroDocumento = $event.toUpperCase()" 
                                     required>
                                     <div class="invalid-feedback">
-                                        <strong *ngIf="nroDocumento?.errors?.required">Campo requerido</strong>
+                                        <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
                                     </div>
                                 </div>
 
@@ -580,13 +569,13 @@
                                     <label for="complemento">Complemento</label>
                                     <input
                                     type="text" 
-                                    [(ngModel)]="beneficiarioNuevo.complemento"
+                                    [(ngModel)]="nuevaPersona.complemento"
                                     name="complemento" 
                                     class="form-control" 
                                     #complemento="ngModel"
                                     [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
                                     'is-valid':complemento?.valid}" 
-                                    readonly>
+                                    required>
                                 </div>
                 
                                 <div class="col-md-4" *ngIf="mostrarExtension == true">
@@ -595,7 +584,7 @@
                                     <select 
                                     name="extension" 
                                     class="form-control" 
-                                    [(ngModel)]="beneficiarioNuevo.extension" 
+                                    [(ngModel)]="nuevaPersona.extension" 
                                     #extension="ngModel"
                                     [ngClass]="{'is-invalid animated shake': extension?.errors && (extension?.touched || extension?.dirty), 'is-valid':extension?.valid}"
                                     required>
@@ -632,7 +621,7 @@
                                         <label>Nombres</label>
                                         <input 
                                         type="text" 
-                                        [(ngModel)]="beneficiarioNuevo.nombres" 
+                                        [(ngModel)]="nuevaPersona.nombres" 
                                         name="nombres" 
                                         class="form-control"
                                         #nombres="ngModel" 
@@ -650,12 +639,12 @@
                                         <label for="celular">Primer Apellido</label>
                                         <input 
                                         type="text" 
-                                        [(ngModel)]="beneficiarioNuevo.primerApellido" 
+                                        [(ngModel)]="nuevaPersona.primerApellido" 
                                         name="primerApellido" 
                                         class="form-control"
                                         #primerApellido="ngModel" 
                                         [ngClass]="{'is-invalid animated shake': primerApellido?.errors && (primerApellido?.touched || primerApellido?.dirty), 'is-valid':primerApellido?.valid}"
-                                        (ngModelChange)="titular.beneficiarioNuevo.primerApellido = $event.toUpperCase()"  
+                                        (ngModelChange)="nuevaPersona.primerApellido = $event.toUpperCase()"  
                                         required>
 
                                         <div class="invalid-feedback">
@@ -668,19 +657,18 @@
                                         <label for="celular">Segundo Apellido</label>
                                         <input 
                                         type="text" 
-                                        [(ngModel)]="beneficiarioNuevo.segundoApellido" 
+                                        [(ngModel)]="nuevaPersona.segundoApellido" 
                                         name="segundoApellido" 
                                         class="form-control"
-                                        >
+                                        required>
                                     </div>
                                     <div class="form-group">
                                         <label for="celular">Tercer Apellido</label>
                                         <input 
                                         type="text"
-                                        [(ngModel)]="beneficiarioNuevo.tercerApellido" 
+                                        [(ngModel)]="nuevaPersona.tercerApellido" 
                                         name="tercerApellido" 
                                         class="form-control"
-                                        [disabled]="!bloquearDatos"
                                         >
                                     </div>                                
                                 </div>
@@ -693,7 +681,7 @@
                                         [compareWith]="compararGenero" 
                                         class="form-control small p-l-5 p-r-5" 
                                         name="genero" 
-                                        [(ngModel)]="beneficiarioNuevo.genero" 
+                                        [(ngModel)]="nuevaPersona.genero" 
                                         #sexo="ngModel" 
                                         [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
                                         required>
@@ -713,12 +701,16 @@
                                     <div class="form-group">
                                         <label for="celular">Fecha Nacimiento</label>
                                         <input 
-                                        type="date" 
-                                        [(ngModel)]="beneficiarioNuevo.fechaNacimiento" 
-                                        name="fechaNacimiento" 
-                                        class="form-control">
+                                            type="date" 
+                                            [(ngModel)]="nuevaPersona.fechaNacimiento" 
+                                            name="fechaNacimiento" 
+                                            class="form-control"
+                                        >
                                     </div>
-                                                              
+                                    <div class="form-group">
+                                      
+                                    </div>
+
                                 </div>  
                             </div>
                         </div>
@@ -739,7 +731,7 @@
                                     [compareWith]="compararPais" 
                                     class="form-control small p-l-5 p-r-5" 
                                     name="pais" 
-                                    [(ngModel)]="beneficiarioNuevo.pais" 
+                                    [(ngModel)]="nuevaPersona.pais" 
                                     #pais="ngModel"
                                     [ngClass]="{'is-invalid animated shake': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
                                     required>
@@ -758,17 +750,17 @@
                                     <label for="celular">Telefono</label>
                                     <input 
                                     type="number" 
-                                    [(ngModel)]="beneficiarioNuevo.telefono" 
+                                    [(ngModel)]="nuevaPersona.telefono" 
                                     name="telefono" 
                                     class="form-control"
-                                    (ngModelChange)="beneficiarioNuevo.telefono = $event.toUpperCase()">
+                                    (ngModelChange)="nuevaPersona.telefono = $event.toUpperCase()">
                                 </div>
                                 <div class="col-md-4">
                                     <b class="text-danger">*</b>
                                     <label for="celular">Celular</label>
                                     <input 
                                     type="number" 
-                                    [(ngModel)]="beneficiarioNuevo.celular" 
+                                    [(ngModel)]="nuevaPersona.celular" 
                                     name="celular" 
                                     class="form-control" 
                                     #celular="ngModel" 
@@ -792,7 +784,7 @@
                                     <select 
                                     name="pioc" 
                                     class="form-control" 
-                                    [(ngModel)]="beneficiarioNuevo.pioc" 
+                                    [(ngModel)]="nuevaPersona.pioc" 
                                     #pioc="ngModel">
                                         <option value="true">SI</option>
                                         <option value="false">NO</option>
@@ -804,13 +796,13 @@
                                 <div class="col-md-8">
                                     <input 
                                     type="text" 
-                                    [(ngModel)]="beneficiarioNuevo.direccion" 
+                                    [(ngModel)]="nuevaPersona.direccion" 
                                     name="direccion" 
                                     class="form-control"
                                     #direccion="ngModel" 
                                     [ngClass]="{'is-invalid animated shake': direccion?.errors && (direccion?.touched || direccion?.dirty), 'is-valid':direccion?.valid}"
                                     autocomplete="off"
-                                    (ngModelChange)="beneficiarioNuevo.direccion = $event.toUpperCase()"
+                                    (ngModelChange)="nuevaPersona.direccion = $event.toUpperCase()"
                                     required>
                                     <div class="invalid-feedback">
                                         <strong *ngIf="direccion?.errors?.required">
@@ -827,6 +819,12 @@
     </div>
     <div class="modal-footer">  
         <button
+            class="btn btn-success"
+            (click)="registrarPersonaAutorizada()">
+            <i class="fas fa-save"></i>
+            Registrar
+        </button>
+        <button
             class="btn btn-default"
             (click)="close()">
             <i class="fas fa-times"></i>
@@ -835,37 +833,34 @@
     </div>
 </ng-template>
 
-
-<!-- Modal Datos Beneficiaria -->
-<ng-template #confirmarPersona let-c="close" let-d="dismiss" >
+<!-- Modal confirmar Persona Autorizada -->
+<ng-template #confirmarPersonaAutorizada let-c="close" let-d="dismiss" >
     <div class="modal-header">
         <h4 class="modal-title">{{ tituloModal }}</h4>
         <p class="text text-danger">(*) Campos Obligatorios</p>
     </div>
     <div class="modal-body">
-       <p><strong>Nombre Completo: </strong> Virginia Mamani Hilari</p>
-       <p><strong>Nro. Documento: </strong> 987654 LP</p>
-       <p><strong>Fecha de Nacimiento: </strong> 01/12/1990</p>
-       <p><strong>Celular: </strong> 78541022</p>
-       <p><strong>Edad: </strong> 36 años y 4 meses</p>
-       <hr>
-       <div class="alert alert-warning">
-        <p>¿Esta seguro que desea confirmar a la persona autorizada?</p>
-       </div>
+        <p><strong>Nombre Completo:</strong> {{personaAutorizadaElegida.nombres}} {{personaAutorizadaElegida.primerApellido}} {{personaAutorizadaElegida.segundoApellido}}</p>
+        <p><strong>Nro. Documento:</strong> {{personaAutorizadaElegida.nroDocumento}}</p>
+        <p><strong>Fecha Nacimiento:</strong> {{personaAutorizadaElegida.fechaNacimiento}}</p>
+        <p><strong>Celular:</strong> {{personaAutorizadaElegida.celular}}</p>
+        <hr>
+        <div class="alert alert-warning">
+            <p>¿Esta seguro que desea confirmar a la persona autorizada?</p>
+        </div>
     </div>
     <div class="modal-footer">  
         <a
             class="btn btn-success"
-            [routerLink]="[url, 1083]"
-            (click)="close()"
-            >
-            <i class="fa fa-check"></i>
+            [routerLink]="[url, beneficiario.idpersona]"
+            (click)="close()">
+            <i class="fas fa-check"></i>
             Si, Confirmar
         </a>
         <button
             class="btn btn-default"
             (click)="close()">
-            <i class="fa fa-times"></i>
+            <i class="fas fa-times"></i>
             Cerrar
         </button>
     </div>

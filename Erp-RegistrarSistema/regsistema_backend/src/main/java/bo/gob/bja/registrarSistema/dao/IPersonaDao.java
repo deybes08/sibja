@@ -3,6 +3,7 @@ package bo.gob.bja.registrarSistema.dao;
 import java.util.List;
 
 import bo.gob.bja.registrarSistema.entities.Persona;
+import java.util.Date;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 
@@ -36,4 +37,9 @@ public interface IPersonaDao extends IPersonaBaseDao<Persona> {
                     + "group by p.primer_apellido, p.type_class, p.idpersona \n"
                     + "order by p.primer_apellido", nativeQuery = true)
     Page<Persona> findPersona(String nombre, Pageable pageable);
+    
+    @Query(value = "select *, 0 as clazz_\n" +
+                    "from nucleo.persona p \n" +
+                    "where p.nro_documento = :documento and p.fecha_nacimiento = :fechaNacimiento limit 10", nativeQuery = true)
+    List<Persona> buscarPersonaAutorizada(String documento, Date fechaNacimiento);
 }

@@ -22,6 +22,7 @@ import bo.gob.bja.registrarSistema.entities.Persona;
 import bo.gob.bja.registrarSistema.entities.Usuario;
 import bo.gob.bja.registrarSistema.services.IPersonaService;
 import bo.gob.bja.registrarSistema.services.IUsuarioService;
+import java.sql.Date;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 
@@ -217,6 +218,12 @@ public class PersonaRestCtrl {
         }
 
         return new ResponseEntity<Usuario>(usuario, HttpStatus.OK);
+    }
+    
+    @GetMapping("/persona/buscarPersonaAutorizada/{nroDocumento}/{fechaNacimiento}")
+    public List<Persona> buscarPersonaAutorizada(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {     
+        System.out.println(fechaNacimiento);
+        return personaService.buscarPersonaAutorizada(nroDocumento, Date.valueOf(fechaNacimiento) );
     }
 }
 

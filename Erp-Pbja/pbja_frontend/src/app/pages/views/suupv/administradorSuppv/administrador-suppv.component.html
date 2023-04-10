@@ -1,5 +1,5 @@
 <panel title="{{tituloPanel}}" >
-    <div class="panel-body">
+    <div class="panel-body" *ngIf="beneficiario">
         <div class="row">
             <div class="col-md-5">
                 <div class="card">
@@ -94,8 +94,14 @@
                     </div>
                 </div>
             </div>            
-        </div>      
-      
+        </div>   
+    </div>
+    
+    <div class="alert alert-info m-t-10 text-center" *ngIf="!beneficiario">
+        <span class="align-bottom">
+            <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+            <b class="ml-3">CARGANDO INFORMACION ...</b>
+        </span>          
     </div>
 </panel>
 

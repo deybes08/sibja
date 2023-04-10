@@ -32,6 +32,16 @@ export class BeneficiarioService {
     );
   }
 
+  getBeneficiarioId(id: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/${id}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al retornar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   updateBeneficiario(beneficiario: Beneficiario): Observable<any> {
     return this.http.put<any>(`${this.host}/${beneficiario.idpersona}`, beneficiario).pipe(
       catchError(e => {

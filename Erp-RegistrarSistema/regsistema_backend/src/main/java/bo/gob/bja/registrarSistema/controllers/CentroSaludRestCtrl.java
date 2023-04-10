@@ -22,7 +22,11 @@ import org.springframework.web.bind.annotation.RestController;
 import bo.gob.bja.registrarSistema.entities.CentroSalud;
 import bo.gob.bja.registrarSistema.entities.Municipio;
 import bo.gob.bja.registrarSistema.entities.RedSalud;
+import bo.gob.bja.registrarSistema.entities.Usuario;
 import bo.gob.bja.registrarSistema.services.ICentroSaludService;
+import bo.gob.bja.registrarSistema.services.IUsuarioService;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 
 @RestController
 @RequestMapping("/api")
@@ -30,6 +34,9 @@ public class CentroSaludRestCtrl {
 
     @Autowired
     private ICentroSaludService centroSaludService;
+    
+    @Autowired
+    private IUsuarioService usuarioService;
 
     @GetMapping("/centroSalud")
     public List<CentroSalud> index() {
@@ -157,4 +164,15 @@ public class CentroSaludRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
 
     }
+    
+    @GetMapping("/centroSalud/centrosAsignadosMedico")
+    public List<CentroSalud> centrosAsignadosMedico() {
+        
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        
+        return centroSaludService.centrosAsignadosMedico(usuario.getPersona().getIdpersona());
+    }
+    
+    
 }

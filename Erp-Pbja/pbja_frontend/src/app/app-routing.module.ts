@@ -56,6 +56,11 @@ const routes: Routes = [
   { path: 'personaAutorizada/:ipdersona', component: PersonaAutorizadaComponent, canActivate: [AuthGuard], data: { title: 'Persona Autorizada' } },
   { path: 'finalizado/:ipdersona', component: FinalizadoComponent, canActivate: [AuthGuard], data: { title: 'Finalizado' } },
   { path: 'edadGestacional', component: EdadGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Edad Gestacional' } },
+  { path: 'administradorSuppv/:idpersona', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador SUPPV' } },
+  { path: 'inscripcionEmbarazo/:idpersona', component: InscripcionEmbarazoComponent, canActivate: [AuthGuard], data: { title: 'Inscripción Embarazo' } },
+  { path: 'registroControlPaquete/:idpersona', component: RegistroControlPaqueteComponent, canActivate: [AuthGuard], data: { title: 'Registro de Control y Paquete' } },
+  { path: 'personaAutorizada/:idpersona', component: PersonaAutorizadaComponent, canActivate: [AuthGuard], data: { title: 'Persona Autorizada' } },
+  { path: 'finalizado/:idpersona', component: FinalizadoComponent, canActivate: [AuthGuard], data: { title: 'Finalizado' } },
   
 //rev
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },

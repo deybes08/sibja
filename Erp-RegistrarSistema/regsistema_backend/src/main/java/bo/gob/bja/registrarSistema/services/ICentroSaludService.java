@@ -28,4 +28,6 @@ public interface ICentroSaludService {
     public List<CentroSalud> findCentroSaludByDepartamento(Long idDepartamento);
 
     public List<CentroSalud> findCentroSaludByMunicipioAndAsignacionMedico(Long idMunicipio, Long idPersona);
+    
+    public List<CentroSalud> centrosAsignadosMedico(Long idPersona);
 }

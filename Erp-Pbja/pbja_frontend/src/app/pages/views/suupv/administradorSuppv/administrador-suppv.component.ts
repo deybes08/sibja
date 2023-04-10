@@ -4,6 +4,9 @@ import { Beneficiario } from '../../../../entities/bja/beneficiario';
 import { Genero } from '../../../../entities/genero';
 import { Pais } from '../../../../entities/pais';
 import { TipoDocumento } from '../../../../entities/tipodocumento';
+import { ActivatedRoute } from "@angular/router";
+import { BeneficiarioService } from '../beneficiario/beneficiario.service';
+import { SubsidioService } from '../../services/subsidio/subsidio.service';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -20,9 +23,13 @@ export class AdministradorSuppvComponent implements OnInit {
   modalOptions: NgbModalOptions;
   urlVolver: any='/beneficiario'; 
   subsidioActivo:boolean=false;
+  idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
 
   constructor(
     private ngModal: NgbModal,
+    private route: ActivatedRoute,
+    private beneficiarioService: BeneficiarioService,
+    private subsidioService: SubsidioService
   ) { 
     this.modalOptions = {
       backdrop: "static",
@@ -33,52 +40,28 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   ngOnInit() {
-    this._poblarDatos();
+    this.getBeneficiario();
+    this.verificarSubsidioActivo();
   }
 
-   _poblarDatos(){
-     this.beneficiario={
-      "idpersona": 1083,
-      "nroDocumento": 9095580,
-      "complemento": "",
-      "nombres": "SUSI  ",
-      "primerApellido": "MAMANI",
-      "segundoApellido": "TANTANI",
-      "tercerApellido": "",
-      "correoElectronico": "",
-      "foto": null,
-      "telefono": null,
-      "celular": 0,
-      "direccion": "LOS TIGRES",
-      "fechaNacimiento": "1980-12-01",
-      "tipoSangre": null,
-      "extension": "LP",
-      "genero": {
-        "idParametrica": 1,
-        "descripcion": "FEMENINO",
-        "estado": true
-      },
-      "tipoDocumento": {
-        "idTipoDocumento": 1,
-        "tipoDocumento": "CEDULA DE IDENTIDAD",
-      },
-      "defuncion": false,
-      "pais": {
-        "idPais": 23,
-        "descripcionPais": "BOLIVIA",
-        "estado": true
-      },
-      "pioc": false,
-      "tipoMigrado": "MADRE",
-      "idBeneficiarioMigrado": 1872116696889000000,
-      "codigoUnicoMigrado": 904962308,
-      "edadPersona":"43 años y 3 meses",
-      "menorDeEdadMensaje":"BENEFICIARIA MAYOR DE EDAD"
-    }   
-  }
+  getBeneficiario() {
+    this.beneficiarioService.getBeneficiarioId(this.idpersona).subscribe((response) => {
+      this.beneficiario = response.beneficiario;  
+      this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
+      this.beneficiario.edadPersona = response.edadPersona;
+    });
+  }  
+
+  verificarSubsidioActivo() {
+    this.subsidioService.verificarSubsidio(this.idpersona).subscribe((response) => {
+      if(response.length>0){
+        this.subsidioActivo=true;
+      }      
+    });
+  } 
 
   verDatos(item, datosBeneficiario) {
-    this.tituloModal = "Verificar Datos de la Gestante";
+    this.tituloModal = "Datos de la Gestante";
     this.beneficiario = item;    
     this.ngModal.open(datosBeneficiario, this.modalOptions);    
   }
