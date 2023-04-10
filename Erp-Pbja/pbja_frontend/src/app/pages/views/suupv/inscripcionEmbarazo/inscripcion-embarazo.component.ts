@@ -16,7 +16,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   url: string = "/registroControlPaquete";
   urlVolver: any='/administradorSuppv';  
   embarazoEncontrado:boolean=false;
-  inscripcion: Inscripcion= new Inscripcion();
+  inscripcion: any;
   verCronograma:boolean=false;
   beneficiario: any;
   modalOptions: NgbModalOptions;
