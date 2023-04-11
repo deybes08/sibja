@@ -1,11 +1,14 @@
 package bo.gob.bja.suppv.dao;
 
-import bo.gob.bja.suppv.entities.TipoArea;
+
 import java.util.List;
+
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
+
+import bo.gob.bja.suppv.entities.TipoArea;
 
 public interface ITipoAreaDao extends JpaRepository<TipoArea, Long> {
 
