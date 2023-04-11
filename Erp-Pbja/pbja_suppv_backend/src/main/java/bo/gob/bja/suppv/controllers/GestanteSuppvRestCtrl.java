@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.suppv.entities.entitiesSecondary.GestanteSuppv;
+import bo.gob.bja.suppv.entitiesSecondary.GestanteSuppv;
 import bo.gob.bja.suppv.services.IBeneficiarioService;
 import bo.gob.bja.suppv.services.IGestanteSuppvService;
 import java.time.LocalDate;
