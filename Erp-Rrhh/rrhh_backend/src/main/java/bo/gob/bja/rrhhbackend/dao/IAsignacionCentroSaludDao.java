@@ -44,5 +44,5 @@ public interface IAsignacionCentroSaludDao extends JpaRepository<AsignacionCentr
     		+ "inner join rrhh.asignacion_centro_salud acs on acs.id_documento_asignacion = da.id_documento_asignacion \n"
     		+ "inner join nucleo.centro_salud cs on cs.id_centro_salud = acs.id_centro_salud \n"
             + "where da.idpersona = :idPersona and acs.activo = true", nativeQuery = true)
-    List<CentroSalud> findtodosCentrosSaludAsignadosMedico(Long idPersona);
+    List<Object[]> findtodosCentrosSaludAsignadosMedico(Long idPersona);
 }

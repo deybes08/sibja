@@ -23,11 +23,11 @@ export class AsignacionCentroSaludService {
     return this.http.get<AsignacionCentroSalud[]>(`${this.host}/BuscaMedicoCentrosSalud/${documentoMedico}/${codigoEstablecimiento}`);
   }
 
- /* getAllCentrosSaludByMedico(idpersona:number): Observable<CentroSalud[]> {
-    return this.http.get<CentroSalud[]>(`${this.host}/centrosSaludAsignadosMedico/${idpersona}`);
-  }*/
-//prueba
   getAllCentrosSaludByMedico(idpersona:number): Observable<CentroSalud[]> {
-    return this.http.get<CentroSalud[]>(`${this.hostprueba}/centrosSaludAsignados`);
+    return this.http.get<CentroSalud[]>(`${this.host}/centrosSaludAsignadosMedico/${idpersona}`);
   }
+//prueba
+  /*getAllCentrosSaludByMedico(idpersona:number): Observable<CentroSalud[]> {
+    return this.http.get<CentroSalud[]>(`${this.hostprueba}/centrosSaludAsignados`);
+  }*/
 }

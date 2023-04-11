@@ -21,7 +21,7 @@ export class CorrecionFormularioComponent implements OnInit {
   dusuario: Usuario = new Usuario();
   dFormularioSuppvDTO: FormulariosSuppvDTO;
   dbeneficiario: Object
-  dFormularioNuevoSuppv: Object;
+  dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbrazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
   mostrar: Boolean = false; 
   ddepartamentos: Departamento[];
   ddepartamento: Departamento;
@@ -44,7 +44,7 @@ export class CorrecionFormularioComponent implements OnInit {
     this.dFormularioSuppvDTO = params.data;
     this.dbeneficiario = params.params;
 
-    this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbrazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
+   // this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbrazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
   }
 
   volver(){
