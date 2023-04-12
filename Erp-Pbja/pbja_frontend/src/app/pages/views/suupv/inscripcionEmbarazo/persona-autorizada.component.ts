@@ -10,6 +10,10 @@ import { PaisService } from '../../services/pais/pais.service';
 import { PersonaService } from '../../services/persona/persona.service';
 import { TipoDocumentoService } from '../../services/tipo-documento/tipo-documento.service';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
+import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
+import { catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-persona-autorizada',
@@ -40,6 +44,9 @@ export class PersonaAutorizadaComponent implements OnInit {
   paises: Pais[];
   pais: Pais;
   verElementosCi: boolean=false;
+  cargandoReporte:boolean=false;
+  reporteUrl: string;
+  modalOptionsPdf: NgbModalOptions;
 
   constructor(
     private ngModal: NgbModal,
@@ -48,7 +55,8 @@ export class PersonaAutorizadaComponent implements OnInit {
     private personaService: PersonaService,
     private tipoDocumentoService: TipoDocumentoService,
     private generoService: GeneroService,
-    private paisService: PaisService
+    private paisService: PaisService,
+    private reporteBeneficiaria: ReporteBeneficiariaService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -62,6 +70,12 @@ export class PersonaAutorizadaComponent implements OnInit {
       keyboard: false,
       size: "md",
     }; 
+    this.modalOptionsPdf = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: 'xl'
+    };
   }
 
   ngOnInit() {
@@ -126,24 +140,6 @@ export class PersonaAutorizadaComponent implements OnInit {
     });
   }
 
-  compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idTipoDocumento === o2.idTipoDocumento;
-  }
-
-  compararGenero(o1: Genero, o2: Genero): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idParametrica === o2.idParametrica;
-  }
-
-  compararPais(o1: Pais, o2: Pais): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idPais === o2.idPais;
-  }
-
   validarCamposTipoDocumento(tipoDocumento) {
     if(tipoDocumento.idTipoDocumento == 1) {
       this.verElementosCi = true;
@@ -167,5 +163,45 @@ export class PersonaAutorizadaComponent implements OnInit {
 
   registrarPersonaAutorizada(){
     console.log(this.nuevaPersona);
+  }
+
+  getCargarReporte(mPdf) {
+    this.ngModal.open(mPdf, this.modalOptionsPdf);
+    this.cargandoReporte = true;
+    this.deletehijo();
+  }
+
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteBeneficiaria();
+  }
+
+  getReporteBeneficiaria() {
+    
+    this.reporteBeneficiaria.getReporteBeneficiariaPdf(this.idpersona).pipe(
+      catchError(e => {
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
+  }
+
+  visualizarReporte() {
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte);
   }
 }

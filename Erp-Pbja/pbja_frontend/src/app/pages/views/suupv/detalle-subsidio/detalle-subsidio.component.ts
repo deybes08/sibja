@@ -8,6 +8,7 @@ import { throwError } from 'rxjs';
 import Swal from 'sweetalert2';
 import { ActivatedRoute } from '@angular/router';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
+import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -40,7 +41,9 @@ export class DetalleSubsidioComponent implements OnInit {
     private ngModal:NgbModal,
     private reporteTicketService: ReporteTicketService,
     private route: ActivatedRoute,
-    private beneficiarioService: BeneficiarioService
+    private beneficiarioService: BeneficiarioService,
+    private reporteBeneficiaria: ReporteBeneficiariaService
+
   ) { }
 
   ngOnInit() {
@@ -106,8 +109,37 @@ export class DetalleSubsidioComponent implements OnInit {
     this.getReporteTicketSubsidio();
   }
 
-  getReporteTicketSubsidio() {
+  getCargarReporteBeneficiaria(mPdfBeneficiaria) {
+    this.ngModal.open(mPdfBeneficiaria, this.modalOptionsPdf);
+    this.cargandoReporte = true;
+    this.deletehijoBeneficiaria();
+  }
+
+  deletehijoBeneficiaria() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteBeneficiaria();
+  }
+
+  getReporteBeneficiaria() {
     
+    this.reporteBeneficiaria.getReporteBeneficiariaPdf(this.idpersona).pipe(
+      catchError(e => {
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
+  }
+
+  getReporteTicketSubsidio() {    
     this.reporteTicketService.getReporteTicketSubsidioPdf().pipe(
       catchError(e => {
         Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
@@ -136,9 +168,4 @@ export class DetalleSubsidioComponent implements OnInit {
     this.ngModal.dismissAll();
   }
 
-  verDatos(item, datosBeneficiario) {
-    this.tituloModal = "Datos de la Gestante";
-    this.beneficiario = item;    
-    this.ngModal.open(datosBeneficiario, this.modalOptions);    
-  }
 }

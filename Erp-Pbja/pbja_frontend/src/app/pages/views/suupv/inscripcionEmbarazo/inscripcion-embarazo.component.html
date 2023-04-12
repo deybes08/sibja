@@ -104,18 +104,8 @@
                                                             name="fecha_ultimo_parto" 
                                                             class="form-control"
                                                             >
-                                                        </div>   
-                                                        <div class="form-group">
-                                                            <label for="genero">Área donde pertenence</label>
-                                                            <select 
-                                                            class="form-control" 
-                                                            name="tipo_paquete"                                                             
-                                                            [(ngModel)]="inscripcion.tipo_paquete"                                                             
-                                                            required>
-                                                                <option value="RURAL">RURAL</option>
-                                                                <option value="URBANO">URBANO</option>
-                                                            </select>
-                                                        </div>   
+                                                        </div>  
+                                                        
                                                     </div>
                                                     <div class="col-md-6">
                                                         <div class="row">
@@ -144,28 +134,34 @@
                                                                 </div>    
                                                             </div>
                                                         </div>
-                                                        <div class="form-group">
-                                                            <label for="genero">Tipo Embarazo:</label>
-                                                            <select 
-                                                            class="form-control" 
-                                                            name="tipo_embarazo"                                                             
-                                                            [(ngModel)]="inscripcion.tipo_embarazo"                                                             
-                                                            required>
-                                                                <option value="UNICO">UNICO</option>
-                                                                <option value="MULTIPLE">MULTIPLE</option>
-                                                            </select>
-                                                        </div>   
-                                                        <div class="form-group">
-                                                            <label for="genero">A.R.O.:</label>
-                                                            <select 
-                                                            class="form-control" 
-                                                            name="aro"                                                             
-                                                            [(ngModel)]="inscripcion.aro"                                                             
-                                                            required>
-                                                                <option value="SI">SI</option>
-                                                                <option value="NO">NO</option>
-                                                            </select>
-                                                        </div>   
+                                                        <div class="row">
+                                                            <div class="col-md-8">
+                                                                <div class="form-group">
+                                                                    <label for="genero">Tipo Embarazo:</label>
+                                                                    <select 
+                                                                    class="form-control" 
+                                                                    name="tipo_embarazo"                                                             
+                                                                    [(ngModel)]="inscripcion.tipo_embarazo"                                                            
+                                                                    required>
+                                                                        <option value="UNICO">UNICO</option>
+                                                                        <option value="MULTIPLE">MULTIPLE</option>
+                                                                    </select>
+                                                                </div>   
+                                                            </div>
+                                                            <div class="col-md-4">
+                                                                <div class="form-group">
+                                                                    <label for="genero">A.R.O.:</label>
+                                                                    <select 
+                                                                    class="form-control" 
+                                                                    name="aro"                                                             
+                                                                    [(ngModel)]="inscripcion.aro"                                                    
+                                                                    required>
+                                                                        <option value="SI">SI</option>
+                                                                        <option value="NO">NO</option>
+                                                                    </select>
+                                                                </div> 
+                                                            </div>
+                                                        </div>  
 
                                                     </div>
                                                 </div>
