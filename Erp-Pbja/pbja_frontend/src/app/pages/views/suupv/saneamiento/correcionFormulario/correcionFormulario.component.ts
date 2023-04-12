@@ -100,7 +100,7 @@ export class CorrecionFormularioComponent implements OnInit {
         break;
     }
 
-    this.dFormularioNuevoSuppv.paquetes.push(paquete);
+    //this.dFormularioNuevoSuppv.paquetes.push(paquete);
   }
 
 

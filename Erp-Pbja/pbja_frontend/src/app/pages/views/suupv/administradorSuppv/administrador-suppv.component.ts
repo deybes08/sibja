@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { Beneficiario } from '../../../../entities/bja/beneficiario';
 import { Genero } from '../../../../entities/genero';
 import { Pais } from '../../../../entities/pais';
 import { TipoDocumento } from '../../../../entities/tipodocumento';
@@ -23,7 +22,7 @@ export class AdministradorSuppvComponent implements OnInit {
   modalOptions: NgbModalOptions;
   urlVolver: any='/beneficiario'; 
   subsidioActivo:boolean=false;
-  idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  idPersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
 
   constructor(
     private ngModal: NgbModal,
@@ -45,7 +44,7 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   getBeneficiario() {
-    this.beneficiarioService.getBeneficiarioId(this.idpersona).subscribe((response) => {
+    this.beneficiarioService.getBeneficiarioId(this.idPersona).subscribe((response) => {
       this.beneficiario = response.beneficiario;  
       this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
       this.beneficiario.edadPersona = response.edadPersona;
@@ -53,7 +52,7 @@ export class AdministradorSuppvComponent implements OnInit {
   }  
 
   verificarSubsidioActivo() {
-    this.subsidioService.verificarSubsidio(this.idpersona).subscribe((response) => {
+    this.subsidioService.verificarSubsidio(this.idPersona).subscribe((response) => {
       if(response.length>0){
         this.subsidioActivo=true;
       }      

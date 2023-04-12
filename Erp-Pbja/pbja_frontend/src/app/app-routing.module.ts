@@ -52,17 +52,12 @@ const routes: Routes = [
   { path: 'tipoArea', component: TipoAreaComponent, canActivate: [AuthGuard], data: { title: 'Tipo de Área' } },
   { path: 'causaAutorizacionSubsidio', component: CausaAutorizacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Causa Autorizacion Subsidio' } },
   { path: 'detalleSubsidio', component: DetalleSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Detalle Subsidio' } },
-  { path: 'administradorSuppv/:ipdersona', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador SUPPV' } },
-  { path: 'inscripcionEmbarazo/:ipdersona', component: InscripcionEmbarazoComponent, canActivate: [AuthGuard], data: { title: 'Inscripción Embarazo' } },
-  { path: 'registroControlPaquete/:ipdersona', component: RegistroControlPaqueteComponent, canActivate: [AuthGuard], data: { title: 'Registro de Control y Paquete' } },
-  { path: 'personaAutorizada/:ipdersona', component: PersonaAutorizadaComponent, canActivate: [AuthGuard], data: { title: 'Persona Autorizada' } },
-  { path: 'finalizado/:ipdersona', component: FinalizadoComponent, canActivate: [AuthGuard], data: { title: 'Finalizado' } },
-  { path: 'edadGestacional', component: EdadGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Edad Gestacional' } },
   { path: 'administradorSuppv/:idpersona', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador SUPPV' } },
   { path: 'inscripcionEmbarazo/:idpersona', component: InscripcionEmbarazoComponent, canActivate: [AuthGuard], data: { title: 'Inscripción Embarazo' } },
   { path: 'registroControlPaquete/:idpersona', component: RegistroControlPaqueteComponent, canActivate: [AuthGuard], data: { title: 'Registro de Control y Paquete' } },
   { path: 'personaAutorizada/:idpersona', component: PersonaAutorizadaComponent, canActivate: [AuthGuard], data: { title: 'Persona Autorizada' } },
   { path: 'finalizado/:idpersona', component: FinalizadoComponent, canActivate: [AuthGuard], data: { title: 'Finalizado' } },
+  { path: 'edadGestacional', component: EdadGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Edad Gestacional' } },    
 
 //rev
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },

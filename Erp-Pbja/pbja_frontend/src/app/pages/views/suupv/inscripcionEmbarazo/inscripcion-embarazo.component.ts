@@ -1,9 +1,11 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { Inscripcion } from '../../../../entities/bja/inscripcion';
 import { Genero } from '../../../../entities/genero';
 import { Pais } from '../../../../entities/pais';
 import { TipoDocumento } from '../../../../entities/tipodocumento';
+import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 
 @Component({
   selector: 'app-inscripcion-embarazo',
@@ -16,16 +18,19 @@ export class InscripcionEmbarazoComponent implements OnInit {
   url: string = "/registroControlPaquete";
   urlVolver: any='/administradorSuppv';  
   embarazoEncontrado:boolean=false;
-  inscripcion: any;
+  inscripcion: Inscripcion= new Inscripcion();
   verCronograma:boolean=false;
-  beneficiario: any;
+  beneficiario: any={};
   modalOptions: NgbModalOptions;
   tituloModal:string='Datos Beneficiaria';
   embarazos: any=[];
   cronograma:any=[];
+  idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
 
   constructor(
-    private ngModal: NgbModal
+    private ngModal: NgbModal,
+    private route: ActivatedRoute,
+    private beneficiarioService: BeneficiarioService
   ) { 
     this.modalOptions = {
       backdrop: "static",
@@ -36,50 +41,17 @@ export class InscripcionEmbarazoComponent implements OnInit {
   }
 
   ngOnInit() {
-    this._poblarDatos();
+    this.getBeneficiario();
     this._listarEmbarazos();
   }
 
-  _poblarDatos(){
-    this.beneficiario={
-     "idpersona": 1083,
-     "nroDocumento": 9095580,
-     "complemento": "",
-     "nombres": "SUSI  ",
-     "primerApellido": "MAMANI",
-     "segundoApellido": "TANTANI",
-     "tercerApellido": "",
-     "correoElectronico": "",
-     "foto": null,
-     "telefono": null,
-     "celular": 0,
-     "direccion": "LOS TIGRES",
-     "fechaNacimiento": "1980-12-01",
-     "tipoSangre": null,
-     "extension": "LP",
-     "genero": {
-       "idParametrica": 1,
-       "descripcion": "FEMENINO",
-       "estado": true
-     },
-     "tipoDocumento": {
-       "idTipoDocumento": 1,
-       "tipoDocumento": "CEDULA DE IDENTIDAD",
-     },
-     "defuncion": false,
-     "pais": {
-       "idPais": 23,
-       "descripcionPais": "BOLIVIA",
-       "estado": true
-     },
-     "pioc": false,
-     "tipoMigrado": "MADRE",
-     "idBeneficiarioMigrado": 1872116696889000000,
-     "codigoUnicoMigrado": 904962308,
-     "edadPersona":"43 años y 3 meses",
-     "menorDeEdadMensaje":"BENEFICIARIA MAYOR DE EDAD"
-   }   
-  }
+  getBeneficiario() {
+    this.beneficiarioService.getBeneficiarioId(this.idpersona).subscribe((response) => {
+      this.beneficiario = response.beneficiario;  
+      this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
+      this.beneficiario.edadPersona = response.edadPersona;
+    });
+  } 
 
   _listarEmbarazos(){
     this.embarazos = [

@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.suppv.entities.entitiesSecondary.GestanteSuppv;
+import bo.gob.bja.suppv.entitiesSecondary.GestanteSuppv;
 import bo.gob.bja.suppv.services.IBeneficiarioService;
 import bo.gob.bja.suppv.services.IGestanteSuppvService;
 import java.time.LocalDate;
@@ -84,14 +84,9 @@ public class GestanteSuppvRestCtrl {
     public ResponseEntity<?> buscaGestanteSuppvPostgres(@PathVariable String documento,@PathVariable String nacimiento) {
         
         Date fechaNacimiento = Date.valueOf(nacimiento);
-
         Map<String, Object> response = new HashMap<>(); 
-        List<Beneficiario> beneficiario = beneficiarioService.findByDocumentoAndFechaNacimiento(documento, fechaNacimiento);
-        
-        System.out.println("entra al controlador gestanteSUPPV");
-        
-        System.out.println(beneficiario);
-        
+        List<Beneficiario> beneficiario = beneficiarioService.findByDocumentoAndFechaNacimiento(documento.trim(), fechaNacimiento);
+                
         try {
             if(!beneficiario.isEmpty()){
             
@@ -99,9 +94,7 @@ public class GestanteSuppvRestCtrl {
                 response.put("edadCadena", edadCadena(beneficiario.get(0).getFechaNacimiento()));
                 response.put("menorDeEdadMensaje", menosEdadMensaje(beneficiario.get(0).getFechaNacimiento()));                
                 response.put("origen", "Postgres");       
-                
-                System.out.println("entra al primero "+beneficiario);
-                
+                                
             }else{
                 Pais pais = new Pais();
                 pais.setIdPais(23L);
