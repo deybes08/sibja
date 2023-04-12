@@ -37,7 +37,7 @@
                     <div class="card-body">
                         
                         <div class="btn-group w-100">
-                            <a class="btn btn-default disabled"><h5>1 Registro Inscripción Embarazo</h5></a>
+                            <a class="btn btn-default disabled"><h5>1 Registro Habilitación Embarazo</h5></a>
                             <a class="btn btn-default disabled"><h5>2 Registo de Control y paquete</h5></a>
                             <a class="btn btn-default disabled"><h5>3 Persona Autorizada</h5></a>
                             <a class="btn btn-primary text-white"><h5>4 Finalizado</h5></a>
@@ -51,7 +51,7 @@
                                 </div>
                                 <div class="btn-group">
                                     <a class="btn btn-info text-white btn-lg"><i class="fa fa-print"></i> Formulario</a>
-                                    <a class="btn btn-success text-white btn-lg"><i class="fa fa-check"></i> Finalizar</a>
+                                    <a class="btn btn-success text-white btn-lg" [routerLink]="[urlDetalle, beneficiario.idpersona]"><i class="fa fa-check"></i> Finalizar</a>
                                     <a class="btn btn-danger text-white btn-lg" (click)="anular(anularInscripcion)"><i class="fa fa-times"></i> Anular</a>
                                 </div>
                             </div>

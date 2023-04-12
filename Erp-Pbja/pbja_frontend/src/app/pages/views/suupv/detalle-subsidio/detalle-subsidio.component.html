@@ -3,48 +3,25 @@
         <!-- Datos beneficiaria y subsidio -->
         <div class="row">
             <div class="col-md-5">
-                <div class="panel panel-info border height-panel">
+                <div class="panel panel-info border ">
                     <div class="panel-heading">
                         <b>Beneficiaria</b>
                     </div>
                     <div class="panel-body imagen-logo">
-                        <p class="text-muted mb-0">
-                            <i class="fa fa-user fa-lg align-middle text-black mr-2"> Nombre Completo:</i>
-                            VIRGINIA MAMANI HILARY
-                        </p>
-                        <p class="text-muted mb-0">
-                            <i class="fa fa-id-card fa-lg align-middle text-black mr-2"> Nro. Documento</i>
-                            987654 LP
-                        </p>
-                        <p class="text-muted mb-0">
-                            <i class="fa fa-birthday-cake fa-lg align-middle text-black mr-2"> Fecha de Nacimiento:</i>
-                            01/12/1990
-                        </p>
-                        <p class="text-muted mb-0">
-                            <i class="fa fa-mobile-alt fa-lg align-middle text-black mr-2"> Celular:</i>
-                            7543512
-                        </p>
-                        <p class="text-muted mb-0">
-                            <i class="fa fa-calendar fa-lg align-middle text-black mr-2"> Edad:</i>
-                            36 años y 4 meses
-                        </p>
-                        <div class="alert alert-warning mt-3 text-center" role="alert">
-                            <b class="">BENEFICIARIA MAYOR DE EDAD</b>
-                        </div>
-                        <div class="row">
-                            <button
-                                class="btn btn-info mr-1 boton"
-                                title="Memorandum"
-                            >
-                                <i class="fa fa-eye"></i>
-                                Ver mas ...
-                            </button>
-                        </div>
+                        <p><strong><i class="fa fa-user"></i> Nombre Completo:</strong> {{beneficiario.nombres}} {{beneficiario.primerApellido}} {{beneficiario.segundoApellido}} {{beneficiario.tercerApellido}}</p>
+                        <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento}}</p>
+                        <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento}}</p>
+                        <p><strong><i class="fa fa-phone"></i> Celular:</strong> {{beneficiario.celular}}</p>
+                        <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
+                        <div class="alert-warning" *ngIf="beneficiario.menorDeEdadMensaje.length != 0">
+                            <h5 class="p-5"><i class="fa fa-info-circle"></i> {{beneficiario.menorDeEdadMensaje}}</h5>
+                        </div>                        
+                        <a class="btn btn-info btn-sm text-white"><i class="fa fa-search"></i> Ver más...</a>           
                     </div>
                 </div>
             </div>
             <div class="col-md-7">
-                <div class="panel panel-info border height-panel">
+                <div class="panel panel-info border">
                     <div class="panel-heading">
                         <b>Subsidio</b>
                     </div>
@@ -130,7 +107,7 @@
                                         (click)="suspenderSubsidio(undefined, mSuspender)"
                                         >
                                         <i class="fa fa-power-off"> 
-                                            <span class="d-none d-lg-inline ml-1">Suspender</span>
+                                            <span class="d-none d-lg-inline ml-1">Causales de Baja</span>
                                         </i>
                                     </button>
                                 </div>

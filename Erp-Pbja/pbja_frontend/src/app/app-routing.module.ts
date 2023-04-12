@@ -51,7 +51,7 @@ const routes: Routes = [
   { path: 'puntoDistribucion', component: PuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Punto Distribucion' } },
   { path: 'tipoArea', component: TipoAreaComponent, canActivate: [AuthGuard], data: { title: 'Tipo de Área' } },
   { path: 'causaAutorizacionSubsidio', component: CausaAutorizacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Causa Autorizacion Subsidio' } },
-  { path: 'detalleSubsidio', component: DetalleSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Detalle Subsidio' } },
+  { path: 'detalleSubsidio/:idpersona', component: DetalleSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Detalle Subsidio' } },
   { path: 'administradorSuppv/:idpersona', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador SUPPV' } },
   { path: 'inscripcionEmbarazo/:idpersona', component: InscripcionEmbarazoComponent, canActivate: [AuthGuard], data: { title: 'Inscripción Embarazo' } },
   { path: 'registroControlPaquete/:idpersona', component: RegistroControlPaqueteComponent, canActivate: [AuthGuard], data: { title: 'Registro de Control y Paquete' } },

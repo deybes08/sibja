@@ -14,7 +14,7 @@ import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 })
 export class InscripcionEmbarazoComponent implements OnInit {
 
-  tituloPanel: string = "Inscripción Embarazo";
+  tituloPanel: string = "Habilitación Embarazo";
   url: string = "/registroControlPaquete";
   urlVolver: any='/administradorSuppv';  
   embarazoEncontrado:boolean=false;

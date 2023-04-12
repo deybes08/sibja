@@ -6,6 +6,8 @@ import { ReporteTicketService } from '../reporte/reporte-ticket.service';
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
 import Swal from 'sweetalert2';
+import { ActivatedRoute } from '@angular/router';
+import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -29,9 +31,15 @@ export class DetalleSubsidioComponent implements OnInit {
 
   cargandoReporte: boolean = false;
 
+  idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  beneficiario:any={};
+  tituloModal:string = 'Ver Datos Beneficiaria';
+
   constructor(
     private ngModal:NgbModal,
-    private reporteTicketService: ReporteTicketService
+    private reporteTicketService: ReporteTicketService,
+    private route: ActivatedRoute,
+    private beneficiarioService: BeneficiarioService
   ) { }
 
   ngOnInit() {
@@ -47,7 +55,16 @@ export class DetalleSubsidioComponent implements OnInit {
       keyboard: false,
       size: 'xl'
     };
+    this.getBeneficiario();
   }
+
+  getBeneficiario() {
+    this.beneficiarioService.getBeneficiarioId(this.idpersona).subscribe((response) => {
+      this.beneficiario = response.beneficiario;  
+      this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
+      this.beneficiario.edadPersona = response.edadPersona;
+    });
+  } 
 
   amPaquete(paquete, mPaquete) {
     this.ngModal.open(mPaquete, this.modalOptions);
@@ -115,5 +132,11 @@ export class DetalleSubsidioComponent implements OnInit {
 
   close() {
     this.ngModal.dismissAll();
+  }
+
+  verDatos(item, datosBeneficiario) {
+    this.tituloModal = "Datos de la Gestante";
+    this.beneficiario = item;    
+    this.ngModal.open(datosBeneficiario, this.modalOptions);    
   }
 }

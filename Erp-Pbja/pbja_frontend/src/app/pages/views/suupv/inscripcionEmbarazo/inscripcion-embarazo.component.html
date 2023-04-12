@@ -37,7 +37,7 @@
                     <div class="card-body">
                         
                         <div class="btn-group w-100">
-                            <a class="btn btn-primary text-white"><h5>1 Registro Inscripción Embarazo</h5></a>
+                            <a class="btn btn-primary text-white"><h5>1 Registro Habilitación Embarazo</h5></a>
                             <a class="btn btn-default disabled"><h5>2 Registo de Control y paquete</h5></a>
                             <a class="btn btn-default disabled"><h5>3 Persona Autorizada</h5></a>
                             <a class="btn btn-default disabled"><h5>4 Finalizado</h5></a>
@@ -106,7 +106,7 @@
                                                             >
                                                         </div>   
                                                         <div class="form-group">
-                                                            <label for="genero">Tipo de paquete</label>
+                                                            <label for="genero">Área donde pertenence</label>
                                                             <select 
                                                             class="form-control" 
                                                             name="tipo_paquete"                                                             
@@ -204,6 +204,9 @@
                                                     <strong>Para registrar los datos de paquete, debe verificar la fecha de control del médico</strong>
                                                 </div>
                                                 <div class="table-responsive" [hidden]="!verCronograma">
+                                                    <div class="alert alert-danger">
+                                                        <h5><i class="fa fa-exclamation-triangle"></i> El cronograma se calcula por semanas</h5>
+                                                    </div>
                                                     <table class="table table-condensed table-bordered">
                                                         <thead>
                                                             <tr>
