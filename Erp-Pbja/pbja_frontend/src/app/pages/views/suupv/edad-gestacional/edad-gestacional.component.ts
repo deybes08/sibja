@@ -92,7 +92,7 @@ export class EdadGestacionalComponent implements OnInit {
       swal.fire({
         title: 'Nuevo Registro',
         html:
-        `<b>${response.edadGestacional.mesGestacion}</b> : ${response.mensaje}`,
+        `<b>${response.edadGestacional.descripcion}</b> : ${response.mensaje}`,
         icon: 'success',
         confirmButtonColor: '#3085d6',
         confirmButtonText: 'Si'
