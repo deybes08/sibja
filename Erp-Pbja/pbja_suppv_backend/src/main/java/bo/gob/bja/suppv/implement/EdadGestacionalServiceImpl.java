@@ -46,4 +46,9 @@ public class EdadGestacionalServiceImpl implements IEdadGestacionalService{
     public Page<EdadGestacional> findByMesGestacion(String mesGestacion, Pageable pageable) {
         return edadGestacionalDao.findByMesGestacion(mesGestacion, pageable);
     }
+
+    @Override
+    public List<EdadGestacional> findEdadGestacionalMayorCuartoMes() {
+        return edadGestacionalDao.findEdadGestacionalMayorCuartoMes();
+    }
 }
