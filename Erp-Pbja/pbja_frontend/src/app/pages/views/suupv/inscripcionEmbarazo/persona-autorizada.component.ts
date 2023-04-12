@@ -26,7 +26,7 @@ export class PersonaAutorizadaComponent implements OnInit {
   buscarBeneficiario :any={};
   cargando:boolean=false;
   beneficiarios: Beneficiario[];
-  beneficiario:any={};
+  beneficiario:any;
   nuevaPersona:any={};
   modalOptions: NgbModalOptions;
   modalOptionsMd: NgbModalOptions;

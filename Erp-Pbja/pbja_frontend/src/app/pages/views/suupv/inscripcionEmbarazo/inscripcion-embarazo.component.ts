@@ -20,7 +20,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   embarazoEncontrado:boolean=false;
   inscripcion: Inscripcion= new Inscripcion();
   verCronograma:boolean=false;
-  beneficiario: any={};
+  beneficiario: any;
   modalOptions: NgbModalOptions;
   tituloModal:string='Datos Beneficiaria';
   embarazos: any=[];

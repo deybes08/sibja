@@ -17,7 +17,7 @@ export class FinalizadoComponent implements OnInit {
   urlNuevoRegistro: string = "/inscripcionEmbarazo";
   urlVolver: string='/personaAutorizada'; 
   urlDetalle: string='/detalleSubsidio'; 
-  beneficiario:any={};
+  beneficiario:any;
   modalOptions: NgbModalOptions;
   modalOptionsMd: NgbModalOptions;
   tituloModal:string;

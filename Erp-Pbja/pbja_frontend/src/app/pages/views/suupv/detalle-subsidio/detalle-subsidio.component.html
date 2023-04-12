@@ -1,5 +1,5 @@
 <panel title="{{tituloPanel}}" >
-    <div class="panel-body">
+    <div class="panel-body" *ngIf="beneficiario">
         <!-- Datos beneficiaria y subsidio -->
         <div class="row">
             <div class="col-md-5">
@@ -15,7 +15,8 @@
                         <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
                         <div class="alert-warning" *ngIf="beneficiario.menorDeEdadMensaje.length != 0">
                             <h5 class="p-5"><i class="fa fa-info-circle"></i> {{beneficiario.menorDeEdadMensaje}}</h5>
-                        </div>                        
+                        </div>        
+                        <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, beneficiario.idpersona]"><i class="fa fa-arrow-left"></i> Volver</a>                
                         <a class="btn btn-info btn-sm text-white"><i class="fa fa-search"></i> Ver más...</a>           
                     </div>
                 </div>
@@ -218,9 +219,9 @@
                             <h5>Nro. Formulario: 98745</h5>
                         </div>
                         <div class="row mb-2">
-                            <b class="mr-2">Fecha Control Medico:</b> 17/08//2023 <br>
+                            <b class="mr-2">Fecha Control Médico:</b> 17/08//2023 <br>
                                 <b class="alert alert-warning mt-3 text-center col-md-12">
-                                    Fecha limite de recojo del paquete: 
+                                    Fecha límite de recojo del paquete: 
                                     <br>14/05/2023
                                 </b>
                         </div>
@@ -292,6 +293,14 @@
             </div>
         </div>
     </div>
+
+    <div class="alert alert-info m-t-10 text-center" *ngIf="!beneficiario">
+        <span class="align-bottom">
+            <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+            <b class="ml-3">CARGANDO INFORMACION ...</b>
+        </span>          
+    </div>
+    
 </panel>
 
 <!-- Registro de Nuevo, Modificacion de un Paquete -->
@@ -327,7 +336,7 @@
                             </select>
                         </div>
                         <div class="col-md-4">
-                            <label>Fecha control medico:</label>
+                            <label>Fecha control médico:</label>
                             <input 
                             type="date"
                             class="form form-control">
@@ -354,7 +363,7 @@
                             </table>
                         </div>
                         <div class="alert col-md-12 alert-warning mt-3 text-center" role="alert">
-                            <b class="">Fecha limite de recojo del paquete: 14/05/2023</b>
+                            <b class="">Fecha límite de recojo del paquete: 14/05/2023</b>
                         </div>
                     </div>
                 </form>
@@ -393,7 +402,7 @@
         <form #myForm="ngForm">
             <div class="form-row">
                 <div class="col-md-12">
-                    <label>Fecha control medico:</label>
+                    <label>Fecha control médico:</label>
                     <input 
                     type="date"
                     class="form form-control">
@@ -439,7 +448,7 @@
                     <select
                     class="form form-control">
                         <option value="">Selecciones ...</option>
-                        <option value="1">OBITO FETAL</option>
+                        <option value="1">ÓBITO FETAL</option>
                         <option value="2">PERCEPCION DE SEGURO A</option>
                     </select>
                 </div>

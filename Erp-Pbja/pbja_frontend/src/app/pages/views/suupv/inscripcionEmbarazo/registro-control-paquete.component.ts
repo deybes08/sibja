@@ -20,7 +20,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   urlVolver: any='/inscripcionEmbarazo'; 
   inscripcion: any={};
   establecimientos: any = [];
-  beneficiario:any={};
+  beneficiario:any;
   modalOptions: NgbModalOptions;
   modalOptionsMd: NgbModalOptions;
   tituloModal:string;

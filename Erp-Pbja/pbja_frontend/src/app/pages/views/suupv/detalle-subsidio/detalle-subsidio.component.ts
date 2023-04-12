@@ -19,7 +19,7 @@ export class DetalleSubsidioComponent implements OnInit {
   tituloPanel: string = 'Detalle Subsidio';
   tituloModalPaquete: string = 'Nuevo paquete';
   tituloFinalizarSubsidio: string = 'Finalizar subsidio'; 
-  tituloSuspenderSubsidio: string = 'Suspender subsidio';
+  tituloSuspenderSubsidio: string = 'Causales de baja';
   reporteUrl: string;
   tituloReporte: string = 'Reporte ticket subsidio';
 
@@ -32,8 +32,9 @@ export class DetalleSubsidioComponent implements OnInit {
   cargandoReporte: boolean = false;
 
   idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
-  beneficiario:any={};
+  beneficiario:any;
   tituloModal:string = 'Ver Datos Beneficiaria';
+  urlVolver: string='/finalizado'; 
 
   constructor(
     private ngModal:NgbModal,
@@ -60,6 +61,7 @@ export class DetalleSubsidioComponent implements OnInit {
 
   getBeneficiario() {
     this.beneficiarioService.getBeneficiarioId(this.idpersona).subscribe((response) => {
+     
       this.beneficiario = response.beneficiario;  
       this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
       this.beneficiario.edadPersona = response.edadPersona;

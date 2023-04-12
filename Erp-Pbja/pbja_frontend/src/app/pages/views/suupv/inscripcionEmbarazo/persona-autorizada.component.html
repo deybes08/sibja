@@ -47,7 +47,7 @@
                             <div class="panel-body" [hidden]="!pregunta">
                                <div class="alert alert-warning">
                                     <div class="row">
-                                        <div class="col-md-4">
+                                        <div class="col-md-6">
                                             <h5>¿Este paquete será recogido por la beneficiaria?</h5>                                    
                                         </div>
                                         <div class="col-md-4">
@@ -550,35 +550,33 @@
                                     <b class="text-danger">*</b>
                                     <label for="documento">Documento</label>
                                     <input
-                                    type="text" 
-                                    [(ngModel)]="nuevaPersona.nroDocumento"
-                                    name="documento" 
-                                    class="form-control"
-                                    placeholder="Documento" 
-                                    #documento="ngModel"
-                                    [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
-                                    'is-valid':documento?.valid}" 
-                                    (ngModelChange)="nuevaPersona.nroDocumento = $event.toUpperCase()" 
-                                    required>
+                                        type="text" 
+                                        [(ngModel)]="nuevaPersona.nroDocumento"
+                                        name="documento" 
+                                        class="form-control"
+                                        placeholder="Documento" 
+                                        #documento="ngModel"
+                                        [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
+                                        'is-valid':documento?.valid}" 
+                                        (ngModelChange)="nuevaPersona.nroDocumento = $event.toUpperCase()" 
+                                        required>
                                     <div class="invalid-feedback">
                                         <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
                                     </div>
                                 </div>
 
-                                <div class="col-md-3" *ngIf="mostrarComplemento == true">
+                                <div class="col-md-3" *ngIf="verElementosCi == true">
                                     <label for="complemento">Complemento</label>
                                     <input
-                                    type="text" 
-                                    [(ngModel)]="nuevaPersona.complemento"
-                                    name="complemento" 
-                                    class="form-control" 
-                                    #complemento="ngModel"
-                                    [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
-                                    'is-valid':complemento?.valid}" 
-                                    required>
+                                        type="text" 
+                                        [(ngModel)]="nuevaPersona.complemento"
+                                        name="complemento" 
+                                        class="form-control" 
+                                        #complemento="ngModel"
+                                    >
                                 </div>
                 
-                                <div class="col-md-4" *ngIf="mostrarExtension == true">
+                                <div class="col-md-4" *ngIf="verElementosCi == true">
                                     <b class="text-danger">*</b>
                                     <label for="expedido">Expedido en:</label>
                                     <select 
@@ -777,19 +775,7 @@
                             </div>
                             <p>
                             <div class="row">
-                                <div class="col-md-2">
-                                    <label>Pueblo Indigena Originario Campesino (PIOC)</label>
-                                </div>
-                                <div class="col-md-1">
-                                    <select 
-                                    name="pioc" 
-                                    class="form-control" 
-                                    [(ngModel)]="nuevaPersona.pioc" 
-                                    #pioc="ngModel">
-                                        <option value="true">SI</option>
-                                        <option value="false">NO</option>
-                                    </select>
-                                </div>
+                              
                                 <div class="col-md-1">
                                     <b class="text-danger">*</b><label>Dirección</label>
                                 </div>
