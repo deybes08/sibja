@@ -123,8 +123,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.getReporteBeneficiaria();
   }
 
-  getReporteBeneficiaria() {
-    
+  getReporteBeneficiaria() {    
     this.reporteBeneficiaria.getReporteBeneficiariaPdf(this.idpersona).pipe(
       catchError(e => {
         Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
