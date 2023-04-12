@@ -157,4 +157,10 @@ public class CentroSaludRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
 
     }
+    
+    @GetMapping("/centroSalud/centrosSaludAsignadosMedico/{idpersona}")
+    public List<CentroSalud> findAllCentrosSaludAsignadosMedico(@PathVariable Long idpersona){
+
+        return centroSaludService.findAllCentrosSaludAsignadosMedico(idpersona);
+    }
 }

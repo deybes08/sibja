@@ -114,7 +114,7 @@
                           <th>F.U.M.</th>  
                           <th>Establecimeinto</th>  
                           <th>Medico</th>           
-                          <th>Observacion</th>   
+                          <th>Opción</th>   
                       </tr>
                   </thead>
                   <tbody>
@@ -149,35 +149,35 @@
                         <table class="table table-hover table-stripet">
                           <thead>
                               <tr class="table-success">
-                                  <th>Nro.</th>
-                                  <th>Nro Formulario</th>  
-                                  <th>F.U.M.</th>  
-                                  <th>Embarazo</th> 
-                                  <th>Departamento</th>  
-                                  <th>Municipio</th>  
-                                  <th>Tipo Area</th>   
-                                  <th>Estado</th>  
+                                  <th class="text-center">Nro.</th>
+                                  <th class="text-center">Nro Formulario</th>  
+                                  <th class="text-center">F.U.M.</th>  
+                                  <th class="text-center">Embarazo</th> 
+                                  <th class="text-center"> Departamento</th>  
+                                  <th class="text-center">Municipio</th>  
+                                  <th class="text-center">Tipo Area</th>   
+                                  <th class="text-center">Estado</th>  
                               </tr>
                           </thead>
                           <tbody>
                               <tr>
-                                <td rowspan="3" class="p-t-40">{{i + 1}}</td>
-                                <td rowspan="3" class="p-t-40">{{formularioVerificado.nroFormulario}}</td>
-                                <td rowspan="3" class="p-t-40">{{formularioVerificado.fum}}</td>
-                                <td>{{formularioVerificado.embarazo}}</td>    
-                                <td>{{formularioVerificado.departamento}}</td>
-                                <td>{{formularioVerificado.municipio}}</td>   
-                                <td>{{formularioVerificado.tipoArea}}</td> 
+                                <td rowspan="3" class="p-t-40 text-center">{{i + 1}}</td>
+                                <td rowspan="3" class="p-t-40 text-center">{{formularioVerificado.nroFormulario}}</td>
+                                <td rowspan="3" class="p-t-40 text-center">{{formularioVerificado.fum}}</td>
+                                <td class="text-center">{{formularioVerificado.embarazo}}</td>    
+                                <td class="text-center">{{formularioVerificado.departamento}}</td>
+                                <td class="text-center">{{formularioVerificado.municipio}}</td>   
+                                <td class="text-center">{{formularioVerificado.tipoArea}}</td> 
                                 <td rowspan="3" class="p-t-40">
                                   <a href="javascript:void(0)" class="btn btn-sm btn-success p-5" (click)="getDetalleFormulario(formularioVerificado)" title="Ver Formulario"><i class="fa fa-check-circle"> Ver Formulario</i></a>
                                 </td>  
                               </tr>  
 
                               <tr>
-                                <th>Datos Paq Nro 1</th>  
-                                <th>Datos Paq Nro 2</th> 
-                                <th>Datos Paq Nro 3</th>  
-                                <th>Datos Paq Nro 4</th>        
+                                <th class="text-center">Datos Paq Nro 1</th>  
+                                <th class="text-center">Datos Paq Nro 2</th> 
+                                <th class="text-center">Datos Paq Nro 3</th>  
+                                <th class="text-center">Datos Paq Nro 4</th>        
                               </tr>
 
                               <tr>                            

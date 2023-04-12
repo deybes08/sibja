@@ -1,0 +1,20 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs';
+import { environment } from '../../../../../environments/environment';
+import { CentroSalud } from '../../../../entities/centroSalud';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class CentroSaludService {
+
+  private host = `${environment.host_registrarSistema}/api/centroSalud`;
+
+  constructor(private http: HttpClient) { }
+
+
+  getAllCentrosSaludByMedico(idpersona:number): Observable<CentroSalud[]> {
+    return this.http.get<CentroSalud[]>(`${this.host}/centrosSaludAsignadosMedico/${idpersona}`);
+  }
+}

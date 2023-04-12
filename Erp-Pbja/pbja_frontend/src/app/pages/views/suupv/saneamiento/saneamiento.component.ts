@@ -11,6 +11,7 @@ import { BeneficiarioSuppvDTO } from '../../../../entities/suppv/beneficiarioSup
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { FormulariosSuppvVerificadosDTO } from '../../../../entities/suppv/formulariosSuppvVerificadoDTO';
 import { Router } from '@angular/router';
+import { CentroSaludService } from '../../services/centro-salud/centro-salud.service';
 
 @Component({
   selector: 'app-saneamiento',
@@ -47,7 +48,7 @@ export class SaneamientoComponent implements OnInit {
   totalPages:number;
   pageSize:number;
 
-  constructor(private loginService : LoginService, private usuarioService: UsuarioService, private asignacionCentroSaludService: AsignacionCentroSaludService,
+  constructor(private loginService : LoginService, private usuarioService: UsuarioService, private centroSaludService: CentroSaludService,
     private saneamientoService: SaneamientoService,private ngModal:NgbModal, private router:Router) { 
       this.modalOptions = {
         backdrop: 'static',
@@ -71,7 +72,7 @@ export class SaneamientoComponent implements OnInit {
   }
 
   getAllCentroSaluds() {
-    this.asignacionCentroSaludService.getAllCentrosSaludByMedico(this.dusuario.persona.idpersona)
+    this.centroSaludService.getAllCentrosSaludByMedico(this.dusuario.persona.idpersona)
     .subscribe((response) => {
       this.dcentroSaluds = response;
     });
