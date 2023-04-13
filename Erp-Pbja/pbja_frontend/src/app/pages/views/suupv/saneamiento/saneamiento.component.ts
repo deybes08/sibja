@@ -90,6 +90,7 @@ export class SaneamientoComponent implements OnInit {
       this.mostrar = true;
 
       this.dBeneficiarioSuppvDTOs = response.content;
+      console.log(response);
       this.itemsPage = response.pageable.pageSize;
       this.currenPage = response.pageable.pageNumber+1;
       this.totalElements = response.totalElements;
