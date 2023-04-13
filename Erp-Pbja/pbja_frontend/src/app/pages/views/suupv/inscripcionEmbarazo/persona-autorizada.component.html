@@ -52,7 +52,7 @@
                                         </div>
                                         <div class="col-md-4">
                                             <a class="btn btn-default mr-3" [routerLink]="[url, beneficiario.idpersona]">SI</a>
-                                            <a class="btn btn-default" (click)="buscador()">NO</a>
+                                            <a class="btn btn-default" (click)="verBuscador()">NO</a>
                                         </div>                                    
                                     </div>                                
                                </div>
@@ -519,7 +519,7 @@
         <p><strong>Celular:</strong> {{personaAutorizadaElegida.celular}}</p>
         <hr>
         <div class="alert alert-warning">
-            <p>¿Esta seguro que desea confirmar a la persona autorizada?</p>
+            <p>¿Está seguro que desea confirmar a la <strong>Persona Autorizada</strong>?</p>
         </div>
     </div>
     <div class="modal-footer">  

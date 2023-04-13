@@ -79,7 +79,6 @@ import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/e
 import { SaneamientoComponent } from './pages/views/suupv/saneamiento/saneamiento.component';
 import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/correcionFormulario/correcionFormulario.component';
 
-
 @NgModule({
   declarations: [
     AppComponent,
@@ -142,7 +141,7 @@ import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/co
     MatMomentDateModule,
     MatInputModule,
     //nzselect
-    NzSelectModule,
+    NzSelectModule
   ],
   providers: [
     Title,

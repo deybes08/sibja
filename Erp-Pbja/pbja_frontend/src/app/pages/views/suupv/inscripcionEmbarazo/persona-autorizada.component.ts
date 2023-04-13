@@ -106,15 +106,8 @@ export class PersonaAutorizadaComponent implements OnInit {
     
   } 
 
-  buscador(){
+  verBuscador(){
     this.pregunta = false;
-
-  }
-
-  verDatos(item, datosBeneficiario) {
-    this.tituloModal = "Datos de la Gestante";
-    this.beneficiario = item;    
-    this.ngModal.open(datosBeneficiario, this.modalOptions);    
   }
   
   close() {
@@ -152,7 +145,7 @@ export class PersonaAutorizadaComponent implements OnInit {
 
   confirmarPersonaModal(item, confirmarPersonaAutorizada){
     this.personaAutorizadaElegida = item;
-    this.tituloModal = "Confirmar Nueva Persona";    
+    this.tituloModal = "Confirmar Persona Autorizada";    
     this.ngModal.open(confirmarPersonaAutorizada, this.modalOptionsMd);  
   }
 

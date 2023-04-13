@@ -14,9 +14,21 @@ export class CorresponsabilidadSuppvService {
   private host = `${environment.host}/api/corresponsabilidadSuppv`;
 
   constructor(private http: HttpClient) { }
-  
+
   //revisar la optencion de datos del sqlserver
- /* getbuscaGestanteSuppvCorresponsabilidad(idGestante: Number): Observable<CorresponsabilidadSuppv[]> {
-    return this.http.get<CorresponsabilidadSuppv[]>(`${this.host}/buscarCorresponsabilidad/${idGestante}`);
-  }*/
+  /* getbuscaGestanteSuppvCorresponsabilidad(idGestante: Number): Observable<CorresponsabilidadSuppv[]> {
+     return this.http.get<CorresponsabilidadSuppv[]>(`${this.host}/buscarCorresponsabilidad/${idGestante}`);
+   }*/
+
+  buscarCorresponsabilidadesMadre(id: number): Observable<any> {
+
+    return this.http.get<any>(`${this.host}/buscarCorresponsabilidadesMadre/${id}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
 }
