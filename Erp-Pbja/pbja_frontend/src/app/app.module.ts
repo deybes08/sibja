@@ -69,6 +69,7 @@ import { TipoBeneficiarioComponent } from './pages/views/suupv/tipo-beneficiario
 import { TipoEmbarazoComponent } from './pages/views/suupv/tipo-embarazo/tipo-embarazo.component';
 import { SaneamientoComponent } from './pages/views/suupv/saneamiento/saneamiento.component';
 import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/correcionFormulario/correcionFormulario.component';
+import { TipoAreaComponent } from './pages/views/suupv/tipo-area/tipo-area.component';
 
 
 @NgModule({
@@ -97,6 +98,7 @@ import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/co
     BeneficiarioComponent,
     TipoBeneficiarioComponent,
     TipoEmbarazoComponent,
+    TipoAreaComponent,
     SaneamientoComponent,
     CorrecionFormularioComponent
   ],
