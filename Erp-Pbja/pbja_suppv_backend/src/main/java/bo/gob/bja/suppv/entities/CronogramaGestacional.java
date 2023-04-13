@@ -31,6 +31,7 @@ public class CronogramaGestacional implements Serializable{
     private LocalDate desde;
     private LocalDate hasta;
     private LocalDate fechaControl;
+    private Integer nroPaquete;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
