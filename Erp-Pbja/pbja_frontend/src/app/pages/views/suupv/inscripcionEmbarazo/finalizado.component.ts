@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { Genero } from '../../../../entities/genero';
-import { Pais } from '../../../../entities/pais';
-import { TipoDocumento } from '../../../../entities/tipodocumento';
+import { catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
+import Swal from 'sweetalert2';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
+import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
 
 @Component({
   selector: 'app-finalizado',
@@ -15,18 +16,23 @@ export class FinalizadoComponent implements OnInit {
 
   tituloPanel: string = "Finalizado";
   urlNuevoRegistro: string = "/inscripcionEmbarazo";
-  urlVolver: any='/personaAutorizada'; 
-  beneficiario:any={};
+  urlVolver: string='/personaAutorizada'; 
+  urlDetalle: string='/detalleSubsidio'; 
+  beneficiario:any;
   modalOptions: NgbModalOptions;
   modalOptionsMd: NgbModalOptions;
   tituloModal:string;
   idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
   anulacion:any={};
+  cargandoReporte:boolean=false;
+  reporteUrl: string;
+  modalOptionsPdf: NgbModalOptions;
 
   constructor(
     private ngModal: NgbModal,
     private route: ActivatedRoute,
-    private beneficiarioService: BeneficiarioService
+    private beneficiarioService: BeneficiarioService,
+    private reporteBeneficiaria: ReporteBeneficiariaService
   ) { 
     this.modalOptions = {
       backdrop: "static",
@@ -39,6 +45,12 @@ export class FinalizadoComponent implements OnInit {
       backdropClass: "customBackdrop",
       keyboard: false,
       size: "md",
+    };
+    this.modalOptionsPdf = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: 'xl'
     };
    }
 
@@ -53,12 +65,6 @@ export class FinalizadoComponent implements OnInit {
       this.beneficiario.edadPersona = response.edadPersona;
     });
   } 
-
-  verDatos(item, datosBeneficiario) {
-    this.tituloModal = "Datos de la Gestante";
-    this.beneficiario = item;    
-    this.ngModal.open(datosBeneficiario, this.modalOptions);    
-  }
   
   close() {
     this.ngModal.dismissAll();
@@ -69,21 +75,43 @@ export class FinalizadoComponent implements OnInit {
     this.ngModal.open(anularInscripcion, this.modalOptionsMd);    
   }
 
-  compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idTipoDocumento === o2.idTipoDocumento;
+  getCargarReporte(mPdf) {
+    this.ngModal.open(mPdf, this.modalOptionsPdf);
+    this.cargandoReporte = true;
+    this.deletehijo();
   }
 
-  compararGenero(o1: Genero, o2: Genero): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idParametrica === o2.idParametrica;
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteBeneficiaria();
   }
 
-  compararPais(o1: Pais, o2: Pais): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idPais === o2.idPais;
+  getReporteBeneficiaria() {
+    
+    this.reporteBeneficiaria.getReporteBeneficiariaPdf(this.idpersona).pipe(
+      catchError(e => {
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
+  }
+
+  visualizarReporte() {
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte);
   }
 }

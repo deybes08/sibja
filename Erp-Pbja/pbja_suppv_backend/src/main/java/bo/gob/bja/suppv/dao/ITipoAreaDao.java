@@ -1,6 +1,5 @@
 package bo.gob.bja.suppv.dao;
 
-
 import java.util.List;
 
 import org.springframework.data.domain.Page;
@@ -16,8 +15,8 @@ public interface ITipoAreaDao extends JpaRepository<TipoArea, Long> {
             + "on parametricas.id_parametrica = tipo_area.id_parametrica \n"
             + "WHERE descripcion like concat('%', :descripcion, '%') \n"
             + "ORDER BY parametricas.id_parametrica", countQuery = "SELECT count(*) FROM rrhh.parametricas inner join nucleo_bono.tipo_area \n"
-                    + "on parametricas.id_parametrica = tipo_area.id_parametrica \n"
-                    + "WHERE descripcion like concat('%', :descripcion, '%')", nativeQuery = true)
+            + "on parametricas.id_parametrica = tipo_area.id_parametrica \n"
+            + "WHERE descripcion like concat('%', :descripcion, '%')", nativeQuery = true)
     Page<TipoArea> findTipoAreaByDescripcion(String descripcion, Pageable pageable);
 
     List<TipoArea> findByEstadoTrue();

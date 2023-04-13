@@ -21,16 +21,46 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.suppv.entities.Beneficiario;
 import bo.gob.bja.suppv.services.IBeneficiarioService;
+import java.io.File;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.sql.Connection;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.Period;
+import javax.servlet.http.HttpServletResponse;
+import javax.sql.DataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.util.ResourceUtils;
 
 @RestController
 @RequestMapping("/api")
 public class BeneficiarioRestCtrl {
+    
+    @Autowired
+    @Qualifier("primaryDataSource")
+    private DataSource primaryDataSource;
+
+    @Value("${ruta.logo}")
+    private String rutalogo;
+
+    @Value("${ruta.reporte}")
+    private String rutareporte;
 
     @Autowired
     private IBeneficiarioService beneficiarioService;
-
+    
+    private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReporteTicketSubsidioRestCtrl.class);
+    
     // revisar la busqueda a beneficiaros en la base de datos postgres
 
     @Value("${ruta.archivos}")
@@ -195,4 +225,41 @@ public class BeneficiarioRestCtrl {
         }
         return mensaje;
     }
+    
+    @GetMapping("beneficiario/beneficiarioPDF/{id}")
+    public void reporteBeneficiario(@PathVariable Long id,HttpServletResponse response) throws JRException, IOException, SQLException {
+
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
+
+        Path reporte = Paths.get(rutareporte + "/beneficiaria").resolve("beneficiaria.jrxml").toAbsolutePath();
+        File file = ResourceUtils.getFile(reporte.toString());
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();
+
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("tipo", "pdf");
+        datos.put("id", id);
+
+
+        try ( Connection conexion = primaryDataSource.getConnection();) {
+
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
+
+            response.setContentType("application/x-pdf");
+
+            response.setHeader("Content-disposition", "inline; filename=beneficiaria.pdf");
+
+            OutputStream outStream = response.getOutputStream();
+
+            JasperExportManager.exportReportToPdfStream(jasperPrint, outStream);
+
+        } catch (JRException | SQLException e) {
+            e.printStackTrace();
+            logger.error("Error");
+            logger.error(e.toString());
+        }
+    }
+    
 }

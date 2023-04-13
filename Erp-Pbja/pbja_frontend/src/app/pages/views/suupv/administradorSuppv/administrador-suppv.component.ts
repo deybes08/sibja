@@ -1,12 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { Beneficiario } from '../../../../entities/bja/beneficiario';
-import { Genero } from '../../../../entities/genero';
-import { Pais } from '../../../../entities/pais';
-import { TipoDocumento } from '../../../../entities/tipodocumento';
 import { ActivatedRoute } from "@angular/router";
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { SubsidioService } from '../../services/subsidio/subsidio.service';
+import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
+import { catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -23,19 +23,29 @@ export class AdministradorSuppvComponent implements OnInit {
   modalOptions: NgbModalOptions;
   urlVolver: any='/beneficiario'; 
   subsidioActivo:boolean=false;
-  idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  idPersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  cargandoReporte:boolean=false;
+  reporteUrl: string;
+  modalOptionsPdf: NgbModalOptions;
 
   constructor(
     private ngModal: NgbModal,
     private route: ActivatedRoute,
     private beneficiarioService: BeneficiarioService,
-    private subsidioService: SubsidioService
+    private subsidioService: SubsidioService,
+    private reporteBeneficiaria: ReporteBeneficiariaService
   ) { 
     this.modalOptions = {
       backdrop: "static",
       backdropClass: "customBackdrop",
       keyboard: false,
       size: "xl",
+    };
+    this.modalOptionsPdf = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: 'xl'
     };
   }
 
@@ -45,7 +55,7 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   getBeneficiario() {
-    this.beneficiarioService.getBeneficiarioId(this.idpersona).subscribe((response) => {
+    this.beneficiarioService.getBeneficiarioId(this.idPersona).subscribe((response) => {
       this.beneficiario = response.beneficiario;  
       this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
       this.beneficiario.edadPersona = response.edadPersona;
@@ -53,40 +63,55 @@ export class AdministradorSuppvComponent implements OnInit {
   }  
 
   verificarSubsidioActivo() {
-    this.subsidioService.verificarSubsidio(this.idpersona).subscribe((response) => {
+    this.subsidioService.verificarSubsidio(this.idPersona).subscribe((response) => {
       if(response.length>0){
         this.subsidioActivo=true;
       }      
     });
   } 
-
-  verDatos(item, datosBeneficiario) {
-    this.tituloModal = "Datos de la Gestante";
-    this.beneficiario = item;    
-    this.ngModal.open(datosBeneficiario, this.modalOptions);    
-  }
   
   close() {
     this.ngModal.dismissAll();
   }
 
-  compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idTipoDocumento === o2.idTipoDocumento;
+  getCargarReporte(mPdf) {
+    this.ngModal.open(mPdf, this.modalOptionsPdf);
+    this.cargandoReporte = true;
+    this.deletehijo();
   }
 
-  compararGenero(o1: Genero, o2: Genero): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idParametrica === o2.idParametrica;
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteBeneficiaria();
   }
 
-  compararPais(o1: Pais, o2: Pais): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idPais === o2.idPais;
+  getReporteBeneficiaria() {
+    
+    this.reporteBeneficiaria.getReporteBeneficiariaPdf(this.idPersona).pipe(
+      catchError(e => {
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
   }
 
+  visualizarReporte() {
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte);
+  }
 
 }

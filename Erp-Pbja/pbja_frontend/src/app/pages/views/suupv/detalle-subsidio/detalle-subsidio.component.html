@@ -1,50 +1,28 @@
 <panel title="{{tituloPanel}}" >
-    <div class="panel-body">
+    <div class="panel-body" *ngIf="beneficiario">
         <!-- Datos beneficiaria y subsidio -->
         <div class="row">
             <div class="col-md-5">
-                <div class="panel panel-info border height-panel">
+                <div class="panel panel-info border ">
                     <div class="panel-heading">
                         <b>Beneficiaria</b>
                     </div>
                     <div class="panel-body imagen-logo">
-                        <p class="text-muted mb-0">
-                            <i class="fa fa-user fa-lg align-middle text-black mr-2"> Nombre Completo:</i>
-                            VIRGINIA MAMANI HILARY
-                        </p>
-                        <p class="text-muted mb-0">
-                            <i class="fa fa-id-card fa-lg align-middle text-black mr-2"> Nro. Documento</i>
-                            987654 LP
-                        </p>
-                        <p class="text-muted mb-0">
-                            <i class="fa fa-birthday-cake fa-lg align-middle text-black mr-2"> Fecha de Nacimiento:</i>
-                            01/12/1990
-                        </p>
-                        <p class="text-muted mb-0">
-                            <i class="fa fa-mobile-alt fa-lg align-middle text-black mr-2"> Celular:</i>
-                            7543512
-                        </p>
-                        <p class="text-muted mb-0">
-                            <i class="fa fa-calendar fa-lg align-middle text-black mr-2"> Edad:</i>
-                            36 años y 4 meses
-                        </p>
-                        <div class="alert alert-warning mt-3 text-center" role="alert">
-                            <b class="">BENEFICIARIA MAYOR DE EDAD</b>
-                        </div>
-                        <div class="row">
-                            <button
-                                class="btn btn-info mr-1 boton"
-                                title="Memorandum"
-                            >
-                                <i class="fa fa-eye"></i>
-                                Ver mas ...
-                            </button>
-                        </div>
+                        <p><strong><i class="fa fa-user"></i> Nombre Completo:</strong> {{beneficiario.nombres}} {{beneficiario.primerApellido}} {{beneficiario.segundoApellido}} {{beneficiario.tercerApellido}}</p>
+                        <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento}}</p>
+                        <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento}}</p>
+                        <p><strong><i class="fa fa-phone"></i> Celular:</strong> {{beneficiario.celular}}</p>
+                        <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
+                        <div class="alert-warning" *ngIf="beneficiario.menorDeEdadMensaje.length != 0">
+                            <h5 class="p-5"><i class="fa fa-info-circle"></i> {{beneficiario.menorDeEdadMensaje}}</h5>
+                        </div>        
+                        <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, beneficiario.idpersona]"><i class="fa fa-arrow-left"></i> Volver</a>                
+                        <a class="btn btn-info btn-sm text-white" (click)="getCargarReporteBeneficiaria(mPdfBeneficiaria)"><i class="fa fa-search"></i> Ver más...</a>           
                     </div>
                 </div>
             </div>
             <div class="col-md-7">
-                <div class="panel panel-info border height-panel">
+                <div class="panel panel-info border">
                     <div class="panel-heading">
                         <b>Subsidio</b>
                     </div>
@@ -130,7 +108,7 @@
                                         (click)="suspenderSubsidio(undefined, mSuspender)"
                                         >
                                         <i class="fa fa-power-off"> 
-                                            <span class="d-none d-lg-inline ml-1">Suspender</span>
+                                            <span class="d-none d-lg-inline ml-1">Causales de Baja</span>
                                         </i>
                                     </button>
                                 </div>
@@ -175,25 +153,7 @@
                             <h1>4</h1>
                         </div>
                         <div class="col-md-11 text-right">
-                            <div class="row">
-                                <div class="col-md-5 mt-2">
-                                    <b>8° y 9°</b> mes gestación
-                                </div>
-                                <div class="col-md-7">
-                                    <button
-                                        class="btn btn-default mr-1"
-                                        title="Imprimir"
-                                        >
-                                        <i class="fa fa-print"></i>
-                                    </button>
-                                    <button
-                                        class="btn btn-default"
-                                        title="Editar"
-                                        >
-                                        <i class="fa fa-edit"></i>
-                                    </button>
-                                </div>
-                            </div>
+                            <b>8°</b> mes en adelante
                         </div>
                     </div>
                     <div class="panel-body height-panel-paquete-habil">
@@ -241,9 +201,9 @@
                             <h5>Nro. Formulario: 98745</h5>
                         </div>
                         <div class="row mb-2">
-                            <b class="mr-2">Fecha Control Medico:</b> 17/08//2023 <br>
+                            <b class="mr-2">Fecha Control Médico:</b> 17/08//2023 <br>
                                 <b class="alert alert-warning mt-3 text-center col-md-12">
-                                    Fecha limite de recojo del paquete: 
+                                    Fecha límite de recojo del paquete: 
                                     <br>14/05/2023
                                 </b>
                         </div>
@@ -315,6 +275,14 @@
             </div>
         </div>
     </div>
+
+    <div class="alert alert-info m-t-10 text-center" *ngIf="!beneficiario">
+        <span class="align-bottom">
+            <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+            <b class="ml-3">CARGANDO INFORMACION ...</b>
+        </span>          
+    </div>
+    
 </panel>
 
 <!-- Registro de Nuevo, Modificacion de un Paquete -->
@@ -326,31 +294,42 @@
         <div class="panel panel-info border">
             <div class="panel-heading">
                 <div class="row col-md-12">
-                    <div class="col-md-4">
+                    <div class="col-md-6">
                         <h4>Paquete: 3</h4>
                     </div>
-                    <div class="col-md-4 text-center">
+                    <div class="col-md-6 text-right">
                         <b>Nro. Formulario 98745</b>
-                    </div>
-                    <div class="col-md-4 text-right">
-                        <b>(RURAL)</b>
                     </div>
                 </div>
             </div>
             <div class="panel-body mt-3">
                 <form #myForm="ngForm">
                     <div class="form-row">
-                        <div class="col-md-8">
+                        <div class="col-md-12">
                             <label>Establecimiento de salud:</label>
                             <select
                             class="form form-control">
-                                <option value="">Selecciones ...</option>
+                                <option value="">Seleccione ...</option>
                                 <option value="1">C.S. BUENA VISTA</option>
                                 <option value="2">P.S. SANTA LUCIA</option>
                             </select>
                         </div>
-                        <div class="col-md-4">
-                            <label>Fecha control medico:</label>
+                    </div>
+                    <div class="form-row">                        
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="genero">Área donde pertenence</label>
+                                <select 
+                                class="form-control" 
+                                name="tipo_paquete"  
+                                required>
+                                    <option value="RURAL">RURAL</option>
+                                    <option value="URBANO">URBANO</option>
+                                </select>
+                            </div>   
+                        </div>
+                        <div class="col-md-6">
+                            <label>Fecha control médico:</label>
                             <input 
                             type="date"
                             class="form form-control">
@@ -377,7 +356,7 @@
                             </table>
                         </div>
                         <div class="alert col-md-12 alert-warning mt-3 text-center" role="alert">
-                            <b class="">Fecha limite de recojo del paquete: 14/05/2023</b>
+                            <b class="">Fecha límite de recojo del paquete: 14/05/2023</b>
                         </div>
                     </div>
                 </form>
@@ -416,7 +395,7 @@
         <form #myForm="ngForm">
             <div class="form-row">
                 <div class="col-md-12">
-                    <label>Fecha control medico:</label>
+                    <label>Fecha control médico:</label>
                     <input 
                     type="date"
                     class="form form-control">
@@ -462,7 +441,7 @@
                     <select
                     class="form form-control">
                         <option value="">Selecciones ...</option>
-                        <option value="1">OBITO FETAL</option>
+                        <option value="1">ÓBITO FETAL</option>
                         <option value="2">PERCEPCION DE SEGURO A</option>
                     </select>
                 </div>
@@ -536,3 +515,32 @@
     </div>
 </ng-template>
 <!-- Fin modal ticket subsidio -->
+
+<!-- Modal reporte beneficiaria -->
+<ng-template #mPdfBeneficiaria let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">{{ tituloReporte }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="cargandoReporte">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b>GENERANDO EL REPORTE ...</b>
+            </span>          
+        </div>
+        
+        <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+            <div id="pdfvizualizador">
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal beneficiaria -->
