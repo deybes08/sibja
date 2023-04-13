@@ -21,7 +21,7 @@ export class CorrecionFormularioComponent implements OnInit {
   tituloPanel: String = "Correccion de Formulario";
   dusuario: Usuario = new Usuario();
   dFormularioSuppvDTO: FormulariosSuppvDTO;
-  dbeneficiario: Object
+  dbeneficiario;
   dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbrazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
   mostrar: Boolean = false; 
   ddepartamentos: Departamento[];
