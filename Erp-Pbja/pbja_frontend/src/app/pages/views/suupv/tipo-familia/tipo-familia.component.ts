@@ -11,14 +11,14 @@ import { TipoFamilia } from '../../../../entities/suppv/tipoFamilia';
 })
 export class TipoFamiliaComponent implements OnInit {
 
-  tituloPanel: string = "TIPOS DE FAMILIA";
+  tituloPanel: string = "Tipos de Familia";
   titulo: string;
   tiposFamilia: TipoFamilia[];
   tipoFamilia: TipoFamilia = new TipoFamilia();
   total: number;
   nuevo: Boolean;
   modalOptions: NgbModalOptions;
-  estadoBoton: Boolean;
+  estadoBoton: Boolean=true;
 
   /*******Para paginador*******/
   itemsPage:number;
@@ -27,23 +27,23 @@ export class TipoFamiliaComponent implements OnInit {
   totalPages:number;
   pagina:number=0;
 
-  buscar:string;
+  buscar:string='';
   estado:string;
   pageSize:number;
   /****************************/
 
-  constructor(private tipoFamiliaService: TipoFamiliaService, private ngModal:NgbModal) { }
-
-  ngOnInit() {
+  constructor(
+    private tipoFamiliaService: TipoFamiliaService, 
+    private ngModal:NgbModal
+  ) {
     this.modalOptions= {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
       keyboard: false
     };
+   }
 
-    this.buscar = '';
-    this.estadoBoton = true;
-
+  ngOnInit() {   
     this.getTipoFamiliasByDescripcion();
   }
 
@@ -110,7 +110,6 @@ export class TipoFamiliaComponent implements OnInit {
       if (result.value) {
         this.tipoFamiliaService.deleteTipoFamilia(tipoFamilia)
         .subscribe((response) => {
-          //this.getAllGestion();
           swal.fire('Eliminado!', `${response.mensaje}`, 'success');
         });
       }

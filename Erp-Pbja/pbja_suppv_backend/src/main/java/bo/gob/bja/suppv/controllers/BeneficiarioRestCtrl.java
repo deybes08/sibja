@@ -21,16 +21,48 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.suppv.entities.Beneficiario;
 import bo.gob.bja.suppv.services.IBeneficiarioService;
+import java.io.File;
+import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.sql.Connection;
+import java.sql.SQLException;
+import java.time.LocalDate;
+import java.time.Period;
+import javax.servlet.http.HttpServletResponse;
+import javax.sql.DataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperCompileManager;
+import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Qualifier;
+import org.springframework.util.ResourceUtils;
 
 @RestController
 @RequestMapping("/api")
 public class BeneficiarioRestCtrl {
+    
+    @Autowired
+    @Qualifier("primaryDataSource")
+    private DataSource primaryDataSource;
+
+    @Value("${ruta.logo}")
+    private String rutalogo;
+
+    @Value("${ruta.reporte}")
+    private String rutareporte;
 
     @Autowired
     private IBeneficiarioService beneficiarioService;
-
-    //revisar la busqueda a beneficiaros en la base de datos postgres
     
+    private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReporteTicketSubsidioRestCtrl.class);
+    
+    // revisar la busqueda a beneficiaros en la base de datos postgres
+
     @Value("${ruta.archivos}")
     private String rutaarchivos;
 
@@ -42,7 +74,7 @@ public class BeneficiarioRestCtrl {
     @GetMapping("/beneficiario/{id}")
     public ResponseEntity<?> show(@PathVariable Long id) {
 
-        Beneficiario beneficiario = null;
+        Beneficiario beneficiario;
         Map<String, Object> response = new HashMap<>();
 
         try {
@@ -50,32 +82,54 @@ public class BeneficiarioRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         if (beneficiario == null) {
             response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
-
-        return new ResponseEntity<Beneficiario>(beneficiario, HttpStatus.OK);
+        //agregar edad y mensaje de edad
+        response.put("beneficiario", beneficiario);
+        response.put("edadPersona", edadCadena(beneficiario.getFechaNacimiento()));
+        response.put("menorDeEdadMensaje", menosEdadMensaje(beneficiario.getFechaNacimiento()));  
+        //
+        
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
     @PostMapping("/beneficiario")
     public ResponseEntity<?> create(@RequestBody Beneficiario beneficiario) {
 
         Beneficiario beneficiarioNew = null;
+        List<Beneficiario> beneficiarioActual = null;
+
         Map<String, Object> response = new HashMap<>();
 
         try {
-            beneficiarioNew = beneficiarioService.save(beneficiario);
+            beneficiarioActual = beneficiarioService.findByDocumentoAndFechaNacimiento(
+                    beneficiario.getNroDocumento().concat(beneficiario.getComplemento()),
+                    Date.valueOf(beneficiario.getFechaNacimiento()));
+
+            if (beneficiarioActual.isEmpty()) {
+                beneficiario.setCorreoElectronico("");
+                beneficiarioNew = beneficiarioService.save(beneficiario);
+
+                response.put("status", 201);
+                response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+                response.put("beneficiario", beneficiarioNew);
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+            } else {
+                response.put("status", 200);
+                response.put("mensaje", "No se registro, ya existe un beneficiario con Nro. documento: "
+                        .concat(beneficiario.getNroDocumento()).concat("en la base de datos"));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+            }
+
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
-        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-        response.put("beneficiario", beneficiarioNew);
-        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
     @PutMapping("/beneficiario/{id}")
@@ -133,4 +187,79 @@ public class BeneficiarioRestCtrl {
     public List<Beneficiario> index(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {
         return beneficiarioService.findByDocumentoAndFechaNacimiento(nroDocumento, Date.valueOf(fechaNacimiento));
     }
+    
+    public String edadCadena (LocalDate fechaNacimiento){
+        
+        Integer anio = fechaNacimiento.getYear();
+        Integer mes = fechaNacimiento.getMonthValue();
+        Integer dia = fechaNacimiento.getDayOfMonth();
+        
+        Period edad = Period.between(LocalDate.of(anio, mes, dia), LocalDate.now());        
+        String mesCadena;        
+        if(edad.getMonths()==1){
+            mesCadena = edad.getMonths() +" mes";
+        }else{
+            mesCadena = edad.getMonths() +" meses";
+        }                
+        return edad.getYears() +" años y "+mesCadena;
+        
+    }
+    
+    public String menosEdadMensaje (LocalDate fechaNacimiento){
+        
+        Integer anio = fechaNacimiento.getYear();
+        Integer mes = fechaNacimiento.getMonthValue();
+        Integer dia = fechaNacimiento.getDayOfMonth();
+        
+        Period edad = Period.between(LocalDate.of(anio, mes, dia), LocalDate.now());
+        String mensaje;
+
+        if(edad.getYears()<18){
+            mensaje = "BENEFICIARIA MENOR DE EDAD";
+        }
+        else if(edad.getYears() > 19){
+            mensaje = "BENEFICIARIA MAYOR DE EDAD";
+        }
+        else{
+            mensaje = "";
+        }
+        return mensaje;
+    }
+    
+    @GetMapping("beneficiario/beneficiarioPDF/{id}")
+    public void reporteBeneficiario(@PathVariable Long id,HttpServletResponse response) throws JRException, IOException, SQLException {
+
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
+
+        Path reporte = Paths.get(rutareporte + "/beneficiaria").resolve("beneficiaria.jrxml").toAbsolutePath();
+        File file = ResourceUtils.getFile(reporte.toString());
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+        Map<String, Object> datos = new HashMap<>();
+
+        datos.put("dirlogo", dirlogo.toString());
+        datos.put("tipo", "pdf");
+        datos.put("id", id);
+
+
+        try ( Connection conexion = primaryDataSource.getConnection();) {
+
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
+
+            response.setContentType("application/x-pdf");
+
+            response.setHeader("Content-disposition", "inline; filename=beneficiaria.pdf");
+
+            OutputStream outStream = response.getOutputStream();
+
+            JasperExportManager.exportReportToPdfStream(jasperPrint, outStream);
+
+        } catch (JRException | SQLException e) {
+            e.printStackTrace();
+            logger.error("Error");
+            logger.error(e.toString());
+        }
+    }
+    
 }

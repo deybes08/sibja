@@ -73,6 +73,11 @@ public class UnidadOrganizacional implements Serializable{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_infraestructura", nullable = false)
     private Infraestructura infraestructura;
+
+    @JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_municipio")
+	private Municipio municipio;
   
     @PrePersist
     public void prePersist() {

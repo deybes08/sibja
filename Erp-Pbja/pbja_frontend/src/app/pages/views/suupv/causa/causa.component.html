@@ -5,8 +5,8 @@
           <div class="col-md-4">
             <div class="input-group">
               <input type="text" class="form-control" name="buscar"
-              (keyup.enter)="getAllCausa()" [(ngModel)]="buscar"
-              (ngModelChange)="buscar = $event.toUpperCase()">
+                (keyup.enter)="getAllCausa()" [(ngModel)]="buscar"
+                (ngModelChange)="buscar = $event.toUpperCase()">
               <span class="input-group-append">
                   <button class="btn btn-info" type="button" title="BUSCAR"
                   (click)="getAllCausa()"><i class="fa fa-search"></i></button>
@@ -15,10 +15,10 @@
           </div>
           <div class="col-md-4 text-right">
             <button
-            [disabled]="estadoBoton == false"
-            href="javascript:void(0)"
-            class="btn btn-md btn-primary mt-4"
-            (click)="amCausa(undefined,am)">
+              [disabled]="estadoBoton == false"
+              href="javascript:void(0)"
+              class="btn btn-md btn-primary mt-4"
+              (click)="amCausa(undefined,am)">
               <i class="fa fa-plus"></i>
             </button>
           </div>
@@ -50,35 +50,35 @@
                         </td>
                         <td>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" [hidden]="causa.estado==false"
-                            title="EDITAR CURSO"
-                            (click)="amCausa(causa,am)"><i class="fa fa-edit"></i></a>
+                              href="javascript:void(0)" class="btn btn-sm btn-warning mr-1" [hidden]="causa.estado==false"
+                              title="EDITAR CURSO"
+                              (click)="amCausa(causa,am)"><i class="fa fa-edit"></i></a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="causa.estado==false"
-                            title="DESHABILITAR REGISTRO"
-                            (click)="deshabilitar(causa)"><i class="fa fa-trash"></i></a>
+                              href="javascript:void(0)" class="btn btn-sm btn-danger" [hidden]="causa.estado==false"
+                              title="DESHABILITAR REGISTRO"
+                              (click)="deshabilitar(causa)"><i class="fa fa-trash"></i></a>
                             <a
-                            href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="causa.estado==true"
-                            title="HABILITAR REGISTRO"
-                            (click)="habilitar(causa)"><i class="fa fa-check"></i></a>
+                              href="javascript:void(0)" class="btn btn-sm btn-success" [hidden]="causa.estado==true"
+                              title="HABILITAR REGISTRO"
+                              (click)="habilitar(causa)"><i class="fa fa-check"></i></a>
                         </td>
                     </tr>
                 </tbody>
             </table>
 
             <ngb-pagination
-            class="d-flex justify-content-center table-responsive"
-            *ngIf="causas?.length>0"
-            (pageChange)="cambioPagina($event)"
-            [collectionSize]="totalElements"
-            [(page)]="currenPage"
-            [pageSize]="itemsPage"
-            [maxSize]="10"
-            [rotate]="true"
-            [boundaryLinks]="true"
+              class="d-flex justify-content-center table-responsive"
+              *ngIf="causas?.length>0"
+              (pageChange)="cambioPagina($event)"
+              [collectionSize]="totalElements"
+              [(page)]="currenPage"
+              [pageSize]="itemsPage"
+              [maxSize]="10"
+              [rotate]="true"
+              [boundaryLinks]="true"
             >
-                <ng-template ngbPaginationPrevious>Anterior</ng-template>
-                <ng-template ngbPaginationNext>Siguiente</ng-template>
+              <ng-template ngbPaginationPrevious>Anterior</ng-template>
+              <ng-template ngbPaginationNext>Siguiente</ng-template>
             </ngb-pagination>
         </div>
 
@@ -86,7 +86,6 @@
   </div>
 
 </panel>
-
 
 <ng-template #am let-c="close" let-d="dismiss" >
   <div class="modal-header">
@@ -101,12 +100,12 @@
         <div class="form-group col-md-12">
           <b class="text-danger">*</b><label for="nombre">Nombre</label>
           <input
-          type="text" [(ngModel)]="causa.descripcion"
-          name="nombre" class="form-control"
-          placeholder="Causa" #nombre="ngModel"
-          [ngClass]="{'is-invalid': nombre?.errors && (nombre?.touched || nombre?.dirty),
-          'is-valid':nombre?.valid}"
-          (ngModelChange)="causa.descripcion = $event.toUpperCase()"  required>
+            type="text" [(ngModel)]="causa.descripcion"
+            name="nombre" class="form-control"
+            placeholder="Causa" #nombre="ngModel"
+            [ngClass]="{'is-invalid': nombre?.errors && (nombre?.touched || nombre?.dirty),
+            'is-valid':nombre?.valid}"
+            (ngModelChange)="causa.descripcion = $event.toUpperCase()"  required>
           <div class="invalid-feedback">
             <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
           </div>
@@ -114,12 +113,12 @@
         <div class="form-group col-md-12">
           <b class="text-danger">*</b><label for="abreviatura">Abreviatura</label>
           <input
-          type="text" [(ngModel)]="causa.abreviatura"
-          name="abreviatura" class="form-control"
-          placeholder="Abreviatura" #abreviatura="ngModel"
-          [ngClass]="{'is-invalid': abreviatura?.errors && (abreviatura?.touched || abreviatura?.dirty),
-          'is-valid':abreviatura?.valid}"
-          (ngModelChange)="causa.abreviatura = $event.toUpperCase()"  required>
+            type="text" [(ngModel)]="causa.abreviatura"
+            name="abreviatura" class="form-control"
+            placeholder="Abreviatura" #abreviatura="ngModel"
+            [ngClass]="{'is-invalid': abreviatura?.errors && (abreviatura?.touched || abreviatura?.dirty),
+            'is-valid':abreviatura?.valid}"
+            (ngModelChange)="causa.abreviatura = $event.toUpperCase()"  required>
           <div class="invalid-feedback">
             <strong *ngIf="abreviatura?.errors?.required">Campo requerido</strong>
           </div>
@@ -129,26 +128,26 @@
   </div>
   <div class="modal-footer">
     <button
-    class="btn btn-success"
-    (click)="create()"
-    [hidden]="!nuevo"
-    [disabled]="myForm.invalid">
+      class="btn btn-success"
+      (click)="create()"
+      [hidden]="!nuevo"
+      [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
       Guardar
     </button>
 
     <button
-    class="btn btn-warning"
-    (click)="update()"
-    [hidden]="nuevo"
-    [disabled]="myForm.invalid">
+      class="btn btn-warning"
+      (click)="update()"
+      [hidden]="nuevo"
+      [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
       Guardar Cambios
     </button>
 
     <button
-    class="btn btn-danger"
-    (click)="close()">
+      class="btn btn-danger"
+      (click)="close()">
       <i class="fas fa-times"></i>
       Cerrar
     </button>

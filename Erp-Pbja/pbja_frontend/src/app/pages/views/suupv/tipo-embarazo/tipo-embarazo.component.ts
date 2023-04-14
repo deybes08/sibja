@@ -15,7 +15,7 @@ export class TipoEmbarazoComponent implements OnInit {
   tiposEmbarazo: TipoEmbarazo[];
   tipoEmbarazo: TipoEmbarazo;
 
-  tituloPanel: string = 'REGISTRO DE TIPOS DE EMBARAZO';
+  tituloPanel: string = 'Tipos de Embarazos';
   total: number = 0;
   titulo: string;
   nuevo: boolean;
@@ -30,7 +30,7 @@ export class TipoEmbarazoComponent implements OnInit {
   totalPages:number;
   pagina:number=0;  
 
-  buscar:string;
+  buscar:string='';
   estado:string;
   pageSize:number;
   /*****************************/
@@ -38,17 +38,15 @@ export class TipoEmbarazoComponent implements OnInit {
   constructor(
     private tipoEmbarazoService: TipoEmbarazoService, 
     private ngModal:NgbModal
-  ) { }
-
-  ngOnInit() {
+  ) {
     this.modalOptions= {
       backdrop: 'static',
       backdropClass: 'customBackdrop',      
       keyboard: false
     };
+   }
 
-    this.buscar = '';
-    this.estadoBoton = true;
+  ngOnInit() {
     this.getBuscarTipoEmbarazo();
   }
 
@@ -85,30 +83,27 @@ export class TipoEmbarazoComponent implements OnInit {
   }
 
   create(): void {
-    if ( this.estadoBoton == true ){
-      this.estadoBoton = false;
-      this.tipoEmbarazo.estado = true;
-      this.tipoEmbarazoService.createTipoEmbarazo(this.tipoEmbarazo)
-      .subscribe((response) => {
-        this.close();
-        this.getBuscarTipoEmbarazo();
-        
-        swal.fire({
-          title: 'Nuevo Registro',
-          html:
-          `<b>${response.tipoEmbarazo.descripcion}</b> : ${response.mensaje}`,
-          icon: 'success',
-          confirmButtonColor: '#3085d6',
-          confirmButtonText: 'Si'
-        })
-        .then((result) => {
-          if (result.value) {
-            this.estadoBoton = true;
-          }
-        });
+    this.estadoBoton = false;
+    this.tipoEmbarazo.estado = true;
+    this.tipoEmbarazoService.createTipoEmbarazo(this.tipoEmbarazo)
+    .subscribe((response) => {
+      this.close();
+      this.getBuscarTipoEmbarazo();
+      
+      swal.fire({
+        title: 'Nuevo Registro',
+        html:
+        `<b>${response.tipoEmbarazo.descripcion}</b> : ${response.mensaje}`,
+        icon: 'success',
+        confirmButtonColor: '#3085d6',
+        confirmButtonText: 'Si'
+      })
+      .then((result) => {
+        if (result.value) {
+          this.estadoBoton = true;
+        }
       });
-    }
-    
+    });    
   }
 
   update(): void {

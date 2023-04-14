@@ -37,6 +37,52 @@ public class TipoMemorandumRestCtrl {
         return tipoMemorandumService.findTipoMemorandumByAdministrativos();
     }
 
+    @GetMapping("/tipomemorandum/grupoTrue/{tipo}")
+    public List<TipoMemorandum> listTipoMemorandumsGrupoTrueByTipo(@PathVariable String tipo){
+
+        List<TipoMemorandum> tipoMemorandum;
+
+        if(tipo.equals("medico")) {
+            tipoMemorandum = tipoMemorandumService.findByEstadoTrueAndGrupoAsignacionTrueAndHabilitarParaMedicoTrue();
+        } else {
+            tipoMemorandum = tipoMemorandumService.findByEstadoTrueAndGrupoAsignacionTrueAndHabilitarParaAdministrativoTrue();
+        }
+        return tipoMemorandum;
+    }
+
+    @GetMapping("/tipomemorandum/grupoFalse/{tipo}")
+    public List<TipoMemorandum> listTipoMemorandumsGrupoFalseByTipo(@PathVariable String tipo){
+
+        List<TipoMemorandum> tipoMemorandum;
+
+        if(tipo.equalsIgnoreCase("medico")) {
+            tipoMemorandum = tipoMemorandumService.findByEstadoTrueAndGrupoAsignacionFalseAndHabilitarParaMedicoTrue();
+        } else {
+            tipoMemorandum = tipoMemorandumService.findByEstadoTrueAndGrupoAsignacionFalseAndHabilitarParaAdministrativoTrue();
+        }
+        return tipoMemorandum;
+    }
+
+    @GetMapping("/tipomemorandum/grupoTrueAndMedico")
+    public List<TipoMemorandum> listTipoMemorandumsGrupoTrueAndMedico(){
+        return tipoMemorandumService.findByEstadoTrueAndGrupoAsignacionTrueAndHabilitarParaMedicoTrue();
+    }
+
+    @GetMapping("/tipomemorandum/grupoFalseAndMedico")
+    public List<TipoMemorandum> listTipoMemorandumsGrupoFalseAndMedico(){
+        return tipoMemorandumService.findByEstadoTrueAndGrupoAsignacionFalseAndHabilitarParaMedicoTrue();
+    }
+
+    @GetMapping("/tipomemorandum/grupoTrueAndAdministrativo")
+    public List<TipoMemorandum> listTipoMemorandumsGrupoTrueAndAdministrativo(){
+        return tipoMemorandumService.findByEstadoTrueAndGrupoAsignacionTrueAndHabilitarParaAdministrativoTrue();
+    }
+
+    @GetMapping("/tipomemorandum/grupoFalseAndAdministrativo")
+    public List<TipoMemorandum> listTipoMemorandumsGrupoFalseAndAdministrativo(){
+        return tipoMemorandumService.findByEstadoTrueAndGrupoAsignacionFalseAndHabilitarParaAdministrativoTrue();
+    }
+
     @GetMapping("/tipomemorandum/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){
         
@@ -92,6 +138,8 @@ public class TipoMemorandumRestCtrl {
             tipoMemorandumActual.setHabilitarParaMedico(tipoMemorandum.getHabilitarParaMedico());
             tipoMemorandumActual.setGrupoAsignacion(tipoMemorandum.getGrupoAsignacion());
             tipoMemorandumActual.setHabilitarParaAdministrativo(tipoMemorandum.getHabilitarParaAdministrativo());
+            tipoMemorandumActual.setVerFechaFin(tipoMemorandum.getVerFechaFin());
+            tipoMemorandumActual.setAsignacionMunicipio(tipoMemorandum.getAsignacionMunicipio());
 
             tipoMemorandumUpdate = tipoMemorandumService.save(tipoMemorandumActual);
         } catch (DataAccessException e) {

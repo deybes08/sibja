@@ -13,8 +13,8 @@ export class AsignacionCentroSaludService {
 
   constructor(private http: HttpClient) { }
 
-  getCentrosSaludByUsuario(): Observable<AsignacionCentroSalud[]> {
-    return this.http.get<AsignacionCentroSalud[]>(`${this.host}/asignadoMedico`);
+  getCentrosSaludByUsuario(): Observable<any> {
+    return this.http.get<any>(`${this.host}/asignadoMedico`);
   }
 
   getMedicoByCentrosSalud(documentoMedico: string, codigoEstablecimiento: string): Observable<AsignacionCentroSalud[]> {

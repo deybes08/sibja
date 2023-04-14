@@ -2,7 +2,7 @@ import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
-import { environment } from '../../../../../environments/environment';
+import { environment } from './../../../../../environments/environment';
 import { TipoArea } from '../../../../entities/suppv/tipoArea';
 import swal from 'sweetalert2';
 

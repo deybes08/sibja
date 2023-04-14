@@ -13,7 +13,7 @@ import { TipoPuntoDistribucionService } from './tipo-punto-distribucion.service'
 })
 export class TipoPuntoDistribucionComponent implements OnInit {
 
-  tituloPanel: string;
+  tituloPanel: string='Tipo punto de Distribución';
   total: number = 0;
   tipoPuntosDistribucion: TipoPuntoDistribucion[];
   tipoPuntoDistribucion: TipoPuntoDistribucion;
@@ -29,13 +29,15 @@ export class TipoPuntoDistribucionComponent implements OnInit {
   totalPages:number;
   pagina:number=0;
 
-  buscar:string;
+  buscar:string='';
   estado:string;
   pageSize:number;
   /*****************************/
 
-  constructor(private tipoPuntoDistribucionService: TipoPuntoDistribucionService, private ngModal: NgbModal
-    , private activateRoute: ActivatedRoute) {
+  constructor(
+    private tipoPuntoDistribucionService: TipoPuntoDistribucionService,
+    private ngModal: NgbModal
+  ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
@@ -44,8 +46,6 @@ export class TipoPuntoDistribucionComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.tituloPanel = 'Tipo Punto de Distribución';
-    this.buscar = '';
     this.getAllTipoPuntoDistribucion();
   }
   
@@ -164,7 +164,6 @@ export class TipoPuntoDistribucionComponent implements OnInit {
   }
 
   close() {
-    this.getAllTipoPuntoDistribucion();
     this.ngModal.dismissAll();
   }
 

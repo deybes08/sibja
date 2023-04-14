@@ -15,4 +15,12 @@ public interface ITipoMemorandumService {
     public void delete(Long id);
 
     public List<TipoMemorandum> findTipoMemorandumByAdministrativos();
+
+    public List<TipoMemorandum> findByEstadoTrueAndGrupoAsignacionTrueAndHabilitarParaMedicoTrue();
+
+    public List<TipoMemorandum> findByEstadoTrueAndGrupoAsignacionFalseAndHabilitarParaMedicoTrue();
+
+    public List<TipoMemorandum> findByEstadoTrueAndGrupoAsignacionTrueAndHabilitarParaAdministrativoTrue();
+
+    public List<TipoMemorandum> findByEstadoTrueAndGrupoAsignacionFalseAndHabilitarParaAdministrativoTrue();
 }

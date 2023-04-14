@@ -11,7 +11,7 @@ import { environment } from './../../../../../environments/environment';
 })
 export class PersonaService {
 
-  private host = `${environment.host}/api/persona`;
+  private host = `${environment.host_registrarSistema}/api/persona`;
 
   constructor(private http: HttpClient) { }
 
@@ -51,5 +51,21 @@ export class PersonaService {
 
   getBuscarPersonaPorParametros(documento: string, nacimiento: string, complemento: string): Observable<Persona[]> {
     return this.http.get<Persona[]>(`${this.host}/busca/${documento}/${nacimiento}/${complemento}`);
+  }
+
+  buscarPersonaAutorizada(buscarBeneficiario: any): Observable<any> {
+    console.log(buscarBeneficiario.fechaNacimiento);
+    let documento = buscarBeneficiario.nroDocumento;
+    if(buscarBeneficiario.complemento != undefined) {
+      documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
+    }
+
+    return this.http.get<any>(`${this.host}/buscarPersonaAutorizada/${documento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
+      catchError(e => {
+        console.log(e);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
   }
 }

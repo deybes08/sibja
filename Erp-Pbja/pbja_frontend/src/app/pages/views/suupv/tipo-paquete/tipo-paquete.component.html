@@ -5,28 +5,28 @@
           <div class="col-md-4">
             <div class="input-group">
               <input type="text" 
-              class="form-control" 
-              name="buscar"
-              (keyup.enter)="getAllTipoPaquete()" 
-              [(ngModel)]="buscar"
-              (ngModelChange)="buscar = $event.toUpperCase()">
-              <span class="input-group-append">
-                  <button 
-                  class="btn btn-info" 
-                  type="button" 
-                  title="BUSCAR"
-                  (click)="getAllTipoPaquete()">
-                    <i class="fa fa-search"></i>
-                  </button>
-              </span>
+                class="form-control" 
+                name="buscar"
+                (keyup.enter)="getAllTipoPaquete()" 
+                [(ngModel)]="buscar"
+                (ngModelChange)="buscar = $event.toUpperCase()">
+                <span class="input-group-append">
+                    <button 
+                    class="btn btn-info" 
+                    type="button" 
+                    title="BUSCAR"
+                    (click)="getAllTipoPaquete()">
+                      <i class="fa fa-search"></i>
+                    </button>
+                </span>
             </div>
           </div>
           <div class="col-md-4 text-right">
             <button
-            [disabled]="estadoBoton == false"
-            href="javascript:void(0)"
-            class="btn btn-md btn-primary mt-4"
-            (click)="amTipoPaquete(undefined,am)">
+              [disabled]="estadoBoton == false"
+              href="javascript:void(0)"
+              class="btn btn-md btn-primary mt-4"
+              (click)="amTipoPaquete(undefined,am)">
               <i class="fa fa-plus"></i>
             </button>
           </div>
@@ -56,27 +56,27 @@
                         </td>
                         <td>
                             <a
-                            href="javascript:void(0)" 
-                            class="btn btn-sm btn-warning mr-1" 
-                            [hidden]="tipoPaquete.estado==false"
-                            title="EDITAR TIPO PAQUETE"
-                            (click)="amTipoPaquete(tipoPaquete,am)">
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-warning mr-1" 
+                              [hidden]="tipoPaquete.estado==false"
+                              title="EDITAR TIPO PAQUETE"
+                              (click)="amTipoPaquete(tipoPaquete,am)">
                               <i class="fa fa-edit"></i>
                             </a>
                             <a
-                            href="javascript:void(0)" 
-                            class="btn btn-sm btn-danger" 
-                            [hidden]="tipoPaquete.estado==false"
-                            title="DESHABILITAR REGISTRO"
-                            (click)="deshabilitar(tipoPaquete)">
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-danger" 
+                              [hidden]="tipoPaquete.estado==false"
+                              title="DESHABILITAR REGISTRO"
+                              (click)="deshabilitar(tipoPaquete)">
                               <i class="fa fa-trash"></i>
                             </a>
                             <a
-                            href="javascript:void(0)" 
-                            class="btn btn-sm btn-success" 
-                            [hidden]="tipoPaquete.estado==true"
-                            title="HABILITAR REGISTRO"
-                            (click)="habilitar(tipoPaquete)">
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-success" 
+                              [hidden]="tipoPaquete.estado==true"
+                              title="HABILITAR REGISTRO"
+                              (click)="habilitar(tipoPaquete)">
                               <i class="fa fa-check"></i>
                             </a>
                         </td>
@@ -85,18 +85,18 @@
             </table>
 
             <ngb-pagination
-            class="d-flex justify-content-center table-responsive"
-            *ngIf="tipoPaquetes?.length>0"
-            (pageChange)="cambioPagina($event)"
-            [collectionSize]="totalElements"
-            [(page)]="currenPage"
-            [pageSize]="itemsPage"
-            [maxSize]="10"
-            [rotate]="true"
-            [boundaryLinks]="true"
+              class="d-flex justify-content-center table-responsive"
+              *ngIf="tipoPaquetes?.length>0"
+              (pageChange)="cambioPagina($event)"
+              [collectionSize]="totalElements"
+              [(page)]="currenPage"
+              [pageSize]="itemsPage"
+              [maxSize]="10"
+              [rotate]="true"
+              [boundaryLinks]="true"
             >
-                <ng-template ngbPaginationPrevious>Anterior</ng-template>
-                <ng-template ngbPaginationNext>Siguiente</ng-template>
+              <ng-template ngbPaginationPrevious>Anterior</ng-template>
+              <ng-template ngbPaginationNext>Siguiente</ng-template>
             </ngb-pagination>
         </div>
 
@@ -120,16 +120,16 @@
           <b class="text-danger">*</b>
           <label for="nombre">Tipo Paquete</label>
           <input
-          type="text"
-          [(ngModel)]="tipoPaquete.descripcionTipoPaquete"
-          name="nombre" 
-          class="form-control"
-          placeholder="TipoPaquete"
-          #nombre="ngModel"
-          [ngClass]="{'is-invalid animated shake': nombre?.errors && (nombre?.touched || nombre?.dirty),
-          'is-valid':nombre?.valid}"
-          (ngModelChange)="tipoPaquete.descripcionTipoPaquete = $event.toUpperCase()"  
-          required>
+            type="text"
+            [(ngModel)]="tipoPaquete.descripcionTipoPaquete"
+            name="nombre" 
+            class="form-control"
+            placeholder="TipoPaquete"
+            #nombre="ngModel"
+            [ngClass]="{'is-invalid animated shake': nombre?.errors && (nombre?.touched || nombre?.dirty),
+            'is-valid':nombre?.valid}"
+            (ngModelChange)="tipoPaquete.descripcionTipoPaquete = $event.toUpperCase()"  
+            required>
           <div class="invalid-feedback">
             <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
           </div>
@@ -139,26 +139,26 @@
   </div>
   <div class="modal-footer">
     <button
-    class="btn btn-success"
-    (click)="create()"
-    [hidden]="!nuevo"
-    [disabled]="myForm.invalid">
+      class="btn btn-success"
+      (click)="create()"
+      [hidden]="!nuevo"
+      [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
       Guardar
     </button>
 
     <button
-    class="btn btn-warning"
-    (click)="update()"
-    [hidden]="nuevo"
-    [disabled]="myForm.invalid">
+      class="btn btn-warning"
+      (click)="update()"
+      [hidden]="nuevo"
+      [disabled]="myForm.invalid">
       <i class="fas fa-save"></i>
       Guardar Cambios
     </button>
 
     <button
-    class="btn btn-danger"
-    (click)="close()">
+      class="btn btn-danger"
+      (click)="close()">
       <i class="fas fa-times"></i>
       Cerrar
     </button>

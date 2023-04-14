@@ -1,11 +1,9 @@
 package bo.gob.bja.suppv.services;
 
+import bo.gob.bja.suppv.entities.TipoArea;
 import java.util.List;
-
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
-
-import bo.gob.bja.suppv.entities.TipoArea;
 
 public interface ITipoAreaService {
     
@@ -20,4 +18,5 @@ public interface ITipoAreaService {
     public Page<TipoArea> findTipoAreaByDescripcion(String descripcion, Pageable pageable);
 
     public List<TipoArea> findByEstadoTrue();
+    
 }

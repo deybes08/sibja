@@ -1,8 +1,7 @@
-import { DetallePaquete } from './../../../../entities/suppv/detallePaquete';
+import { DetallePaquete } from '../../../../entities/suppv/detallePaquete';
 import { Departamento } from '../../../../entities/departamento';
 import { PaqueteDepartamento } from './../../../../entities/suppv/paqueteDepartamento';
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
@@ -21,7 +20,7 @@ import { TipoPaquete } from '../../../../entities/suppv/tipoPaquete';
 })
 export class PaqueteDepartamentoComponent implements OnInit {
 
-  tituloPanel: string;
+  tituloPanel: string='Paquete Departamento';
   total: number = 0;
   paqueteDepartamentos: PaqueteDepartamento[];
   paqueteDepartamento: PaqueteDepartamento;
@@ -44,16 +43,18 @@ export class PaqueteDepartamentoComponent implements OnInit {
   totalPages:number;
   pagina:number=0;
 
-  buscar:string;
+  buscar:string='';
   estado:string;
   pageSize:number;
   /*****************************/
 
-  constructor(private paqueteDepartamentoService: PaqueteDepartamentoService, private ngModal: NgbModal
-    , private activateRoute: ActivatedRoute
-    , private departamentoService: DepartamentoService
-    , private paqueteService: PaqueteService
-    , private detallePaqueteService: DetallePaqueteService) {
+  constructor(
+    private paqueteDepartamentoService: PaqueteDepartamentoService,
+    private ngModal: NgbModal,
+    private departamentoService: DepartamentoService,
+    private paqueteService: PaqueteService,
+    private detallePaqueteService: DetallePaqueteService
+  ) {
     this.modalOptions = {
       backdrop: 'static',
       backdropClass: 'customBackdrop',
@@ -68,12 +69,9 @@ export class PaqueteDepartamentoComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.tituloPanel = 'pagina paquete departamento';
-    this.buscar = '';
-    this.departamento = new Departamento();
-
     this.getAllDepartamentosActivos();
   }
+  
   getAllPaqueteDepartamento() {
       this.paqueteDepartamentoService.getAllPaqueteDepartamentos(this.pagina,this.buscar == '' ? '*' : this.buscar)
       .pipe(
@@ -109,7 +107,6 @@ export class PaqueteDepartamentoComponent implements OnInit {
       this.paqueteDepartamento.paquete.convenioSedem = new ConvenioSedem();
       this.paqueteDepartamento.paquete.tipoPaquete = new TipoPaquete();
       this.nuevo = true;
-
       this.getAllPaquetes(true, am);
     }
   }
@@ -200,6 +197,7 @@ export class PaqueteDepartamentoComponent implements OnInit {
       this.getAllListaPorDepartamentos(this.departamento);
     });
   }
+
   getAllListaPorDepartamentos(departamento) {
     this.paqueteDepartamentoService.getAllListaPorDepartamento(departamento.idDepartamento)
     .subscribe((response) => {
@@ -208,7 +206,6 @@ export class PaqueteDepartamentoComponent implements OnInit {
       this.buscar = '';
     });
   }
-
 
   getAllPaquetes(nuevoPaquete, am) {
     this.paqueteService.getAllPaquete()
@@ -250,7 +247,6 @@ export class PaqueteDepartamentoComponent implements OnInit {
     });
   }
 
-
   compararpaquete(o1: Paquete, o2: Paquete): boolean {
     return o1 === null || o2 === null || o1 === undefined || o2 === undefined
       ? false
@@ -262,7 +258,6 @@ export class PaqueteDepartamentoComponent implements OnInit {
     this.getAllListaPorDepartamentos(this.departamento);
   }
   close() {
-    this.getAllListaPorDepartamentos(this.departamento);
     this.ngModal.dismissAll();
   }
 

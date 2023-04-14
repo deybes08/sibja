@@ -288,19 +288,22 @@
                                         </i>
                                     </button>
 
-                                    <button
-                                    class="btn btn-sm btn-success"
-                                    title="DAR DE ALTA ASIGNACION"
-                                    [hidden]="documentoAsignacion.activo"
-                                    (click)="darAltaDocumentoAsignacion(documentoAsignacion); editar = [false]">
-                                        <i class="fa fa-thumbs-up">
-                                            <span class="d-none d-lg-inline ml-1">
-                                                Dar de alta asignación
-                                            </span>
-                                        </i>
+                                    <button 
+                                    *ngIf="!editar[i]" 
+                                    [disabled]="!documentoAsignacion.activo" 
+                                    class="btn btn-sm btn-warning ml-1" 
+                                    (click)="editar[i] = true">
+                                        <i class="fa fa-edit"></i> 
+                                        Editar
                                     </button>
-                                    <button *ngIf="!editar[i]" [disabled]="!documentoAsignacion.activo" class="btn btn-sm btn-warning ml-1" (click)="editar[i] = true"><i class="fa fa-edit"></i> Editar</button>
-                                    <button *ngIf="editar[i]" [disabled]="!documentoAsignacion.activo" class="btn btn-sm btn-green ml-1" (click)="updateDocumentoAsignacion(documentoAsignacion, i)"><i class="fa fa-save"></i> Guardar</button>
+                                    <button 
+                                    *ngIf="editar[i]" 
+                                    [disabled]="!documentoAsignacion.activo" 
+                                    class="btn btn-sm btn-green ml-1" 
+                                    (click)="updateDocumentoAsignacion(documentoAsignacion, i)">
+                                        <i class="fa fa-save"></i> 
+                                        Guardar
+                                    </button>
                                 </td>
                             </tr>
                         </tbody>

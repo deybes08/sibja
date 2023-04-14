@@ -22,7 +22,6 @@ import org.springframework.web.bind.annotation.RestController;
 import bo.gob.bja.suppv.entities.TipoArea;
 import bo.gob.bja.suppv.services.ITipoAreaService;
 
-
 @RestController
 @RequestMapping("/api")
 public class TipoAreaRestCtrl {

@@ -14,7 +14,7 @@ export class TipoBeneficiarioComponent implements OnInit {
   tiposBeneficiario: TipoBeneficiario[];
   tipoBeneficiario: TipoBeneficiario;
 
-  tituloPanel: string = 'REGISTRO DE TIPOS DE BENEFICIARIOS';
+  tituloPanel: string = 'Tipos de Beneficiarios';
   total: number = 0;
   titulo: string;
   nuevo: boolean;
@@ -29,7 +29,7 @@ export class TipoBeneficiarioComponent implements OnInit {
   totalPages:number;
   pagina:number=0;  
 
-  buscar:string;
+  buscar:string='';
   estado:string;
   pageSize:number;
   /*****************************/
@@ -37,22 +37,19 @@ export class TipoBeneficiarioComponent implements OnInit {
   constructor(
     private tipoBeneficiarioService: TipoBeneficiarioService, 
     private ngModal:NgbModal
-  ) { }
-
-  ngOnInit() {
+  ) {
     this.modalOptions= {
       backdrop: 'static',
       backdropClass: 'customBackdrop',      
       keyboard: false
     };
+   }
 
-    this.buscar = '';
-    this.estadoBoton = true;
+  ngOnInit() {    
     this.getBuscarTipoBeneficiario();
   }
 
   getBuscarTipoBeneficiario() {
-
     this.tipoBeneficiarioService.getTipoBeneficiario(
     this.buscar == '' ? '*' : this.buscar, 
     this.pagina)
@@ -85,30 +82,27 @@ export class TipoBeneficiarioComponent implements OnInit {
   }
 
   create(): void {
-    if ( this.estadoBoton == true ){
-      this.estadoBoton = false;
-      this.tipoBeneficiario.estado = true;
-      this.tipoBeneficiarioService.createTipoBeneficiario(this.tipoBeneficiario)
-      .subscribe((response) => {
-        this.close();
-        this.getBuscarTipoBeneficiario();
-        
-        swal.fire({
-          title: 'Nuevo Registro',
-          html:
-          `<b>${response.tipoBeneficiario.descripcion}</b> : ${response.mensaje}`,
-          icon: 'success',
-          confirmButtonColor: '#3085d6',
-          confirmButtonText: 'Si'
-        })
-        .then((result) => {
-          if (result.value) {
-            this.estadoBoton = true;
-          }
-        });
+    this.estadoBoton = false;
+    this.tipoBeneficiario.estado = true;
+    this.tipoBeneficiarioService.createTipoBeneficiario(this.tipoBeneficiario)
+    .subscribe((response) => {
+      this.close();
+      this.getBuscarTipoBeneficiario();
+      
+      swal.fire({
+        title: 'Nuevo Registro',
+        html:
+        `<b>${response.tipoBeneficiario.descripcion}</b> : ${response.mensaje}`,
+        icon: 'success',
+        confirmButtonColor: '#3085d6',
+        confirmButtonText: 'Si'
+      })
+      .then((result) => {
+        if (result.value) {
+          this.estadoBoton = true;
+        }
       });
-    }
-    
+    });        
   }
 
   update(): void {

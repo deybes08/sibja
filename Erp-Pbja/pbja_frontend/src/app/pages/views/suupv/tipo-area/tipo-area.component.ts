@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { tap } from 'rxjs/operators';
+import { TipoArea } from './../../../../entities/suppv/tipoArea';
 import { TipoAreaService } from './tipo-area.service';
 import swal from 'sweetalert2';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { TipoArea } from '../../../../entities/suppv/tipoArea';
 
 @Component({
   selector: 'app-tipo-area',
@@ -13,9 +13,8 @@ export class TipoAreaComponent implements OnInit {
 
   tipoAreas: TipoArea[];
   tipoArea: TipoArea;
-
   total: number = 0;
-  tituloPanel: string = 'Lista de tipo de área';
+  tituloPanel: string = 'Tipo de Áreas';
   tituloModal: string;
   nuevo: Boolean = false;
   estadoBoton: Boolean = true;
@@ -36,10 +35,15 @@ export class TipoAreaComponent implements OnInit {
   constructor(
     private ngModal: NgbModal,
     private tipoAreaService: TipoAreaService
-  ) { }
+  ) {
+    this.modalOptions = {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',
+      keyboard: false
+    };
+  }
 
   ngOnInit() {
-
     this.getAllTipoArea();
   }
 
@@ -58,7 +62,7 @@ export class TipoAreaComponent implements OnInit {
       this.totalElements = response.totalElements;
       this.totalPages = response.totalPages;
     });
-}
+  }
 
   amTipoArea (tipoArea, am) {
     this.ngModal.open(am, this.modalOptions);

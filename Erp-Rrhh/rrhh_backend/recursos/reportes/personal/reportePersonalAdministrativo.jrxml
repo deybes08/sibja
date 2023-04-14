@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<!-- Created with Jaspersoft Studio version 6.20.1.final using JasperReports Library version 6.20.1-7584acb244139816654f64e2fd57a00d3e31921e  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="reportePersonalMedico" pageWidth="612" pageHeight="792" columnWidth="556" leftMargin="28" rightMargin="28" topMargin="28" bottomMargin="28" uuid="96c6c665-4bf6-447a-8308-e0ceedd853bc">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 	<property name="com.jaspersoft.studio.report.description" value=""/>
@@ -10,7 +10,7 @@
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LOCAL"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
 	<subDataset name="Dataset1" uuid="09f4c048-f929-43da-919a-e336938a14d4">
 		<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
 		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Desarrollo"/>
@@ -242,7 +242,7 @@ where m.idpersona = 413]]>
             WHEN cl.tipo IS NULL THEN 'ACEFALÍA'::character varying
             ELSE cl.tipo
         END AS tipo,
-    c2.nro_contrato, c2.fecha_inicio, c2.fecha_fin,
+    c2.nro_contrato,  cl.fecha_ingreso as fecha_inicio , c2.fecha_fin,
     c.descripcion AS cargo,
     uo.descripcion AS unidad_organizacional,
     o.descripcion as oficina, 
@@ -266,6 +266,12 @@ where m.idpersona = 413]]>
      join rrhh.infraestructura i on i.id_infraestructura = uo.id_infraestructura 
   WHERE od.item::text = 'N/C'::text 
   and uo.iduo::varchar ilike  $P{iduo}  and cl.estado 
+    and cl.id_condicion_laboral not in (
+  	select md.id_condicion_laboral  
+	from rrhh.tipo_memorandum tm join rrhh.memorandum md using(id_tipo_memorandum)
+	where tm.estado_registro and tm.estado and tm.habilitar_para_administrativo 
+	and tm.asignacion_municipio = 'AUTOMATICO' and md.memorandum_activo and md.estado_registro 
+  )
   ORDER BY i.descripcion, uo.descripcion, p.primer_apellido, p.segundo_apellido, p.nombres;]]>
 	</queryString>
 	<field name="idpersona" class="java.lang.Long">

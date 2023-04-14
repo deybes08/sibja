@@ -20,7 +20,14 @@ public interface IMemorandumService {
     public Page<Memorandum> findByTipoMemorandumAndFilePersonal(Long idTipoMemorandum, Long idFilePersonal, String nroMemorandum, Pageable pageable);
 
     public List<Memorandum> listarMemorandumsByIdFilePersonal(Long idFilePersonal);
+
     public List<Memorandum> getAllMemorandumsByIdFilePersonal(Long idFilePersonal);
 
     public Page<Memorandum> findByMemorandumsByFilePersonal(Long idFilePersonal, String nroMemorandum, Pageable pageable);
+
+    public Memorandum findByMemorandumActivoTrueAndEmpleadoIdpersona(Long IdPersona);
+
+    public Memorandum findMemorandumGrupoActivo(Long idPersona);
+
+    public Memorandum findUltimoMemorandum(Long idPersona);
 }

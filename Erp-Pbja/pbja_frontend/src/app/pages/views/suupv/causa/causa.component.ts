@@ -12,7 +12,7 @@ import { CausaService } from './causa.service';
 })
 export class CausaComponent implements OnInit {
 
-  tituloPanel: string;
+  tituloPanel: string='Causa';
   total: number = 0;
   causas: Causa[];
   causa: Causa;
@@ -28,7 +28,7 @@ export class CausaComponent implements OnInit {
   totalPages:number;
   pagina:number=0;
 
-  buscar:string;
+  buscar:string='';
   estado:string;
   pageSize:number;
   /*****************************/
@@ -45,26 +45,23 @@ export class CausaComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.tituloPanel = 'pagina causa';
-    this.buscar = '';
     this.getAllCausa();
   }
   
   getAllCausa() {
-      this.causaService.getAllCausas(this.pagina,this.buscar == '' ? '*' : this.buscar)
-      .pipe(
-        tap(response => {
-          (response.content as Causa[]).forEach(causa => {});
-        })
-      ).subscribe(response => {
-        this.causas = response.content as Causa[];
-        this.total = response.totalElements;
-
-        this.itemsPage = response.pageable.pageSize;
-        this.currenPage = response.pageable.pageNumber+1;
-        this.totalElements = response.totalElements;
-        this.totalPages = response.totalPages;
-      });
+    this.causaService.getAllCausas(this.pagina,this.buscar == '' ? '*' : this.buscar)
+    .pipe(
+      tap(response => {
+        (response.content as Causa[]).forEach(causa => {});
+      })
+    ).subscribe(response => {
+      this.causas = response.content as Causa[];
+      this.total = response.totalElements;
+      this.itemsPage = response.pageable.pageSize;
+      this.currenPage = response.pageable.pageNumber+1;
+      this.totalElements = response.totalElements;
+      this.totalPages = response.totalPages;
+    });
   }
 
   amCausa (causa, am) {
@@ -166,7 +163,6 @@ export class CausaComponent implements OnInit {
   }
 
   close() {
-    this.getAllCausa();
     this.ngModal.dismissAll();
   }
 }

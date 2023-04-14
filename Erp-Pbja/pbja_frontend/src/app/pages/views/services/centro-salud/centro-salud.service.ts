@@ -1,3 +1,4 @@
+import { AsignacionCentroSalud } from '../../../../entities/asignacionCentroSalud';
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
@@ -17,4 +18,8 @@ export class CentroSaludService {
   getAllCentrosSaludByMedico(idpersona:number): Observable<CentroSalud[]> {
     return this.http.get<CentroSalud[]>(`${this.host}/centrosSaludAsignadosMedico/${idpersona}`);
   }
+  getCentrosSaludAsignadosMedico(): Observable<any> {
+    return this.http.get<any>(`${this.host}/centrosAsignadosMedico`);
+  }
+
 }

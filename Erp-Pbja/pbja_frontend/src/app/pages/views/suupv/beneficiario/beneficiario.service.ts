@@ -32,6 +32,16 @@ export class BeneficiarioService {
     );
   }
 
+  getBeneficiarioId(id: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/${id}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al retornar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   updateBeneficiario(beneficiario: Beneficiario): Observable<any> {
     return this.http.put<any>(`${this.host}/${beneficiario.idpersona}`, beneficiario).pipe(
       catchError(e => {
@@ -55,7 +65,7 @@ export class BeneficiarioService {
   createBeneficiario(beneficiario: Beneficiario): Observable<any> {
     return this.http.post<any>(`${this.host}`, beneficiario).pipe(
       catchError(e => {
-        console.log(e.error.mensaje);
+        console.log(e.error.error);
         swal.fire('Error al Crear', e.error.mensaje, 'error');
         return throwError(e);
       })
@@ -80,6 +90,22 @@ export class BeneficiarioService {
     }
 
     return this.http.get<any>(`${this.host2}/gestanteSuppv/buscarDos/${documento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  getGestanteV3(buscarBeneficiario: any): Observable<any> {
+
+    var documento = buscarBeneficiario.nroDocumento;
+    if(buscarBeneficiario.complemento != undefined) {
+      documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
+    }
+
+    return this.http.get<any>(`${this.host2}/gestanteSuppv/buscarTres/${documento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');

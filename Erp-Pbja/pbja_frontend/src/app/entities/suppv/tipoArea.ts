@@ -1,5 +1,4 @@
-import { Parametricas } from '../parametricas';
-
+import { Parametricas } from "../parametricas";
 
 export class TipoArea extends Parametricas{
 

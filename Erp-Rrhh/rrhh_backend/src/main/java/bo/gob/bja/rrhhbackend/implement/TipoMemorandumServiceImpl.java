@@ -44,4 +44,24 @@ public class TipoMemorandumServiceImpl implements ITipoMemorandumService{
     public List<TipoMemorandum> findTipoMemorandumByAdministrativos() {
         return tipoMemorandumDao.findTipoMemorandumByAdministrativos();
     }
+
+    @Override
+    public List<TipoMemorandum> findByEstadoTrueAndGrupoAsignacionTrueAndHabilitarParaMedicoTrue() {
+        return tipoMemorandumDao.findByEstadoTrueAndGrupoAsignacionTrueAndHabilitarParaMedicoTrue();
+    }
+
+    @Override
+    public List<TipoMemorandum> findByEstadoTrueAndGrupoAsignacionFalseAndHabilitarParaMedicoTrue() {
+        return tipoMemorandumDao.findByEstadoTrueAndGrupoAsignacionFalseAndHabilitarParaMedicoTrue();
+    }
+
+    @Override
+    public List<TipoMemorandum> findByEstadoTrueAndGrupoAsignacionTrueAndHabilitarParaAdministrativoTrue() {
+        return tipoMemorandumDao.findByEstadoTrueAndGrupoAsignacionTrueAndHabilitarParaAdministrativoTrue();
+    }
+
+    @Override
+    public List<TipoMemorandum> findByEstadoTrueAndGrupoAsignacionFalseAndHabilitarParaAdministrativoTrue() {
+        return tipoMemorandumDao.findByEstadoTrueAndGrupoAsignacionFalseAndHabilitarParaAdministrativoTrue();
+    }
 }

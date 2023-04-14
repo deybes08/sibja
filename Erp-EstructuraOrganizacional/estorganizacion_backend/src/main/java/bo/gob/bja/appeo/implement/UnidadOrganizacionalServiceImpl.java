@@ -68,4 +68,14 @@ public class UnidadOrganizacionalServiceImpl implements IUnidadOrganizacionalSer
         return uoDao.infraestructuraPorUsuarioCompleto(usuario);
     }
 
+    @Override
+    public UnidadOrganizacional findByInfraestructura(Long idInfraestructura) {
+        return uoDao.findByInfraestructura(idInfraestructura);
+    }
+
+    @Override
+    public UnidadOrganizacional unidadOrganizacionalByMemorandum(Long idMemorandum) {
+        return uoDao.unidadOrganizacionalByMemorandum(idMemorandum);
+    }
+
 }

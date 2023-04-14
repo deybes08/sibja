@@ -1,18 +1,14 @@
 package bo.gob.bja.suppv.implement;
 
+import bo.gob.bja.suppv.dao.ITipoAreaDao;
+import bo.gob.bja.suppv.entities.TipoArea;
+import bo.gob.bja.suppv.services.ITipoAreaService;
 import java.util.List;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
-import bo.gob.bja.suppv.dao.ITipoAreaDao;
-import bo.gob.bja.suppv.entities.TipoArea;
-import bo.gob.bja.suppv.services.ITipoAreaService;
-
-
 
 @Service
 public class TipoAreaServiceImpl implements ITipoAreaService{

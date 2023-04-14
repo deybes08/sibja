@@ -45,6 +45,11 @@ public class DocumentoAsignacion implements Serializable{
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idpersona")
     private Medico medico;
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_memorandum")
+    private Memorandum memorandum;
     
     private Boolean cerrado;
 

@@ -67,9 +67,17 @@ import { PuntoDistribucionComponent } from './pages/views/suupv/punto-distribuci
 import { BeneficiarioComponent } from './pages/views/suupv/beneficiario/beneficiario.component';
 import { TipoBeneficiarioComponent } from './pages/views/suupv/tipo-beneficiario/tipo-beneficiario.component';
 import { TipoEmbarazoComponent } from './pages/views/suupv/tipo-embarazo/tipo-embarazo.component';
+import { TipoAreaComponent } from './pages/views/suupv/tipo-area/tipo-area.component';
+import { CausaAutorizacionSubsidioComponent } from './pages/views/suupv/causa-autorizacion-subsidio/causa-autorizacion-subsidio.component';
+import { DetalleSubsidioComponent } from './pages/views/suupv/detalle-subsidio/detalle-subsidio.component';
+import { AdministradorSuppvComponent } from './pages/views/suupv/administradorSuppv/administrador-suppv.component';
+import { InscripcionEmbarazoComponent } from './pages/views/suupv/inscripcionEmbarazo/inscripcion-embarazo.component';
+import { RegistroControlPaqueteComponent } from './pages/views/suupv/inscripcionEmbarazo/registro-control-paquete.component';
+import { PersonaAutorizadaComponent } from './pages/views/suupv/inscripcionEmbarazo/persona-autorizada.component';
+import { FinalizadoComponent } from './pages/views/suupv/inscripcionEmbarazo/finalizado.component';
+import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/edad-gestacional.component';
 import { SaneamientoComponent } from './pages/views/suupv/saneamiento/saneamiento.component';
 import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/correcionFormulario/correcionFormulario.component';
-import { TipoAreaComponent } from './pages/views/suupv/tipo-area/tipo-area.component';
 
 
 @NgModule({
@@ -99,8 +107,16 @@ import { TipoAreaComponent } from './pages/views/suupv/tipo-area/tipo-area.compo
     TipoBeneficiarioComponent,
     TipoEmbarazoComponent,
     TipoAreaComponent,
+    CausaAutorizacionSubsidioComponent,
+    DetalleSubsidioComponent,
+    AdministradorSuppvComponent,
+    InscripcionEmbarazoComponent,
+    RegistroControlPaqueteComponent,
+    PersonaAutorizadaComponent,
+    FinalizadoComponent,
+    EdadGestacionalComponent,
     SaneamientoComponent,
-    CorrecionFormularioComponent
+    CorrecionFormularioComponent,
   ],
   imports: [
     AppRoutingModule,
