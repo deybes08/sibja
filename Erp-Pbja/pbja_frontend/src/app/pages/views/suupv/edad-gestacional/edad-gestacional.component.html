@@ -50,10 +50,11 @@
                 <thead class="bg-light text-black">
                     <tr>
                         <th class="text-right">NRO.</th>
+                        <th class="text-center">ABREVIATURA</th>
                         <th class="text-center">MES GESTACION</th>
-                        <th>SEMANA INICIAL</th>
-                        <th>SEMANA FINAL</th>
-                        <th>ESTADO</th>
+                        <th class="text-right">SEMANA INICIAL</th>
+                        <th class="text-right">SEMANA FINAL</th>
+                        <th class="text-center">ESTADO</th>
                         <th class="text-center">OPCIONES</th>
                     </tr>
                 </thead>
@@ -61,15 +62,18 @@
                     <tr *ngFor="let edadGestacional of edadGestacionales; let i = index " >
                         <td class="text-right">{{i + 1}}</td>
                         <td class="text-center">
+                            <b>{{ edadGestacional.abreviatura }}</b>
+                        </td>
+                        <td class="text-center">
                             <b>{{ edadGestacional.descripcion }}</b>
                         </td>
-                        <td>
+                        <td class="text-right">
                             <b>{{ edadGestacional.semanaInicial }}</b>
                         </td>
-                        <td>
+                        <td class="text-right">
                             <b>{{ edadGestacional.semanaFinal }}</b>
                         </td>
-                        <td>
+                        <td class="text-center">
                             <span
                             class="badge badge-success"
                             *ngIf="edadGestacional.estado">

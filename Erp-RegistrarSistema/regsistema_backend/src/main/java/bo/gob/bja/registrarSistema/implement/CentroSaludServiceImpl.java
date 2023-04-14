@@ -71,6 +71,29 @@ public class CentroSaludServiceImpl implements ICentroSaludService{
         return centroSaludDao.findCentroSaludByMunicipioAndAsignacionMedico(idMunicipio, idPersona);
     }
     
+	@Override
+    @Transactional(readOnly = true)
+	public List<CentroSalud> findAllCentrosSaludAsignadosMedico(Long idPersona) {
+		/*
+		List<Object[]> centrosaludDTO= asignacionCentroSaludSaludDao.findtodosCentrosSaludAsignadosMedico(idPersona);	
+
+		List<CentroSalud> centrosaluds = new ArrayList<CentroSalud>(); 
+		for( Object[] centro : centrosaludDTO ) {
+			CentroSalud centrosalud = new CentroSalud();
+			centrosalud.setIdCentroSalud(Long.parseLong(centro[0].toString()));
+			centrosalud.setEstado(Boolean.valueOf(centro[1].toString()) );			
+			centrosalud.setNombreCentroSalud(centro[2].toString());
+			centrosalud.setTelefono(centro[3].toString());
+			//centrosalud.setMunicipio( centro[4].toString());
+			centrosalud.setCodigo(centro[5].toString());
+			centrosalud.setDireccion(centro[6].toString());
+			centrosaluds.add(centrosalud);		
+		}
+		
+		return centrosaluds;*/
+		
+        return centroSaludDao.findtodosCentrosSaludAsignadosMedico(idPersona);		
+	}
     @Override
     public List<CentroSalud> centrosAsignadosMedico(Long idPersona) {
         return centroSaludDao.centrosAsignadosMedico(idPersona);

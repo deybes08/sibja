@@ -34,10 +34,15 @@ public class EdadGestacionalRestCtrl {
         return edadGestacionalService.findAll();
     }
 
+    @GetMapping("/edadGestacional/mayorCuartoMes")
+    public List<EdadGestacional> edadGestacionalMayorCuartoMes(){
+        return edadGestacionalService.findEdadGestacionalMayorCuartoMes();
+    }
+
     @GetMapping("/edadGestacional/page/{page}/{mesGestacion}")
     public Page<EdadGestacional> findByMesGestacion(@PathVariable Integer page, @PathVariable String mesGestacion){
 
-        if( mesGestacion.equals("*") ){
+        if( mesGestacion.equals("*")) {
             mesGestacion = "%";
         }
 

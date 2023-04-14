@@ -4,10 +4,10 @@
     <div class="form-group row p-b-5">
 
       <span class="col-md-4 p-l-5 p-r-5"><h5 class="m-b-0"> Datos de la Beneficiaria </h5></span>
-      <label class="col-md-8 col-form-label p-5">Establecimiento : {{dbeneficiario.establecimiento}}</label>
+      <!-- <label class="col-md-8 col-form-label p-5">Establecimiento : {{dbeneficiario.establecimiento}}</label> -->
 
-      <label class="col-md-4 col-form-label p-5">Nombre Completo : {{dbeneficiario.nombreCompleto}}</label>        
-      <label class="col-md-4 col-form-label p-5">Documento Identidad : {{dbeneficiario.documentoIdentidad}}</label>
+      <!-- <label class="col-md-4 col-form-label p-5">Nombre Completo : {{dbeneficiario.nombreCompleto}}</label>         -->
+      <!-- <label class="col-md-4 col-form-label p-5">Documento Identidad : {{dbeneficiario.documentoIdentidad}}</label> -->
 
       <div class="col-md-4 text-right p-5">
         <button class="btn btn-warning m-l-5 btn-sm" type="button" (click)="volver()" title="Cancelar Correccion de Formulario"><i class="fa fa-arrow-alt-circle-left"></i> Cancelar </button>  
@@ -177,7 +177,7 @@
                   <tr *ngFor="let formulario of dFormularioNuevoSuppv.paquetes; let i = index">
                       <td>{{formulario.nroPaq}}</td>
                       <td> <b class="text-info"> {{formulario.fechaControl}}</b> </td> 
-                      <td> {{formulario.establecimiento}}</td>  
+                      <!-- <td> {{formulario.establecimiento}}</td>   -->
                       <td> {{formulario.medico}}</td>    
                       <td> {{formulario.tipoCalculo}}</td>  
                       <td>
@@ -205,8 +205,8 @@
       </div>
     </div>
     <div class="col-md-12 text-right">
-      <button class="btn btn-success m-l-5 btn-xs" type="button" (click)="nuevoFormulario()" title="Guardar Nuevo Formulario"><i class="fa fa-check-circle"></i> Guardar </button>
-      <button class="btn btn-danger m-l-5 btn-xs" type="button" (click)="nuevoFormulario()" title="Cancelar Formulario"><i class="fa fa-check-circle"></i> Cancelar </button>    
+      <button class="btn btn-success m-l-5 btn-xs" type="button" (click)="guardarFormulario()" title="Guardar Nuevo Formulario"><i class="fa fa-check-circle"></i> Guardar </button>
+      <button class="btn btn-danger m-l-5 btn-xs" type="button" (click)="cancelarFormulario()" title="Cancelar Formulario"><i class="fa fa-check-circle"></i> Cancelar </button>    
     </div>   
   </div>
 

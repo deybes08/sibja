@@ -77,5 +77,11 @@ public interface ICentroSaludDao extends JpaRepository<CentroSalud, Long> {
             + "and acs.estado_registro \n"
             + "and da.idpersona = :idPersona", nativeQuery = true)
     List<CentroSalud> centrosAsignadosMedico(Long idPersona);
-
+        
+        @Query(value = "select cs.*\n"
+        		+ "from rrhh.documento_asignacion da \n"
+        		+ "inner join rrhh.asignacion_centro_salud acs on acs.id_documento_asignacion = da.id_documento_asignacion \n"
+        		+ "inner join nucleo.centro_salud cs on cs.id_centro_salud = acs.id_centro_salud \n"
+                + "where da.idpersona = :idPersona and acs.activo = true", nativeQuery = true)
+        List<CentroSalud> findtodosCentrosSaludAsignadosMedico(Long idPersona);
 }

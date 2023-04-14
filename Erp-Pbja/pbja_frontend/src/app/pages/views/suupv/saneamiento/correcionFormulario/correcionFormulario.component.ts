@@ -10,6 +10,7 @@ import { DepartamentoService } from '../../../services/departamento/departamento
 import { MunicipioService } from '../../../services/municipio/municipio.service';
 import { TipoAreaService } from '../../tipo-area/tipo-area.service';
 import { SaneamientoService } from '../saneamiento.service';
+import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-correcionFormulario',
@@ -20,8 +21,8 @@ export class CorrecionFormularioComponent implements OnInit {
   tituloPanel: String = "Correccion de Formulario";
   dusuario: Usuario = new Usuario();
   dFormularioSuppvDTO: FormulariosSuppvDTO;
-  dbeneficiario: Object
-  dFormularioNuevoSuppv: Object;
+  dbeneficiario;
+  dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbrazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
   mostrar: Boolean = false; 
   ddepartamentos: Departamento[];
   ddepartamento: Departamento;
@@ -44,7 +45,7 @@ export class CorrecionFormularioComponent implements OnInit {
     this.dFormularioSuppvDTO = params.data;
     this.dbeneficiario = params.params;
 
-    this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbrazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
+   // this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbrazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
   }
 
   volver(){
@@ -80,7 +81,7 @@ export class CorrecionFormularioComponent implements OnInit {
     .subscribe((response) => {
       this.dtipoAreas = response;
     });
-  }
+  } 
 
   elegir(formulario,paq){
     let paquete = {nroPaq:0, fechaControl:"", establecimiento:"", medico:"", tipoCalculo:""};
@@ -99,8 +100,27 @@ export class CorrecionFormularioComponent implements OnInit {
         paquete = {nroPaq:4, fechaControl:formulario.paq4, establecimiento:formulario.establecimientoPaq4, medico:formulario.medicoPaq4, tipoCalculo:"mensual"};
         break;
     }
+    /*let index = this.dFormularioNuevoSuppv.paquetes.indexOf(paquete);
+    console.log(index)
+   this.dFormularioNuevoSuppv.paquetes.splice(index,0);*/
 
-    //this.dFormularioNuevoSuppv.paquetes.push(paquete);
+    this.dFormularioNuevoSuppv.paquetes.push(paquete);
+
+
+   
+
+  }
+
+  guardarFormulario(){
+    Swal.fire('Guardado!', `Se Gurdaron los datos correctamente`, 'success');
+    this.mostrar = false;
+    this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbrazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
+  }
+
+
+  cancelarFormulario(){
+    this.mostrar = false;
+    this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbrazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
   }
 
 

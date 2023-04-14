@@ -9,7 +9,7 @@ import { Observable } from 'rxjs';
   })
 export class SaneamientoService {
 
-    private host = `${environment.host}/api/saneamiento`;
+    private host = `${environment.host}/api/suppvDTO`;
 
     constructor(private http: HttpClient) { }
   

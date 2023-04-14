@@ -165,6 +165,11 @@ public class CentroSaludRestCtrl {
 
     }
     
+    @GetMapping("/centroSalud/centrosSaludAsignadosMedico/{idpersona}")
+    public List<CentroSalud> findAllCentrosSaludAsignadosMedico(@PathVariable Long idpersona){
+
+        return centroSaludService.findAllCentrosSaludAsignadosMedico(idpersona);
+    }
     @GetMapping("/centroSalud/centrosAsignadosMedico")
     public List<CentroSalud> centrosAsignadosMedico() {
         

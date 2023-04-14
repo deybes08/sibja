@@ -129,7 +129,7 @@
           <div class="stats-number m-b-5" *ngIf="dpersonaBJA.abonoCuenta == 'OBS'" >OBSERVADO</div>
           <div class="stats-number m-b-5" *ngIf="dpersonaBJA.abonoCuenta == 'DB'" >DES-BANCARIZADO</div>
           <div class="stats-desc text-white-lighter f-s-10" *ngIf="dpersonaBJA.abonoCuenta != 'NO'"><b class="f-s-10"> Cuenta Bancaria {{dpersonaBJA.cuentaBancaria}}</b></div>
-          <div class="stats-desc text-white-lighter f-s-10 m-t-10" *ngIf="dpersonaBJA.abonoCuenta != 'NO'"><b class="f-s-10"> Fecha Bancarizacion {{dpersonaBJA.fechaBancarizacion}}</b></div>
+          <div class="stats-desc text-white-lighter f-s-10 m-t-10" *ngIf="dpersonaBJA.abonoCuenta != 'NO' && control.fechaSolicitud != '1970-01-01'"><b class="f-s-10"> Fecha Bancarizacion {{dpersonaBJA.fechaBancarizacion}}</b></div>
         </div>
       </div>
     </div>
