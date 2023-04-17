@@ -5,6 +5,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { Embarazo } from './../../../../entities/bja/embarazo';
 import { environment } from './../../../../../environments/environment';
+import { EmbarazoDTO } from '../../../../entities/bja/embarazoDTO';
 
 @Injectable({
   providedIn: 'root'
@@ -19,8 +20,9 @@ export class EmbarazoService {
     return this.http.get<Embarazo[]>(this.host);
   }
 
-  createEmbarazo(embarazo: Embarazo): Observable<any> {
-    return this.http.post<any>(this.host, embarazo).pipe(
+  createEmbarazo(embarazo: EmbarazoDTO): Observable<any> {
+    //embarazo.idInscripcion = idPersona;
+    return this.http.post<any>(`${this.host}`, embarazo).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');

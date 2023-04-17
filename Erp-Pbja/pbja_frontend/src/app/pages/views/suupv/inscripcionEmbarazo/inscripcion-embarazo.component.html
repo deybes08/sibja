@@ -134,15 +134,20 @@
                                                         <div class="row">
                                                             <div class="col-md-8">
                                                                 <div class="form-group">
-                                                                    <label for="tipoEmbarazo">Tipo Embarazo:</label>
-                                                                    <select 
-                                                                    class="form-control" 
-                                                                    name="tipoEmbarazo"                                                             
-                                                                    [(ngModel)]="embarazo.tipoEmbarazo"                                                            
-                                                                    required>
-                                                                        <option value="17">UNICO</option>
-                                                                        <option value="18">MULTIPLE</option>
+                                                                    <label for="tipoEmbarazo">Tipo Embarazo:</label>  
+                                                                    <select                                                                         
+                                                                        class="form-control" 
+                                                                        name="tipoEmbarazo"
+                                                                        [(ngModel)]="embarazo.tipoEmbarazo" 
+                                                                        #tipoEmbarazo="ngModel"                                                                        
+                                                                        required>
+                                                                        <option 
+                                                                            *ngFor="let item of tiposEmbarazos" 
+                                                                            [ngValue]="item">
+                                                                            {{item.descripcion}}
+                                                                        </option>
                                                                     </select>
+
                                                                 </div>   
                                                             </div>
                                                             <div class="col-md-4">

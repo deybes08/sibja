@@ -6,6 +6,7 @@ import bo.gob.bja.suppv.services.ISubsidioService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 public class SubsidioServiceImpl implements ISubsidioService{
@@ -17,6 +18,10 @@ public class SubsidioServiceImpl implements ISubsidioService{
         return (List<Subsidio>) subsidioDao.verificarSubsidiosActivos(idPersona);
     }
     
-    
+    @Override
+    @Transactional
+    public Subsidio save(Subsidio subsidio) {
+        return subsidioDao.save(subsidio);
+    }
     
 }

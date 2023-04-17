@@ -1,10 +1,8 @@
 package bo.gob.bja.suppv.services;
 
-import bo.gob.bja.suppv.entitiesSecondary.CorresponsabilidadesSuppv;
-import java.util.List;
+import bo.gob.bja.suppv.entities.Corresponsabilidad;
 
 public interface ICorresponsabilidadService {
-    
-    public List<CorresponsabilidadesSuppv> buscarCorresponsabilidadesMadre(Long id);
-    
+
+    public Corresponsabilidad save(Corresponsabilidad corresponsabilidad);
 }

@@ -9,6 +9,9 @@ import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
 import { EmbarazoService } from '../../services/embarazo/embarazo.service';
 import { CorresponsabilidadSuppvService } from '../../services/corresponsabilidad-suppv/corresponsabilidad-suppv.service';
+import { TipoEmbarazoService } from '../tipo-embarazo/tipo-embarazo.service';
+import { TipoEmbarazo } from '../../../../entities/bja/tipoEmbarazo';
+import { EmbarazoDTO } from '../../../../entities/bja/embarazoDTO';
 
 @Component({
   selector: 'app-inscripcion-embarazo',
@@ -20,7 +23,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   tituloPanel: string = "Habilitación Embarazo";
   url: string = "/registroControlPaquete";
   urlVolver: any='/administradorSuppv';  
-  embarazo: Embarazo = new Embarazo();
+  embarazo: EmbarazoDTO = new EmbarazoDTO();
   verCronograma:boolean=false;
   verFormulario:boolean=false;
   beneficiario: any;
@@ -34,6 +37,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   modalOptionsPdf: NgbModalOptions;
   cargando:boolean=false;
   fechaControl:string= '2023-04-13';
+  tiposEmbarazos: TipoEmbarazo[] = [];
 
   constructor(
     private ngModal: NgbModal,
@@ -42,6 +46,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
     private reporteBeneficiaria: ReporteBeneficiariaService,
     private corresponsabilidadSuppv: CorresponsabilidadSuppvService,
     private embarazoService: EmbarazoService,
+    private tipoEmbarazoService: TipoEmbarazoService
   ) { 
     this.modalOptions = {
       backdrop: "static",
@@ -58,6 +63,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   }
 
   ngOnInit() {
+    this.getTipoEmbarazos();
     this.getBeneficiario();
     console.log(this.fechaControl);
   }
@@ -70,6 +76,12 @@ export class InscripcionEmbarazoComponent implements OnInit {
       this.listarEmbarazos(this.beneficiario.idBeneficiarioMigrado);
       //this.listarEmbarazos(1000000);
     });
+  } 
+
+  getTipoEmbarazos() {
+    this.tipoEmbarazoService.getAllTipoEmbarazo().subscribe((response) => {
+      this.tiposEmbarazos = response;  
+    });    
   } 
 
   verificaTalla(){
@@ -103,6 +115,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
  
   elegirEmbarazo(item){
     this.embarazo = item;
+    this.embarazo.idCorresponsabilidad=item.id;
     this.verFormulario=true;
   }
 
@@ -124,13 +137,9 @@ export class InscripcionEmbarazoComponent implements OnInit {
   }
 
   registrarEmbarazo(){
-    console.log(this.embarazo);
-    this.embarazo.tipoEmbarazo = {
-      idParametrica: 17,
-      abreviatura: '',
-      descripcion: '',
-      estado: true
-    }
+    this.embarazo.fechaControl = this.fechaControl;
+    this.embarazo.idPersona = this.idpersona;
+    console.table(this.embarazo);  
     this.embarazoService.createEmbarazo(this.embarazo).subscribe((response) => {
       console.log(response);
     });
