@@ -11,6 +11,8 @@ import { EmbarazoService } from '../../services/embarazo/embarazo.service';
 import { Embarazo } from '../../../../entities/bja/embarazo';
 import { TipoEmbarazo } from '../../../../entities/suppv/tipoEmbarazo';
 import { TipoEmbarazoService } from '../tipo-embarazo/tipo-embarazo.service';
+import { SubsidioService } from '../../services/subsidio/subsidio.service';
+import { Subsidio } from '../../../../entities/suppv/subsidio';
 
 @Component({
   selector: 'app-registro-control-paquete',
@@ -36,6 +38,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
   tiposEmbarazos: TipoEmbarazo[];
+  subsidio:Subsidio =new Subsidio();
 
   constructor(
     private ngModal: NgbModal,
@@ -44,7 +47,8 @@ export class RegistroControlPaqueteComponent implements OnInit {
     private centroSaludService: CentroSaludService,
     private reporteBeneficiaria: ReporteBeneficiariaService,
     private embarazoService: EmbarazoService,
-    private tipoEmbarazoService: TipoEmbarazoService
+    private tipoEmbarazoService: TipoEmbarazoService,
+    private subsidioService: SubsidioService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -71,6 +75,8 @@ export class RegistroControlPaqueteComponent implements OnInit {
     this.obtenerEmbarazo();
     this.listarEstablecimientos();
     this.getBeneficiario();
+    this.getSubsidio();
+    this.inscripcion.idCentroSalud=0;
   }
 
   getBeneficiario() {
@@ -88,9 +94,9 @@ export class RegistroControlPaqueteComponent implements OnInit {
   }
 
   listarEstablecimientos(){
-    this.centroSaludService.getCentrosSaludAsignadosMedico().subscribe((response)=>{      
+    this.centroSaludService.getCentrosSaludAsignadosMedico().subscribe((response)=>{    
+      console.log(response);  
       this.establecimientos = response;
-
     });
   }
   
@@ -152,6 +158,12 @@ export class RegistroControlPaqueteComponent implements OnInit {
   getTipoEmbarazos() {
     this.tipoEmbarazoService.getAllTipoEmbarazo().subscribe((response) => {
       this.tiposEmbarazos = response;  
+    });    
+  } 
+
+  getSubsidio() {
+    this.subsidioService.getSubsidio(this.idSubsidio).subscribe((response) => {
+      this.subsidio = response;  
     });    
   } 
 

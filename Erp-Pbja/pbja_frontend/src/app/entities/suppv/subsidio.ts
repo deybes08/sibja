@@ -12,5 +12,5 @@ export class Subsidio{
     idMadreSuppvMigrado: number;
     
     embarazo: Embarazo;
-    tipoArea: TipoArea;
+    numeroFormularioSuppv:string;
 }

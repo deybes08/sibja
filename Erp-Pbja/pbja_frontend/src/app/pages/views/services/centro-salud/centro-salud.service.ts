@@ -14,7 +14,6 @@ export class CentroSaludService {
 
   constructor(private http: HttpClient) { }
 
-
   getAllCentrosSaludByMedico(idpersona:number): Observable<CentroSalud[]> {
     return this.http.get<CentroSalud[]>(`${this.host}/centrosSaludAsignadosMedico/${idpersona}`);
   }

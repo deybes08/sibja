@@ -16,6 +16,11 @@ public class SubsidioRestCtrl {
     @Autowired
     private ISubsidioService subsidioService;
 
+    @GetMapping("/subsidio/{id}")
+    public Subsidio show(@PathVariable Long id) {
+        return subsidioService.findById(id);
+    }
+    
     @GetMapping("/subsidio/verificarSubsidios/{idPersona}")
     public List<Subsidio> index(@PathVariable Long idPersona) {
         return subsidioService.verificarSubsidiosActivos(idPersona);

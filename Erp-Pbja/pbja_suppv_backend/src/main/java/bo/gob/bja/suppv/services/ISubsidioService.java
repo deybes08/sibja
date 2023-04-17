@@ -5,6 +5,8 @@ import java.util.List;
 
 public interface ISubsidioService {
 
+    public Subsidio findById(Long id);
+
     public List<Subsidio> verificarSubsidiosActivos(Long idPersona);
 
     public Subsidio save(Subsidio subsidio);
