@@ -30,7 +30,7 @@
                             <div class="alert alert-warning">
                                 <h5>Existen Subsidios que no fueron finalizados</h5>
                             </div>
-                            <a class="btn btn-warning text-white mt-2"><i class="fa fa-search"></i> Ver Subsidio Actual</a>
+                            <a class="btn btn-warning text-white mt-2" [routerLink]="[urlDetalle, beneficiario.idpersona]"><i class="fa fa-search"></i> Ver Subsidio Actual</a>
                         </div>
                         <div class="panel text-center" [hidden]="subsidioActivo">
                             <div class="alert alert-success">

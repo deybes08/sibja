@@ -18,6 +18,7 @@ export class AdministradorSuppvComponent implements OnInit {
   tituloPanel: string = "Administrador SUPPV";
   urlNuevoRegistro: string = "/inscripcionEmbarazo";
   urlVerSubsidio: string = "/";
+  urlDetalle: string='/detalleSubsidio'; 
   beneficiario: any;
   tituloModal:string='Datos Beneficiaria';
   modalOptions: NgbModalOptions;

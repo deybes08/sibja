@@ -35,7 +35,7 @@ export class DetalleSubsidioComponent implements OnInit {
   idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
   beneficiario:any;
   tituloModal:string = 'Ver Datos Beneficiaria';
-  urlVolver: string='/finalizado'; 
+  urlVolver: string='/administradorSuppv'; 
 
   constructor(
     private ngModal:NgbModal,

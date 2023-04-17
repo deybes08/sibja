@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public class EmbarazoServiceImpl  implements IEmbarazoService{
+public class EmbarazoServiceImpl implements IEmbarazoService{
     
     @Autowired
     private IEmbarazoDao embarazoDao;
