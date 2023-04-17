@@ -14,4 +14,13 @@ public interface IEmbarazoDao extends JpaRepository<Embarazo, Long> {
             + "where bc.idpersona = :idPersona",
             nativeQuery = true)
     List<Embarazo> findEmbarazoByIdPersona(Long idPersona);
+
+    @Query(
+            value = "select e.*, i.*\n"
+            + "from nucleo_bono.embarazo e join nucleo_bono.inscripcion i using(id_inscripcion) \n"
+            + "join subsidio.subsidio s on s.idinscripcion = e.id_inscripcion \n"
+            + "where s.id_subsidio = :id \n"
+            + "limit 1",
+            nativeQuery = true)
+    Embarazo findEmbarazoByIdSubsidio(Long id);
 }

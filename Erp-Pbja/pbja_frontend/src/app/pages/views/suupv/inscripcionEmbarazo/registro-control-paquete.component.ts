@@ -7,6 +7,10 @@ import Swal from 'sweetalert2';
 import { CentroSaludService } from '../../services/centro-salud/centro-salud.service';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
+import { EmbarazoService } from '../../services/embarazo/embarazo.service';
+import { Embarazo } from '../../../../entities/bja/embarazo';
+import { TipoEmbarazo } from '../../../../entities/suppv/tipoEmbarazo';
+import { TipoEmbarazoService } from '../tipo-embarazo/tipo-embarazo.service';
 
 @Component({
   selector: 'app-registro-control-paquete',
@@ -18,24 +22,29 @@ export class RegistroControlPaqueteComponent implements OnInit {
   tituloPanel: string = "Registro de Control y Paquete";
   url: string = "/personaAutorizada";
   urlVolver: any='/inscripcionEmbarazo'; 
-  inscripcion: any={};
+  embarazo: Embarazo=new Embarazo();
+  inscripcion:any={};
   establecimientos: any = [];
   beneficiario:any;
   modalOptions: NgbModalOptions;
   modalOptionsMd: NgbModalOptions;
   tituloModal:string;
   idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  idSubsidio:number=Number(this.route.snapshot.paramMap.get("idSubsidio"));
   anulacion:any={};
   cargandoReporte:boolean=false;
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
+  tiposEmbarazos: TipoEmbarazo[];
 
   constructor(
     private ngModal: NgbModal,
     private route: ActivatedRoute,
     private beneficiarioService: BeneficiarioService,
     private centroSaludService: CentroSaludService,
-    private reporteBeneficiaria: ReporteBeneficiariaService
+    private reporteBeneficiaria: ReporteBeneficiariaService,
+    private embarazoService: EmbarazoService,
+    private tipoEmbarazoService: TipoEmbarazoService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -58,9 +67,9 @@ export class RegistroControlPaqueteComponent implements OnInit {
    }
 
   ngOnInit() {
-    this._obtenerEmbarazo();
+    this.getTipoEmbarazos();
+    this.obtenerEmbarazo();
     this.listarEstablecimientos();
-    this.inscripcion.numero_formulario = 897411;
     this.getBeneficiario();
   }
 
@@ -72,8 +81,10 @@ export class RegistroControlPaqueteComponent implements OnInit {
     });
   }    
 
-  _obtenerEmbarazo(){
-    this.inscripcion = {idEmbarazo:1, numero_embarazo:2, fecha_inscripcion:'2011-07-01', fecha_ultima_menstruacion:'2010-11-20', fecha_ultimo_parto:'', talla:'150', tipo_embarazo:'', fecha_ultimo_control:'2011-10-20'};
+  obtenerEmbarazo(){
+    this.embarazoService.getEmbarazoIdSubsidio(this.idSubsidio).subscribe((response) => {
+      this.embarazo = response;
+    });    
   }
 
   listarEstablecimientos(){
@@ -132,5 +143,16 @@ export class RegistroControlPaqueteComponent implements OnInit {
     document.getElementById('pdfvizualizador').appendChild(reporte);
   }
 
+  compararTipoEmbarazo(o1: TipoEmbarazo, o2: TipoEmbarazo): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
+  }
+
+  getTipoEmbarazos() {
+    this.tipoEmbarazoService.getAllTipoEmbarazo().subscribe((response) => {
+      this.tiposEmbarazos = response;  
+    });    
+  } 
 
 }

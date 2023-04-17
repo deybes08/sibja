@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { Embarazo } from '../../../../entities/bja/embarazo';
 import { catchError } from 'rxjs/operators';
@@ -42,6 +42,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   constructor(
     private ngModal: NgbModal,
     private route: ActivatedRoute,
+    private router: Router,
     private beneficiarioService: BeneficiarioService,
     private reporteBeneficiaria: ReporteBeneficiariaService,
     private corresponsabilidadSuppv: CorresponsabilidadSuppvService,
@@ -139,9 +140,10 @@ export class InscripcionEmbarazoComponent implements OnInit {
   registrarEmbarazo(){
     this.embarazo.fechaControl = this.fechaControl;
     this.embarazo.idPersona = this.idpersona;
-    console.table(this.embarazo);  
     this.embarazoService.createEmbarazo(this.embarazo).subscribe((response) => {
-      console.log(response);
+      this.router.navigate(
+        [`/registroControlPaquete/${this.idpersona}/${response.subsidio.idSubsidio}`]      
+      );
     });
 
   }

@@ -66,6 +66,7 @@ public class EmbarazoRestCtrl {
 
         Map<String, Object> response = new HashMap<>();
         Embarazo embarazoNew = null;
+        Subsidio subsidioNew = null;
         
         //LocaDate hoy = 
         try {
@@ -109,7 +110,7 @@ public class EmbarazoRestCtrl {
             subsidio.setIdMadreSuppvMigrado(beneficiario.getIdBeneficiarioMigrado());
             subsidio.setNumeroFormularioSuppv(obtenerNumeroFormularioSubsidio());
 
-            Subsidio subsidioNew = subsidioService.save(subsidio);
+            subsidioNew = subsidioService.save(subsidio);
             
             ControlSubsidio controlSubsidio = new ControlSubsidio();
             controlSubsidio.setEstado(true);
@@ -128,6 +129,7 @@ public class EmbarazoRestCtrl {
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("embarazo", embarazoNew);
+        response.put("subsidio", subsidioNew);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
     
@@ -135,5 +137,10 @@ public class EmbarazoRestCtrl {
         
         return "9999999999";
     }
-
+    
+    @GetMapping("/embarazo/getEmbarazoIdSubsidio/{id}")
+    public Embarazo getEmbarazoIdSubsidio(@PathVariable Long id) {
+        return embarazoService.findEmbarazoByIdSubsidio(id);
+    }
+    
 }

@@ -31,4 +31,10 @@ public class EmbarazoServiceImpl  implements IEmbarazoService{
     public List<Embarazo> findEmbarazoByIdPersona(Long idPersona) {
         return embarazoDao.findEmbarazoByIdPersona(idPersona);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Embarazo findEmbarazoByIdSubsidio(Long id) {
+        return embarazoDao.findEmbarazoByIdSubsidio(id);
+    }
 }

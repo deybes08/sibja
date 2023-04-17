@@ -55,21 +55,21 @@
                                                 <div class="row">
                                                     <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label for="fecha_ultima_menstruacion">Fecha Última Menstruación</label>
+                                                            <label for="fechaUltimaMenstruacion">Fecha Última Menstruación</label>
                                                             <input 
                                                             type="date" 
-                                                            [(ngModel)]="inscripcion.fecha_ultima_menstruacion" 
-                                                            name="fecha_ultima_menstruacion" 
+                                                            [(ngModel)]="embarazo.fechaUltimaMenstruacion" 
+                                                            name="fechaUltimaMenstruacion" 
                                                             class="form-control"
                                                             disabled="true"
                                                             >
                                                         </div>
                                                         <div class="form-group">
-                                                            <label for="celular">Fecha Último Parto</label>
+                                                            <label for="fechaUltimoParto">Fecha Último Parto</label>
                                                             <input 
                                                             type="date" 
-                                                            [(ngModel)]="inscripcion.fecha_ultimo_parto" 
-                                                            name="fecha_ultimo_parto" 
+                                                            [(ngModel)]="embarazo.fechaUltimoParto" 
+                                                            name="fechaUltimoParto" 
                                                             class="form-control"
                                                             disabled="true"
                                                             >
@@ -79,13 +79,13 @@
                                                         <div class="row">
                                                             <div class="col-md-6"> 
                                                                 <div class="form-group">
-                                                                    <label for="genero">Embarazo:</label>
+                                                                    <label for="numeroEmbarazo">Embarazo:</label>
                                                                     <input 
                                                                     type="number" 
-                                                                    [(ngModel)]="inscripcion.numero_embarazo" 
-                                                                    name="numero_embarazo" 
+                                                                    [(ngModel)]="embarazo.numeroEmbarazo" 
+                                                                    name="numeroEmbarazo" 
                                                                     class="form-control" 
-                                                                    #numero_embarazo="ngModel"  
+                                                                    #numeroEmbarazo="ngModel"  
                                                                     disabled="true"                                                                   
                                                                     required>
                                                                 </div> 
@@ -95,7 +95,7 @@
                                                                     <label for="talla">Talla cm:</label>
                                                                     <input 
                                                                     type="number" 
-                                                                    [(ngModel)]="inscripcion.talla" 
+                                                                    [(ngModel)]="embarazo.talla" 
                                                                     name="talla" 
                                                                     class="form-control" 
                                                                     #talla="ngModel"
@@ -107,29 +107,34 @@
                                                         <div class="row">
                                                             <div class="col-md-8">
                                                                 <div class="form-group">
-                                                                    <label for="genero">Tipo Embarazo:</label>
+                                                                    <label for="tipoEmbarazo">Tipo Embarazo:</label>
                                                                     <select 
+                                                                    [compareWith]="compararTipoEmbarazo" 
                                                                     class="form-control" 
-                                                                    name="tipo_embarazo"                                                             
-                                                                    [(ngModel)]="inscripcion.tipo_embarazo"  
-                                                                    disabled="true"                                                           
+                                                                    name="tipoEmbarazo"                                                             
+                                                                    [(ngModel)]="embarazo.tipoEmbarazo"  
+                                                                    #tEmbarazo="ngModel"  
+                                                                    disabled="true"                                                       
                                                                     required>
-                                                                        <option value="UNICO">UNICO</option>
-                                                                        <option value="MULTIPLE">MULTIPLE</option>
+                                                                        <option 
+                                                                        *ngFor="let tipoEmbarazo of tiposEmbarazos" 
+                                                                        [ngValue]="tipoEmbarazo">
+                                                                            {{tipoEmbarazo.descripcion}}
+                                                                        </option>
                                                                     </select>
                                                                 </div>   
                                                             </div>
                                                             <div class="col-md-4">
                                                                 <div class="form-group">
-                                                                    <label for="genero">A.R.O.:</label>
+                                                                    <label for="aro">A.R.O.:</label>
                                                                     <select 
                                                                     class="form-control" 
                                                                     name="aro"                                                             
-                                                                    [(ngModel)]="inscripcion.aro"   
+                                                                    [(ngModel)]="embarazo.aro"   
                                                                     disabled="true"                                                          
                                                                     required>
-                                                                        <option value="SI">SI</option>
-                                                                        <option value="NO">NO</option>
+                                                                        <option value="true">SI</option>
+                                                                        <option value="false">NO</option>
                                                                     </select>
                                                                 </div> 
                                                             </div>
@@ -174,13 +179,13 @@
                                                     </div>
                                                     <div class="col-md-4">
                                                         <div class="form-group">
-                                                            <label for="genero">Nro Form.:</label>
+                                                            <label for="numeroEmbarazo">Nro Form.:</label>
                                                             <input 
                                                                 type="number" 
-                                                                [(ngModel)]="inscripcion.numero_formulario" 
-                                                                name="numero_formulario" 
+                                                                [(ngModel)]="embarazo.numeroEmbarazo" 
+                                                                name="numeroEmbarazo" 
                                                                 class="form-control" 
-                                                                #numero_formulario="ngModel"
+                                                                #numeroEmbarazo="ngModel"
                                                                 disabled="true"                                                                  
                                                                 required
                                                             >

@@ -11,4 +11,6 @@ public interface IEmbarazoService {
 
     public List<Embarazo> findEmbarazoByIdPersona(Long idPersona);
     
+    public Embarazo findEmbarazoByIdSubsidio(Long id);
+    
 }
