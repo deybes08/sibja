@@ -18,4 +18,11 @@ public class ControlSubsidioServiceImpl implements IControlSubsidioService {
     public ControlSubsidio save(ControlSubsidio controlSubsidio) {
         return controlSubsidioDao.save(controlSubsidio);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public ControlSubsidio findById(Long id) {
+        return controlSubsidioDao.findById(id).orElse(null);
+    }
+
 }

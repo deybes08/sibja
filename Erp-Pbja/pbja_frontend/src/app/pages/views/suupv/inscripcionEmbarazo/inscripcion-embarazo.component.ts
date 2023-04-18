@@ -142,7 +142,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
     this.embarazo.idPersona = this.idpersona;
     this.embarazoService.createEmbarazo(this.embarazo).subscribe((response) => {
       this.router.navigate(
-        [`/registroControlPaquete/${this.idpersona}/${response.subsidio.idSubsidio}`]      
+        [`/registroControlPaquete/${this.idpersona}/${response.subsidio.idSubsidio}/${response.controlSubsidio.idControlSubsidio}`]      
       );
     });
 

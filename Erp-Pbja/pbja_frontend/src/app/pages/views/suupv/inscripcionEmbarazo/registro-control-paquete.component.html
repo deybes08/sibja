@@ -166,7 +166,7 @@
                                                             <select 
                                                             class="form-control" 
                                                             name="tipo_paquete"                                                             
-                                                            [(ngModel)]="inscripcion.idCentroSalud"                                                             
+                                                            [(ngModel)]="paqueteHabilitadoDTO.idCentroSalud"                                                             
                                                             required>
                                                                 <option disabled value="0">Seleccione</option>
                                                                 <option 
@@ -222,7 +222,7 @@
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-md-12 text-right">
-                                                        <button class="btn btn-success text-white" [routerLink]="[url, beneficiario.idpersona]" [disabled]="!inscripcion.idCentroSalud || inscripcion.idCentroSalud==0"> Siguiente >></button>
+                                                        <button class="btn btn-success text-white" (click)="registrarPaquete()" [disabled]="!paqueteHabilitadoDTO.idCentroSalud || paqueteHabilitadoDTO.idCentroSalud==0"> Siguiente >></button>
                                                         <a class="btn btn-danger text-white" (click)="anular(anularInscripcion)"><i class="fa fa-times"></i> Anular</a>
                                                     </div>
                                                 </div>                                             

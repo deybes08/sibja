@@ -158,6 +158,10 @@ export class PersonaAutorizadaComponent implements OnInit {
     console.log(this.nuevaPersona);
   }
 
+  confirmarPersona(){
+    console.log(this.personaAutorizadaElegida);
+  }
+
   getCargarReporte(mPdf) {
     this.ngModal.open(mPdf, this.modalOptionsPdf);
     this.cargandoReporte = true;

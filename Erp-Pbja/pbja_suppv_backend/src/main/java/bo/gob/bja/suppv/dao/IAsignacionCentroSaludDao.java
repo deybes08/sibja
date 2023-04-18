@@ -1,11 +1,10 @@
-package bo.gob.bja.suppv.daoSecondary;
+package bo.gob.bja.suppv.dao;
 
 import bo.gob.bja.suppv.entities.AsignacionCentroSalud;
-import bo.gob.bja.suppv.entitiesDtos.AsignacionCentroSaludDTO;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-public interface IAsignacionCentroSaludDao extends JpaRepository<AsignacionCentroSaludDTO, Long> {
+public interface IAsignacionCentroSaludDao extends JpaRepository<AsignacionCentroSalud, Long> {
 
     @Query(value = "select acs.*\n"
             + "from rrhh.asignacion_centro_salud acs \n"

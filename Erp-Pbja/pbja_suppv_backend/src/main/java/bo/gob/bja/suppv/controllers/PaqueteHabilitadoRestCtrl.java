@@ -1,6 +1,7 @@
 package bo.gob.bja.suppv.controllers;
 
 import bo.gob.bja.suppv.entities.AsignacionCentroSalud;
+import bo.gob.bja.suppv.entities.ControlSubsidio;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -15,7 +16,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
 import bo.gob.bja.suppv.entities.Usuario;
+import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
 import bo.gob.bja.suppv.services.IAsignacionCentroSaludService;
+import bo.gob.bja.suppv.services.IControlSubsidioService;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 import bo.gob.bja.suppv.services.IUsuarioService;
 import org.springframework.security.core.Authentication;
@@ -27,22 +30,33 @@ public class PaqueteHabilitadoRestCtrl {
 
     @Autowired
     private IPaqueteHabilitadoService paquetehabilitadoService;
-    
+
     @Autowired
     private IUsuarioService usuarioService;
-    
+
     @Autowired
     private IAsignacionCentroSaludService asignacionCentroSaludService;
+    
+    @Autowired
+    private IControlSubsidioService controlSubsidioService;
 
     @PostMapping("/paqueteHabilitado")
-    public ResponseEntity<?> create(@RequestBody PaqueteHabilitado paqueteHabilitado) {
-        
+    public ResponseEntity<?> create(@RequestBody PaqueteHabilitadoDTO paqueteHabilitadoDTO) {
+
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
+
+        AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionCentroSalud(usuario.getPersona().getIdpersona(), paqueteHabilitadoDTO.getIdCentroSalud()) ;
+        ControlSubsidio controlSubsidio = controlSubsidioService.findById(paqueteHabilitadoDTO.getIdControlSubsidio());
         
-        AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionCentroSalud(usuario.getPersona().getIdpersona(), paqueteHabilitado.getAsignacionCentroSalud().getIdAsignacionCentrosalud());
-        
+        PaqueteHabilitado paqueteHabilitado = new PaqueteHabilitado();
         paqueteHabilitado.setAsignacionCentroSalud(asignacionCentroSalud);
+        
+        paqueteHabilitado.setControlSubsidio(controlSubsidio);
+        
+        paqueteHabilitado.setFechaVigente(paqueteHabilitadoDTO.getFechaVigente());
+        paqueteHabilitado.setNumeroFormularioSuppv(paqueteHabilitadoDTO.getNumeroFormularioSuppv());
+        paqueteHabilitado.setNumeroPaquete(1);
         
         PaqueteHabilitado paqueteHabilitadoNew = null;
         Map<String, Object> response = new HashMap<>();

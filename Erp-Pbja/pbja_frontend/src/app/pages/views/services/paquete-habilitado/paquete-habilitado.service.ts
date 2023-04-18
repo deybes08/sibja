@@ -5,6 +5,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from './../../../../../environments/environment';
 import { PaqueteHabilitado } from '../../../../entities/suppv/paqueteHabilitado';
+import { PaqueteHabilitadoDTO } from '../../../../entities/suppv/paqueteHabilitadoDTO';
 
 @Injectable({
   providedIn: 'root'
@@ -30,7 +31,7 @@ export class PaqueteHabilitadoService {
     );
   }
 
-  createPaqueteHabilitado(paqueteHabilitado: PaqueteHabilitado): Observable<any> {
+  createPaqueteHabilitado(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
     return this.http.post<any>(this.host, paqueteHabilitado).pipe(
       catchError(e => {
         console.log(e.error.mensaje);

@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
@@ -13,6 +13,8 @@ import { TipoEmbarazo } from '../../../../entities/suppv/tipoEmbarazo';
 import { TipoEmbarazoService } from '../tipo-embarazo/tipo-embarazo.service';
 import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import { Subsidio } from '../../../../entities/suppv/subsidio';
+import { PaqueteHabilitadoDTO } from '../../../../entities/suppv/paqueteHabilitadoDTO';
+import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paquete-habilitado.service';
 
 @Component({
   selector: 'app-registro-control-paquete',
@@ -25,7 +27,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   url: string = "/personaAutorizada";
   urlVolver: any='/inscripcionEmbarazo'; 
   embarazo: Embarazo=new Embarazo();
-  inscripcion:any={};
+  paqueteHabilitadoDTO:PaqueteHabilitadoDTO =new PaqueteHabilitadoDTO();
   establecimientos: any = [];
   beneficiario:any;
   modalOptions: NgbModalOptions;
@@ -33,6 +35,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   tituloModal:string;
   idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
   idSubsidio:number=Number(this.route.snapshot.paramMap.get("idSubsidio"));
+  idControlSubsidio:number=Number(this.route.snapshot.paramMap.get("idControlSubsidio"));
   anulacion:any={};
   cargandoReporte:boolean=false;
   reporteUrl: string;
@@ -43,12 +46,14 @@ export class RegistroControlPaqueteComponent implements OnInit {
   constructor(
     private ngModal: NgbModal,
     private route: ActivatedRoute,
+    private router: Router,
     private beneficiarioService: BeneficiarioService,
     private centroSaludService: CentroSaludService,
     private reporteBeneficiaria: ReporteBeneficiariaService,
     private embarazoService: EmbarazoService,
     private tipoEmbarazoService: TipoEmbarazoService,
-    private subsidioService: SubsidioService
+    private subsidioService: SubsidioService,
+    private paqueteHabilitadoService: PaqueteHabilitadoService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -76,7 +81,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
     this.listarEstablecimientos();
     this.getBeneficiario();
     this.getSubsidio();
-    this.inscripcion.idCentroSalud=0;
+    this.paqueteHabilitadoDTO.idCentroSalud=0;
   }
 
   getBeneficiario() {
@@ -94,8 +99,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   }
 
   listarEstablecimientos(){
-    this.centroSaludService.getCentrosSaludAsignadosMedico().subscribe((response)=>{    
-      console.log(response);  
+    this.centroSaludService.getCentrosSaludAsignadosMedico().subscribe((response)=>{   
       this.establecimientos = response;
     });
   }
@@ -166,5 +170,19 @@ export class RegistroControlPaqueteComponent implements OnInit {
       this.subsidio = response;  
     });    
   } 
+
+  registrarPaquete(){
+    this.paqueteHabilitadoDTO.idControlSubsidio= this.idControlSubsidio;
+    this.paqueteHabilitadoDTO.idPersona= this.idpersona;
+    this.paqueteHabilitadoDTO.idSubsidio = this.idSubsidio;
+    this.paqueteHabilitadoDTO.numeroFormularioSuppv = this.subsidio.numeroFormularioSuppv;
+    console.log(this.paqueteHabilitadoDTO);
+    this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response) => {
+      console.log(response);
+      this.router.navigate(
+        [`/personaAutorizada/${this.idpersona}/${this.idSubsidio}`]      
+      );
+    });
+  }
 
 }

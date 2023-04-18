@@ -67,6 +67,7 @@ public class EmbarazoRestCtrl {
         Map<String, Object> response = new HashMap<>();
         Embarazo embarazoNew = null;
         Subsidio subsidioNew = null;
+        ControlSubsidio controlSubsidioNew = null;
         
         //LocaDate hoy = 
         try {
@@ -118,8 +119,8 @@ public class EmbarazoRestCtrl {
             controlSubsidio.setEstadoControlSubsidio("HABILITADO");
             controlSubsidio.setSubsidio(subsidioNew);
             controlSubsidio.setPrimeraHabilitacion(true);            
-            
-            controlSubsidioService.save(controlSubsidio);
+                        
+            controlSubsidioNew = controlSubsidioService.save(controlSubsidio);
 
         } catch (DataAccessException e) {
             System.out.println("error: " + e);
@@ -130,6 +131,7 @@ public class EmbarazoRestCtrl {
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("embarazo", embarazoNew);
         response.put("subsidio", subsidioNew);
+        response.put("controlSubsidio", controlSubsidioNew);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
     

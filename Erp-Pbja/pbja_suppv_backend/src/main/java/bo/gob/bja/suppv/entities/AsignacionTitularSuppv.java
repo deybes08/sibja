@@ -18,24 +18,24 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name ="asignacion_titular_suppv", schema = "subsidio")
-public class AsignacionTitularSuppv implements Serializable{
-    
+@Table(name = "asignacion_titular_suppv", schema = "subsidio")
+public class AsignacionTitularSuppv implements Serializable {
+
     private static final long serialVersionUID = 1L;
-    
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_asignacion_titular_suppv")
     private Long idAsignacionTitularSuppv;
-    
-	@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "id_subsidio")
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_subsidio")
     private Subsidio subsidio;
-	
-	@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "id_titular")
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_titular")
     private Titular titular;
 
     private Boolean estado;

@@ -523,13 +523,12 @@
         </div>
     </div>
     <div class="modal-footer">  
-        <a
+        <button
             class="btn btn-success"
-            [routerLink]="[url, beneficiario.idpersona]"
-            (click)="close()">
+            (click)="confirmarPersona()">
             <i class="fas fa-check"></i>
             Si, Confirmar
-        </a>
+        </button>
         <button
             class="btn btn-default"
             (click)="close()">
