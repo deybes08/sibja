@@ -17,6 +17,8 @@ import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import javax.persistence.CascadeType;
+import javax.persistence.OneToOne;
 
 import lombok.Data;
 
@@ -24,7 +26,6 @@ import lombok.Data;
 @Entity
 @Table(name = "persona", schema = "nucleo")
 @Inheritance(strategy = InheritanceType.JOINED)
-@DiscriminatorColumn(name="type_class")
 public class Persona implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -40,10 +41,8 @@ public class Persona implements Serializable {
     private String nombres;
     @Column(name = "primer_apellido", nullable = false, length = 100)
     private String primerApellido;
-    @Column(name = "segundo_apellido", nullable = false, length = 100)
+    @Column(name = "segundo_apellido", length = 100)
     private String segundoApellido;
-    @Column(name = "tercer_apellido", length = 100)
-    private String tercerApellido;
     @Column(name = "correo_electronico", nullable = false, length = 100)
     private String correoElectronico;
     @Column (length = 200)
@@ -56,18 +55,17 @@ public class Persona implements Serializable {
     private String direccion;
     @Column(name = "fecha_nacimiento", nullable = false)
     private LocalDate fechaNacimiento;
-    @Column(name = "tipo_sangre", nullable = true, length = 10)
+    @Column(name = "tipo_sangre", nullable = false, length = 10)
     private String tipoSangre;
     @Column(nullable = false, length =4)
     private String extension;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_Genero")
-    private Genero genero;
-
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_tipo_documento")
+    @JoinColumn(name = "idTipoDocumento")
     private TipoDocumento tipoDocumento;
+    
+    @JsonIgnoreProperties(value = {"persona","hibernateLazyInitializer", "handler"},allowSetters = true)
+    @OneToOne(mappedBy = "persona", cascade = CascadeType.ALL)
+    private Usuario usuario; 
 }

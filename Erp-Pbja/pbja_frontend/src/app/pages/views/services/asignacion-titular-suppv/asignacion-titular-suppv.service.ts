@@ -6,6 +6,7 @@ import { catchError } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from './../../../../../environments/environment';
 import { AsignacionTitularSuppv } from '../../../../entities/suppv/asignacionTitularSuppv';
+import { AsignacionTitularSuppvDTO } from '../../../../entities/suppv/asignacionTitularSuppvDTO';
 
 @Injectable({
   providedIn: 'root'
@@ -50,7 +51,7 @@ export class AsignacionTitularSuppvService {
     );
   }
 
-  createAsignacionTitularSuppv(asignacionTitularSuppv: AsignacionTitularSuppv): Observable<any> {
+  createAsignacionTitularSuppv(asignacionTitularSuppv: AsignacionTitularSuppvDTO): Observable<any> {
     return this.http.post<any>(`${this.host}`, asignacionTitularSuppv).pipe(
       catchError(e => {
         console.log(e.error.mensaje);

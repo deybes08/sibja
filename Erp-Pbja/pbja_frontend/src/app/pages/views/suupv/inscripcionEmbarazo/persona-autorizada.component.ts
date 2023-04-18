@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { Beneficiario } from '../../../../entities/bja/beneficiario';
 import { Genero } from '../../../../entities/genero';
@@ -14,6 +14,8 @@ import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.serv
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
 import Swal from 'sweetalert2';
+import { AsignacionTitularSuppvDTO } from '../../../../entities/suppv/asignacionTitularSuppvDTO';
+import { AsignacionTitularSuppvService } from '../../services/asignacion-titular-suppv/asignacion-titular-suppv.service';
 
 @Component({
   selector: 'app-persona-autorizada',
@@ -36,6 +38,7 @@ export class PersonaAutorizadaComponent implements OnInit {
   modalOptionsMd: NgbModalOptions;
   tituloModal:string;
   idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  idSubsidio:number=Number(this.route.snapshot.paramMap.get("idSubsidio"));
   personasAutorizadas: any = [];
   personaAutorizadaElegida: any = {};
   buscadorActivo:boolean=false;
@@ -47,16 +50,19 @@ export class PersonaAutorizadaComponent implements OnInit {
   cargandoReporte:boolean=false;
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
+  asignacionTitularSUppvDTO: AsignacionTitularSuppvDTO=new AsignacionTitularSuppvDTO(); 
 
   constructor(
     private ngModal: NgbModal,
     private route: ActivatedRoute,
+    private router: Router,
     private beneficiarioService: BeneficiarioService,
     private personaService: PersonaService,
     private tipoDocumentoService: TipoDocumentoService,
     private generoService: GeneroService,
     private paisService: PaisService,
-    private reporteBeneficiaria: ReporteBeneficiariaService
+    private reporteBeneficiaria: ReporteBeneficiariaService,
+    private asignacionTitularSuppvService: AsignacionTitularSuppvService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -158,8 +164,17 @@ export class PersonaAutorizadaComponent implements OnInit {
     console.log(this.nuevaPersona);
   }
 
-  confirmarPersona(){
-    console.log(this.personaAutorizadaElegida);
+  confirmarPersona(){    
+    this.asignacionTitularSUppvDTO.idPersona = this.personaAutorizadaElegida.idpersona;
+    this.asignacionTitularSUppvDTO.idSubsidio = this.idSubsidio;
+    console.log(this.asignacionTitularSUppvDTO);
+    this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSUppvDTO).subscribe((response) => {      
+      this.close();
+      this.router.navigate(
+        [`/finalizado/${this.idpersona}`]      
+      );
+    });
+
   }
 
   getCargarReporte(mPdf) {
