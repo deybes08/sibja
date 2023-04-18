@@ -9,6 +9,9 @@ import Swal from 'sweetalert2';
 import { ActivatedRoute } from '@angular/router';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
+import { EmbarazoService } from '../../services/embarazo/embarazo.service';
+import { Embarazo } from '../../../../entities/bja/embarazo';
+import { Titular } from '../../../../entities/bja/titular';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -23,16 +26,15 @@ export class DetalleSubsidioComponent implements OnInit {
   tituloSuspenderSubsidio: string = 'Causales de baja';
   reporteUrl: string;
   tituloReporte: string = 'Reporte ticket subsidio';
-
+  embarazo:Embarazo=new Embarazo();
   paquete: Paquete;
-  subsidio: Subsidio;
-
+  subsidio: Subsidio = new Subsidio();
+  titular: Titular = new Titular();
   modalOptions: NgbModalOptions;
   modalOptionsPdf: NgbModalOptions;
-
   cargandoReporte: boolean = false;
-
   idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  idSubsidio:number=Number(this.route.snapshot.paramMap.get("idSubsidio"));
   beneficiario:any;
   tituloModal:string = 'Ver Datos Beneficiaria';
   urlVolver: string='/administradorSuppv'; 
@@ -42,11 +44,10 @@ export class DetalleSubsidioComponent implements OnInit {
     private reporteTicketService: ReporteTicketService,
     private route: ActivatedRoute,
     private beneficiarioService: BeneficiarioService,
-    private reporteBeneficiaria: ReporteBeneficiariaService
+    private reporteBeneficiaria: ReporteBeneficiariaService,
+    private embarazoService: EmbarazoService
 
-  ) { }
-
-  ngOnInit() {
+  ) {
     this.modalOptions= {
       backdrop: 'static',
       backdropClass: 'customBackdrop',      
@@ -59,17 +60,28 @@ export class DetalleSubsidioComponent implements OnInit {
       keyboard: false,
       size: 'xl'
     };
+   }
+
+  ngOnInit() {    
     this.getBeneficiario();
+    this.obtenerEmbarazo();
   }
 
   getBeneficiario() {
-    this.beneficiarioService.getBeneficiarioId(this.idpersona).subscribe((response) => {
-     
+      this.beneficiarioService.getBeneficiarioId(this.idpersona).subscribe((response) => {     
       this.beneficiario = response.beneficiario;  
       this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
       this.beneficiario.edadPersona = response.edadPersona;
     });
   } 
+
+  obtenerEmbarazo(){
+    this.embarazoService.getEmbarazoIdSubsidio(this.idSubsidio).subscribe((response) => {
+      this.embarazo = response.embarazo;
+      this.subsidio = response.subsidio;
+      this.titular = response.titular;
+    });    
+  }
 
   amPaquete(paquete, mPaquete) {
     this.ngModal.open(mPaquete, this.modalOptions);
@@ -83,16 +95,12 @@ export class DetalleSubsidioComponent implements OnInit {
     }
   }
 
-  finalizarSubsidio(subsidio, mFinalizar) {
+  finalizarSubsidio(mFinalizar) {
     this.ngModal.open(mFinalizar, this.modalOptions);
-
-    this.subsidio = subsidio;
   }
 
-  suspenderSubsidio(subsidio, mSuspender) {
+  suspenderSubsidio(mSuspender) {
     this.ngModal.open(mSuspender, this.modalOptions);
-
-    this.subsidio = subsidio;
   }
 
   getCargarReporte(mPdf) {

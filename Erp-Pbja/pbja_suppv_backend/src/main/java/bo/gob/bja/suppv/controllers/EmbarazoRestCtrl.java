@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.suppv.services.IEmbarazoService;
+import bo.gob.bja.suppv.services.IPersonaService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ITipoBeneficiarioService;
 import java.time.LocalDate;
@@ -49,12 +50,15 @@ public class EmbarazoRestCtrl {
 
     @Autowired
     private ISubsidioService subsidioService;
-    
+
     @Autowired
     private ICorresponsabilidadGestanteService corresponsabilidadGestanteService;
-    
+
     @Autowired
     private IControlSubsidioService controlSubsidioService;
+    
+    @Autowired
+    private IPersonaService personaService;
 
     @GetMapping("/embarazo/corresponsabilidades/{id}")
     public List<Embarazo> show(@PathVariable Long id) {
@@ -68,7 +72,7 @@ public class EmbarazoRestCtrl {
         Embarazo embarazoNew = null;
         Subsidio subsidioNew = null;
         ControlSubsidio controlSubsidioNew = null;
-        
+
         //LocaDate hoy = 
         try {
             TipoBeneficiario tipoBeneficiario = tipoBeneficiarioService.findById(16L);
@@ -82,7 +86,7 @@ public class EmbarazoRestCtrl {
             beneficiariaCondicion.setBeneficiario(beneficiario);
 
             BeneficiarioCondicion beneficiariaCondicionNew = beneficiarioCondicionService.save(beneficiariaCondicion);
-            
+
             Embarazo embarazo = new Embarazo();
             embarazo.setBeneficiarioCondicion(beneficiariaCondicionNew);
             embarazo.setAro(embarazoDTO.getAro());
@@ -93,15 +97,15 @@ public class EmbarazoRestCtrl {
             embarazo.setNumeroEmbarazo(embarazoDTO.getNumeroEmbarazo());
             embarazo.setTalla(embarazoDTO.getTalla());
             embarazo.setTipoEmbarazo(embarazoDTO.getTipoEmbarazo());
-            
+
             embarazoNew = embarazoService.save(embarazo);
-            
+
             CorresponsabilidadGestante corresponsabilidadGestante = new CorresponsabilidadGestante();
             corresponsabilidadGestante.setEmbarazo(embarazo);
             corresponsabilidadGestante.setNumeroControl(1);
             corresponsabilidadGestante.setFechaControl(embarazoDTO.getFechaControl());
             corresponsabilidadGestanteService.save(corresponsabilidadGestante);
-            
+
             Subsidio subsidio = new Subsidio();
 
             subsidio.setEmbarazo(embarazo);
@@ -112,14 +116,14 @@ public class EmbarazoRestCtrl {
             subsidio.setNumeroFormularioSuppv(obtenerNumeroFormularioSubsidio());
 
             subsidioNew = subsidioService.save(subsidio);
-            
+
             ControlSubsidio controlSubsidio = new ControlSubsidio();
             controlSubsidio.setEstado(true);
             controlSubsidio.setFechaControl(embarazoDTO.getFechaControl());
             controlSubsidio.setEstadoControlSubsidio("HABILITADO");
             controlSubsidio.setSubsidio(subsidioNew);
-            controlSubsidio.setPrimeraHabilitacion(true);            
-                        
+            controlSubsidio.setPrimeraHabilitacion(true);
+
             controlSubsidioNew = controlSubsidioService.save(controlSubsidio);
 
         } catch (DataAccessException e) {
@@ -134,15 +138,20 @@ public class EmbarazoRestCtrl {
         response.put("controlSubsidio", controlSubsidioNew);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
-    
-    public String obtenerNumeroFormularioSubsidio (){
-        
+
+    public String obtenerNumeroFormularioSubsidio() {
+
         return "9999999999";
     }
-    
+
     @GetMapping("/embarazo/getEmbarazoIdSubsidio/{id}")
-    public Embarazo getEmbarazoIdSubsidio(@PathVariable Long id) {
-        return embarazoService.findEmbarazoByIdSubsidio(id);
+    public ResponseEntity<?> getEmbarazoIdSubsidio(@PathVariable Long id) {
+        Map<String, Object> response = new HashMap<>();
+        
+        response.put("embarazo", embarazoService.findEmbarazoByIdSubsidio(id));
+        response.put("subsidio", subsidioService.findById(id));
+        response.put("titular", personaService.getTitularSubsidio(id));
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
-    
+
 }

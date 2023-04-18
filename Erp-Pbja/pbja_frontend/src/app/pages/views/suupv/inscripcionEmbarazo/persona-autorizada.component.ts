@@ -50,7 +50,7 @@ export class PersonaAutorizadaComponent implements OnInit {
   cargandoReporte:boolean=false;
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
-  asignacionTitularSUppvDTO: AsignacionTitularSuppvDTO=new AsignacionTitularSuppvDTO(); 
+  asignacionTitularSuppvDTO: AsignacionTitularSuppvDTO=new AsignacionTitularSuppvDTO(); 
 
   constructor(
     private ngModal: NgbModal,
@@ -165,13 +165,13 @@ export class PersonaAutorizadaComponent implements OnInit {
   }
 
   confirmarPersona(){    
-    this.asignacionTitularSUppvDTO.idPersona = this.personaAutorizadaElegida.idpersona;
-    this.asignacionTitularSUppvDTO.idSubsidio = this.idSubsidio;
-    console.log(this.asignacionTitularSUppvDTO);
-    this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSUppvDTO).subscribe((response) => {      
+    this.asignacionTitularSuppvDTO.idPersona = this.personaAutorizadaElegida.idpersona;
+    this.asignacionTitularSuppvDTO.idSubsidio = this.idSubsidio;
+    console.log(this.asignacionTitularSuppvDTO);
+    this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppvDTO).subscribe((response) => {      
       this.close();
       this.router.navigate(
-        [`/finalizado/${this.idpersona}`]      
+        [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
       );
     });
 

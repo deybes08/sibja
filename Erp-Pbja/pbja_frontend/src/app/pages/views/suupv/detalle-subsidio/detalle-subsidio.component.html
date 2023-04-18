@@ -31,7 +31,7 @@
                             <tbody>
                                 <tr>
                                     <td><b>Número de Embarazo:</b></td>
-                                    <td>6</td>
+                                    <td>{{embarazo.numeroEmbarazo}}</td>
                                 </tr>
                                 <tr>
                                     <td><b>Departamento:</b></td>
@@ -64,21 +64,21 @@
                         <p class="text-muted mb-0">
                             <i class="fa fa-user align-middle text-black mr-2 fa-2x"></i>
                             <span class="h4"> 
-                                VIRGINIA MAMANI HILARY 
-                                <button
-                                    class="btn btn-info ml-5"
-                                    title="Memorandum"
-                                    >
-                                    <i class="fa fa-user-plus"></i>
-                                    Cambiar. . . 
-                                </button>
+                                {{titular.nombres}} {{titular.primerApellido}} {{titular.segundoApellido}}                                 
                             </span>
+                            <button
+                                class="btn btn-info ml-5"
+                                title="Memorandum"
+                                >
+                                <i class="fa fa-user-plus"></i>
+                                Cambiar... 
+                            </button>
                         </p>
-                        <div class="row col-md-12">
+                        <!-- <div class="row col-md-12">
                             <div class="col-md-9">
                                 <span class="text-muted ml-4">La persona autorizada es la misma persona</span>
                             </div>
-                        </div>
+                        </div> -->
                     </div>
                 </div>
             </div>
@@ -96,7 +96,7 @@
                                     <button
                                         class="btn btn-default mr-1"
                                         title="Finalizar"
-                                        (click)="finalizarSubsidio(undefined, mFinalizar)"
+                                        (click)="finalizarSubsidio(mFinalizar)"
                                         >
                                         <i class="fa fa-stop-circle"> 
                                             <span class="d-none d-lg-inline ml-1">Finalizar</span>
@@ -105,7 +105,7 @@
                                     <button
                                         class="btn btn-default"
                                         title="Suspender"
-                                        (click)="suspenderSubsidio(undefined, mSuspender)"
+                                        (click)="suspenderSubsidio(mSuspender)"
                                         >
                                         <i class="fa fa-power-off"> 
                                             <span class="d-none d-lg-inline ml-1">Causales de Baja</span>
@@ -122,19 +122,22 @@
                                     <tbody>
                                         <tr>
                                             <td><b>FUM:</b></td>
-                                            <td>24/12/2023</td>
+                                            <td>{{embarazo.fechaUltimaMenstruacion}}</td>
                                             <td><b>Talla:</b></td>
-                                            <td>153 cm</td>
+                                            <td>{{embarazo.talla}} cm</td>
                                             <td><b>Tipo Paquete:</b></td>
                                             <td>RURAL</td>
                                         </tr>
                                         <tr>
                                             <td><b>FUP:</b></td>
-                                            <td></td>
+                                            <td>{{embarazo.fechaUltimoParto}}</td>
                                             <td><b>ARO:</b></td>
-                                            <td>NO</td>
+                                            <td>
+                                                <span *ngIf="embarazo.aro">SI</span>
+                                                <span *ngIf="!embarazo.aro">NO</span>
+                                            </td>
                                             <td><b>Fecha Habilitación:</b></td>
-                                            <td>17/08/2021</td>
+                                            <td>{{subsidio.fechaHabilitacion}}</td>
                                         </tr>
                                     </tbody>
                                 </table>

@@ -55,8 +55,8 @@ export class EmbarazoService {
     return this.http.get<Embarazo[]>(`${this.host}/corresponsabilidades/${id}`);
   }
 
-  getEmbarazoIdSubsidio(id:number): Observable<Embarazo> {
-    return this.http.get<Embarazo>(`${this.host}/getEmbarazoIdSubsidio/${id}`);
+  getEmbarazoIdSubsidio(id:number): Observable<any> {
+    return this.http.get<any>(`${this.host}/getEmbarazoIdSubsidio/${id}`);
   }
  
 

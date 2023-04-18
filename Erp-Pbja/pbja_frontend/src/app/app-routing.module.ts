@@ -51,12 +51,12 @@ const routes: Routes = [
   { path: 'puntoDistribucion', component: PuntoDistribucionComponent, canActivate: [AuthGuard], data: { title: 'Punto Distribucion' } },
   { path: 'tipoArea', component: TipoAreaComponent, canActivate: [AuthGuard], data: { title: 'Tipo de Área' } },
   { path: 'causaAutorizacionSubsidio', component: CausaAutorizacionSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Causa Autorizacion Subsidio' } },
-  { path: 'detalleSubsidio/:idpersona', component: DetalleSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Detalle Subsidio' } },
+  { path: 'detalleSubsidio/:idpersona/:idSubsidio', component: DetalleSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Detalle Subsidio' } },
   { path: 'administradorSuppv/:idpersona', component: AdministradorSuppvComponent, canActivate: [AuthGuard], data: { title: 'Administrador SUPPV' } },
   { path: 'inscripcionEmbarazo/:idpersona', component: InscripcionEmbarazoComponent, canActivate: [AuthGuard], data: { title: 'Inscripción Embarazo' } },
   { path: 'registroControlPaquete/:idpersona/:idSubsidio/:idControlSubsidio', component: RegistroControlPaqueteComponent, canActivate: [AuthGuard], data: { title: 'Registro de Control y Paquete' } },
   { path: 'personaAutorizada/:idpersona/:idSubsidio', component: PersonaAutorizadaComponent, canActivate: [AuthGuard], data: { title: 'Persona Autorizada' } },
-  { path: 'finalizado/:idpersona', component: FinalizadoComponent, canActivate: [AuthGuard], data: { title: 'Finalizado' } },
+  { path: 'finalizado/:idpersona/:idSubsidio', component: FinalizadoComponent, canActivate: [AuthGuard], data: { title: 'Finalizado' } },
   { path: 'edadGestacional', component: EdadGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Edad Gestacional' } },    
 
 //rev

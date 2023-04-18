@@ -7,4 +7,6 @@ public interface IPersonaService {
     public Persona findById(Long id);
 
     public Persona save(Persona persona);
+    
+    public Persona getTitularSubsidio(Long id);
 }

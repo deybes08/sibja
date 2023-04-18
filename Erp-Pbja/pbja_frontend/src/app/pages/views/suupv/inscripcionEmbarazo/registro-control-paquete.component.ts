@@ -94,7 +94,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
 
   obtenerEmbarazo(){
     this.embarazoService.getEmbarazoIdSubsidio(this.idSubsidio).subscribe((response) => {
-      this.embarazo = response;
+      this.embarazo = response.embarazo;
     });    
   }
 

@@ -24,4 +24,10 @@ public class PersonaServiceImpl implements IPersonaService {
     public Persona save(Persona persona) {
         return personaDao.save(persona);
     }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Persona getTitularSubsidio(Long id) {
+        return personaDao.getTitularSubsidio(id);
+    }
 }

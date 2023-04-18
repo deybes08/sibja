@@ -4,7 +4,6 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 import javax.persistence.Column;
-import javax.persistence.DiscriminatorColumn;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
@@ -17,8 +16,6 @@ import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import javax.persistence.CascadeType;
-import javax.persistence.OneToOne;
 
 import lombok.Data;
 
@@ -41,31 +38,35 @@ public class Persona implements Serializable {
     private String nombres;
     @Column(name = "primer_apellido", nullable = false, length = 100)
     private String primerApellido;
-    @Column(name = "segundo_apellido", length = 100)
+    @Column(name = "segundo_apellido", nullable = false, length = 100)
     private String segundoApellido;
+    @Column(name = "tercer_apellido", length = 100)
+    private String tercerApellido;
     @Column(name = "correo_electronico", nullable = false, length = 100)
     private String correoElectronico;
-    @Column (length = 200)
+    @Column(length = 200)
     private String foto;
     @Column(length = 8)
     private Integer telefono;
-    @Column (length = 8)
+    @Column(length = 8)
     private Integer celular;
-    @Column (length = 150)
+    @Column(length = 150)
     private String direccion;
     @Column(name = "fecha_nacimiento", nullable = false)
     private LocalDate fechaNacimiento;
-    @Column(name = "tipo_sangre", nullable = false, length = 10)
+    @Column(name = "tipo_sangre", nullable = true, length = 10)
     private String tipoSangre;
-    @Column(nullable = false, length =4)
+    @Column(nullable = false, length = 4)
     private String extension;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "idTipoDocumento")
+    @JoinColumn(name = "id_Genero")
+    private Genero genero;
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_tipo_documento")
     private TipoDocumento tipoDocumento;
-    
-    @JsonIgnoreProperties(value = {"persona","hibernateLazyInitializer", "handler"},allowSetters = true)
-    @OneToOne(mappedBy = "persona", cascade = CascadeType.ALL)
-    private Usuario usuario; 
+
 }
