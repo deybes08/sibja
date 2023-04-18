@@ -33,4 +33,5 @@ public class PaqueteHabilitadoDTO implements Serializable {
 
     private Long idPersona;
     private Long idSubsidio;
+    private Long id_tipo_paquete;
 }

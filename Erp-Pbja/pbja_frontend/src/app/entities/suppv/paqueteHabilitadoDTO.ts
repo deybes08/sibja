@@ -8,5 +8,6 @@ export class PaqueteHabilitadoDTO {
     idControlSubsidio: number;
     idPersona: number;
     idSubsidio: number;
+    id_tipo_paquete:number;
 
 }

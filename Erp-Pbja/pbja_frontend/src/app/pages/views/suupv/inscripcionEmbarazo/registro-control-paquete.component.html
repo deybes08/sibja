@@ -17,9 +17,9 @@
                                 <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
                             </div>
                             <div class="col-md-4">
-                                <div class="alert-warning">
-                                    <h5 class="p-5"><i class="fa fa-info-circle"></i> BENEFICIARIA MAYOR DE EDAD</h5>
-                                </div>
+                                <div class="alert-warning" *ngIf="beneficiario.menorDeEdadMensaje.length != 0">
+                                    <h5 class="p-5"><i class="fa fa-info-circle"></i> {{beneficiario.menorDeEdadMensaje}}</h5>
+                                </div>     
                                 <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, beneficiario.idpersona]"><i class="fa fa-arrow-left"></i> Volver</a>
                                 <a class="btn btn-info btn-sm text-white" (click)="getCargarReporte(mPdf)"><i class="fa fa-search"></i> Ver más...</a>                                
                             </div>
@@ -162,7 +162,7 @@
                                                 <div class="row">
                                                     <div class="col-md-8"> 
                                                         <div class="form-group">
-                                                            <label for="genero">Establecimiento:</label>
+                                                            <label for="tipo_paquete">Establecimiento:</label>
                                                             <select 
                                                             class="form-control" 
                                                             name="tipo_paquete"                                                             
@@ -192,6 +192,23 @@
                                                         </div>    
                                                     </div>
                                                 </div>
+                                                <div class="row">
+                                                    <div class="col-md-12">
+                                                        <div class="form-group">
+                                                            <label for="tipoArea">Área donde pertenece:</label>
+                                                            <select 
+                                                            class="form-control" 
+                                                            name="tipoArea"                                                             
+                                                            [(ngModel)]="paqueteHabilitadoDTO.id_tipo_paquete" 
+                                                            (change)="calcularFechaVigente()"                                               
+                                                            required>
+                                                                <option disabled value="0">Seleccione</option>
+                                                                <option value="2">RURAL</option>
+                                                                <option value="1">URBANO</option>
+                                                            </select>
+                                                        </div> 
+                                                    </div>                                                    
+                                                </div>
 
                                                 <div class="table-responsive">
                                                     <table class="table table-condensed table-bordered">
@@ -210,12 +227,12 @@
                                                                 <td>01/07/2011</td>
                                                             </tr>
                                                             <tr>
-                                                                <td>Fecha Médico</td>
-                                                                <td>01/07/2011</td>
+                                                                <td>Fecha Control Médico</td>
+                                                                <td>{{controlSubsidio.fechaControl}}</td>
                                                             </tr>
                                                             <tr class="bg-success text-white">
                                                                 <td>Fecha límite de recojo del paquete</td>
-                                                                <td>01/07/2011</td>
+                                                                <td>{{paqueteHabilitadoDTO.fechaVigente}}</td>
                                                             </tr>
                                                         </tbody>
                                                     </table>

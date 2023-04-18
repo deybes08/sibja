@@ -15,6 +15,8 @@ import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import { Subsidio } from '../../../../entities/suppv/subsidio';
 import { PaqueteHabilitadoDTO } from '../../../../entities/suppv/paqueteHabilitadoDTO';
 import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paquete-habilitado.service';
+import { ControlSubsidioService } from '../../services/control-subsidio/control-subsidio.service';
+import { ControlSubsidio } from '../../../../entities/suppv/controlSubsidio';
 
 @Component({
   selector: 'app-registro-control-paquete',
@@ -42,6 +44,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   modalOptionsPdf: NgbModalOptions;
   tiposEmbarazos: TipoEmbarazo[];
   subsidio:Subsidio =new Subsidio();
+  controlSubsidio:ControlSubsidio= new ControlSubsidio();
 
   constructor(
     private ngModal: NgbModal,
@@ -53,7 +56,8 @@ export class RegistroControlPaqueteComponent implements OnInit {
     private embarazoService: EmbarazoService,
     private tipoEmbarazoService: TipoEmbarazoService,
     private subsidioService: SubsidioService,
-    private paqueteHabilitadoService: PaqueteHabilitadoService
+    private paqueteHabilitadoService: PaqueteHabilitadoService,
+    private controlSubsidioService: ControlSubsidioService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -81,6 +85,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
     this.listarEstablecimientos();
     this.getBeneficiario();
     this.getSubsidio();
+    this.getControlSubsidio();
     this.paqueteHabilitadoDTO.idCentroSalud=0;
   }
 
@@ -171,6 +176,18 @@ export class RegistroControlPaqueteComponent implements OnInit {
     });    
   } 
 
+  getControlSubsidio() {
+    this.controlSubsidioService.findById(this.idControlSubsidio).subscribe((response) => {
+      this.controlSubsidio = response;  
+    });    
+  } 
+
+  calcularFechaVigente(){
+    this.paqueteHabilitadoService.calcularFechaVigencia(this.paqueteHabilitadoDTO.id_tipo_paquete, this.controlSubsidio.fechaControl).subscribe((response) => {
+      this.paqueteHabilitadoDTO.fechaVigente = response.fechaVigente;
+    });       
+  }
+
   registrarPaquete(){
     this.paqueteHabilitadoDTO.idControlSubsidio= this.idControlSubsidio;
     this.paqueteHabilitadoDTO.idPersona= this.idpersona;
@@ -179,9 +196,9 @@ export class RegistroControlPaqueteComponent implements OnInit {
     console.log(this.paqueteHabilitadoDTO);
     this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response) => {
       console.log(response);
-      this.router.navigate(
+      /*this.router.navigate(
         [`/personaAutorizada/${this.idpersona}/${this.idSubsidio}`]      
-      );
+      );*/
     });
   }
 
