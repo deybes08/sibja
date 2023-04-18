@@ -449,6 +449,9 @@ public class ActivacionRestCtrl {
 	        datos.put("dirlogopie", dirlogopie.toString());
 	        datos.put("format", parametrosReporte.getTipo());        
 	        datos.put("usuario", parametrosReporte.getUsuario());
+	        datos.put("gestion", parametrosReporte.getGestion());
+	        datos.put("tipoactivacion", parametrosReporte.getTipoActivacion());
+	        datos.put("activacion", parametrosReporte.getActivacion());
 	        
 	        datos.put("idActivacion", parametrosReporte.getIdactivacion());
 	        datos.put("departamento", parametrosReporte.getDepartamento());
@@ -560,6 +563,90 @@ public class ActivacionRestCtrl {
 	        
 		        response.setContentType("application/vnd.ms-excel");
 		        response.setHeader("Content-disposition", "inline; filename=MontosAdeudadosEstablecimientoExcel."+parametrosReporte.getTipo());
+		
+		        OutputStream outStream = response.getOutputStream();
+		        JRXlsxExporter exporter = new JRXlsxExporter();
+		        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+		        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+		        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+		        configuration.setOnePagePerSheet(true);
+		        configuration.setDetectCellType(true);
+		        exporter.setConfiguration(configuration);
+		        exporter.exportReport();    
+		        
+			} catch (JRException| SQLException  e) {
+				e.printStackTrace();
+				logger.error("Error");
+				logger.error(e.toString());
+			}
+	    };
+	    
+	    @PostMapping("/activacion/seguimientoObservacionActivacionExcel")
+	    public void seguimientoObservacionActivacionExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+	        
+	        Path reporte = Paths.get(rutareporte+"/activacion").resolve("SeguimientoObservacionActExcel.jrxml").toAbsolutePath();
+
+	        File file = ResourceUtils.getFile(reporte.toString());
+	        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+	        Map<String, Object> datos = new HashMap<>();       
+	        datos.put("format", parametrosReporte.getTipo());    
+	        datos.put("idActivacion", parametrosReporte.getIdactivacion());
+	        datos.put("departamento", parametrosReporte.getDepartamento());
+	        datos.put("redSalud", parametrosReporte.getRedSalud());
+	        datos.put("establecimiento", parametrosReporte.getCentroSalud());
+	        datos.put("obsBeneficiario", parametrosReporte.getObsBeneficiario());
+	        datos.put("obsTitular", parametrosReporte.getObsTitular());
+	            
+	        try (Connection conexion = secondaryDataSource.getConnection();){
+	        	
+	        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
+	        
+		        response.setContentType("application/vnd.ms-excel");
+		        response.setHeader("Content-disposition", "inline; filename=SeguimientoObservacionActExcel."+parametrosReporte.getTipo());
+		
+		        OutputStream outStream = response.getOutputStream();
+		        JRXlsxExporter exporter = new JRXlsxExporter();
+		        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+		        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+		        SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+		        configuration.setOnePagePerSheet(true);
+		        configuration.setDetectCellType(true);
+		        exporter.setConfiguration(configuration);
+		        exporter.exportReport();    
+		        
+			} catch (JRException| SQLException  e) {
+				e.printStackTrace();
+				logger.error("Error");
+				logger.error(e.toString());
+			}
+	    };
+
+	    @PostMapping("/activacion/detalleActivacionBeneficiarioExcel")
+	    public void detalleActivacionBeneficiarioExcel(HttpServletResponse response, @RequestBody ParametrosReporte parametrosReporte)throws JRException, IOException, SQLException {
+	        
+	        Path reporte = Paths.get(rutareporte+"/activacion").resolve("DetalleActivacionBeneficiarioExcel.jrxml").toAbsolutePath();
+
+	        File file = ResourceUtils.getFile(reporte.toString());
+	        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+
+	        Map<String, Object> datos = new HashMap<>();       
+	        datos.put("format", parametrosReporte.getTipo());    
+	        datos.put("gestion", parametrosReporte.getGestion());
+	        datos.put("tipoactivacion", parametrosReporte.getTipoActivacion());
+	        datos.put("activacion", parametrosReporte.getActivacion());
+	        
+	        datos.put("idActivacion", parametrosReporte.getIdactivacion());
+	        datos.put("departamento", parametrosReporte.getDepartamento());
+	        datos.put("redSalud", parametrosReporte.getRedSalud());
+	        datos.put("establecimiento", parametrosReporte.getCentroSalud());
+	            
+	        try (Connection conexion = secondaryDataSource.getConnection();){
+	        	
+	        	JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);    
+	        
+		        response.setContentType("application/vnd.ms-excel");
+		        response.setHeader("Content-disposition", "inline; filename=DetalleActivacionBeneficiarioExcel."+parametrosReporte.getTipo());
 		
 		        OutputStream outStream = response.getOutputStream();
 		        JRXlsxExporter exporter = new JRXlsxExporter();

@@ -57,6 +57,14 @@
 			</exclusions>
 		</dependency>
 
+		<!-- Dependencia para recargar el proyecto cuando hay cambios -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-devtools</artifactId>
+			<scope>runtime</scope>
+			<optional>true</optional>
+		</dependency>
+
 		<!--dependencias para jaspert report 6.20.0 -->
 		<dependency>
 			<groupId>net.sf.jasperreports</groupId>

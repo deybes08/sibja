@@ -1,12 +1,11 @@
+import { Location } from '@angular/common';
 import { Component, OnInit } from '@angular/core';
-import {Location} from '@angular/common';
-import {TipomemorandumService} from '../../tipomemorandum/tipomemorandum.service';
-import {ActivatedRoute, Params} from '@angular/router';
-import {MemorandumService} from '../memorandum.service';
-import {FilePersonalService} from '../../filepersonal/file-personal.service';
-import {Memorandum} from '../../../../entities/memorandum';
-import {environment} from '../../../../../environments/environment';
-import { FiltrarMemosPipe } from '../filtrar-memos.pipe';
+import { ActivatedRoute, Params } from '@angular/router';
+import { environment } from '../../../../../environments/environment';
+import { Memorandum } from '../../../../entities/memorandum';
+import { FilePersonalService } from '../../filepersonal/file-personal.service';
+import { TipomemorandumService } from '../../tipomemorandum/tipomemorandum.service';
+import { MemorandumService } from '../memorandum.service';
 
 @Component({
   selector: 'app-gestor-archivos-memorandum',

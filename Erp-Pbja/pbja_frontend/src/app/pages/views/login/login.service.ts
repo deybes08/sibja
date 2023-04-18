@@ -16,7 +16,6 @@ export class LoginService {
   private _autenticado:Boolean;
 
   private host_login=`${environment.host_login}`;
-  private host_wara=`${environment.host_wara}`;
   private sigla = `${siglaSistema}`;
 
   constructor(private http: HttpClient) { }

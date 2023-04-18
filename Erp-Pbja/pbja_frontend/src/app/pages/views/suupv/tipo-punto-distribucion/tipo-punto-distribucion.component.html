@@ -1,0 +1,166 @@
+<panel title="{{tituloPanel}}" >
+  <div class="panel-body">
+      <div class="row p-b-5">
+          <div class="col-md-4 text-left">Total {{total}}</div>
+          <div class="col-md-4">
+            <div class="input-group">
+              <input 
+                type="text" 
+                class="form-control" 
+                name="buscar"
+                (keyup.enter)="getAllTipoPuntoDistribucion()" 
+                [(ngModel)]="buscar"
+                (ngModelChange)="buscar = $event.toUpperCase()">
+                <span class="input-group-append">
+                    <button 
+                    class="btn btn-info" 
+                    type="button" 
+                    title="BUSCAR"
+                    (click)="getAllTipoPuntoDistribucion()">
+                      <i class="fa fa-search"></i>
+                    </button>
+                </span>
+            </div>
+          </div>
+          <div class="col-md-4 text-right">
+            <button
+              [disabled]="estadoBoton == false"
+              href="javascript:void(0)"
+              class="btn btn-md btn-primary mt-4"
+              (click)="amTipoPuntoDistribucion(undefined,am)">
+              <i class="fa fa-plus"></i>
+            </button>
+          </div>
+      </div>
+
+      <div data-scrollbar="true" data-height="280px">
+        <div class="table-responsive">
+            <div class="alert alert-info" *ngIf="tipoPuntosDistribucion?.length == 0">
+                <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
+            </div>
+            <table class="table table-hover table-stripet" *ngIf="tipoPuntosDistribucion?.length>0">
+                <thead>
+                    <tr>
+                        <th>Nro.</th>
+                        <th>Nombre</th>
+                        <th>Estado</th>
+                        <th>Opciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let tipoPuntoDistribucion of tipoPuntosDistribucion; let i = index " >
+                        <td>{{i + 1}}</td>
+                        <td>{{tipoPuntoDistribucion.descripcionTipoPuntoDistribucion}}</td>
+                        <td>
+                          <label class="label label-success" *ngIf="tipoPuntoDistribucion.estado">ACTIVO</label>
+                          <label class="label label-danger" *ngIf="!tipoPuntoDistribucion.estado">INACTIVO</label>
+                        </td>
+                        <td>
+                            <a
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-warning mr-1" 
+                              [hidden]="tipoPuntoDistribucion.estado==false"
+                              title="EDITAR TipoPuntoDistribucion"
+                              (click)="amTipoPuntoDistribucion(tipoPuntoDistribucion,am)">
+                              <i class="fa fa-edit"></i>
+                            </a>
+                            <a
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-danger" 
+                              [hidden]="tipoPuntoDistribucion.estado==false"
+                              title="DESHABILITAR REGISTRO"
+                              (click)="deshabilitar(tipoPuntoDistribucion)">
+                              <i class="fa fa-trash"></i>
+                            </a>
+                            <a
+                              href="javascript:void(0)" 
+                              class="btn btn-sm btn-success" 
+                              [hidden]="tipoPuntoDistribucion.estado==true"
+                              title="HABILITAR REGISTRO"
+                              (click)="habilitar(tipoPuntoDistribucion)">
+                              <i class="fa fa-check"></i>
+                            </a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <ngb-pagination
+              class="d-flex justify-content-center table-responsive"
+              *ngIf="tipoPuntosDistribucion?.length>0"
+              (pageChange)="cambioPagina($event)"
+              [collectionSize]="totalElements"
+              [(page)]="currenPage"
+              [pageSize]="itemsPage"
+              [maxSize]="10"
+              [rotate]="true"
+              [boundaryLinks]="true"
+            >
+              <ng-template ngbPaginationPrevious>Anterior</ng-template>
+              <ng-template ngbPaginationNext>Siguiente</ng-template>
+            </ngb-pagination>
+        </div>
+
+    </div>
+  </div>
+
+</panel>
+
+
+<ng-template #am let-c="close" let-d="dismiss" >
+  <div class="modal-header">
+    <h4 class="modal-title">{{ titulomodal }}</h4>
+  </div>
+  <div class="modal-body">
+    <div class="row">
+      <p class="text text-danger">(*) Campos Obligatorios</p>
+    </div>
+    <form #myForm="ngForm">
+      <div class="form-row">
+        <div class="form-group col-md-12">
+          <b class="text-danger">*</b><label for="nombre">Nombre</label>
+          <input
+            type="text"
+            [(ngModel)]="tipoPuntoDistribucion.descripcionTipoPuntoDistribucion"
+            name="nombre" class="form-control"
+            placeholder="TipoPuntoDistribucion"
+            #nombre="ngModel"
+            [ngClass]="{'is-invalid': nombre?.errors && (nombre?.touched || nombre?.dirty),
+            'is-valid':nombre?.valid}"
+            (ngModelChange)="tipoPuntoDistribucion.descripcionTipoPuntoDistribucion = $event.toUpperCase()"  
+            autocomplete="off"
+            required>
+          <div class="invalid-feedback">
+            <strong *ngIf="nombre?.errors?.required">Campo requerido</strong>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+  <div class="modal-footer">
+    <button
+      class="btn btn-success"
+      (click)="create()"
+      [hidden]="!nuevo"
+      [disabled]="myForm.invalid">
+      <i class="fas fa-save"></i>
+      Guardar
+    </button>
+
+    <button
+      class="btn btn-warning"
+      (click)="update()"
+      [hidden]="nuevo"
+      [disabled]="myForm.invalid">
+      <i class="fas fa-save"></i>
+      Guardar Cambios
+    </button>
+
+    <button
+      class="btn btn-danger"
+      (click)="close()">
+      <i class="fas fa-times"></i>
+      Cerrar
+    </button>
+  </div>
+</ng-template>

@@ -48,6 +48,7 @@ import { TituloComponent } from './pages/views/titulo/titulo.component';
 import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.component';
 import { VacacionComponent } from './pages/views/vacacion/vacacion.component';
 import { TipoAdendaComponent } from './pages/views/tipo-adenda/tipo-adenda.component';
+import { ReporteComisionComponent } from './pages/views/reportes-personal/reportePersonalAdministrativoComisiones/reporte-comision.component';
 
 // Home
 
@@ -100,6 +101,7 @@ const routes: Routes = [
   { path: 'acefaliasMunicipios', component: ReporteAcefaliasMunicipiosComponent, canActivate: [AuthGuard], data: { title: 'Acefalias Por Municipios' } },
   { path: 'memorandumotros/:idempleado/:tipo', component: MemorandumOtrosComponent, canActivate: [AuthGuard], data: { title: 'Memorandum' } },
   { path: 'tipoAdenda', component: TipoAdendaComponent, canActivate: [AuthGuard], data: { title: 'Tipo Adenda' } },
+  { path: 'reportePersonalAdministrativoComisiones', component: ReporteComisionComponent, canActivate: [AuthGuard], data: { title: 'Comisión Administrativo' } }
 ];
 
 @NgModule({

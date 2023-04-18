@@ -4,8 +4,7 @@ export const environment = {
   host_login: `${serverHost}/app-seguridad`,
   host_rrhh: `${serverHost}:8784/app-rrhh`,
   host_registrarSistema: `${serverHost}:8781/app-registrarSistema`,
-  host: `${serverHost}:8787/app-pbja`,
-  host_wara: `http://wara.bja.gob.bo/menuPrincipal`,
+  host: `${serverHost}:8789/app-suppv`,
   recurso: 'assets/',
   entorno: 'prod'
 };

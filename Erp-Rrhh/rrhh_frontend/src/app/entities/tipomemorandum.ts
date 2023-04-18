@@ -6,4 +6,6 @@ export class TipoMemorandum {
     habilitarParaAdministrativo: boolean;
     grupoAsignacion: Boolean;
     estado: boolean;
+    verFechaFin: boolean;
+    asignacionMunicipio: string;
 }

@@ -35,7 +35,6 @@ import { HttpClientModule, HTTP_INTERCEPTORS } from '@angular/common/http';
 
 //pipes
 import { PipesModule } from 'w-ng5';
-import { SafePipe } from './components/pipeSanitizine/safe.pipe';
 
 //Chars nvd3
 import { NvD3Module } from 'ng2-nvd3';
@@ -89,7 +88,6 @@ import { DetalleActivacionBeneficiarioComponent } from './pages/views/activacion
     FooterComponent,
     PanelComponent,
     FloatSubMenuComponent,
-    SafePipe,
 
     HomeComponent,   
     TableroControlComponent,

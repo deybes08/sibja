@@ -24,4 +24,6 @@ public interface IMemorandumDesignacionService {
 
     public Page<MemorandumDesignacion> findByMemorandumsDesignacionByFilePersonal(Long idFilePersonal, String nroMemorandum,
                                                                                   Pageable pageable);
+
+    public void actulaizarBaja(Long IdMemorandum);
 }

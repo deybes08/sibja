@@ -141,4 +141,5 @@ public class AsignacionCentroSaludRestCtrl {
     public List<AsignacionCentroSalud> findMedicoCentrosSalud(@PathVariable String documentoMedico, @PathVariable String codigoEstablecimiento){
         return asignacionCentroSaludService.findMedicoCentrosSalud(documentoMedico, codigoEstablecimiento);
     }
+    
 }

@@ -1,0 +1,170 @@
+import { Component, OnInit } from '@angular/core';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { Paquete } from '../../../../entities/suppv/paquete';
+import { Subsidio } from '../../../../entities/suppv/subsidio';
+import { ReporteTicketService } from '../reporte/reporte-ticket.service';
+import { catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
+import Swal from 'sweetalert2';
+import { ActivatedRoute } from '@angular/router';
+import { BeneficiarioService } from '../beneficiario/beneficiario.service';
+import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
+
+@Component({
+  selector: 'app-detalle-subsidio',
+  templateUrl: './detalle-subsidio.component.html',
+  styleUrls: ['./detalle-subsidio.component.css']
+})
+export class DetalleSubsidioComponent implements OnInit {
+
+  tituloPanel: string = 'Detalle Subsidio';
+  tituloModalPaquete: string = 'Nuevo paquete';
+  tituloFinalizarSubsidio: string = 'Finalizar subsidio'; 
+  tituloSuspenderSubsidio: string = 'Causales de baja';
+  reporteUrl: string;
+  tituloReporte: string = 'Reporte ticket subsidio';
+
+  paquete: Paquete;
+  subsidio: Subsidio;
+
+  modalOptions: NgbModalOptions;
+  modalOptionsPdf: NgbModalOptions;
+
+  cargandoReporte: boolean = false;
+
+  idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  beneficiario:any;
+  tituloModal:string = 'Ver Datos Beneficiaria';
+  urlVolver: string='/finalizado'; 
+
+  constructor(
+    private ngModal:NgbModal,
+    private reporteTicketService: ReporteTicketService,
+    private route: ActivatedRoute,
+    private beneficiarioService: BeneficiarioService,
+    private reporteBeneficiaria: ReporteBeneficiariaService
+
+  ) { }
+
+  ngOnInit() {
+    this.modalOptions= {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',      
+      keyboard: false
+    };
+
+    this.modalOptionsPdf = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: 'xl'
+    };
+    this.getBeneficiario();
+  }
+
+  getBeneficiario() {
+    this.beneficiarioService.getBeneficiarioId(this.idpersona).subscribe((response) => {
+     
+      this.beneficiario = response.beneficiario;  
+      this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
+      this.beneficiario.edadPersona = response.edadPersona;
+    });
+  } 
+
+  amPaquete(paquete, mPaquete) {
+    this.ngModal.open(mPaquete, this.modalOptions);
+
+    if (paquete !== undefined) {
+      this.paquete = paquete;
+      this.tituloModalPaquete = 'Edición del paquete';
+    } else {
+      this.paquete = new Paquete();
+      this.tituloModalPaquete = 'Nuevo paquete';
+    }
+  }
+
+  finalizarSubsidio(subsidio, mFinalizar) {
+    this.ngModal.open(mFinalizar, this.modalOptions);
+
+    this.subsidio = subsidio;
+  }
+
+  suspenderSubsidio(subsidio, mSuspender) {
+    this.ngModal.open(mSuspender, this.modalOptions);
+
+    this.subsidio = subsidio;
+  }
+
+  getCargarReporte(mPdf) {
+    this.ngModal.open(mPdf, this.modalOptionsPdf);
+    this.cargandoReporte = true;
+    this.deletehijo();
+  }
+
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteTicketSubsidio();
+  }
+
+  getCargarReporteBeneficiaria(mPdfBeneficiaria) {
+    this.ngModal.open(mPdfBeneficiaria, this.modalOptionsPdf);
+    this.cargandoReporte = true;
+    this.deletehijoBeneficiaria();
+  }
+
+  deletehijoBeneficiaria() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteBeneficiaria();
+  }
+
+  getReporteBeneficiaria() {    
+    this.reporteBeneficiaria.getReporteBeneficiariaPdf(this.idpersona).pipe(
+      catchError(e => {
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
+  }
+
+  getReporteTicketSubsidio() {    
+    this.reporteTicketService.getReporteTicketSubsidioPdf().pipe(
+      catchError(e => {
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
+  }
+
+  visualizarReporte() {
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte);
+  }
+
+  close() {
+    this.ngModal.dismissAll();
+  }
+
+}

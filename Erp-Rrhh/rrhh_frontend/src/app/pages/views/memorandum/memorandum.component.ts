@@ -31,6 +31,11 @@ import {getArchivoTamanioUnidad, getTamanioArchivo, validarTipoArchivo} from '..
 import {HttpEventType} from '@angular/common/http';
 import {Location} from '@angular/common';
 import {Opciones} from '../../../components/cabecera-perfil/Opciones';
+import { UnidadOrganizacionalService } from '../unidad-organizacional/unidad-organizacional.service';
+import { UnidadOrganizacional } from '../../../entities/unidadorganizacional';
+import { OrganigramaDetalleService } from '../organigrama-detalle/organigrama-detalle.service';
+import { ItemMunicipio } from '../../../entities/ItemMunicipio';
+import { ItemMunicipioService } from '../item-municipio/item-municipio.service';
 
 @Component({
   selector: 'app-memorandum',
@@ -64,6 +69,13 @@ export class MemorandumComponent implements OnInit {
   municipio: Municipio = new Municipio();
   asignacionesMemorandum: AsignacionMunicipio[];
   asignacionMunicipio: AsignacionMunicipio;
+  unidadOrganizacional: UnidadOrganizacional;
+  unidadesOrganizacionales: UnidadOrganizacional[];
+  unidadOrganizacionalSeleccionado: UnidadOrganizacional;
+  orgranigramaDetalle: OrganigramaDetalle;
+  itemMunicipio: ItemMunicipio;
+  asignacionMunicipioActivos: AsignacionMunicipio[];
+
   total: number = 0;
   titulo: string;
   verContrato: Boolean = false;
@@ -81,6 +93,7 @@ export class MemorandumComponent implements OnInit {
 
   rutaImagen: string = `${environment.host}/api/uploads/img/`;
   rutaImagenDefault: string = `${environment.host}/image/user.png`;
+  verCampoFechaFin: boolean = false;
 
   /*******Para paginador*******/
   itemsPage: number;
@@ -120,7 +133,10 @@ export class MemorandumComponent implements OnInit {
     private infraestructuraService: InfraestructuraService,
     private provinciaService: ProvinciaService,
     private municipioService: MunicipioService,
-    private reporteKardexMunicipioService: ReporteKardexMunicipioService
+    private reporteKardexMunicipioService: ReporteKardexMunicipioService,
+    private unidadOrganizacionalService: UnidadOrganizacionalService,
+    private organigramaDetaleService: OrganigramaDetalleService,
+    private itemMunicipioServicie: ItemMunicipioService
   ) {
     this.modalOptions = {
       backdrop: 'static',
@@ -160,31 +176,17 @@ export class MemorandumComponent implements OnInit {
       (params: Params) => {
         this.tipo = params.tipo;
         this.getEmpleado(params.idempleado);
-
-        if (params.tipo === 'administrativo') {
-          this.getAllTipoMemorandumsAdministrativo();
-        } else if (params.tipo === 'medico') {
-          this.getAllTipoMemorandums();
-        }
       }
     );
+    this.getAllTipoMemorandumsGrupoTrue();
 
     this.buscar = '';
     this.getInfraestruturasActivas();
     this.cargarOpciones();
-
   }
 
-  // solo recupera los tipo de memorandums para medico (ROTACION, DESIGNACION, TRANSFERENCIA, ASIGNACION)
-  getAllTipoMemorandums() {
-    this.tipoMemorandumService.getAllTipoMemorandum()
-      .subscribe((response) => {
-        this.tipoMemorandums = response.filter(memo => memo.habilitarParaMedico);
-      });
-  }
-
-  getAllTipoMemorandumsAdministrativo() {
-    this.tipoMemorandumService.getAllTipoMemorandumAdministrativo()
+  getAllTipoMemorandumsGrupoTrue() {
+    this.tipoMemorandumService.getTipoMemorandumGrupoTrue(this.tipo)
       .subscribe((response) => {
         this.tipoMemorandums = response;
       });
@@ -275,18 +277,24 @@ export class MemorandumComponent implements OnInit {
       if (memorandumDesignacion !== undefined) {
         this.editarMemorandum = true;
         this.memorandumDesignacion = memorandumDesignacion;
-
+        
         this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
         this.titulo = `Editar Memorandum - ${memorandumDesignacion.tipoMemorandum.descripcion}`;
         this.memorandum = new Memorandum();
       } else {
-        this.editarMemorandum = false;
-        this.memorandumDesignacion = new MemorandumDesigancion();
-        this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
-        this.titulo = `Nuevo Memorandum`;
-        this.memorandum = new Memorandum();
+        this.memorandumService.getAllMemorandumActivo(this.empleado.idpersona)
+        .subscribe((response) => {
+          if(response) {
+            swal.fire('Alerta', `<b>Tienes un memorandum activo, no puedes hacer un nuevo registro</b>`, 'warning');
+          } else {
+            this.editarMemorandum = false;
+            this.memorandumDesignacion = new MemorandumDesigancion();
+            this.ngModal.open(amMemorandumDesignacion, this.modalOptions);
+            this.titulo = `Nuevo Memorandum`;
+            this.memorandum = new Memorandum();
+          }
+        })
       }
-
     } else {
       swal.fire('Alerta', `<b>No puede realizar un registro, por que no tiene un Item o contrato VIGENTE</b>`, 'warning');
     }
@@ -354,6 +362,24 @@ export class MemorandumComponent implements OnInit {
 
     this.memorandumService.createMemorandumDesignacion(this.memorandumDesignacion)
       .subscribe((response) => {
+        if(memorandumDesignacion.tipoMemorandum.asignacionMunicipio=='AUTOMATICO') {
+          this.unidadOrganizacionalService.getUnidadOrganizacional(memorandumDesignacion.infraestructura.idInfraestructura)
+          .subscribe((responseData) => {
+            this.unidadOrganizacional = responseData;
+
+            this.asignacionMunicipio = new AsignacionMunicipio();
+            this.asignacionMunicipio.memorandumDesignacion = response.memorandumDesignacion;
+            this.asignacionMunicipio.activo = true;
+
+            this.asignacionMunicipio.municipio = responseData.municipio;
+
+            this.memorandumService.createAsignacionMunicipio(this.asignacionMunicipio)
+              .subscribe((response) => {
+                console.log(`${response.mensaje}`)
+              });
+            this.getCondicionLaboral();
+          });
+        }
         this.ngModal.dismissAll();
         this.getTipoListaMemorandums();
         this.getAllMemorandums(this.filePersonal.idFilePersonal);
@@ -409,6 +435,7 @@ export class MemorandumComponent implements OnInit {
 
         this.getMunicipiosDisponiblesForAsignacion();
         this.getMunicipiosByMemorandum();
+        this.getCondicionLaboral();
         swal.fire('Nuevo Registro', `<b>${this.asignacionMunicipio.municipio.descripcion}</b> : ${response.mensaje}`, 'success');
       });
   }
@@ -629,17 +656,211 @@ export class MemorandumComponent implements OnInit {
   }
 
   cargarOpciones() {
-    if (this.tipo === 'administrativo') {
-      this.opciones = [
-        {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandum, activo: true},
-        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
-      ];
+    // if (this.tipo === 'administrativo') {
+    //   this.opciones = [
+    //     {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandum, activo: true},
+    //     {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
+    //   ];
+    // } else {
+    //   this.opciones = [
+    //     {nombre: 'MEMORANDUMS ASIGNACION', ruta: this.rutaMemorandum, activo: true},
+    //     {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandumOtros, activo: false},
+    //     {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
+    //   ];
+    // }
+
+    this.opciones = [
+      {nombre: 'MEMORANDUMS ASIGNACION', ruta: this.rutaMemorandum, activo: true},
+      {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandumOtros, activo: false},
+      {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
+    ];
+  }
+
+  finalizarMemorandu(memorandum, mFinalizar) {
+    if( memorandum.cerrado ) {
+      this.ngModal.open(mFinalizar, this.modalOptionsAsignar);
+      this.memorandum = memorandum;
     } else {
-      this.opciones = [
-        {nombre: 'MEMORANDUMS ASIGNACION', ruta: this.rutaMemorandum, activo: true},
-        {nombre: 'OTROS MEMORANDUMS', ruta: this.rutaMemorandumOtros, activo: false},
-        {nombre: 'GESTOR ARCHIVOS', ruta: this.rutaArchivosMemorandum, activo: false}
-      ];
+      swal.fire(
+        'Alerta',
+        `<b>No es posible finalizar, por que el memorandum aun se encuentra ABIERTO</b>`,
+        'warning'
+      );
     }
+  }
+
+  finalizarMemorandumComisionAdministrativo(memorandum, mFinComisionAdm) {
+    if( memorandum.cerrado ) {
+      this.getAllUnidadOrganizacional();
+      this.ngModal.open(mFinComisionAdm, this.modalOptionsAsignar);
+      this.memorandum = memorandum;
+    } else {
+      swal.fire(
+        'Alerta',
+        `<b>No es posible finalizar, por que el memorandum aun se encuentra ABIERTO</b>`,
+        'warning'
+      );
+    }
+  }
+
+  bajaMemorandum(memorandum) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `Dar de baja el memorandúm: ${memorandum.nroMemorandum}?.`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, dar de Baja!'
+    })
+    .then((result) => {
+      if (result.value) {
+        this.memorandumService.updateBajaMemorandumDesignacion(memorandum)
+        .subscribe((response) => {
+
+          if(memorandum.tipoMemorandum.asignacionMunicipio == 'AUTOMATICO' || memorandum.tipoMemorandum.verFechaFin == true) {
+            // Recupera los municipios activos segun el memorandumDesignación
+            this.memorandumService.getMunicipiosActivosMemorandum(memorandum)
+            .subscribe((responseMunicipiosActivos) => {
+              this.asignacionMunicipioActivos = responseMunicipiosActivos;
+              // Actulaliza a estado false en la tabla ItemMunicipio segun memorandum y municipio
+              this.asignacionMunicipioActivos.forEach((asignacionMunicipio, index, arr) => {
+                this.itemMunicipioServicie.updateItemMunicipioBaja(memorandum.idMemorandum, asignacionMunicipio.municipio.idMunicipio)
+                .subscribe((responseUpdate) => {
+                  console.log(responseUpdate.mensaje);
+
+                  swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+                  this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
+                  this.close();
+                }); 
+              });
+            });
+          } else {
+            swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+            this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
+            this.close();
+          }
+        });
+      }
+    });
+  }
+
+  bajaMemorandumComision(memorandum) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `Dar de baja el memorandúm: ${memorandum.nroMemorandum}?.`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, dar de Baja!'
+    })
+    .then((result) => {
+      if (result.value) {
+        this.memorandumService.updateBajaMemorandumDesignacion(memorandum)
+          .subscribe((response) => {
+            this.orgranigramaDetalle = this.condicionLaboral.organigramaDetalle;
+            this.orgranigramaDetalle.unidadorganizacional = this.unidadOrganizacionalSeleccionado;
+
+            this.organigramaDetaleService.updateOrganigramaDetalle(this.orgranigramaDetalle)
+            .subscribe((responseOrganigramaDetalle) => {
+              console.log(responseOrganigramaDetalle.mensaje);
+              // Recupera los municipios activos segun el memorandumDesignación
+              this.memorandumService.getMunicipiosActivosMemorandum(memorandum)
+              .subscribe((responseMunicipiosActivos) => {
+                this.asignacionMunicipioActivos = responseMunicipiosActivos;
+                // Actulaliza a estado false en la tabla ItemMunicipio segun memorandum y municipio
+                this.asignacionMunicipioActivos.forEach((asignacionMunicipio, index, arr) => {
+                  this.itemMunicipioServicie.updateItemMunicipioBaja(memorandum.idMemorandum, asignacionMunicipio.municipio.idMunicipio)
+                  .subscribe((responseUpdate) => {
+                    console.log(responseUpdate.mensaje);
+
+                    swal.fire('La baja fue exitosa!', `${response.mensaje}`, 'success');
+                    this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
+                    this.getCondicionLaboral();
+                    this.close();
+                  }); 
+                });
+              });
+            });
+            this.close();
+          });
+      }
+    });
+  }
+
+  verFecha(tipoMemorandum) {
+    if(tipoMemorandum==null) {
+      this.verCampoFechaFin = false;
+    } else if (tipoMemorandum.verFechaFin) {
+      this.verCampoFechaFin = true;
+    } else {
+      this.verCampoFechaFin = false;
+    }
+  }
+
+  habilitarUltimoMemorandum(memorandum) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: `Habilitar ultimo memorandum?.`,
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, habilitar!'
+    })
+      .then((result) => {
+        if (result.value) {
+          this.memorandumService.updateHabilitarMemorandum(memorandum.empleado.idpersona)
+          .subscribe((response) => {
+            if( response.status == 200) {
+              swal.fire('Alerta!', `${response.mensaje}`, 'warning');
+            } else if (response.status == 201) {
+              
+              // Recupera los municipios activos segun el memorandumDesignación
+              this.memorandumService.getMunicipiosActivosMemorandum(response.memorandum)
+              .subscribe((responseMunicipiosActivos) => {
+                this.asignacionMunicipioActivos = responseMunicipiosActivos;
+
+                // Actulaliza a estado true en la tabla ItemMunicipio segun memorandum y municipio
+                this.asignacionMunicipioActivos.forEach((asignacionMunicipio, index, arr) => {
+                  this.itemMunicipioServicie.updateItemMunicipioAlta(
+                    asignacionMunicipio.memorandumDesignacion.idMemorandum, 
+                    asignacionMunicipio.municipio.idMunicipio
+                  )
+                  .subscribe((responseUpdate) => {
+                    console.log(responseUpdate.mensaje);
+
+                    this.orgranigramaDetalle = this.condicionLaboral.organigramaDetalle;
+                    // Obtiene la unidad organizacional anterior del memorandum para volverlo a asignar
+                    this.unidadOrganizacionalService.getDataUnidadOrganizacional(response.memorandum.idMemorandum)
+                    .subscribe((responseUnidadOrganizacional) => {
+                      this.orgranigramaDetalle.unidadorganizacional = responseUnidadOrganizacional;
+                      // Actualiza el registro volviendo su lugar de trabajo inicial
+                      this.organigramaDetaleService.updateOrganigramaDetalle(this.orgranigramaDetalle)
+                      .subscribe((responseUpdateOrganigrama) => {
+                        console.log(responseUpdateOrganigrama.mensaje);
+                        this.getMemorandumsDesignacion(this.filePersonal.idFilePersonal);
+                        this.getCondicionLaboral();
+                        swal.fire('Se habilito correctamente!', `${response.mensaje}`, 'success');
+                        this.close();
+                      });
+                    });
+                  }); 
+                });
+              });
+            } else {
+              swal.fire('Error al Editar', response.mensaje, 'error');
+            }
+          });
+        }
+      });
+  }
+
+  getAllUnidadOrganizacional() {
+    this.unidadOrganizacionalService.getAllUnidadOrganizacional()
+    .subscribe((response) => {
+      this.unidadesOrganizacionales = response;
+    });
   }
 }

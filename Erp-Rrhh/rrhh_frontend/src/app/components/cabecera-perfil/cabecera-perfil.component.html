@@ -27,17 +27,21 @@
     <ul class="profile-header-tab nav nav-tabs">
       <li class="nav-item" *ngFor="let opcion of opciones; let i = index">
         <a href="#"
-           class="nav-link boton"
-           [ngClass]="[(opcion.activo) ? 'text-success-darker bg-success-transparent-2 menu-activo' : '',(i === 0) ? 'ml-3' : '']"
-           [routerLink]="[opcion.ruta, empleado.idpersona, tipo]"
+          class="nav-link boton"
+          [ngClass]="[(opcion.activo) ? 'text-success-darker bg-success-transparent-2 menu-activo' : '',(i === 0) ? 'ml-3' : '']"
+          [routerLink]="[opcion.ruta, empleado.idpersona, tipo]"
         >{{ opcion.nombre }}</a>
       </li>
     </ul>
   </div>
 </div>
 
-<nz-drawer [nzVisible]="nzDrawer" [nzWidth]="350" nzPlacement="right" [nzClosable]="true"
-           (nzOnClose)="nzDrawer = false">
+<nz-drawer 
+[nzVisible]="nzDrawer" 
+[nzWidth]="350" 
+nzPlacement="right" 
+[nzClosable]="true"
+(nzOnClose)="nzDrawer = false">
   <h4 class="text-success">Datos Personales</h4>
   <p class="mb-0"><span class="font-weight-bold">Nombre completo: </span><span
     class="text-muted">{{ empleado.nombres }} {{ empleado.primerApellido }} {{ empleado.segundoApellido }}</span></p>

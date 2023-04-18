@@ -3,13 +3,13 @@ package bo.gob.bja.rrhhbackend.implement;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.rrhhbackend.dao.IAsignacionCentroSaludDao;
 import bo.gob.bja.rrhhbackend.entities.AsignacionCentroSalud;
 import bo.gob.bja.rrhhbackend.services.IAsignacionCentroSaludService;
-import org.springframework.data.jpa.repository.Modifying;
 
 @Service
 public class AsignacionCentroSaludServiceImpl implements IAsignacionCentroSaludService {
@@ -62,4 +62,5 @@ public class AsignacionCentroSaludServiceImpl implements IAsignacionCentroSaludS
     public List<AsignacionCentroSalud> findMedicoCentrosSalud(String documentoMedico, String codigoEstablecimiento) {
         return asignacionCentroSaludSaludDao.findMedicoCentrosSalud(documentoMedico, codigoEstablecimiento);
     }
+
 }

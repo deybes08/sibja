@@ -96,6 +96,7 @@ import { NzDrawerModule } from 'ng-zorro-antd/drawer';
 import { CabeceraPerfilComponent } from './components/cabecera-perfil/cabecera-perfil.component';
 import { MemorandumOtrosComponent } from './pages/views/memorandum-otros/memorandum-otros.component';
 import { TipoAdendaComponent } from './pages/views/tipo-adenda/tipo-adenda.component';
+import { ReporteComisionComponent } from './pages/views/reportes-personal/reportePersonalAdministrativoComisiones/reporte-comision.component';
 
 @NgModule({
   declarations: [
@@ -156,7 +157,8 @@ import { TipoAdendaComponent } from './pages/views/tipo-adenda/tipo-adenda.compo
     ReporteAcefaliasMunicipiosComponent,
     CabeceraPerfilComponent,
     MemorandumOtrosComponent,
-    TipoAdendaComponent
+    TipoAdendaComponent,
+    ReporteComisionComponent
   ],
   imports: [
     AppRoutingModule,

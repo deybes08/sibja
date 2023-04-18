@@ -13,4 +13,12 @@ public interface ITipoMemorandumDao extends JpaRepository<TipoMemorandum, Long> 
             + "from rrhh.tipo_memorandum tm \n"
             + "where tm.habilitar_para_medico = false", nativeQuery = true)
     List<TipoMemorandum> findTipoMemorandumByAdministrativos();
+
+    List<TipoMemorandum> findByEstadoTrueAndGrupoAsignacionTrueAndHabilitarParaMedicoTrue();
+
+    List<TipoMemorandum> findByEstadoTrueAndGrupoAsignacionFalseAndHabilitarParaMedicoTrue();
+
+    List<TipoMemorandum> findByEstadoTrueAndGrupoAsignacionTrueAndHabilitarParaAdministrativoTrue();
+
+    List<TipoMemorandum> findByEstadoTrueAndGrupoAsignacionFalseAndHabilitarParaAdministrativoTrue();
 }

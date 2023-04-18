@@ -1,0 +1,117 @@
+import { Component, OnInit } from '@angular/core';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { ActivatedRoute } from "@angular/router";
+import { BeneficiarioService } from '../beneficiario/beneficiario.service';
+import { SubsidioService } from '../../services/subsidio/subsidio.service';
+import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
+import { catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
+import Swal from 'sweetalert2';
+
+@Component({
+  selector: 'app-administrador-suppv',
+  templateUrl: './administrador-suppv.component.html',
+  styleUrls: []
+})
+export class AdministradorSuppvComponent implements OnInit {
+
+  tituloPanel: string = "Administrador SUPPV";
+  urlNuevoRegistro: string = "/inscripcionEmbarazo";
+  urlVerSubsidio: string = "/";
+  beneficiario: any;
+  tituloModal:string='Datos Beneficiaria';
+  modalOptions: NgbModalOptions;
+  urlVolver: any='/beneficiario'; 
+  subsidioActivo:boolean=false;
+  idPersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  cargandoReporte:boolean=false;
+  reporteUrl: string;
+  modalOptionsPdf: NgbModalOptions;
+
+  constructor(
+    private ngModal: NgbModal,
+    private route: ActivatedRoute,
+    private beneficiarioService: BeneficiarioService,
+    private subsidioService: SubsidioService,
+    private reporteBeneficiaria: ReporteBeneficiariaService
+  ) { 
+    this.modalOptions = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: "xl",
+    };
+    this.modalOptionsPdf = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: 'xl'
+    };
+  }
+
+  ngOnInit() {
+    this.getBeneficiario();
+    this.verificarSubsidioActivo();
+  }
+
+  getBeneficiario() {
+    this.beneficiarioService.getBeneficiarioId(this.idPersona).subscribe((response) => {
+      this.beneficiario = response.beneficiario;  
+      this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
+      this.beneficiario.edadPersona = response.edadPersona;
+    });
+  }  
+
+  verificarSubsidioActivo() {
+    this.subsidioService.verificarSubsidio(this.idPersona).subscribe((response) => {
+      if(response.length>0){
+        this.subsidioActivo=true;
+      }      
+    });
+  } 
+  
+  close() {
+    this.ngModal.dismissAll();
+  }
+
+  getCargarReporte(mPdf) {
+    this.ngModal.open(mPdf, this.modalOptionsPdf);
+    this.cargandoReporte = true;
+    this.deletehijo();
+  }
+
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteBeneficiaria();
+  }
+
+  getReporteBeneficiaria() {
+    
+    this.reporteBeneficiaria.getReporteBeneficiariaPdf(this.idPersona).pipe(
+      catchError(e => {
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
+  }
+
+  visualizarReporte() {
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte);
+  }
+
+}

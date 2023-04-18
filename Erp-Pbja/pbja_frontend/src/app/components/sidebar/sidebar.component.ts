@@ -4,11 +4,12 @@ import pageSettings from '../../config/page-settings';
 
 import { Menu } from '../../entities/menu';
 import { Usuario } from '../../entities/usuario';
-import { CondicionlaboralService } from '../../pages/views/condicionlaboral/condicionlaboral.service';
-import { EmpleadoService } from '../../pages/views/empleado/empleado.service';
+import { CondicionlaboralService } from '../../pages/views/services/condicionlaboral/condicionlaboral.service';
+import { EmpleadoService } from '../../pages/views/services/empleado/empleado.service';
 import { LoginService } from '../../pages/views/login/login.service';
-import { MenuService } from '../../pages/views/menu/menu.service';
-import { SistemaService } from '../../pages/views/sistema/sistema.service';
+
+import { SistemaService } from '../../pages/views/services/sistema/sistema.service';
+import { MenuService } from '../../pages/views/services/menu/menu.service';
 
 @Component({
   selector: 'sidebar',

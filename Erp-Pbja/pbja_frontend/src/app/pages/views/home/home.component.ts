@@ -3,7 +3,7 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import swal from 'sweetalert2';
 import { LoginService } from '../login/login.service';
 import { Router } from '@angular/router';
-import { SistemaService } from '../sistema/sistema.service';
+import { SistemaService } from '../services/sistema/sistema.service';
 import { Sistema } from '../../../entities/sistema';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 

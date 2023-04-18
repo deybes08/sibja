@@ -1,0 +1,314 @@
+<panel title="{{tituloPanel}}" >
+    <div class="panel-body" *ngIf="beneficiario">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5>Beneficiaria</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-4">
+                                <p><strong><i class="fa fa-user"></i> Nombre Completo:</strong> {{beneficiario.nombres}} {{beneficiario.primerApellido}} {{beneficiario.segundoApellido}} {{beneficiario.tercerApellido}}</p>
+                                <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento}}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento}}</p>
+                                <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="alert-warning">
+                                    <h5 class="p-5"><i class="fa fa-info-circle"></i> BENEFICIARIA MAYOR DE EDAD</h5>
+                                </div>
+                                <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, beneficiario.idpersona]"><i class="fa fa-arrow-left"></i> Volver</a>
+                                <a class="btn btn-info btn-sm text-white" (click)="getCargarReporte(mPdf)"><i class="fa fa-search"></i> Ver más...</a>                                
+                            </div>
+                        </div>    
+                    </div>
+                </div>
+            </div>
+        </div>    
+        <div class="row">
+            <div class="col-md-12">
+                <div class="card">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="text-left">Formulario de Registro</h5>
+                    </div>
+                    <div class="card-body">
+                        
+                        <div class="btn-group w-100">
+                            <a class="btn btn-default disabled"><h5>1 Registro Habilitación Embarazo</h5></a>
+                            <a class="btn btn-primary text-white"><h5>2 Registo de Control y paquete</h5></a>
+                            <a class="btn btn-default disabled"><h5>3 Persona Autorizada</h5></a>
+                            <a class="btn btn-default disabled"><h5>4 Finalizado</h5></a>
+                        </div>                       
+
+                        <div class="panel" style="border-color: #D3DADF !important; border: 1px; border-style: solid;">        
+                            <div class="panel-body">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="card">
+                                            <div class="card-header">
+                                                Inscripción al S.U.P.P.V.
+                                            </div>
+                                            <div class="card-body">
+                                                <div class="row">
+                                                    <div class="col-md-6">
+                                                        <div class="form-group">
+                                                            <label for="fecha_ultima_menstruacion">Fecha Última Menstruación</label>
+                                                            <input 
+                                                            type="date" 
+                                                            [(ngModel)]="inscripcion.fecha_ultima_menstruacion" 
+                                                            name="fecha_ultima_menstruacion" 
+                                                            class="form-control"
+                                                            disabled="true"
+                                                            >
+                                                        </div>
+                                                        <div class="form-group">
+                                                            <label for="celular">Fecha Último Parto</label>
+                                                            <input 
+                                                            type="date" 
+                                                            [(ngModel)]="inscripcion.fecha_ultimo_parto" 
+                                                            name="fecha_ultimo_parto" 
+                                                            class="form-control"
+                                                            disabled="true"
+                                                            >
+                                                        </div> 
+                                                    </div>
+                                                    <div class="col-md-6">
+                                                        <div class="row">
+                                                            <div class="col-md-6"> 
+                                                                <div class="form-group">
+                                                                    <label for="genero">Embarazo:</label>
+                                                                    <input 
+                                                                    type="number" 
+                                                                    [(ngModel)]="inscripcion.numero_embarazo" 
+                                                                    name="numero_embarazo" 
+                                                                    class="form-control" 
+                                                                    #numero_embarazo="ngModel"  
+                                                                    disabled="true"                                                                   
+                                                                    required>
+                                                                </div> 
+                                                            </div>
+                                                            <div class="col-md-6">
+                                                                <div class="form-group">
+                                                                    <label for="talla">Talla cm:</label>
+                                                                    <input 
+                                                                    type="number" 
+                                                                    [(ngModel)]="inscripcion.talla" 
+                                                                    name="talla" 
+                                                                    class="form-control" 
+                                                                    #talla="ngModel"
+                                                                    disabled="true"                                                                     
+                                                                    required>
+                                                                </div>    
+                                                            </div>
+                                                        </div>
+                                                        <div class="row">
+                                                            <div class="col-md-8">
+                                                                <div class="form-group">
+                                                                    <label for="genero">Tipo Embarazo:</label>
+                                                                    <select 
+                                                                    class="form-control" 
+                                                                    name="tipo_embarazo"                                                             
+                                                                    [(ngModel)]="inscripcion.tipo_embarazo"  
+                                                                    disabled="true"                                                           
+                                                                    required>
+                                                                        <option value="UNICO">UNICO</option>
+                                                                        <option value="MULTIPLE">MULTIPLE</option>
+                                                                    </select>
+                                                                </div>   
+                                                            </div>
+                                                            <div class="col-md-4">
+                                                                <div class="form-group">
+                                                                    <label for="genero">A.R.O.:</label>
+                                                                    <select 
+                                                                    class="form-control" 
+                                                                    name="aro"                                                             
+                                                                    [(ngModel)]="inscripcion.aro"   
+                                                                    disabled="true"                                                          
+                                                                    required>
+                                                                        <option value="SI">SI</option>
+                                                                        <option value="NO">NO</option>
+                                                                    </select>
+                                                                </div> 
+                                                            </div>
+                                                        </div>                                                       
+                                                          
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>                                          
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="card">
+                                            <div class="card-body">
+
+                                                <div class="alert alert-info">
+                                                    <div class="row">
+                                                        <div class="col-md-6">
+                                                            <h4>PAQUETE 4</h4>
+                                                        </div>
+                                                        <div class="col-md-6 text-end">
+                                                            <h5>8 a 9 meses de gestación</h5>
+                                                        </div>
+                                                    </div>     
+                                                </div>
+
+                                                <div class="row">
+                                                    <div class="col-md-8"> 
+                                                        <div class="form-group">
+                                                            <label for="genero">Establecimiento:</label>
+                                                            <select 
+                                                            class="form-control" 
+                                                            name="tipo_paquete"                                                             
+                                                            [(ngModel)]="inscripcion.idCentroSalud"                                                             
+                                                            required>
+                                                                <option 
+                                                                *ngFor="let item of establecimientos" 
+                                                                [ngValue]="item.idCentroSalud">
+                                                                    {{item.nombreCentroSalud}}
+                                                                </option>
+                                                            </select>
+                                                        </div> 
+                                                    </div>
+                                                    <div class="col-md-4">
+                                                        <div class="form-group">
+                                                            <label for="genero">Nro Form.:</label>
+                                                            <input 
+                                                                type="number" 
+                                                                [(ngModel)]="inscripcion.numero_formulario" 
+                                                                name="numero_formulario" 
+                                                                class="form-control" 
+                                                                #numero_formulario="ngModel"
+                                                                disabled="true"                                                                  
+                                                                required
+                                                            >
+                                                        </div>    
+                                                    </div>
+                                                </div>
+
+                                                <div class="table-responsive">
+                                                    <table class="table table-condensed table-bordered">
+                                                        <thead>
+                                                            <tr>
+                                                                <th colspan="4" class="text-center">Rango de Habilitación del Paquete</th>
+                                                            </tr>                                    
+                                                        </thead>
+                                                        <tbody>
+                                                            <tr>
+                                                                <td>Del</td>
+                                                                <td>01/07/2011</td>                                                                
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Al</td>
+                                                                <td>01/07/2011</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Fecha Médico</td>
+                                                                <td>01/07/2011</td>
+                                                            </tr>
+                                                            <tr class="bg-success text-white">
+                                                                <td>Fecha límite de recojo del paquete</td>
+                                                                <td>01/07/2011</td>
+                                                            </tr>
+                                                        </tbody>
+                                                    </table>
+                                                </div>
+                                                <div class="row">
+                                                    <div class="col-md-12 text-right">
+                                                        <button class="btn btn-success text-white" [routerLink]="[url, beneficiario.idpersona]" [disabled]="!inscripcion.idCentroSalud"> Siguiente <i class="fa fa-arrow-right"></i></button>
+                                                        <a class="btn btn-danger text-white" (click)="anular(anularInscripcion)"><i class="fa fa-times"></i> Anular</a>
+                                                    </div>
+                                                </div>                                             
+                                            </div>
+                                        </div>  
+                                    </div>
+                                </div>
+                            </div>
+                        </div>  
+
+                    </div>
+                </div>
+            </div>            
+        </div>      
+      
+    </div>
+
+    <div class="alert alert-info m-t-10 text-center" *ngIf="!beneficiario">
+        <span class="align-bottom">
+            <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+            <b class="ml-3">CARGANDO INFORMACION ...</b>
+        </span>          
+    </div>
+</panel>
+
+<!-- Modal reporte beneficiaria -->
+<ng-template #mPdf let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">{{ tituloReporte }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="cargandoReporte">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b>GENERANDO EL REPORTE ...</b>
+            </span>          
+        </div>
+        
+        <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+            <div id="pdfvizualizador">
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal beneficiaria -->
+
+
+<!-- Modal Anular Inscripcion -->
+<ng-template #anularInscripcion let-c="close" let-d="dismiss" >
+    <div class="modal-header">
+        <h4 class="modal-title">{{ tituloModal }}</h4>
+        <p class="text text-danger">(*) Campos Obligatorios</p>
+    </div>
+    <div class="modal-body">
+        <div class="form-group">
+            <label for="Motivo">Motivo:</label>
+            <textarea 
+                type="number" 
+                [(ngModel)]="anulacion.motivo" 
+                name="motivo" 
+                class="form-control" 
+                #motivo="ngModel" 
+                required>
+            </textarea>
+            <div class="invalid-feedback">
+                <strong *ngIf="motivo?.errors?.required">
+                    Campo requerido
+                </strong>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">  
+        <button
+            class="btn btn-danger"
+            >
+            <i class="fas fa-ban"></i>
+            Si, anular
+        </button>
+        <button
+            class="btn btn-default"
+            (click)="close()">
+            <i class="fas fa-times"></i>
+            Cerrar
+        </button>
+    </div>
+</ng-template>

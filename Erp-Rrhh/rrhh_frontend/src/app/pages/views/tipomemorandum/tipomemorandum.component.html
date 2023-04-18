@@ -48,6 +48,8 @@
               <th>TIPO GRUPO</th>
               <th class="text-center">PARA MEDICOS</th>
               <th class="text-center">PARA ADMINISTRATIVOS</th>
+              <th class="text-center">TIENE FECHA FIN</th>
+              <th class="text-center">ASIGNACION MUNICIPIO</th>
               <th class="text-center">ESTADO</th>
               <th class="text-center">OPCIONES</th>
             </tr>
@@ -73,6 +75,21 @@
                 <td class="text-center">
                   <i class="fa fa-check fa-2x text-green" *ngIf="tipoMemorandum.habilitarParaAdministrativo"></i>
                   <i class="fa fa-times fa-2x text-red" *ngIf="!tipoMemorandum.habilitarParaAdministrativo"></i>
+                </td>
+                <td class="text-center">
+                  <i class="fa fa-check fa-2x text-green" *ngIf="tipoMemorandum.verFechaFin"></i>
+                  <i class="fa fa-times fa-2x text-red" *ngIf="!tipoMemorandum.verFechaFin"></i>
+                </td>
+                <td class="text-center">
+                  <span class="badge badge-purple"
+                  *ngIf="tipoMemorandum.asignacionMunicipio=='AUTOMATICO'">AUTOMATICO
+                  </span>
+                  <span class="badge badge-pink"
+                  *ngIf="tipoMemorandum.asignacionMunicipio=='MANUAL'">MANUAL
+                  </span>
+                  <span class="badge badge-blue"
+                  *ngIf="tipoMemorandum.asignacionMunicipio=='NINGUNO'">NINGUNO
+                  </span>
                 </td>
                 <td class="text-center">
                   <span class="badge badge-green"
@@ -132,11 +149,30 @@
           class="form-control"
           placeholder="Tipo Memorandum"
           #descripcion="ngModel"
-          [ngClass]="{'is-invalid': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}"
+          [ngClass]="{'is-invalid animated shake': descripcion?.errors && (descripcion?.touched || descripcion?.dirty), 'is-valid':descripcion?.valid}"
           (ngModelChange)="tipoMemorandum.descripcion = $event.toUpperCase()"
           required>
           <div class="invalid-feedback">
             <strong *ngIf="descripcion?.errors?.required">
+              Campo requerido
+            </strong>
+          </div>
+        </div>
+        <div class="form-group col-md-12">
+          <label for="tipoMemorandum">Modo asignación de municipio</label>
+          <select 
+          name="modoAsignaicon"
+          class="form-control"
+          [(ngModel)]="tipoMemorandum.asignacionMunicipio"
+          #asignacion="ngModel"
+          [ngClass]="{'is-invalid animated shake': asignacion?.errors && (asignacion?.touched || asignacion?.dirty), 'is-valid':asignacion?.valid}"
+          required>
+            <option value="AUTOMATICO">AUTOMATICO</option>
+            <option value="MANUAL">MANUAL</option>
+            <option value="NINGUNO">NINGUNO</option>
+          </select>
+          <div class="invalid-feedback">
+            <strong *ngIf="asignacion?.errors?.required">
               Campo requerido
             </strong>
           </div>
@@ -175,6 +211,18 @@
               [(ngModel)]="tipoMemorandum.habilitarParaAdministrativo">
               <label for="habilitarParaAdministrativo">
                 Para administrativo
+              </label>
+            </div>
+          </div>
+          <div class="col-md-12">
+            <div class="checkbox checkbox-css ml-2">
+              <input 
+              type="checkbox" 
+              name="verFechaFin" 
+              id="verFechaFin"
+              [(ngModel)]="tipoMemorandum.verFechaFin">
+              <label for="verFechaFin">
+                Tiene fecha fin
               </label>
             </div>
           </div>

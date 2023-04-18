@@ -72,4 +72,8 @@ export class ReportePersonalService {
     return this.http.post<any>(`${this.host}/reporteAcefaliasMunicipios/excel`, parametrosReportePersonal, httpOptionsPDF);
   }  
 
+  getReportePersonalAdministrativoComision(parametrosReportePersonal: ParametrosReportePersonal): Observable<any> {
+    return this.http.post<any>(`${this.host}/administrativo/comisiones`, parametrosReportePersonal, httpOptionsPDF);
+  }
+  
  }

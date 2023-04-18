@@ -21,7 +21,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.rrhhbackend.entities.DocumentoAsignacion;
 import bo.gob.bja.rrhhbackend.entities.Medico;
+import bo.gob.bja.rrhhbackend.entities.Memorandum;
 import bo.gob.bja.rrhhbackend.services.IDocumentoAsignacionService;
+import bo.gob.bja.rrhhbackend.services.IMemorandumService;
 
 @RestController
 @RequestMapping("/api")
@@ -29,6 +31,9 @@ public class DocumentoAsignacionRestCtrl {
     
     @Autowired
     private IDocumentoAsignacionService documentoAsignacionService;
+
+    @Autowired
+    private IMemorandumService memorandumService;
     
     @GetMapping("/documentoAsignacion")
     public List<DocumentoAsignacion> index(){
@@ -74,18 +79,29 @@ public class DocumentoAsignacionRestCtrl {
     public ResponseEntity<?> create(@RequestBody DocumentoAsignacion documentoAsignacion) {
 
         DocumentoAsignacion documentoAsignacionNew = null;
+        Memorandum memorandum = memorandumService.findMemorandumGrupoActivo(documentoAsignacion.getMedico().getIdpersona());
+
         Map<String, Object> response = new HashMap<>();
 
-        try {
-            documentoAsignacionNew = documentoAsignacionService.save(documentoAsignacion);
-        } catch (DataAccessException e) {
-            response.put("mensaje", "Error al realizar la consulta en la base de datos");
-            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        if( memorandum != null) {
+            try {
+                documentoAsignacion.setMemorandum(memorandum);
+                documentoAsignacionNew = documentoAsignacionService.save(documentoAsignacion);
+            } catch (DataAccessException e) {
+                response.put("mensaje", "Error al realizar la consulta en la base de datos");
+                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+
+            response.put("status", 200);
+            response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+            response.put("documentoAsignacion", documentoAsignacionNew);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+        } else {
+            response.put("status", 204);
+            response.put("mensaje", "No se encontro un memorandum activo");
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
         }
-        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-        response.put("documentoAsignacion", documentoAsignacionNew);
-        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
     @PutMapping("/documentoAsignacion/{id}")
@@ -101,9 +117,6 @@ public class DocumentoAsignacionRestCtrl {
         } 
 
         try {
-            
-            //aqui baja de centros de salud
-            documentoAsignacionService.bajaCentrosSalud(id);
             
             documentoAsignacionActual.setActivo(asignacionCentroSalud.getActivo());
             documentoAsignacionActual.setEstadoRegistro(asignacionCentroSalud.getEstadoRegistro());

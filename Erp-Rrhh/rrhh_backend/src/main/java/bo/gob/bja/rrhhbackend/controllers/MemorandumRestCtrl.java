@@ -39,6 +39,16 @@ public class MemorandumRestCtrl {
         return memorandumService.findAll();
     }
 
+    @GetMapping("/memorandum/activo/{IdPersona}")
+    public Memorandum memorandumActivo(@PathVariable Long IdPersona) {
+        return memorandumService.findByMemorandumActivoTrueAndEmpleadoIdpersona(IdPersona);
+    }
+
+    @GetMapping("/memorandum/activoGrupo/{IdPersona}")
+    public Memorandum memorandumActivoGrupo(@PathVariable Long IdPersona) {
+        return memorandumService.findMemorandumGrupoActivo(IdPersona);
+    }
+
     @GetMapping("/memorandum/page/{page}/{idTipoMemorandum}/{idFilePersonal}/{nroMemorandum}")
     public Page<Memorandum> index(@PathVariable Integer page, @PathVariable Long idTipoMemorandum,
             @PathVariable String nroMemorandum, @PathVariable Long idFilePersonal) {
@@ -73,6 +83,28 @@ public class MemorandumRestCtrl {
         Map<String, Object> response = new HashMap<>();
 
         try {
+            memorandumNew = memorandumService.save(memorandum);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+        response.put("memorandum", memorandumNew);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PostMapping("/memorandum/llamadaAtencionFelicitacion")
+    public ResponseEntity<?> createMemorandum(@RequestBody Memorandum memorandum) {
+        Memorandum memorandumNew = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            memorandum.setCerrado(true);
+            memorandum.setMemorandumActivo(false);
+            memorandum.setFechaFin(memorandum.getFechaRecepcion());
+            memorandum.setMotivoFinalizacion("N/C");
+
             memorandumNew = memorandumService.save(memorandum);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
