@@ -1,0 +1,18 @@
+package bo.gob.bja.suppv.implement;
+
+import bo.gob.bja.suppv.daoSecondary.IAsignacionCentroSaludDao;
+import bo.gob.bja.suppv.entities.AsignacionCentroSalud;
+import bo.gob.bja.suppv.services.IAsignacionCentroSaludService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+@Service
+public class AsignacionCentroSaludServiceImpl implements IAsignacionCentroSaludService{
+    @Autowired
+    private IAsignacionCentroSaludDao asignacionCentroSaludSaludDao;
+    
+    @Override
+    public AsignacionCentroSalud findAsignacionCentroSalud(Long idPersona, Long idCentroSalud) {
+        return asignacionCentroSaludSaludDao.findAsignacionCentroSalud(idPersona, idCentroSalud);
+    }
+}
