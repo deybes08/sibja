@@ -11,7 +11,7 @@ public interface ISubsidioDao extends JpaRepository<Subsidio, Long> {
             value = "select s.*\n"
             + "from subsidio.subsidio s join nucleo_bono.embarazo e on s.idinscripcion = e.id_inscripcion \n"
             + "join nucleo_bono.beneficiario_condicion bc using(id_beneficiario_condicion)\n"
-            + "where bc.idpersona = :idPersona and s.estado",
+            + "where bc.idpersona = :idPersona and s.estado and s.estado",
             nativeQuery = true)
     List<Subsidio> verificarSubsidiosActivos(Long idPersona);
 }

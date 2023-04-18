@@ -52,6 +52,9 @@ public class Subsidio implements Serializable{
     private Long idMadreSuppvMigrado;
     
     private String numeroFormularioSuppv;
+    
+    @Column(name = "motivo_finalizacion")
+    private String motivoFinalizacion;
 
     @PrePersist
     public void prePersist() {

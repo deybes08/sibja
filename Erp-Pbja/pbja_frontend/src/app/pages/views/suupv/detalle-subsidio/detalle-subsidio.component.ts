@@ -6,12 +6,14 @@ import { ReporteTicketService } from '../reporte/reporte-ticket.service';
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
 import Swal from 'sweetalert2';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
 import { EmbarazoService } from '../../services/embarazo/embarazo.service';
 import { Embarazo } from '../../../../entities/bja/embarazo';
 import { Titular } from '../../../../entities/bja/titular';
+import { SubsidioService } from '../../services/subsidio/subsidio.service';
+import swal from 'sweetalert2';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -38,14 +40,17 @@ export class DetalleSubsidioComponent implements OnInit {
   beneficiario:any;
   tituloModal:string = 'Ver Datos Beneficiaria';
   urlVolver: string='/administradorSuppv'; 
+  lugar:any={};
 
   constructor(
     private ngModal:NgbModal,
     private reporteTicketService: ReporteTicketService,
     private route: ActivatedRoute,
+    private router: Router,
     private beneficiarioService: BeneficiarioService,
     private reporteBeneficiaria: ReporteBeneficiariaService,
-    private embarazoService: EmbarazoService
+    private embarazoService: EmbarazoService,
+    private subsidioService: SubsidioService
 
   ) {
     this.modalOptions= {
@@ -173,6 +178,17 @@ export class DetalleSubsidioComponent implements OnInit {
 
   close() {
     this.ngModal.dismissAll();
+  }
+
+  finalizar(){
+    this.subsidioService.finalizarSubsidio(this.subsidio).subscribe((response) => {   
+      this.close();
+      swal.fire('Finalizado', `El subsidio actual fue finalizado correctamente`, 'success');
+      this.router.navigate(
+        [`/administradorSuppv/${this.idpersona}`]      
+      );
+      
+    });  
   }
 
 }

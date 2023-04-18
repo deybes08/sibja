@@ -25,6 +25,7 @@ export class AdministradorSuppvComponent implements OnInit {
   urlVolver: any='/beneficiario'; 
   subsidioActivo:boolean=false;
   idPersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  idSubsidio:number;
   cargandoReporte:boolean=false;
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
@@ -67,6 +68,7 @@ export class AdministradorSuppvComponent implements OnInit {
     this.subsidioService.verificarSubsidio(this.idPersona).subscribe((response) => {
       if(response.length>0){
         this.subsidioActivo=true;
+        this.idSubsidio = response[0].idSubsidio;
       }      
     });
   } 

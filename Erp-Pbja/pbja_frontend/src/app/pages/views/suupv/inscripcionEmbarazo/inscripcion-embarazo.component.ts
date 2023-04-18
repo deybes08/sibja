@@ -1,7 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { Embarazo } from '../../../../entities/bja/embarazo';
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
 import Swal from 'sweetalert2';
@@ -22,21 +21,21 @@ export class InscripcionEmbarazoComponent implements OnInit {
 
   tituloPanel: string = "Habilitación Embarazo";
   url: string = "/registroControlPaquete";
-  urlVolver: any='/administradorSuppv';  
+  urlVolver: any = '/administradorSuppv';
   embarazo: EmbarazoDTO = new EmbarazoDTO();
-  verCronograma:boolean=false;
-  verFormulario:boolean=false;
+  verCronograma: boolean = false;
+  verFormulario: boolean = false;
   beneficiario: any;
   modalOptions: NgbModalOptions;
-  tituloModal:string='Datos Beneficiaria';
-  embarazos: any=[];
-  cronograma:any=[];
-  idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
-  cargandoReporte:boolean=false;
+  tituloModal: string = 'Datos Beneficiaria';
+  embarazos: any = [];
+  cronograma: any = [];
+  idpersona: number = Number(this.route.snapshot.paramMap.get("idpersona"));
+  cargandoReporte: boolean = false;
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
-  cargando:boolean=false;
-  fechaControl:string= '2023-04-13';
+  cargando: boolean = false;
+  fechaControl: string = '2023-04-13';
   tiposEmbarazos: TipoEmbarazo[] = [];
 
   constructor(
@@ -48,7 +47,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
     private corresponsabilidadSuppv: CorresponsabilidadSuppvService,
     private embarazoService: EmbarazoService,
     private tipoEmbarazoService: TipoEmbarazoService
-  ) { 
+  ) {
     this.modalOptions = {
       backdrop: "static",
       backdropClass: "customBackdrop",
@@ -71,78 +70,78 @@ export class InscripcionEmbarazoComponent implements OnInit {
 
   getBeneficiario() {
     this.beneficiarioService.getBeneficiarioId(this.idpersona).subscribe((response) => {
-      this.beneficiario = response.beneficiario;  
+      this.beneficiario = response.beneficiario;
       this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
       this.beneficiario.edadPersona = response.edadPersona;
       this.listarEmbarazos(this.beneficiario.idBeneficiarioMigrado);
       //this.listarEmbarazos(1000000);
     });
-  } 
+  }
 
   getTipoEmbarazos() {
     this.tipoEmbarazoService.getAllTipoEmbarazo().subscribe((response) => {
-      this.tiposEmbarazos = response;  
-    });    
-  } 
-
-  verificaTalla(){
-    if(this.embarazo.talla>200 || this.embarazo.talla<101){
-      return false;
-    }    
-    return true;
-  }
-
-  listarEmbarazos(id){    
-    this.cargando=true;
-    this.corresponsabilidadSuppv.buscarCorresponsabilidadesMadre(id).subscribe((response) => {
-      this.embarazos = response;
-      if(this.embarazos.length>0){
-        this.verFormulario=false;
-      }else{
-        this.verFormulario=true;
-      }
-      this.cargando=false;
+      this.tiposEmbarazos = response;
     });
   }
 
-  _generarCronograma(){
+  verificaTalla() {
+    if (this.embarazo.talla > 200 || this.embarazo.talla < 101) {
+      return false;
+    }
+    return true;
+  }
+
+  listarEmbarazos(id) {
+    this.cargando = true;
+    this.corresponsabilidadSuppv.buscarCorresponsabilidadesMadre(id).subscribe((response) => {
+      this.embarazos = response;
+      if (this.embarazos.length > 0) {
+        this.verFormulario = false;
+      } else {
+        this.verFormulario = true;
+      }
+      this.cargando = false;
+    });
+  }
+
+  _generarCronograma() {
     this.cronograma = [
-      {"paquete": 1, "desde": "01/07/2011", "fechaControl": "", "hasta": "05/04/2017"},
-      {"paquete": 2, "desde": "01/07/2011", "fechaControl": "", "hasta": "05/04/2017"},
-      {"paquete": 3, "desde": "01/07/2011", "fechaControl": "", "hasta": "05/04/2017"},
-      {"paquete": 4, "desde": "01/07/2011", "fechaControl": "20/11/2010", "hasta": "05/04/2017"}
+      { "paquete": 1, "desde": "01/07/2011", "fechaControl": "", "hasta": "05/04/2017" },
+      { "paquete": 2, "desde": "01/07/2011", "fechaControl": "", "hasta": "05/04/2017" },
+      { "paquete": 3, "desde": "01/07/2011", "fechaControl": "", "hasta": "05/04/2017" },
+      { "paquete": 4, "desde": "01/07/2011", "fechaControl": "20/11/2010", "hasta": "05/04/2017" }
     ];
   }
- 
-  elegirEmbarazo(item){
+
+  elegirEmbarazo(item) {
     this.embarazo = item;
-    this.embarazo.idCorresponsabilidad=item.id;
-    this.verFormulario=true;
+    this.embarazo.idCorresponsabilidad = item.id;
+    this.verFormulario = true;
   }
 
-  cancelarEmbarazoElegido(){
-    this.verCronograma=false;
+  cancelarEmbarazoElegido() {
+    this.verCronograma = false;
   }
 
-  verificarFechaControl(){
-    if(!this.verificaTalla()){
+  verificarFechaControl() {
+    if (!this.verificaTalla()) {
       Swal.fire('Error', 'La talla es incorrecta', 'error');
-    }else{
-      this.verCronograma=true;
+    } else {
+      this.verCronograma = true;
       this._generarCronograma();
-    }   
+    }
   }
 
   close() {
     this.ngModal.dismissAll();
   }
 
-  registrarEmbarazo(){
+  registrarEmbarazo() {
     this.embarazo.fechaControl = this.fechaControl;
     this.embarazo.idPersona = this.idpersona;
     this.embarazoService.createEmbarazo(this.embarazo).subscribe((response) => {
       this.router.navigate(
-        [`/registroControlPaquete/${this.idpersona}/${response.subsidio.idSubsidio}/${response.controlSubsidio.idControlSubsidio}`]      
+        [`/registroControlPaquete/${this.idpersona}/${response.subsidio.idSubsidio}/${response.controlSubsidio.idControlSubsidio}`]
       );
     });
 
@@ -164,7 +163,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   }
 
   getReporteBeneficiaria() {
-    
+
     this.reporteBeneficiaria.getReporteBeneficiariaPdf(this.idpersona).pipe(
       catchError(e => {
         Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
@@ -172,7 +171,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
         return throwError(e);
       })
     ).subscribe(data => {
-      const file = new Blob([data], {type: 'application/pdf'});
+      const file = new Blob([data], { type: 'application/pdf' });
       this.reporteUrl = window.URL.createObjectURL(file);
       this.cargandoReporte = false;
       this.visualizarReporte();

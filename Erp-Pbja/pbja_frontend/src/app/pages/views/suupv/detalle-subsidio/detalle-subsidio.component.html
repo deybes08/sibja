@@ -400,15 +400,20 @@
                 <div class="col-md-12">
                     <label>Fecha control médico:</label>
                     <input 
+                    [(ngModel)]="subsidio.fechaConclusion" 
+                    name="fechaConclusion"
                     type="date"
+                    required
                     class="form form-control">
                 </div>
                 <div class="col-md-12">
-                    <label>Observación:</label>
+                    <label>Motivo:</label>
                     <textarea 
-                    rows="10"
+                    rows="5"
+                    [(ngModel)]="subsidio.motivoFinalizacion" 
+                    name="motivoFinalizacion"
+                    required
                     class="form form-control">
-
                     </textarea>
                 </div>
             </div>
@@ -417,7 +422,7 @@
     <div class="modal-footer">
         <button 
         class="btn btn-green" 
-        (click)="close()">
+        (click)="finalizar()">
             <i class="fas fa-save"></i> 
             Guardar
         </button>

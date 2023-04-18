@@ -60,6 +60,16 @@ export class SubsidioService {
     );
   }
 
+  finalizarSubsidio(subsidio: Subsidio): Observable<any> {
+    return this.http.put<any>(`${this.host}/finaliza/${subsidio.idSubsidio}`, subsidio).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Eliminar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   getReporteSubsidio(idPersona: number): Observable<any> {
     return this.http.get<any>(`${this.host}/reporte/${idPersona}`, httpOptionsPDF);
   }
