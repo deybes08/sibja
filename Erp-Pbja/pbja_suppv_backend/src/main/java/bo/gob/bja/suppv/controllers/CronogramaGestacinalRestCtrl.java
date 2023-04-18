@@ -28,7 +28,7 @@ public class CronogramaGestacinalRestCtrl {
     private IEdadGestacionalService edadGestacionalService;
 
 
-    @GetMapping("/cronogramaGestacional/vacio/{fechaControl}/{fechaUltimaMenstruacion}")
+    @GetMapping("/cronogramaGestacional/{fechaControl}/{fechaUltimaMenstruacion}")
     public ResponseEntity<?> showCronograma(@PathVariable String fechaControl,
                                             @PathVariable String fechaUltimaMenstruacion) {
 
