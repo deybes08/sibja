@@ -1,0 +1,27 @@
+package bo.gob.bja.suppv.implement;
+
+import bo.gob.bja.suppv.dao.IPersonaDao;
+import bo.gob.bja.suppv.entities.Persona;
+import bo.gob.bja.suppv.services.IPersonaService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+@Service
+public class PersonaServiceImpl implements IPersonaService {
+
+    @Autowired
+    private IPersonaDao personaDao;
+
+    @Override
+    @Transactional(readOnly = true)
+    public Persona findById(Long id) {
+        return personaDao.findById(id).orElse(null);
+    }
+
+    @Override
+    @Transactional
+    public Persona save(Persona persona) {
+        return personaDao.save(persona);
+    }
+}
