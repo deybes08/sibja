@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.List;
 
 import javax.persistence.Column;
+import javax.persistence.ElementCollection;
 import javax.persistence.Id;
 
 import lombok.Data;
@@ -21,6 +22,9 @@ public class BeneficiarioSuppvDTO  implements Serializable{
 	private Integer embarazos;
 	private String formulariosPendientes;
 	private Long idestablecimiento;
+	private String codigo;
+	
+    @ElementCollection(targetClass=FormularioSuppvDTO.class)
 	private List<FormularioSuppvDTO> formularios;
 
 }

@@ -17,8 +17,8 @@ export class SaneamientoService {
       return this.http.get<GestionSuppvDTO[]>(`${this.host}/gestionSuppv`);
     }
 
-    getAllBeneficiariosSuppv(page:number,gestion:String,idCentroSalud:number): Observable<any> {
-      return this.http.get<any>(`${this.host}/beneficiariosSuppv/${page}/${gestion}/${idCentroSalud}`);
+    getAllBeneficiariosSuppv(page:number,gestion:String,codigo:String): Observable<any> {
+      return this.http.get<any>(`${this.host}/beneficiariosSuppv/${page}/${gestion}/${codigo}`);
     }
 
 

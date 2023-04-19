@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import javax.persistence.Column;
+import javax.persistence.ElementCollection;
 import javax.persistence.Id;
 
 import lombok.Data;
@@ -24,6 +25,8 @@ public class FormularioSuppvDTO implements Serializable{
 	private LocalDate fum;
 	private String centroSalud; 
 	private String medico; 
-	private List<DetalleFormularioSuppvDTO> detalleFormulario;
+	
+   @ElementCollection(targetClass=DetalleFormularioSuppvDTO.class)
+	private List<DetalleFormularioSuppvDTO> detalleFormulario;	
 	
 }

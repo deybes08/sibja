@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -41,12 +40,12 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
 
 	@Override
     @Transactional(readOnly = true)
-	public List<BeneficiarioSuppvDTO> getAllBeneficiarioSuppv(Pageable page, String gestion, Long idestablecimiento) {
+	public List<BeneficiarioSuppvDTO> getAllBeneficiarioSuppv(String gestion, String codigo) {
 		
-		List<Object[]> listBeneficiarioSuppv= suppvDTODao.getAllBeneficiarioSuppv(page, gestion, idestablecimiento);    	
+		List<Object[]> listBeneficiarioSuppv= suppvDTODao.getAllBeneficiarioSuppv(gestion, codigo);    	
     	List<BeneficiarioSuppvDTO> beneficiarioSuppvDTO = new ArrayList<BeneficiarioSuppvDTO>(); 
-    	
-    	for( Object[] listbeneficiario : listBeneficiarioSuppv ) {	    		
+
+    	for( Object[]  listbeneficiario : listBeneficiarioSuppv ) {	    		
     		BeneficiarioSuppvDTO beneficiario = new BeneficiarioSuppvDTO();
     		
     		beneficiario.setIdMadre(Long.parseLong(listbeneficiario[0].toString()));
@@ -54,7 +53,8 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
     		beneficiario.setDocumentoidentidad(listbeneficiario[2].toString());
     		beneficiario.setEmbarazos(Integer.parseInt(listbeneficiario[3].toString()));
     		beneficiario.setFormulariosPendientes(listbeneficiario[4].toString());
-    		beneficiario.setIdestablecimiento(Long.parseLong(listbeneficiario[1].toString()));
+    		beneficiario.setIdestablecimiento(Long.parseLong(listbeneficiario[5].toString()));
+    		beneficiario.setCodigo(listbeneficiario[6].toString());
     		
     	    List<Object[]> listFormularioSuppv= suppvDTODao.getAllFormularioSuppv(gestion, beneficiario.getIdMadre());
         	List<FormularioSuppvDTO> formularioSuppvDTO = new ArrayList<FormularioSuppvDTO>(); 
@@ -87,7 +87,7 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
             		detalle.setIdmunicipio(Long.parseLong(listdetalle[11].toString()));	
             		detalle.setMunicipio(listdetalle[12].toString());
             		detalle.setMedico(listdetalle[13].toString());
-            		detalle.setNroPaquete(Integer.parseInt(listdetalle[14].toString()));	
+            		detalle.setNroPaquete(Integer.parseInt(listdetalle[14].toString()));	            		
             		detalle.setPaquete1(LocalDate.parse(listdetalle[15].toString()));
             		detalle.setPaquete2(LocalDate.parse(listdetalle[16].toString()));	
             		detalle.setPaquete3(LocalDate.parse(listdetalle[17].toString()));	
@@ -100,8 +100,7 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
         	}
     		beneficiario.setFormularios(formularioSuppvDTO);	
     		beneficiarioSuppvDTO.add(beneficiario);				
-    	}
-    	
+    	}    	  	
     		return beneficiarioSuppvDTO;	
 	}
 

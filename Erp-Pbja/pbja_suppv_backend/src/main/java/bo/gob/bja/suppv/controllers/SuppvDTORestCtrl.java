@@ -1,9 +1,15 @@
 package bo.gob.bja.suppv.controllers;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -25,12 +31,14 @@ public class SuppvDTORestCtrl {
         return suppvDTOService.getAllGestionSuppv();
     }
     
-    @GetMapping("/suppvDTO/beneficiariosSuppv/{page}/{gestion}/{idestablecimiento}")
-    public List<BeneficiarioSuppvDTO> findAllCorresponsabilidadBeneficiario(@PathVariable Integer page, @PathVariable String gestion, @PathVariable Long idestablecimiento){
+    @GetMapping("/suppvDTO/beneficiariosSuppv/{page}/{gestion}/{codigo}")
+    public Page<BeneficiarioSuppvDTO> findAllCorresponsabilidadBeneficiario(@PathVariable Integer page, @PathVariable String gestion, @PathVariable String codigo){
 
-        return suppvDTOService.getAllBeneficiarioSuppv(PageRequest.of(page, 10), gestion, idestablecimiento);
+    	List<BeneficiarioSuppvDTO> beneficiarioSuppv = suppvDTOService.getAllBeneficiarioSuppv(gestion, codigo);
+		
+		return convertToPage(beneficiarioSuppv, PageRequest.of(page, 10));
     }
-        
+            
     @GetMapping("/suppvDTO/beneficiariosSuppvVerificados")
     public Object beneficiariosSuppvVerificados(){
     	
@@ -45,6 +53,13 @@ public class SuppvDTORestCtrl {
         		+ "    }\n"
         		+ "  ]";   
         return response;
+    }
+    
+    public static<T> Page<T> convertToPage(List<T> objectList, Pageable pageable){
+        int start = (int) pageable.getOffset();
+        int end = Math.min(start+pageable.getPageSize(),objectList.size());
+        List<T> subList = start>=end?new ArrayList<>():objectList.subList(start,end);
+        return new PageImpl<>(subList,pageable,objectList.size());
     }
     
 }

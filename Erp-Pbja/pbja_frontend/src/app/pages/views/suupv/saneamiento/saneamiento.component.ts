@@ -84,7 +84,7 @@ export class SaneamientoComponent implements OnInit {
   };
 
   getAllBeneficiariosSuppv() {
-    this.saneamientoService.getAllBeneficiariosSuppv(this.pagina,this.dgestion,this.dcentroSalud.idCentroSalud)
+    this.saneamientoService.getAllBeneficiariosSuppv(this.pagina,this.dgestion,this.dcentroSalud.codigo)
     .subscribe((response) => {
       this.carga = false;
       this.mostrar = true;
