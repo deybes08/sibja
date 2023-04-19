@@ -95,9 +95,9 @@ public class EmbarazoRestCtrl {
             embarazo.setFechaUltimoParto(embarazoDTO.getFechaUltimoParto());
             embarazo.setIdInscripcion(embarazoDTO.getIdInscripcion());
             embarazo.setNumeroEmbarazo(embarazoDTO.getNumeroEmbarazo());
-            embarazo.setTalla(embarazoDTO.getTalla());
+            embarazo.setTalla(embarazoDTO.getTalla());            
             embarazo.setTipoEmbarazo(embarazoDTO.getTipoEmbarazo());
-
+            embarazo.setEstado("ACTIVO");
             embarazoNew = embarazoService.save(embarazo);
 
             CorresponsabilidadGestante corresponsabilidadGestante = new CorresponsabilidadGestante();

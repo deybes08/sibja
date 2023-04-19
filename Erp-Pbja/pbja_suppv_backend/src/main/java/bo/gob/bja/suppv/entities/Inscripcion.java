@@ -29,6 +29,7 @@ public class Inscripcion implements Serializable{
     private Long idInscripcion;
     @Column(name = "fecha_inscripcion_sistema")
     private LocalDate fechaInscripcionSistema;
+    private String estado;
 
     @PrePersist
     public void prePersist() {
