@@ -14,7 +14,7 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     		+ "group by year(ms.FechaRegistro)"  ,nativeQuery = true)
     List<Object[]> getAllGestionSuppv(); 
     
-    @Query(value = "select suppv.idMadre,  suppv.NombreCompleto, suppv.documentoidentidad,count(suppv.NroEmbarazo) as embarazos, \n"
+    @Query(value = "select suppv.idMadre,  suppv.NombreCompleto, suppv.documentoidentidad as documentoIdentidad,count(suppv.NroEmbarazo) as embarazos, \n"
     		+ "formulariosPendientes= STUFF(\n"
     		+ "	  (SELECT '-' + cast(NroFormulario as varchar(10))   AS [text()]\n"
     		+ "	        FROM BJACENTRAL.dbo.Madres_SUPPV ms1\n"

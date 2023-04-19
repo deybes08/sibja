@@ -18,7 +18,7 @@ public class BeneficiarioSuppvDTO  implements Serializable{
 	private Long idMadre;
 	@Column(name =  "NombreCompleto")
 	private String nombreCompleto; 
-	private String documentoidentidad;
+	private String documentoIdentidad;
 	private Integer embarazos;
 	private String formulariosPendientes;
 	private Long idestablecimiento;

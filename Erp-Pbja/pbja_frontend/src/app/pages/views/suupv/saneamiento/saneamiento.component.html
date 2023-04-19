@@ -53,9 +53,9 @@
                       <td>{{i + 1}}</td>
                       <td> {{beneficiarioSuppv.documentoIdentidad}}</td> 
                       <td> {{beneficiarioSuppv.nombreCompleto}}</td>  
-                      <td> {{beneficiarioSuppv.nroEmbarazos}}</td>    
+                      <td> {{beneficiarioSuppv.embarazos}}</td>    
                       <td>
-                        <span class="f-s-10 label label-warning"> {{beneficiarioSuppv.nroFormularios}} </span>                     
+                        <span class="f-s-10 label label-warning"> {{beneficiarioSuppv.formulariosPendientes}} </span>                     
                       </td>  
                       <td> 
                         <a href="javascript:void(0)" class="btn btn-sm btn-success" (click)="getFormularios(beneficiarioSuppv,formulariosSuppv)" title="Elegir beneficiario"><i class="fa fa-check-circle"> Elegir</i></a>
@@ -142,7 +142,7 @@
               <div class="alert alert-info" *ngIf="dFormularioSuppvVerificadoDTOs?.length == 0">
                   <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
               </div>
-              <table class="table table-hover table-stripet" *ngIf="dFormularioSuppvVerificadoDTOs?.length>0">
+              <table class="table table-hover table-stripet table-bordered" *ngIf="dFormularioSuppvVerificadoDTOs?.length>0">
                 <tbody>
                     <tr *ngFor="let formularioVerificado of dFormularioSuppvVerificadoDTOs; let i = index"> 
                       <td>

@@ -50,7 +50,7 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
     		
     		beneficiario.setIdMadre(Long.parseLong(listbeneficiario[0].toString()));
     		beneficiario.setNombreCompleto(listbeneficiario[1].toString()); 
-    		beneficiario.setDocumentoidentidad(listbeneficiario[2].toString());
+    		beneficiario.setDocumentoIdentidad(listbeneficiario[2].toString());
     		beneficiario.setEmbarazos(Integer.parseInt(listbeneficiario[3].toString()));
     		beneficiario.setFormulariosPendientes(listbeneficiario[4].toString());
     		beneficiario.setIdestablecimiento(Long.parseLong(listbeneficiario[5].toString()));

@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { TipoArea } from '../../../../../entities/suppv/tipoArea';
 import { Departamento } from '../../../../../entities/departamento';
 import { Municipio } from '../../../../../entities/municipio';
-import { FormulariosSuppvDTO } from '../../../../../entities/suppv/formulariosSuppvDTO';
+import { FormularioSuppvDTO } from '../../../../../entities/suppv/formularioSuppvDTO';
 import { Usuario } from '../../../../../entities/usuario';
 import { LoginService } from '../../../login/login.service';
 import { DepartamentoService } from '../../../services/departamento/departamento.service';
@@ -20,7 +20,7 @@ export class CorrecionFormularioComponent implements OnInit {
 
   tituloPanel: String = "Correccion de Formulario";
   dusuario: Usuario = new Usuario();
-  dFormularioSuppvDTO: FormulariosSuppvDTO;
+  dFormularioSuppvDTO: FormularioSuppvDTO;
   dbeneficiario;
   dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbrazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
   mostrar: Boolean = false; 
