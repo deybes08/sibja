@@ -18,4 +18,9 @@ public class AsignacionTitularSuppvServiceImpl implements IAsignacionTitularSupp
     public AsignacionTitularSuppv save(AsignacionTitularSuppv asignacionTitularSuppv) {
         return asignacionTitularSuppvDao.save(asignacionTitularSuppv);
     }
+
+    @Override
+    public AsignacionTitularSuppv findAsignacionTitularSuppvByIdSubsidio(Long id) {
+        return asignacionTitularSuppvDao.findAsignacionTitularSuppvByIdSubsidio(id);
+    }
 }

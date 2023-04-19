@@ -51,7 +51,7 @@
                                             <h5>¿Este paquete será recogido por la beneficiaria?</h5>                                    
                                         </div>
                                         <div class="col-md-4">
-                                            <a class="btn btn-default mr-3" [routerLink]="[url, beneficiario.idpersona, idSubsidio]">SI</a>
+                                            <a class="btn btn-default mr-3" (click)="confirmarPersona(idpersona)">SI</a>
                                             <a class="btn btn-default" (click)="verBuscador()">NO</a>
                                         </div>                                    
                                     </div>                                
@@ -525,7 +525,7 @@
     <div class="modal-footer">  
         <button
             class="btn btn-success"
-            (click)="confirmarPersona()">
+            (click)="confirmarPersona(personaAutorizadaElegida.idpersona)">
             <i class="fas fa-check"></i>
             Si, Confirmar
         </button>

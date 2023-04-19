@@ -1,6 +1,8 @@
 package bo.gob.bja.suppv.controllers;
 
+import bo.gob.bja.suppv.entities.AsignacionTitularSuppv;
 import bo.gob.bja.suppv.entities.Subsidio;
+import bo.gob.bja.suppv.services.IAsignacionTitularSuppvService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import java.util.HashMap;
 import java.util.List;
@@ -23,38 +25,46 @@ public class SubsidioRestCtrl {
     @Autowired
     private ISubsidioService subsidioService;
 
+    @Autowired
+    private IAsignacionTitularSuppvService asignacionTitularSuppvService;
+
     @GetMapping("/subsidio/{id}")
     public Subsidio show(@PathVariable Long id) {
         return subsidioService.findById(id);
     }
-    
+
     @GetMapping("/subsidio/verificarSubsidios/{idPersona}")
     public List<Subsidio> verificar(@PathVariable Long idPersona) {
         return subsidioService.verificarSubsidiosActivos(idPersona);
     }
-    
+
     @PutMapping("/subsidio/finaliza/{id}")
     public ResponseEntity<?> update(@RequestBody Subsidio subsidio, @PathVariable Long id) {
-        
+
         Subsidio subsidioActual = subsidioService.findById(id);
         Subsidio subsidioUpdate = null;
+        AsignacionTitularSuppv asignacionTitularSuppv = asignacionTitularSuppvService.findAsignacionTitularSuppvByIdSubsidio(id);
+
         Map<String, Object> response = new HashMap<>();
 
         if (subsidioActual == null) {
             response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
-        } 
+        }
 
         try {
+            asignacionTitularSuppv.setEstado(Boolean.FALSE);
+            asignacionTitularSuppvService.save(asignacionTitularSuppv);
+
             subsidioActual.setEstado(Boolean.FALSE);
             subsidioActual.setMotivoFinalizacion(subsidio.getMotivoFinalizacion());
             subsidioActual.setFechaConclusion(subsidio.getFechaConclusion());
-            
+
             subsidioUpdate = subsidioService.save(subsidioActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
 
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");

@@ -164,8 +164,8 @@ export class PersonaAutorizadaComponent implements OnInit {
     console.log(this.nuevaPersona);
   }
 
-  confirmarPersona(){    
-    this.asignacionTitularSuppvDTO.idPersona = this.personaAutorizadaElegida.idpersona;
+  confirmarPersona(idPersona){    
+    this.asignacionTitularSuppvDTO.idPersona = idPersona;
     this.asignacionTitularSuppvDTO.idSubsidio = this.idSubsidio;
     console.log(this.asignacionTitularSuppvDTO);
     this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppvDTO).subscribe((response) => {      
@@ -174,7 +174,6 @@ export class PersonaAutorizadaComponent implements OnInit {
         [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
       );
     });
-
   }
 
   getCargarReporte(mPdf) {
