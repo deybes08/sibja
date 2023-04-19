@@ -25,6 +25,7 @@ import bo.gob.bja.suppv.services.ITipoPaqueteService;
 import bo.gob.bja.suppv.services.IUsuarioService;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.ZoneId;
 import java.util.Calendar;
 import java.util.Date;
 import org.springframework.security.core.Authentication;
@@ -70,11 +71,8 @@ public class PaqueteHabilitadoRestCtrl {
         paqueteHabilitado.setFechaVigente(paqueteHabilitadoDTO.getFechaVigente());
         paqueteHabilitado.setNumeroFormularioSuppv(paqueteHabilitadoDTO.getNumeroFormularioSuppv());
         paqueteHabilitado.setNumeroPaquete(1);
-        paqueteHabilitado.setTipoPaquete(tipoPaquete);
-        
-//        calcularFechaVigencia(paqueteHabilitadoDTO.getId_tipo_paquete(), controlSubsidio.getFechaControl());
-//                
-//        paqueteHabilitado.setFechaVigente();
+        paqueteHabilitado.setTipoPaquete(tipoPaquete);    
+        paqueteHabilitado.setFechaVigente(paqueteHabilitadoDTO.getFechaVigente());
 
         PaqueteHabilitado paqueteHabilitadoNew = null;
         Map<String, Object> response = new HashMap<>();

@@ -87,6 +87,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
     this.getSubsidio();
     this.getControlSubsidio();
     this.paqueteHabilitadoDTO.idCentroSalud=0;
+    this.paqueteHabilitadoDTO.id_tipo_paquete=0;
   }
 
   getBeneficiario() {
@@ -193,12 +194,10 @@ export class RegistroControlPaqueteComponent implements OnInit {
     this.paqueteHabilitadoDTO.idPersona= this.idpersona;
     this.paqueteHabilitadoDTO.idSubsidio = this.idSubsidio;
     this.paqueteHabilitadoDTO.numeroFormularioSuppv = this.subsidio.numeroFormularioSuppv;
-    console.log(this.paqueteHabilitadoDTO);
     this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response) => {
-      console.log(response);
-      /*this.router.navigate(
+      this.router.navigate(
         [`/personaAutorizada/${this.idpersona}/${this.idSubsidio}`]      
-      );*/
+      );
     });
   }
 

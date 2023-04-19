@@ -230,7 +230,7 @@
                                                                 <td>Fecha Control Médico</td>
                                                                 <td>{{controlSubsidio.fechaControl}}</td>
                                                             </tr>
-                                                            <tr class="bg-success text-white">
+                                                            <tr class="bg-success text-white" *ngIf="paqueteHabilitadoDTO.id_tipo_paquete && paqueteHabilitadoDTO.id_tipo_paquete>0">
                                                                 <td>Fecha límite de recojo del paquete</td>
                                                                 <td>{{paqueteHabilitadoDTO.fechaVigente}}</td>
                                                             </tr>
@@ -239,7 +239,7 @@
                                                 </div>
                                                 <div class="row">
                                                     <div class="col-md-12 text-right">
-                                                        <button class="btn btn-success text-white" (click)="registrarPaquete()" [disabled]="!paqueteHabilitadoDTO.idCentroSalud || paqueteHabilitadoDTO.idCentroSalud==0"> Siguiente >></button>
+                                                        <button class="btn btn-success text-white" (click)="registrarPaquete()" [disabled]="!paqueteHabilitadoDTO.idCentroSalud || paqueteHabilitadoDTO.idCentroSalud==0 || !paqueteHabilitadoDTO.id_tipo_paquete || paqueteHabilitadoDTO.id_tipo_paquete==0 "> Siguiente >></button>
                                                         <a class="btn btn-danger text-white" (click)="anular(anularInscripcion)"><i class="fa fa-times"></i> Anular</a>
                                                     </div>
                                                 </div>                                             
