@@ -1,6 +1,8 @@
 package bo.gob.bja.suppv.controllers;
 
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -9,17 +11,13 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
-import bo.gob.bja.suppv.entities.ControlSubsidio;
 import bo.gob.bja.suppv.entities.CronogramaGestacional;
 import bo.gob.bja.suppv.entities.EdadGestacional;
-import bo.gob.bja.suppv.entities.Subsidio;
-import bo.gob.bja.suppv.services.ICronogramaGestacionalService;
 import bo.gob.bja.suppv.services.IEdadGestacionalService;
 
 @RestController
@@ -27,75 +25,110 @@ import bo.gob.bja.suppv.services.IEdadGestacionalService;
 public class CronogramaGestacinalRestCtrl {
 
     @Autowired
-    private ICronogramaGestacionalService cronogramaGestacionalService;
-
-    @Autowired
     private IEdadGestacionalService edadGestacionalService;
 
-    @PostMapping("/cronogramaGestacional")
-    public ResponseEntity<?> show(@RequestBody ControlSubsidio controlSubsidio) {
 
+    @GetMapping("/cronogramaGestacional/{fechaControl}/{fechaUltimaMenstruacion}")
+    public ResponseEntity<?> showCronograma(@PathVariable String fechaControl,
+                                            @PathVariable String fechaUltimaMenstruacion) {
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
+
+        LocalDate fecha5toMes = null;
         LocalDate fechaDesde = null;
         LocalDate fechaHasta = null;
+        
+        LocalDate fechaControlMedico = LocalDate.parse(fechaControl, formatter);
+        LocalDate fum = LocalDate.parse(fechaUltimaMenstruacion, formatter);
 
         List<EdadGestacional> edadesGestacional = null;
+
         CronogramaGestacional cronogramaGestacional = new CronogramaGestacional();
-        List<CronogramaGestacional> cronogramasGestacional = null;
+        List<CronogramaGestacional> cronogramasGestacional = new ArrayList<>();
 
         Map<String, Object> response = new HashMap<>();
 
         try {
             edadesGestacional = edadGestacionalService.findEdadGestacionalMayorCuartoMes();
 
-            for (EdadGestacional edadGestacional : edadesGestacional) {
+            fecha5toMes = fum.plusWeeks(edadesGestacional.get(0).getSemanaInicial()).minusDays(6);
 
-                fechaDesde = controlSubsidio.getSubsidio().getEmbarazo().getFechaUltimaMenstruacion().plusWeeks(edadGestacional.getSemanaInicial());
-                fechaDesde.plusDays(1);
+            if(fechaControlMedico.isAfter(fecha5toMes) || fechaControlMedico.isEqual(fecha5toMes)) {
 
-                fechaHasta = controlSubsidio.getSubsidio().getEmbarazo().getFechaUltimaMenstruacion().plusWeeks(edadGestacional.getSemanaFinal());
+                for (EdadGestacional edadGestacional : edadesGestacional) {
 
-                cronogramaGestacional.setDesde(fechaDesde);
-                cronogramaGestacional.setHasta(fechaHasta);
-
-                if (equals(edadGestacional.getDescripcion() == "5°")) {
-                    cronogramaGestacional.setNroPaquete(1);
-                }
-
-                if(equals(edadGestacional.getDescripcion() == "6°")) {
-                    cronogramaGestacional.setNroPaquete(2);
-                }
-
-                if(equals(edadGestacional.getDescripcion() == "7°")) {
-                    cronogramaGestacional.setNroPaquete(3);
-                }
-
-                if(equals(edadGestacional.getDescripcion() == "8°") || equals(edadGestacional.getDescripcion() == "9°")) {
-                    cronogramaGestacional.setNroPaquete(4);
-
-                    if(equals(edadGestacional.getDescripcion() == "8°")) {
-                        fechaDesde = controlSubsidio.getSubsidio().getEmbarazo().getFechaUltimaMenstruacion().plusWeeks(edadGestacional.getSemanaInicial());
-                        fechaDesde.plusDays(1);
+                    if(edadGestacional.getDescripcion().equals("8°")){
+                        fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(6);
+                        fechaHasta = fum.plusWeeks(44);
+                    } else {
+                        fechaHasta = fum.plusWeeks(edadGestacional.getSemanaFinal());
+                        fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(6);
                     }
 
-                    if(equals(edadGestacional.getDescripcion() == "9°")) {
-                        fechaHasta = controlSubsidio.getSubsidio().getEmbarazo().getFechaUltimaMenstruacion().plusWeeks(edadGestacional.getSemanaFinal());
+                    if(edadGestacional.getDescripcion().equals("5°")) {
+                        cronogramaGestacional.setNroPaquete(1);
+                        if (
+                            (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
+                            (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
+                            
+                            ) {
+                                cronogramaGestacional.setFechaControl(fechaControlMedico);
+                                response.put("Quinto:", "es quinto mes");
+                        }
                     }
+
+                    if(edadGestacional.getDescripcion().equals("6°")) {
+                        cronogramaGestacional.setNroPaquete(2);
+                        if (
+                            (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
+                            (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
+                            
+                            ) {
+                                cronogramaGestacional.setFechaControl(fechaControlMedico);
+                                response.put("Sexto:", "es sexto mes");
+                        }
+                    }
+
+                    if(edadGestacional.getDescripcion().equals("7°")) {
+                        cronogramaGestacional.setNroPaquete(3);
+                        if (
+                            (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
+                            (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
+                            
+                            ) {
+                                cronogramaGestacional.setFechaControl(fechaControlMedico);
+                                response.put("Sexto:", "es septimo mes");
+                        }
+                    }
+
+                    if(edadGestacional.getDescripcion().equals("8°")) {
+                        cronogramaGestacional.setNroPaquete(4);
+
+                        if (
+                            (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
+                            (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
+                            
+                            ) {
+                                cronogramaGestacional.setFechaControl(fechaControlMedico);
+                                response.put("Sexto:", "es octavo mes o mas mes");
+                        }
+                    }
+
+                    cronogramaGestacional.setDesde(fechaDesde);
+                    cronogramaGestacional.setHasta(fechaHasta);
+                    cronogramasGestacional.add(cronogramaGestacional);
+                    cronogramaGestacional = new CronogramaGestacional();
                 }
 
-                if ((controlSubsidio.getFechaControl().compareTo(fechaDesde) == 0
-                        || controlSubsidio.getFechaControl().compareTo(fechaDesde) > 0)
-                    && (controlSubsidio.getFechaControl().compareTo(fechaHasta) == 0
-                        || controlSubsidio.getFechaControl().compareTo(fechaHasta) < 0)) {
-                            cronogramaGestacional.setFechaControl(controlSubsidio.getFechaControl());
-                }
-
-                cronogramasGestacional.add(cronogramaGestacional);
-
+                response.put("status", 200);
+                response.put("cronogrmaGestacional", cronogramasGestacional);
+                response.put("mensaje", "Se genero el cronograma correctamente");
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+            } else {
+                response.put("status", 200);
+                response.put("mensaje", "no esta en su 5° mes de gestacion");
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
             }
-
-            response.put("mensaje", "Operacion correcta");
-            response.put("cronogramas", cronogramasGestacional);
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
 
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
