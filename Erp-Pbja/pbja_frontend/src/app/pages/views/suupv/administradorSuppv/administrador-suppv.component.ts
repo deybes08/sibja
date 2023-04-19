@@ -29,6 +29,7 @@ export class AdministradorSuppvComponent implements OnInit {
   cargandoReporte:boolean=false;
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
+  subsidios:any={};
 
   constructor(
     private ngModal: NgbModal,
@@ -54,6 +55,7 @@ export class AdministradorSuppvComponent implements OnInit {
   ngOnInit() {
     this.getBeneficiario();
     this.verificarSubsidioActivo();
+    this.listarSubsidiosAsignados();
   }
 
   getBeneficiario() {
@@ -70,6 +72,12 @@ export class AdministradorSuppvComponent implements OnInit {
         this.subsidioActivo=true;
         this.idSubsidio = response[0].idSubsidio;
       }      
+    });
+  } 
+
+  listarSubsidiosAsignados() {
+    this.subsidioService.subsidiosAsignados(this.idPersona).subscribe((response) => {
+      this.subsidios= response;
     });
   } 
   

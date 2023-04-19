@@ -59,35 +59,22 @@
                                         <th>Fecha Último Parto</th>
                                         <th>Talla cm.</th>
                                         <th>Tipo Embarazo</th>
-                                        <th>Fecha Último Control</th>
                                         <th>Opciones</th>
                                     </tr>                                    
                                 </thead>
                                 <tbody>
-                                    <tr>
-                                        <td>2</td>
-                                        <td>01/07/2011</td>
-                                        <td>20/11/2010</td>
-                                        <td></td>
-                                        <td>150 cm.</td>
-                                        <td></td>
-                                        <td>20/10/2011</td>
+                                    <tr *ngFor="let item of subsidios; let i = index ">
+                                        <td class="text-center">{{item.embarazo.numeroEmbarazo}}</td>
+                                        <td>{{item.embarazo.fechaInscripcionSistema}}</td>
+                                        <td>{{item.embarazo.fechaUltimaMenstruacion}}</td>
+                                        <td>{{item.embarazo.fechaUltimoParto}}</td>
+                                        <td>{{item.embarazo.talla}} cm.</td>
+                                        <td>{{item.embarazo.tipoEmbarazo.descripcion}}</td>
                                         <td>
                                             <a class="btn btn-info btn-sm text-white">Formulario</a>
                                         </td>
                                     </tr>
-                                    <tr>
-                                        <td>3</td>
-                                        <td>01/07/2011</td>
-                                        <td>20/11/2010</td>
-                                        <td></td>
-                                        <td>150 cm.</td>
-                                        <td></td>
-                                        <td>20/10/2011</td>
-                                        <td>
-                                            <a class="btn btn-info btn-sm text-white">Formulario</a>
-                                        </td>
-                                    </tr>
+                                   
                                 </tbody>
                             </table>
                         </div>

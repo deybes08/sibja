@@ -37,6 +37,11 @@ public class SubsidioRestCtrl {
     public List<Subsidio> verificar(@PathVariable Long idPersona) {
         return subsidioService.verificarSubsidiosActivos(idPersona);
     }
+    
+    @GetMapping("/subsidio/subsidiosAsignados/{idPersona}")
+    public List<Subsidio> subsidiosAsignados(@PathVariable Long idPersona) {
+        return subsidioService.subsidiosAsignados(idPersona);
+    }
 
     @PutMapping("/subsidio/finaliza/{id}")
     public ResponseEntity<?> update(@RequestBody Subsidio subsidio, @PathVariable Long id) {

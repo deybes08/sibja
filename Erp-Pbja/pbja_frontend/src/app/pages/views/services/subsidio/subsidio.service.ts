@@ -77,4 +77,8 @@ export class SubsidioService {
   verificarSubsidio(idPersona: number): Observable<Subsidio[]> {
     return this.http.get<Subsidio[]>(`${this.host}/verificarSubsidios/${idPersona}`);
   }
+
+  subsidiosAsignados(idPersona: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/subsidiosAsignados/${idPersona}`);
+  }
 }

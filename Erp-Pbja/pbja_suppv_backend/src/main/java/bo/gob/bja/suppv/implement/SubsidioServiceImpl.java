@@ -31,4 +31,9 @@ public class SubsidioServiceImpl implements ISubsidioService {
         return subsidioDao.findById(id).orElse(null);
     }
 
+    @Override
+    public List<Subsidio> subsidiosAsignados(Long idPersona) {
+        return subsidioDao.subsidiosAsignados(idPersona);
+    }
+
 }
