@@ -221,8 +221,7 @@ public class PersonaRestCtrl {
     }
     
     @GetMapping("/persona/buscarPersonaAutorizada/{nroDocumento}/{fechaNacimiento}")
-    public List<Persona> buscarPersonaAutorizada(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {     
-        System.out.println(fechaNacimiento);
+    public List<Persona> buscarPersonaAutorizada(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {  
         return personaService.buscarPersonaAutorizada(nroDocumento, Date.valueOf(fechaNacimiento) );
     }
 }

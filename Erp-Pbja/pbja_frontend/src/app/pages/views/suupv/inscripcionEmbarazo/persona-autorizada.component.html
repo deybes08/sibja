@@ -94,7 +94,7 @@
                                         </div>
                                     </div>  
                                     <div class="col-md-3" *ngIf="!cargando">
-                                        <a class="btn btn-success text-white" (click)="nuevoRegistroPersonaAutorizada(nuevePersonaAutorizada)" *ngIf="personasAutorizadas.length==0 && buscadorActivo==true"><i class="fa fa-plus"></i> Nuevo</a>
+                                        <a class="btn btn-success text-white" (click)="nuevoRegistroPersonaAutorizada(nuevaPersonaAutorizada)" *ngIf="personasAutorizadas.length==0 && buscadorActivo==true"><i class="fa fa-plus"></i> Nuevo</a>
                                     </div>
                         
                                 </div>
@@ -194,7 +194,7 @@
 <!-- Fin modal beneficiaria -->
 
 <!-- Modal Datos Beneficiaria -->
-<ng-template #nuevePersonaAutorizada let-c="close" let-d="dismiss" >
+<ng-template #nuevaPersonaAutorizada let-c="close" let-d="dismiss" >
     <div class="modal-header">
         <h4 class="modal-title">{{ tituloModal }}</h4>
         <p class="text text-danger">(*) Campos Obligatorios</p>
@@ -211,7 +211,6 @@
                                     <b class="text-danger">*</b>
                                     <label for="tipoDocumento">Tipo Documento</label>
                                     <select 
-                                    [compareWith]="compararTipoDocumento" 
                                     class="form-control small p-l-5 p-r-5" 
                                     name="tipoDocumento"
                                     [(ngModel)]="nuevaPersona.tipoDocumento" 
@@ -311,6 +310,7 @@
                                         class="form-control"
                                         #nombres="ngModel" 
                                         [ngClass]="{'is-invalid animated shake': nombres?.errors && (nombres?.touched || nombres?.dirty), 'is-valid':nombres?.valid}"
+                                        (ngModelChange)="nuevaPersona.nombres = $event.toUpperCase()"  
                                         required>
 
                                         <div class="invalid-feedback">
@@ -345,6 +345,7 @@
                                         [(ngModel)]="nuevaPersona.segundoApellido" 
                                         name="segundoApellido" 
                                         class="form-control"
+                                        (ngModelChange)="nuevaPersona.segundoApellido = $event.toUpperCase()"  
                                         required>
                                     </div>
                                     <div class="form-group">
@@ -361,14 +362,13 @@
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <b class="text-danger">*</b>
-                                        <label for="genero">Genero</label>
+                                        <label for="genero">Género</label>
                                         <select 
-                                        [compareWith]="compararGenero" 
                                         class="form-control small p-l-5 p-r-5" 
                                         name="genero" 
                                         [(ngModel)]="nuevaPersona.genero" 
-                                        #sexo="ngModel" 
-                                        [ngClass]="{'is-invalid animated shake': sexo?.errors && (sexo?.touched || sexo?.dirty), 'is-valid':sexo?.valid}"
+                                        #genero="ngModel" 
+                                        [ngClass]="{'is-invalid animated shake': genero?.errors && (genero?.touched || genero?.dirty), 'is-valid':genero?.valid}"
                                         required>
                                             <option 
                                             *ngFor="let genero of generos" 
@@ -411,9 +411,8 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <b class="text-danger">*</b>
-                                    <label for="tipoDocumento">Pais</label>
+                                    <label for="pais">Pais</label>
                                     <select 
-                                    [compareWith]="compararPais" 
                                     class="form-control small p-l-5 p-r-5" 
                                     name="pais" 
                                     [(ngModel)]="nuevaPersona.pais" 
@@ -432,13 +431,12 @@
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <label for="celular">Telefono</label>
+                                    <label for="celular">Teléfono</label>
                                     <input 
                                     type="number" 
                                     [(ngModel)]="nuevaPersona.telefono" 
                                     name="telefono" 
-                                    class="form-control"
-                                    (ngModelChange)="nuevaPersona.telefono = $event.toUpperCase()">
+                                    class="form-control">
                                 </div>
                                 <div class="col-md-4">
                                     <b class="text-danger">*</b>
@@ -449,8 +447,7 @@
                                     name="celular" 
                                     class="form-control" 
                                     #celular="ngModel" 
-                                    [ngClass]="{'is-invalid animated shake': celular?.errors && (celular?.touched || celular?.dirty), 'is-valid':celular?.valid}"
-                                    autocomplete="off"
+                                    [ngClass]="{'is-invalid animated shake': celular?.errors && (celular?.touched || celular?.dirty), 'is-valid':celular?.valid}"                
                                     required>
 
                                     <div class="invalid-feedback">
@@ -466,7 +463,7 @@
                                 <div class="col-md-1">
                                     <b class="text-danger">*</b><label>Dirección</label>
                                 </div>
-                                <div class="col-md-8">
+                                <div class="col-md-5">
                                     <input 
                                     type="text" 
                                     [(ngModel)]="nuevaPersona.direccion" 
@@ -479,6 +476,25 @@
                                     required>
                                     <div class="invalid-feedback">
                                         <strong *ngIf="direccion?.errors?.required">
+                                            Campo requerido
+                                        </strong>
+                                    </div>
+                                </div>
+                                <div class="col-md-1">
+                                    <b class="text-danger">*</b><label>Correo</label>
+                                </div>
+                                <div class="col-md-5">
+                                    <input 
+                                    type="text" 
+                                    [(ngModel)]="nuevaPersona.correoElectronico" 
+                                    name="correoElectronico" 
+                                    class="form-control"
+                                    #correoElectronico="ngModel" 
+                                    [ngClass]="{'is-invalid animated shake': correoElectronico?.errors && (correoElectronico?.touched || correoElectronico?.dirty), 'is-valid':correoElectronico?.valid}"
+                                    autocomplete="off"
+                                    required>
+                                    <div class="invalid-feedback">
+                                        <strong *ngIf="correoElectronico?.errors?.required">
                                             Campo requerido
                                         </strong>
                                     </div>

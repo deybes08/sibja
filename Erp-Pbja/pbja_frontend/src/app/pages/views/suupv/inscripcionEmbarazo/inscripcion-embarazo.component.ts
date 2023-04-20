@@ -11,6 +11,7 @@ import { CorresponsabilidadSuppvService } from '../../services/corresponsabilida
 import { TipoEmbarazoService } from '../tipo-embarazo/tipo-embarazo.service';
 import { TipoEmbarazo } from '../../../../entities/bja/tipoEmbarazo';
 import { EmbarazoDTO } from '../../../../entities/bja/embarazoDTO';
+import { CronograGestacionalService } from '../../services/cronograma-gestacional/cronograma-gestacional.service';
 
 @Component({
   selector: 'app-inscripcion-embarazo',
@@ -46,7 +47,8 @@ export class InscripcionEmbarazoComponent implements OnInit {
     private reporteBeneficiaria: ReporteBeneficiariaService,
     private corresponsabilidadSuppv: CorresponsabilidadSuppvService,
     private embarazoService: EmbarazoService,
-    private tipoEmbarazoService: TipoEmbarazoService
+    private tipoEmbarazoService: TipoEmbarazoService,
+    private cronogramaGestacionalService: CronograGestacionalService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -104,13 +106,13 @@ export class InscripcionEmbarazoComponent implements OnInit {
     });
   }
 
-  _generarCronograma() {
-    this.cronograma = [
-      { "paquete": 1, "desde": "01/07/2011", "fechaControl": "", "hasta": "05/04/2017" },
-      { "paquete": 2, "desde": "01/07/2011", "fechaControl": "", "hasta": "05/04/2017" },
-      { "paquete": 3, "desde": "01/07/2011", "fechaControl": "", "hasta": "05/04/2017" },
-      { "paquete": 4, "desde": "01/07/2011", "fechaControl": "20/11/2010", "hasta": "05/04/2017" }
-    ];
+  generarCronograma() {
+    this.cronograma = [];
+    this.cronogramaGestacionalService.getCronograma(this.fechaControl, this.embarazo.fechaUltimaMenstruacion).subscribe((response) => {
+      this.cronograma = response.cronogramaGestacional;
+      console.table(this.cronograma);
+      this.verCronograma = true;
+    });    
   }
 
   elegirEmbarazo(item) {
@@ -126,9 +128,8 @@ export class InscripcionEmbarazoComponent implements OnInit {
   verificarFechaControl() {
     if (!this.verificaTalla()) {
       Swal.fire('Error', 'La talla es incorrecta', 'error');
-    } else {
-      this.verCronograma = true;
-      this._generarCronograma();
+    } else {      
+      this.generarCronograma();
     }
   }
 

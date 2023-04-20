@@ -22,15 +22,32 @@ import bo.gob.bja.suppv.services.IEdadGestacionalService;
 
 @RestController
 @RequestMapping("/api")
-public class CronogramaGestacinalRestCtrl {
+public class CronogramaGestacionalRestCtrl {
 
     @Autowired
     private IEdadGestacionalService edadGestacionalService;
 
-
     @GetMapping("/cronogramaGestacional/{fechaControl}/{fechaUltimaMenstruacion}")
     public ResponseEntity<?> showCronograma(@PathVariable String fechaControl,
                                             @PathVariable String fechaUltimaMenstruacion) {
+                        
+        //spliter
+        String[] fc = fechaControl.split("-");
+        String anioFc = fc[0]; // anio
+        String mesFc = fc[1]; // mes
+        String diaFc = fc[2]; // dia
+        
+        String[] fm = fechaUltimaMenstruacion.split("-");
+        String anioFum = fm[0]; // anio
+        String mesFum = fm[1]; // mes
+        String diaFum = fm[2]; // dia
+        
+        fechaControl = diaFc+"-"+mesFc+"-"+anioFc;
+        
+        fechaUltimaMenstruacion =  diaFum+"-"+mesFum+"-"+anioFum;
+        System.out.println("fc: "+fechaControl);
+        System.out.println("fum: "+fechaUltimaMenstruacion);
+        //
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
 
@@ -121,7 +138,7 @@ public class CronogramaGestacinalRestCtrl {
                 }
 
                 response.put("status", 200);
-                response.put("cronogrmaGestacional", cronogramasGestacional);
+                response.put("cronogramaGestacional", cronogramasGestacional);
                 response.put("mensaje", "Se genero el cronograma correctamente");
                 return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
             } else {
