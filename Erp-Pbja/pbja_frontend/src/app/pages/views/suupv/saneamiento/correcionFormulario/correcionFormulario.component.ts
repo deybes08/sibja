@@ -1,3 +1,4 @@
+import { CentroSalud } from './../../../../../entities/centroSalud';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipoArea } from '../../../../../entities/suppv/tipoArea';
@@ -44,8 +45,7 @@ export class CorrecionFormularioComponent implements OnInit {
     }
     this.dFormularioSuppvDTO = params.data;
     this.dbeneficiario = params.params;
-
-   // this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbrazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
+    console.log(this.dFormularioSuppvDTO)
   }
 
   volver(){
@@ -84,20 +84,27 @@ export class CorrecionFormularioComponent implements OnInit {
   } 
 
   elegir(formulario,paq){
+
+    this.dFormularioNuevoSuppv.nroFormulario = formulario.nroFormulario;
+    this.dFormularioNuevoSuppv.fum = formulario.fum;
+    this.dFormularioNuevoSuppv.nroEmbrazo = formulario.nroEmbarazo;
+
+    console.log('formulario', formulario);
+
     let paquete = {nroPaq:0, fechaControl:"", establecimiento:"", medico:"", tipoCalculo:""};
 
     switch (paq) {
       case 'paq1':
-        paquete = {nroPaq:1, fechaControl:formulario.paq1, establecimiento:formulario.establecimientoPaq1, medico:formulario.medicoPaq1, tipoCalculo:"mensual"};
+        paquete = {nroPaq:1, fechaControl:formulario.paquete1, establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:"mensual"};
         break;
       case 'paq2':
-        paquete = {nroPaq:2, fechaControl:formulario.paq2, establecimiento:formulario.establecimientoPaq2, medico:formulario.medicoPaq2, tipoCalculo:"mensual"};
+        paquete = {nroPaq:2, fechaControl:formulario.paquete2, establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:"mensual"};
         break;
       case 'paq3':
-        paquete = {nroPaq:3, fechaControl:formulario.paq3, establecimiento:formulario.establecimientoPaq3, medico:formulario.medicoPaq3, tipoCalculo:"mensual"};
+        paquete = {nroPaq:3, fechaControl:formulario.paquete3, establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:"mensual"};
         break;
       case 'paq4':
-        paquete = {nroPaq:4, fechaControl:formulario.paq4, establecimiento:formulario.establecimientoPaq4, medico:formulario.medicoPaq4, tipoCalculo:"mensual"};
+        paquete = {nroPaq:4, fechaControl:formulario.paquete4, establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:"mensual"};
         break;
     }
     /*let index = this.dFormularioNuevoSuppv.paquetes.indexOf(paquete);
@@ -106,9 +113,11 @@ export class CorrecionFormularioComponent implements OnInit {
 
     this.dFormularioNuevoSuppv.paquetes.push(paquete);
 
+  }
 
-   
-
+  quitar(formulario){
+    let index = this.dFormularioNuevoSuppv.paquetes.indexOf(formulario);
+    this.dFormularioNuevoSuppv.paquetes.splice(index,1);
   }
 
   guardarFormulario(){

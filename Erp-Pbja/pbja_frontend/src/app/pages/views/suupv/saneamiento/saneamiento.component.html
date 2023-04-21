@@ -5,7 +5,8 @@
     <div class="col-md-2"> 
       <div class="input-group">
         <label class="col-form-label text-right p-r-5">Gestion : </label>
-        <select class="form-control" [(ngModel)]="dgestion" name="dgestion">
+        <select class="form-control" [(ngModel)]="dgestion" name="dgestion"
+        (ngModelChange)="dcentroSalud=null">
           <option value="undefined" selected>Todos</option>
           <option *ngFor="let dato of dgestions" [value]="dato.gestion">{{dato.gestion}}</option>
         </select>
@@ -16,7 +17,7 @@
       <div class="input-group">
         <label class="col-form-label text-right p-r-5">Centro de Salud : </label>
         <nz-select nzShowSearch nzPlaceHolder="Seleccione un Centro de Salud" name="centroSalud" [(ngModel)]="dcentroSalud"
-        (ngModelChange)="getAllBeneficiariosSuppv(); carga=true">
+        (ngModelChange)="getAllBeneficiariosSuppv(); carga=true; mostrar=false; pagina=0 ">
         <nz-option *ngFor="let dato of dcentroSaluds" [nzLabel]="dato.nombreCentroSalud" [nzValue]="dato"> </nz-option>
         </nz-select>
       </div>
@@ -123,7 +124,7 @@
                           <td>{{formulario.nroFormulario}}</td>
                           <td>{{formulario.nroEmbarazo}}</td>
                           <td>{{formulario.fum}}</td>    
-                          <td>{{formulario.establecimiento}}</td>
+                          <td>{{formulario.centroSalud}}</td>
                           <td>{{formulario.medico}}</td>    
                           <td>
                             <a href="javascript:void(0)" class="btn btn-sm btn-success" (click)="getVerificarFormulario(formulario)" title="Verificar Formulario SUPPV"><i class="fa fa-check-circle"> Verificar</i></a>

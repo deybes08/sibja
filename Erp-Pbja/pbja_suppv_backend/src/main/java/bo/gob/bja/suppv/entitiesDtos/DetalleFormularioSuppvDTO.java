@@ -31,11 +31,14 @@ public class DetalleFormularioSuppvDTO implements Serializable{
 	private Long idmunicipio;	
 	private String municipio;
 	private String medico;
-	@Column(name = "NroPaquete")
-	private Integer nroPaquete;	
 	private LocalDate paquete1;
 	private LocalDate paquete2;	
 	private LocalDate paquete3;	
 	private LocalDate paquete4;
+	private String transferido;
+	private String saneado;
+	private String codigoDepartamento;
+	private String codigoProvincia;
+	private String codigoMunicipio;
 	
 }

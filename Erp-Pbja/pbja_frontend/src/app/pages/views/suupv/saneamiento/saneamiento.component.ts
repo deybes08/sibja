@@ -107,18 +107,16 @@ export class SaneamientoComponent implements OnInit {
 
   getVerificarFormulario(formulario){
     this.dFormularioSuppvDTO = formulario;
-    let beneficiario = {nombreCompleto:this.dBeneficiarioSuppvDTO.nombreCompleto, documentoIdentidad:this.dBeneficiarioSuppvDTO.nombreCompleto, establecimiento: this.dcentroSalud.nombreCentroSalud};
 
     this.router.navigate(['correcionFormulario'], {
       state:{
         key:this.dBeneficiarioSuppvDTO.idMadre,
         data: this.dFormularioSuppvDTO,
-        params: beneficiario
+        params: {nombreCompleto:this.dBeneficiarioSuppvDTO.nombreCompleto, documentoIdentidad:this.dBeneficiarioSuppvDTO.documentoIdentidad, establecimiento: this.dcentroSalud.nombreCentroSalud}
       }      
     });
 
     this.close();
-
   }
 
   getAllFormulariosSuppvVerificados() {

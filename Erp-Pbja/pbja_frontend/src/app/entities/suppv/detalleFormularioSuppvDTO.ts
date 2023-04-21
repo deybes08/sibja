@@ -14,10 +14,13 @@ export class DetalleFormularioSuppvDTO {
     idmunicipio : number;
     municipio : string;
     medico : string;
-    nroPaquete : number;
     paquete1 : Date;
     paquete2 : Date;
     paquete3 : Date;
     paquete4 : Date;
-    
+    transferido : string;
+    saneado : string;
+    codigoDepartamento : string;
+	codigoProvincia : string;
+	codigoMunicipio : string;    
 }

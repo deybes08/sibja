@@ -86,12 +86,16 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
             		detalle.setProvincia(listdetalle[10].toString());
             		detalle.setIdmunicipio(Long.parseLong(listdetalle[11].toString()));	
             		detalle.setMunicipio(listdetalle[12].toString());
-            		detalle.setMedico(listdetalle[13].toString());
-            		detalle.setNroPaquete(Integer.parseInt(listdetalle[14].toString()));	            		
-            		detalle.setPaquete1(LocalDate.parse(listdetalle[15].toString()));
-            		detalle.setPaquete2(LocalDate.parse(listdetalle[16].toString()));	
-            		detalle.setPaquete3(LocalDate.parse(listdetalle[17].toString()));	
-            		detalle.setPaquete4(LocalDate.parse(listdetalle[18].toString()));
+            		detalle.setMedico(listdetalle[13].toString());        		
+            		detalle.setPaquete1(LocalDate.parse(listdetalle[14].toString()));
+            		detalle.setPaquete2(LocalDate.parse(listdetalle[15].toString()));	
+            		detalle.setPaquete3(LocalDate.parse(listdetalle[16].toString()));	
+            		detalle.setPaquete4(LocalDate.parse(listdetalle[17].toString()));
+            		detalle.setTransferido(listdetalle[18].toString());
+            		detalle.setSaneado(listdetalle[19].toString());
+            		detalle.setCodigoDepartamento(listdetalle[20].toString());
+            		detalle.setCodigoProvincia(listdetalle[21].toString());
+            		detalle.setCodigoMunicipio(listdetalle[22].toString());
             		
             		detalleFormularioSuppvDTO.add(detalle);            		
             	}
