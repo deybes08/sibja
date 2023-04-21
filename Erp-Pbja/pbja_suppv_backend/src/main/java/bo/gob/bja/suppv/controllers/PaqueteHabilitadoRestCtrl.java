@@ -2,6 +2,7 @@ package bo.gob.bja.suppv.controllers;
 
 import bo.gob.bja.suppv.entities.AsignacionCentroSalud;
 import bo.gob.bja.suppv.entities.ControlSubsidio;
+import bo.gob.bja.suppv.entities.CronogramaGestacional;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -20,14 +21,15 @@ import bo.gob.bja.suppv.entities.Usuario;
 import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
 import bo.gob.bja.suppv.services.IAsignacionCentroSaludService;
 import bo.gob.bja.suppv.services.IControlSubsidioService;
+import bo.gob.bja.suppv.services.ICronogramaGestacionalService;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 import bo.gob.bja.suppv.services.ITipoPaqueteService;
 import bo.gob.bja.suppv.services.IUsuarioService;
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
-import java.time.ZoneId;
 import java.util.Calendar;
 import java.util.Date;
+import java.util.List;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -36,47 +38,55 @@ import org.springframework.web.bind.annotation.PathVariable;
 @RestController
 @RequestMapping("/api")
 public class PaqueteHabilitadoRestCtrl {
-
+    
     @Autowired
     private IPaqueteHabilitadoService paquetehabilitadoService;
-
+    
     @Autowired
     private IUsuarioService usuarioService;
-
+    
     @Autowired
     private IAsignacionCentroSaludService asignacionCentroSaludService;
-
+    
     @Autowired
     private IControlSubsidioService controlSubsidioService;
-
+    
     @Autowired
     private ITipoPaqueteService tipoPaqueteService;
-
+    
+    @Autowired
+    private ICronogramaGestacionalService cronogramaService;
+    
     @PostMapping("/paqueteHabilitado")
     public ResponseEntity<?> create(@RequestBody PaqueteHabilitadoDTO paqueteHabilitadoDTO) {
-
+                
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
-
+        
+        
+        List<CronogramaGestacional> cronograma = cronogramaService.findRangoPaquete(paqueteHabilitadoDTO.getIdSubsidio());
+        Integer nroPaquete = cronograma.get(0).getNroPaquete();
+        
         TipoPaquete tipoPaquete = tipoPaqueteService.findById(paqueteHabilitadoDTO.getId_tipo_paquete());
-
+        
         AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionCentroSalud(usuario.getPersona().getIdpersona(), paqueteHabilitadoDTO.getIdCentroSalud());
         ControlSubsidio controlSubsidio = controlSubsidioService.findById(paqueteHabilitadoDTO.getIdControlSubsidio());
-
+        
         PaqueteHabilitado paqueteHabilitado = new PaqueteHabilitado();
         paqueteHabilitado.setAsignacionCentroSalud(asignacionCentroSalud);
-
+        
         paqueteHabilitado.setControlSubsidio(controlSubsidio);
-
+        
         paqueteHabilitado.setFechaVigente(paqueteHabilitadoDTO.getFechaVigente());
         paqueteHabilitado.setNumeroFormularioSuppv(paqueteHabilitadoDTO.getNumeroFormularioSuppv());
-        paqueteHabilitado.setNumeroPaquete(1);
-        paqueteHabilitado.setTipoPaquete(tipoPaquete);    
+        paqueteHabilitado.setNumeroPaquete(nroPaquete);
+        paqueteHabilitado.setTipoPaquete(tipoPaquete);        
         paqueteHabilitado.setFechaVigente(paqueteHabilitadoDTO.getFechaVigente());
-
+        paqueteHabilitado.setEstado("ACTIVO");
+        
         PaqueteHabilitado paqueteHabilitadoNew = null;
         Map<String, Object> response = new HashMap<>();
-
+        
         try {
             paqueteHabilitadoNew = paquetehabilitadoService.save(paqueteHabilitado);
         } catch (DataAccessException e) {
@@ -88,19 +98,19 @@ public class PaqueteHabilitadoRestCtrl {
         response.put("paqueteHabilitado", paqueteHabilitadoNew);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
-
+    
     @GetMapping("/paqueteHabilitado/calcularFechaVigencia/{id}/{fechaControl}")
     public ResponseEntity<?> calcularFecha(@PathVariable Long id, @PathVariable String fechaControl) throws ParseException {
-
+        
         Date date = new SimpleDateFormat("yyyy-MM-dd").parse(fechaControl);
         Map<String, Object> response = new HashMap<>();
-
+        
         response.put("fechaVigente", calcularFechaVigencia(id, date));
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
-
+    
     public String calcularFechaVigencia(Long id_tipo_paquete, Date fechaControl) {
-
+        
         int dias = 45;
         if (id_tipo_paquete == 2) {
             dias = 90;
@@ -109,8 +119,8 @@ public class PaqueteHabilitadoRestCtrl {
         calendar.setTime(fechaControl);
         calendar.add(Calendar.DATE, dias);
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
-
+        
         return simpleDateFormat.format(calendar.getTime());
     }
-
+    
 }

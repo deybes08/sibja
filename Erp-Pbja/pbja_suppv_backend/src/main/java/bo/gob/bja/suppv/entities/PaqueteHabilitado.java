@@ -49,4 +49,6 @@ public class PaqueteHabilitado implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_tipo_paquete")
     private TipoPaquete tipoPaquete;
+    
+    private String estado;
 }
