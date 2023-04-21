@@ -1,19 +1,28 @@
 package bo.gob.bja.suppv.controllers;
 
-import bo.gob.bja.suppv.entities.AsignacionCentroSalud;
-import bo.gob.bja.suppv.entities.ControlSubsidio;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import bo.gob.bja.suppv.entities.AsignacionCentroSalud;
+import bo.gob.bja.suppv.entities.ControlSubsidio;
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
 import bo.gob.bja.suppv.entities.TipoPaquete;
 import bo.gob.bja.suppv.entities.Usuario;
@@ -23,15 +32,6 @@ import bo.gob.bja.suppv.services.IControlSubsidioService;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 import bo.gob.bja.suppv.services.ITipoPaqueteService;
 import bo.gob.bja.suppv.services.IUsuarioService;
-import java.text.ParseException;
-import java.text.SimpleDateFormat;
-import java.time.ZoneId;
-import java.util.Calendar;
-import java.util.Date;
-import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
 @RequestMapping("/api")
@@ -111,6 +111,46 @@ public class PaqueteHabilitadoRestCtrl {
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd");
 
         return simpleDateFormat.format(calendar.getTime());
+    }
+
+    @GetMapping("/paqueteHabilitado/{idSubsidio}")
+    public ResponseEntity<?> getPaquetesHabilitados(@PathVariable Long idSubsidio) throws ParseException {
+
+        List<PaqueteHabilitado> paquetesHabilitado = null;
+        PaqueteHabilitado paqueteHabilitado = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            paquetesHabilitado = paquetehabilitadoService.findPaqueteHabilitadosBySubsidio(idSubsidio);
+
+            for(Integer i = 1; i <= 4; i++) {
+                Boolean controlAdd = true; 
+                for(PaqueteHabilitado paqueteHabilitadoData: paquetesHabilitado) {
+                    if(paqueteHabilitadoData.getNumeroPaquete().equals(i)) {
+                        controlAdd = true;
+                        break;
+                    } else {
+                        controlAdd = false;
+                    }
+                }
+
+                if(controlAdd == false) {
+                    paqueteHabilitado = new PaqueteHabilitado();
+
+                    paqueteHabilitado.setNumeroPaquete(i);
+                    paqueteHabilitado.setEstado("INACTIVO");
+                    paquetesHabilitado.add(paqueteHabilitado);
+                    controlAdd = true;
+                }
+            }
+        } catch (DataAccessException e) {
+            response.put("mensajensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("paquetesHabilitado", paquetesHabilitado);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
 
 }

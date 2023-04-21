@@ -1,8 +1,24 @@
 package bo.gob.bja.suppv.dao;
 
-import bo.gob.bja.suppv.entities.PaqueteHabilitado;
+import java.util.List;
+
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import bo.gob.bja.suppv.entities.PaqueteHabilitado;
 
 public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, Long> {
 
+    @Query(value = "select \n"
+            + "	ph.* \n"
+            + "from \n"
+            + "	subsidio.paquete_habilitado ph \n"
+            + "inner join subsidio.control_subsidio cs on \n"
+            + "	cs.id_control_subsidio = ph.idcontrolsubsidio \n"
+            + "inner join subsidio.subsidio s on \n"
+            + "	s.id_subsidio = cs.idsubsidio \n"
+            + "where \n"
+            + "	s.id_subsidio = :idSubsidio \n"
+            + " order by ph.numero_paquete asc", nativeQuery = true)
+    List<PaqueteHabilitado> findPaqueteHabilitadosBySubsidio(Long idSubsidio);
 }

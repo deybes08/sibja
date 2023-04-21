@@ -32,6 +32,7 @@ public class PaqueteHabilitado implements Serializable {
     private String numeroFormularioSuppv;
     @Column(name = "numero_paquete")
     private Integer numeroPaquete;
+    private String estado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
