@@ -13,7 +13,6 @@ import javax.persistence.ManyToOne;
 import lombok.Data;
 
 @Data
-@Entity
 public class EmbarazoDTO extends Inscripcion{
     
     @Column(name = "numero_embarazo")

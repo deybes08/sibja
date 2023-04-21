@@ -10,6 +10,8 @@ public interface ISubsidioService {
     public List<Subsidio> verificarSubsidiosActivos(Long idPersona);
 
     public Subsidio save(Subsidio subsidio);
-    
+
     public List<Subsidio> subsidiosAsignados(Long idPersona);
+
+    public Subsidio getNroUltimoFormulario();
 }

@@ -21,6 +21,7 @@ import bo.gob.bja.suppv.services.IAsignacionTitularSuppvService;
 import bo.gob.bja.suppv.services.IPersonaService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ITitularService;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
 @RequestMapping("/api")
@@ -67,6 +68,37 @@ public class AsignacionTitularSuppvRestCtrl {
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("asignacionTitularSuppv", asignacionTitularSuppvNew);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+    
+    @PostMapping("/asignacionTitularSuppv/personaAutorizada/{idSubsidio}")
+    public ResponseEntity<?> createUsuario(@RequestBody Persona persona, @PathVariable Long idSubsidio) {
+        Persona personaNew = null;
+        Titular titularNew = null;
+        Titular titular = new Titular();        
+        AsignacionTitularSuppv asignacionTitularSuppvNew = null;
+        AsignacionTitularSuppv asignacionTitularSuppv = new AsignacionTitularSuppv();
+        
+        Map<String, Object> response = new HashMap<>();
+
+        try {            
+            Subsidio subsidio = subsidioService.findById(idSubsidio);
+            persona.setType_class("TITULAR");
+            personaNew = personaService.save(persona);
+            titular.setPersona(personaNew);
+            titularNew = titularService.save(titular);
+            asignacionTitularSuppv.setEstado(Boolean.TRUE);
+            asignacionTitularSuppv.setTitular(titularNew);
+            asignacionTitularSuppv.setSubsidio(subsidio);
+            asignacionTitularSuppvNew = asignacionTitularSuppvService.save(asignacionTitularSuppv);
+            
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+        response.put("personaAutorizada", asignacionTitularSuppvNew);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
 }

@@ -22,4 +22,13 @@ public interface ISubsidioDao extends JpaRepository<Subsidio, Long> {
             + "where bc.idpersona = :idPersona and s.estado=false order by s.id_subsidio desc",
             nativeQuery = true)
     List<Subsidio> subsidiosAsignados(Long idPersona);
+
+    @Query(
+            value = "select s.* \n"
+            + "from subsidio.subsidio s  \n"
+            + "order by numeroformulariosuppv desc\n"
+            + "limit 1",
+            nativeQuery = true)
+    Subsidio getNroUltimoFormulario();
+
 }

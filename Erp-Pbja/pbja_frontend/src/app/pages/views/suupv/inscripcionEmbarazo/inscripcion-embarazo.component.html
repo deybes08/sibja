@@ -79,7 +79,7 @@
                                     <div class="col-md-6">
                                         <div class="card">
                                             <div class="card-header">
-                                                Inscripción al S.U.P.P.V.
+                                                Habilitación al S.U.P.P.V.
                                             </div>
                                             <div class="card-body">
                                                 <div class="row">
@@ -215,11 +215,11 @@
                                                             </tr>                                    
                                                         </thead>
                                                         <tbody>
-                                                            <tr *ngFor="let item of cronograma; let i = index"  [ngClass]="{'bg-success text-white': item.fechaControl !== ''}">
-                                                                <td>{{item.paquete}}</td>
-                                                                <td>{{item.desde}}</td>
-                                                                <td>{{item.fechaControl}}</td>
-                                                                <td>{{item.hasta}}</td>
+                                                            <tr [hidden]="item.nroPaquete==undefined" *ngFor="let item of cronograma; let i = index"  [ngClass]="{'bg-success text-white': item.fechaControl !== null}">
+                                                                <td class="text-center">{{item.nroPaquete}}</td>
+                                                                <td class="text-center">{{item.desde}}</td>
+                                                                <td class="text-center">{{item.fechaControl}}</td>
+                                                                <td class="text-center">{{item.hasta}}</td>
                                                             </tr>                                                          
                                                         </tbody>
                                                     </table>

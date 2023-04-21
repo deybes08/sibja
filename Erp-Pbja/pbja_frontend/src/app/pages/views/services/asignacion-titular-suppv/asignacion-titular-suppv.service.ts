@@ -7,6 +7,7 @@ import swal from 'sweetalert2';
 import { environment } from './../../../../../environments/environment';
 import { AsignacionTitularSuppv } from '../../../../entities/suppv/asignacionTitularSuppv';
 import { AsignacionTitularSuppvDTO } from '../../../../entities/suppv/asignacionTitularSuppvDTO';
+import { Persona } from '../../../../entities/persona';
 
 @Injectable({
   providedIn: 'root'
@@ -67,5 +68,15 @@ export class AsignacionTitularSuppvService {
 
   getAsignacionTitularSuppvIdBeneficiario(idbeneficiario: number): Observable<any> {
     return this.http.get<any>(`${this.host}/beneficiario/${idbeneficiario}`);
+  }
+
+  createPersonaAutorizada(persona: Persona, id: number): Observable<any> {
+    return this.http.post<any>(`${this.host}/personaAutorizada/${id}`, persona).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
   }
 }
