@@ -32,6 +32,7 @@ export class DetalleSubsidioComponent implements OnInit {
   paquete: Paquete;
   subsidio: Subsidio = new Subsidio();
   titular: Titular = new Titular();
+  datosCentroSalud : any;
   modalOptions: NgbModalOptions;
   modalOptionsPdf: NgbModalOptions;
   cargandoReporte: boolean = false;
@@ -85,6 +86,7 @@ export class DetalleSubsidioComponent implements OnInit {
       this.embarazo = response.embarazo;
       this.subsidio = response.subsidio;
       this.titular = response.titular;
+      //this.datosCentroSalud = response.datosCentroSalud;
     });    
   }
 

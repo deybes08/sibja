@@ -36,7 +36,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
   cargando: boolean = false;
-  fechaControl: string = '2023-04-13';
+  fechaControl: string;
   tiposEmbarazos: TipoEmbarazo[] = [];
 
   constructor(
@@ -48,7 +48,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
     private corresponsabilidadSuppv: CorresponsabilidadSuppvService,
     private embarazoService: EmbarazoService,
     private tipoEmbarazoService: TipoEmbarazoService,
-    private cronogramaGestacionalService: CronograGestacionalService
+    private cronogramaGestacionalService: CronograGestacionalService    
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -66,7 +66,8 @@ export class InscripcionEmbarazoComponent implements OnInit {
 
   ngOnInit() {
     this.getTipoEmbarazos();
-    this.getBeneficiario();
+    this.getBeneficiario();    
+    this.fechaControl = this.formatoFecha('yyyy-mm-dd');
     console.log(this.fechaControl);
   }
 
@@ -140,13 +141,31 @@ export class InscripcionEmbarazoComponent implements OnInit {
   registrarEmbarazo() {
     this.embarazo.fechaControl = this.fechaControl;
     this.embarazo.idPersona = this.idpersona;
+    
     this.embarazoService.createEmbarazo(this.embarazo).subscribe((response) => {
+      for (let i = 0; i < this.cronograma.length; i++) {
+        const fila = this.cronograma[i];
+        if(fila.nroPaquete!=null){
+          this.cronogramaGestacionalService.createCronograma(fila, response.subsidio.idSubsidio).subscribe((response) => {
+            console.log(response);
+          });        
+        } 
+      }
       this.router.navigate(
         [`/registroControlPaquete/${this.idpersona}/${response.subsidio.idSubsidio}/${response.controlSubsidio.idControlSubsidio}`]
-      );
+      );      
     });
-
   }
+
+  formatoFecha(formato) {   
+    const hoy = new Date();   
+    const map = {
+      dd: hoy.getDate(),
+      mm: (hoy.getMonth() + 1).toString().padStart(2, "0"),
+      yyyy: hoy.getFullYear()
+    }
+    return formato.replace(/dd|mm|yyyy/gi, matched => map[matched])
+  } 
 
   //////////////ver datos beneficiaria
   getCargarReporte(mPdf) {

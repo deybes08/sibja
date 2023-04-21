@@ -18,7 +18,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.suppv.entities.CronogramaGestacional;
 import bo.gob.bja.suppv.entities.EdadGestacional;
+import bo.gob.bja.suppv.entities.Subsidio;
+import bo.gob.bja.suppv.services.ICronogramaGestacionalService;
 import bo.gob.bja.suppv.services.IEdadGestacionalService;
+import bo.gob.bja.suppv.services.ISubsidioService;
+import org.checkerframework.checker.units.qual.s;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
 
 @RestController
 @RequestMapping("/api")
@@ -26,6 +32,12 @@ public class CronogramaGestacionalRestCtrl {
 
     @Autowired
     private IEdadGestacionalService edadGestacionalService;
+    
+    @Autowired
+    private ICronogramaGestacionalService cronogramaGestacionalService;
+    
+    @Autowired
+    private ISubsidioService subsidioService;
 
     @GetMapping("/cronogramaGestacional/{fechaControl}/{fechaUltimaMenstruacion}")
     public ResponseEntity<?> showCronograma(@PathVariable String fechaControl,
@@ -152,5 +164,25 @@ public class CronogramaGestacionalRestCtrl {
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
+    }
+    
+    @PostMapping("/cronogramaGestacional/{id}")
+    public ResponseEntity<?> create(@RequestBody CronogramaGestacional cronogramaGestacional, @PathVariable Long id) {
+        
+        Subsidio subsidio = subsidioService.findById(id);
+        CronogramaGestacional cronogramaGestacionalNew = null;
+        Map<String, Object> response = new HashMap<>();
+        
+        try {
+            cronogramaGestacional.setSubsidio(subsidio);
+            cronogramaGestacionalNew = cronogramaGestacionalService.save(cronogramaGestacional);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+        response.put("cronogramaGestacional", cronogramaGestacionalNew);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 }

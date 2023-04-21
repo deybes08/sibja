@@ -56,7 +56,7 @@ public class EmbarazoRestCtrl {
 
     @Autowired
     private IControlSubsidioService controlSubsidioService;
-    
+
     @Autowired
     private IPersonaService personaService;
 
@@ -73,7 +73,6 @@ public class EmbarazoRestCtrl {
         Subsidio subsidioNew = null;
         ControlSubsidio controlSubsidioNew = null;
 
-        //LocaDate hoy = 
         try {
             TipoBeneficiario tipoBeneficiario = tipoBeneficiarioService.findById(16L);
 
@@ -95,7 +94,7 @@ public class EmbarazoRestCtrl {
             embarazo.setFechaUltimoParto(embarazoDTO.getFechaUltimoParto());
             embarazo.setIdInscripcion(embarazoDTO.getIdInscripcion());
             embarazo.setNumeroEmbarazo(embarazoDTO.getNumeroEmbarazo());
-            embarazo.setTalla(embarazoDTO.getTalla());            
+            embarazo.setTalla(embarazoDTO.getTalla());
             embarazo.setTipoEmbarazo(embarazoDTO.getTipoEmbarazo());
             embarazo.setEstado("ACTIVO");
             embarazoNew = embarazoService.save(embarazo);
@@ -147,10 +146,13 @@ public class EmbarazoRestCtrl {
     @GetMapping("/embarazo/getEmbarazoIdSubsidio/{id}")
     public ResponseEntity<?> getEmbarazoIdSubsidio(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();
-        
+
         response.put("embarazo", embarazoService.findEmbarazoByIdSubsidio(id));
         response.put("subsidio", subsidioService.findById(id));
         response.put("titular", personaService.getTitularSubsidio(id));
+        
+        
+        
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
 
