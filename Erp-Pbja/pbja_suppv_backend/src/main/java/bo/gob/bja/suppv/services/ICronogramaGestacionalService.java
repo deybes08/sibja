@@ -13,4 +13,6 @@ public interface ICronogramaGestacionalService {
     public CronogramaGestacional save(CronogramaGestacional cronogramaGestacional);
 
     public void delete(Long id);
+    
+    public List<CronogramaGestacional> findRangoPaquete(Long id);
 }

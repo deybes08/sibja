@@ -15,8 +15,8 @@ import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import { Subsidio } from '../../../../entities/suppv/subsidio';
 import { PaqueteHabilitadoDTO } from '../../../../entities/suppv/paqueteHabilitadoDTO';
 import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paquete-habilitado.service';
-import { ControlSubsidioService } from '../../services/control-subsidio/control-subsidio.service';
 import { ControlSubsidio } from '../../../../entities/suppv/controlSubsidio';
+import { CronograGestacionalService } from '../../services/cronograma-gestacional/cronograma-gestacional.service';
 
 @Component({
   selector: 'app-registro-control-paquete',
@@ -45,6 +45,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   tiposEmbarazos: TipoEmbarazo[];
   subsidio:Subsidio =new Subsidio();
   controlSubsidio:ControlSubsidio= new ControlSubsidio();
+  rangoPaquete: any={};
 
   constructor(
     private ngModal: NgbModal,
@@ -57,7 +58,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
     private tipoEmbarazoService: TipoEmbarazoService,
     private subsidioService: SubsidioService,
     private paqueteHabilitadoService: PaqueteHabilitadoService,
-    private controlSubsidioService: ControlSubsidioService
+    private cronogramaService: CronograGestacionalService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -85,7 +86,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
     this.listarEstablecimientos();
     this.getBeneficiario();
     this.getSubsidio();
-    this.getControlSubsidio();
+    this.obtenerRangoPaquete();
     this.paqueteHabilitadoDTO.idCentroSalud=0;
     this.paqueteHabilitadoDTO.id_tipo_paquete=0;
   }
@@ -101,6 +102,12 @@ export class RegistroControlPaqueteComponent implements OnInit {
   obtenerEmbarazo(){
     this.embarazoService.getEmbarazoIdSubsidio(this.idSubsidio).subscribe((response) => {
       this.embarazo = response.embarazo;
+    });    
+  }
+
+  obtenerRangoPaquete(){
+    this.cronogramaService.getRangoPaquete(this.idSubsidio).subscribe((response) => {
+      this.rangoPaquete = response[0];
     });    
   }
 
@@ -174,12 +181,6 @@ export class RegistroControlPaqueteComponent implements OnInit {
   getSubsidio() {
     this.subsidioService.getSubsidio(this.idSubsidio).subscribe((response) => {
       this.subsidio = response;  
-    });    
-  } 
-
-  getControlSubsidio() {
-    this.controlSubsidioService.findById(this.idControlSubsidio).subscribe((response) => {
-      this.controlSubsidio = response;  
     });    
   } 
 

@@ -22,7 +22,6 @@ import bo.gob.bja.suppv.entities.Subsidio;
 import bo.gob.bja.suppv.services.ICronogramaGestacionalService;
 import bo.gob.bja.suppv.services.IEdadGestacionalService;
 import bo.gob.bja.suppv.services.ISubsidioService;
-import org.checkerframework.checker.units.qual.s;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 
@@ -184,5 +183,10 @@ public class CronogramaGestacionalRestCtrl {
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("cronogramaGestacional", cronogramaGestacionalNew);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+    
+    @GetMapping("/cronogramaGestacional/findRangoPaquete/{id}")
+    public List<CronogramaGestacional> findRangoPaquete(@PathVariable Long id) {
+        return cronogramaGestacionalService.findRangoPaquete(id);
     }
 }

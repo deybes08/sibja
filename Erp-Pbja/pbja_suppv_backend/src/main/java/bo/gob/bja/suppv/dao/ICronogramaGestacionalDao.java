@@ -3,7 +3,15 @@ package bo.gob.bja.suppv.dao;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import bo.gob.bja.suppv.entities.CronogramaGestacional;
+import java.util.List;
+import org.springframework.data.jpa.repository.Query;
 
-public interface ICronogramaGestacionalDao extends JpaRepository<CronogramaGestacional, Long>{
-    
+public interface ICronogramaGestacionalDao extends JpaRepository<CronogramaGestacional, Long> {
+
+    @Query(
+            value = "select *\n"
+            + "from nucleo_bono.cronograma_gestacional cg \n"
+            + "where id_subsidio = :id and fechacontrol notnull",
+            nativeQuery = true)
+    List<CronogramaGestacional> findRangoPaquete(Long id);
 }

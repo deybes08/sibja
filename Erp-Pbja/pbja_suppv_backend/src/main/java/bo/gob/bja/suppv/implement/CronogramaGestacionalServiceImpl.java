@@ -39,4 +39,9 @@ public class CronogramaGestacionalServiceImpl implements ICronogramaGestacionalS
     public void delete(Long id) {
         cronogramaGestacionalDao.deleteById(id);
     }
+
+    @Override
+    public List<CronogramaGestacional> findRangoPaquete(Long id) {
+        return cronogramaGestacionalDao.findRangoPaquete(id);
+    }
 }

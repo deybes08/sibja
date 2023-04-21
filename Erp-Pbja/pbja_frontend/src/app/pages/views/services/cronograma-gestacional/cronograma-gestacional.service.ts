@@ -29,4 +29,8 @@ export class CronograGestacionalService {
     );
   }
 
+  getRangoPaquete(id:number): Observable<any> {
+    return this.http.get<any>(`${this.host}/findRangoPaquete/${id}`);
+  }
+
 }
