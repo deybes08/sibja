@@ -56,8 +56,6 @@ public class CronogramaGestacionalRestCtrl {
         fechaControl = diaFc+"-"+mesFc+"-"+anioFc;
         
         fechaUltimaMenstruacion =  diaFum+"-"+mesFum+"-"+anioFum;
-        System.out.println("fc: "+fechaControl);
-        System.out.println("fum: "+fechaUltimaMenstruacion);
         //
 
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");

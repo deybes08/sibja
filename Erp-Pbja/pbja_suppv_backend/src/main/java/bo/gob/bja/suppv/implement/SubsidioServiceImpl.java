@@ -36,4 +36,9 @@ public class SubsidioServiceImpl implements ISubsidioService {
         return subsidioDao.subsidiosAsignados(idPersona);
     }
 
+    @Override
+    public Subsidio getNroUltimoFormulario() {
+        return subsidioDao.getNroUltimoFormulario();
+    }
+
 }

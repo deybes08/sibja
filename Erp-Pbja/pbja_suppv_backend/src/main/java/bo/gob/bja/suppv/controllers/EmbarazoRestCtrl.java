@@ -31,6 +31,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import bo.gob.bja.suppv.utils.Utils;
 
 @RestController
 @RequestMapping("/api")
@@ -139,8 +140,9 @@ public class EmbarazoRestCtrl {
     }
 
     public String obtenerNumeroFormularioSubsidio() {
-
-        return "9999999999";
+        Subsidio subsidio = subsidioService.getNroUltimoFormulario();        
+        Integer nro = Integer.valueOf(subsidio.getNumeroFormularioSuppv());
+        return Utils.generarNroFormulario(nro).toString();
     }
 
     @GetMapping("/embarazo/getEmbarazoIdSubsidio/{id}")

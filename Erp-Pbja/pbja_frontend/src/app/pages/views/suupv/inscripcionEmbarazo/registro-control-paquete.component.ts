@@ -185,7 +185,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   } 
 
   calcularFechaVigente(){
-    this.paqueteHabilitadoService.calcularFechaVigencia(this.paqueteHabilitadoDTO.id_tipo_paquete, this.controlSubsidio.fechaControl).subscribe((response) => {
+    this.paqueteHabilitadoService.calcularFechaVigencia(this.paqueteHabilitadoDTO.id_tipo_paquete, this.rangoPaquete.fechaControl).subscribe((response) => {
       this.paqueteHabilitadoDTO.fechaVigente = response.fechaVigente;
     });       
   }
