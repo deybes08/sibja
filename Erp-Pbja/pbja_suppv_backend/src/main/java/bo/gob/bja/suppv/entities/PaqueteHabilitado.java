@@ -32,6 +32,7 @@ public class PaqueteHabilitado implements Serializable {
     private String numeroFormularioSuppv;
     @Column(name = "numero_paquete")
     private Integer numeroPaquete;
+    private String estado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
@@ -49,6 +50,4 @@ public class PaqueteHabilitado implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_tipo_paquete")
     private TipoPaquete tipoPaquete;
-    
-    private String estado;
 }
