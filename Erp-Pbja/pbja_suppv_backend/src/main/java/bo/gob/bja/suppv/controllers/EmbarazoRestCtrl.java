@@ -136,11 +136,11 @@ public class EmbarazoRestCtrl {
         response.put("embarazo", embarazoNew);
         response.put("subsidio", subsidioNew);
         response.put("controlSubsidio", controlSubsidioNew);
-        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
     public String obtenerNumeroFormularioSubsidio() {
-        Subsidio subsidio = subsidioService.getNroUltimoFormulario();        
+        Subsidio subsidio = subsidioService.getNroUltimoFormulario();
         Integer nro = Integer.valueOf(subsidio.getNumeroFormularioSuppv());
         return Utils.generarNroFormulario(nro).toString();
     }
@@ -152,10 +152,8 @@ public class EmbarazoRestCtrl {
         response.put("embarazo", embarazoService.findEmbarazoByIdSubsidio(id));
         response.put("subsidio", subsidioService.findById(id));
         response.put("titular", personaService.getTitularSubsidio(id));
-        
-        
-        
-        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+
+        return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
 }

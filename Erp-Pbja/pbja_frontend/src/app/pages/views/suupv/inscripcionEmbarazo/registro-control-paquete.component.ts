@@ -108,6 +108,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   obtenerRangoPaquete(){
     this.cronogramaService.getRangoPaquete(this.idSubsidio).subscribe((response) => {
       this.rangoPaquete = response[0];
+      //console.log(this.rangoPaquete);
     });    
   }
 

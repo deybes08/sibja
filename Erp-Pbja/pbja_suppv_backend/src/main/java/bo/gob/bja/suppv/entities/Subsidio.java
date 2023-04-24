@@ -51,6 +51,7 @@ public class Subsidio implements Serializable{
     @Column(name = "id_madre_suppv_migrado")
     private Long idMadreSuppvMigrado;
     
+    @Column(name = "numero_formulario_suppv")
     private String numeroFormularioSuppv;
     
     @Column(name = "motivo_finalizacion")

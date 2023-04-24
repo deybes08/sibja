@@ -26,7 +26,7 @@ public interface ISubsidioDao extends JpaRepository<Subsidio, Long> {
     @Query(
             value = "select s.* \n"
             + "from subsidio.subsidio s  \n"
-            + "order by numeroformulariosuppv desc\n"
+            + "order by numero_formulario_suppv desc\n"
             + "limit 1",
             nativeQuery = true)
     Subsidio getNroUltimoFormulario();

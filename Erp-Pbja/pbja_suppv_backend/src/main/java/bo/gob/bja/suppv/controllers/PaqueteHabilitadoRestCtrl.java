@@ -62,8 +62,7 @@ public class PaqueteHabilitadoRestCtrl {
                 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
-        
-        
+                
         List<CronogramaGestacional> cronograma = cronogramaService.findRangoPaquete(paqueteHabilitadoDTO.getIdSubsidio());
         Integer nroPaquete = cronograma.get(0).getNroPaquete();
         
