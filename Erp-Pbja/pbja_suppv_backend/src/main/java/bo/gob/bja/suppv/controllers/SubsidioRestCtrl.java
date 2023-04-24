@@ -61,7 +61,7 @@ public class SubsidioRestCtrl {
             asignacionTitularSuppv.setEstado(Boolean.FALSE);
             asignacionTitularSuppvService.save(asignacionTitularSuppv);
 
-            subsidioActual.setEstado(Boolean.FALSE);
+            subsidioActual.setEstadoSubsidio("INACTIVO");
             subsidioActual.setMotivoFinalizacion(subsidio.getMotivoFinalizacion());
             subsidioActual.setFechaConclusion(subsidio.getFechaConclusion());
 

@@ -56,9 +56,15 @@ public class Subsidio implements Serializable{
     
     @Column(name = "motivo_finalizacion")
     private String motivoFinalizacion;
-
+    
+    @Column(name = "estado_subsidio")
+    private String estadoSubsidio;
+    
     @PrePersist
     public void prePersist() {
         subsidioCompleto = false;
+        estadoSubsidio = "ACTIVO";
     }
+    
+    
 }

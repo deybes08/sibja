@@ -11,7 +11,7 @@ public interface ISubsidioDao extends JpaRepository<Subsidio, Long> {
             value = "select s.*\n"
             + "from subsidio.subsidio s join nucleo_bono.embarazo e on s.idinscripcion = e.id_inscripcion \n"
             + "join nucleo_bono.beneficiario_condicion bc using(id_beneficiario_condicion)\n"
-            + "where bc.idpersona = :idPersona and s.estado and bc.estado",
+            + "where bc.idpersona = :idPersona and s.estado and bc.estado and estado_subsidio= 'ACTIVO'",
             nativeQuery = true)
     List<Subsidio> verificarSubsidiosActivos(Long idPersona);
 
@@ -19,7 +19,7 @@ public interface ISubsidioDao extends JpaRepository<Subsidio, Long> {
             value = "select s.*\n"
             + "from subsidio.subsidio s join nucleo_bono.embarazo e on s.idinscripcion = e.id_inscripcion \n"
             + "join nucleo_bono.beneficiario_condicion bc using(id_beneficiario_condicion)\n"
-            + "where bc.idpersona = :idPersona and s.estado=false order by s.id_subsidio desc",
+            + "where bc.idpersona = :idPersona and s.estado order by s.id_subsidio desc",
             nativeQuery = true)
     List<Subsidio> subsidiosAsignados(Long idPersona);
 
