@@ -14,6 +14,7 @@ import { Embarazo } from '../../../../entities/bja/embarazo';
 import { Titular } from '../../../../entities/bja/titular';
 import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import swal from 'sweetalert2';
+import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paquete-habilitado.service';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -42,6 +43,7 @@ export class DetalleSubsidioComponent implements OnInit {
   tituloModal:string = 'Ver Datos Beneficiaria';
   urlVolver: string='/administradorSuppv'; 
   lugar:any={};
+  paqueteHabilitado: any={};
 
   constructor(
     private ngModal:NgbModal,
@@ -51,7 +53,8 @@ export class DetalleSubsidioComponent implements OnInit {
     private beneficiarioService: BeneficiarioService,
     private reporteBeneficiaria: ReporteBeneficiariaService,
     private embarazoService: EmbarazoService,
-    private subsidioService: SubsidioService
+    private subsidioService: SubsidioService,
+    private paqueteHabilitadoService: PaqueteHabilitadoService
 
   ) {
     this.modalOptions= {
@@ -71,6 +74,7 @@ export class DetalleSubsidioComponent implements OnInit {
   ngOnInit() {    
     this.getBeneficiario();
     this.obtenerEmbarazo();
+    this.obtenerPaquete();
   }
 
   getBeneficiario() {
@@ -87,6 +91,13 @@ export class DetalleSubsidioComponent implements OnInit {
       this.subsidio = response.subsidio;
       this.titular = response.titular;
       //this.datosCentroSalud = response.datosCentroSalud;
+    });    
+  }
+
+  obtenerPaquete(){
+    this.paqueteHabilitadoService.getPaqueteHablitado(this.idSubsidio).subscribe((response) => {      
+      this.paqueteHabilitado = response.paquetesHabilitado;
+      console.log(response.paquetesHabilitado);
     });    
   }
 
@@ -110,6 +121,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.ngModal.open(mSuspender, this.modalOptions);
   }
 
+  //
   getCargarReporte(mPdf) {
     this.ngModal.open(mPdf, this.modalOptionsPdf);
     this.cargandoReporte = true;
@@ -188,8 +200,7 @@ export class DetalleSubsidioComponent implements OnInit {
       swal.fire('Finalizado', `El subsidio actual fue finalizado correctamente`, 'success');
       this.router.navigate(
         [`/administradorSuppv/${this.idpersona}`]      
-      );
-      
+      );      
     });  
   }
 

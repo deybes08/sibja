@@ -140,8 +140,13 @@ public class EmbarazoRestCtrl {
     }
 
     public String obtenerNumeroFormularioSubsidio() {
-        Subsidio subsidio = subsidioService.getNroUltimoFormulario();
-        Integer nro = Integer.valueOf(subsidio.getNumeroFormularioSuppv());
+        Integer nro = 0;
+        try {
+            Subsidio subsidio = subsidioService.getNroUltimoFormulario();
+            nro = Integer.valueOf(subsidio.getNumeroFormularioSuppv());
+        } catch (Exception e) {
+            
+        }        
         return Utils.generarNroFormulario(nro).toString();
     }
 

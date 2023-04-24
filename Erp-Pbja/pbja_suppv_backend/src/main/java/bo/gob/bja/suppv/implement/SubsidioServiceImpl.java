@@ -37,6 +37,7 @@ public class SubsidioServiceImpl implements ISubsidioService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public Subsidio getNroUltimoFormulario() {
         return subsidioDao.getNroUltimoFormulario();
     }

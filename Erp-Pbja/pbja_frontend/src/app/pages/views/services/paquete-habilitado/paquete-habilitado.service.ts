@@ -68,4 +68,8 @@ export class PaqueteHabilitadoService {
   calcularFechaVigencia(id: number, fechaControl:string): Observable<any> {
     return this.http.get<any>(`${this.host}/calcularFechaVigencia/${id}/${fechaControl}`);
   }
+
+  getPaqueteHablitado(id: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/${id}`);
+  }
 }

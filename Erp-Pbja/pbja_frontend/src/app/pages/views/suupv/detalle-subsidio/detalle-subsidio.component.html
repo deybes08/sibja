@@ -28,24 +28,24 @@
                     </div>
                     <div class="panel-body">
                         <table class="table mt-3">
-                            <!-- <tbody>
+                            <tbody>
                                 <tr>
                                     <td><b>Número de Embarazo:</b></td>
-                                    <td>{{embarazo.numeroEmbarazo}}</td>
+                                    <!-- <td>{{embarazo.numeroEmbarazo}}</td> -->
                                 </tr>
                                 <tr>
                                     <td><b>Departamento:</b></td>
-                                    <td>{{datosCentroSalud.departamento}}</td>
+                                    <!-- <td>{{datosCentroSalud.departamento}}</td> -->
                                 </tr>
                                 <tr>
                                     <td><b>Provincia:</b></td>
-                                    <td>{{datosCentroSalud.provincia}}</td>
+                                    <!-- <td>{{datosCentroSalud.provincia}}</td> -->
                                 </tr>
                                 <tr>
                                     <td><b>Municipio:</b></td>
-                                    <td>{{datosCentroSalud.municipio}}</td>
+                                    <!-- <td>{{datosCentroSalud.municipio}}</td> -->
                                 </tr>
-                            </tbody> -->
+                            </tbody>
                         </table>
                     </div>
                 </div>
@@ -88,7 +88,7 @@
                 <div class="panel panel-info border height-panel-suppv">
                     <div class="panel-heading">
                         <div class="col-md-3 col-lg-3 col-sm-3">
-                            <b>Datos de Inscripción SUPPV</b>
+                            <b>Datos de Habilitación SUPPV</b>
                         </div>
                         <div class="col-md-9">
                             <div class="row text-right">
@@ -149,11 +149,12 @@
         </div>
     
         <div class="row">
-            <div class="col-md-3">
-                <div class="panel border">
+
+            <div class="col-md-3" *ngFor="let item of paqueteHabilitado; let i = index">
+                <div class="panel border" *ngIf="item.estado=='INACTIVO'">
                     <div class="panel-heading heading-panel-paquete8">
                         <div class="col-md-1">
-                            <h1>4</h1>
+                            <h1>{{item.numeroPaquete}}</h1>
                         </div>
                         <div class="col-md-11 text-right">
                             <b>8°</b> mes en adelante
@@ -161,19 +162,18 @@
                     </div>
                     <div class="panel-body height-panel-paquete-habil">
                         <div class="text-center">
-                            <h5>Nro. Formulario: 98745</h5>
+                            <h5>Nro. Formulario: {{item.numeroFormularioSuppv}}</h5>
                         </div>
                         <div class="text-center texto-no">
                             <h2 class="bg-text-pendiente rounded-pill">PENDIENTE</h2>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="col-md-3">
-                <div class="panel border ">
+                
+                <div class="panel border" *ngIf="item.estado=='ACTIVO'">
                     <div class="panel-heading heading-panel-paquete6">
                         <div class="col-md-1">
-                            <h1>3</h1>
+                            <h1>{{item.numeroPaquete}}</h1>
                         </div>
                         <div class="col-md-11 text-right">
                             <div class="row">
@@ -201,13 +201,13 @@
                     </div>
                     <div class="panel-body height-panel-paquete-habil">
                         <div class="text-center mb-3">
-                            <h5>Nro. Formulario: 98745</h5>
+                            <h5>Nro. Formulario: {{item.numeroFormularioSuppv}}</h5>
                         </div>
                         <div class="row mb-2">
-                            <b class="mr-2">Fecha Control Médico:</b> 17/08//2023 <br>
+                            <b class="mr-2">Fecha Control Médico:</b> {{item.controlSubsidio.fechaControl}} <br>
                                 <b class="alert alert-warning mt-3 text-center col-md-12">
-                                    Fecha límite de recojo del paquete: 
-                                    <br>14/05/2023
+                                    Fecha límite de recojo del paquete: <br> 
+                                    {{item.fechaVigente}}
                                 </b>
                         </div>
                         <div class="row">
@@ -227,55 +227,17 @@
                         <hr>
                         <div class="row">
                             <b class="mr-2">Establecimiento de salud:</b>
-                            <p>P.S. BELLA VISTA - LA PAZ</p>
+                            <p>{{item.asignacionCentroSalud.centroSalud.nombreCentroSalud}} - {{item.asignacionCentroSalud.centroSalud.municipio.descripcion}}</p>
                         </div>
                         <div class="row">
-                            <b class="mr-2">Usuario que registro:</b>
-                            <span>DINORA LEONELA ANDIA SURCO</span>
+                            <b class="mr-2">Usuario que registró:</b>
+                            <span>{{item.asignacionCentroSalud.documentoAsignacion.medico.nombres}} {{item.asignacionCentroSalud.documentoAsignacion.medico.primerApellido}} {{item.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido}}</span>
                         </div>
                     </div>
                 </div>
+
             </div>
-            <div class="col-md-3">
-                <div class="panel border panel-default">
-                    <div class="panel-heading">
-                        <div class="col-md-6">
-                            <h1>2</h1>
-                        </div>
-                        <div class="col-md-6 text-right">
-                            <b>6°</b> mes gestación
-                        </div>
-                    </div>
-                    <div class="panel-body height-panel-paquete">
-                        <div class="text-center">
-                            <h5>Nro. Formulario: 98745</h5>
-                        </div>
-                        <div class="text-center texto-no">
-                            <h2 class="bg-text-no rounded-pill">NO CORRESPONDE</h2>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="panel border panel-default">
-                    <div class="panel-heading">
-                        <div class="col-md-6">
-                            <h1>1</h1>
-                        </div>
-                        <div class="col-md-6 text-right">
-                            <b>5°</b> mes gestación
-                        </div>
-                    </div>
-                    <div class="panel-body height-panel-paquete">
-                        <div class="text-center">
-                            <h5>Nro. Formulario: 98745</h5>
-                        </div>
-                        <div class="text-center texto-no">
-                            <h2 class="bg-text-no rounded-pill">NO CORRESPONDE</h2>
-                        </div>
-                    </div>
-                </div>
-            </div>
+
         </div>
     </div>
 
