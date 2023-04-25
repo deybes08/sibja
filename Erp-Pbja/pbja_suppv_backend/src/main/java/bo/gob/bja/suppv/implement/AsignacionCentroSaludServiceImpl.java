@@ -16,4 +16,9 @@ public class AsignacionCentroSaludServiceImpl implements IAsignacionCentroSaludS
     public AsignacionCentroSalud findAsignacionCentroSalud(Long idPersona, Long idCentroSalud) {
         return asignacionCentroSaludSaludDao.findAsignacionCentroSalud(idPersona, idCentroSalud);
     }
+
+    @Override
+    public AsignacionCentroSalud findById(Long id) {
+        return asignacionCentroSaludSaludDao.findById(id).orElse(null);
+    }
 }

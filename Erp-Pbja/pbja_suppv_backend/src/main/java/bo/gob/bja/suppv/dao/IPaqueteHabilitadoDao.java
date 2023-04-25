@@ -21,4 +21,17 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "	s.id_subsidio = :idSubsidio \n"
             + " order by ph.numero_paquete asc", nativeQuery = true)
     List<PaqueteHabilitado> findPaqueteHabilitadosBySubsidio(Long idSubsidio);
+    
+    @Query(value = "select \n"
+            + "	ph.* \n"
+            + "from \n"
+            + "	subsidio.paquete_habilitado ph \n"
+            + "inner join subsidio.control_subsidio cs on \n"
+            + "	cs.id_control_subsidio = ph.idcontrolsubsidio \n"
+            + "inner join subsidio.subsidio s on \n"
+            + "	s.id_subsidio = cs.idsubsidio \n"
+            + "where cs.primera_habilitacion and\n"
+            + "	s.id_subsidio = :idSubsidio \n"
+            + " limit 1", nativeQuery = true)
+    PaqueteHabilitado findPrimerPaqueteHabilitadoBySubsidio(Long idSubsidio);
 }

@@ -60,8 +60,8 @@ export class SubsidioService {
     );
   }
 
-  finalizarSubsidio(subsidio: Subsidio): Observable<any> {
-    return this.http.put<any>(`${this.host}/finaliza/${subsidio.idSubsidio}`, subsidio).pipe(
+  finalizarSubsidio(subsidio: Subsidio, estado:string): Observable<any> {
+    return this.http.put<any>(`${this.host}/cambiaEstado/${subsidio.idSubsidio}/${estado}`, subsidio).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Eliminar', e.error.mensaje, 'error');
@@ -81,4 +81,25 @@ export class SubsidioService {
   subsidiosAsignados(idPersona: number): Observable<any> {
     return this.http.get<any>(`${this.host}/subsidiosAsignados/${idPersona}`);
   }
+
+  anularSubsidio(subsidio: Subsidio): Observable<any> {
+    return this.http.put<any>(`${this.host}/anular/${subsidio.idSubsidio}`, subsidio).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );  
+  }
+
+  suspenderSubsidio(subsidio: Subsidio, id:number): Observable<any> {
+    return this.http.put<any>(`${this.host}/suspenderSubsidio/${subsidio.idSubsidio}/${id}`, subsidio).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Eliminar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
 }

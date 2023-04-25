@@ -80,11 +80,14 @@
         <p class="text text-danger">(*) Campos Obligatorios</p>
     </div>
     <div class="modal-body">
+        <div class="alert alert-danger">
+            Si anula el presente registro, deberá comenzar todo el registro nuevamente. 
+        </div>
         <div class="form-group">
             <label for="Motivo">Motivo:</label>
             <textarea 
                 type="number" 
-                [(ngModel)]="anulacion.motivo" 
+                [(ngModel)]="subsidio.motivo" 
                 name="motivo" 
                 class="form-control" 
                 #motivo="ngModel" 
@@ -100,6 +103,8 @@
     <div class="modal-footer">  
         <button
             class="btn btn-danger"
+            (click)="confirmarAnulacion()"
+            [disabled]="!subsidio.motivo"
             >
             <i class="fas fa-ban"></i>
             Si, anular

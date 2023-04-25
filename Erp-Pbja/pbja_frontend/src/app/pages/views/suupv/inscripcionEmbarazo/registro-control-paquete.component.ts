@@ -127,6 +127,16 @@ export class RegistroControlPaqueteComponent implements OnInit {
     this.ngModal.dismissAll();
   }
 
+  confirmarAnulacion(){
+    this.subsidioService.anularSubsidio(this.subsidio).subscribe((response) => {
+      this.close();
+      this.router.navigate(
+        [`/beneficiario`]      
+      );
+      Swal.fire('Correcto', 'Se anuló el registro', 'success');
+    });
+  }
+
   getCargarReporte(mPdf) {
     this.ngModal.open(mPdf, this.modalOptionsPdf);
     this.cargandoReporte = true;

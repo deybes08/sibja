@@ -4,5 +4,7 @@ import bo.gob.bja.suppv.entities.AsignacionCentroSalud;
 
 public interface IAsignacionCentroSaludService {
 
+    public AsignacionCentroSalud findById(Long id);
+
     public AsignacionCentroSalud findAsignacionCentroSalud(Long idPersona, Long idCentroSalud);
 }

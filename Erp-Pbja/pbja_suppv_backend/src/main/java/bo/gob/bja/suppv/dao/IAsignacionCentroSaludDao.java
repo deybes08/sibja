@@ -13,5 +13,6 @@ public interface IAsignacionCentroSaludDao extends JpaRepository<AsignacionCentr
             + "and acs.activo and acs.estado_registro and da.activo and da.estado_registro \n"
             + "limit 1",
             nativeQuery = true)
-    AsignacionCentroSalud findAsignacionCentroSalud(Long idPersona, Long idCentroSalud);
+    AsignacionCentroSalud findAsignacionCentroSalud(Long idPersona, Long idCentroSalud);    
+    
 }

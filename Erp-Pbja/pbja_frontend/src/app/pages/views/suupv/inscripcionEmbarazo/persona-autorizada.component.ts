@@ -16,6 +16,8 @@ import { throwError } from 'rxjs';
 import Swal from 'sweetalert2';
 import { AsignacionTitularSuppvDTO } from '../../../../entities/suppv/asignacionTitularSuppvDTO';
 import { AsignacionTitularSuppvService } from '../../services/asignacion-titular-suppv/asignacion-titular-suppv.service';
+import { Subsidio } from '../../../../entities/suppv/subsidio';
+import { SubsidioService } from '../../services/subsidio/subsidio.service';
 
 @Component({
   selector: 'app-persona-autorizada',
@@ -51,6 +53,7 @@ export class PersonaAutorizadaComponent implements OnInit {
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
   asignacionTitularSuppvDTO: AsignacionTitularSuppvDTO=new AsignacionTitularSuppvDTO(); 
+  subsidio:Subsidio =new Subsidio();
 
   constructor(
     private ngModal: NgbModal,
@@ -62,7 +65,8 @@ export class PersonaAutorizadaComponent implements OnInit {
     private generoService: GeneroService,
     private paisService: PaisService,
     private reporteBeneficiaria: ReporteBeneficiariaService,
-    private asignacionTitularSuppvService: AsignacionTitularSuppvService
+    private asignacionTitularSuppvService: AsignacionTitularSuppvService,
+    private subsidioService: SubsidioService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -164,7 +168,7 @@ export class PersonaAutorizadaComponent implements OnInit {
 
     console.log(this.nuevaPersona);
     this.asignacionTitularSuppvService.createPersonaAutorizada(this.nuevaPersona, this.idSubsidio).subscribe((response) => {
-      console.log(response);
+  
       this.close();
       this.router.navigate(
         [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
@@ -176,12 +180,27 @@ export class PersonaAutorizadaComponent implements OnInit {
   confirmarPersona(idPersona){    
     this.asignacionTitularSuppvDTO.idPersona = idPersona;
     this.asignacionTitularSuppvDTO.idSubsidio = this.idSubsidio;
-    console.log(this.asignacionTitularSuppvDTO);
     this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppvDTO).subscribe((response) => {      
       this.close();
       this.router.navigate(
         [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
       );
+    });
+  }
+
+  anular(anularInscripcion) {
+    this.tituloModal = "Anular Inscripción";   
+    this.ngModal.open(anularInscripcion, this.modalOptionsMd);    
+  }
+  
+  confirmarAnulacion(){
+    this.subsidio.idSubsidio= this.idSubsidio;
+    this.subsidioService.anularSubsidio(this.subsidio).subscribe((response) => {
+      this.close();
+      this.router.navigate(
+        [`/beneficiario`]      
+      );
+      Swal.fire('Correcto', 'Se anuló el registro', 'success');
     });
   }
 

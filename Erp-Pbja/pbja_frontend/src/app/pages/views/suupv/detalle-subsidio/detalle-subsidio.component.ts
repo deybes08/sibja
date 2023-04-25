@@ -15,6 +15,11 @@ import { Titular } from '../../../../entities/bja/titular';
 import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import swal from 'sweetalert2';
 import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paquete-habilitado.service';
+import { CausaService } from '../causa/causa.service';
+import { Causa } from '../../../../entities/suppv/causa.';
+import { Municipio } from '../../../../entities/municipio';
+import { Provincia } from '../../../../entities/provincia';
+import { Departamento } from '../../../../entities/departamento';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -33,7 +38,9 @@ export class DetalleSubsidioComponent implements OnInit {
   paquete: Paquete;
   subsidio: Subsidio = new Subsidio();
   titular: Titular = new Titular();
-  datosCentroSalud : any;
+  municipio : Municipio = new Municipio();
+  provincia : Provincia = new Provincia();
+  departamento : Departamento = new Departamento();
   modalOptions: NgbModalOptions;
   modalOptionsPdf: NgbModalOptions;
   cargandoReporte: boolean = false;
@@ -44,6 +51,8 @@ export class DetalleSubsidioComponent implements OnInit {
   urlVolver: string='/administradorSuppv'; 
   lugar:any={};
   paqueteHabilitado: any={};
+  causas: any;
+  causa: Causa=new Causa();
 
   constructor(
     private ngModal:NgbModal,
@@ -54,7 +63,8 @@ export class DetalleSubsidioComponent implements OnInit {
     private reporteBeneficiaria: ReporteBeneficiariaService,
     private embarazoService: EmbarazoService,
     private subsidioService: SubsidioService,
-    private paqueteHabilitadoService: PaqueteHabilitadoService
+    private paqueteHabilitadoService: PaqueteHabilitadoService,
+    private causaService: CausaService,
 
   ) {
     this.modalOptions= {
@@ -85,12 +95,20 @@ export class DetalleSubsidioComponent implements OnInit {
     });
   } 
 
+  getCausas() {
+    this.causaService.getAllCausaActivos().subscribe((response) => {     
+      this.causas = response;
+    });
+  } 
+
   obtenerEmbarazo(){
     this.embarazoService.getEmbarazoIdSubsidio(this.idSubsidio).subscribe((response) => {
       this.embarazo = response.embarazo;
       this.subsidio = response.subsidio;
       this.titular = response.titular;
-      //this.datosCentroSalud = response.datosCentroSalud;
+      // this.municipio = response.municipio;
+      // this.provincia = response.provincia;
+      // this.departamento = response.departamento;
     });    
   }
 
@@ -118,6 +136,7 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   suspenderSubsidio(mSuspender) {
+    this.getCausas();
     this.ngModal.open(mSuspender, this.modalOptions);
   }
 
@@ -195,9 +214,19 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   finalizar(){
-    this.subsidioService.finalizarSubsidio(this.subsidio).subscribe((response) => {   
+    this.subsidioService.finalizarSubsidio(this.subsidio, 'FINALIZADO').subscribe((response) => {   
       this.close();
       swal.fire('Finalizado', `El subsidio actual fue finalizado correctamente`, 'success');
+      this.router.navigate(
+        [`/administradorSuppv/${this.idpersona}`]      
+      );      
+    });  
+  }
+
+  suspender(){
+    this.subsidioService.suspenderSubsidio(this.subsidio, this.causa.idParametrica).subscribe((response) => {   
+      this.close();
+      swal.fire('Suspendido', `El subsidio actual fue suspendido correctamente`, 'success');
       this.router.navigate(
         [`/administradorSuppv/${this.idpersona}`]      
       );      

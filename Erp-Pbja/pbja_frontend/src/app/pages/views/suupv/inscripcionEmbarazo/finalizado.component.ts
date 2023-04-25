@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
 import Swal from 'sweetalert2';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
+import { SubsidioService } from '../../services/subsidio/subsidio.service';
+import { Subsidio } from '../../../../entities/suppv/subsidio';
 
 @Component({
   selector: 'app-finalizado',
@@ -28,12 +30,15 @@ export class FinalizadoComponent implements OnInit {
   cargandoReporte:boolean=false;
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
+  subsidio:Subsidio =new Subsidio();
 
   constructor(
     private ngModal: NgbModal,
     private route: ActivatedRoute,
     private beneficiarioService: BeneficiarioService,
-    private reporteBeneficiaria: ReporteBeneficiariaService
+    private reporteBeneficiaria: ReporteBeneficiariaService,
+    private subsidioService: SubsidioService,
+    private router: Router,
   ) { 
     this.modalOptions = {
       backdrop: "static",
@@ -74,6 +79,17 @@ export class FinalizadoComponent implements OnInit {
   anular(anularInscripcion) {
     this.tituloModal = "Anular Inscripción";   
     this.ngModal.open(anularInscripcion, this.modalOptionsMd);    
+  }
+  
+  confirmarAnulacion(){
+    this.subsidio.idSubsidio= this.idSubsidio;
+    this.subsidioService.anularSubsidio(this.subsidio).subscribe((response) => {
+      this.close();
+      this.router.navigate(
+        [`/beneficiario`]      
+      );
+      Swal.fire('Correcto', 'Se anuló el registro', 'success');
+    });
   }
 
   getCargarReporte(mPdf) {

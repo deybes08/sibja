@@ -54,9 +54,8 @@ public class Subsidio implements Serializable{
     @Column(name = "numero_formulario_suppv")
     private String numeroFormularioSuppv;
     
-    @Column(name = "motivo_finalizacion")
-    private String motivoFinalizacion;
-    
+    private String motivo;
+        
     @Column(name = "estado_subsidio")
     private String estadoSubsidio;
     

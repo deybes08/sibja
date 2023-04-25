@@ -35,15 +35,15 @@
                                 </tr>
                                 <tr>
                                     <td><b>Departamento:</b></td>
-                                    <!-- <td>{{datosCentroSalud.departamento}}</td> -->
+                                    <!-- <td>{{departamento.descripcion}}</td> -->
                                 </tr>
                                 <tr>
                                     <td><b>Provincia:</b></td>
-                                    <!-- <td>{{datosCentroSalud.provincia}}</td> -->
+                                    <!-- <td>{{provincia.descripcion}}</td> -->
                                 </tr>
                                 <tr>
                                     <td><b>Municipio:</b></td>
-                                    <!-- <td>{{datosCentroSalud.municipio}}</td> -->
+                                    <!-- <td>{{municipio.descripcion}}</td> -->
                                 </tr>
                             </tbody>
                         </table>
@@ -372,8 +372,8 @@
                     <label>Motivo:</label>
                     <textarea 
                     rows="5"
-                    [(ngModel)]="subsidio.motivoFinalizacion" 
-                    name="motivoFinalizacion"
+                    [(ngModel)]="subsidio.motivo" 
+                    name="motivo"
                     required
                     class="form form-control">
                     </textarea>
@@ -404,24 +404,33 @@
         <h4 class="modal-title">{{ tituloSuspenderSubsidio }}</h4>
     </div>
     <div class="modal-body">
-        <form #myForm="ngForm">
+        <form #myForm="ngForm" name="form">
             <div class="form-row">
                 <div class="col-md-12">
                     <label>Causa:</label>
                     <select
+                    name="causa"
+                    [(ngModel)]="causa"                     
+                    required
                     class="form form-control">
-                        <option value="">Selecciones ...</option>
-                        <option value="1">ÓBITO FETAL</option>
-                        <option value="2">PERCEPCION DE SEGURO A</option>
+                        <option value="">Seleccione ...</option>
+                        <option 
+                            *ngFor="let item of causas" 
+                            [ngValue]="item">
+                            {{item.descripcion}}
+                        </option>
                     </select>
                 </div>
                 <div class="col-md-12">
                     <label>Fecha suspención:</label>
                     <input 
                     type="date"
-                    class="form form-control">
+                    name="fechaConclusion"
+                    [(ngModel)]="subsidio.fechaConclusion" 
+                    class="form form-control"
+                    required>
                 </div>
-                <div class="col-md-12">
+                <!-- <div class="col-md-12">
                     <div class="custom-file mt-2">
                         <input
                         type="file"
@@ -436,14 +445,14 @@
                             Seleccione comprobante . . .
                         </label>
                     </div>
-                </div>
+                </div> -->
             </div>
         </form>
     </div>
     <div class="modal-footer">
         <button 
         class="btn btn-green" 
-        (click)="close()">
+        (click)="suspender()">
             <i class="fas fa-save"></i> 
             Guardar
         </button>

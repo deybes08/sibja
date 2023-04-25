@@ -9,4 +9,6 @@ public interface IPaqueteHabilitadoService {
     public PaqueteHabilitado save(PaqueteHabilitado paqueteHabilitado);
 
     public List<PaqueteHabilitado> findPaqueteHabilitadosBySubsidio(Long idSubsidio);
+    
+    public PaqueteHabilitado findPrimerPaqueteHabilitadoBySubsidio(Long idSubsidio);
 }

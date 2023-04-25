@@ -7,4 +7,5 @@ public interface IControlSubsidioService {
     public ControlSubsidio findById(Long id);
 
     public ControlSubsidio save(ControlSubsidio controlSubsidio);
+
 }

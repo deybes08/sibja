@@ -1,13 +1,17 @@
 package bo.gob.bja.suppv.controllers;
 
+import bo.gob.bja.suppv.entities.AsignacionCentroSalud;
 import bo.gob.bja.suppv.entities.Beneficiario;
 import bo.gob.bja.suppv.entities.BeneficiarioCondicion;
 import bo.gob.bja.suppv.entities.ControlSubsidio;
 import bo.gob.bja.suppv.entities.CorresponsabilidadGestante;
 import bo.gob.bja.suppv.entities.Embarazo;
+import bo.gob.bja.suppv.entities.Municipio;
+import bo.gob.bja.suppv.entities.PaqueteHabilitado;
 import bo.gob.bja.suppv.entities.Subsidio;
 import bo.gob.bja.suppv.entities.TipoBeneficiario;
 import bo.gob.bja.suppv.entitiesDtos.EmbarazoDTO;
+import bo.gob.bja.suppv.services.IAsignacionCentroSaludService;
 import bo.gob.bja.suppv.services.IBeneficiarioCondicionService;
 import bo.gob.bja.suppv.services.IBeneficiarioService;
 import bo.gob.bja.suppv.services.IControlSubsidioService;
@@ -19,6 +23,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.suppv.services.IEmbarazoService;
+import bo.gob.bja.suppv.services.IMunicipioService;
+import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 import bo.gob.bja.suppv.services.IPersonaService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ITipoBeneficiarioService;
@@ -60,6 +66,15 @@ public class EmbarazoRestCtrl {
 
     @Autowired
     private IPersonaService personaService;
+
+    @Autowired
+    private IPaqueteHabilitadoService paqueteHabilitadoService;
+
+    @Autowired
+    private IAsignacionCentroSaludService asignacionCentroSaludService;
+
+    @Autowired
+    private IMunicipioService municipioService;
 
     @GetMapping("/embarazo/corresponsabilidades/{id}")
     public List<Embarazo> show(@PathVariable Long id) {
@@ -145,8 +160,8 @@ public class EmbarazoRestCtrl {
             Subsidio subsidio = subsidioService.getNroUltimoFormulario();
             nro = Integer.valueOf(subsidio.getNumeroFormularioSuppv());
         } catch (Exception e) {
-            
-        }        
+
+        }
         return Utils.generarNroFormulario(nro).toString();
     }
 
@@ -154,9 +169,16 @@ public class EmbarazoRestCtrl {
     public ResponseEntity<?> getEmbarazoIdSubsidio(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();
 
+        PaqueteHabilitado paqueteHabilitado = paqueteHabilitadoService.findPrimerPaqueteHabilitadoBySubsidio(id);
+        AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findById(paqueteHabilitado.getAsignacionCentroSalud().getIdAsignacionCentrosalud());
+        Municipio municipio = municipioService.findById(asignacionCentroSalud.getCentroSalud().getMunicipio().getIdMunicipio());
+
         response.put("embarazo", embarazoService.findEmbarazoByIdSubsidio(id));
         response.put("subsidio", subsidioService.findById(id));
         response.put("titular", personaService.getTitularSubsidio(id));
+        //response.put("municipio", municipio);
+//        response.put("provincia", municipio.getProvincia());
+//        response.put("departamento", municipio.getProvincia().getDepartamento());
 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
