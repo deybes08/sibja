@@ -140,10 +140,12 @@ public class CronogramaGestacionalRestCtrl {
                         }
                     }
 
-                    cronogramaGestacional.setDesde(fechaDesde);
-                    cronogramaGestacional.setHasta(fechaHasta);
-                    cronogramasGestacional.add(cronogramaGestacional);
-                    cronogramaGestacional = new CronogramaGestacional();
+                    if(edadGestacional.getDescripcion().equals("9°") == false) {
+                        cronogramaGestacional.setDesde(fechaDesde);
+                        cronogramaGestacional.setHasta(fechaHasta);
+                        cronogramasGestacional.add(cronogramaGestacional);
+                        cronogramaGestacional = new CronogramaGestacional();
+                    }
                 }
 
                 response.put("status", 200);
