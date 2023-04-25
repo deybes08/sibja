@@ -151,7 +151,7 @@
         <div class="row">
 
             <div class="col-md-3" *ngFor="let item of paqueteHabilitado; let i = index">
-                <div class="panel border" *ngIf="item.estado=='INACTIVO'">
+                <div class="panel border" *ngIf="item.estado=='PENDIENTE'">
                     <div class="panel-heading heading-panel-paquete8">
                         <div class="col-md-1">
                             <h1>{{item.numeroPaquete}}</h1>
@@ -166,6 +166,25 @@
                         </div>
                         <div class="text-center texto-no">
                             <h2 class="bg-text-pendiente rounded-pill">PENDIENTE</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="panel border panel-default" *ngIf="item.estado=='INACTIVO'">
+                    <div class="panel-heading">
+                        <div class="col-md-6">
+                            <h1>{{item.numeroPaquete}}</h1>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <b>6°</b> mes gestación
+                        </div>
+                    </div>
+                    <div class="panel-body height-panel-paquete">
+                        <div class="text-center">
+                            <h5>Nro. Formulario: {{item.numeroFormularioSuppv}}</h5>
+                        </div>
+                        <div class="text-center texto-no">
+                            <h2 class="bg-text-no rounded-pill">NO CORRESPONDE</h2>
                         </div>
                     </div>
                 </div>
