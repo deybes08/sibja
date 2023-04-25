@@ -57,6 +57,7 @@ export class BeneficiarioComponent implements OnInit {
   carga: Boolean = false;
   verSubsidio: Boolean = false;
   verElementosCi: Boolean = false;
+  verTablaBeneficiarios: Boolean = false;
 
   constructor(
     private ngModal: NgbModal,
