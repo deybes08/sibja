@@ -155,6 +155,8 @@ export class TableroControlComponent implements OnInit {
   }
 
   getAllPresupuestoActivacion(depto){
+    this.dpresupuesto = 0;
+
     this.presupuestoActivacionService.getAllPresupuestoActivacion(depto).subscribe((response) => {
       this.dpreupuestoActivacion = response;
       this.dpresupuesto = this.dpreupuestoActivacion.presupuesto;
@@ -162,6 +164,9 @@ export class TableroControlComponent implements OnInit {
   }
 
   getpagosSintesis(depto){
+    this.dPagos = [];
+    this.dPagosMonto = 0;
+    this.dPagosCantidad = 0;
 
     this.tableroControlService.getpagosSintesis(this.fechaInicio,this.fechaFinActual,depto).subscribe((response) => {
       this.dPagos = response;
@@ -196,6 +201,10 @@ export class TableroControlComponent implements OnInit {
   }
 
   getacivacionSintesisxMes(depto){
+    this.dActivacions = [];
+    this.dActivacionMonto = 0;
+    this.dActivacionCantidad = 0;
+
     this.tableroControlService.getacivacionSintesisxMes(this.fechaInicio,this.fechaFinActual,depto).subscribe((response) => {
      
       this.dActivacions = response;
@@ -231,6 +240,15 @@ export class TableroControlComponent implements OnInit {
   }
 
   getactivacionPagosMontos(depto){
+    this.dactivacionPagos = [];
+    this.dmontoActivado = 0;
+    this.dmontoPagado = 0;
+    this.dporcentajeActivadoPresupuesto = 0;
+    this.dporcentajePagadoPresupuesto = 0;
+    this.dmontoPorCobrar = 0;
+    this.dporcentajemontoPorCobrar = 0;
+    this.dporcentajeAvance = 0;
+
     this.tableroControlService.getactivacionPagosMontos(this.fechaInicio,this.fechaFinActual,depto).subscribe((response) => {
       this.dactivacionPagos = response;
 
@@ -258,11 +276,17 @@ export class TableroControlComponent implements OnInit {
       { key: 'Por Ejecutar ' + this.dpresupuesto +  ' Bs' , y : dporcentajePresuouestoFaltante, 'color': '#ff5b57', porcentaje:dporcentajePresuouestoFaltante}*/
 
       //this.carga = false;
-
     });
   } 
 
   getmadresMenoresInscritos(depto){
+    this.dmadresMenoresInsc = [];
+    this.dtotalinscritos = 0;
+    this.dmadresInscritas = 0;
+    this.dporcentajeMadresInscritas = 0;
+    this.dmenoresInscritos = 0;
+    this.dporcentajemenoresInscritos = 0;
+
     this.tableroControlService.getmadresMenoresInscritos(this.fechaInicio,this.fechaFinActual,depto).subscribe((response) => {
       this.dmadresMenoresInsc = response;
 
@@ -273,7 +297,7 @@ export class TableroControlComponent implements OnInit {
 
       this.dtotalinscritos = this.dmadresMenoresInsc[0].madresinscritas + this.dmadresMenoresInsc[0].menoresinscritos;
       this.dmadresInscritas = this.dmadresMenoresInsc[0].madresinscritas;
-      this.dporcentajeMadresInscritas= ((this.dmadresInscritas  / this.dtotalinscritos) * 100).toFixed(2);
+      this.dporcentajeMadresInscritas = ((this.dmadresInscritas  / this.dtotalinscritos) * 100).toFixed(2);
       this.dmenoresInscritos = this.dmadresMenoresInsc[0].menoresinscritos;
       this.dporcentajemenoresInscritos = ((this.dmenoresInscritos  / this.dtotalinscritos) * 100).toFixed(2);
 
