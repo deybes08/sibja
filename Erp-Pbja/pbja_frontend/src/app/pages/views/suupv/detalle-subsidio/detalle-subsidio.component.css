@@ -14,19 +14,27 @@
 }
 
 .height-panel-paquete {
-    height: 440px;
+    height: 400px;
     background: hsl(210, 24%, 90%);
 }
 
 .height-panel-paquete-habil {
-    height: 440px;
+    height: 400px;
 }
 
-.heading-panel-paquete6 {
+.heading-panel-paquete1 {
+    background: hsl(180, 51%, 83%);
+}
+
+.heading-panel-paquete2 {
     background: hsl(29, 84%, 81%);
 }
 
-.heading-panel-paquete8 {
+.heading-panel-paquete3 {
+    background: hsl(200, 65%, 91%);
+}
+
+.heading-panel-paquete4 {
     background: hsl(342, 73%, 75%);
 }
 
@@ -38,8 +46,32 @@
     padding-right: 40px;
 }
 
-.bg-text-pendiente {
-    background:  hsl(342, 73%, 75%);
+.bg-text-paquete1 {    
+    background: hsl(144, 56%, 93%);
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.bg-text-paquete2 {    
+    background: hsl(29, 84%, 81%);
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.bg-text-paquete3 {    
+    background: hsl(200, 65%, 91%);
+    padding-top: 6px;
+    padding-bottom: 6px;
+    padding-left: 40px;
+    padding-right: 40px;
+}
+
+.bg-text-paquete4 {    
+    background: hsl(342, 73%, 75%);
     padding-top: 6px;
     padding-bottom: 6px;
     padding-left: 40px;

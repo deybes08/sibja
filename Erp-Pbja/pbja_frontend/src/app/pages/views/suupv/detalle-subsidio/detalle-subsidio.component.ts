@@ -121,7 +121,6 @@ export class DetalleSubsidioComponent implements OnInit {
 
   amPaquete(paquete, mPaquete) {
     this.ngModal.open(mPaquete, this.modalOptions);
-
     if (paquete !== undefined) {
       this.paquete = paquete;
       this.tituloModalPaquete = 'Edición del paquete';

@@ -13,7 +13,7 @@ public interface IPersonaDao extends JpaRepository<Persona, Long> {
             + "join subsidio.asignacion_titular_suppv ats using(id_subsidio)\n"
             + "join nucleo_bono.titular t using(id_titular)\n"
             + "join nucleo.persona p on t.idpersona = p.idpersona \n"
-            + "where s.id_subsidio = :id",
+            + "where s.id_subsidio = :id and ats.estado",
             nativeQuery = true)
     Persona getTitularSubsidio(Long id);
 }

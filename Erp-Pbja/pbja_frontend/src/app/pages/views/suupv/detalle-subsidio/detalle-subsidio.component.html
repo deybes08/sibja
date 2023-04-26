@@ -68,7 +68,8 @@
                             </span>
                             <button
                                 class="btn btn-info ml-5"
-                                title="Memorandum"
+                                title="Cambiar Titular"
+                                *ngIf="subsidio.estadoSubsidio=='ACTIVO'"
                                 >
                                 <i class="fa fa-user-plus"></i>
                                 Cambiar... 
@@ -92,7 +93,7 @@
                         </div>
                         <div class="col-md-9">
                             <div class="row text-right">
-                                <div class="col-md-11">
+                                <div class="col-md-11" *ngIf="subsidio.estadoSubsidio=='ACTIVO'">
                                     <button
                                         class="btn btn-default mr-1"
                                         title="Finalizar"
@@ -147,25 +148,55 @@
                 </div>
             </div>
         </div>
-    
+       
+        <div class="row" *ngIf="subsidio.estadoSubsidio=='FINALIZADO'">
+            <div class="col-lg-12 text-center">
+                <div class="alert alert-success">
+                    <h4><i class="fa fa-check-circle"></i> SUBSIDIO FINALIZADO</h4>
+                    <h5>Motivo: {{subsidio.motivo}}</h5>
+                    <h5>Fecha de conclusión: {{subsidio.fechaConclusion}}</h5>
+                </div>
+            </div>            
+        </div>
+
+        <div class="row" *ngIf="subsidio.estadoSubsidio=='SUSPENDIDO'">
+            <div class="col-lg-12 text-center">
+                <div class="alert alert-danger">
+                    <h4><i class="fa fa-ban"></i> SUBSIDIO SUSPENDIDO</h4>
+                    <h5>Motivo: {{subsidio.motivo}}</h5>
+                    <h5>Fecha de conclusión: {{subsidio.fechaConclusion}}</h5>
+                </div>
+            </div>            
+        </div>
+
         <div class="row">
 
             <div class="col-md-3" *ngFor="let item of paqueteHabilitado; let i = index">
                 <div class="panel border" *ngIf="item.estado=='PENDIENTE'">
-                    <div class="panel-heading heading-panel-paquete8">
+                    <div class="panel-heading" [class.heading-panel-paquete1] = "item.numeroPaquete === 1" [class.heading-panel-paquete2] = "item.numeroPaquete === 2" [class.heading-panel-paquete3] = "item.numeroPaquete === 3" [class.heading-panel-paquete4] = "item.numeroPaquete === 4">
                         <div class="col-md-1">
                             <h1>{{item.numeroPaquete}}</h1>
                         </div>
                         <div class="col-md-11 text-right">
-                            <b>8°</b> mes en adelante
+                            <div class="row">
+                                <div class="col-md-5 mt-2">
+                                    <b>7°</b> mes gestación
+                                </div>
+                                <div class="col-md-7" *ngIf="subsidio.estadoSubsidio=='ACTIVO'">                                    
+                                    <button
+                                        class="btn btn-default"
+                                        title="Editar"
+                                        (click)="amPaquete(undefined, mPaquete)"
+                                        >
+                                        <i class="fa fa-edit"></i>
+                                    </button>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                    <div class="panel-body height-panel-paquete-habil">
-                        <div class="text-center">
-                            <h5>Nro. Formulario: {{item.numeroFormularioSuppv}}</h5>
-                        </div>
+                    <div class="panel-body height-panel-paquete-habil">                        
                         <div class="text-center texto-no">
-                            <h2 class="bg-text-pendiente rounded-pill">PENDIENTE</h2>
+                            <h2 class="rounded-pill" [class.bg-text-paquete1] = "item.numeroPaquete === 1" [class.bg-text-paquete2] = "item.numeroPaquete === 2" [class.bg-text-paquete3] = "item.numeroPaquete === 3" [class.bg-text-paquete4] = "item.numeroPaquete === 4">PENDIENTE</h2>
                         </div>
                     </div>
                 </div>
@@ -179,10 +210,7 @@
                             <b>6°</b> mes gestación
                         </div>
                     </div>
-                    <div class="panel-body height-panel-paquete">
-                        <div class="text-center">
-                            <h5>Nro. Formulario: {{item.numeroFormularioSuppv}}</h5>
-                        </div>
+                    <div class="panel-body height-panel-paquete">                        
                         <div class="text-center texto-no">
                             <h2 class="bg-text-no rounded-pill">NO CORRESPONDE</h2>
                         </div>
@@ -190,7 +218,7 @@
                 </div>
                 
                 <div class="panel border" *ngIf="item.estado=='ACTIVO'">
-                    <div class="panel-heading heading-panel-paquete6">
+                    <div class="panel-heading" [class.heading-panel-paquete1] = "item.numeroPaquete === 1" [class.heading-panel-paquete2] = "item.numeroPaquete === 2" [class.heading-panel-paquete3] = "item.numeroPaquete === 3" [class.heading-panel-paquete4] = "item.numeroPaquete === 4">
                         <div class="col-md-1">
                             <h1>{{item.numeroPaquete}}</h1>
                         </div>
@@ -199,7 +227,7 @@
                                 <div class="col-md-5 mt-2">
                                     <b>7°</b> mes gestación
                                 </div>
-                                <div class="col-md-7">
+                                <div class="col-md-7" *ngIf="subsidio.estadoSubsidio=='ACTIVO'">
                                     <button
                                         class="btn btn-default mr-1"
                                         title="Imprimir"
@@ -210,7 +238,7 @@
                                     <button
                                         class="btn btn-default"
                                         title="Editar"
-                                        (click)="amPaquete(undefined, mPaquete)"
+                                        (click)="amPaquete(item, mPaquete)"
                                         >
                                         <i class="fa fa-edit"></i>
                                     </button>
@@ -218,19 +246,16 @@
                             </div>
                         </div>
                     </div>
-                    <div class="panel-body height-panel-paquete-habil">
-                        <div class="text-center mb-3">
-                            <h5>Nro. Formulario: {{item.numeroFormularioSuppv}}</h5>
-                        </div>
-                        <div class="row mb-2">
+                    <div class="panel-body height-panel-paquete-habil">                        
+                        <div class="row">
                             <b class="mr-2">Fecha Control Médico:</b> {{item.controlSubsidio.fechaControl}} <br>
-                                <b class="alert alert-warning mt-3 text-center col-md-12">
-                                    Fecha límite de recojo del paquete: <br> 
-                                    {{item.fechaVigente}}
-                                </b>
+                            <b class="alert text-center col-md-12 mt-2" [class.alert-success] = "item.numeroPaquete === 1" [class.alert-warning] = "item.numeroPaquete === 2" [class.alert-info] = "item.numeroPaquete === 3" [class.alert-danger] = "item.numeroPaquete === 4">
+                                Fecha límite de recojo del paquete: <br> 
+                                {{item.fechaVigente}}
+                            </b>
                         </div>
                         <div class="row">
-                            <table class="table mt-3">
+                            <table class="table table-condensed">
                                 <tbody>
                                     <tr>
                                         <th>DEL:</th>
