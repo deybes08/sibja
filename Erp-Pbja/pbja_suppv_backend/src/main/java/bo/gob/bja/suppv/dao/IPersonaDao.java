@@ -7,7 +7,8 @@ import org.springframework.data.jpa.repository.Query;
 public interface IPersonaDao extends JpaRepository<Persona, Long> {
 
     @Query(
-            value = "select p.*, 0 as clazz_ \n"
+            value = "select p.*, 0 as clazz_, 0 as codigo_unico_migrado, false as defuncion, \n"
+            + "0 as id_beneficiario_migrado, 23 as id_pais, false as pioc, '' as tipo_migrado \n"
             + "from subsidio.subsidio s \n"
             + "join subsidio.asignacion_titular_suppv ats using(id_subsidio)\n"
             + "join nucleo_bono.titular t using(id_titular)\n"

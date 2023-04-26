@@ -24,6 +24,7 @@ import lombok.Data;
 @Entity
 @Table(name = "persona", schema = "nucleo")
 @Inheritance(strategy = InheritanceType.JOINED)
+@DiscriminatorColumn(name="type_class")
 public class Persona implements Serializable {
 
     private static final long serialVersionUID = 1L;

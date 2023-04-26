@@ -180,7 +180,8 @@ export class PersonaAutorizadaComponent implements OnInit {
   confirmarPersona(idPersona){    
     this.asignacionTitularSuppvDTO.idPersona = idPersona;
     this.asignacionTitularSuppvDTO.idSubsidio = this.idSubsidio;
-    this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppvDTO).subscribe((response) => {      
+    this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppvDTO).subscribe((response) => { 
+      console.log(response);     
       this.close();
       this.router.navigate(
         [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
