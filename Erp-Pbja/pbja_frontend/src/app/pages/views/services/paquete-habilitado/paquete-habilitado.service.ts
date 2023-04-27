@@ -41,6 +41,16 @@ export class PaqueteHabilitadoService {
     );
   }
 
+  createPaqueteHabilitadoDetalle(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
+    return this.http.post<any>(`${this.host}/detalleSubsidio`, paqueteHabilitado).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   updatePaqueteHabilitado(paqueteHabilitado: PaqueteHabilitado): Observable<any> {
     return this.http.put<any>(`${this.host}/${paqueteHabilitado.idPaqueteHabilitado}`, paqueteHabilitado).pipe(
       catchError(e => {

@@ -1,13 +1,12 @@
 import { AsignacionCentroSalud } from './../asignacionCentroSalud';
 import { ControlSubsidio } from './controlSubsidio';
-
+import { TipoPaquete } from './tipoPaquete';
 
 export class PaqueteHabilitado {
     idPaqueteHabilitado: number;
-    numeroFormularioSuppv: string;
     numeroPaquete: number;
-    fechaVigente: string;
-    
+    fechaVigente: string;    
     controlSubsidio: ControlSubsidio;
     asignacionCentroSalud: AsignacionCentroSalud;
+    tipoPaquete: TipoPaquete;
 }

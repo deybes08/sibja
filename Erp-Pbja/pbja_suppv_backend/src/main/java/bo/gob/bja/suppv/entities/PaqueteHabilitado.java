@@ -28,8 +28,6 @@ public class PaqueteHabilitado implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_paquete_habilitado")
     private Long idPaqueteHabilitado;
-    @Column(name = "numero_formulario_suppv")
-    private String numeroFormularioSuppv;
     @Column(name = "numero_paquete")
     private Integer numeroPaquete;
     private String estado;

@@ -185,8 +185,8 @@
                                 <div class="col-md-7" *ngIf="subsidio.estadoSubsidio=='ACTIVO'">                                    
                                     <button
                                         class="btn btn-default"
-                                        title="Editar"
-                                        (click)="amPaquete(undefined, mPaquete)"
+                                        title="Nuevo"
+                                        (click)="nPaquete(item, nuevoPaquete)"
                                         >
                                         <i class="fa fa-edit"></i>
                                     </button>
@@ -236,9 +236,10 @@
                                         <i class="fa fa-print"></i>
                                     </button>
                                     <button
+                                        *ngIf="!item.controlSubsidio.primeraHabilitacion"
                                         class="btn btn-default"
                                         title="Editar"
-                                        (click)="amPaquete(item, mPaquete)"
+                                        (click)="editarPaquete(item, mPaquete)"
                                         >
                                         <i class="fa fa-edit"></i>
                                     </button>
@@ -274,7 +275,7 @@
                             <p>{{item.asignacionCentroSalud.centroSalud.nombreCentroSalud}} - {{item.asignacionCentroSalud.centroSalud.municipio.descripcion}}</p>
                         </div>
                         <div class="row">
-                            <b class="mr-2">Usuario que registró:</b>
+                            <b class="mr-2">Usuario:</b>
                             <span>{{item.asignacionCentroSalud.documentoAsignacion.medico.nombres}} {{item.asignacionCentroSalud.documentoAsignacion.medico.primerApellido}} {{item.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido}}</span>
                         </div>
                     </div>
@@ -294,7 +295,7 @@
     
 </panel>
 
-<!-- Registro de Nuevo, Modificacion de un Paquete -->
+<!-- Edicion de un Paquete -->
 <ng-template #mPaquete let-c="close" let-d="dismiss">
     <div class="modal-header bg-dark text-white">
         <h4 class="modal-title">{{ tituloModalPaquete }}</h4>
@@ -304,10 +305,10 @@
             <div class="panel-heading">
                 <div class="row col-md-12">
                     <div class="col-md-6">
-                        <h4>Paquete: 3</h4>
+                        <h4>Paquete: {{paquete.numeroPaquete}}</h4>
                     </div>
                     <div class="col-md-6 text-right">
-                        <b>Nro. Formulario 98745</b>
+                        <b>Nro. Formulario {{paquete.numeroFormularioSuppv}}</b>
                     </div>
                 </div>
             </div>
@@ -316,11 +317,16 @@
                     <div class="form-row">
                         <div class="col-md-12">
                             <label>Establecimiento de salud:</label>
-                            <select
+                            <select                            
+                            [(ngModel)]="paquete.asignacionCentroSalud.centroSalud.idCentroSalud"
+                            name="centrolSalud"
                             class="form form-control">
-                                <option value="">Seleccione ...</option>
-                                <option value="1">C.S. BUENA VISTA</option>
-                                <option value="2">P.S. SANTA LUCIA</option>
+                                <option disabled value="0">Seleccione</option>
+                                <option 
+                                *ngFor="let item of establecimientos" 
+                                [ngValue]="item.idCentroSalud">
+                                    {{item.nombreCentroSalud}}
+                                </option>
                             </select>
                         </div>
                     </div>
@@ -330,16 +336,20 @@
                                 <label for="genero">Área donde pertenence</label>
                                 <select 
                                 class="form-control" 
-                                name="tipo_paquete"  
+                                [(ngModel)]="paquete.tipoPaquete.idTipoPaquete" 
+                                name="id_tipo_paquete"
                                 required>
-                                    <option value="RURAL">RURAL</option>
-                                    <option value="URBANO">URBANO</option>
+                                    <option disabled value="0">Seleccione</option>
+                                    <option value="2">RURAL</option>
+                                    <option value="1">URBANO</option>
                                 </select>
                             </div>   
                         </div>
                         <div class="col-md-6">
                             <label>Fecha control médico:</label>
                             <input 
+                            [(ngModel)]="paquete.controlSubsidio.fechaControl" 
+                            name="fechaControl"
                             type="date"
                             class="form form-control">
                         </div>
@@ -365,23 +375,17 @@
                             </table>
                         </div>
                         <div class="alert col-md-12 alert-warning mt-3 text-center" role="alert">
-                            <b class="">Fecha límite de recojo del paquete: 14/05/2023</b>
+                            <b class="">Fecha límite de recojo del paquete: {{paquete.fechaVigente}}</b>
                         </div>
                     </div>
                 </form>
             </div>
         </div>
     </div>
-    <div class="modal-footer">
-        <button 
-        class="btn btn-green" 
-        (click)="close()">
-            <i class="fas fa-save"></i> 
-            Guardar
-        </button>
-        <button 
+    <div class="modal-footer">        
+        <button         
         class="btn btn-warning" 
-        (click)="close()">
+        (click)="guardarCambios()">
             <i class="fas fa-edit"></i> 
             Guardar cambios
         </button>
@@ -393,7 +397,111 @@
         </button>
     </div>
 </ng-template>
-<!-- Fin Registro de Nuevo, Modificacion de un Paquete -->
+<!-- Fin Edicion de un Paquete -->
+
+<!-- Registro de Nuevo Paquete -->
+<ng-template #nuevoPaquete let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title">{{ tituloModalPaquete }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="panel panel-info border">
+            <div class="panel-heading">
+                <div class="row col-md-12">
+                    <div class="col-md-6">
+                        <h4>Paquete: {{paquete.numeroPaquete}}</h4>
+                    </div>
+                    <div class="col-md-6 text-right">
+                        <b>Nro. Formulario {{paquete.numeroFormularioSuppv}}</b>
+                    </div>
+                </div>
+            </div>
+            <div class="panel-body mt-3">
+                <form #myForm="ngForm">
+                    <div class="form-row">
+                        <div class="col-md-12">
+                            <label>Establecimiento de salud:</label>
+                            <select                            
+                            [(ngModel)]="nuevoPaqueteForm.idCentroSalud"
+                            name="idCentroSalud"
+                            class="form form-control">
+                                <option disabled value="0">Seleccione</option>
+                                <option 
+                                *ngFor="let item of establecimientos" 
+                                [ngValue]="item.idCentroSalud">
+                                    {{item.nombreCentroSalud}}
+                                </option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-row">                        
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="genero">Área donde pertenence</label>
+                                <select 
+                                class="form-control" 
+                                [(ngModel)]="nuevoPaqueteForm.id_tipo_paquete" 
+                                name="id_tipo_paquete"
+                                required>
+                                    <option disabled value="0">Seleccione</option>
+                                    <option value="2">RURAL</option>
+                                    <option value="1">URBANO</option>
+                                </select>
+                            </div>   
+                        </div>
+                        <div class="col-md-6">
+                            <label>Fecha control médico:</label>
+                            <input 
+                            [(ngModel)]="nuevoPaqueteForm.fechaControl" 
+                            name="fechaControl"
+                            type="date"
+                            class="form form-control">
+                        </div>
+                    </div>
+                    <div class="form-row col-md-12 text-center">
+                        <div class="col-md-12">
+                            <table class="table mt-3">
+                                <tbody>
+                                    <tr>
+                                        <td colspan="2">
+                                            <b>Rango permitido para el registro de control</b>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Del:</b></td>
+                                        <td>24/03/2023</td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Al:</b></td>
+                                        <td>20/04/2023</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="alert col-md-12 alert-warning mt-3 text-center" role="alert">
+                            <b class="">Fecha límite de recojo del paquete: {{nuevoPaqueteForm.fechaVigente}}</b>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-green" 
+        (click)="guardar()">
+            <i class="fas fa-save"></i> 
+            Guardar
+        </button>        
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin Registro de Nuevo Paquete -->
 
 <!-- Modal finalizar -->
 <ng-template #mFinalizar let-c="close" let-d="dismiss">

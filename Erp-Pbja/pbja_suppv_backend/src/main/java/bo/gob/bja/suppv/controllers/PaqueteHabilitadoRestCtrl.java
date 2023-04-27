@@ -26,6 +26,7 @@ import bo.gob.bja.suppv.entities.AsignacionCentroSalud;
 import bo.gob.bja.suppv.entities.ControlSubsidio;
 import bo.gob.bja.suppv.entities.CronogramaGestacional;
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
+import bo.gob.bja.suppv.entities.Subsidio;
 import bo.gob.bja.suppv.entities.TipoPaquete;
 import bo.gob.bja.suppv.entities.Usuario;
 import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
@@ -33,8 +34,11 @@ import bo.gob.bja.suppv.services.IAsignacionCentroSaludService;
 import bo.gob.bja.suppv.services.IControlSubsidioService;
 import bo.gob.bja.suppv.services.ICronogramaGestacionalService;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
+import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ITipoPaqueteService;
 import bo.gob.bja.suppv.services.IUsuarioService;
+import com.fasterxml.jackson.annotation.Nulls;
+import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 @RequestMapping("/api")
@@ -58,6 +62,9 @@ public class PaqueteHabilitadoRestCtrl {
     @Autowired
     private ICronogramaGestacionalService cronogramaService;
 
+    @Autowired
+    private ISubsidioService subsidioService;
+
     @PostMapping("/paqueteHabilitado")
     public ResponseEntity<?> create(@RequestBody PaqueteHabilitadoDTO paqueteHabilitadoDTO) {
 
@@ -80,7 +87,6 @@ public class PaqueteHabilitadoRestCtrl {
         paqueteHabilitado.setControlSubsidio(controlSubsidio);
 
         paqueteHabilitado.setFechaVigente(paqueteHabilitadoDTO.getFechaVigente());
-        paqueteHabilitado.setNumeroFormularioSuppv(paqueteHabilitadoDTO.getNumeroFormularioSuppv());
         paqueteHabilitado.setNumeroPaquete(nroPaquete);
         paqueteHabilitado.setTipoPaquete(tipoPaquete);
         paqueteHabilitado.setFechaVigente(paqueteHabilitadoDTO.getFechaVigente());
@@ -155,11 +161,11 @@ public class PaqueteHabilitadoRestCtrl {
 
                     paqueteHabilitado.setNumeroPaquete(i);
 
-                    if(indice.equals(-1)) {
+                    if (indice.equals(-1)) {
                         paqueteHabilitado.setEstado("INACTIVO");
                     }
 
-                    if((indice.equals(-1) == false) && i > indice) {
+                    if ((indice.equals(-1) == false) && i > indice) {
                         paqueteHabilitado.setEstado("PENDIENTE");
                     }
 
@@ -178,6 +184,78 @@ public class PaqueteHabilitadoRestCtrl {
 
         response.put("paquetesHabilitado", paquetesHabilitado);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+    }
+
+    @PutMapping("/paqueteHabilitado/{id}")
+    public ResponseEntity<?> update(@RequestBody PaqueteHabilitado paqueteHabilitado, @PathVariable Long id) {
+
+        PaqueteHabilitado paqueteHabilitadoActual = paquetehabilitadoService.findByid(id);
+        PaqueteHabilitado paqueteHabilitadoUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (paqueteHabilitadoActual == null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }
+
+        try {
+            paqueteHabilitadoActual.setFechaVigente(paqueteHabilitado.getFechaVigente());
+            paqueteHabilitadoActual.setAsignacionCentroSalud(paqueteHabilitado.getAsignacionCentroSalud());
+            paqueteHabilitadoActual.setTipoPaquete(paqueteHabilitado.getTipoPaquete());
+
+            paqueteHabilitadoUpdate = paquetehabilitadoService.save(paqueteHabilitadoActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("causa", paqueteHabilitadoUpdate);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+    }
+
+    @PostMapping("/paqueteHabilitado/detalleSubsidio")
+    public ResponseEntity<?> paqueteHabilitado(@RequestBody PaqueteHabilitadoDTO paquetehabilitadoDTO) {
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        
+        PaqueteHabilitado paqueteNew = null;
+        ControlSubsidio controlSubsidioNew = null;
+        Map<String, Object> response = new HashMap<>();
+
+        ControlSubsidio controlSubsidio = new ControlSubsidio();
+        PaqueteHabilitado paqueteHabilitado = new PaqueteHabilitado();
+
+        try {
+            TipoPaquete tipoPaquete = tipoPaqueteService.findById(paquetehabilitadoDTO.getId_tipo_paquete());
+            Subsidio subsidio = subsidioService.findById(paquetehabilitadoDTO.getIdSubsidio());
+            AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionCentroSalud(usuario.getPersona().getIdpersona(), paquetehabilitadoDTO.getIdCentroSalud());
+
+            controlSubsidio.setEstado(true);
+            controlSubsidio.setEstadoControlSubsidio("HABILITADO");
+            controlSubsidio.setFechaControl(paquetehabilitadoDTO.getFechaControl());
+            controlSubsidio.setPrimeraHabilitacion(false);
+            controlSubsidio.setSubsidio(subsidio);
+            controlSubsidioNew = controlSubsidioService.save(controlSubsidio);
+            
+            paqueteHabilitado.setControlSubsidio(controlSubsidioNew);
+            paqueteHabilitado.setEstado("ACTIVO");
+            paqueteHabilitado.setFechaVigente(paquetehabilitadoDTO.getFechaVigente());
+            paqueteHabilitado.setNumeroPaquete(paquetehabilitadoDTO.getNumeroPaquete());
+            paqueteHabilitado.setTipoPaquete(tipoPaquete);
+            paqueteHabilitado.setAsignacionCentroSalud(asignacionCentroSalud);
+            
+            paqueteNew = paquetehabilitadoService.save(paqueteHabilitado);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+        response.put("causa", paqueteNew);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
 }

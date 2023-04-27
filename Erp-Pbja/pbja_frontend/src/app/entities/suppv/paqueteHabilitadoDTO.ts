@@ -1,6 +1,5 @@
 export class PaqueteHabilitadoDTO {
     idPaqueteHabilitado: number;
-    numeroFormularioSuppv: string;
     numeroPaquete: number;
     fechaVigente: string;
     
@@ -9,5 +8,6 @@ export class PaqueteHabilitadoDTO {
     idPersona: number;
     idSubsidio: number;
     id_tipo_paquete:number;
+    fechaControl:string;
 
 }

@@ -34,4 +34,6 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "	s.id_subsidio = :idSubsidio \n"
             + " limit 1", nativeQuery = true)
     PaqueteHabilitado findPrimerPaqueteHabilitadoBySubsidio(Long idSubsidio);
+    
+    
 }

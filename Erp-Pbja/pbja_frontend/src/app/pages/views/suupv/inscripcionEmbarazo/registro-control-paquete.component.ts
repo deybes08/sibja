@@ -205,7 +205,6 @@ export class RegistroControlPaqueteComponent implements OnInit {
     this.paqueteHabilitadoDTO.idControlSubsidio= this.idControlSubsidio;
     this.paqueteHabilitadoDTO.idPersona= this.idpersona;
     this.paqueteHabilitadoDTO.idSubsidio = this.idSubsidio;
-    this.paqueteHabilitadoDTO.numeroFormularioSuppv = this.subsidio.numeroFormularioSuppv;
     this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response) => {
       this.router.navigate(
         [`/personaAutorizada/${this.idpersona}/${this.idSubsidio}`]      

@@ -20,6 +20,9 @@ import { Causa } from '../../../../entities/suppv/causa.';
 import { Municipio } from '../../../../entities/municipio';
 import { Provincia } from '../../../../entities/provincia';
 import { Departamento } from '../../../../entities/departamento';
+import { CentroSaludService } from '../../services/centro-salud/centro-salud.service';
+import { PaqueteHabilitado } from '../../../../entities/suppv/paqueteHabilitado';
+import { PaqueteHabilitadoDTO } from '../../../../entities/suppv/paqueteHabilitadoDTO';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -35,7 +38,7 @@ export class DetalleSubsidioComponent implements OnInit {
   reporteUrl: string;
   tituloReporte: string = 'Reporte ticket subsidio';
   embarazo:Embarazo=new Embarazo();
-  paquete: Paquete;
+  paquete: PaqueteHabilitado;
   subsidio: Subsidio = new Subsidio();
   titular: Titular = new Titular();
   municipio : Municipio = new Municipio();
@@ -53,6 +56,9 @@ export class DetalleSubsidioComponent implements OnInit {
   paqueteHabilitado: any={};
   causas: any;
   causa: Causa=new Causa();
+  establecimientos:any=[];
+  nuevoPaqueteForm:any={};
+  paqueteHabilitadoDTO:PaqueteHabilitadoDTO=new PaqueteHabilitadoDTO();
 
   constructor(
     private ngModal:NgbModal,
@@ -65,6 +71,7 @@ export class DetalleSubsidioComponent implements OnInit {
     private subsidioService: SubsidioService,
     private paqueteHabilitadoService: PaqueteHabilitadoService,
     private causaService: CausaService,
+    private centroSaludService: CentroSaludService
 
   ) {
     this.modalOptions= {
@@ -119,15 +126,19 @@ export class DetalleSubsidioComponent implements OnInit {
     });    
   }
 
-  amPaquete(paquete, mPaquete) {
+  editarPaquete(paquete, mPaquete) {
+    this.listarEstablecimientos();
+    this.ngModal.open(mPaquete, this.modalOptions);       
+    this.tituloModalPaquete = 'Edición del paquete';
+    this.paquete = paquete;
+  
+  }
+
+  nPaquete(paquete, mPaquete) {
+    this.listarEstablecimientos();
     this.ngModal.open(mPaquete, this.modalOptions);
-    if (paquete !== undefined) {
-      this.paquete = paquete;
-      this.tituloModalPaquete = 'Edición del paquete';
-    } else {
-      this.paquete = new Paquete();
-      this.tituloModalPaquete = 'Nuevo paquete';
-    }
+    this.tituloModalPaquete = 'Nuevo paquete';
+    this.paquete = paquete; 
   }
 
   finalizarSubsidio(mFinalizar) {
@@ -137,6 +148,38 @@ export class DetalleSubsidioComponent implements OnInit {
   suspenderSubsidio(mSuspender) {
     this.getCausas();
     this.ngModal.open(mSuspender, this.modalOptions);
+  }
+
+  listarEstablecimientos(){
+    this.centroSaludService.getCentrosSaludAsignadosMedico().subscribe((response)=>{   
+      this.establecimientos = response;
+    });
+  }
+
+  guardar(){
+    console.log(this.nuevoPaqueteForm);
+    this.paqueteHabilitadoDTO.fechaVigente=this.nuevoPaqueteForm.fechaVigente;
+    this.paqueteHabilitadoDTO.idCentroSalud= this.nuevoPaqueteForm.idCentroSalud;
+    this.paqueteHabilitadoDTO.idPersona=this.idpersona;
+    this.paqueteHabilitadoDTO.idSubsidio= this.idSubsidio;
+    this.paqueteHabilitadoDTO.id_tipo_paquete=this.nuevoPaqueteForm.id_tipo_paquete;
+    this.paqueteHabilitadoDTO.numeroPaquete= this.paquete.numeroPaquete;
+    this.paqueteHabilitadoDTO.fechaControl= this.nuevoPaqueteForm.fechaControl;
+    
+    this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{   
+      console.log(response);
+      this.close();
+      this.obtenerPaquete();
+      Swal.fire('El registro se actualizó correctamente', 'Correcto', 'success');
+    });
+  }
+
+  guardarCambios(){
+    this.paqueteHabilitadoService.updatePaqueteHabilitado(this.paquete).subscribe((response)=>{ 
+      this.close();
+      this.obtenerPaquete();
+      Swal.fire('El registro se actualizó correctamente', 'Correcto', 'success');
+    });
   }
 
   //

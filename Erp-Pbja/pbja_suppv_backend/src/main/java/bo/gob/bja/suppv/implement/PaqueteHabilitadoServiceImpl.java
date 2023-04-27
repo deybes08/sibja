@@ -30,4 +30,9 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService {
         return paqueteHabilitadoDao.findPrimerPaqueteHabilitadoBySubsidio(idSubsidio);
     }
 
+    @Override
+    public PaqueteHabilitado findByid(Long id) {
+        return paqueteHabilitadoDao.findById(id).orElse(null);
+    }
+
 }

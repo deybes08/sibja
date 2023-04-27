@@ -10,8 +10,7 @@ public class PaqueteHabilitadoDTO implements Serializable {
 
     @Column(name = "id_paquete_habilitado")
     private Long idPaqueteHabilitado;
-    @Column(name = "numero_formulario_suppv")
-    private String numeroFormularioSuppv;
+    
     @Column(name = "numero_paquete")
     private Integer numeroPaquete;
 
@@ -25,4 +24,8 @@ public class PaqueteHabilitadoDTO implements Serializable {
     private Long idPersona;
     private Long idSubsidio;
     private Long id_tipo_paquete;
+    
+    
+    @Column(name = "fecha_control")
+    private LocalDate fechaControl;
 }
