@@ -83,18 +83,19 @@ public class CronogramaGestacionalRestCtrl {
 
             if(fechaControlMedico.compareTo(fechaSistema) > 0) {
                 response.put("status", 200);
-                response.put("mensaje", "La fecha no es valida, no puede ser una fecha superior a la fecha actual");
+                response.put("mensaje", "La fecha no es valida, la fecha de control es superior a la fecha actual");
             } else {
                 if(fechaControlMedico.isAfter(fecha5toMes) || fechaControlMedico.isEqual(fecha5toMes)) {
     
                     for (EdadGestacional edadGestacional : edadesGestacional) {
-    
                         if(edadGestacional.getDescripcion().equals("8°")){
                             fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(6);
                             fechaHasta = fum.plusWeeks(44);
+                            cronogramaGestacional.setMesGestacion(edadGestacional.getDescripcion() + " mes gestación o más");
                         } else {
                             fechaHasta = fum.plusWeeks(edadGestacional.getSemanaFinal());
                             fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(6);
+                            cronogramaGestacional.setMesGestacion(edadGestacional.getDescripcion() + " mes gestación");
                         }
     
                         if(edadGestacional.getDescripcion().equals("5°")) {
@@ -105,7 +106,6 @@ public class CronogramaGestacionalRestCtrl {
                                 
                                 ) {
                                     cronogramaGestacional.setFechaControl(fechaControlMedico);
-                                    response.put("Quinto:", "es quinto mes");
                                     superaRangoPermitido = false;
                             }
                         }
@@ -118,7 +118,7 @@ public class CronogramaGestacionalRestCtrl {
                                 
                                 ) { 
                                     cronogramaGestacional.setFechaControl(fechaControlMedico);
-                                    response.put("Sexto:", "es sexto mes");
+                                    cronogramaGestacional.setMesGestacion(edadGestacional.getDescripcion() + " mes gestación");
                                     superaRangoPermitido = false;
                             }
                         }
@@ -131,7 +131,7 @@ public class CronogramaGestacionalRestCtrl {
                                 
                                 ) {
                                     cronogramaGestacional.setFechaControl(fechaControlMedico);
-                                    response.put("Sexto:", "es septimo mes");
+                                    cronogramaGestacional.setMesGestacion(edadGestacional.getDescripcion() + " mes gestación");
                                     superaRangoPermitido = false;
                             }
                         }
@@ -145,7 +145,7 @@ public class CronogramaGestacionalRestCtrl {
                                 
                                 ) {
                                     cronogramaGestacional.setFechaControl(fechaControlMedico);
-                                    response.put("Sexto:", "es octavo mes o mas mes");
+                                    cronogramaGestacional.setMesGestacion(edadGestacional.getDescripcion() + " mes gestación");
                                     superaRangoPermitido = false;
                             }
                         }
@@ -164,11 +164,11 @@ public class CronogramaGestacionalRestCtrl {
                     } else {
                         response.put("status", 200);
                         response.put("cronogramaGestacional", cronogramasGestacional);
-                        response.put("mensaje", "Se genero el cronograma correctamente");
+                        response.put("mensaje", "Se generó el cronograma correctamente");
                     }
                 } else {
                     response.put("status", 200);
-                    response.put("mensaje", "La edad gestacional no se encuentra en su 5° mes de gestacion");
+                    response.put("mensaje", "La edad gestacional no se encuentra en su 5° mes de gestación");
                 }
             }
 
