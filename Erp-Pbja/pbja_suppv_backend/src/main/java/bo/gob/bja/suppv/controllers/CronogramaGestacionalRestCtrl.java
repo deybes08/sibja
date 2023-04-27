@@ -63,6 +63,8 @@ public class CronogramaGestacionalRestCtrl {
         LocalDate fecha5toMes = null;
         LocalDate fechaDesde = null;
         LocalDate fechaHasta = null;
+        Boolean superaRangoPermitido = true;
+        LocalDate fechaSistema = LocalDate.now();
         
         LocalDate fechaControlMedico = LocalDate.parse(fechaControl, formatter);
         LocalDate fum = LocalDate.parse(fechaUltimaMenstruacion, formatter);
@@ -79,90 +81,105 @@ public class CronogramaGestacionalRestCtrl {
 
             fecha5toMes = fum.plusWeeks(edadesGestacional.get(0).getSemanaInicial()).minusDays(6);
 
-            if(fechaControlMedico.isAfter(fecha5toMes) || fechaControlMedico.isEqual(fecha5toMes)) {
-
-                for (EdadGestacional edadGestacional : edadesGestacional) {
-
-                    if(edadGestacional.getDescripcion().equals("8°")){
-                        fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(6);
-                        fechaHasta = fum.plusWeeks(44);
-                    } else {
-                        fechaHasta = fum.plusWeeks(edadGestacional.getSemanaFinal());
-                        fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(6);
-                    }
-
-                    if(edadGestacional.getDescripcion().equals("5°")) {
-                        cronogramaGestacional.setNroPaquete(1);
-                        if (
-                            (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
-                            (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
-                            
-                            ) {
-                                cronogramaGestacional.setFechaControl(fechaControlMedico);
-                                response.put("Quinto:", "es quinto mes");
-                        }
-                    }
-
-                    if(edadGestacional.getDescripcion().equals("6°")) {
-                        cronogramaGestacional.setNroPaquete(2);
-                        if (
-                            (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
-                            (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
-                            
-                            ) {
-                                cronogramaGestacional.setFechaControl(fechaControlMedico);
-                                response.put("Sexto:", "es sexto mes");
-                        }
-                    }
-
-                    if(edadGestacional.getDescripcion().equals("7°")) {
-                        cronogramaGestacional.setNroPaquete(3);
-                        if (
-                            (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
-                            (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
-                            
-                            ) {
-                                cronogramaGestacional.setFechaControl(fechaControlMedico);
-                                response.put("Sexto:", "es septimo mes");
-                        }
-                    }
-
-                    if(edadGestacional.getDescripcion().equals("8°")) {
-                        cronogramaGestacional.setNroPaquete(4);
-
-                        if (
-                            (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
-                            (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
-                            
-                            ) {
-                                cronogramaGestacional.setFechaControl(fechaControlMedico);
-                                response.put("Sexto:", "es octavo mes o mas mes");
-                        }
-                    }
-
-                    if(edadGestacional.getDescripcion().equals("9°") == false) {
-                        cronogramaGestacional.setDesde(fechaDesde);
-                        cronogramaGestacional.setHasta(fechaHasta);
-                        cronogramasGestacional.add(cronogramaGestacional);
-                        cronogramaGestacional = new CronogramaGestacional();
-                    }
-                }
-
+            if(fechaControlMedico.compareTo(fechaSistema) > 0) {
                 response.put("status", 200);
-                response.put("cronogramaGestacional", cronogramasGestacional);
-                response.put("mensaje", "Se genero el cronograma correctamente");
-                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+                response.put("mensaje", "La fecha no es valida, no puede ser una fecha superior a la fecha actual");
             } else {
-                response.put("status", 200);
-                response.put("mensaje", "no esta en su 5° mes de gestacion");
-                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+                if(fechaControlMedico.isAfter(fecha5toMes) || fechaControlMedico.isEqual(fecha5toMes)) {
+    
+                    for (EdadGestacional edadGestacional : edadesGestacional) {
+    
+                        if(edadGestacional.getDescripcion().equals("8°")){
+                            fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(6);
+                            fechaHasta = fum.plusWeeks(44);
+                        } else {
+                            fechaHasta = fum.plusWeeks(edadGestacional.getSemanaFinal());
+                            fechaDesde = fum.plusWeeks(edadGestacional.getSemanaInicial()).minusDays(6);
+                        }
+    
+                        if(edadGestacional.getDescripcion().equals("5°")) {
+                            cronogramaGestacional.setNroPaquete(1);
+                            if (
+                                (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
+                                (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
+                                
+                                ) {
+                                    cronogramaGestacional.setFechaControl(fechaControlMedico);
+                                    response.put("Quinto:", "es quinto mes");
+                                    superaRangoPermitido = false;
+                            }
+                        }
+    
+                        if(edadGestacional.getDescripcion().equals("6°")) {
+                            cronogramaGestacional.setNroPaquete(2);
+                            if (
+                                (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
+                                (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
+                                
+                                ) { 
+                                    cronogramaGestacional.setFechaControl(fechaControlMedico);
+                                    response.put("Sexto:", "es sexto mes");
+                                    superaRangoPermitido = false;
+                            }
+                        }
+    
+                        if(edadGestacional.getDescripcion().equals("7°")) {
+                            cronogramaGestacional.setNroPaquete(3);
+                            if (
+                                (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
+                                (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
+                                
+                                ) {
+                                    cronogramaGestacional.setFechaControl(fechaControlMedico);
+                                    response.put("Sexto:", "es septimo mes");
+                                    superaRangoPermitido = false;
+                            }
+                        }
+    
+                        if(edadGestacional.getDescripcion().equals("8°")) {
+                            cronogramaGestacional.setNroPaquete(4);
+    
+                            if (
+                                (fechaControlMedico.compareTo(fechaDesde) > 0 || fechaControlMedico.compareTo(fechaDesde) == 0) &&
+                                (fechaControlMedico.compareTo(fechaHasta) < 0 || fechaControlMedico.compareTo(fechaHasta) == 0)  
+                                
+                                ) {
+                                    cronogramaGestacional.setFechaControl(fechaControlMedico);
+                                    response.put("Sexto:", "es octavo mes o mas mes");
+                                    superaRangoPermitido = false;
+                            }
+                        }
+    
+                        if(edadGestacional.getDescripcion().equals("9°") == false) {
+                            cronogramaGestacional.setDesde(fechaDesde);
+                            cronogramaGestacional.setHasta(fechaHasta);
+                            cronogramasGestacional.add(cronogramaGestacional);
+                            cronogramaGestacional = new CronogramaGestacional();
+                        }
+                    }
+    
+                    if(superaRangoPermitido == true) {
+                        response.put("status", 200);
+                        response.put("mensaje", "La fecha de control supera el rango permito para la edad gestacional, verifique la fecha de control por favor.");
+                    } else {
+                        response.put("status", 200);
+                        response.put("cronogramaGestacional", cronogramasGestacional);
+                        response.put("mensaje", "Se genero el cronograma correctamente");
+                    }
+                } else {
+                    response.put("status", 200);
+                    response.put("mensaje", "La edad gestacional no se encuentra en su 5° mes de gestacion");
+                }
             }
+
 
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
+
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
     }
     
     @PostMapping("/cronogramaGestacional/{id}")
