@@ -118,7 +118,6 @@ public class CronogramaGestacionalRestCtrl {
                                 
                                 ) { 
                                     cronogramaGestacional.setFechaControl(fechaControlMedico);
-                                    cronogramaGestacional.setMesGestacion(edadGestacional.getDescripcion() + " mes gestación");
                                     superaRangoPermitido = false;
                             }
                         }
@@ -131,7 +130,6 @@ public class CronogramaGestacionalRestCtrl {
                                 
                                 ) {
                                     cronogramaGestacional.setFechaControl(fechaControlMedico);
-                                    cronogramaGestacional.setMesGestacion(edadGestacional.getDescripcion() + " mes gestación");
                                     superaRangoPermitido = false;
                             }
                         }
@@ -145,7 +143,6 @@ public class CronogramaGestacionalRestCtrl {
                                 
                                 ) {
                                     cronogramaGestacional.setFechaControl(fechaControlMedico);
-                                    cronogramaGestacional.setMesGestacion(edadGestacional.getDescripcion() + " mes gestación");
                                     superaRangoPermitido = false;
                             }
                         }
