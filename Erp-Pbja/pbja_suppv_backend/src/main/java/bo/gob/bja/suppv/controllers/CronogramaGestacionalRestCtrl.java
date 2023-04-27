@@ -82,6 +82,7 @@ public class CronogramaGestacionalRestCtrl {
             fecha5toMes = fum.plusWeeks(edadesGestacional.get(0).getSemanaInicial()).minusDays(6);
 
             if(fechaControlMedico.compareTo(fechaSistema) > 0) {
+                response.put("codigo", 0);
                 response.put("status", 200);
                 response.put("mensaje", "La fecha no es valida, la fecha de control es superior a la fecha actual");
             } else {
@@ -156,14 +157,17 @@ public class CronogramaGestacionalRestCtrl {
                     }
     
                     if(superaRangoPermitido == true) {
+                        response.put("codigo", 0);
                         response.put("status", 200);
                         response.put("mensaje", "La fecha de control supera el rango permito para la edad gestacional, verifique la fecha de control por favor.");
                     } else {
+                        response.put("codigo", 1);
                         response.put("status", 200);
                         response.put("cronogramaGestacional", cronogramasGestacional);
                         response.put("mensaje", "Se generó el cronograma correctamente");
                     }
                 } else {
+                    response.put("codigo", 0);
                     response.put("status", 200);
                     response.put("mensaje", "La edad gestacional no se encuentra en su 5° mes de gestación");
                 }
