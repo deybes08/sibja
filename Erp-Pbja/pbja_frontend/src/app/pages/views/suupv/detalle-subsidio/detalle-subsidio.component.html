@@ -338,6 +338,7 @@
                                 class="form-control" 
                                 [(ngModel)]="paquete.tipoPaquete.idTipoPaquete" 
                                 name="id_tipo_paquete"
+                                (change)="calcularFechaVigente(paquete.tipoPaquete.idTipoPaquete, paquete.controlSubsidio.fechaControl)"      
                                 required>
                                     <option disabled value="0">Seleccione</option>
                                     <option value="2">RURAL</option>
@@ -348,6 +349,7 @@
                         <div class="col-md-6">
                             <label>Fecha control médico:</label>
                             <input 
+                            (change)="calcularFechaVigente(paquete.tipoPaquete.idTipoPaquete, paquete.controlSubsidio.fechaControl)"      
                             [(ngModel)]="paquete.controlSubsidio.fechaControl" 
                             name="fechaControl"
                             type="date"
@@ -442,6 +444,7 @@
                                 class="form-control" 
                                 [(ngModel)]="nuevoPaqueteForm.id_tipo_paquete" 
                                 name="id_tipo_paquete"
+                                (change)="calcularFechaVigente(nuevoPaqueteForm.id_tipo_paquete, nuevoPaqueteForm.fechaControl)"      
                                 required>
                                     <option disabled value="0">Seleccione</option>
                                     <option value="2">RURAL</option>
@@ -452,6 +455,7 @@
                         <div class="col-md-6">
                             <label>Fecha control médico:</label>
                             <input 
+                            (change)="calcularFechaVigente(nuevoPaqueteForm.id_tipo_paquete, nuevoPaqueteForm.fechaControl)"
                             [(ngModel)]="nuevoPaqueteForm.fechaControl" 
                             name="fechaControl"
                             type="date"

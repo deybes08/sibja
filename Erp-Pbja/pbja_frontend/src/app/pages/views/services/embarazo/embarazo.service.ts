@@ -58,6 +58,10 @@ export class EmbarazoService {
   getEmbarazoIdSubsidio(id:number): Observable<any> {
     return this.http.get<any>(`${this.host}/getEmbarazoIdSubsidio/${id}`);
   }
- 
+
+  getEmbarazoDetalleIdSubsidio(id:number): Observable<any> {
+    return this.http.get<any>(`${this.host}/getEmbarazoDetalleIdSubsidio/${id}`);
+  }
+  
 
 }

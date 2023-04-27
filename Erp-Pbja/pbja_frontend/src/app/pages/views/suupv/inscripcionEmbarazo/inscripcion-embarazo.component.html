@@ -226,7 +226,7 @@
                                                 </div>
                                                 <div class="row" [hidden]="!verCronograma">
                                                     <div class="col-md-12 text-right">
-                                                        <a class="btn btn-success text-white" (click)="registrarEmbarazo()"> Aceptar Cronograma >></a>
+                                                        <a class="btn btn-success text-white" (click)="registrarEmbarazo()" [hidden]="!cronograma.length>0"> Aceptar Cronograma >></a>
                                                     </div>                                                    
                                                 </div>                                                
                                             </div>

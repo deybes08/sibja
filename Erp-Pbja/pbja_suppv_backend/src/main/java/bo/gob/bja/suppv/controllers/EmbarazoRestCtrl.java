@@ -167,11 +167,20 @@ public class EmbarazoRestCtrl {
 
     @GetMapping("/embarazo/getEmbarazoIdSubsidio/{id}")
     public ResponseEntity<?> getEmbarazoIdSubsidio(@PathVariable Long id) {
+        Map<String, Object> response = new HashMap<>(); 
+        response.put("embarazo", embarazoService.findEmbarazoByIdSubsidio(id));
+        response.put("subsidio", subsidioService.findById(id));           
+
+        return new ResponseEntity<>(response, HttpStatus.OK);
+    }
+    
+    @GetMapping("/embarazo/getEmbarazoDetalleIdSubsidio/{id}")
+    public ResponseEntity<?> getEmbarazoDetalleIdSubsidio(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();
        
         PaqueteHabilitado paqueteHabilitado = paqueteHabilitadoService.findPrimerPaqueteHabilitadoBySubsidio(id);
         AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findById(paqueteHabilitado.getAsignacionCentroSalud().getIdAsignacionCentrosalud());
-        Municipio municipio = municipioService.findById(asignacionCentroSalud.getCentroSalud().getMunicipio().getIdMunicipio());
+        //Municipio municipio = municipioService.findById(asignacionCentroSalud.getCentroSalud().getMunicipio().getIdMunicipio());
 
         response.put("embarazo", embarazoService.findEmbarazoByIdSubsidio(id));
         response.put("subsidio", subsidioService.findById(id));

@@ -109,7 +109,7 @@ export class DetalleSubsidioComponent implements OnInit {
   } 
 
   obtenerEmbarazo(){
-    this.embarazoService.getEmbarazoIdSubsidio(this.idSubsidio).subscribe((response) => {
+    this.embarazoService.getEmbarazoDetalleIdSubsidio(this.idSubsidio).subscribe((response) => {
       this.embarazo = response.embarazo;
       this.subsidio = response.subsidio;
       this.titular = response.titular;
@@ -124,6 +124,13 @@ export class DetalleSubsidioComponent implements OnInit {
       this.paqueteHabilitado = response.paquetesHabilitado;
       console.log(response.paquetesHabilitado);
     });    
+  }
+
+  calcularFechaVigente(id, fechaControl){
+    this.paqueteHabilitadoService.calcularFechaVigencia(id, fechaControl).subscribe((response) => {
+      this.paquete.fechaVigente = response.fechaVigente;
+      this.nuevoPaqueteForm.fechaVigente= response.fechaVigente;
+    });       
   }
 
   editarPaquete(paquete, mPaquete) {
@@ -170,7 +177,7 @@ export class DetalleSubsidioComponent implements OnInit {
       console.log(response);
       this.close();
       this.obtenerPaquete();
-      Swal.fire('El registro se actualizó correctamente', 'Correcto', 'success');
+      Swal.fire('Correcto', 'Se registró correctamente', 'success');
     });
   }
 
@@ -178,7 +185,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.paqueteHabilitadoService.updatePaqueteHabilitado(this.paquete).subscribe((response)=>{ 
       this.close();
       this.obtenerPaquete();
-      Swal.fire('El registro se actualizó correctamente', 'Correcto', 'success');
+      Swal.fire('Correcto', 'Se actualizó correctamente', 'success');
     });
   }
 
