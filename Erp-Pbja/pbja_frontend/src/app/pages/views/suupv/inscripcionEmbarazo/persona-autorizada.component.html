@@ -81,7 +81,8 @@
                                                 class="form-control" 
                                                 name="fechanacimiento" 
                                                 [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
-                                                placeholder="Ingrese Fecha de Nacimiento">
+                                                placeholder="Ingrese Fecha de Nacimiento"
+                                                (keyup.enter)="buscarPersonaAutorizada()">
                                             <span class="input-group-append">
                                                 <button 
                                                 class="btn btn-info" 

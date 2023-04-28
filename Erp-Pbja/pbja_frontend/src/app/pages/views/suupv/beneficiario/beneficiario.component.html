@@ -21,19 +21,20 @@
                         [(ngModel)]="buscarBeneficiario.complemento"
                         name="complemento" 
                         class="form-control"
-                        placeholder="Complemento"
+                        placeholder="Complemento"                        
                     >
                     <input 
                     type="date" 
                     class="form-control" 
                     name="fechanacimiento" 
                     [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
-                    placeholder="Ingrese Fecha de Nacimiento">
+                    placeholder="Ingrese Fecha de Nacimiento"
+                    (keyup.enter)="getBeneficiario()">
                     <span class="input-group-append">
                         <button 
                         class="btn btn-info" 
                         type="button" 
-                        (click)="getBeneficiario()"
+                        (click)="getBeneficiario()"                        
                         [disabled]="!buscarBeneficiario.fechaNacimiento || !buscarBeneficiario.nroDocumento">
                             <i class="fa fa-search"></i>
                         </button>
