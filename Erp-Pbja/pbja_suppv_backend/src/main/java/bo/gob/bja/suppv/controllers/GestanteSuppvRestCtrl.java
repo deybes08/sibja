@@ -255,7 +255,7 @@ public class GestanteSuppvRestCtrl {
         if(edad.getYears()<18){
             mensaje = "BENEFICIARIA MENOR DE EDAD";
         }
-        else if(edad.getYears() > 19){
+        else if(edad.getYears() > 35){
             mensaje = "BENEFICIARIA MAYOR DE EDAD";
         }
         else{
