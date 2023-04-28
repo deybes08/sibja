@@ -179,7 +179,6 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   validarCamposTipoDocumento(tipoDocumento) {
-    console.log(tipoDocumento.idTipoDocumento);
     if(tipoDocumento.idTipoDocumento == 3){
       this.verElementosExtranjero=true;
     }else{
