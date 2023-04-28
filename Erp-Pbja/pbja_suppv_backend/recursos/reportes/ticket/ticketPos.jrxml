@@ -1,11 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<!-- Created with Jaspersoft Studio version 6.20.1.final using JasperReports Library version 6.20.1-7584acb244139816654f64e2fd57a00d3e31921e  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ticketPos" pageWidth="209" pageHeight="311" columnWidth="181" leftMargin="14" rightMargin="14" topMargin="14" bottomMargin="14" uuid="62cbcf37-9d20-42d5-a1db-3ac9f760f740">
-	<property name="com.jaspersoft.studio.data.sql.tables">
-		<![CDATA[bnVjbGVvLmdlc3Rpb24gLDE1LDE1LDVhM2M5N2IzLTBiMjItNGU3NC05ZjhkLWU4N2E5MjFmNGY1
-Yzs=]]>
-	</property>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="BJApostgres"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
 	<property name="com.jaspersoft.studio.unit." value="cm"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="cm"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="cm"/>
@@ -16,68 +13,82 @@ Yzs=]]>
 	<property name="com.jaspersoft.studio.unit.columnWidth" value="cm"/>
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="cm"/>
 	<parameter name="dirlogo" class="java.lang.String"/>
+	<parameter name="idPaqueteHabilitado" class="java.lang.Long"/>
 	<queryString language="SQL">
-		<![CDATA[SELECT id_gestion,
-	estado,
-	gestion,
-	estado_registro,
-	fecha_creacion,
-	fecha_modificacion,
-	host_creacion,
-	host_modificacion,
-	usuario_creacion,
-	usuario_modificacion
-FROM nucleo.gestion]]>
+		<![CDATA[select 
+concat(p.nombres, ' ',p.primer_apellido, ' ',p.segundo_apellido) as beneficiaria, 
+concat(p.nro_documento,' ', p.complemento,' ', p."extension") as nro_documento,
+s.numero_formulario_suppv, ph.numero_paquete, cast(cs.fecha_control as text) fecha_contro,
+cast(ph.fecha_vigente as text) fecha_vigente,
+cast(cg.desde as text) desde, cast(cg.hasta as text) hasta, cg.mes_gestacion, cs2.nombre_centro_salud, 
+concat(p2.nombres, ' ',p2.primer_apellido, ' ',p2.segundo_apellido) as usuario
+from subsidio.paquete_habilitado ph 
+join subsidio.control_subsidio cs on ph.idcontrolsubsidio  = cs.id_control_subsidio 
+join subsidio.subsidio s on s.id_subsidio = cs.idsubsidio 
+join rrhh.asignacion_centro_salud acs on ph.id_asignacion_centrosalud = acs.id_asignacion_centrosalud 
+join nucleo.centro_salud cs2  on acs.id_centro_salud = cs2.id_centro_salud 
+join nucleo_bono.embarazo e on e.id_inscripcion = s.idinscripcion 
+join nucleo_bono.beneficiario_condicion bc on bc.id_beneficiario_condicion = e.id_beneficiario_condicion 
+join nucleo.persona p on p.idpersona = bc.idpersona
+join nucleo_bono.cronograma_gestacional cg on cg.id_subsidio = s.id_subsidio 
+join rrhh.documento_asignacion da on da.id_documento_asignacion = acs.id_documento_asignacion 
+join nucleo.persona p2 on p2.idpersona = da.idpersona 
+where ph.id_paquete_habilitado =   $P{idPaqueteHabilitado} 
+and cg.nro_paquete = ph.numero_paquete 
+
+
+]]>
 	</queryString>
-	<field name="gestion" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="gestion"/>
-		<property name="com.jaspersoft.studio.field.label" value="gestion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="gestion"/>
+	<field name="beneficiaria" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="beneficiaria"/>
+		<property name="com.jaspersoft.studio.field.label" value="beneficiaria"/>
 	</field>
-	<field name="estado" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="estado"/>
-		<property name="com.jaspersoft.studio.field.label" value="estado"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="gestion"/>
+	<field name="nro_documento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nro_documento"/>
+		<property name="com.jaspersoft.studio.field.label" value="nro_documento"/>
 	</field>
-	<field name="estado_registro" class="java.lang.Boolean">
-		<property name="com.jaspersoft.studio.field.name" value="estado_registro"/>
-		<property name="com.jaspersoft.studio.field.label" value="estado_registro"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="gestion"/>
+	<field name="numero_formulario_suppv" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="numero_formulario_suppv"/>
+		<property name="com.jaspersoft.studio.field.label" value="numero_formulario_suppv"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="subsidio"/>
 	</field>
-	<field name="id_gestion" class="java.lang.Long">
-		<property name="com.jaspersoft.studio.field.name" value="id_gestion"/>
-		<property name="com.jaspersoft.studio.field.label" value="id_gestion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="gestion"/>
+	<field name="numero_paquete" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="numero_paquete"/>
+		<property name="com.jaspersoft.studio.field.label" value="numero_paquete"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="paquete_habilitado"/>
 	</field>
-	<field name="fecha_creacion" class="java.sql.Timestamp">
-		<property name="com.jaspersoft.studio.field.name" value="fecha_creacion"/>
-		<property name="com.jaspersoft.studio.field.label" value="fecha_creacion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="gestion"/>
+	<field name="fecha_contro" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_contro"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_contro"/>
 	</field>
-	<field name="fecha_modificacion" class="java.sql.Timestamp">
-		<property name="com.jaspersoft.studio.field.name" value="fecha_modificacion"/>
-		<property name="com.jaspersoft.studio.field.label" value="fecha_modificacion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="gestion"/>
+	<field name="fecha_vigente" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_vigente"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_vigente"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="paquete_habilitado"/>
 	</field>
-	<field name="host_creacion" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="host_creacion"/>
-		<property name="com.jaspersoft.studio.field.label" value="host_creacion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="gestion"/>
+	<field name="desde" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="desde"/>
+		<property name="com.jaspersoft.studio.field.label" value="desde"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_gestacional"/>
 	</field>
-	<field name="host_modificacion" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="host_modificacion"/>
-		<property name="com.jaspersoft.studio.field.label" value="host_modificacion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="gestion"/>
+	<field name="hasta" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="hasta"/>
+		<property name="com.jaspersoft.studio.field.label" value="hasta"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_gestacional"/>
 	</field>
-	<field name="usuario_creacion" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="usuario_creacion"/>
-		<property name="com.jaspersoft.studio.field.label" value="usuario_creacion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="gestion"/>
+	<field name="mes_gestacion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="mes_gestacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="mes_gestacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_gestacional"/>
 	</field>
-	<field name="usuario_modificacion" class="java.lang.String">
-		<property name="com.jaspersoft.studio.field.name" value="usuario_modificacion"/>
-		<property name="com.jaspersoft.studio.field.label" value="usuario_modificacion"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="gestion"/>
+	<field name="nombre_centro_salud" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre_centro_salud"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre_centro_salud"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="centro_salud"/>
+	</field>
+	<field name="usuario" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="usuario"/>
+		<property name="com.jaspersoft.studio.field.label" value="usuario"/>
 	</field>
 	<variable name="fechaHora" class="java.lang.String">
 		<variableExpression><![CDATA[DAY(new java.util.Date())]]></variableExpression>
@@ -88,25 +99,25 @@ FROM nucleo.gestion]]>
 	<title>
 		<band height="50" splitType="Stretch">
 			<staticText>
-				<reportElement x="0" y="12" width="127" height="12" uuid="673c0ff2-f472-40ba-8bd8-9d94362f8768">
+				<reportElement x="0" y="12" width="110" height="12" uuid="673c0ff2-f472-40ba-8bd8-9d94362f8768">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center">
-					<font size="8"/>
+				<textElement textAlignment="Left">
+					<font size="6" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Ministerio de Salud y Deportes]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="0" y="24" width="127" height="12" uuid="e4912ad3-5bc9-41ce-b971-d0fae41d4092">
+				<reportElement x="0" y="24" width="110" height="12" uuid="e4912ad3-5bc9-41ce-b971-d0fae41d4092">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center">
-					<font size="8"/>
+				<textElement textAlignment="Left">
+					<font size="6" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Programa Bono Juana Azurduy]]></text>
 			</staticText>
 			<image scaleImage="FillFrame" vAlign="Middle" isLazy="true">
-				<reportElement positionType="Float" x="127" y="0" width="54" height="50" uuid="ced6712a-99cf-4259-a7e6-01cbb7f9fa08">
+				<reportElement positionType="Float" x="110" y="0" width="69" height="50" uuid="ced6712a-99cf-4259-a7e6-01cbb7f9fa08">
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -136,7 +147,7 @@ FROM nucleo.gestion]]>
 					<textElement textAlignment="Center">
 						<font size="8"/>
 					</textElement>
-					<textFieldExpression><![CDATA["VIRGINIA MAMANI HILARI"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{beneficiaria}]]></textFieldExpression>
 				</textField>
 				<textField>
 					<reportElement x="2" y="12" width="173" height="13" uuid="bdea38bd-3e90-45c2-a750-44cd5341029e">
@@ -145,7 +156,7 @@ FROM nucleo.gestion]]>
 					<textElement textAlignment="Center">
 						<font size="10"/>
 					</textElement>
-					<textFieldExpression><![CDATA["4 | 8° al 9°  "+" Mes Gestación"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{numero_formulario_suppv}+" | " +$F{mes_gestacion}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<textField>
@@ -155,7 +166,7 @@ FROM nucleo.gestion]]>
 				<textElement textAlignment="Center">
 					<font size="12"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Nro. Formulario : "+"98745"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Nro. Formulario : "+$F{numero_formulario_suppv}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="2" y="42" width="177" height="12" uuid="58da9480-0824-4eb0-814e-18bcde242ef5">
@@ -169,18 +180,18 @@ FROM nucleo.gestion]]>
 		</band>
 	</columnHeader>
 	<columnFooter>
-		<band height="167">
+		<band height="169">
 			<textField>
 				<reportElement x="1" y="150" width="180" height="13" uuid="c67fcb64-3649-49aa-ab74-f5a3998c5656">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textFieldExpression><![CDATA["DINORA LEONELA ANDIA SURCO"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{usuario}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="1" y="124" width="180" height="13" uuid="0a1e4c91-1c52-406d-9df9-00fd2c1554a6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textFieldExpression><![CDATA["P.S. BELLA VISTA - LA PAZ"]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{nombre_centro_salud}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="1" y="111" width="180" height="13" uuid="56ffae7a-f4db-486d-8208-fd09611e36c1">
@@ -202,40 +213,14 @@ FROM nucleo.gestion]]>
 			</staticText>
 			<frame>
 				<reportElement x="0" y="34" width="180" height="76" uuid="2f1652bb-8dc8-4e59-8fbd-b365bc895d14"/>
-				<textField>
-					<reportElement x="19" y="60" width="57" height="13" uuid="31a91b80-d825-4a20-9679-32b07de72e5a">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<textElement textAlignment="Center"/>
-					<textFieldExpression><![CDATA["28/10/2023"]]></textFieldExpression>
-				</textField>
 				<componentElement>
-					<reportElement x="99" y="1" width="74" height="74" uuid="2102a8e3-c954-4109-a4b5-b9d4adc25da1">
+					<reportElement key="" x="50" y="1" width="74" height="74" uuid="2102a8e3-c954-4109-a4b5-b9d4adc25da1">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
 						<jr:codeExpression><![CDATA["123456789123456789123456789"]]></jr:codeExpression>
 					</jr:QRCode>
 				</componentElement>
-				<staticText>
-					<reportElement x="19" y="45" width="57" height="15" uuid="91b73393-de17-4d90-90b1-cbea2c528873">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<text><![CDATA[Al]]></text>
-				</staticText>
-				<textField>
-					<reportElement x="19" y="25" width="57" height="13" uuid="3ab8b9d3-5a20-4c04-941e-f34774fe385a">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<textElement textAlignment="Center"/>
-					<textFieldExpression><![CDATA["09/07/2022"]]></textFieldExpression>
-				</textField>
-				<staticText>
-					<reportElement x="19" y="10" width="57" height="15" uuid="8858a30c-d763-4aea-a899-9a059b4a3f7e">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<text><![CDATA[Del]]></text>
-				</staticText>
 				<line>
 					<reportElement x="0" y="75" width="180" height="1" uuid="1980db14-2a56-4655-90ad-3e418e7c2420">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -265,7 +250,7 @@ FROM nucleo.gestion]]>
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center"/>
-					<textFieldExpression><![CDATA["17/08/2023"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{fecha_vigente}]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>

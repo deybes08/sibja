@@ -190,18 +190,18 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   //
-  getCargarReporte(mPdf) {
+  getCargarReporte(mPdf,idPaqueteHabilitado) {
     this.ngModal.open(mPdf, this.modalOptionsPdf);
     this.cargandoReporte = true;
-    this.deletehijo();
+    this.deletehijo(idPaqueteHabilitado);
   }
 
-  deletehijo() {
+  deletehijo(idPaqueteHabilitado) {
     const removetag = document.getElementById('pdfvizualizador');
     while (removetag.firstChild) {
       removetag.removeChild(removetag.firstChild);
     }
-    this.getReporteTicketSubsidio();
+    this.getReporteTicketSubsidio(idPaqueteHabilitado);
   }
 
   getCargarReporteBeneficiaria(mPdfBeneficiaria) {
@@ -233,8 +233,8 @@ export class DetalleSubsidioComponent implements OnInit {
     });
   }
 
-  getReporteTicketSubsidio() {    
-    this.reporteTicketService.getReporteTicketSubsidioPdf().pipe(
+  getReporteTicketSubsidio(idPaqueteHabilitado) {    
+    this.reporteTicketService.getReporteTicketSubsidioPdf(idPaqueteHabilitado).pipe(
       catchError(e => {
         Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargandoReporte = false;

@@ -77,7 +77,6 @@ export class InscripcionEmbarazoComponent implements OnInit {
       this.beneficiario.menorDeEdadMensaje = response.menorDeEdadMensaje;
       this.beneficiario.edadPersona = response.edadPersona;
       this.listarEmbarazos(this.beneficiario.idBeneficiarioMigrado);
-      //this.listarEmbarazos(1000000);
     });
   }
 
@@ -110,9 +109,13 @@ export class InscripcionEmbarazoComponent implements OnInit {
   generarCronograma() {
     this.cronograma = [];
     this.cronogramaGestacionalService.getCronograma(this.fechaControl, this.embarazo.fechaUltimaMenstruacion).subscribe((response) => {
-      this.cronograma = response.cronogramaGestacional;
-      console.table(this.cronograma);
-      this.verCronograma = true;
+      if(response.codigo==1){
+        this.cronograma = response.cronogramaGestacional;
+        this.verCronograma = true;
+      }else{
+        Swal.fire('Error', response.mensaje, 'error');
+      }
+      
     });    
   }
 

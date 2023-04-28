@@ -11,7 +11,7 @@ public interface ICronogramaGestacionalDao extends JpaRepository<CronogramaGesta
     @Query(
             value = "select *\n"
             + "from nucleo_bono.cronograma_gestacional cg \n"
-            + "where id_subsidio = :id and fechacontrol notnull",
+            + "where id_subsidio = :id and fecha_control notnull",
             nativeQuery = true)
     List<CronogramaGestacional> findRangoPaquete(Long id);
 }

@@ -13,7 +13,7 @@ export class ReporteTicketService {
   
   constructor(private http: HttpClient) { }
 
-  getReporteTicketSubsidioPdf(): Observable<any> {
-    return this.http.get<any>(`${this.host}`, httpOptionsPDF);
+  getReporteTicketSubsidioPdf(idPaqueteHabilitado:number): Observable<any> {
+    return this.http.get<any>(`${this.host}/${idPaqueteHabilitado}`, httpOptionsPDF);
   }
 }
