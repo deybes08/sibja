@@ -70,6 +70,5 @@ public class Persona implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_tipo_documento")
     private TipoDocumento tipoDocumento;
-    private String type_class;
 
 }
