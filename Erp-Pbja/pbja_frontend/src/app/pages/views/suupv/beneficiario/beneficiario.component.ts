@@ -56,8 +56,10 @@ export class BeneficiarioComponent implements OnInit {
   origen: string;
   carga: Boolean = false;
   verSubsidio: Boolean = false;
-  verElementosCi: Boolean = false;
+  verElementosComplemento: Boolean = false;
+  verElementosExpedido: Boolean = false;
   verTablaBeneficiarios: Boolean = false;
+  verElementosExtranjero: Boolean = false;
 
   constructor(
     private ngModal: NgbModal,
@@ -80,10 +82,6 @@ export class BeneficiarioComponent implements OnInit {
 
   ngOnInit() {
     this.estadoBoton = true;
-
-    this.getAllTipoDocumentos();
-    this.getAllGenero();
-    this.getAllPais();
   }
 
   getBeneficiario() {
@@ -163,6 +161,9 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   verificarGestante(item, verificar) {
+    this.getAllTipoDocumentos();
+    this.getAllGenero();
+    this.getAllPais();
     this.tituloModal = "Verificar Datos de la Gestante";
     this.beneficiario = item;  
 
@@ -178,16 +179,29 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   validarCamposTipoDocumento(tipoDocumento) {
+    if(tipoDocumento.idTipoDocumento == 3){
+      this.verElementosExtranjero=true;
+    }else{
+      this.verElementosExtranjero=false;
+    }
     if(tipoDocumento.idTipoDocumento == 1) {
-      this.verElementosCi = true;
-    } else {
-      this.verElementosCi = false;
+      this.verElementosComplemento = true;
+      this.verElementosExpedido = true;
+    } else if(tipoDocumento.idTipoDocumento == 5 || tipoDocumento.idTipoDocumento == 4){
+      this.verElementosComplemento = true;
+      this.verElementosExpedido = false;
+    }else {
+      this.verElementosComplemento = false;
+      this.verElementosExpedido = false;
       this.beneficiario.complemento = '';
       this.beneficiario.extension = '';
     }
   }
 
   createBeneficiario(): void {
+    this.getAllTipoDocumentos();
+    this.getAllGenero();
+    this.getAllPais();
     this.beneficiarioService.createBeneficiario(this.beneficiario).subscribe((response) => {
       this.ngModal.dismissAll();
       this.getBeneficiario();

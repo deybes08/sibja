@@ -21,19 +21,20 @@
                         [(ngModel)]="buscarBeneficiario.complemento"
                         name="complemento" 
                         class="form-control"
-                        placeholder="Complemento"
+                        placeholder="Complemento"                        
                     >
                     <input 
                     type="date" 
                     class="form-control" 
                     name="fechanacimiento" 
                     [(ngModel)]="buscarBeneficiario.fechaNacimiento" 
-                    placeholder="Ingrese Fecha de Nacimiento">
+                    placeholder="Ingrese Fecha de Nacimiento"
+                    (keyup.enter)="getBeneficiario()">
                     <span class="input-group-append">
                         <button 
                         class="btn btn-info" 
                         type="button" 
-                        (click)="getBeneficiario()"
+                        (click)="getBeneficiario()"                        
                         [disabled]="!buscarBeneficiario.fechaNacimiento || !buscarBeneficiario.nroDocumento">
                             <i class="fa fa-search"></i>
                         </button>
@@ -244,32 +245,33 @@
                                     <label class="font-weight-bold">
                                         Nro Documento:
                                     </label>
-                                    <input
-                                    type="text" 
-                                    [(ngModel)]="beneficiario.nroDocumento"
-                                    name="documento" 
-                                    class="form-control"
-                                    placeholder="Documento" 
-                                    #documento="ngModel"
-                                    [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
-                                    'is-valid':documento?.valid}" 
-                                    (ngModelChange)="beneficiario.nroDocumento = $event.toUpperCase()"  
-                                    readonly
-                                    required>
+                                    <div class="input-group">                                        
+                                        <div class="input-group-prepend" *ngIf="verElementosExtranjero">
+                                          <span class="input-group-text">E -</span>
+                                        </div>
+                                        <input
+                                        type="text" 
+                                        [(ngModel)]="beneficiario.nroDocumento"
+                                        name="documento" 
+                                        class="form-control"
+                                        placeholder="Documento" 
+                                        #documento="ngModel"
+                                        [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
+                                        'is-valid':documento?.valid}" 
+                                        (ngModelChange)="beneficiario.nroDocumento = $event.toUpperCase()"  
+                                        readonly
+                                        required>
+                                    </div>
+                                    
                                     <div class="invalid-feedback">
                                         <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
                                     </div>
                                 </div>
 
-                                <div class="col-md-5 mb-3" *ngIf="verElementosCi">
+                                <div class="col-md-5 mb-3" *ngIf="verElementosComplemento">
                                     <label class="font-weight-bold">
                                         Complemento:
-                                    </label>
-                                    <span 
-                                    class="text-blue-lighter ml-2"
-                                    *ngIf="!verSubsidio">
-                                        Ingresar dato
-                                    </span>
+                                    </label>                                    
                                     <input
                                     type="text" 
                                     [(ngModel)]="beneficiario.complemento"
@@ -283,7 +285,7 @@
                                 </div>
                                 
                 
-                                <div class="col-md-6" *ngIf="verElementosCi">
+                                <div class="col-md-6" *ngIf="verElementosExpedido">
                                     <label class="font-weight-bold">
                                         <span class="text-danger">*</span> Expedido en:
                                     </label>
@@ -471,7 +473,7 @@
                                     >
                                 </div>
                 
-                                <div class="col-md-6">
+                                <div class="col-md-6" *ngIf="menorDeEdadMensaje.length>0">
                                     <label class="font-weight-bold">
                                         Mensaje:
                                     </label>                         
@@ -573,7 +575,7 @@
                                 <div class="col-md-2">
                                     <label class="font-weight-bold">
                                         <span class="text-danger">*</span> 
-                                        Pueblo Indigena Originario Campesino (PIOC):{{beneficiario.pioc}}
+                                        Pueblo Indigena Originario Campesino (PIOC):
                                     </label>
                                 </div>
                                 <div class="col-md-2">

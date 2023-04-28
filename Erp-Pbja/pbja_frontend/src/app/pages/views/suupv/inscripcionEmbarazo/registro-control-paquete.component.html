@@ -194,6 +194,15 @@
                                                     </div>
                                                 </div>
 
+                                                <div class="row mb-2">
+                                                    <div class="col-lg-6 text-center">
+                                                        <h5>Fecha Control Médico:</h5>                                                   
+                                                    </div>
+                                                    <div class="col-lg-6 text-center">
+                                                        <h5>{{rangoPaquete.fechaControl}}</h5>
+                                                    </div>                                                    
+                                                </div>
+
                                                 <div class="table-responsive">
                                                     <table class="table table-condensed table-bordered">
                                                         <thead>
@@ -209,11 +218,7 @@
                                                             <tr>
                                                                 <td>Al</td>
                                                                 <td>{{rangoPaquete.hasta}}</td>
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Fecha Control Médico</td>
-                                                                <td>{{rangoPaquete.fechaControl}}</td>
-                                                            </tr>
+                                                            </tr>                                                            
                                                             <tr class="bg-success text-white" *ngIf="paqueteHabilitadoDTO.id_tipo_paquete && paqueteHabilitadoDTO.id_tipo_paquete>0">
                                                                 <td>Fecha límite de recojo del paquete</td>
                                                                 <td>{{paqueteHabilitadoDTO.fechaVigente}}</td>

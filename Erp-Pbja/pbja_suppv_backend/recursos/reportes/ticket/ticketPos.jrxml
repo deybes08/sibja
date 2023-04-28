@@ -16,8 +16,9 @@
 	<parameter name="idPaqueteHabilitado" class="java.lang.Long"/>
 	<queryString language="SQL">
 		<![CDATA[select 
-concat(p.nombres, ' ',p.primer_apellido, ' ',p.segundo_apellido) as beneficiaria, 
+concat(trim(p.nombres), ' ',trim(p.primer_apellido), ' ',trim(p.segundo_apellido)) as beneficiaria, 
 concat(p.nro_documento,' ', p.complemento,' ', p."extension") as nro_documento,
+p.fecha_nacimiento,
 s.numero_formulario_suppv, ph.numero_paquete, cast(cs.fecha_control as text) fecha_contro,
 cast(ph.fecha_vigente as text) fecha_vigente,
 cast(cg.desde as text) desde, cast(cg.hasta as text) hasta, cg.mes_gestacion, cs2.nombre_centro_salud, 
@@ -33,11 +34,9 @@ join nucleo.persona p on p.idpersona = bc.idpersona
 join nucleo_bono.cronograma_gestacional cg on cg.id_subsidio = s.id_subsidio 
 join rrhh.documento_asignacion da on da.id_documento_asignacion = acs.id_documento_asignacion 
 join nucleo.persona p2 on p2.idpersona = da.idpersona 
-where ph.id_paquete_habilitado =   $P{idPaqueteHabilitado} 
-and cg.nro_paquete = ph.numero_paquete 
-
-
-]]>
+where ph.id_paquete_habilitado =  $P{idPaqueteHabilitado} 
+and cg.nro_paquete = ph.numero_paquete
+limit 1]]>
 	</queryString>
 	<field name="beneficiaria" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="beneficiaria"/>
@@ -46,6 +45,11 @@ and cg.nro_paquete = ph.numero_paquete
 	<field name="nro_documento" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="nro_documento"/>
 		<property name="com.jaspersoft.studio.field.label" value="nro_documento"/>
+	</field>
+	<field name="fecha_nacimiento" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_nacimiento"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_nacimiento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
 	</field>
 	<field name="numero_formulario_suppv" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="numero_formulario_suppv"/>
@@ -154,9 +158,9 @@ and cg.nro_paquete = ph.numero_paquete
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
 					<textElement textAlignment="Center">
-						<font size="10"/>
+						<font size="8" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA[$F{numero_formulario_suppv}+" | " +$F{mes_gestacion}]]></textFieldExpression>
+					<textFieldExpression><![CDATA["Paquete: "+$F{numero_paquete}+" |  Del: " +$F{mes_gestacion}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<textField>
@@ -164,7 +168,7 @@ and cg.nro_paquete = ph.numero_paquete
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
-					<font size="12"/>
+					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Nro. Formulario : "+$F{numero_formulario_suppv}]]></textFieldExpression>
 			</textField>
@@ -185,12 +189,18 @@ and cg.nro_paquete = ph.numero_paquete
 				<reportElement x="1" y="150" width="180" height="13" uuid="c67fcb64-3649-49aa-ab74-f5a3998c5656">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textFieldExpression><![CDATA[$F{usuario}]]></textFieldExpression>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Dr(a). "+$F{usuario}]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="1" y="124" width="180" height="13" uuid="0a1e4c91-1c52-406d-9df9-00fd2c1554a6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement>
+					<font size="8"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$F{nombre_centro_salud}]]></textFieldExpression>
 			</textField>
 			<staticText>
@@ -209,7 +219,7 @@ and cg.nro_paquete = ph.numero_paquete
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Usuario Registro:]]></text>
+				<text><![CDATA[Médico BJA:]]></text>
 			</staticText>
 			<frame>
 				<reportElement x="0" y="34" width="180" height="76" uuid="2f1652bb-8dc8-4e59-8fbd-b365bc895d14"/>
@@ -218,7 +228,7 @@ and cg.nro_paquete = ph.numero_paquete
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
-						<jr:codeExpression><![CDATA["123456789123456789123456789"]]></jr:codeExpression>
+						<jr:codeExpression><![CDATA[$F{beneficiaria}+"|"+$F{nro_documento}+"|"+$F{fecha_nacimiento}+"|"+$F{numero_formulario_suppv}+"|"+$F{numero_paquete}]]></jr:codeExpression>
 					</jr:QRCode>
 				</componentElement>
 				<line>
@@ -242,7 +252,9 @@ and cg.nro_paquete = ph.numero_paquete
 					<reportElement x="9" y="1" width="162" height="15" uuid="ff37d453-553c-43ba-96f6-d3c7855db0ea">
 						<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					</reportElement>
-					<textElement textAlignment="Center"/>
+					<textElement textAlignment="Center">
+						<font size="8"/>
+					</textElement>
 					<text><![CDATA[Fecha límite de recojo del paquete:]]></text>
 				</staticText>
 				<textField>
