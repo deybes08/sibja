@@ -8,6 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.suppv.dao.ICronogramaGestacionalDao;
 import bo.gob.bja.suppv.entities.CronogramaGestacional;
+import bo.gob.bja.suppv.entities.Subsidio;
 import bo.gob.bja.suppv.services.ICronogramaGestacionalService;
 
 @Service
@@ -43,5 +44,10 @@ public class CronogramaGestacionalServiceImpl implements ICronogramaGestacionalS
     @Override
     public List<CronogramaGestacional> findRangoPaquete(Long id) {
         return cronogramaGestacionalDao.findRangoPaquete(id);
+    }
+
+    @Override
+    public CronogramaGestacional findBySubsidioAndNroPaquete(Subsidio subsidio, Integer nroPaquete) {
+        return cronogramaGestacionalDao.findBySubsidioAndNroPaquete(subsidio, nroPaquete);
     }
 }

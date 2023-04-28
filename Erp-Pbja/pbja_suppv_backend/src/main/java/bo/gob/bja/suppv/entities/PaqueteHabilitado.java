@@ -31,6 +31,13 @@ public class PaqueteHabilitado implements Serializable {
     @Column(name = "numero_paquete")
     private Integer numeroPaquete;
     private String estado;
+    @Column(name = "fecha_desde")
+    private LocalDate fechaDesde;
+    @Column(name = "fecha_hasta")
+    private LocalDate fechaHasta;
+    @Column(name = "mes_gestacion")
+    private String mesGestacion;
+
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

@@ -3,6 +3,7 @@ package bo.gob.bja.suppv.services;
 import java.util.List;
 
 import bo.gob.bja.suppv.entities.CronogramaGestacional;
+import bo.gob.bja.suppv.entities.Subsidio;
 
 public interface ICronogramaGestacionalService {
     
@@ -15,4 +16,6 @@ public interface ICronogramaGestacionalService {
     public void delete(Long id);
     
     public List<CronogramaGestacional> findRangoPaquete(Long id);
+
+    public CronogramaGestacional findBySubsidioAndNroPaquete(Subsidio subsidio, Integer nroPaquete);
 }

@@ -207,4 +207,9 @@ public class CronogramaGestacionalRestCtrl {
     public List<CronogramaGestacional> findRangoPaquete(@PathVariable Long id) {
         return cronogramaGestacionalService.findRangoPaquete(id);
     }
+
+    @GetMapping("/cronogramaGestacional/paquete/{subsidio}/{nroPaquete}")
+    public CronogramaGestacional findCronogramaBySusidio(@PathVariable Subsidio subsidio, @PathVariable Integer nroPaquete) {
+        return cronogramaGestacionalService.findBySubsidioAndNroPaquete(subsidio, nroPaquete);
+    }
 }

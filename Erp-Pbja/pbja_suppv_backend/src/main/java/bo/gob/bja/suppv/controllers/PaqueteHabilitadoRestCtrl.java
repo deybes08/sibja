@@ -18,6 +18,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -37,8 +38,6 @@ import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ITipoPaqueteService;
 import bo.gob.bja.suppv.services.IUsuarioService;
-import com.fasterxml.jackson.annotation.Nulls;
-import org.springframework.web.bind.annotation.PutMapping;
 
 @RestController
 @RequestMapping("/api")
@@ -64,6 +63,9 @@ public class PaqueteHabilitadoRestCtrl {
 
     @Autowired
     private ISubsidioService subsidioService;
+
+    @Autowired
+    private ICronogramaGestacionalService cronogramaGestacionalService;
 
     @PostMapping("/paqueteHabilitado")
     public ResponseEntity<?> create(@RequestBody PaqueteHabilitadoDTO paqueteHabilitadoDTO) {
@@ -136,6 +138,8 @@ public class PaqueteHabilitadoRestCtrl {
     public ResponseEntity<?> getPaquetesHabilitados(@PathVariable Long idSubsidio) throws ParseException {
 
         List<PaqueteHabilitado> paquetesHabilitado = null;
+        CronogramaGestacional cronogramaGestacional = null;
+        Subsidio subsidio = null;
 
         PaqueteHabilitado paqueteHabilitado = null;
         Map<String, Object> response = new HashMap<>();
@@ -143,13 +147,21 @@ public class PaqueteHabilitadoRestCtrl {
 
         try {
             paquetesHabilitado = paquetehabilitadoService.findPaqueteHabilitadosBySubsidio(idSubsidio);
+            subsidio = subsidioService.findById(idSubsidio);
 
             for (Integer i = 1; i <= 4; i++) {
+                System.out.println("Indice:" + i);
+                cronogramaGestacional = cronogramaGestacionalService.findBySubsidioAndNroPaquete(subsidio, i);
+                
                 Boolean controlAdd = true;
                 for (PaqueteHabilitado paqueteHabilitadoData : paquetesHabilitado) {
+                    
                     if (paqueteHabilitadoData.getNumeroPaquete().equals(i)) {
                         controlAdd = true;
                         indice = paqueteHabilitadoData.getNumeroPaquete();
+                        paqueteHabilitadoData.setMesGestacion(cronogramaGestacional.getMesGestacion());
+                        paqueteHabilitadoData.setFechaDesde(cronogramaGestacional.getDesde());
+                        paqueteHabilitadoData.setFechaHasta(cronogramaGestacional.getHasta());
                         break;
                     } else {
                         controlAdd = false;
@@ -169,6 +181,9 @@ public class PaqueteHabilitadoRestCtrl {
                         paqueteHabilitado.setEstado("PENDIENTE");
                     }
 
+                    paqueteHabilitado.setMesGestacion(cronogramaGestacional.getMesGestacion());
+                    paqueteHabilitado.setFechaDesde(cronogramaGestacional.getDesde());
+                    paqueteHabilitado.setFechaHasta(cronogramaGestacional.getHasta());
                     paquetesHabilitado.add(paqueteHabilitado);
                     controlAdd = true;
                 }
