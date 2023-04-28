@@ -17,29 +17,26 @@ export class LoginService {
   private host_recurso=`${environment.host}/api/sistema`;
 
   _usuario:Usuario;
-  _token:string;
+  private _token:string;
 
   constructor(private http: HttpClient) { }
 
   public get usuario():Usuario{
-    if(this._usuario != null){
-      return this._usuario;
-    }else if(this._usuario == null && this.leerCookie('usuario') != null){
+    if(this.leerCookie('usuario') != null){
       this._usuario = JSON.parse(this.leerCookie('usuario')) as Usuario;
       return this._usuario;
     }
-    return new Usuario();
+    this._usuario = new Usuario();
+    return null;
   }
 
-  public get token():string{
-    this._token = this.leerCookie('token');
-    /*if(this._token != null){
-      return this._token;
-    }else if(this._token == null && this.leerCookie('token') != null){
+  public get token():string{    
+    if(this.leerCookie('token') != null){
       this._token = this.leerCookie('token');
       return this._token;
-    }*/
-    return this._token;
+    }
+    this._token = null;
+    return null;
   }
 
   leerCookie(nombre:string) {
@@ -58,7 +55,12 @@ export class LoginService {
   }
 
   getSistema():Observable<any>{
-        return this.http.get<any>(`${this.host_recurso}/${this.leerCookie('cliente')}`);
+    if(this.leerCookie('cliente') == null && environment.entorno != 'dev'){
+      document.cookie = 'cliente' + "=" + 'app-registrarSistema'+';path=/;SameSite=None; Secure=true';  
+      return this.http.get<any>(`${this.host_recurso}/${this.leerCookie('cliente')}`);
+    }else{
+      return this.http.get<any>(`${this.host_recurso}/${this.leerCookie('cliente')}`);
+    }
   }
 
   login(usuario:Usuario,sistema:Sistema):Observable<any>{
@@ -95,14 +97,12 @@ export class LoginService {
     this._usuario.persona.segundoApellido = payload.SegundoApellido;
 
 
-    document.cookie = 'usuario' + "=" + JSON.stringify(this._usuario)+';path=/';
-    //sessionStorage.setItem('usuario',JSON.stringify(this._usuario));
+    document.cookie = 'usuario' + "=" + JSON.stringify(this._usuario)+';path=/;SameSite=None; Secure=true'; 
   }
 
   guardarToken(accessToken:string):void{
     this._token = accessToken;
-    //sessionStorage.setItem('token', accessToken);
-    document.cookie = 'token' + "=" + accessToken+';path=/';
+    document.cookie = 'token' + "=" + this._token+';path=/;SameSite=None; Secure=true'; 
   }
 
   obtenerDatosToken(accessToken:string):any{
@@ -113,27 +113,28 @@ export class LoginService {
   }
 
   isAuthenticated(): boolean{
-    if (this._token!=null) {
      let payload = this.obtenerDatosToken(this.token);
       if (payload != null && payload.user_name && payload.user_name.length>0) {
         return true;
-      }  return false;
-    }
-    else return false;
+      }  
+      this.logout();
+      return false;
+  }
+
+  clearListCookies() {
+    document.cookie.split(";").forEach(function(c) {
+      if(c.substring(0,7) != 'cliente'){
+        document.cookie = c.replace(/^ +/, "").replace(/=.*/ , "=;expires=" + new Date().toUTCString() + ";path=/");    
+      }
+    });
   }
 
   logout():void{
     this._token = null;
     this._usuario = null;
     sessionStorage.clear();
-    document.cookie.split(";").forEach(function(c) {
-      if(c.substr(0,7) != 'cliente'){
-        document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");    
-      }
-      });
 
-      window.location.href= this.host +"/",true;
-      swal.fire('Login', 'Se ha cerrado la sesion', 'info');
+    this.clearListCookies();
   }
 
   hasrole(rol:string): boolean{

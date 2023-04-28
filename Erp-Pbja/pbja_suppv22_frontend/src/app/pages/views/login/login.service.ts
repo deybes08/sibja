@@ -13,10 +13,7 @@ export class LoginService {
 
   _usuario:Usuario;
   private _token:string;
-  private _autenticado:Boolean;
 
-  private host_login=`${environment.host_login}`;
-  private host_wara=`${environment.host_wara}`;
   private sigla = `${siglaSistema}`;
 
   constructor(private http: HttpClient) { }
@@ -32,16 +29,13 @@ export class LoginService {
   }
 
   public get token():string{    
-    this._token = this.leerCookie('token');
-    /*if(this._token != null){
-      console.log('no es nulo ' + this._token);
+    if(this._token != null){
       return this._token;
     }else if(this._token == null && this.leerCookie('token') != null){
       this._token = this.leerCookie('token');
-      console.log('Leido ' + this._token);
       return this._token;
-    }*/
-    return this._token;
+    }
+    return null;
   }
 
   leerCookie(nombre:string) {
@@ -67,19 +61,19 @@ export class LoginService {
   }
 
   isAuthenticated(): boolean{
-            
+      this.guardarcliente();
       let payload = this.obtenerDatosToken(this.token);
       if (payload != null && payload.user_name && payload.user_name.length>0) {
         return true;
-      } else {
-        window.location.href = this.host_login;
-        return false};  
+      } 
+        //window.location.href = this.host_login;
+      return false;  
     
   }
 
   clearListCookies() {
     document.cookie.split(";").forEach(function(c) {
-      if(c.substr(0,7) != 'cliente'){
+      if(c.substring(0,7) != 'cliente'){
         document.cookie = c.replace(/^ +/, "").replace(/=.*/ , "=;expires=" + new Date().toUTCString() + ";path=/");    
       }
     });
@@ -90,20 +84,17 @@ export class LoginService {
       d.setDate(d.getDate() - 1);
       var expires = ";expires=" + d;
       var name = cookiename;
-      //alert(name);
       var value = "";
       document.cookie = name + "=" + value + expires + "; path=/acc/html";
   }
 
-  logout():void{
-    console.log("Ingreso a despedirse");
-    
+  logout():void{    
     this._token = null;
     this._usuario = null;
     sessionStorage.clear();
 
     this.clearListCookies();
-    window.location.href= this.host_login +"/",true;
+    window.location.href= environment.host_login +"/",true;
     swal.fire('Login', 'Se ha cerrado la sesion', 'info');
   }
   
@@ -116,8 +107,7 @@ export class LoginService {
     return false;
   }
 
-  guardarcliente():void{
-    //sessionStorage.setItem('cliente', 'ssoadmin');    
-    document.cookie = 'cliente' + "=" + this.sigla+';path=/'; 
+  guardarcliente():void{ 
+    document.cookie = 'cliente' + "=" + this.sigla+';path=/;SameSite=None; Secure=true'; 
   }
 }

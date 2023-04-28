@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree, Router } from '@angular/router';
+import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
 import { Observable } from 'rxjs';
-import { LoginService } from '../pages/views/login/login.service';
 import { environment } from '../../environments/environment';
+import { LoginService } from '../pages/views/login/login.service';
 @Injectable({
   providedIn: 'root'
 })
@@ -18,18 +18,12 @@ export class AuthGuard implements CanActivate {
     if (this.loginService.isAuthenticated()) {
       if(this.isTokenExpirado()){
         this.loginService.logout();
-
-        this.loginService.guardarcliente();
-        window.location.href= environment.host_login;
-        //this.router.navigate(['login']);
         return false;
       }
       return true;
     }
-    
-    this.loginService.guardarcliente();
-    window.location.href= environment.host_login;
-    //this.router.navigate(['login']);
+
+    window.location.href= environment.host_login +"/",true;
     return false;
   }
 

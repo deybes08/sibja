@@ -1,7 +1,7 @@
+import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent } from '@angular/common/http';
-import { LoginService } from '../pages/views/login/login.service';
 import { Observable } from 'rxjs';
+import { LoginService } from '../pages/views/login/login.service';
 
 @Injectable()
 export class TokenInterceptor implements HttpInterceptor {
@@ -10,7 +10,7 @@ export class TokenInterceptor implements HttpInterceptor {
 
     intercept(req:HttpRequest<any>,next:HttpHandler):
     Observable<HttpEvent<any>>{
-      // console.log("token interceptor")
+
         let token = this.loginService.token;
         if(token != null){
             const authReq = req.clone({
