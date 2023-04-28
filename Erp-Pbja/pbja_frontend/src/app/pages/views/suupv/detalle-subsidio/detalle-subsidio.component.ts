@@ -59,6 +59,7 @@ export class DetalleSubsidioComponent implements OnInit {
   establecimientos:any=[];
   nuevoPaqueteForm:any={};
   paqueteHabilitadoDTO:PaqueteHabilitadoDTO=new PaqueteHabilitadoDTO();
+  fechaControlCorrecta:boolean=false;
 
   constructor(
     private ngModal:NgbModal,
@@ -127,6 +128,11 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   calcularFechaVigente(id, fechaControl){
+    if(1==1){
+      this.fechaControlCorrecta=true;
+    }else{
+      this.fechaControlCorrecta=false;
+    }
     this.paqueteHabilitadoService.calcularFechaVigencia(id, fechaControl).subscribe((response) => {
       this.paquete.fechaVigente = response.fechaVigente;
       this.nuevoPaqueteForm.fechaVigente= response.fechaVigente;
@@ -134,18 +140,20 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   editarPaquete(paquete, mPaquete) {
+    this.paquete=new PaqueteHabilitado();
     this.listarEstablecimientos();
     this.ngModal.open(mPaquete, this.modalOptions);       
     this.tituloModalPaquete = 'Edición del paquete';
-    this.paquete = paquete;
-  
+    this.paquete = paquete;  
   }
 
   nPaquete(paquete, mPaquete) {
+    this.paquete=new PaqueteHabilitado();
     this.listarEstablecimientos();
     this.ngModal.open(mPaquete, this.modalOptions);
     this.tituloModalPaquete = 'Nuevo paquete';
     this.paquete = paquete; 
+    this.nuevoPaqueteForm={};
   }
 
   finalizarSubsidio(mFinalizar) {
@@ -164,7 +172,6 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   guardar(){
-    console.log(this.nuevoPaqueteForm);
     this.paqueteHabilitadoDTO.fechaVigente=this.nuevoPaqueteForm.fechaVigente;
     this.paqueteHabilitadoDTO.idCentroSalud= this.nuevoPaqueteForm.idCentroSalud;
     this.paqueteHabilitadoDTO.idPersona=this.idpersona;
@@ -182,7 +189,16 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   guardarCambios(){
-    this.paqueteHabilitadoService.updatePaqueteHabilitado(this.paquete).subscribe((response)=>{ 
+    this.paqueteHabilitadoDTO.idPaqueteHabilitado= this.paquete.idPaqueteHabilitado;
+    this.paqueteHabilitadoDTO.fechaVigente=this.paquete.fechaVigente;
+    this.paqueteHabilitadoDTO.idCentroSalud= this.paquete.asignacionCentroSalud.centroSalud.idCentroSalud;
+    this.paqueteHabilitadoDTO.idPersona=this.idpersona;
+    this.paqueteHabilitadoDTO.idSubsidio= this.idSubsidio;
+    this.paqueteHabilitadoDTO.id_tipo_paquete=this.paquete.tipoPaquete.idTipoPaquete;
+    this.paqueteHabilitadoDTO.numeroPaquete= this.paquete.numeroPaquete;
+    this.paqueteHabilitadoDTO.fechaControl= this.paquete.controlSubsidio.fechaControl;
+
+    this.paqueteHabilitadoService.updatePaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response)=>{ 
       this.close();
       this.obtenerPaquete();
       Swal.fire('Correcto', 'Se actualizó correctamente', 'success');
@@ -259,6 +275,7 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   close() {
+    this.fechaControlCorrecta=false;
     this.ngModal.dismissAll();
   }
 
