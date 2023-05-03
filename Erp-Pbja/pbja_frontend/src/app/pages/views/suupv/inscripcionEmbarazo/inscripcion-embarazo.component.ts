@@ -163,7 +163,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   formatoFecha(formato) {   
     const hoy = new Date();   
     const map = {
-      dd: hoy.getDate(),
+      dd: hoy.getDate().toString().padStart(2, "0"),
       mm: (hoy.getMonth() + 1).toString().padStart(2, "0"),
       yyyy: hoy.getFullYear()
     }
