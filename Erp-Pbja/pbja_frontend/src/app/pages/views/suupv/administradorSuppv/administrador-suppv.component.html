@@ -59,6 +59,7 @@
                                         <th>Fecha Último Parto</th>
                                         <th>Talla cm.</th>
                                         <th>Tipo Embarazo</th>
+                                        <th>Subsidio Completo</th>
                                         <th>Estado</th>
                                         <th>Opciones</th>
                                     </tr>                                    
@@ -71,6 +72,10 @@
                                         <td>{{item.embarazo.fechaUltimoParto}}</td>
                                         <td>{{item.embarazo.talla}} cm.</td>
                                         <td>{{item.embarazo.tipoEmbarazo.descripcion}}</td>
+                                        <td class="text-center">
+                                            <span *ngIf="item.subsidioCompleto" class="text-success"><i class="fa fa-check-circle fa-2x"></i></span>
+                                            <span *ngIf="!item.subsidioCompleto" class="text-danger"><i class="fa fa-times-circle fa-2x"></i></span>
+                                        </td>
                                         <td>
                                             <span class="badge bg-success" *ngIf="item.estadoSubsidio=='FINALIZADO'">FINALIZADO</span>
                                             <span class="badge bg-danger" *ngIf="item.estadoSubsidio=='SUSPENDIDO'">SUSPENDIDO</span>
