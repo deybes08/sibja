@@ -16,4 +16,11 @@ public interface IPersonaDao extends JpaRepository<Persona, Long> {
             + "where s.id_subsidio = :id and ats.estado",
             nativeQuery = true)
     Persona getTitularSubsidio(Long id);
+
+    @Query(
+            value = "select p.*, 0 as clazz_\n"
+            + "from nucleo.persona p \n"
+            + "where p.idpersona = :id limit 1",
+            nativeQuery = true)
+    Persona findPersona(Long id);
 }

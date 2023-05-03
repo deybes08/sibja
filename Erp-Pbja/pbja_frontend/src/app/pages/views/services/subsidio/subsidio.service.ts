@@ -79,7 +79,13 @@ export class SubsidioService {
   }
 
   subsidiosAsignados(idPersona: number): Observable<any> {
-    return this.http.get<any>(`${this.host}/subsidiosAsignados/${idPersona}`);
+    return this.http.get<any>(`${this.host}/subsidiosAsignados/${idPersona}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al retornar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
   }
 
   anularSubsidio(subsidio: Subsidio): Observable<any> {

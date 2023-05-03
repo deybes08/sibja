@@ -30,4 +30,9 @@ public class PersonaServiceImpl implements IPersonaService {
     public Persona getTitularSubsidio(Long id) {
         return personaDao.getTitularSubsidio(id);
     }
+
+    @Override
+    public Persona findPersona(Long id) {
+        return personaDao.findPersona(id);
+    }
 }

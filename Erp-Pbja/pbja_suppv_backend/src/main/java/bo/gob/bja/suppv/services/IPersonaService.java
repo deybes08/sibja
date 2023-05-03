@@ -9,4 +9,6 @@ public interface IPersonaService {
     public Persona save(Persona persona);
     
     public Persona getTitularSubsidio(Long id);
+    
+    public Persona findPersona(Long id);
 }

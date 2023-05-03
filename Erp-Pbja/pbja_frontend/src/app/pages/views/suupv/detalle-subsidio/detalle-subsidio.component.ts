@@ -53,7 +53,7 @@ export class DetalleSubsidioComponent implements OnInit {
   tituloModal:string = 'Ver Datos Beneficiaria';
   urlVolver: string='/administradorSuppv'; 
   lugar:any={};
-  paqueteHabilitado: any={};
+  paqueteHabilitado: any=[];
   causas: any;
   causa: Causa=new Causa();
   establecimientos:any=[];
@@ -114,16 +114,15 @@ export class DetalleSubsidioComponent implements OnInit {
       this.embarazo = response.embarazo;
       this.subsidio = response.subsidio;
       this.titular = response.titular;
-      // this.municipio = response.municipio;
-      // this.provincia = response.provincia;
-      // this.departamento = response.departamento;
+      this.municipio = response.municipio;
+      this.provincia = response.provincia;
+      this.departamento = response.departamento;
     });    
   }
 
   obtenerPaquete(){
     this.paqueteHabilitadoService.getPaqueteHablitado(this.idSubsidio).subscribe((response) => {      
       this.paqueteHabilitado = response.paquetesHabilitado;
-      console.log(response.paquetesHabilitado);
     });    
   }
 
@@ -180,8 +179,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.paqueteHabilitadoDTO.numeroPaquete= this.paquete.numeroPaquete;
     this.paqueteHabilitadoDTO.fechaControl= this.nuevoPaqueteForm.fechaControl;
     
-    this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{   
-      console.log(response);
+    this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{        
       this.close();
       this.obtenerPaquete();
       Swal.fire('Correcto', 'Se registró correctamente', 'success');
