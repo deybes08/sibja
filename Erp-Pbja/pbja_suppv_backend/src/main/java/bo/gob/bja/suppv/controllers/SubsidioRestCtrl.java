@@ -140,7 +140,7 @@ public class SubsidioRestCtrl {
         }
 
         try {
-            subsidioActual.setEstado(Boolean.FALSE);
+            subsidioActual.setMotivo(causa.getDescripcion());
             subsidioActual.setEstadoSubsidio("SUSPENDIDO");
             subsidioActual.setFechaConclusion(subsidio.getFechaConclusion());
 
