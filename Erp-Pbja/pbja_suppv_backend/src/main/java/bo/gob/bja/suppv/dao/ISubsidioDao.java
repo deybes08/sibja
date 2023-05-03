@@ -19,7 +19,7 @@ public interface ISubsidioDao extends JpaRepository<Subsidio, Long> {
             value = "select s.*\n"
             + "from subsidio.subsidio s join nucleo_bono.embarazo e on s.idinscripcion = e.id_inscripcion \n"
             + "join nucleo_bono.beneficiario_condicion bc using(id_beneficiario_condicion)\n"
-            + "where bc.idpersona = :idPersona and s.estado and s.estado_subsidio<>'ACTIVO' order by s.id_subsidio desc",
+            + "where bc.idpersona = :idPersona and s.estado and s.estado_subsidio<>'ACTIVO' and s.estado_subsidio<>'EN PROCESO' order by s.id_subsidio desc",
             nativeQuery = true)
     List<Subsidio> subsidiosAsignados(Long idPersona);
 

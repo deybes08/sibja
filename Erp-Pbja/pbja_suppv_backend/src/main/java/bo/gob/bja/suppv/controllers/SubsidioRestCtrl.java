@@ -1,11 +1,14 @@
 package bo.gob.bja.suppv.controllers;
 
-import bo.gob.bja.suppv.entities.AsignacionTitularSuppv;
 import bo.gob.bja.suppv.entities.Causa;
+import bo.gob.bja.suppv.entities.ControlSubsidio;
+import bo.gob.bja.suppv.entities.PaqueteHabilitado;
 import bo.gob.bja.suppv.entities.Subsidio;
 import bo.gob.bja.suppv.entities.SuspencionSubsidio;
 import bo.gob.bja.suppv.services.IAsignacionTitularSuppvService;
 import bo.gob.bja.suppv.services.ICausaService;
+import bo.gob.bja.suppv.services.IControlSubsidioService;
+import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ISuspencionSubsidioService;
 import java.time.LocalDate;
@@ -38,6 +41,13 @@ public class SubsidioRestCtrl {
     
     @Autowired
     private ISuspencionSubsidioService suspencioSubsidioService;    
+    
+    @Autowired
+    private IControlSubsidioService controlSubsidioService;
+    
+    @Autowired
+    private IPaqueteHabilitadoService paqueteHabilitadoService;
+    
 
     @GetMapping("/subsidio/{id}")
     public Subsidio show(@PathVariable Long id) {
@@ -59,7 +69,6 @@ public class SubsidioRestCtrl {
 
         Subsidio subsidioActual = subsidioService.findById(id);
         Subsidio subsidioUpdate = null;
-        AsignacionTitularSuppv asignacionTitularSuppv = asignacionTitularSuppvService.findAsignacionTitularSuppvByIdSubsidio(id);
 
         Map<String, Object> response = new HashMap<>();
 
@@ -67,11 +76,13 @@ public class SubsidioRestCtrl {
             response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
-
+        
+        if(verificarSubsidioCompleto(subsidio.getIdSubsidio())){
+            subsidioActual.setSubsidioCompleto(Boolean.TRUE);
+        }
+        
         try {
-            asignacionTitularSuppv.setEstado(Boolean.FALSE);
-            asignacionTitularSuppvService.save(asignacionTitularSuppv);
-
+            
             subsidioActual.setEstadoSubsidio(estado);
             subsidioActual.setMotivo(subsidio.getMotivo());            
             subsidioActual.setFechaConclusion(subsidio.getFechaConclusion());
@@ -158,5 +169,49 @@ public class SubsidioRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
 
+    
+    @PutMapping("/subsidio/finalizarPrimeraHabilitacion/{id}")
+    public ResponseEntity<?> finalizarPrimeraHabilitacion(@RequestBody Subsidio subsidio, @PathVariable Long id) {
 
+        Subsidio subsidioActual = subsidioService.findById(id);
+        Subsidio subsidioUpdate = null;
+        
+        Map<String, Object> response = new HashMap<>();
+
+        if (subsidioActual == null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+        }
+
+        try {
+            subsidioActual.setEstadoSubsidio("ACTIVO");
+            subsidioActual.setFechaConclusion(LocalDate.now());
+
+            subsidioUpdate = subsidioService.save(subsidioActual);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al actualizar en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+        response.put("causa", subsidioUpdate);
+        return new ResponseEntity<>(response, HttpStatus.CREATED);
+    }
+    
+    
+    public Boolean verificarSubsidioCompleto (Long id){
+        
+        List<PaqueteHabilitado> paquetesHabilitados =  paqueteHabilitadoService.findPaqueteHabilitadosBySubsidio(id);
+        Integer contador=0;
+        for (int i = 0; i < paquetesHabilitados.size(); i++) {
+            if("ACTIVO".equals(paquetesHabilitados.get(i).getEstado())){                
+                contador++;
+            }           
+        }
+        if(contador==4){
+            return true;
+        }
+        return false;
+    }
 }

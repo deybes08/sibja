@@ -108,4 +108,14 @@ export class SubsidioService {
     );
   }
 
+  finalizarPrimeraHabilitacion(subsidio: Subsidio, id:number): Observable<any> {
+    return this.http.put<any>(`${this.host}/finalizarPrimeraHabilitacion/${id}`, subsidio).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Eliminar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
 }
