@@ -150,7 +150,6 @@ public class PaqueteHabilitadoRestCtrl {
             subsidio = subsidioService.findById(idSubsidio);
 
             for (Integer i = 1; i <= 4; i++) {
-                System.out.println("Indice:" + i);
                 cronogramaGestacional = cronogramaGestacionalService.findBySubsidioAndNroPaquete(subsidio, i);
                 
                 Boolean controlAdd = true;

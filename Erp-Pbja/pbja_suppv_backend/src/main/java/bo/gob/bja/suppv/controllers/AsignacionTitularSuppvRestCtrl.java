@@ -82,7 +82,7 @@ public class AsignacionTitularSuppvRestCtrl {
 
         try {            
             Subsidio subsidio = subsidioService.findById(idSubsidio);
-            persona.setType_class("TITULAR");
+            //persona.setType_class("TITULAR");
             personaNew = personaService.save(persona);
             titular.setPersona(personaNew);
             titularNew = titularService.save(titular);
