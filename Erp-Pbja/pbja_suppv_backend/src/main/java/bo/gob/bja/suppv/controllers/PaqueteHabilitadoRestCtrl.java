@@ -201,9 +201,16 @@ public class PaqueteHabilitadoRestCtrl {
     }
 
     @PutMapping("/paqueteHabilitado/{id}")
-    public ResponseEntity<?> update(@RequestBody PaqueteHabilitado paqueteHabilitado, @PathVariable Long id) {
-
+    public ResponseEntity<?> update(@RequestBody PaqueteHabilitadoDTO paqueteHabilitado, @PathVariable Long id) {
+        
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        
         PaqueteHabilitado paqueteHabilitadoActual = paquetehabilitadoService.findByid(id);
+        ControlSubsidio controlSubsidio = controlSubsidioService.findById(paqueteHabilitadoActual.getControlSubsidio().getIdControlSubsidio());
+        AsignacionCentroSalud asignacionCentrosalud = asignacionCentroSaludService.findAsignacionCentroSalud(usuario.getPersona().getIdpersona(), paqueteHabilitado.getIdCentroSalud());
+        TipoPaquete tipoPaquete = tipoPaqueteService.findById(paqueteHabilitado.getId_tipo_paquete());
+        
         PaqueteHabilitado paqueteHabilitadoUpdate = null;
         Map<String, Object> response = new HashMap<>();
 
@@ -214,9 +221,12 @@ public class PaqueteHabilitadoRestCtrl {
 
         try {
             paqueteHabilitadoActual.setFechaVigente(paqueteHabilitado.getFechaVigente());
-            paqueteHabilitadoActual.setAsignacionCentroSalud(paqueteHabilitado.getAsignacionCentroSalud());
-            paqueteHabilitadoActual.setTipoPaquete(paqueteHabilitado.getTipoPaquete());
-
+            paqueteHabilitadoActual.setAsignacionCentroSalud(asignacionCentrosalud);
+            paqueteHabilitadoActual.setTipoPaquete(tipoPaquete);
+            
+            controlSubsidio.setFechaControl(paqueteHabilitado.getFechaControl());
+            controlSubsidioService.save(controlSubsidio);
+            
             paqueteHabilitadoUpdate = paquetehabilitadoService.save(paqueteHabilitadoActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");

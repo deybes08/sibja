@@ -51,7 +51,7 @@ export class PaqueteHabilitadoService {
     );
   }
 
-  updatePaqueteHabilitado(paqueteHabilitado: PaqueteHabilitado): Observable<any> {
+  updatePaqueteHabilitado(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
     return this.http.put<any>(`${this.host}/${paqueteHabilitado.idPaqueteHabilitado}`, paqueteHabilitado).pipe(
       catchError(e => {
         console.log(e.error.mensaje);

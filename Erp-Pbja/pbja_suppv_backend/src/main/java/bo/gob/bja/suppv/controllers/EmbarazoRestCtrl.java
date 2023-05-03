@@ -180,14 +180,14 @@ public class EmbarazoRestCtrl {
        
         PaqueteHabilitado paqueteHabilitado = paqueteHabilitadoService.findPrimerPaqueteHabilitadoBySubsidio(id);
         AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findById(paqueteHabilitado.getAsignacionCentroSalud().getIdAsignacionCentrosalud());
-        //Municipio municipio = municipioService.findById(asignacionCentroSalud.getCentroSalud().getMunicipio().getIdMunicipio());
+        Municipio municipio = municipioService.findById(asignacionCentroSalud.getCentroSalud().getMunicipio().getIdMunicipio());
 
         response.put("embarazo", embarazoService.findEmbarazoByIdSubsidio(id));
         response.put("subsidio", subsidioService.findById(id));
         response.put("titular", personaService.getTitularSubsidio(id));
-        //response.put("municipio", municipio);
-        //response.put("provincia", municipio.getProvincia());
-        //response.put("departamento", municipio.getProvincia().getDepartamento());             
+        response.put("municipio", municipio.getDescripcion());
+        response.put("provincia", municipio.getProvincia().getDescripcion());
+        response.put("departamento", municipio.getProvincia().getDepartamento().getDescripcion());             
 
         return new ResponseEntity<>(response, HttpStatus.OK);
     }

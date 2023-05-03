@@ -29,7 +29,7 @@ export class AdministradorSuppvComponent implements OnInit {
   cargandoReporte:boolean=false;
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
-  subsidios:any={};
+  subsidios:any=[];
 
   constructor(
     private ngModal: NgbModal,
