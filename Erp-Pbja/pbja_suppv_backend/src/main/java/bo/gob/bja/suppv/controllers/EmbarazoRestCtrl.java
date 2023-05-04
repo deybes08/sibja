@@ -25,7 +25,7 @@ import org.springframework.web.bind.annotation.RestController;
 import bo.gob.bja.suppv.services.IEmbarazoService;
 import bo.gob.bja.suppv.services.IMunicipioService;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
-import bo.gob.bja.suppv.services.IPersonaService;
+import bo.gob.bja.suppv.services.IPersonaDTOService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ITipoBeneficiarioService;
 import java.time.LocalDate;
@@ -65,7 +65,7 @@ public class EmbarazoRestCtrl {
     private IControlSubsidioService controlSubsidioService;
 
     @Autowired
-    private IPersonaService personaService;
+    private IPersonaDTOService personaService;
 
     @Autowired
     private IPaqueteHabilitadoService paqueteHabilitadoService;

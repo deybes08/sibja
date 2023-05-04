@@ -79,7 +79,6 @@ export class AdministradorSuppvComponent implements OnInit {
   listarSubsidiosAsignados() {
     this.subsidioService.subsidiosAsignados(this.idPersona).subscribe((response) => {
       this.subsidios= response;
-      console.log(this.subsidios);
     });
   } 
   

@@ -1,10 +1,9 @@
 package bo.gob.bja.suppv.dao;
 
 import bo.gob.bja.suppv.entities.Persona;
-import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 
-public interface IPersonaDao extends JpaRepository<Persona, Long> {
+public interface IPersonaDao extends IPersonaBaseDao<Persona> {
 
     @Query(
             value = "select p.*, 0 as clazz_, 0 as codigo_unico_migrado, false as defuncion, \n"
