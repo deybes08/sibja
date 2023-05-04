@@ -52,6 +52,7 @@ export class DetalleSubsidioComponent implements OnInit {
   beneficiario:any;
   tituloModal:string = 'Ver Datos Beneficiaria';
   urlVolver: string='/administradorSuppv'; 
+  urlcambiarTitular:string='/cambiarTitular';
   lugar:any={};
   paqueteHabilitado: any=[];
   causas: any;
@@ -127,32 +128,35 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   calcularFechaVigente(id, fechaControl){
-    if(1==1){
-      this.fechaControlCorrecta=true;
-    }else{
-      this.fechaControlCorrecta=false;
-    }
-    this.paqueteHabilitadoService.calcularFechaVigencia(id, fechaControl).subscribe((response) => {
-      this.paquete.fechaVigente = response.fechaVigente;
-      this.nuevoPaqueteForm.fechaVigente= response.fechaVigente;
-    });       
+    if(id!=undefined && fechaControl!=undefined){
+      if(1==1){
+        this.fechaControlCorrecta=true;
+      }else{
+        this.fechaControlCorrecta=false;
+      }
+      this.paqueteHabilitadoService.calcularFechaVigencia(id, fechaControl).subscribe((response) => {
+        this.paquete.fechaVigente = response.fechaVigente;
+        this.nuevoPaqueteForm.fechaVigente= response.fechaVigente;
+      });
+    }           
   }
 
   editarPaquete(paquete, mPaquete) {
     this.paquete=new PaqueteHabilitado();
-    this.listarEstablecimientos();
-    this.ngModal.open(mPaquete, this.modalOptions);       
+    this.listarEstablecimientos();        
     this.tituloModalPaquete = 'Edición del paquete';
     this.paquete = paquete;  
+    this.ngModal.open(mPaquete, this.modalOptions);   
   }
 
   nPaquete(paquete, mPaquete) {
     this.paquete=new PaqueteHabilitado();
-    this.listarEstablecimientos();
-    this.ngModal.open(mPaquete, this.modalOptions);
+    this.listarEstablecimientos();    
     this.tituloModalPaquete = 'Nuevo paquete';
     this.paquete = paquete; 
     this.nuevoPaqueteForm={};
+    this.nuevoPaqueteForm.idCentroSalud=0;
+    this.ngModal.open(mPaquete, this.modalOptions);
   }
 
   finalizarSubsidio(mFinalizar) {

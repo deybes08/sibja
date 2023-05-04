@@ -66,14 +66,15 @@
                             <span class="h4"> 
                                 {{titular.nombres}} {{titular.primerApellido}} {{titular.segundoApellido}}                                 
                             </span>
-                            <button
+                            <a
                                 class="btn btn-info ml-5"
                                 title="Cambiar Titular"
+                                [routerLink]="[urlcambiarTitular, beneficiario.idpersona, idSubsidio]"
                                 *ngIf="subsidio.estadoSubsidio=='ACTIVO'"
                                 >
                                 <i class="fa fa-user-plus"></i>
                                 Cambiar... 
-                            </button>
+                            </a>
                         </p>
                         <!-- <div class="row col-md-12">
                             <div class="col-md-9">
@@ -396,15 +397,15 @@
     </div>
     <div class="modal-footer">
         <button 
-        class="btn btn-green" 
-        [disabled]="!fechaControlCorrecta"
-        (click)="guardar()">
+            class="btn btn-green" 
+            [disabled]="!fechaControlCorrecta || nuevoPaqueteForm.idCentroSalud==0"
+            (click)="guardar()">
             <i class="fas fa-save"></i> 
             Guardar
         </button>        
         <button 
-        class="btn btn-danger" 
-        (click)="close()">
+            class="btn btn-danger" 
+            (click)="close()">
             <i class="fas fa-times"></i> 
             Cerrar
         </button>
@@ -513,7 +514,7 @@
     <div class="modal-footer">        
         <button         
         class="btn btn-warning" 
-        [disabled]="!fechaControlCorrecta"
+        [disabled]="!fechaControlCorrecta || paquete.asignacionCentroSalud.centroSalud.idCentroSalud!=0"
         (click)="guardarCambios()">
             <i class="fas fa-edit"></i> 
             Guardar cambios
