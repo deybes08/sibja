@@ -68,7 +68,6 @@ export class InscripcionEmbarazoComponent implements OnInit {
     this.getTipoEmbarazos();
     this.getBeneficiario();    
     this.fechaControl = this.formatoFecha('yyyy-mm-dd');
-    console.log(this.fechaControl);
   }
 
   getBeneficiario() {
@@ -150,7 +149,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
         const fila = this.cronograma[i];
         if(fila.nroPaquete!=null){
           this.cronogramaGestacionalService.createCronograma(fila, response.subsidio.idSubsidio).subscribe((response) => {
-            console.log(response);
+            //console.log(response);
           });        
         } 
       }

@@ -31,6 +31,9 @@ export class FinalizadoComponent implements OnInit {
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
   subsidio:Subsidio =new Subsidio();
+  p1:boolean=false;
+  p2:boolean=false;
+  p3:boolean=false;
 
   constructor(
     private ngModal: NgbModal,
@@ -89,6 +92,17 @@ export class FinalizadoComponent implements OnInit {
         [`/beneficiario`]      
       );
       Swal.fire('Correcto', 'Se anuló el registro', 'success');
+    });
+  }
+
+  finalizarPrimeraHabilitacion(){
+    this.subsidio.idSubsidio= this.idSubsidio;
+    this.subsidioService.finalizarPrimeraHabilitacion(this.subsidio, this.idSubsidio).subscribe((response) => {
+      this.close();
+      this.router.navigate(
+        [`${this.urlDetalle}/${this.idpersona}/${this.idSubsidio}`]      
+      );
+      Swal.fire('Correcto', 'La habilitación se finalizó correctamente', 'success');
     });
   }
 

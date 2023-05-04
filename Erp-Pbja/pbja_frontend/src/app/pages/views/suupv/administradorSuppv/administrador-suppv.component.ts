@@ -7,6 +7,7 @@ import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.serv
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
 import Swal from 'sweetalert2';
+import { compareAsc } from 'date-fns';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -78,6 +79,7 @@ export class AdministradorSuppvComponent implements OnInit {
   listarSubsidiosAsignados() {
     this.subsidioService.subsidiosAsignados(this.idPersona).subscribe((response) => {
       this.subsidios= response;
+      console.log(this.subsidios);
     });
   } 
   

@@ -62,7 +62,7 @@ public class Subsidio implements Serializable{
     @PrePersist
     public void prePersist() {
         subsidioCompleto = false;
-        estadoSubsidio = "ACTIVO";
+        estadoSubsidio = "EN PROCESO";
     }
     
     

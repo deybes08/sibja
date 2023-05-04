@@ -29,6 +29,7 @@ import { PerfilusuarioComponent } from './pages/views/usuario/perfilusuario.comp
 import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/edad-gestacional.component';
 import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/correcionFormulario/correcionFormulario.component';
+import { CambiarTitularComponent } from './pages/views/suupv/cambiar-titular/cambiar-titular.component';
 
 
 const routes: Routes = [
@@ -58,6 +59,7 @@ const routes: Routes = [
   { path: 'personaAutorizada/:idpersona/:idSubsidio', component: PersonaAutorizadaComponent, canActivate: [AuthGuard], data: { title: 'Persona Autorizada' } },
   { path: 'finalizado/:idpersona/:idSubsidio', component: FinalizadoComponent, canActivate: [AuthGuard], data: { title: 'Finalizado' } },
   { path: 'edadGestacional', component: EdadGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Edad Gestacional' } },    
+  { path: 'cambiarTitular/:idpersona/:idSubsidio', component: CambiarTitularComponent, canActivate: [AuthGuard], data: { title: 'Cambiar Titular' } },
 
 //rev
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },

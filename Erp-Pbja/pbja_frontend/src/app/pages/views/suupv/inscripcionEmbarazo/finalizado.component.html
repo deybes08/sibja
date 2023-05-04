@@ -20,7 +20,7 @@
                                 <div class="alert-warning" *ngIf="beneficiario.menorDeEdadMensaje.length != 0">
                                     <h5 class="p-5"><i class="fa fa-info-circle"></i> {{beneficiario.menorDeEdadMensaje}}</h5>
                                 </div>     
-                                <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, beneficiario.idpersona]"><i class="fa fa-arrow-left"></i> Volver</a>
+                                <!-- <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, beneficiario.idpersona]"><i class="fa fa-arrow-left"></i> Volver</a> -->
                                 <a class="btn btn-info btn-sm text-white" (click)="getCargarReporte(mPdf)"><i class="fa fa-search"></i> Ver más...</a>                                
                             </div>
                         </div>     
@@ -49,10 +49,54 @@
                                 <div class="alert alert-warning">
                                     Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum adipisci, repudiandae laudantium nemo molestias tempore recusandae. Ullam dignissimos neque molestias, incidunt est qui. Recusandae neque ea quasi, itaque explicabo inventore.
                                 </div>
-                                <div class="btn-group">
-                                    <a class="btn btn-info text-white btn-lg"><i class="fa fa-print"></i> Formulario</a>
-                                    <a class="btn btn-success text-white btn-lg" [routerLink]="[urlDetalle, beneficiario.idpersona, idSubsidio]"><i class="fa fa-check"></i> Finalizar</a>
+                                <div class="btn-group mb-5">
+                                    <a class="btn btn-info text-white btn-lg"><i class="fa fa-search"></i> Revisar</a>                                    
                                     <a class="btn btn-danger text-white btn-lg" (click)="anular(anularInscripcion)"><i class="fa fa-times"></i> Anular</a>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-lg-2"></div>
+                                    <div class="col-lg-3 text-right">
+                                        <label class="switch">
+                                            <input type="checkbox" [(ngModel)]="p1">
+                                            <span class="slider round"></span>                                            
+                                        </label> 
+                                    </div>
+                                    <div class="col lg-5 text-left">
+                                        <h4 for="">Valor de pregunta AAAAAAAAAA</h4>
+                                    </div>
+                                    <div class="col-lg-2"></div>                           
+                                </div>   
+                                <div class="row mb-3">
+                                    <div class="col-lg-2"></div>
+                                    <div class="col-lg-3 text-right">
+                                        <label class="switch">
+                                            <input type="checkbox" [(ngModel)]="p2">
+                                            <span class="slider round"></span>                                            
+                                        </label> 
+                                    </div>
+                                    <div class="col lg-5 text-left">
+                                        <h4 for="">Valor de pregunta BBBBBB</h4>
+                                    </div>
+                                    <div class="col-lg-2"></div>                           
+                                </div>    
+                                <div class="row mb-3">
+                                    <div class="col-lg-2"></div>
+                                    <div class="col-lg-3 text-right">
+                                        <label class="switch">
+                                            <input type="checkbox" [(ngModel)]="p3">
+                                            <span class="slider round"></span>                                            
+                                        </label> 
+                                    </div>
+                                    <div class="col lg-5 text-left">
+                                        <h4 for="">Valor de pregunta CCCCCCCCC</h4>
+                                    </div>
+                                    <div class="col-lg-2"></div>                           
+                                </div>   
+                                                            
+                                <div class="row mt-2" [hidden]="!p1 || !p2 || !p3">
+                                    <div class="col-lg-12 text-center">
+                                        <a class="btn btn-success text-white btn-lg" (click)="finalizarPrimeraHabilitacion()"><i class="fa fa-check"></i> Finalizar</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>  
