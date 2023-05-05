@@ -145,7 +145,7 @@ public class EmbarazoRestCtrl {
             System.out.println("error: " + e);
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("embarazo", embarazoNew);

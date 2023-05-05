@@ -83,9 +83,9 @@ export class RegistroControlPaqueteComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.obtenerEmbarazo();
-    this.listarEstablecimientos();
     this.getBeneficiario();
+    this.obtenerEmbarazo();
+    this.listarEstablecimientos();    
     this.obtenerRangoPaquete();
     this.getTipoAreaActivos();
     this.paqueteHabilitadoDTO.idCentroSalud=0;

@@ -46,8 +46,6 @@ public class AsignacionTitularSuppvRestCtrl {
         Map<String, Object> response = new HashMap<>();
         AsignacionTitularSuppv asignacionTitularSuppvNew = null;
         
-        System.out.println("id persona "+asignacionTitularSuppvDTO.getIdPersona());
-        
         try {
             Subsidio subsidio = subsidioService.findById(asignacionTitularSuppvDTO.getIdSubsidio());
             Persona persona = personaService.findById(asignacionTitularSuppvDTO.getIdPersona());

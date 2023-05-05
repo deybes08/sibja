@@ -43,7 +43,7 @@
                             <a class="btn btn-default disabled"><h5>4 Finalizado</h5></a>
                         </div>                       
 
-                        <div class="panel" style="border-color: #D3DADF !important; border: 1px; border-style: solid;">        
+                        <div class="panel" style="border-color: #D3DADF !important; border: 1px; border-style: solid;" *ngIf="embarazo && subsidio">        
                             <div class="panel-body">
                                 <div class="row">
                                     <div class="col-md-6">
@@ -199,6 +199,13 @@
                                 </div>
                             </div>
                         </div>  
+
+                        <div class="alert alert-info m-t-10 text-center" *ngIf="!embarazo || !subsidio">
+                            <span class="align-bottom">
+                                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                                <b class="ml-3">CARGANDO INFORMACION ...</b>
+                            </span>          
+                        </div>
 
                     </div>
                 </div>

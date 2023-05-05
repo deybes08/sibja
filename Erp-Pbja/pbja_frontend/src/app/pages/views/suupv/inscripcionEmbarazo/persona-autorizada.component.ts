@@ -18,6 +18,7 @@ import { AsignacionTitularSuppvDTO } from '../../../../entities/suppv/asignacion
 import { AsignacionTitularSuppvService } from '../../services/asignacion-titular-suppv/asignacion-titular-suppv.service';
 import { Subsidio } from '../../../../entities/suppv/subsidio';
 import { SubsidioService } from '../../services/subsidio/subsidio.service';
+import { EmbarazoService } from '../../services/embarazo/embarazo.service';
 
 @Component({
   selector: 'app-persona-autorizada',
@@ -66,7 +67,8 @@ export class PersonaAutorizadaComponent implements OnInit {
     private paisService: PaisService,
     private reporteBeneficiaria: ReporteBeneficiariaService,
     private asignacionTitularSuppvService: AsignacionTitularSuppvService,
-    private subsidioService: SubsidioService
+    private subsidioService: SubsidioService,
+    private embarazoService: EmbarazoService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -90,9 +92,7 @@ export class PersonaAutorizadaComponent implements OnInit {
 
   ngOnInit() {
     this.getBeneficiario();
-    this.getAllTipoDocumentos();
-    this.getAllGenero();
-    this.getAllPais();
+    this.obtenerEmbarazo();
   }
 
   getBeneficiario() {
@@ -103,6 +103,12 @@ export class PersonaAutorizadaComponent implements OnInit {
     });
   }   
 
+  obtenerEmbarazo(){
+    this.embarazoService.getEmbarazoIdSubsidio(this.idSubsidio).subscribe((response) => {
+      this.subsidio = response.subsidio;
+    });    
+  }
+
   buscarPersonaAutorizada() {
     this.buscadorActivo= true;
     this.cargando= true;
@@ -112,8 +118,7 @@ export class PersonaAutorizadaComponent implements OnInit {
         this.personasAutorizadas= response;
         this.cargando=false;
       });
-    }
-    
+    }    
   } 
 
   verBuscador(){
@@ -159,16 +164,16 @@ export class PersonaAutorizadaComponent implements OnInit {
     this.ngModal.open(confirmarPersonaAutorizada, this.modalOptionsMd);  
   }
 
-  nuevoRegistroPersonaAutorizada(nuevePersonaAutorizada){    
+  nuevoRegistroPersonaAutorizada(nuevePersonaAutorizada){       
+    this.getAllTipoDocumentos();
+    this.getAllGenero();
+    this.getAllPais(); 
     this.tituloModal = "Nueva Persona Autorizada";    
     this.ngModal.open(nuevePersonaAutorizada, this.modalOptions);    
   }
 
   registrarPersonaAutorizada(){
-
-    console.log(this.nuevaPersona);
-    this.asignacionTitularSuppvService.createPersonaAutorizada(this.nuevaPersona, this.idSubsidio).subscribe((response) => {
-  
+    this.asignacionTitularSuppvService.createPersonaAutorizada(this.nuevaPersona, this.idSubsidio).subscribe((response) => {  
       this.close();
       this.router.navigate(
         [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      

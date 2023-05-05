@@ -8,6 +8,7 @@ import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
 import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import { Subsidio } from '../../../../entities/suppv/subsidio';
+import { EmbarazoService } from '../../services/embarazo/embarazo.service';
 
 @Component({
   selector: 'app-finalizado',
@@ -42,6 +43,7 @@ export class FinalizadoComponent implements OnInit {
     private reporteBeneficiaria: ReporteBeneficiariaService,
     private subsidioService: SubsidioService,
     private router: Router,
+    private embarazoService: EmbarazoService
   ) { 
     this.modalOptions = {
       backdrop: "static",
@@ -65,6 +67,7 @@ export class FinalizadoComponent implements OnInit {
 
   ngOnInit() {
     this.getBeneficiario();
+    this.obtenerEmbarazo();
   }
 
   getBeneficiario() {
@@ -74,6 +77,12 @@ export class FinalizadoComponent implements OnInit {
       this.beneficiario.edadPersona = response.edadPersona;
     });
   } 
+
+  obtenerEmbarazo(){
+    this.embarazoService.getEmbarazoIdSubsidio(this.idSubsidio).subscribe((response) => {
+      this.subsidio = response.subsidio;
+    });    
+  }
   
   close() {
     this.ngModal.dismissAll();
