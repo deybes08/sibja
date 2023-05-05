@@ -10,7 +10,6 @@ import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.serv
 import { EmbarazoService } from '../../services/embarazo/embarazo.service';
 import { Embarazo } from '../../../../entities/bja/embarazo';
 import { TipoEmbarazo } from '../../../../entities/suppv/tipoEmbarazo';
-import { TipoEmbarazoService } from '../tipo-embarazo/tipo-embarazo.service';
 import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import { Subsidio } from '../../../../entities/suppv/subsidio';
 import { PaqueteHabilitadoDTO } from '../../../../entities/suppv/paqueteHabilitadoDTO';
@@ -58,7 +57,6 @@ export class RegistroControlPaqueteComponent implements OnInit {
     private centroSaludService: CentroSaludService,
     private reporteBeneficiaria: ReporteBeneficiariaService,
     private embarazoService: EmbarazoService,
-    private tipoEmbarazoService: TipoEmbarazoService,
     private subsidioService: SubsidioService,
     private paqueteHabilitadoService: PaqueteHabilitadoService,
     private cronogramaService: CronograGestacionalService,
@@ -85,11 +83,9 @@ export class RegistroControlPaqueteComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.getTipoEmbarazos();
     this.obtenerEmbarazo();
     this.listarEstablecimientos();
     this.getBeneficiario();
-    this.getSubsidio();
     this.obtenerRangoPaquete();
     this.getTipoAreaActivos();
     this.paqueteHabilitadoDTO.idCentroSalud=0;
@@ -107,13 +103,13 @@ export class RegistroControlPaqueteComponent implements OnInit {
   obtenerEmbarazo(){
     this.embarazoService.getEmbarazoIdSubsidio(this.idSubsidio).subscribe((response) => {
       this.embarazo = response.embarazo;
+      this.subsidio = response.subsidio;
     });    
   }
 
   obtenerRangoPaquete(){
     this.cronogramaService.getRangoPaquete(this.idSubsidio).subscribe((response) => {
       this.rangoPaquete = response[0];
-      //console.log(this.rangoPaquete);
     });    
   }
 
@@ -182,18 +178,6 @@ export class RegistroControlPaqueteComponent implements OnInit {
     document.getElementById('pdfvizualizador').appendChild(reporte);
   }
 
-  compararTipoEmbarazo(o1: TipoEmbarazo, o2: TipoEmbarazo): boolean {
-    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
-      ? false
-      : o1.idParametrica === o2.idParametrica;
-  }
-
-  getTipoEmbarazos() {
-    this.tipoEmbarazoService.getAllTipoEmbarazo().subscribe((response) => {
-      this.tiposEmbarazos = response;  
-    });    
-  } 
-
   getSubsidio() {
     this.subsidioService.getSubsidio(this.idSubsidio).subscribe((response) => {
       this.subsidio = response;  
@@ -216,7 +200,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
       );
     });
   }
-
+  
   getTipoAreaActivos() {
     this.tipoAreaService.getAllTipoAreaActivos().subscribe((response) => {
       this.tipoAreas = response;  

@@ -8,6 +8,6 @@ public interface IAsignacionTitularSuppvDao extends JpaRepository<AsignacionTitu
 
     @Query(value = "select ats.*\n"
             + "from subsidio.asignacion_titular_suppv ats join subsidio.subsidio s using(id_subsidio)\n"
-            + "where id_subsidio = :id ", nativeQuery = true)
+            + "where id_subsidio = :id and ats.estado", nativeQuery = true)
     AsignacionTitularSuppv findAsignacionTitularSuppvByIdSubsidio(Long id);
 }

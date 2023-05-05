@@ -23,10 +23,9 @@ export class PaqueteHabilitadoService {
   getPaqueteHabilitado(idPaqueteHabilitado: number): Observable<any> {
     return this.http.get<any>(`${this.host}/${idPaqueteHabilitado}`).pipe(
       catchError(e => {
-        //console.log(e.error.mensaje);
-        //swal.fire('Error al Crear', e.error.mensaje, 'error');
-        //return throwError(e);
-        return [];
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
       })
     );
   }

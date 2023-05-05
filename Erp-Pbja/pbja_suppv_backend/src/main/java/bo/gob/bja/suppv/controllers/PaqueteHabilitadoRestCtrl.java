@@ -73,14 +73,12 @@ public class PaqueteHabilitadoRestCtrl {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
 
-        List<CronogramaGestacional> cronograma = cronogramaService
-                .findRangoPaquete(paqueteHabilitadoDTO.getIdSubsidio());
+        List<CronogramaGestacional> cronograma = cronogramaService.findRangoPaquete(paqueteHabilitadoDTO.getIdSubsidio());
         Integer nroPaquete = cronograma.get(0).getNroPaquete();
 
         TipoArea tipoArea = tipoAreaService.findById(paqueteHabilitadoDTO.getIdParametrica());
 
-        AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionCentroSalud(
-                usuario.getPersona().getIdpersona(), paqueteHabilitadoDTO.getIdCentroSalud());
+        AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionCentroSalud(usuario.getPersona().getIdpersona(), paqueteHabilitadoDTO.getIdCentroSalud());
         ControlSubsidio controlSubsidio = controlSubsidioService.findById(paqueteHabilitadoDTO.getIdControlSubsidio());
         
         PaqueteHabilitado paqueteHabilitado = new PaqueteHabilitado();
@@ -88,12 +86,14 @@ public class PaqueteHabilitadoRestCtrl {
 
         paqueteHabilitado.setControlSubsidio(controlSubsidio);
 
-        paqueteHabilitado.setFechaVigente(paqueteHabilitadoDTO.getFechaVigente());
         paqueteHabilitado.setNumeroPaquete(nroPaquete);
         paqueteHabilitado.setTipoArea(tipoArea);
         paqueteHabilitado.setFechaVigente(paqueteHabilitadoDTO.getFechaVigente());
         paqueteHabilitado.setMesGestacion(cronograma.get(0).getMesGestacion());
         paqueteHabilitado.setEstado("ACTIVO");
+        paqueteHabilitado.setFechaDesde(cronograma.get(0).getDesde());
+        paqueteHabilitado.setFechaHasta(cronograma.get(0).getHasta());
+        paqueteHabilitado.setMesGestacion( cronograma.get(0).getMesGestacion());
 
         PaqueteHabilitado paqueteHabilitadoNew = null;
         Map<String, Object> response = new HashMap<>();
@@ -152,10 +152,10 @@ public class PaqueteHabilitadoRestCtrl {
 
             for (Integer i = 1; i <= 4; i++) {
                 cronogramaGestacional = cronogramaGestacionalService.findBySubsidioAndNroPaquete(subsidio, i);
-                
+
                 Boolean controlAdd = true;
                 for (PaqueteHabilitado paqueteHabilitadoData : paquetesHabilitado) {
-                    
+
                     if (paqueteHabilitadoData.getNumeroPaquete().equals(i)) {
                         controlAdd = true;
                         indice = paqueteHabilitadoData.getNumeroPaquete();
@@ -203,10 +203,10 @@ public class PaqueteHabilitadoRestCtrl {
 
     @PutMapping("/paqueteHabilitado/{id}")
     public ResponseEntity<?> update(@RequestBody PaqueteHabilitadoDTO paqueteHabilitado, @PathVariable Long id) {
-        
+
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
-        
+
         PaqueteHabilitado paqueteHabilitadoActual = paquetehabilitadoService.findByid(id);
         ControlSubsidio controlSubsidio = controlSubsidioService.findById(paqueteHabilitadoActual.getControlSubsidio().getIdControlSubsidio());
         AsignacionCentroSalud asignacionCentrosalud = asignacionCentroSaludService.findAsignacionCentroSalud(usuario.getPersona().getIdpersona(), paqueteHabilitado.getIdCentroSalud());
@@ -227,7 +227,7 @@ public class PaqueteHabilitadoRestCtrl {
             
             controlSubsidio.setFechaControl(paqueteHabilitado.getFechaControl());
             controlSubsidioService.save(controlSubsidio);
-            
+
             paqueteHabilitadoUpdate = paquetehabilitadoService.save(paqueteHabilitadoActual);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al actualizar en la base de datos");
@@ -245,7 +245,7 @@ public class PaqueteHabilitadoRestCtrl {
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
         Usuario usuario = usuarioService.findByUsuario(auth.getName());
-        
+
         PaqueteHabilitado paqueteNew = null;
         ControlSubsidio controlSubsidioNew = null;
         Map<String, Object> response = new HashMap<>();
@@ -274,7 +274,7 @@ public class PaqueteHabilitadoRestCtrl {
             paqueteHabilitado.setTipoArea(tipoArea);
             paqueteHabilitado.setMesGestacion(cronogramaGestacional.getMesGestacion());
             paqueteHabilitado.setAsignacionCentroSalud(asignacionCentroSalud);
-            
+
             paqueteNew = paquetehabilitadoService.save(paqueteHabilitado);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
@@ -285,6 +285,5 @@ public class PaqueteHabilitadoRestCtrl {
         response.put("causa", paqueteNew);
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
-    
 
 }

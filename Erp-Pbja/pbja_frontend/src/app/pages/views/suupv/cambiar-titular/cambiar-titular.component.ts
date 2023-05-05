@@ -17,7 +17,6 @@ import Swal from 'sweetalert2';
 import { AsignacionTitularSuppvDTO } from '../../../../entities/suppv/asignacionTitularSuppvDTO';
 import { AsignacionTitularSuppvService } from '../../services/asignacion-titular-suppv/asignacion-titular-suppv.service';
 import { Subsidio } from '../../../../entities/suppv/subsidio';
-import { SubsidioService } from '../../services/subsidio/subsidio.service';
 
 @Component({
   selector: 'app-cambiar-titular',
@@ -164,7 +163,7 @@ export class CambiarTitularComponent implements OnInit {
   
       this.close();
       this.router.navigate(
-        [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
+        [`/detalleSubsidio/${this.idpersona}/${this.idSubsidio}`]      
       );
     });    
   }
@@ -175,7 +174,7 @@ export class CambiarTitularComponent implements OnInit {
     this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppvDTO).subscribe((response) => {    
       this.close();
       this.router.navigate(
-        [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
+        [`/detalleSubsidio/${this.idpersona}/${this.idSubsidio}`]      
       );
     });
   }
