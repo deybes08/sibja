@@ -112,7 +112,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
         this.cronograma = response.cronogramaGestacional;
         this.verCronograma = true;
       }else{
-        Swal.fire('Error', response.mensaje, 'error');
+        Swal.fire('Alerta!', response.mensaje, 'warning');
       }
       
     });    
@@ -149,7 +149,6 @@ export class InscripcionEmbarazoComponent implements OnInit {
         const fila = this.cronograma[i];
         if(fila.nroPaquete!=null){
           this.cronogramaGestacionalService.createCronograma(fila, response.subsidio.idSubsidio).subscribe((response) => {
-            //console.log(response);
           });        
         } 
       }

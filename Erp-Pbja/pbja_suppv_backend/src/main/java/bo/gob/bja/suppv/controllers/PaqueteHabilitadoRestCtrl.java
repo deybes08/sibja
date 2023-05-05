@@ -28,7 +28,7 @@ import bo.gob.bja.suppv.entities.ControlSubsidio;
 import bo.gob.bja.suppv.entities.CronogramaGestacional;
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
 import bo.gob.bja.suppv.entities.Subsidio;
-import bo.gob.bja.suppv.entities.TipoPaquete;
+import bo.gob.bja.suppv.entities.TipoArea;
 import bo.gob.bja.suppv.entities.Usuario;
 import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
 import bo.gob.bja.suppv.services.IAsignacionCentroSaludService;
@@ -36,7 +36,7 @@ import bo.gob.bja.suppv.services.IControlSubsidioService;
 import bo.gob.bja.suppv.services.ICronogramaGestacionalService;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 import bo.gob.bja.suppv.services.ISubsidioService;
-import bo.gob.bja.suppv.services.ITipoPaqueteService;
+import bo.gob.bja.suppv.services.ITipoAreaService;
 import bo.gob.bja.suppv.services.IUsuarioService;
 
 @RestController
@@ -56,7 +56,7 @@ public class PaqueteHabilitadoRestCtrl {
     private IControlSubsidioService controlSubsidioService;
 
     @Autowired
-    private ITipoPaqueteService tipoPaqueteService;
+    private ITipoAreaService tipoAreaService;
 
     @Autowired
     private ICronogramaGestacionalService cronogramaService;
@@ -77,12 +77,12 @@ public class PaqueteHabilitadoRestCtrl {
                 .findRangoPaquete(paqueteHabilitadoDTO.getIdSubsidio());
         Integer nroPaquete = cronograma.get(0).getNroPaquete();
 
-        TipoPaquete tipoPaquete = tipoPaqueteService.findById(paqueteHabilitadoDTO.getId_tipo_paquete());
+        TipoArea tipoArea = tipoAreaService.findById(paqueteHabilitadoDTO.getIdParametrica());
 
         AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionCentroSalud(
                 usuario.getPersona().getIdpersona(), paqueteHabilitadoDTO.getIdCentroSalud());
         ControlSubsidio controlSubsidio = controlSubsidioService.findById(paqueteHabilitadoDTO.getIdControlSubsidio());
-
+        
         PaqueteHabilitado paqueteHabilitado = new PaqueteHabilitado();
         paqueteHabilitado.setAsignacionCentroSalud(asignacionCentroSalud);
 
@@ -90,8 +90,9 @@ public class PaqueteHabilitadoRestCtrl {
 
         paqueteHabilitado.setFechaVigente(paqueteHabilitadoDTO.getFechaVigente());
         paqueteHabilitado.setNumeroPaquete(nroPaquete);
-        paqueteHabilitado.setTipoPaquete(tipoPaquete);
+        paqueteHabilitado.setTipoArea(tipoArea);
         paqueteHabilitado.setFechaVigente(paqueteHabilitadoDTO.getFechaVigente());
+        paqueteHabilitado.setMesGestacion(cronograma.get(0).getMesGestacion());
         paqueteHabilitado.setEstado("ACTIVO");
 
         PaqueteHabilitado paqueteHabilitadoNew = null;
@@ -120,12 +121,12 @@ public class PaqueteHabilitadoRestCtrl {
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
-    public String calcularFechaVigencia(Long id_tipo_paquete, Date fechaControl) {
+    public String calcularFechaVigencia(Long idParametrica, Date fechaControl) {
 
-        int dias = 45;
-        if (id_tipo_paquete == 2) {
-            dias = 90;
-        }
+        TipoArea tipoArea = tipoAreaService.findById(idParametrica);
+
+        int dias = tipoArea.getDiasLimiteRecojo();
+
         Calendar calendar = Calendar.getInstance();
         calendar.setTime(fechaControl);
         calendar.add(Calendar.DATE, dias);
@@ -209,7 +210,7 @@ public class PaqueteHabilitadoRestCtrl {
         PaqueteHabilitado paqueteHabilitadoActual = paquetehabilitadoService.findByid(id);
         ControlSubsidio controlSubsidio = controlSubsidioService.findById(paqueteHabilitadoActual.getControlSubsidio().getIdControlSubsidio());
         AsignacionCentroSalud asignacionCentrosalud = asignacionCentroSaludService.findAsignacionCentroSalud(usuario.getPersona().getIdpersona(), paqueteHabilitado.getIdCentroSalud());
-        TipoPaquete tipoPaquete = tipoPaqueteService.findById(paqueteHabilitado.getId_tipo_paquete());
+        TipoArea tipoArea = tipoAreaService.findById(paqueteHabilitado.getIdParametrica());
         
         PaqueteHabilitado paqueteHabilitadoUpdate = null;
         Map<String, Object> response = new HashMap<>();
@@ -222,7 +223,7 @@ public class PaqueteHabilitadoRestCtrl {
         try {
             paqueteHabilitadoActual.setFechaVigente(paqueteHabilitado.getFechaVigente());
             paqueteHabilitadoActual.setAsignacionCentroSalud(asignacionCentrosalud);
-            paqueteHabilitadoActual.setTipoPaquete(tipoPaquete);
+            paqueteHabilitadoActual.setTipoArea(tipoArea);
             
             controlSubsidio.setFechaControl(paqueteHabilitado.getFechaControl());
             controlSubsidioService.save(controlSubsidio);
@@ -251,9 +252,9 @@ public class PaqueteHabilitadoRestCtrl {
 
         ControlSubsidio controlSubsidio = new ControlSubsidio();
         PaqueteHabilitado paqueteHabilitado = new PaqueteHabilitado();
-
+        
         try {
-            TipoPaquete tipoPaquete = tipoPaqueteService.findById(paquetehabilitadoDTO.getId_tipo_paquete());
+            TipoArea tipoArea = tipoAreaService.findById(paquetehabilitadoDTO.getIdParametrica());
             Subsidio subsidio = subsidioService.findById(paquetehabilitadoDTO.getIdSubsidio());
             AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionCentroSalud(usuario.getPersona().getIdpersona(), paquetehabilitadoDTO.getIdCentroSalud());
 
@@ -263,12 +264,15 @@ public class PaqueteHabilitadoRestCtrl {
             controlSubsidio.setPrimeraHabilitacion(false);
             controlSubsidio.setSubsidio(subsidio);
             controlSubsidioNew = controlSubsidioService.save(controlSubsidio);
+
+            CronogramaGestacional cronogramaGestacional = cronogramaGestacionalService.findBySubsidioAndNroPaquete(subsidio, paquetehabilitadoDTO.getNumeroPaquete());
             
             paqueteHabilitado.setControlSubsidio(controlSubsidioNew);
             paqueteHabilitado.setEstado("ACTIVO");
             paqueteHabilitado.setFechaVigente(paquetehabilitadoDTO.getFechaVigente());
             paqueteHabilitado.setNumeroPaquete(paquetehabilitadoDTO.getNumeroPaquete());
-            paqueteHabilitado.setTipoPaquete(tipoPaquete);
+            paqueteHabilitado.setTipoArea(tipoArea);
+            paqueteHabilitado.setMesGestacion(cronogramaGestacional.getMesGestacion());
             paqueteHabilitado.setAsignacionCentroSalud(asignacionCentroSalud);
             
             paqueteNew = paquetehabilitadoService.save(paqueteHabilitado);

@@ -1,4 +1,4 @@
-package bo.gob.bja.suppv.dto;
+package bo.gob.bja.suppv.entitiesDtos;
 
 import java.io.Serializable;
 

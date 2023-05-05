@@ -17,6 +17,8 @@ import { PaqueteHabilitadoDTO } from '../../../../entities/suppv/paqueteHabilita
 import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paquete-habilitado.service';
 import { ControlSubsidio } from '../../../../entities/suppv/controlSubsidio';
 import { CronograGestacionalService } from '../../services/cronograma-gestacional/cronograma-gestacional.service';
+import { TipoAreaService } from '../tipo-area/tipo-area.service';
+import { TipoArea } from '../../../../entities/suppv/tipoArea';
 
 @Component({
   selector: 'app-registro-control-paquete',
@@ -46,6 +48,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   subsidio:Subsidio =new Subsidio();
   controlSubsidio:ControlSubsidio= new ControlSubsidio();
   rangoPaquete: any={};
+  tipoAreas: TipoArea[];
 
   constructor(
     private ngModal: NgbModal,
@@ -58,7 +61,8 @@ export class RegistroControlPaqueteComponent implements OnInit {
     private tipoEmbarazoService: TipoEmbarazoService,
     private subsidioService: SubsidioService,
     private paqueteHabilitadoService: PaqueteHabilitadoService,
-    private cronogramaService: CronograGestacionalService
+    private cronogramaService: CronograGestacionalService,
+    private tipoAreaService: TipoAreaService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -78,7 +82,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
       keyboard: false,
       size: 'xl'
     };
-   }
+  }
 
   ngOnInit() {
     this.getTipoEmbarazos();
@@ -87,8 +91,9 @@ export class RegistroControlPaqueteComponent implements OnInit {
     this.getBeneficiario();
     this.getSubsidio();
     this.obtenerRangoPaquete();
+    this.getTipoAreaActivos();
     this.paqueteHabilitadoDTO.idCentroSalud=0;
-    this.paqueteHabilitadoDTO.id_tipo_paquete=0;
+    this.paqueteHabilitadoDTO.idParametrica=0;
   }
 
   getBeneficiario() {
@@ -196,7 +201,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   } 
 
   calcularFechaVigente(){
-    this.paqueteHabilitadoService.calcularFechaVigencia(this.paqueteHabilitadoDTO.id_tipo_paquete, this.rangoPaquete.fechaControl).subscribe((response) => {
+    this.paqueteHabilitadoService.calcularFechaVigencia(this.paqueteHabilitadoDTO.idParametrica, this.rangoPaquete.fechaControl).subscribe((response) => {
       this.paqueteHabilitadoDTO.fechaVigente = response.fechaVigente;
     });       
   }
@@ -212,4 +217,9 @@ export class RegistroControlPaqueteComponent implements OnInit {
     });
   }
 
+  getTipoAreaActivos() {
+    this.tipoAreaService.getAllTipoAreaActivos().subscribe((response) => {
+      this.tipoAreas = response;  
+    });    
+  } 
 }

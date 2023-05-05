@@ -335,16 +335,19 @@
                     <div class="form-row">                        
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="genero">Área donde pertenence</label>
+                                <label for="tipo_paquete">Área donde pertence:</label>
                                 <select 
                                 class="form-control" 
-                                [(ngModel)]="nuevoPaqueteForm.id_tipo_paquete" 
-                                name="id_tipo_paquete"
-                                (change)="calcularFechaVigente(nuevoPaqueteForm.id_tipo_paquete, nuevoPaqueteForm.fechaControl)"      
+                                name="tipo_area"                                                             
+                                [(ngModel)]="nuevoPaqueteForm.idParametrica" 
+                                (change)="calcularFechaVigente(nuevoPaqueteForm.idParametrica, nuevoPaqueteForm.fechaControl)"                                                            
                                 required>
                                     <option disabled value="0">Seleccione</option>
-                                    <option value="2">RURAL</option>
-                                    <option value="1">URBANO</option>
+                                    <option 
+                                    *ngFor="let item of tipoAreas" 
+                                    [ngValue]="item.idParametrica">
+                                        {{item.descripcion}}
+                                    </option>
                                 </select>
                             </div>   
                         </div>
@@ -353,7 +356,7 @@
                             <input 
                             min="{{paquete.fechaDesde | date:'yyyy-MM-dd'}}"
                             max="{{paquete.fechaHasta | date:'yyyy-MM-dd'}}"
-                            (change)="calcularFechaVigente(nuevoPaqueteForm.id_tipo_paquete, nuevoPaqueteForm.fechaControl)"
+                            (change)="calcularFechaVigente(nuevoPaqueteForm.idParametrica, nuevoPaqueteForm.fechaControl)"
                             [(ngModel)]="nuevoPaqueteForm.fechaControl" 
                             name="fechaControl"
                             type="date"
@@ -398,7 +401,7 @@
     <div class="modal-footer">
         <button 
             class="btn btn-green" 
-            [disabled]="!fechaControlCorrecta || nuevoPaqueteForm.idCentroSalud==0"
+            [disabled]="!fechaControlCorrecta || nuevoPaqueteForm.idCentroSalud==0" 
             (click)="guardar()">
             <i class="fas fa-save"></i> 
             Guardar
@@ -451,16 +454,19 @@
                     <div class="form-row">                        
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="genero">Área donde pertenence</label>
+                                <label for="tipo_paquete">Área donde pertenceeee:</label>
                                 <select 
                                 class="form-control" 
-                                [(ngModel)]="paquete.tipoPaquete.idTipoPaquete" 
-                                name="id_tipo_paquete"
-                                (change)="calcularFechaVigente(paquete.tipoPaquete.idTipoPaquete, paquete.controlSubsidio.fechaControl)"      
+                                name="tipoArea"                                                             
+                                [(ngModel)]="paquete.tipoArea.idParametrica" 
+                                (change)="calcularFechaVigente(paquete.tipoArea.idParametrica, paquete.controlSubsidio.fechaControl)"                                                            
                                 required>
                                     <option disabled value="0">Seleccione</option>
-                                    <option value="2">RURAL</option>
-                                    <option value="1">URBANO</option>
+                                    <option 
+                                    *ngFor="let item of tipoAreas" 
+                                    [ngValue]="item.idParametrica">
+                                        {{item.descripcion}}
+                                    </option>
                                 </select>
                             </div>   
                         </div>
@@ -469,7 +475,7 @@
                             <input 
                             min="{{paquete.fechaDesde | date:'yyyy-MM-dd'}}"
                             max="{{paquete.fechaHasta | date:'yyyy-MM-dd'}}"
-                            (change)="calcularFechaVigente(paquete.tipoPaquete.idTipoPaquete, paquete.controlSubsidio.fechaControl)"      
+                            (change)="calcularFechaVigente(paquete.tipoArea.idParametrica, paquete.controlSubsidio.fechaControl)"      
                             [(ngModel)]="paquete.controlSubsidio.fechaControl" 
                             name="fechaControl"
                             type="date"
@@ -511,10 +517,10 @@
             </div>
         </div>
     </div>
-    <div class="modal-footer">        
+    <div class="modal-footer">    
         <button         
         class="btn btn-warning" 
-        [disabled]="!fechaControlCorrecta || paquete.asignacionCentroSalud.centroSalud.idCentroSalud!=0"
+        [disabled]="!fechaControlCorrecta || paquete.asignacionCentroSalud.centroSalud.idCentroSalud==0"
         (click)="guardarCambios()">
             <i class="fas fa-edit"></i> 
             Guardar cambios

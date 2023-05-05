@@ -1,28 +1,28 @@
 import { Component, OnInit } from '@angular/core';
-import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { Paquete } from '../../../../entities/suppv/paquete';
-import { Subsidio } from '../../../../entities/suppv/subsidio';
-import { ReporteTicketService } from '../reporte/reporte-ticket.service';
-import { catchError } from 'rxjs/operators';
-import { throwError } from 'rxjs';
-import Swal from 'sweetalert2';
 import { ActivatedRoute, Router } from '@angular/router';
-import { BeneficiarioService } from '../beneficiario/beneficiario.service';
-import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
-import { EmbarazoService } from '../../services/embarazo/embarazo.service';
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { default as Swal, default as swal } from 'sweetalert2';
 import { Embarazo } from '../../../../entities/bja/embarazo';
 import { Titular } from '../../../../entities/bja/titular';
-import { SubsidioService } from '../../services/subsidio/subsidio.service';
-import swal from 'sweetalert2';
-import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paquete-habilitado.service';
-import { CausaService } from '../causa/causa.service';
-import { Causa } from '../../../../entities/suppv/causa.';
+import { Departamento } from '../../../../entities/departamento';
 import { Municipio } from '../../../../entities/municipio';
 import { Provincia } from '../../../../entities/provincia';
-import { Departamento } from '../../../../entities/departamento';
-import { CentroSaludService } from '../../services/centro-salud/centro-salud.service';
+import { Causa } from '../../../../entities/suppv/causa.';
 import { PaqueteHabilitado } from '../../../../entities/suppv/paqueteHabilitado';
 import { PaqueteHabilitadoDTO } from '../../../../entities/suppv/paqueteHabilitadoDTO';
+import { Subsidio } from '../../../../entities/suppv/subsidio';
+import { TipoArea } from '../../../../entities/suppv/tipoArea';
+import { CentroSaludService } from '../../services/centro-salud/centro-salud.service';
+import { EmbarazoService } from '../../services/embarazo/embarazo.service';
+import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paquete-habilitado.service';
+import { SubsidioService } from '../../services/subsidio/subsidio.service';
+import { BeneficiarioService } from '../beneficiario/beneficiario.service';
+import { CausaService } from '../causa/causa.service';
+import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
+import { ReporteTicketService } from '../reporte/reporte-ticket.service';
+import { TipoAreaService } from '../tipo-area/tipo-area.service';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -61,6 +61,7 @@ export class DetalleSubsidioComponent implements OnInit {
   nuevoPaqueteForm:any={};
   paqueteHabilitadoDTO:PaqueteHabilitadoDTO=new PaqueteHabilitadoDTO();
   fechaControlCorrecta:boolean=false;
+  tipoAreas: TipoArea[];
 
   constructor(
     private ngModal:NgbModal,
@@ -73,7 +74,8 @@ export class DetalleSubsidioComponent implements OnInit {
     private subsidioService: SubsidioService,
     private paqueteHabilitadoService: PaqueteHabilitadoService,
     private causaService: CausaService,
-    private centroSaludService: CentroSaludService
+    private centroSaludService: CentroSaludService,
+    private tipoAreaService: TipoAreaService
 
   ) {
     this.modalOptions= {
@@ -88,12 +90,13 @@ export class DetalleSubsidioComponent implements OnInit {
       keyboard: false,
       size: 'xl'
     };
-   }
+  }
 
   ngOnInit() {    
     this.getBeneficiario();
     this.obtenerEmbarazo();
     this.obtenerPaquete();
+    this.getTipoAreaActivos();
   }
 
   getBeneficiario() {
@@ -128,21 +131,29 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   calcularFechaVigente(id, fechaControl){
-    if(id!=undefined && fechaControl!=undefined){
-      if(1==1){
-        this.fechaControlCorrecta=true;
-      }else{
-        this.fechaControlCorrecta=false;
+
+    var fControl  = new Date(fechaControl);
+    var fDesde = new Date(this.paquete.fechaDesde);
+    var fHasta = new Date(this.paquete.fechaHasta);
+
+    var dia = fControl.getDay(); 
+
+    if(dia) {
+      if((fControl.getTime() == fDesde.getTime() || fControl > fDesde ) && (fControl.getTime() == fHasta.getTime() || fControl < fHasta)) {
+        this.fechaControlCorrecta = true;
+      } else {
+        this.fechaControlCorrecta = false;
       }
-      this.paqueteHabilitadoService.calcularFechaVigencia(id, fechaControl).subscribe((response) => {
-        this.paquete.fechaVigente = response.fechaVigente;
-        this.nuevoPaqueteForm.fechaVigente= response.fechaVigente;
-      });
-    }           
+      if(id!=undefined && fechaControl!=undefined){
+        this.paqueteHabilitadoService.calcularFechaVigencia(id, fechaControl).subscribe((response) => {
+          this.paquete.fechaVigente = response.fechaVigente;
+          this.nuevoPaqueteForm.fechaVigente= response.fechaVigente;
+        });
+      }           
+    }
   }
 
   editarPaquete(paquete, mPaquete) {
-    this.paquete=new PaqueteHabilitado();
     this.listarEstablecimientos();        
     this.tituloModalPaquete = 'Edición del paquete';
     this.paquete = paquete;  
@@ -151,7 +162,8 @@ export class DetalleSubsidioComponent implements OnInit {
 
   nPaquete(paquete, mPaquete) {
     this.paquete=new PaqueteHabilitado();
-    this.listarEstablecimientos();    
+    this.listarEstablecimientos();   
+    this.getTipoAreaActivos(); 
     this.tituloModalPaquete = 'Nuevo paquete';
     this.paquete = paquete; 
     this.nuevoPaqueteForm={};
@@ -179,7 +191,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.paqueteHabilitadoDTO.idCentroSalud= this.nuevoPaqueteForm.idCentroSalud;
     this.paqueteHabilitadoDTO.idPersona=this.idpersona;
     this.paqueteHabilitadoDTO.idSubsidio= this.idSubsidio;
-    this.paqueteHabilitadoDTO.id_tipo_paquete=this.nuevoPaqueteForm.id_tipo_paquete;
+    this.paqueteHabilitadoDTO.idParametrica=this.nuevoPaqueteForm.idParametrica;
     this.paqueteHabilitadoDTO.numeroPaquete= this.paquete.numeroPaquete;
     this.paqueteHabilitadoDTO.fechaControl= this.nuevoPaqueteForm.fechaControl;
     
@@ -196,7 +208,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.paqueteHabilitadoDTO.idCentroSalud= this.paquete.asignacionCentroSalud.centroSalud.idCentroSalud;
     this.paqueteHabilitadoDTO.idPersona=this.idpersona;
     this.paqueteHabilitadoDTO.idSubsidio= this.idSubsidio;
-    this.paqueteHabilitadoDTO.id_tipo_paquete=this.paquete.tipoPaquete.idTipoPaquete;
+    this.paqueteHabilitadoDTO.idParametrica = this.paquete.tipoArea.idParametrica;
     this.paqueteHabilitadoDTO.numeroPaquete= this.paquete.numeroPaquete;
     this.paqueteHabilitadoDTO.fechaControl= this.paquete.controlSubsidio.fechaControl;
 
@@ -301,4 +313,10 @@ export class DetalleSubsidioComponent implements OnInit {
     });  
   }
 
+  getTipoAreaActivos() {
+    this.tipoAreas = [];
+    this.tipoAreaService.getAllTipoAreaActivos().subscribe((response) => {
+      this.tipoAreas = response;  
+    });    
+  }
 }

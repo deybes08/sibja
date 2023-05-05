@@ -208,15 +208,17 @@
                                                     <table class="table table-condensed table-bordered">
                                                         <thead>
                                                             <tr>
-                                                                <th>Paquete</th>
-                                                                <th>Desde</th>
-                                                                <th>Fecha Control Médico</th>
-                                                                <th>Hasta</th>
+                                                                <th class="text-center">Paquete</th>
+                                                                <th class="text-center">Mes Gestación</th>
+                                                                <th class="text-ceter">Desde</th>
+                                                                <th class="text-center">Fecha Control <br> Médico</th>
+                                                                <th class="text-center">Hasta</th>
                                                             </tr>                                    
                                                         </thead>
                                                         <tbody>
                                                             <tr [hidden]="item.nroPaquete==undefined" *ngFor="let item of cronograma; let i = index"  [ngClass]="{'bg-success text-white': item.fechaControl !== null}">
                                                                 <td class="text-center">{{item.nroPaquete}}</td>
+                                                                <td class="text-left">{{item.mesGestacion}}</td>
                                                                 <td class="text-center">{{item.desde}}</td>
                                                                 <td class="text-center">{{item.fechaControl}}</td>
                                                                 <td class="text-center">{{item.hasta}}</td>
@@ -226,15 +228,18 @@
                                                 </div>
                                                 <div class="row" [hidden]="!verCronograma">
                                                     <div class="col-md-12 text-right">
-                                                        <a class="btn btn-success text-white" (click)="registrarEmbarazo()" [hidden]="!cronograma.length>0"> Aceptar Cronograma >></a>
+                                                        <a 
+                                                        class="btn btn-success text-white" 
+                                                        (click)="registrarEmbarazo()" 
+                                                        [hidden]="!cronograma.length>0"> 
+                                                            Aceptar Cronograma >>
+                                                        </a>
                                                     </div>                                                    
                                                 </div>                                                
                                             </div>
                                         </div>  
                                     </div>
                                 </div>
-                                 
-                             
                             </div>
                         </div>  
                         <div class="alert alert-info m-t-10 text-center" *ngIf="cargando">
@@ -246,8 +251,7 @@
                     </div>
                 </div>
             </div>            
-        </div>      
-      
+        </div>  
     </div>
     <div class="alert alert-info m-t-10 text-center" *ngIf="!beneficiario">
         <span class="align-bottom">
