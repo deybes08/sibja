@@ -79,4 +79,8 @@ export class AsignacionTitularSuppvService {
       })
     );
   }
+
+  listarAnterioresTitulares(id: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/listarAnterioresTitulares/${id}`);
+  }
 }
