@@ -1,6 +1,6 @@
 import { AsignacionCentroSalud } from './../asignacionCentroSalud';
 import { ControlSubsidio } from './controlSubsidio';
-import { TipoArea } from './tipoArea';
+import { TipoArea } from './TipoArea';
 
 export class PaqueteHabilitado {
 

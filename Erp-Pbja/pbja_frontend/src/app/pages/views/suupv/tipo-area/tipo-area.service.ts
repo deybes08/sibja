@@ -3,7 +3,7 @@ import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
 import { catchError, map, tap } from 'rxjs/operators';
 import { environment } from './../../../../../environments/environment';
-import { TipoArea } from '../../../../entities/suppv/tipoArea';
+import { TipoArea } from '../../../../entities/suppv/TipoArea';
 import swal from 'sweetalert2';
 
 @Injectable({

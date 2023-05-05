@@ -17,7 +17,7 @@ import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paqu
 import { ControlSubsidio } from '../../../../entities/suppv/controlSubsidio';
 import { CronograGestacionalService } from '../../services/cronograma-gestacional/cronograma-gestacional.service';
 import { TipoAreaService } from '../tipo-area/tipo-area.service';
-import { TipoArea } from '../../../../entities/suppv/tipoArea';
+import { TipoArea } from '../../../../entities/suppv/TipoArea';
 
 @Component({
   selector: 'app-registro-control-paquete',

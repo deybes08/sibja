@@ -13,7 +13,7 @@ import { Causa } from '../../../../entities/suppv/causa.';
 import { PaqueteHabilitado } from '../../../../entities/suppv/paqueteHabilitado';
 import { PaqueteHabilitadoDTO } from '../../../../entities/suppv/paqueteHabilitadoDTO';
 import { Subsidio } from '../../../../entities/suppv/subsidio';
-import { TipoArea } from '../../../../entities/suppv/tipoArea';
+import { TipoArea } from '../../../../entities/suppv/TipoArea';
 import { CentroSaludService } from '../../services/centro-salud/centro-salud.service';
 import { EmbarazoService } from '../../services/embarazo/embarazo.service';
 import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paquete-habilitado.service';

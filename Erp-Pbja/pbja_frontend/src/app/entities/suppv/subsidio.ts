@@ -1,7 +1,4 @@
 import { Embarazo } from "../bja/embarazo";
-import { TipoArea } from "./tipoArea";
-
-
 export class Subsidio{
     idSubsidio: number;
     fechaHabilitacion: string;
