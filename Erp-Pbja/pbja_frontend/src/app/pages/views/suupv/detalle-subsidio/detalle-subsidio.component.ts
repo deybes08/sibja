@@ -138,12 +138,13 @@ export class DetalleSubsidioComponent implements OnInit {
 
     var dia = fControl.getDay(); 
 
+    if((fControl.getTime() == fDesde.getTime() || fControl > fDesde ) && (fControl.getTime() == fHasta.getTime() || fControl < fHasta)) {
+      this.fechaControlCorrecta = true;
+    } else {
+      this.fechaControlCorrecta = false;
+    }
+
     if(dia) {
-      if((fControl.getTime() == fDesde.getTime() || fControl > fDesde ) && (fControl.getTime() == fHasta.getTime() || fControl < fHasta)) {
-        this.fechaControlCorrecta = true;
-      } else {
-        this.fechaControlCorrecta = false;
-      }
       if(id!=undefined && fechaControl!=undefined){
         this.paqueteHabilitadoService.calcularFechaVigencia(id, fechaControl).subscribe((response) => {
           this.paquete.fechaVigente = response.fechaVigente;
