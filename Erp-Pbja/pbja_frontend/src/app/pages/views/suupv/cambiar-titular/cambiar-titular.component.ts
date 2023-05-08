@@ -159,15 +159,19 @@ export class CambiarTitularComponent implements OnInit {
   }
 
   registrarPersonaAutorizada(){
-    console.log(this.nuevaPersona);
-    this.asignacionTitularSuppvService.createPersonaAutorizada(this.nuevaPersona, this.idSubsidio).subscribe((response) => {
-  
+    this.asignacionTitularSuppvService.createPersonaAutorizada(this.nuevaPersona, this.idSubsidio).subscribe((response) => {  
       this.close();
       this.router.navigate(
         [`/detalleSubsidio/${this.idpersona}/${this.idSubsidio}`]      
       );
       Swal.fire('Correcto', 'Se cambió a la persona autorizada', 'success');
-    });    
+    });          
+  }
+
+  validaciones(){
+    if(this.nuevaPersona.nroDocumento!='' || this.nuevaPersona.nroDocumento!=undefined){
+      return false;
+    }
   }
 
   confirmarPersona(idPersona){    

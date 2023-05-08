@@ -485,6 +485,7 @@
     </div>
     <div class="modal-footer">  
         <button
+            [disabled]="!myForm.valid"
             class="btn btn-success"
             (click)="registrarPersonaAutorizada()">
             <i class="fas fa-save"></i>

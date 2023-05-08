@@ -80,6 +80,7 @@ public class AsignacionTitularSuppvRestCtrl {
 
     @PostMapping("/asignacionTitularSuppv/personaAutorizada/{idSubsidio}")
     public ResponseEntity<?> createUsuario(@RequestBody Persona persona, @PathVariable Long idSubsidio) {
+                        
         Persona personaNew = null;
         Titular titularNew = null;
         Titular titular = new Titular();
