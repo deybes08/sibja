@@ -5,7 +5,7 @@ import java.io.Serializable;
 import lombok.Data;
 
 @Data
-public class PaqueteHabilitados implements Serializable {
+public class PaqueteHabilitadosDTO implements Serializable {
     
     private Long codigo_paquete_habilitado;
     private String tipo_paquete;
