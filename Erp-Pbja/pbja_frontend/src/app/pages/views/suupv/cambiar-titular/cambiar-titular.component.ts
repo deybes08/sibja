@@ -168,12 +168,6 @@ export class CambiarTitularComponent implements OnInit {
     });          
   }
 
-  validaciones(){
-    if(this.nuevaPersona.nroDocumento!='' || this.nuevaPersona.nroDocumento!=undefined){
-      return false;
-    }
-  }
-
   confirmarPersona(idPersona){    
     this.asignacionTitularSuppvDTO.idPersona = idPersona;
     this.asignacionTitularSuppvDTO.idSubsidio = this.idSubsidio;
