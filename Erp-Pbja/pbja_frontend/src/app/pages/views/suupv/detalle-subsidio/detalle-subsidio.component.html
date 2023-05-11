@@ -19,7 +19,6 @@
                         <hr>  
                         <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, beneficiario.idpersona]"><i class="fa fa-arrow-left"></i> Volver</a>                
                         <a class="btn btn-info btn-sm text-white" (click)="getCargarReporteBeneficiaria(mPdfBeneficiaria)"><i class="fa fa-search"></i> Ver más...</a>           
-                                           
                     </div>
                 </div>
             </div>
@@ -254,7 +253,13 @@
 
             <div class="col-md-3" *ngFor="let item of paqueteHabilitado; let i = index">
                 <div class="panel border" *ngIf="item.estado=='PENDIENTE'">
-                    <div class="panel-heading" [class.heading-panel-paquete1] = "item.numeroPaquete === 1" [class.heading-panel-paquete2] = "item.numeroPaquete === 2" [class.heading-panel-paquete3] = "item.numeroPaquete === 3" [class.heading-panel-paquete4] = "item.numeroPaquete === 4">
+                    <div 
+                    class="panel-heading" 
+                    [class.heading-panel-paquete1] = "item.numeroPaquete === 1" 
+                    [class.heading-panel-paquete2] = "item.numeroPaquete === 2" 
+                    [class.heading-panel-paquete3] = "item.numeroPaquete === 3" 
+                    [class.heading-panel-paquete4] = "item.numeroPaquete === 4"
+                    >
                         <div class="col-md-1">
                             <h1>{{item.numeroPaquete}}</h1>
                         </div>
@@ -277,7 +282,14 @@
                     </div>
                     <div class="panel-body height-panel-paquete-habil">                        
                         <div class="text-center texto-no">
-                            <h2 class="rounded-pill" [class.bg-text-paquete1] = "item.numeroPaquete === 1" [class.bg-text-paquete2] = "item.numeroPaquete === 2" [class.bg-text-paquete3] = "item.numeroPaquete === 3" [class.bg-text-paquete4] = "item.numeroPaquete === 4">PENDIENTE</h2>
+                            <h2 
+                            class="rounded-pill" 
+                            [class.bg-text-paquete1] = "item.numeroPaquete === 1" 
+                            [class.bg-text-paquete2] = "item.numeroPaquete === 2" 
+                            [class.bg-text-paquete3] = "item.numeroPaquete === 3" 
+                            [class.bg-text-paquete4] = "item.numeroPaquete === 4">
+                                PENDIENTE
+                            </h2>
                         </div>
                     </div>
                 </div>
@@ -299,7 +311,13 @@
                 </div>
                 
                 <div class="panel border" *ngIf="item.estado=='ACTIVO'">
-                    <div class="panel-heading" [class.heading-panel-paquete1] = "item.numeroPaquete === 1" [class.heading-panel-paquete2] = "item.numeroPaquete === 2" [class.heading-panel-paquete3] = "item.numeroPaquete === 3" [class.heading-panel-paquete4] = "item.numeroPaquete === 4">
+                    <div 
+                    class="panel-heading" 
+                    [class.heading-panel-paquete1] = "item.numeroPaquete === 1" 
+                    [class.heading-panel-paquete2] = "item.numeroPaquete === 2" 
+                    [class.heading-panel-paquete3] = "item.numeroPaquete === 3" 
+                    [class.heading-panel-paquete4] = "item.numeroPaquete === 4"
+                    >
                         <div class="col-md-1">
                             <h1>{{item.numeroPaquete}}</h1>
                         </div>
@@ -332,7 +350,13 @@
                                 <b class="mr-2">Fecha Control Médico:</b> {{item.controlSubsidio.fechaControl}} <br>
                             </div>
                             
-                            <b class="alert text-center col-md-12 mt-2" [class.alert-success] = "item.numeroPaquete === 1" [class.alert-warning] = "item.numeroPaquete === 2" [class.alert-info] = "item.numeroPaquete === 3" [class.alert-danger] = "item.numeroPaquete === 4">
+                            <b 
+                            class="alert text-center col-md-12 mt-2" 
+                            [class.alert-success] = "item.numeroPaquete === 1" 
+                            [class.alert-warning] = "item.numeroPaquete === 2" 
+                            [class.alert-info] = "item.numeroPaquete === 3" 
+                            [class.alert-danger] = "item.numeroPaquete === 4"
+                            >
                                 Fecha límite de recojo del paquete: <br> 
                                 {{item.fechaVigente}}
                             </b>
@@ -362,9 +386,7 @@
                         </div>
                     </div>
                 </div>
-
             </div>
-
         </div>
     </div>
 
@@ -374,35 +396,54 @@
             <b class="ml-3">CARGANDO INFORMACION ...</b>
         </span>          
     </div>
-    
 </panel>
 
 <!-- Registro de Nuevo Paquete -->
 <ng-template #nuevoPaquete let-c="close" let-d="dismiss">
     <div class="modal-header bg-dark text-white">
-        <h4 class="modal-title">{{ tituloModalPaquete }}</h4>
+        <div class="col-md-6">
+            <h4 class="modal-title">{{ 'Nro. formulario: ' + subsidio.numeroFormularioSuppv }}</h4>
+        </div>
+        <div class="col-md-6 text-right">
+            <h4 class="modal-title">{{ 'Paquete: ' +  paquete.numeroPaquete }}</h4>
+        </div>
     </div>
     <div class="modal-body">
-        <div class="panel panel-info border">
-            <div class="panel-heading">
-                <div class="row col-md-12">
-                    <div class="col-md-6">
-                        <h4>Paquete: {{paquete.numeroPaquete}}</h4>
-                    </div>
-                    <div class="col-md-6 text-right">
-                        <b>Nro. Formulario: {{paquete.numeroFormularioSuppv}}</b>
-                    </div>
+        <div class="panel border">
+            <div 
+            class="panel-heading" 
+            [class.heading-panel-paquete1] = "paquete.numeroPaquete === 1" 
+            [class.heading-panel-paquete2] = "paquete.numeroPaquete === 2" 
+            [class.heading-panel-paquete3] = "paquete.numeroPaquete === 3" 
+            [class.heading-panel-paquete4] = "paquete.numeroPaquete === 4"
+            >
+                <div class="col-md-6">
+                    <h1>{{ paquete.numeroPaquete }}</h1>
+                </div>
+                <div class="col-md-6 text-right">
+                    <h5>{{ paquete.mesGestacion }}</h5>
                 </div>
             </div>
             <div class="panel-body mt-3">
                 <form #myForm="ngForm">
-                    <div class="form-row">
+                    <div class="form-row text-right">
                         <div class="col-md-12">
-                            <label>Establecimiento de salud:</label>
+                            <p class="text text-danger"><b>(*) Campos Obligatorios</b></p>
+                        </div>
+                    </div>
+                    <div class="form-row mb-3">
+                        <div class="col-md-12">
+                            <label>
+                                <span class="text-danger">(*)</span>
+                                Establecimiento de salud:
+                            </label>
                             <select                            
                             [(ngModel)]="nuevoPaqueteForm.idCentroSalud"
                             name="idCentroSalud"
-                            class="form form-control">
+                            class="form form-control"
+                            #centroSalud="ngModel"
+                            [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"
+                            required>
                                 <option disabled value="0">Seleccione</option>
                                 <option 
                                 *ngFor="let item of establecimientos" 
@@ -410,17 +451,27 @@
                                     {{item.nombreCentroSalud}}
                                 </option>
                             </select>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="centroSalud?.errors?.required">
+                                    Campo requerido
+                                </strong>
+                            </div>
                         </div>
                     </div>
                     <div class="form-row">                        
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="tipo_paquete">Área donde pertence:</label>
+                                <label for="tipo_paquete">
+                                    <span class="text-danger">(*)</span>
+                                    Área donde pertence:
+                                </label>
                                 <select 
                                 class="form-control" 
                                 name="tipo_area"                                                             
                                 [(ngModel)]="nuevoPaqueteForm.idParametrica" 
-                                (change)="calcularFechaVigente(nuevoPaqueteForm.idParametrica, nuevoPaqueteForm.fechaControl)"                                                            
+                                (change)="calcularFechaVigente(nuevoPaqueteForm.idParametrica, nuevoPaqueteForm.fechaControl)"
+                                #area="ngModel"
+                                [ngClass]="{'is-invalid animated shake': area?.errors && (area?.touched || area?.dirty), 'is-valid':area?.valid}"
                                 required>
                                     <option disabled value="0">Seleccione</option>
                                     <option 
@@ -429,10 +480,18 @@
                                         {{item.descripcion}}
                                     </option>
                                 </select>
+                                <div class="invalid-feedback">
+                                    <strong *ngIf="area?.errors?.required">
+                                        Campo requerido
+                                    </strong>
+                                </div>
                             </div>   
                         </div>
                         <div class="col-md-6">
-                            <label>Fecha control médico:</label>
+                            <label>
+                                <span class="text-danger">(*)</span>
+                                Fecha control médico:
+                            </label>
                             <input 
                             min="{{paquete.fechaDesde | date:'yyyy-MM-dd'}}"
                             max="{{paquete.fechaHasta | date:'yyyy-MM-dd'}}"
@@ -440,12 +499,20 @@
                             [(ngModel)]="nuevoPaqueteForm.fechaControl" 
                             name="fechaControl"
                             type="date"
-                            class="form form-control">
+                            class="form form-control"
+                            #fechaC="ngModel"
+                            [ngClass]="{'is-invalid animated shake': fechaC?.errors && (fechaC?.touched || fechaC?.dirty), 'is-valid':fechaC?.valid}"
+                            required>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="fechaC?.errors?.required">
+                                    Campo requerido
+                                </strong>
+                            </div>
                         </div>
                     </div>
                     <div class="form-row col-md-12 text-center">
                         <div class="col-md-12">
-                            <table class="table mt-3">
+                            <table class="table mt-2">
                                 <tbody>
                                     <tr>
                                         <td colspan="2">
@@ -463,14 +530,14 @@
                                 </tbody>
                             </table>
                         </div>
-                        <div class="alert col-md-12 alert-warning mt-3 text-center" role="alert">
+                        <div class="alert col-md-12 alert-warning mt-2  text-center" role="alert">
                             <b class="">Fecha límite de recojo del paquete: {{nuevoPaqueteForm.fechaVigente}}</b>
                         </div>
                     </div>
                 </form>
                 <div class="row" *ngIf="!fechaControlCorrecta">
                     <div class="col-lg-12">
-                        <div class="alert alert-danger text-center">
+                        <div class="animated shake alert alert-danger text-center">
                             <h5>La fecha de control debe estar en el rango permitido para el registro de control.</h5>
                         </div>
                     </div>
@@ -499,29 +566,51 @@
 <!-- Edicion de un Paquete -->
 <ng-template #mPaquete let-c="close" let-d="dismiss">
     <div class="modal-header bg-dark text-white">
-        <h4 class="modal-title">{{ tituloModalPaquete }}</h4>
+        <div class="col-md-6">
+            <h4 class="modal-title">{{ 'Nro. formulario: ' + subsidio.numeroFormularioSuppv }}</h4>
+        </div>
+        <div class="col-md-6 text-right">
+            <h4 class="modal-title">{{ 'Paquete: ' +  paquete.numeroPaquete }}</h4>
+        </div>
     </div>
     <div class="modal-body">
-        <div class="panel panel-info border">
-            <div class="panel-heading">
+        <div class="panel border">
+            <div
+            class="panel-heading" 
+            [class.heading-panel-paquete1] = "paquete.numeroPaquete === 1" 
+            [class.heading-panel-paquete2] = "paquete.numeroPaquete === 2" 
+            [class.heading-panel-paquete3] = "paquete.numeroPaquete === 3" 
+            [class.heading-panel-paquete4] = "paquete.numeroPaquete === 4"
+            >
                 <div class="row col-md-12">
                     <div class="col-md-6">
-                        <h4>Paquete: {{paquete.numeroPaquete}}</h4>
+                        <h1>{{ paquete.numeroPaquete }}</h1>
                     </div>
-                    <div class="col-md-6 text-right">
-                        <b>Nro. Formulario: {{paquete.numeroFormularioSuppv}}</b>
+                    <div class="col-md-6 text-right mt-2">
+                        <h5>{{ paquete.mesGestacion }}</h5>
                     </div>
                 </div>
             </div>
             <div class="panel-body mt-3">
                 <form #myForm="ngForm">
-                    <div class="form-row">
+                    <div class="form-row text-right">
                         <div class="col-md-12">
-                            <label>Establecimiento de salud:</label>
+                            <p class="text text-danger"><b>(*) Campos Obligatorios</b></p>
+                        </div>
+                    </div>
+                    <div class="form-row mb-3">
+                        <div class="col-md-12">
+                            <label>
+                                <span class="text-danger">(*)</span>
+                                Establecimiento de salud:
+                            </label>
                             <select                            
                             [(ngModel)]="paquete.asignacionCentroSalud.centroSalud.idCentroSalud"
                             name="centrolSalud"
-                            class="form form-control">
+                            class="form form-control"
+                            #centroSalud="ngModel"
+                            [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"
+                            required>
                                 <option disabled value="0">Seleccione</option>
                                 <option 
                                 *ngFor="let item of establecimientos" 
@@ -529,17 +618,27 @@
                                     {{item.nombreCentroSalud}}
                                 </option>
                             </select>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="centroSalud?.errors?.required">
+                                    Campo requerido
+                                </strong>
+                            </div>
                         </div>
                     </div>
                     <div class="form-row">                        
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="tipo_paquete">Área donde pertenceeee:</label>
+                                <label for="tipo_paquete">
+                                    <span class="text-danger">(*)</span>
+                                    Área donde pertenceeee:
+                                </label>
                                 <select 
                                 class="form-control" 
                                 name="tipoArea"                                                             
                                 [(ngModel)]="paquete.tipoArea.idParametrica" 
                                 (change)="calcularFechaVigente(paquete.tipoArea.idParametrica, paquete.controlSubsidio.fechaControl)"                                                            
+                                #area="ngModel"
+                                [ngClass]="{'is-invalid animated shake': area?.errors && (area?.touched || area?.dirty), 'is-valid':area?.valid}"
                                 required>
                                     <option disabled value="0">Seleccione</option>
                                     <option 
@@ -548,10 +647,18 @@
                                         {{item.descripcion}}
                                     </option>
                                 </select>
+                                <div class="invalid-feedback">
+                                    <strong *ngIf="area?.errors?.required">
+                                        Campo requerido
+                                    </strong>
+                                </div>
                             </div>   
                         </div>
                         <div class="col-md-6">
-                            <label>Fecha control médico:</label>
+                            <label>
+                                <span class="text-danger">(*)</span>
+                                Fecha control médico:
+                            </label>
                             <input 
                             min="{{paquete.fechaDesde | date:'yyyy-MM-dd'}}"
                             max="{{paquete.fechaHasta | date:'yyyy-MM-dd'}}"
@@ -559,12 +666,20 @@
                             [(ngModel)]="paquete.controlSubsidio.fechaControl" 
                             name="fechaControl"
                             type="date"
-                            class="form form-control">
+                            class="form form-control"
+                            #fechaC="ngModel"
+                            [ngClass]="{'is-invalid animated shake': fechaC?.errors && (fechaC?.touched || fechaC?.dirty), 'is-valid':fechaC?.valid}"
+                            required>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="fechaC?.errors?.required">
+                                    Campo requerido
+                                </strong>
+                            </div>
                         </div>
                     </div>
                     <div class="form-row col-md-12 text-center">
                         <div class="col-md-12">
-                            <table class="table mt-3">
+                            <table class="table mt-2">
                                 <tbody>
                                     <tr>
                                         <td colspan="2">
@@ -622,25 +737,50 @@
     </div>
     <div class="modal-body">
         <form #myForm="ngForm">
-            <div class="form-row">
+            <div class="form-row text-right">
                 <div class="col-md-12">
-                    <label>Fecha Finalización:</label>
+                    <p class="text text-danger"><b>(*) Campos Obligatorios</b></p>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 mb-3">
+                    <label>
+                        <span class="text-danger">(*)</span>
+                        Fecha Finalización:
+                    </label>
                     <input 
                     [(ngModel)]="subsidio.fechaConclusion" 
                     name="fechaConclusion"
                     type="date"
-                    required
-                    class="form form-control">
+                    class="form form-control"
+                    #fechaF="ngModel"
+                    [ngClass]="{'is-invalid animated shake': fechaF?.errors && (fechaF?.touched || fechaF?.dirty), 'is-valid':fechaF?.valid}"
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="fechaF?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
                 </div>
                 <div class="col-md-12">
-                    <label>Motivo:</label>
+                    <label>
+                        <span class="text-danger">(*)</span>
+                        Motivo:
+                    </label>
                     <textarea 
                     rows="5"
                     [(ngModel)]="subsidio.motivo" 
                     name="motivo"
-                    required
-                    class="form form-control">
+                    class="form form-control"
+                    #motivo="ngModel"
+                    [ngClass]="{'is-invalid animated shake': motivo?.errors && (motivo?.touched || motivo?.dirty), 'is-valid':motivo?.valid}"
+                    required>
                     </textarea>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="motivo?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
                 </div>
             </div>
         </form>
@@ -670,14 +810,21 @@
     </div>
     <div class="modal-body">
         <form #myForm="ngForm" name="form">
-            <div class="form-row">
+            <div class="form-row text-right">
                 <div class="col-md-12">
+                    <p class="text text-danger"><b>(*) Campos Obligatorios</b></p>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 mb-3">
                     <label>Causa:</label>
                     <select
                     name="causa"
-                    [(ngModel)]="causa"                     
-                    required
-                    class="form form-control">
+                    [(ngModel)]="causa"
+                    class="form form-control"
+                    #causaS="ngModel"
+                    [ngClass]="{'is-invalid animated shake': causaS?.errors && (causaS?.touched || causaS?.dirty), 'is-valid':causaS?.valid}"
+                    required>
                         <option value="">Seleccione ...</option>
                         <option 
                             *ngFor="let item of causas" 
@@ -685,6 +832,11 @@
                             {{item.descripcion}}
                         </option>
                     </select>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="causaS?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
                 </div>
                 <div class="col-md-12">
                     <label>Fecha suspención:</label>
@@ -693,7 +845,14 @@
                     name="fechaConclusion"
                     [(ngModel)]="subsidio.fechaConclusion" 
                     class="form form-control"
+                    #fechaC="ngModel"
+                    [ngClass]="{'is-invalid animated shake': fechaC?.errors && (fechaC?.touched || fechaC?.dirty), 'is-valid':fechaC?.valid}"
                     required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="fechaC?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
                 </div>
                 <!-- <div class="col-md-12">
                     <div class="custom-file mt-2">
