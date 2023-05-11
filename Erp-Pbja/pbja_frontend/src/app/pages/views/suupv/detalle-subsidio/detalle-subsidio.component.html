@@ -7,7 +7,7 @@
                     <div class="panel-heading">
                         <b>Beneficiaria</b>
                     </div>
-                    <div class="panel-body imagen-logo">
+                    <div class="panel-body imagen-logo">                        
                         <p><strong><i class="fa fa-user"></i> Nombre Completo:</strong> {{beneficiario.nombres}} {{beneficiario.primerApellido}} {{beneficiario.segundoApellido}} {{beneficiario.tercerApellido}}</p>
                         <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento}}</p>
                         <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento}}</p>
@@ -15,46 +15,132 @@
                         <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
                         <div class="alert-warning" *ngIf="beneficiario.menorDeEdadMensaje.length != 0">
                             <h5 class="p-5"><i class="fa fa-info-circle"></i> {{beneficiario.menorDeEdadMensaje}}</h5>
-                        </div>        
+                        </div>                    
+                        <hr>  
                         <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, beneficiario.idpersona]"><i class="fa fa-arrow-left"></i> Volver</a>                
                         <a class="btn btn-info btn-sm text-white" (click)="getCargarReporteBeneficiaria(mPdfBeneficiaria)"><i class="fa fa-search"></i> Ver más...</a>           
+                                           
                     </div>
                 </div>
             </div>
             <div class="col-md-7">
                 <div class="panel panel-info border">
-                    <div class="panel-heading">
-                        <b>Subsidio | Nro. Formulario: {{subsidio.numeroFormularioSuppv}} </b>
+                    <div class="panel-heading">    
+                        <div class="col-md-3 col-lg-3 col-sm-3">
+                            <b>Subsidio </b>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="row text-right">
+                                <div class="col-md-11" *ngIf="subsidio.estadoSubsidio=='ACTIVO'">
+                                    <button
+                                        class="btn btn-default mr-1"
+                                        title="Finalizar"
+                                        (click)="finalizarSubsidio(mFinalizar)"
+                                        >
+                                        <i class="fa fa-stop-circle"> 
+                                            <span class="d-none d-lg-inline ml-1">Finalizar</span>
+                                        </i>
+                                    </button>
+                                    <button
+                                        class="btn btn-default"
+                                        title="Suspender"
+                                        (click)="suspenderSubsidio(mSuspender)"
+                                        >
+                                        <i class="fa fa-power-off"> 
+                                            <span class="d-none d-lg-inline ml-1">Causales de Baja</span>
+                                        </i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="panel-body">
-                        <table class="table mt-3">
-                            <tbody>
-                                <tr>
-                                    <td><b>Número de Embarazo:</b></td>
-                                    <td>{{embarazo.numeroEmbarazo}}</td>
-                                </tr>
-                                <tr>
-                                    <td><b>Departamento:</b></td>
-                                    <td>{{departamento}}</td>
-                                </tr>
-                                <tr>
-                                    <td><b>Provincia:</b></td>
-                                    <td>{{provincia}}</td>
-                                </tr>
-                                <tr>
-                                    <td><b>Municipio:</b></td>
-                                    <td>{{municipio}}</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <table class="table">
+                                    <tbody>
+                                        <tr>                                            
+                                            <td>
+                                                <b>Nro. Formulario:</b>
+                                            </td>
+                                            <td>
+                                                <h5 class="text-success">{{subsidio.numeroFormularioSuppv}}</h5>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Número de Embarazo:</b></td>
+                                            <td>{{embarazo.numeroEmbarazo}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Departamento:</b></td>
+                                            <td>{{departamento}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Provincia:</b></td>
+                                            <td>{{provincia}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Municipio:</b></td>
+                                            <td>{{municipio}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-lg-6">
+                                <table class="table">
+                                    <tbody>
+                                        <tr>
+                                            <td><b>FUM:</b></td>
+                                            <td>{{embarazo.fechaUltimaMenstruacion}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>FUP:</b></td>
+                                            <td>{{embarazo.fechaUltimoParto}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Talla:</b></td>
+                                            <td>{{embarazo.talla}} cm</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>A.R.O.:</b></td>
+                                            <td>
+                                                <span *ngIf="embarazo.aro">SI</span>
+                                                <span *ngIf="!embarazo.aro">NO</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Fecha Habilitación:</b></td>
+                                            <td>{{subsidio.fechaHabilitacion}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-lg-7">
+                                <p><strong><i class="fa fa-check-circle"></i> Persona Autorizada:</strong> {{titular.nombres}} {{titular.primerApellido}} {{titular.segundoApellido}} </p>                                     
+                            </div>
+                            <div class="col-lg-5">
+                                <a
+                                    class="btn btn-info btn-sm ml-5"
+                                    title="Cambiar Titular"
+                                    [routerLink]="[urlcambiarTitular, beneficiario.idpersona, idSubsidio]"
+                                    *ngIf="subsidio.estadoSubsidio=='ACTIVO'"
+                                    >
+                                    <i class="fa fa-user-plus"></i>
+                                    Cambiar... 
+                                </a>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
         </div>
     
         <!-- Datos Persona autorizada y Inscripcion subsidio -->
-        <div class="row">
-            <!-- Datos persona autorizada -->
+        <!-- <div class="row">
             <div class="col-md-5">
                 <div class="panel panel-info border height-panel-suppv">
                     <div class="panel-heading">
@@ -76,16 +162,10 @@
                                 Cambiar... 
                             </a>
                         </p>
-                        <!-- <div class="row col-md-12">
-                            <div class="col-md-9">
-                                <span class="text-muted ml-4">La persona autorizada es la misma persona</span>
-                            </div>
-                        </div> -->
                     </div>
                 </div>
             </div>
 
-            <!-- Datos inscripcion subsidio -->
             <div class="col-md-7">
                 <div class="panel panel-info border height-panel-suppv">
                     <div class="panel-heading">
@@ -148,7 +228,7 @@
                     </div>
                 </div>
             </div>
-        </div>
+        </div> -->
        
         <div class="row" *ngIf="subsidio.estadoSubsidio=='FINALIZADO'">
             <div class="col-lg-12 text-center">

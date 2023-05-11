@@ -132,11 +132,11 @@ export class DetalleSubsidioComponent implements OnInit {
 
   calcularFechaVigente(id, fechaControl){
 
-    var fControl  = new Date(fechaControl);
-    var fDesde = new Date(this.paquete.fechaDesde);
-    var fHasta = new Date(this.paquete.fechaHasta);
+    let fControl  = new Date(fechaControl);
+    let fDesde = new Date(this.paquete.fechaDesde);
+    let fHasta = new Date(this.paquete.fechaHasta);
 
-    var dia = fControl.getDay(); 
+    let dia = fControl.getDay(); 
 
     if((fControl.getTime() == fDesde.getTime() || fControl > fDesde ) && (fControl.getTime() == fHasta.getTime() || fControl < fHasta)) {
       this.fechaControlCorrecta = true;

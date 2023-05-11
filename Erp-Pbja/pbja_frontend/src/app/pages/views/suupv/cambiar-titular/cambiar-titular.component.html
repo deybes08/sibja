@@ -34,10 +34,11 @@
                     <div class="card-header bg-info text-white">
                         <h5 class="text-left">Cambio Persona Autorizada</h5>
                     </div>
-                    <div class="card-body">                                          
-
-                        <div class="row mt-2">
-                            <div class="col-md-3 text-left">Total encontrados: {{total}}</div>
+                    <div class="card-body">    
+                        <div class="row mt-2">                            
+                            <div class="col-md-2">                                                               
+                                Total encontrados: {{total}}
+                            </div>
                             <div class="col-md-6">
                                 <div class="input-group">
                                     <input
@@ -72,10 +73,12 @@
                                     </span>                            
                                 </div>
                             </div>  
-                            <div class="col-md-3" *ngIf="!cargando">
-                                <a class="btn btn-success text-white" (click)="nuevoRegistroPersonaAutorizada(nuevaPersonaAutorizada)" *ngIf="personasAutorizadas.length==0 && buscadorActivo==true"><i class="fa fa-plus"></i> Nuevo</a>
+                            <div class="col-md-2 text-left">
+                                <a class="btn btn-default" (click)="titularesAnteriores(historial)"><i class="fa fa-search"></i> Historial</a> 
                             </div>
-                
+                            <div class="col-md-2" *ngIf="!cargando">
+                                <a class="btn btn-success text-white" (click)="nuevoRegistroPersonaAutorizada(nuevaPersonaAutorizada)" *ngIf="personasAutorizadas.length==0 && buscadorActivo==true"><i class="fa fa-plus"></i> Nuevo</a>
+                            </div>                            
                         </div>
                         <div class="alert alert-info m-t-10 text-center" *ngIf="cargando">
                             <span class="align-bottom">
@@ -482,6 +485,7 @@
     </div>
     <div class="modal-footer">  
         <button
+            [disabled]="!myForm.valid"
             class="btn btn-success"
             (click)="registrarPersonaAutorizada()">
             <i class="fas fa-save"></i>
@@ -572,3 +576,40 @@
         </button>
     </div>
 </ng-template>
+
+
+<!-- Modal Historial de Personas Autorizadas -->
+<ng-template #historial let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title"> Historial de Personas Autorizadas</h4>
+    </div>
+    <div class="modal-body">
+        <div class="table-responsive">
+            <table class="table table-condensed table-bordered">
+                <thead>
+                    <tr>
+                        <th width="70%">Persona Autorizada Anterior</th>
+                        <th>Volver a Asignar</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of anteriores; let i = index " >
+                        <td>{{item.titular.persona.nombres}} {{item.titular.persona.primerApellido}} {{item.titular.persona.segundoApellido}}</td>
+                        <td class="text-center">
+                            <a class="btn btn-success btn-sm text-white" (click)="confirmarPersona(item.titular.persona.idpersona)"><i class="fa fa-check"></i></a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <div class="modal-footer">        
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal  Historial de Personas Autorizadas -->

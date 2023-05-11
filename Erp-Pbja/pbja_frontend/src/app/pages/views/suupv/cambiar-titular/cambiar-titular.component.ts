@@ -52,6 +52,7 @@ export class CambiarTitularComponent implements OnInit {
   modalOptionsPdf: NgbModalOptions;
   asignacionTitularSuppvDTO: AsignacionTitularSuppvDTO=new AsignacionTitularSuppvDTO(); 
   subsidio:Subsidio =new Subsidio();
+  anteriores:any=[];
 
   constructor(
     private ngModal: NgbModal,
@@ -158,14 +159,13 @@ export class CambiarTitularComponent implements OnInit {
   }
 
   registrarPersonaAutorizada(){
-    console.log(this.nuevaPersona);
-    this.asignacionTitularSuppvService.createPersonaAutorizada(this.nuevaPersona, this.idSubsidio).subscribe((response) => {
-  
+    this.asignacionTitularSuppvService.createPersonaAutorizada(this.nuevaPersona, this.idSubsidio).subscribe((response) => {  
       this.close();
       this.router.navigate(
         [`/detalleSubsidio/${this.idpersona}/${this.idSubsidio}`]      
       );
-    });    
+      Swal.fire('Correcto', 'Se cambió a la persona autorizada', 'success');
+    });          
   }
 
   confirmarPersona(idPersona){    
@@ -176,6 +176,14 @@ export class CambiarTitularComponent implements OnInit {
       this.router.navigate(
         [`/detalleSubsidio/${this.idpersona}/${this.idSubsidio}`]      
       );
+      Swal.fire('Correcto', 'Se cambió a la persona autorizada', 'success');
+    });
+  }
+
+  titularesAnteriores(historial){
+    this.asignacionTitularSuppvService.listarAnterioresTitulares(this.idSubsidio).subscribe((response) => { 
+      this.anteriores = response;  
+      this.ngModal.open(historial, this.modalOptionsMd);
     });
   }
 

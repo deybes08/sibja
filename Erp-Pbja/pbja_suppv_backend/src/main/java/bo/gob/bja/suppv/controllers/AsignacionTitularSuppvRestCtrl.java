@@ -22,6 +22,7 @@ import bo.gob.bja.suppv.services.IPersonaService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ITitularService;
 import java.util.List;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
@@ -30,42 +31,42 @@ public class AsignacionTitularSuppvRestCtrl {
 
     @Autowired
     private IAsignacionTitularSuppvService asignacionTitularSuppvService;
-    
+
     @Autowired
     private IPersonaService personaService;
-    
+
     @Autowired
     private ITitularService titularService;
-    
+
     @Autowired
     private ISubsidioService subsidioService;
 
     @PostMapping("/asignacionTitularSuppv")
     public ResponseEntity<?> create(@RequestBody AsignacionTitularSuppvDTO asignacionTitularSuppvDTO) {
-        
+
         Map<String, Object> response = new HashMap<>();
         AsignacionTitularSuppv asignacionTitularSuppvNew = null;
-        
+
         try {
             Subsidio subsidio = subsidioService.findById(asignacionTitularSuppvDTO.getIdSubsidio());
             Persona persona = personaService.findById(asignacionTitularSuppvDTO.getIdPersona());
             AsignacionTitularSuppv asignacionTitularSuppv = new AsignacionTitularSuppv();
-            
-            Titular titularNew =null;           
+
+            Titular titularNew = null;
             Titular titular = new Titular();
             titular.setPersona(persona);
             titularNew = titularService.save(titular);
-            
+
             AsignacionTitularSuppv titulares = asignacionTitularSuppvService.findAsignacionTitularSuppvByIdSubsidio(asignacionTitularSuppvDTO.getIdSubsidio());
-            if(titulares!=null){
+            if (titulares != null) {
                 titulares.setEstado(Boolean.FALSE);
                 asignacionTitularSuppvService.save(titulares);
-            }            
-        
+            }
+
             asignacionTitularSuppv.setTitular(titularNew);
             asignacionTitularSuppv.setEstado(Boolean.TRUE);
             asignacionTitularSuppv.setSubsidio(subsidio);
-        
+
             asignacionTitularSuppvNew = asignacionTitularSuppvService.save(asignacionTitularSuppv);
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos ");
@@ -76,26 +77,27 @@ public class AsignacionTitularSuppvRestCtrl {
         response.put("asignacionTitularSuppv", asignacionTitularSuppvNew);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
-    
+
     @PostMapping("/asignacionTitularSuppv/personaAutorizada/{idSubsidio}")
     public ResponseEntity<?> createUsuario(@RequestBody Persona persona, @PathVariable Long idSubsidio) {
+                        
         Persona personaNew = null;
         Titular titularNew = null;
-        Titular titular = new Titular();        
+        Titular titular = new Titular();
         AsignacionTitularSuppv asignacionTitularSuppvNew = null;
         AsignacionTitularSuppv asignacionTitularSuppv = new AsignacionTitularSuppv();
-        
+
         Map<String, Object> response = new HashMap<>();
 
-        try {            
+        try {
             Subsidio subsidio = subsidioService.findById(idSubsidio);
-            
+
             AsignacionTitularSuppv titulares = asignacionTitularSuppvService.findAsignacionTitularSuppvByIdSubsidio(idSubsidio);
-            if(titulares!=null){
+            if (titulares != null) {
                 titulares.setEstado(Boolean.FALSE);
                 asignacionTitularSuppvService.save(titulares);
-            } 
-            
+            }
+
             persona.setType_class("TITULAR");
             personaNew = personaService.save(persona);
             titular.setPersona(personaNew);
@@ -104,15 +106,20 @@ public class AsignacionTitularSuppvRestCtrl {
             asignacionTitularSuppv.setTitular(titularNew);
             asignacionTitularSuppv.setSubsidio(subsidio);
             asignacionTitularSuppvNew = asignacionTitularSuppvService.save(asignacionTitularSuppv);
-            
+
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
         response.put("personaAutorizada", asignacionTitularSuppvNew);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
-    
+
+    @GetMapping("/asignacionTitularSuppv/listarAnterioresTitulares/{id}")
+    public List<AsignacionTitularSuppv> listarAnterioresTitulares(@PathVariable Long id) {
+        return asignacionTitularSuppvService.listarAnterioresTitulares(id);
+    }
+
 }
