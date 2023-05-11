@@ -83,75 +83,81 @@ public class EmbarazoRestCtrl {
 
     @PostMapping("/embarazo")
     public ResponseEntity<?> create(@RequestBody EmbarazoDTO embarazoDTO) {
-
+        
         Map<String, Object> response = new HashMap<>();
         Embarazo embarazoNew = null;
         Subsidio subsidioNew = null;
         ControlSubsidio controlSubsidioNew = null;
 
-        try {
-            TipoBeneficiario tipoBeneficiario = tipoBeneficiarioService.findById(16L);
+        if(verificarNroEmbarazo(embarazoDTO.getIdPersona(), embarazoDTO.getNumeroEmbarazo())){
+            try {
+                TipoBeneficiario tipoBeneficiario = tipoBeneficiarioService.findById(16L);
 
-            Beneficiario beneficiario = beneficiarioService.findById(embarazoDTO.getIdPersona());
+                Beneficiario beneficiario = beneficiarioService.findById(embarazoDTO.getIdPersona());
 
-            BeneficiarioCondicion beneficiariaCondicion = new BeneficiarioCondicion();
+                BeneficiarioCondicion beneficiariaCondicion = new BeneficiarioCondicion();
 
-            beneficiariaCondicion.setEstado(Boolean.TRUE);
-            beneficiariaCondicion.setTipoBeneficiario(tipoBeneficiario);
-            beneficiariaCondicion.setBeneficiario(beneficiario);
+                beneficiariaCondicion.setEstado(Boolean.TRUE);
+                beneficiariaCondicion.setTipoBeneficiario(tipoBeneficiario);
+                beneficiariaCondicion.setBeneficiario(beneficiario);
 
-            BeneficiarioCondicion beneficiariaCondicionNew = beneficiarioCondicionService.save(beneficiariaCondicion);
+                BeneficiarioCondicion beneficiariaCondicionNew = beneficiarioCondicionService.save(beneficiariaCondicion);
 
-            Embarazo embarazo = new Embarazo();
-            embarazo.setBeneficiarioCondicion(beneficiariaCondicionNew);
-            embarazo.setAro(embarazoDTO.getAro());
-            embarazo.setFechaInscripcionSistema(LocalDate.now());
-            embarazo.setFechaUltimaMenstruacion(embarazoDTO.getFechaUltimaMenstruacion());
-            embarazo.setFechaUltimoParto(embarazoDTO.getFechaUltimoParto());
-            embarazo.setIdInscripcion(embarazoDTO.getIdInscripcion());
-            embarazo.setNumeroEmbarazo(embarazoDTO.getNumeroEmbarazo());
-            embarazo.setTalla(embarazoDTO.getTalla());
-            embarazo.setTipoEmbarazo(embarazoDTO.getTipoEmbarazo());
-            embarazo.setEstado("ACTIVO");
-            embarazoNew = embarazoService.save(embarazo);
+                Embarazo embarazo = new Embarazo();
+                embarazo.setBeneficiarioCondicion(beneficiariaCondicionNew);
+                embarazo.setAro(embarazoDTO.getAro());
+                embarazo.setFechaInscripcionSistema(LocalDate.now());
+                embarazo.setFechaUltimaMenstruacion(embarazoDTO.getFechaUltimaMenstruacion());
+                embarazo.setFechaUltimoParto(embarazoDTO.getFechaUltimoParto());
+                embarazo.setIdInscripcion(embarazoDTO.getIdInscripcion());
+                embarazo.setNumeroEmbarazo(embarazoDTO.getNumeroEmbarazo());
+                embarazo.setTalla(embarazoDTO.getTalla());
+                embarazo.setTipoEmbarazo(embarazoDTO.getTipoEmbarazo());
+                embarazo.setEstado("ACTIVO");
+                embarazoNew = embarazoService.save(embarazo);
 
-            CorresponsabilidadGestante corresponsabilidadGestante = new CorresponsabilidadGestante();
-            corresponsabilidadGestante.setEmbarazo(embarazo);
-            corresponsabilidadGestante.setNumeroControl(1);
-            corresponsabilidadGestante.setFechaControl(embarazoDTO.getFechaControl());
-            corresponsabilidadGestanteService.save(corresponsabilidadGestante);
+                CorresponsabilidadGestante corresponsabilidadGestante = new CorresponsabilidadGestante();
+                corresponsabilidadGestante.setEmbarazo(embarazo);
+                corresponsabilidadGestante.setNumeroControl(1);
+                corresponsabilidadGestante.setFechaControl(embarazoDTO.getFechaControl());
+                corresponsabilidadGestanteService.save(corresponsabilidadGestante);
 
-            Subsidio subsidio = new Subsidio();
+                Subsidio subsidio = new Subsidio();
 
-            subsidio.setEmbarazo(embarazo);
-            subsidio.setEstado(Boolean.TRUE);
-            subsidio.setFechaHabilitacion(LocalDate.now());
-            subsidio.setIdCorresponsabilidadMigrado(embarazoDTO.getIdCorresponsabilidad());
-            subsidio.setIdMadreSuppvMigrado(beneficiario.getIdBeneficiarioMigrado());
-            subsidio.setNumeroFormularioSuppv(obtenerNumeroFormularioSubsidio());
+                subsidio.setEmbarazo(embarazo);
+                subsidio.setEstado(Boolean.TRUE);
+                subsidio.setFechaHabilitacion(LocalDate.now());
+                subsidio.setIdCorresponsabilidadMigrado(embarazoDTO.getIdCorresponsabilidad());
+                subsidio.setIdMadreSuppvMigrado(beneficiario.getIdBeneficiarioMigrado());
+                subsidio.setNumeroFormularioSuppv(obtenerNumeroFormularioSubsidio());
 
-            subsidioNew = subsidioService.save(subsidio);
+                subsidioNew = subsidioService.save(subsidio);
 
-            ControlSubsidio controlSubsidio = new ControlSubsidio();
-            controlSubsidio.setEstado(true);
-            controlSubsidio.setFechaControl(embarazoDTO.getFechaControl());
-            controlSubsidio.setEstadoControlSubsidio("HABILITADO");
-            controlSubsidio.setSubsidio(subsidioNew);
-            controlSubsidio.setPrimeraHabilitacion(true);
+                ControlSubsidio controlSubsidio = new ControlSubsidio();
+                controlSubsidio.setEstado(true);
+                controlSubsidio.setFechaControl(embarazoDTO.getFechaControl());
+                controlSubsidio.setEstadoControlSubsidio("HABILITADO");
+                controlSubsidio.setSubsidio(subsidioNew);
+                controlSubsidio.setPrimeraHabilitacion(true);
 
-            controlSubsidioNew = controlSubsidioService.save(controlSubsidio);
+                controlSubsidioNew = controlSubsidioService.save(controlSubsidio);
 
-        } catch (DataAccessException e) {
-            System.out.println("error: " + e);
-            response.put("mensaje", "Error al realizar la consulta en la base de datos");
-            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            } catch (DataAccessException e) {
+                System.out.println("error: " + e);
+                response.put("mensaje", "Error al realizar la consulta en la base de datos");
+                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+            response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+            response.put("embarazo", embarazoNew);
+            response.put("subsidio", subsidioNew);
+            response.put("controlSubsidio", controlSubsidioNew);
+            return new ResponseEntity<>(response, HttpStatus.CREATED);
+        }else{
+            response.put("mensaje", "El nro de embarazo no puede repetirse");
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
-        response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-        response.put("embarazo", embarazoNew);
-        response.put("subsidio", subsidioNew);
-        response.put("controlSubsidio", controlSubsidioNew);
-        return new ResponseEntity<>(response, HttpStatus.CREATED);
+        
     }
 
     public String obtenerNumeroFormularioSubsidio() {
@@ -163,6 +169,15 @@ public class EmbarazoRestCtrl {
 
         }
         return Utils.generarNroFormulario(nro).toString();
+    }
+    
+    public Boolean verificarNroEmbarazo(Long idPersona, Integer nroEmbarazo){
+        
+        List<Embarazo> embarazos = embarazoService.verificarNroEmbarazo(idPersona, nroEmbarazo);
+        if(!embarazos.isEmpty()){
+            return false;
+        }        
+        return true;
     }
 
     @GetMapping("/embarazo/getEmbarazoIdSubsidio/{id}")
