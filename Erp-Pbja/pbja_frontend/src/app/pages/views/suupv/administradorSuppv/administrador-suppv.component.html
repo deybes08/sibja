@@ -6,10 +6,10 @@
                     <div class="card-header bg-info text-white">
                         <h5>Beneficiaria</h5>
                     </div>
-                    <div class="card-body">
+                    <div class="card-body imagen-logo">
                         <p><strong><i class="fa fa-user"></i> Nombre Completo:</strong> {{beneficiario.nombres}} {{beneficiario.primerApellido}} {{beneficiario.segundoApellido}} {{beneficiario.tercerApellido}}</p>
                         <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento}}</p>
-                        <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento}}</p>
+                        <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento | date:'dd-MM-yyyy'}}</p>
                         <p><strong><i class="fa fa-phone"></i> Celular:</strong> {{beneficiario.celular}}</p>
                         <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
                         <div class="alert-warning" *ngIf="beneficiario.menorDeEdadMensaje.length != 0">
@@ -67,9 +67,9 @@
                                 <tbody>
                                     <tr *ngFor="let item of subsidios; let i = index ">
                                         <td class="text-center">{{item.embarazo.numeroEmbarazo}}</td>
-                                        <td>{{item.embarazo.fechaInscripcionSistema}}</td>
-                                        <td>{{item.embarazo.fechaUltimaMenstruacion}}</td>
-                                        <td>{{item.embarazo.fechaUltimoParto}}</td>
+                                        <td>{{item.embarazo.fechaInscripcionSistema | date:'dd-MM-yyyy'}}</td>
+                                        <td>{{item.embarazo.fechaUltimaMenstruacion | date:'dd-MM-yyyy'}}</td>
+                                        <td>{{item.embarazo.fechaUltimoParto | date:'dd-MM-yyyy'}}</td>
                                         <td>{{item.embarazo.talla}} cm.</td>
                                         <td>{{item.embarazo.tipoEmbarazo.descripcion}}</td>
                                         <td class="text-center">

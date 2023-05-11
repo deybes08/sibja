@@ -7,12 +7,11 @@ import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.serv
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
 import Swal from 'sweetalert2';
-import { compareAsc } from 'date-fns';
 
 @Component({
   selector: 'app-administrador-suppv',
   templateUrl: './administrador-suppv.component.html',
-  styleUrls: []
+  styleUrls: ['./administrador-suppv.component.css']
 })
 export class AdministradorSuppvComponent implements OnInit {
 

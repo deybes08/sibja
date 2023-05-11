@@ -13,7 +13,7 @@
                                 <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento}}</p>
                             </div>
                             <div class="col-md-4">
-                                <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento}}</p>
+                                <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento | date:'dd-MM-yyyy'}}</p>
                                 <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
                             </div>
                             <div class="col-md-4">
@@ -59,11 +59,11 @@
                                                             <thead>
                                                                 <tr>
                                                                     <td width="50%"><strong>Fecha Última Menstruación:</strong></td>
-                                                                    <td>{{embarazo.fechaUltimaMenstruacion}}</td>
+                                                                    <td>{{embarazo.fechaUltimaMenstruacion | date:'dd-MM-yyyy'}}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td><strong>Fecha Último Parto:</strong></td>
-                                                                    <td>{{embarazo.fechaUltimoParto}}</td>
+                                                                    <td>{{embarazo.fechaUltimoParto | date:'dd-MM-yyyy'}}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td><strong>Embarazo:</strong></td>
@@ -150,7 +150,7 @@
                                                         <h5>Fecha Control Médico:</h5>                                                   
                                                     </div>
                                                     <div class="col-lg-6 text-center">
-                                                        <h5>{{rangoPaquete.fechaControl}}</h5>
+                                                        <h5>{{rangoPaquete.fechaControl | date:'dd-MM-yyyy'}}</h5>
                                                     </div>                                                    
                                                 </div>
 
@@ -164,15 +164,15 @@
                                                         <tbody>
                                                             <tr>
                                                                 <td>Del</td>
-                                                                <td>{{rangoPaquete.desde}}</td>                                                                
+                                                                <td>{{rangoPaquete.desde | date:'dd-MM-yyyy'}}</td>                                                                
                                                             </tr>
                                                             <tr>
                                                                 <td>Al</td>
-                                                                <td>{{rangoPaquete.hasta}}</td>
+                                                                <td>{{rangoPaquete.hasta | date:'dd-MM-yyyy'}}</td>
                                                             </tr>                                                            
                                                             <tr class="bg-success text-white" *ngIf="paqueteHabilitadoDTO.idParametrica && paqueteHabilitadoDTO.idParametrica>0">
                                                                 <td>Fecha límite de recojo del paquete</td>
-                                                                <td>{{paqueteHabilitadoDTO.fechaVigente}}</td>
+                                                                <td>{{paqueteHabilitadoDTO.fechaVigente | date:'dd-MM-yyyy'}}</td>
                                                             </tr>
                                                         </tbody>
                                                     </table>

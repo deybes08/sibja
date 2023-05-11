@@ -83,12 +83,21 @@
                                 (item.primerApellido + ' ' + item.segundoApellido!=null?item.segundoApellido:'') + ' ' +
                                 (item.tercerApellido!=null?item.tercerApellido:'')}}
                             </td>
-                            <td>{{ item.fechaNacimiento | date:'dd/MM/yyyy'}}</td>
+                            <td>{{ item.fechaNacimiento | date:'dd-MM-yyyy'}}</td>
                             <td>{{ item.celular }}</td>
                             <td>{{ item.correoElectronico }}</td>
                             <td *ngIf="beneficiarios.length==1">
                                 <button
-                                [ngClass]="verSubsidio?'btn btn-sm btn-info mr-1': 'btn btn-sm btn-warning mr-1'"
+                                *ngIf="verSubsidio"
+                                class="btn btn-sm btn-info mr-1"
+                                title="Ver Datos Beneficiaria"
+                                (click)="getCargarReporte(mPdf, item)"
+                                >
+                                    <i class="fa fa-user"></i> Ver Datos PDF
+                                </button>
+                                <button
+                                *ngIf="!verSubsidio"
+                                class="btn btn-sm btn-warning mr-1"
                                 title="Ver Datos Beneficiaria"
                                 (click)="verificarGestante(item, verificar)"
                                 >
@@ -109,85 +118,6 @@
             </div>
         </div>
         
-        <div class="mt-3" data-scrollbar="true" data-height="280px" [hidden]="!verTablaBeneficiarios">
-            <div class="table-responsive">
-                <!--div class="alert alert-info" *ngIf="tutoresSubsidioAsignados?.length == 0 && carga">
-                    <p class="text text-center"><b>NO EXISTE REGISTROS</b></p>
-                </!--div-->
-                <!--table class="table table-hover table-stripet" *ngIf="tutoresSubsidioAsignados?.length>0">
-                    <thead>
-                        <tr>
-                            <th>Nro.</th>
-                            <th>Nro. Documento</th>
-                            <th>Complemento</th>
-                            <th>Expedido</th>
-                            <th>Nombre completo</th>
-                            <th>Fecha nacimiento</th>
-                            <th>Genero</th>
-                            <th>Celular</th>
-                            <th>Datos personales</th>
-                            <th>Opciones</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        <tr *ngFor="let tutorSubsidioAsignados of tutoresSubsidioAsignados; let i = index " >
-                            <td>{{i + 1}}</td>
-                            <td>{{ tutorSubsidioAsignados.beneficiario.nroDocumento }}</td>
-                            <td>{{ tutorSubsidioAsignados.beneficiario.complemento }}</td>
-                            <td>{{ tutorSubsidioAsignados.beneficiario.extension}}</td>
-                            <td>
-                                {{ tutorSubsidioAsignados.beneficiario.nombres + ' ' + 
-                                tutorSubsidioAsignados.beneficiario.primerApellido + ' ' + 
-                                (tutorSubsidioAsignados.beneficiario.segundoApellido!=null?tutorSubsidioAsignados.beneficiario.segundoApellido:'') + ' ' +
-                                (tutorSubsidioAsignados.beneficiario.tercerApellido!=null?tutorSubsidioAsignados.beneficiario.tercerApellido:'') }}
-                            </td>
-                            <td>{{ tutorSubsidioAsignados.beneficiario.fechaNacimiento | date:'dd/MM/yyyy'}}</td>
-                            <td>{{ tutorSubsidioAsignados.beneficiario.genero.descripcion }}</td>
-                            <td>{{ tutorSubsidioAsignados.beneficiario.celular }}</td>
-                            <td>
-                                <a
-                                href="javascript:void(0)" 
-                                class="btn btn-sm btn-warning" 
-                                title="Ver Datos Beneficiaria"
-                                (click)="datosGestante(tutorSubsidioAsignados.beneficiario,verificar)"
-                                [hidden]="!estadoBoton">
-                                    <i class="fa fa-user"></i> Ver Datos
-                                </a>
-                            </td>
-                            <td *ngIf="tutorSubsidioAsignados.asignacionSuppv?.length==0">
-                                <a 
-                                class="btn btn-success btn-sm mr-1" 
-                                [routerLink]="[rutaAdministradorSuppv, tutorSubsidioAsignados.beneficiario.idpersona]">
-                                    <i class="fa fa-check-circle"></i> Ir Subsidio
-                                </a>
-                            </td>
-                            <td *ngIf="tutorSubsidioAsignados.asignacionSuppv?.length==1">
-                                <a 
-                                class="btn btn-success btn-sm mr-1" 
-                                [routerLink]="[rutaAdministradorSuppv, tutorSubsidioAsignados.asignacionSuppv[0].subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]">
-                                    <i class="fa fa-check-circle"></i> Ir Subsidio
-                                </a>
-                            </td>
-                            <td *ngIf="tutorSubsidioAsignados.asignacionSuppv?.length>1">
-                                <div class="row" *ngFor="let asignacionTitularSuppv of tutorSubsidioAsignados.asignacionSuppv; let j = index ">
-                                    <div class="col-md-5" >
-                                        Nro. Documento Beneficiaria: <b>{{asignacionTitularSuppv.subsidio.embarazo.beneficiarioCondicion.beneficiario.nroDocumento}}</b>
-                                    </div>
-                                    <div class="col-md-7" >
-                                        <a 
-                                        class="btn btn-success btn-sm mr-1" 
-                                        [routerLink]="[rutaAdministradorSuppv, asignacionTitularSuppv.subsidio.embarazo.beneficiarioCondicion.beneficiario.idpersona]">
-                                            <i class="fa fa-check-circle"></i> Ir Subsidio
-                                        </a>
-                                    </div>
-                                </div>
-                                
-                            </td>
-                        </tr>
-                    </tbody>
-                </!--table-->
-            </div>
-        </div>
     </div>
 </panel>
 
@@ -645,3 +575,32 @@
         </button>
     </div>
 </ng-template>
+
+<!-- Modal reporte beneficiaria -->
+<ng-template #mPdf let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">{{ tituloReporte }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="cargandoReporte">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b>GENERANDO EL REPORTE ...</b>
+            </span>          
+        </div>
+        
+        <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+            <div id="pdfvizualizador">
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal beneficiaria -->
