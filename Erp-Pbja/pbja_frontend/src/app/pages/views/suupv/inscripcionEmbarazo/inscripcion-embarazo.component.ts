@@ -113,8 +113,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
         this.verCronograma = true;
       }else{
         Swal.fire('Alerta!', response.mensaje, 'warning');
-      }
-      
+      }      
     });    
   }
 

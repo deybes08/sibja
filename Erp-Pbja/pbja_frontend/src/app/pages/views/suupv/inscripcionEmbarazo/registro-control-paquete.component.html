@@ -13,7 +13,7 @@
                                 <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento}}</p>
                             </div>
                             <div class="col-md-4">
-                                <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento}}</p>
+                                <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento | date:'dd-MM-yyyy'}}</p>
                                 <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
                             </div>
                             <div class="col-md-4">
@@ -59,11 +59,11 @@
                                                             <thead>
                                                                 <tr>
                                                                     <td width="50%"><strong>Fecha Última Menstruación:</strong></td>
-                                                                    <td>{{embarazo.fechaUltimaMenstruacion}}</td>
+                                                                    <td>{{embarazo.fechaUltimaMenstruacion | date:'dd-MM-yyyy'}}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td><strong>Fecha Último Parto:</strong></td>
-                                                                    <td>{{embarazo.fechaUltimoParto}}</td>
+                                                                    <td>{{embarazo.fechaUltimoParto | date:'dd-MM-yyyy'}}</td>
                                                                 </tr>
                                                                 <tr>
                                                                     <td><strong>Embarazo:</strong></td>
@@ -84,6 +84,20 @@
                                                                         <span *ngIf="!embarazo.aro">NO</span>
                                                                     </td>
                                                                 </tr>
+                                                                
+                                                            </thead>
+                                                        </table>
+                                                        <table class="table table-condensed">
+                                                            <thead>
+                                                                <tr>
+                                                                    <td colspan="4"><strong>Rango de Habilitación del Paquete:</strong></td>
+                                                                </tr>
+                                                                <tr>
+                                                                    <td><strong>Del: </strong></td>
+                                                                    <td>{{rangoPaquete.desde | date:'dd-MM-yyyy'}}</td>
+                                                                    <td><strong>Al: </strong></td>
+                                                                    <td>{{rangoPaquete.hasta | date:'dd-MM-yyyy'}}</td>
+                                                                </tr>
                                                             </thead>
                                                         </table>
                                                     </div>
@@ -96,7 +110,7 @@
                                         <div class="card">
                                             <div class="card-body">
 
-                                                <div class="alert alert-info">
+                                                <div class="alert" [class.heading-panel-paquete1] = "rangoPaquete.nroPaquete === 1" [class.heading-panel-paquete2] = "rangoPaquete.nroPaquete === 2" [class.heading-panel-paquete3] = "rangoPaquete.nroPaquete === 3" [class.heading-panel-paquete4] = "rangoPaquete.nroPaquete === 4">
                                                     <div class="row">
                                                         <div class="col-md-6">
                                                             <h4>PAQUETE {{rangoPaquete.nroPaquete}}</h4>
@@ -150,29 +164,16 @@
                                                         <h5>Fecha Control Médico:</h5>                                                   
                                                     </div>
                                                     <div class="col-lg-6 text-center">
-                                                        <h5>{{rangoPaquete.fechaControl}}</h5>
+                                                        <h5>{{rangoPaquete.fechaControl | date:'dd-MM-yyyy'}}</h5>
                                                     </div>                                                    
                                                 </div>
 
                                                 <div class="table-responsive">
-                                                    <table class="table table-condensed table-bordered">
-                                                        <thead>
-                                                            <tr>
-                                                                <th colspan="4" class="text-center">Rango de Habilitación del Paquete</th>
-                                                            </tr>                                    
-                                                        </thead>
-                                                        <tbody>
-                                                            <tr>
-                                                                <td>Del</td>
-                                                                <td>{{rangoPaquete.desde}}</td>                                                                
-                                                            </tr>
-                                                            <tr>
-                                                                <td>Al</td>
-                                                                <td>{{rangoPaquete.hasta}}</td>
-                                                            </tr>                                                            
+                                                    <table class="table table-condensed table-bordered">                                                       
+                                                        <tbody>                                                                                                                     
                                                             <tr class="bg-success text-white" *ngIf="paqueteHabilitadoDTO.idParametrica && paqueteHabilitadoDTO.idParametrica>0">
                                                                 <td>Fecha límite de recojo del paquete</td>
-                                                                <td>{{paqueteHabilitadoDTO.fechaVigente}}</td>
+                                                                <td>{{paqueteHabilitadoDTO.fechaVigente | date:'dd-MM-yyyy'}}</td>
                                                             </tr>
                                                         </tbody>
                                                     </table>

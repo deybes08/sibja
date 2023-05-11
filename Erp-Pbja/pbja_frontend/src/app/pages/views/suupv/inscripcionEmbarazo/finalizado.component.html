@@ -13,7 +13,7 @@
                                 <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento}}</p>
                             </div>
                             <div class="col-md-4">
-                                <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento}}</p>
+                                <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento | date:'dd-MM-yyyy'}}</p>
                                 <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
                             </div>
                             <div class="col-md-4">
@@ -47,7 +47,7 @@
                             <div class="panel-body text-center">
                                 <h1 class="display-5"><i class="fa fa-check-circle text-success"></i> Registro Completado</h1>
                                 <div class="alert alert-warning">
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum adipisci, repudiandae laudantium nemo molestias tempore recusandae. Ullam dignissimos neque molestias, incidunt est qui. Recusandae neque ea quasi, itaque explicabo inventore.
+                                    <h5>Se completó el registro actual. Revise todos los datos ingresados con el botón: "Revisar". En caso que exista errores u omisiones puede descartar el registro actual con el botón: "Anular". Considere que con la acción "Anular" todos los datos ingresados se eliminarán.</h5>
                                 </div>
                                 <div class="btn-group mb-5">
                                     <a class="btn btn-info text-white btn-lg"><i class="fa fa-search"></i> Revisar</a>                                    
@@ -62,7 +62,7 @@
                                         </label> 
                                     </div>
                                     <div class="col lg-5 text-left">
-                                        <h4 for="">Valor de pregunta AAAAAAAAAA</h4>
+                                        <h4 for="">Entiendo la responsabilidad de ingresar datos incorrectos.</h4>
                                     </div>
                                     <div class="col-lg-2"></div>                           
                                 </div>   
@@ -75,7 +75,7 @@
                                         </label> 
                                     </div>
                                     <div class="col lg-5 text-left">
-                                        <h4 for="">Valor de pregunta BBBBBB</h4>
+                                        <h4 for="">Todos los datos ingresados son correctos.</h4>
                                     </div>
                                     <div class="col-lg-2"></div>                           
                                 </div>    
@@ -88,7 +88,7 @@
                                         </label> 
                                     </div>
                                     <div class="col lg-5 text-left">
-                                        <h4 for="">Valor de pregunta CCCCCCCCC</h4>
+                                        <h4 for="">Se ha revisado todos los datos ingresados.</h4>
                                     </div>
                                     <div class="col-lg-2"></div>                           
                                 </div>   

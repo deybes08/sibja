@@ -9,8 +9,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public class EmbarazoServiceImpl implements IEmbarazoService{
-    
+public class EmbarazoServiceImpl implements IEmbarazoService {
+
     @Autowired
     private IEmbarazoDao embarazoDao;
 
@@ -36,5 +36,10 @@ public class EmbarazoServiceImpl implements IEmbarazoService{
     @Transactional(readOnly = true)
     public Embarazo findEmbarazoByIdSubsidio(Long id) {
         return embarazoDao.findEmbarazoByIdSubsidio(id);
+    }
+
+    @Override
+    public List<Embarazo> verificarNroEmbarazo(Long idPersona, Integer nroEmbarazo) {
+        return embarazoDao.verificarNroEmbarazo(idPersona, nroEmbarazo);
     }
 }

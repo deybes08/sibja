@@ -21,7 +21,6 @@ export class EmbarazoService {
   }
 
   createEmbarazo(embarazo: EmbarazoDTO): Observable<any> {
-    //embarazo.idInscripcion = idPersona;
     return this.http.post<any>(`${this.host}`, embarazo).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
