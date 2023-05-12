@@ -9,6 +9,7 @@ import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.serv
 import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import { Subsidio } from '../../../../entities/suppv/subsidio';
 import { EmbarazoService } from '../../services/embarazo/embarazo.service';
+import { ReporteResumenSubsidioService } from '../reporte/reporte-resumen-subsidio.service';
 
 @Component({
   selector: 'app-finalizado',
@@ -43,7 +44,8 @@ export class FinalizadoComponent implements OnInit {
     private reporteBeneficiaria: ReporteBeneficiariaService,
     private subsidioService: SubsidioService,
     private router: Router,
-    private embarazoService: EmbarazoService
+    private embarazoService: EmbarazoService,
+    private reporteResumenSubsidioService: ReporteResumenSubsidioService
   ) { 
     this.modalOptions = {
       backdrop: "static",
@@ -113,6 +115,46 @@ export class FinalizadoComponent implements OnInit {
       );
       Swal.fire('Correcto', 'La habilitación se finalizó correctamente', 'success');
     });
+  }
+
+  getCargarReporteResumen(resumenPdf) {
+    this.ngModal.open(resumenPdf, this.modalOptionsPdf);
+    this.cargandoReporte = true;
+    this.deleteHijoResumen();
+  }
+
+  deleteHijoResumen() {
+    const removetag = document.getElementById('pdfVizualizadorResumen');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteResumen();
+  }
+
+  getReporteResumen() {
+    
+    this.reporteResumenSubsidioService.getReporteResumenSubsidioPdf(this.subsidio.idSubsidio).pipe(
+      catchError(e => {
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporteResumen();
+    });
+  }
+
+  visualizarReporteResumen() {
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfVizualizadorResumen').appendChild(reporte);
   }
 
   getCargarReporte(mPdf) {

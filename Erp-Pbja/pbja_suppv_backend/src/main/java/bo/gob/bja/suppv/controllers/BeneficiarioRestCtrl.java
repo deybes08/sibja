@@ -228,8 +228,11 @@ public class BeneficiarioRestCtrl {
     public void reporteBeneficiario(@PathVariable Long id, HttpServletResponse response) throws JRException, IOException, SQLException {
 
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
+        Path dirMarcaAgua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
+        Path dirPie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
+        Path dirPhoto = Paths.get(rutalogo).resolve("perfilBeneficiaria1.png").toAbsolutePath();
 
-        Path reporte = Paths.get(rutareporte + "/beneficiaria").resolve("beneficiaria.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte + "/beneficiaria").resolve("dataBeneficiaria.jrxml").toAbsolutePath();
         File file = ResourceUtils.getFile(reporte.toString());
 
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -237,8 +240,11 @@ public class BeneficiarioRestCtrl {
         Map<String, Object> datos = new HashMap<>();
 
         datos.put("dirlogo", dirlogo.toString());
+        datos.put("dirmagua", dirMarcaAgua.toString());
+        datos.put("dirlogopie", dirPie.toString());
+        datos.put("urlPhotoBeneficiaria", dirPhoto.toString());
         datos.put("tipo", "pdf");
-        datos.put("id", id);
+        datos.put("idPersona", id);
 
         try (Connection conexion = primaryDataSource.getConnection();) {
 
