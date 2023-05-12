@@ -6,6 +6,7 @@ import swal from 'sweetalert2';
 import { Embarazo } from './../../../../entities/bja/embarazo';
 import { environment } from './../../../../../environments/environment';
 import { EmbarazoDTO } from '../../../../entities/bja/embarazoDTO';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +15,7 @@ export class EmbarazoService {
 
   private host = `${environment.host}/api/embarazo`;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private router: Router) { }
 
   getAllEmbarazo(): Observable<Embarazo[]> {
     return this.http.get<Embarazo[]>(this.host);
@@ -23,8 +24,12 @@ export class EmbarazoService {
   createEmbarazo(embarazo: EmbarazoDTO): Observable<any> {
     return this.http.post<any>(`${this.host}`, embarazo).pipe(
       catchError(e => {
-        console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');
+        if(e.error.codigo==2){
+          this.router.navigate(
+            [`/administradorSuppv/${embarazo.idPersona}`]
+          );
+        }  
         return throwError(e);
       })
     );

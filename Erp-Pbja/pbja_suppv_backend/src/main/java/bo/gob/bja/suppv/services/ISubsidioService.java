@@ -14,4 +14,6 @@ public interface ISubsidioService {
     public List<Subsidio> subsidiosAsignados(Long idPersona);
 
     public Subsidio getNroUltimoFormulario();
+    
+    public List<Subsidio> verificarSubsidioEnProceso(Long id);
 }

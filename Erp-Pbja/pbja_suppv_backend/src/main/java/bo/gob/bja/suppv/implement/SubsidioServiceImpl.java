@@ -42,4 +42,9 @@ public class SubsidioServiceImpl implements ISubsidioService {
         return subsidioDao.getNroUltimoFormulario();
     }
 
+    @Override
+    public List<Subsidio> verificarSubsidioEnProceso(Long id) {
+        return subsidioDao.verificarSubsidioEnProceso(id);
+    }
+
 }

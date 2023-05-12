@@ -13,4 +13,6 @@ public interface IPaqueteHabilitadoService {
     public PaqueteHabilitado findPrimerPaqueteHabilitadoBySubsidio(Long idSubsidio);
     
     public PaqueteHabilitado findByid(Long id);
+    
+    public PaqueteHabilitado verificarPrimerPaquete(Long idSubsidio);
 }

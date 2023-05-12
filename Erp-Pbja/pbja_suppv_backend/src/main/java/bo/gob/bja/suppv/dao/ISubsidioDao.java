@@ -26,9 +26,20 @@ public interface ISubsidioDao extends JpaRepository<Subsidio, Long> {
     @Query(
             value = "select s.* \n"
             + "from subsidio.subsidio s  \n"
-            + "order by numero_formulario_suppv desc\n"
+            + "order by cast(numero_formulario_suppv as integer) desc\n"
             + "limit 1",
             nativeQuery = true)
     Subsidio getNroUltimoFormulario();
+
+    @Query(
+            value = "select s.*\n"
+            + "from subsidio.subsidio s \n"
+            + "join nucleo_bono.embarazo e on e.id_inscripcion = s.idinscripcion  \n"
+            + "join nucleo_bono.inscripcion i on i.id_inscripcion = s.idinscripcion \n"
+            + "join nucleo_bono.beneficiario_condicion bc on bc.id_beneficiario_condicion = e.id_beneficiario_condicion \n"
+            + "where estado_subsidio = 'EN PROCESO' \n"
+            + "and bc.idpersona = :id ",
+            nativeQuery = true)
+    List<Subsidio> verificarSubsidioEnProceso(Long id);
 
 }
