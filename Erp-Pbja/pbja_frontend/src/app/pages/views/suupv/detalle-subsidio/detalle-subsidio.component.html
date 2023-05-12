@@ -10,7 +10,7 @@
                     <div class="panel-body imagen-logo">                        
                         <p><strong><i class="fa fa-user"></i> Nombre Completo:</strong> {{beneficiario.nombres}} {{beneficiario.primerApellido}} {{beneficiario.segundoApellido}} {{beneficiario.tercerApellido}}</p>
                         <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento}}</p>
-                        <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento}}</p>
+                        <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento | date: 'dd-MM-yyyy'}}</p>
                         <p><strong><i class="fa fa-phone"></i> Celular:</strong> {{beneficiario.celular}}</p>
                         <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
                         <div class="alert-warning" *ngIf="beneficiario.menorDeEdadMensaje.length != 0">
@@ -90,11 +90,11 @@
                                     <tbody>
                                         <tr>
                                             <td><b>FUM:</b></td>
-                                            <td>{{embarazo.fechaUltimaMenstruacion}}</td>
+                                            <td>{{embarazo.fechaUltimaMenstruacion | date: 'dd-MM-yyyy'}}</td>
                                         </tr>
                                         <tr>
                                             <td><b>FUP:</b></td>
-                                            <td>{{embarazo.fechaUltimoParto}}</td>
+                                            <td>{{embarazo.fechaUltimoParto | date: 'dd-MM-yyyy'}}</td>
                                         </tr>
                                         <tr>
                                             <td><b>Talla:</b></td>
@@ -109,7 +109,7 @@
                                         </tr>
                                         <tr>
                                             <td><b>Fecha Habilitación:</b></td>
-                                            <td>{{subsidio.fechaHabilitacion}}</td>
+                                            <td>{{subsidio.fechaHabilitacion | date: 'dd-MM-yyyy'}}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -347,7 +347,7 @@
                         </div>            
                         <div class="row">
                             <div class="col lg-12 text-center">
-                                <b class="mr-2">Fecha Control Médico:</b> {{item.controlSubsidio.fechaControl}} <br>
+                                <b class="mr-2">Fecha Control Médico:</b> {{item.controlSubsidio.fechaControl | date: 'dd-MM-yyyy'}} <br>
                             </div>
                             
                             <b 
@@ -358,7 +358,7 @@
                             [class.alert-danger] = "item.numeroPaquete === 4"
                             >
                                 Fecha límite de recojo del paquete: <br> 
-                                {{item.fechaVigente}}
+                                {{item.fechaVigente | date: 'dd-MM-yyyy'}}
                             </b>
                         </div>
                         <div class="row">
@@ -369,8 +369,8 @@
                                         <th>AL:</th>
                                     </tr>
                                     <tr>
-                                        <td><b>{{item.fechaDesde}}</b></td>
-                                        <td><b>{{item.fechaHasta}}</b></td>
+                                        <td><b>{{item.fechaDesde | date: 'dd-MM-yyyy'}}</b></td>
+                                        <td><b>{{item.fechaHasta | date: 'dd-MM-yyyy'}}</b></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -521,17 +521,17 @@
                                     </tr>
                                     <tr>
                                         <td><b>Del:</b></td>
-                                        <td>{{paquete.fechaDesde}}</td>
+                                        <td>{{paquete.fechaDesde | date: 'dd-MM-yyyy'}}</td>
                                     </tr>
                                     <tr>
                                         <td><b>Al:</b></td>
-                                        <td>{{paquete.fechaHasta}}</td>
+                                        <td>{{paquete.fechaHasta | date: 'dd-MM-yyyy'}}</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
                         <div class="alert col-md-12 alert-warning mt-2  text-center" role="alert">
-                            <b class="">Fecha límite de recojo del paquete: {{nuevoPaqueteForm.fechaVigente}}</b>
+                            <b class="">Fecha límite de recojo del paquete: {{nuevoPaqueteForm.fechaVigente | date: 'dd-MM-yyyy'}}</b>
                         </div>
                     </div>
                 </form>
@@ -688,17 +688,17 @@
                                     </tr>
                                     <tr>
                                         <td><b>Del:</b></td>
-                                        <td>{{paquete.fechaDesde}}</td>
+                                        <td>{{paquete.fechaDesde | date: 'dd-MM-yyyy'}}</td>
                                     </tr>
                                     <tr>
                                         <td><b>Al:</b></td>
-                                        <td>{{paquete.fechaHasta}}</td>
+                                        <td>{{paquete.fechaHasta | date: 'dd-MM-yyyy'}}</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
                         <div class="alert col-md-12 alert-warning mt-3 text-center" role="alert">
-                            <b class="">Fecha límite de recojo del paquete: {{paquete.fechaVigente}}</b>
+                            <b class="">Fecha límite de recojo del paquete: {{paquete.fechaVigente | date: 'dd-MM-yyyy'}}</b>
                         </div>
                     </div>
                 </form>
