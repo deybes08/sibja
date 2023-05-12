@@ -189,7 +189,6 @@ public class SubsidioRestCtrl {
     }
 
     public Boolean verificarSubsidioCompleto(Long id) {
-
         List<PaqueteHabilitado> paquetesHabilitados = paqueteHabilitadoService.findPaqueteHabilitadosBySubsidio(id);
         Integer contador = 0;
         for (int i = 0; i < paquetesHabilitados.size(); i++) {
@@ -201,5 +200,10 @@ public class SubsidioRestCtrl {
             return true;
         }
         return false;
+    }
+    
+    @GetMapping("/subsidio/verificarSubsidioProcesado/{id}")
+    public Subsidio verificarSubsidioProcesado(@PathVariable Long id) {
+        return subsidioService.findByIdSubsidioAndEstadoSubsidio(id,"EN PROCESO");
     }
 }

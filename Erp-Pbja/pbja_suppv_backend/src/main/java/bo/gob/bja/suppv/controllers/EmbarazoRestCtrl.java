@@ -193,9 +193,9 @@ public class EmbarazoRestCtrl {
     }
 
     public Integer verificarSubsidioEnProceso(Long id) {
-        List<Subsidio> subsidios = subsidioService.verificarSubsidioEnProceso(id);
-        if (!subsidios.isEmpty()) {
-            return subsidios.get(0).getIdSubsidio().intValue();
+        Subsidio subsidio = subsidioService.verificarSubsidioEnProceso(id);
+        if (subsidio!=null) {
+            return subsidio.getIdSubsidio().intValue();
         }
         return 0;
     }

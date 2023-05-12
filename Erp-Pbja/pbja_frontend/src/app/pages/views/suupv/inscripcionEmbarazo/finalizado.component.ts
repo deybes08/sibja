@@ -66,8 +66,19 @@ export class FinalizadoComponent implements OnInit {
    }
 
   ngOnInit() {
+    this.verificarSubsidio();
     this.getBeneficiario();
     this.obtenerEmbarazo();
+  }
+
+  verificarSubsidio(){
+    this.subsidioService.verificarSubsidioProcesado(this.idSubsidio).subscribe((response)=>{      
+      if(response==null){
+        this.router.navigate(
+          [`${this.urlDetalle}/${this.idpersona}/${this.idSubsidio}`]      
+        );
+      }
+    });
   }
 
   getBeneficiario() {

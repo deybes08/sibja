@@ -15,5 +15,7 @@ public interface ISubsidioService {
 
     public Subsidio getNroUltimoFormulario();
     
-    public List<Subsidio> verificarSubsidioEnProceso(Long id);
+    public Subsidio verificarSubsidioEnProceso(Long id);
+    
+    public Subsidio findByIdSubsidioAndEstadoSubsidio(Long idSubsidio, String estadoSubsidio);
 }

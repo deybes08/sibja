@@ -43,8 +43,13 @@ public class SubsidioServiceImpl implements ISubsidioService {
     }
 
     @Override
-    public List<Subsidio> verificarSubsidioEnProceso(Long id) {
+    public Subsidio verificarSubsidioEnProceso(Long id) {
         return subsidioDao.verificarSubsidioEnProceso(id);
+    }
+
+    @Override
+    public Subsidio findByIdSubsidioAndEstadoSubsidio(Long idSubsidio, String estadoSubsidio) {
+        return subsidioDao.findByIdSubsidioAndEstadoSubsidio(idSubsidio, estadoSubsidio);
     }
 
 }
