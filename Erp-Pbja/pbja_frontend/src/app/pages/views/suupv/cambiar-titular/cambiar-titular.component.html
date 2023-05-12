@@ -369,10 +369,6 @@
                                             class="form-control"
                                         >
                                     </div>
-                                    <div class="form-group">
-                                      
-                                    </div>
-
                                 </div>  
                             </div>
                         </div>
@@ -388,19 +384,23 @@
                             <div class="row">
                                 <div class="col-md-4">
                                     <b class="text-danger">*</b>
-                                    <label for="pais">Pais</label>
-                                    <select 
-                                    class="form-control small p-l-5 p-r-5" 
-                                    name="pais" 
-                                    [(ngModel)]="nuevaPersona.pais" 
+                                    <label for="pais">Pais</label><pre>{{nuevaPersona | json}}</pre>
+                                    <nz-select
+                                    nzShowSearch
+                                    nzPlaceHolder="Seleccione el Pais"
+                                    name="pais"
+                                    [(ngModel)]="nuevaPersona.pais"
                                     #pais="ngModel"
-                                    [ngClass]="{'is-invalid animated shake': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
-                                    required>
-                                        <option *ngFor="let pais of paises" [ngValue]="pais">
-                                            {{pais.descripcionPais}}
-                                        </option>
-                                    </select>
-
+                                    [ngClass]="{'is-invalid': pais.invalid && pais.touched || pais.invalid && myForm.submitted,
+                                    'is-valid': pais.valid && pais.touched || pais.valid && myForm.submitted}"
+                                    required
+                                    >
+                                        <nz-option
+                                        *ngFor="let pais of paises"
+                                        [nzLabel]="pais.descripcionPais"
+                                        [nzValue]="pais"
+                                        ></nz-option>
+                                    </nz-select>
                                     <div class="invalid-feedback">
                                         <strong *ngIf="pais?.errors?.required">
                                         Campo requerido
@@ -436,7 +436,6 @@
                             </div>
                             <p>
                             <div class="row">
-                              
                                 <div class="col-md-1">
                                     <b class="text-danger">*</b><label>Dirección</label>
                                 </div>

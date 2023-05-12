@@ -21,7 +21,12 @@ import { Subsidio } from '../../../../entities/suppv/subsidio';
 @Component({
   selector: 'app-cambiar-titular',
   templateUrl: './cambiar-titular.component.html',
-  styleUrls: ['./cambiar-titular.component.css']
+  styleUrls: ['./cambiar-titular.component.css'],
+  styles: [
+    `nz-select {
+      width: 100%;
+    }`
+  ]
 })
 export class CambiarTitularComponent implements OnInit {
 
