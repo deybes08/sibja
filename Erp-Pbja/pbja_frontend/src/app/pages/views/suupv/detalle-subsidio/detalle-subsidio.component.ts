@@ -23,6 +23,7 @@ import { CausaService } from '../causa/causa.service';
 import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
 import { ReporteTicketService } from '../reporte/reporte-ticket.service';
 import { TipoAreaService } from '../tipo-area/tipo-area.service';
+import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -93,6 +94,7 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   ngOnInit() {    
+    bloquearRetrocesoNavegador();
     this.getBeneficiario();
     this.obtenerEmbarazo();
     this.obtenerPaquete();

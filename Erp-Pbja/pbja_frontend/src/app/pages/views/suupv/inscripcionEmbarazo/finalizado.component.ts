@@ -9,6 +9,7 @@ import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.serv
 import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import { Subsidio } from '../../../../entities/suppv/subsidio';
 import { EmbarazoService } from '../../services/embarazo/embarazo.service';
+import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
 
 @Component({
   selector: 'app-finalizado',
@@ -66,6 +67,7 @@ export class FinalizadoComponent implements OnInit {
    }
 
   ngOnInit() {
+    bloquearRetrocesoNavegador();
     this.verificarSubsidio();
     this.getBeneficiario();
     this.obtenerEmbarazo();

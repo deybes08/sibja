@@ -73,3 +73,10 @@ export const httpOptionsPDF = {
 };
 
 export const dfechaActual = (new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate()).toISOString().split('T')[0]).toString();
+
+export const bloquearRetrocesoNavegador = function() {
+    history.pushState(null, null, document.URL);
+    window.addEventListener('popstate', function(event) {
+      history.pushState(null, null, document.URL);
+    });
+};

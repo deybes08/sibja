@@ -18,6 +18,7 @@ import { ControlSubsidio } from '../../../../entities/suppv/controlSubsidio';
 import { CronograGestacionalService } from '../../services/cronograma-gestacional/cronograma-gestacional.service';
 import { TipoAreaService } from '../tipo-area/tipo-area.service';
 import { TipoArea } from '../../../../entities/suppv/TipoArea';
+import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
 
 @Component({
   selector: 'app-registro-control-paquete',
@@ -83,6 +84,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   }
 
   ngOnInit() {
+    bloquearRetrocesoNavegador();
     this.getBeneficiario();
     this.obtenerEmbarazo();
     this.listarEstablecimientos();    
