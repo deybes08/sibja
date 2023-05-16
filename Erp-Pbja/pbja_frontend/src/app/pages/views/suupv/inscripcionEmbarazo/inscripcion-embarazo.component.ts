@@ -92,6 +92,15 @@ export class InscripcionEmbarazoComponent implements OnInit {
     return true;
   }
 
+  verificaFechas() {
+    let fum = new Date(this.embarazo.fechaUltimaMenstruacion);
+    let fup = new Date(this.embarazo.fechaUltimoParto);
+    if (fum.getTime() <= fup.getTime()) {
+      return false;
+    }
+    return true;
+  }
+
   listarEmbarazos(id) {
     this.cargando = true;
     this.corresponsabilidadSuppv.buscarCorresponsabilidadesMadre(id).subscribe((response) => {
@@ -127,9 +136,13 @@ export class InscripcionEmbarazoComponent implements OnInit {
 
   verificarFechaControl() {
     if (!this.verificaTalla()) {
-      Swal.fire('Error', 'La talla es incorrecta', 'error');
+      Swal.fire('Atención', 'La talla es incorrecta', 'warning');      
     } else {      
-      this.generarCronograma();
+      if(!this.verificaFechas()){
+        Swal.fire('Atención', 'La fecha de último parto no puede ser mayor a la fecha de última menstruación', 'warning');
+      }else{
+        this.generarCronograma();  
+      }
     }
   }
 
