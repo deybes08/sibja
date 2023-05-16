@@ -110,6 +110,15 @@ export class BeneficiarioComponent implements OnInit {
         this.edadPersona = response.edadCadena;
         this.menorDeEdadMensaje = response.menorDeEdadMensaje;
         this.origen = response.origen;
+
+        if(response.repetido=='si'){
+          swal.fire(
+            "Alerta - Registro Repetido",
+            `${response.mensaje}`,
+            "warning"
+          );
+        }
+
       });
     }
     else {
