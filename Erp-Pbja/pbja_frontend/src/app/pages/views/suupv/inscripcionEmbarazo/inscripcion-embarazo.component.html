@@ -45,7 +45,7 @@
                         <div class="panel" style="border-color: #D3DADF !important; border: 1px; border-style: solid;" *ngIf="!cargando">        
                             <div class="panel-body" [hidden]="verFormulario">
                                 <h4>Corresponsabilidades Encontradas:</h4>      
-                                <div class="table-responsive">
+                                <div class="table-responsive" *ngIf="embarazos.length>0">
                                     <table class="table table-condensed table-bordered">
                                         <thead>
                                             <tr>
@@ -72,6 +72,9 @@
                                             </tr>                                            
                                         </tbody>
                                     </table>
+                                </div>
+                                <div class="alert alert-warning" *ngIf="!embarazos.length>0">
+                                    <strong>Debe completar el registro del embarazo actual en ISALLAVI</strong>
                                 </div>
                             </div>
                             <div class="panel-body" [hidden]="!verFormulario">

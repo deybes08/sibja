@@ -98,8 +98,6 @@ export class InscripcionEmbarazoComponent implements OnInit {
       this.embarazos = response;
       if (this.embarazos.length > 0) {
         this.verFormulario = false;
-      } else {
-        this.verFormulario = true;
       }
       this.cargando = false;
     });
