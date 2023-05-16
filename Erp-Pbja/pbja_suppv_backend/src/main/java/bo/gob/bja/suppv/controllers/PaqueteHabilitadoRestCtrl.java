@@ -176,21 +176,22 @@ public class PaqueteHabilitadoRestCtrl {
 
         PaqueteHabilitado paqueteHabilitado = null;
         Map<String, Object> response = new HashMap<>();
-        Integer indice = -1;
 
         try {
             paquetesHabilitado = paquetehabilitadoService.findPaqueteHabilitadosBySubsidio(idSubsidio);
             subsidio = subsidioService.findById(idSubsidio);
 
-            for (Integer i = 1; i <= 4; i++) {
-                cronogramaGestacional = cronogramaGestacionalService.findBySubsidioAndNroPaquete(subsidio, i);
+            Boolean ultimoRegistro = false;
 
+            for (Integer i = 4; i >= 1; i--) {
+                cronogramaGestacional = cronogramaGestacionalService.findBySubsidioAndNroPaquete(subsidio, i);
+                
                 Boolean controlAdd = true;
                 for (PaqueteHabilitado paqueteHabilitadoData : paquetesHabilitado) {
 
                     if (paqueteHabilitadoData.getNumeroPaquete().equals(i)) {
                         controlAdd = true;
-                        indice = paqueteHabilitadoData.getNumeroPaquete();
+                        ultimoRegistro = true;
                         paqueteHabilitadoData.setMesGestacion(cronogramaGestacional.getMesGestacion());
                         paqueteHabilitadoData.setFechaDesde(cronogramaGestacional.getDesde());
                         paqueteHabilitadoData.setFechaHasta(cronogramaGestacional.getHasta());
@@ -200,28 +201,29 @@ public class PaqueteHabilitadoRestCtrl {
                     }
                 }
 
-                if (controlAdd == false) {
+                if(ultimoRegistro && !controlAdd) {
                     paqueteHabilitado = new PaqueteHabilitado();
 
+                    paqueteHabilitado.setEstado("INACTIVO");
                     paqueteHabilitado.setNumeroPaquete(i);
-
-                    if (indice.equals(-1)) {
-                        paqueteHabilitado.setEstado("INACTIVO");
-                    }
-
-                    if ((indice.equals(-1) == false) && i > indice) {
-                        paqueteHabilitado.setEstado("PENDIENTE");
-                    }
-
                     paqueteHabilitado.setMesGestacion(cronogramaGestacional.getMesGestacion());
                     paqueteHabilitado.setFechaDesde(cronogramaGestacional.getDesde());
                     paqueteHabilitado.setFechaHasta(cronogramaGestacional.getHasta());
                     paquetesHabilitado.add(paqueteHabilitado);
-                    controlAdd = true;
                 }
 
-            }
+                if(!ultimoRegistro && !controlAdd) {
+                    paqueteHabilitado = new PaqueteHabilitado();
 
+                    paqueteHabilitado.setEstado("PENDIENTE");
+                    paqueteHabilitado.setNumeroPaquete(i);
+                    paqueteHabilitado.setMesGestacion(cronogramaGestacional.getMesGestacion());
+                    paqueteHabilitado.setFechaDesde(cronogramaGestacional.getDesde());
+                    paqueteHabilitado.setFechaHasta(cronogramaGestacional.getHasta());
+                    paquetesHabilitado.add(paqueteHabilitado);
+                }
+            }
+            
             Collections.sort(paquetesHabilitado, (o1, o2) -> o2.getNumeroPaquete().compareTo(o1.getNumeroPaquete()));
         } catch (DataAccessException e) {
             response.put("mensajensaje", "Error al realizar la consulta en la base de datos");

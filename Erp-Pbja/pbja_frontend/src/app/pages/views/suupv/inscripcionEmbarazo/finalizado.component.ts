@@ -27,6 +27,7 @@ export class FinalizadoComponent implements OnInit {
   modalOptions: NgbModalOptions;
   modalOptionsMd: NgbModalOptions;
   tituloModal:string;
+  tituloReporte: string;
   idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
   idSubsidio:number=Number(this.route.snapshot.paramMap.get("idSubsidio"));
   anulacion:any={};
@@ -133,6 +134,7 @@ export class FinalizadoComponent implements OnInit {
   getCargarReporteResumen(resumenPdf) {
     this.ngModal.open(resumenPdf, this.modalOptionsPdf);
     this.cargandoReporte = true;
+    this.tituloReporte = 'Reporte habilitación primer paquete'; 
     this.deleteHijoResumen();
   }
 
