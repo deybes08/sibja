@@ -2,6 +2,7 @@ package bo.gob.bja.suppv.controllers;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
@@ -31,6 +32,7 @@ import bo.gob.bja.suppv.entities.Subsidio;
 import bo.gob.bja.suppv.entities.TipoArea;
 import bo.gob.bja.suppv.entities.Usuario;
 import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
+import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadosDTO;
 import bo.gob.bja.suppv.services.IAsignacionCentroSaludService;
 import bo.gob.bja.suppv.services.IControlSubsidioService;
 import bo.gob.bja.suppv.services.ICronogramaGestacionalService;
@@ -316,4 +318,36 @@ public class PaqueteHabilitadoRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
+    @GetMapping("/paqueteHabilitado/beneficiarioSedem/{nroDocumento}/{fechaNacimiento}")
+    public ResponseEntity<?> show(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {
+
+        List<PaqueteHabilitadosDTO> paqueteHabilitados = null;
+        Map<String, Object> response = new HashMap<>();
+
+        //spliter
+        String[] fn = fechaNacimiento.split("-");
+        String anioFn = fn[0]; // anio
+        String mesFn = fn[1]; // mes
+        String diaFn = fn[2]; // dia
+
+        fechaNacimiento = diaFn+"-"+mesFn+"-"+anioFn;
+        
+        LocalDate fechaNacimientoBeneficiaria = LocalDate.parse(fechaNacimiento);
+
+        try {
+
+            paqueteHabilitados = paquetehabilitadoService.paqueteHabilitadoASedem(nroDocumento, java.sql.Date.valueOf(fechaNacimientoBeneficiaria));
+
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        if (paqueteHabilitados == null) {
+            response.put("mensaje", "El ID: ".concat(nroDocumento).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        }
+
+        return new ResponseEntity<List<PaqueteHabilitadosDTO>>(paqueteHabilitados, HttpStatus.OK);
+    }
 }

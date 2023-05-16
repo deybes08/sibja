@@ -57,11 +57,11 @@ export class DetalleSubsidioComponent implements OnInit {
   lugar:any={};
   paqueteHabilitado: any=[];
   causas: any;
-  causa: Causa=new Causa();
+  causa: Causa;
   establecimientos:any=[];
   nuevoPaqueteForm:any={};
   paqueteHabilitadoDTO:PaqueteHabilitadoDTO=new PaqueteHabilitadoDTO();
-  fechaControlCorrecta:boolean=false;
+  fechaControlCorrecta:boolean = false;
   tipoAreas: TipoArea[];
 
   constructor(
@@ -157,10 +157,11 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   editarPaquete(paquete, mPaquete) {
-    this.listarEstablecimientos();        
+    this.listarEstablecimientos();
     this.tituloModalPaquete = 'Edición del paquete';
     this.paquete = paquete;  
     this.ngModal.open(mPaquete, this.modalOptions);   
+    this.calcularFechaVigente(paquete.tipoArea.idParametrica, paquete.controlSubsidio.fechaControl);        
   }
 
   nPaquete(paquete, mPaquete) {
@@ -170,7 +171,7 @@ export class DetalleSubsidioComponent implements OnInit {
     this.tituloModalPaquete = 'Nuevo paquete';
     this.paquete = paquete; 
     this.nuevoPaqueteForm={};
-    this.nuevoPaqueteForm.idCentroSalud=0;
+    this.nuevoPaqueteForm.idCentroSalud;
     this.ngModal.open(mPaquete, this.modalOptions);
   }
 
@@ -179,11 +180,13 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   suspenderSubsidio(mSuspender) {
+    this.causa = null;
     this.getCausas();
     this.ngModal.open(mSuspender, this.modalOptions);
   }
 
   listarEstablecimientos(){
+    this.establecimientos = [];
     this.centroSaludService.getCentrosSaludAsignadosMedico().subscribe((response)=>{   
       this.establecimientos = response;
     });

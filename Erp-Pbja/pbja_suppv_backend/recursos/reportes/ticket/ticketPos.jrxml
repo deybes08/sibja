@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.20.1.final using JasperReports Library version 6.20.1-7584acb244139816654f64e2fd57a00d3e31921e  -->
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ticketPos" pageWidth="209" pageHeight="311" columnWidth="181" leftMargin="14" rightMargin="14" topMargin="14" bottomMargin="14" uuid="62cbcf37-9d20-42d5-a1db-3ac9f760f740">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="DataAdapter.jrdax"/>
 	<property name="com.jaspersoft.studio.unit." value="cm"/>
 	<property name="com.jaspersoft.studio.unit.pageHeight" value="cm"/>
 	<property name="com.jaspersoft.studio.unit.pageWidth" value="cm"/>
@@ -12,6 +11,7 @@
 	<property name="com.jaspersoft.studio.unit.rightMargin" value="cm"/>
 	<property name="com.jaspersoft.studio.unit.columnWidth" value="cm"/>
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="cm"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LocalhostBjaProduccionBJA"/>
 	<parameter name="dirlogo" class="java.lang.String"/>
 	<parameter name="idPaqueteHabilitado" class="java.lang.Long"/>
 	<queryString language="SQL">
@@ -121,7 +121,7 @@ limit 1]]>
 				<text><![CDATA[Programa Bono Juana Azurduy]]></text>
 			</staticText>
 			<image scaleImage="FillFrame" vAlign="Middle" isLazy="true">
-				<reportElement positionType="Float" x="110" y="0" width="69" height="50" uuid="ced6712a-99cf-4259-a7e6-01cbb7f9fa08">
+				<reportElement positionType="Float" x="105" y="0" width="79" height="50" uuid="ced6712a-99cf-4259-a7e6-01cbb7f9fa08">
 					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
@@ -228,7 +228,12 @@ limit 1]]>
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<jr:QRCode xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
-						<jr:codeExpression><![CDATA[$F{beneficiaria}+"|"+$F{nro_documento}+"|"+$F{fecha_nacimiento}+"|"+$F{numero_formulario_suppv}+"|"+$F{numero_paquete}]]></jr:codeExpression>
+						<jr:codeExpression><![CDATA["Nombre: " + $F{beneficiaria}+"\n"
++ "Nro. documento: " + $F{nro_documento} + "\n"
++ "Fecha nacimiento: " + $F{fecha_nacimiento} + "\n"
++ "Nro. formulario: " + $F{numero_formulario_suppv} + "\n"
++ "Nro. paquete: " + $F{numero_paquete} + "\n"
++ "Mes gestación: " + $F{mes_gestacion}]]></jr:codeExpression>
 					</jr:QRCode>
 				</componentElement>
 				<line>
