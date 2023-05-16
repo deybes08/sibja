@@ -571,33 +571,13 @@
         </div>
         <div class="col-md-6 text-right">
             <h4 class="modal-title">{{ 'Paquete: ' +  paquete.numeroPaquete }}</h4>
+            <p class="modal-title">{{ paquete.mesGestacion }}</p>
         </div>
     </div>
     <div class="modal-body">
         <div class="panel border">
-            <div
-            class="panel-heading" 
-            [class.heading-panel-paquete1] = "paquete.numeroPaquete === 1" 
-            [class.heading-panel-paquete2] = "paquete.numeroPaquete === 2" 
-            [class.heading-panel-paquete3] = "paquete.numeroPaquete === 3" 
-            [class.heading-panel-paquete4] = "paquete.numeroPaquete === 4"
-            >
-                <div class="row col-md-12">
-                    <div class="col-md-6">
-                        <h1>{{ paquete.numeroPaquete }}</h1>
-                    </div>
-                    <div class="col-md-6 text-right mt-2">
-                        <h5>{{ paquete.mesGestacion }}</h5>
-                    </div>
-                </div>
-            </div>
-            <div class="panel-body mt-3">
+            <div class="panel-body">
                 <form #myForm="ngForm">
-                    <div class="form-row text-right">
-                        <div class="col-md-12">
-                            <p class="text text-danger"><b>(*) Campos Obligatorios</b></p>
-                        </div>
-                    </div>
                     <div class="form-row mb-3">
                         <div class="col-md-12">
                             <label>
