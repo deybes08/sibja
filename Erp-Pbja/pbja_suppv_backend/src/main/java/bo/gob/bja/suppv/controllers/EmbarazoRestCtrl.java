@@ -162,9 +162,7 @@ public class EmbarazoRestCtrl {
                 return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
             }
 
-        } else {
-            Integer idSubsidio = verificarSubsidioEnProceso(embarazoDTO.getIdPersona());
-            anularSubsidioEnProceso(idSubsidio.longValue());
+        } else {            
             response.put("mensaje", "Existe un registro de subsidio en proceso");
             response.put("codigo", 2);            
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
@@ -193,11 +191,17 @@ public class EmbarazoRestCtrl {
     }
 
     public Integer verificarSubsidioEnProceso(Long id) {
-        Subsidio subsidio = subsidioService.verificarSubsidioEnProceso(id);
-        if (subsidio!=null) {
-            return subsidio.getIdSubsidio().intValue();
-        }
-        return 0;
+        List<Subsidio> subsidios = subsidioService.verificarSubsidioEnProceso(id);
+        if(!subsidios.isEmpty()){
+            for (int i = 0; i < subsidios.size() ; i++) {            
+            if (subsidios.get(i)!=null) {
+                    anularSubsidioEnProceso(subsidios.get(i).getIdSubsidio());
+                }
+            }
+            return 1;
+        }else{
+            return 0;
+        }           
     }
 
     @GetMapping("/embarazo/getEmbarazoIdSubsidio/{id}")

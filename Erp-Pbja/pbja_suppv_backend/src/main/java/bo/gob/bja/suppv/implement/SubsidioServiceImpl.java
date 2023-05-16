@@ -43,7 +43,7 @@ public class SubsidioServiceImpl implements ISubsidioService {
     }
 
     @Override
-    public Subsidio verificarSubsidioEnProceso(Long id) {
+    public List<Subsidio> verificarSubsidioEnProceso(Long id) {
         return subsidioDao.verificarSubsidioEnProceso(id);
     }
 

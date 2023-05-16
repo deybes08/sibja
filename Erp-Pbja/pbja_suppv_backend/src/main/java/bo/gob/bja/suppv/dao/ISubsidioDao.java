@@ -40,7 +40,7 @@ public interface ISubsidioDao extends JpaRepository<Subsidio, Long> {
             + "where estado_subsidio = 'EN PROCESO' \n"
             + "and bc.idpersona = :id ",
             nativeQuery = true)
-    Subsidio verificarSubsidioEnProceso(Long id);
+    List<Subsidio> verificarSubsidioEnProceso(Long id);
     
     Subsidio findByIdSubsidioAndEstadoSubsidio(Long idSubsidio, String estadoSubsidio);
 
