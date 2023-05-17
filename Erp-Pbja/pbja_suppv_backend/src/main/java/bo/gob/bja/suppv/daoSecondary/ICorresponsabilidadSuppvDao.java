@@ -13,7 +13,7 @@ public interface ICorresponsabilidadSuppvDao extends JpaRepository<Corresponsabi
             + "cm.CodigoBeneficiario,\n"
             + "cm.Id, cm.TipoInscripcionMadre, cmd.Embarazo, cmd.TallaCm, cm.ARO \n"
             + "from CorresponsabilidadMadres cm join CorresponsabilidadMadres_Detalle cmd on cm.Id = cmd.IdCorresponsabilidadMadre  \n"
-            + "where cm.IdMadre = :id and cm.EstadoRegistro !=2 and cmd.EstadoRegistro !=2",
+            + "where cm.IdMadre = :id and cm.EstadoRegistro !=2 and cmd.EstadoRegistro !=2 and YEAR(cm.FechaUltimaMenstruacion) >=2022 ",
             nativeQuery = true)
     List<CorresponsabilidadesSuppv> buscarCorresponsabilidadesMadre(Long id);
 }
