@@ -60,8 +60,9 @@ export class DetalleSubsidioComponent implements OnInit {
   establecimientos:any=[];
   nuevoPaqueteForm:any={};
   paqueteHabilitadoDTO:PaqueteHabilitadoDTO=new PaqueteHabilitadoDTO();
-  fechaControlCorrecta:boolean = false;
+  fechaControlCorrecta:boolean = true;
   tipoAreas: TipoArea[];
+  aceptar: boolean = false;
 
   constructor(
     private ngModal:NgbModal,

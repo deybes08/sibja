@@ -402,36 +402,18 @@
 <ng-template #nuevoPaquete let-c="close" let-d="dismiss">
     <div class="modal-header bg-dark text-white">
         <div class="col-md-6">
-            <h4 class="modal-title">{{ 'Nro. formulario: ' + subsidio.numeroFormularioSuppv }}</h4>
+            <h3 class="modal-title">{{ 'Nro. formulario: ' + subsidio.numeroFormularioSuppv }}</h3>
         </div>
         <div class="col-md-6 text-right">
             <h4 class="modal-title">{{ 'Paquete: ' +  paquete.numeroPaquete }}</h4>
+            <p class="modal-title">{{ paquete.mesGestacion }}</p>
         </div>
     </div>
     <div class="modal-body">
         <div class="panel border">
-            <div 
-            class="panel-heading" 
-            [class.heading-panel-paquete1] = "paquete.numeroPaquete === 1" 
-            [class.heading-panel-paquete2] = "paquete.numeroPaquete === 2" 
-            [class.heading-panel-paquete3] = "paquete.numeroPaquete === 3" 
-            [class.heading-panel-paquete4] = "paquete.numeroPaquete === 4"
-            >
-                <div class="col-md-6">
-                    <h1>{{ paquete.numeroPaquete }}</h1>
-                </div>
-                <div class="col-md-6 text-right">
-                    <h5>{{ paquete.mesGestacion }}</h5>
-                </div>
-            </div>
-            <div class="panel-body mt-3">
+            <div class="panel-body">
                 <form #myForm="ngForm">
-                    <div class="form-row text-right">
-                        <div class="col-md-12">
-                            <p class="text text-danger"><b>(*) Campos Obligatorios</b></p>
-                        </div>
-                    </div>
-                    <div class="form-row mb-3">
+                    <div class="form-row mb-2">
                         <div class="col-md-12">
                             <label>
                                 <span class="text-danger">(*)</span>
@@ -458,7 +440,29 @@
                             </div>
                         </div>
                     </div>
-                    <div class="form-row">                        
+                    <div class="form-row"> 
+                        <div class="col-md-6">
+                            <label>
+                                <span class="text-danger">(*)</span>
+                                Fecha control médico:
+                            </label>
+                            <input 
+                            min="{{paquete.fechaDesde | date:'yyyy-MM-dd'}}"
+                            max="{{paquete.fechaHasta | date:'yyyy-MM-dd'}}"
+                            (change)="calcularFechaVigente(nuevoPaqueteForm.idParametrica, nuevoPaqueteForm.fechaControl)"
+                            [(ngModel)]="nuevoPaqueteForm.fechaControl" 
+                            name="fechaControl"
+                            type="date"
+                            class="form form-control"
+                            #fechaC="ngModel"
+                            [ngClass]="{'is-invalid animated shake': fechaC?.errors && (fechaC?.touched || fechaC?.dirty), 'is-valid':fechaC?.valid}"
+                            required>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="fechaC?.errors?.required">
+                                    Campo requerido
+                                </strong>
+                            </div>
+                        </div>                       
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="tipo_paquete">
@@ -487,28 +491,6 @@
                                 </div>
                             </div>   
                         </div>
-                        <div class="col-md-6">
-                            <label>
-                                <span class="text-danger">(*)</span>
-                                Fecha control médico:
-                            </label>
-                            <input 
-                            min="{{paquete.fechaDesde | date:'yyyy-MM-dd'}}"
-                            max="{{paquete.fechaHasta | date:'yyyy-MM-dd'}}"
-                            (change)="calcularFechaVigente(nuevoPaqueteForm.idParametrica, nuevoPaqueteForm.fechaControl)"
-                            [(ngModel)]="nuevoPaqueteForm.fechaControl" 
-                            name="fechaControl"
-                            type="date"
-                            class="form form-control"
-                            #fechaC="ngModel"
-                            [ngClass]="{'is-invalid animated shake': fechaC?.errors && (fechaC?.touched || fechaC?.dirty), 'is-valid':fechaC?.valid}"
-                            required>
-                            <div class="invalid-feedback">
-                                <strong *ngIf="fechaC?.errors?.required">
-                                    Campo requerido
-                                </strong>
-                            </div>
-                        </div>
                     </div>
                     <div class="form-row col-md-12 text-center">
                         <div class="col-md-12">
@@ -534,6 +516,20 @@
                             <b class="">Fecha límite de recojo del paquete: {{nuevoPaqueteForm.fechaVigente | date: 'dd-MM-yyyy'}}</b>
                         </div>
                     </div>
+                    <div class="row mb-12">
+                        <label class="switch ml-2">
+                            <input type="checkbox" [(ngModel)]="aceptar">
+                            <span class="slider round"></span>                                            
+                        </label> 
+                        <div class="col lg-5 text-justify">
+                            <span class="text-blue-lighter">
+                                <strong>
+                                    Se a revisado que todos los datos ingresados son correctos y 
+                                    entiendo la responsabilidad de ingresar datos incorrectos bajo mi responsabilidad.
+                                </strong>
+                            </span>
+                        </div>                         
+                    </div>
                 </form>
                 <div class="row" *ngIf="!fechaControlCorrecta">
                     <div class="col-lg-12">
@@ -548,7 +544,7 @@
     <div class="modal-footer">
         <button 
             class="btn btn-green" 
-            [disabled]="!fechaControlCorrecta || nuevoPaqueteForm.idCentroSalud==0" 
+            [disabled]="!fechaControlCorrecta || nuevoPaqueteForm.idCentroSalud==0 || !valor" 
             (click)="guardar()">
             <i class="fas fa-save"></i> 
             Guardar
@@ -605,7 +601,29 @@
                             </div>
                         </div>
                     </div>
-                    <div class="form-row">                        
+                    <div class="form-row"> 
+                        <div class="col-md-6">
+                            <label>
+                                <span class="text-danger">(*)</span>
+                                Fecha control médico:
+                            </label>
+                            <input 
+                            min="{{paquete.fechaDesde | date:'yyyy-MM-dd'}}"
+                            max="{{paquete.fechaHasta | date:'yyyy-MM-dd'}}"
+                            (change)="calcularFechaVigente(paquete.tipoArea.idParametrica, paquete.controlSubsidio.fechaControl)"      
+                            [(ngModel)]="paquete.controlSubsidio.fechaControl" 
+                            name="fechaControl"
+                            type="date"
+                            class="form form-control"
+                            #fechaC="ngModel"
+                            [ngClass]="{'is-invalid animated shake': fechaC?.errors && (fechaC?.touched || fechaC?.dirty), 'is-valid':fechaC?.valid}"
+                            required>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="fechaC?.errors?.required">
+                                    Campo requerido
+                                </strong>
+                            </div>
+                        </div>                       
                         <div class="col-md-6">
                             <div class="form-group">
                                 <label for="tipo_paquete">
@@ -633,28 +651,6 @@
                                     </strong>
                                 </div>
                             </div>   
-                        </div>
-                        <div class="col-md-6">
-                            <label>
-                                <span class="text-danger">(*)</span>
-                                Fecha control médico:
-                            </label>
-                            <input 
-                            min="{{paquete.fechaDesde | date:'yyyy-MM-dd'}}"
-                            max="{{paquete.fechaHasta | date:'yyyy-MM-dd'}}"
-                            (change)="calcularFechaVigente(paquete.tipoArea.idParametrica, paquete.controlSubsidio.fechaControl)"      
-                            [(ngModel)]="paquete.controlSubsidio.fechaControl" 
-                            name="fechaControl"
-                            type="date"
-                            class="form form-control"
-                            #fechaC="ngModel"
-                            [ngClass]="{'is-invalid animated shake': fechaC?.errors && (fechaC?.touched || fechaC?.dirty), 'is-valid':fechaC?.valid}"
-                            required>
-                            <div class="invalid-feedback">
-                                <strong *ngIf="fechaC?.errors?.required">
-                                    Campo requerido
-                                </strong>
-                            </div>
                         </div>
                     </div>
                     <div class="form-row col-md-12 text-center">
