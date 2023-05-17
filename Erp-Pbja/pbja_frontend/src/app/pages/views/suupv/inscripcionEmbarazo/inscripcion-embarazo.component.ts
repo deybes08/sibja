@@ -104,9 +104,10 @@ export class InscripcionEmbarazoComponent implements OnInit {
   listarEmbarazos(id) {
     this.cargando = true;
     this.corresponsabilidadSuppv.buscarCorresponsabilidadesMadre(id).subscribe((response) => {
-      this.embarazos = response;
-      if (this.embarazos.length > 0) {
+      if(response.codigo==0){
         this.verFormulario = false;
+      }else{
+        this.embarazos = response.corresponsabilidades;
       }
       this.cargando = false;
     });
