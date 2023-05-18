@@ -38,7 +38,6 @@ import {HttpClientModule, HTTP_INTERCEPTORS} from '@angular/common/http';
 import {PipesModule} from 'w-ng5';
 
 // Pages
-import {WaraComponent} from './pages/views/wara/wara.component';
 import {HomeComponent} from './pages/views/home/home.component';
 import {PerfilusuarioComponent} from './pages/views/usuario/perfilusuario.component';
 import {UsuarioComponent} from './pages/views/usuario/usuario.component';
@@ -59,7 +58,6 @@ import { ReporteReclamosComponent } from './pages/views/reclamo/reporte-reclamos
     PanelComponent,
     FloatSubMenuComponent,
 
-    WaraComponent,
     HomeComponent,
     UsuarioComponent,
     PerfilusuarioComponent,
