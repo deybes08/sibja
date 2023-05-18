@@ -18,4 +18,6 @@ public interface ISubsidioService {
     public List<Subsidio> verificarSubsidioEnProceso(Long id);
     
     public Subsidio findByIdSubsidioAndEstadoSubsidio(Long idSubsidio, String estadoSubsidio);
+    
+    public List<Subsidio> findSubsidiosByCorresponsabilidad(Long id);
 }

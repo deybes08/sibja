@@ -31,14 +31,11 @@ public class CorresponsabilidadSuppvRestCtrl {
     public ResponseEntity<?> buscarCorresponsabilidadesMadre(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();
         
-        List<Subsidio> subsidio = subsidioService.subsidiosAsignados(id);
         List<CorresponsabilidadesSuppv> corresponsabilidades = corresponsabilidadService.buscarCorresponsabilidadesMadre(id);
         Integer contador = 0;
-        for (int i = 0; i < subsidio.size(); i++) {
-            for (int j = 0; j < corresponsabilidades.size(); j++) {                
-                if(Objects.equals(subsidio.get(i).getIdCorresponsabilidadMigrado(), corresponsabilidades.get(j).getId())){
-                    contador++;
-                }
+        for (int i = 0; i < corresponsabilidades.size(); i++) {
+            if( !(subsidioService.findSubsidiosByCorresponsabilidad(corresponsabilidades.get(i).getId())).isEmpty() ){
+                contador++;
             }
         }
         if(contador==0){

@@ -41,7 +41,14 @@ public interface ISubsidioDao extends JpaRepository<Subsidio, Long> {
             + "and bc.idpersona = :id ",
             nativeQuery = true)
     List<Subsidio> verificarSubsidioEnProceso(Long id);
-    
+
     Subsidio findByIdSubsidioAndEstadoSubsidio(Long idSubsidio, String estadoSubsidio);
+
+    @Query(
+            value = "select *\n"
+            + "from subsidio.subsidio s \n"
+            + "where s.id_corresponsabilidad_migrado = :id and s.estado_registro",
+            nativeQuery = true)
+    List<Subsidio> findSubsidiosByCorresponsabilidad(Long id);
 
 }

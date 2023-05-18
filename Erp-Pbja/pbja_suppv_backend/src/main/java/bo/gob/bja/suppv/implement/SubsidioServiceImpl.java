@@ -52,4 +52,9 @@ public class SubsidioServiceImpl implements ISubsidioService {
         return subsidioDao.findByIdSubsidioAndEstadoSubsidio(idSubsidio, estadoSubsidio);
     }
 
+    @Override
+    public List<Subsidio> findSubsidiosByCorresponsabilidad(Long id) {
+        return subsidioDao.findSubsidiosByCorresponsabilidad(id);
+    }
+
 }
