@@ -518,14 +518,14 @@
                     </div>
                     <div class="row mb-12">
                         <label class="switch ml-2">
-                            <input type="checkbox" [(ngModel)]="aceptar">
+                            <input type="checkbox" [(ngModel)]="aceptar" name="aceptar"> 
                             <span class="slider round"></span>                                            
                         </label> 
                         <div class="col lg-5 text-justify">
                             <span class="text-blue-lighter">
                                 <strong>
-                                    Se a revisado que todos los datos ingresados son correctos y 
-                                    entiendo la responsabilidad de ingresar datos incorrectos bajo mi responsabilidad.
+                                    Todos los datos ingresados son correctos y 
+                                    entiendo la responsabilidad de ingresar datos incorrectos.
                                 </strong>
                             </span>
                         </div>                         
@@ -544,7 +544,7 @@
     <div class="modal-footer">
         <button 
             class="btn btn-green" 
-            [disabled]="!fechaControlCorrecta || nuevoPaqueteForm.idCentroSalud==0 || !valor" 
+            [disabled]="!fechaControlCorrecta || nuevoPaqueteForm.idCentroSalud==0 || !aceptar" 
             (click)="guardar()">
             <i class="fas fa-save"></i> 
             Guardar
@@ -678,6 +678,20 @@
                         </div>
                     </div>
                 </form>
+                <div class="row mb-12">
+                    <label class="switch ml-2">
+                        <input type="checkbox" [(ngModel)]="aceptar" name="aceptar"> 
+                        <span class="slider round"></span>                                            
+                    </label> 
+                    <div class="col lg-5 text-justify">
+                        <span class="text-blue-lighter">
+                            <strong>
+                                Todos los datos ingresados son correctos y 
+                                entiendo la responsabilidad de ingresar datos incorrectos.
+                            </strong>
+                        </span>
+                    </div>                         
+                </div>
                 <div class="row" *ngIf="!fechaControlCorrecta">
                     <div class="col-lg-12">
                         <div class="alert alert-danger text-center">
@@ -691,7 +705,7 @@
     <div class="modal-footer">    
         <button         
         class="btn btn-warning" 
-        [disabled]="!fechaControlCorrecta || paquete.asignacionCentroSalud.centroSalud.idCentroSalud==0"
+        [disabled]="!fechaControlCorrecta || paquete.asignacionCentroSalud.centroSalud.idCentroSalud==0 || !aceptar"
         (click)="guardarCambios()">
             <i class="fas fa-edit"></i> 
             Guardar cambios

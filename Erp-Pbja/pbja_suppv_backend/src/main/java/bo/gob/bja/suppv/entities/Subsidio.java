@@ -15,33 +15,38 @@ import javax.persistence.PrePersist;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import java.time.LocalDateTime;
+import javax.persistence.PreUpdate;
+import javax.servlet.http.HttpServletRequest;
 
 import lombok.Data;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 @Entity
-@Table(name ="subsidio", schema = "subsidio")
+@Table(name = "subsidio", schema = "subsidio")
 @Data
-public class Subsidio implements Serializable{
-    
+public class Subsidio implements Serializable {
+
     private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_subsidio")
     private Long idSubsidio;
-    
+
     @Column(name = "fecha_habilitacion")
     private LocalDate fechaHabilitacion;
-    
+
     @Column(name = "fecha_conclusion")
     private LocalDate fechaConclusion;
-    
+
     private Boolean estado;
     @Column(name = "subsidio_completo")
     private Boolean subsidioCompleto;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)	
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "idInscripcion")
     private Embarazo embarazo;
 
@@ -50,20 +55,53 @@ public class Subsidio implements Serializable{
 
     @Column(name = "id_madre_suppv_migrado")
     private Long idMadreSuppvMigrado;
-    
+
     @Column(name = "numero_formulario_suppv")
     private String numeroFormularioSuppv;
-    
+
     private String motivo;
-        
+
     @Column(name = "estado_subsidio")
     private String estadoSubsidio;
-    
+
+    /**
+     * ******************AUDITORIA*******************************
+     */
+    @Column(columnDefinition = "boolean default true", nullable = false, name = "estado_registro")
+    private Boolean estadoRegistro;
+    @Column(length = 25, name = "usuario_creacion")
+    private String usuarioCreacion;
+    @Column(name = "fecha_creacion")
+    private LocalDateTime fechaCreacion;
+    @Column(length = 40, name = "host_creacion")
+    private String hostCreacion;
+
+    @Column(length = 25, name = "usuario_modificacion")
+    private String usuarioModificacion;
+    @Column(name = "fecha_modificacion")
+    private LocalDateTime fechaModificacion;
+    @Column(length = 40, name = "host_modificacion")
+    private String hostModificacion;
+
     @PrePersist
     public void prePersist() {
+        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
+                .getRequest();
+        fechaCreacion = LocalDateTime.now();
+        estadoRegistro = true;
+        hostCreacion = request.getRemoteHost();
+        usuarioCreacion = request.getUserPrincipal().getName();
+        estado = true;
         subsidioCompleto = false;
         estadoSubsidio = "EN PROCESO";
     }
-    
-    
+
+    @PreUpdate
+    public void preUpdate() {
+        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
+                .getRequest();
+        fechaModificacion = LocalDateTime.now();
+        hostModificacion = request.getRemoteHost();
+        usuarioModificacion = request.getUserPrincipal().getName();
+    }
 }

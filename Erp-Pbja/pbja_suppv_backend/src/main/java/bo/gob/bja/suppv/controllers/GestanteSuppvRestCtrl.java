@@ -127,11 +127,7 @@ public class GestanteSuppvRestCtrl {
                     Beneficiario insertaBeneficiario = new Beneficiario();
                     
                     Integer celular = 0;
-                    try {
-                        if( !"".equals(gestantes.get(0).getCelular())){ celular =  Integer.valueOf(gestantes.get(0).getCelular()); }
-                    } catch (Exception e) {
-                        
-                    }                    
+                    if( esNumero(gestantes.get(0).getCelular()) ){ celular =  Integer.valueOf(gestantes.get(0).getCelular()); }                  
                     
                     insertaBeneficiario.setNroDocumento(gestantes.get(0).getDocumentoIdentidad());
                     insertaBeneficiario.setComplemento(gestantes.get(0).getComplemento());
@@ -165,12 +161,11 @@ public class GestanteSuppvRestCtrl {
                     response.put("repetido", "no");
                 }else if(gestantes.size() > 1){
                     for (int i = 0; i < gestantes.size(); i++) {
-                        //aqui add 
                         //arma response tipo beneficiaro con valores de gestante
                         Beneficiario insertaBeneficiario = new Beneficiario();
                         
                         Integer celular = 0;
-                        if( !"".equals(gestantes.get(i).getCelular())){ celular =  Integer.valueOf(gestantes.get(i).getCelular()); }
+                        if( esNumero(gestantes.get(i).getCelular()) ){ celular =  Integer.valueOf(gestantes.get(i).getCelular()); }
                     
                         insertaBeneficiario.setNroDocumento(gestantes.get(i).getDocumentoIdentidad());
                         insertaBeneficiario.setComplemento(gestantes.get(i).getComplemento());
@@ -203,7 +198,7 @@ public class GestanteSuppvRestCtrl {
                         response.put("beneficiario", beneficiario);
                     }
                     
-                    response.put("mensaje", "Existe más de un registro del Documento ".concat(documento).concat(" en la Base de Datos"));
+                    response.put("mensaje", "Existe más de un registro del Documento ".concat(documento).concat(" en la Base de Datos, debe subsanar estos datos antes de continuar."));
                     response.put("repetido", "si");
                 }else{
                     // no hay resultados
@@ -224,6 +219,13 @@ public class GestanteSuppvRestCtrl {
             return new ResponseEntity<>(response,HttpStatus.INTERNAL_SERVER_ERROR);
         }
         
+    }
+    
+    public Boolean esNumero(String s){
+    if (s == null || s.equals("")) {
+        return false;
+    }
+    return s.chars().allMatch(Character::isDigit);
     }
     
     public String edadCadena (LocalDate fechaNacimiento){

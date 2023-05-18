@@ -49,19 +49,11 @@
                                 <div class="alert alert-warning">
                                     <h5>Se completó el registro actual. Revise todos los datos ingresados con el botón: "Revisar". En caso que exista errores u omisiones puede descartar el registro actual con el botón: "Anular". Considere que con la acción "Anular" todos los datos ingresados se eliminarán.</h5>
                                 </div>
-                                <div class="btn-group mb-5">
-                                    <a 
-                                    class="btn btn-info text-white btn-lg"
-                                    (click)="getCargarReporteResumen(rPdf)">
-                                        <i class="fa fa-search"></i> 
-                                        Revisar
-                                    </a>                                    
-                                    <a 
-                                    class="btn btn-danger text-white btn-lg" 
-                                    (click)="anular(anularInscripcion)">
-                                        <i class="fa fa-times"></i> 
-                                        Anular
-                                    </a>
+                                <div class="row mb-5">
+                                    <div class="col-lg-12 text-center">
+                                        <a class="btn btn-info text-white btn-lg mr-3" (click)="getCargarReporteResumen(rPdf)"><i class="fa fa-search"></i> Revisar</a>                                    
+                                        <a class="btn btn-danger text-white btn-lg" (click)="anular(anularInscripcion)"><i class="fa fa-times"></i> Anular</a>
+                                    </div>  
                                 </div>
                                 <div class="row mb-3">
                                     <div class="col-lg-2"></div>

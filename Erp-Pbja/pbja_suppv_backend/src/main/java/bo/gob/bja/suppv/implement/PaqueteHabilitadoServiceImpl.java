@@ -39,6 +39,11 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService {
     }
 
     @Override
+    public PaqueteHabilitado verificarPrimerPaquete(Long idSubsidio) {
+        return paqueteHabilitadoDao.verificarPrimerPaquete(idSubsidio);
+    }
+
+    @Override
     public List<PaqueteHabilitadosDTO> paqueteHabilitadoASedem(String nroDocumento, Date fechaNacimiento) {
 
         List<Object[]> datos = paqueteHabilitadoDao.paqueteHabilitadoASedem(nroDocumento, fechaNacimiento);
