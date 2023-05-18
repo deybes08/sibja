@@ -269,7 +269,7 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   getReporteTicketSubsidio(idPaqueteHabilitado) {    
-    this.reporteTicketService.getReporteTicketSubsidioPdf(idPaqueteHabilitado).pipe(
+    this.reporteTicketService.getReporteTicketSubsidioPdf(idPaqueteHabilitado, this.subsidio.idSubsidio).pipe(
       catchError(e => {
         Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargandoReporte = false;
