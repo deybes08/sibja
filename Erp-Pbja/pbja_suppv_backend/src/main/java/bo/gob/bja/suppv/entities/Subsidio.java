@@ -45,19 +45,25 @@ public class Subsidio implements Serializable{
     @JoinColumn(name = "idInscripcion")
     private Embarazo embarazo;
 
-    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_parametrica")
-    private TipoArea tipoArea;
-
     @Column(name = "id_corresponsabilidad_migrado")
     private Long idCorresponsabilidadMigrado;
 
     @Column(name = "id_madre_suppv_migrado")
     private Long idMadreSuppvMigrado;
-
+    
+    @Column(name = "numero_formulario_suppv")
+    private String numeroFormularioSuppv;
+    
+    private String motivo;
+        
+    @Column(name = "estado_subsidio")
+    private String estadoSubsidio;
+    
     @PrePersist
     public void prePersist() {
         subsidioCompleto = false;
+        estadoSubsidio = "EN PROCESO";
     }
+    
+    
 }

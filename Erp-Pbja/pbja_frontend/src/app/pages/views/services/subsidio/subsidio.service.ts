@@ -60,6 +60,16 @@ export class SubsidioService {
     );
   }
 
+  finalizarSubsidio(subsidio: Subsidio, estado:string): Observable<any> {
+    return this.http.put<any>(`${this.host}/cambiaEstado/${subsidio.idSubsidio}/${estado}`, subsidio).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Eliminar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
   getReporteSubsidio(idPersona: number): Observable<any> {
     return this.http.get<any>(`${this.host}/reporte/${idPersona}`, httpOptionsPDF);
   }
@@ -67,4 +77,45 @@ export class SubsidioService {
   verificarSubsidio(idPersona: number): Observable<Subsidio[]> {
     return this.http.get<Subsidio[]>(`${this.host}/verificarSubsidios/${idPersona}`);
   }
+
+  subsidiosAsignados(idPersona: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/subsidiosAsignados/${idPersona}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al retornar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  anularSubsidio(subsidio: Subsidio): Observable<any> {
+    return this.http.put<any>(`${this.host}/anular/${subsidio.idSubsidio}`, subsidio).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );  
+  }
+
+  suspenderSubsidio(subsidio: Subsidio, id:number): Observable<any> {
+    return this.http.put<any>(`${this.host}/suspenderSubsidio/${subsidio.idSubsidio}/${id}`, subsidio).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Eliminar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  finalizarPrimeraHabilitacion(subsidio: Subsidio, id:number): Observable<any> {
+    return this.http.put<any>(`${this.host}/finalizarPrimeraHabilitacion/${id}`, subsidio).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Eliminar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
 }

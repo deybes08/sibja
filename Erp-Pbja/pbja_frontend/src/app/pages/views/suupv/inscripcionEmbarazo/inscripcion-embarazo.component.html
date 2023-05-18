@@ -13,13 +13,13 @@
                                 <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento}}</p>
                             </div>
                             <div class="col-md-4">
-                                <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento}}</p>
+                                <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento | date:'dd-MM-yyyy'}}</p>
                                 <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
                             </div>
                             <div class="col-md-4">
-                                <div class="alert-warning">
-                                    <h5 class="p-5"><i class="fa fa-info-circle"></i> BENEFICIARIA MAYOR DE EDAD</h5>
-                                </div>
+                                <div class="alert-warning" *ngIf="beneficiario.menorDeEdadMensaje.length != 0">
+                                    <h5 class="p-5"><i class="fa fa-info-circle"></i> {{beneficiario.menorDeEdadMensaje}}</h5>
+                                </div>     
                                 <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, beneficiario.idpersona]"><i class="fa fa-arrow-left"></i> Volver</a>
                                 <a class="btn btn-info btn-sm text-white" (click)="getCargarReporte(mPdf)"><i class="fa fa-search"></i> Ver más...</a>                                
                             </div>
@@ -41,10 +41,9 @@
                             <a class="btn btn-default disabled"><h5>2 Registo de Control y paquete</h5></a>
                             <a class="btn btn-default disabled"><h5>3 Persona Autorizada</h5></a>
                             <a class="btn btn-default disabled"><h5>4 Finalizado</h5></a>
-                        </div>                       
-
-                        <div class="panel" style="border-color: #D3DADF !important; border: 1px; border-style: solid;">        
-                            <div class="panel-body" [hidden]="embarazoEncontrado">
+                        </div>       
+                        <div class="panel" style="border-color: #D3DADF !important; border: 1px; border-style: solid;" *ngIf="!cargando">        
+                            <div class="panel-body" [hidden]="verFormulario">
                                 <h4>Corresponsabilidades Encontradas:</h4>      
                                 <div class="table-responsive">
                                     <table class="table table-condensed table-bordered">
@@ -56,19 +55,17 @@
                                                 <th>Fecha Último Parto</th>
                                                 <th>Talla cm.</th>
                                                 <th>Tipo Embarazo</th>
-                                                <th>Fecha Último Control</th>
                                                 <th>Opciones</th>
                                             </tr>                                    
                                         </thead>
                                         <tbody>
                                             <tr *ngFor="let item of embarazos; let i = index " >
-                                                <td>{{item.numero_embarazo}}</td>
-                                                <td>{{item.fecha_inscripcion}}</td>
-                                                <td>{{item.fecha_ultima_menstruacion}}</td>
-                                                <td>{{item.fecha_ultimo_parto}}</td>
+                                                <td>{{item.numeroEmbarazo}}</td>
+                                                <td>{{item.fechaRegistro | date:'dd-MM-yyyy'}}</td>
+                                                <td>{{item.fechaUltimaMenstruacion | date:'dd-MM-yyyy'}}</td>
+                                                <td>{{item.fechaUltimoParto | date:'dd-MM-yyyy'}}</td>
                                                 <td>{{item.talla}} cm.</td>
-                                                <td>{{item.tipo_embarazo}}</td>
-                                                <td>{{item.fecha_ultimo_control}}</td>
+                                                <td>{{item.embarazo}}</td>
                                                 <td>
                                                     <a class="btn btn-success btn-sm text-white" (click)="elegirEmbarazo(item)"><i class="fa fa-check"></i> Seleccionar</a>
                                                 </td>
@@ -77,31 +74,32 @@
                                     </table>
                                 </div>
                             </div>
-                            <div class="panel-body" [hidden]="!embarazoEncontrado">
+                            <div class="panel-body" [hidden]="!verFormulario">
                                 <div class="row">
                                     <div class="col-md-6">
                                         <div class="card">
                                             <div class="card-header">
-                                                Inscripción al S.U.P.P.V.
+                                                Habilitación al S.U.P.P.V.
                                             </div>
                                             <div class="card-body">
                                                 <div class="row">
                                                     <div class="col-md-6">
                                                         <div class="form-group">
-                                                            <label for="fecha_ultima_menstruacion">Fecha Última Menstruación</label>
+                                                            <label for="fechaUltimaMenstruacion">Fecha Última Menstruación</label>
                                                             <input 
                                                             type="date" 
-                                                            [(ngModel)]="inscripcion.fecha_ultima_menstruacion" 
-                                                            name="fecha_ultima_menstruacion" 
+                                                            [(ngModel)]="embarazo.fechaUltimaMenstruacion" 
+                                                            name="fechaUltimaMenstruacion" 
                                                             class="form-control"
                                                             >
                                                         </div>
                                                         <div class="form-group">
-                                                            <label for="celular">Fecha Último Parto</label>
+                                                            <label for="fechaUltimoParto">Fecha Último Parto</label>
                                                             <input 
                                                             type="date" 
-                                                            [(ngModel)]="inscripcion.fecha_ultimo_parto" 
-                                                            name="fecha_ultimo_parto" 
+                                                            disabled
+                                                            [(ngModel)]="embarazo.fechaUltimoParto" 
+                                                            name="fechaUltimoParto" 
                                                             class="form-control"
                                                             >
                                                         </div>  
@@ -111,13 +109,13 @@
                                                         <div class="row">
                                                             <div class="col-md-6"> 
                                                                 <div class="form-group">
-                                                                    <label for="genero">Embarazo:</label>
+                                                                    <label for="numeroEmbarazo">Embarazo:</label>
                                                                     <input 
                                                                     type="number" 
-                                                                    [(ngModel)]="inscripcion.numero_embarazo" 
-                                                                    name="numero_embarazo" 
+                                                                    [(ngModel)]="embarazo.numeroEmbarazo" 
+                                                                    name="numeroEmbarazo" 
                                                                     class="form-control" 
-                                                                    #numero_embarazo="ngModel"                                                                     
+                                                                    #numeroEmbarazo="ngModel"                                                                     
                                                                     required>
                                                                 </div> 
                                                             </div>
@@ -126,7 +124,7 @@
                                                                     <label for="talla">Talla cm:</label>
                                                                     <input 
                                                                     type="number" 
-                                                                    [(ngModel)]="inscripcion.talla" 
+                                                                    [(ngModel)]="embarazo.talla" 
                                                                     name="talla" 
                                                                     class="form-control" 
                                                                     #talla="ngModel"                                                                     
@@ -137,15 +135,20 @@
                                                         <div class="row">
                                                             <div class="col-md-8">
                                                                 <div class="form-group">
-                                                                    <label for="genero">Tipo Embarazo:</label>
-                                                                    <select 
-                                                                    class="form-control" 
-                                                                    name="tipo_embarazo"                                                             
-                                                                    [(ngModel)]="inscripcion.tipo_embarazo"                                                            
-                                                                    required>
-                                                                        <option value="UNICO">UNICO</option>
-                                                                        <option value="MULTIPLE">MULTIPLE</option>
+                                                                    <label for="tipoEmbarazo">Tipo Embarazo:</label>  
+                                                                    <select                                                                         
+                                                                        class="form-control" 
+                                                                        name="tipoEmbarazo"
+                                                                        [(ngModel)]="embarazo.tipoEmbarazo" 
+                                                                        #tipoEmbarazo="ngModel"                                                                        
+                                                                        required>
+                                                                        <option 
+                                                                            *ngFor="let item of tiposEmbarazos" 
+                                                                            [ngValue]="item">
+                                                                            {{item.descripcion}}
+                                                                        </option>
                                                                     </select>
+
                                                                 </div>   
                                                             </div>
                                                             <div class="col-md-4">
@@ -154,10 +157,10 @@
                                                                     <select 
                                                                     class="form-control" 
                                                                     name="aro"                                                             
-                                                                    [(ngModel)]="inscripcion.aro"                                                    
+                                                                    [(ngModel)]="embarazo.aro"                                                    
                                                                     required>
-                                                                        <option value="SI">SI</option>
-                                                                        <option value="NO">NO</option>
+                                                                        <option value="true">SI</option>
+                                                                        <option value="false">NO</option>
                                                                     </select>
                                                                 </div> 
                                                             </div>
@@ -178,15 +181,15 @@
                                                         <div class="form-group">                                                    
                                                             <input 
                                                                 type="date" 
-                                                                [(ngModel)]="inscripcion.fum" 
-                                                                name="fum" 
+                                                                [(ngModel)]="fechaControl" 
+                                                                name="fechaControl" 
                                                                 class="form-control"
                                                             >
                                                         </div>
                                                     </div>
                                                     <div class="col-md-8 text-right">
-                                                        <a class="btn btn-default" (click)="cancelarEmbarazoElegido()"><i class="fa fa-times"></i> Cancelar</a>
-                                                        <a class="btn btn-success text-white" (click)="verificarFechaControl()"><i class="fa fa-calendar"></i> Verificar</a>
+                                                        <a class="btn btn-default" (click)="cancelarEmbarazoElegido();verFormulario = false;"><i class="fa fa-times"></i> Cancelar</a>
+                                                        <button class="btn btn-success text-white" (click)="verificarFechaControl()" [disabled]="!embarazo.aro || !embarazo.tipoEmbarazo"><i class="fa fa-calendar"></i> Verificar</button>
                                                     </div>
                                                 </div>
                                                 
@@ -201,46 +204,55 @@
                                                 </div>
                                                 <div class="table-responsive" [hidden]="!verCronograma">
                                                     <div class="alert alert-danger">
-                                                        <h5><i class="fa fa-exclamation-triangle"></i> El cronograma se calcula por semanas</h5>
+                                                        <h5 class="text-center"><i class="fa fa-exclamation-triangle"></i> El cronograma se calcula por semanas</h5>
                                                     </div>
                                                     <table class="table table-condensed table-bordered">
                                                         <thead>
                                                             <tr>
-                                                                <th>Paquete</th>
-                                                                <th>Desde</th>
-                                                                <th>Fecha Control Médico</th>
-                                                                <th>Hasta</th>
+                                                                <th class="text-center">Paquete</th>
+                                                                <th class="text-center">Mes Gestación</th>
+                                                                <th class="text-ceter">Desde</th>
+                                                                <th class="text-center">Fecha Control <br> Médico</th>
+                                                                <th class="text-center">Hasta</th>
                                                             </tr>                                    
                                                         </thead>
                                                         <tbody>
-                                                            <tr *ngFor="let item of cronograma; let i = index"  [ngClass]="{'bg-success text-white': item.fechaControl !== ''}">
-                                                                <td>{{item.paquete}}</td>
-                                                                <td>{{item.desde}}</td>
-                                                                <td>{{item.fechaControl}}</td>
-                                                                <td>{{item.hasta}}</td>
+                                                            <tr [hidden]="item.nroPaquete==undefined" *ngFor="let item of cronograma; let i = index"  [ngClass]="{'bg-success text-white': item.fechaControl !== null}">
+                                                                <td class="text-center">{{item.nroPaquete}}</td>
+                                                                <td class="text-left">{{item.mesGestacion}}</td>
+                                                                <td class="text-center">{{item.desde | date:'dd-MM-yyyy'}}</td>
+                                                                <td class="text-center">{{item.fechaControl | date:'dd-MM-yyyy'}}</td>
+                                                                <td class="text-center">{{item.hasta | date:'dd-MM-yyyy'}}</td>
                                                             </tr>                                                          
                                                         </tbody>
                                                     </table>
                                                 </div>
                                                 <div class="row" [hidden]="!verCronograma">
                                                     <div class="col-md-12 text-right">
-                                                        <a class="btn btn-success text-white" [routerLink]="[url, beneficiario.idpersona]"> Aceptar Cronograma >></a>
+                                                        <a 
+                                                        class="btn btn-success text-white" 
+                                                        (click)="registrarEmbarazo()" 
+                                                        [hidden]="!cronograma.length>0"> 
+                                                            Aceptar Cronograma >>
+                                                        </a>
                                                     </div>                                                    
                                                 </div>                                                
                                             </div>
                                         </div>  
                                     </div>
                                 </div>
-                                 
-                             
                             </div>
                         </div>  
-
+                        <div class="alert alert-info m-t-10 text-center" *ngIf="cargando">
+                            <span class="align-bottom">
+                                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                                <b class="ml-3">CARGANDO INFORMACION ...</b>
+                            </span>          
+                        </div>
                     </div>
                 </div>
             </div>            
-        </div>      
-      
+        </div>  
     </div>
     <div class="alert alert-info m-t-10 text-center" *ngIf="!beneficiario">
         <span class="align-bottom">

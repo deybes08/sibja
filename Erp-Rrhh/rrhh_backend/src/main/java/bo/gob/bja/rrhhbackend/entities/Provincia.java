@@ -32,7 +32,9 @@ public class Provincia implements Serializable{
     @JoinColumn(name = "id_departamento")
     private Departamento departamento;
 
-    /********************AUDITORIA********************************/
+    /**
+     * ******************AUDITORIA*******************************
+     */
     @Column(columnDefinition = "boolean default true", nullable = false, name = "estado_registro")
     private Boolean estadoRegistro;
     @Column(length = 25, name = "usuario_creacion")
@@ -46,7 +48,7 @@ public class Provincia implements Serializable{
     private String usuarioModificacion;
     @Column(name = "fecha_modificacion")
     private LocalDateTime fechaModificacion;
-    @Column( length = 40, name = "host_modificacion")
+    @Column(length = 40, name = "host_modificacion")
     private String hostModificacion;
 
     @PrePersist
@@ -61,7 +63,7 @@ public class Provincia implements Serializable{
     }
 
     @PreUpdate
-    public void preUpdate(){
+    public void preUpdate() {
         HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
                 .getRequest();
         fechaModificacion = LocalDateTime.now();

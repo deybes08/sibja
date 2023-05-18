@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { Beneficiario } from '../../../../entities/bja/beneficiario';
 import { Genero } from '../../../../entities/genero';
@@ -14,6 +14,11 @@ import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.serv
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
 import Swal from 'sweetalert2';
+import { AsignacionTitularSuppvDTO } from '../../../../entities/suppv/asignacionTitularSuppvDTO';
+import { AsignacionTitularSuppvService } from '../../services/asignacion-titular-suppv/asignacion-titular-suppv.service';
+import { Subsidio } from '../../../../entities/suppv/subsidio';
+import { SubsidioService } from '../../services/subsidio/subsidio.service';
+import { EmbarazoService } from '../../services/embarazo/embarazo.service';
 
 @Component({
   selector: 'app-persona-autorizada',
@@ -36,6 +41,7 @@ export class PersonaAutorizadaComponent implements OnInit {
   modalOptionsMd: NgbModalOptions;
   tituloModal:string;
   idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  idSubsidio:number=Number(this.route.snapshot.paramMap.get("idSubsidio"));
   personasAutorizadas: any = [];
   personaAutorizadaElegida: any = {};
   buscadorActivo:boolean=false;
@@ -47,16 +53,22 @@ export class PersonaAutorizadaComponent implements OnInit {
   cargandoReporte:boolean=false;
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
+  asignacionTitularSuppvDTO: AsignacionTitularSuppvDTO=new AsignacionTitularSuppvDTO(); 
+  subsidio:Subsidio =new Subsidio();
 
   constructor(
     private ngModal: NgbModal,
     private route: ActivatedRoute,
+    private router: Router,
     private beneficiarioService: BeneficiarioService,
     private personaService: PersonaService,
     private tipoDocumentoService: TipoDocumentoService,
     private generoService: GeneroService,
     private paisService: PaisService,
-    private reporteBeneficiaria: ReporteBeneficiariaService
+    private reporteBeneficiaria: ReporteBeneficiariaService,
+    private asignacionTitularSuppvService: AsignacionTitularSuppvService,
+    private subsidioService: SubsidioService,
+    private embarazoService: EmbarazoService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -80,9 +92,7 @@ export class PersonaAutorizadaComponent implements OnInit {
 
   ngOnInit() {
     this.getBeneficiario();
-    this.getAllTipoDocumentos();
-    this.getAllGenero();
-    this.getAllPais();
+    this.obtenerEmbarazo();
   }
 
   getBeneficiario() {
@@ -93,6 +103,12 @@ export class PersonaAutorizadaComponent implements OnInit {
     });
   }   
 
+  obtenerEmbarazo(){
+    this.embarazoService.getEmbarazoIdSubsidio(this.idSubsidio).subscribe((response) => {
+      this.subsidio = response.subsidio;
+    });    
+  }
+
   buscarPersonaAutorizada() {
     this.buscadorActivo= true;
     this.cargando= true;
@@ -102,19 +118,11 @@ export class PersonaAutorizadaComponent implements OnInit {
         this.personasAutorizadas= response;
         this.cargando=false;
       });
-    }
-    
+    }    
   } 
 
-  buscador(){
+  verBuscador(){
     this.pregunta = false;
-
-  }
-
-  verDatos(item, datosBeneficiario) {
-    this.tituloModal = "Datos de la Gestante";
-    this.beneficiario = item;    
-    this.ngModal.open(datosBeneficiario, this.modalOptions);    
   }
   
   close() {
@@ -152,17 +160,53 @@ export class PersonaAutorizadaComponent implements OnInit {
 
   confirmarPersonaModal(item, confirmarPersonaAutorizada){
     this.personaAutorizadaElegida = item;
-    this.tituloModal = "Confirmar Nueva Persona";    
+    this.tituloModal = "Confirmar Persona Autorizada";    
     this.ngModal.open(confirmarPersonaAutorizada, this.modalOptionsMd);  
   }
 
-  nuevoRegistroPersonaAutorizada(nuevePersonaAutorizada){    
+  nuevoRegistroPersonaAutorizada(nuevePersonaAutorizada){       
+    this.getAllTipoDocumentos();
+    this.getAllGenero();
+    this.getAllPais(); 
     this.tituloModal = "Nueva Persona Autorizada";    
     this.ngModal.open(nuevePersonaAutorizada, this.modalOptions);    
   }
 
   registrarPersonaAutorizada(){
-    console.log(this.nuevaPersona);
+    this.asignacionTitularSuppvService.createPersonaAutorizada(this.nuevaPersona, this.idSubsidio).subscribe((response) => {  
+      this.close();
+      this.router.navigate(
+        [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
+      );
+    });
+    
+  }
+
+  confirmarPersona(idPersona){    
+    this.asignacionTitularSuppvDTO.idPersona = idPersona;
+    this.asignacionTitularSuppvDTO.idSubsidio = this.idSubsidio;
+    this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppvDTO).subscribe((response) => {    
+      this.close();
+      this.router.navigate(
+        [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
+      );
+    });
+  }
+
+  anular(anularInscripcion) {
+    this.tituloModal = "Anular Inscripción";   
+    this.ngModal.open(anularInscripcion, this.modalOptionsMd);    
+  }
+  
+  confirmarAnulacion(){
+    this.subsidio.idSubsidio= this.idSubsidio;
+    this.subsidioService.anularSubsidio(this.subsidio).subscribe((response) => {
+      this.close();
+      this.router.navigate(
+        [`/beneficiario`]      
+      );
+      Swal.fire('Correcto', 'Se anuló el registro', 'success');
+    });
   }
 
   getCargarReporte(mPdf) {

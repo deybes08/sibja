@@ -32,3 +32,4 @@ public class Empleado extends Persona{
     private Integer codigo;
 
 }
+

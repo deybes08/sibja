@@ -13,14 +13,14 @@
                                 <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento}}</p>
                             </div>
                             <div class="col-md-4">
-                                <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento}}</p>
+                                <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento | date:'dd-MM-yyyy'}}</p>
                                 <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
                             </div>
                             <div class="col-md-4">
-                                <div class="alert-warning">
-                                    <h5 class="p-5"><i class="fa fa-info-circle"></i> BENEFICIARIA MAYOR DE EDAD</h5>
-                                </div>
-                                <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, beneficiario.idpersona]"><i class="fa fa-arrow-left"></i> Volver</a>
+                                <div class="alert-warning" *ngIf="beneficiario.menorDeEdadMensaje.length != 0">
+                                    <h5 class="p-5"><i class="fa fa-info-circle"></i> {{beneficiario.menorDeEdadMensaje}}</h5>
+                                </div>     
+                                <!-- <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, beneficiario.idpersona]"><i class="fa fa-arrow-left"></i> Volver</a> -->
                                 <a class="btn btn-info btn-sm text-white" (click)="getCargarReporte(mPdf)"><i class="fa fa-search"></i> Ver más...</a>                                
                             </div>
                         </div>     
@@ -32,7 +32,7 @@
             <div class="col-md-12">
                 <div class="card">
                     <div class="card-header bg-info text-white">
-                        <h5 class="text-left">Formulario de Registro</h5>
+                        <h5 class="text-left">Formulario de Registro | Nro. Formulario: {{subsidio.numeroFormularioSuppv}}</h5>
                     </div>
                     <div class="card-body">
                         
@@ -47,12 +47,66 @@
                             <div class="panel-body text-center">
                                 <h1 class="display-5"><i class="fa fa-check-circle text-success"></i> Registro Completado</h1>
                                 <div class="alert alert-warning">
-                                    Lorem ipsum dolor sit amet consectetur adipisicing elit. Earum adipisci, repudiandae laudantium nemo molestias tempore recusandae. Ullam dignissimos neque molestias, incidunt est qui. Recusandae neque ea quasi, itaque explicabo inventore.
+                                    <h5>Se completó el registro actual. Revise todos los datos ingresados con el botón: "Revisar". En caso que exista errores u omisiones puede descartar el registro actual con el botón: "Anular". Considere que con la acción "Anular" todos los datos ingresados se eliminarán.</h5>
                                 </div>
-                                <div class="btn-group">
-                                    <a class="btn btn-info text-white btn-lg"><i class="fa fa-print"></i> Formulario</a>
-                                    <a class="btn btn-success text-white btn-lg" [routerLink]="[urlDetalle, beneficiario.idpersona]"><i class="fa fa-check"></i> Finalizar</a>
-                                    <a class="btn btn-danger text-white btn-lg" (click)="anular(anularInscripcion)"><i class="fa fa-times"></i> Anular</a>
+                                <div class="btn-group mb-5">
+                                    <a 
+                                    class="btn btn-info text-white btn-lg"
+                                    (click)="getCargarReporteResumen(rPdf)">
+                                        <i class="fa fa-search"></i> 
+                                        Revisar
+                                    </a>                                    
+                                    <a 
+                                    class="btn btn-danger text-white btn-lg" 
+                                    (click)="anular(anularInscripcion)">
+                                        <i class="fa fa-times"></i> 
+                                        Anular
+                                    </a>
+                                </div>
+                                <div class="row mb-3">
+                                    <div class="col-lg-2"></div>
+                                    <div class="col-lg-3 text-right">
+                                        <label class="switch">
+                                            <input type="checkbox" [(ngModel)]="p1">
+                                            <span class="slider round"></span>                                            
+                                        </label> 
+                                    </div>
+                                    <div class="col lg-5 text-left">
+                                        <h4 for="">Entiendo la responsabilidad de ingresar datos incorrectos.</h4>
+                                    </div>
+                                    <div class="col-lg-2"></div>                           
+                                </div>   
+                                <div class="row mb-3">
+                                    <div class="col-lg-2"></div>
+                                    <div class="col-lg-3 text-right">
+                                        <label class="switch">
+                                            <input type="checkbox" [(ngModel)]="p2">
+                                            <span class="slider round"></span>                                            
+                                        </label> 
+                                    </div>
+                                    <div class="col lg-5 text-left">
+                                        <h4 for="">Todos los datos ingresados son correctos.</h4>
+                                    </div>
+                                    <div class="col-lg-2"></div>                           
+                                </div>    
+                                <div class="row mb-3">
+                                    <div class="col-lg-2"></div>
+                                    <div class="col-lg-3 text-right">
+                                        <label class="switch">
+                                            <input type="checkbox" [(ngModel)]="p3">
+                                            <span class="slider round"></span>                                            
+                                        </label> 
+                                    </div>
+                                    <div class="col lg-5 text-left">
+                                        <h4 for="">Se ha revisado todos los datos ingresados.</h4>
+                                    </div>
+                                    <div class="col-lg-2"></div>                           
+                                </div>   
+                                                            
+                                <div class="row mt-2" [hidden]="!p1 || !p2 || !p3">
+                                    <div class="col-lg-12 text-center">
+                                        <a class="btn btn-success text-white btn-lg" (click)="finalizarPrimeraHabilitacion()"><i class="fa fa-check"></i> Finalizar</a>
+                                    </div>
                                 </div>
                             </div>
                         </div>  
@@ -80,11 +134,14 @@
         <p class="text text-danger">(*) Campos Obligatorios</p>
     </div>
     <div class="modal-body">
+        <div class="alert alert-danger">
+            Si anula el presente registro, deberá comenzar todo el registro nuevamente. 
+        </div>
         <div class="form-group">
             <label for="Motivo">Motivo:</label>
             <textarea 
                 type="number" 
-                [(ngModel)]="anulacion.motivo" 
+                [(ngModel)]="subsidio.motivo" 
                 name="motivo" 
                 class="form-control" 
                 #motivo="ngModel" 
@@ -100,6 +157,8 @@
     <div class="modal-footer">  
         <button
             class="btn btn-danger"
+            (click)="confirmarAnulacion()"
+            [disabled]="!subsidio.motivo"
             >
             <i class="fas fa-ban"></i>
             Si, anular
@@ -142,3 +201,32 @@
     </div>
 </ng-template>
 <!-- Fin modal beneficiaria -->
+
+<!-- Modal resumenSubsido -->
+<ng-template #rPdf let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">{{ tituloReporte }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="cargandoReporte">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b>GENERANDO EL REPORTE ...</b>
+            </span>          
+        </div>
+        
+        <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+            <div id="pdfVizualizadorResumen">
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal resumenSubsidio -->

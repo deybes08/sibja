@@ -78,7 +78,7 @@ import { FinalizadoComponent } from './pages/views/suupv/inscripcionEmbarazo/fin
 import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/edad-gestacional.component';
 import { SaneamientoComponent } from './pages/views/suupv/saneamiento/saneamiento.component';
 import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/correcionFormulario/correcionFormulario.component';
-
+import { CambiarTitularComponent } from './pages/views/suupv/cambiar-titular/cambiar-titular.component';
 
 @NgModule({
   declarations: [
@@ -117,6 +117,7 @@ import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/co
     EdadGestacionalComponent,
     SaneamientoComponent,
     CorrecionFormularioComponent,
+    CambiarTitularComponent,
   ],
   imports: [
     AppRoutingModule,
@@ -142,7 +143,7 @@ import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/co
     MatMomentDateModule,
     MatInputModule,
     //nzselect
-    NzSelectModule,
+    NzSelectModule
   ],
   providers: [
     Title,

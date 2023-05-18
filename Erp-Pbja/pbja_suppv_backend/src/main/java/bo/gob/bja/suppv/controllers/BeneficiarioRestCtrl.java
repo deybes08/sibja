@@ -45,7 +45,7 @@ import org.springframework.util.ResourceUtils;
 @RestController
 @RequestMapping("/api")
 public class BeneficiarioRestCtrl {
-    
+
     @Autowired
     @Qualifier("primaryDataSource")
     private DataSource primaryDataSource;
@@ -58,11 +58,10 @@ public class BeneficiarioRestCtrl {
 
     @Autowired
     private IBeneficiarioService beneficiarioService;
-    
-    private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReporteTicketSubsidioRestCtrl.class);
-    
-    // revisar la busqueda a beneficiaros en la base de datos postgres
 
+    private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReporteTicketSubsidioRestCtrl.class);
+
+    // revisar la busqueda a beneficiaros en la base de datos postgres
     @Value("${ruta.archivos}")
     private String rutaarchivos;
 
@@ -91,9 +90,9 @@ public class BeneficiarioRestCtrl {
         //agregar edad y mensaje de edad
         response.put("beneficiario", beneficiario);
         response.put("edadPersona", edadCadena(beneficiario.getFechaNacimiento()));
-        response.put("menorDeEdadMensaje", menosEdadMensaje(beneficiario.getFechaNacimiento()));  
+        response.put("menorDeEdadMensaje", menosEdadMensaje(beneficiario.getFechaNacimiento()));
         //
-        
+
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
@@ -112,6 +111,7 @@ public class BeneficiarioRestCtrl {
 
             if (beneficiarioActual.isEmpty()) {
                 beneficiario.setCorreoElectronico("");
+                beneficiario.setType_class("BENEFICIARIO");
                 beneficiarioNew = beneficiarioService.save(beneficiario);
 
                 response.put("status", 201);
@@ -187,51 +187,52 @@ public class BeneficiarioRestCtrl {
     public List<Beneficiario> index(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {
         return beneficiarioService.findByDocumentoAndFechaNacimiento(nroDocumento, Date.valueOf(fechaNacimiento));
     }
-    
-    public String edadCadena (LocalDate fechaNacimiento){
-        
+
+    public String edadCadena(LocalDate fechaNacimiento) {
+
         Integer anio = fechaNacimiento.getYear();
         Integer mes = fechaNacimiento.getMonthValue();
         Integer dia = fechaNacimiento.getDayOfMonth();
-        
-        Period edad = Period.between(LocalDate.of(anio, mes, dia), LocalDate.now());        
-        String mesCadena;        
-        if(edad.getMonths()==1){
-            mesCadena = edad.getMonths() +" mes";
-        }else{
-            mesCadena = edad.getMonths() +" meses";
-        }                
-        return edad.getYears() +" años y "+mesCadena;
-        
+
+        Period edad = Period.between(LocalDate.of(anio, mes, dia), LocalDate.now());
+        String mesCadena;
+        if (edad.getMonths() == 1) {
+            mesCadena = edad.getMonths() + " mes";
+        } else {
+            mesCadena = edad.getMonths() + " meses";
+        }
+        return edad.getYears() + " años y " + mesCadena;
+
     }
-    
-    public String menosEdadMensaje (LocalDate fechaNacimiento){
-        
+
+    public String menosEdadMensaje(LocalDate fechaNacimiento) {
+
         Integer anio = fechaNacimiento.getYear();
         Integer mes = fechaNacimiento.getMonthValue();
         Integer dia = fechaNacimiento.getDayOfMonth();
-        
+
         Period edad = Period.between(LocalDate.of(anio, mes, dia), LocalDate.now());
         String mensaje;
 
-        if(edad.getYears()<18){
+        if (edad.getYears() < 18) {
             mensaje = "BENEFICIARIA MENOR DE EDAD";
-        }
-        else if(edad.getYears() > 19){
+        } else if (edad.getYears() > 35) {
             mensaje = "BENEFICIARIA MAYOR DE EDAD";
-        }
-        else{
+        } else {
             mensaje = "";
         }
         return mensaje;
     }
-    
+
     @GetMapping("beneficiario/beneficiarioPDF/{id}")
-    public void reporteBeneficiario(@PathVariable Long id,HttpServletResponse response) throws JRException, IOException, SQLException {
+    public void reporteBeneficiario(@PathVariable Long id, HttpServletResponse response) throws JRException, IOException, SQLException {
 
         Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
+        Path dirMarcaAgua = Paths.get(rutalogo).resolve("marcaagua.png").toAbsolutePath();
+        Path dirPie = Paths.get(rutalogo).resolve("pie.png").toAbsolutePath();
+        Path dirPhoto = Paths.get(rutalogo).resolve("perfilBeneficiaria1.png").toAbsolutePath();
 
-        Path reporte = Paths.get(rutareporte + "/beneficiaria").resolve("beneficiaria.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte + "/beneficiaria").resolve("dataBeneficiaria.jrxml").toAbsolutePath();
         File file = ResourceUtils.getFile(reporte.toString());
 
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -239,11 +240,13 @@ public class BeneficiarioRestCtrl {
         Map<String, Object> datos = new HashMap<>();
 
         datos.put("dirlogo", dirlogo.toString());
+        datos.put("dirmagua", dirMarcaAgua.toString());
+        datos.put("dirlogopie", dirPie.toString());
+        datos.put("urlPhotoBeneficiaria", dirPhoto.toString());
         datos.put("tipo", "pdf");
-        datos.put("id", id);
+        datos.put("idPersona", id);
 
-
-        try ( Connection conexion = primaryDataSource.getConnection();) {
+        try (Connection conexion = primaryDataSource.getConnection();) {
 
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
@@ -261,5 +264,5 @@ public class BeneficiarioRestCtrl {
             logger.error(e.toString());
         }
     }
-    
+
 }

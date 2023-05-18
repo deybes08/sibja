@@ -1,13 +1,9 @@
-import { DatePipe } from "@angular/common";
 import { Component, OnInit } from "@angular/core";
 import { NgbDateStruct, NgbModal, NgbModalOptions, NgbDatepickerI18n, NgbDateParserFormatter } from "@ng-bootstrap/ng-bootstrap";
 import swal from "sweetalert2";
 import { Beneficiario } from "../../../../entities/bja/beneficiario";
-import { BeneficiarioCondicion } from "../../../../entities/bja/beneficiarioCondicion";
 import { Genero } from "../../../../entities/genero";
 import { Pais } from "../../../../entities/pais";
-import { AsignacionTitularSuppv } from "../../../../entities/suppv/asignacionTitularSuppv";
-import { SucursalSedem } from "../../../../entities/suppv/sucursalSedemDTO";
 import { TipoBeneficiario } from "../../../../entities/suppv/tipoBeneficiario";
 import { TipoDocumento } from "../../../../entities/tipodocumento";
 import { GeneroService } from "../../services/genero/genero.service";
@@ -18,9 +14,11 @@ import { BeneficiarioService } from "./beneficiario.service";
 
 
 import { I18n, CustomDatepickerI18nService, CustomDateParserFormatter } from './../../../../config/datepicker-i18n.module';
-import { formatdatepicker } from "../../../../config/constantes";
-import { GestanteSuppvDTO } from "../../../../entities/suppv/GestanteSuppvDTO";
 import { BuscarBeneficiario } from "../../../../entities/suppv/Parametros/buscarBeneficiario";
+import { catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
+import Swal from 'sweetalert2';
+import { ReporteBeneficiariaService } from "../reporte/reporte-beneficiaria.service";
 
 @Component({
   selector: "app-beneficiario",
@@ -56,15 +54,22 @@ export class BeneficiarioComponent implements OnInit {
   origen: string;
   carga: Boolean = false;
   verSubsidio: Boolean = false;
-  verElementosCi: Boolean = false;
-
+  verElementosComplemento: Boolean = false;
+  verElementosExpedido: Boolean = false;
+  verTablaBeneficiarios: Boolean = false;
+  verElementosExtranjero: Boolean = false;
+  cargandoReporte:boolean=false;
+  reporteUrl: string;
+  modalOptionsPdf: NgbModalOptions;
+  
   constructor(
     private ngModal: NgbModal,
     private beneficiarioService: BeneficiarioService,
     private tipoDocumentoService: TipoDocumentoService,
     private tipoBeneficiarioService: TipoBeneficiarioService,
     private generoService: GeneroService,
-    private paisService: PaisService
+    private paisService: PaisService,
+    private reporteBeneficiaria: ReporteBeneficiariaService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -79,10 +84,6 @@ export class BeneficiarioComponent implements OnInit {
 
   ngOnInit() {
     this.estadoBoton = true;
-
-    this.getAllTipoDocumentos();
-    this.getAllGenero();
-    this.getAllPais();
   }
 
   getBeneficiario() {
@@ -162,6 +163,9 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   verificarGestante(item, verificar) {
+    this.getAllTipoDocumentos();
+    this.getAllGenero();
+    this.getAllPais();
     this.tituloModal = "Verificar Datos de la Gestante";
     this.beneficiario = item;  
 
@@ -177,16 +181,29 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   validarCamposTipoDocumento(tipoDocumento) {
+    if(tipoDocumento.idTipoDocumento == 3){
+      this.verElementosExtranjero=true;
+    }else{
+      this.verElementosExtranjero=false;
+    }
     if(tipoDocumento.idTipoDocumento == 1) {
-      this.verElementosCi = true;
-    } else {
-      this.verElementosCi = false;
+      this.verElementosComplemento = true;
+      this.verElementosExpedido = true;
+    } else if(tipoDocumento.idTipoDocumento == 5 || tipoDocumento.idTipoDocumento == 4){
+      this.verElementosComplemento = true;
+      this.verElementosExpedido = false;
+    }else {
+      this.verElementosComplemento = false;
+      this.verElementosExpedido = false;
       this.beneficiario.complemento = '';
       this.beneficiario.extension = '';
     }
   }
 
   createBeneficiario(): void {
+    this.getAllTipoDocumentos();
+    this.getAllGenero();
+    this.getAllPais();
     this.beneficiarioService.createBeneficiario(this.beneficiario).subscribe((response) => {
       this.ngModal.dismissAll();
       this.getBeneficiario();
@@ -196,5 +213,45 @@ export class BeneficiarioComponent implements OnInit {
         "success"
       );
     });
+  }
+
+  getCargarReporte(mPdf, item) {
+    this.ngModal.open(mPdf, this.modalOptions);
+    this.cargandoReporte = true;
+    this.deletehijo(item);
+  }
+
+  deletehijo(item) {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteBeneficiaria(item);
+  }
+
+  getReporteBeneficiaria(item) {
+    
+    this.reporteBeneficiaria.getReporteBeneficiariaPdf(item.idpersona).pipe(
+      catchError(e => {
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
+  }
+
+  visualizarReporte() {
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte);
   }
 }

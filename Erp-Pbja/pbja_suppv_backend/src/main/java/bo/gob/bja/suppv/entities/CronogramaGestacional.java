@@ -20,18 +20,22 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "cronograma_gestacional", schema = "nucleo_bono")
-public class CronogramaGestacional implements Serializable{
-    
+public class CronogramaGestacional implements Serializable {
+
     private static final long serialVersionUID = 1L;
-	
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-	@Column(name="id_cronograma_gestacional")
+    @Column(name = "id_cronograma_gestacional")
     private Long idCronogramaGestacional;
     private LocalDate desde;
     private LocalDate hasta;
+    @Column(name = "fecha_control")
     private LocalDate fechaControl;
+    @Column(name = "nro_paquete")
     private Integer nroPaquete;
+    @Column(name = "mes_gestacion")
+    private String mesGestacion;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)

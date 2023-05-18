@@ -7,15 +7,16 @@
                     <div class="panel-heading">
                         <b>Beneficiaria</b>
                     </div>
-                    <div class="panel-body imagen-logo">
+                    <div class="panel-body imagen-logo">                        
                         <p><strong><i class="fa fa-user"></i> Nombre Completo:</strong> {{beneficiario.nombres}} {{beneficiario.primerApellido}} {{beneficiario.segundoApellido}} {{beneficiario.tercerApellido}}</p>
                         <p><strong><i class="fa fa-file"></i> Nro. Documento:</strong> {{beneficiario.nroDocumento}}</p>
-                        <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento}}</p>
+                        <p><strong><i class="fa fa-calendar"></i> Fecha de Nacimiento:</strong> {{beneficiario.fechaNacimiento | date: 'dd-MM-yyyy'}}</p>
                         <p><strong><i class="fa fa-phone"></i> Celular:</strong> {{beneficiario.celular}}</p>
                         <p><strong><i class="fa fa-tag"></i> Edad:</strong> {{beneficiario.edadPersona}}</p>
                         <div class="alert-warning" *ngIf="beneficiario.menorDeEdadMensaje.length != 0">
                             <h5 class="p-5"><i class="fa fa-info-circle"></i> {{beneficiario.menorDeEdadMensaje}}</h5>
-                        </div>        
+                        </div>                    
+                        <hr>  
                         <a class="btn btn-default btn-sm" [routerLink]="[urlVolver, beneficiario.idpersona]"><i class="fa fa-arrow-left"></i> Volver</a>                
                         <a class="btn btn-info btn-sm text-white" (click)="getCargarReporteBeneficiaria(mPdfBeneficiaria)"><i class="fa fa-search"></i> Ver más...</a>           
                     </div>
@@ -23,38 +24,122 @@
             </div>
             <div class="col-md-7">
                 <div class="panel panel-info border">
-                    <div class="panel-heading">
-                        <b>Subsidio</b>
+                    <div class="panel-heading">    
+                        <div class="col-md-3 col-lg-3 col-sm-3">
+                            <b>Subsidio </b>
+                        </div>
+                        <div class="col-md-9">
+                            <div class="row text-right">
+                                <div class="col-md-11" *ngIf="subsidio.estadoSubsidio=='ACTIVO'">
+                                    <button
+                                        class="btn btn-default mr-1"
+                                        title="Finalizar"
+                                        (click)="finalizarSubsidio(mFinalizar)"
+                                        >
+                                        <i class="fa fa-stop-circle"> 
+                                            <span class="d-none d-lg-inline ml-1">Finalizar</span>
+                                        </i>
+                                    </button>
+                                    <button
+                                        class="btn btn-default"
+                                        title="Suspender"
+                                        (click)="suspenderSubsidio(mSuspender)"
+                                        >
+                                        <i class="fa fa-power-off"> 
+                                            <span class="d-none d-lg-inline ml-1">Causales de Baja</span>
+                                        </i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                     <div class="panel-body">
-                        <table class="table mt-3">
-                            <tbody>
-                                <tr>
-                                    <td><b>Número de Emabarazo:</b></td>
-                                    <td>6</td>
-                                </tr>
-                                <tr>
-                                    <td><b>Departamento:</b></td>
-                                    <td>LA PAZ</td>
-                                </tr>
-                                <tr>
-                                    <td><b>Provincia:</b></td>
-                                    <td>CANAVIRI</td>
-                                </tr>
-                                <tr>
-                                    <td><b>Municipio:</b></td>
-                                    <td>ALTO BENI</td>
-                                </tr>
-                            </tbody>
-                        </table>
+                        <div class="row">
+                            <div class="col-lg-6">
+                                <table class="table">
+                                    <tbody>
+                                        <tr>                                            
+                                            <td>
+                                                <b>Nro. Formulario:</b>
+                                            </td>
+                                            <td>
+                                                <h5 class="text-success">{{subsidio.numeroFormularioSuppv}}</h5>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Número de Embarazo:</b></td>
+                                            <td>{{embarazo.numeroEmbarazo}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Departamento:</b></td>
+                                            <td>{{departamento}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Provincia:</b></td>
+                                            <td>{{provincia}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Municipio:</b></td>
+                                            <td>{{municipio}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="col-lg-6">
+                                <table class="table">
+                                    <tbody>
+                                        <tr>
+                                            <td><b>FUM:</b></td>
+                                            <td>{{embarazo.fechaUltimaMenstruacion | date: 'dd-MM-yyyy'}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>FUP:</b></td>
+                                            <td>{{embarazo.fechaUltimoParto | date: 'dd-MM-yyyy'}}</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Talla:</b></td>
+                                            <td>{{embarazo.talla}} cm</td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>A.R.O.:</b></td>
+                                            <td>
+                                                <span *ngIf="embarazo.aro">SI</span>
+                                                <span *ngIf="!embarazo.aro">NO</span>
+                                            </td>
+                                        </tr>
+                                        <tr>
+                                            <td><b>Fecha Habilitación:</b></td>
+                                            <td>{{subsidio.fechaHabilitacion | date: 'dd-MM-yyyy'}}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="col-lg-7">
+                                <p><strong><i class="fa fa-check-circle"></i> Persona Autorizada:</strong> {{titular.nombres}} {{titular.primerApellido}} {{titular.segundoApellido}} </p>                                     
+                            </div>
+                            <div class="col-lg-5">
+                                <a
+                                    class="btn btn-info btn-sm ml-5"
+                                    title="Cambiar Titular"
+                                    [routerLink]="[urlcambiarTitular, beneficiario.idpersona, idSubsidio]"
+                                    *ngIf="subsidio.estadoSubsidio=='ACTIVO'"
+                                    >
+                                    <i class="fa fa-user-plus"></i>
+                                    Cambiar... 
+                                </a>
+                            </div>
+                        </div>
+
                     </div>
                 </div>
             </div>
         </div>
     
         <!-- Datos Persona autorizada y Inscripcion subsidio -->
-        <div class="row">
-            <!-- Datos persona autorizada -->
+        <!-- <div class="row">
             <div class="col-md-5">
                 <div class="panel panel-info border height-panel-suppv">
                     <div class="panel-heading">
@@ -64,39 +149,35 @@
                         <p class="text-muted mb-0">
                             <i class="fa fa-user align-middle text-black mr-2 fa-2x"></i>
                             <span class="h4"> 
-                                VIRGINIA MAMANI HILARY 
-                                <button
-                                    class="btn btn-info ml-5"
-                                    title="Memorandum"
-                                    >
-                                    <i class="fa fa-user-plus"></i>
-                                    Cambiar. . . 
-                                </button>
+                                {{titular.nombres}} {{titular.primerApellido}} {{titular.segundoApellido}}                                 
                             </span>
+                            <a
+                                class="btn btn-info ml-5"
+                                title="Cambiar Titular"
+                                [routerLink]="[urlcambiarTitular, beneficiario.idpersona, idSubsidio]"
+                                *ngIf="subsidio.estadoSubsidio=='ACTIVO'"
+                                >
+                                <i class="fa fa-user-plus"></i>
+                                Cambiar... 
+                            </a>
                         </p>
-                        <div class="row col-md-12">
-                            <div class="col-md-9">
-                                <span class="text-muted ml-4">La persona autorizada es la misma persona</span>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Datos inscripcion subsidio -->
             <div class="col-md-7">
                 <div class="panel panel-info border height-panel-suppv">
                     <div class="panel-heading">
                         <div class="col-md-3 col-lg-3 col-sm-3">
-                            <b>Datos de Inscripción SUPPV</b>
+                            <b>Datos de Habilitación SUPPV</b>
                         </div>
                         <div class="col-md-9">
                             <div class="row text-right">
-                                <div class="col-md-11">
+                                <div class="col-md-11" *ngIf="subsidio.estadoSubsidio=='ACTIVO'">
                                     <button
                                         class="btn btn-default mr-1"
                                         title="Finalizar"
-                                        (click)="finalizarSubsidio(undefined, mFinalizar)"
+                                        (click)="finalizarSubsidio(mFinalizar)"
                                         >
                                         <i class="fa fa-stop-circle"> 
                                             <span class="d-none d-lg-inline ml-1">Finalizar</span>
@@ -105,7 +186,7 @@
                                     <button
                                         class="btn btn-default"
                                         title="Suspender"
-                                        (click)="suspenderSubsidio(undefined, mSuspender)"
+                                        (click)="suspenderSubsidio(mSuspender)"
                                         >
                                         <i class="fa fa-power-off"> 
                                             <span class="d-none d-lg-inline ml-1">Causales de Baja</span>
@@ -122,19 +203,22 @@
                                     <tbody>
                                         <tr>
                                             <td><b>FUM:</b></td>
-                                            <td>24/12/2023</td>
+                                            <td>{{embarazo.fechaUltimaMenstruacion}}</td>
                                             <td><b>Talla:</b></td>
-                                            <td>153 cm</td>
+                                            <td>{{embarazo.talla}} cm</td>
                                             <td><b>Tipo Paquete:</b></td>
                                             <td>RURAL</td>
                                         </tr>
                                         <tr>
                                             <td><b>FUP:</b></td>
-                                            <td></td>
+                                            <td>{{embarazo.fechaUltimoParto}}</td>
                                             <td><b>ARO:</b></td>
-                                            <td>NO</td>
+                                            <td>
+                                                <span *ngIf="embarazo.aro">SI</span>
+                                                <span *ngIf="!embarazo.aro">NO</span>
+                                            </td>
                                             <td><b>Fecha Habilitación:</b></td>
-                                            <td>17/08/2021</td>
+                                            <td>{{subsidio.fechaHabilitacion}}</td>
                                         </tr>
                                     </tbody>
                                 </table>
@@ -143,52 +227,52 @@
                     </div>
                 </div>
             </div>
-        </div>
-    
-        <div class="row">
-            <div class="col-md-3">
-                <div class="panel border">
-                    <div class="panel-heading heading-panel-paquete8">
-                        <div class="col-md-1">
-                            <h1>4</h1>
-                        </div>
-                        <div class="col-md-11 text-right">
-                            <b>8°</b> mes en adelante
-                        </div>
-                    </div>
-                    <div class="panel-body height-panel-paquete-habil">
-                        <div class="text-center">
-                            <h5>Nro. Formulario: 98745</h5>
-                        </div>
-                        <div class="text-center texto-no">
-                            <h2 class="bg-text-pendiente rounded-pill">PENDIENTE</h2>
-                        </div>
-                    </div>
+        </div> -->
+       
+        <div class="row" *ngIf="subsidio.estadoSubsidio=='FINALIZADO'">
+            <div class="col-lg-12 text-center">
+                <div class="alert alert-success">
+                    <h4><i class="fa fa-check-circle"></i> SUBSIDIO FINALIZADO</h4>
+                    <h5>Motivo: {{subsidio.motivo}}</h5>
+                    <h5>Fecha de conclusión: {{subsidio.fechaConclusion}}</h5>
                 </div>
-            </div>
-            <div class="col-md-3">
-                <div class="panel border ">
-                    <div class="panel-heading heading-panel-paquete6">
+            </div>            
+        </div>
+
+        <div class="row" *ngIf="subsidio.estadoSubsidio=='SUSPENDIDO'">
+            <div class="col-lg-12 text-center">
+                <div class="alert alert-danger">
+                    <h4><i class="fa fa-ban"></i> SUBSIDIO SUSPENDIDO</h4>
+                    <h5>Motivo: {{subsidio.motivo}}</h5>
+                    <h5>Fecha de conclusión: {{subsidio.fechaConclusion}}</h5>
+                </div>
+            </div>            
+        </div>
+
+        <div class="row">
+
+            <div class="col-md-3" *ngFor="let item of paqueteHabilitado; let i = index">
+                <div class="panel border" *ngIf="item.estado=='PENDIENTE'">
+                    <div 
+                    class="panel-heading" 
+                    [class.heading-panel-paquete1] = "item.numeroPaquete === 1" 
+                    [class.heading-panel-paquete2] = "item.numeroPaquete === 2" 
+                    [class.heading-panel-paquete3] = "item.numeroPaquete === 3" 
+                    [class.heading-panel-paquete4] = "item.numeroPaquete === 4"
+                    >
                         <div class="col-md-1">
-                            <h1>3</h1>
+                            <h1>{{item.numeroPaquete}}</h1>
                         </div>
                         <div class="col-md-11 text-right">
                             <div class="row">
-                                <div class="col-md-5 mt-2">
-                                    <b>7°</b> mes gestación
-                                </div>
                                 <div class="col-md-7">
-                                    <button
-                                        class="btn btn-default mr-1"
-                                        title="Imprimir"
-                                        (click)="getCargarReporte(mPdf)"
-                                        >
-                                        <i class="fa fa-print"></i>
-                                    </button>
+                                    {{item.mesGestacion}}
+                                </div>
+                                <div class="col-md-5" *ngIf="subsidio.estadoSubsidio=='ACTIVO'">                                    
                                     <button
                                         class="btn btn-default"
-                                        title="Editar"
-                                        (click)="amPaquete(undefined, mPaquete)"
+                                        title="Nuevo"
+                                        (click)="nPaquete(item, nuevoPaquete)"
                                         >
                                         <i class="fa fa-edit"></i>
                                     </button>
@@ -196,27 +280,97 @@
                             </div>
                         </div>
                     </div>
-                    <div class="panel-body height-panel-paquete-habil">
-                        <div class="text-center mb-3">
-                            <h5>Nro. Formulario: 98745</h5>
+                    <div class="panel-body height-panel-paquete-habil">                        
+                        <div class="text-center texto-no">
+                            <h2 
+                            class="rounded-pill" 
+                            [class.bg-text-paquete1] = "item.numeroPaquete === 1" 
+                            [class.bg-text-paquete2] = "item.numeroPaquete === 2" 
+                            [class.bg-text-paquete3] = "item.numeroPaquete === 3" 
+                            [class.bg-text-paquete4] = "item.numeroPaquete === 4">
+                                PENDIENTE
+                            </h2>
                         </div>
+                    </div>
+                </div>
+
+                <div class="panel border panel-default" *ngIf="item.estado=='INACTIVO'">
+                    <div class="panel-heading">
+                        <div class="col-md-3">
+                            <h1>{{item.numeroPaquete}}</h1>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            {{item.mesGestacion}}
+                        </div>
+                    </div>
+                    <div class="panel-body height-panel-paquete">                        
+                        <div class="text-center texto-no">
+                            <h2 class="bg-text-no rounded-pill">NO CORRESPONDE</h2>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="panel border" *ngIf="item.estado=='ACTIVO'">
+                    <div 
+                    class="panel-heading" 
+                    [class.heading-panel-paquete1] = "item.numeroPaquete === 1" 
+                    [class.heading-panel-paquete2] = "item.numeroPaquete === 2" 
+                    [class.heading-panel-paquete3] = "item.numeroPaquete === 3" 
+                    [class.heading-panel-paquete4] = "item.numeroPaquete === 4"
+                    >
+                        <div class="col-md-1">
+                            <h1>{{item.numeroPaquete}}</h1>
+                        </div>
+                        <div class="col-md-11 text-right" *ngIf="subsidio.estadoSubsidio=='ACTIVO'">                            
+                            <button
+                                class="btn btn-default mr-1"
+                                title="Imprimir"
+                                (click)="getCargarReporte(mPdf, item.idPaqueteHabilitado)"
+                                >
+                                <i class="fa fa-print"></i>
+                            </button>
+                            <button
+                                *ngIf="!item.controlSubsidio.primeraHabilitacion"
+                                class="btn btn-default"
+                                title="Editar"
+                                (click)="editarPaquete(item, mPaquete)"
+                                >
+                                <i class="fa fa-edit"></i>
+                            </button>                                          
+                        </div>
+                    </div>
+                    <div class="panel-body height-panel-paquete-habil">    
                         <div class="row mb-2">
-                            <b class="mr-2">Fecha Control Médico:</b> 17/08//2023 <br>
-                                <b class="alert alert-warning mt-3 text-center col-md-12">
-                                    Fecha límite de recojo del paquete: 
-                                    <br>14/05/2023
-                                </b>
+                            <div class="col lg-12 text-center">
+                                <h5>{{item.mesGestacion}}</h5>
+                            </div>                              
+                        </div>            
+                        <div class="row">
+                            <div class="col lg-12 text-center">
+                                <b class="mr-2">Fecha Control Médico:</b> {{item.controlSubsidio.fechaControl | date: 'dd-MM-yyyy'}} <br>
+                            </div>
+                            
+                            <b 
+                            class="alert text-center col-md-12 mt-2" 
+                            [class.alert-success] = "item.numeroPaquete === 1" 
+                            [class.alert-warning] = "item.numeroPaquete === 2" 
+                            [class.alert-info] = "item.numeroPaquete === 3" 
+                            [class.alert-danger] = "item.numeroPaquete === 4"
+                            >
+                                Fecha límite de recojo del paquete: <br> 
+                                {{item.fechaVigente | date: 'dd-MM-yyyy'}}
+                            </b>
                         </div>
                         <div class="row">
-                            <table class="table mt-3">
+                            <table class="table table-condensed table-sm">
                                 <tbody>
                                     <tr>
                                         <th>DEL:</th>
                                         <th>AL:</th>
                                     </tr>
                                     <tr>
-                                        <td><b>09/07/2022</b></td>
-                                        <td><b>24/10/2023</b></td>
+                                        <td><b>{{item.fechaDesde | date: 'dd-MM-yyyy'}}</b></td>
+                                        <td><b>{{item.fechaHasta | date: 'dd-MM-yyyy'}}</b></td>
                                     </tr>
                                 </tbody>
                             </table>
@@ -224,51 +378,11 @@
                         <hr>
                         <div class="row">
                             <b class="mr-2">Establecimiento de salud:</b>
-                            <p>P.S. BELLA VISTA - LA PAZ</p>
+                            <p>{{item.asignacionCentroSalud.centroSalud.nombreCentroSalud}} - {{item.asignacionCentroSalud.centroSalud.municipio.descripcion}}</p>
                         </div>
                         <div class="row">
-                            <b class="mr-2">Usuario que registro:</b>
-                            <span>DINORA LEONELA ANDIA SURCO</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="panel border panel-default">
-                    <div class="panel-heading">
-                        <div class="col-md-6">
-                            <h1>2</h1>
-                        </div>
-                        <div class="col-md-6 text-right">
-                            <b>6°</b> mes gestación
-                        </div>
-                    </div>
-                    <div class="panel-body height-panel-paquete">
-                        <div class="text-center">
-                            <h5>Nro. Formulario: 98745</h5>
-                        </div>
-                        <div class="text-center texto-no">
-                            <h2 class="bg-text-no rounded-pill">NO CORRESPONDE</h2>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="col-md-3">
-                <div class="panel border panel-default">
-                    <div class="panel-heading">
-                        <div class="col-md-6">
-                            <h1>1</h1>
-                        </div>
-                        <div class="col-md-6 text-right">
-                            <b>5°</b> mes gestación
-                        </div>
-                    </div>
-                    <div class="panel-body height-panel-paquete">
-                        <div class="text-center">
-                            <h5>Nro. Formulario: 98745</h5>
-                        </div>
-                        <div class="text-center texto-no">
-                            <h2 class="bg-text-no rounded-pill">NO CORRESPONDE</h2>
+                            <b class="mr-2">Medico BJA:</b>
+                            <span>{{item.asignacionCentroSalud.documentoAsignacion.medico.nombres}} {{item.asignacionCentroSalud.documentoAsignacion.medico.primerApellido}} {{item.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido}}</span>
                         </div>
                     </div>
                 </div>
@@ -282,62 +396,105 @@
             <b class="ml-3">CARGANDO INFORMACION ...</b>
         </span>          
     </div>
-    
 </panel>
 
-<!-- Registro de Nuevo, Modificacion de un Paquete -->
-<ng-template #mPaquete let-c="close" let-d="dismiss">
+<!-- Registro de Nuevo Paquete -->
+<ng-template #nuevoPaquete let-c="close" let-d="dismiss">
     <div class="modal-header bg-dark text-white">
-        <h4 class="modal-title">{{ tituloModalPaquete }}</h4>
+        <div class="col-md-6">
+            <h3 class="modal-title">{{ 'Nro. formulario: ' + subsidio.numeroFormularioSuppv }}</h3>
+        </div>
+        <div class="col-md-6 text-right">
+            <h4 class="modal-title">{{ 'Paquete: ' +  paquete.numeroPaquete }}</h4>
+            <p class="modal-title">{{ paquete.mesGestacion }}</p>
+        </div>
     </div>
     <div class="modal-body">
-        <div class="panel panel-info border">
-            <div class="panel-heading">
-                <div class="row col-md-12">
-                    <div class="col-md-6">
-                        <h4>Paquete: 3</h4>
-                    </div>
-                    <div class="col-md-6 text-right">
-                        <b>Nro. Formulario 98745</b>
-                    </div>
-                </div>
-            </div>
-            <div class="panel-body mt-3">
+        <div class="panel border">
+            <div class="panel-body">
                 <form #myForm="ngForm">
-                    <div class="form-row">
+                    <div class="form-row mb-2">
                         <div class="col-md-12">
-                            <label>Establecimiento de salud:</label>
-                            <select
-                            class="form form-control">
-                                <option value="">Seleccione ...</option>
-                                <option value="1">C.S. BUENA VISTA</option>
-                                <option value="2">P.S. SANTA LUCIA</option>
+                            <label>
+                                <span class="text-danger">(*)</span>
+                                Establecimiento de salud:
+                            </label>
+                            <select                            
+                            [(ngModel)]="nuevoPaqueteForm.idCentroSalud"
+                            name="idCentroSalud"
+                            class="form form-control"
+                            #centroSalud="ngModel"
+                            [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"
+                            required>
+                                <option disabled value="0">Seleccione</option>
+                                <option 
+                                *ngFor="let item of establecimientos" 
+                                [ngValue]="item.idCentroSalud">
+                                    {{item.nombreCentroSalud}}
+                                </option>
                             </select>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="centroSalud?.errors?.required">
+                                    Campo requerido
+                                </strong>
+                            </div>
                         </div>
                     </div>
-                    <div class="form-row">                        
+                    <div class="form-row"> 
+                        <div class="col-md-6">
+                            <label>
+                                <span class="text-danger">(*)</span>
+                                Fecha control médico:
+                            </label>
+                            <input 
+                            min="{{paquete.fechaDesde | date:'yyyy-MM-dd'}}"
+                            max="{{paquete.fechaHasta | date:'yyyy-MM-dd'}}"
+                            (change)="calcularFechaVigente(nuevoPaqueteForm.idParametrica, nuevoPaqueteForm.fechaControl)"
+                            [(ngModel)]="nuevoPaqueteForm.fechaControl" 
+                            name="fechaControl"
+                            type="date"
+                            class="form form-control"
+                            #fechaC="ngModel"
+                            [ngClass]="{'is-invalid animated shake': fechaC?.errors && (fechaC?.touched || fechaC?.dirty), 'is-valid':fechaC?.valid}"
+                            required>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="fechaC?.errors?.required">
+                                    Campo requerido
+                                </strong>
+                            </div>
+                        </div>                       
                         <div class="col-md-6">
                             <div class="form-group">
-                                <label for="genero">Área donde pertenence</label>
+                                <label for="tipo_paquete">
+                                    <span class="text-danger">(*)</span>
+                                    Área donde pertence:
+                                </label>
                                 <select 
                                 class="form-control" 
-                                name="tipo_paquete"  
+                                name="tipo_area"                                                             
+                                [(ngModel)]="nuevoPaqueteForm.idParametrica" 
+                                (change)="calcularFechaVigente(nuevoPaqueteForm.idParametrica, nuevoPaqueteForm.fechaControl)"
+                                #area="ngModel"
+                                [ngClass]="{'is-invalid animated shake': area?.errors && (area?.touched || area?.dirty), 'is-valid':area?.valid}"
                                 required>
-                                    <option value="RURAL">RURAL</option>
-                                    <option value="URBANO">URBANO</option>
+                                    <option disabled value="0">Seleccione</option>
+                                    <option 
+                                    *ngFor="let item of tipoAreas" 
+                                    [ngValue]="item.idParametrica">
+                                        {{item.descripcion}}
+                                    </option>
                                 </select>
+                                <div class="invalid-feedback">
+                                    <strong *ngIf="area?.errors?.required">
+                                        Campo requerido
+                                    </strong>
+                                </div>
                             </div>   
-                        </div>
-                        <div class="col-md-6">
-                            <label>Fecha control médico:</label>
-                            <input 
-                            type="date"
-                            class="form form-control">
                         </div>
                     </div>
                     <div class="form-row col-md-12 text-center">
                         <div class="col-md-12">
-                            <table class="table mt-3">
+                            <table class="table mt-2">
                                 <tbody>
                                     <tr>
                                         <td colspan="2">
@@ -346,33 +503,196 @@
                                     </tr>
                                     <tr>
                                         <td><b>Del:</b></td>
-                                        <td>24/03/2023</td>
+                                        <td>{{paquete.fechaDesde | date: 'dd-MM-yyyy'}}</td>
                                     </tr>
                                     <tr>
                                         <td><b>Al:</b></td>
-                                        <td>20/04/2023</td>
+                                        <td>{{paquete.fechaHasta | date: 'dd-MM-yyyy'}}</td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
-                        <div class="alert col-md-12 alert-warning mt-3 text-center" role="alert">
-                            <b class="">Fecha límite de recojo del paquete: 14/05/2023</b>
+                        <div class="alert col-md-12 alert-warning mt-2  text-center" role="alert">
+                            <b class="">Fecha límite de recojo del paquete: {{nuevoPaqueteForm.fechaVigente | date: 'dd-MM-yyyy'}}</b>
                         </div>
                     </div>
+                    <div class="row mb-12">
+                        <label class="switch ml-2">
+                            <input type="checkbox" [(ngModel)]="aceptar">
+                            <span class="slider round"></span>                                            
+                        </label> 
+                        <div class="col lg-5 text-justify">
+                            <span class="text-blue-lighter">
+                                <strong>
+                                    Se a revisado que todos los datos ingresados son correctos y 
+                                    entiendo la responsabilidad de ingresar datos incorrectos bajo mi responsabilidad.
+                                </strong>
+                            </span>
+                        </div>                         
+                    </div>
                 </form>
+                <div class="row" *ngIf="!fechaControlCorrecta">
+                    <div class="col-lg-12">
+                        <div class="animated shake alert alert-danger text-center">
+                            <h5>La fecha de control debe estar en el rango permitido para el registro de control.</h5>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
     <div class="modal-footer">
         <button 
-        class="btn btn-green" 
-        (click)="close()">
+            class="btn btn-green" 
+            [disabled]="!fechaControlCorrecta || nuevoPaqueteForm.idCentroSalud==0 || !valor" 
+            (click)="guardar()">
             <i class="fas fa-save"></i> 
             Guardar
-        </button>
+        </button>        
         <button 
+            class="btn btn-danger" 
+            (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cerrar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin Registro de Nuevo Paquete -->
+
+<!-- Edicion de un Paquete -->
+<ng-template #mPaquete let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <div class="col-md-6">
+            <h4 class="modal-title">{{ 'Nro. formulario: ' + subsidio.numeroFormularioSuppv }}</h4>
+        </div>
+        <div class="col-md-6 text-right">
+            <h4 class="modal-title">{{ 'Paquete: ' +  paquete.numeroPaquete }}</h4>
+            <p class="modal-title">{{ paquete.mesGestacion }}</p>
+        </div>
+    </div>
+    <div class="modal-body">
+        <div class="panel border">
+            <div class="panel-body">
+                <form #myForm="ngForm">
+                    <div class="form-row mb-3">
+                        <div class="col-md-12">
+                            <label>
+                                <span class="text-danger">(*)</span>
+                                Establecimiento de salud:
+                            </label>
+                            <select                            
+                            [(ngModel)]="paquete.asignacionCentroSalud.centroSalud.idCentroSalud"
+                            name="centrolSalud"
+                            class="form form-control"
+                            #centroSalud="ngModel"
+                            [ngClass]="{'is-invalid animated shake': centroSalud?.errors && (centroSalud?.touched || centroSalud?.dirty), 'is-valid':centroSalud?.valid}"
+                            required>
+                                <option disabled value="0">Seleccione</option>
+                                <option 
+                                *ngFor="let item of establecimientos" 
+                                [ngValue]="item.idCentroSalud">
+                                    {{item.nombreCentroSalud}}
+                                </option>
+                            </select>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="centroSalud?.errors?.required">
+                                    Campo requerido
+                                </strong>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-row"> 
+                        <div class="col-md-6">
+                            <label>
+                                <span class="text-danger">(*)</span>
+                                Fecha control médico:
+                            </label>
+                            <input 
+                            min="{{paquete.fechaDesde | date:'yyyy-MM-dd'}}"
+                            max="{{paquete.fechaHasta | date:'yyyy-MM-dd'}}"
+                            (change)="calcularFechaVigente(paquete.tipoArea.idParametrica, paquete.controlSubsidio.fechaControl)"      
+                            [(ngModel)]="paquete.controlSubsidio.fechaControl" 
+                            name="fechaControl"
+                            type="date"
+                            class="form form-control"
+                            #fechaC="ngModel"
+                            [ngClass]="{'is-invalid animated shake': fechaC?.errors && (fechaC?.touched || fechaC?.dirty), 'is-valid':fechaC?.valid}"
+                            required>
+                            <div class="invalid-feedback">
+                                <strong *ngIf="fechaC?.errors?.required">
+                                    Campo requerido
+                                </strong>
+                            </div>
+                        </div>                       
+                        <div class="col-md-6">
+                            <div class="form-group">
+                                <label for="tipo_paquete">
+                                    <span class="text-danger">(*)</span>
+                                    Área donde pertenceeee:
+                                </label>
+                                <select 
+                                class="form-control" 
+                                name="tipoArea"                                                             
+                                [(ngModel)]="paquete.tipoArea.idParametrica" 
+                                (change)="calcularFechaVigente(paquete.tipoArea.idParametrica, paquete.controlSubsidio.fechaControl)"                                                            
+                                #area="ngModel"
+                                [ngClass]="{'is-invalid animated shake': area?.errors && (area?.touched || area?.dirty), 'is-valid':area?.valid}"
+                                required>
+                                    <option disabled value="0">Seleccione</option>
+                                    <option 
+                                    *ngFor="let item of tipoAreas" 
+                                    [ngValue]="item.idParametrica">
+                                        {{item.descripcion}}
+                                    </option>
+                                </select>
+                                <div class="invalid-feedback">
+                                    <strong *ngIf="area?.errors?.required">
+                                        Campo requerido
+                                    </strong>
+                                </div>
+                            </div>   
+                        </div>
+                    </div>
+                    <div class="form-row col-md-12 text-center">
+                        <div class="col-md-12">
+                            <table class="table mt-2">
+                                <tbody>
+                                    <tr>
+                                        <td colspan="2">
+                                            <b>Rango permitido para el registro de control</b>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Del:</b></td>
+                                        <td>{{paquete.fechaDesde | date: 'dd-MM-yyyy'}}</td>
+                                    </tr>
+                                    <tr>
+                                        <td><b>Al:</b></td>
+                                        <td>{{paquete.fechaHasta | date: 'dd-MM-yyyy'}}</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="alert col-md-12 alert-warning mt-3 text-center" role="alert">
+                            <b class="">Fecha límite de recojo del paquete: {{paquete.fechaVigente | date: 'dd-MM-yyyy'}}</b>
+                        </div>
+                    </div>
+                </form>
+                <div class="row" *ngIf="!fechaControlCorrecta">
+                    <div class="col-lg-12">
+                        <div class="alert alert-danger text-center">
+                            <h5>La fecha de control debe estar en el rango permitido para el registro de control.</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">    
+        <button         
         class="btn btn-warning" 
-        (click)="close()">
+        [disabled]="!fechaControlCorrecta || paquete.asignacionCentroSalud.centroSalud.idCentroSalud==0"
+        (click)="guardarCambios()">
             <i class="fas fa-edit"></i> 
             Guardar cambios
         </button>
@@ -384,7 +704,7 @@
         </button>
     </div>
 </ng-template>
-<!-- Fin Registro de Nuevo, Modificacion de un Paquete -->
+<!-- Fin Edicion de un Paquete -->
 
 <!-- Modal finalizar -->
 <ng-template #mFinalizar let-c="close" let-d="dismiss">
@@ -393,28 +713,59 @@
     </div>
     <div class="modal-body">
         <form #myForm="ngForm">
-            <div class="form-row">
+            <div class="form-row text-right">
                 <div class="col-md-12">
-                    <label>Fecha control médico:</label>
+                    <p class="text text-danger"><b>(*) Campos Obligatorios</b></p>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 mb-3">
+                    <label>
+                        <span class="text-danger">(*)</span>
+                        Fecha Finalización:
+                    </label>
                     <input 
+                    [(ngModel)]="subsidio.fechaConclusion" 
+                    name="fechaConclusion"
                     type="date"
-                    class="form form-control">
+                    class="form form-control"
+                    #fechaF="ngModel"
+                    [ngClass]="{'is-invalid animated shake': fechaF?.errors && (fechaF?.touched || fechaF?.dirty), 'is-valid':fechaF?.valid}"
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="fechaF?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
                 </div>
                 <div class="col-md-12">
-                    <label>Observación:</label>
+                    <label>
+                        <span class="text-danger">(*)</span>
+                        Motivo:
+                    </label>
                     <textarea 
-                    rows="10"
-                    class="form form-control">
-
+                    rows="5"
+                    [(ngModel)]="subsidio.motivo" 
+                    name="motivo"
+                    class="form form-control"
+                    #motivo="ngModel"
+                    [ngClass]="{'is-invalid animated shake': motivo?.errors && (motivo?.touched || motivo?.dirty), 'is-valid':motivo?.valid}"
+                    required>
                     </textarea>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="motivo?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
                 </div>
             </div>
         </form>
     </div>
     <div class="modal-footer">
         <button 
+        [disabled]="!subsidio.motivo || !subsidio.fechaConclusion"
         class="btn btn-green" 
-        (click)="close()">
+        (click)="finalizar()">
             <i class="fas fa-save"></i> 
             Guardar
         </button>
@@ -434,24 +785,52 @@
         <h4 class="modal-title">{{ tituloSuspenderSubsidio }}</h4>
     </div>
     <div class="modal-body">
-        <form #myForm="ngForm">
-            <div class="form-row">
+        <form #myForm="ngForm" name="form">
+            <div class="form-row text-right">
                 <div class="col-md-12">
+                    <p class="text text-danger"><b>(*) Campos Obligatorios</b></p>
+                </div>
+            </div>
+            <div class="form-row">
+                <div class="col-md-12 mb-3">
                     <label>Causa:</label>
                     <select
-                    class="form form-control">
-                        <option value="">Selecciones ...</option>
-                        <option value="1">ÓBITO FETAL</option>
-                        <option value="2">PERCEPCION DE SEGURO A</option>
+                    name="causa"
+                    [(ngModel)]="causa"
+                    class="form form-control"
+                    #causaS="ngModel"
+                    [ngClass]="{'is-invalid animated shake': causaS?.errors && (causaS?.touched || causaS?.dirty), 'is-valid':causaS?.valid}"
+                    required>
+                        <option value="">Seleccione ...</option>
+                        <option 
+                            *ngFor="let item of causas" 
+                            [ngValue]="item">
+                            {{item.descripcion}}
+                        </option>
                     </select>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="causaS?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
                 </div>
                 <div class="col-md-12">
                     <label>Fecha suspención:</label>
                     <input 
                     type="date"
-                    class="form form-control">
+                    name="fechaConclusion"
+                    [(ngModel)]="subsidio.fechaConclusion" 
+                    class="form form-control"
+                    #fechaC="ngModel"
+                    [ngClass]="{'is-invalid animated shake': fechaC?.errors && (fechaC?.touched || fechaC?.dirty), 'is-valid':fechaC?.valid}"
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="fechaC?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
                 </div>
-                <div class="col-md-12">
+                <!-- <div class="col-md-12">
                     <div class="custom-file mt-2">
                         <input
                         type="file"
@@ -466,14 +845,15 @@
                             Seleccione comprobante . . .
                         </label>
                     </div>
-                </div>
+                </div> -->
             </div>
         </form>
     </div>
     <div class="modal-footer">
         <button 
         class="btn btn-green" 
-        (click)="close()">
+        [disabled]="!causa || !subsidio.fechaConclusion"
+        (click)="suspender()">
             <i class="fas fa-save"></i> 
             Guardar
         </button>

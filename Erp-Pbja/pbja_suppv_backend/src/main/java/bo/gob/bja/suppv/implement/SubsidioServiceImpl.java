@@ -6,9 +6,11 @@ import bo.gob.bja.suppv.services.ISubsidioService;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
-public class SubsidioServiceImpl implements ISubsidioService{
+public class SubsidioServiceImpl implements ISubsidioService {
+
     @Autowired
     private ISubsidioDao subsidioDao;
 
@@ -16,7 +18,28 @@ public class SubsidioServiceImpl implements ISubsidioService{
     public List<Subsidio> verificarSubsidiosActivos(Long idPersona) {
         return (List<Subsidio>) subsidioDao.verificarSubsidiosActivos(idPersona);
     }
-    
-    
-    
+
+    @Override
+    @Transactional
+    public Subsidio save(Subsidio subsidio) {
+        return subsidioDao.save(subsidio);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Subsidio findById(Long id) {
+        return subsidioDao.findById(id).orElse(null);
+    }
+
+    @Override
+    public List<Subsidio> subsidiosAsignados(Long idPersona) {
+        return subsidioDao.subsidiosAsignados(idPersona);
+    }
+
+    @Override
+    @Transactional(readOnly = true)
+    public Subsidio getNroUltimoFormulario() {
+        return subsidioDao.getNroUltimoFormulario();
+    }
+
 }

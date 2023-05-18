@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
@@ -7,6 +7,17 @@ import Swal from 'sweetalert2';
 import { CentroSaludService } from '../../services/centro-salud/centro-salud.service';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.service';
+import { EmbarazoService } from '../../services/embarazo/embarazo.service';
+import { Embarazo } from '../../../../entities/bja/embarazo';
+import { TipoEmbarazo } from '../../../../entities/suppv/tipoEmbarazo';
+import { SubsidioService } from '../../services/subsidio/subsidio.service';
+import { Subsidio } from '../../../../entities/suppv/subsidio';
+import { PaqueteHabilitadoDTO } from '../../../../entities/suppv/paqueteHabilitadoDTO';
+import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paquete-habilitado.service';
+import { ControlSubsidio } from '../../../../entities/suppv/controlSubsidio';
+import { CronograGestacionalService } from '../../services/cronograma-gestacional/cronograma-gestacional.service';
+import { TipoAreaService } from '../tipo-area/tipo-area.service';
+import { TipoArea } from '../../../../entities/suppv/TipoArea';
 
 @Component({
   selector: 'app-registro-control-paquete',
@@ -18,24 +29,38 @@ export class RegistroControlPaqueteComponent implements OnInit {
   tituloPanel: string = "Registro de Control y Paquete";
   url: string = "/personaAutorizada";
   urlVolver: any='/inscripcionEmbarazo'; 
-  inscripcion: any={};
+  embarazo: Embarazo=new Embarazo();
+  paqueteHabilitadoDTO:PaqueteHabilitadoDTO =new PaqueteHabilitadoDTO();
   establecimientos: any = [];
   beneficiario:any;
   modalOptions: NgbModalOptions;
   modalOptionsMd: NgbModalOptions;
   tituloModal:string;
   idpersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  idSubsidio:number=Number(this.route.snapshot.paramMap.get("idSubsidio"));
+  idControlSubsidio:number=Number(this.route.snapshot.paramMap.get("idControlSubsidio"));
   anulacion:any={};
   cargandoReporte:boolean=false;
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
+  tiposEmbarazos: TipoEmbarazo[];
+  subsidio:Subsidio =new Subsidio();
+  controlSubsidio:ControlSubsidio= new ControlSubsidio();
+  rangoPaquete: any={};
+  tipoAreas: TipoArea[];
 
   constructor(
     private ngModal: NgbModal,
     private route: ActivatedRoute,
+    private router: Router,
     private beneficiarioService: BeneficiarioService,
     private centroSaludService: CentroSaludService,
-    private reporteBeneficiaria: ReporteBeneficiariaService
+    private reporteBeneficiaria: ReporteBeneficiariaService,
+    private embarazoService: EmbarazoService,
+    private subsidioService: SubsidioService,
+    private paqueteHabilitadoService: PaqueteHabilitadoService,
+    private cronogramaService: CronograGestacionalService,
+    private tipoAreaService: TipoAreaService
   ) {
     this.modalOptions = {
       backdrop: "static",
@@ -55,13 +80,16 @@ export class RegistroControlPaqueteComponent implements OnInit {
       keyboard: false,
       size: 'xl'
     };
-   }
+  }
 
   ngOnInit() {
-    this._obtenerEmbarazo();
-    this.listarEstablecimientos();
-    this.inscripcion.numero_formulario = 897411;
     this.getBeneficiario();
+    this.obtenerEmbarazo();
+    this.listarEstablecimientos();    
+    this.obtenerRangoPaquete();
+    this.getTipoAreaActivos();
+    this.paqueteHabilitadoDTO.idCentroSalud=0;
+    this.paqueteHabilitadoDTO.idParametrica=0;
   }
 
   getBeneficiario() {
@@ -72,14 +100,22 @@ export class RegistroControlPaqueteComponent implements OnInit {
     });
   }    
 
-  _obtenerEmbarazo(){
-    this.inscripcion = {idEmbarazo:1, numero_embarazo:2, fecha_inscripcion:'2011-07-01', fecha_ultima_menstruacion:'2010-11-20', fecha_ultimo_parto:'', talla:'150', tipo_embarazo:'', fecha_ultimo_control:'2011-10-20'};
+  obtenerEmbarazo(){
+    this.embarazoService.getEmbarazoIdSubsidio(this.idSubsidio).subscribe((response) => {
+      this.embarazo = response.embarazo;
+      this.subsidio = response.subsidio;
+    });    
+  }
+
+  obtenerRangoPaquete(){
+    this.cronogramaService.getRangoPaquete(this.idSubsidio).subscribe((response) => {
+      this.rangoPaquete = response[0];
+    });    
   }
 
   listarEstablecimientos(){
-    this.centroSaludService.getCentrosSaludAsignadosMedico().subscribe((response)=>{      
+    this.centroSaludService.getCentrosSaludAsignadosMedico().subscribe((response)=>{   
       this.establecimientos = response;
-
     });
   }
   
@@ -90,6 +126,16 @@ export class RegistroControlPaqueteComponent implements OnInit {
   
   close() {
     this.ngModal.dismissAll();
+  }
+
+  confirmarAnulacion(){
+    this.subsidioService.anularSubsidio(this.subsidio).subscribe((response) => {
+      this.close();
+      this.router.navigate(
+        [`/beneficiario`]      
+      );
+      Swal.fire('Correcto', 'Se anuló el registro', 'success');
+    });
   }
 
   getCargarReporte(mPdf) {
@@ -132,5 +178,32 @@ export class RegistroControlPaqueteComponent implements OnInit {
     document.getElementById('pdfvizualizador').appendChild(reporte);
   }
 
+  getSubsidio() {
+    this.subsidioService.getSubsidio(this.idSubsidio).subscribe((response) => {
+      this.subsidio = response;  
+    });    
+  } 
 
+  calcularFechaVigente(){
+    this.paqueteHabilitadoService.calcularFechaVigencia(this.paqueteHabilitadoDTO.idParametrica, this.rangoPaquete.fechaControl).subscribe((response) => {
+      this.paqueteHabilitadoDTO.fechaVigente = response.fechaVigente;
+    });       
+  }
+
+  registrarPaquete(){
+    this.paqueteHabilitadoDTO.idControlSubsidio= this.idControlSubsidio;
+    this.paqueteHabilitadoDTO.idPersona= this.idpersona;
+    this.paqueteHabilitadoDTO.idSubsidio = this.idSubsidio;
+    this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response) => {
+      this.router.navigate(
+        [`/personaAutorizada/${this.idpersona}/${this.idSubsidio}`]      
+      );
+    });
+  }
+  
+  getTipoAreaActivos() {
+    this.tipoAreaService.getAllTipoAreaActivos().subscribe((response) => {
+      this.tipoAreas = response;  
+    });    
+  } 
 }

@@ -18,18 +18,18 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name ="titular", schema = "nucleo_bono")
-public class Titular implements Serializable{
+@Table(name = "titular", schema = "nucleo_bono")
+public class Titular implements Serializable {
 
     private static final long serialVersionUID = 1L;
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_titular")
     private Long idTitular;
-    
-	@JsonIgnoreProperties({ "hibernateLazyInitializer", "handler" })
-	@ManyToOne(fetch = FetchType.LAZY)
-	@JoinColumn(name = "idpersona")
-    private Beneficiario beneficiario;
-	
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "idpersona")
+    private Persona persona;
+
 }

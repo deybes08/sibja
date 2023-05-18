@@ -4,7 +4,6 @@ import java.io.Serializable;
 import java.time.LocalDate;
 
 import javax.persistence.Column;
-import javax.persistence.DiscriminatorColumn;
 import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.GeneratedValue;
@@ -17,6 +16,7 @@ import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import javax.persistence.DiscriminatorColumn;
 
 import lombok.Data;
 
@@ -24,7 +24,7 @@ import lombok.Data;
 @Entity
 @Table(name = "persona", schema = "nucleo")
 @Inheritance(strategy = InheritanceType.JOINED)
-@DiscriminatorColumn(name="type_class")
+//@DiscriminatorColumn(name="type_class")
 public class Persona implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -46,19 +46,19 @@ public class Persona implements Serializable {
     private String tercerApellido;
     @Column(name = "correo_electronico", nullable = false, length = 100)
     private String correoElectronico;
-    @Column (length = 200)
+    @Column(length = 200)
     private String foto;
     @Column(length = 8)
     private Integer telefono;
-    @Column (length = 8)
+    @Column(length = 8)
     private Integer celular;
-    @Column (length = 150)
+    @Column(length = 150)
     private String direccion;
     @Column(name = "fecha_nacimiento", nullable = false)
     private LocalDate fechaNacimiento;
     @Column(name = "tipo_sangre", nullable = true, length = 10)
     private String tipoSangre;
-    @Column(nullable = false, length =4)
+    @Column(nullable = false, length = 4)
     private String extension;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
@@ -70,4 +70,7 @@ public class Persona implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_tipo_documento")
     private TipoDocumento tipoDocumento;
+    
+    private String type_class;
+
 }

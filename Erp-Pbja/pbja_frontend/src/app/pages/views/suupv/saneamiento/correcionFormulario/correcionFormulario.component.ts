@@ -1,7 +1,7 @@
 import { CentroSalud } from './../../../../../entities/centroSalud';
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { TipoArea } from '../../../../../entities/suppv/tipoArea';
+import { TipoArea } from '../../../../../entities/suppv/TipoArea';
 import { Departamento } from '../../../../../entities/departamento';
 import { Municipio } from '../../../../../entities/municipio';
 import { FormularioSuppvDTO } from '../../../../../entities/suppv/formularioSuppvDTO';

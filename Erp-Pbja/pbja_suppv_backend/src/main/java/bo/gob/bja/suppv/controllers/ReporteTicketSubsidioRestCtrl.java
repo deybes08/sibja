@@ -28,6 +28,7 @@ import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @RestController
 @RequestMapping("/api")
@@ -45,12 +46,12 @@ public class ReporteTicketSubsidioRestCtrl {
 
     private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReporteTicketSubsidioRestCtrl.class);
 
-    @GetMapping("/ticketSubsidio")
-    public void reporteTicketSubsidio(HttpServletResponse response) throws JRException, IOException, SQLException {
+    @GetMapping("/ticketSubsidio/{id}")
+    public void reporteTicketSubsidio(HttpServletResponse response, @PathVariable Long id) throws JRException, IOException, SQLException {
 
-        Path dirlogo = Paths.get(rutalogo).resolve("logo.png").toAbsolutePath();
+        Path dirlogo = Paths.get(rutalogo).resolve("logo.jpeg").toAbsolutePath();
 
-        Path reporte = Paths.get(rutareporte + "/ticket").resolve("ticketPos__.jrxml").toAbsolutePath();
+        Path reporte = Paths.get(rutareporte + "/ticket").resolve("ticketPos.jrxml").toAbsolutePath();
         File file = ResourceUtils.getFile(reporte.toString());
 
         JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
@@ -59,7 +60,7 @@ public class ReporteTicketSubsidioRestCtrl {
 
         datos.put("dirlogo", dirlogo.toString());
         datos.put("tipo", "pdf");
-
+        datos.put("idPaqueteHabilitado", id);
 
         try ( Connection conexion = primaryDataSource.getConnection();) {
 

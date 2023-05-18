@@ -5,6 +5,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from './../../../../../environments/environment';
 import { PaqueteHabilitado } from '../../../../entities/suppv/paqueteHabilitado';
+import { PaqueteHabilitadoDTO } from '../../../../entities/suppv/paqueteHabilitadoDTO';
 
 @Injectable({
   providedIn: 'root'
@@ -22,15 +23,14 @@ export class PaqueteHabilitadoService {
   getPaqueteHabilitado(idPaqueteHabilitado: number): Observable<any> {
     return this.http.get<any>(`${this.host}/${idPaqueteHabilitado}`).pipe(
       catchError(e => {
-        //console.log(e.error.mensaje);
-        //swal.fire('Error al Crear', e.error.mensaje, 'error');
-        //return throwError(e);
-        return [];
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
       })
     );
   }
 
-  createPaqueteHabilitado(paqueteHabilitado: PaqueteHabilitado): Observable<any> {
+  createPaqueteHabilitado(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
     return this.http.post<any>(this.host, paqueteHabilitado).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
@@ -40,7 +40,17 @@ export class PaqueteHabilitadoService {
     );
   }
 
-  updatePaqueteHabilitado(paqueteHabilitado: PaqueteHabilitado): Observable<any> {
+  createPaqueteHabilitadoDetalle(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
+    return this.http.post<any>(`${this.host}/detalleSubsidio`, paqueteHabilitado).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  updatePaqueteHabilitado(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
     return this.http.put<any>(`${this.host}/${paqueteHabilitado.idPaqueteHabilitado}`, paqueteHabilitado).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
@@ -62,5 +72,13 @@ export class PaqueteHabilitadoService {
 
   getPaqueteHabilitadoBeneficiario(idPersona: number): Observable<PaqueteHabilitado[]> {
     return this.http.get<PaqueteHabilitado[]>(`${this.host}/beneficiario/${idPersona}`);
+  }
+
+  calcularFechaVigencia(id: number, fechaControl:string): Observable<any> {
+    return this.http.get<any>(`${this.host}/calcularFechaVigencia/${id}/${fechaControl}`);
+  }
+
+  getPaqueteHablitado(id: number): Observable<any> {
+    return this.http.get<any>(`${this.host}/${id}`);
   }
 }

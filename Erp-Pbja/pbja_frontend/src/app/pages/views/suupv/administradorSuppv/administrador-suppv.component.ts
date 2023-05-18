@@ -11,22 +11,25 @@ import Swal from 'sweetalert2';
 @Component({
   selector: 'app-administrador-suppv',
   templateUrl: './administrador-suppv.component.html',
-  styleUrls: []
+  styleUrls: ['./administrador-suppv.component.css']
 })
 export class AdministradorSuppvComponent implements OnInit {
 
   tituloPanel: string = "Administrador SUPPV";
   urlNuevoRegistro: string = "/inscripcionEmbarazo";
   urlVerSubsidio: string = "/";
+  urlDetalle: string='/detalleSubsidio'; 
   beneficiario: any;
   tituloModal:string='Datos Beneficiaria';
   modalOptions: NgbModalOptions;
   urlVolver: any='/beneficiario'; 
   subsidioActivo:boolean=false;
   idPersona:number=Number(this.route.snapshot.paramMap.get("idpersona"));
+  idSubsidio:number;
   cargandoReporte:boolean=false;
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
+  subsidios:any=[];
 
   constructor(
     private ngModal: NgbModal,
@@ -52,6 +55,7 @@ export class AdministradorSuppvComponent implements OnInit {
   ngOnInit() {
     this.getBeneficiario();
     this.verificarSubsidioActivo();
+    this.listarSubsidiosAsignados();
   }
 
   getBeneficiario() {
@@ -66,7 +70,14 @@ export class AdministradorSuppvComponent implements OnInit {
     this.subsidioService.verificarSubsidio(this.idPersona).subscribe((response) => {
       if(response.length>0){
         this.subsidioActivo=true;
+        this.idSubsidio = response[0].idSubsidio;
       }      
+    });
+  } 
+
+  listarSubsidiosAsignados() {
+    this.subsidioService.subsidiosAsignados(this.idPersona).subscribe((response) => {
+      this.subsidios= response;
     });
   } 
   

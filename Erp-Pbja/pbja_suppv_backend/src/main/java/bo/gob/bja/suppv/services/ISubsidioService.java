@@ -4,5 +4,14 @@ import bo.gob.bja.suppv.entities.Subsidio;
 import java.util.List;
 
 public interface ISubsidioService {
-     public List<Subsidio> verificarSubsidiosActivos(Long idPersona);
+
+    public Subsidio findById(Long id);
+
+    public List<Subsidio> verificarSubsidiosActivos(Long idPersona);
+
+    public Subsidio save(Subsidio subsidio);
+
+    public List<Subsidio> subsidiosAsignados(Long idPersona);
+
+    public Subsidio getNroUltimoFormulario();
 }

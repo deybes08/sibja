@@ -20,19 +20,25 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "paquete_habilitado", schema = "subsidio")
-public class PaqueteHabilitado implements Serializable{
-    
+public class PaqueteHabilitado implements Serializable {
+
     private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_paquete_habilitado")
     private Long idPaqueteHabilitado;
-    @Column(name = "numero_formulario_suppv")
-    private String numeroFormularioSuppv;
     @Column(name = "numero_paquete")
     private Integer numeroPaquete;
-    
+    private String estado;
+    @Column(name = "fecha_desde")
+    private LocalDate fechaDesde;
+    @Column(name = "fecha_hasta")
+    private LocalDate fechaHasta;
+    @Column(name = "mes_gestacion")
+    private String mesGestacion;
+
+
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_asignacion_centrosalud")
@@ -44,4 +50,9 @@ public class PaqueteHabilitado implements Serializable{
     private ControlSubsidio controlSubsidio;
     @Column(name = "fecha_vigente")
     private LocalDate fechaVigente;
+
+    @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_parametrica")
+    private TipoArea tipoArea;
 }
