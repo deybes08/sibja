@@ -60,7 +60,7 @@
                                         </thead>
                                         <tbody>
                                             <tr *ngFor="let item of embarazos; let i = index " >
-                                                <td>{{item.numeroEmbarazo}} <br> {{item.id}}</td>
+                                                <td>{{item.numeroEmbarazo}}</td>
                                                 <td>{{item.fechaRegistro | date:'dd-MM-yyyy'}}</td>
                                                 <td>{{item.fechaUltimaMenstruacion | date:'dd-MM-yyyy'}}</td>
                                                 <td>{{item.fechaUltimoParto | date:'dd-MM-yyyy'}}</td>
@@ -193,7 +193,7 @@
                                                     </div>
                                                     <div class="col-md-8 text-right">
                                                         <a class="btn btn-default" (click)="cancelarEmbarazoElegido();verFormulario = false;"><i class="fa fa-times"></i> Cancelar</a>
-                                                        <button class="btn btn-success text-white" (click)="verificarFechaControl()" [disabled]="!embarazo.aro || !embarazo.tipoEmbarazo || !embarazo.fechaUltimoParto || !embarazo.numeroEmbarazo || !fechaControl"><i class="fa fa-calendar"></i> Verificar</button>
+                                                        <button class="btn btn-success text-white" (click)="verificarFechaControl()" [disabled]="!embarazo.aro || !embarazo.tipoEmbarazo || !embarazo.numeroEmbarazo || !fechaControl"><i class="fa fa-calendar"></i> Verificar</button>
                                                     </div>
                                                 </div>
                                                 

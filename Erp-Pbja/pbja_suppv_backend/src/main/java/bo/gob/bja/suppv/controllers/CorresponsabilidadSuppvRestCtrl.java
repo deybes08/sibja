@@ -1,6 +1,5 @@
 package bo.gob.bja.suppv.controllers;
 
-import bo.gob.bja.suppv.entities.Subsidio;
 import bo.gob.bja.suppv.entitiesSecondary.CorresponsabilidadesSuppv;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,7 +12,6 @@ import bo.gob.bja.suppv.services.ICorresponsabilidadSuppvService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
@@ -23,30 +21,30 @@ public class CorresponsabilidadSuppvRestCtrl {
 
     @Autowired
     private ICorresponsabilidadSuppvService corresponsabilidadService;
-    
+
     @Autowired
     private ISubsidioService subsidioService;
-    
+
     @GetMapping("/corresponsabilidadSuppv/buscarCorresponsabilidadesMadre/{id}")
     public ResponseEntity<?> buscarCorresponsabilidadesMadre(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();
-        
+
         List<CorresponsabilidadesSuppv> corresponsabilidades = corresponsabilidadService.buscarCorresponsabilidadesMadre(id);
         Integer contador = 0;
         for (int i = 0; i < corresponsabilidades.size(); i++) {
-            if( !(subsidioService.findSubsidiosByCorresponsabilidad(corresponsabilidades.get(i).getId())).isEmpty() ){
+            if (!(subsidioService.findSubsidiosByCorresponsabilidad(corresponsabilidades.get(i).getId())).isEmpty()) {
                 contador++;
             }
         }
-        if(contador==0){
+        if (contador == 0) {
             response.put("corresponsabilidades", corresponsabilidades);
             response.put("codigo", 1);
             response.put("mensaje", "Existen resultados");
-        }else{
+        } else {
             response.put("codigo", 0);
             response.put("mensaje", "No existen resultados");
         }
-        
+
         return new ResponseEntity<>(response, HttpStatus.OK);
     }
 
