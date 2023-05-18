@@ -134,19 +134,15 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   calcularFechaVigente(id, fechaControl){
-
     let fControl  = new Date(fechaControl);
     let fDesde = new Date(this.paquete.fechaDesde);
     let fHasta = new Date(this.paquete.fechaHasta);
-
     let dia = fControl.getDay(); 
-
     if((fControl.getTime() == fDesde.getTime() || fControl > fDesde ) && (fControl.getTime() == fHasta.getTime() || fControl < fHasta)) {
       this.fechaControlCorrecta = true;
     } else {
       this.fechaControlCorrecta = false;
     }
-
     if(dia) {
       if(id!=undefined && fechaControl!=undefined){
         this.paqueteHabilitadoService.calcularFechaVigencia(id, fechaControl).subscribe((response) => {
@@ -158,6 +154,7 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   editarPaquete(paquete, mPaquete) {
+    this.aceptar= false;
     this.listarEstablecimientos();
     this.tituloModalPaquete = 'Edición del paquete';
     this.paquete = paquete;  
@@ -166,6 +163,7 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   nPaquete(paquete, mPaquete) {
+    this.aceptar= false;
     this.paquete=new PaqueteHabilitado();
     this.listarEstablecimientos();   
     this.getTipoAreaActivos(); 
