@@ -1,4 +1,3 @@
-import { FormulariosSuppvDTO } from './../../../../entities/suppv/formulariosSuppvDTO';
 import { Component, OnInit } from '@angular/core';
 import { Usuario } from '../../../../entities/usuario';
 import { LoginService } from '../../login/login.service';
@@ -12,6 +11,7 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { FormulariosSuppvVerificadosDTO } from '../../../../entities/suppv/formulariosSuppvVerificadoDTO';
 import { Router } from '@angular/router';
 import { CentroSaludService } from '../../services/centro-salud/centro-salud.service';
+import { FormularioSuppvDTO } from '../../../../entities/suppv/formularioSuppvDTO';
 
 @Component({
   selector: 'app-saneamiento',
@@ -20,7 +20,7 @@ import { CentroSaludService } from '../../services/centro-salud/centro-salud.ser
     width: 50%;
   }`]
 })
-export class SaneamientoComponent implements OnInit {
+export class SaneamientoComponent implements OnInit { 
 
   tituloPanel: String = "Detalle Activacion Beneficiario";
   dgestions: GestionSuppvDTO[];
@@ -32,7 +32,7 @@ export class SaneamientoComponent implements OnInit {
   mostrar: boolean = false;
   dBeneficiarioSuppvDTOs: BeneficiarioSuppvDTO[];
   dBeneficiarioSuppvDTO: BeneficiarioSuppvDTO;
-  dFormularioSuppvDTO: FormulariosSuppvDTO;
+  dFormularioSuppvDTO: FormularioSuppvDTO;
 
   dFormularioSuppvVerificadoDTOs: FormulariosSuppvVerificadosDTO[]; 
   dFormularioSuppvVerificadoDTO: FormulariosSuppvVerificadosDTO; 
@@ -84,13 +84,12 @@ export class SaneamientoComponent implements OnInit {
   };
 
   getAllBeneficiariosSuppv() {
-    this.saneamientoService.getAllBeneficiariosSuppv(this.pagina,this.dcentroSalud.idCentroSalud)
+    this.saneamientoService.getAllBeneficiariosSuppv(this.pagina,this.dgestion,this.dcentroSalud.codigo)
     .subscribe((response) => {
       this.carga = false;
       this.mostrar = true;
 
       this.dBeneficiarioSuppvDTOs = response.content;
-      console.log(response);
       this.itemsPage = response.pageable.pageSize;
       this.currenPage = response.pageable.pageNumber+1;
       this.totalElements = response.totalElements;
@@ -100,6 +99,7 @@ export class SaneamientoComponent implements OnInit {
 
   getFormularios(beneficiarioSuppv,modal) {
     this.dBeneficiarioSuppvDTO = beneficiarioSuppv;
+    console.log(this.dBeneficiarioSuppvDTO)
     this.titulo = "Formularios SUPPV";
     this.getAllFormulariosSuppvVerificados();
     this.ngModal.open(modal, this.modalOptions);
@@ -107,22 +107,20 @@ export class SaneamientoComponent implements OnInit {
 
   getVerificarFormulario(formulario){
     this.dFormularioSuppvDTO = formulario;
-    let beneficiario = {nombreCompleto:this.dBeneficiarioSuppvDTO.nombreCompleto, documentoIdentidad:this.dBeneficiarioSuppvDTO.nombreCompleto, establecimiento: this.dcentroSalud.nombreCentroSalud};
 
     this.router.navigate(['correcionFormulario'], {
       state:{
-        key:this.dBeneficiarioSuppvDTO.id,
+        key:this.dBeneficiarioSuppvDTO.idMadre,
         data: this.dFormularioSuppvDTO,
-        params: beneficiario
+        params: {nombreCompleto:this.dBeneficiarioSuppvDTO.nombreCompleto, documentoIdentidad:this.dBeneficiarioSuppvDTO.documentoIdentidad, establecimiento: this.dcentroSalud.nombreCentroSalud}
       }      
     });
 
     this.close();
-
   }
 
   getAllFormulariosSuppvVerificados() {
-    this.saneamientoService.getAllFormulariosSuppvVerificados(this.dBeneficiarioSuppvDTO.id)
+    this.saneamientoService.getAllFormulariosSuppvVerificados(this.dBeneficiarioSuppvDTO.idMadre)
     .subscribe((response) => {
       this.dFormularioSuppvVerificadoDTOs = response;
     });

@@ -18,18 +18,12 @@ export class AuthGuard implements CanActivate {
     if (this.loginService.isAuthenticated()) {
       if(this.isTokenExpirado()){
         this.loginService.logout();
-
-        this.loginService.guardarcliente();
-        window.location.href= environment.host_login;
-        //this.router.navigate(['login']);
         return false;
       }
       return true;
     }
-    
-    this.loginService.guardarcliente();
-    window.location.href= environment.host_login;
-    //this.router.navigate(['login']);
+
+    window.location.href= environment.host_login +"/",true;
     return false;
   }
 

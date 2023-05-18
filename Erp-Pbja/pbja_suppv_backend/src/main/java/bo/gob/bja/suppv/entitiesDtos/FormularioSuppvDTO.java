@@ -1,0 +1,32 @@
+package bo.gob.bja.suppv.entitiesDtos;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.util.List;
+
+import javax.persistence.Column;
+import javax.persistence.ElementCollection;
+import javax.persistence.Id;
+
+import lombok.Data;
+
+@Data
+public class FormularioSuppvDTO implements Serializable{
+
+	private static final long serialVersionUID = 1L;
+	
+	@Id
+	private Long idSuppv;
+	@Column(name = "NroFormulario")
+	private Long nroFormulario; 
+	@Column(name = "NroEmbarazo")
+	private Integer nroEmbarazo; 
+	@Column(name = "FUM")
+	private LocalDate fum;
+	private String centroSalud; 
+	private String medico; 
+	
+   @ElementCollection(targetClass=DetalleFormularioSuppvDTO.class)
+	private List<DetalleFormularioSuppvDTO> detalleFormulario;	
+	
+}

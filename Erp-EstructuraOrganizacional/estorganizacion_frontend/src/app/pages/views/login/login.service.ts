@@ -1,9 +1,9 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import swal from 'sweetalert2';
 import { environment } from '../../../../environments/environment';
 import { siglaSistema } from '../../../config/constantes';
 import { Usuario } from '../../../entities/usuario';
+
 
 @Injectable({
   providedIn: 'root'
@@ -11,31 +11,28 @@ import { Usuario } from '../../../entities/usuario';
 export class LoginService {
 
   _usuario:Usuario;
-  _token:string;
-  private host=`${environment.host_login}/oauth/token`;
+  private _token:string;
+
   private sigla = `${siglaSistema}`;
 
   constructor(private http: HttpClient) { }
   
   public get usuario():Usuario{
-    if(this._usuario != null){
-      return this._usuario;
-    }else if(this._usuario == null && this.leerCookie('usuario') != null){
+    if(this.leerCookie('usuario') != null){
       this._usuario = JSON.parse(this.leerCookie('usuario')) as Usuario;
       return this._usuario;
     }
-    return new Usuario();
+    this._usuario = new Usuario();
+    return null;
   }
 
-  public get token():string{
-    this._token = this.leerCookie('token');
-    /*if(this._token != null){
-      return this._token;
-    }else if(this._token == null && this.leerCookie('token') != null){
+  public get token():string{    
+    if(this.leerCookie('token') != null){
       this._token = this.leerCookie('token');
       return this._token;
-    }*/
-    return this._token;
+    }
+    this._token = null;
+    return null;
   }
 
   leerCookie(nombre:string) {
@@ -60,27 +57,40 @@ export class LoginService {
     return null;
   }
 
-  isAuthenticated(): boolean{
+  isAuthenticated(): boolean{           
+    this.guardarcliente();
     let payload = this.obtenerDatosToken(this.token);
     if (payload != null && payload.user_name && payload.user_name.length>0) {
       return true;
-    } else {
-      window.location.href = environment.host_login;
-      return false}; 
+    }
+    this.logout();
+    return false;
+}
+
+  clearListCookies() {
+    document.cookie.split(";").forEach(function(c) {
+      if(c.substring(0,7) != 'cliente'){
+        document.cookie = c.replace(/^ +/, "").replace(/=.*/ , "=;expires=" + new Date().toUTCString() + ";path=/");    
+      }
+    });
   }
 
-  logout():void{
+  deleteCookie(cookiename) {
+      var d = new Date();
+      d.setDate(d.getDate() - 1);
+      var expires = ";expires=" + d;
+      var name = cookiename;
+      var value = "";
+      document.cookie = name + "=" + value + expires + "; path=/acc/html";
+  }
+
+  logout():void{    
     this._token = null;
     this._usuario = null;
     sessionStorage.clear();
-    document.cookie.split(";").forEach(function(c) {
-      if(c.substr(0,7) != 'cliente'){
-        document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/");    
-      }
-    });
 
-    window.location.href= this.host +"/",true;
-    swal.fire('Login', 'Se ha cerrado la sesion', 'info');
+    this.clearListCookies();
+    window.location.href= environment.host_login +"/",true;
   }
 
   hasrole(rol:string): boolean{
@@ -92,8 +102,8 @@ export class LoginService {
     return false;
   }
 
-  guardarcliente():void{
-    //sessionStorage.setItem('cliente', 'ssoadmin');    
-    document.cookie = 'cliente' + "=" + this.sigla+';path=/'; 
+  guardarcliente():void{ 
+    document.cookie = 'cliente' + "=" + this.sigla+';path=/;SameSite=None; Secure=true'; 
   }
+
 }
