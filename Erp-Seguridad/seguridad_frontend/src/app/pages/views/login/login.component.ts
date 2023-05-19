@@ -100,7 +100,8 @@ export class LoginComponent implements OnInit {
             }
           });          
         }else{
-          swal.fire('Login', 'Se ha cerrado la sesion', 'info');
+          console.info('info','Se ha cerrado la sesion');
+          //swal.fire('Login', 'Se ha cerrado la sesion', 'info');
         }
 
       })

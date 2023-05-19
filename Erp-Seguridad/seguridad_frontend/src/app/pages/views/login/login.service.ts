@@ -56,7 +56,7 @@ export class LoginService {
 
   getSistema():Observable<any>{
     if(this.leerCookie('cliente') == null && environment.entorno != 'dev'){
-      document.cookie = 'cliente' + "=" + 'app-registrarSistema'+';path=/;SameSite=None; Secure=true';  
+      document.cookie = 'cliente' + "=" + 'app-registrarSistema'+';path=/;SameSite=Lax;'; 
       return this.http.get<any>(`${this.host_recurso}/${this.leerCookie('cliente')}`);
     }else{
       return this.http.get<any>(`${this.host_recurso}/${this.leerCookie('cliente')}`);
@@ -97,12 +97,12 @@ export class LoginService {
     this._usuario.persona.segundoApellido = payload.SegundoApellido;
 
 
-    document.cookie = 'usuario' + "=" + JSON.stringify(this._usuario)+';path=/;SameSite=None; Secure=true'; 
+    document.cookie = 'usuario' + "=" + JSON.stringify(this._usuario)+';path=/;SameSite=Lax;'; 
   }
 
   guardarToken(accessToken:string):void{
     this._token = accessToken;
-    document.cookie = 'token' + "=" + this._token+';path=/;SameSite=None; Secure=true'; 
+    document.cookie = 'token' + "=" + this._token+';path=/;SameSite=Lax;'; 
   }
 
   obtenerDatosToken(accessToken:string):any{
