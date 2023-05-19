@@ -349,7 +349,7 @@ where
 					<textElement textAlignment="Center" verticalAlignment="Middle" rotation="None">
 						<font isBold="true"/>
 					</textElement>
-					<text><![CDATA[No tiene mas controles]]></text>
+					<text><![CDATA[No tiene más controles]]></text>
 				</staticText>
 			</frame>
 			<frame>
