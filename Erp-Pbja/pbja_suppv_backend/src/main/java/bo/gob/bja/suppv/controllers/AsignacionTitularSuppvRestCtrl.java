@@ -134,9 +134,14 @@ public class AsignacionTitularSuppvRestCtrl {
     }
     
     public Boolean cambiosPermitidos (Long id){
-        if(subsidioService.findByIdSubsidioAndEstadoSubsidio(id, "ACTIVO")!=null){
-            return false;
-        }
+        Subsidio subsidio = subsidioService.findById(id);
+        if("EN PROCESO".equals(subsidio.getEstadoSubsidio())){
+            return true;
+        }else{
+           if(subsidioService.findByIdSubsidioAndEstadoSubsidio(id, "ACTIVO")==null){
+               return false;
+           }
+        }       
         return true;
     }
 
