@@ -196,14 +196,14 @@
                   <tr *ngFor="let formulario of dFormularioNuevoSuppv.paquetes; let i = index">
                       <td>{{formulario.nroPaq}}</td>
                       <td> <b class="text-info"> {{formulario.fechaControl}}</b> </td> 
-                      <!-- <td> {{formulario.establecimiento}}</td>   -->
+                      <td> {{formulario.establecimiento}}</td>
                       <td> {{formulario.medico}}</td>    
                       <td> {{formulario.tipoCalculo}}</td>  
                       <td>
                         <span class="f-s-10 label label-success"> <i class="fa fa-check-circle"></i> Verificado </span>                 
                       </td>    
                       <td>
-                        <a href="javascript:void(0)" class="btn btn-sm btn-danger" (click)="quitar(formulario)" title="Quitar"><i class="fa fa-caret"></i></a>
+                        <a href="javascript:void(0)" class="btn btn-sm btn-danger" (click)="quitar(formulario)" title="Quitar"><i class="fa fa-trash"></i></a>
                       </td>
                   </tr>  
               </tbody>
