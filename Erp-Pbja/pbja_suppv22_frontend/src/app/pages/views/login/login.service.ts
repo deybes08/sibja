@@ -108,6 +108,6 @@ export class LoginService {
   }
 
   guardarcliente():void{ 
-    document.cookie = 'cliente' + "=" + this.sigla+';path=/;SameSite=None; Secure=true'; 
+    document.cookie = 'cliente' + "=" + this.sigla+';path=/;SameSite=Lax;'; 
   }
 }

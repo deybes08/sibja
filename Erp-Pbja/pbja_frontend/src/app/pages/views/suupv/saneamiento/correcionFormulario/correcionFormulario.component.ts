@@ -23,7 +23,7 @@ export class CorrecionFormularioComponent implements OnInit {
   dusuario: Usuario = new Usuario();
   dFormularioSuppvDTO: FormularioSuppvDTO;
   dbeneficiario;
-  dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbrazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
+  dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbarazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
   mostrar: Boolean = false; 
   ddepartamentos: Departamento[];
   ddepartamento: Departamento;
@@ -87,7 +87,7 @@ export class CorrecionFormularioComponent implements OnInit {
 
     this.dFormularioNuevoSuppv.nroFormulario = formulario.nroFormulario;
     this.dFormularioNuevoSuppv.fum = formulario.fum;
-    this.dFormularioNuevoSuppv.nroEmbrazo = formulario.nroEmbarazo;
+    this.dFormularioNuevoSuppv.nroEmbarazo = formulario.nroEmbarazo;
 
     console.log('formulario', formulario);
 
@@ -121,15 +121,17 @@ export class CorrecionFormularioComponent implements OnInit {
   }
 
   guardarFormulario(){
+
+    
     Swal.fire('Guardado!', `Se Gurdaron los datos correctamente`, 'success');
     this.mostrar = false;
-    this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbrazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
+    this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbarazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
   }
 
 
   cancelarFormulario(){
     this.mostrar = false;
-    this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbrazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
+    this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbarazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
   }
 
 

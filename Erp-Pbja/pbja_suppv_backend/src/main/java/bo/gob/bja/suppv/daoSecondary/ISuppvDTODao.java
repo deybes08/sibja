@@ -37,7 +37,6 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     		+ ") suppv\n"
     		+ "where cast(year(suppv.FechaRegistro) as varchar(10)) = :gestion \n"
     		+ "and suppv.codigo = :codigo \n"
-    		+ "and suppv.idMadre = 2102367322663000000 \n"
     		+ "group by suppv.idMadre,  suppv.NombreCompleto, suppv.documentoidentidad, suppv.idestablecimiento, suppv.codigo",nativeQuery = true)
     List<Object[]> getAllBeneficiarioSuppv(String gestion, String codigo); 
     
