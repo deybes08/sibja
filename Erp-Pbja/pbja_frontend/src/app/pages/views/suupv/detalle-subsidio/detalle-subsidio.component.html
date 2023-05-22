@@ -37,7 +37,7 @@
                                         (click)="finalizarSubsidio(mFinalizar)"
                                         >
                                         <i class="fa fa-stop-circle"> 
-                                            <span class="d-none d-lg-inline ml-1">Finalizar</span>
+                                            <span class="d-none d-lg-inline ml-1">Graduación</span>
                                         </i>
                                     </button>
                                     <button
@@ -466,7 +466,7 @@
                             <div class="form-group">
                                 <label for="tipo_paquete">
                                     <span class="text-danger">(*)</span>
-                                    Área donde pertence:
+                                    Área donde pertenece:
                                 </label>
                                 <select 
                                 class="form-control" 
@@ -543,7 +543,7 @@
     <div class="modal-footer">
         <button 
             class="btn btn-green" 
-            [disabled]="!fechaControlCorrecta || nuevoPaqueteForm.idCentroSalud==0 || !aceptar" 
+            [disabled]="!fechaControlCorrecta || nuevoPaqueteForm.idCentroSalud==0 || !aceptar || !nuevoPaqueteForm.idParametrica" 
             (click)="guardar()">
             <i class="fas fa-save"></i> 
             Guardar
@@ -627,7 +627,7 @@
                             <div class="form-group">
                                 <label for="tipo_paquete">
                                     <span class="text-danger">(*)</span>
-                                    Área donde pertenceeee:
+                                    Área donde pertenece:
                                 </label>
                                 <select 
                                 class="form-control" 
@@ -704,7 +704,7 @@
     <div class="modal-footer">    
         <button         
         class="btn btn-warning" 
-        [disabled]="!fechaControlCorrecta || paquete.asignacionCentroSalud.centroSalud.idCentroSalud==0 || !aceptar"
+        [disabled]="!fechaControlCorrecta || paquete.asignacionCentroSalud.centroSalud.idCentroSalud==0 || !aceptar || !paquete.tipoArea.idParametrica"
         (click)="guardarCambios()">
             <i class="fas fa-edit"></i> 
             Guardar cambios
@@ -735,7 +735,7 @@
                 <div class="col-md-12 mb-3">
                     <label>
                         <span class="text-danger">(*)</span>
-                        Fecha Finalización:
+                        Fecha Graduación:
                     </label>
                     <input 
                     [(ngModel)]="subsidio.fechaConclusion" 

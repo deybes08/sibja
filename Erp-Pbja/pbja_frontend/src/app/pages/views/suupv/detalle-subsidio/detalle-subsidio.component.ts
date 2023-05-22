@@ -34,7 +34,7 @@ export class DetalleSubsidioComponent implements OnInit {
 
   tituloPanel: string = 'Detalle Subsidio';
   tituloModalPaquete: string = 'Nuevo paquete';
-  tituloFinalizarSubsidio: string = 'Finalizar subsidio'; 
+  tituloFinalizarSubsidio: string = 'Graduación'; 
   tituloSuspenderSubsidio: string = 'Causales de baja';
   reporteUrl: string;
   tituloReporte: string = 'Reporte ticket subsidio';

@@ -47,7 +47,7 @@ public interface ISubsidioDao extends JpaRepository<Subsidio, Long> {
     @Query(
             value = "select *\n"
             + "from subsidio.subsidio s \n"
-            + "where s.id_corresponsabilidad_migrado = :id and s.estado_registro",
+            + "where s.id_corresponsabilidad_migrado = :id and s.estado_registro and estado",
             nativeQuery = true)
     List<Subsidio> findSubsidiosByCorresponsabilidad(Long id);
 
