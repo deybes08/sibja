@@ -28,6 +28,7 @@ import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 import bo.gob.bja.suppv.services.IPersonaDTOService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ITipoBeneficiarioService;
+import bo.gob.bja.suppv.services.ITipoEmbarazoService;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;
@@ -75,6 +76,9 @@ public class EmbarazoRestCtrl {
 
     @Autowired
     private IMunicipioService municipioService;
+    
+    @Autowired
+    private ITipoEmbarazoService tipoEmbarazoService;
 
     @GetMapping("/embarazo/corresponsabilidades/{id}")
     public List<Embarazo> show(@PathVariable Long id) {
@@ -208,6 +212,7 @@ public class EmbarazoRestCtrl {
     public ResponseEntity<?> getEmbarazoIdSubsidio(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();
         response.put("embarazo", embarazoService.findEmbarazoByIdSubsidio(id));
+        //response.put("tipoEmbarazo", tipoEmbarazoService.findById(embarazoService.findEmbarazoByIdSubsidio(id).getTipoEmbarazo().getIdParametrica()) );
         response.put("subsidio", subsidioService.findById(id));
 
         return new ResponseEntity<>(response, HttpStatus.OK);

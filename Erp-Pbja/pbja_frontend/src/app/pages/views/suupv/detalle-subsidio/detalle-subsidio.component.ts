@@ -254,6 +254,7 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   getReporteBeneficiaria() {    
+    this.tituloReporte = 'Datos Beneficiaria';
     this.reporteBeneficiaria.getReporteBeneficiariaPdf(this.idpersona).pipe(
       catchError(e => {
         Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
@@ -269,6 +270,7 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   getReporteTicketSubsidio(idPaqueteHabilitado) {    
+    this.tituloReporte = 'Reporte ticket subsidio';
     this.reporteTicketService.getReporteTicketSubsidioPdf(idPaqueteHabilitado, this.subsidio.idSubsidio).pipe(
       catchError(e => {
         Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
