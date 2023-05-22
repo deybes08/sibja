@@ -79,9 +79,7 @@
                             <td>{{ item.complemento }}</td>
                             <td>{{ item.extension}}</td>
                             <td>
-                                {{ item.nombres + ' ' + 
-                                (item.primerApellido + ' ' + item.segundoApellido!=null?item.segundoApellido:'') + ' ' +
-                                (item.tercerApellido!=null?item.tercerApellido:'')}}
+                                {{item.nombres}} {{item.primerApellido}} {{item.segundoApellido}} {{item.tercerApellido}}
                             </td>
                             <td>{{ item.fechaNacimiento | date:'dd-MM-yyyy'}}</td>
                             <td>{{ item.celular }}</td>
