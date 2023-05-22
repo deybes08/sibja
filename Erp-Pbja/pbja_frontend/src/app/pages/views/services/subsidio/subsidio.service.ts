@@ -118,4 +118,8 @@ export class SubsidioService {
     );
   }
 
+  verificarSubsidioProcesado(idSubsidio: number): Observable<Subsidio[]> {
+    return this.http.get<Subsidio[]>(`${this.host}/verificarSubsidioProcesado/${idSubsidio}`);
+  }
+
 }

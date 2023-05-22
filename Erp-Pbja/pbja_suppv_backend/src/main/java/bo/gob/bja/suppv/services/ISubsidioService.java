@@ -14,4 +14,10 @@ public interface ISubsidioService {
     public List<Subsidio> subsidiosAsignados(Long idPersona);
 
     public Subsidio getNroUltimoFormulario();
+    
+    public List<Subsidio> verificarSubsidioEnProceso(Long id);
+    
+    public Subsidio findByIdSubsidioAndEstadoSubsidio(Long idSubsidio, String estadoSubsidio);
+    
+    public List<Subsidio> findSubsidiosByCorresponsabilidad(Long id);
 }

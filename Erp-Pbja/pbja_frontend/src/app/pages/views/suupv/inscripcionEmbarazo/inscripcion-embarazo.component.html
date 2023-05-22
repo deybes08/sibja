@@ -45,7 +45,7 @@
                         <div class="panel" style="border-color: #D3DADF !important; border: 1px; border-style: solid;" *ngIf="!cargando">        
                             <div class="panel-body" [hidden]="verFormulario">
                                 <h4>Corresponsabilidades Encontradas:</h4>      
-                                <div class="table-responsive">
+                                <div class="table-responsive" *ngIf="embarazos.length>0">
                                     <table class="table table-condensed table-bordered">
                                         <thead>
                                             <tr>
@@ -73,6 +73,9 @@
                                         </tbody>
                                     </table>
                                 </div>
+                                <div class="alert alert-warning" *ngIf="!embarazos.length>0">
+                                    <strong>No existen resultados. Debe completar la información del embarazo actual en ISALLAVI</strong>
+                                </div>
                             </div>
                             <div class="panel-body" [hidden]="!verFormulario">
                                 <div class="row">
@@ -88,6 +91,7 @@
                                                             <label for="fechaUltimaMenstruacion">Fecha Última Menstruación</label>
                                                             <input 
                                                             type="date" 
+                                                            disabled
                                                             [(ngModel)]="embarazo.fechaUltimaMenstruacion" 
                                                             name="fechaUltimaMenstruacion" 
                                                             class="form-control"
@@ -96,8 +100,7 @@
                                                         <div class="form-group">
                                                             <label for="fechaUltimoParto">Fecha Último Parto</label>
                                                             <input 
-                                                            type="date" 
-                                                            disabled
+                                                            type="date"                                                             
                                                             [(ngModel)]="embarazo.fechaUltimoParto" 
                                                             name="fechaUltimoParto" 
                                                             class="form-control"
@@ -111,7 +114,7 @@
                                                                 <div class="form-group">
                                                                     <label for="numeroEmbarazo">Embarazo:</label>
                                                                     <input 
-                                                                    type="number" 
+                                                                    type="number"                                                                     
                                                                     [(ngModel)]="embarazo.numeroEmbarazo" 
                                                                     name="numeroEmbarazo" 
                                                                     class="form-control" 
@@ -124,6 +127,7 @@
                                                                     <label for="talla">Talla cm:</label>
                                                                     <input 
                                                                     type="number" 
+                                                                    disabled
                                                                     [(ngModel)]="embarazo.talla" 
                                                                     name="talla" 
                                                                     class="form-control" 
@@ -189,7 +193,7 @@
                                                     </div>
                                                     <div class="col-md-8 text-right">
                                                         <a class="btn btn-default" (click)="cancelarEmbarazoElegido();verFormulario = false;"><i class="fa fa-times"></i> Cancelar</a>
-                                                        <button class="btn btn-success text-white" (click)="verificarFechaControl()" [disabled]="!embarazo.aro || !embarazo.tipoEmbarazo"><i class="fa fa-calendar"></i> Verificar</button>
+                                                        <button class="btn btn-success text-white" (click)="verificarFechaControl()" [disabled]="!embarazo.aro || !embarazo.tipoEmbarazo || !embarazo.numeroEmbarazo || !fechaControl"><i class="fa fa-calendar"></i> Verificar</button>
                                                     </div>
                                                 </div>
                                                 
@@ -200,7 +204,7 @@
                                         <div class="card" >
                                             <div class="card-body">
                                                 <div class="alert alert-warning" [hidden]="verCronograma">
-                                                    <strong>Para registrar los datos de paquete, debe verificar la fecha de control del médico</strong>
+                                                    <strong>Para registrar los datos de paquete, debe verificar la fecha de control del médico y completar los campos vacios</strong>
                                                 </div>
                                                 <div class="table-responsive" [hidden]="!verCronograma">
                                                     <div class="alert alert-danger">

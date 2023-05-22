@@ -26,6 +26,11 @@ import { ReporteBeneficiariaService } from "../reporte/reporte-beneficiaria.serv
   providers: [
     I18n,{provide: NgbDatepickerI18n, useClass: CustomDatepickerI18nService},
     { provide: NgbDateParserFormatter, useClass: CustomDateParserFormatter }
+  ],
+  styles: [
+    `nz-select {
+      width: 100%;
+    }`
   ]
 })
 export class BeneficiarioComponent implements OnInit {
@@ -105,6 +110,15 @@ export class BeneficiarioComponent implements OnInit {
         this.edadPersona = response.edadCadena;
         this.menorDeEdadMensaje = response.menorDeEdadMensaje;
         this.origen = response.origen;
+
+        if(response.repetido=='si'){
+          swal.fire(
+            "Alerta - Registro Repetido",
+            `${response.mensaje}`,
+            "warning"
+          );
+        }
+
       });
     }
     else {

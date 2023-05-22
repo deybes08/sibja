@@ -7,6 +7,7 @@ import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.serv
 import { catchError } from 'rxjs/operators';
 import { throwError } from 'rxjs';
 import Swal from 'sweetalert2';
+import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
 
 @Component({
   selector: 'app-administrador-suppv',
@@ -53,6 +54,7 @@ export class AdministradorSuppvComponent implements OnInit {
   }
 
   ngOnInit() {
+    bloquearRetrocesoNavegador();
     this.getBeneficiario();
     this.verificarSubsidioActivo();
     this.listarSubsidiosAsignados();

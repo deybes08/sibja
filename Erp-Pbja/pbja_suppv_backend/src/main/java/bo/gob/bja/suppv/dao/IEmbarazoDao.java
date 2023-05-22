@@ -30,7 +30,7 @@ public interface IEmbarazoDao extends JpaRepository<Embarazo, Long> {
             + "join nucleo_bono.beneficiario_condicion bc on e.id_beneficiario_condicion = bc.id_beneficiario_condicion \n"
             + "join subsidio.subsidio s on s.idinscripcion = e.id_inscripcion join nucleo_bono.inscripcion i on i.id_inscripcion = e.id_inscripcion \n"                    
             + "where e.numero_embarazo = :nroEmbarazo and bc.idpersona = :idPersona \n"
-            + "and bc.estado and s.estado ",
+            + "and bc.estado and s.estado and s.estado_registro",
             nativeQuery = true)
     List<Embarazo> verificarNroEmbarazo(Long idPersona, Integer nroEmbarazo);
 }

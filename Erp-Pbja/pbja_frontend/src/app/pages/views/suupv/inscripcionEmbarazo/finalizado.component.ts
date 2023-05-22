@@ -9,6 +9,7 @@ import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.serv
 import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import { Subsidio } from '../../../../entities/suppv/subsidio';
 import { EmbarazoService } from '../../services/embarazo/embarazo.service';
+import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
 import { ReporteResumenSubsidioService } from '../reporte/reporte-resumen-subsidio.service';
 
 @Component({
@@ -69,8 +70,20 @@ export class FinalizadoComponent implements OnInit {
    }
 
   ngOnInit() {
+    bloquearRetrocesoNavegador();
+    this.verificarSubsidio();
     this.getBeneficiario();
     this.obtenerEmbarazo();
+  }
+
+  verificarSubsidio(){
+    this.subsidioService.verificarSubsidioProcesado(this.idSubsidio).subscribe((response)=>{      
+      if(response==null){
+        this.router.navigate(
+          [`${this.urlDetalle}/${this.idpersona}/${this.idSubsidio}`]      
+        );
+      }
+    });
   }
 
   getBeneficiario() {

@@ -41,7 +41,7 @@ join rrhh.parametricas p2 on
 join nucleo.pais p3 on 
 	 p3.id_pais = b.id_pais
 where 
-	 p.idpersona  =  $P{idPersona} ]]>
+	 p.idpersona  =  $P{idPersona}]]>
 	</queryString>
 	<field name="primer_apellido" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="primer_apellido"/>
@@ -432,7 +432,7 @@ where
 				<textElement>
 					<font size="12" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{fecha_nacimiento}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_nacimiento}, "dd-MM-yyyy")]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement mode="Transparent" x="595" y="105" width="130" height="15" uuid="037ee711-5ade-4329-9d34-a31fd6c6e8ef"/>

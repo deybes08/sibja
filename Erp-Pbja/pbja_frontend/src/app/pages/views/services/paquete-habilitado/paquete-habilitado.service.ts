@@ -6,6 +6,7 @@ import swal from 'sweetalert2';
 import { environment } from './../../../../../environments/environment';
 import { PaqueteHabilitado } from '../../../../entities/suppv/paqueteHabilitado';
 import { PaqueteHabilitadoDTO } from '../../../../entities/suppv/paqueteHabilitadoDTO';
+import { Router } from '@angular/router';
 
 @Injectable({
   providedIn: 'root'
@@ -14,7 +15,7 @@ export class PaqueteHabilitadoService {
 
   private host = `${environment.host}/api/paqueteHabilitado`;
 
-  constructor(private http: HttpClient) { }
+  constructor(private http: HttpClient, private router: Router) { }
 
   getAllPaqueteHabilitado(): Observable<PaqueteHabilitado[]> {
     return this.http.get<PaqueteHabilitado[]>(this.host);
@@ -33,8 +34,12 @@ export class PaqueteHabilitadoService {
   createPaqueteHabilitado(paqueteHabilitado: PaqueteHabilitadoDTO): Observable<any> {
     return this.http.post<any>(this.host, paqueteHabilitado).pipe(
       catchError(e => {
-        console.log(e.error.mensaje);
         swal.fire('Error al Crear', e.error.mensaje, 'error');
+        if(e.error.codigo==2){
+          this.router.navigate(
+            [`/administradorSuppv/${paqueteHabilitado.idPersona}`]
+          );
+        }  
         return throwError(e);
       })
     );

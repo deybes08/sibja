@@ -289,7 +289,7 @@
 
                                 <div class="col-md-6 mb-3">
                                     <label class="font-weight-bold">
-                                        <span class="text-danger">*</span> Genero:
+                                        <span class="text-danger">*</span> Género:
                                     </label>
                                     <span
                                     class="text-blue-lighter ml-2"
@@ -435,20 +435,23 @@
                                     *ngIf="!verSubsidio">
                                         Seleccione el pais
                                     </span>
-                                    <select
+                                    <nz-select
                                     [compareWith]="compararPais"
                                     class="form-control small p-l-5 p-r-5"
                                     name="pais"
                                     [disabled]="verSubsidio"
                                     [(ngModel)]="beneficiario.pais"
                                     #pais="ngModel"
-                                    [ngClass]="{'is-invalid animated shake': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
-                                    required>
-                                        <option *ngFor="let pais of paises" [ngValue]="pais">
-                                            {{pais.descripcionPais}}
-                                        </option>
-                                    </select>
-
+                                    [ngClass]="{'is-invalid': pais.invalid && pais.touched || pais.invalid && myForm.submitted,
+                                    'is-valid': pais.valid && pais.touched || pais.valid && myForm.submitted}"
+                                    required
+                                    >
+                                        <nz-option
+                                        *ngFor="let pais of paises"
+                                        [nzLabel]="pais.descripcionPais"
+                                        [nzValue]="pais"
+                                        ></nz-option>
+                                    </nz-select>
                                     <div class="invalid-feedback">
                                         <strong *ngIf="pais?.errors?.required">
                                         Campo requerido

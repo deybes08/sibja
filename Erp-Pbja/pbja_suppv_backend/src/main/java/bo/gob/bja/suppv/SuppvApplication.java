@@ -13,7 +13,7 @@ public class SuppvApplication{
 		SpringApplication springApp = new SpringApplication(SuppvApplication.class);
 		//springApp.setAdditionalProfiles("dev");
 		//springApp.setAdditionalProfiles("pre");
-		//springApp.setAdditionalProfiles("prod");
+		//springApp.setAdditionalProfiles("eprod");
 		springApp.run(args);
 	}
 

@@ -15,8 +15,13 @@ import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import javax.persistence.PrePersist;
+import javax.persistence.PreUpdate;
+import javax.servlet.http.HttpServletRequest;
 
 import lombok.Data;
+import org.springframework.web.context.request.RequestContextHolder;
+import org.springframework.web.context.request.ServletRequestAttributes;
 
 @Data
 @Entity
@@ -40,20 +45,42 @@ public class DocumentoAsignacion implements Serializable{
     @JoinColumn(name = "idpersona")
     private Medico medico;
 
-    /********************AUDITORIA********************************/
+   /**
+     * ******************AUDITORIA*******************************
+     */
     @Column(columnDefinition = "boolean default true", nullable = false, name = "estado_registro")
-    private Boolean estadoRegistro;    
-    @Column(length = 25, nullable = false, name = "usuario_creacion")
+    private Boolean estadoRegistro;
+    @Column(length = 25, name = "usuario_creacion")
     private String usuarioCreacion;
-    @Column(nullable = false, name = "fecha_creacion")
+    @Column(name = "fecha_creacion")
     private LocalDateTime fechaCreacion;
-    @Column(length = 40, nullable = false, name = "host_creacion")
+    @Column(length = 40, name = "host_creacion")
     private String hostCreacion;
-    
+
     @Column(length = 25, name = "usuario_modificacion")
-    private String usuarioModificacion;    
+    private String usuarioModificacion;
     @Column(name = "fecha_modificacion")
-    private LocalDateTime fechaModificacion;    
-    @Column( length = 40, name = "host_modificacion")
+    private LocalDateTime fechaModificacion;
+    @Column(length = 40, name = "host_modificacion")
     private String hostModificacion;
+
+    @PrePersist
+    public void prePersist() {
+        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
+                .getRequest();
+        fechaCreacion = LocalDateTime.now();
+        estadoRegistro = true;
+        hostCreacion = request.getRemoteHost();
+        usuarioCreacion = request.getUserPrincipal().getName();
+        estadoRegistro = true;
+    }
+
+    @PreUpdate
+    public void preUpdate() {
+        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
+                .getRequest();
+        fechaModificacion = LocalDateTime.now();
+        hostModificacion = request.getRemoteHost();
+        usuarioModificacion = request.getUserPrincipal().getName();
+    }
 }

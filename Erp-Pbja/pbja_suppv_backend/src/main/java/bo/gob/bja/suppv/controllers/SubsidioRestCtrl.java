@@ -1,13 +1,10 @@
 package bo.gob.bja.suppv.controllers;
 
 import bo.gob.bja.suppv.entities.Causa;
-import bo.gob.bja.suppv.entities.ControlSubsidio;
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
 import bo.gob.bja.suppv.entities.Subsidio;
 import bo.gob.bja.suppv.entities.SuspencionSubsidio;
-import bo.gob.bja.suppv.services.IAsignacionTitularSuppvService;
 import bo.gob.bja.suppv.services.ICausaService;
-import bo.gob.bja.suppv.services.IControlSubsidioService;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ISuspencionSubsidioService;
@@ -34,20 +31,13 @@ public class SubsidioRestCtrl {
     private ISubsidioService subsidioService;
 
     @Autowired
-    private IAsignacionTitularSuppvService asignacionTitularSuppvService;
-    
-    @Autowired
     private ICausaService causaService;
-    
+
     @Autowired
-    private ISuspencionSubsidioService suspencioSubsidioService;    
-    
-    @Autowired
-    private IControlSubsidioService controlSubsidioService;
-    
+    private ISuspencionSubsidioService suspencioSubsidioService;
+
     @Autowired
     private IPaqueteHabilitadoService paqueteHabilitadoService;
-    
 
     @GetMapping("/subsidio/{id}")
     public Subsidio show(@PathVariable Long id) {
@@ -58,7 +48,7 @@ public class SubsidioRestCtrl {
     public List<Subsidio> verificar(@PathVariable Long idPersona) {
         return subsidioService.verificarSubsidiosActivos(idPersona);
     }
-    
+
     @GetMapping("/subsidio/subsidiosAsignados/{idPersona}")
     public List<Subsidio> subsidiosAsignados(@PathVariable Long idPersona) {
         return subsidioService.subsidiosAsignados(idPersona);
@@ -66,45 +56,50 @@ public class SubsidioRestCtrl {
 
     @PutMapping("/subsidio/cambiaEstado/{id}/{estado}")
     public ResponseEntity<?> update(@RequestBody Subsidio subsidio, @PathVariable Long id, @PathVariable String estado) {
-
-        Subsidio subsidioActual = subsidioService.findById(id);
-        Subsidio subsidioUpdate = null;
-
+        
         Map<String, Object> response = new HashMap<>();
-
-        if (subsidioActual == null) {
-            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
-            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
-        }
         
-        if(verificarSubsidioCompleto(subsidio.getIdSubsidio())){
-            subsidioActual.setSubsidioCompleto(Boolean.TRUE);
-        }
-        
-        try {
-            
-            subsidioActual.setEstadoSubsidio(estado);
-            subsidioActual.setMotivo(subsidio.getMotivo());            
-            subsidioActual.setFechaConclusion(subsidio.getFechaConclusion());
+        if(cambiosPermitidos(id) && "FINALIZADO".equals(estado)){
+            Subsidio subsidioActual = subsidioService.findById(id);
+            Subsidio subsidioUpdate = null;        
 
-            subsidioUpdate = subsidioService.save(subsidioActual);
-        } catch (DataAccessException e) {
-            response.put("mensaje", "Error al actualizar en la base de datos");
-            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+            if (subsidioActual == null) {
+                response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+                return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+            }
 
-        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
-        response.put("causa", subsidioUpdate);
-        return new ResponseEntity<>(response, HttpStatus.CREATED);
+            if (verificarSubsidioCompleto(subsidio.getIdSubsidio())) {
+                subsidioActual.setSubsidioCompleto(Boolean.TRUE);
+            }
+
+            try {
+
+                subsidioActual.setEstadoSubsidio(estado);
+                subsidioActual.setMotivo(subsidio.getMotivo());
+                subsidioActual.setFechaConclusion(subsidio.getFechaConclusion());
+
+                subsidioUpdate = subsidioService.save(subsidioActual);
+            } catch (DataAccessException e) {
+                response.put("mensaje", "Error al actualizar en la base de datos");
+                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+
+            response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+            response.put("causa", subsidioUpdate);
+            return new ResponseEntity<>(response, HttpStatus.CREATED);
+        }else{
+            response.put("mensaje", "La actualización no es permitida");
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }        
     }
-    
+
     @PutMapping("/subsidio/anular/{id}")
     public ResponseEntity<?> anular(@RequestBody Subsidio subsidio, @PathVariable Long id) {
 
         Subsidio subsidioActual = subsidioService.findById(id);
         Subsidio subsidioUpdate = null;
-        
+
         Map<String, Object> response = new HashMap<>();
 
         if (subsidioActual == null) {
@@ -129,53 +124,58 @@ public class SubsidioRestCtrl {
         response.put("causa", subsidioUpdate);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
     }
-    
+
     @PutMapping("/subsidio/suspenderSubsidio/{idSubsidio}/{id}")
     public ResponseEntity<?> suspender(@RequestBody Subsidio subsidio, @PathVariable Long idSubsidio, @PathVariable Long id) {
-
-        Subsidio subsidioActual = subsidioService.findById(idSubsidio);
-        Subsidio subsidioUpdate = null;
-        Causa causa = causaService.findById(id);
-        
-        SuspencionSubsidio suspencion = new SuspencionSubsidio();
-        suspencion.setComprobanteCausal("");
-        suspencion.setFechaSuspencion(subsidio.getFechaConclusion());
-        suspencion.setSubsidio(subsidioActual);
-        suspencion.setCausa(causa);
         
         Map<String, Object> response = new HashMap<>();
+        
+        if(cambiosPermitidos(idSubsidio)){
+            Subsidio subsidioActual = subsidioService.findById(idSubsidio);
+            Subsidio subsidioUpdate = null;
+            Causa causa = causaService.findById(id);
 
-        if (subsidioActual == null) {
-            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
-            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
-        }
+            SuspencionSubsidio suspencion = new SuspencionSubsidio();
+            suspencion.setComprobanteCausal("");
+            suspencion.setFechaSuspencion(subsidio.getFechaConclusion());
+            suspencion.setSubsidio(subsidioActual);
+            suspencion.setCausa(causa);        
 
-        try {
-            subsidioActual.setMotivo(causa.getDescripcion());
-            subsidioActual.setEstadoSubsidio("SUSPENDIDO");
-            subsidioActual.setFechaConclusion(subsidio.getFechaConclusion());
+            if (subsidioActual == null) {
+                response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+                return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+            }
 
-            subsidioUpdate = subsidioService.save(subsidioActual);            
-            suspencioSubsidioService.save(suspencion);
-            
-        } catch (DataAccessException e) {
-            response.put("mensaje", "Error al actualizar en la base de datos");
-            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-        }
+            try {
+                subsidioActual.setMotivo(causa.getDescripcion());
+                subsidioActual.setEstadoSubsidio("SUSPENDIDO");
+                subsidioActual.setFechaConclusion(subsidio.getFechaConclusion());
 
-        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
-        response.put("causa", subsidioUpdate);
-        return new ResponseEntity<>(response, HttpStatus.CREATED);
+                subsidioUpdate = subsidioService.save(subsidioActual);
+                suspencioSubsidioService.save(suspencion);
+
+            } catch (DataAccessException e) {
+                response.put("mensaje", "Error al actualizar en la base de datos");
+                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+
+            response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
+            response.put("causa", subsidioUpdate);
+            return new ResponseEntity<>(response, HttpStatus.CREATED);
+        }else{
+            response.put("mensaje", "La actualización no es permitida");
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }        
+        
     }
 
-    
     @PutMapping("/subsidio/finalizarPrimeraHabilitacion/{id}")
     public ResponseEntity<?> finalizarPrimeraHabilitacion(@RequestBody Subsidio subsidio, @PathVariable Long id) {
 
         Subsidio subsidioActual = subsidioService.findById(id);
         Subsidio subsidioUpdate = null;
-        
+
         Map<String, Object> response = new HashMap<>();
 
         if (subsidioActual == null) {
@@ -197,21 +197,32 @@ public class SubsidioRestCtrl {
         response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
         response.put("causa", subsidioUpdate);
         return new ResponseEntity<>(response, HttpStatus.CREATED);
+         
     }
-    
-    
-    public Boolean verificarSubsidioCompleto (Long id){
-        
-        List<PaqueteHabilitado> paquetesHabilitados =  paqueteHabilitadoService.findPaqueteHabilitadosBySubsidio(id);
-        Integer contador=0;
+
+    public Boolean verificarSubsidioCompleto(Long id) {
+        List<PaqueteHabilitado> paquetesHabilitados = paqueteHabilitadoService.findPaqueteHabilitadosBySubsidio(id);
+        Integer contador = 0;
         for (int i = 0; i < paquetesHabilitados.size(); i++) {
-            if("ACTIVO".equals(paquetesHabilitados.get(i).getEstado())){                
+            if ("ACTIVO".equals(paquetesHabilitados.get(i).getEstado())) {
                 contador++;
-            }           
+            }
         }
-        if(contador==4){
+        if (contador == 4) {
             return true;
         }
         return false;
+    }
+    
+    @GetMapping("/subsidio/verificarSubsidioProcesado/{id}")
+    public Subsidio verificarSubsidioProcesado(@PathVariable Long id) {
+        return subsidioService.findByIdSubsidioAndEstadoSubsidio(id,"EN PROCESO");
+    }
+    
+    public Boolean cambiosPermitidos (Long id){
+        if(subsidioService.findByIdSubsidioAndEstadoSubsidio(id, "ACTIVO")==null){
+            return false;
+        }
+        return true;
     }
 }

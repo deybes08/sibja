@@ -16,7 +16,6 @@ import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import javax.persistence.DiscriminatorColumn;
 
 import lombok.Data;
 
@@ -24,7 +23,6 @@ import lombok.Data;
 @Entity
 @Table(name = "persona", schema = "nucleo")
 @Inheritance(strategy = InheritanceType.JOINED)
-//@DiscriminatorColumn(name="type_class")
 public class Persona implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -70,7 +68,7 @@ public class Persona implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_tipo_documento")
     private TipoDocumento tipoDocumento;
-    
+
     private String type_class;
 
 }

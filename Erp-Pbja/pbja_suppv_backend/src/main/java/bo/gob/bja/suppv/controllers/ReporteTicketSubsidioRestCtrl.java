@@ -46,8 +46,10 @@ public class ReporteTicketSubsidioRestCtrl {
 
     private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReporteTicketSubsidioRestCtrl.class);
 
-    @GetMapping("/ticketSubsidio/{id}")
-    public void reporteTicketSubsidio(HttpServletResponse response, @PathVariable Long id) throws JRException, IOException, SQLException {
+    @GetMapping("/ticketSubsidio/{id}/{idSubsidio}")
+    public void reporteTicketSubsidio(HttpServletResponse response, 
+                                    @PathVariable Long id,
+                                    @PathVariable Long idSubsidio) throws JRException, IOException, SQLException {
 
         Path dirlogo = Paths.get(rutalogo).resolve("logo.jpeg").toAbsolutePath();
 
@@ -61,6 +63,7 @@ public class ReporteTicketSubsidioRestCtrl {
         datos.put("dirlogo", dirlogo.toString());
         datos.put("tipo", "pdf");
         datos.put("idPaqueteHabilitado", id);
+        datos.put("idSubsidio", idSubsidio);
 
         try ( Connection conexion = primaryDataSource.getConnection();) {
 

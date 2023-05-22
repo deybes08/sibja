@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="siguienteControl" pageWidth="102" pageHeight="31" columnWidth="62" leftMargin="20" rightMargin="20" topMargin="0" bottomMargin="0" uuid="d4278e26-78bd-4d97-b6c7-49257f0a2556">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LocalhostBjaProduccionBJA"/>
+	<parameter name="numeroPaquete" class="java.lang.Integer"/>
+	<parameter name="idSubsidio" class="java.lang.Long"/>
+	<queryString language="SQL">
+		<![CDATA[select
+	*
+from
+	nucleo_bono.cronograma_gestacional cg
+where
+	cg.id_subsidio =  $P{idSubsidio} 
+	and cg.nro_paquete =  $P{numeroPaquete}  + 1]]>
+	</queryString>
+	<field name="id_cronograma_gestacional" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_cronograma_gestacional"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_cronograma_gestacional"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_gestacional"/>
+	</field>
+	<field name="desde" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="desde"/>
+		<property name="com.jaspersoft.studio.field.label" value="desde"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_gestacional"/>
+	</field>
+	<field name="fecha_control" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_control"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_control"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_gestacional"/>
+	</field>
+	<field name="hasta" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="hasta"/>
+		<property name="com.jaspersoft.studio.field.label" value="hasta"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_gestacional"/>
+	</field>
+	<field name="mes_gestacion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="mes_gestacion"/>
+		<property name="com.jaspersoft.studio.field.label" value="mes_gestacion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_gestacional"/>
+	</field>
+	<field name="nro_paquete" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="nro_paquete"/>
+		<property name="com.jaspersoft.studio.field.label" value="nro_paquete"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_gestacional"/>
+	</field>
+	<field name="id_subsidio" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_subsidio"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_subsidio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_gestacional"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<columnHeader>
+		<band height="31" splitType="Stretch">
+			<staticText>
+				<reportElement x="-20" y="0" width="102" height="8" uuid="53cc967e-37ec-4b3e-987a-7ec28904b731">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<text><![CDATA[PROXIMA FECHA DE CONTROL]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="-20" y="23" width="30" height="8" uuid="6b16ee7e-9cfb-41b1-bf0b-c59e33f82f5a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="5"/>
+				</textElement>
+				<text><![CDATA[Paquete]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="23" width="36" height="8" uuid="64a87cd9-21f7-4e9f-a12c-ed34f3413c69">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="5"/>
+				</textElement>
+				<text><![CDATA[F. desde]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="46" y="23" width="36" height="8" uuid="15d203f8-1c1f-44fc-bca1-5891b36a5c0f">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="5"/>
+				</textElement>
+				<text><![CDATA[F. hasta]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="-20" y="8" width="30" height="15" uuid="02530b71-3e3e-40bf-b553-d717be38eed3">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nro_paquete}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="8" width="36" height="15" uuid="1aa4f933-6cad-4b76-a880-f2af346a0ef9">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="5" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[DATEFORMAT($F{desde}, "dd-MM-yyyy")]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="46" y="8" width="36" height="15" uuid="25405513-ece7-47b3-a664-c4e23484920b">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="5" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[DATEFORMAT($F{hasta}, "dd-MM-yyyy")]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+</jasperReport>

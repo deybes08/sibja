@@ -19,6 +19,7 @@ import { AsignacionTitularSuppvService } from '../../services/asignacion-titular
 import { Subsidio } from '../../../../entities/suppv/subsidio';
 import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import { EmbarazoService } from '../../services/embarazo/embarazo.service';
+import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
 
 @Component({
   selector: 'app-persona-autorizada',
@@ -91,6 +92,7 @@ export class PersonaAutorizadaComponent implements OnInit {
   }
 
   ngOnInit() {
+    bloquearRetrocesoNavegador();
     this.getBeneficiario();
     this.obtenerEmbarazo();
   }
