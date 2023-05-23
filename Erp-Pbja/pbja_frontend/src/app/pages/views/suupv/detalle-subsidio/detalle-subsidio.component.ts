@@ -315,7 +315,7 @@ export class DetalleSubsidioComponent implements OnInit {
       this.router.navigate(
         [`/administradorSuppv/${this.idpersona}`]      
       );      
-    });  
+    }); 
   }
 
   suspender(){

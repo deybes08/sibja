@@ -543,7 +543,7 @@
     <div class="modal-footer">
         <button 
             class="btn btn-green" 
-            [disabled]="!fechaControlCorrecta || nuevoPaqueteForm.idCentroSalud==0 || !aceptar || !nuevoPaqueteForm.idParametrica" 
+            [disabled]="!fechaControlCorrecta  || nuevoPaqueteForm.idCentroSalud==0 || !nuevoPaqueteForm.idCentroSalud || !aceptar || !nuevoPaqueteForm.idParametrica" 
             (click)="guardar()">
             <i class="fas fa-save"></i> 
             Guardar
@@ -748,7 +748,7 @@
                         <option value="">Seleccione ...</option>
                         <option 
                             *ngFor="let item of causasGraduacion" 
-                            [ngValue]="item">
+                            [ngValue]="item.descripcion">
                             {{item.descripcion}}
                         </option>
                     </select>
