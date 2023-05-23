@@ -11,9 +11,10 @@ public interface ICorresponsabilidadSuppvDao extends JpaRepository<Corresponsabi
             + "case when cm.FechaUltimoParto='1900-01-01 00:00:00.000' or cm.FechaUltimoParto = '' then null \n"
             + "else cm.FechaUltimoParto end as FechaUltimoParto,\n"
             + "cm.CodigoBeneficiario,\n"
-            + "cm.Id, cm.TipoInscripcionMadre, cmd.Embarazo, cmd.TallaCm, cm.ARO \n"
+            + "cm.Id, cm.TipoInscripcionMadre, cmd.Embarazo, cmd.TallaCm, cm.ARO, \n"
+            + "(select TOP 1 idDiagnostico from ControlMadres_Detalle cmd2 where cmd2.IdCorresponsabilidadMadre= cm.Id and cmd2.ARO= 1) as diagnostico \n"
             + "from CorresponsabilidadMadres cm join CorresponsabilidadMadres_Detalle cmd on cm.Id = cmd.IdCorresponsabilidadMadre  \n"
-            + "where cm.IdMadre = :id and cm.EstadoRegistro !=2 and cmd.EstadoRegistro !=2 and YEAR(cm.FechaUltimaMenstruacion) >=2022 ",
+            + "where cm.IdMadre = :id and cm.EstadoRegistro !=2 and cmd.EstadoRegistro !=2 and YEAR(cm.FechaUltimaMenstruacion) >= (EXTRACT(YEAR FROM CURRENT_DATE))-1 ",
             nativeQuery = true)
     List<CorresponsabilidadesSuppv> buscarCorresponsabilidadesMadre(Long id);
 }

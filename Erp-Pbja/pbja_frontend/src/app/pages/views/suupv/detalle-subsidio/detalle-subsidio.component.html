@@ -454,7 +454,7 @@
                             type="date"
                             class="form form-control"
                             #fechaC="ngModel"
-                            [ngClass]="{'is-invalid animated shake': fechaC?.errors && (fechaC?.touched || fechaC?.dirty), 'is-valid':fechaC?.valid}"
+                            [ngClass]="{'is-invalid animated shake': (fechaC?.errors || !fechaControlCorrecta) && (fechaC?.touched || fechaC?.dirty), 'is-valid':fechaC?.valid}"
                             required>
                             <div class="invalid-feedback">
                                 <strong *ngIf="fechaC?.errors?.required">
@@ -515,7 +515,7 @@
                             <b class="">Fecha límite de recojo del paquete: {{nuevoPaqueteForm.fechaVigente | date: 'dd-MM-yyyy'}}</b>
                         </div>
                     </div>
-                    <div class="row mb-12">
+                    <div class="row">
                         <label class="switch ml-2">
                             <input type="checkbox" [(ngModel)]="aceptar" name="aceptar"> 
                             <span class="slider round"></span>                                            
@@ -527,7 +527,7 @@
                                     entiendo la responsabilidad de ingresar datos incorrectos.
                                 </strong>
                             </span>
-                        </div>                         
+                        </div>          
                     </div>
                 </form>
                 <div class="row" *ngIf="!fechaControlCorrecta">
@@ -615,11 +615,14 @@
                             type="date"
                             class="form form-control"
                             #fechaC="ngModel"
-                            [ngClass]="{'is-invalid animated shake': fechaC?.errors && (fechaC?.touched || fechaC?.dirty), 'is-valid':fechaC?.valid}"
+                            [ngClass]="{'is-invalid animated shake': (fechaC?.errors || !fechaControlCorrecta) && (fechaC?.touched || fechaC?.dirty) , 'is-valid':fechaC?.valid}"
                             required>
                             <div class="invalid-feedback">
-                                <strong *ngIf="fechaC?.errors?.required">
+                                <strong *ngIf="fechaControl?.errors?.required">
                                     Campo requerido
+                                </strong>
+                                <strong *ngIf="!fechaControlCorrecta">
+                                    Fecha incorrecta
                                 </strong>
                             </div>
                         </div>                       

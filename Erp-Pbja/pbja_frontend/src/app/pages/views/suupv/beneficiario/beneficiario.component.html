@@ -79,7 +79,7 @@
                             <td>{{ item.complemento }}</td>
                             <td>{{ item.extension}}</td>
                             <td>
-                                {{item.nombres}} {{item.primerApellido}} {{item.segundoApellido}} {{item.tercerApellido}}
+                                {{item.nombres}} {{item.primerApellido!=null?item.primerApellido:''}} {{item.segundoApellido!=null?item.segundoApellido:''}} {{item.tercerApellido!=null?item.tercerApellido:''}}
                             </td>
                             <td>{{ item.fechaNacimiento | date:'dd-MM-yyyy'}}</td>
                             <td>{{ item.celular }}</td>
@@ -419,14 +419,15 @@
                     <div class="col-md-12">
                         <div class="panel panel-info">
                         <div class="panel-heading">
-                            <b>Datos Complementários</b>
+                            <b>Datos Complementarios</b>
                         </div>
                         <div class="panel-body">
                             <div class="row">
                                 <div class="col-md-4">
-                                    <b class="text-danger">*</b>
-                                    <label for="pais">Nacionalidad</label><pre>{{nuevaPersona | json}}</pre>
+                                    <b class="text-danger">* </b>
+                                    <label class="font-weight-bold"> Nacionalidad:</label>
                                     <nz-select
+                                    *ngIf="verElementosExtranjero"
                                     nzShowSearch
                                     nzPlaceHolder="Seleccione el Pais"
                                     name="pais"
@@ -442,6 +443,8 @@
                                         [nzValue]="pais"
                                         ></nz-option>
                                     </nz-select>
+                                    <br *ngIf="!verElementosExtranjero">
+                                    <label *ngIf="!verElementosExtranjero"> BOLIVIA</label>
                                     <div class="invalid-feedback">
                                         <strong *ngIf="pais?.errors?.required">
                                         Campo requerido
