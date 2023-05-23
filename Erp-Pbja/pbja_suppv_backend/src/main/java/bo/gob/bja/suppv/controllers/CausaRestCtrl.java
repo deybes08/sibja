@@ -34,9 +34,9 @@ public class CausaRestCtrl {
         return causaService.findAll();
     }
 
-    @GetMapping("/causa/activos")
-    public List<Causa> findCausaActivos(){
-        return causaService.findByEstadoTrue();
+    @GetMapping("/causa/activos/{tipo}")
+    public List<Causa> findCausaActivos(@PathVariable String tipo){
+        return causaService.findByEstadoTrueAndTipo(tipo);
     }
 
     @GetMapping("causa/page/{page}/{descripcion}")

@@ -21,5 +21,5 @@ public interface ICausaDao extends JpaRepository<Causa, Long> {
     nativeQuery = true)
     Page<Causa> findAllCausasWithPagination(String descripcion, Pageable pageable);
 
-    List<Causa> findByEstadoTrue();
+    List<Causa> findByEstadoTrueAndTipo(String tipo);
 }

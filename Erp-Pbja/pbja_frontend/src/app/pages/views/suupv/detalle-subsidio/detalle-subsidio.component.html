@@ -735,6 +735,30 @@
                 </div>
             </div>
             <div class="form-row">
+
+                <div class="col-md-12 mb-3">
+                    <label>Motivo:</label>
+                    <select
+                    name="motivo"
+                    [(ngModel)]="subsidio.motivo"
+                    class="form form-control"
+                    #motivo="ngModel"
+                    [ngClass]="{'is-invalid animated shake': motivo?.errors && (motivo?.touched || motivo?.dirty), 'is-valid':motivo?.valid}"
+                    required>
+                        <option value="">Seleccione ...</option>
+                        <option 
+                            *ngFor="let item of causasGraduacion" 
+                            [ngValue]="item">
+                            {{item.descripcion}}
+                        </option>
+                    </select>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="motivo?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
+                </div>
+
                 <div class="col-md-12 mb-3">
                     <label>
                         <span class="text-danger">(*)</span>
@@ -753,27 +777,7 @@
                             Campo requerido
                         </strong>
                     </div>
-                </div>
-                <div class="col-md-12">
-                    <label>
-                        <span class="text-danger">(*)</span>
-                        Motivo:
-                    </label>
-                    <textarea 
-                    rows="5"
-                    [(ngModel)]="subsidio.motivo" 
-                    name="motivo"
-                    class="form form-control"
-                    #motivo="ngModel"
-                    [ngClass]="{'is-invalid animated shake': motivo?.errors && (motivo?.touched || motivo?.dirty), 'is-valid':motivo?.valid}"
-                    required>
-                    </textarea>
-                    <div class="invalid-feedback">
-                        <strong *ngIf="motivo?.errors?.required">
-                            Campo requerido
-                        </strong>
-                    </div>
-                </div>
+                </div>                
             </div>
         </form>
     </div>
@@ -846,22 +850,6 @@
                         </strong>
                     </div>
                 </div>
-                <!-- <div class="col-md-12">
-                    <div class="custom-file mt-2">
-                        <input
-                        type="file"
-                        (change)="seleccionarFoto($event)"
-                        class="custom-file-input"
-                        id="inputGroupFile04"
-                        aria-describedby="inputGroupFileAddon04">
-                        
-                        <label
-                        class="custom-file-label"
-                        for="inputGroupFile04">
-                            Seleccione comprobante . . .
-                        </label>
-                    </div>
-                </div> -->
             </div>
         </form>
     </div>

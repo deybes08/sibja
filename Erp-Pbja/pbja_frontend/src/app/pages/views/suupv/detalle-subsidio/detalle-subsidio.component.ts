@@ -64,6 +64,7 @@ export class DetalleSubsidioComponent implements OnInit {
   fechaControlCorrecta:boolean = true;
   tipoAreas: TipoArea[];
   aceptar: boolean = false;
+  causasGraduacion:any;
 
   constructor(
     private ngModal:NgbModal,
@@ -111,8 +112,14 @@ export class DetalleSubsidioComponent implements OnInit {
   } 
 
   getCausas() {
-    this.causaService.getAllCausaActivos().subscribe((response) => {     
+    this.causaService.getAllCausaActivos("SUSPENCION").subscribe((response) => {     
       this.causas = response;
+    });
+  } 
+
+  getCausasGraduacion() {
+    this.causaService.getAllCausaActivos("GRADUACION").subscribe((response) => {     
+      this.causasGraduacion = response;
     });
   } 
 
@@ -175,6 +182,7 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   finalizarSubsidio(mFinalizar) {
+    this.getCausasGraduacion();
     this.ngModal.open(mFinalizar, this.modalOptions);
   }
 

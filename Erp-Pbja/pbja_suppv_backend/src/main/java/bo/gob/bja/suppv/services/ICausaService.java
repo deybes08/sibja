@@ -19,5 +19,5 @@ public interface ICausaService {
     
     public Page<Causa> findAllCausasWithPagination(String descripcion,Pageable pageable); 
 
-    public List<Causa> findByEstadoTrue();
+    public List<Causa> findByEstadoTrueAndTipo(String tipo);
 }
