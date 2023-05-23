@@ -128,6 +128,11 @@ export class InscripcionEmbarazoComponent implements OnInit {
   elegirEmbarazo(item) {
     this.embarazo = item;
     this.embarazo.idCorresponsabilidad = item.id;
+    if(item.aro==0 || !item.aro){
+      this.embarazo.aro=false;
+    }else{
+      this.embarazo.aro=true;
+    }
     this.verFormulario = true;
   }
 

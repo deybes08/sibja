@@ -161,15 +161,20 @@
                                                                     <select 
                                                                     class="form-control" 
                                                                     name="aro"                                                             
-                                                                    [(ngModel)]="embarazo.aro"                                                    
+                                                                    [(ngModel)]="embarazo.aro"        
+                                                                    disabled                                            
                                                                     required>
                                                                         <option value="true">SI</option>
                                                                         <option value="false">NO</option>
                                                                     </select>
                                                                 </div> 
                                                             </div>
-                                                        </div>  
-
+                                                        </div>                                                          
+                                                    </div>
+                                                </div>
+                                                <div class="row" *ngIf="embarazo.aro==1">
+                                                    <div class="col-lg-12">
+                                                        <strong>Diagnóstico A.R.O.:</strong> <p>{{embarazo.diagnostico}}</p>
                                                     </div>
                                                 </div>
                                             </div>
