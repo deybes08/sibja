@@ -4,7 +4,7 @@ import { Producto } from "./producto";
 export class DetallePaquete {
   idDetallePaquete:   number;
   cantidad:           number;
-  estado:             boolean;
+  estadoRegistro:     boolean;
   paquete:            Paquete;
   producto:           Producto;
 }

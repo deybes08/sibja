@@ -93,7 +93,7 @@ public class DetallePaqueteRestCtrl {
         } 
 
         try {
-            detallePaqueteActual.setEstado(detallePaquete.getEstado());
+            detallePaqueteActual.setEstadoRegistro(detallePaquete.getEstadoRegistro());
             detallePaqueteActual.setCantidad(detallePaquete.getCantidad());
 
             detallePaqueteUpdate = detallePaqueteService.save(detallePaqueteActual);

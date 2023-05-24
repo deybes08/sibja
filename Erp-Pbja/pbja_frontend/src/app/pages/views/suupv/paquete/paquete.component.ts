@@ -164,7 +164,7 @@ export class PaqueteComponent implements OnInit {
     if (this.estadoBoton ) {
       this.estadoBoton = false;
 
-      this.detallePaquete.estado = true;
+      this.detallePaquete.estadoRegistro = true;
       this.detallePaquete.producto = this.producto;
       this.detallePaquete.paquete = this.paquete;
       this.detallePaqueteService.createDetallePaquete(this.detallePaquete)
