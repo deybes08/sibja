@@ -4,7 +4,7 @@ import { TipoPaquete } from "./tipoPaquete";
 export class Paquete {
   idPaquete:          number;
   descripcionPaquete: string;
-  estado:             boolean;
+  estadoRegistro:             boolean;
   estadoPaquete:      string;
   tipoPaquete:        TipoPaquete;
   convenioSedem:      ConvenioSedem;

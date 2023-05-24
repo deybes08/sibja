@@ -32,7 +32,6 @@ public class Paquete implements Serializable{
     private Long idPaquete;
     @Column(name = "descripcion_paquete")
     private String descripcionPaquete;
-    private Boolean estado;
     @Column(name = "estado_paquete")
     private String estadoPaquete;
 
@@ -73,7 +72,6 @@ public class Paquete implements Serializable{
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
-        estado = true;
     }
 
     @PreUpdate

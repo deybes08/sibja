@@ -245,7 +245,7 @@ export class PaqueteComponent implements OnInit {
     if ( this.estadoBoton ) {
       this.estadoBoton = false;
 
-      this.paquete.estado = true;
+      this.paquete.estadoRegistro = true;
       this.paquete.estadoPaquete = 'BORRADOR';
       this.paqueteService.createPaquete(this.paquete)
       .subscribe((response) => {
