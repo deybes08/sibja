@@ -102,7 +102,7 @@ public class EmbarazoRestCtrl {
 
                     BeneficiarioCondicion beneficiariaCondicion = new BeneficiarioCondicion();
 
-                    beneficiariaCondicion.setEstado(Boolean.TRUE);
+                    beneficiariaCondicion.setEstadoRegistro(Boolean.TRUE);
                     beneficiariaCondicion.setTipoBeneficiario(tipoBeneficiario);
                     beneficiariaCondicion.setBeneficiario(beneficiario);
 

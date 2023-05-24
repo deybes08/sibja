@@ -32,8 +32,6 @@ public class BeneficiarioCondicion implements Serializable {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_beneficiario_condicion")
     private Long idBeneficiarioCondicion;
-    private Boolean estado;
-
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
@@ -72,7 +70,6 @@ public class BeneficiarioCondicion implements Serializable {
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
-        estado = true;
     }
 
     @PreUpdate
