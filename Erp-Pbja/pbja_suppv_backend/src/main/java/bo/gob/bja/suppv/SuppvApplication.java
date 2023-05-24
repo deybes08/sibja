@@ -11,7 +11,7 @@ public class SuppvApplication{
 	public static void main(String[] args) {
 		
 		SpringApplication springApp = new SpringApplication(SuppvApplication.class);
-		springApp.setAdditionalProfiles("dev");
+		//springApp.setAdditionalProfiles("dev");
 		//springApp.setAdditionalProfiles("pre");
 		//springApp.setAdditionalProfiles("prod");
 		springApp.run(args);
