@@ -17,10 +17,11 @@ export class AuthInterceptor implements HttpInterceptor {
             
             catchError(e=>{
                 if(e.status == 401){
-                    if(!this.loginService.isAuthenticated()){
-                        this.loginService.logout();
-                    } 
-                     window.location.href = environment.host_login +"/",true;
+                    this.loginService.logout();
+                    this.loginService.guardarcliente();
+                    window.location.href = environment.host_login;
+                    
+                    //this.router.navigate(['login']);
                 }
 
                 if(e.status == 403){

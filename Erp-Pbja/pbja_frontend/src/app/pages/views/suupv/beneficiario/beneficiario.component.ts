@@ -186,6 +186,7 @@ export class BeneficiarioComponent implements OnInit {
     if(this.origen!='Postgres') {
       this.beneficiario.tipoDocumento = null;
       this.beneficiario.pais = null;
+      this.pais = null;
       this.beneficiario.pioc = null;
     } else {
       this.beneficiario = item;
@@ -195,10 +196,21 @@ export class BeneficiarioComponent implements OnInit {
   }
 
   validarCamposTipoDocumento(tipoDocumento) {
+
+    let pais: Pais = {
+      idPais: 23,
+      descripcionPais: "BOLIVIA",
+      estado: true
+    };
+
     if(tipoDocumento.idTipoDocumento == 3){
-      this.verElementosExtranjero=true;
+      this.verElementosExtranjero=true;      
+      this.beneficiario.pais = null;
+      this.pais = null;
     }else{
       this.verElementosExtranjero=false;
+      this.beneficiario.pais = pais;
+      this.pais = pais;
     }
     if(tipoDocumento.idTipoDocumento == 1) {
       this.verElementosComplemento = true;

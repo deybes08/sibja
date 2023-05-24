@@ -71,15 +71,7 @@ select  year(ab.Fechacontrol) as gestion,m.id,familia.IdEstablecimientoSalud,m.D
 	  select gf.IdMadre as id, f.IdEstablecimientoSalud from BJACENTRAL.dbo.GruposFamiliares gf inner join BJACENTRAL.dbo.Familias f on gf.IdFamilia=f.Id
 		where gf.EstadoRegistro!=2 and f.EstadoRegistro!=2 and gf.TipoGrupoFamiliar=1 group by gf.IdMadre , f.IdEstablecimientoSalud 
 	) familia on familia.Id = m.id
-	inner join BJACENTRAL.dbo.EstablecimientosSalud es on es.id=familia.IdEstablecimientoSalud
-	inner join BJACENTRAL.dbo.RedesSalud red on es.IdRedSalud = red.Id and red.EstadoRegistro!=2
-	inner join BJACENTRAL.dbo.Municipios mun on mun.id=es.IdMunicipio
-	inner join BJACENTRAL.dbo.Provincias prov on prov.id=mun.IdProvincia
-	inner join BJACENTRAL.dbo.Departamentos dep on dep.Id=prov.IdDepartamento
 	where  ab.IdActivacion=$P{idActivacion}  and ab.tipo='madre'
-		and dep.Codigo like LTRIM( $P{departamento}) 
-		and red.Codigo like LTRIM( $P{redSalud})
-		and es.Codigo like LTRIM( $P{establecimiento}) 	
 	group by year(ab.Fechacontrol) ,familia.IdEstablecimientoSalud,m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular, ab.observacion, at.observacion, corm.id, ab.IdControl, ab.CodigoTransferencia
 	union 
 	select  year(ab.Fechacontrol) as gestion,m.id,familia.IdEstablecimientoSalud,m.DocumentoIdentidad,  m.NombreCompleto, cast(m.FechaNacimiento as Date) as FechaNacimiento, coalesce(m.Celular, null, '') as Celular,
@@ -99,21 +91,14 @@ select  year(ab.Fechacontrol) as gestion,m.id,familia.IdEstablecimientoSalud,m.D
 		inner join BJACENTRAL.dbo.GruposFamiliares gf on gf.IdMenor=cm.IdMenor and gf.EstadoRegistro!=2
 		inner join BJACENTRAL.dbo.GruposFamiliares gf1 on gf.IdFamilia=gf1.IdFamilia and gf1.TitularPagoVigente=1 and not gf1.IdTutor is null 
 		inner join BJACENTRAL.dbo.Familias f on f.id=gf.IdFamilia
-	) familia on familia.idCorrresponsabilidad = corm.id	
+	) familia on familia.idCorrresponsabilidad = corm.id
+	
 	inner join (select m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular from BJACENTRAL.dbo.Madres m
 		where m.EstadoRegistro!=2
 		union 
 		select m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular from BJACENTRAL.dbo.tutores m
 		where  m.EstadoRegistro!=2) m on m.id=familia.idtitular
-	inner join BJACENTRAL.dbo.EstablecimientosSalud es on es.id=familia.IdEstablecimientoSalud
-	inner join BJACENTRAL.dbo.RedesSalud red on es.IdRedSalud = red.Id and red.EstadoRegistro!=2
-	inner join BJACENTRAL.dbo.Municipios mun on mun.id=es.IdMunicipio
-	inner join BJACENTRAL.dbo.Provincias prov on prov.id=mun.IdProvincia
-	inner join BJACENTRAL.dbo.Departamentos dep on dep.Id=prov.IdDepartamento
 	where  ab.IdActivacion=$P{idActivacion}   and ab.tipo='menor'and at.Tipo='madre' 
-		and dep.Codigo like LTRIM( $P{departamento}) 
-		and red.Codigo like LTRIM( $P{redSalud})
-		and es.Codigo like LTRIM( $P{establecimiento})  
 	group by year(ab.Fechacontrol),familia.IdEstablecimientoSalud, m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular, ab.observacion,	at.observacion, corm.id, ab.IdControl, ab.CodigoTransferencia
 	union 
 	select 
@@ -140,15 +125,7 @@ select  year(ab.Fechacontrol) as gestion,m.id,familia.IdEstablecimientoSalud,m.D
 		union 
 		select m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular from BJACENTRAL.dbo.tutores m
 		where  m.EstadoRegistro!=2) m on m.id=familia.idtitular
-	inner join BJACENTRAL.dbo.EstablecimientosSalud es on es.id=familia.IdEstablecimientoSalud
-	inner join BJACENTRAL.dbo.RedesSalud red on es.IdRedSalud = red.Id and red.EstadoRegistro!=2
-	inner join BJACENTRAL.dbo.Municipios mun on mun.id=es.IdMunicipio
-	inner join BJACENTRAL.dbo.Provincias prov on prov.id=mun.IdProvincia
-	inner join BJACENTRAL.dbo.Departamentos dep on dep.Id=prov.IdDepartamento
 	where  ab.IdActivacion=$P{idActivacion}   and ab.tipo='menor'  and at.Tipo='tutor'
-		and dep.Codigo like LTRIM( $P{departamento}) 
-		and red.Codigo like LTRIM( $P{redSalud})
-		and es.Codigo like LTRIM( $P{establecimiento}) 
 	group by year(ab.Fechacontrol),familia.IdEstablecimientoSalud,m.id, m.DocumentoIdentidad, m.NombreCompleto, m.FechaNacimiento, m.Celular, ab.observacion, at.observacion, corm.id, ab.IdControl, ab.CodigoTransferencia
 ) deuda
 left Join (
@@ -171,9 +148,9 @@ inner join BJACENTRAL.dbo.Municipios mun on mun.id=es.IdMunicipio
 inner join BJACENTRAL.dbo.Provincias prov on prov.id=mun.IdProvincia
 inner join BJACENTRAL.dbo.Departamentos dep on dep.Id=prov.IdDepartamento
 where
-	 dep.Codigo like LTRIM( $P{departamento}) 
-	and red.Codigo like LTRIM( $P{redSalud})
-	and es.Codigo like LTRIM( $P{establecimiento})
+	 dep.Codigo like LTRIM( $P{departamento} ) 
+	and red.Codigo like LTRIM( $P{redSalud} )
+	and es.Codigo like LTRIM( $P{establecimiento} )
 group by 
      dep.Codigo,dep.Descripcion,
 	 prov.Codigo,prov.Descripcion,
@@ -188,7 +165,9 @@ group by
 	 deuda.obsBeneficios,
 	 deuda.obsTitular,
 	 pagado.tipoPago
-	 order by  es.Codigo,estadoPago,  deuda.DocumentoIdentidad]]>
+	 order by  es.Codigo,estadoPago,  deuda.DocumentoIdentidad
+	 
+	 ]]>
 	</queryString>
 	<field name="gestion" class="java.lang.Integer">
 		<property name="com.jaspersoft.studio.field.name" value="gestion"/>

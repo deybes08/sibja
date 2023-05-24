@@ -117,7 +117,7 @@ where
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="5" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[DATEFORMAT($F{desde}, "dd-MM-yyyy")]]></textFieldExpression>
+				<textFieldExpression><![CDATA[DATEFORMAT($F{desde}, "dd/MM/yyyy")]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="46" y="8" width="36" height="15" uuid="25405513-ece7-47b3-a664-c4e23484920b">
@@ -129,7 +129,7 @@ where
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="5" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[DATEFORMAT($F{hasta}, "dd-MM-yyyy")]]></textFieldExpression>
+				<textFieldExpression><![CDATA[DATEFORMAT($F{hasta}, "dd/MM/yyyy")]]></textFieldExpression>
 			</textField>
 		</band>
 	</columnHeader>

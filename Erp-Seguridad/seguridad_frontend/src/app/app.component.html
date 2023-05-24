@@ -18,13 +18,13 @@
     'p-0': pageSettings.pageEmpty
   }">
 
-  <top-menu *ngIf="pageSettings.pageTopMenu && !pageSettings.pageEmpty && this.authenticate"></top-menu>
+  <top-menu *ngIf="pageSettings.pageTopMenu && !pageSettings.pageEmpty && loginService.isAuthenticated()"></top-menu>
 
-  <header (toggleSidebarRightCollapsed)="onToggleSidebarRight($event)" (toggleMobileSidebar)="onToggleMobileSidebar($event)" (toggleMobileRightSidebar)="onToggleMobileRightSidebar($event)" [pageSidebarTwo]="pageSettings.pageSidebarTwo" *ngIf="!pageSettings.pageEmpty && this.authenticate"></header>
+  <header (toggleSidebarRightCollapsed)="onToggleSidebarRight($event)" (toggleMobileSidebar)="onToggleMobileSidebar($event)" (toggleMobileRightSidebar)="onToggleMobileRightSidebar($event)" [pageSidebarTwo]="pageSettings.pageSidebarTwo" *ngIf="!pageSettings.pageEmpty && loginService.isAuthenticated()"></header>
 
-  <sidebar (toggleSidebarMinified)="onToggleSidebarMinified($event)" (hideMobileSidebar)="onHideMobileSidebar($event)" *ngIf="!pageSettings.pageWithoutSidebar && !pageSettings.pageEmpty && this.authenticate" [pageSidebarTransparent]="pageSettings.pageSidebarTransparent" [pageSidebarMinified]="pageSettings.pageSidebarMinified"></sidebar>
+  <sidebar (toggleSidebarMinified)="onToggleSidebarMinified($event)" (hideMobileSidebar)="onHideMobileSidebar($event)" *ngIf="!pageSettings.pageWithoutSidebar && !pageSettings.pageEmpty && loginService.isAuthenticated()" [pageSidebarTransparent]="pageSettings.pageSidebarTransparent" [pageSidebarMinified]="pageSettings.pageSidebarMinified"></sidebar>
 
-  <sidebar-right (hideMobileRightSidebar)="onHideMobileRightSidebar($event)" *ngIf="pageSettings.pageSidebarTwo && !pageSettings.pageEmpty && this.authenticate"></sidebar-right>
+  <sidebar-right (hideMobileRightSidebar)="onHideMobileRightSidebar($event)" *ngIf="pageSettings.pageSidebarTwo && !pageSettings.pageEmpty && loginService.isAuthenticated()"></sidebar-right>
 
   <div id="content" class="content" [ngClass]="{
     'content-full-width': pageSettings.pageContentFullWidth,
@@ -34,6 +34,6 @@
     <router-outlet></router-outlet>
   </div>
 
-  <footer *ngIf="pageSettings.pageWithFooter && this.authenticate"></footer>
+  <footer *ngIf="pageSettings.pageWithFooter && loginService.isAuthenticated()"></footer>
 </div>
 <!-- end #page-container -->

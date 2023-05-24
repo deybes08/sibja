@@ -51,7 +51,10 @@ export class CambiarTitularComponent implements OnInit {
   generos: Genero[];
   paises: Pais[];
   pais: Pais;
-  verElementosCi: boolean=false;
+  verElementosComplemento: Boolean = false;
+  verElementosExpedido: Boolean = false;
+  verTablaBeneficiarios: Boolean = false;
+  verElementosExtranjero: Boolean = false;
   cargandoReporte:boolean=false;
   reporteUrl: string;
   modalOptionsPdf: NgbModalOptions;
@@ -115,8 +118,7 @@ export class CambiarTitularComponent implements OnInit {
         this.personasAutorizadas= response;
         this.cargando=false;
       });
-    }
-    
+    }    
   } 
   
   close() {
@@ -143,12 +145,32 @@ export class CambiarTitularComponent implements OnInit {
   }
 
   validarCamposTipoDocumento(tipoDocumento) {
+    let pais: Pais = {
+      idPais: 23,
+      descripcionPais: "BOLIVIA",
+      estado: true
+    };
+
+    if(tipoDocumento.idTipoDocumento == 3){
+      this.verElementosExtranjero=true;      
+      this.nuevaPersona.pais = null;
+      this.pais = null;
+    }else{
+      this.verElementosExtranjero=false;
+      this.nuevaPersona.pais = pais;
+      this.pais = pais;
+    }
     if(tipoDocumento.idTipoDocumento == 1) {
-      this.verElementosCi = true;
-    } else {
-      this.verElementosCi = false;
-      this.beneficiario.complemento = '';
-      this.beneficiario.extension = '';
+      this.verElementosComplemento = true;
+      this.verElementosExpedido = true;
+    } else if(tipoDocumento.idTipoDocumento == 5 || tipoDocumento.idTipoDocumento == 4){
+      this.verElementosComplemento = true;
+      this.verElementosExpedido = false;
+    }else {
+      this.verElementosComplemento = false;
+      this.verElementosExpedido = false;
+      this.nuevaPersona.complemento = '';
+      this.nuevaPersona.extension = '';
     }
   }
 

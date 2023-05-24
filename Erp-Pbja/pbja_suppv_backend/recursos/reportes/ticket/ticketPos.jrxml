@@ -40,17 +40,16 @@
 	p.fecha_nacimiento,
 	s.numero_formulario_suppv,
 	ph.numero_paquete,
-	cs.fecha_control as fecha_contro,
-	ph.fecha_vigente as  fecha_vigente,
-	cg.desde as  desde,
-	cg.hasta as  hasta,
+	cast(cs.fecha_control as text) fecha_contro,
+	cast(ph.fecha_vigente as text) fecha_vigente,
+	cast(cg.desde as text) desde,
+	cast(cg.hasta as text) hasta,
 	cg.mes_gestacion,
 	cs2.nombre_centro_salud,
 	concat(p2.nombres, ' ', p2.primer_apellido, ' ', p2.segundo_apellido) as usuario,
 	personaAutorizada.nombreTitular,
 	m.descripcion,
-	d.descripcion as departamento,
-	current_date as fecha_impresion
+	d.descripcion as departamento
 from
 	subsidio.paquete_habilitado ph
 inner join subsidio.control_subsidio cs on
@@ -124,22 +123,21 @@ where
 		<property name="com.jaspersoft.studio.field.label" value="numero_paquete"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="paquete_habilitado"/>
 	</field>
-	<field name="fecha_contro" class="java.sql.Date">
+	<field name="fecha_contro" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="fecha_contro"/>
 		<property name="com.jaspersoft.studio.field.label" value="fecha_contro"/>
-		<property name="com.jaspersoft.studio.field.tree.path" value="control_subsidio"/>
 	</field>
-	<field name="fecha_vigente" class="java.sql.Date">
+	<field name="fecha_vigente" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="fecha_vigente"/>
 		<property name="com.jaspersoft.studio.field.label" value="fecha_vigente"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="paquete_habilitado"/>
 	</field>
-	<field name="desde" class="java.sql.Date">
+	<field name="desde" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="desde"/>
 		<property name="com.jaspersoft.studio.field.label" value="desde"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_gestacional"/>
 	</field>
-	<field name="hasta" class="java.sql.Date">
+	<field name="hasta" class="java.lang.String">
 		<property name="com.jaspersoft.studio.field.name" value="hasta"/>
 		<property name="com.jaspersoft.studio.field.label" value="hasta"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="cronograma_gestacional"/>
@@ -171,10 +169,6 @@ where
 		<property name="com.jaspersoft.studio.field.name" value="departamento"/>
 		<property name="com.jaspersoft.studio.field.label" value="departamento"/>
 		<property name="com.jaspersoft.studio.field.tree.path" value="departamento"/>
-	</field>
-	<field name="fecha_impresion" class="java.sql.Date">
-		<property name="com.jaspersoft.studio.field.name" value="fecha_impresion"/>
-		<property name="com.jaspersoft.studio.field.label" value="fecha_impresion"/>
 	</field>
 	<variable name="fechaHora" class="java.lang.String">
 		<variableExpression><![CDATA[DAY(new java.util.Date())]]></variableExpression>
@@ -261,7 +255,7 @@ where
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Fecha Control Médico  : "+ DATEFORMAT($F{fecha_contro}, "dd-MM-yyyy")]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Fecha Control Médico  : "+ "17/08/2023"]]></textFieldExpression>
 			</textField>
 		</band>
 	</columnHeader>
@@ -372,7 +366,7 @@ where
 					<textElement textAlignment="Center">
 						<font size="7"/>
 					</textElement>
-					<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_vigente},  "dd-MM-yyyy")]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$F{fecha_vigente}]]></textFieldExpression>
 				</textField>
 			</frame>
 			<staticText>
@@ -386,7 +380,7 @@ where
 			</staticText>
 			<textField>
 				<reportElement x="1" y="159" width="180" height="10" uuid="a84618d5-def5-4689-8df3-2a83bf2dc606"/>
-				<textElement>
+				<textElement verticalAlignment="Middle">
 					<font size="7"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{nombretitular}]]></textFieldExpression>
@@ -418,10 +412,10 @@ where
 				<reportElement style="paquete" mode="Opaque" x="0" y="0" width="181" height="10" uuid="f10e7e50-32e6-4d13-9917-9db5c64ff556"/>
 				<textField>
 					<reportElement x="1" y="0" width="178" height="10" uuid="9a523ee5-08da-49fa-aa6e-b616dfe4f087"/>
-					<textElement textAlignment="Right">
+					<textElement textAlignment="Right" verticalAlignment="Middle">
 						<font size="6"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Fecha y Hora : " +  DATEFORMAT($F{fecha_impresion}, "dd-MM-yyyy")    + " " +  HOUR(new java.util.Date())+":"+ MINUTE(new java.util.Date())]]></textFieldExpression>
+					<textFieldExpression><![CDATA["Fecha y Hora : " +  DAY(new java.util.Date())+"/"+MONTH(new java.util.Date())+"/"+YEAR(new java.util.Date())     + " " +  HOUR(new java.util.Date())+":"+ MINUTE(new java.util.Date())]]></textFieldExpression>
 				</textField>
 			</frame>
 		</band>
