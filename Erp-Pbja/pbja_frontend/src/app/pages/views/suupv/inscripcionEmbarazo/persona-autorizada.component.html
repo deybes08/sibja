@@ -127,9 +127,7 @@
                                                     <td>{{i + 1}}</td>
                                                     <td>{{ item.nroDocumento }} {{ item.complemento }} {{ item.extension}}</td>
                                                     <td>
-                                                        {{ item.nombres + ' ' + 
-                                                        (item.primerApellido + ' ' + item.segundoApellido!=null?item.segundoApellido:'') + ' ' +
-                                                        (item.tercerApellido!=null?item.tercerApellido:'')}}
+                                                        {{item.nombres}} {{item.primerApellido!=null?item.primerApellido:''}} {{item.segundoApellido!=null?item.segundoApellido:''}} {{item.tercerApellido!=null?item.tercerApellido:''}}
                                                     </td>
                                                     <td>{{ item.fechaNacimiento | date:'dd/MM/yyyy'}}</td>
                                                     <td>{{ item.celular }}</td>
@@ -368,8 +366,7 @@
                                         [(ngModel)]="nuevaPersona.segundoApellido" 
                                         name="segundoApellido" 
                                         class="form-control"
-                                        (ngModelChange)="nuevaPersona.segundoApellido = $event.toUpperCase()"  
-                                        required>
+                                        (ngModelChange)="nuevaPersona.segundoApellido = $event.toUpperCase()">
                                     </div>
                                     <div class="form-group">
                                         <label for="celular">Tercer Apellido</label>
