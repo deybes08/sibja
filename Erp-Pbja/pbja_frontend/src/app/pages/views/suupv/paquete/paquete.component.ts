@@ -347,7 +347,7 @@ export class PaqueteComponent implements OnInit {
   getAllTipoPaquete() {
     this.tipoPaqueteService.getAllTipoPaquete()
     .subscribe((response) => {
-      this.tipoPaquetes = response.filter(tipoPaq => tipoPaq.estado == true);
+      this.tipoPaquetes = response.filter(tipoPaq => tipoPaq.estadoRegistro == true);
     });
   }
   getAllPaqueteTipoPaquete(tipoPaquete){

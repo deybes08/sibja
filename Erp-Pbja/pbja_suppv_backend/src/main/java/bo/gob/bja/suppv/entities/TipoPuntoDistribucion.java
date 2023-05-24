@@ -30,7 +30,6 @@ public class TipoPuntoDistribucion implements Serializable{
     private Long idTipoPuntoDistribucion;
     @Column(name = "descripcion_tipo_punto_distribucion")
     private String descripcionTipoPuntoDistribucion;
-    private Boolean estado;
     
     /**
      * ******************AUDITORIA*******************************
@@ -59,7 +58,6 @@ public class TipoPuntoDistribucion implements Serializable{
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
-        estado = true;
     }
 
     @PreUpdate
