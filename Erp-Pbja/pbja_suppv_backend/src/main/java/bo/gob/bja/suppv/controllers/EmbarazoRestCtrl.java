@@ -139,7 +139,7 @@ public class EmbarazoRestCtrl {
                     subsidioNew = subsidioService.save(subsidio);
 
                     ControlSubsidio controlSubsidio = new ControlSubsidio();
-                    controlSubsidio.setEstado(true);
+                    controlSubsidio.setEstadoRegistro(true);
                     controlSubsidio.setFechaControl(embarazoDTO.getFechaControl());
                     controlSubsidio.setEstadoControlSubsidio("HABILITADO");
                     controlSubsidio.setSubsidio(subsidioNew);

@@ -298,7 +298,7 @@ public class PaqueteHabilitadoRestCtrl {
                 Subsidio subsidio = subsidioService.findById(paquetehabilitadoDTO.getIdSubsidio());
                 AsignacionCentroSalud asignacionCentroSalud = asignacionCentroSaludService.findAsignacionCentroSalud(usuario.getPersona().getIdpersona(), paquetehabilitadoDTO.getIdCentroSalud());
 
-                controlSubsidio.setEstado(true);
+                controlSubsidio.setEstadoRegistro(true);
                 controlSubsidio.setEstadoControlSubsidio("HABILITADO");
                 controlSubsidio.setFechaControl(paquetehabilitadoDTO.getFechaControl());
                 controlSubsidio.setPrimeraHabilitacion(false);
