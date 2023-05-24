@@ -372,7 +372,7 @@ export class PaqueteComponent implements OnInit {
         })
       ).subscribe(response => {
         this.productos = response.content as Producto[];
-        this.productos = this.productos.filter(productoItem => productoItem.estado == true);
+        this.productos = this.productos.filter(productoItem => productoItem.estadoRegistro == true);
 
         this.itemsPagePro = response.pageable.pageSize;
         this.currenPagePro = response.pageable.pageNumber+1;

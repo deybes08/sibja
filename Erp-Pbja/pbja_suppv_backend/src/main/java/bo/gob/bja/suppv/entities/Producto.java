@@ -31,7 +31,6 @@ public class Producto implements Serializable{
     @Column(name = "descripcion_producto")
     private String descripcionProducto;
     private String unidad;
-    private Boolean estado;
     @Column(name = "precio_unitario", columnDefinition = "DECIMAL(6,2)")
     private Double precioUnitario;
     
@@ -62,7 +61,6 @@ public class Producto implements Serializable{
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
-        estado = true;
     }
 
     @PreUpdate

@@ -2,6 +2,6 @@ export class Producto {
   idProducto:           number;
   descripcionProducto:  string;
   unidad:               number;
-  estado:               boolean;
+  estadoRegistro:       boolean;
   precioUnitario:       number;
 }
