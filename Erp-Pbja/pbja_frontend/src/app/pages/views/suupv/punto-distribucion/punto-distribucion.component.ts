@@ -164,7 +164,7 @@ export class PuntoDistribucionComponent implements OnInit {
   }
 
   create(): void {
-    this.puntoDistribucionSedem.estado = true;
+    this.puntoDistribucionSedem.estadoRegistro = true;
     this.puntoDistribucionSedem.municipio = this.municipio;
     this.puntoDistribucionService.createPuntoDistribucion(this.puntoDistribucionSedem)
     .subscribe((response) => {
