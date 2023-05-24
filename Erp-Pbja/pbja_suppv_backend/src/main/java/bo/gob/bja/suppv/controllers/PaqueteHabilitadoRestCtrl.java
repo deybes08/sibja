@@ -239,7 +239,7 @@ public class PaqueteHabilitadoRestCtrl {
         
         Map<String, Object> response = new HashMap<>();
         
-        if(cambiosPermitidos(id)){
+        if(cambiosPermitidos(paqueteHabilitado.getIdSubsidio())){
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             Usuario usuario = usuarioService.findByUsuario(auth.getName());
 
@@ -353,14 +353,14 @@ public class PaqueteHabilitadoRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         if (paqueteHabilitados == null) {
             response.put("mensaje", "El ID: ".concat(nroDocumento).concat(" no existe en la Base de Datos"));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
 
-        return new ResponseEntity<List<PaqueteHabilitadosDTO>>(paqueteHabilitados, HttpStatus.OK);
+        return new ResponseEntity<>(paqueteHabilitados, HttpStatus.OK);
     }
     
     public Boolean cambiosPermitidos (Long id){
