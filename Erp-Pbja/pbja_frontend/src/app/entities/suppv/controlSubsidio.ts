@@ -5,6 +5,6 @@ export class ControlSubsidio {
     fechaControl: string;
     primeraHabilitacion: boolean;
     estadoControlSubsidio: string;
-    estado: boolean;
+    estadoRegistro: boolean;
     subsidio: Subsidio;
 }
