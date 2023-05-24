@@ -13,7 +13,7 @@ public interface IAsignacionTitularSuppvDao extends JpaRepository<AsignacionTitu
     AsignacionTitularSuppv findAsignacionTitularSuppvByIdSubsidio(Long id);
 
     @Query(value = "select * from subsidio.asignacion_titular_suppv ats \n"
-            + "where estado = false and id_subsidio = :id "
+            + "where estado_registro = false and id_subsidio = :id "
             + "group by ats.id_asignacion_titular_suppv, ats.id_subsidio, ats.id_titular, ats.estado_registro ", nativeQuery = true)
     List<AsignacionTitularSuppv> listarAnterioresTitulares(Long id);
 }
