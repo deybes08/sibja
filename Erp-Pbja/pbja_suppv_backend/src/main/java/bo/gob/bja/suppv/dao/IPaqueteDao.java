@@ -35,7 +35,7 @@ public interface IPaqueteDao extends JpaRepository<Paquete, Long> {
             + "inner join subsidio.paquete_habilitado ph on ph.idcontrolsubsidio = cs.id_control_subsidio \n"
             + "inner join subsidio.paquete pq on pq.id_paquete = ph.idpaquete \n"
             + "where pq.estado_registro = true and b.defuncion = false and bc.estado = true \n"
-            + "and s.estado = true and cs.estado_registro = true \n"
+            + "and s.estado_registro = true and cs.estado_registro = true \n"
             + "and cs.estado_control_subsidio = 'HABILITADO' \n"
             + "and b.idpersona = :idPersona", nativeQuery = true)
     List<Paquete> findPaqueteByBeneficiario(Long idPersona);

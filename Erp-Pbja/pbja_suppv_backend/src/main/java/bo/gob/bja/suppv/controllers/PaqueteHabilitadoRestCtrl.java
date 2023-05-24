@@ -133,7 +133,7 @@ public class PaqueteHabilitadoRestCtrl {
     public void anularSubsidioEnProceso(Long id) {
 
         Subsidio subsidioActual = subsidioService.findById(id);
-        subsidioActual.setEstado(Boolean.FALSE);
+        subsidioActual.setEstadoRegistro(Boolean.FALSE);
         subsidioActual.setEstadoSubsidio("ANULADO");
         subsidioActual.setFechaConclusion(LocalDate.now());
         subsidioActual.setMotivo("REGISTRO NO CONCLUIDO");

@@ -108,7 +108,7 @@ public class SubsidioRestCtrl {
         }
 
         try {
-            subsidioActual.setEstado(Boolean.FALSE);
+            subsidioActual.setEstadoRegistro(Boolean.FALSE);
             subsidioActual.setEstadoSubsidio("ANULADO");
             subsidioActual.setFechaConclusion(LocalDate.now());
             subsidioActual.setMotivo(subsidio.getMotivo());

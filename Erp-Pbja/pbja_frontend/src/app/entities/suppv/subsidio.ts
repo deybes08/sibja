@@ -3,7 +3,7 @@ export class Subsidio{
     idSubsidio: number;
     fechaHabilitacion: string;
     fechaConclusion: string;
-    estado: boolean;
+    estadoRegistro: boolean;
     subsidioCompleto: boolean;
     idCorresponsabilidadMigrado: number;
     idMadreSuppvMigrado: number;

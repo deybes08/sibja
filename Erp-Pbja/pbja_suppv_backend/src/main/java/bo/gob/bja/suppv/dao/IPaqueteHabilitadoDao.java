@@ -19,7 +19,7 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "inner join subsidio.subsidio s on \n"
             + "	s.id_subsidio = cs.idsubsidio \n"
             + "where \n"
-            + "	s.id_subsidio = :idSubsidio and cs.estado_registro --and s.estado_registro and ph.estado_registro \n"
+            + "	s.id_subsidio = :idSubsidio and cs.estado_registro and s.estado_registro and ph.estado_registro \n"
             + " order by ph.numero_paquete asc", nativeQuery = true)
     List<PaqueteHabilitado> findPaqueteHabilitadosBySubsidio(Long idSubsidio);
 
@@ -32,7 +32,7 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "inner join subsidio.subsidio s on \n"
             + "	s.id_subsidio = cs.idsubsidio \n"
             + "where cs.primera_habilitacion and\n"
-            + "	s.id_subsidio = :idSubsidio and cs.estado_registro --and s.estado_registro and ph.estado_registro \n"
+            + "	s.id_subsidio = :idSubsidio and cs.estado_registro and s.estado_registro and ph.estado_registro \n"
             + " limit 1", nativeQuery = true)
     PaqueteHabilitado findPrimerPaqueteHabilitadoBySubsidio(Long idSubsidio);
 
@@ -40,7 +40,7 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "from subsidio.paquete_habilitado ph \n"
             + "join subsidio.control_subsidio cs on ph.idcontrolsubsidio = cs.id_control_subsidio \n"
             + "join subsidio.subsidio s on s.id_subsidio = cs.idsubsidio \n"
-            + "where s.id_subsidio = :idSubsidio and ph.estado = 'ACTIVO' and cs.estado_registro", nativeQuery = true)
+            + "where s.id_subsidio = :idSubsidio and ph.estado = 'ACTIVO' and cs.estado_registro and s.estado_registro", nativeQuery = true)
     PaqueteHabilitado verificarPrimerPaquete(Long idSubsidio); 
 
     @Query(value = "select \n"
@@ -147,7 +147,7 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "concat(p.nro_documento, p.complemento) = :nroDocumento \n"
             + "and p.fecha_nacimiento = :fechaNacimiento \n"
             + "and s.numero_formulario_suppv != '' \n"
-            + "and s.estado = true \n"
+            + "and s.estado_registro = true \n"
             + "and s.estado_subsidio = 'ACTIVO'", nativeQuery = true)
     public List<Object[]> paqueteHabilitadoASedem(String nroDocumento, Date fechaNacimiento);
 }

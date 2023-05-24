@@ -130,7 +130,7 @@ public class EmbarazoRestCtrl {
                     Subsidio subsidio = new Subsidio();
 
                     subsidio.setEmbarazo(embarazo);
-                    subsidio.setEstado(Boolean.TRUE);
+                    subsidio.setEstadoRegistro(Boolean.TRUE);
                     subsidio.setFechaHabilitacion(LocalDate.now());
                     subsidio.setIdCorresponsabilidadMigrado(embarazoDTO.getIdCorresponsabilidad());
                     subsidio.setIdMadreSuppvMigrado(beneficiario.getIdBeneficiarioMigrado());
@@ -221,7 +221,7 @@ public class EmbarazoRestCtrl {
     public void anularSubsidioEnProceso(Long id) {
 
         Subsidio subsidioActual = subsidioService.findById(id);
-        subsidioActual.setEstado(Boolean.FALSE);
+        subsidioActual.setEstadoRegistro(Boolean.FALSE);
         subsidioActual.setEstadoSubsidio("ANULADO");
         subsidioActual.setFechaConclusion(LocalDate.now());
         subsidioActual.setMotivo("REGISTRO NO CONCLUIDO");
