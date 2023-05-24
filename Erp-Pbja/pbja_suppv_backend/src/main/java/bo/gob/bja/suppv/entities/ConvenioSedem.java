@@ -30,7 +30,6 @@ public class ConvenioSedem implements Serializable{
     private Long idConvenioSedem;
     @Column(name = "descripcion_convenio")
     private String descripcionConvenio;
-    private Boolean estado;
     
     /**
      * ******************AUDITORIA*******************************
@@ -59,7 +58,6 @@ public class ConvenioSedem implements Serializable{
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
-        estado = true;
     }
 
     @PreUpdate

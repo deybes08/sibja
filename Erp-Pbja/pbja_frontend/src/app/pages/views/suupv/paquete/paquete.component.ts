@@ -357,7 +357,7 @@ export class PaqueteComponent implements OnInit {
   getAllConvenioSedem() {
     this.convenioSedemService.getAllConvenioSedem()
     .subscribe((response) => {
-      this.conveniosSedem = response.filter(convenioSed => convenioSed.estado == true);
+      this.conveniosSedem = response.filter(convenioSed => convenioSed.estadoRegistro == true);
     });
   }
   getAllPaqueteConvenioSedem(convenioSedem){
