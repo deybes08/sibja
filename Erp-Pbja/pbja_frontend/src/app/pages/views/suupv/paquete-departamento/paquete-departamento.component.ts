@@ -80,7 +80,7 @@ export class PaqueteDepartamentoComponent implements OnInit {
         })
       ).subscribe(response => {
         this.paqueteDepartamentos = response.content as PaqueteDepartamento[];
-        this.paqueteDepartamentos = this.paqueteDepartamentos.filter(detallePaqueteItem => detallePaqueteItem.estado == true);
+        this.paqueteDepartamentos = this.paqueteDepartamentos.filter(detallePaqueteItem => detallePaqueteItem.estadoRegistro == true);
         this.total = response.totalElements;
         this.departamento = new Departamento();
 
@@ -116,7 +116,7 @@ export class PaqueteDepartamentoComponent implements OnInit {
     if ( this.estadoBoton ) {
       this.estadoBoton = false;
 
-      this.paqueteDepartamento.estado = true;
+      this.paqueteDepartamento.estadoRegistro = true;
       this.paqueteDepartamentoService.createPaqueteDepartamento(this.paqueteDepartamento)
       .subscribe((response) => {
         this.getAllListaPorDepartamentos(this.departamento);
