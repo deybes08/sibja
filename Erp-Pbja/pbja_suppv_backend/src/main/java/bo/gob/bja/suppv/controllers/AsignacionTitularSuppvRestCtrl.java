@@ -62,12 +62,12 @@ public class AsignacionTitularSuppvRestCtrl {
 
                 AsignacionTitularSuppv titulares = asignacionTitularSuppvService.findAsignacionTitularSuppvByIdSubsidio(asignacionTitularSuppvDTO.getIdSubsidio());
                 if (titulares != null) {
-                    titulares.setEstado(Boolean.FALSE);
+                    titulares.setEstadoRegistro(Boolean.FALSE);
                     asignacionTitularSuppvService.save(titulares);
                 }
 
                 asignacionTitularSuppv.setTitular(titularNew);
-                asignacionTitularSuppv.setEstado(Boolean.TRUE);
+                asignacionTitularSuppv.setEstadoRegistro(Boolean.TRUE);
                 asignacionTitularSuppv.setSubsidio(subsidio);
 
                 asignacionTitularSuppvNew = asignacionTitularSuppvService.save(asignacionTitularSuppv);
@@ -104,7 +104,7 @@ public class AsignacionTitularSuppvRestCtrl {
 
                     AsignacionTitularSuppv titulares = asignacionTitularSuppvService.findAsignacionTitularSuppvByIdSubsidio(idSubsidio);
                     if (titulares != null) {
-                        titulares.setEstado(Boolean.FALSE);
+                        titulares.setEstadoRegistro(Boolean.FALSE);
                         asignacionTitularSuppvService.save(titulares);
                     }
 
@@ -112,7 +112,7 @@ public class AsignacionTitularSuppvRestCtrl {
                     personaNew = personaService.save(persona);
                     titular.setPersona(personaNew);
                     titularNew = titularService.save(titular);
-                    asignacionTitularSuppv.setEstado(Boolean.TRUE);
+                    asignacionTitularSuppv.setEstadoRegistro(Boolean.TRUE);
                     asignacionTitularSuppv.setTitular(titularNew);
                     asignacionTitularSuppv.setSubsidio(subsidio);
                     asignacionTitularSuppvNew = asignacionTitularSuppvService.save(asignacionTitularSuppv);
