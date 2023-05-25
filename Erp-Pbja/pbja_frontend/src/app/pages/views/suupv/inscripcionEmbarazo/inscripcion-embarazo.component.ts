@@ -114,13 +114,13 @@ export class InscripcionEmbarazoComponent implements OnInit {
     });
   }
 
-  generarCronograma() {
-    this.formHabilitacionActivo=false;
+  generarCronograma() {    
     this.cronograma = [];
     this.cronogramaGestacionalService.getCronograma(this.fechaControl, this.embarazo.fechaUltimaMenstruacion).subscribe((response) => {
       if(response.codigo==1){
         this.cronograma = response.cronogramaGestacional;
         this.verCronograma = true;
+        this.formHabilitacionActivo=false;
       }else{
         Swal.fire('Alerta!', response.mensaje, 'warning');
       }      

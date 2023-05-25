@@ -115,7 +115,7 @@ export class CambiarTitularComponent implements OnInit {
     this.personasAutorizadas= [];   
     if (this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != undefined) {
       this.personaService.buscarPersonaAutorizada(this.buscarBeneficiario).subscribe((response) => {
-        this.personasAutorizadas= response;
+        this.personasAutorizadas= response.persona;
         this.cargando=false;
       });
     }    
