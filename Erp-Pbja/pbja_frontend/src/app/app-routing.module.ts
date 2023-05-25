@@ -30,6 +30,7 @@ import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/edad-gestacional.component';
 import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/correcionFormulario/correcionFormulario.component';
 import { CambiarTitularComponent } from './pages/views/suupv/cambiar-titular/cambiar-titular.component';
+import { ServicioSedemComponent } from './pages/views/suupv/servicio-sedem/servicio-sedem.component';
 
 
 const routes: Routes = [
@@ -61,12 +62,16 @@ const routes: Routes = [
   { path: 'edadGestacional', component: EdadGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Edad Gestacional' } },    
   { path: 'cambiarTitular/:idpersona/:idSubsidio', component: CambiarTitularComponent, canActivate: [AuthGuard], data: { title: 'Cambiar Titular' } },
 
+  //test
+  { path: 'testSedem', component: ServicioSedemComponent, canActivate: [AuthGuard], data: { title: 'Test SEDEM' } },
+  //
 //rev
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
 
 //saneamiento
   { path: 'saneamiento', component: SaneamientoComponent, canActivate: [AuthGuard], data: { title: 'Saneamiento' } },
   { path: 'correcionFormulario', component: CorrecionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Correccion de Formulario' } }
+  
 ];
 
 @NgModule({

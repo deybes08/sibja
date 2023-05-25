@@ -79,6 +79,7 @@ import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/e
 import { SaneamientoComponent } from './pages/views/suupv/saneamiento/saneamiento.component';
 import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/correcionFormulario/correcionFormulario.component';
 import { CambiarTitularComponent } from './pages/views/suupv/cambiar-titular/cambiar-titular.component';
+import { ServicioSedemComponent } from './pages/views/suupv/servicio-sedem/servicio-sedem.component';
 
 @NgModule({
   declarations: [
@@ -118,6 +119,7 @@ import { CambiarTitularComponent } from './pages/views/suupv/cambiar-titular/cam
     SaneamientoComponent,
     CorrecionFormularioComponent,
     CambiarTitularComponent,
+    ServicioSedemComponent,
   ],
   imports: [
     AppRoutingModule,
