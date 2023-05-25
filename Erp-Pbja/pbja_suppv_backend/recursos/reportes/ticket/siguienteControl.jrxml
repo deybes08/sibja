@@ -2,7 +2,7 @@
 <!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="siguienteControl" pageWidth="102" pageHeight="31" columnWidth="62" leftMargin="20" rightMargin="20" topMargin="0" bottomMargin="0" uuid="d4278e26-78bd-4d97-b6c7-49257f0a2556">
 	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LocalhostBjaProduccionBJA"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="desarrollo30"/>
 	<parameter name="numeroPaquete" class="java.lang.Integer"/>
 	<parameter name="idSubsidio" class="java.lang.Long"/>
 	<queryString language="SQL">
@@ -55,16 +55,17 @@ where
 	<columnHeader>
 		<band height="31" splitType="Stretch">
 			<staticText>
-				<reportElement x="-20" y="0" width="102" height="8" uuid="53cc967e-37ec-4b3e-987a-7ec28904b731">
+				<reportElement x="-20" y="0" width="102" height="11" uuid="53cc967e-37ec-4b3e-987a-7ec28904b731">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Center">
-					<font size="6" isBold="true"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="5" isBold="true"/>
+					<paragraph lineSpacing="Fixed" lineSpacingSize="3.0"/>
 				</textElement>
-				<text><![CDATA[PROXIMA FECHA DE CONTROL]]></text>
+				<text><![CDATA[RANGO DE FECHAS PARA PRÓXIMA HABILITACIÓN]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="-20" y="23" width="30" height="8" uuid="6b16ee7e-9cfb-41b1-bf0b-c59e33f82f5a">
+				<reportElement x="-20" y="24" width="30" height="7" uuid="6b16ee7e-9cfb-41b1-bf0b-c59e33f82f5a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -73,7 +74,7 @@ where
 				<text><![CDATA[Paquete]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="10" y="23" width="36" height="8" uuid="64a87cd9-21f7-4e9f-a12c-ed34f3413c69">
+				<reportElement x="10" y="24" width="36" height="7" uuid="64a87cd9-21f7-4e9f-a12c-ed34f3413c69">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -83,7 +84,7 @@ where
 				<text><![CDATA[F. desde]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="46" y="23" width="36" height="8" uuid="15d203f8-1c1f-44fc-bca1-5891b36a5c0f">
+				<reportElement x="46" y="24" width="36" height="7" uuid="15d203f8-1c1f-44fc-bca1-5891b36a5c0f">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -93,9 +94,10 @@ where
 				<text><![CDATA[F. hasta]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="-20" y="8" width="30" height="15" uuid="02530b71-3e3e-40bf-b553-d717be38eed3">
+				<reportElement x="-20" y="11" width="30" height="13" uuid="02530b71-3e3e-40bf-b553-d717be38eed3">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<box>
 					<topPen lineStyle="Solid" lineColor="#000000"/>
@@ -106,22 +108,20 @@ where
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{nro_paquete}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{nro_paquete}==1?$F{nro_paquete}+"er":$F{nro_paquete}==2?$F{nro_paquete}+"do":$F{nro_paquete}==3?$F{nro_paquete}+"er":$F{nro_paquete}+"to"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="10" y="8" width="36" height="15" uuid="1aa4f933-6cad-4b76-a880-f2af346a0ef9">
+				<reportElement x="10" y="11" width="36" height="13" uuid="1aa4f933-6cad-4b76-a880-f2af346a0ef9">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="5" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[DATEFORMAT($F{desde}, "dd/MM/yyyy")]]></textFieldExpression>
+				<textFieldExpression><![CDATA[DATEFORMAT($F{desde}, "dd-MM-yyyy")]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="46" y="8" width="36" height="15" uuid="25405513-ece7-47b3-a664-c4e23484920b">
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				<reportElement x="46" y="11" width="36" height="13" uuid="25405513-ece7-47b3-a664-c4e23484920b">
 					<property name="com.jaspersoft.studio.unit.x" value="px"/>
 					<property name="com.jaspersoft.studio.unit.y" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -129,7 +129,7 @@ where
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="5" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA[DATEFORMAT($F{hasta}, "dd/MM/yyyy")]]></textFieldExpression>
+				<textFieldExpression><![CDATA[DATEFORMAT($F{hasta}, "dd-MM-yyyy")]]></textFieldExpression>
 			</textField>
 		</band>
 	</columnHeader>

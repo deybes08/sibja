@@ -10,7 +10,7 @@
 	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
-	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LocalhostBjaProduccionBJA"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LocalhostBjaCentral"/>
 	<parameter name="idSubsidio" class="java.lang.Long"/>
 	<queryString language="SQL">
 		<![CDATA[SELECT cg.desde,
@@ -56,7 +56,7 @@ order by cg.nro_paquete]]>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="7"/>
 				</textElement>
-				<textFieldExpression><![CDATA[DATEFORMAT($F{desde},"dd/MM/yyyy")]]></textFieldExpression>
+				<textFieldExpression><![CDATA[DATEFORMAT($F{desde},"dd-MM-yyyy")]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="110" y="0" width="50" height="14" uuid="d3588ad7-bd66-479b-8e2e-e44d75296e97">
@@ -72,7 +72,7 @@ order by cg.nro_paquete]]>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="7"/>
 				</textElement>
-				<textFieldExpression><![CDATA[DATEFORMAT($F{hasta},"dd/MM/yyyy")]]></textFieldExpression>
+				<textFieldExpression><![CDATA[DATEFORMAT($F{hasta},"dd-MM-yyyy")]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement x="50" y="0" width="60" height="14" uuid="eaa33900-f216-49c7-aa8f-69c2c75258f1">
@@ -90,7 +90,7 @@ order by cg.nro_paquete]]>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="7"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{fecha_control}==null?"-":DATEFORMAT($F{fecha_control},"dd/MM/yyyy")]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{fecha_control}==null?"-":DATEFORMAT($F{fecha_control},"dd-MM-yyyy")]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
