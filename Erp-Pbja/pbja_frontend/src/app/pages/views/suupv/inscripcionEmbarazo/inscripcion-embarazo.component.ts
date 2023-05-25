@@ -38,6 +38,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   cargando: boolean = false;
   fechaControl: string;
   tiposEmbarazos: TipoEmbarazo[] = [];
+  formHabilitacionActivo=true;
 
   constructor(
     private ngModal: NgbModal,
@@ -114,6 +115,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   }
 
   generarCronograma() {
+    this.formHabilitacionActivo=false;
     this.cronograma = [];
     this.cronogramaGestacionalService.getCronograma(this.fechaControl, this.embarazo.fechaUltimaMenstruacion).subscribe((response) => {
       if(response.codigo==1){
@@ -140,6 +142,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
 
   cancelarEmbarazoElegido() {
     this.verCronograma = false;
+    this.formHabilitacionActivo=true;
   }
 
   verificarFechaControl() {

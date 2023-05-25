@@ -104,6 +104,7 @@
                                                             [(ngModel)]="embarazo.fechaUltimoParto" 
                                                             name="fechaUltimoParto" 
                                                             class="form-control"
+                                                            [disabled]="!formHabilitacionActivo"  
                                                             >
                                                         </div>  
                                                         
@@ -118,7 +119,8 @@
                                                                     [(ngModel)]="embarazo.numeroEmbarazo" 
                                                                     name="numeroEmbarazo" 
                                                                     class="form-control" 
-                                                                    #numeroEmbarazo="ngModel"                                                                     
+                                                                    #numeroEmbarazo="ngModel"  
+                                                                    [disabled]="!formHabilitacionActivo"                                                                   
                                                                     required>
                                                                 </div> 
                                                             </div>
@@ -144,7 +146,8 @@
                                                                         class="form-control" 
                                                                         name="tipoEmbarazo"
                                                                         [(ngModel)]="embarazo.tipoEmbarazo" 
-                                                                        #tipoEmbarazo="ngModel"                                                                        
+                                                                        #tipoEmbarazo="ngModel"  
+                                                                        [disabled]="!formHabilitacionActivo"                                                                        
                                                                         required>
                                                                         <option 
                                                                             *ngFor="let item of tiposEmbarazos" 
@@ -161,7 +164,8 @@
                                                                     <select 
                                                                     class="form-control" 
                                                                     name="aro"                                                             
-                                                                    [(ngModel)]="embarazo.aro"                                                                                                               
+                                                                    [(ngModel)]="embarazo.aro"    
+                                                                    [disabled]="!formHabilitacionActivo"                                                                                                             
                                                                     required>
                                                                         <option value="true">SI</option>
                                                                         <option value="false">NO</option>
@@ -192,6 +196,7 @@
                                                                 [(ngModel)]="fechaControl" 
                                                                 name="fechaControl" 
                                                                 class="form-control"
+                                                                [disabled]="!formHabilitacionActivo"  
                                                             >
                                                         </div>
                                                     </div>
@@ -237,6 +242,12 @@
                                                 </div>
                                                 <div class="row" [hidden]="!verCronograma">
                                                     <div class="col-md-12 text-right">
+                                                        <a 
+                                                        class="btn btn-default ml-2" 
+                                                        (click)="cancelarEmbarazoElegido()" 
+                                                        [hidden]="!cronograma.length>0"> 
+                                                            <i class="fa fa-undo"></i> Volver a Calcular
+                                                        </a>
                                                         <a 
                                                         class="btn btn-success text-white" 
                                                         (click)="registrarEmbarazo()" 
