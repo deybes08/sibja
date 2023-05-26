@@ -102,6 +102,7 @@ public class CausaRestCtrl {
             causaActual.setAbreviatura(causa.getAbreviatura());
             causaActual.setDescripcion(causa.getDescripcion());
             causaActual.setEstado(causa.getEstado());
+            causaActual.setTipo(causa.getTipo());
 
             causaUpdate = causaService.save(causaActual);
         } catch (DataAccessException e) {

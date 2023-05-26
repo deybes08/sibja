@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="bjaBeneficiarios" pageWidth="792" pageHeight="425" columnWidth="736" leftMargin="28" rightMargin="28" topMargin="28" bottomMargin="28" uuid="ef064037-848b-458c-ad35-c499d33e7ba1">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LocalhostBjaCentral"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="mm"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="mm"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="mm"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="mm"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="mm"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="mm"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="mm"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="mm"/>
+	<parameter name="dirlogo" class="java.lang.String"/>
+	<parameter name="dirmagua" class="java.lang.String"/>
+	<parameter name="dirlogopie" class="java.lang.String"/>
+	<parameter name="urlPhotoBeneficiaria" class="java.lang.String"/>
+	<parameter name="idPersona" class="java.lang.Long"/>
+	<queryString language="SQL">
+		<![CDATA[select
+	p.primer_apellido,
+	p.segundo_apellido,
+	p.tercer_apellido,
+	p.nombres,
+	p.nro_documento,
+	p.complemento,
+	p.extension,
+	p.direccion,
+	p.celular,
+	p.telefono,
+	p.fecha_nacimiento as beneficiario_fecha_nacimiento,
+	p.foto,
+	p.correo_electronico,
+	p2.descripcion as genero,
+	p3.descripcion_pais,
+	b.pioc,
+	td.tipo_documento
+from
+	nucleo.persona p
+join nucleo_bono.beneficiario b on 
+	 b.idpersona = p.idpersona
+join rrhh.genero g on 
+	 p.id_genero = g.id_parametrica
+join rrhh.parametricas p2 on 
+	 p2.id_parametrica = g.id_parametrica
+join nucleo.pais p3 on 
+	 p3.id_pais = b.id_pais
+join rrhh.tipo_documento td on
+	 td.id_tipo_documento = p.id_tipo_documento 
+where 
+	 p.idpersona  =  $P{idPersona}]]>
+	</queryString>
+	<field name="primer_apellido" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="primer_apellido"/>
+		<property name="com.jaspersoft.studio.field.label" value="primer_apellido"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="segundo_apellido" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="segundo_apellido"/>
+		<property name="com.jaspersoft.studio.field.label" value="segundo_apellido"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="tercer_apellido" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tercer_apellido"/>
+		<property name="com.jaspersoft.studio.field.label" value="tercer_apellido"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="nombres" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombres"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombres"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="nro_documento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nro_documento"/>
+		<property name="com.jaspersoft.studio.field.label" value="nro_documento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="complemento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="complemento"/>
+		<property name="com.jaspersoft.studio.field.label" value="complemento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="extension" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="extension"/>
+		<property name="com.jaspersoft.studio.field.label" value="extension"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="direccion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="direccion"/>
+		<property name="com.jaspersoft.studio.field.label" value="direccion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="celular" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="celular"/>
+		<property name="com.jaspersoft.studio.field.label" value="celular"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="telefono" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="telefono"/>
+		<property name="com.jaspersoft.studio.field.label" value="telefono"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="beneficiario_fecha_nacimiento" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="beneficiario_fecha_nacimiento"/>
+		<property name="com.jaspersoft.studio.field.label" value="beneficiario_fecha_nacimiento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="foto" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="foto"/>
+		<property name="com.jaspersoft.studio.field.label" value="foto"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="correo_electronico" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="correo_electronico"/>
+		<property name="com.jaspersoft.studio.field.label" value="correo_electronico"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<field name="genero" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="genero"/>
+		<property name="com.jaspersoft.studio.field.label" value="genero"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="parametricas"/>
+	</field>
+	<field name="descripcion_pais" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descripcion_pais"/>
+		<property name="com.jaspersoft.studio.field.label" value="descripcion_pais"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="pais"/>
+	</field>
+	<field name="pioc" class="java.lang.Boolean">
+		<property name="com.jaspersoft.studio.field.name" value="pioc"/>
+		<property name="com.jaspersoft.studio.field.label" value="pioc"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="beneficiario"/>
+	</field>
+	<field name="tipo_documento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="tipo_documento"/>
+		<property name="com.jaspersoft.studio.field.label" value="tipo_documento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="tipo_documento"/>
+	</field>
+	<variable name="contador" class="java.lang.Integer" calculation="Count">
+		<variableExpression><![CDATA[$V{contador}+1]]></variableExpression>
+		<initialValueExpression><![CDATA[1]]></initialValueExpression>
+	</variable>
+	<background>
+		<band height="369" splitType="Stretch">
+			<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+			<image scaleImage="FillFrame" vAlign="Middle">
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="-1" y="298" width="739" height="71" uuid="404dd3b1-692c-4b9e-972e-8c0529f70918">
+					<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<imageExpression><![CDATA[$P{dirlogopie}]]></imageExpression>
+			</image>
+			<image scaleImage="RealSize" hAlign="Center" isLazy="true">
+				<reportElement positionType="Float" mode="Opaque" x="149" y="41" width="459" height="248" uuid="d89448e7-78bb-4366-b182-e90360fd30e4">
+					<property name="com.jaspersoft.studio.unit.width" value="cm"/>
+					<property name="com.jaspersoft.studio.unit.height" value="cm"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<imageExpression><![CDATA[$P{dirmagua}]]></imageExpression>
+			</image>
+		</band>
+	</background>
+	<pageHeader>
+		<band height="30" splitType="Stretch">
+			<frame>
+				<reportElement x="0" y="0" width="739" height="30" uuid="83f1e594-8560-4306-a066-e67557a8c210"/>
+				<box leftPadding="0">
+					<pen lineWidth="0.25" lineStyle="Dashed"/>
+					<topPen lineWidth="0.25" lineStyle="Dashed" lineColor="#000000"/>
+					<leftPen lineWidth="0.25" lineStyle="Dashed" lineColor="#000000"/>
+					<bottomPen lineWidth="0.25" lineStyle="Dashed" lineColor="#000000"/>
+					<rightPen lineWidth="0.25" lineStyle="Dashed" lineColor="#000000"/>
+				</box>
+				<textField evaluationTime="Master">
+					<reportElement x="660" y="20" width="79" height="10" uuid="96c92aaf-da4f-41e6-beac-0470266a74c9">
+						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="cm"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="5"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Página: "+$V{MASTER_CURRENT_PAGE}+" de "+$V{MASTER_TOTAL_PAGES}]]></textFieldExpression>
+				</textField>
+				<textField pattern="MMMMM dd, yyyy">
+					<reportElement x="660" y="0" width="79" height="10" uuid="df9ebf83-609e-4ab2-82e3-6a3644820b7f">
+						<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+						<property name="com.jaspersoft.studio.unit.y" value="cm"/>
+						<property name="com.jaspersoft.studio.unit.height" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Left" verticalAlignment="Middle">
+						<font size="5"/>
+						<paragraph leftIndent="3"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Fecha y Hora : " +  DAY(new java.util.Date())+"/"+MONTH(new java.util.Date())+"/"+YEAR(new java.util.Date())     + " " +  HOUR(new java.util.Date())+":"+ MINUTE(new java.util.Date())]]></textFieldExpression>
+				</textField>
+				<image scaleImage="FillFrame" vAlign="Middle" isLazy="true">
+					<reportElement positionType="Float" x="3" y="3" width="70" height="25" uuid="7fe88a99-6633-4348-b03e-3ccc1083c5a1">
+						<property name="com.jaspersoft.studio.unit.y" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.width" value="pixel"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box>
+						<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+						<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					</box>
+					<imageExpression><![CDATA[$P{dirlogo}]]></imageExpression>
+				</image>
+				<textField>
+					<reportElement x="74" y="0" width="586" height="30" uuid="53f63abd-4d02-4ac7-a758-34149d2eff49">
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<box>
+						<pen lineStyle="Dashed"/>
+						<topPen lineWidth="0.25" lineStyle="Dashed" lineColor="#000000"/>
+						<leftPen lineWidth="0.25" lineStyle="Dashed" lineColor="#000000"/>
+						<bottomPen lineWidth="0.25" lineStyle="Dashed" lineColor="#000000"/>
+						<rightPen lineWidth="0.25" lineStyle="Dashed" lineColor="#000000"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Middle">
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["BENEFICIARIA"]]></textFieldExpression>
+				</textField>
+			</frame>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="30" splitType="Stretch">
+			<staticText>
+				<reportElement x="1" y="0" width="738" height="30" uuid="90fc0e7b-c869-437b-b843-7d098f660ffa"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="18" isBold="true" isUnderline="true"/>
+				</textElement>
+				<text><![CDATA[DATOS DE REGISTRO]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="240" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Transparent" x="132" y="57" width="144" height="15" uuid="cc06ad65-ddb8-4245-a75b-c3622e8453e1"/>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Tipo de Documento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="10" width="279" height="20" backcolor="#BEE5F7" uuid="ebe6f283-93c1-452d-a47f-ae480a0b4ab2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DATOS DEL DOCUMENTO]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="290" y="10" width="446" height="20" backcolor="#BEE5F7" uuid="d6fd5e9f-0892-46a2-91ed-5daaff211109"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DATOS PERSONALES]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="-1" y="180" width="736" height="20" backcolor="#BEE5F7" uuid="a0ce2623-a748-4d79-9593-9ae0cafb36f2"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[DATOS COMPLEMENTARIOS]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="132" y="100" width="144" height="15" uuid="0392166d-f74f-4080-9230-b02b04b15c47"/>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Center">
+					<font size="11" isBold="false"/>
+				</textElement>
+				<text><![CDATA[Nro. documento]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Transparent" x="132" y="85" width="144" height="15" uuid="b92c13c8-86c6-4169-8c71-5286ed6cb94a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="af950d32-4a0d-404f-927f-23058653a568"/>
+					<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+				</reportElement>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nro_documento}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="132" y="150" width="68" height="15" uuid="84ee9f6e-711b-4a70-8e7e-cc2e4d64e804"/>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Complemento]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Transparent" x="132" y="135" width="68" height="15" uuid="19980504-c7ea-4616-9081-6a834a3b1714">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="50221b7f-24c5-43db-add1-04f4f60cb439"/>
+					<property name="com.jaspersoft.studio.unit.x" value="mm"/>
+				</reportElement>
+				<box leftPadding="0"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{complemento}.equals("") || $F{complemento}.equals("NULL")?"-":$F{complemento}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="209" y="150" width="67" height="15" uuid="4ca46303-c8d4-4383-b900-9a6c3ab6f136"/>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Extensión]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Transparent" x="209" y="135" width="67" height="15" uuid="6a26b146-98ef-4f7b-b4b9-2ebd83dd85e9">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9adcf1b9-ef3f-4ff1-b7fc-aaca6012c733"/>
+				</reportElement>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{extension}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="290" y="57" width="130" height="15" uuid="a6708014-bf25-4cec-9e3f-f4c33c3611e2"/>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Primer apellido]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="441" y="57" width="130" height="15" uuid="8358a058-2895-490b-9397-91249458d867"/>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Segundo apellido]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="595" y="57" width="130" height="15" uuid="4301a32e-e4aa-4df0-93c7-e08822763e73"/>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Tercer apellido]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Transparent" x="290" y="42" width="130" height="15" uuid="f9fd64b6-5891-4f93-9b50-a267c1a9a58b">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="cf06cb33-599e-4dac-9604-cffa4b609ddd"/>
+				</reportElement>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{primer_apellido}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Transparent" x="441" y="42" width="130" height="15" uuid="bfcd87c4-099c-421f-8beb-45e43700662f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5cacee93-136b-4584-aedd-43c482ad023f"/>
+				</reportElement>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{segundo_apellido}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="290" y="103" width="130" height="15" uuid="9539e000-61d6-4436-b669-5fb295b1a73d"/>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Nombres]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Transparent" x="290" y="88" width="130" height="15" uuid="34844dfa-6c2b-44d6-9462-feca890a47dc">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a94e6ffb-1462-48dc-9be7-15d06828fcb4"/>
+				</reportElement>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombres}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Transparent" x="595" y="42" width="130" height="15" uuid="dc4e895d-070e-424d-b820-7c302b7cf33d">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bf6934f1-baa9-434d-be84-bedef4e3aede"/>
+				</reportElement>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tercer_apellido}==null?"":$F{tercer_apellido}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="441" y="103" width="130" height="15" uuid="3fc66783-6025-48c5-a655-0f80fb133ac6"/>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Fecha nacimiento]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Transparent" x="441" y="88" width="130" height="15" uuid="9ccdc127-f88c-4b06-87c1-e6aaab34c732">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="04eb929c-704d-4ae3-89c6-a18e6cca3fa7"/>
+				</reportElement>
+				<box leftPadding="5"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[DATEFORMAT($F{beneficiario_fecha_nacimiento}, "dd-MM-yyyy")]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="595" y="103" width="130" height="15" uuid="037ee711-5ade-4329-9d34-a31fd6c6e8ef"/>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Edad]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="290" y="150" width="130" height="15" uuid="43f420d0-152b-494d-8e04-aac163948591"/>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Género]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Transparent" x="290" y="135" width="130" height="15" uuid="181948fa-01d5-4fed-b950-7e9dc2175c34">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="0d3d6ffa-c677-4fd9-871d-497ba373173f"/>
+				</reportElement>
+				<box leftPadding="5"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{genero}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="441" y="150" width="130" height="15" uuid="e6f51a1f-f2cb-4992-9a04-3178778eb2c0"/>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Telefono]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="595" y="150" width="130" height="15" uuid="219e3d52-18fa-4b78-956e-faa68937caa1"/>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Celular]]></text>
+			</staticText>
+			<textField>
+				<reportElement mode="Transparent" x="595" y="135" width="130" height="15" uuid="4f21401d-21b5-481e-a4af-d64aa671ecd5">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2c4f9666-1165-4f23-90ab-b2f044098181"/>
+				</reportElement>
+				<box leftPadding="5"/>
+				<textFieldExpression><![CDATA[($F{celular}==null || $F{celular}==0)?"-":$F{celular}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="215" y="225" width="274" height="15" uuid="81e9af77-bbd3-4b22-8a09-d8bdb1cdc566"/>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Dirección]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="215" y="210" width="274" height="15" uuid="cf2cc3bd-3e50-4d05-b5fc-196c2b49f995">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="85c03267-8797-4fe7-999a-4c5dfa13c720"/>
+				</reportElement>
+				<box leftPadding="5"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{direccion}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Transparent" x="2" y="225" width="206" height="15" uuid="7c30a6f7-e6b6-434b-9ffa-e15c1866ffae"/>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Pais]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Transparent" x="494" y="225" width="240" height="15" uuid="ad26b386-6d6f-4375-aa4e-e83a44553312"/>
+				<box leftPadding="5"/>
+				<textElement textAlignment="Left">
+					<font size="11"/>
+				</textElement>
+				<text><![CDATA[Pueblo Indigena Originario Campesino (PIOC)]]></text>
+			</staticText>
+			<image>
+				<reportElement stretchType="RelativeToBandHeight" mode="Opaque" x="2" y="39" width="130" height="126" uuid="08a7fff0-bd39-4d37-8538-8acb7ea07e00"/>
+				<imageExpression><![CDATA[$P{urlPhotoBeneficiaria}]]></imageExpression>
+			</image>
+			<textField>
+				<reportElement x="2" y="210" width="206" height="15" uuid="115b0068-bb14-404f-a190-be1ec13e302f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="70f50964-eb70-4b4a-8c43-cb51256a79be"/>
+				</reportElement>
+				<box leftPadding="5"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descripcion_pais}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="494" y="210" width="240" height="15" uuid="98e10cf1-91d7-4000-90dd-026956fac6df">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6e7c11c0-6476-4194-b97a-556493229272"/>
+				</reportElement>
+				<box leftPadding="5"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{pioc}==null?"-":$F{pioc}==true?"Si":"No"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Transparent" x="595" y="88" width="130" height="15" uuid="6c74483c-657f-41ba-b924-a4db28b9de6f">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="04eb929c-704d-4ae3-89c6-a18e6cca3fa7"/>
+				</reportElement>
+				<box leftPadding="5"/>
+				<textElement>
+					<font size="10" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[MONTH(new java.util.Date())<MONTH($F{beneficiario_fecha_nacimiento} )?(YEAR(new java.util.Date() )-YEAR($F{beneficiario_fecha_nacimiento})-1)+" años":(YEAR(new java.util.Date() )-YEAR($F{beneficiario_fecha_nacimiento}))+" años"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement mode="Transparent" x="441" y="135" width="130" height="15" uuid="7814f069-9f0f-4f69-99f1-ce715d2ceb0e">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="2c4f9666-1165-4f23-90ab-b2f044098181"/>
+				</reportElement>
+				<box leftPadding="5"/>
+				<textFieldExpression><![CDATA[($F{telefono}==null || $F{telefono}==0)?"-":$F{telefono}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="132" y="42" width="144" height="15" uuid="c51cc315-d335-42d6-ae8e-8b97115ccde1">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="e6878eb8-2178-4d20-b5da-6edecb609e2e"/>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{tipo_documento}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="28" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="736" height="28" uuid="7704944d-15d8-415d-8275-5ec01a0a7bb6"/>
+				<textElement textAlignment="Center">
+					<font size="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA["2023 AÑO DE LA JUVENTUD HACIA EL BICENTENARIO"+"\n\n"+"Dirección: Zona Central, calle Corneta Mamani entre 20 de Octubre Telf: (591-2) 2426965 - 2417313" +"\n"+"www.bja.gob.bo"+"\n"+"La Paz - Bolivia"]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="10" splitType="Stretch"/>
+	</summary>
+</jasperReport>

@@ -90,7 +90,7 @@ export class CausaComponent implements OnInit {
         swal.fire({
           title: 'Nuevo Registro',
           html:
-          `<b>${response.causa.descripcionCausa}</b> : ${response.mensaje}`,
+          `<b>${response.causa.descripcion}</b> : ${response.mensaje}`,
           icon: 'success',
           confirmButtonColor: '#3085d6',
           confirmButtonText: 'Si'

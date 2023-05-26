@@ -35,6 +35,7 @@
                         <th>Nro.</th>
                         <th>Nombre</th>
                         <th>Abreviatura</th>
+                        <th>Tipo</th>
                         <th>Estado</th>
                         <th>Opciones</th>
                     </tr>
@@ -47,6 +48,19 @@
                         <td>
                           <label class="label label-success" *ngIf="causa.estado">ACTIVO</label>
                           <label class="label label-danger" *ngIf="!causa.estado">INACTIVO</label>
+                        </td>
+                        <td>
+                          <span 
+                          class="badge badge-red"
+                          *ngIf="causa.tipo=='SUSPENCION'">
+                            SUSPENCION
+                          </span>
+
+                          <span 
+                          class="badge badge-purple"
+                          *ngIf="causa.tipo=='GRADUACION'">
+                            GRADUACION
+                          </span>
                         </td>
                         <td>
                             <a
@@ -113,14 +127,34 @@
         <div class="form-group col-md-12">
           <b class="text-danger">*</b><label for="abreviatura">Abreviatura</label>
           <input
-            type="text" [(ngModel)]="causa.abreviatura"
-            name="abreviatura" class="form-control"
-            placeholder="Abreviatura" #abreviatura="ngModel"
+            type="text" 
+            [(ngModel)]="causa.abreviatura"
+            name="abreviatura" 
+            class="form-control"
+            placeholder="Abreviatura" 
+            #abreviatura="ngModel"
             [ngClass]="{'is-invalid': abreviatura?.errors && (abreviatura?.touched || abreviatura?.dirty),
             'is-valid':abreviatura?.valid}"
             (ngModelChange)="causa.abreviatura = $event.toUpperCase()"  required>
           <div class="invalid-feedback">
             <strong *ngIf="abreviatura?.errors?.required">Campo requerido</strong>
+          </div>
+        </div>
+        <div class="form-group col-md-12">
+          <b class="text-danger">*</b><label>Tipo Causa</label>
+          <select 
+          name="tipoCausa"
+          class="form-control"
+          [(ngModel)]="causa.tipo"
+          #tipoCausa="ngModel"
+          [ngClass]="{'is-invalid': tipoCausa?.errors && (tipoCausa?.touched || tipoCausa?.dirty), 'is-valid':tipoCausa?.valid}"
+          required>
+            <option value="">Seleccione opción</option>
+            <option value="SUSPENCION">SUSPENCION</option>
+            <option value="GRADUACION">GRADUACION</option>
+          </select>
+          <div class="invalid-feedback">
+            <strong *ngIf="tipoCausa?.errors?.required">Campo requerido</strong>
           </div>
         </div>
       </div>
