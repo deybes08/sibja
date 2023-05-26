@@ -47,15 +47,15 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService {
     public List<PaqueteHabilitadosDTO> paqueteHabilitadoASedem(String nroDocumento, Date fechaNacimiento) {
 
         List<Object[]> datos = paqueteHabilitadoDao.paqueteHabilitadoASedem(nroDocumento, fechaNacimiento);
-        List<PaqueteHabilitadosDTO> paqueteHabilitados = new ArrayList<PaqueteHabilitadosDTO>();
+        List<PaqueteHabilitadosDTO> paqueteHabilitados = new ArrayList<>();
 
         for (Object[] objeto: datos) {
             PaqueteHabilitadosDTO paqueteHabilitado = new PaqueteHabilitadosDTO();
 
-            paqueteHabilitado.setCodigo_paquete_habilitado(Long.parseLong(objeto[0].toString()));
-            paqueteHabilitado.setTipo_paquete(objeto[1].toString());
+            paqueteHabilitado.setCodigo_paquete_habilitado(Long.valueOf(objeto[0].toString()));
+            paqueteHabilitado.setTipo_paquete(objeto[1].toString());            
             paqueteHabilitado.setNumero_formulario(objeto[2].toString());
-            paqueteHabilitado.setMes_gestacion(Integer.parseInt(objeto[3].toString()));
+            paqueteHabilitado.setMes_gestacion(Integer.valueOf(objeto[3].toString()));
             paqueteHabilitado.setFecha_control_medico(objeto[4].toString());
             paqueteHabilitado.setFecha_limite_del(objeto[5].toString());
             paqueteHabilitado.setFecha_limite_al(objeto[6].toString());
@@ -72,7 +72,7 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService {
             paqueteHabilitado.setPersona_autorizada_fecha_nacimiento(objeto[17].toString());
             paqueteHabilitado.setPersona_autorizada_nombre_completo(objeto[18].toString());
             paqueteHabilitado.setMedico_nombre_completo(objeto[19].toString());
-
+            paqueteHabilitado.setNumero_paquete(Integer.valueOf(objeto[20].toString()));
 
             paqueteHabilitados.add(paqueteHabilitado);
         }

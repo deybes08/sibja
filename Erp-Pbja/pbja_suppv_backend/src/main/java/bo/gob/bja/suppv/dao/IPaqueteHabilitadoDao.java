@@ -52,7 +52,7 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "	when 2 then 6 \n"
             + "	when 3 then 7 \n"
             + "	when 4 then 8 \n"
-            + "end as mes_gestacion, \n"
+            + "end as mes_gestacion,\n"
             + "cs.fecha_control as fecha_control_medico, \n"
             + "cs.fecha_control as fecha_limite_del, \n"
             + "ph.fecha_vigente as fecha_limite_al, \n"
@@ -79,7 +79,7 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "titular.nro_documento as persona_autorizada_documento_identidad, \n"
             + "titular.fecha_nacimiento as persona_autorizada_fecha_nacimiento, \n"
             + "concat(titular.nombres, ' ', titular.primer_apellido, ' ', titular.segundo_apellido, titular.tercer_apellido) as nombre_completo_titular, \n"
-            + "concat(medico.nombres, ' ', medico.primer_apellido, ' ', medico.segundo_apellido, ' ', medico.tercer_apellido) as medico_nombre_completo \n"
+            + "concat(medico.nombres, ' ', medico.primer_apellido, ' ', medico.segundo_apellido, ' ', medico.tercer_apellido) as medico_nombre_completo, ph.numero_paquete \n"
             + "from \n"
             + "nucleo_bono.beneficiario b \n"
             + "inner join nucleo.persona p on \n"
@@ -148,6 +148,6 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "and p.fecha_nacimiento = :fechaNacimiento \n"
             + "and s.numero_formulario_suppv != '' \n"
             + "and s.estado_registro = true \n"
-            + "and s.estado_subsidio = 'ACTIVO'", nativeQuery = true)
+            + "and s.estado_subsidio = 'ACTIVO' order by ph.numero_paquete ", nativeQuery = true)
     public List<Object[]> paqueteHabilitadoASedem(String nroDocumento, Date fechaNacimiento);
 }

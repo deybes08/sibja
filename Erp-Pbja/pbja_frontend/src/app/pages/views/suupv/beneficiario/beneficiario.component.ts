@@ -46,7 +46,6 @@ export class BeneficiarioComponent implements OnInit {
   tipoBeneficiario: TipoBeneficiario;
 
   tituloPanel: string = "BENEFICIARIOS";
-  tituloModalTitular: string = "ASIGNAR TITULAR";
   total: number = 0;
   tituloModal: string;
   estadoBoton: boolean;

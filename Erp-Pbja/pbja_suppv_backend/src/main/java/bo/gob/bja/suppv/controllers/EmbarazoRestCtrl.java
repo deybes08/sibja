@@ -180,9 +180,24 @@ public class EmbarazoRestCtrl {
             Subsidio subsidio = subsidioService.getNroUltimoFormulario();
             nro = Integer.valueOf(subsidio.getNumeroFormularioSuppv());
         } catch (Exception e) {
-
+            System.out.println("error "+e);
         }
-        return Utils.generarNroFormulario(nro).toString();
+        String nroForm = padLeftZeros(Utils.generarNroFormulario(nro).toString(), 8);
+        
+        return nroForm;
+    }
+    
+    public String padLeftZeros(String inputString, int length) {
+        if (inputString.length() >= length) {
+            return inputString;
+        }
+        StringBuilder sb = new StringBuilder();
+        while (sb.length() < length - inputString.length()) {
+            sb.append('0');
+        }
+        sb.append(inputString);
+
+        return sb.toString();
     }
 
     public Boolean verificarNroEmbarazo(Long idPersona, Integer nroEmbarazo) {

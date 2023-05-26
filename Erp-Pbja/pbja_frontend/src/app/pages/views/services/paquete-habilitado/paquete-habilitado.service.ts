@@ -86,4 +86,20 @@ export class PaqueteHabilitadoService {
   getPaqueteHablitado(id: number): Observable<any> {
     return this.http.get<any>(`${this.host}/${id}`);
   }
+
+  servicioSedem(buscarBeneficiario: any): Observable<any> {
+
+    let documento = buscarBeneficiario.nroDocumento;
+    if(buscarBeneficiario.complemento != undefined) {
+      documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
+    }
+
+    return this.http.get<any>(`${this.host}/beneficiarioSedem/${documento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
 }

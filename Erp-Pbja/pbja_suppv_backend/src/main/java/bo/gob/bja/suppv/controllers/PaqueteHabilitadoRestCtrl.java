@@ -335,21 +335,32 @@ public class PaqueteHabilitadoRestCtrl {
 
         List<PaqueteHabilitadosDTO> paqueteHabilitados = null;
         Map<String, Object> response = new HashMap<>();
-
+        
+         try {
+             java.sql.Date.valueOf(fechaNacimiento);
+        } catch (Exception e) {
+            response.put("mensaje", "La fecha de nacimiento no es válida");
+            return new ResponseEntity<>(response,HttpStatus.BAD_REQUEST);
+        }
+        if(nroDocumento==null || "".equals(nroDocumento)){
+            response.put("mensaje", "El nro de documento y la fecha de nacimiento son requeridos");
+            return new ResponseEntity<>(response,HttpStatus.BAD_REQUEST);
+        }else{
+        
+        }    
         //spliter
         String[] fn = fechaNacimiento.split("-");
-        String anioFn = fn[0]; // anio
+        String anioFn = fn[2]; // anio
         String mesFn = fn[1]; // mes
-        String diaFn = fn[2]; // dia
+        String diaFn = fn[0]; // dia
 
         fechaNacimiento = diaFn + "-" + mesFn + "-" + anioFn;
 
         LocalDate fechaNacimientoBeneficiaria = LocalDate.parse(fechaNacimiento);
 
         try {
-
-            paqueteHabilitados = paquetehabilitadoService.paqueteHabilitadoASedem(nroDocumento, java.sql.Date.valueOf(fechaNacimientoBeneficiaria));
-
+            paqueteHabilitados = paquetehabilitadoService.paqueteHabilitadoASedem(nroDocumento, java.sql.Date.valueOf(fechaNacimientoBeneficiaria));   
+            
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
@@ -358,8 +369,8 @@ public class PaqueteHabilitadoRestCtrl {
         if (paqueteHabilitados == null) {
             response.put("mensaje", "El ID: ".concat(nroDocumento).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
-        }
-
+        }        
+        
         return new ResponseEntity<>(paqueteHabilitados, HttpStatus.OK);
     }
     
