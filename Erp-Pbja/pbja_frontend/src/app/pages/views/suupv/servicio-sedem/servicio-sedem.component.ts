@@ -21,9 +21,6 @@ export class ServicioSedemComponent implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.buscarBeneficiario.nroDocumento = "9095580";
-    this.buscarBeneficiario.fechaNacimiento = "1990-12-01";
-    this.getServicio();
   }
 
   getServicio(){
