@@ -3,14 +3,14 @@
   <form class="form-horizontal form-bordered" name="beneficiario" > 
     <div class="form-group row p-b-5">
 
-      <span class="col-md-6 p-l-5 p-r-5"><h5 class="m-b-0"> Datos de la Beneficiaria </h5></span>
-      <label class="col-md-6 col-form-label p-5">Establecimiento : {{dbeneficiario.establecimiento}}</label>
+      <span class="col-md-4 p-l-5 p-r-5"><h5 class="m-b-0"> Datos de la Beneficiaria </h5></span>
+      <!-- <label class="col-md-8 col-form-label p-5">Establecimiento : {{dbeneficiario.establecimiento}}</label> -->
 
-      <label class="col-md-6 col-form-label p-5">Nombre Completo : {{dbeneficiario.nombreCompleto}}</label>
-      <label class="col-md-4 col-form-label p-5">Documento Identidad : {{dbeneficiario.documentoIdentidad}}</label>
+      <!-- <label class="col-md-4 col-form-label p-5">Nombre Completo : {{dbeneficiario.nombreCompleto}}</label>         -->
+      <!-- <label class="col-md-4 col-form-label p-5">Documento Identidad : {{dbeneficiario.documentoIdentidad}}</label> -->
 
-      <div class="col-md-2 text-right p-5">
-        <button class="btn btn-warning m-l-5 btn-sm" type="button" (click)="volver()" title="Cancelar Correccion de Formulario"><i class="fa fa-arrow-alt-circle-left"></i> </button>  
+      <div class="col-md-4 text-right p-5">
+        <button class="btn btn-warning m-l-5 btn-sm" type="button" (click)="volver()" title="Cancelar Correccion de Formulario"><i class="fa fa-arrow-alt-circle-left"></i> Cancelar </button>  
       </div>     
 
     </div>
@@ -46,30 +46,26 @@
                   <tr *ngFor="let formularioSuppv of dFormularioSuppvDTO.detalleFormulario; let i = index">
                       <td>{{i + 1}}</td>
                       <td> <b class="text-info"> {{formularioSuppv.nroFormulario}}</b> </td> 
-                      <td> {{formularioSuppv.beneficiario}}</td>  
-                      <td> {{formularioSuppv.nroEmbarazo}}</td>    
+                      <td> {{formularioSuppv.beneficiaria}}</td>  
+                      <td> {{formularioSuppv.embarazo}}</td>    
                       <td> {{formularioSuppv.departamento}}</td>  
                       <td> {{formularioSuppv.municipio}}</td>    
-                      <td> <b class="text-warning" *ngIf="formularioSuppv.paquete1 !== '1900-01-01'" > {{formularioSuppv.paquete1}} </b> 
-                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv,'paq1')" title="Paquete Nro 1" *ngIf="mostrar && formularioSuppv.paquete1 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
+                      <td> <b class="text-warning"> {{formularioSuppv.paq1}} </b> 
+                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv,'paq1')" title="Paquete Nro 1" *ngIf="mostrar && formularioSuppv.paq1 !== '' "><i class="fa fa-check-circle"></i> Elegir </a> 
                       </td>    
-                      <td> <b class="text-warning" *ngIf="formularioSuppv.paquete2 !== '1900-01-01'" > {{formularioSuppv.paquete2}} </b> 
-                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv,'paq2')" title="Paquete Nro 2" *ngIf="mostrar && formularioSuppv.paquete2 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
+                      <td> <b class="text-warning"> {{formularioSuppv.paq2}} </b> 
+                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv,'paq2')" title="Paquete Nro 2" *ngIf="mostrar && formularioSuppv.paq2 !== '' "><i class="fa fa-check-circle"></i> Elegir </a> 
                       </td>
-                      <td> <b class="text-warning" *ngIf="formularioSuppv.paquete3 !== '1900-01-01'" > {{formularioSuppv.paquete3}} </b> 
-                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv,'paq3')" title="Paquete Nro 3" *ngIf="mostrar && formularioSuppv.paquete3 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
+                      <td> <b class="text-warning"> {{formularioSuppv.paq3}} </b> 
+                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv,'paq3')" title="Paquete Nro 3" *ngIf="mostrar && formularioSuppv.paq3 !== '' "><i class="fa fa-check-circle"></i> Elegir </a> 
                       </td>
-                      <td> <b class="text-warning" *ngIf="formularioSuppv.paquete4 !== '1900-01-01'" > {{formularioSuppv.paquete4}} </b> 
-                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv,'paq4')" title="Paquete Nro 4" *ngIf="mostrar && formularioSuppv.paquete4 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
+                      <td> <b class="text-warning"> {{formularioSuppv.paq4}} </b> 
+                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv,'paq4')" title="Paquete Nro 4" *ngIf="mostrar && formularioSuppv.paq4 !== '' "><i class="fa fa-check-circle"></i> Elegir </a> 
                       </td>
-                      <td>   
-                        <span class="f-s-10 label" [ngClass]="{'label-success': formularioSuppv.transferido == 'SI', 'label-warning': formularioSuppv.transferido == 'NO'}" > 
-                          {{formularioSuppv.transferido}}
-                        </span>
-                      </td>    
+                      <td> {{formularioSuppv.trasferido}}</td>    
                       <td>
-                        <span class="f-s-10 label label-success" *ngIf="formularioSuppv.saneado == 'SI'"> Saneado </span>       
-                        <span class="f-s-10 label label-danger" *ngIf="formularioSuppv.saneado == 'NO'"> No Saneado </span>               
+                        <span class="f-s-10 label label-success" *ngIf="formularioSuppv.saneado == 'Si'"> Saneado </span>       
+                        <span class="f-s-10 label label-danger" *ngIf="formularioSuppv.saneado == 'No'"> No Saneado </span>               
                       </td>    
                   </tr>  
               </tbody>
@@ -89,20 +85,6 @@
 <hr class="m-t-5 m-b-5">
 
 <panel title="Nuevo Registro de Formulario Suppv" variant="success" panelClass="m-0" bodyClass="p-5" noDate="false" *ngIf="mostrar">
-
-  <div class="col-md-12">
-    <div class="note note-warning">
-      <div class="note-icon"><i class="fa fa-lightbulb"></i></div>
-      <div class="note-content">
-        <h4><b>Declaracion Jurada</b></h4>
-        <p>En calidad de servidor público dependiente del Ministerio de Salud y Deportes, declaro de manera voluntaria, que los datos proporcionados,
-          por mi persona, dentro del presente registro son fidedignos, los mismos que tendrán la única finalidad de actualizar la base de datos de
-          Recursos Humanos del Ministerio de Salud y Deportes. <br>
-          En el marco de las atribuciones y competencias conferidas al Ministerio de Salud y Deportes autorizo a esta cartera de estado aplicar las
-          sanciones pertinentes, si mi persona incurre en falta a la veracidad de la información proporcionada.</p>
-      </div>
-    </div>
-  </div>
 
   <form class="form-horizontal form-bordered" name="formularioSuppv" #formularioSuppv="ngForm">  
     <div class="form-group row">
@@ -189,22 +171,18 @@
                       <th>Medico</th>       
                       <th>Tipo Calculo</th> 
                       <th>Estado</th> 
-                      <th>Opcion</th> 
                   </tr>
               </thead>
               <tbody>
                   <tr *ngFor="let formulario of dFormularioNuevoSuppv.paquetes; let i = index">
                       <td>{{formulario.nroPaq}}</td>
                       <td> <b class="text-info"> {{formulario.fechaControl}}</b> </td> 
-                      <td> {{formulario.establecimiento}}</td>
+                      <!-- <td> {{formulario.establecimiento}}</td>   -->
                       <td> {{formulario.medico}}</td>    
                       <td> {{formulario.tipoCalculo}}</td>  
                       <td>
                         <span class="f-s-10 label label-success"> <i class="fa fa-check-circle"></i> Verificado </span>                 
                       </td>    
-                      <td>
-                        <a href="javascript:void(0)" class="btn btn-sm btn-danger" (click)="quitar(formulario)" title="Quitar"><i class="fa fa-trash"></i></a>
-                      </td>
                   </tr>  
               </tbody>
           </table>
@@ -213,6 +191,19 @@
   </div> 
 
   <div class="row">  
+    <div class="col-md-12">
+      <div class="note note-warning">
+        <div class="note-icon"><i class="fa fa-lightbulb"></i></div>
+        <div class="note-content">
+          <h4><b>Declaracion Jurada</b></h4>
+          <p>En calidad de servidor público dependiente del Ministerio de Salud y Deportes, declaro de manera voluntaria, que los datos proporcionados,
+            por mi persona, dentro del presente registro son fidedignos, los mismos que tendrán la única finalidad de actualizar la base de datos de
+            Recursos Humanos del Ministerio de Salud y Deportes. <br>
+            En el marco de las atribuciones y competencias conferidas al Ministerio de Salud y Deportes autorizo a esta cartera de estado aplicar las
+            sanciones pertinentes, si mi persona incurre en falta a la veracidad de la información proporcionada.</p>
+        </div>
+      </div>
+    </div>
     <div class="col-md-12 text-right">
       <button class="btn btn-success m-l-5 btn-xs" type="button" (click)="guardarFormulario()" title="Guardar Nuevo Formulario"><i class="fa fa-check-circle"></i> Guardar </button>
       <button class="btn btn-danger m-l-5 btn-xs" type="button" (click)="cancelarFormulario()" title="Cancelar Formulario"><i class="fa fa-check-circle"></i> Cancelar </button>    

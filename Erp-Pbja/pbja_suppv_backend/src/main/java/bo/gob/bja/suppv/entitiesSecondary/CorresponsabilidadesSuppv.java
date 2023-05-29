@@ -36,6 +36,7 @@ public class CorresponsabilidadesSuppv implements Serializable{
     private Integer talla;
     @Column(name = "ARO")
     private Integer aro;
+    private String diagnostico;
     
     
     

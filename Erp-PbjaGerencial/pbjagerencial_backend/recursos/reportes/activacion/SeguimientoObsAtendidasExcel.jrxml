@@ -313,30 +313,6 @@ where a.MesActivacion=  $P{mesActFin}  and  a.Gestion = $P{gestion}]]>
 			<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.FreeLayout"/>
 			<subreport>
 				<reportElement x="0" y="30" width="1029" height="40" uuid="e09ebf92-73d3-4726-868d-3b28db466ba6"/>
-				<subreportParameter name="departamento">
-					<subreportParameterExpression><![CDATA[$P{departamento}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="establecimiento">
-					<subreportParameterExpression><![CDATA[$P{establecimiento}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="gestion">
-					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="mesActFin">
-					<subreportParameterExpression><![CDATA[$P{mesActFin}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="mesActInicio">
-					<subreportParameterExpression><![CDATA[$P{mesActInicio}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="provincia">
-					<subreportParameterExpression><![CDATA[$P{provincia}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="municipio">
-					<subreportParameterExpression><![CDATA[$P{municipio}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="redSalud">
-					<subreportParameterExpression><![CDATA[$P{redSalud}]]></subreportParameterExpression>
-				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
 				<subreportExpression><![CDATA["recursos/reportes/activacion/SeguimientoObsAtendidasBeneficiarioExcel.jasper"]]></subreportExpression>
 			</subreport>
@@ -360,30 +336,6 @@ where a.MesActivacion=  $P{mesActFin}  and  a.Gestion = $P{gestion}]]>
 			</textField>
 			<subreport>
 				<reportElement positionType="Float" x="2" y="112" width="1029" height="40" uuid="2e2a7ad5-2416-45d2-8d84-af924e6c6c8c"/>
-				<subreportParameter name="mesActInicio">
-					<subreportParameterExpression><![CDATA[$P{mesActInicio}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="mesActFin">
-					<subreportParameterExpression><![CDATA[$P{mesActFin}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="gestion">
-					<subreportParameterExpression><![CDATA[$P{gestion}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="departamento">
-					<subreportParameterExpression><![CDATA[$P{departamento}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="provincia">
-					<subreportParameterExpression><![CDATA[$P{provincia}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="municipio">
-					<subreportParameterExpression><![CDATA[$P{municipio}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="redSalud">
-					<subreportParameterExpression><![CDATA[$P{redSalud}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="establecimiento">
-					<subreportParameterExpression><![CDATA[$P{establecimiento}]]></subreportParameterExpression>
-				</subreportParameter>
 				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
 				<subreportExpression><![CDATA["recursos/reportes/activacion/SeguimientoObsAtendidasTitularExcel.jasper"]]></subreportExpression>
 			</subreport>

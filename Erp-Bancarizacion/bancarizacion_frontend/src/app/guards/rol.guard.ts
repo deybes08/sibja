@@ -1,8 +1,9 @@
 import { Injectable } from '@angular/core';
-import { ActivatedRouteSnapshot, CanActivate, Router, RouterStateSnapshot, UrlTree } from '@angular/router';
+import { CanActivate, ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree, Router } from '@angular/router';
 import { Observable } from 'rxjs';
-import swal from 'sweetalert2';
 import { LoginService } from '../pages/views/login/login.service';
+import swal from 'sweetalert2';
+import { environment } from '../../environments/environment';
 @Injectable({
   providedIn: 'root'
 })
@@ -17,7 +18,10 @@ export class RolGuard implements CanActivate {
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 
     if (!this.loginService.isAuthenticated()) {
-      this.loginService.logout();
+
+      this.loginService.guardarcliente();
+      window.location.href= environment.host_login;
+      //this.router.navigate(['login']);
       return false;
     }
 

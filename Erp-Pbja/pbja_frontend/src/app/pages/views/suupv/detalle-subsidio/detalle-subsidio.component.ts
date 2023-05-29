@@ -34,7 +34,7 @@ export class DetalleSubsidioComponent implements OnInit {
 
   tituloPanel: string = 'Detalle Subsidio';
   tituloModalPaquete: string = 'Nuevo paquete';
-  tituloFinalizarSubsidio: string = 'Finalizar subsidio'; 
+  tituloFinalizarSubsidio: string = 'Graduación'; 
   tituloSuspenderSubsidio: string = 'Causales de baja';
   reporteUrl: string;
   tituloReporte: string = 'Reporte ticket subsidio';
@@ -64,6 +64,7 @@ export class DetalleSubsidioComponent implements OnInit {
   fechaControlCorrecta:boolean = true;
   tipoAreas: TipoArea[];
   aceptar: boolean = false;
+  causasGraduacion:any;
 
   constructor(
     private ngModal:NgbModal,
@@ -111,8 +112,14 @@ export class DetalleSubsidioComponent implements OnInit {
   } 
 
   getCausas() {
-    this.causaService.getAllCausaActivos().subscribe((response) => {     
+    this.causaService.getAllCausaActivos("SUSPENCION").subscribe((response) => {     
       this.causas = response;
+    });
+  } 
+
+  getCausasGraduacion() {
+    this.causaService.getAllCausaActivos("GRADUACION").subscribe((response) => {     
+      this.causasGraduacion = response;
     });
   } 
 
@@ -175,6 +182,7 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   finalizarSubsidio(mFinalizar) {
+    this.getCausasGraduacion();
     this.ngModal.open(mFinalizar, this.modalOptions);
   }
 
@@ -307,7 +315,7 @@ export class DetalleSubsidioComponent implements OnInit {
       this.router.navigate(
         [`/administradorSuppv/${this.idpersona}`]      
       );      
-    });  
+    }); 
   }
 
   suspender(){

@@ -43,8 +43,6 @@ public class AsignacionTitularSuppv implements Serializable {
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_titular")
     private Titular titular;
-
-    private Boolean estado;
     
     /**
      * ******************AUDITORIA*******************************
@@ -73,7 +71,6 @@ public class AsignacionTitularSuppv implements Serializable {
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
-        estado = true;
     }
 
     @PreUpdate

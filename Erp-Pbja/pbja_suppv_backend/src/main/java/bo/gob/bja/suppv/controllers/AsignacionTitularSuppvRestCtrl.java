@@ -21,6 +21,9 @@ import bo.gob.bja.suppv.services.IAsignacionTitularSuppvService;
 import bo.gob.bja.suppv.services.IPersonaService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ITitularService;
+import java.time.LocalDate;
+import java.time.Period;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -45,7 +48,6 @@ public class AsignacionTitularSuppvRestCtrl {
     public ResponseEntity<?> create(@RequestBody AsignacionTitularSuppvDTO asignacionTitularSuppvDTO) {
 
         Map<String, Object> response = new HashMap<>();
-        
         if(cambiosPermitidos(asignacionTitularSuppvDTO.getIdSubsidio())){                
             AsignacionTitularSuppv asignacionTitularSuppvNew = null;
             try {
@@ -60,12 +62,12 @@ public class AsignacionTitularSuppvRestCtrl {
 
                 AsignacionTitularSuppv titulares = asignacionTitularSuppvService.findAsignacionTitularSuppvByIdSubsidio(asignacionTitularSuppvDTO.getIdSubsidio());
                 if (titulares != null) {
-                    titulares.setEstado(Boolean.FALSE);
+                    titulares.setEstadoRegistro(Boolean.FALSE);
                     asignacionTitularSuppvService.save(titulares);
                 }
 
                 asignacionTitularSuppv.setTitular(titularNew);
-                asignacionTitularSuppv.setEstado(Boolean.TRUE);
+                asignacionTitularSuppv.setEstadoRegistro(Boolean.TRUE);
                 asignacionTitularSuppv.setSubsidio(subsidio);
 
                 asignacionTitularSuppvNew = asignacionTitularSuppvService.save(asignacionTitularSuppv);
@@ -88,44 +90,49 @@ public class AsignacionTitularSuppvRestCtrl {
     public ResponseEntity<?> createUsuario(@RequestBody Persona persona, @PathVariable Long idSubsidio) {                               
 
         Map<String, Object> response = new HashMap<>();
+        if(verificaFechaNacPermitida(persona.getFechaNacimiento().toString())){            
         
-        if(cambiosPermitidos(idSubsidio)){
-            Persona personaNew = null;
-            Titular titularNew = null;
-            Titular titular = new Titular();
-            AsignacionTitularSuppv asignacionTitularSuppvNew = null;
-            AsignacionTitularSuppv asignacionTitularSuppv = new AsignacionTitularSuppv();
-            
-            try {
-                Subsidio subsidio = subsidioService.findById(idSubsidio);
+            if(cambiosPermitidos(idSubsidio)){
+                Persona personaNew = null;
+                Titular titularNew = null;
+                Titular titular = new Titular();
+                AsignacionTitularSuppv asignacionTitularSuppvNew = null;
+                AsignacionTitularSuppv asignacionTitularSuppv = new AsignacionTitularSuppv();
 
-                AsignacionTitularSuppv titulares = asignacionTitularSuppvService.findAsignacionTitularSuppvByIdSubsidio(idSubsidio);
-                if (titulares != null) {
-                    titulares.setEstado(Boolean.FALSE);
-                    asignacionTitularSuppvService.save(titulares);
+                try {
+                    Subsidio subsidio = subsidioService.findById(idSubsidio);
+
+                    AsignacionTitularSuppv titulares = asignacionTitularSuppvService.findAsignacionTitularSuppvByIdSubsidio(idSubsidio);
+                    if (titulares != null) {
+                        titulares.setEstadoRegistro(Boolean.FALSE);
+                        asignacionTitularSuppvService.save(titulares);
+                    }
+
+                    persona.setType_class("TITULAR");
+                    personaNew = personaService.save(persona);
+                    titular.setPersona(personaNew);
+                    titularNew = titularService.save(titular);
+                    asignacionTitularSuppv.setEstadoRegistro(Boolean.TRUE);
+                    asignacionTitularSuppv.setTitular(titularNew);
+                    asignacionTitularSuppv.setSubsidio(subsidio);
+                    asignacionTitularSuppvNew = asignacionTitularSuppvService.save(asignacionTitularSuppv);
+
+                } catch (DataAccessException e) {
+                    response.put("mensaje", "Error al realizar la consulta en la base de datos");
+                    response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                    return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
                 }
-
-                persona.setType_class("TITULAR");
-                personaNew = personaService.save(persona);
-                titular.setPersona(personaNew);
-                titularNew = titularService.save(titular);
-                asignacionTitularSuppv.setEstado(Boolean.TRUE);
-                asignacionTitularSuppv.setTitular(titularNew);
-                asignacionTitularSuppv.setSubsidio(subsidio);
-                asignacionTitularSuppvNew = asignacionTitularSuppvService.save(asignacionTitularSuppv);
-
-            } catch (DataAccessException e) {
-                response.put("mensaje", "Error al realizar la consulta en la base de datos");
-                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-                return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-            }
-            response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
-            response.put("personaAutorizada", asignacionTitularSuppvNew);
-            return new ResponseEntity<>(response, HttpStatus.CREATED);        
+                response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+                response.put("personaAutorizada", asignacionTitularSuppvNew);
+                return new ResponseEntity<>(response, HttpStatus.CREATED);        
+            }else{
+                response.put("mensaje", "La consulta no es permitida");
+                return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+            } 
         }else{
-            response.put("mensaje", "La consulta no es permitida");
+            response.put("mensaje", "La fecha de nacimiento no es permitada. La persona debe ser mayor de edad");
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
-        }        
+        }
     }
 
     @GetMapping("/asignacionTitularSuppv/listarAnterioresTitulares/{id}")
@@ -143,6 +150,18 @@ public class AsignacionTitularSuppvRestCtrl {
            }
         }       
         return true;
+    }
+    
+    public Boolean verificaFechaNacPermitida(String fechaNacimiento){
+        DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+        LocalDate fechaNac = LocalDate.parse(fechaNacimiento, fmt);
+        LocalDate ahora = LocalDate.now();
+
+        Period periodo = Period.between(fechaNac, ahora);
+        if(periodo.getYears()>=18){
+            return true;
+        }
+        return false;
     }
 
 }

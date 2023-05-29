@@ -66,7 +66,7 @@ export class CausaService {
     );
   }
 
-  getAllCausaActivos(): Observable<Causa[]> {
-    return this.http.get<Causa[]>(`${this.host}/activos`);
+  getAllCausaActivos(tipo:string): Observable<Causa[]> {
+    return this.http.get<Causa[]>(`${this.host}/activos/${tipo}`);
   }
 }

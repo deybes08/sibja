@@ -49,7 +49,7 @@ public class CausaServiceImpl implements ICausaService{
     }
 
     @Override
-    public List<Causa> findByEstadoTrue() {
-        return causaDao.findByEstadoTrue();
+    public List<Causa> findByEstadoTrueAndTipo(String tipo) {
+        return causaDao.findByEstadoTrueAndTipo(tipo);
     }
 }

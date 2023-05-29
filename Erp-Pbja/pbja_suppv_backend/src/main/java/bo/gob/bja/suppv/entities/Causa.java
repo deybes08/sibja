@@ -9,5 +9,6 @@ import lombok.Data;
 @Entity
 @Table(name = "causa", schema = "subsidio")
 public class Causa extends Parametricas {
-
+    
+    private String tipo;
 }

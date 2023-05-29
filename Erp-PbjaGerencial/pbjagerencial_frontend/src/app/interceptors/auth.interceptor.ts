@@ -1,11 +1,11 @@
-import { HttpEvent, HttpHandler, HttpInterceptor, HttpRequest } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { Router } from '@angular/router';
-import { Observable, throwError } from 'rxjs';
-import { catchError } from 'rxjs/operators';
-import swal from 'sweetalert2';
-import { environment } from '../../environments/environment';
+import { HttpInterceptor, HttpRequest, HttpHandler, HttpEvent, HttpResponse } from '@angular/common/http';
 import { LoginService } from '../pages/views/login/login.service';
+import { Observable ,throwError} from 'rxjs';
+import {catchError} from 'rxjs/operators';
+import swal from 'sweetalert2';
+import { Router } from '@angular/router';
+import { environment } from '../../environments/environment';
 
 @Injectable()
 export class AuthInterceptor implements HttpInterceptor {
@@ -19,8 +19,11 @@ export class AuthInterceptor implements HttpInterceptor {
                 if(e.status == 401){
                     if(!this.loginService.isAuthenticated()){
                         this.loginService.logout();
+                        this.loginService.guardarcliente();
                     } 
-                     window.location.href = environment.host_login +"/",true;
+                     window.location.href = environment.host_login;
+                    
+                    //this.router.navigate(['login']);
                 }
 
                 if(e.status == 403){

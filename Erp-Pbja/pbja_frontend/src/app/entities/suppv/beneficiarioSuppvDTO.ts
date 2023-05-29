@@ -1,15 +1,14 @@
-import { FormularioSuppvDTO } from "./formularioSuppvDTO";
+import { FormulariosSuppvDTO } from "./formulariosSuppvDTO";
 
 export class BeneficiarioSuppvDTO {
 
-    idMadre : number;
-    nombreCompleto : string;
+    id : number;
     documentoIdentidad : string;
-    embarazos: number;
-    formulariosPendientes: string;
-    idestablecimiento: number;
-    codigo: string;
-    formularios : FormularioSuppvDTO [];
+    nombreCompleto: string;
+    nroEmbarazos: number;
+    nroFormularios: string;
+    idCentroSalud: number;
+    formularios : FormulariosSuppvDTO [];
 
 
 }

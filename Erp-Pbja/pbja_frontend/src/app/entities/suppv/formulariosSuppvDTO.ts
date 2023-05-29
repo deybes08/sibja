@@ -1,12 +1,11 @@
 import { DetalleFormularioSuppvDTO } from "./detalleFormularioSuppvDTO";
 
-export class FormularioSuppvDTO {
+export class FormulariosSuppvDTO {
 
-    idSuppv: number;
     nroFormulario: number;
     nroEmbarazo: number;
-    fum : Date;
-    centroSalud  : string;
+    fum : string;
+    establecimiento  : string;
     medico : string;
     detalleFormulario : DetalleFormularioSuppvDTO[];
 }

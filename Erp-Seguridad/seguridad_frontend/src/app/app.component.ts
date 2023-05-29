@@ -15,12 +15,9 @@ export class AppComponent implements OnInit {
 
   pageSettings;
 
-  authenticate: boolean = false;
-
   ngOnInit() {
     // page settings
     this.pageSettings = pageSettings;
-    this.authenticate = this.loginService.isAuthenticated();
   }
 
 	// window scroll

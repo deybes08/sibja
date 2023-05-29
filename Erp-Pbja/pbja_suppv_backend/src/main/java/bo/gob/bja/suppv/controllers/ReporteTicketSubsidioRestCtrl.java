@@ -51,7 +51,7 @@ public class ReporteTicketSubsidioRestCtrl {
                                     @PathVariable Long id,
                                     @PathVariable Long idSubsidio) throws JRException, IOException, SQLException {
 
-        Path dirlogo = Paths.get(rutalogo).resolve("logo.jpeg").toAbsolutePath();
+        Path dirlogo = Paths.get(rutalogo).resolve("subsidio.png").toAbsolutePath();
 
         Path reporte = Paths.get(rutareporte + "/ticket").resolve("ticketPos.jrxml").toAbsolutePath();
         File file = ResourceUtils.getFile(reporte.toString());
