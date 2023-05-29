@@ -234,7 +234,7 @@ export class BeneficiarioComponent implements OnInit {
       this.getBeneficiario();
       swal.fire(
         "Nuevo Registro",
-        `<b>${response.beneficiario.nombres} ${response.beneficiario.primerApellido} ${response.beneficiario.segundoApellido} ${response.beneficiario.tercerApellido}</b> : ${response.mensaje}`,
+        `<b>${response.beneficiario.nombres} ${response.beneficiario.primerApellido} ${response.beneficiario.segundoApellido!=null?response.beneficiario.segundoApellido:''} ${response.beneficiario.tercerApellido!=null?response.beneficiario.tercerApellido:'' } </b> : ${response.mensaje}`,
         "success"
       );
     });
