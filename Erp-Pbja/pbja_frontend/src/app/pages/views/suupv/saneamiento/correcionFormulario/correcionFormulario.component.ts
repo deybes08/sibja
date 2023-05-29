@@ -1,5 +1,4 @@
-import { CentroSalud } from './../../../../../entities/centroSalud';
-import { Component, OnInit } from '@angular/core';
+import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipoArea } from '../../../../../entities/suppv/TipoArea';
 import { Departamento } from '../../../../../entities/departamento';
@@ -11,18 +10,32 @@ import { DepartamentoService } from '../../../services/departamento/departamento
 import { MunicipioService } from '../../../services/municipio/municipio.service';
 import { TipoAreaService } from '../../tipo-area/tipo-area.service';
 import { SaneamientoService } from '../saneamiento.service';
-import Swal from 'sweetalert2';
+import swal from 'sweetalert2';
+import { BeneficiarioService } from '../../beneficiario/beneficiario.service';
+import { BeneficiarioSuppvDTO } from '../../../../../entities/suppv/beneficiarioSuppvDTO';
+import { Beneficiario } from '../../../../../entities/bja/beneficiario';
+import { BuscarBeneficiario } from '../../../../../entities/suppv/Parametros/buscarBeneficiario';
+import { NgbDateStruct, NgbModal, NgbModalOptions, NgbDatepickerI18n, NgbDateParserFormatter } from "@ng-bootstrap/ng-bootstrap";
+import { TipoDocumentoService } from '../../../services/tipo-documento/tipo-documento.service';
+import { GeneroService } from '../../../services/genero/genero.service';
+import { PaisService } from '../../../services/pais/pais.service';
+import { TipoDocumento } from '../../../../../entities/tipodocumento';
+import { Genero } from '../../../../../entities/genero';
+import { Pais } from '../../../../../entities/pais';
 
 @Component({
   selector: 'app-correcionFormulario',
-  templateUrl: './correcionFormulario.component.html'
+  templateUrl: './correcionFormulario.component.html',
+  styles: [`nz-select {
+    width: 50%;
+  }`]
 })
-export class CorrecionFormularioComponent implements OnInit {
+export class CorrecionFormularioComponent implements OnInit{
 
   tituloPanel: String = "Correccion de Formulario";
   dusuario: Usuario = new Usuario();
   dFormularioSuppvDTO: FormularioSuppvDTO;
-  dbeneficiario;
+  dbeneficiario: BeneficiarioSuppvDTO;
   dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbarazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
   mostrar: Boolean = false; 
   ddepartamentos: Departamento[];
@@ -31,11 +44,39 @@ export class CorrecionFormularioComponent implements OnInit {
   dmunicipio: Municipio;
   dtipoAreas: TipoArea[];
   dtipoArea: TipoArea;
+  verFormulario: Boolean = false; 
 
-  constructor(private loginService : LoginService, private departamentoService: DepartamentoService,
+  buscarBeneficiario: BuscarBeneficiario = new BuscarBeneficiario();
+  beneficiario: Beneficiario = new Beneficiario();
+  edadPersona: string;
+  menorDeEdadMensaje: string;
+  origen: string;
+  modalOptions: NgbModalOptions;
+  tituloModal: string;
+  tipoDocumentos: TipoDocumento[];
+  generos: Genero[];
+  paises: Pais[];
+  verElementosComplemento: Boolean = false;
+  verElementosExpedido: Boolean = false;
+  verElementosExtranjero: Boolean = false;
+
+  @ViewChild('verificar', { static: false }) modverificar;
+
+  constructor(private loginService : LoginService, private ngModal: NgbModal, private departamentoService: DepartamentoService,
     private saneamientoService: SaneamientoService, private router: Router, private municipioService: MunicipioService,
-    private tipoAreaService: TipoAreaService) { }
+    private tipoAreaService: TipoAreaService, private beneficiarioService: BeneficiarioService,
+    private tipoDocumentoService: TipoDocumentoService,private generoService: GeneroService,
+    private paisService: PaisService) { 
 
+      this.modalOptions = {
+        backdrop: "static",
+        backdropClass: "customBackdrop",
+        keyboard: false,
+        size: "xl",
+      };
+    }
+
+  
   ngOnInit() {
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
 
@@ -43,13 +84,150 @@ export class CorrecionFormularioComponent implements OnInit {
     if(params.key == undefined){
       this.router.navigate(['saneamiento'])
     }
-    this.dFormularioSuppvDTO = params.data;
-    this.dbeneficiario = params.params;
-    console.log(this.dFormularioSuppvDTO)
+
+    this.dFormularioSuppvDTO = params.formulario;
+    this.dbeneficiario = params.beneficiario;
+
+    console.info('Formulario',this.dFormularioSuppvDTO)
+    console.info('beneficiario',this.dbeneficiario)
+
+    this.getBeneficiario()
   }
 
   volver(){
     this.router.navigate(['saneamiento']);
+  }
+
+  getBeneficiario() {
+
+    this.buscarBeneficiario.nroDocumento = this.dbeneficiario.documentoIdentidad;
+    this.buscarBeneficiario.complemento = undefined;
+    this.buscarBeneficiario.fechaNacimiento = this.dbeneficiario.fechaNacimiento;
+
+    if (this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != undefined) {
+
+      this.beneficiarioService.getGestanteV3(this.buscarBeneficiario)
+      .subscribe((response) => { 
+        if(response.origen == 'Postgres') {
+          //beneficiario registrado
+          this.verFormulario=true;
+        } else {
+          //beneficiario no registrado
+          this.verFormulario=false;
+
+          if(response.repetido=='si'){
+            swal.fire(
+              "Alerta - Registro Repetido",
+              `${response.mensaje}`,
+              "warning"
+            );
+          }else{
+            console.info('beneficiarioGestante',response)
+            this.beneficiario= response.beneficiario[0]; 
+            this.edadPersona = response.edadCadena;
+            this.menorDeEdadMensaje = response.menorDeEdadMensaje;
+            this.origen = response.origen;
+            this.verificarGestante(this.beneficiario, this.modverificar);
+          }
+        }   
+      });
+    }
+    else {
+      swal.fire(
+        "Alerta!!",
+        `<b>Los campos</b> : Número de documento y Fecha de nacimiento no deben estar vacios`,
+        "warning"
+      );
+    }    
+  }
+
+  getAllTipoDocumentos() {
+    this.tipoDocumentoService.getAllTipoDocumentos().subscribe((response) => {
+      this.tipoDocumentos = response.filter(persona => persona.tipoDocumento != 'PASAPORTE');
+    });
+  }
+
+  getAllGenero() {
+    this.generoService.getAllGenero().subscribe((response) => {
+      this.generos = response;
+    });
+  }
+
+  getAllPais() {
+    this.paisService.getAllPais()
+    .subscribe((response) => {
+      this.paises = response;
+    });
+  }
+
+  compararTipoDocumento(o1: TipoDocumento, o2: TipoDocumento): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idTipoDocumento === o2.idTipoDocumento;
+  }
+
+  compararGenero(o1: Genero, o2: Genero): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
+  }
+
+  compararPais(o1: Pais, o2: Pais): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idPais === o2.idPais;
+  }
+
+  verificarGestante(item, verificar) {
+    this.getAllTipoDocumentos();
+    this.getAllGenero();
+    this.getAllPais();
+    this.tituloModal = "Verificar Datos de la Gestante";
+    this.beneficiario = item;  
+
+    if(this.origen!='Postgres') {
+      this.beneficiario.tipoDocumento = null;
+      this.beneficiario.pais = null;
+      this.beneficiario.pioc = null;
+    } else {
+      this.beneficiario = item;
+    }
+
+    this.ngModal.open(verificar, this.modalOptions);   
+  }
+
+  validarCamposTipoDocumento(tipoDocumento) {
+    if(tipoDocumento.idTipoDocumento == 3){
+      this.verElementosExtranjero=true;
+    }else{
+      this.verElementosExtranjero=false;
+    }
+    if(tipoDocumento.idTipoDocumento == 1) {
+      this.verElementosComplemento = true;
+      this.verElementosExpedido = true;
+    } else if(tipoDocumento.idTipoDocumento == 5 || tipoDocumento.idTipoDocumento == 4){
+      this.verElementosComplemento = true;
+      this.verElementosExpedido = false;
+    }else {
+      this.verElementosComplemento = false;
+      this.verElementosExpedido = false;
+      this.beneficiario.complemento = '';
+      this.beneficiario.extension = '';
+    }
+  }
+
+  createBeneficiario(): void {
+    this.beneficiarioService.createBeneficiario(this.beneficiario).subscribe((response) => {
+      this.ngModal.dismissAll();
+      this.verFormulario = true;
+      console.log('beneficiario', response)
+      this.beneficiario = response.beneficiario;
+      swal.fire(
+        "Nuevo Registro",
+        `<b>${response.beneficiario.nombres}</b> : ${response.mensaje}`,
+        "success"
+      );
+    });
   }
 
   nuevoFormulario(){
@@ -121,18 +299,16 @@ export class CorrecionFormularioComponent implements OnInit {
   }
 
   guardarFormulario(){
-
     
-    Swal.fire('Guardado!', `Se Gurdaron los datos correctamente`, 'success');
+    swal.fire('Guardado!', `Se Gurdaron los datos correctamente`, 'success');
     this.mostrar = false;
     this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbarazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
   }
-
 
   cancelarFormulario(){
     this.mostrar = false;
     this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbarazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
   }
 
-
 }
+

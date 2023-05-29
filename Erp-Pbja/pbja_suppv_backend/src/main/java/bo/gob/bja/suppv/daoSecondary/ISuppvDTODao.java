@@ -14,7 +14,7 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     		+ "group by year(ms.FechaRegistro)"  ,nativeQuery = true)
     List<Object[]> getAllGestionSuppv(); 
     
-    @Query(value = "select suppv.idMadre,  suppv.NombreCompleto, suppv.documentoidentidad,count(suppv.NroEmbarazo) as embarazos, \n"
+    @Query(value = "select suppv.idMadre,  suppv.NombreCompleto, suppv.documentoidentidad, suppv.fechaNacimiento, count(suppv.NroEmbarazo) as embarazos, \n"
     		+ "formulariosPendientes= STUFF(\n"
     		+ "	  (SELECT '-' + cast(NroFormulario as varchar(10))   AS [text()]\n"
     		+ "	        FROM BJACENTRAL.dbo.Madres_SUPPV ms1\n"
@@ -23,13 +23,13 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     		+ "	        group by ms1.NroFormulario\n"
     		+ "	        FOR XML PATH('')), 1, 1, ' ') , suppv.idestablecimiento, suppv.codigo\n"
     		+ "from (\n"
-    		+ "	select  m.Id as idMadre,  m.NombreCompleto, m.documentoidentidad, ms.NroEmbarazo, ms.NroFormulario, ms.FUM, ms.IdEstablecimientoSalud as idestablecimiento, es.codigo, ms.FechaRegistro \n"
+    		+ "	select  m.Id as idMadre,  m.NombreCompleto, m.documentoidentidad, cast(m.fechaNacimiento as date) as fechaNacimiento, ms.NroEmbarazo, ms.NroFormulario, ms.FUM, ms.IdEstablecimientoSalud as idestablecimiento, es.codigo, ms.FechaRegistro \n"
     		+ "	from BJACENTRAL.dbo.Madres m \n"
     		+ "	inner join  BJACENTRAL.dbo.Madres_SUPPV ms ON m.Id = ms.IdMadre and ms.EstadoRegistro !=2\n"
     		+ "	inner join BJACENTRAL.dbo.EstablecimientosSalud es on es.id = ms.IdEstablecimientoSalud and es.EstadoRegistro != 2\n"
     		+ "	where m.estadoregistro != 2\n"
     		+ "	union\n"
-    		+ "	select m.Id as idMadre,  m.NombreCompleto, m.documentoidentidad, ms.NroEmbarazo, ms.NroFormulario, ms.FUM, ms.IdEstablecimientoSalud as idestablecimiento, es.codigo, ms.FechaRegistro \n"
+    		+ "	select m.Id as idMadre,  m.NombreCompleto, m.documentoidentidad, cast(m.fechaNacimiento as date) as fechaNacimiento, ms.NroEmbarazo, ms.NroFormulario, ms.FUM, ms.IdEstablecimientoSalud as idestablecimiento, es.codigo, ms.FechaRegistro \n"
     		+ "	from BJACENTRAL.dbo.Tutores  m \n"
     		+ "	inner join  BJACENTRAL.dbo.Madres_SUPPV ms ON m.Id = ms.IdMadre and ms.EstadoRegistro !=2 and m.sexo = 'F'\n"
     		+ "	inner join BJACENTRAL.dbo.EstablecimientosSalud es on es.id = ms.IdEstablecimientoSalud and es.EstadoRegistro != 2\n"
@@ -37,7 +37,7 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     		+ ") suppv\n"
     		+ "where cast(year(suppv.FechaRegistro) as varchar(10)) = :gestion \n"
     		+ "and suppv.codigo = :codigo \n"
-    		+ "group by suppv.idMadre,  suppv.NombreCompleto, suppv.documentoidentidad, suppv.idestablecimiento, suppv.codigo",nativeQuery = true)
+    		+ "group by suppv.idMadre,  suppv.NombreCompleto, suppv.documentoidentidad, suppv.fechaNacimiento, suppv.idestablecimiento, suppv.codigo",nativeQuery = true)
     List<Object[]> getAllBeneficiarioSuppv(String gestion, String codigo); 
     
     @Query(value = "select ms.Id as idSuppv, ms.NroFormulario, ms.NroEmbarazo, cast(ms.FUM as date) FUM, es.Nombre as centroSalud, u.CompleteName as medico\n"

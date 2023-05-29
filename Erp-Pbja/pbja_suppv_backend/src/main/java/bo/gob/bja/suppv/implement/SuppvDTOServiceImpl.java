@@ -51,10 +51,11 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
     		beneficiario.setIdMadre(Long.parseLong(listbeneficiario[0].toString()));
     		beneficiario.setNombreCompleto(listbeneficiario[1].toString()); 
     		beneficiario.setDocumentoIdentidad(listbeneficiario[2].toString());
-    		beneficiario.setEmbarazos(Integer.parseInt(listbeneficiario[3].toString()));
-    		beneficiario.setFormulariosPendientes(listbeneficiario[4].toString());
-    		beneficiario.setIdestablecimiento(Long.parseLong(listbeneficiario[5].toString()));
-    		beneficiario.setCodigo(listbeneficiario[6].toString());
+    		beneficiario.setFechaNacimiento(LocalDate.parse(listbeneficiario[3].toString()));
+    		beneficiario.setEmbarazos(Integer.parseInt(listbeneficiario[4].toString()));
+    		beneficiario.setFormulariosPendientes(listbeneficiario[5].toString());
+    		beneficiario.setIdestablecimiento(Long.parseLong(listbeneficiario[6].toString()));
+    		beneficiario.setCodigo(listbeneficiario[7].toString());
     		
     	    List<Object[]> listFormularioSuppv= suppvDTODao.getAllFormularioSuppv(gestion, beneficiario.getIdMadre());
         	List<FormularioSuppvDTO> formularioSuppvDTO = new ArrayList<FormularioSuppvDTO>(); 

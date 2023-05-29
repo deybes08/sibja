@@ -1,6 +1,7 @@
 package bo.gob.bja.suppv.entitiesDtos;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 import java.util.List;
 
 import javax.persistence.Column;
@@ -19,6 +20,7 @@ public class BeneficiarioSuppvDTO  implements Serializable{
 	@Column(name =  "NombreCompleto")
 	private String nombreCompleto; 
 	private String documentoIdentidad;
+	private LocalDate fechaNacimiento;
 	private Integer embarazos;
 	private String formulariosPendientes;
 	private Long idestablecimiento;

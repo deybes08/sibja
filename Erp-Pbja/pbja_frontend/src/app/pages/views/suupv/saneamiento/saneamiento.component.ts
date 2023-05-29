@@ -111,8 +111,8 @@ export class SaneamientoComponent implements OnInit {
     this.router.navigate(['correcionFormulario'], {
       state:{
         key:this.dBeneficiarioSuppvDTO.idMadre,
-        data: this.dFormularioSuppvDTO,
-        params: {nombreCompleto:this.dBeneficiarioSuppvDTO.nombreCompleto, documentoIdentidad:this.dBeneficiarioSuppvDTO.documentoIdentidad, establecimiento: this.dcentroSalud.nombreCentroSalud}
+        formulario: this.dFormularioSuppvDTO,
+        beneficiario: this.dBeneficiarioSuppvDTO
       }      
     });
 

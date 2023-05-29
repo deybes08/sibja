@@ -5,6 +5,7 @@ export class BeneficiarioSuppvDTO {
     idMadre : number;
     nombreCompleto : string;
     documentoIdentidad : string;
+    fechaNacimiento : Date;
     embarazos: number;
     formulariosPendientes: string;
     idestablecimiento: number;
