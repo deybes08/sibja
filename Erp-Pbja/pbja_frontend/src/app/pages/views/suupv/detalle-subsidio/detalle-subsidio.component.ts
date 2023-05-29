@@ -144,20 +144,17 @@ export class DetalleSubsidioComponent implements OnInit {
     let fControl  = new Date(fechaControl);
     let fDesde = new Date(this.paquete.fechaDesde);
     let fHasta = new Date(this.paquete.fechaHasta);
-    let dia = fControl.getDay(); 
     if((fControl.getTime() == fDesde.getTime() || fControl > fDesde ) && (fControl.getTime() == fHasta.getTime() || fControl < fHasta)) {
       this.fechaControlCorrecta = true;
     } else {
       this.fechaControlCorrecta = false;
     }
-    if(dia) {
-      if(id!=undefined && fechaControl!=undefined){
-        this.paqueteHabilitadoService.calcularFechaVigencia(id, fechaControl).subscribe((response) => {
-          this.paquete.fechaVigente = response.fechaVigente;
-          this.nuevoPaqueteForm.fechaVigente= response.fechaVigente;
-        });
-      }           
-    }
+    if(id!=undefined && fechaControl!=undefined){
+      this.paqueteHabilitadoService.calcularFechaVigencia(id, fechaControl).subscribe((response) => {
+        this.paquete.fechaVigente = response.fechaVigente;
+        this.nuevoPaqueteForm.fechaVigente= response.fechaVigente;
+      });
+    }        
   }
 
   editarPaquete(paquete, mPaquete) {
