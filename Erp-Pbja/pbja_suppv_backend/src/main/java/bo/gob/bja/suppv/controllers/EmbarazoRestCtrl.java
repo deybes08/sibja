@@ -77,16 +77,13 @@ public class EmbarazoRestCtrl {
     @Autowired
     private IMunicipioService municipioService;
     
-    @Autowired
-    private ITipoEmbarazoService tipoEmbarazoService;
-
     @GetMapping("/embarazo/corresponsabilidades/{id}")
     public List<Embarazo> show(@PathVariable Long id) {
         return embarazoService.findEmbarazoByIdPersona(id);
     }
 
     @PostMapping("/embarazo")
-    public ResponseEntity<?> create(@RequestBody EmbarazoDTO embarazoDTO) {
+    public synchronized ResponseEntity<?> create(@RequestBody EmbarazoDTO embarazoDTO) {
 
         Map<String, Object> response = new HashMap<>();
         Embarazo embarazoNew = null;
@@ -226,8 +223,7 @@ public class EmbarazoRestCtrl {
     @GetMapping("/embarazo/getEmbarazoIdSubsidio/{id}")
     public ResponseEntity<?> getEmbarazoIdSubsidio(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();
-        response.put("embarazo", embarazoService.findEmbarazoByIdSubsidio(id));
-        //response.put("tipoEmbarazo", tipoEmbarazoService.findById(embarazoService.findEmbarazoByIdSubsidio(id).getTipoEmbarazo().getIdParametrica()) );
+        response.put("embarazo", embarazoService.findEmbarazoByIdSubsidio(id));        
         response.put("subsidio", subsidioService.findById(id));
 
         return new ResponseEntity<>(response, HttpStatus.OK);
