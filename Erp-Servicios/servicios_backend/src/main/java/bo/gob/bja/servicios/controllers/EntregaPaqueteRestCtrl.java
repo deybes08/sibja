@@ -61,6 +61,10 @@ public class EntregaPaqueteRestCtrl {
             entregaPaqueteCast.setPuntoDistribucionSedem(puntoDistribucionSedem);
 
             entregaPaqueteNew = entregaPaqueteService.save(entregaPaqueteCast);
+            
+            paqueteHabilitado.setEstado("ENTREGADO");
+            paqueteHabilitadoService.save(paqueteHabilitado);
+            
         } catch (DataAccessException e) {
             response.put("mensaje", "Error, el proceso no puedo completarse");
             response.put("codigo", 0);

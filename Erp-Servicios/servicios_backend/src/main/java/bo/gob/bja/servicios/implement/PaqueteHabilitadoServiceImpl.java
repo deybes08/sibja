@@ -58,4 +58,9 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService {
         return paqueteHabilitadoDao.findById(id).orElse(null);
     }
 
+    @Override
+    public PaqueteHabilitado save(PaqueteHabilitado paqueteHabilitado) {
+        return paqueteHabilitadoDao.save(paqueteHabilitado);
+    }
+
 }

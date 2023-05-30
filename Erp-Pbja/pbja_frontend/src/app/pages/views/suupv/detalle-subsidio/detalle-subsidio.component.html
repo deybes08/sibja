@@ -309,6 +309,28 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="panel border panel-default" *ngIf="item.estado=='ENTREGADO'">
+                    <div class="panel-heading">
+                        <div class="col-md-6">
+                            <h1>{{item.numeroPaquete}} <i class="fa fa-check-circle text-primary"></i></h1>
+                        </div>
+                        <div class="col-md-6 text-right">
+                            <button
+                                class="btn btn-secondary mr-1"
+                                title="Imprimir"
+                                (click)="getCargarReporte(mPdf, item.idPaqueteHabilitado)"
+                                >
+                                <i class="fa fa-print"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="panel-body height-panel-paquete">                        
+                        <div class="text-center texto-no">
+                            <h3 class="bg-text-no rounded-pill">ENTREGADO SEDEM</h3>
+                        </div>
+                    </div>
+                </div>
                 
                 <div class="panel border" *ngIf="item.estado=='ACTIVO'">
                     <div 
