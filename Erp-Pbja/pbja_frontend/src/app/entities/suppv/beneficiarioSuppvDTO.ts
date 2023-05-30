@@ -11,6 +11,7 @@ export class BeneficiarioSuppvDTO {
     idestablecimiento: number;
     codigo: string;
     formularios : FormularioSuppvDTO [];
+    establecimiento: string;
 
 
 }

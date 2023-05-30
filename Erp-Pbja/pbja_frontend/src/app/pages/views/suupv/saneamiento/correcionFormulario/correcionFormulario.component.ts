@@ -22,6 +22,8 @@ import { PaisService } from '../../../services/pais/pais.service';
 import { TipoDocumento } from '../../../../../entities/tipodocumento';
 import { Genero } from '../../../../../entities/genero';
 import { Pais } from '../../../../../entities/pais';
+import { CorresponsabilidadSuppvService } from '../../../services/corresponsabilidad-suppv/corresponsabilidad-suppv.service';
+import { EmbarazoDTO } from '../../../../../entities/bja/embarazoDTO';
 
 @Component({
   selector: 'app-correcionFormulario',
@@ -59,6 +61,7 @@ export class CorrecionFormularioComponent implements OnInit{
   verElementosComplemento: Boolean = false;
   verElementosExpedido: Boolean = false;
   verElementosExtranjero: Boolean = false;
+  embarazo: EmbarazoDTO = new EmbarazoDTO();
 
   @ViewChild('verificar', { static: false }) modverificar;
 
@@ -66,7 +69,7 @@ export class CorrecionFormularioComponent implements OnInit{
     private saneamientoService: SaneamientoService, private router: Router, private municipioService: MunicipioService,
     private tipoAreaService: TipoAreaService, private beneficiarioService: BeneficiarioService,
     private tipoDocumentoService: TipoDocumentoService,private generoService: GeneroService,
-    private paisService: PaisService) { 
+    private paisService: PaisService, private corresponsabilidadSuppvService: CorresponsabilidadSuppvService) { 
 
       this.modalOptions = {
         backdrop: "static",
@@ -91,7 +94,8 @@ export class CorrecionFormularioComponent implements OnInit{
     console.info('Formulario',this.dFormularioSuppvDTO)
     console.info('beneficiario',this.dbeneficiario)
 
-    this.getBeneficiario()
+    this.getBeneficiario();
+    this.listarEmbarazos();
   }
 
   volver(){
@@ -227,6 +231,14 @@ export class CorrecionFormularioComponent implements OnInit{
         `<b>${response.beneficiario.nombres}</b> : ${response.mensaje}`,
         "success"
       );
+    });
+  }
+
+  listarEmbarazos() {
+    this.corresponsabilidadSuppvService.getfindBuscarCorresponsabilidadMadre
+    (this.dbeneficiario.idMadre,this.dbeneficiario.formularios[0].fum,this.dbeneficiario.formularios[0].nroEmbarazo).subscribe((response) => {
+      this.embarazo = response.corresponsabilidad;
+      this.embarazo.idCorresponsabilidad = response.corresponsabilidad.id;
     });
   }
 

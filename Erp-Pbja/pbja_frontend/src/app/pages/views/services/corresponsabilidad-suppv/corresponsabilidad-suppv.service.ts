@@ -31,4 +31,14 @@ export class CorresponsabilidadSuppvService {
     );
   }
 
+  getfindBuscarCorresponsabilidadMadre(id:number, fum:Date, numEmbarzo:number): Observable<any> {
+    return this.http.get<any>(`${this.host}/buscarCorresponsabilidadMadre/${id}/${fum}/${numEmbarzo}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Obtener Datos', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );;
+}
+
 }
