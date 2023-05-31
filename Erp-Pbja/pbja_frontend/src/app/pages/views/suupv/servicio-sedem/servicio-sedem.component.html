@@ -88,7 +88,9 @@
                                     >
                                         <h5>{{ item.numero_paquete }}</h5>
                                     </td>
-                                    <td class="text-center">{{ item.codigo_paquete_habilitado }}</td>                                    
+                                    <td class="text-center">
+                                        <a class="btn btn-success btn-sm text-white" (click)="modalEntrega(item, mEntregaPaquete)">{{ item.codigo_paquete_habilitado }}</a>
+                                    </td>                                    
                                     <td>{{ item.beneficiario_nombres}} {{ item.beneficiario_primer_apellido!=null?item.beneficiario_primer_apellido:''}} {{ item.beneficiario_segundo_apellido!=null?item.beneficiario_segundo_apellido:''}} {{ item.beneficiario_tercer_apellido!=null?item.beneficiario_tercer_apellido:''}} <br> {{ item.beneficiario_documento_identidad }} {{ item.beneficiario_complemento }} - {{ item.beneficiario_expedido }} <br> {{ item.beneficiario_fecha_nacimiento | date:'dd-MM-yyyy'}}</td>                                                                      
                                     <td>{{ item.tipo_paquete }}</td>
                                     <td class="text-center">{{ item.numero_formulario }}</td>
@@ -114,3 +116,34 @@
         </div>  
     </div>
 </panel>
+
+<!-- Modal entrega paquete -->
+<ng-template #mEntregaPaquete let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">[Simulación] | Entrega de Paquete</h4>
+    </div>
+    <div class="modal-body">
+        <div class="row">
+            <div class="col-lg-12 text-left">
+                <pre>
+                    {{ paqueteElegido | json}}
+                </pre>
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-success" 
+        (click)="entregarPaquete()">
+            <i class="fas fa-save"></i> 
+            Entregar Paquete
+        </button>
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal entrega paquete -->

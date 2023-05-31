@@ -6,6 +6,7 @@ import { catchError, map, tap } from 'rxjs/operators';
 import { environment } from '../../../../../environments/environment';
 import { EntregaPaquete } from './../../../../entities/suppv/entregaPaquete';
 import { PaqueteHabilitado } from './../../../../entities/suppv/paqueteHabilitado';
+import { EntregaPaqueteDTO } from '../../../../entities/suppv/entregaPaqueteDTO';
 
 @Injectable({
   providedIn: 'root'
@@ -13,6 +14,7 @@ import { PaqueteHabilitado } from './../../../../entities/suppv/paqueteHabilitad
 export class EntregaPaqueteService {
 
   private host = `${environment.host}/api/entregaPaquete`;
+  private hostServicioSedem = `${environment.hostServicioSedem}/api/v1/entregaPaquete`;
 
   constructor(private http: HttpClient) { }
 
@@ -54,6 +56,16 @@ export class EntregaPaqueteService {
     return this.http.get<any>(`${this.host}/paqueteHabilitado/${paqueteHabilitado.idPaqueteHabilitado}`).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
+        return throwError(e);
+      })
+    );
+  }
+
+  entregarPaquete(entregaPaqueteDTO: EntregaPaqueteDTO): Observable<any> {
+    return this.http.post<any>(`${this.hostServicioSedem}`, entregaPaqueteDTO).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
         return throwError(e);
       })
     );
