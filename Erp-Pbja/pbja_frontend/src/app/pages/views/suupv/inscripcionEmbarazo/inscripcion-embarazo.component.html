@@ -104,7 +104,7 @@
                                                             [(ngModel)]="embarazo.fechaUltimoParto" 
                                                             name="fechaUltimoParto" 
                                                             class="form-control"
-                                                            [disabled]="!formHabilitacionActivo"  
+                                                            disabled
                                                             >
                                                         </div>  
                                                         
@@ -120,7 +120,7 @@
                                                                     name="numeroEmbarazo" 
                                                                     class="form-control" 
                                                                     #numeroEmbarazo="ngModel"  
-                                                                    [disabled]="!formHabilitacionActivo"                                                                   
+                                                                    disabled                                                                
                                                                     required>
                                                                 </div> 
                                                             </div>
@@ -147,7 +147,8 @@
                                                                         name="tipoEmbarazo"
                                                                         [(ngModel)]="embarazo.tipoEmbarazo" 
                                                                         #tipoEmbarazo="ngModel"  
-                                                                        [disabled]="!formHabilitacionActivo"                                                                        
+                                                                        [compareWith]="compararEmbarazo"   
+                                                                        disabled                                                                    
                                                                         required>
                                                                         <option 
                                                                             *ngFor="let item of tiposEmbarazos" 
@@ -164,8 +165,8 @@
                                                                     <select 
                                                                     class="form-control" 
                                                                     name="aro"                                                             
-                                                                    [(ngModel)]="embarazo.aro"    
-                                                                    [disabled]="!formHabilitacionActivo"                                                                                                             
+                                                                    [(ngModel)]="embarazo.aro"   
+                                                                    disabled                                                                                                          
                                                                     required>
                                                                         <option value="true">SI</option>
                                                                         <option value="false">NO</option>
@@ -202,7 +203,7 @@
                                                     </div>
                                                     <div class="col-md-8 text-right">
                                                         <a class="btn btn-default" (click)="cancelarEmbarazoElegido();verFormulario = false;"><i class="fa fa-times"></i> Cancelar</a>
-                                                        <button class="btn btn-success text-white" (click)="verificarFechaControl()" [disabled]="!embarazo.aro || !embarazo.tipoEmbarazo || !embarazo.numeroEmbarazo || !fechaControl"><i class="fa fa-calendar"></i> Verificar</button>
+                                                        <button class="btn btn-success text-white" (click)="verificarFechaControl()" [disabled]="!fechaControl"><i class="fa fa-calendar"></i> Verificar</button>
                                                     </div>
                                                 </div>
                                                 
