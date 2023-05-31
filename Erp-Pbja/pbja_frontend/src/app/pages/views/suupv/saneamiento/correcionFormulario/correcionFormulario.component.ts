@@ -62,6 +62,7 @@ export class CorrecionFormularioComponent implements OnInit{
   verElementosExpedido: Boolean = false;
   verElementosExtranjero: Boolean = false;
   embarazo: EmbarazoDTO = new EmbarazoDTO();
+  cronograma: any = [];
 
   @ViewChild('verificar', { static: false }) modverificar;
 
@@ -95,7 +96,7 @@ export class CorrecionFormularioComponent implements OnInit{
     console.info('beneficiario',this.dbeneficiario)
 
     this.getBeneficiario();
-    this.listarEmbarazos();
+    this.getEmbarazoBeneficiaria();
   }
 
   volver(){
@@ -115,6 +116,7 @@ export class CorrecionFormularioComponent implements OnInit{
         if(response.origen == 'Postgres') {
           //beneficiario registrado
           this.verFormulario=true;
+          this.beneficiario= response.beneficiario[0]; 
         } else {
           //beneficiario no registrado
           this.verFormulario=false;
@@ -234,10 +236,11 @@ export class CorrecionFormularioComponent implements OnInit{
     });
   }
 
-  listarEmbarazos() {
+  getEmbarazoBeneficiaria() {
     this.corresponsabilidadSuppvService.getfindBuscarCorresponsabilidadMadre
     (this.dbeneficiario.idMadre,this.dbeneficiario.formularios[0].fum,this.dbeneficiario.formularios[0].nroEmbarazo).subscribe((response) => {
       this.embarazo = response.corresponsabilidad;
+      console.info('embarazo', this.embarazo);
       this.embarazo.idCorresponsabilidad = response.corresponsabilidad.id;
     });
   }
@@ -286,15 +289,19 @@ export class CorrecionFormularioComponent implements OnInit{
     switch (paq) {
       case 'paq1':
         paquete = {nroPaq:1, fechaControl:formulario.paquete1, establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:"mensual"};
+        this.generarCronograma(formulario);
         break;
       case 'paq2':
         paquete = {nroPaq:2, fechaControl:formulario.paquete2, establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:"mensual"};
+        this.generarCronograma(formulario);
         break;
       case 'paq3':
         paquete = {nroPaq:3, fechaControl:formulario.paquete3, establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:"mensual"};
+        this.generarCronograma(formulario);
         break;
       case 'paq4':
         paquete = {nroPaq:4, fechaControl:formulario.paquete4, establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:"mensual"};
+        this.generarCronograma(formulario);
         break;
     }
     /*let index = this.dFormularioNuevoSuppv.paquetes.indexOf(paquete);
@@ -308,6 +315,37 @@ export class CorrecionFormularioComponent implements OnInit{
   quitar(formulario){
     let index = this.dFormularioNuevoSuppv.paquetes.indexOf(formulario);
     this.dFormularioNuevoSuppv.paquetes.splice(index,1);
+  }
+
+  generarCronograma(formulario) {
+    this.cronograma = [];
+    this.cronogramaGestacionalService.getCronograma(formulario.fechaControl, formulario.fum).subscribe((response) => {
+      if(response.codigo==1){
+        this.cronograma = response.cronogramaGestacional;
+        console.log('cronograma', response);
+
+      }else{
+        swal.fire('Alerta!', response.mensaje, 'warning');
+      }      
+    });    
+  }
+
+  registrarEmbarazo() {
+    this.embarazo.fechaControl = this.fechaControl;
+    this.embarazo.idPersona = this.idpersona;
+    
+    this.embarazoService.createEmbarazo(this.embarazo).subscribe((response) => {
+      for (let i = 0; i < this.cronograma.length; i++) {
+        const fila = this.cronograma[i];
+        if(fila.nroPaquete!=null){
+          this.cronogramaGestacionalService.createCronograma(fila, response.subsidio.idSubsidio).subscribe((response) => {
+          });        
+        } 
+      }
+      this.router.navigate(
+        [`/registroControlPaquete/${this.idpersona}/${response.subsidio.idSubsidio}/${response.controlSubsidio.idControlSubsidio}`]
+      );      
+    });
   }
 
   guardarFormulario(){
