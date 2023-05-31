@@ -23,8 +23,7 @@ public class EntregaPaqueteDTO implements Serializable {
 
     @Column(name = "entregado_brigada")
     private Boolean entregadoBrigada;
-
     private Long idPaqueteHabilitado;
-
+    
     private Long idPuntoDistribucionSedem;
 }

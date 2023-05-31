@@ -9,6 +9,9 @@ import org.springframework.data.jpa.repository.Query;
 
 public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, Long> {
 
+    @Query(value = "select * from subsidio.paquete_habilitado where id_paquete_habilitado=:id and estado='ENTREGADO' limit 1", nativeQuery = true)
+    public PaqueteHabilitado verificarPaqueteEntregado(Long id);
+
     @Query(value = "select \n"
             + "ph.id_paquete_habilitado as codigo_paquete_habilitado, \n"
             + "pm.descripcion as tipo_paquete, \n"

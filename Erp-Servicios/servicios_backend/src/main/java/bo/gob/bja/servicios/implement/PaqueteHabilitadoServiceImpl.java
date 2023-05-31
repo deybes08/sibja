@@ -63,4 +63,9 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService {
         return paqueteHabilitadoDao.save(paqueteHabilitado);
     }
 
+    @Override
+    public PaqueteHabilitado verificarPaqueteEntregado(Long id) {
+        return paqueteHabilitadoDao.verificarPaqueteEntregado(id);
+    }
+
 }

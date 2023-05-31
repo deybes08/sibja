@@ -12,4 +12,6 @@ public interface IPaqueteHabilitadoService {
     public List<PaqueteHabilitadosDTO> paqueteHabilitadoASedem(String nroDocumento, Date fechaNacimiento);
     
     public PaqueteHabilitado save(PaqueteHabilitado paqueteHabilitado);
+    
+    public PaqueteHabilitado verificarPaqueteEntregado(Long id);
 }

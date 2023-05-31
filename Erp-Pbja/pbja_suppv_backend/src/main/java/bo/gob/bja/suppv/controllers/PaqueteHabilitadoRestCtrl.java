@@ -31,7 +31,6 @@ import bo.gob.bja.suppv.entities.Subsidio;
 import bo.gob.bja.suppv.entities.TipoArea;
 import bo.gob.bja.suppv.entities.Usuario;
 import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadoDTO;
-import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadosDTO;
 import bo.gob.bja.suppv.services.IAsignacionCentroSaludService;
 import bo.gob.bja.suppv.services.IControlSubsidioService;
 import bo.gob.bja.suppv.services.ICronogramaGestacionalService;
@@ -236,10 +235,10 @@ public class PaqueteHabilitadoRestCtrl {
 
     @PutMapping("/paqueteHabilitado/{id}")
     public ResponseEntity<?> update(@RequestBody PaqueteHabilitadoDTO paqueteHabilitado, @PathVariable Long id) {
-        
+
         Map<String, Object> response = new HashMap<>();
-        
-        if(cambiosPermitidos(paqueteHabilitado.getIdSubsidio())){
+
+        if (cambiosPermitidos(paqueteHabilitado.getIdSubsidio())) {
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             Usuario usuario = usuarioService.findByUsuario(auth.getName());
 
@@ -248,7 +247,7 @@ public class PaqueteHabilitadoRestCtrl {
             AsignacionCentroSalud asignacionCentrosalud = asignacionCentroSaludService.findAsignacionCentroSalud(usuario.getPersona().getIdpersona(), paqueteHabilitado.getIdCentroSalud());
             TipoArea tipoArea = tipoAreaService.findById(paqueteHabilitado.getIdParametrica());
 
-            PaqueteHabilitado paqueteHabilitadoUpdate = null;        
+            PaqueteHabilitado paqueteHabilitadoUpdate = null;
 
             if (paqueteHabilitadoActual == null) {
                 response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
@@ -273,22 +272,22 @@ public class PaqueteHabilitadoRestCtrl {
             response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
             response.put("causa", paqueteHabilitadoUpdate);
             return new ResponseEntity<>(response, HttpStatus.CREATED);
-        }else{
+        } else {
             response.put("mensaje", "La actualización no es permitida");
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
-        }           
+        }
     }
 
     @PostMapping("/paqueteHabilitado/detalleSubsidio")
     public ResponseEntity<?> paqueteHabilitado(@RequestBody PaqueteHabilitadoDTO paquetehabilitadoDTO) {
         Map<String, Object> response = new HashMap<>();
-        
-        if(cambiosPermitidos(paquetehabilitadoDTO.getIdSubsidio())){
+
+        if (cambiosPermitidos(paquetehabilitadoDTO.getIdSubsidio())) {
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             Usuario usuario = usuarioService.findByUsuario(auth.getName());
 
             PaqueteHabilitado paqueteNew = null;
-            ControlSubsidio controlSubsidioNew = null;        
+            ControlSubsidio controlSubsidioNew = null;
 
             ControlSubsidio controlSubsidio = new ControlSubsidio();
             PaqueteHabilitado paqueteHabilitado = new PaqueteHabilitado();
@@ -324,58 +323,57 @@ public class PaqueteHabilitadoRestCtrl {
             response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
             response.put("causa", paqueteNew);
             return new ResponseEntity<>(response, HttpStatus.CREATED);
-        }else{
+        } else {
             response.put("mensaje", "El registro no es permitido");
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
-        }   
+        }
     }
 
-    @GetMapping("/paqueteHabilitado/beneficiarioSedem/{nroDocumento}/{fechaNacimiento}")
-    public ResponseEntity<?> show(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {
-
-        List<PaqueteHabilitadosDTO> paqueteHabilitados = null;
-        Map<String, Object> response = new HashMap<>();
-        
-         try {
-             java.sql.Date.valueOf(fechaNacimiento);
-        } catch (Exception e) {
-            response.put("mensaje", "La fecha de nacimiento no es válida");
-            return new ResponseEntity<>(response,HttpStatus.BAD_REQUEST);
-        }
-        if(nroDocumento==null || "".equals(nroDocumento)){
-            response.put("mensaje", "El nro de documento y la fecha de nacimiento son requeridos");
-            return new ResponseEntity<>(response,HttpStatus.BAD_REQUEST);
-        }else{
-        
-        }    
-        //spliter
-        String[] fn = fechaNacimiento.split("-");
-        String anioFn = fn[2]; // anio
-        String mesFn = fn[1]; // mes
-        String diaFn = fn[0]; // dia
-
-        fechaNacimiento = diaFn + "-" + mesFn + "-" + anioFn;
-
-        LocalDate fechaNacimientoBeneficiaria = LocalDate.parse(fechaNacimiento);
-
-        try {
-            paqueteHabilitados = paquetehabilitadoService.paqueteHabilitadoASedem(nroDocumento, java.sql.Date.valueOf(fechaNacimientoBeneficiaria));   
-            
-        } catch (DataAccessException e) {
-            response.put("mensaje", "Error al realizar la consulta en la base de datos");
-            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
-        }
-        if (paqueteHabilitados == null) {
-            response.put("mensaje", "El ID: ".concat(nroDocumento).concat(" no existe en la Base de Datos"));
-            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
-        }        
-        
-        return new ResponseEntity<>(paqueteHabilitados, HttpStatus.OK);
-    }
-    
-    public Boolean cambiosPermitidos (Long id){
-        if(subsidioService.findByIdSubsidioAndEstadoSubsidio(id, "ACTIVO")==null){
+//    @GetMapping("/paqueteHabilitado/beneficiarioSedem/{nroDocumento}/{fechaNacimiento}")
+//    public ResponseEntity<?> show(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {
+//
+//        List<PaqueteHabilitadosDTO> paqueteHabilitados = null;
+//        Map<String, Object> response = new HashMap<>();
+//        
+//         try {
+//             java.sql.Date.valueOf(fechaNacimiento);
+//        } catch (Exception e) {
+//            response.put("mensaje", "La fecha de nacimiento no es válida");
+//            return new ResponseEntity<>(response,HttpStatus.BAD_REQUEST);
+//        }
+//        if(nroDocumento==null || "".equals(nroDocumento)){
+//            response.put("mensaje", "El nro de documento y la fecha de nacimiento son requeridos");
+//            return new ResponseEntity<>(response,HttpStatus.BAD_REQUEST);
+//        }else{
+//        
+//        }    
+//        //spliter
+//        String[] fn = fechaNacimiento.split("-");
+//        String anioFn = fn[2]; // anio
+//        String mesFn = fn[1]; // mes
+//        String diaFn = fn[0]; // dia
+//
+//        fechaNacimiento = diaFn + "-" + mesFn + "-" + anioFn;
+//
+//        LocalDate fechaNacimientoBeneficiaria = LocalDate.parse(fechaNacimiento);
+//
+//        try {
+//            paqueteHabilitados = paquetehabilitadoService.paqueteHabilitadoASedem(nroDocumento, java.sql.Date.valueOf(fechaNacimientoBeneficiaria));   
+//            
+//        } catch (DataAccessException e) {
+//            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+//            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+//            return new ResponseEntity<>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+//        }
+//        if (paqueteHabilitados == null) {
+//            response.put("mensaje", "El ID: ".concat(nroDocumento).concat(" no existe en la Base de Datos"));
+//            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
+//        }        
+//        
+//        return new ResponseEntity<>(paqueteHabilitados, HttpStatus.OK);
+//    }
+    public Boolean cambiosPermitidos(Long id) {
+        if (subsidioService.findByIdSubsidioAndEstadoSubsidio(id, "ACTIVO") == null) {
             return false;
         }
         return true;
