@@ -32,10 +32,7 @@ export class ServicioSedemComponent implements OnInit {
     };
   }
 
-  ngOnInit() {
-    this.buscarBeneficiario.nroDocumento='10516488';
-    this.buscarBeneficiario.fechaNacimiento='1992-03-07';
-    this.getServicio();
+  ngOnInit() {    
   }
 
   getServicio(){
@@ -69,7 +66,6 @@ export class ServicioSedemComponent implements OnInit {
   }
 
   entregarPaquete(){
-    console.log(this.paqueteElegido);
     this.entregaPaqueteService.entregarPaquete(this.paqueteElegido).subscribe((response) => {  
       swal.fire('Entregado', `Paquete entregado`, 'success');
       this.close();
