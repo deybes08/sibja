@@ -40,4 +40,9 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService {
         return paqueteHabilitadoDao.verificarPrimerPaquete(idSubsidio);
     }
 
+    @Override
+    public PaqueteHabilitado findByIdPaqueteHabilitadoAndEstado(Long idPaquete, String estado) {
+        return paqueteHabilitadoDao.findByIdPaqueteHabilitadoAndEstado(idPaquete, estado);
+    }
+
 }

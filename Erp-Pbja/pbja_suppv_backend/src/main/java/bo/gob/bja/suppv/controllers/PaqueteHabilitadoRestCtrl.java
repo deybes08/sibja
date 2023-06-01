@@ -237,7 +237,12 @@ public class PaqueteHabilitadoRestCtrl {
     public ResponseEntity<?> update(@RequestBody PaqueteHabilitadoDTO paqueteHabilitado, @PathVariable Long id) {
 
         Map<String, Object> response = new HashMap<>();
-
+        
+        if(verificarPaqueteEntregado(paqueteHabilitado.getIdPaqueteHabilitado())){
+            response.put("mensaje", "La actualización no es permitida, el paquete ya fue entregado por SEDEM");
+            response.put("codigo", 0);
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }
         if (cambiosPermitidos(paqueteHabilitado.getIdSubsidio())) {
             Authentication auth = SecurityContextHolder.getContext().getAuthentication();
             Usuario usuario = usuarioService.findByUsuario(auth.getName());
@@ -331,6 +336,13 @@ public class PaqueteHabilitadoRestCtrl {
 
     public Boolean cambiosPermitidos(Long id) {
         if (subsidioService.findByIdSubsidioAndEstadoSubsidio(id, "ACTIVO") == null) {
+            return false;
+        }
+        return true;
+    }
+    
+    public Boolean verificarPaqueteEntregado(Long id) {
+        if (paquetehabilitadoService.findByIdPaqueteHabilitadoAndEstado(id, "ENTREGADO") == null) {
             return false;
         }
         return true;

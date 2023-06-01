@@ -1,6 +1,5 @@
 package bo.gob.bja.suppv.dao;
 
-import java.sql.Date;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -42,5 +41,7 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "join subsidio.subsidio s on s.id_subsidio = cs.idsubsidio \n"
             + "where s.id_subsidio = :idSubsidio and ph.estado = 'ACTIVO' and cs.estado_registro and s.estado_registro", nativeQuery = true)
     PaqueteHabilitado verificarPrimerPaquete(Long idSubsidio); 
+    
+    PaqueteHabilitado findByIdPaqueteHabilitadoAndEstado(Long idPaquete, String estado);
 
 }
