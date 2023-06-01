@@ -1,7 +1,5 @@
 package bo.gob.bja.suppv.implement;
 
-import java.sql.Date;
-import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,7 +7,6 @@ import org.springframework.stereotype.Service;
 
 import bo.gob.bja.suppv.dao.IPaqueteHabilitadoDao;
 import bo.gob.bja.suppv.entities.PaqueteHabilitado;
-import bo.gob.bja.suppv.entitiesDtos.PaqueteHabilitadosDTO;
 import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 
 @Service
@@ -41,42 +38,6 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService {
     @Override
     public PaqueteHabilitado verificarPrimerPaquete(Long idSubsidio) {
         return paqueteHabilitadoDao.verificarPrimerPaquete(idSubsidio);
-    }
-
-    @Override
-    public List<PaqueteHabilitadosDTO> paqueteHabilitadoASedem(String nroDocumento, Date fechaNacimiento) {
-
-        List<Object[]> datos = paqueteHabilitadoDao.paqueteHabilitadoASedem(nroDocumento, fechaNacimiento);
-        List<PaqueteHabilitadosDTO> paqueteHabilitados = new ArrayList<>();
-
-        for (Object[] objeto: datos) {
-            PaqueteHabilitadosDTO paqueteHabilitado = new PaqueteHabilitadosDTO();
-
-            paqueteHabilitado.setCodigo_paquete_habilitado(Long.valueOf(objeto[0].toString()));
-            paqueteHabilitado.setTipo_paquete(objeto[1].toString());            
-            paqueteHabilitado.setNumero_formulario(objeto[2].toString());
-            paqueteHabilitado.setMes_gestacion(Integer.valueOf(objeto[3].toString()));
-            paqueteHabilitado.setFecha_control_medico(objeto[4].toString());
-            paqueteHabilitado.setFecha_limite_del(objeto[5].toString());
-            paqueteHabilitado.setFecha_limite_al(objeto[6].toString());
-            paqueteHabilitado.setMunicipio(objeto[7].toString());
-            paqueteHabilitado.setBeneficiario_documento_identidad(objeto[8].toString());
-            paqueteHabilitado.setBeneficiario_complemento(objeto[9].toString());
-            paqueteHabilitado.setBeneficiario_expedido(objeto[10].toString());
-            paqueteHabilitado.setBeneficiario_nombres(objeto[11].toString());
-            paqueteHabilitado.setBeneficiario_primer_apellido(objeto[12].toString());
-            paqueteHabilitado.setBeneficiario_segundo_apellido(objeto[13].toString());
-            paqueteHabilitado.setBeneficiario_tercer_apellido(objeto[14].toString());
-            paqueteHabilitado.setBeneficiario_fecha_nacimiento(objeto[15].toString());
-            paqueteHabilitado.setPersona_autorizada_documento_identidad(objeto[16].toString());
-            paqueteHabilitado.setPersona_autorizada_fecha_nacimiento(objeto[17].toString());
-            paqueteHabilitado.setPersona_autorizada_nombre_completo(objeto[18].toString());
-            paqueteHabilitado.setMedico_nombre_completo(objeto[19].toString());
-            paqueteHabilitado.setNumero_paquete(Integer.valueOf(objeto[20].toString()));
-
-            paqueteHabilitados.add(paqueteHabilitado);
-        }
-        return paqueteHabilitados;
     }
 
 }

@@ -8,9 +8,7 @@ import bo.gob.bja.servicios.services.IEntregaPaqueteService;
 import bo.gob.bja.servicios.services.IPaqueteHabilitadoService;
 import bo.gob.bja.servicios.services.IPuntoDistribucionSedemService;
 import java.sql.Date;
-import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.Month;
 import java.util.HashMap;
 import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -37,26 +35,57 @@ public class EntregaPaqueteRestCtrl {
 
     @PostMapping("/entregaPaquete")
     public ResponseEntity<?> create(@RequestBody EntregaPaqueteDTO entregaPaquete) {
-                
+
         EntregaPaquete entregaPaqueteNew;
         EntregaPaquete entregaPaqueteCast = new EntregaPaquete();
         Map<String, Object> response = new HashMap<>();
 
         //todos los campos fueron enviados ?
-        
+        if (entregaPaquete.getIdPuntoDistribucionSedem() == null || entregaPaquete.getIdPuntoDistribucionSedem().equals("")) {
+            response.put("mensaje", "El campo idPuntoDistribucionSedem es requerido");
+            response.put("codigo", 0);
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }
+        if (entregaPaquete.getIdPaqueteHabilitado() == null || entregaPaquete.getIdPaqueteHabilitado().equals("")) {
+            response.put("mensaje", "El campo idPaqueteHabilitado es requerido");
+            response.put("codigo", 0);
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }
+        if (entregaPaquete.getNroDistribucion() == null || entregaPaquete.getNroDistribucion().equals("")) {
+            response.put("mensaje", "El campo nroDistribucion es requerido");
+            response.put("codigo", 0);
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }
+        if (entregaPaquete.getEntregadoBrigada() == null || entregaPaquete.getEntregadoBrigada().equals("")) {
+            response.put("mensaje", "El campo entregadoBrigada es requerido");
+            response.put("codigo", 0);
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }
+        //valida tipo de campo
+        if (!(entregaPaquete.getEntregadoBrigada() instanceof Boolean)) {
+            response.put("mensaje", "El campo entregadoBrigada debe ser de tipo Boolean");
+            response.put("codigo", 0);
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }
+        if (!(entregaPaquete.getNroDistribucion() instanceof Long)) {
+            response.put("mensaje", "El campo nroDistribucion debe ser de tipo Integer");
+            response.put("codigo", 0);
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }
+
         //la fecha tiene formato correcto
         try {
             Date.valueOf(entregaPaquete.getFechaEntrega());
         } catch (Exception e) {
-            response.put("mensaje", "La fecha es obligatoria y debe tener el formato yyyy-MM-dd, ej: 1990-01-01");
+            response.put("mensaje", "La fecha es requerida y debe tener el formato yyyy-MM-dd, ej: 1990-01-01");
             response.put("codigo", 0);
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
         //la hora tiene formato correcto
-        try {            
-            LocalTime.of(entregaPaquete.getHoraEntrega().getHour(), entregaPaquete.getHoraEntrega().getMinute());           
+        try {
+            LocalTime.of(entregaPaquete.getHoraEntrega().getHour(), entregaPaquete.getHoraEntrega().getMinute());
         } catch (Exception e) {
-            response.put("mensaje", "La hora es obligatoria y debe tener el formato HH:mm, ej: 21:30");
+            response.put("mensaje", "La hora es requerida y debe tener el formato HH:mm, ej: 21:30");
             response.put("codigo", 0);
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
@@ -67,12 +96,18 @@ public class EntregaPaqueteRestCtrl {
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
         //existe el punto distribucion?
-        if (puntoDistribucionSedemService.findById(entregaPaquete.getIdPuntoDistribucionSedem())==null) {
-            response.put("mensaje", "El punto de distribución SEDEM con ID: "+entregaPaquete.getIdPuntoDistribucionSedem()+" no existe.");
+        if (puntoDistribucionSedemService.findById(entregaPaquete.getIdPuntoDistribucionSedem()) == null) {
+            response.put("mensaje", "El punto de distribución SEDEM con ID: " + entregaPaquete.getIdPuntoDistribucionSedem() + " no existe.");
             response.put("codigo", 0);
             return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
         }
-        
+        //existe id paquete a entregar?
+        if (paqueteHabilitadoService.findById(entregaPaquete.getIdPaqueteHabilitado()) == null) {
+            response.put("mensaje", "El paquete con ID: " + entregaPaquete.getIdPaqueteHabilitado() + " no existe.");
+            response.put("codigo", 0);
+            return new ResponseEntity<>(response, HttpStatus.BAD_REQUEST);
+        }
+
         try {
             PaqueteHabilitado paqueteHabilitado = paqueteHabilitadoService.findById(entregaPaquete.getIdPaqueteHabilitado());
             PuntoDistribucionSedem puntoDistribucionSedem = puntoDistribucionSedemService.findById(entregaPaquete.getIdPuntoDistribucionSedem());
