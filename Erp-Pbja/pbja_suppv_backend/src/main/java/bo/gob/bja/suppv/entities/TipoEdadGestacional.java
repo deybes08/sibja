@@ -13,7 +13,7 @@ import lombok.Data;
 
 @Data
 @Entity
-@Table(name = "tipo_edad_gestacional")
+@Table(name = "tipo_edad_gestacional", schema = "nucleo_bono")
 public class TipoEdadGestacional implements Serializable{
 
 	private static final long serialVersionUID = 1L;

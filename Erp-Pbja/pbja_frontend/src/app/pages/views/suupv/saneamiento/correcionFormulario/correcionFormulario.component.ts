@@ -24,6 +24,8 @@ import { Genero } from '../../../../../entities/genero';
 import { Pais } from '../../../../../entities/pais';
 import { CorresponsabilidadSuppvService } from '../../../services/corresponsabilidad-suppv/corresponsabilidad-suppv.service';
 import { EmbarazoDTO } from '../../../../../entities/bja/embarazoDTO';
+import { EmbarazoService } from '../../../services/embarazo/embarazo.service';
+import { CronograGestacionalService } from '../../../services/cronograma-gestacional/cronograma-gestacional.service';
 
 @Component({
   selector: 'app-correcionFormulario',
@@ -62,7 +64,7 @@ export class CorrecionFormularioComponent implements OnInit{
   verElementosExpedido: Boolean = false;
   verElementosExtranjero: Boolean = false;
   embarazo: EmbarazoDTO = new EmbarazoDTO();
-  cronograma: any = [];
+  cronograma = [];
 
   @ViewChild('verificar', { static: false }) modverificar;
 
@@ -70,7 +72,8 @@ export class CorrecionFormularioComponent implements OnInit{
     private saneamientoService: SaneamientoService, private router: Router, private municipioService: MunicipioService,
     private tipoAreaService: TipoAreaService, private beneficiarioService: BeneficiarioService,
     private tipoDocumentoService: TipoDocumentoService,private generoService: GeneroService,
-    private paisService: PaisService, private corresponsabilidadSuppvService: CorresponsabilidadSuppvService) { 
+    private paisService: PaisService, private corresponsabilidadSuppvService: CorresponsabilidadSuppvService,
+    private embarazoService: EmbarazoService, private cronogramaGestacionalService: CronograGestacionalService) { 
 
       this.modalOptions = {
         backdrop: "static",
@@ -103,6 +106,8 @@ export class CorrecionFormularioComponent implements OnInit{
     this.router.navigate(['saneamiento']);
   }
 
+
+  /*start record beneficiary*/ 
   getBeneficiario() {
 
     this.buscarBeneficiario.nroDocumento = this.dbeneficiario.documentoIdentidad;
@@ -236,6 +241,8 @@ export class CorrecionFormularioComponent implements OnInit{
     });
   }
 
+  /*end record beneficiary*/ 
+
   getEmbarazoBeneficiaria() {
     this.corresponsabilidadSuppvService.getfindBuscarCorresponsabilidadMadre
     (this.dbeneficiario.idMadre,this.dbeneficiario.formularios[0].fum,this.dbeneficiario.formularios[0].nroEmbarazo).subscribe((response) => {
@@ -249,6 +256,8 @@ export class CorrecionFormularioComponent implements OnInit{
     this.mostrar = true;
     this.getDepartamentosUsuario(this.dusuario);
     this.getAllTipoPaquete();
+   /* this.cronograma = []
+    this.dFormularioNuevoSuppv.paquetes = [];*/
   }
 
   getDepartamentosUsuario(dusuario) { 
@@ -276,7 +285,7 @@ export class CorrecionFormularioComponent implements OnInit{
     });
   } 
 
-  elegir(formulario,paq){
+  elegir(formulario, fechaControl, paq){
 
     this.dFormularioNuevoSuppv.nroFormulario = formulario.nroFormulario;
     this.dFormularioNuevoSuppv.fum = formulario.fum;
@@ -284,52 +293,87 @@ export class CorrecionFormularioComponent implements OnInit{
 
     console.log('formulario', formulario);
 
+    const tipoEdadGestacional = [{nombre_tipo:'MENSUAL'},{nombre_tipo:'SEMANAL'}];
     let paquete = {nroPaq:0, fechaControl:"", establecimiento:"", medico:"", tipoCalculo:""};
 
-    switch (paq) {
-      case 'paq1':
-        paquete = {nroPaq:1, fechaControl:formulario.paquete1, establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:"mensual"};
-        this.generarCronograma(formulario);
-        break;
-      case 'paq2':
-        paquete = {nroPaq:2, fechaControl:formulario.paquete2, establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:"mensual"};
-        this.generarCronograma(formulario);
-        break;
-      case 'paq3':
-        paquete = {nroPaq:3, fechaControl:formulario.paquete3, establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:"mensual"};
-        this.generarCronograma(formulario);
-        break;
-      case 'paq4':
-        paquete = {nroPaq:4, fechaControl:formulario.paquete4, establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:"mensual"};
-        this.generarCronograma(formulario);
-        break;
+    for (let i = 0; i <= tipoEdadGestacional.length-1; i++) {
+      var cronogramaPaquete = null;
+      this.cronogramaGestacionalService.getCronogramaxTipo(fechaControl, formulario.fum, tipoEdadGestacional[i].nombre_tipo).subscribe((response) => {
+        if(response.codigo==1){          
+          cronogramaPaquete = response.cronogramaGestacional.find(data => data.nroPaquete == paq && data.fechaControl == fechaControl)
+
+          if(cronogramaPaquete != null){
+            paquete = {nroPaq:paq, fechaControl:fechaControl, establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:tipoEdadGestacional[i].nombre_tipo};
+            this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);
+            i = tipoEdadGestacional.length;   
+          }
+
+        }else{
+          swal.fire('Alerta!', response.mensaje, 'warning');
+        }      
+      });  
     }
-    /*let index = this.dFormularioNuevoSuppv.paquetes.indexOf(paquete);
-    console.log(index)
-   this.dFormularioNuevoSuppv.paquetes.splice(index,0);*/
-
-    this.dFormularioNuevoSuppv.paquetes.push(paquete);
-
   }
 
+  agregarCronogramaPaquete(cronograma, paquete, paq){
+
+    console.log('verificar INgreso', cronograma);
+            
+    const cronogramaindex = this.cronograma.indexOf(this.cronograma.find(data => data.nroPaquete == paq))         
+    console.log('cronogramaindex', cronogramaindex);
+    if(cronogramaindex => 0){
+      this.cronograma.splice(cronogramaindex,0,cronograma);
+    }else{
+      this.cronograma.push(cronograma);
+    }            
+    console.log('cronograma', this.cronograma);
+
+    const paqueteindex = this.dFormularioNuevoSuppv.paquetes.indexOf(this.dFormularioNuevoSuppv.paquetes.find(data => data.nroPaq == paq))      
+    console.log('paqueteindex', paqueteindex);   
+    if(paqueteindex => 0){
+      this.dFormularioNuevoSuppv.paquetes.splice(paqueteindex,0,paquete);
+    }else{
+      this.dFormularioNuevoSuppv.paquetes.push(paquete);
+    }    
+    console.log('paquete', this.dFormularioNuevoSuppv.paquetes);
+  }
+
+
   quitar(formulario){
+
     let index = this.dFormularioNuevoSuppv.paquetes.indexOf(formulario);
     this.dFormularioNuevoSuppv.paquetes.splice(index,1);
   }
 
-  generarCronograma(formulario) {
+  /*generarCronograma(fechaControl, npaq, formulario) {
     this.cronograma = [];
-    this.cronogramaGestacionalService.getCronograma(formulario.fechaControl, formulario.fum).subscribe((response) => {
-      if(response.codigo==1){
-        this.cronograma = response.cronogramaGestacional;
-        console.log('cronograma', response);
+    const tipoEdadGestacional = [{nombre_tipo:'SEMANAL'},{nombre_tipo:'MENSUAL'}];
 
-      }else{
-        swal.fire('Alerta!', response.mensaje, 'warning');
-      }      
-    });    
-  }
+    for (let i = 0; i <= tipoEdadGestacional.length-1; i++) {
+      var cronogramaPaquete = null;
+      this.cronogramaGestacionalService.getCronogramaxTipo(fechaControl, formulario.fum, tipoEdadGestacional[i].nombre_tipo).subscribe((response) => {
+        if(response.codigo==1){          
+          cronogramaPaquete = response.cronogramaGestacional.find(data => data.nroPaquete == npaq && data.fechaControl == fechaControl)
 
+          if(cronogramaPaquete != null){
+            console.log('verificar INgreso', cronogramaPaquete);
+            this.cronograma.push(cronogramaPaquete);
+            i = tipoEdadGestacional.length;            
+            //cargar el tipo de calculo 
+
+
+          }
+
+        }else{
+          swal.fire('Alerta!', response.mensaje, 'warning');
+        }      
+      });  
+    }
+  
+  }*/
+
+
+/*
   registrarEmbarazo() {
     this.embarazo.fechaControl = this.fechaControl;
     this.embarazo.idPersona = this.idpersona;
@@ -346,7 +390,7 @@ export class CorrecionFormularioComponent implements OnInit{
         [`/registroControlPaquete/${this.idpersona}/${response.subsidio.idSubsidio}/${response.controlSubsidio.idControlSubsidio}`]
       );      
     });
-  }
+  }*/
 
   guardarFormulario(){
     

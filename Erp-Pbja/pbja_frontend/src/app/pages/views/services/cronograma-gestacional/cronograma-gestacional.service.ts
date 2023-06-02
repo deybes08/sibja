@@ -33,4 +33,8 @@ export class CronograGestacionalService {
     return this.http.get<any>(`${this.host}/findRangoPaquete/${id}`);
   }
 
+  getCronogramaxTipo(fechaControl: string, fechaUltimaMenstruacion: string, tipo: string): Observable<any> {
+    return this.http.get<any>(`${this.host}/Tipo/${fechaControl}/${fechaUltimaMenstruacion}/${tipo}`);
+  }
+
 }

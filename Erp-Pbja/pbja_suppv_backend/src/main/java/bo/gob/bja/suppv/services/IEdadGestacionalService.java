@@ -20,4 +20,6 @@ public interface IEdadGestacionalService {
     public Page<EdadGestacional> findByMesGestacion(String mesGestacion, Pageable pageable);
 
     public List<EdadGestacional> findEdadGestacionalMayorCuartoMes();
+    
+    public List<EdadGestacional> findEdadGestacionalMayorCuartoMesxTipo(String tipo);
 }

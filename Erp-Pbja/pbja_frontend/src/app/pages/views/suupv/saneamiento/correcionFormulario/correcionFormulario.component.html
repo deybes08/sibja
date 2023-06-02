@@ -51,16 +51,16 @@
                       <td> {{formularioSuppv.departamento}}</td>  
                       <td> {{formularioSuppv.municipio}}</td>    
                       <td> <b class="text-warning" *ngIf="formularioSuppv.paquete1 !== '1900-01-01'" > {{formularioSuppv.paquete1}} </b> 
-                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv,'paq1')" title="Paquete Nro 1" *ngIf="mostrar && formularioSuppv.paquete1 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
+                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv, formularioSuppv.paquete1, 1)" title="Paquete Nro 1" *ngIf="mostrar && formularioSuppv.paquete1 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
                       </td>    
                       <td> <b class="text-warning" *ngIf="formularioSuppv.paquete2 !== '1900-01-01'" > {{formularioSuppv.paquete2}} </b> 
-                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv,'paq2')" title="Paquete Nro 2" *ngIf="mostrar && formularioSuppv.paquete2 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
+                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv, formularioSuppv.paquete2, 2)" title="Paquete Nro 2" *ngIf="mostrar && formularioSuppv.paquete2 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
                       </td>
                       <td> <b class="text-warning" *ngIf="formularioSuppv.paquete3 !== '1900-01-01'" > {{formularioSuppv.paquete3}} </b> 
-                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv,'paq3')" title="Paquete Nro 3" *ngIf="mostrar && formularioSuppv.paquete3 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
+                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv, formularioSuppv.paquete3, 3)" title="Paquete Nro 3" *ngIf="mostrar && formularioSuppv.paquete3 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
                       </td>
                       <td> <b class="text-warning" *ngIf="formularioSuppv.paquete4 !== '1900-01-01'" > {{formularioSuppv.paquete4}} </b> 
-                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv,'paq4')" title="Paquete Nro 4" *ngIf="mostrar && formularioSuppv.paquete4 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
+                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv, formularioSuppv.paquete4, 4)" title="Paquete Nro 4" *ngIf="mostrar && formularioSuppv.paquete4 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
                       </td>
                       <td>   
                         <span class="f-s-10 label" [ngClass]="{'label-success': formularioSuppv.transferido == 'SI', 'label-warning': formularioSuppv.transferido == 'NO'}" > 

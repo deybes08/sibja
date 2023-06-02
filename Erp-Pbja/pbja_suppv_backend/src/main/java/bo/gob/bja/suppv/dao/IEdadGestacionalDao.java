@@ -38,4 +38,11 @@ public interface IEdadGestacionalDao extends JpaRepository<EdadGestacional, Long
             + "	eg.semana_inicial > 16 \n"
             + "	and p.estado = true", nativeQuery = true)
     List<EdadGestacional> findEdadGestacionalMayorCuartoMes();
+    
+    @Query(value = "select eg.*, p.* \n"
+    		+ "from  nucleo_bono.edad_gestacional eg \n"
+    		+ "inner join rrhh.parametricas p on 	p.id_parametrica = eg.id_parametrica \n"
+    		+ "inner join nucleo_bono.tipo_edad_gestacional teg on teg.id_tipo_edad_gestacional = eg.id_tipo_edad_gestacional \n"
+    		+ "where eg.semana_inicial > 16 and p.estado = true 	and teg.nombre_tipo = :tipo", nativeQuery = true)
+    List<EdadGestacional> findEdadGestacionalMayorCuartoMesxTipo(String tipo);
 }
