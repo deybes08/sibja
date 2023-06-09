@@ -32,7 +32,7 @@ export class ServicioSedemComponent implements OnInit {
     };
   }
 
-  ngOnInit() {    
+  ngOnInit() {
   }
 
   getServicio(){

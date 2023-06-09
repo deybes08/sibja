@@ -24,7 +24,6 @@ import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.serv
 import { ReporteTicketService } from '../reporte/reporte-ticket.service';
 import { TipoAreaService } from '../tipo-area/tipo-area.service';
 import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
-import { ReporteDetalleSubsidioService } from '../reporte/reporte-detalle-subsidio.service';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -79,8 +78,7 @@ export class DetalleSubsidioComponent implements OnInit {
     private paqueteHabilitadoService: PaqueteHabilitadoService,
     private causaService: CausaService,
     private centroSaludService: CentroSaludService,
-    private tipoAreaService: TipoAreaService,
-    private reporteDetalleSubsidioService: ReporteDetalleSubsidioService
+    private tipoAreaService: TipoAreaService
 
   ) {
     this.modalOptions= {
@@ -232,21 +230,6 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   //
-
-  getDetalleSubsidioReporte(detallePdf, idSubsidio) {
-    this.ngModal.open(detallePdf, this.modalOptionsPdf);
-    this.cargandoReporte = true;
-    this.deletehijoDetalleSubsidio(idSubsidio);
-  }
-
-  deletehijoDetalleSubsidio(idPaqueteHabilitado) {
-    const removetag = document.getElementById('pdfvizualizador');
-    while (removetag.firstChild) {
-      removetag.removeChild(removetag.firstChild);
-    }
-    this.getReporteDetalleSubsidio(idPaqueteHabilitado);
-  }
-
   getCargarReporte(mPdf,idPaqueteHabilitado) {
     this.ngModal.open(mPdf, this.modalOptionsPdf);
     this.cargandoReporte = true;
@@ -294,22 +277,6 @@ export class DetalleSubsidioComponent implements OnInit {
   getReporteTicketSubsidio(idPaqueteHabilitado) {    
     this.tituloReporte = 'Reporte ticket subsidio';
     this.reporteTicketService.getReporteTicketSubsidioPdf(idPaqueteHabilitado, this.subsidio.idSubsidio).pipe(
-      catchError(e => {
-        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
-        this.cargandoReporte = false;
-        return throwError(e);
-      })
-    ).subscribe(data => {
-      const file = new Blob([data], {type: 'application/pdf'});
-      this.reporteUrl = window.URL.createObjectURL(file);
-      this.cargandoReporte = false;
-      this.visualizarReporte();
-    });
-  }
-
-  getReporteDetalleSubsidio(idSubsidio) {    
-    this.tituloReporte = 'Reporte detalle subsidio';
-    this.reporteDetalleSubsidioService.getReporteDetalleSubsidioPdf(idSubsidio).pipe(
       catchError(e => {
         Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
         this.cargandoReporte = false;
