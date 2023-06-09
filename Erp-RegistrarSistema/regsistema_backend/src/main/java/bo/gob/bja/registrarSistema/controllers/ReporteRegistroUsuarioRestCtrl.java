@@ -45,7 +45,7 @@ public class ReporteRegistroUsuarioRestCtrl {
 
     private static org.slf4j.Logger logger = LoggerFactory.getLogger(ReporteRegistroUsuarioRestCtrl.class);
 
-    @GetMapping("/reportesUsuarios/{usuarioMedico}")
+    @GetMapping("/reportesActaUsuarios/{usuarioMedico}")
     public void reportesUsuario(HttpServletResponse response, 
                                                 @PathVariable String usuarioMedico) throws JRException, IOException, SQLException {
 

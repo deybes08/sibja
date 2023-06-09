@@ -7,8 +7,8 @@ import { httpOptionsPDF } from '../../../config/constantes';
 @Injectable({
   providedIn: 'root'
 })
-export class reportesUsuarioService {
-  private host = `${environment.host}/api/reportesUsuarios`;
+export class ReportesUsuarioService {
+  private host = `${environment.host}/api/reportesActaUsuarios`;
 
   constructor(private http: HttpClient) { }
 
