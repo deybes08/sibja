@@ -129,6 +129,34 @@ export class TipoEdadGestacionalComponent implements OnInit {
     });
   }
 
+  delete(tipoEdadGestacional) {
+    swal.fire({
+      title: 'Estás seguro?',
+      text: '¡Eliminar!',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#00acac',
+      cancelButtonColor: '#d33',
+      confirmButtonText: 'Si, eliminar registro!'
+    })
+    .then((result) => {
+      if (result.value) {
+        this.tipoEdadGestacionalService.updateTipoEdadGestacionalDelete(tipoEdadGestacional)
+        .subscribe((response) => {
+          if( response.status == 200) {
+            swal.fire('Alerta!', `${response.mensaje}`, 'warning');
+          } else if (response.status == 201) {
+            swal.fire('Correcto!', `${response.mensaje}`, 'success');
+            this.getAllTipoEdadGestacionalActivos();
+          } else {
+            swal.fire('Error al Editar', response.mensaje, 'error');
+          }
+          
+        })
+      }
+    });
+  }
+
   close() {
     this.ngModal.dismissAll();
   }

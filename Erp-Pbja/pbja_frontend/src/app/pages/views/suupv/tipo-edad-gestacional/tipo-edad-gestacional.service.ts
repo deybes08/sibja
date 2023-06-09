@@ -45,7 +45,6 @@ export class TipoEdadGestacionalService {
   }
 
   updateTipoEdadGestacionalBaja(tipoEdadGestacional: TipoEdadGestacional): Observable<any> {
-    console.log('tipoEdadGestacional:', tipoEdadGestacional);
     return this.http.put<any>(`${this.host}/baja/${tipoEdadGestacional.idTipoEdadGestacional}`, tipoEdadGestacional).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
@@ -56,8 +55,17 @@ export class TipoEdadGestacionalService {
   }
 
   updateTipoEdadGestacionalAlta(tipoEdadGestacional: TipoEdadGestacional): Observable<any> {
-    console.log('tipoEdadGestacional:', tipoEdadGestacional);
     return this.http.put<any>(`${this.host}/alta/${tipoEdadGestacional.idTipoEdadGestacional}`, tipoEdadGestacional).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Editar', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
+  updateTipoEdadGestacionalDelete(tipoEdadGestacional: TipoEdadGestacional): Observable<any> {
+    return this.http.put<any>(`${this.host}/delete/${tipoEdadGestacional.idTipoEdadGestacional}`, tipoEdadGestacional).pipe(
       catchError(e => {
         console.log(e.error.mensaje);
         swal.fire('Error al Editar', e.error.mensaje, 'error');

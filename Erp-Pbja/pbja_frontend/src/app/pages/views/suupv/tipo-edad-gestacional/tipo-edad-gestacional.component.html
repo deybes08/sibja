@@ -54,9 +54,9 @@
                                 <a
                                     href="javascript:void(0)"
                                     class="btn btn-sm btn-danger mr-1"
-                                    [hidden]="tipoEdadGestacional.estado!='VIGENTE'"
+                                    [hidden]="tipoEdadGestacional.estado=='VIGENTE'"
                                     title="ELIMINAR REGISTRO"
-                                    (click)="eliminar(tipoEdadGestacional)">
+                                    (click)="delete(tipoEdadGestacional)">
                                     <i class="fa fa-trash"></i>
                                 </a>
                                 <a

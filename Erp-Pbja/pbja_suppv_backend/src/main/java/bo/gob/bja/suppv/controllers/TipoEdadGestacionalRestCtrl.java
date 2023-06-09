@@ -202,6 +202,40 @@ public class TipoEdadGestacionalRestCtrl {
         return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
+    @PutMapping("/tipoEdadGestacional/delete/{id}")
+    public ResponseEntity<?> updateDelete(@RequestBody TipoEdadGestacional tipoEdadGestacional, @PathVariable Long id) {
+        
+        TipoEdadGestacional tipoEdadGestacionalActual = tipoEdadGestacionalService.findById(id);
+        List<TipoEdadGestacional> tipoEdadGestacionalAsignados = tipoEdadGestacionalService.findTipoEdadGestacionalAsignados(id);
+        TipoEdadGestacional tipoEdadGestacionalUpdate = null;
+        Map<String, Object> response = new HashMap<>();
+
+        if (tipoEdadGestacionalActual == null) {
+            response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+        } 
+
+        if(tipoEdadGestacionalAsignados.isEmpty()){
+            try {
+                tipoEdadGestacionalActual.setEstadoRegistro(false);
+    
+                tipoEdadGestacionalUpdate = tipoEdadGestacionalService.save(tipoEdadGestacionalActual);
+                response.put("status", 201);
+                response.put("mensaje", "Se eliminó correctamente el registro");
+                response.put("tipoEdadGestacional", tipoEdadGestacionalUpdate);
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+            } catch (DataAccessException e) {
+                response.put("mensaje", "Error al actualizar en la base de datos");
+                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+        } else {
+            response.put("status", 200);
+            response.put("mensaje", "No es posible eliminar, Tipo de Edad Gestacional esta siendo usado en Edad Gestacional");
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
+        }
+    }
+
     @DeleteMapping("/tipoEdadGestacional/{id}")
     public ResponseEntity<?> delete(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();
