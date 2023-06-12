@@ -1,0 +1,143 @@
+{
+	"info": {
+		"_postman_id": "3b44aa26-13b7-4b71-8bea-fd4b8f879f89",
+		"name": "ws_sedem",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "2741369"
+	},
+	"item": [
+		{
+			"name": "token",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Basic c3NvYWRtaW46bjQ4b1M5NENiRXQ1Y0xkempLM0J2NTJL",
+						"type": "default"
+					},
+					{
+						"key": "Content-Type",
+						"value": "application/x-www-form-urlencoded",
+						"type": "default"
+					}
+				],
+				"body": {
+					"mode": "urlencoded",
+					"urlencoded": [
+						{
+							"key": "username",
+							"value": "deybes.condori4",
+							"type": "default"
+						},
+						{
+							"key": "password",
+							"value": "deybes.condori4",
+							"type": "default"
+						},
+						{
+							"key": "grant_type",
+							"value": "password",
+							"type": "default"
+						}
+					]
+				},
+				"url": {
+					"raw": "desarrollo.bja.gob.bo:8800/app-servicios/oauth/token",
+					"host": [
+						"desarrollo",
+						"bja",
+						"gob",
+						"bo"
+					],
+					"port": "8800",
+					"path": [
+						"app-servicios",
+						"oauth",
+						"token"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "paqueteHabilitadoporBeneficiario",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJVc3VhcmlvIjoiZGV5YmVzLmNvbmRvcmk0IiwiRW1haWwiOiJkZXliZXMwOEBnbWFpbC5jb20iLCJ1c2VyX25hbWUiOiJkZXliZXMuY29uZG9yaTQiLCJTZWd1bmRvQXBlbGxpZG8iOiJDT05ET1JJIiwiUHJpbWVyQXBlbGxpZG8iOiJDT05ET1JJIiwiYXV0aG9yaXRpZXMiOlsiUk9MX0FQUFJSSEhfQURNSU4iLCJST0xfQkFOQ0FSSVpBQ0lPTl9FU1RBRElTVElDTyIsIlJPTF9SRUdJU1RSQVJTSVNURU1BX0FETUlOIiwiUk9MX0FQUFBCSkFHRVJFTkNJQUxfQURNSU4iLCJST0xfQkFOQ0FSSVpBQ0lPTl9BRE1JTiIsIlJPTF9BUFAtUEJKQV9BRE1JTiIsIlJPTF9NQl9ST0xfQlVaT04iLCJST0xfQVBQRU9fQURNSU4iLCJST0xfQVBQUkVMT0pfQURNSU4iLCJST0xfQkFOQ0FSSVpBQ0lPTl9JTkZPUk1BVElDTyJdLCJjbGllbnRfaWQiOiJzc29hZG1pbiIsIk5vbWJyZXMiOiJERVlCRVMgUklDSEFSRCIsImlkcCI6NCwiZm90byI6IjQ3Y2FmMDFjLTg2MmItNGFkMC1iNDFjLTU0MWU5NWIwY2U0YSIsInNjb3BlIjpbInJlYWQiLCJ3cml0ZSJdLCJpZHUiOjMsImV4cCI6MTY4NjQwNTYwMCwianRpIjoiOWNlZDE5M2QtMzk4ZC00ZDNlLTk4ZjYtODE0MmY0ZDViMTBkIn0.qL0qYawL9-fp6QbmPMykT5X8MzdNwpsNlqgAIhrRqeBa7E0EchDGvpyx7AREiN3AQ2y6Q-5ee8RNM9bACm-ZqaZ1i05x31DoFQK8ZkkI7Y8zYNLE5jNYwU1Hw3ljq0BnKNAPv2rRquVm9vvAYI-9zI2IFCu_viJv6EDHsv8q1Hx7ycGsq049pa-48EkqoBQe1fLI402qjhKo74I83b6PWWxcCXbpn_qslYxhWk-MFR7plPQMvL6TyyZHj2UnRlu_RtIqaN2aPbJA701cZaFFjb0b41_z5yHM1MA-Uwd_ctOffy65e1u5rVnyGw4gSzAU7ckhnt5CLX3Xttt_WR6Eiw",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "desarrollo.bja.gob.bo:8800/app-servicios/api/v1/paqueteHabilitado/10312012/1992-08-06",
+					"host": [
+						"desarrollo",
+						"bja",
+						"gob",
+						"bo"
+					],
+					"port": "8800",
+					"path": [
+						"app-servicios",
+						"api",
+						"v1",
+						"paqueteHabilitado",
+						"10312012",
+						"1992-08-06"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "entregaPaquete",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJSUzI1NiIsInR5cCI6IkpXVCJ9.eyJVc3VhcmlvIjoiZGV5YmVzLmNvbmRvcmk0IiwiRW1haWwiOiJkZXliZXMwOEBnbWFpbC5jb20iLCJ1c2VyX25hbWUiOiJkZXliZXMuY29uZG9yaTQiLCJTZWd1bmRvQXBlbGxpZG8iOiJDT05ET1JJIiwiUHJpbWVyQXBlbGxpZG8iOiJDT05ET1JJIiwiYXV0aG9yaXRpZXMiOlsiUk9MX0FQUFJSSEhfQURNSU4iLCJST0xfQkFOQ0FSSVpBQ0lPTl9FU1RBRElTVElDTyIsIlJPTF9SRUdJU1RSQVJTSVNURU1BX0FETUlOIiwiUk9MX0FQUFBCSkFHRVJFTkNJQUxfQURNSU4iLCJST0xfQkFOQ0FSSVpBQ0lPTl9BRE1JTiIsIlJPTF9BUFAtUEJKQV9BRE1JTiIsIlJPTF9NQl9ST0xfQlVaT04iLCJST0xfQVBQRU9fQURNSU4iLCJST0xfQVBQUkVMT0pfQURNSU4iLCJST0xfQkFOQ0FSSVpBQ0lPTl9JTkZPUk1BVElDTyJdLCJjbGllbnRfaWQiOiJzc29hZG1pbiIsIk5vbWJyZXMiOiJERVlCRVMgUklDSEFSRCIsImlkcCI6NCwiZm90byI6IjQ3Y2FmMDFjLTg2MmItNGFkMC1iNDFjLTU0MWU5NWIwY2U0YSIsInNjb3BlIjpbInJlYWQiLCJ3cml0ZSJdLCJpZHUiOjMsImV4cCI6MTY4NjQwNTYwMCwianRpIjoiOWNlZDE5M2QtMzk4ZC00ZDNlLTk4ZjYtODE0MmY0ZDViMTBkIn0.qL0qYawL9-fp6QbmPMykT5X8MzdNwpsNlqgAIhrRqeBa7E0EchDGvpyx7AREiN3AQ2y6Q-5ee8RNM9bACm-ZqaZ1i05x31DoFQK8ZkkI7Y8zYNLE5jNYwU1Hw3ljq0BnKNAPv2rRquVm9vvAYI-9zI2IFCu_viJv6EDHsv8q1Hx7ycGsq049pa-48EkqoBQe1fLI402qjhKo74I83b6PWWxcCXbpn_qslYxhWk-MFR7plPQMvL6TyyZHj2UnRlu_RtIqaN2aPbJA701cZaFFjb0b41_z5yHM1MA-Uwd_ctOffy65e1u5rVnyGw4gSzAU7ckhnt5CLX3Xttt_WR6Eiw",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"fechaEntrega\":\"2023-05-01\",\n    \"horaEntrega\":\"10:00\",\n    \"nroDistribucion\":1,\n    \"entregadoBrigada\":false,\n    \"idPaqueteHabilitado\":89,\n    \"idPuntoDistribucionSedem\":1\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "desarrollo.bja.gob.bo:8800/app-servicios/api/v1/entregaPaquete",
+					"host": [
+						"desarrollo",
+						"bja",
+						"gob",
+						"bo"
+					],
+					"port": "8800",
+					"path": [
+						"app-servicios",
+						"api",
+						"v1",
+						"entregaPaquete"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}
