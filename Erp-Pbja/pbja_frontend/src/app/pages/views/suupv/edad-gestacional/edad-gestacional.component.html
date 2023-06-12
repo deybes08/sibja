@@ -1,9 +1,20 @@
 <panel title="{{tituloPanel}}">
     <div class="panel-body">
         <div class="row p-b-5">
-            <div class="col-md-4 text-left">Total {{total}}</div>
-            <div class="col-md-4">
+            <div class="col-md-1 text-left">Total {{total}}</div>
+            <div class="col-md-9">
                 <div class="input-group">
+                    <select 
+                    class="form-control small p-l-5 p-r-5" 
+                    name="tipoEdadGestacional" 
+                    [(ngModel)]="tipoEdadGestacional"
+                    (ngModelChange)="getBuscarEdadGestacional()">
+                        <option 
+                        *ngFor="let tipoEdadGestacional of tipoEdadGestacionales" 
+                        [ngValue]="tipoEdadGestacional">
+                            {{ tipoEdadGestacional.nombreTipo }}
+                        </option>
+                    </select>
                     <input 
                     type="text" 
                     class="form-control" 
@@ -24,11 +35,12 @@
                     </span>
                 </div>
             </div>
-            <div class="col-md-4 text-right">
+            <div class="col-md-1 text-right">
                 <a 
                 href="javascript:void(0)" 
                 title="NUEVO REGISTRO" 
                 class="btn btn-md btn-primary" 
+                [hidden]="tipoEdadGestacional==undefined"
                 (click)="amEdadGestacional(undefined,am)">
                     <i class="fa fa-plus"> 
                         <span class="d-none d-lg-inline ml-1">Nuevo</span>
@@ -142,7 +154,7 @@
 <!-- Modal edad gestacional -->
 <ng-template #am let-c="close" let-d="dismiss" >
     <div class="modal-header bg-info text-white">
-        <h4 class="modal-title">{{ tituloModal }}</h4>
+        <h4 class="modal-title">{{ tituloModal + ' - ' + tipoEdadGestacional.nombreTipo}}</h4>
     </div>
     <div class="modal-body">
         <div class="row">

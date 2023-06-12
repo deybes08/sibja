@@ -4,6 +4,8 @@ import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { EdadGestacionalService } from './edad-gestacional.service';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
+import { TipoEdadGestacional } from '../../../../entities/suppv/TipoEdadGestacional';
+import { TipoEdadGestacionalService } from '../tipo-edad-gestacional/tipo-edad-gestacional.service';
 
 @Component({
   selector: 'app-edad-gestacional',
@@ -14,6 +16,8 @@ export class EdadGestacionalComponent implements OnInit {
 
   edadGestacionales: EdadGestacional[];
   edadGestacional: EdadGestacional;
+  tipoEdadGestacionales: TipoEdadGestacional[];
+  tipoEdadGestacional: TipoEdadGestacional;
 
   modalOptions: NgbModalOptions;
 
@@ -36,7 +40,8 @@ export class EdadGestacionalComponent implements OnInit {
 
   constructor(
     private edadGestacionalService: EdadGestacionalService,
-    private ngModal: NgbModal
+    private ngModal: NgbModal,
+    private tipoEdadGestacionalService: TipoEdadGestacionalService
   ) {
     this.modalOptions = {
       backdrop: 'static',
@@ -47,12 +52,15 @@ export class EdadGestacionalComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.getBuscarEdadGestacional();
+    this.getAllTipoEdadGestacionalActivos();
+    console.log('TipoEdadGestacional:', this.tipoEdadGestacional);
   }
 
-  getBuscarEdadGestacional() {
+  getBuscarEdadGestacional() {  
     this.edadGestacionalService.getAllEdadGestacionalActivos(
-      this.pagina,this.buscar == '' ? '*' : this.buscar)
+      this.pagina,
+      this.tipoEdadGestacional.idTipoEdadGestacional,
+      this.buscar == '' ? '*' : this.buscar)
     .pipe(
       tap(response => {
         (response.content as EdadGestacional[]).forEach(edadGestacional => {});
@@ -83,6 +91,7 @@ export class EdadGestacionalComponent implements OnInit {
 
   create(): void {
 
+    this.edadGestacional.tipoEdadGestacional = this.tipoEdadGestacional;
     this.edadGestacionalService.createEdadGestacional(this.edadGestacional)
     .subscribe((response) => {
 
@@ -154,6 +163,13 @@ export class EdadGestacionalComponent implements OnInit {
           swal.fire('Pais deshabilitado!', `${response.mensaje}`, 'success');
         });
       }
+    });
+  }
+
+  getAllTipoEdadGestacionalActivos() {
+    this.tipoEdadGestacionalService.getAllTipoEdadGestacionalActivos()
+    .subscribe((response) => {
+      this.tipoEdadGestacionales = response;
     });
   }
 

@@ -24,7 +24,6 @@ export class TipoEdadGestacionalService {
   }
 
   createTipoEdadGestacional(tipoEdadGestacional: TipoEdadGestacional): Observable<any> {
-    console.log('TipoEdadGestacional:', tipoEdadGestacional);
     return this.http.post<any>(this.host, tipoEdadGestacional).pipe(
       catchError(e => {
         console.log(e.error.mensaje);

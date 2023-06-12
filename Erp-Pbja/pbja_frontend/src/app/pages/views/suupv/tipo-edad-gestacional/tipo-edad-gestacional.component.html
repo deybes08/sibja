@@ -21,6 +21,7 @@
                             <th>Nro.</th>
                             <th>Nombre tipo</th>
                             <th>Abreviatura</th>
+                            <th class="text-center">Inicio semana para <br> cálculo de cronograma</th>
                             <th>Estado</th>
                             <th>Opciones</th>
                         </tr>
@@ -30,6 +31,7 @@
                             <td>{{ i + 1 }}</td>
                             <td>{{ tipoEdadGestacional.nombreTipo }}</td>
                             <td>{{ tipoEdadGestacional.abreviatura }}</td>
+                            <td class="text-center">{{ tipoEdadGestacional.inicioSemamaCalculo }}</td>
                             <td>
                               <label class="label label-success" *ngIf="tipoEdadGestacional.estado=='VIGENTE'">VIGENTE</label>
                               <label class="label label-danger" *ngIf="tipoEdadGestacional.estado!='VIGENTE'">DESUSADO</label>
@@ -123,6 +125,25 @@
                     required>
                     <div class="invalid-feedback">
                         <strong *ngIf="abreviatura?.errors?.required">
+                            Campo requerido
+                        </strong>
+                    </div>
+                </div>
+                <div class="form-group col-md-12">
+                    <b class="text-danger">*</b>
+                    <label for="nombreTipo">Inicio semana para calculo de cronograma</label>
+                    <input
+                    type="number" 
+                    [(ngModel)]="tipoEdadGestacional.inicioSemamaCalculo"
+                    name="inicioSemamaCalculo" 
+                    class="form-control" 
+                    placeholder="Ej.: 17" 
+                    #inicioSemamaCalculo="ngModel"
+                    [ngClass]="{'is-invalid': inicioSemamaCalculo?.errors && (inicioSemamaCalculo?.touched || inicioSemamaCalculo?.dirty),
+                    'is-valid':inicioSemamaCalculo?.valid}" 
+                    required>
+                    <div class="invalid-feedback">
+                        <strong *ngIf="inicioSemamaCalculo?.errors?.required">
                             Campo requerido
                         </strong>
                     </div>

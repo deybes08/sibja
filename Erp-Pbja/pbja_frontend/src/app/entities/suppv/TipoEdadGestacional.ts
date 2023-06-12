@@ -5,4 +5,5 @@ export class TipoEdadGestacional {
     abreviatura: string;
     archivoRespaldo: string;
     estado: string;
+    inicioSemamaCalculo: number;
 }

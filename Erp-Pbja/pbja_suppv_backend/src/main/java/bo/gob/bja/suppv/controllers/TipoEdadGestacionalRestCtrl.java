@@ -107,6 +107,7 @@ public class TipoEdadGestacionalRestCtrl {
             tipoEdadGestacionalActual.setArchivoRespaldo(tipoEdadGestacional.getArchivoRespaldo());
             tipoEdadGestacionalActual.setEstado(tipoEdadGestacional.getEstado());
             tipoEdadGestacionalActual.setNombreTipo(tipoEdadGestacional.getNombreTipo());
+            tipoEdadGestacionalActual.setInicioSemamaCalculo(tipoEdadGestacional.getInicioSemamaCalculo());
 
             tipoEdadGestacionalUpdate = tipoEdadGestacionalService.save(tipoEdadGestacionalActual);
         } catch (DataAccessException e) {
@@ -180,26 +181,39 @@ public class TipoEdadGestacionalRestCtrl {
         
         TipoEdadGestacional tipoEdadGestacionalActual = tipoEdadGestacionalService.findById(id);
         TipoEdadGestacional tipoEdadGestacionalUpdate = null;
+        TipoEdadGestacional tipoEdadGestacionalActivo = tipoEdadGestacionalService.findByEstado("VIGENTE");
         Map<String, Object> response = new HashMap<>();
 
         if (tipoEdadGestacionalActual == null) {
             response.put("mensaje", "Error: no se pudo editar, el ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
             return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
         } 
+        
 
-        try {
-            tipoEdadGestacionalActual.setEstado("VIGENTE");
+        System.out.println("TipoEdadGestacional:" + tipoEdadGestacional);
 
-            tipoEdadGestacionalUpdate = tipoEdadGestacionalService.save(tipoEdadGestacionalActual);
-        } catch (DataAccessException e) {
-            response.put("mensaje", "Error al actualizar en la base de datos");
-            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        if (tipoEdadGestacionalActivo != null) {
+            /* 204 El servidor cumplió con la solicitud, pero no necesita devolver un cuerpo de entidad. */ 
+            response.put("status", 200);
+            response.put("mensaje",
+                    "No es posible realizar la habilitación del registro por que ya existe un tipo edad gestacional con estado \"ACTIVO\"");
+            return new ResponseEntity<>(response, HttpStatus.OK);
+        } else {
+            try {
+                tipoEdadGestacionalActual.setEstado("VIGENTE");
+                System.out.println("TipoEdadGestacionalActual:" + tipoEdadGestacionalActual);
+                tipoEdadGestacionalUpdate = tipoEdadGestacionalService.save(tipoEdadGestacionalActual);
+            } catch (DataAccessException e) {
+                response.put("mensaje", "Error al realizar la consulta en la base de datos");
+                response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+                return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            }
+
+            response.put("status", 201);
+            response.put("mensaje", "Se ha creado correctamente en la Base de Datos");
+            response.put("tipoEdadGestacional", tipoEdadGestacionalUpdate);
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
         }
-
-        response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
-        response.put("tipoEdadGestacional", tipoEdadGestacionalUpdate);
-        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
     }
 
     @PutMapping("/tipoEdadGestacional/delete/{id}")

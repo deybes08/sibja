@@ -67,7 +67,7 @@ export class TipoEdadGestacionalComponent implements OnInit {
         swal.fire({
           title: 'Nuevo Registro',
           html:
-          `<b>${response.tipoEdadesGestacionales.nombreTipo}</b> : ${response.mensaje}`,
+          `<b>${response.tipoEdadGestacional.nombreTipo}</b> : ${response.mensaje}`,
           icon: 'success',
           confirmButtonColor: '#3085d6',
           confirmButtonText: 'Si'
@@ -122,8 +122,14 @@ export class TipoEdadGestacionalComponent implements OnInit {
       if (result.value) {
         this.tipoEdadGestacionalService.updateTipoEdadGestacionalAlta(tipoEdadGestacional)
         .subscribe((response) => {
-          swal.fire('Habilitado!', `${response.mensaje}`, 'success')
-          this.getAllTipoEdadGestacionalActivos();
+          if( response.status == 200) {
+            swal.fire('Alerta!', `${response.mensaje}`, 'warning');
+          } else if (response.status == 201) {
+            swal.fire('Habilitado!', `${response.mensaje}`, 'success')
+            this.getAllTipoEdadGestacionalActivos();
+          } else {
+            swal.fire('Error al Editar', response.mensaje, 'error');
+          }
         })
       }
     });

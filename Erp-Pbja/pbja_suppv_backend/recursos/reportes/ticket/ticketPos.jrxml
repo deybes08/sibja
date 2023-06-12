@@ -377,7 +377,7 @@ where
 						<subreportParameterExpression><![CDATA[$P{idSubsidio}]]></subreportParameterExpression>
 					</subreportParameter>
 					<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-					<subreportExpression><![CDATA["siguienteControl.jasper"]]></subreportExpression>
+					<subreportExpression><![CDATA["recursos/reportes/ticket/siguienteControl.jasper"]]></subreportExpression>
 				</subreport>
 			</frame>
 		</band>

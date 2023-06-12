@@ -201,8 +201,19 @@
                                                         </div>
                                                     </div>
                                                     <div class="col-md-8 text-right">
-                                                        <a class="btn btn-default" (click)="cancelarEmbarazoElegido();verFormulario = false;"><i class="fa fa-times"></i> Cancelar</a>
-                                                        <button class="btn btn-success text-white" (click)="verificarFechaControl()" [disabled]="!embarazo.aro || !embarazo.tipoEmbarazo || !embarazo.numeroEmbarazo || !fechaControl"><i class="fa fa-calendar"></i> Verificar</button>
+                                                        <a 
+                                                        class="btn btn-default" 
+                                                        (click)="cancelarEmbarazoElegido();verFormulario = false;">
+                                                            <i class="fa fa-times"></i> 
+                                                            Cancelar
+                                                        </a>
+                                                        <button 
+                                                        class="btn btn-success text-white" 
+                                                        (click)="verificarFechaControl()" 
+                                                        [disabled]="!embarazo.aro || !embarazo.tipoEmbarazo || !embarazo.numeroEmbarazo || !fechaControl">
+                                                            <i class="fa fa-calendar"></i> 
+                                                            Verificar
+                                                        </button>
                                                     </div>
                                                 </div>
                                                 

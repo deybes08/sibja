@@ -39,17 +39,19 @@ public class EdadGestacionalRestCtrl {
         return edadGestacionalService.findEdadGestacionalMayorCuartoMes();
     }
 
-    @GetMapping("/edadGestacional/page/{page}/{mesGestacion}")
-    public Page<EdadGestacional> findByMesGestacion(@PathVariable Integer page, @PathVariable String mesGestacion){
+    @GetMapping("/edadGestacional/page/{page}/{mesGestacion}/{idTipoEdadGestacional}")
+    public Page<EdadGestacional> findByMesGestacion(@PathVariable Integer page, 
+                                                    @PathVariable Long idTipoEdadGestacional,
+                                                    @PathVariable String mesGestacion){
 
         if( mesGestacion.equals("*")) {
             mesGestacion = "%";
         }
 
-        Page<EdadGestacional> edadGestacional = edadGestacionalService.findByMesGestacion(mesGestacion, PageRequest.of(page, 10));
+        Page<EdadGestacional> edadGestacional = edadGestacionalService.findByMesGestacion(mesGestacion, idTipoEdadGestacional, PageRequest.of(page, 10));
 
         if (edadGestacional.isEmpty() && page != 0) {
-            edadGestacional = edadGestacionalService.findByMesGestacion(mesGestacion, PageRequest.of(0, 10));
+            edadGestacional = edadGestacionalService.findByMesGestacion(mesGestacion, idTipoEdadGestacional, PageRequest.of(0, 10));
         }
         return edadGestacional;
     }

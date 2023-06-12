@@ -37,6 +37,8 @@ public class TipoEdadGestacional implements Serializable{
     private String archivoRespaldo;
     @Column(nullable = false, length = 20)
     private String estado;
+    @Column(name = "inicio_semana_calculo")
+    private Integer inicioSemamaCalculo;
 
     /**
      * ******************AUDITORIA*******************************
