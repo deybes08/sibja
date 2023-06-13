@@ -1,0 +1,17 @@
+package bo.gob.bja.servicios.services;
+
+import bo.gob.bja.servicios.entities.PaqueteHabilitado;
+import bo.gob.bja.servicios.entitiesDtos.PaqueteHabilitadosDTO;
+import java.sql.Date;
+import java.util.List;
+
+public interface IPaqueteHabilitadoService {
+
+    public PaqueteHabilitado findById(Long id);
+
+    public List<PaqueteHabilitadosDTO> paqueteHabilitadoASedem(String nroDocumento, Date fechaNacimiento);
+    
+    public PaqueteHabilitado save(PaqueteHabilitado paqueteHabilitado);
+    
+    public PaqueteHabilitado verificarPaqueteEntregado(Long id);
+}

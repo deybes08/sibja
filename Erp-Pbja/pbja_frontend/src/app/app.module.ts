@@ -4,7 +4,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { BrowserModule, Title } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
 import { NgbModule } from '@ng-bootstrap/ng-bootstrap';
-import { NgModule } from '@angular/core';
+import { CUSTOM_ELEMENTS_SCHEMA, NgModule } from '@angular/core';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { MatSortModule, MatTableModule, MatNativeDateModule, MatInputModule, MAT_DATE_LOCALE } from '@angular/material';
 import * as global from './config/globals';
@@ -81,6 +81,10 @@ import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/co
 import { CambiarTitularComponent } from './pages/views/suupv/cambiar-titular/cambiar-titular.component';
 import { ServicioSedemComponent } from './pages/views/suupv/servicio-sedem/servicio-sedem.component';
 import { TipoEdadGestacionalComponent } from './pages/views/suupv/tipo-edad-gestacional/tipo-edad-gestacional.component';
+import { CalendarioComponent } from './pages/views/brigadas/calendario/calendario.component';
+import { CalendarModule, DateAdapter } from 'angular-calendar';
+import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
+import { FullCalendarModule } from '@fullcalendar/angular';
 
 @NgModule({
   declarations: [
@@ -122,6 +126,7 @@ import { TipoEdadGestacionalComponent } from './pages/views/suupv/tipo-edad-gest
     CambiarTitularComponent,
     ServicioSedemComponent,
     TipoEdadGestacionalComponent,
+    CalendarioComponent,
   ],
   imports: [
     AppRoutingModule,
@@ -147,7 +152,12 @@ import { TipoEdadGestacionalComponent } from './pages/views/suupv/tipo-edad-gest
     MatMomentDateModule,
     MatInputModule,
     //nzselect
-    NzSelectModule
+    NzSelectModule,
+    CalendarModule.forRoot({
+      provide: DateAdapter,
+      useFactory: adapterFactory
+    }),
+    FullCalendarModule
   ],
   providers: [
     Title,

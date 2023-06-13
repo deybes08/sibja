@@ -32,6 +32,7 @@ import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/co
 import { CambiarTitularComponent } from './pages/views/suupv/cambiar-titular/cambiar-titular.component';
 import { ServicioSedemComponent } from './pages/views/suupv/servicio-sedem/servicio-sedem.component';
 import { TipoEdadGestacionalComponent } from './pages/views/suupv/tipo-edad-gestacional/tipo-edad-gestacional.component';
+import { CalendarioComponent } from './pages/views/brigadas/calendario/calendario.component';
 
 
 const routes: Routes = [
@@ -72,8 +73,10 @@ const routes: Routes = [
 
 //saneamiento
   { path: 'saneamiento', component: SaneamientoComponent, canActivate: [AuthGuard], data: { title: 'Saneamiento' } },
-  { path: 'correcionFormulario', component: CorrecionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Correccion de Formulario' } }
+  { path: 'correcionFormulario', component: CorrecionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Correccion de Formulario' } },
   
+  //brigadas
+  { path: 'calendario', component: CalendarioComponent, canActivate: [AuthGuard], data: { title: 'Calendario' } },
 ];
 
 @NgModule({

@@ -28,7 +28,6 @@ import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 import bo.gob.bja.suppv.services.IPersonaDTOService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ITipoBeneficiarioService;
-import bo.gob.bja.suppv.services.ITipoEmbarazoService;
 import java.time.LocalDate;
 import java.util.HashMap;
 import java.util.List;

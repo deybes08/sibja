@@ -130,14 +130,48 @@ export class InscripcionEmbarazoComponent implements OnInit {
   elegirEmbarazo(item) {
     this.embarazo = item;
     this.embarazo.idCorresponsabilidad = item.id;
-    if(item.aro==0){
+    console.log(item.embarazo);
+    if(item.aro==0 || !item.aro){
       this.embarazo.aro=false;
-    }else if(!item.aro){
-      this.embarazo.aro=null;
     }else{
       this.embarazo.aro=true;
     }
+    if(item.embarazo=='Único'){
+      this.embarazo.tipoEmbarazo= {
+        "idParametrica": 17,
+        "abreviatura": "U",
+        "descripcion": "ÚNICO",
+        "estado": true,
+        "estadoRegistro": true,
+        "usuarioCreacion": null,
+        "fechaCreacion": null,
+        "hostCreacion": null,
+        "usuarioModificacion": null,
+        "fechaModificacion": null,
+        "hostModificacion": null
+      }
+    }else{
+      this.embarazo.tipoEmbarazo = {
+        "idParametrica": 18,
+        "abreviatura": "M",
+        "descripcion": "MULTIPLE",
+        "estado": true,
+        "estadoRegistro": true,
+        "usuarioCreacion": null,
+        "fechaCreacion": null,
+        "hostCreacion": null,
+        "usuarioModificacion": null,
+        "fechaModificacion": null,
+        "hostModificacion": null
+      }      
+    }
     this.verFormulario = true;
+  }
+
+  compararEmbarazo(o1: TipoEmbarazo, o2: TipoEmbarazo): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
   }
 
   cancelarEmbarazoElegido() {
