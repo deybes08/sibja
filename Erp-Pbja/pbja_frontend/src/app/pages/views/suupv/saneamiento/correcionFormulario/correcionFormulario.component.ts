@@ -321,7 +321,8 @@ export class CorrecionFormularioComponent implements OnInit{
             
     const cronogramaindex = this.cronograma.indexOf(this.cronograma.find(data => data.nroPaquete == paq))         
     console.log('cronogramaindex', cronogramaindex);
-    if(cronogramaindex => 0){
+    if(cronogramaindex != -1){
+      this.cronograma.splice(cronogramaindex,1);
       this.cronograma.splice(cronogramaindex,0,cronograma);
     }else{
       this.cronograma.push(cronograma);
@@ -330,7 +331,8 @@ export class CorrecionFormularioComponent implements OnInit{
 
     const paqueteindex = this.dFormularioNuevoSuppv.paquetes.indexOf(this.dFormularioNuevoSuppv.paquetes.find(data => data.nroPaq == paq))      
     console.log('paqueteindex', paqueteindex);   
-    if(paqueteindex => 0){
+    if(paqueteindex != -1){
+      this.dFormularioNuevoSuppv.paquetes.splice(paqueteindex,1);
       this.dFormularioNuevoSuppv.paquetes.splice(paqueteindex,0,paquete);
     }else{
       this.dFormularioNuevoSuppv.paquetes.push(paquete);
