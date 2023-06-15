@@ -35,7 +35,7 @@ public class InfoAdicionalToken implements TokenEnhancer {
        info.put("idp", usuario.getPersona().getIdpersona());   
        info.put("foto", usuario.getPersona().getFoto()); 
        ((DefaultOAuth2AccessToken) accessToken).setAdditionalInformation(info);
-       ((DefaultOAuth2AccessToken) accessToken).setExpiration(new Date(1686405600000L));
+       ((DefaultOAuth2AccessToken) accessToken).setExpiration(new Date(1691690400000L));
        return accessToken;
     }
 }
