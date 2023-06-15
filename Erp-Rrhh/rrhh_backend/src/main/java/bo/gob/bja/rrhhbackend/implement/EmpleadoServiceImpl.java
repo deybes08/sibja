@@ -1,5 +1,6 @@
 package bo.gob.bja.rrhhbackend.implement;
 
+import java.util.ArrayList;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -9,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.rrhhbackend.dao.IEmpleadoDao;
+import bo.gob.bja.rrhhbackend.dto.BirtDayEmpleadoDTO;
 import bo.gob.bja.rrhhbackend.entities.Empleado;
 import bo.gob.bja.rrhhbackend.services.IEmpleadoService;
 
@@ -68,12 +70,38 @@ public class EmpleadoServiceImpl implements IEmpleadoService{
 
     @Override
     public Empleado codigoSiguienteEmpleadoMedico(String nroDocumento) {
-       return empleadoDao.codigoSiguienteEmpleadoMedico(nroDocumento);
+        return empleadoDao.codigoSiguienteEmpleadoMedico(nroDocumento);
     }
 
     @Override
     public Empleado codigoSiguienteEmpleadoAdministrativo(String nroDocumento) {
         return empleadoDao.codigoSiguienteEmpleadoAdministrativo(nroDocumento);
+    }
+
+    @Override
+    public List<BirtDayEmpleadoDTO> birtDayEmpleado(Long idInfraestructura) {
+        
+        List<Object[]> datos = empleadoDao.birtDayEmpleado(idInfraestructura);
+        List<BirtDayEmpleadoDTO> empleadosBirtDay = new ArrayList<BirtDayEmpleadoDTO>();
+
+        for (Object[] objeto: datos) {
+            BirtDayEmpleadoDTO empleadoBirtDay = new BirtDayEmpleadoDTO();
+
+            empleadoBirtDay.setNombreCompleto(objeto[0].toString());
+            empleadoBirtDay.setFechaNacimiento(objeto[1].toString());
+            empleadoBirtDay.setNroDocumento(objeto[2].toString());
+            empleadoBirtDay.setTipoEmpleado(objeto[3].toString());
+            empleadoBirtDay.setLugarTrabajo(objeto[4].toString());
+
+            if(objeto[5] != null) {
+                empleadoBirtDay.setFoto(objeto[5].toString());
+            } else {
+                empleadoBirtDay.setFoto("");
+            }
+
+            empleadosBirtDay.add(empleadoBirtDay);
+        }
+        return empleadosBirtDay;
     }
     
     

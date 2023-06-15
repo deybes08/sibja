@@ -2,6 +2,7 @@ package bo.gob.bja.rrhhbackend.services;
 
 import java.util.List;
 
+import bo.gob.bja.rrhhbackend.dto.BirtDayEmpleadoDTO;
 import bo.gob.bja.rrhhbackend.entities.Empleado;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -27,4 +28,6 @@ public interface IEmpleadoService {
     public Empleado codigoSiguienteEmpleadoMedico(String nroDocumento);
     
     public Empleado codigoSiguienteEmpleadoAdministrativo(String nroDocumento);
+
+    public List<BirtDayEmpleadoDTO> birtDayEmpleado(Long idInfraestructura);
 }

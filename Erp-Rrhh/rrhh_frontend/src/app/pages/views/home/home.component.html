@@ -9,7 +9,115 @@
         <h2>"SISTEMA DE RECURSOS HUMANOS"</h2> 
         <h3>"Una Oportunidad Por La Vida"</h3>
       </div>
+      <div class="col-md-5">
+        <div class="row col-md-11 mb-1">
+          <label for="tipoDocumento">Oficina</label>
+          <select
+          class="form-control small"
+          name="oficina"
+          [(ngModel)]="infraestructura"
+          (ngModelChange)="getBirtDayEmpleado()"
+          >
+            <option
+            *ngFor="let infraestructura of infraestructuras"
+            [ngValue]="infraestructura">
+              {{infraestructura.descripcion}}
+            </option>
+          </select>
+        </div>
+        <!-- <div class="row body-birtYear imgHappyDay" *ngIf="empleados?.length > 0">
+          <div class="table table-responsive">
+            <table 
+            class="tableBirtDay col-md-12"
+            *ngIf="empleados?.length > 0"
+            
+            >
+              <tbody class="ml-2">
+                <tr *ngFor="let empleado of empleados; let i = index">
+    
+                  <td class="text-center">
+                    <img
+                    *ngIf="empleado?.foto"
+                    src="{{rutaImagen+empleado.foto}}"
+                    alt="{{empleado.foto}}"
+                    class="img-thumbnail img-circle mx-auto"
+                    style="width: 100%; height: auto;max-width: 60px;max-height: 56px; cursor: pointer;">
+    
+                    <img
+                    *ngIf="!empleado?.foto"
+                    src="{{rutaImagenDefault}}"
+                    class="img-thumbnail img-circle"
+                    style="width: auto; height: auto;max-width: 60px;max-height: 56px; cursor: pointer;">
+                  </td>
+    
+                  <td>
+                    <div class="font-weight-bold">
+                        {{ empleado.nombreCompleto }}
+                    </div>
+                    <div class="mb-2px text-gray-500">
+                        <span>Nro. Documento:</span>
+                        {{ empleado.nroDocumento }}
+                    </div>
+                    <div class="mb-2px text-gray-500">
+                        <span>Fecha nacimiento:</span>
+                        {{  empleado.fechaNacimiento!=null ? empleado.fechaNacimiento : '' }}
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div> -->
+      </div>
     </div>
+
+    <section class="wrapper mr-1">
+      <figure class="card" *ngFor="let empleado of empleados; let i = index">
+        <h5 class="text-center">{{empleado.nombreCompleto}}</h5>
+        <div class="text-center mb-2">
+          <img
+          *ngIf="empleado?.foto"
+          src="{{rutaImagen+empleado.foto}}"
+          alt="{{empleado.foto}}"
+          class="img-thumbnail img-circle mx-auto"
+          style="width: 100%; height: auto;max-width: 100px;max-height: 85px; cursor: pointer;">
+
+          <img
+          *ngIf="!empleado?.foto"
+          src="{{rutaImagenDefault}}"
+          class="img-thumbnail img-circle"
+          style="width: auto; height: auto;max-width: 100px;max-height: 85px; cursor: pointer;">
+        </div>
+        <div>
+          <div class="mb-2px text-gray-500">
+              <span class="text-blue">Nro. Documento:</span>
+              {{ empleado.nroDocumento }}
+          </div>
+          <div class="mb-2px text-gray-500">
+              <span class="text-blue">F. nacimiento:</span>
+              {{  (empleado.fechaNacimiento!=null ? empleado.fechaNacimiento : '') | date: 'dd-MM-yyyy' }}
+          </div>
+        </div>
+        <div class="text-center mt-3">
+          <h6>{{empleado.tipoEmpleado}}</h6>
+        </div>
+      </figure>
+    </section>
+
+    <!-- <div class="container body-card">
+      <div class="card" *ngFor="let empleado of empleados; let i = index">
+        <h3 class="title">{{empleado.nombreCompleto}}</h3>
+        <div class="bar">
+          <div class="emptybar"></div>
+          <div class="filledbar"></div>
+        </div>
+        <div class="circle">
+          <svg version="1.1" xmlns="http://www.w3.org/2000/svg">
+          <circle class="stroke" cx="60" cy="60" r="50"/>
+        </svg>
+        </div>
+      </div>
+    </div> -->
   </div> 
 </panel>
 <!-- end panel --> 
