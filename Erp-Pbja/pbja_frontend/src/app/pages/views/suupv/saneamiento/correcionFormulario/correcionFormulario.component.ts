@@ -26,6 +26,12 @@ import { CorresponsabilidadSuppvService } from '../../../services/corresponsabil
 import { EmbarazoDTO } from '../../../../../entities/bja/embarazoDTO';
 import { EmbarazoService } from '../../../services/embarazo/embarazo.service';
 import { CronograGestacionalService } from '../../../services/cronograma-gestacional/cronograma-gestacional.service';
+import { AsignacionTitularSuppvDTO } from '../../../../../entities/suppv/asignacionTitularSuppvDTO';
+import { AsignacionTitularSuppvService } from '../../../services/asignacion-titular-suppv/asignacion-titular-suppv.service';
+import { PaqueteHabilitadoDTO } from '../../../../../entities/suppv/paqueteHabilitadoDTO';
+import { SubsidioService } from '../../../services/subsidio/subsidio.service';
+import { PaqueteHabilitadoService } from '../../../services/paquete-habilitado/paquete-habilitado.service';
+import { Subsidio } from '../../../../../entities/suppv/subsidio';
 
 @Component({
   selector: 'app-correcionFormulario',
@@ -65,6 +71,9 @@ export class CorrecionFormularioComponent implements OnInit{
   verElementosExtranjero: Boolean = false;
   embarazo: EmbarazoDTO = new EmbarazoDTO();
   cronograma = [];
+  asignacionTitularSuppvDTO: AsignacionTitularSuppvDTO=new AsignacionTitularSuppvDTO(); 
+  subsidio:Subsidio =new Subsidio();
+  paqueteHabilitadoDTO:PaqueteHabilitadoDTO=new PaqueteHabilitadoDTO();
 
   @ViewChild('verificar', { static: false }) modverificar;
 
@@ -73,7 +82,9 @@ export class CorrecionFormularioComponent implements OnInit{
     private tipoAreaService: TipoAreaService, private beneficiarioService: BeneficiarioService,
     private tipoDocumentoService: TipoDocumentoService,private generoService: GeneroService,
     private paisService: PaisService, private corresponsabilidadSuppvService: CorresponsabilidadSuppvService,
-    private embarazoService: EmbarazoService, private cronogramaGestacionalService: CronograGestacionalService) { 
+    private embarazoService: EmbarazoService, private cronogramaGestacionalService: CronograGestacionalService,
+    private asignacionTitularSuppvService: AsignacionTitularSuppvService, private subsidioService: SubsidioService,
+    private paqueteHabilitadoService: PaqueteHabilitadoService) { 
 
       this.modalOptions = {
         backdrop: "static",
@@ -108,7 +119,7 @@ export class CorrecionFormularioComponent implements OnInit{
 
 
   /*start record beneficiary*/ 
-  getBeneficiario() {
+  getBeneficiario(){
 
     this.buscarBeneficiario.nroDocumento = this.dbeneficiario.documentoIdentidad;
     this.buscarBeneficiario.complemento = undefined;
@@ -341,10 +352,11 @@ export class CorrecionFormularioComponent implements OnInit{
   }
 
 
-  quitar(formulario){
-
-    let index = this.dFormularioNuevoSuppv.paquetes.indexOf(formulario);
-    this.dFormularioNuevoSuppv.paquetes.splice(index,1);
+  quitar(paquete){
+    const cronogramaindex = this.cronograma.indexOf(this.cronograma.find(data => data.nroPaquete == paquete.nroPaq));
+    const paqueteindex = this.dFormularioNuevoSuppv.paquetes.indexOf(paquete);
+    this.cronograma.splice(cronogramaindex,1);
+    this.dFormularioNuevoSuppv.paquetes.splice(paqueteindex,1);
   }
 
   /*generarCronograma(fechaControl, npaq, formulario) {
@@ -374,32 +386,129 @@ export class CorrecionFormularioComponent implements OnInit{
   
   }*/
 
+  guardarFormulario(){
 
-/*
+    swal.fire({
+      title: '<strong>Lea con Atencion!! <br> <u>DECLARACION JURADA</u> </strong>',
+      html:
+      ' <p>En calidad de servidor público dependiente del Ministerio de Salud y Deportes, declaro de manera voluntaria, '+
+      ' que los datos proporcionados, por mi persona, dentro del presente registro son fidedignos, los mismos que '+
+      ' tendrán la única finalidad de actualizar la base de datos de Recursos Humanos del Ministerio de Salud y Deportes. <br><br> '+
+      ' En el marco de las atribuciones y competencias conferidas al Ministerio de Salud y Deportes autorizo a esta '+
+      ' cartera de estado aplicar las sanciones pertinentes, si mi persona incurre en falta a la veracidad de la '+
+      ' información proporcionada.</p> ',
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonColor: "#00acac",
+      cancelButtonColor: "#d33",
+      confirmButtonText: '<i class="fa fa-check-circle"></i> Continuar',
+      cancelButtonText:  '<i class="fa fa-times-circle"> Cancelar</i>',
+      showClass: {
+        popup: 'animate__animated animate__fadeInDown'
+      },
+      hideClass: {
+        popup: 'animate__animated animate__fadeOutUp'
+      },
+      width:'50%',
+      allowOutsideClick: false,
+      allowEscapeKey: false,
+      allowEnterKey :false
+    })
+    .then((result) => {
+      if (result.value) {
+        ///proceso de guarado de la informacion 
+        swal.fire('Guardado!', `Se Gurdaron los datos correctamente`, 'success');
+        this.mostrar = false;
+        //this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbarazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
+        this.registrarEmbarazo()
+      }
+    });   
+
+  }
+
+  
   registrarEmbarazo() {
-    this.embarazo.fechaControl = this.fechaControl;
-    this.embarazo.idPersona = this.idpersona;
+    console.log('formulario', this.dFormularioNuevoSuppv.paquetes);
+    console.log('fecha de controcontrol', this.dFormularioNuevoSuppv.paquetes.find(data => data.nroPaq < 4).fechaControl);
+    console.log('idpersona', this.beneficiario.idpersona );
+    this.embarazo.fechaControl = this.dFormularioNuevoSuppv.paquetes.find(data => data.nroPaq < 4).fechaControl;
+    this.embarazo.idPersona = this.beneficiario.idpersona;
     
     this.embarazoService.createEmbarazo(this.embarazo).subscribe((response) => {
       for (let i = 0; i < this.cronograma.length; i++) {
         const fila = this.cronograma[i];
         if(fila.nroPaquete!=null){
           this.cronogramaGestacionalService.createCronograma(fila, response.subsidio.idSubsidio).subscribe((response) => {
-          });        
+          });      
+          this.guardarPaquete();
         } 
       }
-      this.router.navigate(
+      /*this.router.navigate(
         [`/registroControlPaquete/${this.idpersona}/${response.subsidio.idSubsidio}/${response.controlSubsidio.idControlSubsidio}`]
-      );      
+      );*/  
+
+      this.subsidio = response.subsidio;
+      
+      this.registrarTitularSuppv(this.beneficiario.idpersona, response.subsidio.idSubsidio);
+
+      this.finalizarHabilitacion();
+    });
+
+  }
+
+  registrarTitularSuppv(idPersona,idSubsidio){    
+    this.asignacionTitularSuppvDTO.idPersona = idPersona;
+    this.asignacionTitularSuppvDTO.idSubsidio = idSubsidio;
+    this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppvDTO).subscribe((response) => {    
+      console.log('titular registrado');
+      /*this.router.navigate(
+        [`/finalizado/${this.idpersona}/${this.idSubsidio}`]      
+      );*/
+    });
+  }
+
+ /* registrarPrimerPaquete(){
+    this.paqueteHabilitadoDTO.idControlSubsidio= this.idControlSubsidio;
+    this.paqueteHabilitadoDTO.idPersona= this.idpersona;
+    this.paqueteHabilitadoDTO.idSubsidio = this.idSubsidio;
+    this.paqueteHabilitadoService.createPaqueteHabilitado(this.paqueteHabilitadoDTO).subscribe((response) => {
+      this.router.navigate(
+        [`/personaAutorizada/${this.idpersona}/${this.idSubsidio}`]      
+      );
     });
   }*/
 
-  guardarFormulario(){
+  guardarPaquete(){
+    this.paqueteHabilitadoDTO.fechaVigente=this.nuevoPaqueteForm.fechaVigente;
+    this.paqueteHabilitadoDTO.idCentroSalud= this.nuevoPaqueteForm.idCentroSalud;
+    this.paqueteHabilitadoDTO.idPersona=this.idpersona;
+    this.paqueteHabilitadoDTO.idSubsidio= this.idSubsidio;
+    this.paqueteHabilitadoDTO.idParametrica=this.nuevoPaqueteForm.idParametrica;
+    this.paqueteHabilitadoDTO.numeroPaquete= this.paquete.numeroPaquete;
+    this.paqueteHabilitadoDTO.fechaControl= this.nuevoPaqueteForm.fechaControl;
     
-    swal.fire('Guardado!', `Se Gurdaron los datos correctamente`, 'success');
-    this.mostrar = false;
-    this.dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbarazo:0, tipoArea:"", departamento:"", municipio:"",paquetes:[]};
+    this.paqueteHabilitadoService.createPaqueteHabilitadoDetalle(this.paqueteHabilitadoDTO).subscribe((response)=>{        
+      this.close();
+      this.obtenerPaquete();
+      Swal.fire('Correcto', 'Se registró correctamente', 'success');
+    });
   }
+
+
+  finalizarHabilitacion(){
+    this.subsidio.idSubsidio= this.idSubsidio;
+    this.subsidioService.finalizarPrimeraHabilitacion(this.subsidio, this.idSubsidio).subscribe((response) => {
+      this.close();
+      this.router.navigate(
+        [`${this.urlDetalle}/${this.idpersona}/${this.idSubsidio}`]      
+      );
+      Swal.fire('Correcto', 'La habilitación se finalizó correctamente', 'success');
+    });
+  }
+
+
+
+
 
   cancelarFormulario(){
     this.mostrar = false;
