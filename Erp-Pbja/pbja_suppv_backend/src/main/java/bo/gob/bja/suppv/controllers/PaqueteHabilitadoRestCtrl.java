@@ -178,13 +178,19 @@ public class PaqueteHabilitadoRestCtrl {
 
         try {
             paquetesHabilitado = paquetehabilitadoService.findPaqueteHabilitadosBySubsidio(idSubsidio);
+            System.out.println("paquetes habilitadas -----------------------------");
+            System.out.println(paquetesHabilitado);
             subsidio = subsidioService.findById(idSubsidio);
+            System.out.println("subsidio -----------------------------");
+            System.out.println(subsidio);
 
             Boolean ultimoRegistro = false;
 
             for (Integer i = 4; i >= 1; i--) {
                 cronogramaGestacional = cronogramaGestacionalService.findBySubsidioAndNroPaquete(subsidio, i);
-
+                System.out.println("cronogramaGestacional -----------------------------");
+                System.out.println(cronogramaGestacional);
+                
                 Boolean controlAdd = true;
                 for (PaqueteHabilitado paqueteHabilitadoData : paquetesHabilitado) {
 

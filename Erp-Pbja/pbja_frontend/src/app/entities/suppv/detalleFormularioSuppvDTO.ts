@@ -7,6 +7,7 @@ export class DetalleFormularioSuppvDTO {
     fum : Date;
     idestablecimiento : number;
     centroSalud : string;
+    codigoCentroSalud : string;
     iddepartamento : number;
     departamento :  string;
     idprovincia : number;

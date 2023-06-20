@@ -24,6 +24,7 @@ public class DetalleFormularioSuppvDTO implements Serializable{
 	private LocalDate fum;
 	private Long idestablecimiento;	
 	private String centroSalud;
+	private String codigoCentroSalud;
 	private Long iddepartamento;	
 	private String departamento;
 	private Long idprovincia;

@@ -52,7 +52,7 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     List<Object[]> getAllFormularioSuppv(String gestion, Long idMadre); 
     
     @Query(value = "	select  cast(coalesce(ms.Id,null,0) as bigint) as idSuppv, ms.NroFormulario, CASE ms.suppv WHEN '0' THEN 'PIC'  WHEN '1' THEN 'BJA' END as beneficiario, ms.NroEmbarazo, cast(ms.FUM as date) FUM, \n"
-    		+ "	cast(coalesce(ms.IdEstablecimientoSalud,null,0) as bigint) as idestablecimiento, es.Nombre as centroSalud, cast(coalesce(d.Id,null,0) as bigint) as iddepartamento, d.Descripcion as departamento, \n"
+    		+ "	cast(coalesce(ms.IdEstablecimientoSalud,null,0) as bigint) as idestablecimiento, es.Nombre as centroSalud, es.Codigo as codigoCentroSalud, cast(coalesce(d.Id,null,0) as bigint) as iddepartamento, d.Descripcion as departamento, \n"
     		+ "	cast(coalesce(p.Id,null,0) as bigint) as idprovincia, p.Descripcion as provincia, cast(coalesce(mun.Id,null,0) as bigint) as idmunicipio, mun.Descripcion as municipio, u.CompleteName as medico,	hs.paquete1,hs.paquete2,hs.paquete3,hs.paquete4,	\n"
     		+ "	case when (select count(*) from BJACENTRAL.dbo.Madres_SUPPV b where b.IdMadre  = ms.IdMadre and b.fum = ms.fum and b.NroEmbarazo = ms.NroEmbarazo) > 1 then 'SI' 	else 'NO' end as trasferido, ms.saneado, \n"
     		+ "    d.Codigo as codigoDepartamento, p.Codigo as codigoProvincia, mun.Codigo as codigoMunicipio\n"

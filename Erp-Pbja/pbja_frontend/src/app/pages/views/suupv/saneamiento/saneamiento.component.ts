@@ -108,6 +108,7 @@ export class SaneamientoComponent implements OnInit {
   getVerificarFormulario(formulario){
     this.dFormularioSuppvDTO = formulario;
     this.dBeneficiarioSuppvDTO.establecimiento = this.dcentroSalud.nombreCentroSalud;
+    this.dBeneficiarioSuppvDTO.idestablecimiento = this.dcentroSalud.idCentroSalud;
 
     this.router.navigate(['correcionFormulario'], {
       state:{
