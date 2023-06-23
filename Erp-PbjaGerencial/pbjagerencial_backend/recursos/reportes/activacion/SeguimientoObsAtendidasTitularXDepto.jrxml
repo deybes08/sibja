@@ -56,7 +56,7 @@ left Join (
 	inner join BJAEnlaceSintesis.dbo.ActivacionTitulares ati on mta.cuenta = cast(ati.CuentaBancaria as bigint) and ati.IdActivacion=mta.IdActivacion and ati.activar = 'SI' and ati.observacion = '000' 
 	inner join BJAEnlaceSintesis.dbo.ActivacionBeneficios ab  on ab.CodigoUnico= ati.CodigoUnico and ati.IdTitular=ab.IdTitular and ab.IdActivacion=ati.IdActivacion and ab.activar = 'SI' and ab.observacion = '000'
 	where ab.CodigoTransferencia > 0 and isnull(ab.CodigoUnico,'') != '' and isnull(ab.CodigoBeneficiario,'') != ''
-	and ab.idactivacion in ( select IdActivacion  from BJAEnlaceSintesis.dbo.Activacion where MesActivacion = 9 and Gestion = YEAR(GETDATE()) ) 
+	and ab.idactivacion in ( select IdActivacion  from BJAEnlaceSintesis.dbo.Activacion where MesActivacion = MesActivacion = $P{mesActFin} and Gestion = $P{gestion} ) 
 ) pagado on pagado.IdCorresponsabilidad=observados.IdCorresponsabilidad and pagado.IdControl=observados.IdControl
 inner join BJACENTRAL.dbo.EstablecimientosSalud est on est.id = observados.IdEstablecimientoSalud and est.EstadoRegistro != 2
 inner join BJACENTRAL.dbo.RedesSalud red on est.IdRedSalud = red.Id and 	red.EstadoRegistro!=2
