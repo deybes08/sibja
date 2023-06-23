@@ -339,6 +339,8 @@ export class CorrecionFormularioComponent implements OnInit{
     this.dFormularioNuevoSuppv.nroFormulario = formulario.nroFormulario;
     this.dFormularioNuevoSuppv.fum = formulario.fum;
     this.dFormularioNuevoSuppv.nroEmbarazo = formulario.nroEmbarazo;
+    this.dFormularioNuevoSuppv.departamento = formulario.departamento;
+    this.dFormularioNuevoSuppv.municipio = formulario.municipio;
 
     const tipoEdadGestacional = [{nombre_tipo:'MENSUAL'},{nombre_tipo:'SEMANAL'}];
     let paquete = {}; //{nroPaq:0, fechaControl:"", idCentroSalud:0, establecimiento:"", medico:"", tipoCalculo:""};
@@ -502,8 +504,9 @@ export class CorrecionFormularioComponent implements OnInit{
     this.asignacionTitularSuppvDTO.idSubsidio = this.subsidio.idSubsidio;
     this.asignacionTitularSuppvService.createAsignacionTitularSuppv(this.asignacionTitularSuppvDTO).subscribe((response) => {    
       console.log('titular registrado');
+      this.finalizarPrimeraHabilitacion();
     });
-    this.finalizarPrimeraHabilitacion();
+
   }
 
   finalizarPrimeraHabilitacion(){
@@ -539,11 +542,21 @@ export class CorrecionFormularioComponent implements OnInit{
 
   finalizar(){
     console.log('finalizo la creacion del formulario')
+    console.info('Formulario inicial',this.dFormularioSuppvDTO)
+    console.log('Estado de formulario nuevo',this.dFormularioNuevoSuppv)
+    console.log('Estado de beneficiario',this.dbeneficiario)
+    console.log('Estado de ',this.beneficiario )
+
     this.subsidio.fechaConclusion = dfechaActual;
-    this.subsidio.motivo = 'Formulario Finalizado por migracion'
+    this.subsidio.motivo = 'Formulario Migrado Correctamente'
     this.subsidioService.finalizarSubsidio(this.subsidio, 'FINALIZADO').subscribe((response) => {   
       swal.fire('Finalizado', `El subsidio actual fue finalizado correctamente`, 'success');
-     
+
+      this.subsidio.numeroFormularioSuppv = this.dFormularioNuevoSuppv.nroFormulario.toString();
+
+      this.saneamientoService.updateFormularioSuppv(this.subsidio,this.dFormularioSuppvDTO.idSuppv,"SI").subscribe((response) => {
+          console.log('se actualizo la informacion');
+      });
     });  
   }
 

@@ -110,4 +110,10 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
     		return beneficiarioSuppvDTO;	
 	}
 
+    @Override
+    @Transactional
+	public void updateFormularioSUPPV(Long idformulario, String estado) {
+		suppvDTODao.updateFormularioSUPPV(idformulario, estado);
+	}
+
 }

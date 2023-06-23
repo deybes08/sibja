@@ -20,4 +20,6 @@ public interface ISubsidioService {
     public Subsidio findByIdSubsidioAndEstadoSubsidio(Long idSubsidio, String estadoSubsidio);
     
     public List<Subsidio> findSubsidiosByCorresponsabilidad(Long id);
+    
+    public void updateNroFormularioSUPPV(String nroFormulario, Long idSubsidio);
 }

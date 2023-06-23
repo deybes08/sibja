@@ -3,7 +3,9 @@ package bo.gob.bja.suppv.daoSecondary;
 import java.util.List;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.suppv.entitiesSecondary.Suppv;
 
@@ -71,4 +73,9 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     		+ "	and ms.Id = :idSuppv\n"
     		+ "	order by ms.Id asc"  ,nativeQuery = true)
     List<Object[]> getAllDetalleFormularioSuppv(String gestion, Long idSuppv); 
+    
+    @Modifying
+    @Transactional
+    @Query(value = "update BJACENTRAL.dbo.Madres_SUPPV  set saneado = :estado where Id = :idformulario ", nativeQuery = true)
+    void updateFormularioSUPPV(Long idformulario, String estado);
 }

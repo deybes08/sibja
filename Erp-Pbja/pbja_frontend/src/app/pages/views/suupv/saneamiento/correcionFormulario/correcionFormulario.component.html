@@ -110,26 +110,26 @@
 
       <div class="col-md-3 p-5"> 
         <div class="input-group">
-          <label class="col-form-label text-right p-5">Departamento : </label>
-          <select class="form-control" [(ngModel)]="dFormularioNuevoSuppv.departamento" name="departamento" required #departamento="ngModel"
+          <label class="col-form-label text-right p-5">Departamento : {{dFormularioNuevoSuppv.departamento}} </label>
+          <!--select class="form-control" [(ngModel)]="dFormularioNuevoSuppv.departamento" name="departamento" required #departamento="ngModel"
             (ngModelChange)="getAllMunicipios(dFormularioNuevoSuppv.departamento);"
             [ngClass]="{'is-invalid': departamento.invalid && departamento.touched || departamento.invalid && formularioSuppv.submitted,
             'is-valid': departamento.valid && departamento.touched || departamento.valid && formularioSuppv.submitted}">
             <option value="*" selected>Seleccione...</option>
             <option *ngFor="let dato of ddepartamentos" [value]="dato.idDepartamento">{{dato.descripcion}}</option>
-          </select>
+          </select-->
         </div>
       </div>  
 
       <div class="col-md-3 p-5"> 
         <div class="input-group">
-          <label class="col-form-label text-right p-5">Municipio : </label>
-          <select class="form-control" [(ngModel)]="dFormularioNuevoSuppv.municipio" name="municipio" required #municipio="ngModel"
+          <label class="col-form-label text-right p-5">Municipio : {{dFormularioNuevoSuppv.municipio}} </label>
+          <!--select class="form-control" [(ngModel)]="dFormularioNuevoSuppv.municipio" name="municipio" required #municipio="ngModel"
             [ngClass]="{'is-invalid': municipio.invalid && municipio.touched || municipio.invalid && formularioSuppv.submitted,
             'is-valid': municipio.valid && municipio.touched || municipio.valid && formularioSuppv.submitted}">
             <option value="*" selected>Seleccione...</option>
             <option *ngFor="let dato of dmunicipios" [value]="dato.idMunicipio">{{dato.descripcion}}</option>
-          </select>
+          </select-->
         </div>
       </div>  
 
