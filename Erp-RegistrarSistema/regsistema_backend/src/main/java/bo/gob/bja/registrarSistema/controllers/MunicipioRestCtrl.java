@@ -10,6 +10,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -21,7 +23,9 @@ import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.registrarSistema.entities.Municipio;
 import bo.gob.bja.registrarSistema.entities.Provincia;
+import bo.gob.bja.registrarSistema.entities.Usuario;
 import bo.gob.bja.registrarSistema.services.IMunicipioService;
+import bo.gob.bja.registrarSistema.services.IUsuarioService;
 
 @RestController
 @RequestMapping("/api")
@@ -29,6 +33,9 @@ public class MunicipioRestCtrl {
 
     @Autowired
     private IMunicipioService municipioService;
+
+    @Autowired
+    private IUsuarioService usuarioService;
 
     @GetMapping("/municipio")
     public List<Municipio> index() {
@@ -48,6 +55,25 @@ public class MunicipioRestCtrl {
     @GetMapping("/municipio/asignados/{idPersona}")
     public List<Municipio> municipiosAsignadosMedico(@PathVariable Long idPersona) {
         return municipioService.findMunicipiosAsignadosAllMedico(idPersona);
+    }
+
+    @GetMapping("/municipio/asignados/medico")
+    public List<Municipio> municipiosAsignadosMedicoReporte() {
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        List<Municipio> municipios = municipioService.findMunicipiosAsignadosAllMedico(usuario.getPersona().getIdpersona());
+        Municipio municipio = new Municipio();
+
+        if(!municipios.isEmpty()) {
+            municipio.setIdMunicipio(0L);
+            municipio.setCodigo("0");
+            municipio.setDescripcion("Todos");
+
+            municipios.add(0, municipio);
+        }
+
+        return municipios;
     }
 
     @GetMapping("/municipio/libres/{idProvincia}/{idRedSalud}")
