@@ -3,7 +3,7 @@ import { Router } from '@angular/router';
 import { TipoArea } from '../../../../../entities/suppv/TipoArea';
 import { Departamento } from '../../../../../entities/departamento';
 import { Municipio } from '../../../../../entities/municipio';
-import { FormularioSuppvDTO } from '../../../../../entities/suppv/formularioSuppvDTO';
+import { FormulariosSuppvDTO } from '../../../../../entities/suppv/formulariosSuppvDTO';
 import { Usuario } from '../../../../../entities/usuario';
 import { LoginService } from '../../../login/login.service';
 import { DepartamentoService } from '../../../services/departamento/departamento.service';

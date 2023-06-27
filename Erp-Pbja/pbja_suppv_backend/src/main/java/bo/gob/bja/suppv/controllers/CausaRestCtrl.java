@@ -34,9 +34,9 @@ public class CausaRestCtrl {
         return causaService.findAll();
     }
 
-    @GetMapping("/causa/activos")
-    public List<Causa> findCausaActivos(){
-        return causaService.findByEstadoTrue();
+    @GetMapping("/causa/activos/{tipo}")
+    public List<Causa> findCausaActivos(@PathVariable String tipo){
+        return causaService.findByEstadoTrueAndTipo(tipo);
     }
 
     @GetMapping("causa/page/{page}/{descripcion}")
@@ -102,6 +102,7 @@ public class CausaRestCtrl {
             causaActual.setAbreviatura(causa.getAbreviatura());
             causaActual.setDescripcion(causa.getDescripcion());
             causaActual.setEstado(causa.getEstado());
+            causaActual.setTipo(causa.getTipo());
 
             causaUpdate = causaService.save(causaActual);
         } catch (DataAccessException e) {

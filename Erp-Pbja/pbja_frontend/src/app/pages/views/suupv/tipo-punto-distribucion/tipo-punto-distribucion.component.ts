@@ -82,7 +82,7 @@ export class TipoPuntoDistribucionComponent implements OnInit {
   create(): void {
     if ( this.estadoBoton ) {
       this.estadoBoton = false;
-      this.tipoPuntoDistribucion.estado = true;
+      this.tipoPuntoDistribucion.estadoRegistro = true;
       this.tipoPuntoDistribucionService.createTipoPuntoDistribucion(this.tipoPuntoDistribucion)
       .subscribe((response) => {
         this.getAllTipoPuntoDistribucion();

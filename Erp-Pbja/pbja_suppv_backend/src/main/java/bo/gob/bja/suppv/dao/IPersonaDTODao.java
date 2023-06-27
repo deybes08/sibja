@@ -17,7 +17,7 @@ public interface IPersonaDTODao extends JpaRepository<PersonaDTO, Long> {
             + "join subsidio.asignacion_titular_suppv ats using(id_subsidio)\n"
             + "join nucleo_bono.titular t using(id_titular)\n"
             + "join nucleo.persona p on t.idpersona = p.idpersona \n"
-            + "where s.id_subsidio = :id and ats.estado",
+            + "where s.id_subsidio = :id and ats.estado_registro and s.estado_registro",
             nativeQuery = true)
     PersonaDTO getTitularSubsidio(Long id);
 }

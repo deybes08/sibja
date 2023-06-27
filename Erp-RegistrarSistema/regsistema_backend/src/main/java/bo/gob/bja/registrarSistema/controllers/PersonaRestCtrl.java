@@ -209,20 +209,34 @@ public class PersonaRestCtrl {
         } catch (DataAccessException e) {
             response.put("mensaje", "Error al realizar la consulta en la base de datos");
             response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
-            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+            return new ResponseEntity<>(response,HttpStatus.INTERNAL_SERVER_ERROR);
         }
         
         if (usuario==null) {
             response.put("mensaje", "El ID: ".concat(id.toString()).concat(" no existe en la Base de Datos"));
-            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+            return new ResponseEntity<>(response, HttpStatus.NOT_FOUND);
         }
 
-        return new ResponseEntity<Usuario>(usuario, HttpStatus.OK);
+        return new ResponseEntity<>(usuario, HttpStatus.OK);
     }
     
     @GetMapping("/persona/buscarPersonaAutorizada/{nroDocumento}/{fechaNacimiento}")
-    public List<Persona> buscarPersonaAutorizada(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {  
-        return personaService.buscarPersonaAutorizada(nroDocumento, Date.valueOf(fechaNacimiento) );
+    public ResponseEntity<?> buscarPersonaAutorizada(@PathVariable String nroDocumento, @PathVariable String fechaNacimiento) {  
+        Map<String, Object> response = new HashMap<>();     
+        try {
+            Date.valueOf(fechaNacimiento);
+        } catch (Exception e) {
+            response.put("mensaje", "La fecha de nacimiento no es válida");
+            return new ResponseEntity<>(response,HttpStatus.BAD_REQUEST);
+        }
+        if(nroDocumento==null || "".equals(nroDocumento)){
+            response.put("mensaje", "El nro de documento y la fecha de nacimiento son requeridos");
+            return new ResponseEntity<>(response,HttpStatus.BAD_REQUEST);
+        }else{
+            response.put("persona", personaService.buscarPersonaAutorizada(nroDocumento, Date.valueOf(fechaNacimiento)));
+            return new ResponseEntity<>(response,HttpStatus.OK);
+        }    
+        
     }
 }
 

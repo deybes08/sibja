@@ -94,7 +94,7 @@ public class ProductoRestCtrl {
         } 
 
         try {
-            productoActual.setEstado(producto.getEstado());
+            productoActual.setEstadoRegistro(producto.getEstadoRegistro());
             productoActual.setDescripcionProducto(producto.getDescripcionProducto());
             productoActual.setUnidad(producto.getUnidad());
             productoActual.setPrecioUnitario(producto.getPrecioUnitario());

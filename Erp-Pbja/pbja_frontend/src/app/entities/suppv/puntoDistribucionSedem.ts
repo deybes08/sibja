@@ -9,7 +9,7 @@ export class PuntoDistribucionSedem {
     nombre: string;
     latitud: string;
     longitud: string;
-    estado: boolean;
+    estadoRegistro: boolean;
     
     municipio: Municipio;
     tipoPuntoDistribucion: TipoPuntoDistribucion;

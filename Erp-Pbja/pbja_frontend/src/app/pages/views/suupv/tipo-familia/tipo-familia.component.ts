@@ -63,7 +63,7 @@ export class TipoFamiliaComponent implements OnInit {
   create(): void {
     if ( this.estadoBoton == true){
       this.estadoBoton = false;
-      this.tipoFamilia.estado = true;
+      this.tipoFamilia.estadoRegistro = true;
       this.tipoFamiliaService.createTipoFamilia(this.tipoFamilia)
       .subscribe((response) => {
         this.close();

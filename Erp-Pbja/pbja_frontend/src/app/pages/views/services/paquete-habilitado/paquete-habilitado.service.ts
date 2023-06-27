@@ -1,7 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable, throwError } from 'rxjs';
-import { catchError, map, tap } from 'rxjs/operators';
+import { catchError} from 'rxjs/operators';
 import swal from 'sweetalert2';
 import { environment } from './../../../../../environments/environment';
 import { PaqueteHabilitado } from '../../../../entities/suppv/paqueteHabilitado';
@@ -14,6 +14,7 @@ import { Router } from '@angular/router';
 export class PaqueteHabilitadoService {
 
   private host = `${environment.host}/api/paqueteHabilitado`;
+  private hostServicioSedem = `${environment.hostServicioSedem}/api/v1/paqueteHabilitado`;
 
   constructor(private http: HttpClient, private router: Router) { }
 
@@ -86,4 +87,21 @@ export class PaqueteHabilitadoService {
   getPaqueteHablitado(id: number): Observable<any> {
     return this.http.get<any>(`${this.host}/${id}`);
   }
+
+  servicioSedem(buscarBeneficiario: any): Observable<any> {
+
+    let documento = buscarBeneficiario.nroDocumento;
+    if(buscarBeneficiario.complemento != undefined) {
+      documento = buscarBeneficiario.nroDocumento + '-' + buscarBeneficiario.complemento;
+    }
+
+    return this.http.get<any>(`${this.hostServicioSedem}/${documento}/${buscarBeneficiario.fechaNacimiento}`).pipe(
+      catchError(e => {
+        console.log(e.error.mensaje);
+        swal.fire('Error al Crear', e.error.mensaje, 'error');
+        return throwError(e);
+      })
+    );
+  }
+
 }

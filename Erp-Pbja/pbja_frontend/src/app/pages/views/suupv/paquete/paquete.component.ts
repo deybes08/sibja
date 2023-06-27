@@ -164,7 +164,7 @@ export class PaqueteComponent implements OnInit {
     if (this.estadoBoton ) {
       this.estadoBoton = false;
 
-      this.detallePaquete.estado = true;
+      this.detallePaquete.estadoRegistro = true;
       this.detallePaquete.producto = this.producto;
       this.detallePaquete.paquete = this.paquete;
       this.detallePaqueteService.createDetallePaquete(this.detallePaquete)
@@ -245,7 +245,7 @@ export class PaqueteComponent implements OnInit {
     if ( this.estadoBoton ) {
       this.estadoBoton = false;
 
-      this.paquete.estado = true;
+      this.paquete.estadoRegistro = true;
       this.paquete.estadoPaquete = 'BORRADOR';
       this.paqueteService.createPaquete(this.paquete)
       .subscribe((response) => {
@@ -347,7 +347,7 @@ export class PaqueteComponent implements OnInit {
   getAllTipoPaquete() {
     this.tipoPaqueteService.getAllTipoPaquete()
     .subscribe((response) => {
-      this.tipoPaquetes = response.filter(tipoPaq => tipoPaq.estado == true);
+      this.tipoPaquetes = response.filter(tipoPaq => tipoPaq.estadoRegistro == true);
     });
   }
   getAllPaqueteTipoPaquete(tipoPaquete){
@@ -357,7 +357,7 @@ export class PaqueteComponent implements OnInit {
   getAllConvenioSedem() {
     this.convenioSedemService.getAllConvenioSedem()
     .subscribe((response) => {
-      this.conveniosSedem = response.filter(convenioSed => convenioSed.estado == true);
+      this.conveniosSedem = response.filter(convenioSed => convenioSed.estadoRegistro == true);
     });
   }
   getAllPaqueteConvenioSedem(convenioSedem){
@@ -372,7 +372,7 @@ export class PaqueteComponent implements OnInit {
         })
       ).subscribe(response => {
         this.productos = response.content as Producto[];
-        this.productos = this.productos.filter(productoItem => productoItem.estado == true);
+        this.productos = this.productos.filter(productoItem => productoItem.estadoRegistro == true);
 
         this.itemsPagePro = response.pageable.pageSize;
         this.currenPagePro = response.pageable.pageNumber+1;

@@ -239,7 +239,6 @@ export class TableroDepartamentoComponent implements OnInit {
     }
 
     getAllPresupuestoActivacionGestion(depto){
-      this.dpresupuesto = 0;
       timer(5000).subscribe(x => {
         this.presupuestoActivacionService.getAllPresupuestoActivacionGestion(depto,this.anio.toString()).subscribe((response) => {
           this.dpreupuestoActivacion = response;
@@ -249,68 +248,12 @@ export class TableroDepartamentoComponent implements OnInit {
     }
 
     getIntervalo(){
-    timer(5000, 3600000).subscribe(x => {
+    timer(5000, 10000).subscribe(x => {
         this.getactivacionPagosMontos();
       });
     }
 
     getactivacionPagosMontos(){
-
-      this.dmontoActivado = 0;
-      this.dmontoPagado = 0;
-      this.dmontoActivado_Chuquisaca = 0;
-      this.dmontoPagado_Chuquisaca = 0;
-      this.dmontoPorCobrar_Chuquisaca = 0;
-      this.dporcentajemontoPorCobrar_Chuquisaca = 0;
-      this.dporcentajeAvance_Chuquisaca = 0;
-
-      this.dmontoActivado_Lapaz = 0;
-      this.dmontoPagado_Lapaz = 0;
-      this.dmontoPorCobrar_Lapaz = 0;
-      this.dporcentajemontoPorCobrar_Lapaz = 0;
-      this.dporcentajeAvance_Lapaz = 0;
-
-      this.dmontoActivado_Cochabamba = 0;
-      this.dmontoPagado_Cochabamba = 0;
-      this.dmontoPorCobrar_Cochabamba = 0;
-      this.dporcentajemontoPorCobrar_Cochabamba = 0;
-      this.dporcentajeAvance_Cochabamba = 0;
-
-      this.dmontoActivado_Oruro = 0;
-      this.dmontoPagado_Oruro = 0;
-      this.dmontoPorCobrar_Oruro = 0;
-      this.dporcentajemontoPorCobrar_Oruro = 0;
-      this.dporcentajeAvance_Oruro = 0;
-
-      this.dmontoActivado_Potosi = 0;
-      this.dmontoPagado_Potosi = 0;
-      this.dmontoPorCobrar_Potosi = 0;
-      this.dporcentajemontoPorCobrar_Potosi = 0;
-      this.dporcentajeAvance_Potosi = 0;
-
-      this.dmontoActivado_Tarija = 0;
-      this.dmontoPagado_Tarija = 0;
-      this.dmontoPorCobrar_Tarija = 0;
-      this.dporcentajemontoPorCobrar_Tarija = 0;
-      this.dporcentajeAvance_Tarija = 0;
-
-      this.dmontoActivado_SantaCruz = 0;
-      this.dmontoPagado_SantaCruz = 0;
-      this.dmontoPorCobrar_SantaCruz = 0;
-      this.dporcentajemontoPorCobrar_SantaCruz = 0;
-      this.dporcentajeAvance_SantaCruz = 0;
-
-      this.dmontoActivado_Beni = 0;
-      this.dmontoPagado_Beni = 0;
-      this.dmontoPorCobrar_Beni = 0;
-      this.dporcentajemontoPorCobrar_Beni = 0;
-      this.dporcentajeAvance_Beni = 0;
-
-      this.dmontoActivado_Pando = 0;
-      this.dmontoPagado_Pando = 0;
-      this.dmontoPorCobrar_Pando = 0;
-      this.dporcentajemontoPorCobrar_Pando = 0;
-      this.dporcentajeAvance_Pando = 0;
 
       this.tableroControlService.getpresupuestoActivacionDeptos(this.anio).subscribe((response) => {
 

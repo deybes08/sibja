@@ -41,7 +41,6 @@ public class Subsidio implements Serializable {
     @Column(name = "fecha_conclusion")
     private LocalDate fechaConclusion;
 
-    private Boolean estado;
     @Column(name = "subsidio_completo")
     private Boolean subsidioCompleto;
 
@@ -91,7 +90,6 @@ public class Subsidio implements Serializable {
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
-        estado = true;
         subsidioCompleto = false;
         estadoSubsidio = "EN PROCESO";
     }

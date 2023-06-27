@@ -31,6 +31,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   url: string = "/personaAutorizada";
   urlVolver: any='/inscripcionEmbarazo'; 
   embarazo: Embarazo=new Embarazo();
+  tipoEmbarazo: TipoEmbarazo = new TipoEmbarazo();
   paqueteHabilitadoDTO:PaqueteHabilitadoDTO =new PaqueteHabilitadoDTO();
   establecimientos: any = [];
   beneficiario:any;
@@ -105,6 +106,7 @@ export class RegistroControlPaqueteComponent implements OnInit {
   obtenerEmbarazo(){
     this.embarazoService.getEmbarazoIdSubsidio(this.idSubsidio).subscribe((response) => {
       this.embarazo = response.embarazo;
+      this.tipoEmbarazo = response.embarazo.tipoEmbarazo;
       this.subsidio = response.subsidio;
     });    
   }

@@ -81,7 +81,7 @@ export class ProductoComponent implements OnInit {
   create(): void {
     if ( this.estadoBoton ) {
       this.estadoBoton = true;
-      this.producto.estado = true;
+      this.producto.estadoRegistro = true;
       this.productoService.createProducto(this.producto)
       .subscribe((response) => {
         this.getAllProducto();

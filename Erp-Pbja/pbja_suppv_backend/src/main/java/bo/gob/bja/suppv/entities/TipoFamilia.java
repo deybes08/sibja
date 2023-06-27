@@ -30,7 +30,6 @@ public class TipoFamilia implements Serializable{
     private Long IdTipoFamilia;
     @Column(name = "descripcion_tipo_familia")
     private String descripcionTipoFamilia;
-    private Boolean estado;
     
     /**
      * ******************AUDITORIA*******************************
@@ -59,7 +58,6 @@ public class TipoFamilia implements Serializable{
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
-        estado = true;
     }
 
     @PreUpdate

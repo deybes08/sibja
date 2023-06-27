@@ -23,6 +23,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import bo.gob.bja.rrhhbackend.dto.AdministrativoDTO;
+import bo.gob.bja.rrhhbackend.dto.BirtDayEmpleadoDTO;
 import bo.gob.bja.rrhhbackend.dto.MedicoAsignacionDTO;
 import bo.gob.bja.rrhhbackend.dto.MedicoDTO;
 import bo.gob.bja.rrhhbackend.services.IAdministrativoService;
@@ -920,6 +921,23 @@ public class EmpleadoRestCtrl {
         
         return administrativo;
 
+    }
+
+    @GetMapping("/empleado/birtDay/{idInfraestructura}")
+    public ResponseEntity<?> empleadosBirtDay(@PathVariable Long idInfraestructura) {
+
+        List<BirtDayEmpleadoDTO> empleadosBirtDay = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+            empleadosBirtDay = empleadoService.birtDayEmpleado(idInfraestructura);
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        return new ResponseEntity<>(empleadosBirtDay, HttpStatus.OK);
     }
 
 }

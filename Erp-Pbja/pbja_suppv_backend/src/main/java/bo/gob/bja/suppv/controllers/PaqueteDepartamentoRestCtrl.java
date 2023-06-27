@@ -95,7 +95,7 @@ public class PaqueteDepartamentoRestCtrl {
         } 
 
         try {
-            paqueteDepartamentoActual.setEstado(paqueteDepartamento.getEstado());
+            paqueteDepartamentoActual.setEstadoRegistro(paqueteDepartamento.getEstadoRegistro());
             paqueteDepartamentoActual.setDepartamento(paqueteDepartamento.getDepartamento());
             paqueteDepartamentoActual.setPaquete(paqueteDepartamento.getPaquete());
             paqueteDepartamentoUpdate = paqueteDepartamentoService.save(paqueteDepartamentoActual);

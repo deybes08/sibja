@@ -19,7 +19,7 @@ public interface IPaqueteDao extends JpaRepository<Paquete, Long> {
             + "order by (descripcion_paquete)", countQuery = "SELECT count(*) \n"
                     + "FROM subsidio.paquete \n"
                     + "WHERE descripcion_paquete like concat('%', replace(?1, '*', '%'), '%') \n"
-                    + "and estado = true \n"
+                    + "and estado_registro = true \n"
                     + "group by id_paquete \n"
                     + "order by (descripcion_paquete)", nativeQuery = true)
     Page<Paquete> findPaquetes(String descripcion, Pageable pageable);
@@ -34,8 +34,8 @@ public interface IPaqueteDao extends JpaRepository<Paquete, Long> {
             + "inner join subsidio.control_subsidio cs on cs.idsubsidio = s.id_subsidio \n"
             + "inner join subsidio.paquete_habilitado ph on ph.idcontrolsubsidio = cs.id_control_subsidio \n"
             + "inner join subsidio.paquete pq on pq.id_paquete = ph.idpaquete \n"
-            + "where pq.estado = true and b.defuncion = false and bc.estado = true \n"
-            + "and s.estado = true and cs.estado = true \n"
+            + "where pq.estado_registro = true and b.defuncion = false and bc.estado = true \n"
+            + "and s.estado_registro = true and cs.estado_registro = true \n"
             + "and cs.estado_control_subsidio = 'HABILITADO' \n"
             + "and b.idpersona = :idPersona", nativeQuery = true)
     List<Paquete> findPaqueteByBeneficiario(Long idPersona);

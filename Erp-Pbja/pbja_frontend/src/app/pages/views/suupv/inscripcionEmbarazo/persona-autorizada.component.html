@@ -127,9 +127,7 @@
                                                     <td>{{i + 1}}</td>
                                                     <td>{{ item.nroDocumento }} {{ item.complemento }} {{ item.extension}}</td>
                                                     <td>
-                                                        {{ item.nombres + ' ' + 
-                                                        (item.primerApellido + ' ' + item.segundoApellido!=null?item.segundoApellido:'') + ' ' +
-                                                        (item.tercerApellido!=null?item.tercerApellido:'')}}
+                                                        {{item.nombres}} {{item.primerApellido!=null?item.primerApellido:''}} {{item.segundoApellido!=null?item.segundoApellido:''}} {{item.tercerApellido!=null?item.tercerApellido:''}}
                                                     </td>
                                                     <td>{{ item.fechaNacimiento | date:'dd/MM/yyyy'}}</td>
                                                     <td>{{ item.celular }}</td>
@@ -212,7 +210,7 @@
                         <div class="panel-heading">Documento de Identidad</div>
                         <div class="panel-body">
                             <div class="row">
-                                <div class="col-md-12">
+                                <div class="col-md-12 mb-3">
                                     <b class="text-danger">*</b>
                                     <label for="tipoDocumento">Tipo Documento</label>
                                     <select 
@@ -220,7 +218,7 @@
                                     name="tipoDocumento"
                                     [(ngModel)]="nuevaPersona.tipoDocumento" 
                                     #tDocumento="ngModel"
-                                    (ngModelChange)="(validarCamposTipoDocumento(beneficiario.tipoDocumento))"
+                                    (ngModelChange)="(validarCamposTipoDocumento(nuevaPersona.tipoDocumento))"
                                     [ngClass]="{'is-invalid animated shake': tDocumento?.errors && (tDocumento?.touched || tDocumento?.dirty), 'is-valid':tDocumento?.valid}"
                                     required>
                                         <option 
@@ -237,39 +235,57 @@
                                     </div>
                                 </div>
                                 
-                                <div class="col-md-5">
+                                <div class="col-md-7">
                                     <b class="text-danger">*</b>
-                                    <label for="documento">Documento</label>
-                                    <input
-                                        type="text" 
-                                        [(ngModel)]="nuevaPersona.nroDocumento"
-                                        name="documento" 
-                                        class="form-control"
-                                        placeholder="Documento" 
-                                        #documento="ngModel"
-                                        [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
-                                        'is-valid':documento?.valid}" 
-                                        (ngModelChange)="nuevaPersona.nroDocumento = $event.toUpperCase()" 
-                                        required>
+                                    <label for="documento">Nro. Documento</label>
+                                    <div class="input-group">
+                                        <div class="input-group-prepend" *ngIf="verElementosExtranjero">
+                                            <span class="input-group-text">E -</span>
+                                        </div>
+                                        <input
+                                            type="text" 
+                                            [(ngModel)]="nuevaPersona.nroDocumento"
+                                            name="documento" 
+                                            class="form-control"
+                                            placeholder="Documento" 
+                                            #documento="ngModel"
+                                            [ngClass]="{'is-invalid': documento?.errors && (documento?.touched || documento?.dirty),
+                                            'is-valid':documento?.valid}" 
+                                            (ngModelChange)="nuevaPersona.nroDocumento = $event.toUpperCase()" 
+                                            required>
+                                    </div>
+                                    
                                     <div class="invalid-feedback">
                                         <strong *ngIf="documento?.errors?.required">Campo requerido</strong>
                                     </div>
                                 </div>
 
-                                <div class="col-md-3" *ngIf="verElementosCi == true">
-                                    <label for="complemento">Complemento</label>
+                                <div class="col-md-5 mb-3" *ngIf="verElementosComplemento">
+                                    <label>
+                                        Complemento:
+                                    </label>                                    
                                     <input
-                                        type="text" 
-                                        [(ngModel)]="nuevaPersona.complemento"
-                                        name="complemento" 
-                                        class="form-control" 
-                                        #complemento="ngModel"
+                                    type="text" 
+                                    [(ngModel)]="nuevaPersona.complemento"
+                                    name="complemento" 
+                                    class="form-control"
+                                    [disabled]="verSubsidio" 
+                                    #complemento="ngModel"
+                                    [ngClass]="{'is-invalid': complemento?.errors && (complemento?.touched || complemento?.dirty),
+                                    'is-valid':complemento?.valid}" 
                                     >
                                 </div>
+                                
                 
-                                <div class="col-md-4" *ngIf="verElementosCi == true">
-                                    <b class="text-danger">*</b>
-                                    <label for="expedido">Expedido en:</label>
+                                <div class="col-md-6" *ngIf="verElementosExpedido">
+                                    <label>
+                                        <span class="text-danger">*</span> Expedido en:
+                                    </label>
+                                    <span 
+                                    class="text-blue-lighter ml-2"
+                                    *ngIf="!verSubsidio">
+                                        Seleccione opción
+                                    </span>
                                     <select 
                                     name="extension" 
                                     class="form-control" 
@@ -350,8 +366,7 @@
                                         [(ngModel)]="nuevaPersona.segundoApellido" 
                                         name="segundoApellido" 
                                         class="form-control"
-                                        (ngModelChange)="nuevaPersona.segundoApellido = $event.toUpperCase()"  
-                                        required>
+                                        (ngModelChange)="nuevaPersona.segundoApellido = $event.toUpperCase()">
                                     </div>
                                     <div class="form-group">
                                         <label for="celular">Tercer Apellido</label>
@@ -411,23 +426,31 @@
             <div class="row">
                     <div class="col-md-12">
                         <div class="panel panel-info">
-                        <div class="panel-heading">Datos Complementários</div>
+                        <div class="panel-heading">Datos Complementarios</div>
                         <div class="panel-body">
                             <div class="row">
                                 <div class="col-md-4">
                                     <b class="text-danger">*</b>
-                                    <label for="pais">Pais</label>
-                                    <select 
-                                    class="form-control small p-l-5 p-r-5" 
-                                    name="pais" 
-                                    [(ngModel)]="nuevaPersona.pais" 
+                                    <label for="pais">Nacionalidad:</label>
+                                    <nz-select
+                                    *ngIf="verElementosExtranjero"
+                                    nzShowSearch
+                                    nzPlaceHolder="Seleccione el Pais"
+                                    name="pais"
+                                    [(ngModel)]="nuevaPersona.pais"
                                     #pais="ngModel"
-                                    [ngClass]="{'is-invalid animated shake': pais?.errors && (pais?.touched || pais?.dirty), 'is-valid':pais?.valid}"
-                                    required>
-                                        <option *ngFor="let pais of paises" [ngValue]="pais">
-                                            {{pais.descripcionPais}}
-                                        </option>
-                                    </select>
+                                    [ngClass]="{'is-invalid': pais.invalid && pais.touched || pais.invalid && myForm.submitted,
+                                    'is-valid': pais.valid && pais.touched || pais.valid && myForm.submitted}"
+                                    required
+                                    >
+                                        <nz-option
+                                        *ngFor="let pais of paises"
+                                        [nzLabel]="pais.descripcionPais"
+                                        [nzValue]="pais"
+                                        ></nz-option>
+                                    </nz-select>
+                                    <br *ngIf="!verElementosExtranjero">
+                                    <label *ngIf="!verElementosExtranjero"> BOLIVIA</label>
 
                                     <div class="invalid-feedback">
                                         <strong *ngIf="pais?.errors?.required">

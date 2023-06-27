@@ -23,6 +23,7 @@ export class LoginComponent implements OnInit {
   pageSettings = pageSettings;
   recurso = environment.recurso;
   dsistema: Sistema;
+  usuarioWara;
   logo;
 
   constructor(private loginService: LoginService, private router: Router) { 
@@ -36,8 +37,6 @@ export class LoginComponent implements OnInit {
 
   ngOnInit() {
     this.usuario=new Usuario();
-    this.getSistema();
-
     this.bg = this.recurso+'img/login-bg/login-bg-16.jpg';
     this.logo = this.recurso+'img/logo/logo.png';
     this.bgList = [
@@ -52,11 +51,24 @@ export class LoginComponent implements OnInit {
       { 'bg': this.recurso+'img/login-bg/login-bg-22.jpg' },
     ];
 
+    if(this.loginService.isAuthenticated()){
+      swal.fire('Login', `Hola! ${this.loginService.usuario.usuario} ya estas autenticado!`, 'info');
+      this.router.navigate(['home']);
+    }
+    this.getSistema();
+
     this.bucleChangeBg(this.bgList);
+    
+    /*this.usuarioWara = JSON.parse(this.loginService.leerCookie('usuarioWara'));
+    if(this.usuarioWara != null ){
+      this.usuario.usuario = this.usuarioWara.usuario;
+      this.usuario.clave = this.usuarioWara.clave;
+      this.login();
+    }*/
 
   }
 
-  bucleChangeBg(listaBg):void{
+  bucleChangeBg(listaBg){
     let indiceFondos = 0;
     var temporizador = setInterval(function(){
       document.getElementById("fondo").style.backgroundImage = 'url(' + listaBg[indiceFondos].bg + ')';
@@ -67,7 +79,7 @@ export class LoginComponent implements OnInit {
     }, 4000);
   }
 
-  changeBg(list):void{
+  changeBg(list){
     this.bg = list.bg;
     list.active = true;
 
@@ -78,32 +90,10 @@ export class LoginComponent implements OnInit {
 		}
   }
 
-  getSistema():void {
+  getSistema() {
     this.loginService.getSistema()
       .subscribe((response) => {
         this.dsistema = response.sistema;
-
-        if(this.loginService.isAuthenticated()){
-          swal.fire({
-            title: 'Login',
-            text: `Hola! ${this.loginService.usuario.usuario} ya estas autenticado(a) en el \n\n Sistema SIBJA!`,
-            icon: 'info',
-            showCancelButton: false,
-            confirmButtonColor: '#00acac',
-            cancelButtonColor: '#d33',
-            confirmButtonText: 'Ingresar al sistema',
-            allowOutsideClick: false
-          })
-          .then((result) => {
-            if (result.value) {
-              window.location.href= "http://"+ this.dsistema.registeredRedirectUri+"/",true;
-            }
-          });          
-        }else{
-          console.info('info','Se ha cerrado la sesion');
-          //swal.fire('Login', 'Se ha cerrado la sesion', 'info');
-        }
-
       })
   }
 
@@ -123,7 +113,7 @@ export class LoginComponent implements OnInit {
       let usuario = this.loginService.usuario;
       window.location.href= "http://"+ this.dsistema.registeredRedirectUri+"/",true;
 
-      //swal.fire('Ingreso!',`Hola! ${usuario.usuario}, has iniciado sesión con éxito! `, 'success');
+      swal.fire('Ingreso!',`Hola! ${usuario.usuario}, has iniciado sesión con éxito! `, 'success');
     },error =>{
       if(error.status == 400){
         swal.fire('Error Login', 'Usuario o Clave incorrectas!', 'error');

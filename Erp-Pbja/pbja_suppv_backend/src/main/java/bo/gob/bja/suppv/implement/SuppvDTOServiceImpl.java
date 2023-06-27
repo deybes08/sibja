@@ -1,6 +1,5 @@
 package bo.gob.bja.suppv.implement;
 
-import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -9,9 +8,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import bo.gob.bja.suppv.daoSecondary.ISuppvDTODao;
-import bo.gob.bja.suppv.entitiesDtos.BeneficiarioSuppvDTO;
-import bo.gob.bja.suppv.entitiesDtos.DetalleFormularioSuppvDTO;
-import bo.gob.bja.suppv.entitiesDtos.FormularioSuppvDTO;
 import bo.gob.bja.suppv.entitiesDtos.GestionSuppvDTO;
 import bo.gob.bja.suppv.services.ISuppvDTOService;
 
@@ -19,13 +15,13 @@ import bo.gob.bja.suppv.services.ISuppvDTOService;
 public class SuppvDTOServiceImpl implements ISuppvDTOService{
 	
     @Autowired
-    private ISuppvDTODao suppvDTODao;
+    private ISuppvDTODao gestionSuppvDTODao;
 
 	@Override
     @Transactional(readOnly = true)
 	public List<GestionSuppvDTO> getAllGestionSuppv() {
 		
-    List<Object[]> listGestionSuppv= suppvDTODao.getAllGestionSuppv();
+    List<Object[]> listGestionSuppv= gestionSuppvDTODao.getAllGestionSuppv();
     	
     	List<GestionSuppvDTO> gestionSuppvDTO = new ArrayList<GestionSuppvDTO>(); 
     	

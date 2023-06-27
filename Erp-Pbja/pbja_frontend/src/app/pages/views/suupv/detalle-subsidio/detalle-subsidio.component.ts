@@ -24,6 +24,7 @@ import { ReporteBeneficiariaService } from '../reporte/reporte-beneficiaria.serv
 import { ReporteTicketService } from '../reporte/reporte-ticket.service';
 import { TipoAreaService } from '../tipo-area/tipo-area.service';
 import { bloquearRetrocesoNavegador } from '../../../../config/constantes';
+import { ReporteDetalleSubsidioService } from '../reporte/reporte-detalle-subsidio.service';
 
 @Component({
   selector: 'app-detalle-subsidio',
@@ -34,7 +35,7 @@ export class DetalleSubsidioComponent implements OnInit {
 
   tituloPanel: string = 'Detalle Subsidio';
   tituloModalPaquete: string = 'Nuevo paquete';
-  tituloFinalizarSubsidio: string = 'Finalizar subsidio'; 
+  tituloFinalizarSubsidio: string = 'Graduación'; 
   tituloSuspenderSubsidio: string = 'Causales de baja';
   reporteUrl: string;
   tituloReporte: string = 'Reporte ticket subsidio';
@@ -64,6 +65,7 @@ export class DetalleSubsidioComponent implements OnInit {
   fechaControlCorrecta:boolean = true;
   tipoAreas: TipoArea[];
   aceptar: boolean = false;
+  causasGraduacion:any;
 
   constructor(
     private ngModal:NgbModal,
@@ -77,7 +79,8 @@ export class DetalleSubsidioComponent implements OnInit {
     private paqueteHabilitadoService: PaqueteHabilitadoService,
     private causaService: CausaService,
     private centroSaludService: CentroSaludService,
-    private tipoAreaService: TipoAreaService
+    private tipoAreaService: TipoAreaService,
+    private reporteDetalleSubsidioService: ReporteDetalleSubsidioService
 
   ) {
     this.modalOptions= {
@@ -111,8 +114,14 @@ export class DetalleSubsidioComponent implements OnInit {
   } 
 
   getCausas() {
-    this.causaService.getAllCausaActivos().subscribe((response) => {     
+    this.causaService.getAllCausaActivos("SUSPENCION").subscribe((response) => {     
       this.causas = response;
+    });
+  } 
+
+  getCausasGraduacion() {
+    this.causaService.getAllCausaActivos("GRADUACION").subscribe((response) => {     
+      this.causasGraduacion = response;
     });
   } 
 
@@ -137,20 +146,17 @@ export class DetalleSubsidioComponent implements OnInit {
     let fControl  = new Date(fechaControl);
     let fDesde = new Date(this.paquete.fechaDesde);
     let fHasta = new Date(this.paquete.fechaHasta);
-    let dia = fControl.getDay(); 
     if((fControl.getTime() == fDesde.getTime() || fControl > fDesde ) && (fControl.getTime() == fHasta.getTime() || fControl < fHasta)) {
       this.fechaControlCorrecta = true;
     } else {
       this.fechaControlCorrecta = false;
     }
-    if(dia) {
-      if(id!=undefined && fechaControl!=undefined){
-        this.paqueteHabilitadoService.calcularFechaVigencia(id, fechaControl).subscribe((response) => {
-          this.paquete.fechaVigente = response.fechaVigente;
-          this.nuevoPaqueteForm.fechaVigente= response.fechaVigente;
-        });
-      }           
-    }
+    if(id!=undefined && fechaControl!=undefined){
+      this.paqueteHabilitadoService.calcularFechaVigencia(id, fechaControl).subscribe((response) => {
+        this.paquete.fechaVigente = response.fechaVigente;
+        this.nuevoPaqueteForm.fechaVigente= response.fechaVigente;
+      });
+    }        
   }
 
   editarPaquete(paquete, mPaquete) {
@@ -175,6 +181,7 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   finalizarSubsidio(mFinalizar) {
+    this.getCausasGraduacion();
     this.ngModal.open(mFinalizar, this.modalOptions);
   }
 
@@ -254,6 +261,7 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   getReporteBeneficiaria() {    
+    this.tituloReporte = 'Datos Beneficiaria';
     this.reporteBeneficiaria.getReporteBeneficiariaPdf(this.idpersona).pipe(
       catchError(e => {
         Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
@@ -269,6 +277,7 @@ export class DetalleSubsidioComponent implements OnInit {
   }
 
   getReporteTicketSubsidio(idPaqueteHabilitado) {    
+    this.tituloReporte = 'Reporte ticket subsidio';
     this.reporteTicketService.getReporteTicketSubsidioPdf(idPaqueteHabilitado, this.subsidio.idSubsidio).pipe(
       catchError(e => {
         Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
@@ -305,7 +314,7 @@ export class DetalleSubsidioComponent implements OnInit {
       this.router.navigate(
         [`/administradorSuppv/${this.idpersona}`]      
       );      
-    });  
+    }); 
   }
 
   suspender(){
@@ -323,5 +332,35 @@ export class DetalleSubsidioComponent implements OnInit {
     this.tipoAreaService.getAllTipoAreaActivos().subscribe((response) => {
       this.tipoAreas = response;  
     });    
+  }
+
+  getDetalleSubsidioReporte(detallePdf, idSubsidio) {
+    this.ngModal.open(detallePdf, this.modalOptionsPdf);
+    this.cargandoReporte = true;
+    this.deletehijoDetalleSubsidio(idSubsidio);
+  }
+
+  deletehijoDetalleSubsidio(idPaqueteHabilitado) {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteDetalleSubsidio(idPaqueteHabilitado);
+  }
+
+  getReporteDetalleSubsidio(idSubsidio) {    
+    this.tituloReporte = 'Reporte detalle subsidio';
+    this.reporteDetalleSubsidioService.getReporteDetalleSubsidioPdf(idSubsidio).pipe(
+      catchError(e => {
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
   }
 }

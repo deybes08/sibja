@@ -42,7 +42,6 @@ public class PuntoDistribucionSedem implements Serializable{
     private String longitud;
     @Column(length = 20, nullable = true)
     private String latitud;
-    private Boolean estado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
@@ -81,7 +80,6 @@ public class PuntoDistribucionSedem implements Serializable{
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
-        estado = true;
     }
 
     @PreUpdate

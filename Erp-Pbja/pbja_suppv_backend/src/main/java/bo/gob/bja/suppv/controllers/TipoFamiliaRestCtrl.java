@@ -95,7 +95,7 @@ public class TipoFamiliaRestCtrl {
 
         try {
             tipoFamiliaActual.setDescripcionTipoFamilia(tipoFamilia.getDescripcionTipoFamilia());
-            tipoFamiliaActual.setEstado(tipoFamilia.getEstado());
+            tipoFamiliaActual.setEstadoRegistro(tipoFamilia.getEstadoRegistro());
 
             tipoFamiliaUpdate = tipoFamiliaService.save(tipoFamiliaActual);
         } catch (DataAccessException e) {

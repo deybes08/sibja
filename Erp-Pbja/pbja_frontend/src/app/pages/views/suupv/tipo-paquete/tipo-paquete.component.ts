@@ -79,7 +79,7 @@ export class TipoPaqueteComponent implements OnInit {
   create(): void {
     if ( this.estadoBoton ) {
       this.estadoBoton = false;
-      this.tipoPaquete.estado = true;
+      this.tipoPaquete.estadoRegistro = true;
       this.tipoPaqueteService.createTipoPaquete(this.tipoPaquete)
       .subscribe((response) => {
         this.getAllTipoPaquete();

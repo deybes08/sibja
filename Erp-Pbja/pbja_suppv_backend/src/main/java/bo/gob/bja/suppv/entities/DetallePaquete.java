@@ -34,7 +34,6 @@ public class DetallePaquete implements Serializable{
     @Column(name = "id_detalle_paquete")
     private Long idDetallePaquete;
     private Integer cantidad;
-    private Boolean estado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
@@ -73,7 +72,6 @@ public class DetallePaquete implements Serializable{
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
-        estado = true;
     }
 
     @PreUpdate

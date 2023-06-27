@@ -38,6 +38,7 @@ export class InscripcionEmbarazoComponent implements OnInit {
   cargando: boolean = false;
   fechaControl: string;
   tiposEmbarazos: TipoEmbarazo[] = [];
+  formHabilitacionActivo=true;
 
   constructor(
     private ngModal: NgbModal,
@@ -113,12 +114,13 @@ export class InscripcionEmbarazoComponent implements OnInit {
     });
   }
 
-  generarCronograma() {
+  generarCronograma() {    
     this.cronograma = [];
     this.cronogramaGestacionalService.getCronograma(this.fechaControl, this.embarazo.fechaUltimaMenstruacion).subscribe((response) => {
       if(response.codigo==1){
         this.cronograma = response.cronogramaGestacional;
         this.verCronograma = true;
+        this.formHabilitacionActivo=false;
       }else{
         Swal.fire('Alerta!', response.mensaje, 'warning');
       }      
@@ -128,11 +130,53 @@ export class InscripcionEmbarazoComponent implements OnInit {
   elegirEmbarazo(item) {
     this.embarazo = item;
     this.embarazo.idCorresponsabilidad = item.id;
+    console.log(item.embarazo);
+    if(item.aro==0 || !item.aro){
+      this.embarazo.aro=false;
+    }else{
+      this.embarazo.aro=true;
+    }
+    if(item.embarazo=='Único'){
+      this.embarazo.tipoEmbarazo= {
+        "idParametrica": 17,
+        "abreviatura": "U",
+        "descripcion": "ÚNICO",
+        "estado": true,
+        "estadoRegistro": true,
+        "usuarioCreacion": null,
+        "fechaCreacion": null,
+        "hostCreacion": null,
+        "usuarioModificacion": null,
+        "fechaModificacion": null,
+        "hostModificacion": null
+      }
+    }else{
+      this.embarazo.tipoEmbarazo = {
+        "idParametrica": 18,
+        "abreviatura": "M",
+        "descripcion": "MULTIPLE",
+        "estado": true,
+        "estadoRegistro": true,
+        "usuarioCreacion": null,
+        "fechaCreacion": null,
+        "hostCreacion": null,
+        "usuarioModificacion": null,
+        "fechaModificacion": null,
+        "hostModificacion": null
+      }      
+    }
     this.verFormulario = true;
+  }
+
+  compararEmbarazo(o1: TipoEmbarazo, o2: TipoEmbarazo): boolean {
+    return o1 === null || o2 === null || o1 === undefined || o2 === undefined
+      ? false
+      : o1.idParametrica === o2.idParametrica;
   }
 
   cancelarEmbarazoElegido() {
     this.verCronograma = false;
+    this.formHabilitacionActivo=true;
   }
 
   verificarFechaControl() {

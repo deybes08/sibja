@@ -33,7 +33,6 @@ public class PaqueteDepartamento implements Serializable{
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_paquete_departamento")
     private Long idPaqueteDepartamento;
-    private Boolean estado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
@@ -72,7 +71,6 @@ public class PaqueteDepartamento implements Serializable{
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
-        estado = true;
     }
 
     @PreUpdate

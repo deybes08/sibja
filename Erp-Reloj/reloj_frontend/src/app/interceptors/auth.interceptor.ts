@@ -11,16 +11,20 @@ import { LoginService } from '../pages/views/login/login.service';
 export class AuthInterceptor implements HttpInterceptor {
 
     constructor(private loginService:LoginService, private router: Router){}
+
     intercept(req:HttpRequest<any>,next:HttpHandler):
     Observable<HttpEvent<any>>{
+
         return next.handle(req).pipe(
-            
             catchError(e=>{
                 if(e.status == 401){
-                    if(!this.loginService.isAuthenticated()){
+
+                    if(this.loginService.isAuthenticated()){
                         this.loginService.logout();
-                    } 
-                     window.location.href = environment.host_login +"/",true;
+                    }
+                    this.loginService.guardarcliente();
+                    window.location.href = environment.host_login;
+                    //this.router.navigate(['login']);
                 }
 
                 if(e.status == 403){
@@ -28,7 +32,6 @@ export class AuthInterceptor implements HttpInterceptor {
                     this.router.navigate(['home']);
                 }
                 return throwError(e);
-
             })
         );
     }

@@ -30,7 +30,6 @@ public class TipoPaquete implements Serializable{
     private Long idTipoPaquete;
     @Column(name = "descripcion_tipo_paquete", length = 150)
     private String descripcionTipoPaquete;
-    private Boolean estado;
     
     /**
      * ******************AUDITORIA*******************************
@@ -59,7 +58,6 @@ public class TipoPaquete implements Serializable{
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
-        estado = true;
     }
 
     @PreUpdate

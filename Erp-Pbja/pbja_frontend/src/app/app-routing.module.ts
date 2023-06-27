@@ -30,6 +30,9 @@ import { UsuarioComponent } from './pages/views/usuario/usuario.component';
 import { EdadGestacionalComponent } from './pages/views/suupv/edad-gestacional/edad-gestacional.component';
 import { CorrecionFormularioComponent } from './pages/views/suupv/saneamiento/correcionFormulario/correcionFormulario.component';
 import { CambiarTitularComponent } from './pages/views/suupv/cambiar-titular/cambiar-titular.component';
+import { ServicioSedemComponent } from './pages/views/suupv/servicio-sedem/servicio-sedem.component';
+import { TipoEdadGestacionalComponent } from './pages/views/suupv/tipo-edad-gestacional/tipo-edad-gestacional.component';
+import { CalendarioComponent } from './pages/views/brigadas/calendario/calendario.component';
 
 
 const routes: Routes = [
@@ -60,13 +63,20 @@ const routes: Routes = [
   { path: 'finalizado/:idpersona/:idSubsidio', component: FinalizadoComponent, canActivate: [AuthGuard], data: { title: 'Finalizado' } },
   { path: 'edadGestacional', component: EdadGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Edad Gestacional' } },    
   { path: 'cambiarTitular/:idpersona/:idSubsidio', component: CambiarTitularComponent, canActivate: [AuthGuard], data: { title: 'Cambiar Titular' } },
+  { path: 'tipoEdadGestacional', component: TipoEdadGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Tipo edad gestacional' } },
 
+  //test
+  { path: 'testSedem', component: ServicioSedemComponent, canActivate: [AuthGuard], data: { title: 'Test SEDEM' } },
+  //
 //rev
   { path: 'beneficiario', component: BeneficiarioComponent, canActivate: [AuthGuard], data: { title: 'Beneficiario' } },
 
 //saneamiento
   { path: 'saneamiento', component: SaneamientoComponent, canActivate: [AuthGuard], data: { title: 'Saneamiento' } },
-  { path: 'correcionFormulario', component: CorrecionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Correccion de Formulario' } }
+  { path: 'correcionFormulario', component: CorrecionFormularioComponent, canActivate: [AuthGuard], data: { title: 'Correccion de Formulario' } },
+  
+  //brigadas
+  { path: 'calendario', component: CalendarioComponent, canActivate: [AuthGuard], data: { title: 'Calendario' } },
 ];
 
 @NgModule({

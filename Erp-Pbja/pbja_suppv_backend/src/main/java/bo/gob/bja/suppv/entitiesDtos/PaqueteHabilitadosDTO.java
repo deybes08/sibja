@@ -7,7 +7,7 @@ import lombok.Data;
 @Data
 public class PaqueteHabilitadosDTO implements Serializable {
     
-    private Long codigo_paquete_habilitado;
+    private Long codigo_paquete_habilitado;    
     private String tipo_paquete;
     private String numero_formulario;
     private Integer mes_gestacion;
@@ -27,4 +27,5 @@ public class PaqueteHabilitadosDTO implements Serializable {
     private String persona_autorizada_fecha_nacimiento;
     private String persona_autorizada_nombre_completo;
     private String medico_nombre_completo;
+    private Integer numero_paquete;
 }

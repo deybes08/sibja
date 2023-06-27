@@ -1,0 +1,80 @@
+import { Component, OnInit } from '@angular/core';
+import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paquete-habilitado.service';
+import swal from "sweetalert2";
+import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
+import { EntregaPaqueteService } from '../../services/entrega-paquete/entrega-paquete.service';
+
+@Component({
+  selector: 'app-servicio-sedem',
+  templateUrl: './servicio-sedem.component.html',
+  styleUrls: ['./servicio-sedem.component.css']
+})
+export class ServicioSedemComponent implements OnInit {
+
+  tituloPanel:string='Test Servicio SEDEM';
+  buscarBeneficiario:any={};
+  total:number=0;
+  carga:boolean=false;
+  paquetes:any;
+  beneficiario:any={};
+  paqueteElegido:any={};
+  modalOptions: NgbModalOptions;
+
+  constructor(
+    private paqueteHabilitadoService:PaqueteHabilitadoService,
+    private entregaPaqueteService: EntregaPaqueteService,
+    private ngModal:NgbModal,
+  ) { 
+    this.modalOptions= {
+      backdrop: 'static',
+      backdropClass: 'customBackdrop',      
+      keyboard: false
+    };
+  }
+
+  ngOnInit() {
+  }
+
+  getServicio(){
+    this.carga= true;
+    if(this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != undefined){
+      this.paqueteHabilitadoService.servicioSedem(this.buscarBeneficiario).subscribe((response) => {   
+        this.paquetes=response;
+        this.total= this.paquetes.length;
+        this.carga= false;
+      });
+    }else{
+      swal.fire(
+        "Alerta!!",
+        `<b>Los campos</b> : Número de documento y Fecha de nacimiento no deben estar vacios`,
+        "warning"
+      );
+      this.carga= false;
+    }    
+  }
+
+  modalEntrega(item, mEntregaPaquete){
+    this.paqueteElegido= {
+      "fechaEntrega":"2023-05-31",
+      "horaEntrega":"10:00",
+      "nroDistribucion":1,
+      "entregadoBrigada":false,
+      "idPaqueteHabilitado":item.codigo_paquete_habilitado,
+      "idPuntoDistribucionSedem":1
+    };
+    this.ngModal.open(mEntregaPaquete, this.modalOptions);   
+  }
+
+  entregarPaquete(){
+    this.entregaPaqueteService.entregarPaquete(this.paqueteElegido).subscribe((response) => {  
+      swal.fire('Entregado', `Paquete entregado`, 'success');
+      this.close();
+      this.getServicio();
+    });      
+  }
+
+  close() {
+    this.ngModal.dismissAll();
+  }
+
+}

@@ -15,8 +15,8 @@ export class EdadGestacionalService {
 
   constructor(private http: HttpClient) { }
 
-  getAllEdadGestacionalActivos(page: number, buscar: String): Observable<any> {
-    return this.http.get(`${this.host}/page/${page}/${buscar}`).pipe(
+  getAllEdadGestacionalActivos(page: number, idTipoEdadGestacional: number, buscar: String): Observable<any> {
+    return this.http.get(`${this.host}/page/${page}/${buscar}/${idTipoEdadGestacional}`).pipe(
       tap((response: any) => {
         (response.content as EdadGestacional[]).forEach(edadGestacional => {});
       }),

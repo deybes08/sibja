@@ -94,7 +94,7 @@ public class TipoPuntoDistribucionRestCtrl {
         } 
 
         try {
-            tipoPuntoDistribucionActual.setEstado(tipoPuntoDistribucion.getEstado());
+            tipoPuntoDistribucionActual.setEstadoRegistro(tipoPuntoDistribucion.getEstadoRegistro());
             tipoPuntoDistribucionActual.setDescripcionTipoPuntoDistribucion(tipoPuntoDistribucion.getDescripcionTipoPuntoDistribucion());
 
             tipoPuntoDistribucionUpdate = tipoPuntoDistribucionService.save(tipoPuntoDistribucionActual);

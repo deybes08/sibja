@@ -17,7 +17,7 @@ public interface IEdadGestacionalService {
 
     public void delete(Long id);
 
-    public Page<EdadGestacional> findByMesGestacion(String mesGestacion, Pageable pageable);
+    public Page<EdadGestacional> findByMesGestacion(String mesGestacion, Long idTipoEdadGestacional, Pageable pageable);
 
     public List<EdadGestacional> findEdadGestacionalMayorCuartoMes();
     

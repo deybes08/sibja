@@ -93,7 +93,7 @@ export class ReclamoComponent implements OnInit {
 
   ngOnInit() {
     this.buscarBeneficiario = new BuscarBeneficiario();
-    this.buscarBeneficiario.nroDocumento = '';
+    this.buscarBeneficiario.nroDocumento = '5593282';
    
     this.verFormulario = false;
     this.lugarReclamo = '1'; 

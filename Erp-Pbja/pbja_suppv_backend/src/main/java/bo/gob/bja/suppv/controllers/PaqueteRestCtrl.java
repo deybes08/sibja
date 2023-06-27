@@ -93,7 +93,7 @@ public class PaqueteRestCtrl {
         } 
 
         try {
-            paqueteActual.setEstado(paquete.getEstado());
+            paqueteActual.setEstadoRegistro(paquete.getEstadoRegistro());
             paqueteActual.setDescripcionPaquete(paquete.getDescripcionPaquete());
             paqueteActual.setEstadoPaquete(paquete.getEstadoPaquete());
             paqueteActual.setTipoPaquete(paquete.getTipoPaquete());

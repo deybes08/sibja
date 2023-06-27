@@ -11,7 +11,7 @@ public interface IEmbarazoDao extends JpaRepository<Embarazo, Long> {
             value = "select e.*\n"
             + "from nucleo_bono.embarazo e \n"
             + "join nucleo_bono.beneficiario_condicion bc using(id_beneficiario_condicion)\n"
-            + "where bc.idpersona = :idPersona",
+            + "where bc.idpersona = :idPersona and bc.estado_registro",
             nativeQuery = true)
     List<Embarazo> findEmbarazoByIdPersona(Long idPersona);
 
@@ -19,7 +19,7 @@ public interface IEmbarazoDao extends JpaRepository<Embarazo, Long> {
             value = "select e.*, i.*\n"
             + "from nucleo_bono.embarazo e join nucleo_bono.inscripcion i using(id_inscripcion) \n"
             + "join subsidio.subsidio s on s.idinscripcion = e.id_inscripcion \n"
-            + "where s.id_subsidio = :id \n"
+            + "where s.id_subsidio = :id and i.estado_registro and s.estado_registro\n"
             + "limit 1",
             nativeQuery = true)
     Embarazo findEmbarazoByIdSubsidio(Long id);
@@ -30,7 +30,7 @@ public interface IEmbarazoDao extends JpaRepository<Embarazo, Long> {
             + "join nucleo_bono.beneficiario_condicion bc on e.id_beneficiario_condicion = bc.id_beneficiario_condicion \n"
             + "join subsidio.subsidio s on s.idinscripcion = e.id_inscripcion join nucleo_bono.inscripcion i on i.id_inscripcion = e.id_inscripcion \n"                    
             + "where e.numero_embarazo = :nroEmbarazo and bc.idpersona = :idPersona \n"
-            + "and bc.estado and s.estado and s.estado_registro",
+            + "and bc.estado_registro and s.estado_registro and i.estado_registro",
             nativeQuery = true)
     List<Embarazo> verificarNroEmbarazo(Long idPersona, Integer nroEmbarazo);
 }

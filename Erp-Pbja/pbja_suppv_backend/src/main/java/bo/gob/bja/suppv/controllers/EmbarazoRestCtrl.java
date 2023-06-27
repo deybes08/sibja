@@ -75,14 +75,14 @@ public class EmbarazoRestCtrl {
 
     @Autowired
     private IMunicipioService municipioService;
-
+    
     @GetMapping("/embarazo/corresponsabilidades/{id}")
     public List<Embarazo> show(@PathVariable Long id) {
         return embarazoService.findEmbarazoByIdPersona(id);
     }
 
     @PostMapping("/embarazo")
-    public ResponseEntity<?> create(@RequestBody EmbarazoDTO embarazoDTO) {
+    public synchronized ResponseEntity<?> create(@RequestBody EmbarazoDTO embarazoDTO) {
 
         Map<String, Object> response = new HashMap<>();
         Embarazo embarazoNew = null;
@@ -98,7 +98,7 @@ public class EmbarazoRestCtrl {
 
                     BeneficiarioCondicion beneficiariaCondicion = new BeneficiarioCondicion();
 
-                    beneficiariaCondicion.setEstado(Boolean.TRUE);
+                    beneficiariaCondicion.setEstadoRegistro(Boolean.TRUE);
                     beneficiariaCondicion.setTipoBeneficiario(tipoBeneficiario);
                     beneficiariaCondicion.setBeneficiario(beneficiario);
 
@@ -126,7 +126,7 @@ public class EmbarazoRestCtrl {
                     Subsidio subsidio = new Subsidio();
 
                     subsidio.setEmbarazo(embarazo);
-                    subsidio.setEstado(Boolean.TRUE);
+                    subsidio.setEstadoRegistro(Boolean.TRUE);
                     subsidio.setFechaHabilitacion(LocalDate.now());
                     subsidio.setIdCorresponsabilidadMigrado(embarazoDTO.getIdCorresponsabilidad());
                     subsidio.setIdMadreSuppvMigrado(beneficiario.getIdBeneficiarioMigrado());
@@ -135,7 +135,7 @@ public class EmbarazoRestCtrl {
                     subsidioNew = subsidioService.save(subsidio);
 
                     ControlSubsidio controlSubsidio = new ControlSubsidio();
-                    controlSubsidio.setEstado(true);
+                    controlSubsidio.setEstadoRegistro(true);
                     controlSubsidio.setFechaControl(embarazoDTO.getFechaControl());
                     controlSubsidio.setEstadoControlSubsidio("HABILITADO");
                     controlSubsidio.setSubsidio(subsidioNew);
@@ -175,9 +175,24 @@ public class EmbarazoRestCtrl {
             Subsidio subsidio = subsidioService.getNroUltimoFormulario();
             nro = Integer.valueOf(subsidio.getNumeroFormularioSuppv());
         } catch (Exception e) {
-
+            System.out.println("error "+e);
         }
-        return Utils.generarNroFormulario(nro).toString();
+        String nroForm = padLeftZeros(Utils.generarNroFormulario(nro).toString(), 8);
+        
+        return nroForm;
+    }
+    
+    public String padLeftZeros(String inputString, int length) {
+        if (inputString.length() >= length) {
+            return inputString;
+        }
+        StringBuilder sb = new StringBuilder();
+        while (sb.length() < length - inputString.length()) {
+            sb.append('0');
+        }
+        sb.append(inputString);
+
+        return sb.toString();
     }
 
     public Boolean verificarNroEmbarazo(Long idPersona, Integer nroEmbarazo) {
@@ -206,7 +221,7 @@ public class EmbarazoRestCtrl {
     @GetMapping("/embarazo/getEmbarazoIdSubsidio/{id}")
     public ResponseEntity<?> getEmbarazoIdSubsidio(@PathVariable Long id) {
         Map<String, Object> response = new HashMap<>();
-        response.put("embarazo", embarazoService.findEmbarazoByIdSubsidio(id));
+        response.put("embarazo", embarazoService.findEmbarazoByIdSubsidio(id));        
         response.put("subsidio", subsidioService.findById(id));
 
         return new ResponseEntity<>(response, HttpStatus.OK);
@@ -215,7 +230,7 @@ public class EmbarazoRestCtrl {
     public void anularSubsidioEnProceso(Long id) {
 
         Subsidio subsidioActual = subsidioService.findById(id);
-        subsidioActual.setEstado(Boolean.FALSE);
+        subsidioActual.setEstadoRegistro(Boolean.FALSE);
         subsidioActual.setEstadoSubsidio("ANULADO");
         subsidioActual.setFechaConclusion(LocalDate.now());
         subsidioActual.setMotivo("REGISTRO NO CONCLUIDO");

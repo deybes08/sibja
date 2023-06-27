@@ -97,7 +97,7 @@ public class PuntoDistribucionRestCtrl {
             puntoDistribucionSedemActual.setLatitud(puntoDistribucionSedem.getLatitud());
             puntoDistribucionSedemActual.setLongitud(puntoDistribucionSedem.getLongitud());
             puntoDistribucionSedemActual.setNombre(puntoDistribucionSedem.getNombre());
-            puntoDistribucionSedemActual.setEstado(puntoDistribucionSedem.getEstado());
+            puntoDistribucionSedemActual.setEstadoRegistro(puntoDistribucionSedem.getEstadoRegistro());
 
             puntoDistribucionSedemUpdate = puntoDistribucionSedemService.save(puntoDistribucionSedemActual);
         } catch (DataAccessException e) {
@@ -129,7 +129,7 @@ public class PuntoDistribucionRestCtrl {
             puntoDistribucionSedemActual.setLatitud(puntoDistribucionSedem.getLatitud());
             puntoDistribucionSedemActual.setLongitud(puntoDistribucionSedem.getLongitud());
             puntoDistribucionSedemActual.setNombre(puntoDistribucionSedem.getNombre());
-            puntoDistribucionSedemActual.setEstado(puntoDistribucionSedem.getEstado());
+            puntoDistribucionSedemActual.setEstadoRegistro(puntoDistribucionSedem.getEstadoRegistro());
 
             puntoDistribucionSedemUpdate = puntoDistribucionSedemService.save(puntoDistribucionSedemActual);
         } catch (DataAccessException e) {

@@ -80,7 +80,7 @@ export class ConvenioSedemComponent implements OnInit {
   create(): void {
     if ( this.estadoBoton ) {
       this.estadoBoton = false;
-      this.convenioSedem.estado = true;
+      this.convenioSedem.estadoRegistro = true;
       this.convenioSedemService.createConvenioSedem(this.convenioSedem)
       .subscribe((response) => {
         this.getAllConvenioSedem();

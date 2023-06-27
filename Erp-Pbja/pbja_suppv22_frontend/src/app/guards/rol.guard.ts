@@ -18,8 +18,10 @@ export class RolGuard implements CanActivate {
     state: RouterStateSnapshot): Observable<boolean | UrlTree> | Promise<boolean | UrlTree> | boolean | UrlTree {
 
     if (!this.loginService.isAuthenticated()) {
-      this.loginService.logout();
-      //window.location.href= environment.host_login;
+
+      this.loginService.guardarcliente();
+      window.location.href= environment.host_login;
+      //this.router.navigate(['login']);
       return false;
     }
 

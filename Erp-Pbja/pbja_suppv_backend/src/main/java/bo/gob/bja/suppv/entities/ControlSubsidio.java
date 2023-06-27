@@ -26,23 +26,21 @@ import org.springframework.web.context.request.ServletRequestAttributes;
 @Data
 @Entity
 @Table(name = "control_subsidio", schema = "subsidio")
-public class ControlSubsidio implements Serializable{
-    
+public class ControlSubsidio implements Serializable {
+
     private static final long serialVersionUID = 1L;
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "id_control_subsidio")
     private Long idControlSubsidio;
-    
+
     @Column(name = "fecha_control")
     private LocalDate fechaControl;
     @Column(name = "primera_habilitacion")
     private boolean primeraHabilitacion;
     @Column(name = "estado_control_subsidio")
     private String estadoControlSubsidio;
-    @Column(name = "estado")
-    private boolean estado;
 
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
@@ -53,10 +51,6 @@ public class ControlSubsidio implements Serializable{
         return primeraHabilitacion;
     }
 
-    public boolean getEstado() {
-        return estado;
-    }    
-    
     /**
      * ******************AUDITORIA*******************************
      */
@@ -84,7 +78,6 @@ public class ControlSubsidio implements Serializable{
         estadoRegistro = true;
         hostCreacion = request.getRemoteHost();
         usuarioCreacion = request.getUserPrincipal().getName();
-        estado = true;
     }
 
     @PreUpdate

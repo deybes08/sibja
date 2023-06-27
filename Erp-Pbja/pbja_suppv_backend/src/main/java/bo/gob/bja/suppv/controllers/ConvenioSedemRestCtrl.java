@@ -94,7 +94,7 @@ public class ConvenioSedemRestCtrl {
         } 
 
         try {
-            convenioSedemActual.setEstado(convenioSedem.getEstado());
+            convenioSedemActual.setEstadoRegistro(convenioSedem.getEstadoRegistro());
             convenioSedemActual.setDescripcionConvenio(convenioSedem.getDescripcionConvenio());
 
             convenioSedemUpdate = convenioSedemService.save(convenioSedemActual);
