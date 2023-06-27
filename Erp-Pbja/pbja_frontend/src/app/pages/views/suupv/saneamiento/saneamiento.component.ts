@@ -100,9 +100,7 @@ export class SaneamientoComponent implements OnInit {
       this.pagina = 0;
 
       console.log('gestion', this.dgestion)
-      console.log('codEstablecimiento', this.dcentroSalud)
-
-      this.getAllBeneficiariosSuppv();
+      console.log('codEstablecimiento', this.dcodEstablecimiento)
     }
   }
 
@@ -119,7 +117,8 @@ export class SaneamientoComponent implements OnInit {
       this.dcentroSaluds = response;
       
       if(this.dcodEstablecimiento != null){
-        this.dcentroSalud = this.dcentroSaluds.find(data => data.codigo == this.dcodEstablecimiento);
+        this.dcentroSalud = this.dcentroSaluds.find(data => data.codigo.toString() === this.dcodEstablecimiento.toString());
+        this.getAllBeneficiariosSuppv();
       }
     });
   }
@@ -148,7 +147,6 @@ export class SaneamientoComponent implements OnInit {
     this.dBeneficiarioSuppvDTO = beneficiarioSuppv;
     console.log(this.dBeneficiarioSuppvDTO)
     this.titulo = "Formularios SUPPV";
-    //this.getAllFormulariosSuppvVerificados();
 
     this.getBeneficiario();
     this.ngModal.open(modal, this.modalOptions);
@@ -170,13 +168,6 @@ export class SaneamientoComponent implements OnInit {
 
     this.close();
   }
-
- /* getAllFormulariosSuppvVerificados() {
-    this.saneamientoService.getAllFormulariosSuppvVerificados(this.dBeneficiarioSuppvDTO.idMadre)
-    .subscribe((response) => {
-      this.dFormularioSuppvVerificadoDTOs = response;
-    });
-  }*/
 
   getBeneficiario(){
     this.buscarBeneficiario.nroDocumento = this.dBeneficiarioSuppvDTO.documentoIdentidad;

@@ -126,7 +126,7 @@
                           <td>{{formulario.fum}}</td>    
                           <td>{{formulario.centroSalud}}</td>
                           <td>{{formulario.medico}}</td>    
-                          <td *ngIf="formulario.saneado ==! 'SI'">
+                          <td *ngIf="formulario.saneado !== 'SI'">
                             <a href="javascript:void(0)" class="btn btn-sm btn-success" (click)="getVerificarFormulario(formulario)" title="Verificar Formulario SUPPV"><i class="fa fa-check-circle"> Verificar</i></a>
                           </td>
                       </tr>  

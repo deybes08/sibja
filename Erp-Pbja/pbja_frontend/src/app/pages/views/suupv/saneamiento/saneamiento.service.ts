@@ -23,11 +23,6 @@ export class SaneamientoService {
       return this.http.get<any>(`${this.host}/beneficiariosSuppv/${page}/${gestion}/${codigo}`);
     }
 
-
-    getAllFormulariosSuppvVerificados(idbeneficiario:number): Observable<any> {
-      return this.http.get<any>(`${this.host}/beneficiariosSuppvVerificados`);
-    }
-
     updateFormularioSuppv(subsidio: Subsidio, idformulario:number, estado:string): Observable<any> {
       return this.http.put<any>(`${this.host}/updateFormularioSuppv/${idformulario}/${estado}`,subsidio).pipe(
         catchError(e => {
