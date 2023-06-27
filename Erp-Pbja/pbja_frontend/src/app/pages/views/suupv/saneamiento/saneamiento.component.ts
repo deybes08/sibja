@@ -62,7 +62,7 @@ export class SaneamientoComponent implements OnInit {
   pageSize:number;
 
   buscarBeneficiario: BuscarBeneficiario = new BuscarBeneficiario();
-  codEstablecimiento: String;
+  dcodEstablecimiento: String;
   idPersona: number;
   embarazo:Embarazo=new Embarazo();
   subsidio: Subsidio = new Subsidio();
@@ -93,14 +93,16 @@ export class SaneamientoComponent implements OnInit {
     const params = history.state;
 
     if(params.key != undefined){
-      console.log('gestion',params.gestion )
-      console.log('codEstablecimiento',params.codEstablecimiento )
-      
-      this.dgestion = this.dgestions.find(data => data.gestion == params.gestion).gestion;
-      this.pagina = 0;
-      this.dcentroSalud = this.dcentroSaluds.find(data => data.codigo == params.codEstablecimiento);
-      this.getAllBeneficiariosSuppv();
 
+      this.dcodEstablecimiento = params.codEstablecimiento;
+      this.dgestion = params.gestion;
+
+      this.pagina = 0;
+
+      console.log('gestion', this.dgestion)
+      console.log('codEstablecimiento', this.dcentroSalud)
+
+      this.getAllBeneficiariosSuppv();
     }
   }
 
@@ -115,6 +117,10 @@ export class SaneamientoComponent implements OnInit {
     this.centroSaludService.getAllCentrosSaludByMedico(this.dusuario.persona.idpersona)
     .subscribe((response) => {
       this.dcentroSaluds = response;
+      
+      if(this.dcodEstablecimiento != null){
+        this.dcentroSalud = this.dcentroSaluds.find(data => data.codigo == this.dcodEstablecimiento);
+      }
     });
   }
 
@@ -124,6 +130,7 @@ export class SaneamientoComponent implements OnInit {
   };
 
   getAllBeneficiariosSuppv() {
+    console.log('ingreso a busqueda')
     this.saneamientoService.getAllBeneficiariosSuppv(this.pagina,this.dgestion,this.dcentroSalud.codigo)
     .subscribe((response) => {
       this.carga = false;
@@ -193,7 +200,7 @@ export class SaneamientoComponent implements OnInit {
 
 
   listarSubsidiosAsignados() {
-    this.dFormularioSuppvVerificadoDTOs = [];  
+    this.dFormularioSuppvVerificadoDTOs = []; 
 
     this.subsidioService.subsidiosAsignados(this.idPersona).subscribe((response) => {
       this.subsidios= response;
@@ -233,19 +240,22 @@ export class SaneamientoComponent implements OnInit {
     this.dFormularioSuppvVerificadoDTO = formulario;
 
     this.paqueteHabilitadoService.getPaqueteHablitado(this.dFormularioSuppvVerificadoDTO.idSubsidio).subscribe((response) => {      
-      this.paqueteHabilitado = response.paquetesHabilitado;
-      response.forEach(item => {
+      response.paquetesHabilitado.forEach(item => {
         this.dDetalleFormularioSuppvVerificadoDTO = new DetalleFormularioSuppvVerificadoDTO();
-        this.dDetalleFormularioSuppvVerificadoDTO.nroPaquete = item.numeroPaquete;
-        this.dDetalleFormularioSuppvVerificadoDTO.fechaControl = item.controlSubsidio.fechaControl;
-        this.dDetalleFormularioSuppvVerificadoDTO.establecimiento = item.asignacionCentroSalud.centroSalud.nombreCentroSalud;
-        this.dDetalleFormularioSuppvVerificadoDTO.medico = item.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' '+ item.asignacionCentroSalud.documentoAsignacion.medico.primerApellido  + ' '+ item.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido
-        this.dDetalleFormularioSuppvVerificadoDTO.tipoCalculo = 'MENSUAL';
 
-        this.dFormularioSuppvVerificadoDTO.detalleFormulario.push(this.dDetalleFormularioSuppvVerificadoDTO);
+          if(item.controlSubsidio !== null){
+            this.dDetalleFormularioSuppvVerificadoDTO.nroPaquete = item.numeroPaquete;
+            this.dDetalleFormularioSuppvVerificadoDTO.fechaControl = item.controlSubsidio.fechaControl;
+            this.dDetalleFormularioSuppvVerificadoDTO.establecimiento = item.asignacionCentroSalud.centroSalud.nombreCentroSalud;
+            this.dDetalleFormularioSuppvVerificadoDTO.medico = item.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' '+ item.asignacionCentroSalud.documentoAsignacion.medico.primerApellido  + ' '+ item.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido
+            this.dDetalleFormularioSuppvVerificadoDTO.tipoCalculo = 'MENSUAL';
+    
+            this.dFormularioSuppvVerificadoDTO.detalleFormulario.push(this.dDetalleFormularioSuppvVerificadoDTO);
+          }
       });
+
       this.dFormularioSuppvVerificadoDTOs.push(this.dFormularioSuppvVerificadoDTO);
-      console.log(this.dFormularioSuppvVerificadoDTOs);
+      console.log('this.dFormularioSuppvVerificadoDTOs', this.dFormularioSuppvVerificadoDTOs);
     });    
   }
 

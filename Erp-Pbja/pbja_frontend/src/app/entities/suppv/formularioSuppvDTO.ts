@@ -8,5 +8,6 @@ export class FormularioSuppvDTO {
     fum : Date;
     centroSalud  : string;
     medico : string;
+    saneado : string;
     detalleFormulario : DetalleFormularioSuppvDTO[];
 }

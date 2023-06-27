@@ -42,7 +42,7 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     		+ "group by suppv.idMadre,  suppv.NombreCompleto, suppv.documentoidentidad, suppv.fechaNacimiento, suppv.idestablecimiento, suppv.codigo",nativeQuery = true)
     List<Object[]> getAllBeneficiarioSuppv(String gestion, String codigo); 
     
-    @Query(value = "select ms.Id as idSuppv, ms.NroFormulario, ms.NroEmbarazo, cast(ms.FUM as date) FUM, es.Nombre as centroSalud, u.CompleteName as medico\n"
+    @Query(value = "select ms.Id as idSuppv, ms.NroFormulario, ms.NroEmbarazo, cast(ms.FUM as date) FUM, es.Nombre as centroSalud, u.CompleteName as medico, ms.saneado\n"
     		+ "	from BJACENTRAL.dbo.Madres m \n"
     		+ "	inner join  BJACENTRAL.dbo.Madres_SUPPV ms ON m.Id = ms.IdMadre and ms.EstadoRegistro !=2\n"
     		+ "	inner join BJACENTRAL.dbo.EstablecimientosSalud es on es.id = ms.IdEstablecimientoSalud  and es.EstadoRegistro !=2\n"
@@ -50,7 +50,7 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     		+ "	where m.estadoregistro != 2 and \n"
     		+ "	cast(year(ms.FechaRegistro) as varchar(10)) = :gestion\n"
     		+ "	and ms.idMadre = :idMadre\n"
-    		+ "	group by ms.NroFormulario, ms.NroEmbarazo, ms.FUM, es.Nombre, u.CompleteName, ms.id "  ,nativeQuery = true)
+    		+ "	group by ms.NroFormulario, ms.NroEmbarazo, ms.FUM, es.Nombre, u.CompleteName, ms.id, ms.saneado "  ,nativeQuery = true)
     List<Object[]> getAllFormularioSuppv(String gestion, Long idMadre); 
     
     @Query(value = "	select  cast(coalesce(ms.Id,null,0) as bigint) as idSuppv, ms.NroFormulario, CASE ms.suppv WHEN '0' THEN 'PIC'  WHEN '1' THEN 'BJA' END as beneficiario, ms.NroEmbarazo, cast(ms.FUM as date) FUM, \n"

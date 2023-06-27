@@ -9,6 +9,6 @@ export class FormulariosSuppvVerificadosDTO {
     municipio : string;
     tipoArea : string;
     idSubsidio : number;
-    detalleFormulario : DetalleFormularioSuppvVerificadoDTO[];
+    detalleFormulario : DetalleFormularioSuppvVerificadoDTO[] = [];
 
 }

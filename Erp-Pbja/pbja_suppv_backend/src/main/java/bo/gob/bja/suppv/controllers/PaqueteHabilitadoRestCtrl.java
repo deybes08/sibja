@@ -2,6 +2,7 @@ package bo.gob.bja.suppv.controllers;
 
 import java.text.ParseException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDate;
 import java.util.Calendar;
 import java.util.Collections;
 import java.util.Date;
@@ -39,7 +40,6 @@ import bo.gob.bja.suppv.services.IPaqueteHabilitadoService;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ITipoAreaService;
 import bo.gob.bja.suppv.services.IUsuarioService;
-import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/api")
@@ -178,18 +178,11 @@ public class PaqueteHabilitadoRestCtrl {
 
         try {
             paquetesHabilitado = paquetehabilitadoService.findPaqueteHabilitadosBySubsidio(idSubsidio);
-            System.out.println("paquetes habilitadas -----------------------------");
-            System.out.println(paquetesHabilitado);
             subsidio = subsidioService.findById(idSubsidio);
-            System.out.println("subsidio -----------------------------");
-            System.out.println(subsidio);
-
             Boolean ultimoRegistro = false;
 
             for (Integer i = 4; i >= 1; i--) {
                 cronogramaGestacional = cronogramaGestacionalService.findBySubsidioAndNroPaquete(subsidio, i);
-                System.out.println("cronogramaGestacional -----------------------------");
-                System.out.println(cronogramaGestacional);
                 
                 Boolean controlAdd = true;
                 for (PaqueteHabilitado paqueteHabilitadoData : paquetesHabilitado) {
