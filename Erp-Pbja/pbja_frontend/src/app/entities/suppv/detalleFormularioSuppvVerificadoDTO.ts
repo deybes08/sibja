@@ -1,6 +1,6 @@
 export class DetalleFormularioSuppvVerificadoDTO {
 
-    paquete : number;
+    nroPaquete : number;
     fechaControl : string;
     establecimiento : number;
     medico:  string;

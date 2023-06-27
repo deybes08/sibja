@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChild } from '@angular/core';
 import { Usuario } from '../../../../entities/usuario';
 import { LoginService } from '../../login/login.service';
 import { UsuarioService } from '../../usuario/usuario.service';
@@ -12,6 +12,18 @@ import { FormulariosSuppvVerificadosDTO } from '../../../../entities/suppv/formu
 import { Router } from '@angular/router';
 import { CentroSaludService } from '../../services/centro-salud/centro-salud.service';
 import { FormularioSuppvDTO } from '../../../../entities/suppv/formularioSuppvDTO';
+import { Embarazo } from '../../../../entities/bja/embarazo';
+import { Subsidio } from '../../../../entities/suppv/subsidio';
+import { Titular } from '../../../../entities/bja/titular';
+import { Municipio } from '../../../../entities/municipio';
+import { Provincia } from '../../../../entities/provincia';
+import { Departamento } from '../../../../entities/departamento';
+import { EmbarazoService } from '../../services/embarazo/embarazo.service';
+import { PaqueteHabilitadoService } from '../../services/paquete-habilitado/paquete-habilitado.service';
+import { SubsidioService } from '../../services/subsidio/subsidio.service';
+import { BuscarBeneficiario } from '../../../../entities/suppv/Parametros/buscarBeneficiario';
+import { BeneficiarioService } from '../beneficiario/beneficiario.service';
+import { DetalleFormularioSuppvVerificadoDTO } from '../../../../entities/suppv/detalleFormularioSuppvVerificadoDTO';
 
 @Component({
   selector: 'app-saneamiento',
@@ -36,6 +48,7 @@ export class SaneamientoComponent implements OnInit {
 
   dFormularioSuppvVerificadoDTOs: FormulariosSuppvVerificadosDTO[]; 
   dFormularioSuppvVerificadoDTO: FormulariosSuppvVerificadosDTO; 
+  dDetalleFormularioSuppvVerificadoDTO: DetalleFormularioSuppvVerificadoDTO;
 
   titulo: String;
   modalOptions:NgbModalOptions;
@@ -48,8 +61,22 @@ export class SaneamientoComponent implements OnInit {
   totalPages:number;
   pageSize:number;
 
+  buscarBeneficiario: BuscarBeneficiario = new BuscarBeneficiario();
+  codEstablecimiento: String;
+  idPersona: number;
+  embarazo:Embarazo=new Embarazo();
+  subsidio: Subsidio = new Subsidio();
+  titular: Titular = new Titular();
+  municipio : Municipio = new Municipio();
+  provincia : Provincia = new Provincia();
+  departamento : Departamento = new Departamento();
+  paqueteHabilitado: any=[];
+  subsidios:any=[];
+
   constructor(private loginService : LoginService, private usuarioService: UsuarioService, private centroSaludService: CentroSaludService,
-    private saneamientoService: SaneamientoService,private ngModal:NgbModal, private router:Router) { 
+    private saneamientoService: SaneamientoService,private ngModal:NgbModal, private router:Router,
+    private embarazoService: EmbarazoService, private paqueteHabilitadoService: PaqueteHabilitadoService,
+    private subsidioService: SubsidioService, private beneficiarioService: BeneficiarioService) { 
       this.modalOptions = {
         backdrop: 'static',
         size:'xl',
@@ -62,6 +89,19 @@ export class SaneamientoComponent implements OnInit {
     this.dusuario = JSON.parse(this.loginService.leerCookie('usuario')) as Usuario;
     this.getGestionSuppv();
     this.getAllCentroSaluds();
+
+    const params = history.state;
+
+    if(params.key != undefined){
+      console.log('gestion',params.gestion )
+      console.log('codEstablecimiento',params.codEstablecimiento )
+      
+      this.dgestion = this.dgestions.find(data => data.gestion == params.gestion).gestion;
+      this.pagina = 0;
+      this.dcentroSalud = this.dcentroSaluds.find(data => data.codigo == params.codEstablecimiento);
+      this.getAllBeneficiariosSuppv();
+
+    }
   }
 
   getGestionSuppv() { 
@@ -101,7 +141,9 @@ export class SaneamientoComponent implements OnInit {
     this.dBeneficiarioSuppvDTO = beneficiarioSuppv;
     console.log(this.dBeneficiarioSuppvDTO)
     this.titulo = "Formularios SUPPV";
-    this.getAllFormulariosSuppvVerificados();
+    //this.getAllFormulariosSuppvVerificados();
+
+    this.getBeneficiario();
     this.ngModal.open(modal, this.modalOptions);
   }
 
@@ -114,18 +156,97 @@ export class SaneamientoComponent implements OnInit {
       state:{
         key:this.dBeneficiarioSuppvDTO.idMadre,
         formulario: this.dFormularioSuppvDTO,
-        beneficiario: this.dBeneficiarioSuppvDTO
+        beneficiario: this.dBeneficiarioSuppvDTO,
+        gestion: this.dgestion
       }      
     });
 
     this.close();
   }
 
-  getAllFormulariosSuppvVerificados() {
+ /* getAllFormulariosSuppvVerificados() {
     this.saneamientoService.getAllFormulariosSuppvVerificados(this.dBeneficiarioSuppvDTO.idMadre)
     .subscribe((response) => {
       this.dFormularioSuppvVerificadoDTOs = response;
     });
+  }*/
+
+  getBeneficiario(){
+    this.buscarBeneficiario.nroDocumento = this.dBeneficiarioSuppvDTO.documentoIdentidad;
+    this.buscarBeneficiario.complemento = undefined;
+    this.buscarBeneficiario.fechaNacimiento = this.dBeneficiarioSuppvDTO.fechaNacimiento;
+
+    if (this.buscarBeneficiario.nroDocumento != "" && this.buscarBeneficiario.fechaNacimiento != undefined) {
+
+      this.beneficiarioService.getGestanteV3(this.buscarBeneficiario)
+      .subscribe((response) => { 
+        if(response.origen == 'Postgres') {
+          this.idPersona= response.beneficiario[0].idpersona; 
+          this.listarSubsidiosAsignados();
+        }   
+      });
+    }
+    else {
+      console.log('La Beneficiaria no cuenta con Formularios Migrados o registrados');
+    }    
+  }
+
+
+  listarSubsidiosAsignados() {
+    this.dFormularioSuppvVerificadoDTOs = [];  
+
+    this.subsidioService.subsidiosAsignados(this.idPersona).subscribe((response) => {
+      this.subsidios= response;
+      response.forEach(data => {
+        const subsidio = data as any;
+        this.dFormularioSuppvVerificadoDTO = new FormulariosSuppvVerificadosDTO();
+              
+        this.dFormularioSuppvVerificadoDTO.idSubsidio = subsidio.idSubsidio
+        this.obtenerEmbarazo(this.dFormularioSuppvVerificadoDTO);
+      });
+      
+    });
+  } 
+
+  obtenerEmbarazo(formulario){
+    this.dFormularioSuppvVerificadoDTO = formulario;
+
+    this.embarazoService.getEmbarazoDetalleIdSubsidio(this.dFormularioSuppvVerificadoDTO.idSubsidio).subscribe((response) => {
+      this.embarazo = response.embarazo;
+      this.subsidio = response.subsidio;
+      this.titular = response.titular;
+      this.municipio = response.municipio;
+      this.provincia = response.provincia;
+      this.departamento = response.departamento;
+
+      this.dFormularioSuppvVerificadoDTO.nroFormulario = response.subsidio.numeroFormularioSuppv;
+      this.dFormularioSuppvVerificadoDTO.nroEmbarazo = response.embarazo.numeroEmbarazo;
+      this.dFormularioSuppvVerificadoDTO.fum = response.embarazo.fechaUltimaMenstruacion;
+      this.dFormularioSuppvVerificadoDTO.departamento = response.departamento;
+      this.dFormularioSuppvVerificadoDTO.municipio = response.municipio;
+      this.dFormularioSuppvVerificadoDTO.tipoArea = 'U';
+      this.obtenerPaquete(this.dFormularioSuppvVerificadoDTO);
+    });    
+  }
+
+  obtenerPaquete(formulario){
+    this.dFormularioSuppvVerificadoDTO = formulario;
+
+    this.paqueteHabilitadoService.getPaqueteHablitado(this.dFormularioSuppvVerificadoDTO.idSubsidio).subscribe((response) => {      
+      this.paqueteHabilitado = response.paquetesHabilitado;
+      response.forEach(item => {
+        this.dDetalleFormularioSuppvVerificadoDTO = new DetalleFormularioSuppvVerificadoDTO();
+        this.dDetalleFormularioSuppvVerificadoDTO.nroPaquete = item.numeroPaquete;
+        this.dDetalleFormularioSuppvVerificadoDTO.fechaControl = item.controlSubsidio.fechaControl;
+        this.dDetalleFormularioSuppvVerificadoDTO.establecimiento = item.asignacionCentroSalud.centroSalud.nombreCentroSalud;
+        this.dDetalleFormularioSuppvVerificadoDTO.medico = item.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' '+ item.asignacionCentroSalud.documentoAsignacion.medico.primerApellido  + ' '+ item.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido
+        this.dDetalleFormularioSuppvVerificadoDTO.tipoCalculo = 'MENSUAL';
+
+        this.dFormularioSuppvVerificadoDTO.detalleFormulario.push(this.dDetalleFormularioSuppvVerificadoDTO);
+      });
+      this.dFormularioSuppvVerificadoDTOs.push(this.dFormularioSuppvVerificadoDTO);
+      console.log(this.dFormularioSuppvVerificadoDTOs);
+    });    
   }
 
   close(): void {

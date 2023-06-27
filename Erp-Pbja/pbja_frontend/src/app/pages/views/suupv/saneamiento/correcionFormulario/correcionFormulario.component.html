@@ -51,16 +51,16 @@
                       <td> {{formularioSuppv.departamento}}</td>  
                       <td> {{formularioSuppv.municipio}}</td>    
                       <td> <b class="text-warning" *ngIf="formularioSuppv.paquete1 !== '1900-01-01'" > {{formularioSuppv.paquete1}} </b> 
-                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv, formularioSuppv.paquete1, 1)" title="Paquete Nro 1" *ngIf="mostrar && formularioSuppv.paquete1 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
+                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv, formularioSuppv.paquete1, 1)" title="Paquete Nro 1" *ngIf="mostrar && formularioSuppv.paquete1 !== '1900-01-01' && formularioSuppv.saneado != 'SI'"><i class="fa fa-check-circle"></i> Elegir </a> 
                       </td>    
                       <td> <b class="text-warning" *ngIf="formularioSuppv.paquete2 !== '1900-01-01'" > {{formularioSuppv.paquete2}} </b> 
-                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv, formularioSuppv.paquete2, 2)" title="Paquete Nro 2" *ngIf="mostrar && formularioSuppv.paquete2 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
+                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv, formularioSuppv.paquete2, 2)" title="Paquete Nro 2" *ngIf="mostrar && formularioSuppv.paquete2 !== '1900-01-01' && formularioSuppv.saneado != 'SI'"><i class="fa fa-check-circle"></i> Elegir </a> 
                       </td>
                       <td> <b class="text-warning" *ngIf="formularioSuppv.paquete3 !== '1900-01-01'" > {{formularioSuppv.paquete3}} </b> 
-                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv, formularioSuppv.paquete3, 3)" title="Paquete Nro 3" *ngIf="mostrar && formularioSuppv.paquete3 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
+                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv, formularioSuppv.paquete3, 3)" title="Paquete Nro 3" *ngIf="mostrar && formularioSuppv.paquete3 !== '1900-01-01' && formularioSuppv.saneado != 'SI'"><i class="fa fa-check-circle"></i> Elegir </a> 
                       </td>
                       <td> <b class="text-warning" *ngIf="formularioSuppv.paquete4 !== '1900-01-01'" > {{formularioSuppv.paquete4}} </b> 
-                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv, formularioSuppv.paquete4, 4)" title="Paquete Nro 4" *ngIf="mostrar && formularioSuppv.paquete4 !== '1900-01-01'"><i class="fa fa-check-circle"></i> Elegir </a> 
+                           <a class="btn btn-success btn-xs text-white" type="button" (click)="elegir(formularioSuppv, formularioSuppv.paquete4, 4)" title="Paquete Nro 4" *ngIf="mostrar && formularioSuppv.paquete4 !== '1900-01-01' && formularioSuppv.saneado != 'SI'"><i class="fa fa-check-circle"></i> Elegir </a> 
                       </td>
                       <td>   
                         <span class="f-s-10 label" [ngClass]="{'label-success': formularioSuppv.transferido == 'SI', 'label-warning': formularioSuppv.transferido == 'NO'}" > 
@@ -110,31 +110,6 @@
 
       <div class="col-md-3 p-5"> 
         <div class="input-group">
-          <label class="col-form-label text-right p-5">Departamento : {{dFormularioNuevoSuppv.departamento}} </label>
-          <!--select class="form-control" [(ngModel)]="dFormularioNuevoSuppv.departamento" name="departamento" required #departamento="ngModel"
-            (ngModelChange)="getAllMunicipios(dFormularioNuevoSuppv.departamento);"
-            [ngClass]="{'is-invalid': departamento.invalid && departamento.touched || departamento.invalid && formularioSuppv.submitted,
-            'is-valid': departamento.valid && departamento.touched || departamento.valid && formularioSuppv.submitted}">
-            <option value="*" selected>Seleccione...</option>
-            <option *ngFor="let dato of ddepartamentos" [value]="dato.idDepartamento">{{dato.descripcion}}</option>
-          </select-->
-        </div>
-      </div>  
-
-      <div class="col-md-3 p-5"> 
-        <div class="input-group">
-          <label class="col-form-label text-right p-5">Municipio : {{dFormularioNuevoSuppv.municipio}} </label>
-          <!--select class="form-control" [(ngModel)]="dFormularioNuevoSuppv.municipio" name="municipio" required #municipio="ngModel"
-            [ngClass]="{'is-invalid': municipio.invalid && municipio.touched || municipio.invalid && formularioSuppv.submitted,
-            'is-valid': municipio.valid && municipio.touched || municipio.valid && formularioSuppv.submitted}">
-            <option value="*" selected>Seleccione...</option>
-            <option *ngFor="let dato of dmunicipios" [value]="dato.idMunicipio">{{dato.descripcion}}</option>
-          </select-->
-        </div>
-      </div>  
-
-      <div class="col-md-3 p-5"> 
-        <div class="input-group">
           <label class="col-form-label text-right p-5">Nro Embarazo : </label>
           <input type="number" class="form-control" [(ngModel)]="dFormularioNuevoSuppv.nroEmbarazo" name="nroEmbarazo" placeholder="Ingrese el nroEmbarazo" required #nroEmbarazo="ngModel"
             [ngClass]="{'is-invalid': nroEmbarazo.invalid && nroEmbarazo.touched || nroEmbarazo.invalid && formularioSuppv.submitted,
@@ -153,7 +128,33 @@
           </select>
         </div>
       </div>  
-  
+
+
+      <!--div class="col-md-3 p-5"> 
+        <div class="input-group">
+          <label class="col-form-label text-right p-5">Departamento : {{dFormularioNuevoSuppv.departamento}} </label>
+          <select class="form-control" [(ngModel)]="dFormularioNuevoSuppv.departamento" name="departamento" required #departamento="ngModel"
+            (ngModelChange)="getAllMunicipios(dFormularioNuevoSuppv.departamento);"
+            [ngClass]="{'is-invalid': departamento.invalid && departamento.touched || departamento.invalid && formularioSuppv.submitted,
+            'is-valid': departamento.valid && departamento.touched || departamento.valid && formularioSuppv.submitted}">
+            <option value="*" selected>Seleccione...</option>
+            <option *ngFor="let dato of ddepartamentos" [value]="dato.idDepartamento">{{dato.descripcion}}</option>
+          </select>
+        </div>
+      </div>  
+
+      <div-- class="col-md-3 p-5"> 
+        <div class="input-group">
+          <label class="col-form-label text-right p-5">Municipio : {{dFormularioNuevoSuppv.municipio}} </label>
+          <select class="form-control" [(ngModel)]="dFormularioNuevoSuppv.municipio" name="municipio" required #municipio="ngModel"
+            [ngClass]="{'is-invalid': municipio.invalid && municipio.touched || municipio.invalid && formularioSuppv.submitted,
+            'is-valid': municipio.valid && municipio.touched || municipio.valid && formularioSuppv.submitted}">
+            <option value="*" selected>Seleccione...</option>
+            <option *ngFor="let dato of dmunicipios" [value]="dato.idMunicipio">{{dato.descripcion}}</option>
+          </select>
+        </div>
+      </div-->  
+
     </div>
   </form>
 
