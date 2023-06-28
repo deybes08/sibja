@@ -117,6 +117,6 @@ public interface IPaqueteHabilitadoDao extends JpaRepository<PaqueteHabilitado, 
             + "and p.fecha_nacimiento = :fechaNacimiento \n"
             + "and s.numero_formulario_suppv != '' \n"
             + "and s.estado_registro = true \n"
-            + "and s.estado_subsidio = 'ACTIVO' or s.estado_subsidio = 'FINALIZADO' order by ph.numero_paquete ", nativeQuery = true)
+            + "and s.estado_subsidio in ('ACTIVO','FINALIZADO') order by ph.numero_paquete ", nativeQuery = true)
     public List<Object[]> paqueteHabilitadoASedem(String nroDocumento, Date fechaNacimiento);
 }

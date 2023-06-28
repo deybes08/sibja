@@ -130,7 +130,6 @@ export class InscripcionEmbarazoComponent implements OnInit {
   elegirEmbarazo(item) {
     this.embarazo = item;
     this.embarazo.idCorresponsabilidad = item.id;
-    console.log(item.embarazo);
     if(item.aro==0 || !item.aro){
       this.embarazo.aro=false;
     }else{
@@ -206,10 +205,13 @@ export class InscripcionEmbarazoComponent implements OnInit {
           this.cronogramaGestacionalService.createCronograma(fila, response.subsidio.idSubsidio).subscribe((response) => {
           });        
         } 
+        if(i==(this.cronograma.length-1)){
+          this.router.navigate(
+            [`/registroControlPaquete/${this.idpersona}/${response.subsidio.idSubsidio}/${response.controlSubsidio.idControlSubsidio}`]
+          );  
+        }
       }
-      this.router.navigate(
-        [`/registroControlPaquete/${this.idpersona}/${response.subsidio.idSubsidio}/${response.controlSubsidio.idControlSubsidio}`]
-      );      
+         
     });
   }
 
