@@ -169,6 +169,44 @@ public class CentroSaludRestCtrl {
     public List<CentroSalud> findAllCentrosSaludAsignadosMedico(@PathVariable Long idpersona){
         return centroSaludService.findAllCentrosSaludAsignadosMedico(idpersona);
     }
+
+    @GetMapping("/centroSalud/todos/centrosSaludAsignadosMedico")
+    public List<CentroSalud> findAllCentrosSaludAsignadosMedicoReporte(){
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+
+        List<CentroSalud> listCentroSalud = centroSaludService.findAllCentrosSaludAsignadosMedico(usuario.getPersona().getIdpersona());
+        CentroSalud centroSalud = new CentroSalud();
+
+        if(!listCentroSalud.isEmpty()) {
+            centroSalud.setCodigo("0");
+            centroSalud.setIdCentroSalud(0L);
+            centroSalud.setNombreCentroSalud("Todos");
+            listCentroSalud.add(0, centroSalud);
+        } 
+
+        return listCentroSalud;
+    }
+
+    @GetMapping("/centroSalud/municipio/centrosSaludAsignadosMedico/{idMunicipio}")
+    public List<CentroSalud> findAllCentrosSaludMunicipioAsignadosMedicoReporte(@PathVariable Long idMunicipio){
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+
+        List<CentroSalud> listCentroSalud = centroSaludService.findAllCentrosSaludAsignadosMedicoMunicipio(idMunicipio ,usuario.getPersona().getIdpersona());
+        CentroSalud centroSalud = new CentroSalud();
+
+        if(!listCentroSalud.isEmpty()) {
+            centroSalud.setCodigo("0");
+            centroSalud.setIdCentroSalud(0L);
+            centroSalud.setNombreCentroSalud("Todos");
+            listCentroSalud.add(0, centroSalud);
+        } 
+
+        return listCentroSalud;
+    }
     
     @GetMapping("/centroSalud/centrosAsignadosMedico")
     public List<CentroSalud> centrosAsignadosMedico() {

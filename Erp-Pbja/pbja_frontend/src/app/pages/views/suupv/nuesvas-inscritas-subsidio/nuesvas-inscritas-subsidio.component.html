@@ -1,0 +1,56 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="input-group">
+                    <input 
+                    type="date" 
+                    class="form-control" 
+                    name="fechaInicio" 
+                    [(ngModel)]="fechaInicio" 
+                    placeholder="Ingrese Fecha Inicio"
+                    (keyup.enter)="getBeneficiario()">
+                    <input 
+                    type="date" 
+                    class="form-control" 
+                    name="fechaInicio" 
+                    [(ngModel)]="fechaFin" 
+                    placeholder="Ingrese Fecha Fin"
+                    (keyup.enter)="getBeneficiario()">
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="municipio"
+                    [(ngModel)]="municipio"
+                    title="MUNICIPIO"
+                    (ngModelChange)="getEstablecimientosSaludAsignados()"
+                    >
+                        <option value="undefined" disabled selected>Municipio</option>
+                        <option *ngFor="let municipio of municipios" [ngValue]="municipio">
+                            {{ municipio.descripcion }}
+                        </option>
+                    </select>
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="centroSalud"
+                    [(ngModel)]="centroSalud"
+                    title="CENTRO SALUD"
+                    >
+                        <option value="undefined" disabled selected>Establecimiento de salud</option>
+                        <option *ngFor="let centroSalud of centrosSalud" [ngValue]="centroSalud">
+                            {{ centroSalud.nombreCentroSalud }}
+                        </option>
+                    </select>
+                    <span class="input-group-append">
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        (click)="getBeneficiario()"                        
+                        >
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</panel>

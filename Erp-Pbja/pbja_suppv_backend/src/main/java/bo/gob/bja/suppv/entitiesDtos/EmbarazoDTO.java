@@ -1,15 +1,17 @@
 package bo.gob.bja.suppv.entitiesDtos;
 
-import bo.gob.bja.suppv.entities.BeneficiarioCondicion;
-import bo.gob.bja.suppv.entities.Inscripcion;
-import bo.gob.bja.suppv.entities.TipoEmbarazo;
-import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import java.time.LocalDate;
+
 import javax.persistence.Column;
-import javax.persistence.Entity;
 import javax.persistence.FetchType;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+
+import bo.gob.bja.suppv.entities.BeneficiarioCondicion;
+import bo.gob.bja.suppv.entities.Inscripcion;
+import bo.gob.bja.suppv.entities.TipoEmbarazo;
 import lombok.Data;
 
 @Data

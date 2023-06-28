@@ -10,6 +10,7 @@ import { Medico } from '../../../entities/Medico';
 import { LoginService } from '../login/login.service';
 import {httpOptionsPDF} from '../../../config/constantes';
 import {ParametrosReporteEmpleados} from '../../../entities/ParametrosReporteEmpleados';
+import { BirtDayEmpleadoDTO } from '../../../entitiesDto/BirtDayEmpleadoDTO';
 
 @Injectable({
   providedIn: 'root'
@@ -255,4 +256,7 @@ export class EmpleadoService {
     return this.http.get<any>(`${this.host}/administrativoInfraestructura/${page}/${buscar}/${id}`);
   }
 
+  getAllEmpleadosBirtDay(idInfraestructura: number): Observable<BirtDayEmpleadoDTO[]> {
+    return this.http.get<BirtDayEmpleadoDTO[]>(`${this.host}/birtDay/${idInfraestructura}`);
+  }
 }

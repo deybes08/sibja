@@ -33,6 +33,7 @@ import { CambiarTitularComponent } from './pages/views/suupv/cambiar-titular/cam
 import { ServicioSedemComponent } from './pages/views/suupv/servicio-sedem/servicio-sedem.component';
 import { TipoEdadGestacionalComponent } from './pages/views/suupv/tipo-edad-gestacional/tipo-edad-gestacional.component';
 import { CalendarioComponent } from './pages/views/brigadas/calendario/calendario.component';
+import { NuesvasInscritasSubsidioComponent } from './pages/views/suupv/nuesvas-inscritas-subsidio/nuesvas-inscritas-subsidio.component';
 
 
 const routes: Routes = [
@@ -64,6 +65,7 @@ const routes: Routes = [
   { path: 'edadGestacional', component: EdadGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Edad Gestacional' } },    
   { path: 'cambiarTitular/:idpersona/:idSubsidio', component: CambiarTitularComponent, canActivate: [AuthGuard], data: { title: 'Cambiar Titular' } },
   { path: 'tipoEdadGestacional', component: TipoEdadGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Tipo edad gestacional' } },
+  { path: 'nuevasInscritasSubsidio', component: NuesvasInscritasSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Nuevas Inscritas al Subsidio' } },
 
   //test
   { path: 'testSedem', component: ServicioSedemComponent, canActivate: [AuthGuard], data: { title: 'Test SEDEM' } },
