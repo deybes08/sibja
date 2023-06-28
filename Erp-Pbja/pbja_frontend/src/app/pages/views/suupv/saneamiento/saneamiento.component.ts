@@ -32,7 +32,7 @@ import { DetalleFormularioSuppvVerificadoDTO } from '../../../../entities/suppv/
     width: 50%;
   }`]
 })
-export class SaneamientoComponent implements OnInit {
+export class SaneamientoComponent implements OnInit { 
 
   tituloPanel: String = "Detalle Activacion Beneficiario";
   dgestions: GestionSuppvDTO[];
@@ -44,7 +44,7 @@ export class SaneamientoComponent implements OnInit {
   mostrar: boolean = false;
   dBeneficiarioSuppvDTOs: BeneficiarioSuppvDTO[];
   dBeneficiarioSuppvDTO: BeneficiarioSuppvDTO;
-  dFormularioSuppvDTO: FormulariosSuppvDTO;
+  dFormularioSuppvDTO: FormularioSuppvDTO;
 
   dFormularioSuppvVerificadoDTOs: FormulariosSuppvVerificadosDTO[]; 
   dFormularioSuppvVerificadoDTO: FormulariosSuppvVerificadosDTO; 
@@ -136,7 +136,6 @@ export class SaneamientoComponent implements OnInit {
       this.mostrar = true;
 
       this.dBeneficiarioSuppvDTOs = response.content;
-      console.log(response);
       this.itemsPage = response.pageable.pageSize;
       this.currenPage = response.pageable.pageNumber+1;
       this.totalElements = response.totalElements;
@@ -146,6 +145,7 @@ export class SaneamientoComponent implements OnInit {
 
   getFormularios(beneficiarioSuppv,modal) {
     this.dBeneficiarioSuppvDTO = beneficiarioSuppv;
+    console.log(this.dBeneficiarioSuppvDTO)
     this.titulo = "Formularios SUPPV";
 
     this.getBeneficiario();
@@ -167,7 +167,6 @@ export class SaneamientoComponent implements OnInit {
     });
 
     this.close();
-
   }
 
   getBeneficiario(){

@@ -2,6 +2,7 @@ package bo.gob.bja.suppv.services;
 
 import java.util.List;
 
+import bo.gob.bja.suppv.entitiesDtos.BeneficiarioSuppvDTO;
 import bo.gob.bja.suppv.entitiesDtos.GestionSuppvDTO;
 
 public interface ISuppvDTOService {
