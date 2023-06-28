@@ -17,5 +17,4 @@ public interface IPaqueteHabilitadoService {
     public PaqueteHabilitado verificarPrimerPaquete(Long idSubsidio);
     
     public PaqueteHabilitado findByIdPaqueteHabilitadoAndEstado(Long idPaquete, String estado);
-
 }

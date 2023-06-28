@@ -44,5 +44,4 @@ public class PaqueteHabilitadoServiceImpl implements IPaqueteHabilitadoService {
     public PaqueteHabilitado findByIdPaqueteHabilitadoAndEstado(Long idPaquete, String estado) {
         return paqueteHabilitadoDao.findByIdPaqueteHabilitadoAndEstado(idPaquete, estado);
     }
-
 }

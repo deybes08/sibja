@@ -3,6 +3,12 @@ import { CentroSaludService } from "../../services/centro-salud/centro-salud.ser
 import { CentroSalud } from "../../../../entities/centroSalud";
 import { MunicipioService } from "../../services/municipio/municipio.service";
 import { Municipio } from "../../../../entities/municipio";
+import { NuevasInscritas } from "../../../../entities/Parametros/NuevasInscritas";
+import { NgbModal, NgbModalOptions } from "@ng-bootstrap/ng-bootstrap";
+import { NuevasInscritasSubsidioService } from "./nuevas-inscritas-subsidio.service";
+import { catchError } from "rxjs/operators";
+import { throwError } from "rxjs";
+import { default as Swal, default as swal } from 'sweetalert2';
 
 @Component({
   selector: "app-nuesvas-inscritas-subsidio",
@@ -14,13 +20,29 @@ export class NuesvasInscritasSubsidioComponent implements OnInit {
   centroSalud: CentroSalud;
   municipios: Municipio[];
   municipio: Municipio;
+  nuevaInscrita: NuevasInscritas = new NuevasInscritas();
 
-  tituloPanel: string = "REPORTE DE NUEVAS INSCRITAS AL SUBSIDIO";
+  tituloPanel: string = 'REPORTE DE NUEVAS INSCRITAS AL SUBSIDIO';
+  tituloReporte: string = 'Reporte ticket subsidio';
+  cargandoReporte: boolean = false;
+  estadoCombo: boolean = false;
+  reporteUrl: string;
+
+  modalOptionsPdf: NgbModalOptions;
 
   constructor(
     private centroSaludService: CentroSaludService,
-    private municipioService: MunicipioService
-  ) {}
+    private municipioService: MunicipioService,
+    private ngModal: NgbModal,
+    private nuevaInscritasService: NuevasInscritasSubsidioService
+  ) {
+    this.modalOptionsPdf = {
+      backdrop: "static",
+      backdropClass: "customBackdrop",
+      keyboard: false,
+      size: 'xl'
+    };
+  }
 
   ngOnInit() {
     this.getMunicipiosAsignados();
@@ -34,9 +56,69 @@ export class NuesvasInscritasSubsidioComponent implements OnInit {
 
   getEstablecimientosSaludAsignados() {
     this.centroSaludService
-      .getAllCentrosSaludByMedicoReporte(this.municipio.idMunicipio)
+      .getAllCentrosSaludByMedicoReporte(this.nuevaInscrita.idMunicipio)
       .subscribe((response) => {
         this.centrosSalud = response;
       });
+  }
+
+  validarCombo(){
+    if(this.nuevaInscrita.idMunicipio==0){
+      this.nuevaInscrita.idCentroSalud=0;
+      this.estadoCombo = true;
+    } else {
+      this.estadoCombo = false;
+    }
+  }
+
+  getCargarReporteNuevasInscritas(nuevasInscritasPdf) {
+    if(this.nuevaInscrita.fechaInicio === undefined || this.nuevaInscrita.fechaFin === undefined) {
+      Swal.fire('Alerta!', 'Debe seleccionar la fecha inicio y la fecha fin', 'warning');
+    } else if(this.nuevaInscrita.idMunicipio == undefined) {
+      Swal.fire('Alerta!', 'Debe seleccionar una opción en la lista desplegable de municipio', 'warning');
+    } else if(this.nuevaInscrita.idCentroSalud == undefined){
+      Swal.fire('Alerta!', 'Debe seleccionar una opción en la lista desplegable del establecimiento de salud', 'warning');
+    } else {
+      this.ngModal.open(nuevasInscritasPdf, this.modalOptionsPdf);
+      this.cargandoReporte = true;
+      this.deletehijo();
+    }
+  }
+
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getReporteNuevasInscritas();
+  }
+
+  getReporteNuevasInscritas() {   
+    this.nuevaInscritasService.postReporteNuevasInscritasPorMedicoPdf(this.nuevaInscrita).pipe(
+      catchError(e => {
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
+  }
+
+  visualizarReporte() {
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte);
+  }
+
+  close() {
+    this.ngModal.dismissAll();
   }
 }

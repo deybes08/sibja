@@ -2,41 +2,43 @@
     <div class="panel-body">
         <div class="row">
             <div class="col-md-12">
+                {{nuevaInscrita.fechaInicio}}
                 <div class="input-group">
                     <input 
                     type="date" 
                     class="form-control" 
                     name="fechaInicio" 
-                    [(ngModel)]="fechaInicio" 
+                    [(ngModel)]="nuevaInscrita.fechaInicio" 
                     placeholder="Ingrese Fecha Inicio"
                     (keyup.enter)="getBeneficiario()">
                     <input 
                     type="date" 
                     class="form-control" 
                     name="fechaInicio" 
-                    [(ngModel)]="fechaFin" 
+                    [(ngModel)]="nuevaInscrita.fechaFin" 
                     placeholder="Ingrese Fecha Fin"
                     (keyup.enter)="getBeneficiario()">
                     <select
                     class="form-control small p-l-5 p-r-5"
                     name="municipio"
-                    [(ngModel)]="municipio"
+                    [(ngModel)]="nuevaInscrita.idMunicipio"
                     title="MUNICIPIO"
-                    (ngModelChange)="getEstablecimientosSaludAsignados()"
+                    (ngModelChange)="getEstablecimientosSaludAsignados();validarCombo()"
                     >
                         <option value="undefined" disabled selected>Municipio</option>
-                        <option *ngFor="let municipio of municipios" [ngValue]="municipio">
+                        <option *ngFor="let municipio of municipios" [ngValue]="municipio.idMunicipio">
                             {{ municipio.descripcion }}
                         </option>
                     </select>
                     <select
                     class="form-control small p-l-5 p-r-5"
                     name="centroSalud"
-                    [(ngModel)]="centroSalud"
+                    [(ngModel)]="nuevaInscrita.idCentroSalud"
                     title="CENTRO SALUD"
+                    [disabled]="estadoCombo"
                     >
                         <option value="undefined" disabled selected>Establecimiento de salud</option>
-                        <option *ngFor="let centroSalud of centrosSalud" [ngValue]="centroSalud">
+                        <option *ngFor="let centroSalud of centrosSalud" [ngValue]="centroSalud.idCentroSalud">
                             {{ centroSalud.nombreCentroSalud }}
                         </option>
                     </select>
@@ -44,9 +46,9 @@
                         <button 
                         class="btn btn-info" 
                         type="button" 
-                        (click)="getBeneficiario()"                        
+                        (click)="getCargarReporteNuevasInscritas(nuevasInscritasPdf)"                        
                         >
-                            <i class="fa fa-search"></i>
+                            <i class="fa fa-file-pdf"> Reporte</i>
                         </button>
                     </span>
                 </div>
@@ -54,3 +56,32 @@
         </div>
     </div>
 </panel>
+
+<!-- Modal reporte nuevas inscritas al Subsidio -->
+<ng-template #nuevasInscritasPdf let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">{{ tituloReporte }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="cargandoReporte">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b>GENERANDO EL REPORTE ...</b>
+            </span>          
+        </div>
+        
+        <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+            <div id="pdfvizualizador">
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal nuevas inscritas al Subsidio -->
