@@ -39,7 +39,9 @@ public interface ICorresponsabilidadSuppvDao extends JpaRepository<Corresponsabi
     
     @Query(value = "select cm.IdMadre, cm.NumeroEmbarazo, cm.FechaRegistro, cm.FechaUltimaMenstruacion, \n"
     		+ "case when cm.FechaUltimoParto='1900-01-01 00:00:00.000' or cm.FechaUltimoParto = '' then null \n"
-    		+ "else cm.FechaUltimoParto end as FechaUltimoParto, cm.CodigoBeneficiario, cm.Id, cm.TipoInscripcionMadre, cmd.Embarazo, cmd.TallaCm, cm.ARO \n"
+    		+ "else cm.FechaUltimoParto end as FechaUltimoParto, cm.CodigoBeneficiario, cm.Id, cm.TipoInscripcionMadre, cmd.Embarazo, cmd.TallaCm, cm.ARO, \n"
+            + " (select TOP 1 CONCAT(tc.Codigo, '-', tc.Descripcion) from ControlMadres_Detalle cmd2 inner join TB_CIE10 tc on cmd2.IdDiagnostico = tc.Codigo  \n"
+            + " where cmd2.IdCorresponsabilidadMadre= cm.Id and cmd2.ARO= 1 and cmd2.EstadoRegistro!=2) as diagnostico  \n"
     		+ "from BJACENTRAL.dbo.CorresponsabilidadMadres cm \n"
     		+ "join BJACENTRAL.dbo.CorresponsabilidadMadres_Detalle cmd on cm.Id = cmd.IdCorresponsabilidadMadre  \n"
     		+ "where cm.IdMadre =  :id \n"
