@@ -11,4 +11,5 @@ export class Subsidio{
     embarazo: Embarazo;
     numeroFormularioSuppv:string;
     motivoFinalizacion: string;
+    motivo:string;
 }

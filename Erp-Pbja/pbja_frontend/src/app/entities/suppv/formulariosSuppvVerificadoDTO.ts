@@ -3,11 +3,12 @@ import { DetalleFormularioSuppvVerificadoDTO } from "./detalleFormularioSuppvVer
 export class FormulariosSuppvVerificadosDTO {
 
     nroFormulario : number;
-    embarazo : number;
+    nroEmbarazo : number;
     fum : string;
     departamento : string;
     municipio : string;
     tipoArea : string;
-    detalleFormulario : DetalleFormularioSuppvVerificadoDTO[];
+    idSubsidio : number;
+    detalleFormulario : DetalleFormularioSuppvVerificadoDTO[] = [];
 
 }

@@ -51,4 +51,9 @@ public class EdadGestacionalServiceImpl implements IEdadGestacionalService{
     public List<EdadGestacional> findEdadGestacionalMayorCuartoMes() {
         return edadGestacionalDao.findEdadGestacionalMayorCuartoMes();
     }
+
+	@Override
+	public List<EdadGestacional> findEdadGestacionalMayorCuartoMesxTipo(String tipo) {
+		return edadGestacionalDao.findEdadGestacionalMayorCuartoMesxTipo(tipo);
+	}
 }

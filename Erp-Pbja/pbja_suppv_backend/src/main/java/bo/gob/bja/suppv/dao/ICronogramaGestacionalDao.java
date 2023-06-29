@@ -11,9 +11,10 @@ import org.springframework.data.jpa.repository.Query;
 public interface ICronogramaGestacionalDao extends JpaRepository<CronogramaGestacional, Long> {
 
     @Query(
-            value = "select *\n"
+            value = "select * \n"
             + "from nucleo_bono.cronograma_gestacional cg \n"
-            + "where id_subsidio = :id and fecha_control notnull",
+            + "where id_subsidio = :id and fecha_control notnull \n"
+            + "order by nro_paquete  asc",
             nativeQuery = true)
     List<CronogramaGestacional> findRangoPaquete(Long id);
 

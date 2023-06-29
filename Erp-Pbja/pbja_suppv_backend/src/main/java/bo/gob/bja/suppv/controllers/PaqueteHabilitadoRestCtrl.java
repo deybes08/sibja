@@ -181,12 +181,11 @@ public class PaqueteHabilitadoRestCtrl {
         try {
             paquetesHabilitado = paquetehabilitadoService.findPaqueteHabilitadosBySubsidio(idSubsidio);
             subsidio = subsidioService.findById(idSubsidio);
-
             Boolean ultimoRegistro = false;
 
             for (Integer i = 4; i >= 1; i--) {
                 cronogramaGestacional = cronogramaGestacionalService.findBySubsidioAndNroPaquete(subsidio, i);
-
+                
                 Boolean controlAdd = true;
                 for (PaqueteHabilitado paqueteHabilitadoData : paquetesHabilitado) {
 

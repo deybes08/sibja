@@ -20,7 +20,7 @@ public class EdadGestacional extends Parametricas{
     private Integer semanaInicial;
     @Column(name = "semana_final")
     private Integer semanaFinal;
-
+    
     @JsonIgnoreProperties({"hibernateLazyInitializer", "handler"})
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "id_tipo_edad_gestacional")
