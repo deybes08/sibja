@@ -31,7 +31,8 @@
         </div>
         <div class="col-xl-4 col-md-12 col-xs-12">
           <div>
-            <label class="font-weight-bold" *ngIf="tipo != 'planta'">Tipo Contrato:</label> <span class="text-blue-lighter ml-2" *ngIf="tipo != 'planta'">Seleccione una opción</span>
+            <label class="font-weight-bold" *ngIf="tipo != 'planta'">Tipo Contrato:</label> 
+            <span class="text-blue-lighter ml-2" *ngIf="tipo != 'planta'">Seleccione una opción</span>
             <div class="input-group">
               <select
                 class="form-control small p-l-5 p-r-5"
@@ -222,7 +223,12 @@
                 <label class="label label-success" *ngIf="planta.estado" >ACTIVO</label>
               </td>
               <td>
-                <a href="javascript:void(0)" class="btn btn-sm btn-danger" title="DAR BAJA ITEM" (click)="amRecindir(amrecindir, 'planta')" [hidden]="!planta.estado"><i class="fa fa-arrow-circle-down"></i></a>
+                <a href="javascript:void(0)" 
+                class="btn btn-sm btn-danger" 
+                title="DAR BAJA ITEM" 
+                (click)="amRecindir(amrecindir, 'planta')" 
+                [hidden]="!planta.estado">
+                  <i class="fa fa-arrow-circle-down"></i></a>
                 <button
                   class="btn btn-sm btn-primary ml-1"
                   href="javascript:void(0)"
@@ -277,9 +283,9 @@
             <tr *ngFor="let contrato of contratos; let i = index">
               <td>{{ i + 1 }}</td>
               <td>{{ contrato.nroContrato }}</td>
-              <td>{{ contrato.fechaIngreso | date: 'dd/MM/yyyy'}}</td>
-              <td>{{ contrato.fechaFin | date: 'dd/MM/yyyy'}}</td>
-              <td>{{ contrato.fechaVigencia | date: 'dd/MM/yyyy' }}</td>
+              <td>{{ contrato.fechaIngreso | date: 'dd-MM-yyyy'}}</td>
+              <td>{{ contrato.fechaFin | date: 'dd-MM-yyyy'}}</td>
+              <td>{{ contrato.fechaVigencia | date: 'dd-MM-yyyy' }}</td>
               <td>{{ contrato.organigramaDetalle.cargos.descripcion }}</td>
               <td>{{ contrato.oficina.piso.infraestructura.descripcion }}</td>
               <td>{{ contrato.oficina.piso.nombre }}</td>
@@ -432,6 +438,33 @@
                         </div>
                     </div>
                 </div>
+
+                
+                <div class="form-group col-md-6">
+                  <div>
+                      <b class="text-danger">*</b><label for="fechainicio">Fecha Inicio</label>
+                  </div>
+                  <input
+                  [matDatepicker]="inicioDatepicker"
+                  class="form-control"
+                  [(ngModel)]="planta.fechaIngreso"
+                  name="fechaIngreso"
+                  style="display: inline; width:auto"
+                  #fecharegistro="ngModel"
+                  [ngClass]="{'is-invalid': fechaIngreso?.errors && (fechaIngreso?.touched || fechaIngreso?.dirty), 'is-valid':fechaIngreso?.valid}"
+                  readonly
+                  required>
+                  <mat-datepicker-toggle
+                  [for]="inicioDatepicker"
+                  style="z-index:1151 !important">
+                  </mat-datepicker-toggle>
+
+                  <mat-datepicker #inicioDatepicker></mat-datepicker>
+                  <div class="invalid-feedback">
+                  <strong *ngIf="fechaIngreso?.errors?.required">Campo requerido</strong>
+                  </div>
+                </div>
+                
             </div>
         </form>
     </div>
