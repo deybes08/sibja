@@ -43,12 +43,11 @@
                                     <button
                                         class="btn btn-default mr-1"
                                         title="Suspender"
-                                        causaS        (click)="suspenderSubsidio(mSuspender)"
+                                        (click)="suspenderSubsidio(mSuspender)"
                                         >
                                         <i class="fa fa-power-off"> 
                                             <span class="d-none d-lg-inline ml-1">Causales de Baja</span>
                                         </i>
-                                        causaS    
                                     </button>
                                     <button
                                         class="btn btn-default"
@@ -66,7 +65,7 @@
                     <div class="panel-body">
                         <div class="row">
                             <div class="col-lg-6">
-                                causaS<table class="table">
+                                <table class="table">
                                     <tbody>
                                         <tr>                                            
                                             <td>
@@ -110,7 +109,7 @@
                                             <td><b>Talla:</b></td>
                                             <td>{{embarazo.talla}} cm</td>
                                         </tr>
-                                        causaS        <tr>
+                                        <tr>
                                             <td><b>A.R.O.:</b></td>
                                             <td>
                                                 <span *ngIf="embarazo.aro">SI</span>
@@ -595,7 +594,7 @@
                                 </div>
                             </div>   
                         </div>
-                    </div>causaS
+                    </div>
                     <div class="form-row col-md-12 text-center">
                         <div class="col-md-12">
                             <table class="table mt-2">

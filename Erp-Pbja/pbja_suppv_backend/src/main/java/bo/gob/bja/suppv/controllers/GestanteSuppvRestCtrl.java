@@ -81,7 +81,7 @@ public class GestanteSuppvRestCtrl {
 
     //busca los datos del beneficiario en SQL serve y Postgres
     @GetMapping("/gestanteSuppv/buscarTres/{documento}/{nacimiento}")
-    public ResponseEntity<?> buscaGestanteSuppvPostgres(@PathVariable String documento,@PathVariable String nacimiento) {
+    public ResponseEntity<?> buscaGestanteSuppvPostgres(@PathVariable String documento,@PathVariable String nacimiento) {       
         
         Map<String, Object> response = new HashMap<>(); 
         try {
