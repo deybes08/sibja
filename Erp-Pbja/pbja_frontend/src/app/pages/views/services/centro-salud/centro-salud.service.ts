@@ -22,6 +22,10 @@ export class CentroSaludService {
     return this.http.get<any>(`${this.host}/centrosAsignadosMedico`);
   }
 
+  getCentrosSaludAll(): Observable<any> {
+    return this.http.get<any>(`${this.host}`);
+  }
+
   getAllCentrosSaludByMedicoReporte(idMunicipio: number): Observable<CentroSalud[]> {
 
     if(idMunicipio==0){

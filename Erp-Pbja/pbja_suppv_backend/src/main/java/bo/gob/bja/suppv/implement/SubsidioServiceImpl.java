@@ -57,4 +57,10 @@ public class SubsidioServiceImpl implements ISubsidioService {
         return subsidioDao.findSubsidiosByCorresponsabilidad(id);
     }
 
+    @Override
+    @Transactional
+	public void updateNroFormularioSUPPV(String nroFormulario, Long idSubsidio) {
+		subsidioDao.updateNroFormularioSUPPV(nroFormulario, idSubsidio);
+	}
+
 }

@@ -3,7 +3,9 @@ package bo.gob.bja.suppv.dao;
 import bo.gob.bja.suppv.entities.Subsidio;
 import java.util.List;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
+import org.springframework.transaction.annotation.Transactional;
 
 public interface ISubsidioDao extends JpaRepository<Subsidio, Long> {
 
@@ -50,5 +52,10 @@ public interface ISubsidioDao extends JpaRepository<Subsidio, Long> {
             + "where s.id_corresponsabilidad_migrado = :id and s.estado_registro",
             nativeQuery = true)
     List<Subsidio> findSubsidiosByCorresponsabilidad(Long id);
+    
+    @Modifying
+    @Transactional
+    @Query(value = "update subsidio.subsidio  set numero_formulario_suppv = :nroFormulario where id_subsidio = :idSubsidio ", nativeQuery = true)
+    void updateNroFormularioSUPPV(String nroFormulario, Long idSubsidio);
 
 }
