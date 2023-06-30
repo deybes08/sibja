@@ -223,9 +223,6 @@ public class CondicionLaboralCtrl {
         Planta plantaNew = null;
         Map<String, Object> response = new HashMap<>();
 
-        LocalDate hoy = LocalDate.now();
-        planta.setFechaIngreso(hoy);
-
         try {
             plantaNew = plantaService.save(planta);
         } catch (DataAccessException e) {
