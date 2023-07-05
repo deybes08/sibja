@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalle_paquete" pageWidth="272" pageHeight="842" columnWidth="272" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isIgnorePagination="true" uuid="a970d6a8-f979-49c0-a02e-dc9bf9613b61">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LocalhostBjaCentral"/>
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<parameter name="idSubsidio" class="java.lang.Long"/>
+	<parameter name="fechaInicio" class="java.util.Date"/>
+	<parameter name="fechaFin" class="java.util.Date"/>
+	<parameter name="idCentroSalud" class="java.lang.Long"/>
+	<queryString>
+		<![CDATA[select
+	ph.numero_paquete,
+	cs.fecha_control,
+	cs2.nombre_centro_salud,
+	m.descripcion as municipio,
+	p.descripcion as provincia,
+	d.descripcion as departamento
+from
+	subsidio.paquete_habilitado ph
+inner join subsidio.control_subsidio cs on
+	cs.id_control_subsidio = ph.idcontrolsubsidio
+inner join subsidio.subsidio s on
+	s.id_subsidio = cs.idsubsidio 
+inner join rrhh.asignacion_centro_salud acs on
+	acs.id_asignacion_centrosalud = ph.id_asignacion_centrosalud 
+inner join nucleo.centro_salud cs2 on
+	cs2.id_centro_salud = acs.id_centro_salud 
+inner join nucleo.municipio m on
+	m.id_municipio = cs2.id_municipio 
+inner join nucleo.provincia p on
+	p.id_provincia = m.id_provincia 
+inner join nucleo.departamento d on
+	d.id_departamento = p.id_departamento 
+where
+	cs.idsubsidio =  $P{idSubsidio} 
+	and cs.fecha_control between  $P{fechaInicio}  and   $P{fechaFin} 
+	and s.estado_registro
+	and cs2.id_centro_salud =  $P{idCentroSalud} 
+order by cs.fecha_control asc]]>
+	</queryString>
+	<field name="numero_paquete" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="numero_paquete"/>
+		<property name="com.jaspersoft.studio.field.label" value="numero_paquete"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="paquete_habilitado"/>
+	</field>
+	<field name="fecha_control" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_control"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_control"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="control_subsidio"/>
+	</field>
+	<field name="nombre_centro_salud" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombre_centro_salud"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombre_centro_salud"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="centro_salud"/>
+	</field>
+	<field name="municipio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="municipio"/>
+		<property name="com.jaspersoft.studio.field.label" value="municipio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="municipio"/>
+	</field>
+	<field name="provincia" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="provincia"/>
+		<property name="com.jaspersoft.studio.field.label" value="provincia"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="provincia"/>
+	</field>
+	<field name="departamento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="departamento"/>
+		<property name="com.jaspersoft.studio.field.label" value="departamento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="departamento"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="17" splitType="Stretch">
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="0" y="0" width="30" height="17" isPrintInFirstWholeBand="true" uuid="bbbba2d2-6a03-4e78-8c6b-6b0168b12f2a">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="107d6328-5170-4743-8f97-47d33dd3842a"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle"/>
+				<textFieldExpression><![CDATA[$F{numero_paquete}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="30" y="0" width="70" height="17" isPrintInFirstWholeBand="true" uuid="516d7b87-fa89-49dc-b3c4-3c84cf510033">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="723c663e-9a31-44d5-808b-0e4c3fd24534"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<paragraph rightIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[DATEFORMAT($F{fecha_control}, "dd-MM-yyyy")]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="100" y="0" width="94" height="17" isPrintInFirstWholeBand="true" uuid="2ed523ba-0db8-41fb-8304-ddfaa18925c7">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="fbf6a5c1-540a-43c5-85f5-4b9cb901d5fb"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<paragraph leftIndent="2" rightIndent="0"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombre_centro_salud}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement stretchType="ElementGroupHeight" x="194" y="0" width="78" height="17" isPrintInFirstWholeBand="true" uuid="5d2f7089-970f-437c-8c0b-a15632e28671">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="01eddbca-8f32-46ae-8650-826376c5e7a8"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<paragraph leftIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{municipio}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
