@@ -23,8 +23,8 @@ export class SubsidioDetalleGeneralComponent implements OnInit {
   municipio: Municipio;
   nuevaInscrita: NuevasInscritas = new NuevasInscritas();
 
-  tituloPanel: string = 'REPORTE DE NUEVAS INSCRITAS AL SUBSIDIO';
-  tituloReporte: string = 'Reporte detallado de habilitación al SUPPV';
+  tituloPanel: string = 'REPORTE DETALLADO DE SUBSIDIO';
+  tituloReporte: string = 'Reporte detallado del SUPPV';
   cargandoReporte: boolean = false;
   estadoCombo: boolean = false;
   reporteUrl: string;
