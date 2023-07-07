@@ -74,7 +74,6 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
             	List<DetalleFormularioSuppvDTO> detalleFormularioSuppvDTO = new ArrayList<DetalleFormularioSuppvDTO>(); 
 
             	for( Object[] listdetalle : listDetalleFormularioSuppv ) {	    	
-                	System.out.println(listdetalle[0].toString());
             		DetalleFormularioSuppvDTO detalle = new DetalleFormularioSuppvDTO();
             		
             		detalle.setIdSuppv(Long.parseLong(listdetalle[0].toString()));	            		
