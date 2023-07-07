@@ -181,13 +181,22 @@
                                 <th class="text-center">Datos Paq Nro 4</th>        
                               </tr>
 
-                              <tr>                            
-                                <td *ngIf="formularioVerificado.detalleFormulario[0] !== undefined"> 
+                              <tr>    
+                                <td *ngFor="let paquete of formularioVerificado.detalleFormulario; let i = index">
+                                  
+                                    <b class="text-info"> Fecha Control: </b> {{paquete.fechaControl}} <br>
+                                    <b>Establecimiento: </b> {{paquete.establecimiento}} <br>
+                                    <b>Medico: </b> {{paquete.medico}} <br>
+                                    <b class="text-danger" >Tipo Calculo: </b> {{paquete.tipoCalculo}}
+
+                                </td>
+
+                                <!--td *ngIf="formularioVerificado.detalleFormulario[0] !== undefined"> 
                                   <b class="text-info"> Fecha Control: </b> {{formularioVerificado.detalleFormulario[0].fechaControl}} <br>
                                   <b>Establecimiento: </b> {{formularioVerificado.detalleFormulario[0].establecimiento}} <br>
                                   <b>Medico: </b> {{formularioVerificado.detalleFormulario[0].medico}} <br>
                                   <b class="text-danger" >Tipo Calculo: </b> {{formularioVerificado.detalleFormulario[0].tipoCalculo}}
-                                </td> 
+                                </!--td> 
                                 <td *ngIf="formularioVerificado.detalleFormulario[0] == undefined">
                                   <b class="text-info"> Paquete no Registrado </b>
                                 </td>
@@ -218,9 +227,9 @@
                                   <b>Medico: </b> {{formularioVerificado.detalleFormulario[3].medico}} <br>
                                   <b class="text-danger" >Tipo Calculo: </b> {{formularioVerificado.detalleFormulario[3].tipoCalculo}}
                                 </td> 
-                                <td *ngIf="formularioVerificado.detalleFormulario[3] == undefined">
+                                <td-- *ngIf="formularioVerificado.detalleFormulario[3] == undefined">
                                   <b class="text-info"> Paquete no Registrado </b>
-                                </td>
+                                </td-->
                             </tr>  
 
                           </tbody>

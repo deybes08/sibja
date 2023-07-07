@@ -1,3 +1,4 @@
+import { TipoEdadGestacional } from './../../../../../entities/suppv/TipoEdadGestacional';
 import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { TipoArea } from '../../../../../entities/suppv/TipoArea';
@@ -39,6 +40,7 @@ import { formatofecha } from '../../../../../config/constantes';
 import { dfechaActual } from '../../../../../config/constantes';
 import { TipoEmbarazo } from '../../../../../entities/bja/tipoEmbarazo';
 import { TipoEmbarazoService } from '../../tipo-embarazo/tipo-embarazo.service';
+import { TipoEdadGestacionalService } from '../../tipo-edad-gestacional/tipo-edad-gestacional.service';
 
 @Component({
   selector: 'app-correcionFormulario',
@@ -74,6 +76,7 @@ export class CorrecionFormularioComponent implements OnInit{
   tipoDocumentos: TipoDocumento[];
   generos: Genero[];
   paises: Pais[];
+  pais: Pais;
   verElementosComplemento: Boolean = false;
   verElementosExpedido: Boolean = false;
   verElementosExtranjero: Boolean = false;
@@ -87,6 +90,7 @@ export class CorrecionFormularioComponent implements OnInit{
   dcronogramas = [];
   dcronograma: any;
   tiposEmbarazos: TipoEmbarazo[] = [];
+  dtipoEdadGestacionals : TipoEdadGestacional[];
 
   @ViewChild('verificar', { static: false }) modverificar;
   dgestion: String;
@@ -98,7 +102,8 @@ export class CorrecionFormularioComponent implements OnInit{
     private paisService: PaisService, private corresponsabilidadSuppvService: CorresponsabilidadSuppvService,
     private embarazoService: EmbarazoService, private cronogramaGestacionalService: CronograGestacionalService,
     private asignacionTitularSuppvService: AsignacionTitularSuppvService, private subsidioService: SubsidioService,
-    private paqueteHabilitadoService: PaqueteHabilitadoService, private centroSaludService: CentroSaludService) { 
+    private paqueteHabilitadoService: PaqueteHabilitadoService, private centroSaludService: CentroSaludService,
+    private tipoEdadGestacionalService:TipoEdadGestacionalService) { 
 
       this.modalOptions = {
         backdrop: "static",
@@ -233,6 +238,7 @@ export class CorrecionFormularioComponent implements OnInit{
     if(this.origen!='Postgres') {
       this.beneficiario.tipoDocumento = null;
       this.beneficiario.pais = null;
+      this.pais = null;
       this.beneficiario.pioc = null;
     } else {
       this.beneficiario = item;
@@ -242,10 +248,20 @@ export class CorrecionFormularioComponent implements OnInit{
   }
 
   validarCamposTipoDocumento(tipoDocumento) {
+    let pais: Pais = {
+      idPais: 23,
+      descripcionPais: "BOLIVIA",
+      estado: true
+    };
+
     if(tipoDocumento.idTipoDocumento == 3){
-      this.verElementosExtranjero=true;
+      this.verElementosExtranjero=true;      
+      this.beneficiario.pais = null;
+      this.pais = null;
     }else{
       this.verElementosExtranjero=false;
+      this.beneficiario.pais = pais;
+      this.pais = pais;
     }
     if(tipoDocumento.idTipoDocumento == 1) {
       this.verElementosComplemento = true;
@@ -300,6 +316,7 @@ export class CorrecionFormularioComponent implements OnInit{
     this.mostrar = true;
     this.getDepartamentosUsuario(this.dusuario);
     this.getAllTipoPaquete();
+    this.getAllTipoEdadGestacionalInactivos();
   }
 
   getDepartamentosUsuario(dusuario) { 
@@ -327,6 +344,13 @@ export class CorrecionFormularioComponent implements OnInit{
     });
   } 
 
+  getAllTipoEdadGestacionalInactivos(){
+    this.tipoEdadGestacionalService.getAllTipoEdadGestacionalInactivos().subscribe((response) => {
+      this.dtipoEdadGestacionals = response;
+
+    })
+  }
+
   elegir(formulario, fechaControl, paq){
 
     this.dFormularioNuevoSuppv.nroFormulario = formulario.nroFormulario;
@@ -335,12 +359,12 @@ export class CorrecionFormularioComponent implements OnInit{
     this.dFormularioNuevoSuppv.departamento = formulario.departamento;
     this.dFormularioNuevoSuppv.municipio = formulario.municipio;
 
-    const tipoEdadGestacional = [{nombre_tipo:'MENSUAL'},{nombre_tipo:'SEMANAL'}];
+    
     let paquete = {}; //{nroPaq:0, fechaControl:"", idCentroSalud:0, establecimiento:"", medico:"", tipoCalculo:""};
 
-    for (let i = 0; i < tipoEdadGestacional.length; i++) {
+    for (let i = 0; i < this.dtipoEdadGestacionals.length; i++) {
       var cronogramaPaquete = null;
-      this.cronogramaGestacionalService.getCronogramaxTipo(fechaControl, formulario.fum, tipoEdadGestacional[i].nombre_tipo).subscribe((response) => {
+      this.cronogramaGestacionalService.getCronogramaxTipo(fechaControl, formulario.fum, this.dtipoEdadGestacionals[i].nombreTipo).subscribe((response) => {
         if(response.codigo == 1){          
           cronogramaPaquete = response.cronogramaGestacional.find(data => data.nroPaquete == paq && data.fechaControl == fechaControl)
 
@@ -348,10 +372,10 @@ export class CorrecionFormularioComponent implements OnInit{
             this.dcronogramas = response.cronogramaGestacional;
 
             const idCentroSalud = (this.dcentroSaluds.find(data => data.codigo == formulario.codigoCentroSalud)).idCentroSalud;
-            paquete = {nroPaq:paq, fechaControl:fechaControl, idCentroSalud: idCentroSalud,establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:tipoEdadGestacional[i].nombre_tipo};
+            paquete = {nroPaq:paq, fechaControl:fechaControl, idCentroSalud: idCentroSalud,establecimiento:formulario.centroSalud, medico:formulario.medico, tipoCalculo:this.dtipoEdadGestacionals[i].nombreTipo};
             
             this.agregarCronogramaPaquete(cronogramaPaquete, paquete, paq);
-            i = tipoEdadGestacional.length;   
+            i = this.dtipoEdadGestacionals.length;   
           }
 
         }else{
@@ -500,6 +524,9 @@ export class CorrecionFormularioComponent implements OnInit{
       for (let i = 0; i < this.dFormularioNuevoSuppv.paquetes.length; i++) {
         const paquete = this.dFormularioNuevoSuppv.paquetes[i];
         this.calcularFechaVigente('M', paquete);     
+      }
+      if(this.dFormularioNuevoSuppv.paquetes.length == 0){
+        this.finalizar();
       }
     });
   }

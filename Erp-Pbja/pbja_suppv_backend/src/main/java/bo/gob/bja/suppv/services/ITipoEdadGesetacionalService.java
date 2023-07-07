@@ -19,4 +19,6 @@ public interface ITipoEdadGesetacionalService {
     public TipoEdadGestacional findByEstado(String estado);
 
     public List<TipoEdadGestacional> findTipoEdadGestacionalAsignados(Long idTipoEdadGestacional);
+    
+    public List<TipoEdadGestacional> findTipoEdadGestacionalInactivos();
 }

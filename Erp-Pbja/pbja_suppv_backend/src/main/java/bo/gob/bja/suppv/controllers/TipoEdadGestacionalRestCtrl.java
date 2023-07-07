@@ -36,6 +36,11 @@ public class TipoEdadGestacionalRestCtrl {
     public List<TipoEdadGestacional> listTipoEdadGestacionalActivos(){
         return tipoEdadGestacionalService.findByEstadoRegistroTrue();
     }
+    
+    @GetMapping("/tipoEdadGestacional/inactivos")
+    public List<TipoEdadGestacional> listTipoEdadGestacionalInactivos(){
+        return tipoEdadGestacionalService.findTipoEdadGestacionalInactivos();
+    }
 
     @GetMapping("/tipoEdadGestacional/{id}")
     public ResponseEntity<?> show(@PathVariable Long id){
