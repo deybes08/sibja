@@ -1,0 +1,66 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-2">
+                <label class="font-weight-bold">
+                    Fecha Inicial:
+                </label>
+                <span class="text-blue-lighter ml-2">
+                    Ingrese una fecha
+                </span>
+                <input 
+                type="date" 
+                class="form-control col-x4" 
+                name="fechaInicio" 
+                [(ngModel)]="nuevaInscrita.fechaInicio">
+            </div>
+            <div class="col-md-2">
+                <label class="font-weight-bold">
+                    Fecha Final:
+                </label>
+                <span class="text-blue-lighter ml-2">
+                    Ingrese una fecha
+                </span>
+                <input 
+                type="date" 
+                class="form-control col-x4" 
+                name="fechaFin"
+                max="{{fechaHasta | date:'yyyy-MM-dd'}}" 
+                [(ngModel)]="nuevaInscrita.fechaFin">
+            </div>
+            <div class="col-md-8 text-right">
+                <button 
+                class="btn btn-info m-l-5 mt-4" 
+                type="button" 
+                (click)="getCargarReporte('pdf')" 
+                title="Generar Pdf">
+                    <i class="fa fa-file-pdf"></i> 
+                    Pdf 
+                </button>   
+                <button 
+                class="btn btn-success m-l-5 mt-4" 
+                type="button" 
+                (click)="getCargarReporte('xlsx')" 
+                title="Generar Excel con Formato">
+                    <i class="fa fa-file-excel"></i> 
+                    Excel 
+                </button>
+                <button 
+                class="btn btn-outline-success m-l-5 mt-4" 
+                type="button" 
+                (click)="getCargarReporteExcel('xlsx')" 
+                title="Generar Excel sin Formato">
+                    <i class="fa fa-file-excel"></i> 
+                    Excel 
+                </button>
+            </div>
+        </div>
+        <div class="alert alert-info m-t-10 text-center" *ngIf="cargandoReporte">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b>GENERANDO EL REPORTE ...</b>
+            </span>          
+        </div>
+        <div id="pdfvizualizador" class="mt-3"></div>
+    </div>
+</panel>

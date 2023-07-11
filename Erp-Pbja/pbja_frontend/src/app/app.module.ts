@@ -87,6 +87,7 @@ import { adapterFactory } from 'angular-calendar/date-adapters/date-fns';
 import { FullCalendarModule } from '@fullcalendar/angular';
 import { NuesvasInscritasSubsidioComponent } from './pages/views/suupv/nuesvas-inscritas-subsidio/nuesvas-inscritas-subsidio.component';
 import { SubsidioDetalleGeneralComponent } from './pages/views/suupv/subsidio-detalle-general/subsidio-detalle-general.component';
+import { ReporteNacionalGraficoComponent } from './pages/views/suupv/reporte-nacional-grafico/reporte-nacional-grafico.component';
 
 @NgModule({
   declarations: [
@@ -131,6 +132,7 @@ import { SubsidioDetalleGeneralComponent } from './pages/views/suupv/subsidio-de
     CalendarioComponent,
     NuesvasInscritasSubsidioComponent,
     SubsidioDetalleGeneralComponent,
+    ReporteNacionalGraficoComponent,
   ],
   imports: [
     AppRoutingModule,

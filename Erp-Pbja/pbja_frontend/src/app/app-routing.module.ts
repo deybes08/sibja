@@ -35,6 +35,7 @@ import { TipoEdadGestacionalComponent } from './pages/views/suupv/tipo-edad-gest
 import { CalendarioComponent } from './pages/views/brigadas/calendario/calendario.component';
 import { NuesvasInscritasSubsidioComponent } from './pages/views/suupv/nuesvas-inscritas-subsidio/nuesvas-inscritas-subsidio.component';
 import { SubsidioDetalleGeneralComponent } from './pages/views/suupv/subsidio-detalle-general/subsidio-detalle-general.component';
+import { ReporteNacionalGraficoComponent } from './pages/views/suupv/reporte-nacional-grafico/reporte-nacional-grafico.component';
 
 
 const routes: Routes = [
@@ -68,6 +69,7 @@ const routes: Routes = [
   { path: 'tipoEdadGestacional', component: TipoEdadGestacionalComponent, canActivate: [AuthGuard], data: { title: 'Tipo edad gestacional' } },
   { path: 'nuevasInscritasSubsidio', component: NuesvasInscritasSubsidioComponent, canActivate: [AuthGuard], data: { title: 'Nuevas Inscritas al Subsidio' } },
   { path: 'subsidioDetalleGeneral', component: SubsidioDetalleGeneralComponent, canActivate: [AuthGuard], data: { title: 'Subsidio detalle general' } },
+  { path: 'reporteNacionalGrafico', component: ReporteNacionalGraficoComponent, canActivate: [AuthGuard], data: { title: 'Reporte habilitadas nivel nacional' } },
 
   //test
   { path: 'testSedem', component: ServicioSedemComponent, canActivate: [AuthGuard], data: { title: 'Test SEDEM' } },

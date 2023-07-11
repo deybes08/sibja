@@ -13,4 +13,5 @@ public class NuevasInscritas implements Serializable{
     private Long idCentroSalud;
     private LocalDate fechaInicio;
     private LocalDate fechaFin;
+    private String tipo;
 }
