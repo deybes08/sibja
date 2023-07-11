@@ -22,8 +22,8 @@ export class NuesvasInscritasSubsidioComponent implements OnInit {
   municipio: Municipio;
   nuevaInscrita: NuevasInscritas = new NuevasInscritas();
 
-  tituloPanel: string = 'REPORTE DE NUEVAS INSCRITAS AL SUBSIDIO';
-  tituloReporte: string = 'Reporte ticket subsidio';
+  tituloPanel: string = 'REPORTE DE NUEVAS HABILITACIONES AL SUBSIDIO';
+  tituloReporte: string = 'Reporte de nuevas habilitaciones al SUPPV';
   cargandoReporte: boolean = false;
   estadoCombo: boolean = false;
   reporteUrl: string;

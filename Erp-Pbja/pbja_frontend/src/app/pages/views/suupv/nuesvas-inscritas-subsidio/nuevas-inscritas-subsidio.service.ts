@@ -15,7 +15,6 @@ export class NuevasInscritasSubsidioService {
   constructor(private http: HttpClient) { }
 
   postReporteNuevasInscritasPorMedicoPdf(parametro: NuevasInscritas): Observable<any> {
-    console.log('Ingreso al mentodo');
     return this.http.post<any>(`${this.host}/medico`, parametro, httpOptionsPDF);
   }
 }

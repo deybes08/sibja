@@ -1,0 +1,84 @@
+<panel title="{{tituloPanel}}">
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-md-12">
+                <div class="input-group">
+                    <input 
+                    type="date" 
+                    class="form-control" 
+                    name="fechaInicio" 
+                    [(ngModel)]="nuevaInscrita.fechaInicio" 
+                    placeholder="Ingrese Fecha Inicio">
+                    <input 
+                    type="date" 
+                    class="form-control" 
+                    name="fechaInicio" 
+                    [(ngModel)]="nuevaInscrita.fechaFin" 
+                    placeholder="Ingrese Fecha Fin">
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="municipio"
+                    [(ngModel)]="nuevaInscrita.idMunicipio"
+                    title="MUNICIPIO"
+                    (ngModelChange)="getEstablecimientosSaludAsignados();validarCombo()"
+                    >
+                        <option value="undefined" disabled selected>Municipio</option>
+                        <option *ngFor="let municipio of municipios" [ngValue]="municipio.idMunicipio">
+                            {{ municipio.descripcion }}
+                        </option>
+                    </select>
+                    <select
+                    class="form-control small p-l-5 p-r-5"
+                    name="centroSalud"
+                    [(ngModel)]="nuevaInscrita.idCentroSalud"
+                    title="CENTRO SALUD"
+                    [disabled]="estadoCombo"
+                    >
+                        <option value="undefined" disabled selected>Establecimiento de salud</option>
+                        <option *ngFor="let centroSalud of centrosSalud" [ngValue]="centroSalud.idCentroSalud">
+                            {{ centroSalud.nombreCentroSalud }}
+                        </option>
+                    </select>
+                    <span class="input-group-append">
+                        <button 
+                        class="btn btn-info" 
+                        type="button" 
+                        (click)="getCargarReporteSubsidioMedico(detalleSubsidioPdf)"                        
+                        >
+                            <i class="fa fa-file-pdf"> Reporte</i>
+                        </button>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+</panel>
+
+<!-- Modal reporte nuevas inscritas al Subsidio -->
+<ng-template #detalleSubsidioPdf let-c="close" let-d="dismiss">
+    <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title text-white">{{ tituloReporte }}</h4>
+    </div>
+    <div class="modal-body">
+        <div class="alert alert-info m-t-10 text-center" *ngIf="cargandoReporte">
+            <span class="align-bottom">
+                <i class="fa-pulse fa-spinner fas fa-2x"></i> 
+                <b>GENERANDO EL REPORTE ...</b>
+            </span>          
+        </div>
+        
+        <div class="row-fluid p-t-5" data-scrollbar="true" data-height="280px">
+            <div id="pdfvizualizador">
+            </div>
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button 
+        class="btn btn-danger" 
+        (click)="close()">
+            <i class="fas fa-times"></i> 
+            Cancelar
+        </button>
+    </div>
+</ng-template>
+<!-- Fin modal nuevas inscritas al Subsidio -->
