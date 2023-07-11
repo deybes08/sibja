@@ -514,21 +514,13 @@
                         <div class="panel-body">
                             <div class="row">
                                 <div class="col-md-4">
-                                    <label class="font-weight-bold">
-                                        <span class="text-danger">*</span>
-                                        Pais:
-                                    </label>
-                                    <span
-                                    class="text-blue-lighter ml-2"
-                                    *ngIf="!verFormulario">
-                                        Seleccione el pais
-                                    </span><br>
+                                    <b class="text-danger">* </b>
+                                    <label class="font-weight-bold"> Nacionalidad:</label>
                                     <nz-select
-                                    [compareWith]="compararPais"
-                                    class="form-control small p-l-5 p-r-5"
+                                    *ngIf="verElementosExtranjero"
+                                    nzShowSearch
+                                    nzPlaceHolder="Seleccione el Pais"
                                     name="pais"
-                                    [disabled]="verFormulario"
-                                    nzShowSearch nzPlaceHolder="Seleccione Pais"
                                     [(ngModel)]="beneficiario.pais"
                                     #pais="ngModel"
                                     [ngClass]="{'is-invalid': pais.invalid && pais.touched || pais.invalid && myForm.submitted,
@@ -541,6 +533,8 @@
                                         [nzValue]="pais"
                                         ></nz-option>
                                     </nz-select>
+                                    <br *ngIf="!verElementosExtranjero">
+                                    <label *ngIf="!verElementosExtranjero"> BOLIVIA</label>
                                     <div class="invalid-feedback">
                                         <strong *ngIf="pais?.errors?.required">
                                         Campo requerido
