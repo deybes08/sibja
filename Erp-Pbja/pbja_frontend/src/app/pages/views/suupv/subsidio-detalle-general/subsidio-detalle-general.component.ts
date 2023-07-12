@@ -1,14 +1,13 @@
 import { Component, OnInit } from '@angular/core';
+import { throwError } from 'rxjs';
+import { catchError } from 'rxjs/operators';
+import { default as Swal } from 'sweetalert2';
+import { NuevasInscritas } from '../../../../entities/Parametros/NuevasInscritas';
 import { CentroSalud } from '../../../../entities/centroSalud';
 import { Municipio } from '../../../../entities/municipio';
-import { NuevasInscritas } from '../../../../entities/Parametros/NuevasInscritas';
 import { CentroSaludService } from '../../services/centro-salud/centro-salud.service';
 import { MunicipioService } from '../../services/municipio/municipio.service';
-import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
-import { default as Swal, default as swal } from 'sweetalert2';
 import { SubsidioDetalleGeneralService } from './subsidio-detalle-general.service';
-import { catchError } from 'rxjs/operators';
-import { throwError } from 'rxjs';
 
 @Component({
   selector: 'app-subsidio-detalle-general',
@@ -28,21 +27,14 @@ export class SubsidioDetalleGeneralComponent implements OnInit {
   cargandoReporte: boolean = false;
   estadoCombo: boolean = false;
   reporteUrl: string;
-
-  modalOptionsPdf: NgbModalOptions;
+  nombreReporte: string = 'detalleSubsidio';
+  fechaHasta: Date = new Date();
 
   constructor(
     private centroSaludService: CentroSaludService,
     private municipioService: MunicipioService,
-    private ngModal: NgbModal,
     private subsidioService: SubsidioDetalleGeneralService
   ) {
-    this.modalOptionsPdf = {
-      backdrop: "static",
-      backdropClass: "customBackdrop",
-      keyboard: false,
-      size: 'xl'
-    };
   }
 
   ngOnInit() {
@@ -72,7 +64,8 @@ export class SubsidioDetalleGeneralComponent implements OnInit {
     }
   }
 
-  getCargarReporteSubsidioMedico(detalleSubsidioPdf) {
+  getCargarReporteSubsidioMedico(tipo) {
+    this.nuevaInscrita.tipo = tipo;
     if(this.nuevaInscrita.fechaInicio === undefined || this.nuevaInscrita.fechaFin === undefined) {
       Swal.fire('Alerta!', 'Debe seleccionar la fecha inicio y la fecha fin', 'warning');
     } else if(this.nuevaInscrita.idMunicipio == undefined) {
@@ -80,9 +73,12 @@ export class SubsidioDetalleGeneralComponent implements OnInit {
     } else if(this.nuevaInscrita.idCentroSalud == undefined){
       Swal.fire('Alerta!', 'Debe seleccionar una opción en la lista desplegable del establecimiento de salud', 'warning');
     } else {
-      this.ngModal.open(detalleSubsidioPdf, this.modalOptionsPdf);
       this.cargandoReporte = true;
-      this.deletehijo();
+      if(this.nuevaInscrita.tipo === 'pdf'){
+        this.deletehijo();
+      } else {
+        this.getReporteSubsidioMedico();
+      }
     }
   }
 
@@ -110,16 +106,23 @@ export class SubsidioDetalleGeneralComponent implements OnInit {
   }
 
   visualizarReporte() {
-    const reporte = document.createElement('embed');
-    reporte.setAttribute('style', 'display:block;');
-    reporte.src = this.reporteUrl;
-    reporte.type = 'application/pdf';
-    reporte.width = '100%';
-    reporte.height = '600px';
-    document.getElementById('pdfvizualizador').appendChild(reporte);
-  }
+    if(this.nuevaInscrita.tipo == 'pdf') {
+      const reporte = document.createElement('embed');
+      reporte.setAttribute('style', 'display:block;');
+      reporte.src = this.reporteUrl;
+      reporte.type = 'application/pdf';
+      reporte.width = '100%';
+      reporte.height = '600px';
+      document.getElementById('pdfvizualizador').appendChild(reporte);
+    }
 
-  close() {
-    this.ngModal.dismissAll();
+    if(this.nuevaInscrita.tipo == 'xlsx') {
+      const reporte = document.createElement("a");
+      reporte.setAttribute("style", "display:none;");
+      document.body.appendChild(reporte);
+      reporte.href = this.reporteUrl;
+      reporte.download = this.nombreReporte+"."+this.nuevaInscrita.tipo;
+      reporte.click();
+    }
   }
 }
