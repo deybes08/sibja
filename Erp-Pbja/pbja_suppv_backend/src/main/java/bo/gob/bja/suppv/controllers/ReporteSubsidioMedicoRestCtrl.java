@@ -38,6 +38,10 @@ import net.sf.jasperreports.engine.JasperExportManager;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.export.ooxml.JRXlsxExporter;
+import net.sf.jasperreports.export.SimpleExporterInput;
+import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
+import net.sf.jasperreports.export.SimpleXlsxReportConfiguration;
 
 @RestController
 @RequestMapping("/api")
@@ -74,7 +78,7 @@ public class ReporteSubsidioMedicoRestCtrl {
         Persona persona = personaService.findById(usuario.getPersona().getIdpersona());
         Path imguser;
         Path reporte = null;
-        String nameFile = "subsidioMedicoGeneral.pdf";
+        String nameFile = "subsidioMedicoGeneral";
 
         if (persona.getFoto() != null) {
             imguser = Paths.get(rutauploads).resolve("photo/" + persona.getFoto()).toAbsolutePath();
@@ -89,20 +93,20 @@ public class ReporteSubsidioMedicoRestCtrl {
         Map<String, Object> datos = new HashMap<>();
 
         if (nuevasInscritas.getIdMunicipio() == 0 && nuevasInscritas.getIdCentroSalud() == 0) {
-            nameFile = "subsidioMedicoGeneral.pdf";
+            nameFile = "subsidioMedicoGeneral";
             reporte = Paths.get(rutareporte + "/subsidio_medico").resolve("subsidio_medico.jrxml")
                     .toAbsolutePath();
         }
 
         if (nuevasInscritas.getIdMunicipio() != 0 && nuevasInscritas.getIdCentroSalud() == 0) {
-            nameFile = "subsidioMedicoPorMunicipio.pdf";
+            nameFile = "subsidioMedicoPorMunicipio";
             reporte = Paths.get(rutareporte + "/subsidio_municipio_medico")
                     .resolve("subsidio_municipio_medico.jrxml").toAbsolutePath();
             datos.put("idMunicipio", nuevasInscritas.getIdMunicipio());
         }
 
         if (nuevasInscritas.getIdMunicipio() != 0 && nuevasInscritas.getIdCentroSalud() != 0) {
-            nameFile = "subsidioMedicoPorEstablecimiento.pdf";
+            nameFile = "subsidioMedicoPorEstablecimiento";
             reporte = Paths.get(rutareporte + "/subsidio_establecimiento_medico")
                     .resolve("subsidio_establecimiento_medico.jrxml").toAbsolutePath();
             datos.put("idCentroSalud", nuevasInscritas.getIdCentroSalud());
@@ -124,15 +128,31 @@ public class ReporteSubsidioMedicoRestCtrl {
         datos.put("imgUser", imguser.toString());
 
         try (Connection conexion = primaryDataSource.getConnection();) {
+            OutputStream outStream = response.getOutputStream();
             JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
 
-            response.setContentType("application/x-pdf");
+            if(nuevasInscritas.getTipo().equals("pdf")){
+                response.setContentType("application/x-pdf");
+            }else{
+                response.setContentType("application/vnd.ms-excel");
+            }
 
-            response.setHeader("Content-disposition", "inline; filename=" + nameFile);
+            response.setHeader("Content-disposition", "inline; filename=" + nameFile.concat(nuevasInscritas.getTipo()));
 
-            OutputStream outStream = response.getOutputStream();
+            if(nuevasInscritas.getTipo().equals("pdf")){
+                JasperExportManager.exportReportToPdfStream(jasperPrint,outStream);
+            }
 
-            JasperExportManager.exportReportToPdfStream(jasperPrint, outStream);
+            if(nuevasInscritas.getTipo().equals("xlsx")){
+                JRXlsxExporter exporter = new JRXlsxExporter();
+                exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+                exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+                SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+                configuration.setOnePagePerSheet(true);
+                configuration.setDetectCellType(true);
+                exporter.setConfiguration(configuration);
+                exporter.exportReport();
+            }
 
         } catch (JRException | SQLException e) {
             e.printStackTrace();

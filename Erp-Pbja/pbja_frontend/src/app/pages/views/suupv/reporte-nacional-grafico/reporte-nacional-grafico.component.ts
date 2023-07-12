@@ -15,7 +15,7 @@ export class ReporteNacionalGraficoComponent implements OnInit {
   nuevaInscrita: NuevasInscritas = new NuevasInscritas();
 
   tituloPanel: string = 'REPORTE DE NUEVAS HABILITADAS A NIVEL NACIONAL';
-  fechaHasta: Date = new Date('Jul 12 2011');
+  fechaHasta: Date = new Date();
   cargandoReporte: boolean = false;
   reporteUrl: string;
   nombreReporte: string = 'nuevasInscritasNacional';
