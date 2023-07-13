@@ -76,21 +76,21 @@ public class EntregaPaquete implements Serializable{
 
     @PrePersist
     public void prePersist() {
-        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
-                .getRequest();
+        /*HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
+                .getRequest();*/
         fechaCreacion = LocalDateTime.now();
         estadoRegistro = true;
-        hostCreacion = request.getRemoteHost();
-        usuarioCreacion = request.getUserPrincipal().getName();
+        hostCreacion = "";/*request.getRemoteHost();*/
+        usuarioCreacion = "";/*request.getUserPrincipal().getName();*/
     }
 
     @PreUpdate
     public void preUpdate() {
-        HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
-                .getRequest();
+        /*HttpServletRequest request = ((ServletRequestAttributes) RequestContextHolder.currentRequestAttributes())
+                .getRequest();*/
         fechaModificacion = LocalDateTime.now();
-        hostModificacion = request.getRemoteHost();
-        usuarioModificacion = request.getUserPrincipal().getName();
+        hostModificacion = "";/*request.getRemoteHost();*/
+        usuarioModificacion = "";/*request.getUserPrincipal().getName();*/
     }
 
 }

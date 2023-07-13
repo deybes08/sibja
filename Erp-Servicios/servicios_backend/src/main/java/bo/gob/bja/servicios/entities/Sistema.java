@@ -16,10 +16,8 @@ import javax.persistence.Table;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
-import bo.gob.bja.servicios.configuration.JwtConfig;
 
 import java.time.LocalDate;
-import java.util.UUID;
 import javax.persistence.Column;
 import javax.servlet.http.HttpServletRequest;
 
