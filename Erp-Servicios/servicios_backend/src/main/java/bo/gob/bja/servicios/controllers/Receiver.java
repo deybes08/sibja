@@ -7,7 +7,6 @@ import bo.gob.bja.servicios.entitiesDtos.EntregaPaqueteDTO;
 import bo.gob.bja.servicios.services.IEntregaPaqueteService;
 import bo.gob.bja.servicios.services.IPaqueteHabilitadoService;
 import bo.gob.bja.servicios.services.IPuntoDistribucionSedemService;
-import com.fasterxml.jackson.annotation.Nulls;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.google.gson.Gson;
 import java.nio.charset.StandardCharsets;
@@ -126,7 +125,7 @@ public class Receiver {
             entregaPaqueteCast.setPuntoDistribucionSedem(puntoDistribucionSedem);
             entregaPaqueteCast.setHostCreacion("queue1-spring");
             entregaPaqueteCast.setUsuarioCreacion("bja.service|SendSEDEM");
-            
+
             entregaPaqueteNew = entregaPaqueteService.save(entregaPaqueteCast);
 
             paqueteHabilitado.setEstado("ENTREGADO");
@@ -139,7 +138,7 @@ public class Receiver {
             System.out.println("error... " + e);
 
         }
-
+        
     }
 
     public Boolean verificarPaqueteEntregado(Long id) {
