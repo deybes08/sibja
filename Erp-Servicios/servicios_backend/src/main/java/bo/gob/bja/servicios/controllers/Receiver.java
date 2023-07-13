@@ -67,7 +67,7 @@ public class Receiver {
         try {
             PaqueteHabilitado paqueteHabilitado = paqueteHabilitadoService.findById(entregaPaqueteDTO.getIdPaqueteHabilitado());
             PuntoDistribucionSedem puntoDistribucionSedem = puntoDistribucionSedemService.findById(entregaPaqueteDTO.getIdPuntoDistribucionSedem());
-
+ 
             entregaPaqueteCast.setFechaEntrega(entregaPaqueteDTO.getFechaEntrega());
             entregaPaqueteCast.setHoraEntrega(entregaPaqueteDTO.getHoraEntrega());
             entregaPaqueteCast.setNroDistribucion(entregaPaqueteDTO.getNroDistribucion());
