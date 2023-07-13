@@ -104,6 +104,36 @@ export class NuesvasInscritasSubsidioComponent implements OnInit {
     });
   }
 
+  getCargarReporteExcel(tipo){
+
+    this.nuevaInscrita.tipo = tipo;
+    if(this.nuevaInscrita.fechaInicio === undefined || this.nuevaInscrita.fechaFin === undefined) {
+      Swal.fire('Alerta!', 'Debe seleccionar la fecha inicio y la fecha fin', 'warning');
+    } else if(this.nuevaInscrita.idMunicipio == undefined) {
+      Swal.fire('Alerta!', 'Debe seleccionar una opción en la lista desplegable de municipio', 'warning');
+    } else if(this.nuevaInscrita.idCentroSalud == undefined){
+      Swal.fire('Alerta!', 'Debe seleccionar una opción en la lista desplegable del establecimiento de salud', 'warning');
+    } else {
+      this.cargandoReporte = true;
+      this.getReporteNuevasInscritasPlano();
+    }
+  }
+
+  getReporteNuevasInscritasPlano() {   
+    this.nuevaInscritasService.postReporteNuevasInscritasPorMedicoExcel(this.nuevaInscrita).pipe(
+      catchError(e => {
+        Swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
+  }
+
   visualizarReporte() {
     if(this.nuevaInscrita.tipo == 'pdf') {
       const reporte = document.createElement('embed');

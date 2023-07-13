@@ -153,16 +153,14 @@ public class ReporteNacionalGraficoRestCtrl {
 
             response.setHeader("Content-disposition", "inline; filename=nuevasInscritasNacional." + nuevasInscritas.getTipo());
 
-            if(nuevasInscritas.getTipo().equals("xlsx")){
-                JRXlsxExporter exporter = new JRXlsxExporter();
-                exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
-                exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
-                SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
-                configuration.setOnePagePerSheet(true);
-                configuration.setDetectCellType(true);
-                exporter.setConfiguration(configuration);
-                exporter.exportReport();
-            }
+            JRXlsxExporter exporter = new JRXlsxExporter();
+            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+            configuration.setOnePagePerSheet(true);
+            configuration.setDetectCellType(true);
+            exporter.setConfiguration(configuration);
+            exporter.exportReport();
 
         } catch (JRException | SQLException e) {
             e.printStackTrace();
