@@ -45,6 +45,77 @@ public class Receiver {
 
         ObjectMapper mapper = new ObjectMapper();
         JsonNode node = mapper.readTree(json);
+        
+        //**//
+        
+        //todos los campos fueron enviados ?
+        if (node.get("idPuntoDistribucionSedem") == null || node.get("idPuntoDistribucionSedem").equals("")) {
+            System.out.println("El campo idPuntoDistribucionSedem es requerido");            
+        }
+        if (entregaPaquete.getIdPaqueteHabilitado() == null || entregaPaquete.getIdPaqueteHabilitado().equals("")) {
+            System.out.println("El campo idPuntoDistribucionSedem es requerido");  
+            response.put("mensaje", "El campo idPaqueteHabilitado es requerido");
+            response.put("codigo", 0);
+        }
+        if (entregaPaquete.getNroDistribucion() == null || entregaPaquete.getNroDistribucion().equals("")) {
+            System.out.println("El campo idPuntoDistribucionSedem es requerido");  
+            response.put("mensaje", "El campo nroDistribucion es requerido");
+            response.put("codigo", 0);
+        }
+        if (entregaPaquete.getEntregadoBrigada() == null || entregaPaquete.getEntregadoBrigada().equals("")) {
+            System.out.println("El campo idPuntoDistribucionSedem es requerido");  
+            response.put("mensaje", "El campo entregadoBrigada es requerido");
+            response.put("codigo", 0);
+        }
+        //valida tipo de campo
+        if (!(entregaPaquete.getEntregadoBrigada() instanceof Boolean)) {
+            System.out.println("El campo idPuntoDistribucionSedem es requerido");  
+            response.put("mensaje", "El campo entregadoBrigada debe ser de tipo Boolean");
+            response.put("codigo", 0);
+        }
+        if (!(entregaPaquete.getNroDistribucion() instanceof Long)) {
+            System.out.println("El campo idPuntoDistribucionSedem es requerido");  
+            response.put("mensaje", "El campo nroDistribucion debe ser de tipo Integer");
+            response.put("codigo", 0);
+        }
+
+        //la fecha tiene formato correcto
+        try {
+            Date.valueOf(entregaPaquete.getFechaEntrega());
+        } catch (Exception e) {
+            response.put("mensaje", "La fecha es requerida y debe tener el formato yyyy-MM-dd, ej: 1990-01-01");
+            System.out.println("El campo idPuntoDistribucionSedem es requerido");  
+            response.put("codigo", 0);
+        }
+        //la hora tiene formato correcto
+        try {
+            LocalTime.of(entregaPaquete.getHoraEntrega().getHour(), entregaPaquete.getHoraEntrega().getMinute());
+        } catch (Exception e) {
+            System.out.println("El campo idPuntoDistribucionSedem es requerido");  
+            response.put("mensaje", "La hora es requerida y debe tener el formato HH:mm, ej: 21:30");
+            response.put("codigo", 0);
+        }
+        //el nro de paquete ya fue entregado?
+        if (verificarPaqueteEntregado(entregaPaquete.getIdPaqueteHabilitado())) {
+            System.out.println("El campo idPuntoDistribucionSedem es requerido");  
+            response.put("mensaje", "El paquete con ID: " + entregaPaquete.getIdPaqueteHabilitado() + " ya fue entregado.");
+            response.put("codigo", 0);
+        }
+        //existe el punto distribucion?
+        if (puntoDistribucionSedemService.findById(entregaPaquete.getIdPuntoDistribucionSedem()) == null) {
+            System.out.println("El campo idPuntoDistribucionSedem es requerido");  
+            response.put("mensaje", "El punto de distribución SEDEM con ID: " + entregaPaquete.getIdPuntoDistribucionSedem() + " no existe.");
+            response.put("codigo", 0);
+        }
+        //existe id paquete a entregar?
+        if (paqueteHabilitadoService.findById(entregaPaquete.getIdPaqueteHabilitado()) == null) {
+            System.out.println("El campo idPuntoDistribucionSedem es requerido");  
+            response.put("mensaje", "El paquete con ID: " + entregaPaquete.getIdPaqueteHabilitado() + " no existe.");
+            response.put("codigo", 0);
+        }
+        
+        //**//
+        
         String fechaEntrega = node.get("fechaEntrega").asText();
         String horaEntrega = node.get("horaEntrega").asText();
         Boolean entregadoBrigada = node.get("entregadoBrigada").asBoolean();
