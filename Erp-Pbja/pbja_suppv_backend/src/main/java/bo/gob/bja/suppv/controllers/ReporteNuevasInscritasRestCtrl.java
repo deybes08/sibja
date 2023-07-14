@@ -69,7 +69,7 @@ public class ReporteNuevasInscritasRestCtrl {
     private IUsuarioService usuarioService;
 
     @PostMapping("/nuevasInscritas/medico")
-    public void reporteTicketSubsidio(HttpServletResponse response, @RequestBody NuevasInscritas nuevasInscritas)
+    public void reporteNuevasInscritasPorMedico(HttpServletResponse response, @RequestBody NuevasInscritas nuevasInscritas)
             throws JRException, IOException, SQLException {
 
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
@@ -153,6 +153,71 @@ public class ReporteNuevasInscritasRestCtrl {
                 exporter.setConfiguration(configuration);
                 exporter.exportReport();
             }
+        } catch (JRException | SQLException e) {
+            e.printStackTrace();
+            logger.error("Error");
+            logger.error(e.toString());
+        }
+    }
+
+    @PostMapping("/nuevasInscritas/plano/medico")
+    public void reporteNuevasInscritasPlano(HttpServletResponse response, @RequestBody NuevasInscritas nuevasInscritas)
+            throws JRException, IOException, SQLException {
+
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        Usuario usuario = usuarioService.findByUsuario(auth.getName());
+        Map<String, Object> datos = new HashMap<>();
+        String nameFile = "nuevasInscritasGeneral";
+
+        Path reporte = null;
+
+        if (nuevasInscritas.getIdMunicipio() == 0 && nuevasInscritas.getIdCentroSalud() == 0) {
+            nameFile = "nuevasInscritasGeneral";
+            reporte = Paths.get(rutareporte + "/nuevas_inscritas").resolve("detalle_inscritas_plano.jrxml")
+                    .toAbsolutePath();
+        }
+
+        if (nuevasInscritas.getIdMunicipio() != 0 && nuevasInscritas.getIdCentroSalud() == 0) {
+            nameFile = "nuevasInscritasPorMunicipio";
+            reporte = Paths.get(rutareporte + "/nuevas_inscritas_municipio")
+                    .resolve("nuevas_inscritas_municipio_plano.jrxml").toAbsolutePath();
+            datos.put("idMunicipio", nuevasInscritas.getIdMunicipio());
+        }
+
+        if (nuevasInscritas.getIdMunicipio() != 0 && nuevasInscritas.getIdCentroSalud() != 0) {
+            nameFile = "nuevasInscritasPorEstablecimiento";
+            reporte = Paths.get(rutareporte + "/nuevas_inscritas_establecimiento")
+                    .resolve("nuevas_inscritas_establecimiento_plano.jrxml").toAbsolutePath();
+            datos.put("idCentroSalud", nuevasInscritas.getIdCentroSalud());
+        }
+
+        File file = ResourceUtils.getFile(reporte.toString());
+
+        JasperReport jasperReport = JasperCompileManager.compileReport(file.getAbsolutePath());
+        datos.put("idPersona", usuario.getPersona().getIdpersona());
+        datos.put("fechaInicio",
+                Date.from(nuevasInscritas.getFechaInicio().atStartOfDay(ZoneId.systemDefault()).toInstant()));
+        datos.put("fechaFin",
+                Date.from(nuevasInscritas.getFechaFin().atStartOfDay(ZoneId.systemDefault()).toInstant()));
+
+        try (Connection conexion = primaryDataSource.getConnection();) {
+            
+            JasperPrint jasperPrint = JasperFillManager.fillReport(jasperReport, datos, conexion);
+            OutputStream outStream = response.getOutputStream();
+
+            response.setContentType("application/vnd.ms-excel");
+
+            response.setHeader("Content-disposition", "inline; filename=" + nameFile.concat(nuevasInscritas.getTipo()));
+
+            JRXlsxExporter exporter = new JRXlsxExporter();
+            exporter.setExporterInput(new SimpleExporterInput(jasperPrint));
+            exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outStream));
+            SimpleXlsxReportConfiguration configuration = new SimpleXlsxReportConfiguration();
+            configuration.setOnePagePerSheet(true);
+            configuration.setDetectCellType(true);
+            exporter.setConfiguration(configuration);
+            exporter.exportReport();
+
         } catch (JRException | SQLException e) {
             e.printStackTrace();
             logger.error("Error");

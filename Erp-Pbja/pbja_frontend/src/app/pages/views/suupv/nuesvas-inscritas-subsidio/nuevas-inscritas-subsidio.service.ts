@@ -17,4 +17,8 @@ export class NuevasInscritasSubsidioService {
   postReporteNuevasInscritasPorMedicoPdf(parametro: NuevasInscritas): Observable<any> {
     return this.http.post<any>(`${this.host}/medico`, parametro, httpOptionsPDF);
   }
+
+  postReporteNuevasInscritasPorMedicoExcel(parametro: NuevasInscritas): Observable<any> {
+    return this.http.post<any>(`${this.host}/plano/medico`, parametro, httpOptionsPDF);
+  }
 }
