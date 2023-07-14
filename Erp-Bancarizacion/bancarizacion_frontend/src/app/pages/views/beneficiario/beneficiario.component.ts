@@ -32,8 +32,6 @@ export class BeneficiarioComponent implements OnInit {
   tituloPanel: String = "LISTA DE BENEFICIARIOS";
   dabonoCuentas = [];
 
-  modalOptionsPdf: NgbModalOptions;
-
   reporteUrl: string;
   tituloReporte: string = 'Reporte Bancarizacion Beneficiaria';
 
@@ -64,8 +62,7 @@ export class BeneficiarioComponent implements OnInit {
     private beneficiarioService: BeneficiarioService,
     private reporteBancarizacionBeneficiariaService: ReporteBancarizacionBeneficiariaService,
     private personaBJAService: PersonaBJAService,
-    private ngModal:NgbModal,
-    private loginService: LoginService) {
+    private ngModal:NgbModal) {
     this.modalOptions = {
       backdrop: 'static',
       size:'lg',
@@ -149,7 +146,7 @@ export class BeneficiarioComponent implements OnInit {
   //-- Reportes de Beneficiarias --//
 
   getCargarReporte(mPdf) {
-    this.ngModal.open(mPdf, this.modalOptionsPdf);
+    this.ngModal.open(mPdf, this.modalOptionsDocumentos);
     this.cargandoReporte = true;
     this.deletehijo();
   }
