@@ -9,7 +9,7 @@
                 <div class="col-md-12 text-center mb-3">
                     <img (click)="modalSubir(empleado,modal)" *ngIf="empleado?.foto" src="{{rutaImagen+empleado.foto}}"
                     alt="{{empleado.foto}}" class="img-thumbnail rounded mx-auto" class="img-thumbnail rounded mx-auto d-block" width="200">
-                    
+
                     <img (click)="modalSubir(empleado,modal)" *ngIf="!empleado?.foto" src="{{rutaImagenDefault}}"
                     class="img-thumbnail rounded" style="width: 200px; cursor: pointer;">
                 </div>
@@ -36,8 +36,14 @@
                     </div>
                     <div class="col-md-12">
                         <label for="clave">Password</label>
-                        <input type="password" name="clave" class="form-control" [(ngModel)]="clave" #clav="ngModel" 
-                        [ngClass]="{'is-invalid': clav?.errors && (clav?.touched || clav?.dirty), 'is-valid':clav?.valid}" required>
+                        <input
+                        type="password"
+                        name="clave"
+                        class="form-control"
+                        [(ngModel)]="clave"
+                        #clav="ngModel"
+                        [ngClass]="{'is-invalid': clav?.errors && (clav?.touched || clav?.dirty), 'is-valid':clav?.valid}"
+                        required>
                         <div class="invalid-feedback">
                             <strong *ngIf="clav?.errors?.required">Campo requerido</strong>
                         </div>
@@ -59,4 +65,4 @@
         </div>
     </div>
 </panel>
-<!-- end panel -->  
+<!-- end panel -->

@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { NgbModal, NgbModalOptions } from '@ng-bootstrap/ng-bootstrap';
 import { tap } from 'rxjs/operators';
 import swal from 'sweetalert2';
+
 import { Departamento } from '../../../entities/deparatmento';
 import { Permiso } from '../../../entities/permiso';
 import { Persona } from '../../../entities/persona';
@@ -11,6 +12,11 @@ import { DepartamentoService } from '../departamento/departamento.service';
 import { PermisoService } from '../permiso/permiso.service';
 import { UsuarioDepartamentoService } from '../usuario-departamento/usuario-departamento.service';
 import { UsuarioService } from '../usuario/usuario.service';
+
+import { ReportesUsuarioService } from '../reportes/reporte-usuario.service';
+import { catchError } from 'rxjs/operators';
+import { throwError } from 'rxjs';
+
 import { PersonaService } from './persona.service';
 
 @Component({
@@ -43,7 +49,7 @@ export class PersonaComponent implements OnInit  {
   currenPage:number;
   totalElements:number;
   totalPages:number;
-  pagina:number=0;  
+  pagina:number=0;
 
   buscar:string;
   estado:string;
@@ -53,12 +59,17 @@ export class PersonaComponent implements OnInit  {
   generos: Object[];
   extension: Object[];
 
+  cargandoReporte: boolean = false;
+  reporteUrl: string;
+  tituloReporte: string = 'Acta de Compromiso de Usuario';
+
   constructor(
-    private personaService: PersonaService, 
-    private ngModal: NgbModal, 
-    private permisoService: PermisoService, 
+    private personaService: PersonaService,
+    private ngModal: NgbModal,
+    private permisoService: PermisoService,
     private usuarioDepartamentoService: UsuarioDepartamentoService,
     private departamentoService: DepartamentoService,
+    private reportesUsuarioService: ReportesUsuarioService,
     private usuarioService: UsuarioService
     ) {
     this.modalOptions = {
@@ -74,6 +85,7 @@ export class PersonaComponent implements OnInit  {
       keyboard: false,
       size: 'lg'
     };
+
   }
 
   ngOnInit() {
@@ -84,7 +96,7 @@ export class PersonaComponent implements OnInit  {
   getBuscarPersona() {
 
     this.personaService.getAllPersonas(
-    this.buscar == '' ? '*' : this.buscar, 
+    this.buscar == '' ? '*' : this.buscar,
     this.pagina)
     .pipe(
       tap(response => {
@@ -92,13 +104,14 @@ export class PersonaComponent implements OnInit  {
       })
     ).subscribe(response => {
       this.datos = response.content as Persona[];
+      console.log('Datos:', this.datos);
       this.total = response.totalElements;
 
       this.itemsPage = response.pageable.pageSize;
       this.currenPage = response.pageable.pageNumber+1;
       this.totalElements = response.totalElements;
       this.totalPages = response.totalPages;
-    }); 
+    });
   }
 
   amPersona(persona, am) {
@@ -141,7 +154,7 @@ export class PersonaComponent implements OnInit  {
 
   asignacionDepartamento (persona, mDepartamento) {
     this.ngModal.open(mDepartamento, this.modalOptionsUsuario);
-    
+
     this.us = persona.usuario;
     this.titulo = persona.nombres + ' ' + persona.primerApellido;
     this.cargarDepartamentos();
@@ -228,7 +241,7 @@ createUsuario(): void {
     swal.fire('Usuario Creado', `<b>${response.usuario.usuario}</b> : <b> Proceda a Asignar premisos al usuario</b>`, 'success');
     this.cargarPermisos();
   this.getBuscarPersona();
-  }); 
+  });
 }
 
   updateUsuarioPermiso(): void {
@@ -289,7 +302,7 @@ createUsuario(): void {
         });
       }
     });
-    
+
   }
 
   desasiginarDepartamentoTrabajo(usuarioDepartamento) {
@@ -302,7 +315,7 @@ createUsuario(): void {
   }
 
   cambioPagina(event) {
-    this.pagina = event-1; 
+    this.pagina = event-1;
     this.getBuscarPersona();
   };
 
@@ -328,7 +341,7 @@ createUsuario(): void {
           swal.fire('Password restablecido:', `<b>Su password es ${this.usuario.usuario}</b>`, 'success');
         });
       }
-    });      
+    });
   }
 
   reporteRelojesBiometricos(){
@@ -340,4 +353,47 @@ createUsuario(): void {
       window.open(fileUrl);
     })
   }
+
+   //-- Reportes de Acta Compromiso Usuario --//
+
+  cargarActaReporte(persona, mPersona) {
+    this.dato =persona;
+    this.ngModal.open(mPersona, this.modalOptions);
+    this.cargandoReporte = true;
+    this.deletehijo();
+  }
+
+  deletehijo() {
+    const removetag = document.getElementById('pdfvizualizador');
+    while (removetag.firstChild) {
+      removetag.removeChild(removetag.firstChild);
+    }
+    this.getImpresionActaUsuario();
+  }
+
+  getImpresionActaUsuario() {
+    this.reportesUsuarioService.getReporteUsuarioPdf(this.dato.usuario.usuario).pipe(
+      catchError(e => {
+        swal.fire('Error al Obtener el Reporte', e.error.mensaje, 'error');
+        this.cargandoReporte = false;
+        return throwError(e);
+      })
+    ).subscribe(data => {
+      const file = new Blob([data], {type: 'application/pdf'});
+      this.reporteUrl = window.URL.createObjectURL(file);
+      this.cargandoReporte = false;
+      this.visualizarReporte();
+    });
+  }
+
+  visualizarReporte() {
+    const reporte = document.createElement('embed');
+    reporte.setAttribute('style', 'display:block;');
+    reporte.src = this.reporteUrl;
+    reporte.type = 'application/pdf';
+    reporte.width = '100%';
+    reporte.height = '600px';
+    document.getElementById('pdfvizualizador').appendChild(reporte);
+  }
+
 }
