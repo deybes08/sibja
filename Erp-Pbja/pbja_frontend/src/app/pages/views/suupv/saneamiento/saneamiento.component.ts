@@ -24,6 +24,8 @@ import { SubsidioService } from '../../services/subsidio/subsidio.service';
 import { BuscarBeneficiario } from '../../../../entities/suppv/Parametros/buscarBeneficiario';
 import { BeneficiarioService } from '../beneficiario/beneficiario.service';
 import { DetalleFormularioSuppvVerificadoDTO } from '../../../../entities/suppv/detalleFormularioSuppvVerificadoDTO';
+import { fecha } from '../../../../config/constantes';
+import { dfechaActual } from '../../../../config/constantes';
 
 @Component({
   selector: 'app-saneamiento',
@@ -222,7 +224,7 @@ export class SaneamientoComponent implements OnInit {
       this.dFormularioSuppvVerificadoDTO.fum = response.embarazo.fechaUltimaMenstruacion;
       this.dFormularioSuppvVerificadoDTO.departamento = response.departamento;
       this.dFormularioSuppvVerificadoDTO.municipio = response.municipio;
-      this.dFormularioSuppvVerificadoDTO.tipoArea = 'U';
+      this.dFormularioSuppvVerificadoDTO.provincia = response.provincia;
       this.obtenerPaquete(this.dFormularioSuppvVerificadoDTO);
     });    
   }
@@ -234,18 +236,34 @@ export class SaneamientoComponent implements OnInit {
       response.paquetesHabilitado.forEach(item => {
         this.dDetalleFormularioSuppvVerificadoDTO = new DetalleFormularioSuppvVerificadoDTO();
 
-          if(item.controlSubsidio !== null){
             this.dDetalleFormularioSuppvVerificadoDTO.nroPaquete = item.numeroPaquete;
+            this.dDetalleFormularioSuppvVerificadoDTO.tipoCalculo = 'MENSUAL';
+            this.dDetalleFormularioSuppvVerificadoDTO.estado = item.estado;
+
+          if(item.controlSubsidio !== null){
             this.dDetalleFormularioSuppvVerificadoDTO.fechaControl = item.controlSubsidio.fechaControl;
             this.dDetalleFormularioSuppvVerificadoDTO.establecimiento = item.asignacionCentroSalud.centroSalud.nombreCentroSalud;
-            this.dDetalleFormularioSuppvVerificadoDTO.medico = item.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' '+ item.asignacionCentroSalud.documentoAsignacion.medico.primerApellido  + ' '+ item.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido
-            this.dDetalleFormularioSuppvVerificadoDTO.tipoCalculo = 'MENSUAL';
-    
-            this.dFormularioSuppvVerificadoDTO.detalleFormulario.push(this.dDetalleFormularioSuppvVerificadoDTO);
+            this.dDetalleFormularioSuppvVerificadoDTO.medico = item.asignacionCentroSalud.documentoAsignacion.medico.nombres + ' '+ item.asignacionCentroSalud.documentoAsignacion.medico.primerApellido  + ' '+ item.asignacionCentroSalud.documentoAsignacion.medico.segundoApellido;    
+            this.dDetalleFormularioSuppvVerificadoDTO.tipoArea = item.tipoArea.descripcion;
+          }else{
+            this.dDetalleFormularioSuppvVerificadoDTO.fechaControl = dfechaActual;
+            this.dDetalleFormularioSuppvVerificadoDTO.establecimiento = 0;
+            this.dDetalleFormularioSuppvVerificadoDTO.medico = this.dusuario.persona.nombres;
+            this.dDetalleFormularioSuppvVerificadoDTO.tipoArea = 'N/A';
           }
+            this.dFormularioSuppvVerificadoDTO.detalleFormulario.push(this.dDetalleFormularioSuppvVerificadoDTO); 
+            this.dFormularioSuppvVerificadoDTO.detalleFormulario.sort((a, b) => {
+              if (a.nroPaquete > b.nroPaquete) {
+                return 1;
+              }
+              if (a.nroPaquete < b.nroPaquete) {
+                return -1;
+              }
+              return 0;
+            });    
       });
 
-      this.dFormularioSuppvVerificadoDTOs.push(this.dFormularioSuppvVerificadoDTO);
+      this.dFormularioSuppvVerificadoDTOs.push(this.dFormularioSuppvVerificadoDTO);      
       console.log('this.dFormularioSuppvVerificadoDTOs', this.dFormularioSuppvVerificadoDTOs);
     });    
   }

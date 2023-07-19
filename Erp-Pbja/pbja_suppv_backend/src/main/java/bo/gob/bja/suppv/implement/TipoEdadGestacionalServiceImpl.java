@@ -54,4 +54,9 @@ public class TipoEdadGestacionalServiceImpl implements ITipoEdadGesetacionalServ
     public List<TipoEdadGestacional> findTipoEdadGestacionalAsignados(Long idTipoEdadGestacional) {
         return tipoEdadGestacionalDao.findTipoEdadGestacionalAsignados(idTipoEdadGestacional);
     }
+
+	@Override
+	public List<TipoEdadGestacional> findTipoEdadGestacionalInactivos() {
+		return tipoEdadGestacionalDao.findTipoEdadGestacionalInactivos();
+	}
 }

@@ -4,4 +4,5 @@ export class NuevasInscritas {
     idCentroSalud: number;
     fechaInicio: Date;
     fechaFin: Date;
+    tipo: String;
 }

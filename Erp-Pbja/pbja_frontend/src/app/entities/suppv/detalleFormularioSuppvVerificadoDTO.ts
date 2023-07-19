@@ -5,4 +5,6 @@ export class DetalleFormularioSuppvVerificadoDTO {
     establecimiento : number;
     medico:  string;
     tipoCalculo : string;
+    estado:string;
+    tipoArea : string;
 }

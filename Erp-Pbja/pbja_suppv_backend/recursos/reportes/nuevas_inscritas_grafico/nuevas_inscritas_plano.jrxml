@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="nuevas_inscritas_plano" pageWidth="612" pageHeight="792" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" isIgnorePagination="true" uuid="4b8b4ed4-b462-4df9-9966-022bc7014cb3">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LocalhostBjaCentral"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<parameter name="fechaInicio" class="java.util.Date"/>
+	<parameter name="fechaFin" class="java.util.Date"/>
+	<queryString language="SQL">
+		<![CDATA[select
+	ph.id_paquete_habilitado,
+	concat('Paq. ',
+	ph.numero_paquete) as numero_paquete,
+	d.descripcion
+from
+	subsidio.paquete_habilitado ph
+inner join subsidio.control_subsidio cs on
+	cs.id_control_subsidio = ph.idcontrolsubsidio
+inner join subsidio.subsidio s on
+	s.id_subsidio = cs.idsubsidio
+inner join rrhh.asignacion_centro_salud acs on
+	acs.id_asignacion_centrosalud = ph.id_asignacion_centrosalud
+inner join nucleo.centro_salud cs2 on
+	cs2.id_centro_salud = acs.id_centro_salud
+inner join nucleo.municipio m on
+	m.id_municipio = cs2.id_municipio
+inner join nucleo.provincia p on
+	p.id_provincia = m.id_provincia
+inner join nucleo.departamento d on
+	d.id_departamento = p.id_departamento
+where
+	cs.primera_habilitacion
+	and s.estado_registro
+	and cs.fecha_control between  $P{fechaInicio}  and   $P{fechaFin} 
+order by
+	d.descripcion]]>
+	</queryString>
+	<field name="id_paquete_habilitado" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_paquete_habilitado"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_paquete_habilitado"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="paquete_habilitado"/>
+	</field>
+	<field name="numero_paquete" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="numero_paquete"/>
+		<property name="com.jaspersoft.studio.field.label" value="numero_paquete"/>
+	</field>
+	<field name="descripcion" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.label" value="descripcion"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="departamento"/>
+	</field>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<columnHeader>
+		<band height="68" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="38" width="40" height="30" backcolor="#C0D7FA" uuid="83e10e0d-8004-451f-9ccd-0e03b996c566">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="913733de-b7c3-484b-b73b-9bd72cbc5217"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nro. Paq.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="40" y="38" width="100" height="30" backcolor="#C0D7FA" uuid="321e8984-cde1-4d4f-8fb7-3025e5bc462b">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="251089e4-8f85-4733-b45b-e0cb1a2cbf50"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[descripcion]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="0" width="572" height="14" isRemoveLineWhenBlank="true" uuid="914302a7-702e-4a08-87c9-2b36f448545f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$V{PAGE_NUMBER}==1]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true" isUnderline="false"/>
+					<paragraph lineSpacing="Single" lineSpacingSize="1.0"/>
+				</textElement>
+				<text><![CDATA[NUEVAS BENEFICIARIAS HABILITADAS AL SUPPV]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="0" y="14" width="572" height="11" isRemoveLineWhenBlank="true" uuid="0bb41812-73cd-4782-9592-e46c7250b183">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[$V{PAGE_NUMBER}==1]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Del: " + DATEFORMAT($P{fechaInicio}, "dd-MM-YYYY") + " al: " + DATEFORMAT($P{fechaFin} , "dd-MM-YYYY")]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="17" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="40" height="17" uuid="62c2d8e1-86a2-4032-bb04-2cb743a1220d">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="913733de-b7c3-484b-b73b-9bd72cbc5217"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numero_paquete}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="40" y="0" width="100" height="17" uuid="6d139665-deab-4739-9cfb-4251a90786bb">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="251089e4-8f85-4733-b45b-e0cb1a2cbf50"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{descripcion}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

@@ -6,8 +6,8 @@ export class FormulariosSuppvVerificadosDTO {
     nroEmbarazo : number;
     fum : string;
     departamento : string;
+    provincia : string;
     municipio : string;
-    tipoArea : string;
     idSubsidio : number;
     detalleFormulario : DetalleFormularioSuppvVerificadoDTO[] = [];
 

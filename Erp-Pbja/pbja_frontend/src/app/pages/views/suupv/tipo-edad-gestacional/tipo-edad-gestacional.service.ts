@@ -82,4 +82,8 @@ export class TipoEdadGestacionalService {
       })
     );
   }
+
+  getAllTipoEdadGestacionalInactivos(): Observable<TipoEdadGestacional[]> {
+    return this.http.get<TipoEdadGestacional[]>(`${this.host}/inactivos`);
+  }  
 }

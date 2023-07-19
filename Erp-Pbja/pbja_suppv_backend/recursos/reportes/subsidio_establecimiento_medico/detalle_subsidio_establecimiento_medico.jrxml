@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.20.0.final using JasperReports Library version 6.20.0-2bc7ab61c56f459e8176eb05c7705e145cd400ad  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="detalle_subsidio_medico" pageWidth="572" pageHeight="842" columnWidth="572" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" isIgnorePagination="true" uuid="c2b7aff3-8757-42c4-a7c0-d7495cbe09fb">
+	<property name="com.jaspersoft.studio.data.sql.tables" value=""/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="LocalhostBjaCentral"/>
+	<parameter name="idPersona" class="java.lang.Long"/>
+	<parameter name="fechaInicio" class="java.util.Date"/>
+	<parameter name="fechaFin" class="java.util.Date"/>
+	<parameter name="idCentroSalud" class="java.lang.Long"/>
+	<queryString language="SQL">
+		<![CDATA[select
+	s.id_subsidio,
+	s.numero_formulario_suppv,
+	concat(p2.nro_documento, ' ', p2.complemento) as nro_documento,
+	concat(p2.nombres, ' ', p2.primer_apellido, ' ', p2.segundo_apellido, ' ', p2.tercer_apellido) as nombres,
+	p2.fecha_nacimiento
+from
+	subsidio.paquete_habilitado ph
+inner join subsidio.control_subsidio cs on
+	cs.id_control_subsidio = ph.idcontrolsubsidio
+inner join rrhh.asignacion_centro_salud acs on
+	acs.id_asignacion_centrosalud = ph.id_asignacion_centrosalud 
+inner join nucleo.centro_salud cs2 on
+	cs2.id_centro_salud = acs.id_centro_salud
+inner join nucleo.municipio m on
+	m.id_municipio = cs2.id_municipio 
+inner join nucleo.provincia p on
+	p.id_provincia = m.id_provincia 
+inner join nucleo.departamento d on
+	d.id_departamento  = p.id_departamento  
+inner join subsidio.subsidio s on
+	s.id_subsidio = cs.idsubsidio 
+inner join nucleo_bono.inscripcion i on
+	i.id_inscripcion = s.idinscripcion
+inner join nucleo_bono.embarazo e on
+	e.id_inscripcion = i.id_inscripcion 
+inner join nucleo_bono.beneficiario_condicion bc on
+	bc.id_beneficiario_condicion = e.id_beneficiario_condicion 
+inner join nucleo_bono.beneficiario b on
+	b.idpersona = bc.idpersona 
+inner join nucleo.persona p2 on
+	p2.idpersona = b.idpersona 
+inner join rrhh.documento_asignacion da on
+	da.id_documento_asignacion = acs.id_documento_asignacion 
+where
+	cs.primera_habilitacion
+	and da.idpersona =   $P{idPersona} 
+	and s.estado_registro
+	and cs.fecha_control between  $P{fechaInicio}   and   $P{fechaFin} 
+	and cs2.id_centro_salud =  $P{idCentroSalud} 
+order by s.id_subsidio]]>
+	</queryString>
+	<field name="id_subsidio" class="java.lang.Long">
+		<property name="com.jaspersoft.studio.field.name" value="id_subsidio"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_subsidio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="subsidio"/>
+	</field>
+	<field name="numero_formulario_suppv" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="numero_formulario_suppv"/>
+		<property name="com.jaspersoft.studio.field.label" value="numero_formulario_suppv"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="subsidio"/>
+	</field>
+	<field name="nro_documento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nro_documento"/>
+		<property name="com.jaspersoft.studio.field.label" value="nro_documento"/>
+	</field>
+	<field name="nombres" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nombres"/>
+		<property name="com.jaspersoft.studio.field.label" value="nombres"/>
+	</field>
+	<field name="fecha_nacimiento" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="fecha_nacimiento"/>
+		<property name="com.jaspersoft.studio.field.label" value="fecha_nacimiento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="persona"/>
+	</field>
+	<variable name="index" class="java.lang.Integer">
+		<variableExpression><![CDATA[$V{index}+1]]></variableExpression>
+		<initialValueExpression><![CDATA[0]]></initialValueExpression>
+	</variable>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="17" splitType="Stretch">
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="0" y="0" width="30" height="17" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="4d5887e0-7a49-4562-94b7-385d4faf9cea">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<paragraph rightIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$V{index}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="30" y="0" width="130" height="17" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="cb1ff1b5-fd7b-43b0-bb77-50f207f44ae4">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="3882a662-b52f-48da-9b0a-f37ea4c7b154"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.leftIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement verticalAlignment="Middle">
+					<paragraph leftIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nombres}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="160" y="0" width="70" height="17" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="bae2fc93-921b-4e6c-bbeb-976607c7ce47">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="b12138c8-e272-4f43-9c16-8e11b429aba9"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<paragraph rightIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nro_documento}]]></textFieldExpression>
+			</textField>
+			<textField textAdjust="StretchHeight">
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="230" y="0" width="70" height="17" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="ed9ad6ed-d3af-4cff-99dc-d6e841334426">
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5695c545-f146-48c3-8354-6cc87b2f7699"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.rightIndent" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.5"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<paragraph rightIndent="2"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{numero_formulario_suppv}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" stretchType="ElementGroupHeight" x="300" y="0" width="272" height="17" isPrintInFirstWholeBand="true" uuid="d28550f6-e2c9-4e00-ae69-f49970557cc4"/>
+				<subreportParameter name="idSubsidio">
+					<subreportParameterExpression><![CDATA[$F{id_subsidio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fechaInicio">
+					<subreportParameterExpression><![CDATA[$P{fechaInicio}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="fechaFin">
+					<subreportParameterExpression><![CDATA[$P{fechaFin}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="idCentroSalud">
+					<subreportParameterExpression><![CDATA[$P{idCentroSalud}]]></subreportParameterExpression>
+				</subreportParameter>
+				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
+				<subreportExpression><![CDATA["recursos/reportes/subsidio_establecimiento_medico/detalle_paquete_establecimiento.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

@@ -61,8 +61,6 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
         	List<FormularioSuppvDTO> formularioSuppvDTO = new ArrayList<FormularioSuppvDTO>(); 
         	for( Object[] listformulario : listFormularioSuppv ) {	    	
         		FormularioSuppvDTO formulario = new FormularioSuppvDTO();
-            	System.out.println("<<---------------------------formulario---------------------------------->>");
-        		System.out.println(listformulario);
         		
         		formulario.setIdSuppv(Long.parseLong(listformulario[0].toString()));
         		formulario.setNroFormulario(Long.parseLong(listformulario[1].toString())); 
@@ -74,10 +72,8 @@ public class SuppvDTOServiceImpl implements ISuppvDTOService{
         		
         	    List<Object[]> listDetalleFormularioSuppv= suppvDTODao.getAllDetalleFormularioSuppv(gestion, formulario.getIdSuppv());
             	List<DetalleFormularioSuppvDTO> detalleFormularioSuppvDTO = new ArrayList<DetalleFormularioSuppvDTO>(); 
-            	System.out.println("<<--------------------------detalle formulario----------------------------------->>");
 
             	for( Object[] listdetalle : listDetalleFormularioSuppv ) {	    	
-                	System.out.println(listdetalle[0].toString());
             		DetalleFormularioSuppvDTO detalle = new DetalleFormularioSuppvDTO();
             		
             		detalle.setIdSuppv(Long.parseLong(listdetalle[0].toString()));	            		
