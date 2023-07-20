@@ -277,6 +277,10 @@ export class CorrecionFormularioComponent implements OnInit{
     }
   }
 
+  close() {
+    this.ngModal.dismissAll();
+  }
+
   createBeneficiario(): void {
     this.beneficiarioService.createBeneficiario(this.beneficiario).subscribe((response) => {
       this.ngModal.dismissAll();

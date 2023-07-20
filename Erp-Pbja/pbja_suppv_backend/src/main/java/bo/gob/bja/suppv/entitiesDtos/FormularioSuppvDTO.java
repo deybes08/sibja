@@ -18,7 +18,7 @@ public class FormularioSuppvDTO implements Serializable{
 	@Id
 	private Long idSuppv;
 	@Column(name = "NroFormulario")
-	private Long nroFormulario; 
+	private String nroFormulario; 
 	@Column(name = "NroEmbarazo")
 	private Integer nroEmbarazo; 
 	@Column(name = "FUM")

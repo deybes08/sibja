@@ -197,50 +197,10 @@
                                       <b class="text-danger" >Tipo Calculo: </b> {{paquete.tipoCalculo}}
                                     </li>                              
                                   </ul>
-                                  <ul class="p-l-5 m-b-0" *ngIf="paquete.estado == 'INACTIVO'">
-                                    <b class="text-info"> Paquete no Registrado </b>
+                                  <ul class="p-l-5 m-b-0" *ngIf="paquete.estado == 'INACTIVO' || paquete.estado == 'PENDIENTE'">
+                                    <b class="text-danger"> Paquete no Registrado </b>
                                   </ul>
                                 </td>
-
-                                <!--td *ngIf="formularioVerificado.detalleFormulario[0] !== undefined"> 
-                                  <b class="text-info"> Fecha Control: </b> {{formularioVerificado.detalleFormulario[0].fechaControl}} <br>
-                                  <b>Establecimiento: </b> {{formularioVerificado.detalleFormulario[0].establecimiento}} <br>
-                                  <b>Medico: </b> {{formularioVerificado.detalleFormulario[0].medico}} <br>
-                                  <b class="text-danger" >Tipo Calculo: </b> {{formularioVerificado.detalleFormulario[0].tipoCalculo}}
-                                </!--td> 
-                                <td *ngIf="formularioVerificado.detalleFormulario[0] == undefined">
-                                  <b class="text-info"> Paquete no Registrado </b>
-                                </td>
-
-                                <td *ngIf="formularioVerificado.detalleFormulario[1] !== undefined"> 
-                                  <b class="text-info"> Fecha Control: </b> {{formularioVerificado.detalleFormulario[1].fechaControl}} <br>
-                                  <b>Establecimiento: </b> {{formularioVerificado.detalleFormulario[1].establecimiento}} <br>
-                                  <b>Medico: </b> {{formularioVerificado.detalleFormulario[1].medico}} <br>
-                                  <b class="text-danger" >Tipo Calculo: </b> {{formularioVerificado.detalleFormulario[1].tipoCalculo}}
-                                </td> 
-                                <td *ngIf="formularioVerificado.detalleFormulario[1] == undefined">
-                                  <b class="text-info"> Paquete no Registrado </b>
-                                </td>
-
-                                <td *ngIf="formularioVerificado.detalleFormulario[2] !== undefined"> 
-                                  <b class="text-info"> Fecha Control: </b> {{formularioVerificado.detalleFormulario[2].fechaControl}} <br>
-                                  <b>Establecimiento: </b> {{formularioVerificado.detalleFormulario[2].establecimiento}} <br>
-                                  <b>Medico: </b> {{formularioVerificado.detalleFormulario[2].medico}} <br>
-                                  <b class="text-danger" >Tipo Calculo: </b> {{formularioVerificado.detalleFormulario[2].tipoCalculo}}
-                                </td>
-                                <td *ngIf="formularioVerificado.detalleFormulario[2] == undefined">
-                                  <b class="text-info"> Paquete no Registrado </b>
-                                </td>
-
-                                <td *ngIf="formularioVerificado.detalleFormulario[3] !== undefined"> 
-                                  <b class="text-info"> Fecha Control: </b> {{formularioVerificado.detalleFormulario[3].fechaControl}} <br>
-                                  <b>Establecimiento: </b> {{formularioVerificado.detalleFormulario[3].establecimiento}} <br>
-                                  <b>Medico: </b> {{formularioVerificado.detalleFormulario[3].medico}} <br>
-                                  <b class="text-danger" >Tipo Calculo: </b> {{formularioVerificado.detalleFormulario[3].tipoCalculo}}
-                                </td> 
-                                <td-- *ngIf="formularioVerificado.detalleFormulario[3] == undefined">
-                                  <b class="text-info"> Paquete no Registrado </b>
-                                </td-->
                             </tr>  
 
                           </tbody>

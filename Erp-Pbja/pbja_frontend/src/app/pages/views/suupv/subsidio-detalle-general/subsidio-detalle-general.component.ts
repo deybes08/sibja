@@ -82,6 +82,24 @@ export class SubsidioDetalleGeneralComponent implements OnInit {
     }
   }
 
+  getCargarReporteExcel(tipo) {
+    this.nuevaInscrita.tipo = tipo;
+    if(this.nuevaInscrita.fechaInicio === undefined || this.nuevaInscrita.fechaFin === undefined) {
+      Swal.fire('Alerta!', 'Debe seleccionar la fecha inicio y la fecha fin', 'warning');
+    } else if(this.nuevaInscrita.idMunicipio == undefined) {
+      Swal.fire('Alerta!', 'Debe seleccionar una opción en la lista desplegable de municipio', 'warning');
+    } else if(this.nuevaInscrita.idCentroSalud == undefined){
+      Swal.fire('Alerta!', 'Debe seleccionar una opción en la lista desplegable del establecimiento de salud', 'warning');
+    } else {
+      this.cargandoReporte = true;
+      if(this.nuevaInscrita.tipo === 'pdf'){
+        this.deletehijo();
+      } else {
+        this.getReporteSubsidioMedico();
+      }
+    }
+  }
+
   deletehijo() {
     const removetag = document.getElementById('pdfvizualizador');
     while (removetag.firstChild) {
