@@ -2,11 +2,13 @@ package bo.gob.bja.suppv.entitiesDtos;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import javax.persistence.Column;
 import javax.persistence.ElementCollection;
 import javax.persistence.Id;
+import javax.persistence.PrePersist;
 
 import lombok.Data;
 
@@ -29,5 +31,10 @@ public class FormularioSuppvDTO implements Serializable{
 	
    @ElementCollection(targetClass=DetalleFormularioSuppvDTO.class)
 	private List<DetalleFormularioSuppvDTO> detalleFormulario;	
+   
+   @PrePersist
+   public void prePersist() {
+	   detalleFormulario = new ArrayList<>();
+   }
 	
 }

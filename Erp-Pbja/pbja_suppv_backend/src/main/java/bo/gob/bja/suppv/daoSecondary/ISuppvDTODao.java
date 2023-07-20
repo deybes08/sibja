@@ -54,7 +54,8 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     		+ "  ) habilitados\n"
     		+ "  inner join BJACENTRAL.dbo.Madres_SUPPV sub on sub.Id=habilitados.IdMadreSUPPV and sub.IdMadre=habilitados.IdMadre\n"
     		+ "  inner join BJACENTRAL.dbo.Madres mad on mad.Id=sub.IdMadre\n"
-    		+ "  group by mad.id, mad.NombreCompleto, mad.DocumentoIdentidad, mad.FechaNacimiento, habilitados.id, habilitados.Codigo ",nativeQuery = true)
+    		+ "  group by mad.id, mad.NombreCompleto, mad.DocumentoIdentidad, mad.FechaNacimiento, habilitados.id, habilitados.Codigo\n"
+    		+ "  order by mad.Id asc",nativeQuery = true)
     List<Object[]> getAllBeneficiarioSuppv(String gestion, String codigo); 
     
     @Query(value = "select sub.Id as idSuppv, NroFormulario= STUFF((SELECT '-' + cast(NroFormulario as varchar(10)) AS [text()]\n"
@@ -94,7 +95,8 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     		+ "  inner join BJACENTRAL.dbo.Madres mad on mad.Id=sub.IdMadre\n"
     		+ "  inner join BJACENTRAL.dbo.EstablecimientosSalud es on es.id = sub.IdEstablecimientoSalud  and es.EstadoRegistro !=2\n"
     		+ "  inner join BJACENTRAL.dbo.Users u on u.UserName = sub.UsuarioRegistro and u.Status !=2\n"
-    		+ "  group by mad.id, mad.NombreCompleto, mad.DocumentoIdentidad, sub.id, sub.NroEmbarazo,sub.FUM,es.Nombre,u.CompleteName, sub.saneado "  ,nativeQuery = true)
+    		+ "  group by mad.id, mad.NombreCompleto, mad.DocumentoIdentidad, sub.id, sub.NroEmbarazo,sub.FUM,es.Nombre,u.CompleteName, sub.saneado \n"
+    		+ "  order by mad.Id asc"  ,nativeQuery = true)
     List<Object[]> getAllFormularioSuppv(String gestion, Long idMadre); 
     
     @Query(value = "	Select cast(coalesce(sub.Id,null,0) as bigint) as idSuppv, \n"
@@ -139,7 +141,7 @@ public interface ISuppvDTODao extends JpaRepository<Suppv, Integer>{
     		+ "	inner join BJACENTRAL.dbo.Municipios mun on mun.Id = es.IdMunicipio   and mun.EstadoRegistro != 2\n"
     		+ "	inner join BJACENTRAL.dbo.Provincias p on p.Id = mun.IdProvincia   and p.EstadoRegistro != 2\n"
     		+ "	inner join BJACENTRAL.dbo.Departamentos d on d.Id = p.IdDepartamento   and d.EstadoRegistro != 2\n"
-    		+ "	inner join BJACENTRAL.dbo.Users u on u.UserName = sub.UsuarioRegistro   and u.Status != 2	"  ,nativeQuery = true)
+    		+ "	inner join BJACENTRAL.dbo.Users u on u.UserName = sub.UsuarioRegistro   and u.Status != 2"  ,nativeQuery = true)
     List<Object[]> getAllDetalleFormularioSuppv(String gestion, Long idMadre); 
     
     @Modifying

@@ -108,7 +108,7 @@
               </div>
               <table class="table table-hover table-stripet" *ngIf="dBeneficiarioSuppvDTO.formularios?.length>0">
                   <thead>
-                      <tr>
+                      <tr class="table-info">
                           <th>Nro.</th>
                           <th>Nro Formulario</th>
                           <th>Nro Embarazo</th>   
@@ -157,7 +157,7 @@
                                   <th class="text-center"> Departamento</th>  
                                   <th class="text-center">Provincia</th>  
                                   <th class="text-center">Municipio</th>  
-                                  <th class="text-center">Estado</th>  
+                                  <!--th class="text-center">Estado</th-->  
                               </tr>
                           </thead>
                           <tbody>
@@ -169,9 +169,9 @@
                                 <td class="text-center">{{formularioVerificado.departamento}}</td>
                                 <td class="text-center">{{formularioVerificado.provincia}}</td>   
                                 <td class="text-center">{{formularioVerificado.municipio}}</td> 
-                                <td rowspan="3" class="p-t-40">
+                                <!--td rowspan="3" class="p-t-40">
                                   <a href="javascript:void(0)" class="btn btn-sm btn-success p-5" (click)="getDetalleFormulario(formularioVerificado)" title="Ver Formulario"><i class="fa fa-check-circle"> Ver Formulario</i></a>
-                                </td>  
+                                </!--td-->  
                               </tr>  
 
                               <tr>

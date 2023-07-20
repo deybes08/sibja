@@ -55,7 +55,7 @@ export class CorrecionFormularioComponent implements OnInit{
   dusuario: Usuario = new Usuario();
   dFormularioSuppvDTO: FormularioSuppvDTO;
   dbeneficiario: BeneficiarioSuppvDTO;
-  dFormularioNuevoSuppv = {nroFormulario:0, fum:"", nroEmbarazo:0, idParametrica:0, departamento:"", municipio:"",paquetes:[]};
+  dFormularioNuevoSuppv = {nroFormulario:null, fum:null, nroEmbarazo:null, idParametrica:null, departamento:null, municipio:null,paquetes:[]};
   mostrar: Boolean = false; 
   ddepartamentos: Departamento[];
   ddepartamento: Departamento;
@@ -130,6 +130,15 @@ export class CorrecionFormularioComponent implements OnInit{
     this.getAllCentroSaluds();
   }
 
+  getAllDetalleFormulariosSuppv(){
+    this.saneamientoService.getAllDetalleFormulariosSuppv(this.dgestion,this.dbeneficiario.idMadre)
+    .subscribe((response) => {
+      this.dFormularioSuppvDTO.detalleFormulario = response.detalleFormulariosSuppv; 
+      console.log(this.dFormularioSuppvDTO)
+  
+    });
+  }
+
   getAllCentroSaluds() {
     this.centroSaludService.getCentrosSaludAll()
     .subscribe((response) => {
@@ -163,6 +172,7 @@ export class CorrecionFormularioComponent implements OnInit{
         if(response.origen == 'Postgres') {
           this.verFormulario=true;
           this.beneficiario= response.beneficiario[0]; 
+          this.getAllDetalleFormulariosSuppv();
         } else {
           this.verFormulario=false;
 
@@ -173,7 +183,9 @@ export class CorrecionFormularioComponent implements OnInit{
               "warning"
             );
           }else{
+            
             this.beneficiario= response.beneficiario[0]; 
+            console.log('beneficiario', this.beneficiario);
             this.edadPersona = response.edadCadena;
             this.menorDeEdadMensaje = response.menorDeEdadMensaje;
             this.origen = response.origen;
@@ -286,6 +298,7 @@ export class CorrecionFormularioComponent implements OnInit{
       this.ngModal.dismissAll();
       this.verFormulario = true;
       this.beneficiario = response.beneficiario;
+      this.getAllDetalleFormulariosSuppv();
       swal.fire(
         "Nuevo Registro",
         `<b>${response.beneficiario.nombres}</b> : ${response.mensaje}`,
@@ -356,6 +369,8 @@ export class CorrecionFormularioComponent implements OnInit{
   }
 
   elegir(formulario, fechaControl, paq){
+    console.info('formulario elegido',formulario);
+    console.info('fecha control', fechaControl);
 
     this.dFormularioNuevoSuppv.nroFormulario = formulario.nroFormulario;
     this.dFormularioNuevoSuppv.fum = formulario.fum;
@@ -383,7 +398,9 @@ export class CorrecionFormularioComponent implements OnInit{
           }
 
         }else{
-          swal.fire('Alerta!', response.mensaje, 'warning');
+          if(i == (this.dtipoEdadGestacionals.length - 1)){
+            swal.fire('Alerta!', response.mensaje, 'warning');
+          }          
         }      
       });  
     }
@@ -434,12 +451,6 @@ export class CorrecionFormularioComponent implements OnInit{
       cancelButtonColor: "#d33",
       confirmButtonText: '<i class="fa fa-check-circle"></i> Continuar',
       cancelButtonText:  '<i class="fa fa-times-circle"> Cancelar</i>',
-      showClass: {
-        popup: 'animate__animated animate__fadeInDown'
-      },
-      hideClass: {
-        popup: 'animate__animated animate__fadeOutUp'
-      },
       width:'50%',
       allowOutsideClick: false,
       allowEscapeKey: false,
@@ -466,12 +477,25 @@ export class CorrecionFormularioComponent implements OnInit{
           this.registrarEmbarazo()
         }        
       }
-    });   
+    }); 
 
   }
   
   registrarEmbarazo() {
-    this.dpaquete = this.dFormularioNuevoSuppv.paquetes.find(data => data.nroPaq < 4)
+    console.info('paquetes registrados', this.dFormularioNuevoSuppv.paquetes);
+
+    swal.fire({
+      title: '<strong>Se esta guardando la informacion. <br> Aguarde por favor!! </strong>',
+      html:
+      "<div class='alert alert-info m-t-10 text-center'> <span class='align-bottom'><i class='fa-pulse fa-spinner fas fa-2x'></i> <b>  CARGANDO INFORMACION ...</b> </span> </div>",
+      icon: "info",
+      width:'50%',
+      allowOutsideClick: false,
+      allowEscapeKey: false,
+      allowEnterKey :false
+    })
+
+    this.dpaquete = this.dFormularioNuevoSuppv.paquetes.find(data => data.nroPaq <= 4);
 
     this.embarazo.fechaControl = this.dpaquete.fechaControl;
     this.embarazo.idPersona = this.beneficiario.idpersona;
@@ -572,7 +596,8 @@ export class CorrecionFormularioComponent implements OnInit{
         state:{
           key:this.subsidio.idSubsidio,
           codEstablecimiento : this.dbeneficiario.codigo,
-          gestion : this.dgestion
+          gestion : this.dgestion,
+          dBeneficiarioSuppvDTO : this.dbeneficiario
         }      
       });
 

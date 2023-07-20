@@ -6,7 +6,6 @@ import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.dao.DataAccessException;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -20,6 +19,8 @@ import org.springframework.web.bind.annotation.RestController;
 import bo.gob.bja.suppv.configuration.Functions;
 import bo.gob.bja.suppv.entities.Subsidio;
 import bo.gob.bja.suppv.entitiesDtos.BeneficiarioSuppvDTO;
+import bo.gob.bja.suppv.entitiesDtos.DetalleFormularioSuppvDTO;
+import bo.gob.bja.suppv.entitiesDtos.FormularioSuppvDTO;
 import bo.gob.bja.suppv.entitiesDtos.GestionSuppvDTO;
 import bo.gob.bja.suppv.services.ISubsidioService;
 import bo.gob.bja.suppv.services.ISuppvDTOService;
@@ -40,29 +41,77 @@ public class SuppvDTORestCtrl {
     }
     
     @GetMapping("/suppvDTO/beneficiariosSuppv/{page}/{gestion}/{codigo}")
-    public Page<BeneficiarioSuppvDTO> findAllCorresponsabilidadBeneficiario(@PathVariable Integer page, @PathVariable String gestion, @PathVariable String codigo){
+    public ResponseEntity<?> findAllBeneficiariosSuppv(@PathVariable Integer page, @PathVariable String gestion, @PathVariable String codigo){
 
-    	List<BeneficiarioSuppvDTO> beneficiarioSuppv = suppvDTOService.getAllBeneficiarioSuppv(gestion, codigo);
-		
-		return Functions.convertToPage(beneficiarioSuppv, PageRequest.of(page, 10));
-    }
+    	List<BeneficiarioSuppvDTO> beneficiariosSuppv = null;		
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+        	beneficiariosSuppv = suppvDTOService.getAllBeneficiarioSuppv(gestion, codigo);
             
-    @GetMapping("/suppvDTO/beneficiariosSuppvVerificados")
-    public Object beneficiariosSuppvVerificados(){
-    	
-        Object response =  "[\n"
-        		+ "    {\"nroFormulario\":55241,\"embarazo\":5, \"fum\": \"2019-09-10\", \"departamento\": \"La Paz\", \"municipio\": \"Alto Beni\", \"tipoArea\": \"Urbana\",\n"
-        		+ "    \"detalleFormulario\":\n"
-        		+ "    [{\"paquete\":\"Paq1\",\"fechaControl\":\"2020-01-17\", \"establecimiento\":\"San Joaquin\", \"medico\":\"Jose Quispe\", \"tipoCalculo\":\"Mensual\"},\n"
-        		+ "    {\"paquete\":\"Paq2\",\"fechaControl\":\"2020-02-18\", \"establecimiento\":\"San Joaquin\", \"medico\":\"Alejandro Sanz\", \"tipoCalculo\":\"Mensual\"},\n"
-        		+ "    {\"paquete\":\"Paq3\",\"fechaControl\":\"2020-03-19\", \"establecimiento\":\"San Ramon\", \"medico\":\"Hernan Melendres\", \"tipoCalculo\":\"Semanal\"},\n"
-        		+ "    {\"paquete\":\"Paq4\",\"fechaControl\":\"2020-04-10\", \"establecimiento\":\"San Ramon\", \"medico\":\"Hernan Melendres\", \"tipoCalculo\":\"Semanal\"}\n"
-        		+ "    ]\n"
-        		+ "    }\n"
-        		+ "  ]";   
-        return response;
+            if (beneficiariosSuppv==null) {
+                response.put("mensaje", "El Codigo de establecimiento: ".concat(codigo.toString()).concat(" no tiene registros en la gestion".concat(gestion)));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+            }             
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        response.put("mensaje", "Se ha obtenido los datos correctamente");
+        response.put("beneficiarioSuppv", Functions.convertToPage(beneficiariosSuppv, PageRequest.of(page, 10)));
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);	
     }
     
+    @GetMapping("/suppvDTO/formulariosSuppv/{gestion}/{idMadre}")
+    public ResponseEntity<?> findAllFormulariosSuppv(@PathVariable String gestion, @PathVariable Long idMadre){
+
+    	List<FormularioSuppvDTO> formulariosSuppv = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+        	formulariosSuppv = suppvDTOService.getAllFormularioSuppv(gestion, idMadre);
+            
+            if (formulariosSuppv==null) {
+                response.put("mensaje", "El Id de la madre: ".concat(idMadre.toString()).concat(" no tiene registros en la gestion".concat(gestion)));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+            } 
+            
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha obtenido los datos correctamente");
+        response.put("formulariosSuppv", formulariosSuppv);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+    }
+    
+    @GetMapping("/suppvDTO/detalleFormulariosSuppv/{gestion}/{idMadre}")
+    public ResponseEntity<?> findAllDetalleFormulariosSuppv(@PathVariable String gestion, @PathVariable Long idMadre){
+
+    	List<DetalleFormularioSuppvDTO> detalleFormulariosSuppv = null;
+        Map<String, Object> response = new HashMap<>();
+
+        try {
+        	detalleFormulariosSuppv = suppvDTOService.getAllDetalleFormularioSuppv(gestion, idMadre);
+            
+            if (detalleFormulariosSuppv==null) {
+                response.put("mensaje", "El Id de la madre: ".concat(idMadre.toString()).concat(" no tiene registros en la gestion".concat(gestion)));
+                return new ResponseEntity<Map<String, Object>>(response, HttpStatus.NOT_FOUND);
+            } 
+            
+        } catch (DataAccessException e) {
+            response.put("mensaje", "Error al realizar la consulta en la base de datos");
+            response.put("error", e.getMessage().concat(": ").concat(e.getMostSpecificCause().getMessage()));
+            return new ResponseEntity<Map<String, Object>>(response,HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+
+        response.put("mensaje", "Se ha obtenido los datos correctamente");
+        response.put("detalleFormulariosSuppv", detalleFormulariosSuppv);
+        return new ResponseEntity<Map<String, Object>>(response, HttpStatus.OK);
+    }  
     
 	@PutMapping("/suppvDTO/updateFormularioSuppv/{idformulario}/{estado}")
 	public ResponseEntity<?> update(@RequestBody Subsidio subsidio,@PathVariable Long idformulario, @PathVariable String estado) {	
@@ -86,7 +135,5 @@ public class SuppvDTORestCtrl {
 		response.put("mensaje", "Se ha actualizado correctamente en la Base de Datos");
 		return new ResponseEntity<Map<String, Object>>(response, HttpStatus.CREATED);
 	}
-    
-    
-        
+
 }

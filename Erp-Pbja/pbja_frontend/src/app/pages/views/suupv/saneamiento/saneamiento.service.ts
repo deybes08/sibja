@@ -23,6 +23,14 @@ export class SaneamientoService {
       return this.http.get<any>(`${this.host}/beneficiariosSuppv/${page}/${gestion}/${codigo}`);
     }
 
+    getAllFormulariosSuppv(gestion:String,idmadre:number): Observable<any> {
+      return this.http.get<any>(`${this.host}/formulariosSuppv/${gestion}/${idmadre}`);
+    }
+
+    getAllDetalleFormulariosSuppv(gestion:String,idmadre:number): Observable<any> {
+      return this.http.get<any>(`${this.host}/detalleFormulariosSuppv/${gestion}/${idmadre}`);
+    }
+
     updateFormularioSuppv(subsidio: Subsidio, idformulario:number, estado:string): Observable<any> {
       return this.http.put<any>(`${this.host}/updateFormularioSuppv/${idformulario}/${estado}`,subsidio).pipe(
         catchError(e => {

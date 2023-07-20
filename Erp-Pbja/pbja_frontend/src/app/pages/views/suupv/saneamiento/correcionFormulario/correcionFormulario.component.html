@@ -90,42 +90,49 @@
   
   <panel title="Nuevo Registro de Formulario Suppv" variant="success" panelClass="m-0" bodyClass="p-5" noDate="false" *ngIf="mostrar">
   
-      <form class="form-horizontal form-bordered" name="formularioSuppv" #formularioSuppv="ngForm">  
+      <form class="form-horizontal form-bordered" name="formulario" #formulario="ngForm">  
+      <p class="text text-danger m-b-0">(*) Campos Obligatorios</p>
+
       <div class="form-group row">
   
         <div class="col-md-3 p-5"> 
           <div class="input-group">
-            <label class="col-form-label text-right p-5">Nro Formulario : </label>
+            <label class="col-form-label text-right p-5"><span class="text-danger">*</span> Nro Formulario : </label>
             <input type="number" class="form-control" [(ngModel)]="dFormularioNuevoSuppv.nroFormulario" name="nroFormulario" placeholder="Ingrese el nroFormulario" required #nroFormulario="ngModel"
-              [ngClass]="{'is-invalid': nroFormulario.invalid && nroFormulario.touched || nroFormulario.invalid && formularioSuppv.submitted,
-                          'is-valid': nroFormulario.valid && nroFormulario.touched || nroFormulario.valid && formularioSuppv.submitted}"/>
+              [ngClass]="{'is-invalid': nroFormulario.invalid && nroFormulario.touched || nroFormulario.invalid && formulario.submitted,
+                          'is-valid': nroFormulario.valid && nroFormulario.touched || nroFormulario.valid && formulario.submitted}"/>
           </div>
         </div>  
   
         <div class="col-md-3 p-5"> 
           <div class="input-group">
-            <label class="col-form-label text-right p-5">Fecha F.U.M. :  {{dFormularioNuevoSuppv.fum}} </label>
+            <label class="col-form-label text-right p-5"><span class="text-danger">*</span> Fecha F.U.M. :  {{dFormularioNuevoSuppv.fum}} </label>
           </div>
         </div>  
   
         <div class="col-md-3 p-5"> 
           <div class="input-group">
-            <label class="col-form-label text-right p-5">Nro Embarazo : </label>
+            <label class="col-form-label text-right p-5"><span class="text-danger">*</span> Nro Embarazo : </label>
             <input type="number" class="form-control" [(ngModel)]="dFormularioNuevoSuppv.nroEmbarazo" name="nroEmbarazo" placeholder="Ingrese el nroEmbarazo" required #nroEmbarazo="ngModel"
-              [ngClass]="{'is-invalid': nroEmbarazo.invalid && nroEmbarazo.touched || nroEmbarazo.invalid && formularioSuppv.submitted,
-                          'is-valid': nroEmbarazo.valid && nroEmbarazo.touched || nroEmbarazo.valid && formularioSuppv.submitted}"/>
+              [ngClass]="{'is-invalid': nroEmbarazo.invalid && nroEmbarazo.touched || nroEmbarazo.invalid && formulario.submitted,
+                          'is-valid': nroEmbarazo.valid && nroEmbarazo.touched || nroEmbarazo.valid && formulario.submitted}"/>
           </div>
         </div>  
     
         <div class="col-md-3 p-5"> 
           <div class="input-group">
-            <label class="col-form-label text-right p-5">Tipo Area : </label>
-            <select class="form-control" [(ngModel)]="dFormularioNuevoSuppv.idParametrica" name="idParametrica" required #idParametrica="ngModel"
-            [ngClass]="{'is-invalid': idParametrica.invalid && idParametrica.touched || idParametrica.invalid && formularioSuppv.submitted,
-            'is-valid': idParametrica.valid && idParametrica.touched || idParametrica.valid && formularioSuppv.submitted}">
-            <option value="*" selected>Seleccione...</option>
+            <label class="col-form-label text-right p-5"><span class="text-danger">*</span> Tipo Area : </label>
+            <select class="form-control" [(ngModel)]="dFormularioNuevoSuppv.idParametrica" name="idParametrica" #idParametrica="ngModel"
+            [ngClass]="{'is-invalid animated shake': idParametrica?.errors && (idParametrica.touched || idParametrica.dirty) && formulario.submitted, 
+                        'is-valid': idParametrica?.valid && idParametrica.touched || idParametrica.valid && formulario.submitted}" required>
+
             <option *ngFor="let dato of dtipoAreas" [value]="dato.idParametrica">{{dato.descripcion}}</option>
             </select>
+            <div class="invalid-feedback">
+                <strong *ngIf="idParametrica?.errors?.required">
+                Campo requerido
+                </strong>
+            </div>
           </div>
         </div>  
   
@@ -135,8 +142,8 @@
             <label class="col-form-label text-right p-5">Departamento : {{dFormularioNuevoSuppv.departamento}} </label>
             <select class="form-control" [(ngModel)]="dFormularioNuevoSuppv.departamento" name="departamento" required #departamento="ngModel"
               (ngModelChange)="getAllMunicipios(dFormularioNuevoSuppv.departamento);"
-              [ngClass]="{'is-invalid': departamento.invalid && departamento.touched || departamento.invalid && formularioSuppv.submitted,
-              'is-valid': departamento.valid && departamento.touched || departamento.valid && formularioSuppv.submitted}">
+              [ngClass]="{'is-invalid': departamento.invalid && departamento.touched || departamento.invalid && formulario.submitted,
+              'is-valid': departamento.valid && departamento.touched || departamento.valid && formulario.submitted}">
               <option value="*" selected>Seleccione...</option>
               <option *ngFor="let dato of ddepartamentos" [value]="dato.idDepartamento">{{dato.descripcion}}</option>
             </select>
@@ -147,8 +154,8 @@
           <div class="input-group">
             <label class="col-form-label text-right p-5">Municipio : {{dFormularioNuevoSuppv.municipio}} </label>
             <select class="form-control" [(ngModel)]="dFormularioNuevoSuppv.municipio" name="municipio" required #municipio="ngModel"
-              [ngClass]="{'is-invalid': municipio.invalid && municipio.touched || municipio.invalid && formularioSuppv.submitted,
-              'is-valid': municipio.valid && municipio.touched || municipio.valid && formularioSuppv.submitted}">
+              [ngClass]="{'is-invalid': municipio.invalid && municipio.touched || municipio.invalid && formulario.submitted,
+              'is-valid': municipio.valid && municipio.touched || municipio.valid && formulario.submitted}">
               <option value="*" selected>Seleccione...</option>
               <option *ngFor="let dato of dmunicipios" [value]="dato.idMunicipio">{{dato.descripcion}}</option>
             </select>
@@ -201,7 +208,7 @@
   
     <div class="row">  
       <div class="col-md-12 text-right">
-        <button class="btn btn-success m-l-5 btn-xs" type="button" (click)="guardarFormulario()" title="Guardar Nuevo Formulario"><i class="fa fa-check-circle"></i> Guardar </button>
+        <button class="btn btn-success m-l-5 btn-xs" type="button" (click)="guardarFormulario()" title="Guardar Nuevo Formulario" [disabled]="formulario.invalid"><i class="fa fa-check-circle"></i> Guardar </button>
         <button class="btn btn-danger m-l-5 btn-xs" type="button" (click)="cancelarFormulario()" title="Cancelar Formulario"><i class="fa fa-times-circle"></i> Cancelar </button>    
       </div>   
     </div>
